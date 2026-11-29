@@ -37,7 +37,8 @@ De vormgeving past zich aan het niveau aan: op niveau 1–4 grotere tekst en kno
 - De rekenmachine verschijnt alleen bij opgaven waarbij hij in de rekentoets ook mag.
 
 ## Docentenscherm
-Klik rechtsboven op **Docent** en vul de docentcode uit `Code.gs` in. Je ziet dan:
+Klik rechtsboven op **Docent** en vul je docentcode in (Apps Script › Projectinstellingen › Scripteigenschappen › `DOCENT_CODE`). Je ziet dan:
+- **Terugblik van vandaag**: de drie denkfouten die vandaag het vaakst voorkwamen, met een tip. Met **Op het bord** zet je een uitlegopgave groot op het scherm; leerlingen rekenen eerst zelf, daarna toon je de uitwerking met de denkfout ernaast. **Andere getallen** geeft een nieuwe versie van dezelfde opgave;
 - per klas alle leerlingen met niveau, domeinscores, oefentijd en open fouten;
 - de hardnekkigste fouten van de klas (zeker én fout weegt zwaarder);
 - per leerling alle fouten en toetsen;
@@ -95,6 +96,8 @@ Doorstroomtoets groep 8 (1F/1S, 24 opgaven, 45 min, zonder rekenmachine), oefent
 
 ## Offline en rustige modus
 - Zet de app op het beginscherm: hij werkt dan ook zonder internet. Antwoorden worden bewaard en later verstuurd. Een nieuwe versie komt vanzelf door zodra er weer internet is.
+- Rechtsboven staat of het werk verstuurd is. Zonder internet staat er *Offline · je werk is veilig*. Is werk na een dag nog steeds niet verstuurd, dan staat er een waarschuwing: laat de leerling dan even verbinding maken.
+- Op een traag schoolnetwerk start de app na hooguit 4 seconden met de bewaarde versie en haalt de nieuwe op de achtergrond op.
 - *Account › Tafelkaart als hulpmiddel*: bij het oefenen (niet bij toetsen) een tafelkaart op niveaus zonder rekenmachine, zoals het Protocol ERWD voor leerlingen met dyscalculie toestaat. De docent ziet dat hij aan staat.
 - *Account › Rustige modus*: meer ruimte tussen regels en woorden, geen bewegingen of foto's, en 50% extra tijd bij oefentoetsen en metingen. Bedoeld voor leerlingen met dyscalculie, dyslexie of die snel overprikkeld raken.
 
@@ -126,3 +129,13 @@ Uitgevoerd naar aanleiding van het kwaliteitsadvies. De onderbouwing (slaagkanse
 - Handelingsniveau (concreet, model, formeel) per leerdoel, af te stellen in `src/didactiek.js` (lijst HANDELING).
 - Betere kleurcontrast (knoppen voldoen aan WCAG AA), tekstalternatief bij figuren, schermlezer leest feedback voor.
 - **Code.gs is gewijzigd** (signalen, opdrachten, effectgrootte, 'Verdacht' in plaats van automatisch blokkeren): implementeer een nieuwe versie en zet je eigen DOCENT_CODE terug.
+
+## Optimalisaties voor de pilot (update 29-11-2026)
+- **Een hele klas tegelijk.** De app slaat tijdens het oefenen hooguit eens per 45 seconden op (direct na een toets, aan het eind van een ronde en als de iPad dichtgaat). Alleen wat veranderd is gaat mee. De server laat leerlingen niet meer op elkaar wachten: alleen het toevoegen van nieuwe rijen gebeurt nog één voor één, en de itemanalyse wordt eens per 10 minuten bijgewerkt. Controleren kan met de functie `belastingTest` in Apps Script; ruim daarna op met `ruimTestOp`.
+- **Docentcode in de scripteigenschappen.** Zet `DOCENT_CODE` bij Projectinstellingen › Scripteigenschappen. Dan blijft hij staan als je een nieuwe versie van Code.gs plakt. Zolang er geen code is ingesteld, kan niemand het docentenscherm openen.
+- **Versie van de server.** Is Code.gs ouder dan de app, dan zie je bovenaan het docentenscherm een melding met wat je moet doen.
+- **Weekdoel en reeks.** Op het dashboard zien leerlingen hun minuten deze week tegenover hun weekdoel (30, 45, 60 of 90 minuten, zelf te kiezen) en hoeveel oefendagen op rij ze bezig zijn (vanaf 5 minuten; het weekend breekt de reeks niet). Na een ronde staat erbij welke onderdelen ze nu beheersen en welke flink vooruit gingen.
+- **Sneller starten.** Het lettertype zit in de app zelf, de foto's in de paginakoppen zijn kleiner.
+- **Automatische controle.** Bij elke wijziging op GitHub draaien de controles op de opgaven, een test van de server met een nagebootste Sheet en een test van de app in de browser (zie het tabblad Actions).
+- **Generale repetitie.** Loop vóór de pilot [TESTLIJST.md](TESTLIJST.md) door op een echte iPad.
+- **Code.gs is gewijzigd:** plak de nieuwe versie, zet `DOCENT_CODE` in de scripteigenschappen en implementeer een nieuwe versie.

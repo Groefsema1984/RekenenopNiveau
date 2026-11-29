@@ -159,40 +159,70 @@ function mergeStaat(p,q){ const [o,n]=(p.upd||0)<=(q.upd||0)?[p,q]:[q,p]; const 
 // ---------- events (fouten, toetsen) voor de Sheet ----------
 function outbox(){ try{ return JSON.parse(localStorage.getItem(OUTBOX)||'[]') }catch(e){ return [] } }
 function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-800))) }catch(e){} }
-function event(ev){ if(!S||demoModus) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync() }
+function event(ev){ if(!S||demoModus) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
 
 // ---------- server ----------
 const serverModus = ()=>!!DATA_ENDPOINT_URL;
-let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV;
+let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
+// De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
+const SERVER_MIN = 3;
 async function api(actie,data){
   const r=await fetch(DATA_ENDPOINT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))});
-  const j=await r.json(); if(!j.ok) throw new Error(j.fout||'Serverfout'); return j;
+  const j=await r.json(); serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout'); return j;
 }
-function planSync(ms=4000){ if(!serverModus()||!S||!S.id||demoModus) return; clearTimeout(syncTimer); syncTimer=setTimeout(sync,ms) }
+// Opslaan naar de server: hooguit eens per 45 seconden tijdens het oefenen (een hele klas tegelijk blijft zo binnen wat de
+// server aankan), direct bij een toets, aan het eind van een ronde, als de app naar de achtergrond gaat of weer online komt.
+// Een kleine willekeurige wachttijd voorkomt dat 30 iPads op exact hetzelfde moment versturen.
+const SYNC_MIN_MS = 45000;
+const SYNC_KEY = KEY+'-sync';
+let syncGepland=0, syncNietVoor=0;
+function planSync(ms=4000,dringend=false){
+  if(!serverModus()||!S||!S.id||demoModus) return;
+  const nu=Date.now(); let wacht=ms; if(!dringend) wacht=Math.max(ms,SYNC_MIN_MS-(nu-syncPoging));
+  wacht=Math.max(wacht,syncNietVoor-nu)+Math.floor(Math.random()*(dringend?800:3000));   // na een fout: eerst even wachten
+  if(syncTimer&&syncGepland>nu&&syncGepland<=nu+wacht) return;                           // er staat al een eerdere opslag gepland
+  clearTimeout(syncTimer); syncGepland=nu+wacht; syncTimer=setTimeout(()=>{ syncTimer=null; sync() },wacht);
+}
+function laatstVerstuurd(){ try{ return +localStorage.getItem(SYNC_KEY)||0 }catch(e){ return 0 } }
 async function sync(){
   if(!serverModus()||!S||!S.id||bezig||demoModus) return;
-  bezig=true; syncStatus='bezig'; toonSync();
-  const evs=outbox().slice(0,300);
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){ syncStatus='offline'; toonSync(); return }
+  bezig=true; syncStatus='bezig'; syncPoging=Date.now(); toonSync();
+  const alle=outbox(), evs=alle.slice(0,300); evs.forEach(e=>{ e.n=(e.n||0)+1 }); zetOutbox(alle);   // n > 1: al eens verstuurd
+  const upd=S.upd, metStaat=upd!==laatstVerstuurd();
   try{
-    const j=await api('sync2',{id:S.id,code:S.code,staat:S,events:evs});
-    const code=S.code; S=mergeStaat(S,migreer(j.staat)); S.code=code;
+    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:S}:{}));
+    if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:S,events:[]});
+    if(j.staat){ const code=S.code; S=mergeStaat(S,migreer(j.staat)); S.code=code }
     if(j.klasinst) S.klasinst=j.klasinst;
     const klaar=new Set(j.verwerkt||[]); zetOutbox(outbox().filter(e=>!klaar.has(e.eid)));
-    try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){}
-    syncStatus='ok'; syncTijd=Date.now(); syncFout='';
-  }catch(e){ syncStatus='fout'; syncFout=String(e.message||e); setTimeout(()=>planSync(30000),0) }
+    // onthouden welke versie van de staat de server heeft; dan hoeft die de volgende keer niet opnieuw mee
+    try{ localStorage.setItem(KEY,JSON.stringify(S)); if(!j.staat&&S.upd===upd) localStorage.setItem(SYNC_KEY,String(upd)) }catch(e){}
+    syncStatus='ok'; syncTijd=Date.now(); syncFout=''; syncMislukt=0; syncNietVoor=0;
+    if(evs.length>=300&&outbox().length) setTimeout(()=>planSync(2000,true),0);   // er staat nog meer klaar
+  }catch(e){
+    syncStatus=navigator.onLine===false?'offline':'fout'; syncFout=String(e.message||e); syncMislukt++;
+    const terug=Math.min(300000,30000*Math.pow(2,Math.min(4,syncMislukt-1)));   // 30 s, 1, 2, 4, 5 minuten
+    syncNietVoor=Date.now()+terug; setTimeout(()=>planSync(terug,true),0);
+  }
   bezig=false; toonSync();
 }
 function toonSync(){ const el=$('#syncStatus'); if(el) el.innerHTML=syncLabel() }
+// oudste antwoord dat nog niet verstuurd is (voor de waarschuwing na een dag)
+function oudsteNietVerstuurd(){ const l=outbox(); return l.length?Math.min(...l.map(e=>e.tijd||Date.now())):0 }
 function syncLabel(){
   if(!serverModus()) return '<span class="sync">Testmodus: alleen op dit apparaat</span>';
+  const n=outbox().length, oud=oudsteNietVerstuurd(), dag=oud&&Date.now()-oud>864e5;
+  if(dag) return `<span class="sync fout" title="Maak verbinding met internet zodat je docent je werk ziet.">⚠ Werk sinds ${datumKort(oud)} nog niet verstuurd</span>`;
+  if(syncStatus==='offline'||(typeof navigator!=='undefined'&&navigator.onLine===false)) return `<span class="sync offline" title="Alles wordt op deze iPad bewaard en verstuurd zodra er weer internet is.">Offline · je werk is veilig${n?` (${n} wacht)`:''}</span>`;
   if(syncStatus==='ok') return `<span class="sync ok">✓ Opgeslagen ${new Date(syncTijd).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>`;
   if(syncStatus==='fout') return `<span class="sync fout">Niet verstuurd, probeert het straks opnieuw</span>`;
   if(syncStatus==='bezig') return '<span class="sync">Opslaan…</span>';
   return '<span class="sync">Op dit apparaat opgeslagen</span>';
 }
-window.addEventListener('online',()=>planSync(500));
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&S&&S.id){ bewaar(false); sync() } });
+window.addEventListener('offline',()=>{ syncStatus='offline'; toonSync(); try{ melding('Je bent offline. Je kunt gewoon doorwerken: alles wordt bewaard en later verstuurd.',5000) }catch(e){} });
+window.addEventListener('online',()=>{ syncStatus='lokaal'; syncNietVoor=0; toonSync(); planSync(500,true) });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&S&&S.id){ bewaar(false); clearTimeout(syncTimer); sync() } });
 
 // ---------- oefentijd ----------
 let laatsteTik=Date.now(), oefenActief=false;
