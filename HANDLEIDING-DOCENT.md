@@ -78,6 +78,14 @@ Voor de maker en docent: alle 12 niveaus open en elke opgave direct bekijken.
 
 Het ontwikkelaarsprofiel staat apart opgeslagen. Een leerlingaccount op hetzelfde apparaat blijft gewoon staan en komt terug zodra je *Ontwikkelaarsmodus verlaten* kiest. In de ontwikkelaarsmodus gaat er niets naar de Google Sheet: geen voortgang, geen foutenlog en niets in de vraagcontrole.
 
+### Master-ontwikkelaarsinlog (alleen voor de maker)
+
+Eén persoonlijke code opent al je apps tegelijk. Typ hem in het veld **Docentcode** (zonder server: **Ontwikkelaarscode**) van het docentscherm. De app zet dan de ontwikkelaarsmodus aan en opent, als de server de code kent, ook het docentendashboard. Daarna blijft dit apparaat ontgrendeld, ook in de Dock-app en in je andere apps op groefsema1984.github.io. *Master-inlog uitzetten op dit apparaat* (menu 🛠 Ontwikkelaar) vergrendelt alles weer.
+
+- In de app staat alleen een hash van de code (`src/master.js`), nooit de code zelf. Hoofdletters en spaties maken niet uit.
+- Voor het docentendashboard zet je in Apps Script bij Scripteigenschappen: `MASTER_CODE` = je code.
+- Nieuwe code: `node tools/masterhash.js "nieuwe code"`, vervang het blok `GS_MASTER` in `src/master.js` van elke app en pas `MASTER_CODE` aan op elke server.
+
 ## Groep 3 tot en met 6 (niveau 1–4)
 - Per onderwerp bouwt de invoer op: de eerste 3 opgaven zijn grote antwoordtegels om op te tikken, daarna een open vraag met grote cijfertoetsen in beeld (typen mag ook), en als het onderwerp goed gaat (75% of 12 opgaven) gewoon typen. De cijfertoetsen zijn met één tik terug te halen.
 - Op niveau 1–2 wordt elke vraag vanzelf voorgelezen (knop *Voorlezen: aan/uit*).

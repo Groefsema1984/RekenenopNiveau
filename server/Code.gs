@@ -18,6 +18,7 @@
  *   3. Stel je docentcode in: Projectinstellingen (tandwiel) > Scripteigenschappen > Eigenschap toevoegen:
  *      DOCENT_CODE = <jouw code>. Daar blijft hij staan als je later een nieuwe versie van dit bestand plakt.
  *      (Vul je hem hieronder in CFG.DOCENT_CODE in, dan zet "setup" hem ook in de scripteigenschappen.)
+ *      Optioneel: MASTER_CODE = jouw persoonlijke master-ontwikkelaarscode (opent het docentscherm in al je apps).
  *   4. Kies bovenaan de functie "setup" en klik Uitvoeren (geef toestemming).
  *   5. Implementeren > Nieuwe implementatie > Type: Web-app.
  *      Uitvoeren als: Ikzelf. Toegang: Iedereen. Kopieer de URL (eindigt op /exec).
@@ -265,9 +266,15 @@ function sync_(d) {
 // =====================================================================
 function docentCode_() { return PropertiesService.getScriptProperties().getProperty('DOCENT_CODE') || CFG.DOCENT_CODE; }
 function checkDocent_(d) {
+  if (isMaster_(d.docentcode)) return;
   const code = String(docentCode_());
   if (code === 'VERANDER-MIJ') throw new Error('Er is nog geen docentcode ingesteld. Zet in Apps Script bij Projectinstellingen > Scripteigenschappen: DOCENT_CODE = jouw code.');
   if (String(d.docentcode) !== code) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+}
+/** Master-ontwikkelaarscode van de maker (scripteigenschap MASTER_CODE, in al zijn apps dezelfde). Niet ingesteld = uit. */
+function isMaster_(c) {
+  const m = String(PropertiesService.getScriptProperties().getProperty('MASTER_CODE') || '').trim().toLowerCase();
+  return m.length >= 12 && String(c || '').trim().toLowerCase() === m;
 }
 
 /** Klassenoverzicht: samenvatting per leerling (geen volledige staat, dat houdt het antwoord klein). */
