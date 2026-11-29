@@ -8,7 +8,8 @@ const WACHT_MS = 4000;
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(KERN)).catch(() => {})); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== APP && k !== EXTRA).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // alleen eigen, oude caches opruimen: andere apps op groefsema1984.github.io (zoals Taal op Niveau, caches ton-…) delen dit domein
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^ron-/.test(k) && k !== APP && k !== EXTRA).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
