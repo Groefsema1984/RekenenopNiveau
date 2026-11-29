@@ -172,7 +172,10 @@ function doPost(e) {
       default: return uit_({ ok: false, fout: 'Onbekende actie' });
     }
   } catch (err) {
-    return uit_({ ok: false, fout: String(err.message || err) });
+    const fout = String(err.message || err);
+    // onverwachte fouten (geen gewone meldingen zoals een foute code) in het Logboek, zodat je ze in de Sheet terugziet
+    if (!/herstelcode|docentcode|bestaat niet|Onbekend|Vul je|Kies|druk/.test(fout)) { try { log_(String(d.id || ''), '', '', 'serverfout', d.actie + ': ' + fout + (err.stack ? ' | ' + String(err.stack).slice(0, 300) : '')); } catch (x) {} }
+    return uit_({ ok: false, fout: fout });
   }
 }
 // kort slot rond een stukje werk (nieuwe rijen toevoegen, nieuwe leerling); wacht hooguit 25 seconden
@@ -417,7 +420,8 @@ function verwerkEvents_(r, events) {
     if (items.length) { const w = wachtrij_(); w.getRange(w.getLastRow() + 1, 1, 1, 2).setValues([[new Date(), JSON.stringify(items).slice(0, 49000)]]); }
   });
   try { const c = {}; ok.forEach(function (e) { c['ev' + e] = '1'; }); if (ok.length) cache.putAll(c, 21600); } catch (x) {}
-  if (items.length) verwerkWachtrij_(false);
+  // de itemanalyse bijwerken mag het opslaan van de leerling nooit laten mislukken
+  if (items.length) { try { verwerkWachtrij_(false); } catch (x) { try { PropertiesService.getScriptProperties().setProperty('WACHTRIJ_FOUT', new Date().toISOString() + ' ' + x); } catch (y) {} } }
   return ok;
 }
 
@@ -442,7 +446,7 @@ function verwerkWachtrij_(nu) {
     const w = wachtrij_(); let rijen = [];
     metSlot_(function () {
       const n = w.getLastRow() - 1; if (n <= 0) return;
-      rijen = w.getRange(2, 2, n, 1).getValues(); w.deleteRows(2, n);
+      rijen = w.getRange(2, 2, n, 1).getValues(); w.getRange(2, 1, n, 2).clearContent();   // leegmaken, niet verwijderen (een blad mag niet al zijn rijen kwijt)
     });
     const items = []; rijen.forEach(function (x) { try { JSON.parse(x[0]).forEach(function (ev) { items.push(ev); }); } catch (e) {} });
     if (items.length) werkSjablonenBij_(items);
@@ -696,11 +700,11 @@ function kolom_(b, k) { return b.getLastRow() > 1 ? b.getRange(2, k, b.getLastRo
 // rijnummer van een sleutel in kolom A: eerst uit de cache (en dan controleren), anders de hele kolom doorzoeken
 function rijVan_(b, naam, sleutel) {
   const cache = CacheService.getScriptCache(); const ck = 'rij' + naam + ':' + sleutel.toUpperCase();
-  const c = Number(cache.get(ck) || 0);
+  let c = 0; try { c = Number(cache.get(ck) || 0); } catch (x) {}
   if (c >= 2 && c <= b.getLastRow() && String(b.getRange(c, 1).getValue()).toUpperCase() === sleutel.toUpperCase()) return c;
   const ids = kolom_(b, 1).map(function (x) { return String(x).toUpperCase(); });
   const i = ids.indexOf(sleutel.toUpperCase()); if (i < 0) return 0;
-  cache.put(ck, String(i + 2), 21600); return i + 2;
+  try { cache.put(ck, String(i + 2), 21600); } catch (x) {} return i + 2;
 }
 function zoek_(id) {
   id = String(id || '').trim().toUpperCase(); if (!id) return null;

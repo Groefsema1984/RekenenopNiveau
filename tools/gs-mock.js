@@ -11,6 +11,7 @@ function blad(naam){ const rijen=[]; let verborgen=false;
       const R={ getValues:()=>Array.from({length:nr},(_,i)=>Array.from({length:nc},(_,j)=>cel(r+i,c+j))),
         getValue:()=>cel(r,c), setValue:v=>{zet(r,c,v);return R},
         setValues:v=>{ if(v.length!==nr||v[0].length!==nc) throw new Error('setValues: verkeerde afmeting in '+naam); v.forEach((x,i)=>x.forEach((y,j)=>zet(r+i,c+j,y))); return R },
+        clearContent:()=>{ for(let i=0;i<nr;i++) for(let j=0;j<nc;j++) zet(r+i,c+j,''); return R },
         setFontWeight:()=>R, setBackground:()=>R, setFontColor:()=>R };
       return R },
     appendRow:x=>{ const n=b.getLastRow(); rijen.length=n; rijen.push(x.slice()) },
