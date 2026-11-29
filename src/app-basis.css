@@ -1,10 +1,10 @@
 /* ===== Rekenen op Niveau huisstijl: oranje #F08A09, antraciet #171C24, Raleway =====
    Layout geïnspireerd op moderne nieuws-, shop- en sportdashboards: witte topnavigatie,
    grote fotokoppen met donkere overlay, fotokaarten en een dashboard in kolommen. */
-:root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#e47f00;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;
+:root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#a85400;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;
   --schaduw:0 1px 2px rgba(23,28,36,.05),0 1px 0 rgba(23,28,36,.03);--kop:"Raleway","Helvetica Neue",Helvetica,Arial,sans-serif;--tekst:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-body.th-nacht{--bg:#12161d;--kaart:#1d232c;--ink:#eef0f4;--zacht:#a7afbf;--lijn:#2f3744;--donker:#0b0e13}
-body.th-zee{--acc:#1b8fb0;--knop:#167b98}
+body.th-nacht{--bg:#12161d;--kaart:#1d232c;--ink:#eef0f4;--zacht:#a7afbf;--lijn:#2f3744;--donker:#0b0e13;--knop:#f5a142}
+body.th-zee{--acc:#1b8fb0;--knop:#136a83}
 body.th-bos{--acc:#3f8f3a;--knop:#367c32}
 body.
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

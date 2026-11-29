@@ -21,10 +21,10 @@
 /* ===== Rekenen op Niveau huisstijl: oranje #F08A09, antraciet #171C24, Raleway =====
    Layout geïnspireerd op moderne nieuws-, shop- en sportdashboards: witte topnavigatie,
    grote fotokoppen met donkere overlay, fotokaarten en een dashboard in kolommen. */
-:root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#e47f00;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;
+:root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#a85400;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;
   --schaduw:0 1px 2px rgba(23,28,36,.05),0 1px 0 rgba(23,28,36,.03);--kop:"Raleway","Helvetica Neue",Helvetica,Arial,sans-serif;--tekst:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-body.th-nacht{--bg:#12161d;--kaart:#1d232c;--ink:#eef0f4;--zacht:#a7afbf;--lijn:#2f3744;--donker:#0b0e13}
-body.th-zee{--acc:#1b8fb0;--knop:#167b98}
+body.th-nacht{--bg:#12161d;--kaart:#1d232c;--ink:#eef0f4;--zacht:#a7afbf;--lijn:#2f3744;--donker:#0b0e13;--knop:#f5a142}
+body.th-zee{--acc:#1b8fb0;--knop:#136a83}
 body.th-bos{--acc:#3f8f3a;--knop:#367c32}
 body.
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -556,6 +556,18 @@ body.rustig *,body.rustig *::before,body.rustig *::after{animation:none!importan
 body.rustig .optie{line-height:1.5}
 body.rustig .woord{text-decoration-style:solid}
 .kaart .statstrook{margin:0 0 4px;box-shadow:none}.kaart .statstrook b{display:block;font:800 26px/1.15 var(--kop)}.kaart .statstrook span{display:block;font-size:14px;color:var(--zacht)}
+.fb.hint{background:color-mix(in srgb,var(--acc) 10%,var(--kaart));border-left:5px solid var(--acc)}
+
+/* ----- toegankelijkheid (WCAG AA): knoppen en tekst in --knop halen minstens 4,5:1; in nachtmodus donkere tekst op lichte knop ----- */
+body.th-nacht .knop:not(.zacht){color:#171c24}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+td .chip{background:var(--kaart);color:var(--ink);border-color:var(--lijn);backdrop-filter:none;font-size:12px;padding:3px 9px;margin:1px 0}
+td .chip.rood{background:color-mix(in srgb,var(--fout) 10%,var(--kaart));color:var(--fout);border-color:color-mix(in srgb,var(--fout) 35%,var(--kaart))}
+td .chip.zacht{color:var(--zacht)}
+.toetsklok{cursor:pointer}
+.modelsteun{border-left:5px solid var(--acc)}
+.kaart.opdracht{margin-bottom:16px;border-left:5px solid var(--knop)}
 
 </style>
 </head>
@@ -569,7 +581,7 @@ body.rustig .woord{text-decoration-style:solid}
 // Rekentrainer © 2026 S. Groefsema. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '75994ea19f';
+const BOUW = 'a6f3b2eb2e';
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
 const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:4,doel:8},{id:'havo',jaren:5,start:5,doel:11},{id:'vwo',jaren:6,start:6,doel:12}];
@@ -581,15 +593,18 @@ const KEY = DEV ? 'rekenkracht-dev-staat' : 'rekenvel-v1';
 const OUTBOX = 'rekenvel-outbox';
 const IDLE_MS = 90*1000;
 
+// ref = waar het niveau ongeveer op aansluit. Voor groep 3–6 bestaan geen referentieniveaus (1F is het fundamentele
+// niveau voor eind groep 8), daarom staat daar de groep. De niveaus zijn nog niet statistisch geijkt: de app zegt
+// "oefent op 2F-niveau", niet "heeft 2F".
 const NIVEAUS = [
-  {n:1,ref:'Start',titel:'Tellen en rekenen tot 20',  sub:'Getallen tot 20 en 100, plus en min, geld en klok, patronen'},
-  {n:2,ref:'Basis',titel:'Tafels en getallen tot 1000',sub:'Tafels, eerlijk verdelen, meten en tijd, eenvoudige tabellen'},
-  {n:3,ref:'Basis',titel:'Cijferen en eerste breuken', sub:'Onder elkaar rekenen, delen, breuken, omtrek en staafgrafieken'},
-  {n:4,ref:'Naar 1F',titel:'Op weg naar 1F',          sub:'Grote getallen, kommagetallen, verhoudingstabel, schaal en eenheden'},
+  {n:1,ref:'Groep 3',titel:'Tellen en rekenen tot 20',  sub:'Getallen tot 20 en 100, plus en min, geld en klok, patronen'},
+  {n:2,ref:'Groep 4',titel:'Tafels en getallen tot 1000',sub:'Tafels, eerlijk verdelen, meten en tijd, eenvoudige tabellen'},
+  {n:3,ref:'Groep 5',titel:'Cijferen en eerste breuken', sub:'Onder elkaar rekenen, delen, breuken, omtrek en staafgrafieken'},
+  {n:4,ref:'Groep 6',titel:'Op weg naar 1F',          sub:'Grote getallen, kommagetallen, verhoudingstabel, schaal en eenheden'},
   {n:5,ref:'1F',titel:'Basis op orde',       sub:'Hele getallen, eenvoudige breuken en procenten, maten en tabellen'},
   {n:6,ref:'1S',titel:'Stevige basis',       sub:'Kommagetallen, verhoudingstabellen, oppervlakte en grafieken'},
   {n:7,ref:'1S → 2F',titel:'Op weg naar 2F', sub:'Procenten, schaal, eenheden omrekenen en formules in woorden'},
-  {n:8,ref:'2F',titel:'Niveau 2F',           sub:'Alles wat je nodig hebt voor de rekentoets 2F'},
+  {n:8,ref:'2F',titel:'Niveau 2F',           sub:'Alle onderdelen van het 2F-niveau door elkaar'},
   {n:9,ref:'2F → 3F',titel:'Op weg naar 3F', sub:'Procentuele verandering, snelheid, inhoud en negatieve getallen'},
   {n:10,ref:'3F',titel:'3F in aanloop',      sub:'Groeifactoren, Pythagoras, machten en formules'},
   {n:11,ref:'3F',titel:'3F basis',           sub:'Rente, indexcijfers, gelijkvormigheid en statistiek'},
@@ -958,7 +973,7 @@ function contrastHtml(it){
 }
 function invoerVak(id,e,extra=''){
   const pre=e==='€'?'<span class="eh">€</span>':''; const post=e&&e!=='€'?`<span class="eh">${esc(e)}</span>`:'';
-  return `<div class="reken">${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" ${extra}>${post}</div>`;
+  return `<div class="reken">${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}</div>`;
 }
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
@@ -1123,7 +1138,15 @@ function foutAnalyseVraag(ld,v,r){
 }
 
 // ===== Adaptieve engine: beheersing, treden, foutenbank (spaced repetition), vraagkeuze en niveau omhoog/omlaag =====
-const GEWICHT = { t3zg:.30, t3zf:.40, t3gg:.20, t3gf:.30, t2g:.15, t2f:.15, t1g:.05, t1f:.08, spg:.15, spf:.25 };
+// Gewichten van de beheersing (lopend gemiddelde). Een fout weegt iets minder zwaar dan vroeger (.40/.30), zodat één
+// misser een beheerst leerdoel niet meteen van 80% naar 48% gooit (nu 56%). Een goed antwoord bij meerkeuze telt
+// voor 60%: daar zit 25% gokkans in. Een goed antwoord na een hint telt als een invulsom.
+const GEWICHT = { t3zg:.30, t3zf:.30, t3gg:.20, t3gf:.25, t2g:.15, t2f:.15, t1g:.05, t1f:.08, spg:.15, spf:.25, hint:.10 };
+const MC_FACTOR = .6;
+const AUTO_SEC = 5;                      // binnen 5 seconden goed (incl. tikken of typen op de iPad) = geautomatiseerd
+// Leerdoelen met een open vorm gelden pas als beheerst (80%) na minstens één goed open antwoord. Alleen voor
+// leerdoelen die na deze versie voor het eerst geoefend worden (og===0), zodat bestaande voortgang niet zakt.
+const heeftOpen = ld => !!(ld&&ld.antw&&!ld.opties);
 const ldS = id => S.ld[id] || {b:0,n:0,tr:0,rij:0,frij:0,l:0,u:0};
 const domKey = (n,d) => n+'.'+d;
 
@@ -1155,10 +1178,17 @@ function verwerk(it,res){
   if(it.bron==='spiegel') w=res.goed?GEWICHT.spg:GEWICHT.spf;
   else if(it.trede===1) w=res.goed?GEWICHT.t1g:GEWICHT.t1f;
   else if(it.trede===2) w=res.goed?GEWICHT.t2g:GEWICHT.t2f;
+  else if(res.metHint) w=res.goed?GEWICHT.hint:GEWICHT.t3gf;
   else if(res.zeker===false) w=res.goed?GEWICHT.t3gg:GEWICHT.t3gf;
   else w=res.goed?GEWICHT.t3zg:GEWICHT.t3zf;
   if(it.trede===1&&!res.goed) w=0;                 // checkvraag fout: geen straf, wel extra uitleg
+  if(res.goed&&it.vorm==='mc'&&it.trede===3&&!ld.opties) w*=MC_FACTOR;   // gokkans
+  if(x.n===0&&x.og===undefined) x.og=0;
+  if(res.goed&&!res.metHint&&it.trede===3&&['open','sab','tabel'].includes(it.vorm)) x.og=(x.og||0)+1;
   x.b = rondaf(x.b + w*((res.goed?100:0)-x.b),1);
+  if(x.og===0&&heeftOpen(ld)&&x.b>=DREMPEL) x.b=DREMPEL-1;
+  // tempo bij automatiseren (tafels, sommen tot 20): lopend gemiddelde van de tijd bij goede antwoorden, los van de beheersing
+  if(ld.auto&&res.goed&&!res.metHint&&it.trede===3&&Q&&Q.t0){ const sec=Math.min(60,(Date.now()-Q.t0)/1000); x.tempo=x.tempo?rondaf(.7*x.tempo+.3*sec,1):rondaf(sec,1); x.snel=(x.snel||0)+(sec<=AUTO_SEC?1:0) }
   if(zelfstandig||it.bron==='spiegel') x.n++;
   // itemanalyse: eerste zelfstandige pogingen (geen herhaling/spiegel) → p-waarde per leerdoel voor de docent
   if(it.trede===3&&!['spiegel','herhaal','instap','onderhoud'].includes(it.bron)){ x.p3=(x.p3||0)+1; if(res.goed) x.g3=(x.g3||0)+1; else if(res.zeker===true) x.zf3=(x.zf3||0)+1 }
@@ -1167,11 +1197,15 @@ function verwerk(it,res){
   else if(x.tr===0){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
   else if(it.trede===1){ x.tr=2 }
   else if(it.trede===2){ if(res.goed){ x.tr=3; x.frij=0 } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
+  else if(res.metHint){ x.rij=0; if(!res.goed){ x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
   else { if(res.goed){ x.rij=(x.rij||0)+1; x.frij=0 } else { x.rij=0; x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
+  // signaal 'snel klikken': 5 van de laatste 10 zelfstandige antwoorden binnen 3 seconden én fout = waarschijnlijk niet gelezen
+  if(it.trede===3&&Q&&Q.t0&&!res.metHint){ const sec=(Date.now()-Q.t0)/1000; S.klik=(S.klik||[]).concat([sec<3&&!res.goed?1:0]).slice(-10);
+    if(S.klik.length>=10&&S.klik.reduce((a,b)=>a+b,0)>=5&&S.klikSignaal!==vandaag()){ S.klikSignaal=vandaag(); S.klik=[]; event({t:'signaal',soort:'snel klikken',niveau:S.niv}) } }
   onderhoudBij(it,res,x);
   x.l=nu; x.u=nu; S.ld[it.ld]=x;
   // 3. foutenbank
-  if(it.trede===3||it.bron==='spiegel') foutenbank(it,res);
+  if(it.trede===3||it.bron==='spiegel') foutenbank(it,res.metHint&&res.goed?Object.assign({},res,{goed:false,zeker:res.zeker1}):res);
   // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
@@ -1242,7 +1276,9 @@ function volgende(ctx){
     let t=Math.random()*g.reduce((a,b)=>a+Math.max(1,b),0); let i=0; for(;i<g.length;i++){ t-=Math.max(1,g[i]); if(t<=0) break } doms=[doms[Math.min(i,doms.length-1)]];
   }
   let kand=LDS.filter(l=>l.niv===niv&&l.dom===doms[0]&&(!ctx.sub||l.sub===ctx.sub));
-  if(ctx.modus==='slim'&&Math.random()<.12){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=niv-2&&l.dom===doms[0]); if(lager.length) kand=lager } // af en toe onderhoud van lagere niveaus
+  // af en toe onderhoud van lagere niveaus; vaker (35%) in een domein waar de instaptoets een lager niveau aangaf, tot dat lagere niveau op 80% staat
+  const prof=S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[doms[0]]; const zwakDom=ctx.modus==='slim'&&prof&&prof<niv&&domB(prof,doms[0])<DREMPEL;
+  if(ctx.modus==='slim'&&Math.random()<(zwakDom?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
   if(!kand.length) kand=LDS.filter(l=>l.niv===niv);
   const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
   kand.sort((a,b)=>score(b)-score(a));
@@ -1252,6 +1288,17 @@ function itemVoor(id){ const x=ldS(id); return maakItem(id,{trede:x.tr===0?3:x.t
 
 // ---------- niveau omlaag ----------
 // als op het huidige niveau 24 zelfstandige vragen gemaakt zijn en minder dan 40% goed is, gaat de leerling een niveau terug
+// Eerder ingrijpen: na 10 zelfstandige vragen onder 40% komen bij de zwakste leerdoelen de uitgewerkte voorbeelden
+// terug en krijgt de docent een signaal "vastgelopen" (één keer per niveau).
+function checkVastgelopen(){
+  if(!S.niv||S.recNiv!==S.niv||S.rec.length<10) return false;
+  const laatste=S.rec.slice(-10); if(laatste.reduce((a,b)=>a+b,0)/10>=.4) return false;
+  S.vast=S.vast||{}; if(S.vast[S.niv]) return false; S.vast=Object.assign({},S.vast,{[S.niv]:Date.now()});
+  const zwak=LDS.filter(l=>l.niv===S.niv&&ldS(l.id).n>0&&l.stappen).sort((a,b)=>ldS(a.id).b-ldS(b.id).b).slice(0,4);
+  zwak.forEach(l=>{ const x=ldS(l.id); if(x.tr===3) S.ld[l.id]=Object.assign({},x,{tr:2,frij:0,u:Date.now()}) });
+  event({t:'signaal',soort:'vastgelopen',niveau:S.niv,leerdoelen:zwak.map(l=>l.id).join(' '),pGoed:Math.round(100*laatste.reduce((a,b)=>a+b,0)/10)});
+  bewaar(); return true;
+}
 function checkNiveauOmlaag(){
   if(!S.niv||S.niv<=nivMin()||S.recNiv!==S.niv||S.rec.length<24) return false;
   const p=S.rec.reduce((a,b)=>a+b,0)/S.rec.length;
@@ -1270,8 +1317,8 @@ const BADGES = [
   {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
   {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle vier domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
   {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een rekentoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
-  {id:'2f',e:'🏅',naam:'2F gehaald',uit:'Rekentoets van Niveau 8 gehaald',test:()=>!!S.diplomas[8]},
-  {id:'3f',e:'🏆',naam:'3F gehaald',uit:'Rekentoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
+  {id:'2f',e:'🏅',naam:'Niveau 8 (2F-niveau)',uit:'Rekentoets van Niveau 8 gehaald',test:()=>!!S.diplomas[8]},
+  {id:'3f',e:'🏆',naam:'Niveau 12 (3F-niveau)',uit:'Rekentoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
 
@@ -2659,6 +2706,55 @@ L({id:'V06.procentvan',niv:6,dom:'V',sub:'procent',naam:'Kaal rekenen: procent v
 // Nieuwe leerdoelen tellen voor bestaande leerlingen pas mee in de beheersing zodra ze geoefend zijn,
 // zodat hun voortgangsbalken niet ineens zakken door de uitbreiding. Nieuwe accounts tellen alles mee.
 LDS.slice(NIEUW_VANAF_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,10,29) });
+
+// ===== Strategieën: handig rekenen (compenseren, splitsen, aanvullen, ankers) =====
+// Bij hoofdrekenen gaat het niet alleen om het antwoord, maar om een handige aanpak kiezen. Deze leerdoelen vragen
+// welke berekening hetzelfde oplevert of welke aanpak het handigst is. De foute opties zijn echte denkfouten
+// (verkeerd compenseren, maar één deel vermenigvuldigen, delen door het percentage).
+const NIEUW_STRATEGIE_LDS=LDS.length;
+
+L({id:'G02.compenseren',niv:2,dom:'G',sub:'bewerkingen',naam:'Handig rekenen: compenseren',verwar:['G02.tot100'],
+  uitleg:'Maak van een lastig getal een mooi tiental en verbeter daarna. 38 + 47: maak van 38 een 40. Je deed er 2 bij, dus haal je er straks 2 af: 40 + 47 − 2.',
+  gen(r){ const k=r.pick([1,2]); const a=r.int(2,6)*10-k; let b; do{ b=r.int(21,49) }while(b%10===0); return {a,b,k,t:a+k} },
+  vraag:v=>`Welke som geeft hetzelfde antwoord als <b>${v.a} + ${v.b}</b>?`,
+  opties:v=>uniekOpties(`${v.t} + ${v.b} − ${v.k}`,[
+    [`${v.t} + ${v.b} + ${v.k}`,`Je maakte ${v.a} eerst ${v.k} groter. Dan moet je er straks ${v.k} áf halen, niet bij doen.`],
+    [`${v.t} + ${v.b} − ${10-v.k}`,`Je haalde ${10-v.k} eraf. Maar je had ${v.a} maar ${v.k} groter gemaakt.`],
+    [`${v.t} + ${v.b+v.k}`,`Je deed bij allebei de getallen ${v.k} erbij. Dan wordt het antwoord ${2*v.k} te groot.`]]),
+  anders:v=>`Denk aan geld: ${v.a} euro is bijna ${v.t} euro. Je rekent met ${v.t} en geeft daarna ${v.k} euro terug: ${v.t} + ${v.b} = ${v.t+v.b}, en ${v.t+v.b} − ${v.k} = ${v.a+v.b}.`
+});
+L({id:'G03.splitskeer',niv:3,dom:'G',sub:'bewerkingen',naam:'Handig rekenen: keer met splitsen',verwar:['G03.keer'],
+  uitleg:'6 × 48 is lastig. 48 is 50 − 2. Dan is 6 × 48 = 6 × 50 − 6 × 2. Let op: ook de 2 moet keer 6.',
+  gen(r){ const a=r.int(3,9); const m=r.pick([1,2]); const t=r.int(3,9)*10; return {a,m,t,b:t-m} },
+  vraag:v=>`Welke som geeft hetzelfde antwoord als <b>${v.a} × ${v.b}</b>?`,
+  opties:v=>uniekOpties(`${v.a} × ${v.t} − ${v.a} × ${v.m}`,[
+    [`${v.a} × ${v.t} − ${v.m}`,`Je haalde maar ${v.m} eraf. Je hebt ${v.a} keer ${v.m} te veel gerekend, dus er moet ${v.a} × ${v.m} af.`],
+    [`${v.a} × ${v.t-10} + ${10-v.m}`,`De ${10-v.m} moet ook keer ${v.a}. Je vergat één deel te vermenigvuldigen.`],
+    [`${v.a} × ${v.t} + ${v.a} × ${v.m}`,`${v.b} is kleiner dan ${v.t}. Dus moet het stukje eraf, niet erbij.`]]),
+  anders:v=>`Teken ${v.a} rijen van ${v.t} stippen. Bij ${v.b} haal je uit elke rij ${v.m} stip(pen) weg: dat zijn ${v.a} × ${v.m} = ${v.a*v.m} stippen. ${v.a} × ${v.t} = ${v.a*v.t}, min ${v.a*v.m} is ${v.a*v.b}.`
+});
+L({id:'G03.aanvullen',niv:3,dom:'G',sub:'bewerkingen',naam:'Handig rekenen: aanvullen bij aftrekken',verwar:['G03.cijferen'],
+  uitleg:'Liggen twee getallen dicht bij elkaar, zoals 502 − 497? Tel dan van het kleine getal naar het grote: van 497 naar 500 is 3, van 500 naar 502 is 2. Samen 5.',
+  gen(r){ const h=r.int(3,9)*100; const k=r.int(1,6), m=r.int(1,6); return {h,k,m,a:h+k,b:h-m} },
+  vraag:v=>`Wat is de handigste manier om <b>${v.a} − ${v.b}</b> uit te rekenen?`,
+  opties:v=>uniekOpties(`Aanvullen: van ${v.b} naar ${v.a} tellen`,[
+    [`Onder elkaar cijferen met lenen`,`Dat kan, maar met lenen over de nul gaat het vaak mis. De getallen liggen dicht bij elkaar, dus tellen van ${v.b} naar ${v.a} is veel sneller: ${v.k+v.m}.`],
+    [`Rijgen: eerst ${v.h-100} eraf, dan ${100-v.m} eraf`,`Dat kan wel, maar het zijn grote stappen met veel kans op fouten. Aanvullen is hier in één keer klaar: ${v.k+v.m}.`],
+    [`Optellen: ${v.a} + ${v.b}`,`Bij min mag je niet optellen. Je zoekt het verschil tussen de twee getallen.`]]),
+  anders:v=>({tekst:`Op de getallenlijn: van ${v.b} naar ${v.h} is ${v.m}, van ${v.h} naar ${v.a} is ${v.k}. Het verschil is ${v.m} + ${v.k} = ${v.k+v.m}.`,svg:FIG.lijn(v.h-10,v.h+10,1,[{x:v.b,label:String(v.b)},{x:v.h,label:String(v.h)},{x:v.a,label:String(v.a)}],5)})
+});
+L({id:'V05.anker',niv:5,dom:'V',sub:'procent',naam:'Handig rekenen: procenten met een ankerbreuk',verwar:['V1.procent'],
+  uitleg:'Sommige procenten zijn een makkelijke breuk. 50% = de helft (: 2), 25% = een kwart (: 4), 20% = een vijfde (: 5), 10% = een tiende (: 10).',
+  gen(r){ const [p,d]=r.pick([[50,2],[25,4],[20,5],[10,10]]); const a=d*r.int(6,24); return {p,d,a} },
+  vraag:v=>`Hoe reken je handig <b>${v.p}% van ${v.a}</b> uit?`,
+  opties:v=>uniekOpties(`${v.a} : ${v.d}`,[
+    [`${v.a} : ${v.p}`,`Je deelde door het percentage. ${v.p}% betekent ${v.p} van de 100, dat is 1/${v.d} deel. Dus deel je door ${v.d}.`],
+    [`${v.a} − ${v.p}`,`Procent is een deel van het getal, geen getal dat je eraf haalt.`],
+    [`${v.a} × ${v.d}`,`Een deel van iets is kleiner dan het geheel. Je moet delen, niet vermenigvuldigen.`]]),
+  anders:v=>`${v.p}% = ${v.p}/100 = 1/${v.d}. Dus ${v.p}% van ${v.a} is ${v.a} : ${v.d} = ${v.a/v.d}.`
+});
+
+LDS.slice(NIEUW_STRATEGIE_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,10,29,12); l.strategie=true });
 
 // ===== Niveau 2 · 1S · ongeveer groep 8 =====
 const c2e = c => rondaf(c/100,2);   // centen → euro
@@ -4058,6 +4154,103 @@ const EXTRA_FOUTEN={
 };
 Object.entries(EXTRA_FOUTEN).forEach(([id,extra])=>{ const ld=LD[id]; if(!ld||!ld.fouten) return; const oud=ld.fouten; ld.fouten=v=>{ let e=[]; try{ e=extra(v).filter(x=>Number.isFinite(x[0])) }catch(err){} return oud(v).concat(e) } });
 
+// ===== Rekendidactiek: handelingsniveau, model bij vastlopen, automatiseren met tempo =====
+// Handelingsmodel (drieslag): concreet (plaatje van echte dingen: rekenrek, geld, klok) → model (strook, getallenlijn,
+// verhoudingstabel, schema) → formeel (kale som of tekst). Bij vastlopen zakt de leerling eerst een stap terug naar
+// het model, voordat de volledige uitwerking komt.
+//
+// Het handelingsniveau wordt per leerdoel afgeleid (zie handelingsniveau()); HANDELING legt het vast waar de afleiding
+// niet klopt. Een rekencoördinator kan deze lijst aanvullen zonder de leerdoelen zelf te veranderen.
+const HANDELING = {
+  'G01.tellen':'concreet','G01.splitsen':'concreet','G01.dubbel':'concreet','V01.dubbel':'concreet','V01.eerlijk':'concreet','V01.groepjes':'concreet',
+  'M01.klok':'concreet','M01.geld':'concreet','M01.lengte':'concreet'
+};
+const HANDELING_NAAM = {concreet:'Concreet',model:'Model',formeel:'Formeel'};
+// Automatiseren: deze leerdoelen moeten op den duur snel én goed gaan. Tempo wordt los van de beheersing bijgehouden.
+const AUTOMATISEREN = ['G01.plusmin','G01.splitsen','G01.dubbel','G02.tafels','V02.keerverdelen','G02.tot100'];
+function heeftModel(ld){
+  if(ld.tabel) return true;
+  if(!ld.anders) return false;
+  try{ const a=ld.anders(ld.gen(RNG(7))); return !!(a&&a.svg) }catch(e){ return false }
+}
+function handelingsniveau(ld){
+  if(HANDELING[ld.id]) return HANDELING[ld.id];
+  if(ld.niv<=3&&ld.fig&&['getalbegrip','tijd','vtabel','eenheden'].includes(ld.sub)) return 'concreet';
+  if(heeftModel(ld)) return 'model';
+  return 'formeel';
+}
+function didactiekLabels(){
+  LDS.forEach(ld=>{ ld.handeling=handelingsniveau(ld); if(AUTOMATISEREN.includes(ld.id)) ld.auto=true });
+}
+// Stap terug naar het model: na een fout op trede 3 (zelf doen) staat bij de volgende opgave van dit leerdoel het model
+// er meteen bij. Alleen bij oefenen, niet in toetsen.
+function modelSteun(it){
+  try{
+    if(!SES||SES.soort!=='oefen'||it.trede!==3||it.bron==='spiegel') return '';
+    const x=ldS(it.ld); if(!(x.frij>=1)) return '';
+    const m=modelHtml(it)||vormModel(it); if(!m) return '';
+    return `<div class="uitlegblok modelsteun"><span class="eyebrow">Vorige keer ging het mis · gebruik het model</span>${m}</div>`;
+  }catch(e){ return '' }
+}
+// ----- docent: tempo bij automatiseren, handelingsniveau van de lastigste leerdoelen, opdrachten -----
+function docentExtraHtml(){
+  const auto=LDS.filter(l=>l.auto&&ldS(l.id).tempo);
+  const tempo=auto.length?`<p class="klein"><b>Automatiseren (tempo bij goede antwoorden):</b> ${auto.map(l=>{ const x=ldS(l.id); return `${esc(l.naam)} ${nl(x.tempo,1)} s${x.tempo<=AUTO_SEC?' ✓ geautomatiseerd':''}` }).join(' · ')}</p>`:'';
+  const zwak=LDS.filter(l=>l.niv===S.niv&&ldS(l.id).n>0&&ldS(l.id).b<50);
+  const per={}; zwak.forEach(l=>{ per[l.handeling]=(per[l.handeling]||0)+1 });
+  const hand=zwak.length?`<p class="klein"><b>Lastige leerdoelen op dit niveau naar handelingsniveau:</b> ${Object.entries(per).map(([k,v])=>`${HANDELING_NAAM[k]||k} ${v}`).join(' · ')}. ${per.formeel>=2?'Tip: laat bij deze onderdelen eerst een model tekenen (strook, getallenlijn, verhoudingstabel).':''}</p>`:'';
+  const op=Object.entries(S.opdr||{}); const opd=op.length?`<p class="klein"><b>Opdrachten:</b> ${op.map(([k,v])=>`${v.g} van ${v.n} goed (${datumKort(v.u)})`).join(' · ')}</p>`:'';
+  const vast=S.vast&&Object.keys(S.vast).length?`<p class="klein"><b>Vastgelopen op:</b> ${Object.entries(S.vast).map(([n,t])=>`Niveau ${n} (${datumKort(t)})`).join(', ')}</p>`:'';
+  const hulp=(S.tafelkaart||S.rustig)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.tafelkaart?'tafelkaart':'',S.rustig?'rustige modus (50% extra tijd bij oefentoetsen)':''].filter(x=>x).join(', ')}</p>`:'';
+  return tempo+hand+opd+vast+hulp;
+}
+didactiekLabels();
+// ----- hulpmiddel tafelkaart (Protocol ERWD): aan te zetten bij Account, vooral voor leerlingen met dyscalculie -----
+// Alleen bij oefenen en op niveaus zonder rekenmachine; in toetsen niet. Gebruik wordt bij de opgave bewaard.
+function tafelkaartKnop(it){
+  if(!S.tafelkaart||it.rm||!SES||SES.soort!=='oefen') return '';
+  return `<button class="rmknop" onclick="toonTafelkaart()" title="Tafelkaart">✖️ Tafelkaart</button>`;
+}
+function toonTafelkaart(){
+  const el=$('#rekenmachine'); if(!el) return; if(!el.hidden&&el.dataset.soort==='tk'){ el.hidden=true; return }
+  if(Q&&Q.it) Q.it.tkGebruikt=true;
+  const r=[...Array(10)].map((_,i)=>`<tr><th>${i+1}</th>${[...Array(10)].map((_,j)=>`<td>${(i+1)*(j+1)}</td>`).join('')}</tr>`).join('');
+  el.dataset.soort='tk'; el.hidden=false;
+  el.innerHTML=`<div class="kaart tafelkaart"><div class="mkop"><b>Tafelkaart</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><div class="tabelwrap"><table><thead><tr><th>×</th>${[...Array(10)].map((_,j)=>`<th>${j+1}</th>`).join('')}</tr></thead><tbody>${r}</tbody></table></div></div>`;
+}
+function zetTafelkaart(aan){ S.tafelkaart=aan; bewaar(); melding(aan?'De tafelkaart staat aan bij het oefenen.':'De tafelkaart staat uit.'); if(scherm==='account') go('account') }
+
+// ===== Opdracht van de docent: een leerdoel, domein of niveau klaarzetten voor de klas, met einddatum =====
+// De opdracht komt via de klasinstelling van de server mee (S.klasinst.opdracht). De leerling ziet hem bovenaan
+// het dashboard tot en met de einddatum; de voortgang staat in S.opdr (zichtbaar in het leerlingdetail van de docent).
+function opdrachtNu(){
+  const o=S&&S.klasinst&&S.klasinst.opdracht; if(!o||!o.niv) return null;
+  if(o.tot&&vandaag()>o.tot) return null;
+  if(o.ld&&!LD[o.ld]) return null;
+  return o;
+}
+const opdrachtSleutel = o => String(o.gemaakt||o.titel);
+function opdrachtVoortgang(o){ return (S.opdr||{})[opdrachtSleutel(o)]||{n:0,g:0} }
+function opdrachtKaart(){
+  const o=opdrachtNu(); if(!o) return '';
+  const v=opdrachtVoortgang(o); const klaar=v.n>=o.n;
+  return `<div class="kaart opdracht"><span class="eyebrow" style="color:var(--knop)">Opdracht van je docent${o.tot?' · tot en met '+new Date(o.tot+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}):''}</span>
+    <h3 style="margin:6px 0">${esc(o.titel)}</h3><p class="zacht klein">${klaar?`Klaar: ${v.g} van de ${v.n} goed.`:`${Math.min(v.n,o.n)} van de ${o.n} opgaven gemaakt.`}</p>
+    <button class="knop ${klaar?'zacht':''}" onclick="startOpdracht()">${klaar?'Nog een keer oefenen':v.n?'Verder met de opdracht':'Start de opdracht'}</button></div>`;
+}
+function startOpdracht(){
+  const o=opdrachtNu(); if(!o) return go('home');
+  const modus=o.ld?'ld':o.dom?'domein':'slim';
+  startOefen({modus,niv:o.niv,dom:o.dom,ld:o.ld,opdracht:opdrachtSleutel(o),n:o.n});
+}
+// na elke oefensessie: telt de sessie mee voor de opdracht?
+function opdrachtBijwerken(){
+  if(!SES||!SES.ctx||!SES.ctx.opdracht) return;
+  const k=SES.ctx.opdracht; const oud=(S.opdr||{})[k]||{n:0,g:0};
+  S.opdr=Object.assign({},S.opdr||{},{[k]:{n:oud.n+SES.res.length,g:oud.g+SES.res.filter(x=>x).length,u:Date.now()}});
+  bewaar();
+}
+
 // ===== Schermen voor de leerling =====
 // Foto's: Unsplash (gratis te gebruiken onder de Unsplash-licentie)
 const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:'1554224155-6726b3ff858f',M:'1503387762-592deb58ef4e',B:'1551288049-bebda4e38f71',
@@ -4073,6 +4266,21 @@ function go(naam,p={}){
   { const n=(naam==='quiz'&&typeof Q!=='undefined'&&Q&&Q.it)?Q.it.niv:(S&&S.niv)||0; document.body.dataset.fase=!n?'':n<=2?'jong':n<=4?'midden':n<=6?'po':'vo' }   // vormgeving past zich aan het niveau aan
   const f=SCHERMEN[naam]||SCHERMEN.home; $('#app').innerHTML=f(p); menu(); profiel(); window.scrollTo(0,0);
   if(naam==='quiz') naRender();
+  try{ toegankelijk($('#app')) }catch(e){}
+}
+// Toegankelijkheid na elke render: figuren krijgen een tekstalternatief (de teksten en getallen uit de figuur),
+// feedback wordt voorgelezen door schermlezers (aria-live), invoervakken en icoonknoppen krijgen een naam.
+function figuurLabel(svg){
+  if(svg.getAttribute('aria-label')||svg.getAttribute('aria-hidden')==='true') return;
+  const t=[...svg.querySelectorAll('text')].map(x=>x.textContent.trim()).filter(Boolean);
+  svg.setAttribute('role','img'); svg.setAttribute('aria-label',t.length?'Figuur met de teksten: '+t.slice(0,30).join(', '):'Figuur bij de opgave');
+}
+function toegankelijk(root){
+  if(!root) return;
+  $$('.figuur svg, .model svg',root).forEach(figuurLabel);
+  const fb=$('#qfb',root); if(fb){ fb.setAttribute('aria-live','polite'); fb.setAttribute('role','status') }
+  $$('input:not([aria-label]):not([id^="r"]), select:not([aria-label]), textarea:not([aria-label])',root).forEach(x=>{ if(!x.labels||!x.labels.length) x.setAttribute('aria-label',x.id==='antw'?'Jouw antwoord':x.id==='eenh'?'Eenheid':x.placeholder||'Invulvak') });
+  $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
 function menu(){
   const m=$('#menu'); if(!m) return;
@@ -4147,8 +4355,8 @@ instapIntro(){
   const opnieuw=!!S.plaatsing;
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt 16 opgaven uit de vier domeinen: <b>Getallen</b>, <b>Verhoudingen</b>, <b>Meten en meetkunde</b> en <b>Verbanden</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
-   <ul class="lijst"><li>Het duurt ongeveer 15 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: dan oefen je straks precies wat je nodig hebt.</li><li>Pak kladpapier. Een rekenmachine mag alleen als het icoontje 🧮 aan staat.</li></ul>
+   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de vier domeinen: <b>Getallen</b>, <b>Verhoudingen</b>, <b>Meten en meetkunde</b> en <b>Verbanden</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
+   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Pak kladpapier. Een rekenmachine mag alleen als het icoontje 🧮 aan staat.</li></ul>
    ${opnieuw?'<p class="zacht">Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.</p>':''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
 },
@@ -4161,7 +4369,7 @@ home(){
     return `<div class="domkaart" style="--k:${d.k}"><div class="dkkop"><h3>${esc(d.naam)} <span>${b}%</span></h3>${med?`<span class="med" title="${med.n}">${med.e}</span>`:''}</div>
       <div class="dkbody">${donutSvg(b,d.k)}<div><small class="ap">Aandachtspunten</small>${ap.length?`<ul class="aplijst">${ap.map(x=>`<li><button onclick="startOefen({modus:'sub',dom:'${d.id}',sub:'${x.s.id}'})">${esc(x.s.naam)}</button></li>`).join('')}</ul>`:`<p class="zacht klein">${st==='beheerst'?'Dit domein is beheerst.':'Geen: alles staat op zilver.'}</p>`}
       ${st==='check'?'<span class="status check">Klaar voor de check</span>':st==='herkansing'?'<span class="status herk">Terug naar oefenen</span>':''}</div></div>
-      <div class="dkvoet"><button class="knop klein" style="background:${d.k}" onclick="go('domein',{dom:'${d.id}'})">Bekijk je voortgang</button><button class="knop zacht klein" onclick="startOefen({modus:'domein',dom:'${d.id}'})">Oefen</button></div></div>` };
+      <div class="dkvoet"><button class="knop klein" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="go('domein',{dom:'${d.id}'})">Bekijk je voortgang</button><button class="knop zacht klein" onclick="startOefen({modus:'domein',dom:'${d.id}'})">Oefen</button></div></div>` };
   const toets = S.diplomas[n] ? `<p>Je hebt de rekentoets van Niveau ${n} gehaald. 🎓</p>` :
     toetsOpen(n) ? `<p>Alle domeinen staan op 80% of hoger. Je mag de rekentoets van Niveau ${n} maken.</p><button class="knop vol" onclick="go('toetsIntro',{niv:${n}})">Start de rekentoets</button>` :
     `<p class="zacht klein">De rekentoets van Niveau ${n} gaat open als alle vier domeinen op 80% staan.</p>${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
@@ -4171,6 +4379,7 @@ home(){
      <button class="knop groot" onclick="startOefen({modus:'slim'})">Verder oefenen</button></div></section>
    <div class="wrap">
    ${omlaagNu?`<div class="kaart melden"><b>We zijn een niveau teruggegaan.</b> De laatste opgaven op Niveau ${n+1} gingen nog lastig. Op Niveau ${n} maak je de basis eerst sterker. Haal de rekentoets van Niveau ${n} en je gaat weer omhoog.</div>`:''}
+   ${opdrachtKaart()}
    <div class="gotdash">
     <aside class="kaart totaal"><h3 class="kaartkop">Totaaloverzicht</h3>
       ${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),totaal+'%')}
@@ -4201,7 +4410,7 @@ domein(p){
     <div class="kaart wielkaart"><div class="wielkop"><h3 class="kaartkop">Jouw voortgang per onderdeel</h3>${nivKeuze}</div>${wielSvg(p.dom,n)}
       <div class="wiellegenda"><span><i style="background:${d.k}"></i>beheerst (80%+)</span><span><i style="background:${d.k};opacity:.62"></i>op weg (50%+)</span><span><i style="background:${d.k};opacity:.32"></i>gestart</span><span><i style="background:var(--ring-leeg)"></i>nog niet gestart</span></div>
       <p class="zacht klein mid">Binnen is Niveau 1, buiten Niveau 12. Tik op een vakje om dat onderdeel en niveau te bekijken.</p>
-      <div class="voet" style="justify-content:center"><button class="knop" style="background:${d.k}" onclick="startOefen({modus:'domein',dom:'${p.dom}',niv:${n}})">Oefen ${esc(d.naam.toLowerCase())}${n!==S.niv?' (Niveau '+n+')':''}</button></div></div>
+      <div class="voet" style="justify-content:center"><button class="knop" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="startOefen({modus:'domein',dom:'${p.dom}',niv:${n}})">Oefen ${esc(d.naam.toLowerCase())}${n!==S.niv?' (Niveau '+n+')':''}</button></div></div>
     <aside class="kaart todokaart"><h3 class="kaartkop">To do · Niveau ${n}</h3>${todo||'<p class="zacht">Geen onderdelen op dit niveau.</p>'}</aside>
    </div></div>${VOET()}`;
 },
@@ -4211,7 +4420,7 @@ niveaus(){
     return `<div class="levelkaart ${dicht?'dicht':''}"><div class="boven"><span>Niveau ${x.n} · ${esc(x.ref)}</span><span>${dip?'🎓':x.n===S.niv?'📍':dicht?'🔒':''}</span></div><h3>${esc(x.titel)}</h3><p>${esc(x.sub)}</p>
      ${dicht?'':`${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(x.n,d.id),d.k)}<b>${domB(x.n,d.id)}%</b></div>`).join('')}`}
      <div class="onder">${dicht?'<span class="zacht">Haal eerst de toets van het niveau ervoor</span>':`<button class="knop zacht klein" onclick="startOefen({modus:'slim',niv:${x.n}})">Oefen dit niveau</button>`}${dip?`<span class="zacht">${dip.score}%</span>`:''}</div></div>` }).join('')}</div>
-   <p class="zacht" style="margin-top:20px">Niveau 5 is 1F (eind basisschool), Niveau 8 is 2F en Niveau 12 is het 3F-eindniveau. Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
+   <p class="zacht" style="margin-top:20px">Niveau 5 oefent op 1F-niveau, Niveau 6 op 1S-niveau (streefniveau eind basisschool), Niveau 8 op 2F-niveau en Niveau 12 op 3F-niveau. Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
 },
 fouten(){
   const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(b[1].t-a[1].t));
@@ -4234,7 +4443,7 @@ account(){
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>
    <p>${syncLabel()}</p>
-   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>go('account'))">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div></div>`;
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>go('account'))">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetTafelkaart(!S.tafelkaart)">${S.tafelkaart?'Tafelkaart uitzetten':'Tafelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div></div>`;
 },
 quiz(){ return quizHtml() },
 uitslag(p){ return p.html },
@@ -4246,8 +4455,8 @@ uitslag(p){ return p.html },
 let SES=null;
 function startOefen(ctx){
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
-  const titel = ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
-  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):10,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id))}};
+  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
+  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id))}};
   volgendeItem();
 }
 function volgendeItem(){
@@ -4265,11 +4474,12 @@ function quizHtml(){
   const label = it.bron==='spiegel'?'Spiegelvraag · zelfde denkstap, andere getallen':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const rm = it.rm?`<button class="rmknop" onclick="toonRekenmachine()" title="Rekenmachine">🧮 Rekenmachine</button>`:`<span class="rmknop dicht" title="Rekenmachine niet toegestaan">🧮 Uit het hoofd of op kladpapier</span>`;
+  const tk = tafelkaartKnop(it);
   const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
      : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
   return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
-   <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${SES.soort==='oefen'?'<button class="rmknop" onclick="toonModel()" title="Strook of getallenlijn om het uit te denken">✏️ Model</button>':''}${rm}</div>
-   <div id="qbody">${schatHtml(it)}${schemaHtml(it)}${itemHtml(it)}</div>
+   <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}${SES.soort==='oefen'?'<button class="rmknop" onclick="toonModel()" title="Strook of getallenlijn om het uit te denken">✏️ Model</button>':''}${rm}</div>
+   <div id="qbody">${modelSteun(it)}${schatHtml(it)}${schemaHtml(it)}${itemHtml(it)}</div>
    <div id="modelpaneel" class="modelpaneel" hidden></div>
    <div id="qfb"></div>
    <div class="voet" id="qknoppen">${knoppen}</div></div></div><div id="rekenmachine" hidden></div>`;
@@ -4330,9 +4540,12 @@ function indienen(zeker){
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // 2.125: duizendtal of komma bedoeld?
     if(!Q.puntGevraagd&&/^-?\d{1,3}\.\d{3}$/.test(w)&&typeof it.antw==='number'&&!Number.isInteger(it.antw)){ Q.puntGevraagd=true; melding(`Bedoel je <b>${esc(w.replace('.',''))}</b> of <b>${esc(w.replace('.',','))}</b>? Een kommagetal schrijf je met een komma. Pas je antwoord aan of druk nog een keer.`,6000); a.focus(); return } }
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
+  if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
+  // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
+  if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
   if(it.vorm==='sab'&&res.goed) S.sabGoed=(S.sabGoed||0)+1;
-  try{ itemEvent(it,res) }catch(e){}
+  if(!Q.hint) try{ itemEvent(it,res) }catch(e){}
   if(SES.soort==='instap') return instapAntwoord(res);
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
   // oefenen: verwerken + feedback
@@ -4340,10 +4553,31 @@ function indienen(zeker){
   if(it.bron!=='spiegel'){ SES.res.push(res.goed); SES.recent.push(it.ld) }
   toonFeedback(it,res);
 }
+// ---------- hintladder ----------
+// Stap 1: een hint (de denkfout die bij het antwoord past, of de eerste stap van de uitwerking zonder uitkomst) en nog één
+// poging. Stap 2 (weer fout): de gewone feedback met model en uitwerking. Goed na een hint telt als invulsom en de
+// opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
+function hintMogelijk(it){ const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+function hintTekst(it,res){
+  const ld=LD[it.ld];
+  if(res.fb&&res.mis&&res.mis!=='eenheid') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
+  if(res.fb) return `<p>${res.fb}</p>`;
+  let st=[]; try{ st=ld.stappen(it.v) }catch(e){}
+  const eerste=st.find(x=>x&&x[0]); if(!eerste) return '';
+  return `<p><b>Hint · begin zo:</b> ${String(eerste[0]).replace(/\{\?\}/,'…')}</p>`;
+}
+function toonHint(it,res){
+  try{ itemEvent(it,res) }catch(e){}
+  Q.hint={zeker:res.zeker,gegeven:res.gegeven}; Q.klaar=false;
+  const h=hintTekst(it,res)||'<p>Lees de vraag nog eens rustig. Welke getallen heb je nodig, en welke bewerking?</p>';
+  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Probeer het nog één keer.</b>${h}</div>`;
+  const a=$('#antw'); if(a){ a.value=''; a.focus() }
+  try{ woordenMarkeren($('#qfb')) }catch(e){}
+}
 function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
-    const extra = it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?'Precies. Nu ga je het zelf proberen.': res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
+    const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?'Precies. Nu ga je het zelf proberen.': res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
     fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
@@ -4360,11 +4594,12 @@ function toonFeedback(it,res){
 function naarSpiegel(){ const vorig=Q.it; const sp=spiegelVan(vorig); Q={it:sp,keuze:null,klaar:false,vorigeFout:vorig.key}; go('quiz') }
 function naVraag(){
   SES.i=SES.res.length;
+  if(checkVastgelopen()) melding('Dit gaat nog lastig. Bij een paar onderdelen krijg je weer eerst een uitgewerkt voorbeeld.',5000);
   if(checkNiveauOmlaag()){ S.omlaagMelding=true; bewaar(); melding('We gaan een niveau terug om de basis sterker te maken.',5000); return go('home') }
   volgendeItem();
 }
 function eindeSessie(){
-  oefenActief=false; const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
+  oefenActief=false; try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
   const nu=DOMEINEN.map(d=>domB(niv,d.id));
   const rijen=DOMEINEN.map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
   const open=toetsOpen(S.niv);
@@ -4568,12 +4803,16 @@ function instapBlok(k){
 }
 // Per vraag adaptief (trap): start op het niveau van de klas. Fout → volgende vraag één niveau lager.
 // Twee keer achter elkaar goed op hetzelfde niveau → één niveau hoger. Zo komt de leerling uit op het
-// niveau waar hij ongeveer 70% goed heeft. Domeinen wisselen elke vraag (G, V, M, B), 16 vragen.
-const INSTAP_N = 16;
+// niveau waar hij ongeveer 70% goed heeft. Domeinen wisselen elke vraag (G, V, M, B), 20 vragen (5 per domein).
+// Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
+// antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
+const INSTAP_N = 20;
+// open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
+function instapVorm(ld){ if(ld.opties) return 'mc'; if(!ld.antw) return null; if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.fouten) return 'mc'; return 'open' }
 function instapVraag(){
   const d=DOMEINEN[SES.log.length%4].id; let l=ldsVan(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=ldsVan(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
-  let it=maakItem(ld.id,{trede:3,bron:'instap'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
+  const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
@@ -4581,11 +4820,24 @@ function startInstap(){
   SES={soort:'instap',titel:'Instaptoets',k,startK:k,reeks:0,gebruikt:[],log:[],res:[],i:0,n:INSTAP_N,start:Date.now()};
   instapVraag(); volgendeItem();
 }
+const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
 function instapNiveau(log){
-  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; if(x.goed) st[x.niv][0]++ });
-  const ok=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]>=.6);
+  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=instapPunt(x) });
+  const ok=Object.keys(st).map(Number).filter(n=>st[n][1]>=3&&st[n][0]/st[n][1]>=.6);
   if(ok.length) return Math.max(...ok);
-  const laagste=Math.min(...log.map(x=>x.niv)); return Math.max(nivMin(),laagste-1);
+  // geen niveau met genoeg bewijs: het laagste niveau van de laatste 6 vragen (daar kwam de trap op uit)
+  return Math.max(nivMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
+}
+// Profiel per domein: op welk niveau zit de leerling in dit domein ongeveer? Hoogste niveau waarop dit domein
+// een (zeker) goed antwoord had, maar nooit hoger dan het plaatsingsniveau; een fout op of onder het plaatsingsniveau
+// zonder goed antwoord daarboven = één niveau lager. Met 5 vragen per domein is dit een indicatie, geen oordeel.
+function instapProfiel(log,niv){
+  const p={}; DOMEINEN.forEach(d=>{ const l=log.filter(x=>x.dom===d.id); if(!l.length){ p[d.id]=niv; return }
+    const goedOp=l.filter(x=>x.goed&&x.zeker!==false).map(x=>x.niv); const foutOnder=l.filter(x=>!x.goed&&x.niv<=niv).map(x=>x.niv);
+    let e=goedOp.length?Math.min(niv,Math.max(...goedOp)):niv-1;
+    if(foutOnder.length&&!goedOp.some(g=>g>=Math.min(...foutOnder))) e=Math.min(e,Math.min(...foutOnder)-1);
+    p[d.id]=Math.max(nivMin(),Math.min(niv,e)) });
+  return p;
 }
 function instapAntwoord(res){
   const it=Q.it; SES.log.push({niv:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker}); SES.res.push(res.goed); SES.i++;
@@ -4600,17 +4852,18 @@ function instapKlaar(niv){
   SES.log.forEach(x=>{ const s=ldS(x.ld); if(x.goed&&s.tr===0) S.ld[x.ld]=Object.assign({},s,{b:Math.max(s.b,x.zeker===false?20:35),n:1,tr:x.zeker===false?2:3,l:Date.now(),u:Date.now()}) });
   const vorige=S.niv;
   S.niv=niv; S.max=Math.max(S.max||0,niv); S.rec=[]; S.recNiv=niv;
-  S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length};
+  S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
   DOMEINEN.forEach(d=>werkDomBij(niv,d.id));
   const perNiv={}; SES.log.forEach(x=>{ perNiv[x.niv]=perNiv[x.niv]||[0,0]; perNiv[x.niv][1]++; if(x.goed) perNiv[x.niv][0]++ });
   const perDom={}; DOMEINEN.forEach(d=>{ const l=SES.log.filter(x=>x.dom===d.id); perDom[d.id]=l.length?Math.round(100*l.filter(x=>x.goed).length/l.length):'' });
-  event({t:'toets',soort:'Instaptoets',niveau:niv,poging:1,totaal:Math.round(100*S.plaatsing.goed/S.plaatsing.vragen),perDomein:perDom,geslaagd:true,duurMin:Math.round((Date.now()-SES.start)/60000)});
+  event({t:'toets',soort:'Instaptoets',niveau:niv,profiel:S.plaatsing.profiel,poging:1,totaal:Math.round(100*S.plaatsing.goed/S.plaatsing.vragen),perDomein:perDom,geslaagd:true,duurMin:Math.round((Date.now()-SES.start)/60000)});
   badgesBijwerken(); bewaar();
   const N=NIVEAUS[niv-1];
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Uitslag instaptoets</span><div class="nivbadge">${niv}</div>
    <h2 style="margin:6px 0">Je start op Niveau ${niv}</h2><p class="zacht">${esc(N.titel)} · ${esc(N.ref)}</p>
    <p>Je maakte ${S.plaatsing.vragen} opgaven en had er ${S.plaatsing.goed} goed. ${vorige&&vorige!==niv?`Je stond eerst op Niveau ${vorige}.`:''}</p>
    <div style="text-align:left;margin:16px auto;max-width:380px">${Object.keys(perNiv).sort().map(n=>`<div class="minirij"><span>Niveau ${n}</span>${balk(100*perNiv[n][0]/perNiv[n][1])}<b>${perNiv[n][0]}/${perNiv[n][1]}</b></div>`).join('')}</div>
+   ${DOMEINEN.some(d=>S.plaatsing.profiel[d.id]<niv)?`<div class="kaart melden" style="text-align:left"><b>Extra aandacht:</b> in ${DOMEINEN.filter(d=>S.plaatsing.profiel[d.id]<niv).map(d=>`${d.naam} (rond Niveau ${S.plaatsing.profiel[d.id]})`).join(', ')} ging het nog wat lastiger. Daar krijg je in het begin vaker opgaven van een lager niveau om de basis stevig te maken.</div>`:''}
    <p>Vanaf nu oefen je op jouw niveau. Elk onderdeel begint met een uitgelegd voorbeeld, daarna doe je het steeds meer zelf. Staan alle vier domeinen op 80%, dan maak je de rekentoets en ga je naar het volgende niveau.</p>
    <div class="voet" style="justify-content:center"><button class="knop groot" onclick="go('home')">Naar mijn dashboard</button></div></div></div>`});
 }
@@ -4625,7 +4878,7 @@ SCHERMEN.toetsIntro=function(p){
   return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Formatieve rekentoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
    <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:'Een gemengde toets over alle vier domeinen, met open en gesloten vragen en minstens één Saboteur.'}</p>
-   <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als elk domein én het totaal op 80% of hoger staat.${n<8?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Rekenmachine alleen bij opgaven met 🧮. Pak kladpapier.</li></ul>
+   <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als je per domein minstens 80% goed hebt. Zit je in een domein net onder die grens, dan krijg je daar 4 extra vragen. Met 70% van alle vragen in dat domein goed haal je het dan alsnog.${n<nivMax()?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Rekenmachine alleen bij opgaven met 🧮. Pak kladpapier.</li></ul>
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
 function startToets(n){
@@ -4638,13 +4891,33 @@ function startToets(n){
   SES={soort:'toets',titel:'Rekentoets Niveau '+n,niv:n,herk,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now()};
   volgendeItem();
 }
+// Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
+// beheerst in ongeveer 2 van de 3 keer, puur door toeval. Nu: per domein 80% of meer = gehaald; tussen 60% en 80%
+// (bij 6 vragen: 4 goed) = twijfel, dan 4 extra vragen in dat domein en gehaald bij 70% over alle vragen van dat domein.
+// Kans om te slagen (alle 4 domeinen): echte beheersing 70% ≈ 16%, 85% ≈ 76%, 90% ≈ 92% (was 36% en 62%).
+const TOETS_EXTRA = 4, TOETS_TWIJFEL = .6, TOETS_NA_EXTRA = .7;
+function toetsDomeinUitslag(d){
+  const l=SES.antw.filter(a=>a.it.dom===d); const g=l.filter(a=>a.res.goed).length; const p=g/Math.max(1,l.length);
+  const verlengd=(SES.verlengd||[]).includes(d);
+  return {n:l.length,g,p,verlengd,gehaald: verlengd ? p>=TOETS_NA_EXTRA-1e-9 : p>=DREMPEL/100-1e-9, twijfel:!verlengd&&p<DREMPEL/100-1e-9&&p>=TOETS_TWIJFEL-1e-9};
+}
+function toetsVerlengen(){
+  const doms=SES.herk||DOMEINEN.map(d=>d.id); if(SES.verlengd) return false;
+  const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
+  const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(ldsVan(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
+    for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); extra.push(it) } });
+  SES.items=SES.items.concat(shuffle(extra)); SES.n=SES.items.length;
+  melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
+  return true;
+}
 function eindeToets(){
+  if(toetsVerlengen()) return _volgendeItem();
   oefenActief=false; const n=SES.niv; const per={}; const doms=SES.herk||DOMEINEN.map(d=>d.id);
-  doms.forEach(d=>{ const l=SES.antw.filter(a=>a.it.dom===d); per[d]=Math.round(100*l.filter(a=>a.res.goed).length/Math.max(1,l.length)) });
+  const uit={}; doms.forEach(d=>{ uit[d]=toetsDomeinUitslag(d); per[d]=Math.round(100*uit[d].p) });
   const totaal=Math.round(100*SES.antw.filter(a=>a.res.goed).length/SES.antw.length);
-  const terug=doms.filter(d=>per[d]<DREMPEL); const geslaagd=!terug.length&&totaal>=DREMPEL;
+  const terug=doms.filter(d=>!uit[d].gehaald); const geslaagd=!terug.length;
   const poging=S.toetsen.filter(t=>t.niveau===n&&t.soort==='Rekentoets').length+1;
-  const t={eid:eid(),tijd:Date.now(),soort:'Rekentoets',niveau:n,poging,totaal,perDomein:per,geslaagd,terug:geslaagd?[]:(terug.length?terug:doms),duurMin:Math.round((Date.now()-SES.start)/60000)};
+  const t={eid:eid(),tijd:Date.now(),soort:'Rekentoets',niveau:n,poging,totaal,perDomein:per,verlengd:SES.verlengd||[],geslaagd,terug:geslaagd?[]:(terug.length?terug:doms),duurMin:Math.round((Date.now()-SES.start)/60000)};
   S.toetsen=S.toetsen.concat([t]);
   // foute toetsvragen gaan de foutenbank in; ook de leerdoelen worden bijgewerkt
   SES.antw.forEach(a=>verwerkStil(a.it,a.res));
@@ -4668,8 +4941,9 @@ function toonToetsUitslag(){
   const t=SES.uitslag, n=t.niveau; const fout=SES.antw.filter(a=>!a.res.goed).length;
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Rekentoets Niveau ${n}</span>
    <div class="cijfer ${t.geslaagd?'vold':''}">${t.totaal}%</div>
-   <h2>${t.geslaagd?(n<nivMax()?`Gehaald! Je gaat door naar Niveau ${n+1}.`:'Gehaald! Je hebt het 3F-eindniveau bereikt.'):'Nog niet gehaald'}</h2>
+   <h2>${t.geslaagd?(n<nivMax()?`Gehaald! Je gaat door naar Niveau ${n+1}.`:'Gehaald! Je hebt het hoogste niveau van de app gehaald (3F-niveau).'):'Nog niet gehaald'}</h2>
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(t.perDomein).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(t.perDomein[d],DOM[d].k)}<b>${t.perDomein[d]}%</b></div>`).join('')}</div>
+   ${(t.verlengd||[]).length?`<p class="zacht klein">Extra vragen gehad in ${t.verlengd.map(d=>DOM[d].naam).join(', ')}. Daar telde 70% over alle vragen van dat domein.</p>`:''}
    ${t.geslaagd?'':`<p>Je gaat terug naar <b>${t.terug.map(d=>DOM[d].naam).join(', ')}</b>. Staat dat weer op 80%, dan maak je een herkansing met alleen die domeinen.</p>`}
    ${fout?`<p>Je had ${fout} vragen fout. Bekijk ze nu: per vraag zie je de uitwerking en kies je zelf wat er misging.</p>`:''}
    <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:`<button class="knop" onclick="go('home')">Naar dashboard</button>`}</div></div></div>`});
@@ -5099,15 +5373,37 @@ SCHERMEN.docent=function(){
   return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
-   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Rekentoets mag automatisch open</label></div>`:''}
-   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Meten en meetkunde','Meten')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>ID / code</th></tr></thead><tbody>
-   ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="13" class="zacht">Nog geen leerlingen.</td></tr>'}
+   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Rekentoets mag automatisch open</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
+   ${signaalSamenvatting(ll)}
+   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Meten en meetkunde','Meten')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
+   ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="13" class="zacht">Nog geen leerlingen.</td></tr>'}
    </tbody></table></div>
    ${d.topmisc&&d.topmisc.length?`<h2 class="sectie">Denkfouten${DOC.klas?' in '+esc(DOC.klas):''}</h2><p class="zacht klein">Fouten gegroepeerd per misconceptie, over alle leerdoelen heen. Begin bij de bovenste: die komt bij de meeste leerlingen voor.</p><div class="kaart tabelwrap"><table><thead><tr><th>Denkfout</th><th>Leerlingen</th><th>Keer</th><th>Waarvan zeker</th><th>Komt voor bij</th><th>Tip voor een mini-instructie</th></tr></thead><tbody>${d.topmisc.map(t=>`<tr><td><b>${esc(t.naam)}</b></td><td>${t.leerlingen}</td><td>${t.keer}</td><td>${t.zeker}</td><td class="klein">${t.leerdoelen.map(x=>esc(LD[x]?LD[x].naam:x)).join('<br>')}</td><td class="klein">${esc(misTip(t.naam))}</td></tr>`).join('')}</tbody></table></div>`:''}
    ${instructieGroepjesHtml(d)}
    ${d.topfouten&&d.topfouten.length?`<h2 class="sectie">Hardnekkigste fouten${DOC.klas?' in '+esc(DOC.klas):''}</h2><div class="kaart tabelwrap"><table><thead><tr><th>Leerdoel</th><th>Niveau</th><th>Domein</th><th>Keer fout</th><th>Waarvan zeker</th><th>Leerlingen</th></tr></thead><tbody>${d.topfouten.map(t=>`<tr><td>${esc(LD[t.leerdoel]?LD[t.leerdoel].naam:t.leerdoel)}</td><td>${t.niveau}</td><td>${esc(t.domein)}</td><td>${t.keer}</td><td>${t.zeker}</td><td>${t.leerlingen}</td></tr>`).join('')}</tbody></table></div>`:''}
    </div>`;
 };
+// ---------- signalen: wie oefent niet, wie zit vast, wie klikt zonder te lezen ----------
+function signalenVan(l){ const s=[]; const laatst=+l['Laatst gezien']||0;
+  if(laatst&&Date.now()-laatst>7*DAG) s.push({k:'stil',t:`${Math.floor((Date.now()-laatst)/DAG)} dagen niet geoefend`});
+  (l.Signalen||[]).forEach(x=>{ const t=String(x.tekst||''); s.push({k:/^vastgelopen/.test(t)?'vast':/^snel/.test(t)?'snel':'overig',t:(/^vastgelopen/.test(t)?'Vastgelopen':/^snel/.test(t)?'Klikt snel zonder te lezen':t.split(' · ')[0])+' ('+datumKort(x.tijd)+')'}) });
+  return s }
+function signalenHtml(l){ const s=signalenVan(l); return s.length?s.map(x=>`<span class="chip ${x.k==='stil'?'zacht':'rood'}" title="${esc(x.t)}">${esc(x.t)}</span>`).join(' '):'' }
+function signaalSamenvatting(ll){ const tel=k=>ll.filter(l=>signalenVan(l).some(x=>x.k===k)).length; const a=tel('stil'),b=tel('vast'),c=tel('snel'); if(!a&&!b&&!c) return '';
+  return `<div class="kaart melden" style="margin-bottom:18px"><b>Signalen:</b> ${[b?`${b} leerling(en) vastgelopen (minder dan 40% goed in de laatste 10 opgaven)`:'',c?`${c} leerling(en) klikken snel zonder te lezen`:'',a?`${a} leerling(en) al een week niet geoefend`:''].filter(x=>x).join(' · ')}. Zie de kolom Signalen.</div>` }
+
+// ---------- opdracht klaarzetten voor een klas ----------
+function opdrachtDocentHtml(klas,inst){ const o=inst.opdracht; const nivs=NIVEAUS.map(x=>`<option value="${x.n}">Niveau ${x.n} · ${esc(x.ref)}</option>`).join('');
+  return `<div style="margin-top:12px"><b>Opdracht voor de klas</b> ${o?`<span class="chip">${esc(o.titel)}${o.tot?' · tot '+esc(o.tot):''}</span> <button class="knop zacht klein" onclick="opdrachtOpslaan('${esc(klas)}',null)">Opdracht weghalen</button>`:'<span class="zacht klein">geen</span>'}
+   <div class="opdrachtform" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><select id="oNiv" onchange="opdrachtLeerdoelen()" aria-label="Niveau">${nivs}</select><select id="oDom" onchange="opdrachtLeerdoelen()" aria-label="Domein"><option value="">Alle domeinen</option>${DOMEINEN.map(d=>`<option value="${d.id}">${d.naam}</option>`).join('')}</select><select id="oLd" aria-label="Leerdoel"><option value="">Alle leerdoelen</option></select><input type="number" id="oN" value="10" min="5" max="40" style="width:80px" aria-label="Aantal opgaven"><input type="date" id="oTot" aria-label="Tot en met"><button class="knop klein" onclick="opdrachtOpslaan('${esc(klas)}')">Klaarzetten</button></div>
+   <p class="zacht klein">Leerlingen zien de opdracht bovenaan hun dashboard tot en met de datum. Tip: zet een opdracht klaar bij het blok dat de klas nu in de methode heeft.</p></div>` }
+function opdrachtLeerdoelen(){ const n=+$('#oNiv').value, d=$('#oDom').value; $('#oLd').innerHTML='<option value="">Alle leerdoelen</option>'+LDS.filter(l=>l.niv===n&&(!d||l.dom===d)).map(l=>`<option value="${l.id}">${esc(l.naam)}</option>`).join('') }
+async function opdrachtOpslaan(klas,leeg){
+  let opdracht=null;
+  if(leeg!==null){ const niv=+$('#oNiv').value, dom=$('#oDom').value, ld=$('#oLd').value; const titel=ld?LD[ld].naam:dom?`${DOM[dom].naam} · Niveau ${niv}`:`Niveau ${niv} gemengd`;
+    opdracht={titel,niv,dom:ld?LD[ld].dom:dom||undefined,ld:ld||undefined,n:+$('#oN').value||10,tot:$('#oTot').value||undefined} }
+  try{ const j=await api('klasinstelling',{docentcode:DOC.code,klas,opdracht}); DOC.data.klasinst[klas]=j.klasinst; melding(opdracht?'Opdracht klaargezet.':'Opdracht weggehaald.'); go('docent') }catch(e){ melding(esc(e.message)) }
+}
 async function klasInst(klas,vrij){ try{ const j=await api('klasinstelling',{docentcode:DOC.code,klas,toetsVrij:vrij}); DOC.data.klasinst[klas]=j.klasinst; melding('Opgeslagen') }catch(e){ melding(esc(e.message)) } }
 async function docentLeerling(id){
   let j;
@@ -5120,7 +5416,8 @@ SCHERMEN.docentLeerling=function(){
   return metStaat(st,()=>{
     const n=S.niv||1; const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(b[1].keer-a[1].keer));
     return `<div class="wrap"><div class="top"><button class="terug" onclick="go('docent')">← Klassenoverzicht</button><h1>${esc(j.leerling.naam)}</h1><span class="chip">${esc(j.leerling.klas)}</span><span class="chip">Niveau ${S.niv||'–'}</span><button class="knop zacht klein" onclick="exportLeerling()">JSON</button></div>
-    <p class="zacht">ID ${esc(j.leerling.id)} · herstelcode ${esc(j.leerling.code)} · ${S.aantal||0} opgaven · ${Math.round((S.tijd||0)/60)} minuten · instaptoets: ${S.plaatsing?`Niveau ${S.plaatsing.niv} (${datumKort(S.plaatsing.tijd)})`:'nog niet gemaakt'}</p>
+    <p class="zacht">ID ${esc(j.leerling.id)} · herstelcode ${esc(j.leerling.code)} · ${S.aantal||0} opgaven · ${Math.round((S.tijd||0)/60)} minuten · instaptoets: ${S.plaatsing?`Niveau ${S.plaatsing.niv} (${datumKort(S.plaatsing.tijd)})${S.plaatsing.profiel?' · per domein: '+DOMEINEN.map(d=>d.kort+' '+S.plaatsing.profiel[d.id]).join(', '):''}`:'nog niet gemaakt'}</p>
+    ${docentExtraHtml()}
     <div class="gotdash docent"><aside class="kaart totaal"><h3 class="kaartkop">Niveau ${n}</h3>${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),nivB(n)+'%')}
       <div class="legenda">${DOMEINEN.map(d=>`<span><i style="background:${d.k}"></i>${d.kort} ${domB(n,d.id)}%</span>`).join('')}</div></aside>
      <div class="kaart"><h3 class="kaartkop">Voortgang per niveau</h3><div class="tabelwrap"><table><thead><tr><th>Niveau</th>${DOMEINEN.map(d=>`<th>${d.kort}</th>`).join('')}<th>Toets</th></tr></thead><tbody>${NIVEAUS.filter(x=>x.n<=Math.max(n,S.max||0)).map(x=>`<tr><td><b>${x.n}</b> <small class="zacht">${x.ref}</small></td>${DOMEINEN.map(d=>`<td>${domB(x.n,d.id)}%</td>`).join('')}<td>${S.diplomas[x.n]?'🎓 '+S.diplomas[x.n].score+'%':''}</td></tr>`).join('')}</tbody></table></div>
@@ -5162,14 +5459,14 @@ const VORMNAAM={open:'Zelf doen',mc:'Meerkeuze',sab:'Saboteur',tabel:'Verhouding
 function sjabloonHtml(){
   if(DOC.data&&DOC.data.lokaal) return '<div class="kaart"><p class="zacht">De automatische kwaliteitscontrole werkt met de gegevens van alle leerlingen in de Sheet. In de lokale test is die niet beschikbaar.</p></div>';
   if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Staat de nieuwste Code.gs in Apps Script (Implementeren › Nieuwe versie)?</p></div>';
-  const rang={Geblokkeerd:0,'Werkt goed':2,Actief:1,'Te weinig gegevens':3};
+  const rang={Verdacht:0,Geblokkeerd:1,'Werkt goed':3,Actief:2,'Te weinig gegevens':4};
   const l=DOC.sj.filter(x=>x.Sjabloon).sort((a,b)=>(rang[a.Status]??4)-(rang[b.Status]??4)||(b.Pogingen||0)-(a.Pogingen||0));
   const tel=st=>l.filter(x=>x.Status===st).length;
   const knop=x=>{ const sj=esc(x.Sjabloon); return x.Docent?`<button class="knop zacht klein" onclick="zetSjabloon('${sj}','')">Automatisch</button>`:x.Status==='Geblokkeerd'?`<button class="knop klein" onclick="zetSjabloon('${sj}','vrijgegeven')">Herstel</button>`:`<button class="knop zacht klein" onclick="zetSjabloon('${sj}','geblokkeerd')">Blokkeer</button>` };
-  const chip={Geblokkeerd:'rood','Werkt goed':'groen',Actief:'groen','Te weinig gegevens':'zacht'};
+  const chip={Verdacht:'rood',Geblokkeerd:'rood','Werkt goed':'groen',Actief:'groen','Te weinig gegevens':'zacht'};
   return `<h2 style="margin-top:28px">Automatische kwaliteitscontrole</h2>
-   <p class="zacht">Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of <b>sterke leerlingen</b> hem vaker goed hebben dan zwakke (discriminatie). Vanaf ${DOC.sjMin} pogingen wordt een sjabloon dat slecht werkt automatisch <b>geblokkeerd</b>: de app biedt hem dan niet meer aan. Sjablonen die goed onderscheiden krijgen vaker een beurt. Met <b>Herstel</b> zet je een sjabloon terug.</p>
-   <div class="hteller" style="max-width:520px"><div><b>${tel('Geblokkeerd')}</b><small>geblokkeerd</small></div><div><b>${tel('Werkt goed')}</b><small>werkt goed</small></div><div><b>${tel('Te weinig gegevens')}</b><small>te weinig gegevens</small></div></div>
+   <p class="zacht">Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of <b>sterke leerlingen</b> hem vaker goed hebben dan zwakke (discriminatie). Vanaf ${DOC.sjMin} pogingen krijgt een sjabloon dat slecht lijkt te werken de status <b>verdacht</b>. Hij wordt dan nog wel aangeboden: bekijk hem zelf (of laat een vakgenoot kijken) en kies <b>Blokkeer</b> als hij echt niet deugt. Automatisch blokkeren staat uit, omdat de aantallen in een pilot klein zijn. Sjablonen die goed onderscheiden krijgen vaker een beurt. Met <b>Herstel</b> zet je een sjabloon terug.</p>
+   <div class="hteller" style="max-width:520px"><div><b>${tel('Verdacht')}</b><small>verdacht</small></div><div><b>${tel('Geblokkeerd')}</b><small>geblokkeerd</small></div><div><b>${tel('Werkt goed')}</b><small>werkt goed</small></div><div><b>${tel('Te weinig gegevens')}</b><small>te weinig gegevens</small></div></div>
    ${l.length?`<div class="kaart tabelwrap"><table><thead><tr><th>Leerdoel</th><th>Vorm</th><th>Pogingen</th><th>% goed</th><th>Discr.</th><th>Afgehaakt</th><th>Tijd</th><th>Status</th><th></th></tr></thead><tbody>${l.map(x=>{ const ld=LD[x.Leerdoel]; const n=+x.Pogingen||0, sk=+x.Overgeslagen||0;
      return `<tr><td>${esc(ld?ld.naam:x.Leerdoel)}<br><small class="zacht">Niveau ${ld?ld.niv:x.Niveau} · ${esc(x.Leerdoel)}</small></td><td>${esc(VORMNAAM[x.Vorm]||x.Vorm)}</td><td>${n}</td><td>${n?Math.round(100*(+x.Goed||0)/n)+'%':'–'}</td><td>${x.Discriminatie===''||x.Discriminatie==null?'–':nl(+x.Discriminatie,2)}</td><td>${n+sk?Math.round(100*sk/(n+sk))+'%':'–'}</td><td>${x['Gem. tijd (s)']?x['Gem. tijd (s)']+' s':'–'}</td><td><span class="chip ${chip[x.Status]||'zacht'}">${esc(x.Status||'')}</span>${x.Reden?`<br><small class="zacht">${esc(x.Reden)}</small>`:''}</td><td>${knop(x)}</td></tr>` }).join('')}</tbody></table></div>`:'<div class="kaart"><p class="zacht">Nog geen gegevens. Na elke gemaakte opgave komt er een regel bij in het tabblad Sjablonen van de Sheet.</p></div>'}`;
 }
@@ -5212,6 +5509,31 @@ const THUISTIP = {
   formules:['Zoek patronen: 2, 4, 6, 8, wat komt daarna? Of bij een taxi: starttarief plus een bedrag per kilometer.','Maak een eigen regel: "zakgeld = 2 euro plus 50 cent per klusje". Hoeveel bij 5 klusjes?'],
   statistiek:['Bereken samen het gemiddelde van een paar cijfers of van de punten bij een spelletje.','Doe een kleine enquête in de familie en maak er een staafgrafiek van.'],
 };
+// Wat ouders beter niet doen: scholen leren eerst handig rekenen en met modellen. Een andere manier (vaak het cijferen
+// van vroeger) kan verwarren. Per onderdeel één zin, in de taal die scholen ook gebruiken.
+const NIET_DOEN = {
+  getalbegrip:'Laat het tellen niet over aan de vingers alleen; leg dingen in groepjes van 5 en 10.',
+  bewerkingen:'Leer niet meteen onder elkaar rekenen (cijferen) als de school nog hoofdrekenen oefent. Vraag liever: hoe zou jij het in stukjes doen?',
+  breuken:'Leer geen trucjes als "kruiselings vermenigvuldigen" zonder plaatje. Teken liever een reep of pizza.',
+  komma:'Zeg niet "het langste getal is het grootst": 2,5 is groter dan 2,45.',
+  negatief:'Leer geen regel als "min en min is plus" zonder getallenlijn erbij.',
+  vtabel:'Reken niet meteen met kruislings vermenigvuldigen. De verhoudingstabel die school gebruikt is overzichtelijker.',
+  schaal:'Laat niet alleen de formule onthouden; meet echt op een kaart.',
+  procent:'Grijp niet meteen naar de rekenmachine. 10%, 25% en 50% kun je uit het hoofd: dat is de basis.',
+  pverandering:'Tel percentages niet zomaar op: 10% erbij en dan 10% eraf is niet hetzelfde als niets.',
+  groei:'Gebruik niet alleen de formule; reken eerst een paar jaar stap voor stap uit.',
+  eenheden:'Leer niet alleen "komma drie plaatsen opschuiven"; vraag hoeveel gram er in een kilo gaan.',
+  tijd:'Kijk niet alleen op de digitale klok; oefen juist ook de wijzerklok.',
+  oppervlak:'Laat omtrek en oppervlakte niet door elkaar lopen: omtrek is de rand, oppervlakte is de vloer.',
+  inhoud:'Reken niet alleen met formules; vul echt bakjes met water.',
+  meetkunde:'Niet voorzeggen hoe het eruitziet; laat het eerst zelf bouwen of tekenen.',
+  tabellen:'Lees de tabel niet voor; laat je kind zelf de rij en de kolom zoeken.',
+  grafieken:'Vertel niet meteen wat de grafiek betekent; vraag eerst wat er op de assen staat.',
+  formules:'Begin niet met letters; eerst in woorden, dan pas een formule.',
+  statistiek:'Leer het gemiddelde niet alleen als trucje; vraag wat het betekent.',
+};
+// In woorden in plaats van percentages: ouders zien inzet en groei, geen cijfer dat zorgen geeft.
+const stand = b => b>=80?'stevig':b>=50?'op weg':b>0?'in opbouw':'nog niet geoefend';
 function weekBegin(d=new Date()){ const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); const dn=t.getDay()||7; t.setDate(t.getDate()-dn+1); return t.getTime() }
 function ouderData(){
   const wb=weekBegin(); const n=S.niv;
@@ -5229,39 +5551,43 @@ function ouderTekst(o){
   const naam=S.naam.split(' ')[0];
   const r=[`Rekenen op Niveau · weekoverzicht van ${naam} (${S.klas}), week van ${new Date(weekBegin()).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}`,'',
     `Niveau ${o.n}${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' ('+NIVEAUS[o.n-1].ref+')':''}. Deze week ${o.min} minuten geoefend aan ${o.geoefend} onderwerpen.`,
-    'Per domein: '+o.dom.map(x=>`${x.d.naam} ${x.b}%`).join(', ')+'.',''];
+    'Per domein: '+o.dom.map(x=>`${x.d.naam}: ${stand(x.b)}`).join(', ')+'.',''];
   r.push('Gaat goed: '+(o.sterk.length?o.sterk.map(s=>subVan(s.dom,s.sub).naam).join(', '):'nog niets duidelijk sterk deze week; meer oefenen helpt.'));
   r.push('Kost nog moeite: '+(o.moeite.length?o.moeite.map(s=>subVan(s.dom,s.sub).naam).join(', '):'niets opvallends.'));
   const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null; if(tip) r.push('','Tip voor thuis: '+tip[S.niv<=6?0:1]);
+  const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null; if(niet) r.push('Doe liever niet: '+niet);
   return r.join('\n');
 }
 SCHERMEN.ouders=function(){
   const o=ouderData(), naam=esc(S.naam.split(' ')[0]);
   const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null;
-  const chip=s=>`<li><b style="color:${DOM[s.dom].k}">${esc(subVan(s.dom,s.sub).naam)}</b> <span class="zacht">${esc(DOM[s.dom].naam)} · ${s.gem}%</span></li>`;
+  const chip=s=>`<li><b style="color:${DOM[s.dom].k}">${esc(subVan(s.dom,s.sub).naam)}</b> <span class="zacht">${esc(DOM[s.dom].naam)}</span></li>`;
+  const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null;
   return `<div class="wrap smal ouders"><div class="top"><h1>Voor ouders</h1><span class="chip">Week van ${new Date(weekBegin()).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}</span></div>
    <div class="kaart"><p style="margin-top:0">Dit is het weekoverzicht van <b>${naam}</b> (${esc(S.klas)}), nu op <b>niveau ${o.n}</b>${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' · '+esc(NIVEAUS[o.n-1].ref):''}.</p>
     <div class="statstrook"><div><b>${o.min}</b><span>minuten deze week</span></div><div><b>${o.geoefend}</b><span>onderwerpen geoefend</span></div><div><b>${o.fbNieuw}</b><span>nieuwe fouten om te herhalen</span></div></div>
-    <div style="margin-top:14px">${o.dom.map(x=>`<div class="minirij"><span>${esc(x.d.kort||x.d.naam)}</span>${balk(x.b,x.d.k)}<b>${x.b}%</b></div>`).join('')}</div></div>
+    <div style="margin-top:14px">${o.dom.map(x=>`<div class="minirij"><span>${esc(x.d.kort||x.d.naam)}</span>${balk(x.b,x.d.k)}<b>${stand(x.b)}</b></div>`).join('')}</div></div>
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
     <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
-   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p><p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Vraag vooral: "Hoe heb je dat bedacht?"</p></div>`:''}
+   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Vraag vooral: "Hoe heb je dat bedacht?" Rekent uw kind anders dan u gewend bent? Laat het uitleggen; de school leert vaak eerst een andere, handige manier.</p></div>`:''}
+   <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
 };
 function ouderKopieer(){ const t=ouderTekst(ouderData()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>melding('Gekopieerd. Plak het in een mail of app.')).catch(()=>{ prompt('Kopieer deze tekst:',t) }) }
 
-// ===== Oefentoetsen onder toetsomstandigheden: doorstroomtoets groep 8, rekentoets 2F en 3F =====
+// ===== Oefentoetsen onder toetsomstandigheden: doorstroomtoets groep 8, oefentoets op 2F- en 3F-niveau =====
+// (De verplichte rekentoets in het vo bestaat niet meer; daarom heten de vo-toetsen 'oefentoets op 2F/3F-niveau'.)
 // Vaste tijd met klok, geen uitleg of hulp tijdens de toets, rekenmachine alleen waar dat in de echte toets mag.
 // Een oefentoets verandert het niveau niet en levert geen diploma op; fouten gaan wel naar de foutenbank.
 const EXAMENS=[
   {id:'doorstroom',naam:'Doorstroomtoets groep 8',ref:'1F/1S',niveaus:[5,6],n:24,min:45,rm:false,voor:'Voor groep 7 en 8',info:'Opgebouwd volgens de toetswijzer van de doorstroomtoets: ongeveer 35% getallen, 25% verhoudingen, 25% meten en meetkunde en 15% verbanden. Ongeveer een kwart zijn kale sommen, de rest contextopgaven. Je krijgt een uitslag voor 1F en voor 1S. Zonder rekenmachine; kladpapier mag.',
     verdeling:{G:.35,V:.25,M:.25,B:.15},kaalMin:.2,kaalMax:.35,refNiv:{5:'1F',6:'1S'}},
-  {id:'2F',naam:'Rekentoets 2F',ref:'2F',niveaus:[7,8],n:30,min:60,rm:true,voor:'Voor vmbo, havo en vwo onderbouw',info:'Contextopgaven op 2F-niveau. De rekenmachine mag alleen bij de opgaven waar dat in de echte toets ook mag.'},
-  {id:'3F',naam:'Rekentoets 3F',ref:'3F',niveaus:[10,11,12],n:30,min:75,rm:true,voor:'Voor havo en vwo bovenbouw',info:'Contextopgaven op 3F-niveau, met formules, grafieken en procentuele verandering.'},
+  {id:'2F',naam:'Oefentoets op 2F-niveau',ref:'2F',niveaus:[7,8],n:30,min:60,rm:true,voor:'Voor vmbo, havo en vwo onderbouw',info:'Contextopgaven op 2F-niveau. De rekenmachine mag alleen bij de opgaven met het rekenmachine-icoontje.'},
+  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11,12],n:30,min:75,rm:true,voor:'Voor havo en vwo bovenbouw',info:'Contextopgaven op 3F-niveau, met formules, grafieken en procentuele verandering.'},
 ];
 SCHERMEN.oefentoets=function(){
   const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
-  return `<div class="wrap smal"><div class="top"><h1>Oefentoets</h1></div><p class="zacht">Oefen onder toetsomstandigheden: met een klok, zonder uitleg tussendoor en zonder hulpmiddelen. Na afloop zie je je score per domein en bekijk je je fouten.</p>
+  return `<div class="wrap smal"><div class="top"><h1>Oefentoets</h1></div><p class="zacht">Oefen onder toetsomstandigheden: met een vaste tijd, zonder uitleg tussendoor en zonder hulpmiddelen. De klok is verborgen tot je hem zelf aanzet; in de laatste 5 minuten zie je hem altijd. Na afloop zie je je score per domein en bekijk je je fouten.</p>
    ${EXAMENS.map(e=>{ const l=laatste(e.id); return `<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">${esc(e.voor)} · ${e.ref}</span><h2 style="margin:6px 0">${esc(e.naam)}</h2><p>${esc(e.info)}</p><p class="zacht klein">${e.n} opgaven · ${Math.round(e.min*(S.rustig?1.5:1))} minuten${S.rustig?' (met extra tijd)':''}${l?` · vorige keer ${l.totaal}% (${datumKort(l.tijd)})`:''}</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefentoets('${e.id}')">Start oefentoets</button></div></div>` }).join('')}</div>`;
 };
 function maakToetsItems(niveaus,n,bron,rmMag=true){
@@ -5299,14 +5625,16 @@ function toetsKlokStart(){ clearInterval(toetsKlokTimer); toetsKlokTimer=setInte
 function toetsKlokTik(){
   if(!SES||!SES.eind){ clearInterval(toetsKlokTimer); return }
   const rest=Math.max(0,SES.eind-Date.now()); const el=$('#toetsKlok');
-  if(el){ const m=Math.floor(rest/60000), s=Math.floor(rest/1000)%60; el.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`; el.classList.toggle('bijna',rest<5*60000) }
+  // De klok staat standaard verborgen (tijdsdruk kan rekenangst versterken); de leerling kan hem zelf tonen.
+  // In de laatste 5 minuten is hij altijd zichtbaar.
+  if(el){ const m=Math.floor(rest/60000), s=Math.floor(rest/1000)%60; const zien=S.klokZien||rest<5*60000; el.textContent=zien?`⏱ ${m}:${String(s).padStart(2,'0')}`:'⏱ Toon tijd'; el.title=zien?'Tik om de klok te verbergen':'Tik om de resterende tijd te zien'; el.classList.toggle('bijna',rest<5*60000) }
   if(rest<=0&&SES.soort==='toets'){ clearInterval(toetsKlokTimer); melding('De tijd is om.');
     // niet-gemaakte opgaven tellen als fout
     for(let i=SES.antw.length;i<SES.items.length;i++){ SES.antw.push({it:SES.items[i],res:{goed:false,gegeven:'(niet gemaakt)',juist:'',zeker:null}}); SES.res.push(false) }
     SES.i=SES.n; eindeToets() }
 }
 const _naRenderToets=naRender;
-naRender=function(){ _naRenderToets(); try{ if(SES&&SES.eind&&SES.soort==='toets'){ const top=$('#qz .top'); if(top&&!$('#toetsKlok')) top.insertAdjacentHTML('beforeend','<span class="chip toetsklok" id="toetsKlok"></span>'); toetsKlokTik() } }catch(e){} };
+naRender=function(){ _naRenderToets(); try{ if(SES&&SES.eind&&SES.soort==='toets'){ const top=$('#qz .top'); if(top&&!$('#toetsKlok')) top.insertAdjacentHTML('beforeend','<button type="button" class="chip toetsklok" id="toetsKlok" onclick="S.klokZien=!S.klokZien;bewaar(false);toetsKlokTik()"></button>'); toetsKlokTik() } }catch(e){} };
 const _eindeToetsGewoon=eindeToets;
 eindeToets=function(){
   if(!SES||!SES.oefentoets&&!SES.meting) return _eindeToetsGewoon();
@@ -5375,9 +5703,9 @@ SCHERMEN.docentEffect=function(){
   const e=DOC.effect||{leerlingen:[]}, s=e.stat; const f=x=>x==null?"–":nl(Math.round(x*10)/10);
   const oordeel=d=>d==null?'':d>=.8?'groot effect':d>=.5?'middelgroot effect':d>=.2?'klein effect':'geen aantoonbaar effect';
   return `<div class="wrap"><div class="top"><h1>Effectmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
-   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met voor- én nameting</span><b>${s.n}</b></div><div><span>Gemiddeld bij voormeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Effectgrootte (d)</span><b>${f(s.d)}</b></div></div>
-    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Effectgrootte d = ${f(s.d)}: <b>${oordeel(s.d)}</b> (gemiddelde winst gedeeld door de spreiding van de winst; vanaf 0,2 klein, 0,5 middelgroot, 0,8 groot).`:''}</p>
-    <p class="zacht klein">Let op: zonder vergelijkingsgroep laat dit de groei zien, niet alleen het effect van de app. Voor een pilot: laat een andere klas dezelfde metingen maken zonder de app, of vergelijk met de groei van vorig jaar.</p>`:'<p class="zacht">Nog geen leerlingen met zowel een voor- als een nameting.</p>'}</div>
+   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met voor- én nameting</span><b>${s.n}</b></div><div><span>Gemiddeld bij voormeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Effectgrootte (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
+    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Effectgrootte d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b> (gemiddelde winst gedeeld door de spreiding van de voormeting; vanaf 0,2 klein, 0,5 middelgroot, 0,8 groot). Ter vergelijking: een jaar gewoon rekenonderwijs levert vaak al een effect van rond de 0,4 op, dus een groei is pas bijzonder als hij daar duidelijk boven ligt.`:''}</p>
+    <p class="zacht klein">Let op: zonder vergelijkingsgroep laat dit de groei zien, niet alleen het effect van de app. Ook het opnieuw maken van dezelfde soort opgaven geeft al wat winst. Voor een pilot: laat een andere klas dezelfde metingen maken zonder de app, of vergelijk met de groei van vorig jaar.</p>`:'<p class="zacht">Nog geen leerlingen met zowel een voor- als een nameting.</p>'}</div>
    <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Voormeting</th><th>Nameting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
 };
 function exportEffect(){

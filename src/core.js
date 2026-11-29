@@ -13,15 +13,18 @@ const KEY = DEV ? 'rekenkracht-dev-staat' : 'rekenvel-v1';
 const OUTBOX = 'rekenvel-outbox';
 const IDLE_MS = 90*1000;
 
+// ref = waar het niveau ongeveer op aansluit. Voor groep 3–6 bestaan geen referentieniveaus (1F is het fundamentele
+// niveau voor eind groep 8), daarom staat daar de groep. De niveaus zijn nog niet statistisch geijkt: de app zegt
+// "oefent op 2F-niveau", niet "heeft 2F".
 const NIVEAUS = [
-  {n:1,ref:'Start',titel:'Tellen en rekenen tot 20',  sub:'Getallen tot 20 en 100, plus en min, geld en klok, patronen'},
-  {n:2,ref:'Basis',titel:'Tafels en getallen tot 1000',sub:'Tafels, eerlijk verdelen, meten en tijd, eenvoudige tabellen'},
-  {n:3,ref:'Basis',titel:'Cijferen en eerste breuken', sub:'Onder elkaar rekenen, delen, breuken, omtrek en staafgrafieken'},
-  {n:4,ref:'Naar 1F',titel:'Op weg naar 1F',          sub:'Grote getallen, kommagetallen, verhoudingstabel, schaal en eenheden'},
+  {n:1,ref:'Groep 3',titel:'Tellen en rekenen tot 20',  sub:'Getallen tot 20 en 100, plus en min, geld en klok, patronen'},
+  {n:2,ref:'Groep 4',titel:'Tafels en getallen tot 1000',sub:'Tafels, eerlijk verdelen, meten en tijd, eenvoudige tabellen'},
+  {n:3,ref:'Groep 5',titel:'Cijferen en eerste breuken', sub:'Onder elkaar rekenen, delen, breuken, omtrek en staafgrafieken'},
+  {n:4,ref:'Groep 6',titel:'Op weg naar 1F',          sub:'Grote getallen, kommagetallen, verhoudingstabel, schaal en eenheden'},
   {n:5,ref:'1F',titel:'Basis op orde',       sub:'Hele getallen, eenvoudige breuken en procenten, maten en tabellen'},
   {n:6,ref:'1S',titel:'Stevige basis',       sub:'Kommagetallen, verhoudingstabellen, oppervlakte en grafieken'},
   {n:7,ref:'1S → 2F',titel:'Op weg naar 2F', sub:'Procenten, schaal, eenheden omrekenen en formules in woorden'},
-  {n:8,ref:'2F',titel:'Niveau 2F',           sub:'Alles wat je nodig hebt voor de rekentoets 2F'},
+  {n:8,ref:'2F',titel:'Niveau 2F',           sub:'Alle onderdelen van het 2F-niveau door elkaar'},
   {n:9,ref:'2F → 3F',titel:'Op weg naar 3F', sub:'Procentuele verandering, snelheid, inhoud en negatieve getallen'},
   {n:10,ref:'3F',titel:'3F in aanloop',      sub:'Groeifactoren, Pythagoras, machten en formules'},
   {n:11,ref:'3F',titel:'3F basis',           sub:'Rente, indexcijfers, gelijkvormigheid en statistiek'},

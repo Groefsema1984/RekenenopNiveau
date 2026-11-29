@@ -1,7 +1,7 @@
 # Rekenen op Niveau: handleiding voor de docent
 
 Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau. Twaalf niveaus.
-Niveau 1–4 = groep 3–6, niveau 5 = groep 7 (1F), niveau 6 = groep 8 (1S), niveau 7–12 = klas 1–6 vwo. Niveau 8 is 2F, niveau 12 is 3F.
+Niveau 1–4 = groep 3–6, niveau 5 = groep 7 (oefent op 1F-niveau), niveau 6 = groep 8 (1S-niveau), niveau 7–12 = klas 1–6 vwo. Niveau 8 oefent op 2F-niveau, niveau 12 op 3F-niveau. De niveaus zijn nog niet statistisch geijkt: een gehaald niveau is een indicatie, geen officieel referentieniveau. Zie [VERANTWOORDING.md](VERANTWOORDING.md).
 Het doel hangt af van het schooltype: vmbo tot niveau 8, havo tot niveau 11, vwo tot niveau 12.
 
 De vormgeving past zich aan het niveau aan: op niveau 1–4 grotere tekst en knoppen, korte zinnen en plaatjes (rekenrek, klok, munten, blokjes, beeldgrafieken). De rekenmachine is uit op niveau 1–6 en wordt vanaf niveau 7 per opgave bepaald.
@@ -9,9 +9,9 @@ De vormgeving past zich aan het niveau aan: op niveau 1–4 grotere tekst en kno
 ## Voor leerlingen
 1. Open de app op de iPad. Tip: Deel › Zet op beginscherm.
 2. Kies "Nieuw account": vul je naam in en kies je groep of klas (vanaf klas 1 met vmbo, havo of vwo). Je krijgt een **leerling-ID** en een **6-cijferige herstelcode**. Schrijf die op.
-3. Daarna maak je de **instaptoets** (16 opgaven). Die begint op het niveau van je groep of klas (groep 3 op niveau 1, groep 8 op niveau 6, klas 2 havo op niveau 7, …) en past zich per vraag aan: na een fout een niveau lager, na twee goed achter elkaar een niveau hoger.
+3. Daarna maak je de **instaptoets** (20 opgaven, waar mogelijk open vragen; een goed antwoord met *Gok* telt half). Die begint op het niveau van je groep of klas (groep 3 op niveau 1, groep 8 op niveau 6, klas 2 havo op niveau 7, …) en past zich per vraag aan: na een fout een niveau lager, na twee goed achter elkaar een niveau hoger.
 4. Oefen met "Verder oefenen". Bij elk antwoord kies je **Zeker!** of **Gok?**. Een fout antwoord geeft uitleg, een uitwerking en daarna een spiegelvraag.
-5. Staan alle vier domeinen op 80%, dan gaat de **rekentoets** open. Haal je die (elk domein en het totaal ≥ 80%), dan ga je naar het volgende niveau.
+5. Staan alle vier domeinen op 80%, dan gaat de **rekentoets** open (6 opgaven per domein). Per domein is 80% goed gehaald. Zit je in een domein net onder de grens (4 van 6), dan krijg je daar 4 extra opgaven en haal je het met 70% over alle opgaven van dat domein. Haal je alle domeinen, dan ga je naar het volgende niveau.
 6. Van groep of klas gewisseld? Via het account-scherm › *groep of klas wijzigen*.
 7. Op een ander apparaat: kies "Ik heb al een account" en vul je ID en herstelcode in.
 
@@ -28,7 +28,12 @@ De vormgeving past zich aan het niveau aan: op niveau 1–4 grotere tekst en kno
 ## Hoe het adaptief werkt
 - Elk leerdoel begint met een gewone opgave. Gaat die fout, dan krijgt de leerling een uitgewerkt voorbeeld (trede 1) en daarna een voorbeeld met één open stap (trede 2).
 - Fouten komen in de **foutenbank** en keren terug (na een paar opgaven, na 1 dag en na 3 dagen). *Zeker én fout* komt het vaakst terug.
+- **Hintladder:** bij een fout op een open vraag krijgt de leerling eerst een hint (de denkfout die bij zijn antwoord past, of de eerste stap) en nog één poging. Pas daarna komen de andere uitleg en de uitwerking. Goed na een hint telt minder zwaar en de opgave komt terug in de foutenbank.
+- **Model bij vastlopen:** na een fout staat bij de volgende opgave van dat leerdoel het model (strook, getallenlijn, verhoudingstabel) er meteen bij.
+- **Beheersing:** een goed antwoord bij meerkeuze telt voor 60% (gokkans). Een leerdoel met een open vorm geldt pas als beheerst na minstens één goed open antwoord. Eén fout gooit een beheerst leerdoel niet meer meteen ver terug.
+- **Vastgelopen:** zijn 7 of meer van de laatste 10 zelfstandige opgaven fout, dan komen bij de zwakste leerdoelen de uitgewerkte voorbeelden terug en krijgt de docent een signaal.
 - Is een leerling na 24 opgaven op een niveau onder de 40% goed, dan gaat het niveau één omlaag.
+- **Profiel per domein:** de instaptoets geeft per domein een indicatie. Zit een domein lager dan het startniveau, dan krijgt de leerling daar in het begin vaker opgaven van dat lagere niveau.
 - De rekenmachine verschijnt alleen bij opgaven waarbij hij in de rekentoets ook mag.
 
 ## Docentenscherm
@@ -39,6 +44,9 @@ Klik rechtsboven op **Docent** en vul de docentcode uit `Code.gs` in. Je ziet da
 - een schakelaar om de rekentoets per klas vrij te geven of dicht te zetten;
 - **Denkfouten**: fouten gegroepeerd per misconceptie (bijvoorbeeld "delen door het verkeerde geheel"), met een tip voor een mini-instructie;
 - **Analyse van de vragen**: per leerdoel het percentage goed bij de eerste poging en het percentage zeker-fout, met een signaal (te makkelijk / te moeilijk);
+- **Signalen** per leerling: een week niet geoefend, vastgelopen, of snel klikken zonder te lezen (5 van de laatste 10 antwoorden binnen 3 seconden én fout);
+- **Opdracht voor de klas:** kies bij een klas een niveau, domein of leerdoel, een aantal opgaven en een einddatum. Leerlingen zien de opdracht bovenaan hun dashboard. Tip: zet een opdracht klaar bij het blok dat de klas nu in de methode heeft;
+- per leerling ook het profiel per domein uit de instaptoets, het tempo bij automatiseren (tafels, sommen tot 20), hulpmiddelen en opdrachten;
 - export naar CSV.
 
 ## Google Sheet
@@ -46,15 +54,15 @@ Klik rechtsboven op **Docent** en vul de docentcode uit `Code.gs` in. Je ziet da
 - **Voortgang**: beheersing per niveau en domein.
 - **Foutenlog**: elke fout, met zeker/gok en fouttype.
 - **Toetsen**: instaptoetsen en rekentoetsen.
-- **Logboek**: nieuwe accounts, herstelpogingen en niveauwissels.
+- **Logboek**: nieuwe accounts, herstelpogingen, niveauwissels en signalen.
 
 Na een wijziging in Code.gs: Implementeren › Implementaties beheren › bewerken › Nieuwe versie (de URL blijft dan hetzelfde).
 
 ## Automatische kwaliteitscontrole van de opgaven
 Na elke gemaakte opgave stuurt de app een klein gegeven naar de Sheet: welk opgavesjabloon (leerdoel + vraagvorm), goed of fout, Zeker of Gok, hoe lang het duurde, of de leerling afhaakte, en of de leerling op dat onderdeel sterk is. In het tabblad **Sjablonen** telt Code.gs dit op.
 
-Vanaf 30 pogingen beoordeelt het systeem elk sjabloon:
-- **Geblokkeerd** als bijna iedereen hem fout maakt (minder dan 15% goed), als meer dan 25% afhaakt, als het gemiddeld langer dan 5 minuten duurt, als ook sterke leerlingen hem vaak fout maken, of als sterke leerlingen het slechter doen dan zwakke. De app biedt een geblokkeerd sjabloon dan niet meer aan (een leerdoel blijft altijd bereikbaar via de andere vormen).
+Vanaf 30 pogingen beoordeelt het systeem elk sjabloon. Automatisch blokkeren staat uit (`CFG.ITEM_AUTOBLOK: false`): een sjabloon dat slecht lijkt te werken krijgt de status **Verdacht** en wordt nog wel aangeboden. Bekijk hem zelf of laat een vakgenoot kijken, en kies **Blokkeer** als hij echt niet deugt. Reden: in een pilot zijn de aantallen klein, en 'sterk' wordt gemeten met de app zelf.
+- **Verdacht** als bijna iedereen hem fout maakt (minder dan 15% goed), als meer dan 25% afhaakt, als het gemiddeld langer dan 5 minuten duurt, als ook sterke leerlingen hem vaak fout maken, of als sterke leerlingen het slechter doen dan zwakke. De app biedt een geblokkeerd sjabloon dan niet meer aan (een leerdoel blijft altijd bereikbaar via de andere vormen).
 - **Werkt goed** als hij duidelijk onderscheid maakt tussen sterke en zwakke leerlingen. Die vorm komt vaker aan bod.
 
 In het docentscherm › *Analyse van de vragen* zie je de lijst met reden. Met **Herstel** geef je een sjabloon weer vrij, met **Blokkeer** zet je hem zelf uit. De grenzen staan bovenaan in Code.gs (CFG.ITEM_…) en kun je daar aanpassen.
@@ -77,21 +85,22 @@ Het ontwikkelaarsprofiel staat apart opgeslagen. Een leerlingaccount op hetzelfd
 Bij elk uitgewerkt voorbeeld staat naast de goede aanpak ook de meest gemaakte denkfout ("Zo gaat het vaak mis"). Goed en fout vergelijken helpt leerlingen de kern te zien.
 
 ## Voor ouders (menu Ouders)
-Een weekoverzicht: oefentijd, wat goed gaat, wat nog moeite kost en een concrete tip voor thuis. Te printen, als pdf te bewaren of als tekst te kopiëren. Er worden geen extra persoonsgegevens gevraagd.
+Een weekoverzicht: oefentijd, per domein in woorden (stevig, op weg, in opbouw) in plaats van percentages, wat goed gaat, wat nog moeite kost, een concrete tip voor thuis en wat ouders beter niet doen (bijvoorbeeld meteen cijferen als de school nog hoofdrekenen oefent). Te printen, als pdf te bewaren of als tekst te kopiëren. Er worden geen extra persoonsgegevens gevraagd.
 
 ## Instructiegroepjes (docentendashboard)
 Onder *Denkfouten* staat een voorstel voor instructiegroepjes: leerlingen met dezelfde denkfout bij elkaar, met een tip voor de mini-instructie. Daaronder per leerling de eigen denkfouten.
 
 ## Oefentoetsen (menu Oefentoets)
-Doorstroomtoets groep 8 (1F/1S, 24 opgaven, 45 min, zonder rekenmachine), rekentoets 2F (30 opgaven, 60 min) en 3F (30 opgaven, 75 min). Met klok en zonder uitleg tussendoor; daarna score per domein en de fouten nabespreken. Een oefentoets verandert het niveau niet.
+Doorstroomtoets groep 8 (1F/1S, 24 opgaven, 45 min, zonder rekenmachine), oefentoets op 2F-niveau (30 opgaven, 60 min) en op 3F-niveau (30 opgaven, 75 min). De verplichte rekentoets in het vo bestaat niet meer; deze toetsen zijn oefening op dat niveau. Met vaste tijd (de klok is verborgen tot de leerling hem aanzet, de laatste 5 minuten altijd zichtbaar) en zonder uitleg tussendoor; daarna score per domein en de fouten nabespreken. Een oefentoets verandert het niveau niet.
 
 ## Offline en rustige modus
 - Zet de app op het beginscherm: hij werkt dan ook zonder internet. Antwoorden worden bewaard en later verstuurd. Een nieuwe versie komt vanzelf door zodra er weer internet is.
+- *Account › Tafelkaart als hulpmiddel*: bij het oefenen (niet bij toetsen) een tafelkaart op niveaus zonder rekenmachine, zoals het Protocol ERWD voor leerlingen met dyscalculie toestaat. De docent ziet dat hij aan staat.
 - *Account › Rustige modus*: meer ruimte tussen regels en woorden, geen bewegingen of foto's, en 50% extra tijd bij oefentoetsen en metingen. Bedoeld voor leerlingen met dyscalculie, dyslexie of die snel overprikkeld raken.
 
 ## Effectmeting (voor de pilot)
 - Leerling: *Oefentoets › Voor- en nameting*. De voormeting meet op het huidige niveau (20 opgaven, 30 min). De nameting gebruikt precies dezelfde soorten opgaven met andere getallen, liefst na minstens 4 weken.
-- Docent: knop **Effectmeting** in het dashboard. Per leerling voor, na en verschil; voor de groep de gemiddelde winst en de effectgrootte (d). Export naar CSV.
+- Docent: knop **Effectmeting** in het dashboard. Per leerling voor, na en verschil; voor de groep de gemiddelde winst en de effectgrootte d (winst gedeeld door de spreiding van de voormeting). Een jaar gewoon rekenonderwijs geeft vaak al rond 0,4. Export naar CSV.
 - Tip: laat een vergelijkingsklas dezelfde metingen maken zonder de app; dan zie je het effect van de app los van de gewone groei.
 
 ## Voorleesstem Roos (ElevenLabs)
@@ -108,3 +117,12 @@ De vragenbank telt nu 251 leerdoelen (was 196). Niveau 1–5 hebben elk minstens
 Voor leerlingen die al bezig waren, tellen de nieuwe leerdoelen pas mee in hun percentage zodra ze die geoefend hebben. Hun voortgang zakt dus niet door de uitbreiding.
 
 **Oefentoets doorstroomtoets.** Deze volgt de toetswijzer van de doorstroomtoets (Staatscourant 2023, nr. 33376). Getallen telt voor ongeveer 35%, verhoudingen voor 25%, meten en meetkunde voor 25% en verbanden voor 15%. De helft van de opgaven is op 1F-niveau en de helft op 1S-niveau. Ongeveer een kwart zijn kale sommen, de rest contextopgaven. Een rekenmachine mag niet, kladpapier wel. De uitslag toont naast de domeinen een score voor 1F en voor 1S. De echte toets maakt geen grens bekend, dus de app geeft een indicatie bij 70% goed.
+
+
+## Kwaliteit en vakexpertise (update 29-11-2026)
+Uitgevoerd naar aanleiding van het kwaliteitsadvies. De onderbouwing (slaagkansen, plaatsing, wat de app wel en niet kan) staat in [VERANTWOORDING.md](VERANTWOORDING.md).
+- Rekentoets met doortoetsen, instaptoets van 20 vragen met profiel per domein, hintladder, model bij vastlopen, signalen, opdrachten, tafelkaart, verborgen klok.
+- Vier nieuwe strategieopgaven (handig rekenen): compenseren (niveau 2), keer met splitsen en aanvullen bij aftrekken (niveau 3), procenten met een ankerbreuk (niveau 5).
+- Handelingsniveau (concreet, model, formeel) per leerdoel, af te stellen in `src/didactiek.js` (lijst HANDELING).
+- Betere kleurcontrast (knoppen voldoen aan WCAG AA), tekstalternatief bij figuren, schermlezer leest feedback voor.
+- **Code.gs is gewijzigd** (signalen, opdrachten, effectgrootte, 'Verdacht' in plaats van automatisch blokkeren): implementeer een nieuwe versie en zet je eigen DOCENT_CODE terug.

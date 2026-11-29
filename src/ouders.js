@@ -21,6 +21,31 @@ const THUISTIP = {
   formules:['Zoek patronen: 2, 4, 6, 8, wat komt daarna? Of bij een taxi: starttarief plus een bedrag per kilometer.','Maak een eigen regel: "zakgeld = 2 euro plus 50 cent per klusje". Hoeveel bij 5 klusjes?'],
   statistiek:['Bereken samen het gemiddelde van een paar cijfers of van de punten bij een spelletje.','Doe een kleine enquête in de familie en maak er een staafgrafiek van.'],
 };
+// Wat ouders beter niet doen: scholen leren eerst handig rekenen en met modellen. Een andere manier (vaak het cijferen
+// van vroeger) kan verwarren. Per onderdeel één zin, in de taal die scholen ook gebruiken.
+const NIET_DOEN = {
+  getalbegrip:'Laat het tellen niet over aan de vingers alleen; leg dingen in groepjes van 5 en 10.',
+  bewerkingen:'Leer niet meteen onder elkaar rekenen (cijferen) als de school nog hoofdrekenen oefent. Vraag liever: hoe zou jij het in stukjes doen?',
+  breuken:'Leer geen trucjes als "kruiselings vermenigvuldigen" zonder plaatje. Teken liever een reep of pizza.',
+  komma:'Zeg niet "het langste getal is het grootst": 2,5 is groter dan 2,45.',
+  negatief:'Leer geen regel als "min en min is plus" zonder getallenlijn erbij.',
+  vtabel:'Reken niet meteen met kruislings vermenigvuldigen. De verhoudingstabel die school gebruikt is overzichtelijker.',
+  schaal:'Laat niet alleen de formule onthouden; meet echt op een kaart.',
+  procent:'Grijp niet meteen naar de rekenmachine. 10%, 25% en 50% kun je uit het hoofd: dat is de basis.',
+  pverandering:'Tel percentages niet zomaar op: 10% erbij en dan 10% eraf is niet hetzelfde als niets.',
+  groei:'Gebruik niet alleen de formule; reken eerst een paar jaar stap voor stap uit.',
+  eenheden:'Leer niet alleen "komma drie plaatsen opschuiven"; vraag hoeveel gram er in een kilo gaan.',
+  tijd:'Kijk niet alleen op de digitale klok; oefen juist ook de wijzerklok.',
+  oppervlak:'Laat omtrek en oppervlakte niet door elkaar lopen: omtrek is de rand, oppervlakte is de vloer.',
+  inhoud:'Reken niet alleen met formules; vul echt bakjes met water.',
+  meetkunde:'Niet voorzeggen hoe het eruitziet; laat het eerst zelf bouwen of tekenen.',
+  tabellen:'Lees de tabel niet voor; laat je kind zelf de rij en de kolom zoeken.',
+  grafieken:'Vertel niet meteen wat de grafiek betekent; vraag eerst wat er op de assen staat.',
+  formules:'Begin niet met letters; eerst in woorden, dan pas een formule.',
+  statistiek:'Leer het gemiddelde niet alleen als trucje; vraag wat het betekent.',
+};
+// In woorden in plaats van percentages: ouders zien inzet en groei, geen cijfer dat zorgen geeft.
+const stand = b => b>=80?'stevig':b>=50?'op weg':b>0?'in opbouw':'nog niet geoefend';
 function weekBegin(d=new Date()){ const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); const dn=t.getDay()||7; t.setDate(t.getDate()-dn+1); return t.getTime() }
 function ouderData(){
   const wb=weekBegin(); const n=S.niv;
@@ -38,23 +63,26 @@ function ouderTekst(o){
   const naam=S.naam.split(' ')[0];
   const r=[`Rekenen op Niveau · weekoverzicht van ${naam} (${S.klas}), week van ${new Date(weekBegin()).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}`,'',
     `Niveau ${o.n}${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' ('+NIVEAUS[o.n-1].ref+')':''}. Deze week ${o.min} minuten geoefend aan ${o.geoefend} onderwerpen.`,
-    'Per domein: '+o.dom.map(x=>`${x.d.naam} ${x.b}%`).join(', ')+'.',''];
+    'Per domein: '+o.dom.map(x=>`${x.d.naam}: ${stand(x.b)}`).join(', ')+'.',''];
   r.push('Gaat goed: '+(o.sterk.length?o.sterk.map(s=>subVan(s.dom,s.sub).naam).join(', '):'nog niets duidelijk sterk deze week; meer oefenen helpt.'));
   r.push('Kost nog moeite: '+(o.moeite.length?o.moeite.map(s=>subVan(s.dom,s.sub).naam).join(', '):'niets opvallends.'));
   const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null; if(tip) r.push('','Tip voor thuis: '+tip[S.niv<=6?0:1]);
+  const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null; if(niet) r.push('Doe liever niet: '+niet);
   return r.join('\n');
 }
 SCHERMEN.ouders=function(){
   const o=ouderData(), naam=esc(S.naam.split(' ')[0]);
   const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null;
-  const chip=s=>`<li><b style="color:${DOM[s.dom].k}">${esc(subVan(s.dom,s.sub).naam)}</b> <span class="zacht">${esc(DOM[s.dom].naam)} · ${s.gem}%</span></li>`;
+  const chip=s=>`<li><b style="color:${DOM[s.dom].k}">${esc(subVan(s.dom,s.sub).naam)}</b> <span class="zacht">${esc(DOM[s.dom].naam)}</span></li>`;
+  const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null;
   return `<div class="wrap smal ouders"><div class="top"><h1>Voor ouders</h1><span class="chip">Week van ${new Date(weekBegin()).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}</span></div>
    <div class="kaart"><p style="margin-top:0">Dit is het weekoverzicht van <b>${naam}</b> (${esc(S.klas)}), nu op <b>niveau ${o.n}</b>${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' · '+esc(NIVEAUS[o.n-1].ref):''}.</p>
     <div class="statstrook"><div><b>${o.min}</b><span>minuten deze week</span></div><div><b>${o.geoefend}</b><span>onderwerpen geoefend</span></div><div><b>${o.fbNieuw}</b><span>nieuwe fouten om te herhalen</span></div></div>
-    <div style="margin-top:14px">${o.dom.map(x=>`<div class="minirij"><span>${esc(x.d.kort||x.d.naam)}</span>${balk(x.b,x.d.k)}<b>${x.b}%</b></div>`).join('')}</div></div>
+    <div style="margin-top:14px">${o.dom.map(x=>`<div class="minirij"><span>${esc(x.d.kort||x.d.naam)}</span>${balk(x.b,x.d.k)}<b>${stand(x.b)}</b></div>`).join('')}</div></div>
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
     <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
-   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p><p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Vraag vooral: "Hoe heb je dat bedacht?"</p></div>`:''}
+   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Vraag vooral: "Hoe heb je dat bedacht?" Rekent uw kind anders dan u gewend bent? Laat het uitleggen; de school leert vaak eerst een andere, handige manier.</p></div>`:''}
+   <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
 };
 function ouderKopieer(){ const t=ouderTekst(ouderData()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>melding('Gekopieerd. Plak het in een mail of app.')).catch(()=>{ prompt('Kopieer deze tekst:',t) }) }

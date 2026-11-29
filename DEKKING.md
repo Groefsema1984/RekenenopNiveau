@@ -1,14 +1,14 @@
 # Dekking van het Referentiekader rekenen
 
-Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextopgave in rekentoetsstijl.
+Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextopgave in rekentoetsstijl.
 
 | Niveau | Referentie | Getallen | Verhoudingen | Meten en meetkunde | Verbanden |
 |---|---|---|---|---|---|
-| 1 | Start | 7 | 3 | 4 | 4 |
-| 2 | Basis | 5 | 3 | 6 | 4 |
-| 3 | Basis | 7 | 4 | 5 | 3 |
-| 4 | Naar 1F | 5 | 3 | 5 | 5 |
-| 5 | 1F | 8 | 5 | 6 | 4 |
+| 1 | Groep 3 | 7 | 3 | 4 | 4 |
+| 2 | Groep 4 | 6 | 3 | 6 | 4 |
+| 3 | Groep 5 | 9 | 4 | 5 | 3 |
+| 4 | Groep 6 | 5 | 3 | 5 | 5 |
+| 5 | 1F | 8 | 6 | 6 | 4 |
 | 6 | 1S | 10 | 5 | 6 | 4 |
 | 7 | 1S → 2F | 5 | 9 | 6 | 4 |
 | 8 | 2F | 5 | 6 | 8 | 6 |
@@ -24,7 +24,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextop
 - **Meten en meetkunde** – Meten en meetkunde: meten en eenheden, tijd en geld, omtrek/oppervlakte/inhoud, meetkunde (Pythagoras, gelijkvormigheid)
 - **Verbanden** – Verbanden: tabellen, grafieken en diagrammen, formules, statistiek
 
-## Niveau 1 · Start · Tellen en rekenen tot 20
+## Niveau 1 · Groep 3 · Tellen en rekenen tot 20
 
 **Getallen**
 
@@ -56,7 +56,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextop
 - Een beeldgrafiek lezen _(Grafieken)_
 - Dagen van de week _(Tabellen)_
 
-## Niveau 2 · Basis · Tafels en getallen tot 1000
+## Niveau 2 · Groep 4 · Tafels en getallen tot 1000
 
 **Getallen**
 
@@ -65,6 +65,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextop
 - Getallen tot 1000: honderdtallen, tientallen, eenheden _(Getalbegrip)_
 - De helft van … _(Breuken)_
 - Hoeveel scheelt het? _(Bewerkingen)_
+- Handig rekenen: compenseren _(Bewerkingen)_
 
 **Verhoudingen**
 
@@ -88,7 +89,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextop
 - Een staaf aflezen _(Grafieken)_
 - Kalender: over een week _(Tabellen)_
 
-## Niveau 3 · Basis · Cijferen en eerste breuken
+## Niveau 3 · Groep 5 · Cijferen en eerste breuken
 
 **Getallen**
 
@@ -99,6 +100,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextop
 - Wat is een cijfer waard? _(Getalbegrip)_
 - Welk stuk is groter? _(Breuken)_
 - Geld met een komma: wisselgeld _(Kommagetallen)_
+- Handig rekenen: keer met splitsen _(Bewerkingen)_
+- Handig rekenen: aanvullen bij aftrekken _(Bewerkingen)_
 
 **Verhoudingen**
 
@@ -121,7 +124,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextop
 - Een rooster of dienstregeling lezen _(Tabellen)_
 - Getallenrijen voortzetten _(Formules)_
 
-## Niveau 4 · Naar 1F · Op weg naar 1F
+## Niveau 4 · Groep 6 · Op weg naar 1F
 
 **Getallen**
 
@@ -173,6 +176,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextop
 - Eerlijk verdelen in een verhouding _(Verhoudingstabel)_
 - Schaal 1 : 50.000 op de wandelkaart _(Schaal en snelheid)_
 - ★ Toetsopgave: aanbieding uit een folder _(Verhoudingstabel)_
+- Handig rekenen: procenten met een ankerbreuk _(Procenten)_
 
 **Meten en meetkunde**
 
