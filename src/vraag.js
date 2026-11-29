@@ -78,7 +78,7 @@ function contrastHtml(it){
 }
 function invoerVak(id,e,extra=''){
   const pre=e==='€'?'<span class="eh">€</span>':''; const post=e&&e!=='€'?`<span class="eh">${esc(e)}</span>`:'';
-  return `<div class="reken">${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" ${extra}>${post}</div>`;
+  return `<div class="reken">${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}</div>`;
 }
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';

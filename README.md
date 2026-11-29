@@ -5,7 +5,7 @@ Twaalf niveaus, voor de iPad:
 
 | Niveau | Doelgroep | Referentie |
 |---|---|---|
-| 1–4 | groep 3 t/m 6 | op weg naar 1F |
+| 1–4 | groep 3 t/m 6 | kerndoelen groep 3–6 (geen referentieniveau) |
 | 5 | groep 7 | 1F |
 | 6 | groep 8 | 1S |
 | 7–12 | klas 1 t/m 6 (vmbo tot niveau 8, havo tot 11, vwo tot 12) | 2F (niveau 8) tot 3F (niveau 12) |

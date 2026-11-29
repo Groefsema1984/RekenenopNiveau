@@ -281,3 +281,15 @@ body.rustig *,body.rustig *::before,body.rustig *::after{animation:none!importan
 body.rustig .optie{line-height:1.5}
 body.rustig .woord{text-decoration-style:solid}
 .kaart .statstrook{margin:0 0 4px;box-shadow:none}.kaart .statstrook b{display:block;font:800 26px/1.15 var(--kop)}.kaart .statstrook span{display:block;font-size:14px;color:var(--zacht)}
+.fb.hint{background:color-mix(in srgb,var(--acc) 10%,var(--kaart));border-left:5px solid var(--acc)}
+
+/* ----- toegankelijkheid (WCAG AA): knoppen en tekst in --knop halen minstens 4,5:1; in nachtmodus donkere tekst op lichte knop ----- */
+body.th-nacht .knop:not(.zacht){color:#171c24}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+td .chip{background:var(--kaart);color:var(--ink);border-color:var(--lijn);backdrop-filter:none;font-size:12px;padding:3px 9px;margin:1px 0}
+td .chip.rood{background:color-mix(in srgb,var(--fout) 10%,var(--kaart));color:var(--fout);border-color:color-mix(in srgb,var(--fout) 35%,var(--kaart))}
+td .chip.zacht{color:var(--zacht)}
+.toetsklok{cursor:pointer}
+.modelsteun{border-left:5px solid var(--acc)}
+.kaart.opdracht{margin-bottom:16px;border-left:5px solid var(--knop)}

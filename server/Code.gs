@@ -35,7 +35,11 @@ const CFG = {
   ITEM_P_MIN: 0.15,                     // minder dan 15% goed: bijna iedereen fout → blokkeren
   ITEM_SKIP_MAX: 0.25,                  // meer dan 25% overgeslagen/vastgelopen → blokkeren
   ITEM_TIJD_MAX: 300,                   // gemiddeld langer dan 5 minuten → blokkeren
-  ITEM_STERK_MIN: 0.30                  // sterke leerlingen minder dan 30% goed → blokkeren
+  ITEM_STERK_MIN: 0.30,                 // sterke leerlingen minder dan 30% goed → blokkeren
+  // false = niet automatisch blokkeren, alleen markeren als 'Verdacht' zodat een docent of vakgenoot beslist.
+  // Met de kleine aantallen van een pilot (en 'sterk' gemeten met de app zelf) is automatisch blokkeren te riskant.
+  ITEM_AUTOBLOK: false,
+  SIGNAAL_DAGEN: 14                     // signalen (vastgelopen, snel klikken) zo lang tonen in het docentenscherm
 };
 
 const DOMEINEN = { G: 'Getallen', V: 'Verhoudingen', M: 'Meten en meetkunde', B: 'Verbanden' };
@@ -240,8 +244,21 @@ function overzicht_(d) {
   // hardnekkigste fouten per klas: opgaven die het vaakst "zeker én fout" zijn
   const top = topFouten_(d.klas);
   const topmisc = topMisc_(d.klas);
+  const sig = signalen_();
+  leerlingen.forEach(function (o) { o.Signalen = sig[String(o['Leerling-ID']).toUpperCase()] || []; });
   const inst = {}; CFG.KLASSEN.forEach(function (k) { inst[k] = klasInst_(k); });
   return { ok: true, klassen: CFG.KLASSEN, leerlingen: leerlingen, topfouten: top, topmisc: topmisc, klasinst: inst };
+}
+
+/** Signalen uit het Logboek van de laatste CFG.SIGNAAL_DAGEN dagen, per leerling-ID: [{tijd, tekst}]. */
+function signalen_() {
+  const b = sheet_('Logboek'); if (!b) return {}; const n = b.getLastRow() - 1; if (n <= 0) return {};
+  const van = Math.max(2, b.getLastRow() - 3000 + 1); const grens = Date.now() - CFG.SIGNAAL_DAGEN * 864e5; const uit = {};
+  b.getRange(van, 1, b.getLastRow() - van + 1, 6).getValues().forEach(function (x) {
+    if (x[4] !== 'signaal') return; const t = x[0] instanceof Date ? x[0].getTime() : Number(x[0]); if (!(t >= grens)) return;
+    const id = String(x[1]).toUpperCase(); (uit[id] = uit[id] || []).push({ tijd: t, tekst: String(x[5]) });
+  });
+  return uit;
 }
 
 /** Detail van één leerling: volledige staat + zijn/haar fouten en toetsen uit de logs. */
@@ -257,7 +274,7 @@ function leerling_(d) {
 
 /**
  * Instelling per klas: startniveau, hoogst toegestane niveau, rekenmachine-modus en of de toets vrij is.
- * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true }
+ * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true, opdracht?:{titel, niv, dom?, sub?, ld?, tot} | null }
  */
 function klasinstelling_(d) {
   checkDocent_(d);
@@ -266,7 +283,9 @@ function klasinstelling_(d) {
   const oud = klasInst_(d.klas);
   const start = NIVEAUS.indexOf(Number(d.start)) >= 0 ? Number(d.start) : oud.start;
   const max = NIVEAUS.indexOf(Number(d.max)) >= 0 ? Math.max(Number(d.max), start) : Math.max(oud.max, start);
-  alle[d.klas] = { start: start, max: max, toetsVrij: d.toetsVrij !== false };
+  const toetsVrij = d.toetsVrij === undefined ? oud.toetsVrij : d.toetsVrij !== false;
+  const opdracht = d.opdracht === undefined ? (oud.opdracht || null) : schoonOpdracht_(d.opdracht);
+  alle[d.klas] = { start: start, max: max, toetsVrij: toetsVrij, opdracht: opdracht };
   PropertiesService.getScriptProperties().setProperty('KLASINST', JSON.stringify(alle));
   log_('', '', d.klas, 'klasinstelling', JSON.stringify(alle[d.klas]));
   return { ok: true, klasinst: alle[d.klas] };
@@ -281,12 +300,24 @@ function vrijgeven_(d) {
   return { ok: true };
 }
 
+// opdracht van de docent: alleen bekende velden, korte tekst, datum als 'jjjj-mm-dd'
+function schoonOpdracht_(o) {
+  if (!o || typeof o !== 'object') return null;
+  const niv = Number(o.niv); if (NIVEAUS.indexOf(niv) < 0) return null;
+  const r = { titel: tekst_(o.titel).slice(0, 80), niv: niv, gemaakt: Date.now() };
+  if (DOMEIN_IDS.indexOf(o.dom) >= 0) r.dom = o.dom;
+  if (o.sub) r.sub = String(o.sub).replace(/[^a-z]/g, '').slice(0, 20);
+  if (o.ld) r.ld = String(o.ld).replace(/[^A-Za-z0-9.]/g, '').slice(0, 40);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(o.tot || ''))) r.tot = String(o.tot);
+  r.n = Math.max(5, Math.min(40, Number(o.n) || 10));
+  return r;
+}
 function leesKlasInst_() {
   try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('KLASINST') || '{}'); } catch (e) { return {}; }
 }
 function klasInst_(klas) {
   const k = leesKlasInst_()[klas] || {};
-  return { start: k.start || startNiveau_(klas), max: k.max || 12, toetsVrij: k.toetsVrij !== false };
+  return { start: k.start || startNiveau_(klas), max: k.max || 12, toetsVrij: k.toetsVrij !== false, opdracht: k.opdracht || null };
 }
 
 // =====================================================================
@@ -320,6 +351,9 @@ function verwerkEvents_(r, events) {
       ok.push(eid);
     } else if (ev.t === 'item') {
       items.push(ev); ok.push(eid);
+    } else if (ev.t === 'signaal') {
+      log_(r.id, r.naam, r.klas, 'signaal', tekst_(ev.soort) + (ev.niveau ? ' · Niveau ' + num_(ev.niveau) : '') + (ev.pGoed !== undefined ? ' · ' + num_(ev.pGoed) + '% goed' : '') + (ev.leerdoelen ? ' · ' + tekst_(ev.leerdoelen) : ''));
+      ok.push(eid);
     } else if (ev.t === 'niveau') {
       log_(r.id, r.naam, r.klas, 'niveau', 'van ' + num_(ev.van) + ' naar ' + num_(ev.naar) + (ev.reden ? ' (' + tekst_(ev.reden) + ')' : ''));
       ok.push(eid);
@@ -377,7 +411,7 @@ function beoordeel_(x) {
   if (tijd > CFG.ITEM_TIJD_MAX) reden.push('duurt gemiddeld ' + Math.round(tijd / 60) + ' minuten');
   if (sN >= 10 && pS < CFG.ITEM_STERK_MIN) reden.push('ook sterke leerlingen fout (' + Math.round(pS * 100) + '% goed)');
   if (sN >= 10 && zN >= 10 && D < -0.1) reden.push('sterke leerlingen doen het slechter dan zwakke');
-  if (reden.length) { x[16] = 'Geblokkeerd'; x[17] = reden.join('; '); return; }
+  if (reden.length) { x[16] = CFG.ITEM_AUTOBLOK ? 'Geblokkeerd' : 'Verdacht'; x[17] = reden.join('; '); return; }
   if (D !== null && sN >= 10 && zN >= 10 && D >= 0.2 && p >= 0.3 && p <= 0.9) { x[16] = 'Werkt goed'; x[17] = 'onderscheidt goed tussen sterk en zwak'; return; }
   x[16] = 'Actief'; x[17] = p > 0.97 ? 'erg makkelijk' : '';
 }
@@ -526,7 +560,11 @@ function effect_(d) {
     const gem = paren.reduce(function (a, b) { return a + b; }, 0) / paren.length;
     const sd = Math.sqrt(paren.reduce(function (a, b) { return a + (b - gem) * (b - gem); }, 0) / Math.max(1, paren.length - 1));
     const voor = ll.filter(function (o) { return o.voor && o.na; }).map(function (o) { return o.voor.totaal; });
-    stat = { n: paren.length, voor: voor.reduce(function (a, b) { return a + b; }, 0) / voor.length, winst: gem, sd: sd, d: sd > 0 ? gem / sd : null,
+    // Effectgrootte: gemiddelde winst gedeeld door de spreiding van de VOORMETING (Cohen's d). De oude maat (winst gedeeld door
+    // de spreiding van de winst, 'dz') valt bij voor- en nameting vaak veel hoger uit; die geven we alleen ter informatie mee.
+    const gemV = voor.reduce(function (a, b) { return a + b; }, 0) / voor.length;
+    const sdV = Math.sqrt(voor.reduce(function (a, b) { return a + (b - gemV) * (b - gemV); }, 0) / Math.max(1, voor.length - 1));
+    stat = { n: paren.length, voor: gemV, winst: gem, sd: sd, sdVoor: sdV, d: sdV > 0 && paren.length >= 2 ? gem / sdV : null, dz: sd > 0 ? gem / sd : null,
       beter: paren.filter(function (x) { return x > 0; }).length };
   }
   return { ok: true, leerlingen: ll, stat: stat };

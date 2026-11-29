@@ -1,15 +1,16 @@
-// ===== Oefentoetsen onder toetsomstandigheden: doorstroomtoets groep 8, rekentoets 2F en 3F =====
+// ===== Oefentoetsen onder toetsomstandigheden: doorstroomtoets groep 8, oefentoets op 2F- en 3F-niveau =====
+// (De verplichte rekentoets in het vo bestaat niet meer; daarom heten de vo-toetsen 'oefentoets op 2F/3F-niveau'.)
 // Vaste tijd met klok, geen uitleg of hulp tijdens de toets, rekenmachine alleen waar dat in de echte toets mag.
 // Een oefentoets verandert het niveau niet en levert geen diploma op; fouten gaan wel naar de foutenbank.
 const EXAMENS=[
   {id:'doorstroom',naam:'Doorstroomtoets groep 8',ref:'1F/1S',niveaus:[5,6],n:24,min:45,rm:false,voor:'Voor groep 7 en 8',info:'Opgebouwd volgens de toetswijzer van de doorstroomtoets: ongeveer 35% getallen, 25% verhoudingen, 25% meten en meetkunde en 15% verbanden. Ongeveer een kwart zijn kale sommen, de rest contextopgaven. Je krijgt een uitslag voor 1F en voor 1S. Zonder rekenmachine; kladpapier mag.',
     verdeling:{G:.35,V:.25,M:.25,B:.15},kaalMin:.2,kaalMax:.35,refNiv:{5:'1F',6:'1S'}},
-  {id:'2F',naam:'Rekentoets 2F',ref:'2F',niveaus:[7,8],n:30,min:60,rm:true,voor:'Voor vmbo, havo en vwo onderbouw',info:'Contextopgaven op 2F-niveau. De rekenmachine mag alleen bij de opgaven waar dat in de echte toets ook mag.'},
-  {id:'3F',naam:'Rekentoets 3F',ref:'3F',niveaus:[10,11,12],n:30,min:75,rm:true,voor:'Voor havo en vwo bovenbouw',info:'Contextopgaven op 3F-niveau, met formules, grafieken en procentuele verandering.'},
+  {id:'2F',naam:'Oefentoets op 2F-niveau',ref:'2F',niveaus:[7,8],n:30,min:60,rm:true,voor:'Voor vmbo, havo en vwo onderbouw',info:'Contextopgaven op 2F-niveau. De rekenmachine mag alleen bij de opgaven met het rekenmachine-icoontje.'},
+  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11,12],n:30,min:75,rm:true,voor:'Voor havo en vwo bovenbouw',info:'Contextopgaven op 3F-niveau, met formules, grafieken en procentuele verandering.'},
 ];
 SCHERMEN.oefentoets=function(){
   const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
-  return `<div class="wrap smal"><div class="top"><h1>Oefentoets</h1></div><p class="zacht">Oefen onder toetsomstandigheden: met een klok, zonder uitleg tussendoor en zonder hulpmiddelen. Na afloop zie je je score per domein en bekijk je je fouten.</p>
+  return `<div class="wrap smal"><div class="top"><h1>Oefentoets</h1></div><p class="zacht">Oefen onder toetsomstandigheden: met een vaste tijd, zonder uitleg tussendoor en zonder hulpmiddelen. De klok is verborgen tot je hem zelf aanzet; in de laatste 5 minuten zie je hem altijd. Na afloop zie je je score per domein en bekijk je je fouten.</p>
    ${EXAMENS.map(e=>{ const l=laatste(e.id); return `<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">${esc(e.voor)} · ${e.ref}</span><h2 style="margin:6px 0">${esc(e.naam)}</h2><p>${esc(e.info)}</p><p class="zacht klein">${e.n} opgaven · ${Math.round(e.min*(S.rustig?1.5:1))} minuten${S.rustig?' (met extra tijd)':''}${l?` · vorige keer ${l.totaal}% (${datumKort(l.tijd)})`:''}</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefentoets('${e.id}')">Start oefentoets</button></div></div>` }).join('')}</div>`;
 };
 function maakToetsItems(niveaus,n,bron,rmMag=true){
@@ -47,14 +48,16 @@ function toetsKlokStart(){ clearInterval(toetsKlokTimer); toetsKlokTimer=setInte
 function toetsKlokTik(){
   if(!SES||!SES.eind){ clearInterval(toetsKlokTimer); return }
   const rest=Math.max(0,SES.eind-Date.now()); const el=$('#toetsKlok');
-  if(el){ const m=Math.floor(rest/60000), s=Math.floor(rest/1000)%60; el.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`; el.classList.toggle('bijna',rest<5*60000) }
+  // De klok staat standaard verborgen (tijdsdruk kan rekenangst versterken); de leerling kan hem zelf tonen.
+  // In de laatste 5 minuten is hij altijd zichtbaar.
+  if(el){ const m=Math.floor(rest/60000), s=Math.floor(rest/1000)%60; const zien=S.klokZien||rest<5*60000; el.textContent=zien?`⏱ ${m}:${String(s).padStart(2,'0')}`:'⏱ Toon tijd'; el.title=zien?'Tik om de klok te verbergen':'Tik om de resterende tijd te zien'; el.classList.toggle('bijna',rest<5*60000) }
   if(rest<=0&&SES.soort==='toets'){ clearInterval(toetsKlokTimer); melding('De tijd is om.');
     // niet-gemaakte opgaven tellen als fout
     for(let i=SES.antw.length;i<SES.items.length;i++){ SES.antw.push({it:SES.items[i],res:{goed:false,gegeven:'(niet gemaakt)',juist:'',zeker:null}}); SES.res.push(false) }
     SES.i=SES.n; eindeToets() }
 }
 const _naRenderToets=naRender;
-naRender=function(){ _naRenderToets(); try{ if(SES&&SES.eind&&SES.soort==='toets'){ const top=$('#qz .top'); if(top&&!$('#toetsKlok')) top.insertAdjacentHTML('beforeend','<span class="chip toetsklok" id="toetsKlok"></span>'); toetsKlokTik() } }catch(e){} };
+naRender=function(){ _naRenderToets(); try{ if(SES&&SES.eind&&SES.soort==='toets'){ const top=$('#qz .top'); if(top&&!$('#toetsKlok')) top.insertAdjacentHTML('beforeend','<button type="button" class="chip toetsklok" id="toetsKlok" onclick="S.klokZien=!S.klokZien;bewaar(false);toetsKlokTik()"></button>'); toetsKlokTik() } }catch(e){} };
 const _eindeToetsGewoon=eindeToets;
 eindeToets=function(){
   if(!SES||!SES.oefentoets&&!SES.meting) return _eindeToetsGewoon();
