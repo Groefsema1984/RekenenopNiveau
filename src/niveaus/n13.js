@@ -213,6 +213,44 @@ L({id:'X5.folder',niv:5,dom:'V',sub:'vtabel',naam:'Toetsopgave: aanbieding uit e
   anders:v=>`Zet de ${v.n} stuks in groepjes van 3. In elk vol groepje is er één gratis. Wat je over hebt, betaal je gewoon.`
 });
 
+// ================= kale opgaven niveau 5–6 (doorstroomtoets: 20–35% van de opgaven is kaal) =================
+L({id:'G05.keersom',niv:5,dom:'G',sub:'bewerkingen',naam:'Kaal rekenen: vermenigvuldigen',kaal:true,
+  uitleg:'Splits het tweede getal: 47 × 23 = 47 × 20 + 47 × 3 = 940 + 141 = 1081. Schat vooraf: ongeveer 50 × 20 = 1000.',
+  gen(r){ let a,b; do{ a=r.int(13,89); b=r.int(12,49) }while(a%10===0||b%10===0); return {a,b} },
+  vraag:v=>`Reken uit: ${v.a} × ${v.b}`,
+  antw:v=>v.a*v.b,
+  stappen:v=>{ const t=Math.floor(v.b/10)*10, e=v.b%10; return [st(`${v.a} × ${t} = ${v.a*t}`,v.a*t),st(`${v.a} × ${e} = ${v.a*e}`,v.a*e),st(`${v.a*t} + ${v.a*e} = ${v.a*v.b}`,v.a*v.b)] },
+  fouten:v=>{ const t=Math.floor(v.b/10), e=v.b%10; return [[v.a*t+v.a*e,'Je deed '+v.a+' × '+t+' in plaats van '+v.a+' × '+t*10+'.'],[v.a*t*10,'Je vergat '+v.a+' × '+e+'.'],[Math.floor(v.a/10)*t*100+(v.a%10)*e,'Je vermenigvuldigde alleen tientallen met tientallen en eenheden met eenheden. Elk deel moet met elk deel.']] },
+  anders:v=>`Schat eerst: ongeveer ${Math.round(v.a/10)*10} × ${Math.round(v.b/10)*10} = ${Math.round(v.a/10)*10*Math.round(v.b/10)*10}. Je antwoord moet daar in de buurt liggen.`
+});
+L({id:'M05.omrekenen',niv:5,dom:'M',sub:'eenheden',naam:'Kaal rekenen: maten omrekenen',kaal:true,
+  uitleg:'Gebruik het metriek stelsel: km → m is × 1000, m → cm is × 100, kg → g is × 1000, l → ml is × 1000. Naar een kleinere maat wordt het getal groter.',
+  gen(r){ const [a,b,f]=r.pick([['km','m',1000],['m','cm',100],['kg','g',1000],['l','ml',1000],['m','mm',1000],['cm','mm',10]]); const naar=r.ja(); const x=r.pick([0.25,0.4,1.5,2.75,3.2,0.08,12.5]); return {a,b,f,naar,x} },
+  vraag:v=>v.naar?`${nl(v.x)} ${v.a} = … ${v.b}`:`${nl(rondaf(v.x*v.f,4))} ${v.b} = … ${v.a}`,
+  antw:v=>v.naar?rondaf(v.x*v.f,4):v.x, eenheid:v=>v.naar?v.b:v.a,
+  stappen:v=>v.naar?[st(`1 ${v.a} = ${v.f} ${v.b}`,v.f),st(`${nl(v.x)} × ${v.f} = ${nl(rondaf(v.x*v.f,4))}`,rondaf(v.x*v.f,4))]:[st(`1 ${v.a} = ${v.f} ${v.b}`,v.f),st(`${nl(rondaf(v.x*v.f,4))} : ${v.f} = ${nl(v.x)}`,v.x)],
+  fouten:v=>v.naar?[[rondaf(v.x/v.f,6),'Naar een kleinere maat wordt het getal groter: keer '+v.f+'.'],[rondaf(v.x*v.f/10,4),'Eén nul te weinig: 1 '+v.a+' = '+v.f+' '+v.b+'.'],[rondaf(v.x*v.f*10,4),'Eén nul te veel: 1 '+v.a+' = '+v.f+' '+v.b+'.']]:[[rondaf(v.x*v.f*v.f,4),'Naar een grotere maat wordt het getal kleiner: delen door '+v.f+'.'],[rondaf(v.x*10,4),'Eén nul te weinig weggestreept: 1 '+v.a+' = '+v.f+' '+v.b+'.'],[rondaf(v.x/10,6),'Eén nul te veel weggestreept.']],
+  anders:v=>`Denk aan iets bekends: 1 ${v.a} is ${v.f} ${v.b}. Wordt het getal groter of kleiner?`
+});
+L({id:'G06.kommaminus',niv:6,dom:'G',sub:'komma',naam:'Kaal rekenen: kommagetallen aftrekken',kaal:true,
+  uitleg:'Zet de komma’s onder elkaar en maak de getallen even lang: 12,5 − 3,75 = 12,50 − 3,75 = 8,75.',
+  gen(r){ let a,b; do{ a=r.int(30,250)/10; b=r.int(105,995)/100 }while(b>=a||Math.round(b*100)%10===0); return {a,b} },
+  vraag:v=>`Reken uit: ${nl(v.a)} − ${nl(v.b)}`,
+  antw:v=>rondaf(v.a-v.b,2),
+  stappen:v=>[st(`${nl(v.a)} = ${nl(v.a,2)}`),st(`${nl(v.a,2)} − ${nl(v.b)} = ${nl(rondaf(v.a-v.b,2))}`,rondaf(v.a-v.b,2))],
+  fouten:v=>{ const ac=Math.round(v.a*10), bc=Math.round(v.b*100); return [[rondaf(Math.floor(v.a)-Math.floor(v.b)+Math.abs((ac%10)*10-bc%100)/100,2),'Je trok achter de komma klein van groot af. Maak de getallen even lang en leen waar nodig.'],[rondaf(v.a-v.b/10,3),'De komma’s stonden niet onder elkaar.'],[rondaf(v.a-v.b+1,2),'Je leende, maar vergat de 1 bij de hele getallen eraf te halen.']] },
+  anders:v=>`Denk aan geld: ${eur(v.a)} − ${eur(v.b)}. Tel op vanaf ${eur(v.b)}.`
+});
+L({id:'V06.procentvan',niv:6,dom:'V',sub:'procent',naam:'Kaal rekenen: procent van een getal',kaal:true,verwar:['V2.procent'],
+  uitleg:'Reken via 10% of 1%: 15% van 240 = 10% (24) + 5% (12) = 36.',
+  gen(r){ return {p:r.pick([5,15,20,25,30,35,40,60,75]),g:r.pick([40,60,80,120,180,240,360,480,600])} },
+  vraag:v=>`Hoeveel is ${v.p}% van ${v.g}?`,
+  antw:v=>rondaf(v.p*v.g/100,2),
+  stappen:v=>[st(`10% van ${v.g} = ${nl(v.g/10)}`,v.g/10),st(`${v.p}% = ${nl(v.p/10)} × ${nl(v.g/10)} = ${nl(rondaf(v.p*v.g/100,2))}`,rondaf(v.p*v.g/100,2))],
+  fouten:v=>[[rondaf(v.g-v.p*v.g/100,2),'Dat is wat er overblijft. De vraag is '+v.p+'% ván '+v.g+'.'],[rondaf(v.g/v.p,2),'Je deelde door '+v.p+'. Procent is per honderd: deel door 100 en doe keer '+v.p+'.'],[rondaf(v.p*v.g/10,2),'Eén nul te weinig weggestreept: 1% van '+v.g+' is '+nl(v.g/100)+'.']],
+  anders:v=>`1% van ${v.g} is ${nl(v.g/100)}. Dan is ${v.p}% dus ${v.p} keer zoveel.`
+});
+
 // Nieuwe leerdoelen tellen voor bestaande leerlingen pas mee in de beheersing zodra ze geoefend zijn,
 // zodat hun voortgangsbalken niet ineens zakken door de uitbreiding. Nieuwe accounts tellen alles mee.
 LDS.slice(NIEUW_VANAF_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,10,29) });

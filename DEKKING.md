@@ -1,6 +1,6 @@
 # Dekking van het Referentiekader rekenen
 
-Automatisch gemaakt met `node tools/dekking.js`. 246 leerdoelen. ★ = contextopgave in rekentoetsstijl.
+Automatisch gemaakt met `node tools/dekking.js`. 251 leerdoelen. ★ = contextopgave in rekentoetsstijl.
 
 | Niveau | Referentie | Getallen | Verhoudingen | Meten en meetkunde | Verbanden |
 |---|---|---|---|---|---|
@@ -8,8 +8,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 246 leerdoelen. ★ = contextop
 | 2 | Basis | 5 | 3 | 6 | 4 |
 | 3 | Basis | 7 | 4 | 5 | 3 |
 | 4 | Naar 1F | 5 | 3 | 5 | 5 |
-| 5 | 1F | 7 | 4 | 5 | 4 |
-| 6 | 1S | 9 | 4 | 6 | 4 |
+| 5 | 1F | 8 | 5 | 6 | 4 |
+| 6 | 1S | 10 | 5 | 6 | 4 |
 | 7 | 1S → 2F | 5 | 9 | 6 | 4 |
 | 8 | 2F | 5 | 6 | 8 | 6 |
 | 9 | 2F → 3F | 5 | 5 | 7 | 4 |
@@ -164,6 +164,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 246 leerdoelen. ★ = contextop
 - Kommagetallen vergelijken _(Kommagetallen)_
 - Rekenen onder nul _(Negatief en machten)_
 - ★ Toetsopgave: genoeg kopen voor een traktatie _(Bewerkingen)_
+- Kaal rekenen: vermenigvuldigen _(Bewerkingen)_
 
 **Verhoudingen**
 
@@ -171,6 +172,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 246 leerdoelen. ★ = contextop
 - Makkelijke procenten: 50%, 25% en 10% _(Procenten)_
 - Eerlijk verdelen in een verhouding _(Verhoudingstabel)_
 - Schaal 1 : 50.000 op de wandelkaart _(Schaal en snelheid)_
+- ★ Toetsopgave: aanbieding uit een folder _(Verhoudingstabel)_
 
 **Meten en meetkunde**
 
@@ -179,6 +181,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 246 leerdoelen. ★ = contextop
 - Omtrek en oppervlakte van een rechthoek _(Omtrek en oppervlakte)_
 - Inhoud van een bak in liters _(Inhoud)_
 - Graden: draaien met de klok _(Meetkunde)_
+- Kaal rekenen: maten omrekenen _(Eenheden omrekenen)_
 
 **Verbanden**
 
@@ -195,6 +198,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 246 leerdoelen. ★ = contextop
 - Welk getal ligt precies in het midden? _(Getalbegrip)_
 - Rood staan: negatieve bedragen _(Negatief en machten)_
 - ★ Toetsopgave: wanneer is een abonnement voordeliger? _(Bewerkingen)_
+- Kaal rekenen: kommagetallen aftrekken _(Kommagetallen)_
 - Rekenen met geld: optellen en wisselgeld _(Kommagetallen)_
 - Kommagetal keer een heel getal _(Kommagetallen)_
 - Breuk, kommagetal en procent _(Breuken)_
@@ -204,6 +208,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 246 leerdoelen. ★ = contextop
 **Verhoudingen**
 
 - Hoeveel procent duurder? _(Procentuele verandering)_
+- Kaal rekenen: procent van een getal _(Procenten)_
 - Verhoudingstabel met gewicht en prijs _(Verhoudingstabel)_
 - Procent van een aantal _(Procenten)_
 - Schaal op een kaart _(Schaal en snelheid)_
