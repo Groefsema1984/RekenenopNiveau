@@ -8,11 +8,13 @@ const WACHT_MS = 4000;
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(KERN)).catch(() => {})); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== APP && k !== EXTRA).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // alleen eigen, oude caches opruimen: Taal op Niveau (map taal/) staat op hetzelfde domein en heeft eigen caches (ton-…)
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^ron-/.test(k) && k !== APP && k !== EXTRA).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url);
+  if (url.origin === location.origin && url.pathname.includes('/taal/')) return;   // Taal op Niveau heeft een eigen service worker
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
   if (r.mode === 'navigate' || (url.origin === location.origin)) {
     const sleutel = r.mode === 'navigate' ? './index.html' : r;

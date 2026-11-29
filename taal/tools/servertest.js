@@ -1,0 +1,50 @@
+// Taal op Niveau © 2026 S. Groefsema. Test van taal/server/Code.gs zonder Google (nagebootste Sheet, zie gs-mock.js).
+// Draai: node taal/tools/servertest.js
+const path=require('path');
+const {maakServer}=require('../../tools/gs-mock.js');
+const {ctx,bladen,props,cache,post}=maakServer(path.join(__dirname,'..','server','Code.gs'));
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+
+props.DOCENT_CODE='geheim';
+ctx.setup();
+const a=post({actie:'nieuw2',naam:'Anna Test',klas:'klas 1 vwo'}); ok(a.ok&&a.id&&a.sv>=3,'nieuw account + serverversie');
+const b=post({actie:'nieuw2',naam:'Bram Test',klas:'klas 1 vwo'});
+const nu=Date.now();
+const st={ver:2,upd:nu,niv:7,max:7,tijd:60,aantal:3,goed:2,dom:{'7.S':{b:40,st:'oefenen',n:3,l:nu,u:nu}},fb:{},toetsen:[],dag:{},week:{}};
+const ev=[{t:'fout',eid:'e1',niveau:7,domein:'S',leerdoel:'S7.x',opgave:'o1',type:'open',trede:3,gegeven:'1',juist:'2',zeker:true,misc:'Werkwoord tegenwoordige tijd: t vergeten of te veel'},
+  {t:'item',eid:'i1',sj:'S7.x|open',ld:'S7.x',vorm:'open',niv:7,goed:false,sec:20},{t:'signaal',eid:'s1',soort:'vastgelopen',niveau:7}];
+let r=post({actie:'sync2',id:a.id,code:a.code,staat:st,events:ev});
+ok(r.ok&&r.verwerkt.length===3,'sync verwerkt 3 events');
+ok(r.staat===null,'staat niet teruggestuurd als de server niets nieuws heeft');
+ok(bladen.Foutenlog.getLastRow()===2&&bladen.Wachtrij.getLastRow()+bladen.Sjablonen.getLastRow()===3,'fout in Foutenlog, item in Wachtrij of Sjablonen');
+r=post({actie:'sync2',id:a.id,code:a.code,staat:st,events:ev.map(e=>Object.assign({n:2},e))});
+ok(r.ok&&r.verwerkt.length===3&&bladen.Foutenlog.getLastRow()===2,'opnieuw gestuurde events niet dubbel');
+for(const k in cache) if(k.startsWith('ev')) delete cache[k];
+r=post({actie:'sync2',id:a.id,code:a.code,staat:st,events:ev.map(e=>Object.assign({n:2},e))});
+ok(bladen.Foutenlog.getLastRow()===2,'ook zonder cache niet dubbel (zoekt dan in het blad)');
+// tweede iPad met andere voortgang: de server stuurt de samengevoegde staat terug
+const st2=JSON.parse(JSON.stringify(st)); st2.upd=nu+5000; st2.dom['7.L']={b:55,st:'oefenen',n:4,l:nu,u:nu+5000}; delete st2.dom['7.S'];
+r=post({actie:'sync2',id:a.id,code:a.code,staat:st2,events:[]});
+ok(r.staat&&r.staat.dom['7.S']&&r.staat.dom['7.L']&&r.staat.code===a.code,'andere iPad: samengevoegde staat terug, met code');
+ok(!JSON.parse(bladen.Data.rijen.slice(1).find(x=>x[0]===a.id).slice(2).join('')).code,'herstelcode niet in Data');
+r=post({actie:'sync2',id:a.id,code:a.code,events:[]}); ok(r.ok&&r.staat===null,'sync zonder staat (alleen events)');
+r=post({actie:'sync2',id:b.id,code:b.code,events:[]}); ok(r.vraagStaat,'zonder staat en zonder serverstaat: vraag om de staat');
+r=post({actie:'sync2',id:b.id,code:b.code,staat:Object.assign({},st,{upd:nu}),events:[]});
+ok(bladen.Data.getLastRow()===3,'tweede leerling eigen Data-rij');
+ok(bladen.Voortgang.getLastRow()===4,'voortgang: 3 rijen (2 voor Anna, 1 voor Bram)');
+r=post({actie:'sync2',id:a.id,code:'000000',staat:st,events:[]}); ok(!r.ok&&/herstelcode/.test(r.fout),'foute code geweigerd');
+// rijcache blijft kloppen als er rijen verschuiven
+bladen.Data.rijen.splice(1,0,['XX-0000',new Date(),'{}','','','']);
+r=post({actie:'sync2',id:b.id,code:b.code,staat:Object.assign({},st,{upd:nu+9000,aantal:9}),events:[]});
+ok(r.ok&&JSON.parse(bladen.Data.rijen.find(x=>x[0]===b.id).slice(2).join('')).aantal===9,'rijcache herstelt zich na verschoven rijen');
+ok(JSON.parse(bladen.Data.rijen.find(x=>x[0]==='XX-0000').slice(2).join('')).aantal===undefined,'andere rij niet overschreven');
+// docent
+r=post({actie:'overzicht',docentcode:'fout'}); ok(!r.ok,'foute docentcode geweigerd');
+r=post({actie:'overzicht',docentcode:'geheim',klas:'klas 1 vwo'}); if(process.env.DBG) console.log(JSON.stringify(r.topmiscVandaag),JSON.stringify(r.leerlingen.map(l=>l.Signalen)),JSON.stringify(bladen.Logboek.rijen));
+ok(r.ok&&r.leerlingen.length===2&&r.topmiscVandaag&&r.topmiscVandaag.length===1&&r.leerlingen.find(l=>l['Leerling-ID']===a.id).Signalen.length>=1,'overzicht met terugblik van vandaag en signalen');
+r=post({actie:'itemanalyse',docentcode:'geheim'}); ok(r.ok&&r.sjablonen.length===1&&r.sjablonen[0].Pogingen>=1&&bladen.Wachtrij.getLastRow()<=1,'wachtrij verwerkt in Sjablonen');
+delete props.DOCENT_CODE; r=post({actie:'overzicht',docentcode:'VERANDER-MIJ'}); ok(!r.ok&&/docentcode/.test(r.fout),'zonder ingestelde docentcode geen toegang');
+props.DOCENT_CODE='geheim';
+ctx.belastingTest(); ctx.ruimTestOp();
+ok(!bladen.Leerlingen.rijen.some(x=>x[1]==='Belasting Test')&&!bladen.Sjablonen.rijen.some(x=>/^TEST/.test(x[0])),'belastingtest opgeruimd');
+console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle servertests geslaagd'); process.exit(fouten?1:0);

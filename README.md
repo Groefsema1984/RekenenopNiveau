@@ -19,6 +19,8 @@ Twaalf niveaus, voor de iPad:
 - **Vóór de pilot:** [TESTLIJST.md](TESTLIJST.md), de generale repetitie op een echte iPad
 - **Dekking referentiekader:** [DEKKING.md](DEKKING.md) (`node tools/dekking.js`)
 
+**Taal op Niveau** (dezelfde app voor Nederlands: lezen, woordenschat, spelling, grammatica) staat in de map [taal/](taal/README.md).
+
 Leerlingen maken een account met naam en groep of klas (met schooltype vanaf klas 1), doen een instaptoets en oefenen daarna adaptief.
 Docenten openen het docentenscherm via "Docent" met de docentcode uit `Code.gs`.
 

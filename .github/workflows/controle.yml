@@ -1,4 +1,4 @@
-# Rekenen op Niveau: automatische controle bij elke push en pull request.
+# Rekenen op Niveau en Taal op Niveau: automatische controle bij elke push en pull request.
 # Zo komt er geen kapotte versie live op GitHub Pages.
 name: Controle
 on:
@@ -25,10 +25,22 @@ jobs:
             echo "::error::index.html is niet bijgewerkt. Draai: python3 src/build.py"
             exit 1
           fi
-      - name: App in de browser
+      - name: Taal op Niveau – alle opgaven (vorm)
+        run: node taal/tools/controleer.js
+      - name: Taal op Niveau – server (taal/server/Code.gs)
+        run: node taal/tools/servertest.js
+      - name: Taal op Niveau – taal/index.html is opnieuw gebouwd uit taal/src/
+        run: |
+          python3 taal/src/build.py /tmp/taal.html
+          if ! cmp -s /tmp/taal.html taal/index.html; then
+            echo "::error::taal/index.html is niet bijgewerkt. Draai: python3 taal/src/build.py"
+            exit 1
+          fi
+      - name: Apps in de browser
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
           node tools/apptest.js
+          node taal/tools/apptest.js
