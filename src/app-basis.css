@@ -1,3 +1,5 @@
+/* Raleway staat in de app zelf (fonts/), zodat de letter ook offline en zonder wachten op Google werkt. Licentie: SIL Open Font License. */
+@font-face{font-family:'Raleway';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/raleway-latin.woff2) format('woff2')}
 /* ===== Rekenen op Niveau huisstijl: oranje #F08A09, antraciet #171C24, Raleway =====
    Layout geïnspireerd op moderne nieuws-, shop- en sportdashboards: witte topnavigatie,
    grote fotokoppen met donkere overlay, fotokaarten en een dashboard in kolommen. */
@@ -237,7 +239,7 @@ th{font:800 12px var(--kop);text-transform:uppercase;letter-spacing:.05em;color:
 .tabelwrap{overflow-x:auto}
 .melding{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--donker);color:#fff;padding:12px 18px;border-radius:8px;z-index:30;font-weight:600;max-width:92vw;border-left:5px solid var(--acc);box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .sync{font-size:13px}
-.sync.ok{color:var(--goed)} .sync.fout{color:var(--fout)}
+.sync.ok{color:var(--goed)} .sync.fout{color:var(--fout)} .sync.offline{color:#8a5a00}
 
 /* ---------- voettekst ---------- */
 .voettekst{background:var(--donker);color:#aab1bc;font-size:14px}

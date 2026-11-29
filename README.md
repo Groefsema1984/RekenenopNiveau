@@ -13,6 +13,10 @@ Twaalf niveaus, voor de iPad:
 - **App:** `index.html` (één bestand, gebouwd uit `src/` met `python3 src/build.py`)
 - **Server:** `server/Code.gs` (Google Apps Script + Google Sheet)
 - **Controle van alle opgaven:** `node tools/controleer.js` (vorm) en `node tools/orakel.js` (inhoud, realisme en taal)
+- **Test van de server zonder Google:** `node tools/servertest.js` (nagebootste Sheet in `tools/gs-mock.js`)
+- **Test van de app in de browser:** `python3 -m http.server 8765` en dan `node tools/apptest.js`
+- **Automatisch:** al deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)
+- **Vóór de pilot:** [TESTLIJST.md](TESTLIJST.md), de generale repetitie op een echte iPad
 - **Dekking referentiekader:** [DEKKING.md](DEKKING.md) (`node tools/dekking.js`)
 
 Leerlingen maken een account met naam en groep of klas (met schooltype vanaf klas 1), doen een instaptoets en oefenen daarna adaptief.

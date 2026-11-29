@@ -15,15 +15,21 @@
  * Installatie (5 minuten):
  *   1. Maak een nieuwe Google Sheet, bijv. "Rekentrainer – resultaten".
  *   2. Extensies > Apps Script. Plak dit hele bestand in Code.gs en sla op.
- *   3. Pas hieronder DOCENT_CODE aan (de code waarmee jij in het docentenscherm komt).
+ *   3. Stel je docentcode in: Projectinstellingen (tandwiel) > Scripteigenschappen > Eigenschap toevoegen:
+ *      DOCENT_CODE = <jouw code>. Daar blijft hij staan als je later een nieuwe versie van dit bestand plakt.
+ *      (Vul je hem hieronder in CFG.DOCENT_CODE in, dan zet "setup" hem ook in de scripteigenschappen.)
  *   4. Kies bovenaan de functie "setup" en klik Uitvoeren (geef toestemming).
  *   5. Implementeren > Nieuwe implementatie > Type: Web-app.
  *      Uitvoeren als: Ikzelf. Toegang: Iedereen. Kopieer de URL (eindigt op /exec).
  *   6. Zet die URL in de app (src/core.js: DATA_ENDPOINT_URL) of bouw met ENDPOINT=<url> python3 src/build.py
  *   Na een wijziging in dit script: Implementeren > Implementaties beheren > bewerken > Nieuwe versie.
+ *   Controleren: kies de functie "belastingTest" en klik Uitvoeren. Het logboek (Uitvoeringslog) zegt hoeveel
+ *   leerlingen tegelijk de server aankan. Ruim daarna op met "ruimTestOp".
  */
+// Versie van dit script. De app kijkt hiernaar en meldt het in het docentenscherm als dit bestand verouderd is.
+const SERVER_VERSIE = 3;   // 3 = 29-11-2026: klasbestendig opslaan, terugblik van vandaag, docentcode in scripteigenschappen
 const CFG = {
-  DOCENT_CODE: 'VERANDER-MIJ',          // code voor het docentenscherm in de app (zelf wijzigen!)
+  DOCENT_CODE: 'VERANDER-MIJ',          // liever in Scripteigenschappen (DOCENT_CODE), zie de installatie hierboven
   // gelijk aan KLASSEN in de app: groep 3 t/m 8, daarna klas 1 t/m 4 vmbo, 1 t/m 5 havo, 1 t/m 6 vwo
   KLASSEN: ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
     'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
@@ -91,7 +97,8 @@ const KOP = {
   Logboek: ['Tijd', 'Leerling-ID', 'Naam', 'Klas', 'Actie', 'Details'],
   Sjablonen: ['Sjabloon', 'Leerdoel', 'Vorm', 'Niveau', 'Pogingen', 'Goed', 'Zeker en fout', 'Overgeslagen', 'Tijd totaal (s)',
     'Sterk pogingen', 'Sterk goed', 'Zwak pogingen', 'Zwak goed', 'p-waarde', 'Discriminatie', 'Gem. tijd (s)',
-    'Status', 'Reden', 'Docent', 'Bijgewerkt']
+    'Status', 'Reden', 'Docent', 'Bijgewerkt'],
+  Wachtrij: ['Tijd', 'Item-events (JSON)']   // antwoorden voor de itemanalyse, worden elke 10 minuten verwerkt in Sjablonen
 };
 const KOL_MISLUKT = KOP.Leerlingen.length;  // laatste kolom van Leerlingen
 const STATUS = { oefenen: 'Oefenen', check: 'Klaar voor de check', beheerst: 'Beheerst', herkansing: 'Terug naar oefenen' };
@@ -101,12 +108,14 @@ const STATUS = { oefenen: 'Oefenen', check: 'Klaar voor de check', beheerst: 'Be
 // =====================================================================
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const P = PropertiesService.getScriptProperties();
+  if (CFG.DOCENT_CODE !== 'VERANDER-MIJ' && !P.getProperty('DOCENT_CODE')) P.setProperty('DOCENT_CODE', String(CFG.DOCENT_CODE));
   Object.keys(KOP).forEach(function (n) {
     const b = blad_(n, KOP[n]);
     const p = b.protect().setDescription('Alleen docent en script');
     p.removeEditors(p.getEditors()); if (p.canDomainEdit()) p.setDomainEdit(false);
   });
-  ['Data'].forEach(function (n) { ss.getSheetByName(n).hideSheet(); });
+  ['Data', 'Wachtrij'].forEach(function (n) { ss.getSheetByName(n).hideSheet(); });
   ss.getSheetByName('Foutenlog').getRange('A:A').setFontColor('#999999');
   ss.getSheetByName('Toetsen').getRange('A:A').setFontColor('#999999');
   ss.getSheetByName('Voortgang').getRange('A:A').setFontColor('#999999');
@@ -132,23 +141,26 @@ function blad_(naam, kop) {
 // =====================================================================
 // Web-app
 // =====================================================================
-function doGet() { return uit_({ ok: true, app: 'rekentrainer', versie: 1 }); }
+function doGet() { return uit_({ ok: true, app: 'rekentrainer', versie: SERVER_VERSIE }); }
+/**
+ * Een hele klas tegelijk: leerlingen schrijven alleen in hun eigen rijen, en dat kan tegelijk. Alleen het toevoegen van nieuwe
+ * rijen onderaan een blad gebeurt onder een (kort) slot, zodat twee leerlingen niet dezelfde lege rij pakken.
+ * Lezen voor het docentenscherm gebeurt zonder slot, zodat leerlingen er niet op hoeven te wachten.
+ */
 function doPost(e) {
-  // voorlezen met de ElevenLabs-stem: buiten de lock, zodat andere leerlingen niet hoeven te wachten
-  try { const t = JSON.parse(e.postData.contents); if (t.actie === 'tts') return uit_(tts_(t)); } catch (x) {}
-  const lock = LockService.getScriptLock();
+  let d;
+  try { d = JSON.parse(e.postData.contents); } catch (x) { return uit_({ ok: false, fout: 'Onleesbaar verzoek' }); }
   try {
-    lock.waitLock(20000);
-    const d = JSON.parse(e.postData.contents);
     switch (d.actie) {
-      case 'nieuw2': return uit_(nieuw_(d));
-      case 'herstel2': return uit_(herstel_(d));
+      case 'tts': return uit_(tts_(d));
       case 'sync2': return uit_(sync_(d));
+      case 'nieuw2': return uit_(metSlot_(function () { return nieuw_(d); }));
+      case 'herstel2': return uit_(metSlot_(function () { return herstel_(d); }));
       case 'nieuw': case 'herstel': case 'sync':   // oude app-versie (8 niveaus): niet meer mengen met de nieuwe niveaunummers
         return uit_({ ok: false, fout: 'Er is een nieuwe versie van Rekenen op Niveau. Herlaad de pagina.' });
       case 'overzicht': return uit_(overzicht_(d));
       case 'leerling': return uit_(leerling_(d));
-      case 'klasinstelling': return uit_(klasinstelling_(d));
+      case 'klasinstelling': return uit_(metSlot_(function () { return klasinstelling_(d); }));
       case 'vrijgeven': return uit_(vrijgeven_(d));
       case 'analyse': return uit_(analyse_(d));
       case 'sjablonen': return uit_(sjablonen_());
@@ -156,13 +168,28 @@ function doPost(e) {
       case 'sjabloonstatus': return uit_(sjabloonStatus_(d));
       case 'effect': return uit_(effect_(d));
       case 'steminstelling': return uit_(stemInstelling_(d));
+      case 'versie': return uit_({ ok: true });
       default: return uit_({ ok: false, fout: 'Onbekende actie' });
     }
   } catch (err) {
     return uit_({ ok: false, fout: String(err.message || err) });
-  } finally { try { lock.releaseLock(); } catch (x) {} }
+  }
 }
-function uit_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+// kort slot rond een stukje werk (nieuwe rijen toevoegen, nieuwe leerling); wacht hooguit 25 seconden
+let SLOT_DIEPTE_ = 0;   // binnen een slot nog eens om het slot vragen hoeft niet
+function metSlot_(f) {
+  if (SLOT_DIEPTE_ > 0) return f();
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(25000)) throw new Error('De server is even druk. Je werk staat veilig op de iPad en wordt zo opnieuw verstuurd.');
+  SLOT_DIEPTE_++;
+  try { return f(); } finally { SLOT_DIEPTE_--; try { lock.releaseLock(); } catch (x) {} }
+}
+// rijen onderaan een blad toevoegen, onder het slot
+function voegToe_(b, rijen) {
+  if (!rijen.length) return;
+  metSlot_(function () { b.getRange(b.getLastRow() + 1, 1, rijen.length, rijen[0].length).setValues(rijen); });
+}
+function uit_(o) { o.sv = SERVER_VERSIE; return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 // =====================================================================
 // Leerling-acties
@@ -202,30 +229,42 @@ function herstel_(d) {
 function sync_(d) {
   const r = zoek_(d.id); if (!r) throw new Error('Onbekend leerling-ID');
   controleerCode_(r, d.code);
-  const binnen = migreer_(d.staat || {});
   let oud = leesStaat_(r.id);
-  if (oud && (oud.ver || 1) < VER) { oud = migreer_(oud); migreerLeerling_(r); }
-  if (KLAS_OUD[r.klas]) migreerLeerling_(r);
-  // de leerling mag zelf zijn groep/klas aanpassen (nieuw schooljaar); de server controleert de naam
-  if (binnen.klas && binnen.klas !== r.klas && CFG.KLASSEN.indexOf(binnen.klas) >= 0) { sheet_('Leerlingen').getRange(r.rij, 3).setValue(binnen.klas); log_(r.id, r.naam, binnen.klas, 'klas', r.klas + ' → ' + binnen.klas); r.klas = binnen.klas; }
-  const nieuw = oud ? mergeStaat_(oud, binnen) : binnen;
-  nieuw.id = r.id; nieuw.naam = r.naam; nieuw.klas = r.klas; nieuw.ver = VER;   // naam bepaalt de server
-  delete nieuw.code;                                             // code niet in de data opslaan
-  schrijfStaat_(r.id, nieuw);
-
+  if (oud && (oud.ver || 1) < VER) { oud = migreer_(oud); metSlot_(function () { migreerLeerling_(r); }); }
+  if (KLAS_OUD[r.klas]) metSlot_(function () { migreerLeerling_(r); });
+  let nieuw = oud, terugStaat = null;
+  // zonder staat (er is sinds de vorige keer niets veranderd) alleen de events verwerken
+  if (d.staat) {
+    const binnen = migreer_(d.staat);
+    // de leerling mag zelf zijn groep/klas aanpassen (nieuw schooljaar); de server controleert de naam
+    if (binnen.klas && binnen.klas !== r.klas && CFG.KLASSEN.indexOf(binnen.klas) >= 0) { sheet_('Leerlingen').getRange(r.rij, 3).setValue(binnen.klas); log_(r.id, r.naam, binnen.klas, 'klas', r.klas + ' → ' + binnen.klas); r.klas = binnen.klas; }
+    nieuw = oud ? mergeStaat_(oud, binnen) : binnen;
+    nieuw.id = r.id; nieuw.naam = r.naam; nieuw.klas = r.klas; nieuw.ver = VER;   // naam bepaalt de server
+    delete nieuw.code; delete binnen.code;                       // code niet in de data opslaan
+    const json = JSON.stringify(nieuw);
+    if (!oud || json !== JSON.stringify(oud)) schrijfStaat_(r.id, json);
+    schrijfVoortgang_(r, nieuw, oud);
+    schrijfSamenvatting_(r, nieuw);
+    // alleen de staat terugsturen als de server iets had dat de iPad nog niet had (bijv. van een andere iPad)
+    binnen.id = r.id; binnen.naam = r.naam; binnen.klas = r.klas; binnen.ver = VER; binnen.upd = nieuw.upd;
+    if (json !== JSON.stringify(binnen)) { terugStaat = JSON.parse(json); terugStaat.code = String(d.code); }
+  } else if (!oud) {
+    return { ok: true, staat: null, vraagStaat: true, klasinst: klasInst_(r.klas), verwerkt: [] };
+  } else {
+    sheet_('Leerlingen').getRange(r.rij, 6).setValue(new Date());   // laatst gezien
+  }
   const verwerkt = verwerkEvents_(r, d.events || []);
-  schrijfVoortgang_(r, nieuw);
-  schrijfSamenvatting_(r, nieuw);
-
-  const terug = JSON.parse(JSON.stringify(nieuw)); terug.code = String(d.code);
-  return { ok: true, staat: terug, klasinst: klasInst_(r.klas), verwerkt: verwerkt };
+  return { ok: true, staat: terugStaat, klasinst: klasInst_(r.klas), verwerkt: verwerkt };
 }
 
 // =====================================================================
 // Docent-acties
 // =====================================================================
+function docentCode_() { return PropertiesService.getScriptProperties().getProperty('DOCENT_CODE') || CFG.DOCENT_CODE; }
 function checkDocent_(d) {
-  if (String(d.docentcode) !== String(CFG.DOCENT_CODE)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  const code = String(docentCode_());
+  if (code === 'VERANDER-MIJ') throw new Error('Er is nog geen docentcode ingesteld. Zet in Apps Script bij Projectinstellingen > Scripteigenschappen: DOCENT_CODE = jouw code.');
+  if (String(d.docentcode) !== code) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
 }
 
 /** Klassenoverzicht: samenvatting per leerling (geen volledige staat, dat houdt het antwoord klein). */
@@ -244,10 +283,12 @@ function overzicht_(d) {
   // hardnekkigste fouten per klas: opgaven die het vaakst "zeker én fout" zijn
   const top = topFouten_(d.klas);
   const topmisc = topMisc_(d.klas);
+  const dag = new Date(); dag.setHours(0, 0, 0, 0);
+  const topmiscVandaag = topMisc_(d.klas, dag.getTime());
   const sig = signalen_();
   leerlingen.forEach(function (o) { o.Signalen = sig[String(o['Leerling-ID']).toUpperCase()] || []; });
   const inst = {}; CFG.KLASSEN.forEach(function (k) { inst[k] = klasInst_(k); });
-  return { ok: true, klassen: CFG.KLASSEN, leerlingen: leerlingen, topfouten: top, topmisc: topmisc, klasinst: inst };
+  return { ok: true, klassen: CFG.KLASSEN, leerlingen: leerlingen, topfouten: top, topmisc: topmisc, topmiscVandaag: topmiscVandaag, klasinst: inst };
 }
 
 /** Signalen uit het Logboek van de laatste CFG.SIGNAAL_DAGEN dagen, per leerling-ID: [{tijd, tekst}]. */
@@ -327,9 +368,16 @@ function verwerkEvents_(r, events) {
   if (!events.length) return [];
   const fl = sheet_('Foutenlog'), tt = sheet_('Toetsen');
   const nk = KOP.Foutenlog.length; if (fl.getRange(1, nk).getValue() !== KOP.Foutenlog[nk - 1]) fl.getRange(1, nk).setValue(KOP.Foutenlog[nk - 1]).setFontWeight('bold').setBackground('#171c24').setFontColor('#ffffff');
-  const gezien = {};
-  laatsteIds_(fl, 3000).forEach(function (x) { gezien[x] = 1; });
-  laatsteIds_(tt, 1000).forEach(function (x) { gezien[x] = 1; });
+  // Dubbele events voorkomen: eerst in het snelle geheugen (CacheService) kijken. Alleen als de app een event opnieuw stuurt
+  // (ev.n > 1: het antwoord van de vorige keer kwam niet aan) kijken we ook in de laatste rijen van de bladen.
+  const cache = CacheService.getScriptCache(); const gezien = {};
+  const sleutels = events.slice(0, 500).map(function (ev) { return 'ev' + String(ev.eid || '').slice(0, 40); });
+  try { const c = cache.getAll(sleutels); Object.keys(c).forEach(function (k) { gezien[k.slice(2)] = 1; }); } catch (x) {}
+  if (events.some(function (ev) { return (ev.n || 1) > 1 && !gezien[String(ev.eid || '').slice(0, 40)]; })) {
+    laatsteIds_(fl, 3000).forEach(function (x) { gezien[x] = 1; });
+    laatsteIds_(tt, 1000).forEach(function (x) { gezien[x] = 1; });
+  }
+  const logRij = [];
   const fRij = [], tRij = [], ok = [], items = [];
   events.slice(0, 500).forEach(function (ev) {
     const eid = String(ev.eid || '').slice(0, 40);
@@ -352,18 +400,24 @@ function verwerkEvents_(r, events) {
     } else if (ev.t === 'item') {
       items.push(ev); ok.push(eid);
     } else if (ev.t === 'signaal') {
-      log_(r.id, r.naam, r.klas, 'signaal', tekst_(ev.soort) + (ev.niveau ? ' · Niveau ' + num_(ev.niveau) : '') + (ev.pGoed !== undefined ? ' · ' + num_(ev.pGoed) + '% goed' : '') + (ev.leerdoelen ? ' · ' + tekst_(ev.leerdoelen) : ''));
+      logRij.push([new Date(), r.id, r.naam, r.klas, 'signaal', tekst_(ev.soort) + (ev.niveau ? ' · Niveau ' + num_(ev.niveau) : '') + (ev.pGoed !== undefined ? ' · ' + num_(ev.pGoed) + '% goed' : '') + (ev.leerdoelen ? ' · ' + tekst_(ev.leerdoelen) : '')]);
       ok.push(eid);
     } else if (ev.t === 'niveau') {
-      log_(r.id, r.naam, r.klas, 'niveau', 'van ' + num_(ev.van) + ' naar ' + num_(ev.naar) + (ev.reden ? ' (' + tekst_(ev.reden) + ')' : ''));
+      logRij.push([new Date(), r.id, r.naam, r.klas, 'niveau', 'van ' + num_(ev.van) + ' naar ' + num_(ev.naar) + (ev.reden ? ' (' + tekst_(ev.reden) + ')' : '')]);
       ok.push(eid);
     } else {
       ok.push(eid);   // onbekend soort event: bevestigen zodat het niet blijft hangen
     }
   });
-  if (fRij.length) fl.getRange(fl.getLastRow() + 1, 1, fRij.length, fRij[0].length).setValues(fRij);
-  if (tRij.length) tt.getRange(tt.getLastRow() + 1, 1, tRij.length, tRij[0].length).setValues(tRij);
-  if (items.length) werkSjablonenBij_(items);
+  // alles in één keer onder het slot toevoegen
+  if (fRij.length || tRij.length || logRij.length || items.length) metSlot_(function () {
+    if (fRij.length) fl.getRange(fl.getLastRow() + 1, 1, fRij.length, fRij[0].length).setValues(fRij);
+    if (tRij.length) tt.getRange(tt.getLastRow() + 1, 1, tRij.length, tRij[0].length).setValues(tRij);
+    if (logRij.length) { const lb = sheet_('Logboek'); lb.getRange(lb.getLastRow() + 1, 1, logRij.length, 6).setValues(logRij); }
+    if (items.length) { const w = wachtrij_(); w.getRange(w.getLastRow() + 1, 1, 1, 2).setValues([[new Date(), JSON.stringify(items).slice(0, 49000)]]); }
+  });
+  try { const c = {}; ok.forEach(function (e) { c['ev' + e] = '1'; }); if (ok.length) cache.putAll(c, 21600); } catch (x) {}
+  if (items.length) verwerkWachtrij_(false);
   return ok;
 }
 
@@ -374,6 +428,25 @@ function sjBlad_() { return sheet_('Sjablonen') || blad_('Sjablonen', KOP.Sjablo
 function leesSjablonen_() {
   const b = sjBlad_(); const n = b.getLastRow() - 1; const K = KOP.Sjablonen.length;
   return { b: b, rijen: n > 0 ? b.getRange(2, 1, n, K).getValues() : [] };
+}
+// De antwoorden voor de itemanalyse komen eerst in de verborgen Wachtrij. Hooguit eens per 10 minuten (of als de docent
+// de analyse opent) worden ze in één keer verwerkt in Sjablonen. Zo hoeft niet elke leerling bij elke opslag het hele blad te lezen.
+function wachtrij_() { return sheet_('Wachtrij') || (function () { const b = blad_('Wachtrij', KOP.Wachtrij); b.hideSheet(); return b; })(); }
+function verwerkWachtrij_(nu) {
+  const P = PropertiesService.getScriptProperties();
+  if (!nu && Date.now() - Number(P.getProperty('WACHTRIJ_TIJD') || 0) < 10 * 60 * 1000) return;
+  const dl = LockService.getDocumentLock() || LockService.getScriptLock();
+  if (!dl.tryLock(nu ? 20000 : 0)) return;   // iemand anders is al bezig
+  try {
+    P.setProperty('WACHTRIJ_TIJD', String(Date.now()));
+    const w = wachtrij_(); let rijen = [];
+    metSlot_(function () {
+      const n = w.getLastRow() - 1; if (n <= 0) return;
+      rijen = w.getRange(2, 2, n, 1).getValues(); w.deleteRows(2, n);
+    });
+    const items = []; rijen.forEach(function (x) { try { JSON.parse(x[0]).forEach(function (ev) { items.push(ev); }); } catch (e) {} });
+    if (items.length) werkSjablonenBij_(items);
+  } finally { try { dl.releaseLock(); } catch (x) {} }
 }
 // tellers bijwerken met nieuwe item-events en de status opnieuw bepalen
 function werkSjablonenBij_(items) {
@@ -417,18 +490,19 @@ function beoordeel_(x) {
 }
 // openbaar: alleen de lijst sjabloon-sleutels (geen leerlinggegevens)
 function sjablonen_() {
+  verwerkWachtrij_(false);
   const L = leesSjablonen_(); const blok = [], sterk = [];
   L.rijen.forEach(function (x) { if (x[16] === 'Geblokkeerd') blok.push(x[0]); else if (x[16] === 'Werkt goed') sterk.push(x[0]); });
   return { ok: true, blok: blok, sterk: sterk };
 }
 function itemanalyse_(d) {
-  checkDocent_(d);
+  checkDocent_(d); verwerkWachtrij_(true);
   const L = leesSjablonen_(); const k = KOP.Sjablonen;
   return { ok: true, min: CFG.ITEM_MIN, sjablonen: L.rijen.map(function (x) { const o = {}; k.forEach(function (h, i) { o[h] = x[i] instanceof Date ? x[i].toISOString() : x[i]; }); return o; }) };
 }
 // docent: sjabloon handmatig vrijgeven, blokkeren, of terug naar automatisch ('')
 function sjabloonStatus_(d) {
-  checkDocent_(d);
+  checkDocent_(d); verwerkWachtrij_(true);
   const L = leesSjablonen_(); const sj = String(d.sj || ''); const st = ['vrijgegeven', 'geblokkeerd', ''].indexOf(d.status) >= 0 ? d.status : '';
   let i = -1; L.rijen.forEach(function (x, j) { if (x[0] === sj) i = j; });
   if (i < 0) { L.rijen.push([sj, sj.split('|')[0], sj.split('|')[1] || '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', '', '', '', '', '']); i = L.rijen.length - 1; }
@@ -453,9 +527,11 @@ function tekst_(x) {
 // Voortgang (één rij per leerling × niveau × domein, wordt bijgewerkt)
 // staat.dom = { "3.G": { b: 72, st: 'oefenen', n: 41, l: 1732612345678, u: ... }, ... }
 // =====================================================================
-function schrijfVoortgang_(r, staat) {
-  const dom = staat.dom || {};
-  const keys = Object.keys(dom); if (!keys.length) return;
+function schrijfVoortgang_(r, staat, oud) {
+  const dom = staat.dom || {}; const oudDom = (oud && oud.dom) || {};
+  // alleen domeinen die sinds de vorige opslag veranderd zijn (of nog geen rij hebben gehad)
+  const keys = Object.keys(dom).filter(function (k) { const a = dom[k] || {}, b = oudDom[k]; return !b || JSON.stringify(a) !== JSON.stringify(b); });
+  if (!keys.length) return;
   const vg = sheet_('Voortgang');
   const sleutels = kolom_(vg, 1).map(String);
   const nu = new Date(); const nieuw = [];
@@ -469,7 +545,7 @@ function schrijfVoortgang_(r, staat) {
     const i = sleutels.indexOf(sl);
     if (i < 0) nieuw.push(rij); else vg.getRange(i + 2, 1, 1, rij.length).setValues([rij]);
   });
-  if (nieuw.length) vg.getRange(vg.getLastRow() + 1, 1, nieuw.length, nieuw[0].length).setValues(nieuw);
+  if (nieuw.length) voegToe_(vg, nieuw);
 }
 
 function schrijfSamenvatting_(r, s) {
@@ -485,12 +561,13 @@ function schrijfSamenvatting_(r, s) {
 }
 
 /** Denkfouten (misconcepties) per klas: hoe vaak, bij hoeveel leerlingen en in welke leerdoelen. */
-function topMisc_(klas) {
+function topMisc_(klas, sinds) {
   const fl = sheet_('Foutenlog'); if (fl.getLastRow() < 2) return [];
   const nk = KOP.Foutenlog.length; const van = Math.max(2, fl.getLastRow() - 5000 + 1);
   const v = fl.getRange(van, 1, fl.getLastRow() - van + 1, nk).getValues(); const tel = {};
   v.forEach(function (x) {
     if (klas && x[4] !== klas) return; const m = x[nk - 1]; if (!m) return;
+    if (sinds && !(x[1] instanceof Date && x[1].getTime() >= sinds)) return;
     const t = tel[m] || (tel[m] = { naam: m, keer: 0, zeker: 0, leerlingen: {}, leerdoelen: {} });
     t.keer++; if (String(x[13]).indexOf('Zeker') === 0) t.zeker++; const w = t.leerlingen[x[2]] || (t.leerlingen[x[2]] = { id: x[2], naam: x[3], keer: 0 }); w.keer++; t.leerdoelen[x[7]] = (t.leerdoelen[x[7]] || 0) + 1;
   });
@@ -616,11 +693,19 @@ function rijenVan_(naam, kol, id, max) {
 // =====================================================================
 function sheet_(n) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n); }
 function kolom_(b, k) { return b.getLastRow() > 1 ? b.getRange(2, k, b.getLastRow() - 1, 1).getValues().map(function (r) { return r[0]; }) : []; }
+// rijnummer van een sleutel in kolom A: eerst uit de cache (en dan controleren), anders de hele kolom doorzoeken
+function rijVan_(b, naam, sleutel) {
+  const cache = CacheService.getScriptCache(); const ck = 'rij' + naam + ':' + sleutel.toUpperCase();
+  const c = Number(cache.get(ck) || 0);
+  if (c >= 2 && c <= b.getLastRow() && String(b.getRange(c, 1).getValue()).toUpperCase() === sleutel.toUpperCase()) return c;
+  const ids = kolom_(b, 1).map(function (x) { return String(x).toUpperCase(); });
+  const i = ids.indexOf(sleutel.toUpperCase()); if (i < 0) return 0;
+  cache.put(ck, String(i + 2), 21600); return i + 2;
+}
 function zoek_(id) {
   id = String(id || '').trim().toUpperCase(); if (!id) return null;
-  const sp = sheet_('Leerlingen'); const ids = kolom_(sp, 1).map(function (x) { return String(x).toUpperCase(); });
-  const i = ids.indexOf(id); if (i < 0) return null;
-  const rij = i + 2; const v = sp.getRange(rij, 1, 1, KOL_MISLUKT).getValues()[0];
+  const sp = sheet_('Leerlingen'); const rij = rijVan_(sp, 'L', id); if (!rij) return null;
+  const v = sp.getRange(rij, 1, 1, KOL_MISLUKT).getValues()[0];
   return { rij: rij, id: String(v[0]), naam: v[1], klas: v[2], code: String(v[3]).replace(/^'/, ''), mislukt: Number(v[KOL_MISLUKT - 1]) || 0 };
 }
 function controleerCode_(r, code) {
@@ -633,18 +718,19 @@ function controleerCode_(r, code) {
   if (r.mislukt) sp.getRange(r.rij, KOL_MISLUKT).setValue(0);
 }
 function leesStaat_(id) {
-  const db = sheet_('Data'); const ids = kolom_(db, 1).map(function (x) { return String(x).toUpperCase(); });
-  const i = ids.indexOf(String(id).toUpperCase()); if (i < 0) return null;
-  const v = db.getRange(i + 2, 3, 1, 4).getValues()[0];
+  const db = sheet_('Data'); const rij = rijVan_(db, 'D', String(id)); if (!rij) return null;
+  const v = db.getRange(rij, 3, 1, 4).getValues()[0];
   try { return JSON.parse(v.join('')); } catch (e) { return null; }
 }
-function schrijfStaat_(id, staat) {
-  const db = sheet_('Data'); const ids = kolom_(db, 1); const i = ids.indexOf(id);
-  const json = JSON.stringify(staat); const N = 45000;
+function schrijfStaat_(id, json) {
+  if (typeof json !== 'string') json = JSON.stringify(json);
+  const db = sheet_('Data'); const N = 45000;
   if (json.length > 4 * N) throw new Error('Voortgang te groot om op te slaan');
   const delen = []; for (let k = 0; k < 4; k++) delen.push(json.slice(k * N, (k + 1) * N));
   const rij = [id, new Date()].concat(delen);
-  if (i < 0) db.appendRow(rij); else db.getRange(i + 2, 1, 1, 6).setValues([rij]);
+  const i = rijVan_(db, 'D', id);
+  if (i) db.getRange(i, 1, 1, 6).setValues([rij]);
+  else metSlot_(function () { if (!rijVan_(db, 'D', id)) db.appendRow(rij); });
 }
 function log_(id, naam, klas, actie, details) { sheet_('Logboek').appendRow([new Date(), id, naam, klas, actie, details]); }
 function rndTekst_(n) { const t = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < n; i++) s += t[Math.floor(Math.random() * t.length)]; return s; }
@@ -662,7 +748,7 @@ function weekId_(d) {
 //  - lijsten met 'eid' (toetsen, badges): vereniging, ontdubbeld
 //  - overige waarden: de staat met de nieuwste 'upd' wint
 // =====================================================================
-const MAX_VELDEN = { tijd: 1, aantal: 1, max: 1 };
+const MAX_VELDEN = { tijd: 1, aantal: 1, goed: 1, max: 1 };
 function mergeStaat_(p, q) {
   const xy = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p];   // [oud, nieuw]
   const m = merge_(xy[0], xy[1], '');
@@ -691,9 +777,42 @@ function merge_(a, b, pad) {
   }
   if (typeof a === 'number' && typeof b === 'number') {
     const veld = pad.split('.').pop();
-    if (MAX_VELDEN[veld] || pad.indexOf('.week.') === 0) return Math.max(a, b);
+    if (MAX_VELDEN[veld] || pad.indexOf('.week.') === 0 || pad.indexOf('.dag.') === 0) return Math.max(a, b);
   }
   return b;
+}
+
+// =====================================================================
+// Belastingtest: draai "belastingTest" in de editor. Hij doet 15 keer een opslag zoals een leerling die doet
+// (10 antwoorden per keer) en rekent uit hoeveel leerlingen de server tegelijk aankan. Daarna "ruimTestOp".
+// =====================================================================
+function belastingTest() {
+  const n = nieuw_({ naam: 'Belasting Test', klas: CFG.KLASSEN[CFG.KLASSEN.length - 1] });
+  const tijden = []; const dom = {};
+  for (let k = 0; k < 15; k++) {
+    const nu = Date.now(); dom['8.G'] = { b: 40 + k, st: 'oefenen', n: k * 10, l: nu, u: nu };
+    const ev = []; for (let j = 0; j < 10; j++) ev.push({ t: 'item', eid: 'bt' + nu + '-' + j, sj: 'TEST|open', ld: 'TEST', vorm: 'open', niv: 8, goed: j % 2 === 0, sec: 20 });
+    ev.push({ t: 'fout', eid: 'btf' + nu, niveau: 8, domein: 'G', leerdoel: 'TEST', opgave: 'TEST', type: 'open', trede: 3, gegeven: '1', juist: '2' });
+    const t0 = Date.now();
+    sync_({ id: n.id, code: n.code, staat: { ver: VER, upd: nu, niv: 8, max: 8, tijd: k * 60, aantal: k * 10, dom: dom, fb: {}, toetsen: [] }, events: ev });
+    tijden.push(Date.now() - t0);
+  }
+  const gem = tijden.slice(1).reduce(function (a, b) { return a + b; }, 0) / (tijden.length - 1);
+  // een leerling slaat ongeveer eens per minuut op; het slot wordt maar een klein deel van die tijd gebruikt
+  Logger.log('Gemiddeld ' + Math.round(gem) + ' ms per opslag (' + tijden.join(', ') + ').');
+  Logger.log('Daarmee kan de server ongeveer ' + Math.floor(60000 / gem * 6) + ' leerlingen tegelijk aan (bij één opslag per minuut per leerling, opslagen lopen grotendeels tegelijk).');
+  Logger.log('Testleerling: ' + n.id + '. Draai nu "ruimTestOp" om de testgegevens weg te halen.');
+}
+function ruimTestOp() {
+  verwerkWachtrij_(true);
+  const ids = {}; const sp = sheet_('Leerlingen');
+  if (sp.getLastRow() > 1) sp.getRange(2, 1, sp.getLastRow() - 1, 2).getValues().forEach(function (x) { if (x[1] === 'Belasting Test') ids[String(x[0])] = 1; });
+  ['Leerlingen', 'Data', 'Voortgang', 'Foutenlog', 'Logboek', 'Sjablonen'].forEach(function (naam) {
+    const b = sheet_(naam); if (!b || b.getLastRow() < 2) return;
+    const v = b.getRange(2, 1, b.getLastRow() - 1, Math.min(5, b.getLastColumn())).getValues();
+    for (let i = v.length - 1; i >= 0; i--) if (v[i].some(function (c) { return ids[String(c)] || /^TEST\|/.test(String(c)); })) b.deleteRow(i + 2);
+  });
+  Logger.log('Testgegevens verwijderd (' + Object.keys(ids).length + ' testleerling(en)).');
 }
 
 // =====================================================================
