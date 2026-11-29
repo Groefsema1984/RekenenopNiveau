@@ -44,6 +44,10 @@ ok(r.ok&&r.leerlingen.length===2&&r.topmiscVandaag&&r.topmiscVandaag.length===1&
 r=post({actie:'itemanalyse',docentcode:'geheim'}); ok(r.ok&&r.sjablonen.length===1&&r.sjablonen[0].Pogingen>=1&&bladen.Wachtrij.getLastRow()<=1,'wachtrij verwerkt in Sjablonen');
 delete props.DOCENT_CODE; r=post({actie:'overzicht',docentcode:'VERANDER-MIJ'}); ok(!r.ok&&/docentcode/.test(r.fout),'zonder ingestelde docentcode geen toegang');
 props.DOCENT_CODE='geheim';
+// master-ontwikkelaarscode (scripteigenschap MASTER_CODE) opent het docentscherm ook, hoofdletters maken niet uit
+r=post({actie:'overzicht',docentcode:'kompas-tulp-molen-1234'}); ok(!r.ok,'master-code zonder MASTER_CODE geeft geen toegang');
+props.MASTER_CODE='kompas-tulp-molen-1234'; r=post({actie:'overzicht',docentcode:' Kompas-Tulp-Molen-1234 '}); ok(r.ok,'master-code opent het docentscherm');
+props.MASTER_CODE='kort'; r=post({actie:'overzicht',docentcode:'kort'}); ok(!r.ok,'te korte MASTER_CODE wordt genegeerd'); delete props.MASTER_CODE;
 ctx.belastingTest(); ctx.ruimTestOp();
 ok(!bladen.Leerlingen.rijen.some(x=>x[1]==='Belasting Test')&&!bladen.Sjablonen.rijen.some(x=>/^TEST/.test(x[0])),'belastingtest opgeruimd');
 console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle servertests geslaagd'); process.exit(fouten?1:0);

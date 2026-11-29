@@ -55,6 +55,26 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const bord=await p2.locator('#bord').innerText();
   ok(/Antwoord:/.test(bord),'bordweergave met uitwerking');
   if(process.env.FOTO) await p2.screenshot({path:process.env.FOTO+'/bord.png'});
+  // master-ontwikkelaarscode: in een schone browser (testhash), daarna ontwikkelaarsmodus én docentscherm via de server
+  const MC='test-master-code-1234', mz='00112233445566778899aabbccddeeff';
+  const mh=require('crypto').pbkdf2Sync(MC,Buffer.from(mz,'hex'),310000,32,'sha256').toString('hex');
+  props.MASTER_CODE=MC;
+  const c3=await b.newContext({viewport:{width:1024,height:768}}); await c3.route(/script\.google\.com/,async r=>{ const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
+  const p3=await c3.newPage(); p3.on('pageerror',e=>errs.push('master: '+e.message));
+  await p3.goto(URL+'#docent'); await p3.waitForTimeout(400);
+  await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]);
+  await p3.fill('#dCode','Fout-Code-0000-xx'); await p3.click('button:has-text("Inloggen")'); await p3.waitForTimeout(2500);
+  ok(await p3.evaluate(()=>!gsMaster()&&!DEV),'master: foute code ontgrendelt niets');
+  await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]);
+  await p3.fill('#dCode',' Test-Master-Code-1234'); await p3.click('button:has-text("Inloggen")');
+  await p3.waitForTimeout(2500);
+  ok(await p3.evaluate(()=>DEV&&gsMaster()&&S&&S.dev&&S.niv===12),'master: ontwikkelaarsmodus staat aan, niveau 12');
+  ok(/Docentendashboard/.test(await p3.locator('#app').innerText()),'master: docentendashboard via de server geopend');
+  const p4=await c3.newPage(); await p4.goto(URL); await p4.waitForTimeout(500);
+  ok(await p4.evaluate(()=>DEV&&S.max===NIVEAUS.length),'master: nieuw tabblad (andere app op hetzelfde adres) meteen open');
+  await p4.evaluate(()=>{ window.confirm=()=>true; devUit() }); await p4.waitForTimeout(500);
+  ok(await p4.evaluate(()=>!DEV&&gsMaster()),'master: ontwikkelaarsmodus verlaten blijft uit, master blijft bewaard');
+  await c3.close(); delete props.MASTER_CODE;
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' / '):''));
   await b.close();
   console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle apptests geslaagd'); process.exit(fouten?1:0);
