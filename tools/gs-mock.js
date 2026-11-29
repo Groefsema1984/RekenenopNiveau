@@ -19,7 +19,7 @@ function blad(naam){ const rijen=[]; let verborgen=false;
     setFrozenRows(){}, hideSheet(){verborgen=true}, protect:()=>({setDescription(){return this},removeEditors(){},getEditors:()=>[],canDomainEdit:()=>false}),
     setConditionalFormatRules(){} };
   return b }
-function maakServer(bestand=path.join(__dirname,'..','server','Code.gs')){   // bestand: ook bruikbaar voor taal/server/Code.gs
+function maakServer(){
 const bladen={};
 const ss={ getSheetByName:n=>bladen[n]||null, insertSheet:n=>(bladen[n]=blad(n)), getSheets:()=>Object.values(bladen), deleteSheet(){} };
 const props={}; const cache={};
@@ -32,7 +32,7 @@ const ctx={ console, JSON, Math, Date, Number, String, Object, Array, isFinite,
   ContentService:{ createTextOutput:t=>({ t, setMimeType(){ return JSON.parse(t) } }), MimeType:{JSON:1} }
 };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(bestand,'utf8'),ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'..','server','Code.gs'),'utf8'),ctx);
 return {ctx,bladen,props,cache,post:o=>ctx.doPost({postData:{contents:JSON.stringify(o)}})};
 }
 module.exports={maakServer};
