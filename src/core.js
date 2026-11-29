@@ -167,8 +167,11 @@ let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', d
 // De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
 async function api(actie,data){
-  const r=await fetch(DATA_ENDPOINT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))});
-  const j=await r.json(); serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout'); return j;
+  let r; try{ r=await fetch(DATA_ENDPOINT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+  catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
+  const t=await r.text(); let j;
+  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
+  serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout'); return j;
 }
 // Opslaan naar de server: hooguit eens per 45 seconden tijdens het oefenen (een hele klas tegelijk blijft zo binnen wat de
 // server aankan), direct bij een toets, aan het eind van een ronde, als de app naar de achtergrond gaat of weer online komt.
@@ -216,7 +219,7 @@ function syncLabel(){
   if(dag) return `<span class="sync fout" title="Maak verbinding met internet zodat je docent je werk ziet.">⚠ Werk sinds ${datumKort(oud)} nog niet verstuurd</span>`;
   if(syncStatus==='offline'||(typeof navigator!=='undefined'&&navigator.onLine===false)) return `<span class="sync offline" title="Alles wordt op deze iPad bewaard en verstuurd zodra er weer internet is.">Offline · je werk is veilig${n?` (${n} wacht)`:''}</span>`;
   if(syncStatus==='ok') return `<span class="sync ok">✓ Opgeslagen ${new Date(syncTijd).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>`;
-  if(syncStatus==='fout') return `<span class="sync fout">Niet verstuurd, probeert het straks opnieuw</span>`;
+  if(syncStatus==='fout') return `<span class="sync fout" title="${esc(syncFout)}">Niet verstuurd, probeert het straks opnieuw</span>`;
   if(syncStatus==='bezig') return '<span class="sync">Opslaan…</span>';
   return '<span class="sync">Op dit apparaat opgeslagen</span>';
 }
