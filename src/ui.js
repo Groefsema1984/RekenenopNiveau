@@ -7,7 +7,7 @@ const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Rekenen op <span class="o">Niveau</span></b><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><span style="margin-left:auto">© 2026 S. Groefsema · Alle rechten voorbehouden · Foto's: Unsplash${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Rekenen op <span class="o">Niveau</span></b><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><span style="margin-left:auto">© 2026 S. Groefsema · Alle rechten voorbehouden${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:" · Foto's: Unsplash"}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -15,6 +15,7 @@ function go(naam,p={}){
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
   scherm=naam; param=p; document.body.dataset.scherm=naam;
+  try{ pasSchoolthemaToe() }catch(e){}   // eigen huisstijl in de schoolomgeving (schoolthema.js)
   { const n=(naam==='quiz'&&typeof Q!=='undefined'&&Q&&Q.it)?Q.it.niv:(S&&S.niv)||0; document.body.dataset.fase=!n?'':n<=2?'jong':n<=4?'midden':n<=6?'po':'vo' }   // vormgeving past zich aan het niveau aan
   const f=SCHERMEN[naam]||SCHERMEN.home; $('#app').innerHTML=f(p); menu(); profiel(); window.scrollTo(0,0);
   if(naam==='quiz') naRender();
@@ -99,10 +100,11 @@ const pilotSchool=()=>(S&&S.pilotSchool)||(SCHOOL&&PILOTS[SCHOOL].school)||'je s
 
 const SCHERMEN = {
 pilotWelkom(){
+  const t=schoolthema();
   return `<section class="foto held pilotheld"><div class="in"><div>
     <span class="eyebrow">Rekenen op Niveau · ${esc(pilotSchool())}</span>
-    <h1>Welkom bij de rekenpilot</h1>
-    <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p></div></div></section>
+    <h1>${t&&t.welkom?esc(t.welkom):'Welkom bij de rekenpilot'}</h1>
+    <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p></div>${schoolLogo('heldlogo')}</div></section>
    <div class="wrap" style="max-width:680px"><div class="kaart pilotkaart">
     <span class="eyebrow" style="color:var(--knop)">Inloggen</span><h3 style="margin:6px 0 0">Log in met je kaartje</h3>
     <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-XXXX-XXXX" style="font-size:22px;letter-spacing:.06em">

@@ -53,7 +53,7 @@ SCHERMEN.codekaarten=function(){
    <div class="nivkeuze klassen">${groepen.map(x=>`<button class="${x===g?'aan':''}" onclick="DOC.kaartGroep=${x};go('codekaarten')">Groep ${x}</button>`).join('')}</div>
    <div class="kaart" style="margin:14px 0"><p style="margin-top:0">Print de kaartjes, knip ze los en schrijf op elk kaartje de naam van de leerling. Houd ook zelf een lijst bij van naam en nummer. <b>Die lijst blijft op school</b>: de app kent alleen de nummers. Geef een kaartje pas als het toestemmingsstrookje van de ouders binnen is.</p>
    <div class="voet" style="justify-content:flex-start;margin-top:0"><button class="knop" onclick="window.print()">Afdrukken</button><button class="knop zacht" onclick="docExtraCode()">Extra code voor groep ${g}</button></div></div></div>
-   <div class="kaartjes">${lijst.map(x=>`<div class="codekaartje"><div class="ck-kop"><b>Rekenen op <span>Niveau</span></b><small>${esc(pl.school||'')}</small></div>
+   <div class="kaartjes">${lijst.map(x=>`<div class="codekaartje"><div class="ck-kop">${SCHOOLTHEMAS[pl.prefix]?`<img class="ck-logo" src="${SCHOOLTHEMAS[pl.prefix].logo}" alt="">`:''}<b>Rekenen op <span>Niveau</span></b><small>${esc(pl.school||'')}</small></div>
     <div class="ck-nr">Groep ${x.groep} · nummer ${x.nr}</div><div class="ck-code">${esc(x.code)}</div>
     <div class="ck-naam">Naam: </div>
     <div class="ck-uitleg">Ga naar <b>${esc(link.replace(/^https?:\/\//,''))}</b> en vul deze code in. Tip: zet de app op je beginscherm. Bewaar dit kaartje goed en laat niemand anders je code gebruiken.</div></div>`).join('')}</div>`;

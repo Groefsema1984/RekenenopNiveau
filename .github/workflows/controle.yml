@@ -42,6 +42,7 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/pilotapptest.js
+          node tools/thematest.js
           node tools/installtest.js
           node tools/xsstest.js
       - name: Ouderomgeving (database, beveiliging, betalingen)
