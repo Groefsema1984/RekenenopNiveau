@@ -20,6 +20,8 @@ jobs:
         run: node tools/servertest.js
       - name: Schoolpilot (server)
         run: node tools/pilottest.js
+      - name: Beveiliging (server)
+        run: node tools/beveiligingstest.js
       - name: index.html is opnieuw gebouwd uit src/
         run: |
           mkdir -p /tmp/bouw && python3 src/build.py /tmp/bouw/index.html
@@ -41,6 +43,7 @@ jobs:
           node tools/apptest.js
           node tools/pilotapptest.js
           node tools/installtest.js
+          node tools/xsstest.js
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: node platform/tests/platformtest.mjs
       - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)
