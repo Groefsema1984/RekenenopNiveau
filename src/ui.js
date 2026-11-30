@@ -9,6 +9,7 @@ const VOET=()=>`<footer class="voettekst"><div class="in"><b>Rekenen op <span cl
 
 let scherm='welkom', param={};
 function go(naam,p={}){
+  if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
   scherm=naam; param=p; document.body.dataset.scherm=naam;
@@ -54,10 +55,12 @@ async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
   if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in.'); return }
+  const inschrijfcode=($('#wCode')&&$('#wCode').value||'').trim();
+  if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van S. Groefsema.'); return }
   const btn=$('#wMaak'); btn.disabled=true; btn.textContent='Bezig…';
   S=nieuweStaat(); S.naam=naam; S.klas=klas;
   if(serverModus()){
-    try{ const j=await api('nieuw2',{naam,klas}); S.id=j.id; S.code=j.code; S.klasinst=j.klasinst; bewaar(false); go('code'); return }
+    try{ const j=await api('nieuw2',{naam,klas,inschrijfcode}); S.id=j.id; S.code=j.code; S.klasinst=j.klasinst; bewaar(false); go('code'); return }
     catch(e){ btn.disabled=false; btn.textContent='Account maken'; melding('Account maken lukte niet: '+esc(e.message)+'. Controleer je internet.'); S=null; return }
   }
   S.id='LOKAAL-'+Math.random().toString(36).slice(2,6).toUpperCase(); bewaar(false); go('instapIntro');
@@ -69,7 +72,7 @@ async function herstelAccount(){
   catch(e){ melding(esc(e.message)) }
 }
 function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
-function uitloggen(){ if(!confirm(S&&S.pilot?'Weet je zeker dat je wilt uitloggen? Met de code op je kaartje log je later weer in.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
+function uitloggen(){ if(!confirm(S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':S&&S.pilot?'Weet je zeker dat je wilt uitloggen? Met de code op je kaartje log je later weer in.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
 
 // ---------- schoolpilot: inloggen met de code van het kaartje ----------
 async function pilotStart(){
@@ -141,6 +144,8 @@ welkom(){
    <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
     <label class="label">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
     <label class="label">Je groep of klas</label>${klasSelect('wKlas')}
+    ${serverModus()?`<label class="label">Inschrijfcode</label><input type="text" id="wCode" autocomplete="off" autocapitalize="characters">
+    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode van S. Groefsema.</p>`:''}
     <div class="voet"><button class="knop vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div>
    ${serverModus()?`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
     <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuwe iPad, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
@@ -149,6 +154,7 @@ welkom(){
     <div class="voet"><button class="knop zacht vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>`:
     `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}</div>
    <p class="mid" style="margin-top:20px"><a href="#" onclick="go('pilotWelkom');return false">Heb je een inlogcode van school? Log hier in.</a></p>
+   ${GEZIN.url?`<p class="mid"><a href="#" onclick="go('gezinKoppel');return false">Thuis oefenen met een ouderaccount? Koppel hier dit apparaat.</a></p>`:''}
    <p class="zacht mid" style="font-size:14px;margin-top:24px">Tip voor de iPad: open de link in Safari, tik op het deel-icoon en kies "Zet op beginscherm".</p></div>${VOET()}`;
 },
 code(){
@@ -251,6 +257,8 @@ account(){
    ${S.pilot?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)}${S.pilotNr?' · nummer '+S.pilotNr:''} · ${esc(S.pilotSchool||'')}${S.demo?' · <b>demo</b>':''}</p>
    <p class="zacht" style="margin-bottom:2px">Inlogcode (staat op je kaartje)</p><div class="code">${esc(S.code||'–')}</div>
    <p class="klein zacht">Je voornaam staat alleen op deze computer. <a href="#" onclick="go('pilotInfo');return false">Over de pilot en je gegevens</a></p>`:
+   S.gezin?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · thuis met ouderaccount</p>
+   <p class="klein zacht">Naam en groep past je ouder aan in <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">het ouderportaal</a>.${S.toegang&&S.toegang.tot?' Abonnement loopt tot '+datumKort(S.toegang.tot)+'.':''}</p>`:
    `<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep of klas wijzigen</a></p>
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
@@ -456,6 +464,7 @@ function start(){
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   if(S&&S.rustig) document.body.classList.add('rustig');
   if(location.hash==='#docent') return go('docentLogin');
+  if(GEZIN_KOPPEL&&GEZIN.url) return go('gezinKoppel');
   if(!S||!S.naam) return go('welkom');
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');

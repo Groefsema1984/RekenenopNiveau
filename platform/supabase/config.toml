@@ -1,0 +1,29 @@
+# Supabase-project voor de ouderomgeving van Taal en Rekenen op Niveau
+project_id = "opniveau"
+
+[auth]
+site_url = "https://taalenrekenenopniveau.nl"
+additional_redirect_urls = ["https://taalenrekenenopniveau.nl/account.html"]
+enable_signup = true
+jwt_expiry = 3600
+minimum_password_length = 10
+password_requirements = "lower_upper_letters_digits"
+
+[auth.email]
+enable_confirmations = true
+secure_password_change = true
+max_frequency = "60s"
+otp_expiry = 900
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+# Ouders loggen in via de website (eigen JWT-controle in de functie), de app met een apparaattoken
+# en Mollie zonder token. De controle zit daarom in de functies zelf.
+[functions.ouder]
+verify_jwt = false
+[functions.app]
+verify_jwt = false
+[functions.mollie-webhook]
+verify_jwt = false

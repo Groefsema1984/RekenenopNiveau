@@ -1,0 +1,58 @@
+# Zet de ouderomgeving (database + serverfuncties) live op Supabase.
+# Draait ALLEEN met de hand: Actions > "Ouderomgeving live zetten" > Run workflow. Nooit automatisch.
+# Nodig (Settings > Secrets and variables > Actions):
+#   SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SUPABASE_DB_PASSWORD,
+#   MOLLIE_API_KEY (eerst test_…, bij lancering live_…), EMAIL_HASH_SLEUTEL (lange willekeurige tekst)
+# en de variabelen (tab Variables): SITE_URL, APP_REKENEN_URL, APP_TAAL_URL, TOEGESTANE_ORIGINS
+name: Ouderomgeving live zetten
+on:
+  workflow_dispatch:
+    inputs:
+      bevestig:
+        description: 'Typ LIVE om door te gaan'
+        required: true
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Eerst alle tests van de ouderomgeving
+        run: |
+          npm install --no-save @electric-sql/pglite@0.2.17
+          node platform/tests/platformtest.mjs
+  live:
+    needs: controle
+    if: ${{ github.event.inputs.bevestig == 'LIVE' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: productie
+    defaults:
+      run:
+        working-directory: platform
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest   # Supabase CLI; draait alleen bij handmatig live zetten
+      - name: Koppelen aan het project
+        run: supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+      - name: Database bijwerken (migraties)
+        run: supabase db push
+      - name: Geheimen instellen
+        run: |
+          supabase secrets set \
+            MOLLIE_API_KEY="${{ secrets.MOLLIE_API_KEY }}" \
+            EMAIL_HASH_SLEUTEL="${{ secrets.EMAIL_HASH_SLEUTEL }}" \
+            SITE_URL="${{ vars.SITE_URL }}" \
+            APP_REKENEN_URL="${{ vars.APP_REKENEN_URL }}" \
+            APP_TAAL_URL="${{ vars.APP_TAAL_URL }}" \
+            TOEGESTANE_ORIGINS="${{ vars.TOEGESTANE_ORIGINS }}"
+      - name: Serverfuncties uitrollen
+        run: supabase functions deploy ouder app mollie-webhook

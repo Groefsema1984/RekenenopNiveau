@@ -1,0 +1,79 @@
+# Ouderomgeving: Taal en Rekenen op Niveau thuis
+
+Ouders sluiten via de basissite (taalenrekenenopniveau.nl) een abonnement af voor Rekenen op Niveau én Taal op Niveau.
+
+- **Proef:** 14 dagen voor €1 (iDEAL). Die eerste betaling legt meteen de machtiging voor automatische incasso vast.
+- **Daarna:** €3 per maand of €30 per jaar, via SEPA-incasso door Mollie. Opzeggen met één knop.
+- **Gezin:** één abonnement voor hooguit 4 kinderen en beide apps.
+- **Kind:** heeft geen e-mail of wachtwoord. De ouder maakt een koppelcode (8 tekens, 15 minuten geldig, één keer bruikbaar) en het apparaat krijgt een eigen sleutel die de ouder kan intrekken.
+
+**Status: gebouwd en getest, nog niet live.** In de apps staat `GEZIN.url` leeg (src/gezin.js), en in de site staat `config.js` leeg. Zolang dat zo is, ziet niemand iets van de ouderomgeving en werken de apps precies zoals nu.
+
+## Hoe het in elkaar zit
+
+```
+ouder (browser)  ── taalenrekenenopniveau.nl (platform/site, statisch)
+   │  inloggen met e-mailcode (Supabase Auth)
+   │  eigen kinderen/voortgang lezen ── Supabase database (Frankfurt), Row Level Security
+   └─ functie "ouder": abonnement starten/opzeggen, koppelcode, export, account wissen
+                           │
+                           └── Mollie: iDEAL-betaling (first) → mandaat → abonnement (startdatum na de proef)
+Mollie ── functie "mollie-webhook" (haalt de status zelf op bij Mollie, vertrouwt het bericht niet)
+kind (app) ── functie "app": koppel (code → apparaatsleutel) en sync2 (zelfde protocol als de Google Sheet-server)
+```
+
+| Map | Inhoud |
+| --- | --- |
+| `supabase/migrations/` | Tabellen, Row Level Security, hulpfuncties, beheeroverzicht, dagelijks opruimen |
+| `supabase/functions/_shared/regels.js` | Prijzen, proefduur, toegangsregel, codes, samenvoegen van voortgang |
+| `supabase/functions/_shared/handlers.js` | Alle serverlogica (ouder, app, webhook) |
+| `supabase/functions/_shared/deps.ts` | Koppeling met Postgres, Mollie en Supabase Auth |
+| `site/` | Basissite, ouderportaal (`account.html`), beheer (`beheer.html`), concept-voorwaarden en -privacy |
+| `tests/` | `platformtest.mjs` (database + serverlogica + nagebootste Mollie), `gezinapptest.mjs` (app in de browser), `portaaltest.mjs`, `sitetest.mjs` |
+
+Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website stuurt alleen `maand` of `jaar` mee.
+
+## Beveiliging in het kort
+
+- Row Level Security op elke tabel. Een ouder kan alleen eigen kinderen lezen/toevoegen/wijzigen/wissen (alleen naam en groep). Abonnementen, betalingen en apparaten schrijft alleen de server.
+- Geen geheimen leesbaar in de database: koppelcodes en apparaatsleutels staan er alleen als SHA-256-hash; e-mailadressen van oud-proefgebruikers als HMAC.
+- Webhook: Mollie stuurt alleen een id; de server haalt de betaling zelf op en controleert klant, bedrag en valuta. Herhaalde webhooks doen niets dubbel.
+- Snelheidsbeperking op koppelen (10 per kwartier per adres) en op starten/koppelcodes per ouder.
+- Alleen verzoeken vanaf de eigen domeinen (CORS-lijst); strenge Content-Security-Policy, geen externe scripts (supabase-js zelf gehost), geen trackers.
+- Beheer (`beheer.html`) werkt alleen met tweestapsverificatie (aal2 in de database afgedwongen) en elke inzage komt in het logboek.
+- Account verwijderen wist alles (cascade), stopt het Mollie-abonnement en trekt het mandaat in. Betalingen blijven 7 jaar bewaard zonder koppeling (fiscale bewaarplicht).
+
+## Tests
+
+```
+npm install --no-save @electric-sql/pglite@0.2.17 playwright@1.49.1
+node platform/tests/platformtest.mjs                 # 320 controles
+python3 -m http.server 8765 --bind 127.0.0.1 &       # in de map van de app
+node platform/tests/gezinapptest.mjs rekenen         # of: taal (dan taalopniveau op 8765 serveren)
+python3 -m http.server 8766 --bind 127.0.0.1 --directory platform/site &
+node platform/tests/sitetest.mjs && node platform/tests/portaaltest.mjs
+```
+
+## Live zetten (pas bij de lancering)
+
+1. **Supabase** – project aanmaken in regio *Frankfurt (eu-central-1)*, Pro-abonnement (dagelijkse back-ups, geen pauze). Daarna:
+   - Authentication > Providers > Email: aan, "Confirm email" aan. Authentication > Emails: eigen SMTP instellen (EU-dienst, bijv. Brevo of Postmark EU) en in de mailtemplate `{{ .Token }}` opnemen (de inlogcode).
+   - Authentication > URL Configuration: Site URL `https://taalenrekenenopniveau.nl`.
+   - Authentication > MFA: TOTP aan.
+   - Verwerkersovereenkomst (DPA) van Supabase accepteren.
+2. **Mollie** – account op naam van de onderneming (KvK), iDEAL en SEPA-incasso aanzetten. Eerst testen met de `test_`-sleutel.
+3. **GitHub** – bij Settings > Secrets and variables > Actions de geheimen en variabelen uit `.github/workflows/ouderomgeving-live.yml` invullen, een omgeving `productie` maken (met verplichte goedkeuring), daarna de workflow met de hand starten en `LIVE` typen.
+4. **Beheerder** – zelf inloggen op het ouderportaal, dan in de SQL-editor: `insert into public.beheerders(user_id) select id from auth.users where email = '…';` en via `beheer.html` tweestapsverificatie instellen.
+5. **Website** – `site/config.js` invullen (project-URL en anon/publishable key), de site op taalenrekenenopniveau.nl zetten, en in beide apps `GEZIN.url` invullen in `src/gezin.js` en opnieuw bouwen.
+6. **Proefrondes met testsleutel** – hele route doorlopen: aanmelden, €1 betalen (Mollie-testbetaling), kind koppelen op iPad, oefenen, opzeggen, export, verwijderen. Daarna de `live_`-sleutel zetten.
+
+## Nog te doen vóór de socials (checklist)
+
+- [ ] Jurist: voorwaarden en privacyverklaring (concept in `site/`), herroeping bij directe start, verlenging jaarabonnement, bedenktijd, KvK-/adresgegevens.
+- [ ] Herinneringsmail een paar dagen vóór het einde van de proef (aanbevolen; e-maildienst nodig).
+- [ ] Bevestigingsmail na aanmelden en na opzeggen.
+- [ ] Verwerkingsregister en korte DPIA (kinderen, leerdata).
+- [ ] Datalekprocedure (zie het pilotdocument) ook voor de ouderomgeving.
+- [ ] 2FA op GitHub, Supabase, Mollie en de domeinregistrar.
+- [ ] Open inschrijving in de apps (naam + klas, zonder abonnement) uitzetten of beperken tot scholen, anders is thuisgebruik ook gratis mogelijk.
+- [ ] Testronde met een paar ouders (proef met echte iDEAL-betaling, daarna terugbetalen).

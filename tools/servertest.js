@@ -6,8 +6,12 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
 
 props.DOCENT_CODE='geheim';
 ctx.setup();
-const a=post({actie:'nieuw2',naam:'Anna Test',klas:'klas 1 vwo'}); ok(a.ok&&a.id&&a.sv>=3,'nieuw account + serverversie');
-const b=post({actie:'nieuw2',naam:'Bram Test',klas:'klas 1 vwo'});
+props.INSCHRIJFCODE='welkom-2026, KORT';
+ok(!post({actie:'nieuw2',naam:'Zonder Code',klas:'klas 1 vwo'}).ok,'geen account zonder inschrijfcode');
+ok(!post({actie:'nieuw2',inschrijfcode:'FOUT-1234',naam:'Foute Code',klas:'klas 1 vwo'}).ok,'geen account met verkeerde inschrijfcode');
+ok(!post({actie:'nieuw2',inschrijfcode:'KORT',naam:'Korte Code',klas:'klas 1 vwo'}).ok,'te korte code telt niet');
+const a=post({actie:'nieuw2',inschrijfcode:'WELKOM-2026',naam:'Anna Test',klas:'klas 1 vwo'}); ok(a.ok&&a.id&&a.sv>=3,'nieuw account + serverversie');
+const b=post({actie:'nieuw2',inschrijfcode:'WELKOM-2026',naam:'Bram Test',klas:'klas 1 vwo'});
 const nu=Date.now();
 const st={ver:2,upd:nu,niv:7,max:7,tijd:60,aantal:3,goed:2,dom:{'7.G':{b:40,st:'oefenen',n:3,l:nu,u:nu}},fb:{},toetsen:[],dag:{},week:{}};
 const ev=[{t:'fout',eid:'e1',niveau:7,domein:'G',leerdoel:'G7.x',opgave:'o1',type:'open',trede:3,gegeven:'1',juist:'2',zeker:true,misc:'Komma en machten van 10'},

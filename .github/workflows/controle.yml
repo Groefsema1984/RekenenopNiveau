@@ -29,9 +29,21 @@ jobs:
           fi
       - name: App in de browser
         run: |
-          npm install --no-save playwright@1.49.1
+          npm install --no-save playwright@1.49.1 @electric-sql/pglite@0.2.17
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
           node tools/apptest.js
           node tools/pilotapptest.js
+      - name: Ouderomgeving (database, beveiliging, betalingen)
+        run: node platform/tests/platformtest.mjs
+      - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)
+        run: |
+          (python3 -m http.server 8765 --bind 127.0.0.1 &) ; sleep 1
+          node platform/tests/gezinapptest.mjs rekenen
+      - name: Ouderwebsite en ouderportaal
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory platform/site &
+          sleep 1
+          node platform/tests/sitetest.mjs
+          node platform/tests/portaaltest.mjs
