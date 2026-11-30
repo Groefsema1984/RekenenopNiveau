@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 S. Groefsema. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '61fce6b5a9';
+const BOUW = '11d9114aae';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -3975,6 +3975,7 @@ welkom(){
     <div class="voet"><button class="knop zacht vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>`:
     `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}</div>
    <p class="mid" style="margin-top:20px"><a href="#" onclick="go('pilotWelkom');return false">Heb je een inlogcode van school? Log hier in.</a></p>
+   <a class="zusje" href="https://taal-op-niveau.nl/" rel="noopener"><span class="zusje-stip" aria-hidden="true"></span><span><b>Ook oefenen met taal? Probeer Taal op Niveau</b><small>Lezen, woordenschat, spelling en grammatica: dezelfde aanpak, ook op jouw niveau.</small></span><span class="zusje-pijl" aria-hidden="true">→</span></a>
    ${GEZIN.url?`<p class="mid"><a href="#" onclick="go('gezinKoppel');return false">Thuis oefenen met een ouderaccount? Koppel hier dit apparaat.</a></p>`:''}
    ${installLink()}</div>${VOET()}`;
 },

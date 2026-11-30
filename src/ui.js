@@ -158,6 +158,7 @@ welkom(){
     <div class="voet"><button class="knop zacht vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>`:
     `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}</div>
    <p class="mid" style="margin-top:20px"><a href="#" onclick="go('pilotWelkom');return false">Heb je een inlogcode van school? Log hier in.</a></p>
+   <a class="zusje" href="https://taal-op-niveau.nl/" rel="noopener"><span class="zusje-stip" aria-hidden="true"></span><span><b>Ook oefenen met taal? Probeer Taal op Niveau</b><small>Lezen, woordenschat, spelling en grammatica: dezelfde aanpak, ook op jouw niveau.</small></span><span class="zusje-pijl" aria-hidden="true">→</span></a>
    ${GEZIN.url?`<p class="mid"><a href="#" onclick="go('gezinKoppel');return false">Thuis oefenen met een ouderaccount? Koppel hier dit apparaat.</a></p>`:''}
    ${installLink()}</div>${VOET()}`;
 },
