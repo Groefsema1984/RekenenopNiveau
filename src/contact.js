@@ -1,10 +1,10 @@
 // Rekenen op Niveau © 2026 S. Groefsema. Contactformulier en demofilmpje.
 // Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
-// Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
+// Demofilm: een uitlegfilmpje voor ouders (demo/demo.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
 const CONTACT_APP = 'rekenen';
 const CONTACT_MAIL = 'info@rekenenopniveau.nl';
-const DEMOFILM = { src:'demo/demo.mp4', poster:'demo/poster.jpg', vtt:'demo/ondertitels.vtt', duur:'1,5 minuut' };
+const DEMOFILM = { src:'demo/demo.mp4', poster:'demo/poster.jpg', duur:'3 minuten' };
 let contactStart = 0;
 
 SCHERMEN.contact = function(){
@@ -59,10 +59,10 @@ async function contactVerstuur(e){
 // ---------- demofilmpje ----------
 function demoFilm(){
   if(document.getElementById('filmVenster')) return;
-  const d=document.createElement('div'); d.id='filmVenster'; d.className='filmvenster'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Demofilmpje: zo werkt het');
+  const d=document.createElement('div'); d.id='filmVenster'; d.className='filmvenster'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Uitlegfilmpje: zo werkt het');
   d.innerHTML=`<div class="filmkader"><button class="filmsluit" onclick="demoFilmSluit()" aria-label="Sluiten">✕</button>
-    <video id="demoVideo" controls playsinline preload="metadata" poster="${DEMOFILM.poster}"><source src="${DEMOFILM.src}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${DEMOFILM.vtt}" default></video>
-    <p class="filmonder">Noor uit groep 6 laat zien hoe ze oefent. Ondertiteling staat aan; zet hem uit met de knop in de speler.</p></div>`;
+    <video id="demoVideo" controls playsinline preload="metadata" poster="${DEMOFILM.poster}"><source src="${DEMOFILM.src}" type="video/mp4"></video>
+    <p class="filmonder">Uitleg voor ouders in zeven stappen: instaptoets, oefenen op eigen niveau, hulp bij fouten, herhalen, de niveautoets, oefentoetsen en meekijken. Zonder geluid.</p></div>`;
   d.addEventListener('click',e=>{ if(e.target===d) demoFilmSluit() });
   document.body.appendChild(d); document.addEventListener('keydown',demoFilmToets);
   const v=$('#demoVideo'); try{ v.play().catch(()=>{}) }catch(e){} v.focus();
