@@ -28,7 +28,7 @@
  *   leerlingen tegelijk de server aankan. Ruim daarna op met "ruimTestOp".
  */
 // Versie van dit script. De app kijkt hiernaar en meldt het in het docentenscherm als dit bestand verouderd is.
-const SERVER_VERSIE = 6;   // 6 = 30-11-2026: beveiligingstest (rem op codes, voorlezen alleen voor leerlingen, schone invoer)
+const SERVER_VERSIE = 7;   // 7 = 30-11-2026: contactformulier (tabblad Contact); 6 = beveiligingstest (rem op codes, voorlezen alleen voor leerlingen, schone invoer)
                            // 5 = 30-11-2026: nieuwe accounts alleen met een inschrijfcode (scripteigenschap INSCHRIJFCODE)
                            // 3 = 29-11-2026: klasbestendig opslaan, terugblik van vandaag, docentcode in scripteigenschappen
 const CFG = {
@@ -142,6 +142,35 @@ function blad_(naam, kop) {
 }
 
 // =====================================================================
+// Contactformulier (website en app): berichten komen in het tabblad Contact.
+// Geen e-mail versturen vanuit het script (dan moet het script opnieuw toestemming krijgen). Wil je een mail bij elk
+// nieuw bericht: open de Sheet > Extra > Meldingsregels > "Er wijzigingen worden aangebracht" > "Direct per e-mail".
+// Tegen spam: een verborgen veld dat mensen niet zien (website), minstens 3 seconden invultijd, en hooguit
+// 20 berichten per 10 minuten voor de hele server.
+// =====================================================================
+const CONTACT_KOP = ['Ontvangen', 'App', 'Ik ben', 'Naam', 'E-mail', 'Onderwerp', 'Bericht', 'Afgehandeld'];
+const CONTACT_ROLLEN = ['ouder', 'leerkracht', 'schoolleiding', 'leerling', 'anders'];
+function schoonTekst_(x, max) {
+  return String(x || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max)
+    .replace(/^[=+\-@'\s]+/, '');   // geen formule-begin in de Sheet
+}
+function contact_(d) {
+  if (String(d.website || '')) return { ok: true };                     // verborgen veld ingevuld: robot, stil negeren
+  if (getal_(d.ms) < 3000) return { ok: true };                          // in minder dan 3 seconden ingevuld: robot
+  rem_('contact', 20);
+  const naam = schoonNaam_(d.naam), mail = String(d.email || '').trim().slice(0, 120), bericht = schoonTekst_(d.bericht, 3000);
+  if (naam.length < 2) throw new Error('Vul je naam in.');
+  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(mail)) throw new Error('Vul een geldig e-mailadres in, dan kunnen we je antwoorden.');
+  if (bericht.length < 5) throw new Error('Vul je bericht in.');
+  const rol = CONTACT_ROLLEN.indexOf(String(d.rol)) >= 0 ? String(d.rol) : 'anders';
+  const app = ['rekenen', 'taal', 'website'].indexOf(String(d.app)) >= 0 ? String(d.app) : 'website';
+  remTel_('contact');
+  const b = sheet_('Contact') || blad_('Contact', CONTACT_KOP);
+  voegToe_(b, [[new Date(), app, rol, naam, mail, schoonTekst_(d.onderwerp, 120), bericht, '']]);
+  return { ok: true };
+}
+
+// =====================================================================
 // Web-app
 // =====================================================================
 function doGet() { return uit_({ ok: true, app: 'rekentrainer', versie: SERVER_VERSIE }); }
@@ -176,6 +205,7 @@ function doPost(e) {
       case 'sjabloonstatus': return uit_(sjabloonStatus_(d));
       case 'effect': return uit_(effect_(d));
       case 'steminstelling': return uit_(stemInstelling_(d));
+      case 'contact': return uit_(contact_(d));
       case 'versie': return uit_({ ok: true });
       default: return uit_({ ok: false, fout: 'Onbekende actie' });
     }
