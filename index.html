@@ -614,6 +614,38 @@ td .chip.zacht{color:var(--zacht)}
 details.kaart{margin-top:10px}
 details.kaart summary{cursor:pointer;list-style-position:inside}
 
+/* werkbladen (docent): voorbeeld op het scherm, A4 op papier */
+.wb-opties{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.wb-print{max-width:900px;margin:0 auto 40px;padding:0 16px}
+.werkblad{background:#fff;color:#171c24;border:1px solid var(--lijn);border-radius:6px;padding:18px 22px;margin:0 0 22px;font-size:15px;line-height:1.45}
+.wb-kop{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;align-items:start;border-bottom:2px solid #171c24;padding-bottom:8px;margin-bottom:10px}
+.wb-kop b span{color:#f08a09}.wb-kop small{display:block;color:#555}
+.wb-naam span{display:inline-block;width:70%;border-bottom:1px solid #171c24;height:1em}
+.wb-intro{margin:0 0 10px;font-size:14px;color:#333}
+.wb-deel{margin:12px 0 4px;break-inside:auto}
+.wb-deel h3{font-size:16px;margin:0 0 6px;padding:4px 8px;background:#f4f4f2;border-left:4px solid #f08a09}
+.wb-deel h3 small{font-weight:400;color:#666;margin-left:6px}
+.wb-vb{border:1px dashed #999;border-radius:6px;padding:8px 10px;margin:0 0 8px;font-size:14px;break-inside:avoid}
+.wb-vb .stappen{margin:4px 0}
+.wb-opgaven{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.wb-opg{display:flex;gap:8px;break-inside:avoid;padding:4px 0}
+.wb-nr{flex:0 0 auto;font-weight:800;min-width:1.6em}
+.wb-vraag{font-size:15px}.wb-fig svg{max-width:100%;max-height:150px;height:auto}
+.wb-lijn{margin-top:10px}.wb-lijn span{display:inline-block;width:120px;border-bottom:1px solid #171c24;height:1em}
+.wb-mc{margin:4px 0 0;padding-left:22px}.wb-mc li{margin:2px 0}
+.wb-hokje{display:inline-block;width:11px;height:11px;border:1px solid #171c24;margin-right:6px;vertical-align:-1px}
+.wb-antw{padding:6px 0;border-bottom:1px solid #ddd;font-size:13px;break-inside:avoid}
+.vgrafiek{width:100%;height:auto;display:block}.vg-as{font-size:11px;fill:var(--zacht)}
+@media (max-width:700px){.wb-opgaven{grid-template-columns:1fr}.wb-kop{grid-template-columns:1fr}}
+@media print{
+  html,body{background:#fff!important}
+  .wb-deel h3{break-after:avoid}.wb-vb{break-after:avoid}
+  .wb-print{max-width:none;padding:0;margin:0}
+  .werkblad{border:0;border-radius:0;padding:0;margin:0;break-after:page;font-size:13.5px}
+  .werkblad:last-child{break-after:auto}
+  .wb-opgaven{grid-template-columns:1fr 1fr}
+}
+
 </style>
 </head>
 <body>
@@ -622,7 +654,7 @@ details.kaart summary{cursor:pointer;list-style-position:inside}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.4000fc1700.js"></script>
+<script src="app.607ee99a31.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
