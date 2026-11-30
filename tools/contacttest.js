@@ -16,8 +16,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.locator('text=Bekijk hoe het werkt').count()===1,'beginpagina heeft een knop voor het demofilmpje');
   await p.click('text=Bekijk hoe het werkt'); await p.waitForTimeout(400);
   ok(await p.locator('#filmVenster video').count()===1,'demofilmpje opent in een venster');
-  const film=await p.evaluate(async()=>{ const v=document.querySelector('#demoVideo'); const src=v.querySelector('source').src; const r=await fetch(src,{method:'HEAD'}); const t=await fetch(v.querySelector('track').src); return {mp4:r.ok, vtt:t.ok&&/^WEBVTT/.test(await t.text())} });
-  ok(film.mp4&&film.vtt,'filmbestand en ondertiteling zijn er');
+  const film=await p.evaluate(async()=>{ const v=document.querySelector('#demoVideo'); const src=v.querySelector('source').src; const r=await fetch(src,{method:'HEAD'}); return {mp4:r.ok, poster:(await fetch(v.poster,{method:'HEAD'})).ok} });
+  ok(film.mp4&&film.poster,'filmbestand en posterbeeld zijn er');
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/film.png'});
   await p.keyboard.press('Escape'); ok(await p.locator('#filmVenster').count()===0,'Escape sluit het filmpje');
   // contact via de voettekst

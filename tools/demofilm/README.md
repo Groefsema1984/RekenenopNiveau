@@ -1,9 +1,13 @@
-# Demofilmpje maken
+# Uitlegfilmpje voor ouders maken
 
-Het filmpje in `demo/` (Noor, groep 6, ±1,5 minuut) is automatisch gemaakt:
+`demo/demo.mp4` (±3 minuten, zonder geluid) laat in zeven stappen zien hoe de app werkt: instaptoets, oefenen op eigen niveau,
+hint en uitleg bij een fout, foutenbank en herhaalplanning, de niveautoets (niet gehaald → gericht oefenen → gehaald),
+oefentoetsen en het oudersscherm. Links in beeld staat de uitleg, rechts de echte app (demo-code DEMO6, er gaat niets naar een server).
 
-1. **Stem**: de teksten in `tekst.json` worden voorgelezen met Piper (gratis, offline, stem `nl-mls_5809-low`, CC BY 4.0), iets hoger gezet zodat het jonger klinkt. Wil je een mooiere stem (bijv. Roos van ElevenLabs): maak per tekst een wav met dezelfde naam (`intro.wav`, `inlog.wav`, …).
-2. **Beeld**: `node opname.js` (in deze map, met `python3 -m http.server 8765` in de hoofdmap) speelt de app af met de code DEMO6 en neemt alles op. Er gaat niets naar een server. De tijden komen in `tijden.json`.
-3. **Samenvoegen**: stem op die tijden + ondertiteling (`demo/ondertitels.vtt`) met ffmpeg naar `demo/demo.mp4`.
+Opnieuw maken (bijv. na een grote wijziging in het uiterlijk):
 
-Na een grote wijziging in het uiterlijk van de app kan het filmpje zo opnieuw gemaakt worden.
+1. In de hoofdmap: `python3 src/build.py && python3 -m http.server 8765`
+2. In deze map: `node opname.js` (Playwright) → `opname.webm`
+3. `ffmpeg -i opname.webm -vf fps=30 -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart -an ../../demo/demo.mp4`
+
+De teksten staan in `opname.js` bij elke `uitleg(...)`.
