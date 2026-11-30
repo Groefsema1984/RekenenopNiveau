@@ -331,3 +331,9 @@ td .chip.zacht{color:var(--zacht)}
   .codekaartje{height:52mm;min-height:0;overflow:hidden}
 }
 @media (max-width:700px){.kaartjes{grid-template-columns:1fr 1fr}}
+
+/* installeren als app */
+.inststappen{margin:8px 0 0;padding-left:22px;line-height:1.55}
+.inststappen li{margin:6px 0}
+details.kaart{margin-top:10px}
+details.kaart summary{cursor:pointer;list-style-position:inside}

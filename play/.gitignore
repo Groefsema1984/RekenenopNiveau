@@ -1,0 +1,9 @@
+# sleutels en bouwresultaten nooit in de repo
+*.keystore
+*.jks
+*.aab
+*.apk
+android/
+app/
+build/
+.gradle/

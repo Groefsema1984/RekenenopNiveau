@@ -35,3 +35,4 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/pilotapptest.js
+          node tools/installtest.js
