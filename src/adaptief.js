@@ -130,6 +130,12 @@ function volgende(ctx){
     const opties=(LD[laatste[0]].verwar||[]).filter(id=>LD[id]&&LD[id].niv<=niv);
     if(opties.length) return itemVoor(opties[Math.floor(Math.random()*opties.length)]);
   }
+  // 2b. bewuste interleaving: elke 4e vraag een verwarbaar leerdoel van een net geoefend leerdoel,
+  // zodat de leerling zelf de juiste aanpak moet kiezen (bijv. korting of terugrekenen)
+  if(recent.length>=3&&recent.length%4===3){
+    const opties=[...new Set(recent.slice(-3).flatMap(id=>(LD[id]&&LD[id].verwar)||[]))].filter(id=>LD[id]&&LD[id].niv<=niv&&(!ctx.dom||LD[id].dom===ctx.dom)&&!recent.slice(-2).includes(id));
+    if(opties.length) return itemVoor(opties[Math.floor(Math.random()*opties.length)]);
+  }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
   if(doms.length>1){
