@@ -2,8 +2,8 @@
 // De app zelf (index.html) gaat eerst via het netwerk, zodat een nieuwe versie direct doorkomt. Antwoordt het netwerk niet binnen
 // 4 seconden (traag schoolnetwerk), dan start de bewaarde versie meteen en wordt de nieuwe op de achtergrond opgehaald.
 // Zonder internet wordt altijd de laatst bewaarde versie gebruikt. Verzenden naar de server (POST) gaat er nooit doorheen.
-const APP = 'ron-app-v3', EXTRA = 'ron-extra-v1';
-const KERN = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-192.png', './icon-maskable-512.png', './fonts/raleway-latin.woff2'];
+const APP = 'ron-app-v4', EXTRA = 'ron-extra-v1';
+const KERN = ['./', './index.html', './manifest.webmanifest', './manifest-ku.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-192.png', './icon-maskable-512.png', './fonts/raleway-latin.woff2'];
 const WACHT_MS = 4000;
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(KERN)).catch(() => {})); });

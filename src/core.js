@@ -9,6 +9,9 @@ function pilotVan(code){ const m=String(code||'').toUpperCase().replace(/[^A-Z0-
 // school uit de link (?school=KU) of eerder op dit apparaat onthouden: dan toont de app alleen het inloggen met een kaartje
 const SCHOOL = (()=>{ try{ const q=(new URLSearchParams(location.search).get('school')||'').toUpperCase();
   if(q==='GEEN'){ localStorage.removeItem('ron-school'); return '' } if(PILOTS[q]){ localStorage.setItem('ron-school',q); return q } const o=localStorage.getItem('ron-school'); return PILOTS[o]?o:'' }catch(e){ return '' } })();
+// Installeren vanaf de schoolpagina: de app op het beginscherm moet weer bij het inloggen met een kaartje openen.
+// Op de iPad heeft die app een eigen geheugen (dus geen onthouden school): daarom een eigen manifest met ?school=KU.
+if(SCHOOL){ try{ const l=document.querySelector('link[rel="manifest"]'); if(l) l.href='manifest-'+SCHOOL.toLowerCase()+'.webmanifest' }catch(e){} }
 // Groepen en klassen. Vanaf klas 1 met schooltype: dat bepaalt start van de instaptoets en het doelniveau.
 const GROEPEN = ['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
 const SCHOOLTYPEN = [{id:'vmbo',jaren:4,start:4,doel:8},{id:'havo',jaren:5,start:5,doel:11},{id:'vwo',jaren:6,start:6,doel:12}];
