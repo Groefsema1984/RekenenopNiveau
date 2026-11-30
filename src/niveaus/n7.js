@@ -86,7 +86,7 @@ L({id:'V7.terugfactor',niv:11,dom:'V',sub:'groei',naam:'Terugrekenen bij groei o
 L({id:'M7.gelijkvormig',niv:11,dom:'M',sub:'meetkunde',naam:'Gelijkvormigheid: schaduwen en foto’s',rm:true,verwar:['V3.schaal'],
   uitleg:'Bij gelijkvormige figuren worden alle lengtes met dezelfde factor vermenigvuldigd. Een paal van 2 m met een schaduw van 3 m: een boom met een schaduw van 18 m (6 keer zo lang) is ook 6 keer zo hoog.',
   gen(r){ const h1=r.pick([1.5,1.8,2]),s1=r.pick([1,1.2,2,2.5,3]),k=r.pick([4,5,6,8,10,12]); return {h1,s1,k,s2:rondaf(s1*k,2),h2:rondaf(h1*k,2),c:r.pick(['een boom','een flatgebouw','een lichtmast','de klimtoren'])} },
-  vraag:v=>`Op dezelfde zonnige middag heeft een paal van ${nl(v.h1)} m een schaduw van ${nl(v.s1)} m. De schaduw van ${v.c} is ${nl(v.s2)} m. Hoe hoog is ${v.c}?`,
+  vraag:v=>`Op dezelfde zonnige middag heeft een paal van ${nl(v.h1)} m een schaduw van ${nl(v.s1)} m. De schaduw van ${v.c} is ${nl(v.s2)} m. Hoe hoog is ${v.c.replace(/^een /,'de ').replace('de flatgebouw','het flatgebouw')}?`,
   antw:v=>v.h2, eenheid:'m',
   stappen:v=>[st(`Factor: ${nl(v.s2)} : ${nl(v.s1)} = ${v.k}`,v.k),st(`Hoogte: ${nl(v.h1)} × ${v.k} = ${nl(v.h2)} m`,v.h2)],
   fouten:v=>[[rondaf(v.h1+v.s2-v.s1,2),'Bij gelijkvormigheid vermenigvuldig je met een factor, je telt niet hetzelfde erbij op.'],[rondaf(v.s2*v.s1/v.h1,2),'Je zette de verhouding verkeerd om. Hoogte : schaduw is bij allebei hetzelfde.'],[v.s2,'Dat is de schaduw, niet de hoogte.']],

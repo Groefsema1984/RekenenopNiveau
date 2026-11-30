@@ -31,6 +31,15 @@ const CB='Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, li
   ok(/Zet op beginscherm/.test(await p.locator('#app').innerText())&&/school=KU/.test(p.url()),'dekerkuil/#installeren toont de iPad-uitleg op de schoolpagina');
   ok((await p.getAttribute('link[rel="manifest"]','href'))==='manifest-ku.webmanifest','schoolpagina gebruikt het schoolmanifest (app op beginscherm opent bij het kaartje)'); await c.close();
   [c,p]=await open(CB,false,''); ok((await p.getAttribute('link[rel="manifest"]','href'))==='manifest.webmanifest','gewone pagina houdt het gewone manifest'); await c.close();
+  // snelheid en offline: app-code in een los bestand met de bouwcode in de naam, door de service worker bewaard
+  const html=fs.readFileSync('index.html','utf8'); const js=(html.match(/src="(app\.[0-9a-f]{10}\.js)"/)||[])[1];
+  ok(js&&fs.existsSync(js)&&html.length<120000,'index.html is klein ('+Math.round(html.length/1000)+' kB) en laadt '+js);
+  ok(fs.readdirSync('.').filter(x=>/^app\.[0-9a-f]{10}\.js$/.test(x)).length===1,'precies één app-bestand in de map (oude versies opgeruimd)');
+  const oc=await b.newContext(); const op=await oc.newPage(); op.on('pageerror',e=>errs.push('offline: '+e.message)); await oc.route(/script\.google\.com|unsplash/,r=>r.abort());
+  await op.goto(URL); await op.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller,null,{timeout:10000}).catch(()=>{});
+  await op.waitForTimeout(1500); await oc.setOffline(true); await op.reload(); await op.waitForTimeout(800);
+  ok((await op.locator('#app').innerText()).length>50&&await op.evaluate(()=>typeof BOUW==='string'&&BOUW.length===10),'zonder internet start de app uit de bewaarde versie');
+  await oc.close();
   ok(errs.length===0,'geen fouten in de pagina '+errs.join(' | '));
   await b.close(); console.log(fouten?fouten+' fout(en)':'alles goed'); process.exit(fouten?1:0);
 })();

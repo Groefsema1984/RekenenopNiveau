@@ -13,9 +13,9 @@ L({id:'G06.midden',niv:6,dom:'G',sub:'getalbegrip',naam:'Welk getal ligt precies
   anders:v=>`Ga vanaf ${nl(v.a)} en vanaf ${nl(v.b)} even grote stappen naar elkaar toe tot je elkaar raakt.`
 });
 L({id:'G06.rood',niv:6,dom:'G',sub:'negatief',naam:'Rood staan: negatieve bedragen',negatief:true,
-  uitleg:'Sta je rood, dan heb je een negatief saldo: je hebt geld geleend van de bank. −€ 15 en je stort € 40: eerst 15 terug naar 0, dan blijft er 25 over.',
+  uitleg:'Sta je rood, dan heb je een negatief saldo: je hebt geld geleend van de bank. € −15 en je stort € 40: eerst 15 terug naar 0, dan blijft er 25 over.',
   gen(r){ const a=r.int(5,60),b=r.int(10,90),op=r.pick(['storten','betalen']); return {a,b,op,d:r.pick(['een concertkaartje','nieuwe oordopjes','een treinkaartje','een cadeau'])} },
-  vraag:v=>v.op==='storten'?`Je saldo is −€ ${v.a}: je staat rood. Je krijgt € ${v.b} op je rekening. Wat is je saldo dan?`:`Je saldo is −€ ${v.a}: je staat al rood. Je betaalt € ${v.b} voor ${v.d}. Wat is je saldo dan?`,
+  vraag:v=>v.op==='storten'?`Je saldo is € −${v.a}: je staat rood. Je krijgt € ${v.b} op je rekening. Wat is je saldo dan?`:`Je saldo is € −${v.a}: je staat al rood. Je betaalt € ${v.b} voor ${v.d}. Wat is je saldo dan?`,
   antw:v=>v.op==='storten'?v.b-v.a:-v.a-v.b, eenheid:'€',
   stappen:v=>v.op==='storten'?[st(`−${v.a} + ${v.b}`),st(`= ${v.b-v.a<0?'−'+(v.a-v.b):v.b-v.a}`,v.b-v.a)]:[st(`−${v.a} − ${v.b}`),st(`= −${v.a+v.b}`,-v.a-v.b)],
   fouten:v=>v.op==='storten'?[[v.a+v.b,'Je telde het rood staan erbij. Dat geld moet je juist eerst terugbetalen.'],[v.a-v.b,'Let op het teken: kom je boven 0 of blijf je eronder?'],[-v.a-v.b,'Je trok het bedrag af. Er komt geld bij.']]:[[v.b-v.a,'Je telde het bedrag op. Betalen gaat eraf.'],[-(Math.abs(v.b-v.a)),'Je trok de bedragen van elkaar af. Je staat al rood: het wordt nog meer min.'],[v.a+v.b,'Het saldo is negatief: vergeet het minteken niet.']],
