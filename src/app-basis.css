@@ -216,7 +216,7 @@ body[data-scherm=quiz] .topnav{position:static}
 #qz .top{padding-bottom:14px;border-bottom:1px solid var(--lijn)}
 #qz .top h1{font-size:20px}
 .koppel{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center}
-select,input[type=text],input[type=number],input[type=password]{font:inherit;width:100%;padding:13px 14px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));border-radius:6px;background:var(--kaart);color:var(--ink);min-height:50px}
+select,input[type=text],input[type=email],input[type=number],input[type=password]{font:inherit;width:100%;padding:13px 14px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));border-radius:6px;background:var(--kaart);color:var(--ink);min-height:50px}
 select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
 select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,input.fout{border-color:var(--fout);border-width:2px}
 .reken{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700}
@@ -253,3 +253,15 @@ th{font:800 12px var(--kop);text-transform:uppercase;letter-spacing:.05em;color:
 @media (max-width:560px){.wrap{padding:20px 16px 40px}.topnav .rij1,.menu{padding-left:16px;padding-right:16px}.held .in{padding:40px 16px}.held h1{font-size:32px}.koppel{grid-template-columns:1fr}.vraag{font-size:19px}.ikoonknop .t{display:none}.paginakop h1{font-size:28px}.statstrook div+div{border-left:0;border-top:1px solid var(--lijn)}#qz>.kaart{padding:20px}.logo .lw b{font-size:20px}}
 @media print{.topnav,.terug,.voet,.voettekst{display:none}}
 
+
+/* contact en demofilmpje */
+.held.klein{min-height:260px}
+.heldknoppen{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.knop.filmknop{background:transparent;border:2px solid rgba(255,255,255,.75);color:#fff}
+.knop.filmknop:hover{background:rgba(255,255,255,.12)}
+.filmvenster{position:fixed;inset:0;z-index:9000;background:rgba(10,13,18,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.filmkader{position:relative;width:min(1100px,100%);}
+.filmkader video{width:100%;max-height:80vh;display:block;border-radius:10px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.filmsluit{position:absolute;top:-46px;right:0;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#171c24;font-size:18px;font-weight:700}
+.filmonder{color:#cfd4dc;font-size:14px;margin:10px 2px 0}
+.voettekst a{color:#fff}

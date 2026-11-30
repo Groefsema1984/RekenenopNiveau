@@ -52,6 +52,18 @@ props.DOCENT_CODE='geheim';
 r=post({actie:'overzicht',docentcode:'kompas-tulp-molen-1234'}); ok(!r.ok,'master-code zonder MASTER_CODE geeft geen toegang');
 props.MASTER_CODE='kompas-tulp-molen-1234'; r=post({actie:'overzicht',docentcode:' Kompas-Tulp-Molen-1234 '}); ok(r.ok,'master-code opent het docentscherm');
 props.MASTER_CODE='kort'; r=post({actie:'overzicht',docentcode:'kort'}); ok(!r.ok,'te korte MASTER_CODE wordt genegeerd'); delete props.MASTER_CODE;
+// contactformulier
+{ const goed={actie:'contact',app:'website',rol:'ouder',naam:'Petra de Vries',email:'petra@voorbeeld.nl',onderwerp:'Vraag',bericht:'Hoe meld ik mijn kind aan?',ms:9000,website:''};
+  let c=post(goed); ok(c.ok&&bladen.Contact&&bladen.Contact.getLastRow()===2&&bladen.Contact.rijen[1][3]==='Petra de Vries','contactbericht komt in het tabblad Contact');
+  ok(!post(Object.assign({},goed,{email:'geen-adres'})).ok,'contact: ongeldig e-mailadres geweigerd');
+  ok(!post(Object.assign({},goed,{bericht:''})).ok,'contact: leeg bericht geweigerd');
+  const n=bladen.Contact.getLastRow();
+  ok(post(Object.assign({},goed,{website:'http://spam.example'})).ok&&bladen.Contact.getLastRow()===n,'contact: robot (verborgen veld) wordt stil genegeerd');
+  ok(post(Object.assign({},goed,{ms:500})).ok&&bladen.Contact.getLastRow()===n,'contact: te snel ingevuld wordt stil genegeerd');
+  post(Object.assign({},goed,{naam:'=HYPERLINK("x")',bericht:'=1+1 <script>alert(1)</script>',rol:'hacker'}));
+  const r=bladen.Contact.rijen[bladen.Contact.getLastRow()-1]; ok(!/^[=+\-@]/.test(r[3])&&!/^[=+\-@]/.test(r[6])&&r[2]==='anders'&&!/</.test(r[3]),'contact: geen formules of HTML in de Sheet');
+  for(let i=0;i<25;i++) post(goed); ok(!post(goed).ok,'contact: hooguit 20 berichten per 10 minuten');
+}
 ctx.belastingTest(); ctx.ruimTestOp();
 ok(!bladen.Leerlingen.rijen.some(x=>x[1]==='Belasting Test')&&!bladen.Sjablonen.rijen.some(x=>/^TEST/.test(x[0])),'belastingtest opgeruimd');
 console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle servertests geslaagd'); process.exit(fouten?1:0);

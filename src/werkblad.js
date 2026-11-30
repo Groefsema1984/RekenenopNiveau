@@ -155,7 +155,7 @@ async function wbLaad(klas){
   if(d.demo) return ll.map(l=>Object.assign({id:l['Leerling-ID'],naam:l.Naam,klas:l.Klas,iep:l.IEP||null},wbKern(demoStaat(l))));
   if(d.lokaal) return S&&S.klas===klas?[Object.assign({id:S.id,naam:S.naam,klas:S.klas,iep:null},wbKern(S))]:[];
   try{ return (await api('werkbladdata',{docentcode:DOC.code,klas})).leerlingen }
-  catch(e){ if(serverVersie>=7) throw e }
+  catch(e){ if(serverVersie>=8) throw e }
   // oudere server: leerling voor leerling ophalen
   const uit=[]; for(const l of ll){ const j=await api('leerling',{docentcode:DOC.code,id:l['Leerling-ID']}); uit.push(Object.assign({id:l['Leerling-ID'],naam:l.Naam,klas:l.Klas,iep:l.IEP||null},wbKern(j.staat||{}))) } return uit;
 }
