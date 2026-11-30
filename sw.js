@@ -23,6 +23,8 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url);
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
+  // filmpjes niet via de service worker: Safari vraagt video in stukjes op (Range) en dat moet rechtstreeks naar het netwerk
+  if (/\.(mp4|webm|vtt)$/.test(url.pathname)) return;
   if (r.mode === 'navigate' || (url.origin === location.origin)) {
     const sleutel = r.mode === 'navigate' ? './index.html' : r;
     // app-code met de bouwcode in de naam verandert nooit: uit de cache; een nieuwe versie ruimt de oude op

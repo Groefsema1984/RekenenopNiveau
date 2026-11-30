@@ -28,7 +28,8 @@
  *   leerlingen tegelijk de server aankan. Ruim daarna op met "ruimTestOp".
  */
 // Versie van dit script. De app kijkt hiernaar en meldt het in het docentenscherm als dit bestand verouderd is.
-const SERVER_VERSIE = 6;   // 6 = 30-11-2026: beveiligingstest (rem op codes, voorlezen alleen voor leerlingen, schone invoer)
+const SERVER_VERSIE = 8;   // 8 = 30-11-2026: IEP-resultaten (tabblad IEP) en werkbladen per leerling
+                           // 7 = 30-11-2026: contactformulier (tabblad Contact); 6 = beveiligingstest (rem op codes, voorlezen alleen voor leerlingen, schone invoer)
                            // 5 = 30-11-2026: nieuwe accounts alleen met een inschrijfcode (scripteigenschap INSCHRIJFCODE)
                            // 3 = 29-11-2026: klasbestendig opslaan, terugblik van vandaag, docentcode in scripteigenschappen
 const CFG = {
@@ -101,7 +102,8 @@ const KOP = {
   Sjablonen: ['Sjabloon', 'Leerdoel', 'Vorm', 'Niveau', 'Pogingen', 'Goed', 'Zeker en fout', 'Overgeslagen', 'Tijd totaal (s)',
     'Sterk pogingen', 'Sterk goed', 'Zwak pogingen', 'Zwak goed', 'p-waarde', 'Discriminatie', 'Gem. tijd (s)',
     'Status', 'Reden', 'Docent', 'Bijgewerkt'],
-  Wachtrij: ['Tijd', 'Item-events (JSON)']   // antwoorden voor de itemanalyse, worden elke 10 minuten verwerkt in Sjablonen
+  Wachtrij: ['Tijd', 'Item-events (JSON)'],   // antwoorden voor de itemanalyse, worden elke 10 minuten verwerkt in Sjablonen
+  IEP: ['Leerling-ID', 'Toetsmoment', 'Onderdeel', 'Niveau', 'Ontwikkelscore', 'Ingevoerd']   // door de leerkracht overgenomen uit IEP, geen namen
 };
 const KOL_MISLUKT = KOP.Leerlingen.length;  // laatste kolom van Leerlingen
 const STATUS = { oefenen: 'Oefenen', check: 'Klaar voor de check', beheerst: 'Beheerst', herkansing: 'Terug naar oefenen' };
@@ -142,6 +144,35 @@ function blad_(naam, kop) {
 }
 
 // =====================================================================
+// Contactformulier (website en app): berichten komen in het tabblad Contact.
+// Geen e-mail versturen vanuit het script (dan moet het script opnieuw toestemming krijgen). Wil je een mail bij elk
+// nieuw bericht: open de Sheet > Extra > Meldingsregels > "Er wijzigingen worden aangebracht" > "Direct per e-mail".
+// Tegen spam: een verborgen veld dat mensen niet zien (website), minstens 3 seconden invultijd, en hooguit
+// 20 berichten per 10 minuten voor de hele server.
+// =====================================================================
+const CONTACT_KOP = ['Ontvangen', 'App', 'Ik ben', 'Naam', 'E-mail', 'Onderwerp', 'Bericht', 'Afgehandeld'];
+const CONTACT_ROLLEN = ['ouder', 'leerkracht', 'schoolleiding', 'leerling', 'anders'];
+function schoonTekst_(x, max) {
+  return String(x || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max)
+    .replace(/^[=+\-@'\s]+/, '');   // geen formule-begin in de Sheet
+}
+function contact_(d) {
+  if (String(d.website || '')) return { ok: true };                     // verborgen veld ingevuld: robot, stil negeren
+  if (getal_(d.ms) < 3000) return { ok: true };                          // in minder dan 3 seconden ingevuld: robot
+  rem_('contact', 20);
+  const naam = schoonNaam_(d.naam), mail = String(d.email || '').trim().slice(0, 120), bericht = schoonTekst_(d.bericht, 3000);
+  if (naam.length < 2) throw new Error('Vul je naam in.');
+  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(mail)) throw new Error('Vul een geldig e-mailadres in, dan kunnen we je antwoorden.');
+  if (bericht.length < 5) throw new Error('Vul je bericht in.');
+  const rol = CONTACT_ROLLEN.indexOf(String(d.rol)) >= 0 ? String(d.rol) : 'anders';
+  const app = ['rekenen', 'taal', 'website'].indexOf(String(d.app)) >= 0 ? String(d.app) : 'website';
+  remTel_('contact');
+  const b = sheet_('Contact') || blad_('Contact', CONTACT_KOP);
+  voegToe_(b, [[new Date(), app, rol, naam, mail, schoonTekst_(d.onderwerp, 120), bericht, '']]);
+  return { ok: true };
+}
+
+// =====================================================================
 // Web-app
 // =====================================================================
 function doGet() { return uit_({ ok: true, app: 'rekentrainer', versie: SERVER_VERSIE }); }
@@ -167,6 +198,8 @@ function doPost(e) {
       case 'nieuw': case 'herstel': case 'sync':   // oude app-versie (8 niveaus): niet meer mengen met de nieuwe niveaunummers
         return uit_({ ok: false, fout: 'Er is een nieuwe versie van Rekenen op Niveau. Herlaad de pagina.' });
       case 'overzicht': return uit_(overzicht_(d));
+      case 'iep': return uit_(metSlot_(function () { return iep_(d); }));
+      case 'werkbladdata': return uit_(werkbladData_(d));
       case 'leerling': return uit_(leerling_(d));
       case 'klasinstelling': return uit_(metSlot_(function () { return klasinstelling_(d); }));
       case 'vrijgeven': return uit_(vrijgeven_(d));
@@ -176,6 +209,7 @@ function doPost(e) {
       case 'sjabloonstatus': return uit_(sjabloonStatus_(d));
       case 'effect': return uit_(effect_(d));
       case 'steminstelling': return uit_(stemInstelling_(d));
+      case 'contact': return uit_(contact_(d));
       case 'versie': return uit_({ ok: true });
       default: return uit_({ ok: false, fout: 'Onbekende actie' });
     }
@@ -354,7 +388,9 @@ function overzicht_(d) {
   leerlingen.forEach(function (o) { o.Signalen = sig[String(o['Leerling-ID']).toUpperCase()] || []; });
   const klassen = scope || (isPilot_() ? pilotGroepen_() : CFG.KLASSEN);
   const inst = {}; klassen.forEach(function (k) { inst[k] = klasInst_(k); });
-  return { ok: true, klassen: klassen, pilot: isPilot_() ? pilotInfo_() : null, beheerder: !scope, leerlingen: leerlingen, topfouten: top, topmisc: topmisc, topmiscVandaag: topmiscVandaag, klasinst: inst };
+  const iep = iepPerLeerling_();
+  leerlingen.forEach(function (o) { const l = iep[String(o['Leerling-ID']).toUpperCase()]; if (l && l.length) o.IEP = l[l.length - 1]; });
+  return { ok: true, iep: true, klassen: klassen, pilot: isPilot_() ? pilotInfo_() : null, beheerder: !scope, leerlingen: leerlingen, topfouten: top, topmisc: topmisc, topmiscVandaag: topmiscVandaag, klasinst: inst };
 }
 
 /** Signalen uit het Logboek van de laatste CFG.SIGNAAL_DAGEN dagen, per leerling-ID: [{tijd, tekst}]. */
@@ -376,7 +412,7 @@ function leerling_(d) {
   const fouten = rijenVan_('Foutenlog', 3, r.id, 400);
   const toetsen = rijenVan_('Toetsen', 3, r.id, 100);
   return { ok: true, leerling: { id: r.id, naam: r.naam, klas: r.klas, code: r.code }, staat: staat,
-    fouten: fouten, toetsen: toetsen };
+    fouten: fouten, toetsen: toetsen, iep: iepPerLeerling_()[r.id.toUpperCase()] || [] };
 }
 
 /**
@@ -1009,12 +1045,88 @@ function wisLeerling_(d) {
 // alle rijen van deze leerling-ID's weghalen uit de bladen met leerlinggegevens
 function wisIds_(lijst) {
   const ids = {}; lijst.forEach(function (x) { ids[String(x).toUpperCase()] = 1; });
-  [['Leerlingen', 1], ['Data', 1], ['Voortgang', 3], ['Foutenlog', 3], ['Toetsen', 3], ['Logboek', 2]].forEach(function (x) {
+  [['Leerlingen', 1], ['Data', 1], ['Voortgang', 3], ['Foutenlog', 3], ['Toetsen', 3], ['Logboek', 2], ['IEP', 1]].forEach(function (x) {
     const b = sheet_(x[0]); if (!b || b.getLastRow() < 2) return;
     const v = b.getRange(2, x[1], b.getLastRow() - 1, 1).getValues();
     for (let i = v.length - 1; i >= 0; i--) if (ids[String(v[i][0]).toUpperCase()]) b.deleteRow(i + 2);
   });
   const c = CacheService.getScriptCache(); Object.keys(ids).forEach(function (id) { c.put('rijL:' + id, '', 1); c.put('rijD:' + id, '', 1); });
+}
+
+// =====================================================================
+// IEP-resultaten en werkbladen
+// =====================================================================
+// IEP (Bureau ICE) heeft geen openbare koppeling. De leerkracht neemt per toetsmoment het niveau (3a … 8b, 1F, 1S, 2F,
+// eventueel "op weg naar 5b") en de ontwikkelscore over. Alleen het leerling-ID gaat mee, geen naam.
+const IEP_ONDERDELEN = ['Rekenen'];
+function iepNiveau_(x) {
+  const t = String(x || '').trim().replace(/\s+/g, ' ');
+  const m = t.match(/^(op weg naar )?([3-8][abAB]|[12][fFsS])$/i); if (!m) return '';
+  return (m[1] ? 'op weg naar ' : '') + (/^[12]/.test(m[2]) ? m[2].toUpperCase() : m[2].toLowerCase());
+}
+/** { actie:'iep', docentcode, rijen:[{id, moment:'2026-01', onderdeel:'Rekenen', niveau:'6a', score:59}] } (leeg niveau en score = weghalen) */
+function iep_(d) {
+  const scope = checkDocent_(d);
+  const rijen = (Array.isArray(d.rijen) ? d.rijen : []).slice(0, 400);
+  let b = sheet_('IEP'); if (!b) { b = blad_('IEP', KOP.IEP); try { b.protect().setDescription('Alleen docent en script'); } catch (x) {} }
+  const n = b.getLastRow() - 1; const oud = n > 0 ? b.getRange(2, 1, n, KOP.IEP.length).getValues() : [];
+  const sleutel = function (x) { return String(x[0]).toUpperCase() + '|' + String(x[1]) + '|' + String(x[2]); };
+  const index = {}; oud.forEach(function (x, i) { index[sleutel(x)] = i; });
+  const weg = []; let bewaard = 0;
+  rijen.forEach(function (x) {
+    const r = zoek_(x && x.id); if (!r || !magKlas_(scope, r.klas)) throw new Error('Onbekend leerling-ID: ' + tekst_(x && x.id));
+    const moment = String(x.moment || ''); if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(moment)) throw new Error('Kies het toetsmoment (maand en jaar).');
+    const ond = IEP_ONDERDELEN.indexOf(x.onderdeel) >= 0 ? x.onderdeel : 'Rekenen';
+    const niv = iepNiveau_(x.niveau);
+    const sc = x.score === '' || x.score == null ? '' : Number(x.score);
+    if (sc !== '' && !(sc >= 0 && sc <= 150)) throw new Error('Ontwikkelscore ' + tekst_(x.score) + ' klopt niet (0 tot 150).');
+    if (x.niveau && !niv) throw new Error('Onbekend IEP-niveau: ' + tekst_(x.niveau) + '. Gebruik bijvoorbeeld 5a, 6b of 1F.');
+    const rij = [r.id, moment, ond, niv, sc, new Date()]; const k = sleutel(rij);
+    if (!niv && sc === '') { if (k in index) weg.push(index[k] + 2); return; }
+    if (k in index) b.getRange(index[k] + 2, 1, 1, rij.length).setValues([rij]);
+    else { b.appendRow(rij); index[k] = b.getLastRow() - 2; }
+    bewaard++;
+  });
+  weg.sort(function (a, c) { return c - a; }).forEach(function (rij) { b.deleteRow(rij); });
+  log_('', '', '', 'iep', bewaard + ' resultaten opgeslagen' + (weg.length ? ', ' + weg.length + ' weggehaald' : ''));
+  return { ok: true, bewaard: bewaard, weg: weg.length };
+}
+// alle IEP-resultaten per leerling-ID (hoofdletters), oudste toetsmoment eerst
+function iepPerLeerling_() {
+  const b = sheet_('IEP'); if (!b || b.getLastRow() < 2) return {};
+  const uit = {};
+  b.getRange(2, 1, b.getLastRow() - 1, KOP.IEP.length).getValues().forEach(function (x) {
+    if (!x[0]) return; const m = x[1] instanceof Date ? Utilities.formatDate(x[1], 'Europe/Amsterdam', 'yyyy-MM') : String(x[1]);
+    (uit[String(x[0]).toUpperCase()] = uit[String(x[0]).toUpperCase()] || []).push({ moment: m, onderdeel: String(x[2]), niveau: String(x[3]), score: x[4] === '' ? '' : Number(x[4]) });
+  });
+  Object.keys(uit).forEach(function (k) { uit[k].sort(function (a, c) { return a.moment < c.moment ? -1 : a.moment > c.moment ? 1 : 0; }); });
+  return uit;
+}
+/** Werkbladen: per leerling van een groep alleen wat nodig is om een werkblad te maken (open fouten en zwakke leerdoelen). */
+function werkbladData_(d) {
+  const scope = checkDocent_(d); const filter = klasFilter_(scope, d.klas);
+  const sp = sheet_('Leerlingen'); const n = sp.getLastRow() - 1;
+  const ll = (n > 0 ? sp.getRange(2, 1, n, 3).getValues() : []).filter(function (x) { return x[0] && binnen_(filter, x[2]); });
+  const db = sheet_('Data'); const m = db.getLastRow() - 1; const staten = {};
+  if (m > 0) db.getRange(2, 1, m, 6).getValues().forEach(function (x) { staten[String(x[0]).toUpperCase()] = x; });
+  const iep = iepPerLeerling_();
+  return { ok: true, leerlingen: ll.slice(0, 300).map(function (x) {
+    const id = String(x[0]); const rij = staten[id.toUpperCase()]; let st = {};
+    if (rij) try { st = JSON.parse(rij.slice(2).join('')) || {}; } catch (e) { st = {}; }
+    const l = iep[id.toUpperCase()] || [];
+    return Object.assign({ id: id, naam: String(x[1]), klas: String(x[2]), iep: l.length ? l[l.length - 1] : null }, werkbladKern_(st));
+  }) };
+}
+// zelfde regels als wbKern() in src/werkblad.js
+function werkbladKern_(st) {
+  const fb = Object.keys(st.fb || {}).map(function (k) { return { k: k, f: st.fb[k] || {} }; })
+    .filter(function (x) { return !x.f.opgelost; })
+    .sort(function (a, b) { return ((b.f.zf ? 1 : 0) - (a.f.zf ? 1 : 0)) || ((b.f.keer || 1) - (a.f.keer || 1)); })
+    .slice(0, 12).map(function (x) { return { k: x.k, keer: x.f.keer || 1, zf: x.f.zf ? 1 : 0 }; });
+  const zwak = Object.keys(st.ld || {}).map(function (k) { return { id: k, b: Math.round(Number((st.ld[k] || {}).b) || 0), n: Number((st.ld[k] || {}).n) || 0 }; })
+    .filter(function (x) { return x.n > 0 && x.b < 60; }).sort(function (a, b) { return a.b - b.b; })
+    .slice(0, 12).map(function (x) { return { id: x.id, b: x.b }; });
+  return { niv: Number(st.niv) || 0, fb: fb, zwak: zwak };
 }
 
 // ---------- in de editor uitvoeren ----------
@@ -1044,7 +1156,7 @@ function maakDocentcodes() {
 /** Einde pilot: wist alle leerlinggegevens, codes, docentcodes en klasinstellingen. Onherroepelijk. Sjablonen (zonder leerlinggegevens) blijven. */
 function pilotAfsluiten() {
   verwerkWachtrij_(true);
-  ['Leerlingen', 'Data', 'Voortgang', 'Foutenlog', 'Toetsen', 'Logboek', 'Wachtrij', 'Codes', 'Docenten'].forEach(function (naam) {
+  ['Leerlingen', 'Data', 'Voortgang', 'Foutenlog', 'Toetsen', 'Logboek', 'Wachtrij', 'Codes', 'Docenten', 'IEP'].forEach(function (naam) {
     const b = sheet_(naam); if (b && b.getLastRow() > 1) b.deleteRows(2, b.getLastRow() - 1);
   });
   PropertiesService.getScriptProperties().setProperty('KLASINST', '{}');

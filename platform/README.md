@@ -3,8 +3,8 @@
 Ouders sluiten via de basissite (taalenrekenenopniveau.nl) een abonnement af voor Rekenen op Niveau én Taal op Niveau.
 
 - **Proef:** 14 dagen voor €1 (iDEAL). Die eerste betaling legt meteen de machtiging voor automatische incasso vast.
-- **Daarna:** €3 per maand of €30 per jaar, via SEPA-incasso door Mollie. Opzeggen met één knop.
-- **Gezin:** één abonnement voor hooguit 4 kinderen en beide apps.
+- **Daarna:** één programma (Rekenen of Taal) €3 per maand of €30 per jaar; combinatie Rekenen + Taal €5 per maand of €50 per jaar. Via SEPA-incasso door Mollie. Opzeggen met één knop. Bedragen staan in `PRIJZEN` (regels.js) en in `beheer_overzicht` (mrr) in de migratie.
+- **Gezin:** één abonnement voor hooguit 4 kinderen. Wisselen van pakket = opzeggen en opnieuw starten (de nieuwe periode sluit aan).
 - **Kind:** heeft geen e-mail of wachtwoord. De ouder maakt een koppelcode (8 tekens, 15 minuten geldig, één keer bruikbaar) en het apparaat krijgt een eigen sleutel die de ouder kan intrekken.
 
 **Status: gebouwd en getest, nog niet live.** In de apps staat `GEZIN.url` leeg (src/gezin.js), en in de site staat `config.js` leeg. Zolang dat zo is, ziet niemand iets van de ouderomgeving en werken de apps precies zoals nu.
