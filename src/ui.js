@@ -3,7 +3,8 @@
 const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:'1554224155-6726b3ff858f',M:'1503387762-592deb58ef4e',B:'1551288049-bebda4e38f71',
   toets:'1606326608606-aa0b62935f2b',instap:'1522202176988-66273c2fd55f',fouten:'1456513080510-7bf3a84b82f8',niveaus:'1519389950473-47ba0277781c'};
 // Paginakoppen zijn laag (210–260 px): dan vragen we ook een lage foto op, dat scheelt ongeveer de helft aan downloaden.
-const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${w}${h?'&h='+h:''}&q=60&auto=format&fit=crop')`:'';
+// in een schoolpilot geen foto's van buiten (Unsplash): dan gaat er niets naar andere partijen
+const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${w}${h?'&h='+h:''}&q=60&auto=format&fit=crop')`:'';
 const VOET=()=>`<footer class="voettekst"><div class="in"><b>Rekenen op <span class="o">Niveau</span></b><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><span style="margin-left:auto">© 2026 S. Groefsema · Alle rechten voorbehouden · Foto's: Unsplash${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
@@ -68,10 +69,68 @@ async function herstelAccount(){
   catch(e){ melding(esc(e.message)) }
 }
 function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
-function uitloggen(){ if(!confirm('Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
+function uitloggen(){ if(!confirm(S&&S.pilot?'Weet je zeker dat je wilt uitloggen? Met de code op je kaartje log je later weer in.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
+
+// ---------- schoolpilot: inloggen met de code van het kaartje ----------
+async function pilotStart(){
+  const code=$('#pCode').value.trim(), naam=$('#pNaam').value.trim().replace(/\s+/g,' ').slice(0,30);
+  const demo=code.replace(/\s+/g,'').match(/^demo([3-8])?$/i);
+  if(!demo){ const p=pilotVan(code);
+    if(!p||code.replace(/[^A-Za-z0-9]/g,'').length<10){ melding('Deze code klopt niet. Kijk goed naar je kaartje.'); return }
+    if(!p.url){ melding('De pilot van '+esc(p.school)+' is nog niet gestart.'); return } }
+  if(naam.length<2){ melding('Vul je voornaam in.'); return }
+  if(!$('#pToe').checked){ melding('Zet eerst het vinkje. Je ouder of verzorger moet weten dat je meedoet.'); return }
+  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
+    bewaar(false); melding('Demo: er gaat niets naar de server.',5000); go('instapIntro'); return }
+  const p=pilotVan(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
+  try{ const j=await api('activeer',{code},p.url);
+    S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
+    Object.assign(S,{id:j.id,code:j.code,klas:j.klas,naam,srv:p.url,pilot:p.prefix,pilotNr:j.nr,pilotSchool:(j.pilot&&j.pilot.school)||p.school,pilotEind:(j.pilot&&j.pilot.eind)||'',toestemming:Date.now(),klasinst:j.klasinst});
+    try{ localStorage.removeItem(SYNC_KEY) }catch(e){} bewaar(false);
+    melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(naam)+'!'); go(S.niv?'home':'instapIntro');
+  }catch(e){ btn.disabled=false; btn.textContent='Start'; melding(esc(e.message)) }
+}
+const pilotSchool=()=>(S&&S.pilotSchool)||(SCHOOL&&PILOTS[SCHOOL].school)||'je school';
 
 const SCHERMEN = {
+pilotWelkom(){
+  return `<section class="foto held pilotheld"><div class="in"><div>
+    <span class="eyebrow">Rekenen op Niveau · ${esc(pilotSchool())}</span>
+    <h1>Welkom bij de rekenpilot</h1>
+    <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p></div></div></section>
+   <div class="wrap" style="max-width:680px"><div class="kaart pilotkaart">
+    <span class="eyebrow" style="color:var(--knop)">Inloggen</span><h3 style="margin:6px 0 0">Log in met je kaartje</h3>
+    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-XXXX-XXXX" style="font-size:22px;letter-spacing:.06em">
+    <label class="label" for="pNaam">Je voornaam <span class="zacht">(blijft alleen op deze computer)</span></label><input type="text" id="pNaam" autocomplete="off" maxlength="30">
+    <div class="pilotuitleg"><b>Zo werkt de pilot</b><ul>
+     <li>Je oefent met rekenen op jouw niveau.</li>
+     <li>Je juf of meester ziet hoe het gaat, aan je nummer. Je naam staat er niet bij.</li>
+     <li>Je naam gaat niet over internet. Alleen je code en wat je oefent.</li>
+     <li>Na de pilot wordt alles gewist.</li>
+     <li>Wil je stoppen? Dat mag altijd. Zeg het tegen je juf of meester.</li></ul>
+     <a href="#" onclick="go('pilotInfo');return false">Meer lezen (voor ouders)</a></div>
+    <label class="toevink"><input type="checkbox" id="pToe"> Mijn ouder of verzorger weet dat ik meedoe aan de pilot.</label>
+    <div class="voet"><button class="knop vol groot" id="pStart" onclick="pilotStart()">Start</button></div></div>
+    <p class="zacht mid klein" style="margin-top:18px">Kaartje kwijt? Vraag je juf of meester om een nieuwe code.${SCHOOL?'':' · <a href="#" onclick="go(\'welkom\');return false">Terug</a>'}</p></div>${VOET()}`;
+},
+pilotInfo(){
+  return `<div class="wrap smal"><h1>Over de pilot</h1><div class="kaart pilotinfo">
+   <p>${esc(pilotSchool())} doet mee aan een gratis pilot met Rekenen op Niveau, een rekenprogramma dat zich aanpast aan het niveau van uw kind. De school blijft verantwoordelijk voor de gegevens. De maker van het programma (S. Groefsema) verwerkt ze in opdracht van de school, volgens een verwerkersovereenkomst.</p>
+   <h3>Wat wordt er opgeslagen?</h3><ul>
+    <li>De code van het kaartje, de groep en het nummer op de klassenlijst.</li>
+    <li>Wat uw kind oefent: antwoorden, fouten, toetsuitslagen, niveau en oefentijd.</li>
+    <li><b>Niet</b>: de naam, het e-mailadres of een foto van uw kind. De voornaam die uw kind invult, blijft alleen op het eigen apparaat. Welke naam bij welk nummer hoort, staat alleen op de papieren lijst van de leerkracht.</li></ul>
+   <h3>Waar en wie kan erbij?</h3><ul>
+    <li>De gegevens staan in een afgeschermde Google Sheet die alleen voor deze pilot gebruikt wordt. Alleen de maker kan die openen.</li>
+    <li>De leerkracht ziet met een eigen docentcode alleen de eigen groep.</li>
+    <li>Er is geen reclame, er worden geen gegevens verkocht of gedeeld, en er wordt niet gevolgd met cookies.</li>
+    <li>Bij de voorleesknop gaat alleen de tekst van de opgave naar de voorleesdienst (ElevenLabs), geen gegevens van uw kind.</li></ul>
+   <h3>Hoe lang?</h3><p>De pilot duurt ongeveer drie maanden${S&&S.pilotEind?' (tot en met '+esc(S.pilotEind)+')':''}. Uiterlijk vier weken na het einde worden alle gegevens gewist. Voor onderzoek naar het effect worden alleen cijfers gebruikt die niet tot een kind te herleiden zijn.</p>
+   <h3>Uw rechten</h3><p>Meedoen is vrijwillig en stoppen kan altijd. U kunt vragen welke gegevens er zijn of ze laten wissen. Dat regelt de leerkracht direct vanuit het programma. Vragen over privacy kunt u stellen aan de school.</p>
+   <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'account':'pilotWelkom')">← Terug</button></div></div></div>${VOET()}`;
+},
 welkom(){
+  if(SCHOOL&&!(S&&S.naam)) return SCHERMEN.pilotWelkom();
   return `<section class="foto held" style="${foto('start',1800)}"><div class="in"><div>
     <span class="eyebrow">Rekenen op Niveau</span>
     <h1>Word sterker in rekenen, stap voor stap</h1>
@@ -89,6 +148,7 @@ welkom(){
     <label class="label">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6">
     <div class="voet"><button class="knop zacht vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>`:
     `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}</div>
+   <p class="mid" style="margin-top:20px"><a href="#" onclick="go('pilotWelkom');return false">Heb je een inlogcode van school? Log hier in.</a></p>
    <p class="zacht mid" style="font-size:14px;margin-top:24px">Tip voor de iPad: open de link in Safari, tik op het deel-icoon en kies "Zet op beginscherm".</p></div>${VOET()}`;
 },
 code(){
@@ -188,9 +248,12 @@ klasKiezen(){
 },
 account(){
   return `<div class="wrap smal"><h1>Account</h1><div class="kaart">
-   <p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep of klas wijzigen</a></p>
+   ${S.pilot?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)}${S.pilotNr?' · nummer '+S.pilotNr:''} · ${esc(S.pilotSchool||'')}${S.demo?' · <b>demo</b>':''}</p>
+   <p class="zacht" style="margin-bottom:2px">Inlogcode (staat op je kaartje)</p><div class="code">${esc(S.code||'–')}</div>
+   <p class="klein zacht">Je voornaam staat alleen op deze computer. <a href="#" onclick="go('pilotInfo');return false">Over de pilot en je gegevens</a></p>`:
+   `<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep of klas wijzigen</a></p>
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
-   <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>
+   <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
    <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
    <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetTafelkaart(!S.tafelkaart)">${S.tafelkaart?'Tafelkaart uitzetten':'Tafelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div></div>`;
 },

@@ -28,7 +28,8 @@
  *   leerlingen tegelijk de server aankan. Ruim daarna op met "ruimTestOp".
  */
 // Versie van dit script. De app kijkt hiernaar en meldt het in het docentenscherm als dit bestand verouderd is.
-const SERVER_VERSIE = 3;   // 3 = 29-11-2026: klasbestendig opslaan, terugblik van vandaag, docentcode in scripteigenschappen
+const SERVER_VERSIE = 4;   // 4 = 30-11-2026: schoolpilot (inlogcodes zonder namen, docentcode per groep, wissen), limiet voorleesstem
+                           // 3 = 29-11-2026: klasbestendig opslaan, terugblik van vandaag, docentcode in scripteigenschappen
 const CFG = {
   DOCENT_CODE: 'VERANDER-MIJ',          // liever in Scripteigenschappen (DOCENT_CODE), zie de installatie hierboven
   // gelijk aan KLASSEN in de app: groep 3 t/m 8, daarna klas 1 t/m 4 vmbo, 1 t/m 5 havo, 1 t/m 6 vwo
@@ -154,8 +155,13 @@ function doPost(e) {
   try {
     switch (d.actie) {
       case 'tts': return uit_(tts_(d));
+      case 'activeer': return uit_(metSlot_(function () { return activeer_(d); }));
+      case 'codes': return uit_(codes_(d));
+      case 'vervangcode': return uit_(metSlot_(function () { return vervangCode_(d); }));
+      case 'extracode': return uit_(metSlot_(function () { return extraCode_(d); }));
+      case 'wis': return uit_(metSlot_(function () { return wisLeerling_(d); }));
       case 'sync2': return uit_(sync_(d));
-      case 'nieuw2': return uit_(metSlot_(function () { return nieuw_(d); }));
+      case 'nieuw2': if (isPilot_()) throw new Error('Log in met de code van je kaartje.'); return uit_(metSlot_(function () { return nieuw_(d); }));
       case 'herstel2': return uit_(metSlot_(function () { return herstel_(d); }));
       case 'nieuw': case 'herstel': case 'sync':   // oude app-versie (8 niveaus): niet meer mengen met de nieuwe niveaunummers
         return uit_({ ok: false, fout: 'Er is een nieuwe versie van Rekenen op Niveau. Herlaad de pagina.' });
@@ -175,7 +181,7 @@ function doPost(e) {
   } catch (err) {
     const fout = String(err.message || err);
     // onverwachte fouten (geen gewone meldingen zoals een foute code) in het Logboek, zodat je ze in de Sheet terugziet
-    if (!/herstelcode|docentcode|bestaat niet|Onbekend|Vul je|Kies|druk/.test(fout)) { try { log_(String(d.id || ''), '', '', 'serverfout', d.actie + ': ' + fout + (err.stack ? ' | ' + String(err.stack).slice(0, 300) : '')); } catch (x) {} }
+    if (!/herstelcode|docentcode|bestaat niet|Onbekend|Vul je|Kies|druk|code|pilot|beheerder|groep/.test(fout)) { try { log_(String(d.id || ''), '', '', 'serverfout', d.actie + ': ' + fout + (err.stack ? ' | ' + String(err.stack).slice(0, 300) : '')); } catch (x) {} }
     return uit_({ ok: false, fout: fout });
   }
 }
@@ -233,6 +239,7 @@ function herstel_(d) {
 function sync_(d) {
   const r = zoek_(d.id); if (!r) throw new Error('Onbekend leerling-ID');
   controleerCode_(r, d.code);
+  if (isPilot_() && pilotVoorbij_()) throw new Error('De pilot is afgelopen. Bedankt voor het meedoen!');
   let oud = leesStaat_(r.id);
   if (oud && (oud.ver || 1) < VER) { oud = migreer_(oud); metSlot_(function () { migreerLeerling_(r); }); }
   if (KLAS_OUD[r.klas]) metSlot_(function () { migreerLeerling_(r); });
@@ -241,7 +248,7 @@ function sync_(d) {
   if (d.staat) {
     const binnen = migreer_(d.staat);
     // de leerling mag zelf zijn groep/klas aanpassen (nieuw schooljaar); de server controleert de naam
-    if (binnen.klas && binnen.klas !== r.klas && CFG.KLASSEN.indexOf(binnen.klas) >= 0) { sheet_('Leerlingen').getRange(r.rij, 3).setValue(binnen.klas); log_(r.id, r.naam, binnen.klas, 'klas', r.klas + ' → ' + binnen.klas); r.klas = binnen.klas; }
+    if (!isPilot_() && binnen.klas && binnen.klas !== r.klas && CFG.KLASSEN.indexOf(binnen.klas) >= 0) { sheet_('Leerlingen').getRange(r.rij, 3).setValue(binnen.klas); log_(r.id, r.naam, binnen.klas, 'klas', r.klas + ' → ' + binnen.klas); r.klas = binnen.klas; }
     nieuw = oud ? mergeStaat_(oud, binnen) : binnen;
     nieuw.id = r.id; nieuw.naam = r.naam; nieuw.klas = r.klas; nieuw.ver = VER;   // naam bepaalt de server
     delete nieuw.code; delete binnen.code;                       // code niet in de data opslaan
@@ -265,11 +272,23 @@ function sync_(d) {
 // Docent-acties
 // =====================================================================
 function docentCode_() { return PropertiesService.getScriptProperties().getProperty('DOCENT_CODE') || CFG.DOCENT_CODE; }
+// Geeft null (beheerder: alle groepen en klassen) of de lijst groepen waar een pilot-docentcode bij mag.
 function checkDocent_(d) {
-  if (isMaster_(d.docentcode)) return;
+  if (isMaster_(d.docentcode)) return null;
+  const groepen = pilotDocent_(d.docentcode); if (groepen) return groepen;
   const code = String(docentCode_());
-  if (code === 'VERANDER-MIJ') throw new Error('Er is nog geen docentcode ingesteld. Zet in Apps Script bij Projectinstellingen > Scripteigenschappen: DOCENT_CODE = jouw code.');
-  if (String(d.docentcode) !== code) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  if (code === 'VERANDER-MIJ' && !isPilot_()) throw new Error('Er is nog geen docentcode ingesteld. Zet in Apps Script bij Projectinstellingen > Scripteigenschappen: DOCENT_CODE = jouw code.');
+  if (code === 'VERANDER-MIJ' || String(d.docentcode) !== code) { remFout_(); Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  return null;
+}
+function checkBeheerder_(d) { if (checkDocent_(d)) throw new Error('Dit mag alleen de beheerder.'); }
+// mag deze docent bij deze groep/klas? (scope null = alles)
+function magKlas_(scope, klas) { return !scope || scope.indexOf(klas) >= 0; }
+function binnen_(filter, klas) { return !filter || (Array.isArray(filter) ? filter.indexOf(klas) >= 0 : filter === klas); }
+// het klasfilter voor een docent: de gekozen klas (als die mag) of al zijn groepen
+function klasFilter_(scope, klas) {
+  if (klas && !magKlas_(scope, klas)) throw new Error('Deze groep hoort niet bij jouw docentcode.');
+  return klas || scope || '';
 }
 /** Master-ontwikkelaarscode van de maker (scripteigenschap MASTER_CODE, in al zijn apps dezelfde). Niet ingesteld = uit. */
 function isMaster_(c) {
@@ -279,26 +298,27 @@ function isMaster_(c) {
 
 /** Klassenoverzicht: samenvatting per leerling (geen volledige staat, dat houdt het antwoord klein). */
 function overzicht_(d) {
-  checkDocent_(d);
+  const scope = checkDocent_(d); const filter = klasFilter_(scope, d.klas);
   const sp = sheet_('Leerlingen');
   const n = sp.getLastRow() - 1;
   const rijen = n > 0 ? sp.getRange(2, 1, n, KOP.Leerlingen.length).getValues() : [];
   const leerlingen = rijen.filter(function (x) { return x[0]; })
-    .filter(function (x) { return !d.klas || x[2] === d.klas; })
+    .filter(function (x) { return binnen_(filter, x[2]); })
     .map(function (x) {
       const o = {}; KOP.Leerlingen.forEach(function (k, i) { o[k] = x[i] instanceof Date ? x[i].getTime() : x[i]; });
       o['Herstelcode'] = String(o['Herstelcode']).replace(/^'/, '');
       return o;
     });
   // hardnekkigste fouten per klas: opgaven die het vaakst "zeker én fout" zijn
-  const top = topFouten_(d.klas);
-  const topmisc = topMisc_(d.klas);
+  const top = topFouten_(filter);
+  const topmisc = topMisc_(filter);
   const dag = new Date(); dag.setHours(0, 0, 0, 0);
-  const topmiscVandaag = topMisc_(d.klas, dag.getTime());
+  const topmiscVandaag = topMisc_(filter, dag.getTime());
   const sig = signalen_();
   leerlingen.forEach(function (o) { o.Signalen = sig[String(o['Leerling-ID']).toUpperCase()] || []; });
-  const inst = {}; CFG.KLASSEN.forEach(function (k) { inst[k] = klasInst_(k); });
-  return { ok: true, klassen: CFG.KLASSEN, leerlingen: leerlingen, topfouten: top, topmisc: topmisc, topmiscVandaag: topmiscVandaag, klasinst: inst };
+  const klassen = scope || (isPilot_() ? pilotGroepen_() : CFG.KLASSEN);
+  const inst = {}; klassen.forEach(function (k) { inst[k] = klasInst_(k); });
+  return { ok: true, klassen: klassen, pilot: isPilot_() ? pilotInfo_() : null, beheerder: !scope, leerlingen: leerlingen, topfouten: top, topmisc: topmisc, topmiscVandaag: topmiscVandaag, klasinst: inst };
 }
 
 /** Signalen uit het Logboek van de laatste CFG.SIGNAAL_DAGEN dagen, per leerling-ID: [{tijd, tekst}]. */
@@ -314,8 +334,8 @@ function signalen_() {
 
 /** Detail van één leerling: volledige staat + zijn/haar fouten en toetsen uit de logs. */
 function leerling_(d) {
-  checkDocent_(d);
-  const r = zoek_(d.id); if (!r) throw new Error('Onbekend leerling-ID');
+  const scope = checkDocent_(d);
+  const r = zoek_(d.id); if (!r || !magKlas_(scope, r.klas)) throw new Error('Onbekend leerling-ID');
   const staat = leesStaat_(r.id) || {};
   const fouten = rijenVan_('Foutenlog', 3, r.id, 400);
   const toetsen = rijenVan_('Toetsen', 3, r.id, 100);
@@ -328,8 +348,8 @@ function leerling_(d) {
  * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true, opdracht?:{titel, niv, dom?, sub?, ld?, tot} | null }
  */
 function klasinstelling_(d) {
-  checkDocent_(d);
-  if (CFG.KLASSEN.indexOf(d.klas) < 0) throw new Error('Onbekende klas');
+  const scope = checkDocent_(d);
+  if (CFG.KLASSEN.indexOf(d.klas) < 0 || !magKlas_(scope, d.klas)) throw new Error('Onbekende klas');
   const alle = leesKlasInst_();
   const oud = klasInst_(d.klas);
   const start = NIVEAUS.indexOf(Number(d.start)) >= 0 ? Number(d.start) : oud.start;
@@ -344,8 +364,8 @@ function klasinstelling_(d) {
 
 /** Herstelblokkade opheffen na te veel foute pogingen. */
 function vrijgeven_(d) {
-  checkDocent_(d);
-  const r = zoek_(d.id); if (!r) throw new Error('Onbekend leerling-ID');
+  const scope = checkDocent_(d);
+  const r = zoek_(d.id); if (!r || !magKlas_(scope, r.klas)) throw new Error('Onbekend leerling-ID');
   sheet_('Leerlingen').getRange(r.rij, KOL_MISLUKT).setValue(0);
   log_(r.id, r.naam, r.klas, 'vrijgegeven', '');
   return { ok: true };
@@ -513,7 +533,7 @@ function itemanalyse_(d) {
 }
 // docent: sjabloon handmatig vrijgeven, blokkeren, of terug naar automatisch ('')
 function sjabloonStatus_(d) {
-  checkDocent_(d); verwerkWachtrij_(true);
+  checkBeheerder_(d); verwerkWachtrij_(true);
   const L = leesSjablonen_(); const sj = String(d.sj || ''); const st = ['vrijgegeven', 'geblokkeerd', ''].indexOf(d.status) >= 0 ? d.status : '';
   let i = -1; L.rijen.forEach(function (x, j) { if (x[0] === sj) i = j; });
   if (i < 0) { L.rijen.push([sj, sj.split('|')[0], sj.split('|')[1] || '', '', 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', '', '', '', '', '']); i = L.rijen.length - 1; }
@@ -577,7 +597,7 @@ function topMisc_(klas, sinds) {
   const nk = KOP.Foutenlog.length; const van = Math.max(2, fl.getLastRow() - 5000 + 1);
   const v = fl.getRange(van, 1, fl.getLastRow() - van + 1, nk).getValues(); const tel = {};
   v.forEach(function (x) {
-    if (klas && x[4] !== klas) return; const m = x[nk - 1]; if (!m) return;
+    if (!binnen_(klas, x[4])) return; const m = x[nk - 1]; if (!m) return;
     if (sinds && !(x[1] instanceof Date && x[1].getTime() >= sinds)) return;
     const t = tel[m] || (tel[m] = { naam: m, keer: 0, zeker: 0, leerlingen: {}, leerdoelen: {} });
     t.keer++; if (String(x[13]).indexOf('Zeker') === 0) t.zeker++; const w = t.leerlingen[x[2]] || (t.leerlingen[x[2]] = { id: x[2], naam: x[3], keer: 0 }); w.keer++; t.leerdoelen[x[7]] = (t.leerdoelen[x[7]] || 0) + 1;
@@ -599,6 +619,7 @@ function tts_(d) {
   const P = PropertiesService.getScriptProperties();
   const key = P.getProperty('ELEVENLABS_KEY'), voice = P.getProperty('ELEVENLABS_VOICE');
   if (!key || !voice || P.getProperty('STEM_AAN') === 'nee') return { ok: false, uit: true };
+  if (isPilot_()) { const r = zoek_(d.id); if (!r || r.mislukt >= CFG.MAX_MISLUKT || String(d.code) !== r.code) return { ok: false, fout: 'Stem niet beschikbaar' }; }
   const tekst = String(d.tekst || '').replace(/\s+/g, ' ').trim().slice(0, 400); if (!tekst) return { ok: false, fout: 'Geen tekst' };
   const hash = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, voice + '|' + tekst)).slice(0, 40);
   const cache = CacheService.getScriptCache(); const hit = cache.get('tts' + hash);
@@ -606,6 +627,10 @@ function tts_(d) {
   const maand = Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'yyyy-MM'); const tk = 'STEM_TEKENS_' + maand;
   const max = Number(P.getProperty('STEM_MAX_TEKENS') || 9500), gebruikt = Number(P.getProperty(tk) || 0);
   if (gebruikt + tekst.length > max) return { ok: false, op: true };
+  // tegen misbruik: hooguit STEM_PER_UUR nieuwe (niet eerder voorgelezen) teksten per uur voor de hele server
+  const uk = 'stemuur' + Math.floor(Date.now() / 3600000); const n = Number(cache.get(uk) || 0);
+  if (n >= Number(P.getProperty('STEM_PER_UUR') || 300)) return { ok: false, fout: 'Stem even niet beschikbaar' };
+  cache.put(uk, String(n + 1), 3700);
   const r = UrlFetchApp.fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(voice) + '?output_format=mp3_22050_32', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'xi-api-key': key, 'Accept': 'audio/mpeg' },
     payload: JSON.stringify({ text: tekst, model_id: 'eleven_multilingual_v2', voice_settings: { stability: 0.6, similarity_boost: 0.8 } })
@@ -621,7 +646,7 @@ function tts_(d) {
 }
 /** Docent: stem aan/uit en verbruik deze maand bekijken. { docentcode, aan?: true|false } */
 function stemInstelling_(d) {
-  checkDocent_(d); const P = PropertiesService.getScriptProperties();
+  checkBeheerder_(d); const P = PropertiesService.getScriptProperties();
   if (d.aan === true) P.setProperty('STEM_AAN', 'ja'); if (d.aan === false) P.setProperty('STEM_AAN', 'nee');
   const maand = Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'yyyy-MM');
   return { ok: true, ingesteld: !!(P.getProperty('ELEVENLABS_KEY') && P.getProperty('ELEVENLABS_VOICE')), aan: P.getProperty('STEM_AAN') !== 'nee',
@@ -630,12 +655,12 @@ function stemInstelling_(d) {
 
 /** Effectmeting: per leerling de eerste voormeting en de laatste nameting, met groepsstatistiek (gemiddelde winst en effectgrootte). */
 function effect_(d) {
-  checkDocent_(d);
+  const filter = klasFilter_(checkDocent_(d), d.klas);
   const b = sheet_('Toetsen'); const n = b.getLastRow() - 1; if (n <= 0) return { ok: true, leerlingen: [], stat: null };
   const v = b.getRange(2, 1, n, KOP.Toetsen.length).getValues(); const per = {};
   v.forEach(function (x) {
     const soort = String(x[5]); const vor = soort.indexOf('Voormeting') === 0, na = soort.indexOf('Nameting') === 0; if (!vor && !na) return;
-    if (d.klas && x[4] !== d.klas) return;
+    if (!binnen_(filter, x[4])) return;
     const id = String(x[2]); const o = per[id] || (per[id] = { id: id, naam: x[3], klas: x[4], voor: null, na: null });
     const t = x[1] instanceof Date ? x[1].getTime() : x[1];
     const m = { tijd: t, niveau: x[6], totaal: Number(x[8]), G: x[9], V: x[10], M: x[11], B: x[12] };
@@ -660,12 +685,12 @@ function effect_(d) {
 
 /** Itemanalyse: per leerdoel hoeveel zelfstandige pogingen, % goed en % zeker-fout (uit de opgeslagen staat). */
 function analyse_(d) {
-  checkDocent_(d);
+  const filter = klasFilter_(checkDocent_(d), d.klas);
   const sp = sheet_('Leerlingen'); const n = sp.getLastRow() - 1; const klasVan = {};
   if (n > 0) sp.getRange(2, 1, n, 3).getValues().forEach(function (x) { klasVan[String(x[0]).toUpperCase()] = x[2]; });
   const db = sheet_('Data'); const m = db.getLastRow() - 1; const tel = {};
   if (m > 0) db.getRange(2, 1, m, 6).getValues().forEach(function (x) {
-    const id = String(x[0]).toUpperCase(); if (d.klas && klasVan[id] !== d.klas) return;
+    const id = String(x[0]).toUpperCase(); if (!binnen_(filter, klasVan[id])) return;
     let st; try { st = JSON.parse([x[2], x[3], x[4], x[5]].join('')); } catch (e) { return; }
     const ld = (st && st.ld) || {};
     Object.keys(ld).forEach(function (k) { const o = ld[k]; if (!o || !o.p3) return;
@@ -681,7 +706,7 @@ function topFouten_(klas) {
   const v = fl.getRange(van, 1, fl.getLastRow() - van + 1, KOP.Foutenlog.length).getValues();
   const tel = {};
   v.forEach(function (x) {
-    if (klas && x[4] !== klas) return;
+    if (!binnen_(klas, x[4])) return;
     const k = x[8]; if (!k) return;
     const t = tel[k] || (tel[k] = { opgave: k, niveau: x[5], domein: x[6], leerdoel: x[7], keer: 0, zeker: 0, leerlingen: {} });
     t.keer++; if (x[13] === 'Zeker (!)') t.zeker++; t.leerlingen[x[2]] = 1;
@@ -723,6 +748,8 @@ function controleerCode_(r, code) {
   const sp = sheet_('Leerlingen');
   if (r.mislukt >= CFG.MAX_MISLUKT) throw new Error('Te veel foute pogingen. Vraag je docent om je account vrij te geven.');
   if (String(code) !== r.code) {
+    // pilot: een oud kaartje (vervangen code) op een ander apparaat mag de leerling niet blokkeren; de algemene rem geldt wel
+    if (isPilot_()) { remFout_(); Utilities.sleep(1000); throw new Error('Deze code werkt niet meer. Log opnieuw in met je nieuwe kaartje.'); }
     sp.getRange(r.rij, KOL_MISLUKT).setValue(r.mislukt + 1); Utilities.sleep(1000);
     throw new Error('De herstelcode klopt niet.');
   }
@@ -791,6 +818,199 @@ function merge_(a, b, pad) {
     if (MAX_VELDEN[veld] || pad.indexOf('.week.') === 0 || pad.indexOf('.dag.') === 0) return Math.max(a, b);
   }
   return b;
+}
+
+
+// =====================================================================
+// Schoolpilot: inloggen met de code van een kaartje, geen namen op de server, docentcode per groep, wissen.
+// Gebruik een APARTE Google Sheet met een eigen kopie van dit script (niet de Sheet van je eigen klassen).
+// Installatie: zet in Projectinstellingen > Scripteigenschappen:
+//   PILOT_PREFIX = KU                         (twee letters; begint elke code mee, de app kiest daarmee de server)
+//   PILOT_SCHOOL = Kindcentrum De Kerkuil
+//   PILOT_EIND   = 2027-04-30                 (laatste dag; daarna kan niemand meer inloggen of opslaan)
+//   PILOT_GROEPEN = 3,4,5,6,7,8               (optioneel, standaard 3 t/m 8)   PILOT_AANTAL = 30 (codes per groep)
+// Kies daarna de functie "pilotInstalleren" en klik Uitvoeren. Codes en docentcodes staan dan in de tabbladen Codes en Docenten.
+// Na afloop: "pilotAfsluiten" wist alle leerlinggegevens en codes (onherroepelijk).
+// =====================================================================
+const PKOP = {
+  Codes: ['Code', 'Groep', 'Nr', 'Status', 'Leerling-ID', 'Geactiveerd', 'Gewijzigd'],
+  Docenten: ['Docentcode', 'Groepen', 'Opmerking']
+};
+const PILOT_TEKENS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // geen 0/O en 1/I: niet te verwarren
+function pp_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ''; }
+function isPilot_() { return /^[A-Z]{2}$/.test(pp_('PILOT_PREFIX')); }
+function pilotVoorbij_() {
+  const e = pp_('PILOT_EIND'); if (!/^\d{4}-\d{2}-\d{2}$/.test(e)) return false;
+  return Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'yyyy-MM-dd') > e;
+}
+function pilotInfo_() { return { prefix: pp_('PILOT_PREFIX'), school: pp_('PILOT_SCHOOL'), eind: pp_('PILOT_EIND') }; }
+function pilotGroepen_() {
+  return (pp_('PILOT_GROEPEN') || '3,4,5,6,7,8').split(/[^0-9]+/).filter(function (g) { return g >= 3 && g <= 8; })
+    .map(function (g) { return 'groep ' + Number(g); });
+}
+function normCode_(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+// willekeurige tekens uit een cryptografisch sterke bron (UUID v4), niet Math.random
+function rndVeilig_(n) {
+  let s = '';
+  while (s.length < n) {
+    const h = Utilities.getUuid().replace(/-/g, '');
+    for (let i = 0; i + 1 < h.length && s.length < n; i += 2) { if (i === 12 || i === 16) continue; const b = parseInt(h.substr(i, 2), 16); if (b < 224) s += PILOT_TEKENS[b % 32]; }
+  }
+  return s;
+}
+function nieuweCode_(bestaand) {
+  let c; do { const r = rndVeilig_(8); c = pp_('PILOT_PREFIX') + '-' + r.slice(0, 4) + '-' + r.slice(4); } while (bestaand[normCode_(c)]);
+  bestaand[normCode_(c)] = 1; return c;
+}
+// Rem tegen raden: hooguit 40 foute codes per 10 minuten voor de hele server, daarna even dicht.
+function remFout_() {
+  const c = CacheService.getScriptCache(); const k = 'pfout' + Math.floor(Date.now() / 600000);
+  c.put(k, String(Number(c.get(k) || 0) + 1), 700);
+}
+function remCheck_() {
+  const c = CacheService.getScriptCache(); const k = 'pfout' + Math.floor(Date.now() / 600000);
+  if (Number(c.get(k) || 0) >= 40) throw new Error('Er zijn te veel foute codes ingevuld. Probeer het over 10 minuten opnieuw.');
+}
+function pBlad_(naam) {
+  let b = sheet_(naam); if (b) return b;
+  b = blad_(naam, PKOP[naam]);
+  const p = b.protect().setDescription('Alleen beheerder en script'); p.removeEditors(p.getEditors()); if (p.canDomainEdit()) p.setDomainEdit(false);
+  return b;
+}
+function leesCodes_() {
+  const b = pBlad_('Codes'); const n = b.getLastRow() - 1;
+  return { b: b, rijen: n > 0 ? b.getRange(2, 1, n, PKOP.Codes.length).getValues() : [] };
+}
+function zoekCode_(code) {
+  const nc = normCode_(code); if (nc.length < 8) return null; const C = leesCodes_();
+  for (let i = 0; i < C.rijen.length; i++) if (normCode_(C.rijen[i][0]) === nc) return { b: C.b, rij: i + 2, v: C.rijen[i] };
+  return null;
+}
+function pilotDocent_(code) {
+  if (!isPilot_() || !sheet_('Docenten')) return null;
+  const nc = normCode_(code); if (nc.length < 8) return null;
+  const b = sheet_('Docenten'); const n = b.getLastRow() - 1; if (n <= 0) return null;
+  const v = b.getRange(2, 1, n, 2).getValues();
+  for (let i = 0; i < v.length; i++) if (normCode_(v[i][0]) === nc) {
+    const g = String(v[i][1]).split(/[^0-9]+/).filter(function (x) { return x >= 3 && x <= 8; }).map(function (x) { return 'groep ' + Number(x); });
+    if (g.length) return g;
+  }
+  return null;
+}
+
+/** Leerling logt in met de code van het kaartje. Eerste keer: account maken. Daarna: voortgang terughalen (ook op een ander apparaat). */
+function activeer_(d) {
+  if (!isPilot_()) throw new Error('Deze server hoort niet bij een schoolpilot.');
+  if (pilotVoorbij_()) throw new Error('De pilot is afgelopen. Bedankt voor het meedoen!');
+  remCheck_();
+  const c = zoekCode_(d.code);
+  if (!c) { remFout_(); Utilities.sleep(1000); throw new Error('Deze code klopt niet. Kijk goed naar je kaartje.'); }
+  const status = String(c.v[3]);
+  if (status === 'gewist' || status === 'vervangen' || status === 'geblokkeerd') throw new Error('Deze code werkt niet meer. Vraag je juf of meester om een nieuwe.');
+  const code = String(c.v[0]), klas = 'groep ' + Number(c.v[1]), nr = Number(c.v[2]);
+  let id = String(c.v[4] || '');
+  if (id && zoek_(id)) {   // al eerder ingelogd: voortgang terug
+    const r = zoek_(id); if (r.mislukt >= CFG.MAX_MISLUKT) throw new Error('Te veel foute pogingen. Vraag je juf of meester om je account vrij te geven.');
+    let staat = leesStaat_(r.id) || null;
+    if (staat) { staat.ver = VER; staat.id = r.id; staat.klas = r.klas; staat.naam = ''; staat.code = code; }
+    log_(r.id, r.naam, r.klas, 'inlog', 'kaartcode');
+    return { ok: true, id: r.id, code: code, klas: r.klas, nr: nr, pilot: pilotInfo_(), staat: staat, klasinst: klasInst_(r.klas) };
+  }
+  const sp = sheet_('Leerlingen'); const ids = kolom_(sp, 1).map(String);
+  id = 'G' + Number(c.v[1]) + '-' + ('0' + nr).slice(-2); let k = 2; const basis = id; while (ids.indexOf(id) >= 0) id = basis + '-' + (k++);
+  const nu = new Date(); const ki = klasInst_(klas); const label = 'Groep ' + Number(c.v[1]) + ' nr ' + ('0' + nr).slice(-2);
+  sp.appendRow([id, label, klas, code, nu, nu, ki.start, ki.start, 0, 0, 0, '', '', '', '', 0, 0, 0, 0]);
+  c.b.getRange(c.rij, 4, 1, 4).setValues([['in gebruik', id, nu, nu]]);
+  log_(id, label, klas, 'nieuw', 'kaartcode, startniveau ' + ki.start);
+  return { ok: true, id: id, code: code, klas: klas, nr: nr, pilot: pilotInfo_(), staat: null, klasinst: ki };
+}
+
+/** Docent: de codes van zijn of haar groepen (om kaartjes te printen of een kwijtgeraakte code op te zoeken). */
+function codes_(d) {
+  const scope = checkDocent_(d); if (!isPilot_()) throw new Error('Deze server hoort niet bij een schoolpilot.');
+  const groepen = scope || pilotGroepen_();
+  const codes = leesCodes_().rijen.filter(function (x) { return x[0] && groepen.indexOf('groep ' + Number(x[1])) >= 0; })
+    .map(function (x) { return { code: String(x[0]), groep: Number(x[1]), nr: Number(x[2]), status: String(x[3] || 'vrij'), id: String(x[4] || '') }; });
+  return { ok: true, codes: codes, pilot: pilotInfo_() };
+}
+/** Docent: kaartje kwijt of gezien door een ander → nieuwe code voor dezelfde leerling, de oude werkt niet meer. */
+function vervangCode_(d) {
+  const scope = checkDocent_(d);
+  const r = zoek_(d.id); if (!r || !magKlas_(scope, r.klas)) throw new Error('Onbekend leerling-ID');
+  const C = leesCodes_(); const best = {}; C.rijen.forEach(function (x) { best[normCode_(x[0])] = 1; });
+  let oud = null; C.rijen.forEach(function (x, i) { if (String(x[4]) === r.id && String(x[3]) === 'in gebruik') oud = { rij: i + 2, v: x }; });
+  if (!oud) throw new Error('Bij deze leerling hoort geen actieve code.');
+  const code = nieuweCode_(best); const nu = new Date();
+  C.b.getRange(oud.rij, 4).setValue('vervangen'); C.b.getRange(oud.rij, 7).setValue(nu);
+  C.b.appendRow([code, oud.v[1], oud.v[2], 'in gebruik', r.id, nu, nu]);
+  sheet_('Leerlingen').getRange(r.rij, 4).setValue(code); sheet_('Leerlingen').getRange(r.rij, KOL_MISLUKT).setValue(0);
+  CacheService.getScriptCache().put('rijL:' + r.id.toUpperCase(), '', 1);
+  log_(r.id, r.naam, r.klas, 'code vervangen', '');
+  return { ok: true, code: code };
+}
+/** Docent: een extra (nieuwe) code voor een leerling die er nog geen heeft. */
+function extraCode_(d) {
+  const scope = checkDocent_(d); const klas = 'groep ' + Number(d.groep);
+  if (!isPilot_() || pilotGroepen_().indexOf(klas) < 0 || !magKlas_(scope, klas)) throw new Error('Onbekende groep');
+  const C = leesCodes_(); const best = {}; let nr = 0;
+  C.rijen.forEach(function (x) { best[normCode_(x[0])] = 1; if (Number(x[1]) === Number(d.groep)) nr = Math.max(nr, Number(x[2]) || 0); });
+  const code = nieuweCode_(best); C.b.appendRow([code, Number(d.groep), nr + 1, 'vrij', '', '', new Date()]);
+  log_('', '', klas, 'extra code', 'nr ' + (nr + 1));
+  return { ok: true, code: code, groep: Number(d.groep), nr: nr + 1 };
+}
+/** Docent: alle gegevens van één leerling wissen (bijv. op verzoek van een ouder). De code werkt daarna niet meer. */
+function wisLeerling_(d) {
+  const scope = checkDocent_(d);
+  const r = zoek_(d.id); if (!r || !magKlas_(scope, r.klas)) throw new Error('Onbekend leerling-ID');
+  wisIds_([r.id]);
+  const C = leesCodes_(); C.rijen.forEach(function (x, i) { if (String(x[4]) === r.id) C.b.getRange(i + 2, 4, 1, 4).setValues([['gewist', '', '', new Date()]]); });
+  log_('', '', r.klas, 'gewist', 'gegevens van één leerling verwijderd');
+  return { ok: true };
+}
+// alle rijen van deze leerling-ID's weghalen uit de bladen met leerlinggegevens
+function wisIds_(lijst) {
+  const ids = {}; lijst.forEach(function (x) { ids[String(x).toUpperCase()] = 1; });
+  [['Leerlingen', 1], ['Data', 1], ['Voortgang', 3], ['Foutenlog', 3], ['Toetsen', 3], ['Logboek', 2]].forEach(function (x) {
+    const b = sheet_(x[0]); if (!b || b.getLastRow() < 2) return;
+    const v = b.getRange(2, x[1], b.getLastRow() - 1, 1).getValues();
+    for (let i = v.length - 1; i >= 0; i--) if (ids[String(v[i][0]).toUpperCase()]) b.deleteRow(i + 2);
+  });
+  const c = CacheService.getScriptCache(); Object.keys(ids).forEach(function (id) { c.put('rijL:' + id, '', 1); c.put('rijD:' + id, '', 1); });
+}
+
+// ---------- in de editor uitvoeren ----------
+function pilotInstalleren() {
+  if (!isPilot_()) throw new Error('Zet eerst de scripteigenschap PILOT_PREFIX (twee hoofdletters, bijv. KU).');
+  setup(); pBlad_('Codes'); pBlad_('Docenten');
+  maakPilotCodes(); maakDocentcodes();
+  Logger.log('Klaar. Kijk in de tabbladen Codes en Docenten. Implementeer nu als web-app en stuur de URL naar de ontwikkelaar.');
+}
+/** Maakt per groep PILOT_AANTAL (standaard 30) codes, genummerd 1 t/m 30. Groepen die al codes hebben, worden overgeslagen. */
+function maakPilotCodes() {
+  const C = leesCodes_(); const best = {}, heeft = {}; C.rijen.forEach(function (x) { best[normCode_(x[0])] = 1; heeft[Number(x[1])] = 1; });
+  const n = Number(pp_('PILOT_AANTAL') || 30); const rijen = [];
+  pilotGroepen_().forEach(function (k) { const g = Number(k.split(' ')[1]); if (heeft[g]) return; for (let i = 1; i <= n; i++) rijen.push([nieuweCode_(best), g, i, 'vrij', '', '', '']); });
+  if (rijen.length) C.b.getRange(C.b.getLastRow() + 1, 1, rijen.length, PKOP.Codes.length).setValues(rijen);
+  Logger.log(rijen.length + ' codes gemaakt.');
+}
+/** Eén docentcode per groep. Combinatiegroep? Zet in de kolom Groepen bijv. "4, 5". */
+function maakDocentcodes() {
+  const b = pBlad_('Docenten'); const n = b.getLastRow() - 1; const heeft = {}, best = {};
+  if (n > 0) b.getRange(2, 1, n, 2).getValues().forEach(function (x) { best[normCode_(x[0])] = 1; String(x[1]).split(/[^0-9]+/).forEach(function (g) { heeft[Number(g)] = 1; }); });
+  const rijen = [];
+  pilotGroepen_().forEach(function (k) { const g = Number(k.split(' ')[1]); if (!heeft[g]) rijen.push([nieuweCode_(best).replace('-', '-D'), String(g), 'Leerkracht groep ' + g]); });
+  if (rijen.length) b.getRange(b.getLastRow() + 1, 1, rijen.length, 3).setValues(rijen);
+  Logger.log(rijen.length + ' docentcodes gemaakt.');
+}
+/** Einde pilot: wist alle leerlinggegevens, codes, docentcodes en klasinstellingen. Onherroepelijk. Sjablonen (zonder leerlinggegevens) blijven. */
+function pilotAfsluiten() {
+  verwerkWachtrij_(true);
+  ['Leerlingen', 'Data', 'Voortgang', 'Foutenlog', 'Toetsen', 'Logboek', 'Wachtrij', 'Codes', 'Docenten'].forEach(function (naam) {
+    const b = sheet_(naam); if (b && b.getLastRow() > 1) b.deleteRows(2, b.getLastRow() - 1);
+  });
+  PropertiesService.getScriptProperties().setProperty('KLASINST', '{}');
+  log_('', '', '', 'pilot afgesloten', 'alle leerlinggegevens en codes gewist');
+  Logger.log('Alle leerlinggegevens en codes zijn gewist.');
 }
 
 // =====================================================================

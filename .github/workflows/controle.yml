@@ -18,6 +18,8 @@ jobs:
         run: node tools/orakel.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
+      - name: Schoolpilot (server)
+        run: node tools/pilottest.js
       - name: index.html is opnieuw gebouwd uit src/
         run: |
           python3 src/build.py /tmp/index.html
@@ -32,3 +34,4 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
           node tools/apptest.js
+          node tools/pilotapptest.js
