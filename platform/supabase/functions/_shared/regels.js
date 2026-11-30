@@ -4,10 +4,27 @@
 
 // Prijzen staan ALLEEN hier (op de server). De website stuurt alleen 'maand' of 'jaar' mee.
 export const PROEF = { bedrag: '1.00', dagen: 14 };
-export const PLANNEN = {
-  maand: { bedrag: '3.00',  interval: '1 month',   maanden: 1,  naam: 'per maand' },
-  jaar:  { bedrag: '30.00', interval: '12 months', maanden: 12, naam: 'per jaar' },
+// Pakketten: één app los of Rekenen + Taal samen (combinatie). Bedragen per pakket en termijn.
+export const PAKKETTEN = {
+  rekenen: { naam: 'Rekenen op Niveau', apps: ['rekenen'] },
+  taal:    { naam: 'Taal op Niveau', apps: ['taal'] },
+  combi:   { naam: 'Rekenen + Taal op Niveau', apps: ['rekenen', 'taal'] },
 };
+export const PRIJZEN = {
+  rekenen: { maand: '3.00', jaar: '30.00' },
+  taal:    { maand: '3.00', jaar: '30.00' },
+  combi:   { maand: '5.00', jaar: '50.00' },
+};
+export const PLANNEN = {
+  maand: { interval: '1 month',   maanden: 1,  naam: 'per maand' },
+  jaar:  { interval: '12 months', maanden: 12, naam: 'per jaar' },
+};
+// alles wat de server over een pakket + termijn moet weten; null als de combinatie niet bestaat
+export function tarief(pakket, plan) {
+  const p = PAKKETTEN[pakket], t = PLANNEN[plan];
+  if (!p || !t || !Object.prototype.hasOwnProperty.call(PAKKETTEN, pakket) || !Object.prototype.hasOwnProperty.call(PLANNEN, plan)) return null;
+  return Object.assign({}, t, { bedrag: PRIJZEN[pakket][plan], pakket, pakketNaam: p.naam, apps: p.apps });
+}
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
 export const APPS = ['rekenen', 'taal'];
@@ -32,8 +49,11 @@ export function datumNL(d) {
 }
 
 // Heeft dit abonnement nu toegang? Zelfde regel als public.heeft_toegang() in de database.
-export function toegang(ab, nu = new Date()) {
+// Met `app`: valt die app ook binnen het pakket?
+export function toegang(ab, nu = new Date(), app) {
   if (!ab || !ab.betaald_tot) return { ok: false, status: ab ? ab.status : 'geen', tot: null };
+  const pakket = PAKKETTEN[ab.pakket || 'combi'];
+  if (app && (!pakket || !pakket.apps.includes(app))) return { ok: false, status: 'niet_in_pakket', tot: null };
   const tot = new Date(ab.betaald_tot);
   const grens = ab.status === 'opgezegd' ? tot : plusDagen(tot, COULANCE_DAGEN);
   const ok = ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) && nu < grens;

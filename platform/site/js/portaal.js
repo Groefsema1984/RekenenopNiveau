@@ -4,6 +4,8 @@ const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
 const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau' };
+const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] } };
+const prijs = (p, pakket, plan) => euro(p.pakketten[pakket][plan]) + (plan === 'jaar' ? ' per jaar' : ' per maand');
 let ST = null, KIND_BEWERK = null;
 
 async function laad() {
@@ -35,8 +37,9 @@ function tekenAbonnement() {
   let h = '<h2>Abonnement</h2>';
   if (ab && ab.status !== 'beeindigd') {
     const [t, k] = STATUS[ab.status] || [ab.status, ''];
-    h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span>${ab.plan === 'jaar' ? euro(p.jaar) + ' per jaar' : euro(p.maand) + ' per maand'}</span></p>`;
-    if (ab.status === 'proef') h += `<p>Uw proef loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${ab.plan === 'jaar' ? euro(p.jaar) + ' per jaar' : euro(p.maand) + ' per maand'} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets meer.</p>`;
+    const pk = PAKKET[ab.pakket] ? ab.pakket : 'combi';
+    h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${PAKKET[pk].naam}</b> · ${prijs(p, pk, ab.plan)}</span></p>`;
+    if (ab.status === 'proef') h += `<p>Uw proef loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${prijs(p, pk, ab.plan)} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets meer.</p>`;
     if (ab.status === 'actief') h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt automatisch verlengd.</p>`;
     if (ab.status === 'achterstand') h += `<p>De laatste incasso is niet gelukt. Zorg dat er genoeg saldo is; we proberen het opnieuw. Uw kinderen kunnen nog even verder oefenen.</p>`;
     if (ab.status === 'opgezegd') h += st.toegang.ok ? `<p>U heeft opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(ab.betaald_tot)}.</p>` : '<p>Uw abonnement is gestopt.</p>';
@@ -45,9 +48,12 @@ function tekenAbonnement() {
   }
   if (!loopt) {
     const proef = st.proefMogelijk;
-    h += `<p>${proef ? `Probeer Rekenen én Taal op Niveau <b>14 dagen voor ${euro(p.proef.bedrag)}</b>. Daarna kiest u:` : 'Kies uw abonnement:'}</p>
-      <label class="vink"><input type="radio" name="plan" value="maand" checked> <span><b>${euro(p.maand)} per maand</b>, maandelijks opzegbaar</span></label>
-      <label class="vink"><input type="radio" name="plan" value="jaar"> <span><b>${euro(p.jaar)} per jaar</b> (twee maanden gratis)</span></label>
+    h += `<p>${proef ? `Probeer het <b>14 dagen voor ${euro(p.proef.bedrag)}</b>. Kies wat u daarna wilt:` : 'Kies uw abonnement:'}</p>
+      <p class="label">Pakket</p>
+      ${Object.entries(PAKKET).map(([id, x], i) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${i ? '' : 'checked'}> <span><b>${x.naam}</b>: ${prijs(p, id, 'maand')} of ${prijs(p, id, 'jaar')}${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
+      <p class="label">Betalen</p>
+      <label class="vink"><input type="radio" name="plan" value="maand" checked> <span><b>Per maand</b>, maandelijks opzegbaar</span></label>
+      <label class="vink"><input type="radio" name="plan" value="jaar"> <span><b>Per jaar</b> (twee maanden gratis)</span></label>
       <label class="vink"><input type="checkbox" id="vAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
       <label class="vink"><input type="checkbox" id="vDirect"> <span>Ik wil direct beginnen. Ik weet dat ik daardoor mijn herroepingsrecht verlies zodra de dienst geleverd is${proef ? ', en dat na de proef automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg' : ''}.</span></label>
       <p><button class="knop" id="startKnop">${proef ? 'Start proef: betaal ' + euro(p.proef.bedrag) + ' met iDEAL' : 'Betaal met iDEAL'}</button></p>
@@ -62,8 +68,8 @@ async function start(e) {
   if (!$('#vAkkoord').checked || !$('#vDirect').checked) return melding('Zet eerst beide vinkjes.', true);
   e.target.disabled = true;
   try {
-    const plan = document.querySelector('input[name=plan]:checked').value;
-    const j = await functie('ouder', { actie: 'start', plan, akkoord: ST.st.voorwaarden, directStarten: true });
+    const plan = document.querySelector('input[name=plan]:checked').value, pakket = document.querySelector('input[name=pakket]:checked').value;
+    const j = await functie('ouder', { actie: 'start', pakket, plan, akkoord: ST.st.voorwaarden, directStarten: true });
     if (!/^https:\/\/([a-z0-9-]+\.)*mollie\.com\//.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
     location.href = j.betaalUrl;
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
@@ -88,7 +94,7 @@ function tekenKinderen() {
     const apps = ['rekenen', 'taal'].map(a => {
       const v = voortgang.find(x => x.kind_id === k.id && x.app === a);
       return `<p class="klein"><b>${APPNAAM[a]}:</b> ${esc(samenvatting(v && v.staat))}${v ? ' · laatst ' + datum(v.bijgewerkt) : ''}
-        ${st.toegang.ok ? `<button class="knop zacht klein" data-koppel="${esc(k.id)}" data-app="${a}">Koppel apparaat</button>` : ''}</p>`;
+        ${st.toegang.ok && (PAKKET[(st.abonnement || {}).pakket] || PAKKET.combi).apps.includes(a) ? `<button class="knop zacht klein" data-koppel="${esc(k.id)}" data-app="${a}">Koppel apparaat</button>` : ''}</p>`;
     }).join('');
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.naam)} <span class="zacht klein">${esc(k.groep)}</span></h3>

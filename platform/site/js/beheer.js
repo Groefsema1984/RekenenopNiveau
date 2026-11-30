@@ -25,13 +25,13 @@ async function overzicht() {
   if (error) { toon('#dash', false); return melding('Geen toegang tot beheer met dit account.', true, 8000); }
   const ps = data.per_status || {}, pp = data.per_plan || {};
   const c = [['Gezinnen', data.ouders], ['Kinderen', data.kinderen], ['In proef', ps.proef || 0], ['Betalend', (ps.actief || 0) + (ps.achterstand || 0)],
-    ['Achterstand', ps.achterstand || 0], ['Opgezegd', ps.opgezegd || 0], ['Maand / jaar', (pp.maand || 0) + ' / ' + (pp.jaar || 0)],
+    ['Achterstand', ps.achterstand || 0], ['Opgezegd', ps.opgezegd || 0], ['Maand / jaar', (pp.maand || 0) + ' / ' + (pp.jaar || 0)], ['Rekenen / Taal / combi', ((data.per_pakket || {}).rekenen || 0) + ' / ' + ((data.per_pakket || {}).taal || 0) + ' / ' + ((data.per_pakket || {}).combi || 0)],
     ['Terugkerend per maand', euro(Number(data.mrr).toFixed(2))], ['Ontvangen 30 dagen', euro(Number(data.omzet_30d).toFixed(2))],
     ['Ontvangen totaal', euro(Number(data.omzet_totaal).toFixed(2))], ['Actief laatste 7 dagen', data.actief_7d],
     ['Rekenen / Taal', ((data.per_app || {}).rekenen || 0) + ' / ' + ((data.per_app || {}).taal || 0)]];
   $('#cijfers').innerHTML = c.map(([k, v]) => `<div class="kaart"><div class="zacht klein">${esc(k)}</div><div class="cijfer">${esc(v)}</div></div>`).join('');
-  $('#ouders').innerHTML = '<tr><th>E-mail</th><th>Sinds</th><th>Status</th><th>Plan</th><th>Tot</th><th>Kinderen</th></tr>' +
-    data.recent.map(o => `<tr><td>${esc(o.email)}</td><td>${datum(o.aangemaakt)}</td><td>${esc(o.status || '–')}</td><td>${esc(o.plan || '–')}</td><td>${datum(o.betaald_tot)}</td><td>${esc(o.kinderen)}</td></tr>`).join('');
+  $('#ouders').innerHTML = '<tr><th>E-mail</th><th>Sinds</th><th>Status</th><th>Pakket</th><th>Plan</th><th>Tot</th><th>Kinderen</th></tr>' +
+    data.recent.map(o => `<tr><td>${esc(o.email)}</td><td>${datum(o.aangemaakt)}</td><td>${esc(o.status || '–')}</td><td>${esc(o.pakket || '–')}</td><td>${esc(o.plan || '–')}</td><td>${datum(o.betaald_tot)}</td><td>${esc(o.kinderen)}</td></tr>`).join('');
   $('#log').innerHTML = '<tr><th>Tijd</th><th>Soort</th><th>Details</th></tr>' +
     data.logboek.map(l => `<tr><td>${new Date(l.tijd).toLocaleString('nl-NL')}</td><td>${esc(l.soort)}</td><td><code>${esc(JSON.stringify(l.details))}</code></td></tr>`).join('');
 }
