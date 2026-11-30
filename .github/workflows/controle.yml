@@ -35,6 +35,7 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/pilotapptest.js
+          node tools/installtest.js
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: node platform/tests/platformtest.mjs
       - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)
