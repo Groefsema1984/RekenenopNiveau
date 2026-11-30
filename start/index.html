@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taal en Rekenen op Niveau</title>
+<meta name="description" content="Twee adaptieve oefenprogramma's voor taal en rekenen, van groep 3 tot het eindexamen. Iedereen oefent op zijn eigen niveau, met uitleg bij elke fout.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='4' y='4' width='92' height='92' rx='24' fill='%23f08a09'/><path d='M24 72 L42 54 L56 62 L76 30' fill='none' stroke='white' stroke-width='10' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<style>
+@font-face{font-family:'Raleway';font-style:normal;font-weight:500 800;font-display:swap;src:url(../fonts/raleway-latin.woff2) format('woff2')}
+:root{--o:#F08A09;--od:#a85a00;--a:#171C24;--g:#5b6270;--l:#e6e3dd;--bg:#f4f3f0;--t:#2f8f6a}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 Raleway,system-ui,sans-serif;color:var(--a);background:var(--bg)}
+a{color:var(--od)}.in{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--l)}header .in{display:flex;align-items:center;gap:12px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--a)}.logo span{color:var(--o)}
+header nav{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:15px}header nav a{color:var(--a);text-decoration:none}
+.held{background:linear-gradient(120deg,#171c24 0%,#2b313b 60%,#3a2a12 100%);color:#fff;padding:72px 0 64px}
+.eyebrow{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--o)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 16px;text-transform:uppercase;letter-spacing:-.01em}
+.held p{font-size:19px;max-width:640px;opacity:.95;margin:0}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:-34px auto 0;position:relative}
+.app{background:#fff;border-radius:16px;padding:26px;box-shadow:0 6px 24px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--o)}
+.app.taal{border-top-color:var(--t)}.app h2{margin:0;font-size:26px}.app ul{margin:0;padding-left:20px}
+.knop{display:inline-block;background:var(--od);color:#fff;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:10px;margin-top:auto;align-self:flex-start}
+.app.taal .knop{background:#1f6e50}
+section{padding:46px 0 10px}h3{font-size:24px;margin:0 0 14px}
+.stappen{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.stap{background:#fff;border-radius:14px;padding:20px;border:1px solid var(--l)}.stap b{display:block;font-size:18px;margin-bottom:4px}
+.stap::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;margin-bottom:10px}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:22px}.kaart{background:#fff;border-radius:14px;padding:22px;border:1px solid var(--l)}
+.kaart ul{padding-left:20px;margin:8px 0 0}
+footer{margin-top:56px;background:var(--a);color:#cfd3da;font-size:14px;padding:26px 0}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px}footer b{color:#fff}footer span.o{color:var(--o)}
+@media (max-width:760px){.apps,.twee,.stappen{grid-template-columns:1fr}header nav{display:none}.held{padding:48px 0 56px}}
+</style></head>
+<body>
+<header><div class="in"><a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="11" fill="#f08a09"/><path d="M10 30 L18 22 L24 26 L33 13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Taal en Rekenen op <span>Niveau</span></a>
+<nav><a href="#ouders">Ouders</a><a href="#scholen">Scholen</a><a href="#privacy">Privacy</a></nav></div></header>
+<div class="held"><div class="in"><span class="eyebrow">Oefenen op je eigen niveau</span>
+<h1>Taal en rekenen, stap voor stap sterker</h1>
+<p>Twee oefenprogramma's die zich aanpassen aan je kind, van groep 3 tot het eindexamen. Elk kind begint met een korte instaptoets, oefent daarna precies op zijn eigen niveau en krijgt uitleg bij elke fout.</p></div></div>
+<div class="in apps">
+ <div class="app"><span class="eyebrow">Rekenen</span><h2>Rekenen op Niveau</h2>
+  <ul><li>Twaalf niveaus, van groep 3 tot vwo-eindniveau</li><li>Getallen, verhoudingen, meten en meetkunde, verbanden</li><li>Oefentoetsen voor de doorstroomtoets en 1F tot en met 3F</li></ul>
+  <a class="knop" id="naarRekenen" href="https://rekenenopniveau.nl/">Naar Rekenen op Niveau</a></div>
+ <div class="app taal"><span class="eyebrow" style="color:#2f8f6a">Taal</span><h2>Taal op Niveau</h2>
+  <ul><li>Lezen, woordenschat, spelling, grammatica en schrijven</li><li>Leesteksten die passen bij het niveau</li><li>Van groep 3 tot het eindexamen</li></ul>
+  <a class="knop" id="naarTaal" href="https://taal-op-niveau.nl/">Naar Taal op Niveau</a></div>
+</div>
+<section id="ouders"><div class="in"><h3>Zo werkt het</h3><div class="stappen">
+ <div class="stap"><b>Instaptoets</b>Ongeveer 20 minuten. De toets zoekt uit wat je kind al kan, opgave voor opgave.</div>
+ <div class="stap"><b>Oefenen op niveau</b>Korte rondes van tien opgaven, met uitleg bij elke fout en herhaling op het juiste moment.</div>
+ <div class="stap"><b>Voortgang zien</b>Je kind ziet per onderdeel hoe ver het is. Onder "Ouders" in de app leest u mee.</div></div></div></section>
+<section id="scholen"><div class="in"><div class="twee">
+ <div class="kaart"><h3>Voor ouders</h3><p>Uw kind kan thuis oefenen op een computer of tablet met internet. Open de app, kies <b>Ik ben nieuw</b> en vul de groep of klas in. Bewaar de herstelcode goed: daarmee komt de voortgang terug op een ander apparaat.</p></div>
+ <div class="kaart"><h3>Voor scholen</h3><p>Scholen krijgen een eigen omgeving met een eigen adres, zoals <b>rekenenopniveau.nl/dekerkuil</b>. Die omgeving heeft eigen inlogcodes, een docentcode per groep en een dashboard voor de leerkracht. Op de server staan geen namen. Een pilot van drie maanden is gratis.</p><p>Interesse? Mail naar <a href="mailto:info@rekenenopniveau.nl">info@rekenenopniveau.nl</a>.</p></div>
+</div></div></section>
+<section id="privacy"><div class="in"><div class="kaart"><h3>Privacy</h3><ul>
+ <li>Geen reclame, geen tracking-cookies en geen verkoop van gegevens.</li>
+ <li>In de schoolomgeving staan alleen codes en nummers op de server, geen namen. Welke naam bij welk nummer hoort, weet alleen de leerkracht.</li>
+ <li>Gegevens van een pilot worden uiterlijk vier weken na afloop gewist.</li></ul></div></div></section>
+<footer><div class="in"><b>Taal en Rekenen op <span class="o">Niveau</span></b><span>Eén leerlijn zonder klasgrenzen, van de basisschool tot het eindexamen.</span><span style="margin-left:auto">© 2026 S. Groefsema · Alle rechten voorbehouden</span></div></footer>
+<script>
+// Zolang de eigen domeinen nog niet gekoppeld zijn, wijzen de knoppen naar de huidige adressen op github.io.
+if(/github\.io$|^localhost$|^127\./.test(location.hostname)){
+  document.getElementById('naarRekenen').href='https://groefsema1984.github.io/RekenenopNiveau/';
+  document.getElementById('naarTaal').href='https://groefsema1984.github.io/TaalopNiveau/';
+}
+</script>
+</body></html>
