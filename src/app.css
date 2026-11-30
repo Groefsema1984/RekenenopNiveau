@@ -322,13 +322,14 @@ td .chip.zacht{color:var(--zacht)}
 .ck-nr{font-weight:800;font-size:15px}
 .ck-code{font:800 22px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#171c24;background:#fff4e5;border-radius:6px;padding:4px 8px;text-align:center}
 .ck-naam{border-bottom:1px solid #9aa0a8;font-size:13px;color:#5b6270;padding-bottom:12px}
-.ck-uitleg{font-size:11px;line-height:1.35;color:#3a404a}
+.ck-uitleg{font-size:11px;line-height:1.35;color:#3a404a}.ck-uitleg b{overflow-wrap:anywhere}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff!important}
   header,nav,footer,#menu,#profiel,.geenprint,.voettekst,.melding{display:none!important}
   .kaartjes{max-width:none;margin:0}
-  .codekaartje{height:52mm;min-height:0;overflow:hidden}
+  .codekaartje{height:52mm;min-height:0;overflow:hidden;gap:4px;padding:10px 12px}
+  .ck-naam{padding-bottom:8px}
 }
 @media (max-width:700px){.kaartjes{grid-template-columns:1fr 1fr}}
 

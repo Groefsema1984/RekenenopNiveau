@@ -41,8 +41,18 @@ Verwijder eventuele standaard-A-records van de registrar (parkeerpagina).
 
 ## 4. Basissite taalenrekenenopniveau.nl
 
-De pagina staat al klaar in deze repo: `start/index.html` (nu te zien op …/RekenenopNiveau/start/).
-Netste route: maak op GitHub een lege repo `TaalEnRekenenOpNiveau` en voeg die toe aan het project. Claude zet de pagina (met lettertype) erin, daarna stap 1 en 2 voor dat domein. Snelle route: stuur taalenrekenenopniveau.nl door naar https://rekenenopniveau.nl/start/.
+De basissite voor ouders staat in deze repo onder `platform/site/` (met ouderportaal `account.html`). De oude `start/index.html` is alleen nog een tijdelijke voorpagina.
+
+- **Snelle route (nu):** stuur taalenrekenenopniveau.nl bij de registrar door (301) naar https://rekenenopniveau.nl/start/.
+- **Bij de lancering van de ouderomgeving:** maak op GitHub een lege repo `TaalEnRekenenOpNiveau` en voeg die toe aan het project. Claude zet de inhoud van `platform/site/` erin, daarna stap 1 en 2 voor dat domein.
+- Zet dan bij de Supabase-functies het secret `TOEGESTANE_ORIGINS` op `https://taalenrekenenopniveau.nl,https://rekenenopniveau.nl,https://taal-op-niveau.nl` (de functies lezen dit in `platform/supabase/functions/_shared/deps.ts`).
+
+## Belangrijk: wissel vóór de start van de pilot
+
+Een ander adres is voor de browser een andere website. Wat op het apparaat staat (ingelogd zijn, de voornaam, een app op het beginscherm) gaat dus niet mee van groefsema1984.github.io naar rekenenopniveau.nl. De voortgang zelf staat op de server en komt terug zodra een leerling opnieuw inlogt met het kaartje.
+
+- Koppel de domeinen dus **vóórdat** de leerkrachten de codekaartjes printen: de kaartjes tonen het adres waarop ze geprint zijn.
+- Gebeurt het tijdens de pilot: laat leerlingen één keer opnieuw inloggen met hun kaartje en een app op het beginscherm opnieuw toevoegen.
 
 ## 5. Na het koppelen
 
