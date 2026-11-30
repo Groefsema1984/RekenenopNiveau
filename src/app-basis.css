@@ -8,7 +8,6 @@
 body.th-nacht{--bg:#12161d;--kaart:#1d232c;--ink:#eef0f4;--zacht:#a7afbf;--lijn:#2f3744;--donker:#0b0e13;--knop:#f5a142}
 body.th-zee{--acc:#1b8fb0;--knop:#136a83}
 body.th-bos{--acc:#3f8f3a;--knop:#367c32}
-body.
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--tekst);-webkit-text-size-adjust:100%;font-variant-numeric:lining-nums}
 body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
