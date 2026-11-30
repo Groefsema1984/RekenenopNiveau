@@ -27,6 +27,7 @@ create table public.ouders (
 
 create table public.abonnementen (
   ouder_id          uuid primary key references public.ouders(id) on delete cascade,
+  pakket            text not null default 'combi' check (pakket in ('rekenen','taal','combi')),
   plan              text not null check (plan in ('maand','jaar')),
   status            text not null check (status in ('wacht_op_betaling','proef','actief','achterstand','opgezegd','beeindigd')),
   proef_eind        timestamptz,
@@ -41,6 +42,7 @@ create table public.betalingen (
   mollie_id   text primary key,
   ouder_id    uuid references public.ouders(id) on delete set null,   -- blijft 7 jaar bewaard (fiscale bewaarplicht), zonder koppeling
   soort       text not null check (soort in ('proef','eerste','termijn')),
+  pakket      text check (pakket in ('rekenen','taal','combi')),
   plan        text check (plan in ('maand','jaar')),
   bedrag      numeric(8,2) not null check (bedrag > 0),
   status      text not null,
@@ -195,14 +197,16 @@ begin
     'kinderen',      (select count(*) from public.kinderen),
     'per_status',    (select coalesce(jsonb_object_agg(status, n), '{}'::jsonb) from (select status, count(*) n from public.abonnementen group by status) s),
     'per_plan',      (select coalesce(jsonb_object_agg(plan, n), '{}'::jsonb) from (select plan, count(*) n from public.abonnementen where status in ('actief','achterstand','proef') group by plan) s),
-    'mrr',           (select coalesce(sum(case plan when 'maand' then 3.00 else 2.50 end), 0) from public.abonnementen where status in ('actief','achterstand')),
+    'per_pakket',    (select coalesce(jsonb_object_agg(pakket, n), '{}'::jsonb) from (select pakket, count(*) n from public.abonnementen where status in ('actief','achterstand','proef') group by pakket) s),
+    -- terugkerende omzet per maand (jaarbedragen gedeeld door 12); bedragen gelijk aan PRIJZEN in regels.js
+    'mrr',           (select coalesce(round(sum(case when pakket = 'combi' then 5.00 else 3.00 end * case plan when 'maand' then 1 else 10.0 / 12 end), 2), 0) from public.abonnementen where status in ('actief','achterstand')),
     'omzet_30d',     (select coalesce(sum(bedrag), 0) from public.betalingen where status = 'paid' and betaald_op > now() - interval '30 days'),
     'omzet_totaal',  (select coalesce(sum(bedrag), 0) from public.betalingen where status = 'paid'),
     'actief_7d',     (select count(distinct kind_id) from public.voortgang where bijgewerkt > now() - interval '7 days'),
     'per_app',       (select coalesce(jsonb_object_agg(app, n), '{}'::jsonb) from (select app, count(*) n from public.voortgang group by app) s),
     'recent',        (select coalesce(jsonb_agg(x order by x->>'aangemaakt' desc), '[]'::jsonb) from (
                         select jsonb_build_object('id', o.id, 'email', u.email, 'aangemaakt', o.aangemaakt,
-                          'status', a.status, 'plan', a.plan, 'betaald_tot', a.betaald_tot,
+                          'status', a.status, 'pakket', a.pakket, 'plan', a.plan, 'betaald_tot', a.betaald_tot,
                           'kinderen', (select count(*) from public.kinderen k where k.ouder_id = o.id)) x
                         from public.ouders o join auth.users u on u.id = o.id
                         left join public.abonnementen a on a.ouder_id = o.id

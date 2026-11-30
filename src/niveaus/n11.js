@@ -283,7 +283,7 @@ L({id:'V03.tabel',niv:3,dom:'V',sub:'vtabel',naam:'Verhoudingstabel: hoeveel voo
 });
 L({id:'V03.recept',niv:3,dom:'V',sub:'vtabel',naam:'Een recept voor meer kinderen',
   uitleg:'Maak je een recept voor twee keer zoveel kinderen, dan heb je van alles twee keer zoveel nodig.',
-  gen(r){ const k=r.pick([2,4]),f=r.pick([2,3]); const [d,h,e]=r.pick([['eieren',r.int(1,3),''],['bloem',r.pick([100,150,200,250]),'gram'],['melk',r.pick([200,250,300]),'ml'],['suiker',r.pick([50,75,100]),'gram']]); return {k,f,d,h,e} },
+  gen(r){ const k=r.pick([2,4]),f=r.pick([2,3]); const [d,h,e]=r.pick([['eieren',r.int(2,4),''],['bloem',r.pick([100,150,200,250]),'gram'],['melk',r.pick([200,250,300]),'ml'],['suiker',r.pick([50,75,100]),'gram']]); return {k,f,d,h,e} },
   vraag:v=>`Voor pannenkoeken voor ${v.k} kinderen heb je ${v.h}${v.e?' '+v.e:''} ${v.d} nodig. Hoeveel${v.e?' '+v.e:''} ${v.d} heb je nodig voor ${v.k*v.f} kinderen?`,
   antw:v=>v.h*v.f, eenheid:v=>v.e,
   tabel:v=>({kop:['kinderen',v.d],rijen:[[v.k,v.h],[v.k*v.f,v.h*v.f]],leeg:[[1,1]]}),

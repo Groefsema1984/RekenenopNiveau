@@ -136,7 +136,7 @@ function nieuweStaat(){
   return { id:'', code:'', naam:'', klas:'', upd:0, aangemaakt:Date.now(),
     niv:0, max:0, plaatsing:null,            // niv 0 = nog geen instaptoets gemaakt
     ld:{}, dom:{}, fb:{}, toetsen:[], diplomas:{}, rec:[], recNiv:0,
-    tijd:0, week:{}, dag:{}, aantal:0, goed:0, badges:[], th:'', ver:VER };
+    tijd:0, week:{}, dag:{}, gr:{}, aantal:0, goed:0, badges:[], th:'', ver:VER };
 }
 let S = null;
 
@@ -257,5 +257,7 @@ let laatsteTik=Date.now(), oefenActief=false;
 setInterval(()=>{
   if(!S||!S.id||!oefenActief||document.visibilityState!=='visible'||Date.now()-laatsteTik>IDLE_MS) return;
   S.tijd=(S.tijd||0)+15; const w=weekId(); S.week[w]=(S.week[w]||0)+15; const d=vandaag(); S.dag[d]=(S.dag[d]||0)+15;
+  // groeilijn voor de voortgangsgrafiek (docent, later ouders): eens per minuut het niveau met de beheersing erbij, per week
+  if(S.niv&&S.tijd%60===0&&typeof groeiNu==='function'){ S.gr=S.gr||{}; S.gr[w]={y:groeiNu(),u:Date.now()} }
   if(S.tijd%120===0) bewaar(); else { try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
 },15000);
