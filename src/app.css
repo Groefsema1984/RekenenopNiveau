@@ -307,3 +307,27 @@ td .chip.zacht{color:var(--zacht)}
 .bord .bordvoet{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .servermelding{border-left:4px solid var(--fout);margin-bottom:18px}
 .bord .stappen,.bord .contrast,.bord .fb{font-size:clamp(17px,1.7vw,22px)}
+/* ===== schoolpilot ===== */
+.pilotheld{background:linear-gradient(120deg,#171c24 0%,#2b313b 55%,#3a2a12 100%)}
+.pilotheld.held{min-height:300px}
+.pilotuitleg{background:color-mix(in srgb,var(--knop) 7%,transparent);border-radius:12px;padding:14px 18px;margin:18px 0 6px;font-size:16px}
+.pilotuitleg ul{margin:8px 0 8px;padding-left:20px}.pilotuitleg li{margin:3px 0}
+.toevink{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-weight:700;cursor:pointer}
+.toevink input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--knop)}
+.pilotinfo h3{margin:20px 0 6px}.pilotinfo ul{padding-left:20px}.pilotinfo li{margin:4px 0}
+.pilotbalk{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pilotbalk .knop{margin-left:auto}
+.kaartjes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1000px;margin:0 auto 40px;background:#fff;color:#171c24}
+.codekaartje{border:1px dashed #9aa0a8;padding:12px 14px;min-height:170px;display:flex;flex-direction:column;gap:6px;break-inside:avoid;page-break-inside:avoid;font-family:Raleway,system-ui,sans-serif}
+.ck-kop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.ck-kop span{color:#F08A09}.ck-kop small{color:#5b6270;text-align:right}
+.ck-nr{font-weight:800;font-size:15px}
+.ck-code{font:800 22px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#171c24;background:#fff4e5;border-radius:6px;padding:4px 8px;text-align:center}
+.ck-naam{border-bottom:1px solid #9aa0a8;font-size:13px;color:#5b6270;padding-bottom:12px}
+.ck-uitleg{font-size:11px;line-height:1.35;color:#3a404a}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff!important}
+  header,nav,footer,#menu,#profiel,.geenprint,.voettekst,.melding{display:none!important}
+  .kaartjes{max-width:none;margin:0}
+  .codekaartje{height:52mm;min-height:0;overflow:hidden}
+}
+@media (max-width:700px){.kaartjes{grid-template-columns:1fr 1fr}}
