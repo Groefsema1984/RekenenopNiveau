@@ -204,14 +204,17 @@ async function sync(){
   const upd=S.upd, metStaat=upd!==laatstVerstuurd();
   try{
     // pilot: de voornaam blijft op dit apparaat en gaat nooit mee naar de server
-    const uit=()=>S.pilot?Object.assign({},S,{naam:''}):S;
+    // gezin: naam en groep beheert de ouder in het portaal; de stand van het abonnement hoort niet in de staat
+    const uit=()=>S.pilot||S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
     let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{}));
     if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
-    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,pilot:S.pilot,pilotNr:S.pilotNr,pilotSchool:S.pilotSchool}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.pilot) Object.assign(S,bew) }
+    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,pilot:S.pilot,pilotNr:S.pilotNr,pilotSchool:S.pilotSchool,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.pilot||bew.gezin) Object.assign(S,bew) }
+    if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
+    const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
     if(j.klasinst) S.klasinst=j.klasinst;
     const klaar=new Set(j.verwerkt||[]); zetOutbox(outbox().filter(e=>!klaar.has(e.eid)));
     // onthouden welke versie van de staat de server heeft; dan hoeft die de volgende keer niet opnieuw mee
-    try{ localStorage.setItem(KEY,JSON.stringify(S)); if(!j.staat&&S.upd===upd) localStorage.setItem(SYNC_KEY,String(upd)) }catch(e){}
+    try{ localStorage.setItem(KEY,JSON.stringify(S)); if(!j.staat&&!nietBewaard&&S.upd===upd) localStorage.setItem(SYNC_KEY,String(upd)) }catch(e){}
     syncStatus='ok'; syncTijd=Date.now(); syncFout=''; syncMislukt=0; syncNietVoor=0;
     if(evs.length>=300&&outbox().length) setTimeout(()=>planSync(2000,true),0);   // er staat nog meer klaar
   }catch(e){

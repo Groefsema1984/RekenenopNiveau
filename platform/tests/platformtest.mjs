@@ -1,0 +1,293 @@
+// Test van de ouderomgeving: echte Postgres (PGlite) met de echte migratie, de echte serverlogica en een nagebootste Mollie.
+// Draaien: npm install --no-save @electric-sql/pglite@0.2.17 && node platform/tests/platformtest.mjs
+import { maakDb } from './testdb.mjs';
+import { mollieClient } from '../supabase/functions/_shared/mollie.js';
+import { ouderHandler, appHandler, webhookHandler } from '../supabase/functions/_shared/handlers.js';
+import { toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE } from '../supabase/functions/_shared/regels.js';
+
+let fouten = 0, goed = 0;
+const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
+const gelijk = (a, b, t) => ok(JSON.stringify(a) === JSON.stringify(b), t + ` (kreeg ${JSON.stringify(a)}, verwacht ${JSON.stringify(b)})`);
+
+// ---------- database met de Supabase-onderdelen die de migratie nodig heeft ----------
+const { pg, q, db } = await maakDb();
+ok(true, 'migratie');
+// iets uitvoeren als ingelogde gebruiker (zoals de website via de API zou doen)
+async function als(id, sql, p = [], aal = 'aal1') {
+  return pg.transaction(async tx => {
+    await tx.query(`select set_config('request.jwt.claims', $1, true)`, [JSON.stringify(id ? { sub: id, role: 'authenticated', aal } : { role: 'anon' })]);
+    await tx.query(`set local role ${id ? 'authenticated' : 'anon'}`);
+    return (await tx.query(sql, p)).rows;
+  });
+}
+const mislukt = async (fn) => { try { await fn(); return false; } catch (e) { return e.message || true; } };
+
+async function nieuweGebruiker(email) { return (await q('insert into auth.users(email) values ($1) returning id', [email]))[0].id; }
+
+// ---------- nagebootste Mollie ----------
+const M = { klanten: {}, betalingen: {}, abonnementen: {}, gestopt: [], mandatenIn: [], n: 0 };
+const mollie = {
+  testmodus: true,
+  async maakKlant(metadata) { const id = 'cst_test' + (++M.n).toString().padStart(6, '0'); M.klanten[id] = { id, metadata }; return { id }; },
+  async maakBetaling(b) { const id = 'tr_test' + (++M.n).toString().padStart(6, '0'); M.betalingen[id] = Object.assign({ id, status: 'open', mandateId: 'mdt_' + M.n }, b); return Object.assign({ _links: { checkout: { href: 'https://www.mollie.com/checkout/select-method/' + id } } }, M.betalingen[id]); },
+  async betaling(id) { const p = M.betalingen[id]; if (!p) { const e = new Error('404'); e.status = 404; throw e; } return JSON.parse(JSON.stringify(p)); },
+  async maakAbonnement(klant, a) { const id = 'sub_test' + (++M.n); M.abonnementen[id] = Object.assign({ id, klant }, a); return { id }; },
+  async stopAbonnement(klant, id) { M.gestopt.push(id); return null; },
+  async trekMandaatIn(klant, id) { M.mandatenIn.push(id); return null; },
+};
+
+// ---------- deps zoals in productie, maar met de nagebootste onderdelen ----------
+let NU = new Date();
+const tokens = {};                                   // inlogtoken → gebruiker (nabootsing van Supabase Auth)
+const deps = {
+  db, mollie, nu: () => NU,
+  async wie(t) { return tokens[t] || null; },
+  async verwijderGebruiker(id) { await q('delete from auth.users where id = $1', [id]); },
+  cfg: { site: 'https://taalenrekenenopniveau.nl', webhookUrl: 'https://x.supabase.co/functions/v1/mollie-webhook',
+    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/',
+    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl'], emailSleutel: 'test-sleutel-1234567890' },
+};
+const ouderF = ouderHandler(deps), appF = appHandler(deps), hookF = webhookHandler(deps);
+const SITE = 'https://taalenrekenenopniveau.nl';
+async function ouder(token, body, origin = SITE) {
+  const r = await ouderF(new Request('https://x.supabase.co/functions/v1/ouder', { method: 'POST', headers: { authorization: 'Bearer ' + token, origin, 'content-type': 'application/json' }, body: JSON.stringify(body) }));
+  return Object.assign({ http: r.status, cors: r.headers.get('access-control-allow-origin') }, await r.json());
+}
+async function app(appNaam, body, ipadres = '10.0.0.1', origin = 'https://rekenenopniveau.nl') {
+  const r = await appF(new Request('https://x.supabase.co/functions/v1/app?app=' + appNaam, { method: 'POST', headers: { origin, 'content-type': 'text/plain;charset=utf-8', 'x-forwarded-for': ipadres }, body: JSON.stringify(body) }));
+  return Object.assign({ http: r.status }, await r.json());
+}
+async function hook(id) { return (await hookF(new Request('https://x.supabase.co/functions/v1/mollie-webhook', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'id=' + id }))).status; }
+const abVan = async id => (await q('select * from public.abonnementen where ouder_id = $1', [id]))[0];
+
+// =====================================================================
+// 1. Regels
+// =====================================================================
+for (let i = 0; i < 200; i++) { const c = nieuweKoppelcode(); ok(/^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(c), 'koppelcode-vorm ' + c); }
+gelijk(normaliseerKoppelcode(' abcd-efgh '), 'ABCDEFGH', 'koppelcode normaliseren');
+gelijk(plusMaanden(new Date('2027-01-31T10:00:00Z'), 1).toISOString().slice(0, 10), '2027-02-28', '31 jan + 1 maand');
+gelijk(datumNL(new Date('2026-12-31T23:30:00Z')), '2027-01-01', 'datum in Nederlandse tijd');
+ok(!toegang(null).ok, 'geen abonnement = geen toegang');
+ok(toegang({ status: 'opgezegd', betaald_tot: new Date(Date.now() + 1e5) }).ok, 'opgezegd: toegang tot de einddatum');
+ok(!toegang({ status: 'opgezegd', betaald_tot: new Date(Date.now() - 1e5) }).ok, 'opgezegd: daarna dicht');
+ok(toegang({ status: 'actief', betaald_tot: new Date(Date.now() - 3 * 864e5) }).ok, 'actief: coulance tijdens de incasso');
+ok(!toegang({ status: 'achterstand', betaald_tot: new Date(Date.now() - 8 * 864e5) }).ok, 'achterstand: na 7 dagen dicht');
+ok(!toegang({ status: 'wacht_op_betaling', betaald_tot: null }).ok, 'wacht op betaling: dicht');
+
+// Mollie-client: juiste adressen en kopregels
+{ const log = []; const mc = mollieClient('test_abcdefghijklmnopqrstuvwxyz12', async (u, o) => { log.push([u, o]); return new Response(JSON.stringify({ id: 'sub_1' }), { status: 201 }); });
+  await mc.maakAbonnement('cst_1', { amount: { currency: 'EUR', value: '3.00' } }, 'abonnement-tr_1');
+  ok(log[0][0] === 'https://api.mollie.com/v2/customers/cst_1/subscriptions' && log[0][1].headers['Idempotency-Key'] === 'abonnement-tr_1' && log[0][1].headers.Authorization.startsWith('Bearer test_'), 'Mollie-client: abonnement met idempotentiesleutel');
+  ok(await mislukt(() => mollieClient('')), 'Mollie-client: zonder sleutel weigeren');
+  const fout = mollieClient('live_abcdefghijklmnopqrstuvwxyz12', async () => new Response(JSON.stringify({ detail: 'nee' }), { status: 422 }));
+  ok((await mislukt(() => fout.betaling('tr_1'))).includes('422'), 'Mollie-client: fout doorgeven'); }
+
+// =====================================================================
+// 2. Row Level Security
+// =====================================================================
+const A = await nieuweGebruiker('anna@voorbeeld.nl'), B = await nieuweGebruiker('bob@voorbeeld.nl');
+tokens.tA = { id: A, email: 'anna@voorbeeld.nl' }; tokens.tB = { id: B, email: 'bob@voorbeeld.nl' };
+gelijk((await q('select count(*)::int n from public.ouders'))[0].n, 2, 'trigger maakt ouder aan');
+const kA = (await als(A, `insert into public.kinderen(naam, groep) values ('Mila','groep 5') returning id, ouder_id`))[0];
+gelijk(kA.ouder_id, A, 'kind krijgt automatisch de eigen ouder');
+const kB = (await als(B, `insert into public.kinderen(naam, groep) values ('Sam','klas 2 havo') returning id`))[0];
+gelijk((await als(A, 'select naam from public.kinderen')).map(r => r.naam), ['Mila'], 'A ziet alleen eigen kind');
+gelijk((await als(null, 'select * from public.kinderen').catch(() => 'geweigerd')), 'geweigerd', 'anoniem: geen toegang tot kinderen');
+ok(await mislukt(() => als(A, `insert into public.kinderen(naam, groep, ouder_id) values ('X','groep 3',$1)`, [B])), 'A kan geen kind bij B zetten');
+gelijk((await als(A, `update public.kinderen set naam = 'Hack' where id = $1 returning id`, [kB.id])).length, 0, 'A kan kind van B niet wijzigen');
+gelijk((await als(A, `delete from public.kinderen where id = $1 returning id`, [kB.id])).length, 0, 'A kan kind van B niet wissen');
+ok(await mislukt(() => als(A, `update public.kinderen set ouder_id = $2 where id = $1`, [kA.id, B])), 'ouder_id niet te wijzigen');
+ok(await mislukt(() => als(A, `insert into public.kinderen(naam, groep) values ('X','groep 9')`)), 'alleen geldige groepen');
+ok(await mislukt(() => als(A, `insert into public.kinderen(naam, groep) values ('<script>','groep 3')`)), 'geen HTML in naam');
+for (const n of ['B2', 'C3', 'D4']) await als(A, `insert into public.kinderen(naam, groep) values ($1,'groep 3')`, [n]);
+ok(await mislukt(() => als(A, `insert into public.kinderen(naam, groep) values ('E5','groep 3')`)), 'hooguit 4 kinderen');
+await als(A, `delete from public.kinderen where naam in ('B2','C3','D4')`);
+ok(await mislukt(() => als(A, `insert into public.abonnementen(ouder_id, plan, status, betaald_tot) values ($1,'jaar','actief', now() + interval '1 year')`, [A])), 'ouder kan zichzelf geen abonnement geven');
+ok(await mislukt(() => als(A, `update public.ouders set proef_gebruikt = false`)), 'ouder kan proefvlag niet wijzigen');
+ok(await mislukt(() => als(A, `insert into public.betalingen(mollie_id, soort, bedrag, status) values ('tr_x','termijn',3,'paid')`)), 'ouder kan geen betaling invoeren');
+ok(await mislukt(() => als(A, 'select * from prive.koppelcodes')), 'koppelcodes onbereikbaar');
+ok(await mislukt(() => als(A, 'select * from public.leer_events')) || (await als(A, 'select * from public.leer_events')).length === 0, 'antwoorden alleen voor beheer');
+ok(await mislukt(() => als(A, 'select beheer_overzicht()')), 'beheeroverzicht geweigerd voor ouder');
+ok(await mislukt(() => als(A, 'select public.heeft_toegang($1)', [B])), 'ouder kan niet opvragen of een ander betaalt');
+ok(await mislukt(() => als(null, 'select public.trek_apparaat_in(gen_random_uuid())')), 'anoniem kan geen functies aanroepen');
+
+// =====================================================================
+// 3. Abonnement starten met proefperiode
+// =====================================================================
+let r = await ouder('tA', { actie: 'status' });
+ok(r.ok && r.proefMogelijk && !r.toegang.ok, 'status: proef mogelijk, nog geen toegang');
+gelijk(r.cors, SITE, 'CORS voor de eigen site');
+r = await ouder('fout', { actie: 'status' }); gelijk(r.http, 401, 'zonder geldig inlogtoken: 401');
+r = await ouder('tA', { actie: 'status' }, 'https://kwaadaardig.example'); gelijk(r.http, 403, 'vreemde website geweigerd');
+r = await ouder('tA', { actie: 'start', plan: 'maand', akkoord: 'oud', directStarten: true }); ok(!r.ok, 'zonder akkoord voorwaarden geen start');
+r = await ouder('tA', { actie: 'start', plan: 'gratis', akkoord: VOORWAARDEN_VERSIE, directStarten: true }); ok(!r.ok, 'onbekend plan geweigerd');
+r = await ouder('tA', { actie: 'start', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true, bedrag: '0.01' });
+ok(r.ok && r.betaalUrl.startsWith('https://www.mollie.com/'), 'start geeft Mollie-betaallink');
+const p1 = Object.values(M.betalingen).at(-1);
+gelijk([p1.amount.value, p1.method, p1.sequenceType], ['1.00', 'ideal', 'first'], 'proefbetaling €1 via iDEAL als eerste betaling (mandaat)');
+gelijk((await abVan(A)).status, 'wacht_op_betaling', 'abonnement wacht op betaling');
+r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); gelijk(r.http, 402, 'koppelen pas na betaling');
+
+// webhook met nep-id of onbekende betaling: 200, verder niets
+gelijk(await hook('tr_bestaatniet1'), 200, 'onbekende betaling: 200');
+gelijk(await hook('<script>'), 200, 'ongeldig id: 200');
+
+// betaling mislukt → terug naar af
+M.betalingen[p1.id].status = 'expired'; gelijk(await hook(p1.id), 200, 'webhook verlopen');
+gelijk((await abVan(A)).status, 'beeindigd', 'verlopen betaling: geen abonnement');
+r = await ouder('tA', { actie: 'status' }); ok(r.proefMogelijk, 'proef nog steeds mogelijk na mislukte betaling');
+
+// opnieuw, nu betaald
+r = await ouder('tA', { actie: 'start', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+const p2 = Object.values(M.betalingen).at(-1); M.betalingen[p2.id].status = 'paid'; M.betalingen[p2.id].paidAt = NU.toISOString();
+gelijk(await hook(p2.id), 200, 'webhook betaald');
+let ab = await abVan(A);
+gelijk(ab.status, 'proef', 'status proef');
+ok(Math.abs(+ab.proef_eind - (+NU + 14 * 864e5)) < 5000, 'proef duurt 14 dagen');
+const sub = M.abonnementen[ab.mollie_abonnement];
+gelijk([sub.amount.value, sub.interval, sub.startDate], ['3.00', '1 month', datumNL(+NU + 14 * 864e5)], 'Mollie-abonnement €3/maand start na de proef');
+gelijk(await hook(p2.id), 200, 'webhook nog eens (herhaling)');
+gelijk(Object.keys(M.abonnementen).length, 1, 'herhaalde webhook maakt geen tweede abonnement');
+r = await ouder('tA', { actie: 'status' }); ok(r.toegang.ok && !r.proefMogelijk, 'toegang tijdens proef; proef niet nog eens');
+r = await ouder('tA', { actie: 'start', plan: 'jaar', akkoord: VOORWAARDEN_VERSIE, directStarten: true }); ok(!r.ok, 'geen tweede abonnement tijdens lopend abonnement');
+// twee betaallinks: de oude (p1) wordt alsnog betaald → geen tweede abonnement, wel melding om terug te betalen
+M.betalingen[p1.id].status = 'paid'; await q('update public.betalingen set verwerkt = false where mollie_id = $1', [p1.id]);
+await hook(p1.id);
+gelijk(Object.keys(M.abonnementen).length, 1, 'tweede betaalde link maakt geen tweede abonnement');
+ok((await q("select count(*)::int n from public.logboek where soort = 'dubbel_betaald_terugbetalen'"))[0].n === 1, 'dubbele betaling gemeld in het logboek');
+
+// vervalste betaling: Mollie-betaling die wij niet gestart hebben, met metadata van A
+M.betalingen.tr_vervalst1 = { id: 'tr_vervalst1', status: 'paid', sequenceType: 'first', customerId: 'cst_ander', amount: { currency: 'EUR', value: '1.00' }, metadata: { ouder: B, plan: 'jaar', soort: 'proef' } };
+await hook('tr_vervalst1'); ok(!(await abVan(B)), 'betaling die niet van ons komt geeft geen abonnement');
+
+// verkeerd bedrag
+await ouder('tB', { actie: 'start', plan: 'jaar', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+const pB = Object.values(M.betalingen).at(-1); Object.assign(M.betalingen[pB.id], { status: 'paid', amount: { currency: 'EUR', value: '0.01' } });
+await hook(pB.id); gelijk((await abVan(B)).status, 'wacht_op_betaling', 'betaling met verkeerd bedrag telt niet');
+Object.assign(M.betalingen[pB.id], { amount: { currency: 'EUR', value: '1.00' } }); await hook(pB.id);
+gelijk((await abVan(B)).status, 'proef', 'B: proef na juiste betaling');
+gelijk(M.abonnementen[(await abVan(B)).mollie_abonnement].amount.value, '30.00', 'B: jaarabonnement €30');
+gelijk(M.abonnementen[(await abVan(B)).mollie_abonnement].interval, '12 months', 'B: elke 12 maanden');
+
+// =====================================================================
+// 4. Kind koppelen en voortgang opslaan
+// =====================================================================
+r = await ouder('tA', { actie: 'koppelcode', kind: kB.id, app: 'rekenen' }); gelijk(r.http, 404, 'geen koppelcode voor kind van een ander');
+r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' });
+ok(r.ok && /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(r.code) && r.link === 'https://rekenenopniveau.nl/?koppel=' + r.code, 'koppelcode + link');
+const code1 = r.code;
+gelijk((await q('select count(*)::int n from prive.koppelcodes where hash = $1', [code1])).at(0).n, 0, 'koppelcode niet leesbaar opgeslagen');
+r = await app('taal', { actie: 'koppel', code: code1 }); ok(!r.ok, 'rekencode werkt niet in de taal-app');
+r = await app('rekenen', { actie: 'koppel', code: code1.toLowerCase() });
+ok(r.ok && r.id === kA.id && r.naam === 'Mila' && r.klas === 'groep 5' && r.code.startsWith('gz_') && r.toegang.ok, 'kind gekoppeld');
+const tok = r.code;
+gelijk((await q('select count(*)::int n from public.apparaten where token_hash = $1', [tok]))[0].n, 0, 'token niet leesbaar opgeslagen');
+r = await app('rekenen', { actie: 'koppel', code: code1 }); ok(!r.ok, 'koppelcode is maar één keer bruikbaar');
+gelijk((await als(A, 'select id, omschrijving from public.apparaten'))[0].omschrijving, 'Rekenen op Niveau', 'ouder ziet eigen apparaat');
+ok(await mislukt(() => als(A, 'select token_hash from public.apparaten')), 'token_hash niet op te vragen');
+r = await app('rekenen', { actie: 'koppel', code: code1 }, '10.0.0.1', 'https://kwaadaardig.example'); gelijk(r.http, 403, 'app: vreemde website geweigerd');
+r = await app('schaak', { actie: 'koppel', code: code1 }); ok(!r.ok, 'onbekende app');
+
+// sync2: eerste keer zonder staat → server vraagt de staat
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [] }); ok(r.ok && r.vraagStaat, 'server vraagt staat');
+const staat1 = { id: kA.id, naam: 'Hacker', klas: 'klas 6 vwo', niv: 5, tijd: 300, upd: 1000, code: tok, srv: 'x', ld: { a: { u: 5, b: 50 } }, ver: 2 };
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: staat1, events: [{ eid: 'e1', t: 'item', tijd: 1 }, { eid: 'e2', t: 'toets', tijd: 2 }] });
+ok(r.ok && r.toegang.ok, 'sync2 opgeslagen');
+gelijk(r.verwerkt, ['e1', 'e2'], 'events verwerkt');
+let v = (await q('select staat from public.voortgang where kind_id = $1', [kA.id]))[0].staat;
+gelijk([v.naam, v.klas, v.code, v.srv, v.niv], ['Mila', 'groep 5', undefined, undefined, 5], 'naam/groep van de ouder, geen token in de staat');
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { niv: 4, tijd: 200, upd: 900, ld: { a: { u: 3, b: 20 }, b: { u: 1, b: 10 } }, ver: 2 }, events: [{ eid: 'e1', t: 'item', tijd: 1 }] });
+v = (await q('select staat from public.voortgang where kind_id = $1', [kA.id]))[0].staat;
+gelijk([v.niv, v.tijd, v.ld.a.b, v.ld.b.b, v.upd], [5, 300, 50, 10, 1000], 'samenvoegen: nieuwste wint, oefentijd max, leerdoelen per u');
+ok(r.staat && r.staat.ld.a.b === 50, 'apparaat met oudere staat krijgt de samengevoegde terug');
+gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 2, 'dubbel event niet opnieuw opgeslagen');
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: 'gz_fout', staat: staat1 }); gelijk(r.http, 401, 'verkeerd token: 401');
+r = await app('rekenen', { actie: 'sync2', id: kB.id, code: tok, staat: staat1 }); gelijk(r.http, 401, 'token van ander kind: 401');
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { groot: 'x'.repeat(1_600_000) } }); ok(!r.ok, 'te grote staat geweigerd');
+const vAls = await als(A, 'select app, staat->>\'niv\' niv from public.voortgang'); gelijk(vAls, [{ app: 'rekenen', niv: '5' }], 'ouder ziet voortgang eigen kind');
+gelijk(await als(B, 'select * from public.voortgang'), [], 'B ziet voortgang van A niet');
+
+// taal-app apart
+r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'taal' });
+r = await app('taal', { actie: 'koppel', code: r.code }, '10.0.0.1', 'https://taal-op-niveau.nl'); ok(r.ok && r.link === undefined, 'taal-app gekoppeld');
+const tokTaal = r.code;
+r = await app('taal', { actie: 'sync2', id: kA.id, code: tokTaal, staat: { niv: 2, upd: 5 } }, '10.0.0.1', 'https://taal-op-niveau.nl'); ok(r.ok, 'taal sync');
+gelijk((await q('select count(*)::int n from public.voortgang where kind_id = $1', [kA.id]))[0].n, 2, 'rekenen en taal apart opgeslagen');
+
+// snelheidsbeperking op koppelen
+let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
+ok(geremd, 'te veel koppelpogingen vanaf één adres: 429');
+
+// apparaat intrekken
+const app1 = (await als(A, "select id from public.apparaten where omschrijving = 'Rekenen op Niveau'"))[0].id;
+await als(B, 'select public.trek_apparaat_in($1)', [app1]);
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [] }); ok(r.ok, 'B kan apparaat van A niet intrekken');
+await als(A, 'select public.trek_apparaat_in($1)', [app1]);
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [] }); gelijk(r.http, 401, 'ingetrokken apparaat: 401');
+
+// =====================================================================
+// 5. Na de proef: incasso's
+// =====================================================================
+const subA = (await abVan(A)).mollie_abonnement, klantA = (await q('select mollie_klant from public.ouders where id = $1', [A]))[0].mollie_klant;
+NU = new Date(+NU + 15 * 864e5);
+ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'dag 15: incasso loopt nog, toegang blijft');
+M.betalingen.tr_termijn01 = { id: 'tr_termijn01', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '3.00' }, paidAt: NU.toISOString() };
+await hook('tr_termijn01');
+ab = await abVan(A); gelijk(ab.status, 'actief', 'eerste termijn betaald: actief');
+gelijk(ab.betaald_tot.toISOString().slice(0, 10), plusMaanden(ab.proef_eind, 1).toISOString().slice(0, 10), 'betaald tot proefeinde + 1 maand');
+await hook('tr_termijn01'); gelijk((await abVan(A)).betaald_tot.toISOString(), ab.betaald_tot.toISOString(), 'herhaalde webhook verlengt niet dubbel');
+M.betalingen.tr_termijn02 = { id: 'tr_termijn02', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '0.50' } };
+await hook('tr_termijn02'); gelijk((await abVan(A)).betaald_tot.toISOString(), ab.betaald_tot.toISOString(), 'termijn met verkeerd bedrag verlengt niet');
+M.betalingen.tr_termijn03 = { id: 'tr_termijn03', status: 'failed', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '3.00' } };
+await hook('tr_termijn03'); gelijk((await abVan(A)).status, 'achterstand', 'mislukte incasso: achterstand');
+NU = new Date(+ab.betaald_tot + 3 * 864e5); ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'achterstand: nog 7 dagen toegang');
+NU = new Date(+ab.betaald_tot + 8 * 864e5); ok(!(await ouder('tA', { actie: 'status' })).toegang.ok, 'achterstand: daarna dicht');
+r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); gelijk(r.http, 402, 'geen koppelcode zonder toegang');
+r = await app('taal', { actie: 'sync2', id: kA.id, code: tokTaal, staat: { niv: 3, upd: 9 }, events: [{ eid: 'x9' }] }, '10.0.0.1', 'https://taal-op-niveau.nl');
+ok(r.ok && !r.toegang.ok && r.verwerkt.length === 0, 'zonder toegang: app hoort het, niets opgeslagen, events blijven op het apparaat');
+M.betalingen.tr_termijn04 = { id: 'tr_termijn04', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '3.00' }, paidAt: NU.toISOString() };
+await hook('tr_termijn04'); ok((await ouder('tA', { actie: 'status' })).toegang.ok && (await abVan(A)).status === 'actief', 'na betaling weer open');
+M.betalingen.tr_termijn04.amountChargedBack = { currency: 'EUR', value: '3.00' };
+await hook('tr_termijn04'); gelijk((await abVan(A)).status, 'achterstand', 'teruggeboekte incasso: achterstand');
+
+// =====================================================================
+// 6. Opzeggen, export, verwijderen
+// =====================================================================
+NU = new Date();
+r = await ouder('tB', { actie: 'opzeggen' }); ok(r.ok && M.gestopt.includes((await abVan(B)).mollie_abonnement), 'B zegt op tijdens proef: Mollie-abonnement gestopt');
+const abB = await abVan(B); gelijk(abB.status, 'opgezegd', 'status opgezegd');
+ok((await ouder('tB', { actie: 'status' })).toegang.ok, 'opgezegd: toegang tot einde proef');
+NU = new Date(+abB.betaald_tot + 1000); ok(!(await ouder('tB', { actie: 'status' })).toegang.ok, 'opgezegd: precies na einde proef dicht');
+NU = new Date();
+r = await ouder('tB', { actie: 'export' });
+ok(r.ok && r.export.account.email === 'bob@voorbeeld.nl' && r.export.kinderen.length === 1 && r.export.betalingen.length >= 1, 'export met alle gegevens');
+r = await ouder('tA', { actie: 'export' }); ok(r.export.kinderen[0].voortgang.length === 2 && r.export.kinderen[0].aantal_antwoorden === 2, 'export A met voortgang');
+r = await ouder('tA', { actie: 'verwijderen', bevestig: 'ja' }); ok(!r.ok, 'verwijderen vraagt bevestiging');
+const betalingenA = (await q('select count(*)::int n from public.betalingen where ouder_id = $1', [A]))[0].n;
+r = await ouder('tA', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); ok(r.ok, 'account A verwijderd');
+gelijk((await q('select count(*)::int n from public.kinderen where ouder_id = $1', [A]))[0].n, 0, 'kinderen weg');
+gelijk((await q('select count(*)::int n from public.voortgang'))[0].n, 0, 'voortgang weg');
+gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 0, 'antwoorden weg');
+gelijk((await q('select count(*)::int n from public.apparaten'))[0].n, 0, 'apparaten weg');
+gelijk((await q('select count(*)::int n from public.betalingen where ouder_id is null'))[0].n >= betalingenA, true, 'betalingen bewaard zonder koppeling (bewaarplicht)');
+ok(M.gestopt.includes(subA) && M.mandatenIn.length === 1, 'Mollie-abonnement gestopt en mandaat ingetrokken');
+// zelfde e-mailadres, nieuw account: geen tweede proef
+const A2 = await nieuweGebruiker('anna@voorbeeld.nl'); tokens.tA2 = { id: A2, email: 'Anna@Voorbeeld.nl ' };
+r = await ouder('tA2', { actie: 'status' }); ok(!r.proefMogelijk, 'geen nieuwe proef voor hetzelfde e-mailadres');
+await ouder('tA2', { actie: 'start', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+gelijk(Object.values(M.betalingen).at(-1).amount.value, '3.00', 'zonder proef: eerste betaling is de volle maand');
+ok(!JSON.stringify(await q('select * from prive.proef_gebruikt')).includes('anna'), 'e-mailadres alleen als hash bewaard');
+
+// =====================================================================
+// 7. Beheer (Sander) alleen met tweestapsverificatie
+// =====================================================================
+const S = await nieuweGebruiker('beheer@voorbeeld.nl'); await q('insert into public.beheerders(user_id) values ($1)', [S]);
+ok(await mislukt(() => als(S, 'select beheer_overzicht()', [], 'aal1')), 'beheer zonder 2FA geweigerd');
+const ov = (await als(S, 'select beheer_overzicht() o', [], 'aal2'))[0].o;
+ok(ov.ouders === 3 && ov.recent.length === 3 && ov.recent.some(x => x.email === 'bob@voorbeeld.nl'), 'beheeroverzicht met 2FA');
+gelijk((await als(S, 'select count(*)::int n from public.kinderen', [], 'aal2'))[0].n, 1, 'beheer ziet alle kinderen');
+gelijk((await als(S, 'select count(*)::int n from public.kinderen', [], 'aal1'))[0].n, 0, 'zonder 2FA ziet beheer niets extra');
+ok((await q("select count(*)::int n from public.logboek where soort = 'beheer_bekeken'"))[0].n === 1, 'inzage beheer wordt gelogd');
+
+console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
+process.exit(fouten ? 1 : 0);
