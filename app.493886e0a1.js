@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 S. Groefsema. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'ed1f03bae8';
+const BOUW = '493886e0a1';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -780,6 +780,12 @@ function volgende(ctx){
   const laatste=recent.slice(-3);
   if(laatste.length===3&&laatste.every(x=>x===laatste[0])){
     const opties=(LD[laatste[0]].verwar||[]).filter(id=>LD[id]&&LD[id].niv<=niv);
+    if(opties.length) return itemVoor(opties[Math.floor(Math.random()*opties.length)]);
+  }
+  // 2b. bewuste interleaving: elke 4e vraag een verwarbaar leerdoel van een net geoefend leerdoel,
+  // zodat de leerling zelf de juiste aanpak moet kiezen (bijv. korting of terugrekenen)
+  if(recent.length>=3&&recent.length%4===3){
+    const opties=[...new Set(recent.slice(-3).flatMap(id=>(LD[id]&&LD[id].verwar)||[]))].filter(id=>LD[id]&&LD[id].niv<=niv&&(!ctx.dom||LD[id].dom===ctx.dom)&&!recent.slice(-2).includes(id));
     if(opties.length) return itemVoor(opties[Math.floor(Math.random()*opties.length)]);
   }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
@@ -4051,7 +4057,8 @@ function startOefen(ctx){
 function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
   let it;
-  if(SES.soort==='oefen'){ it=volgende(Object.assign({},SES.ctx,{recent:SES.recent})); if(!it) return eindeSessie() }
+  if(SES.soort==='oefen'&&SES.wachtrij&&SES.wachtrij.length) it=SES.wachtrij.shift();
+  else if(SES.soort==='oefen'){ it=volgende(Object.assign({},SES.ctx,{recent:SES.recent})); if(!it) return eindeSessie() }
   else if(SES.soort==='instap') it=SES.blok[SES.bi];
   else it=SES.items[SES.i];
   toonItem(it);
@@ -4724,11 +4731,16 @@ function kiesFouttype(f){
   SES.ri++; toonReview();
 }
 function naReview(){
+  const SESTOETS=SES;
   // zwakste onderdeel: domein met laagste toetsscore, daarbinnen leerdoel met laagste beheersing
   const t=SES.uitslag; const d=Object.keys(t.perDomein).sort((a,b)=>t.perDomein[a]-t.perDomein[b])[0];
   const ld=ldsVan(t.niveau,d).sort((a,b)=>ldS(a.id).b-ldS(b.id).b)[0];
   const ctx={modus:'ld',ld:ld.id,niv:t.niveau};
   SES={soort:'oefen',ctx,titel:'Gericht oefenen: '+ld.naam,n:2,i:0,res:[],recent:[],start:{b:DOMEINEN.map(x=>domB(t.niveau,x.id))}};
+  // twee spiegelopgaven (zelfde denkstap, andere getallen) van foute toetsvragen; "Zeker én fout" eerst
+  const lijst=(SESTOETS.antw||[]).filter(a=>!a.res.goed&&LD[a.it.ld]).sort((a,b)=>(b.res.zeker===true)-(a.res.zeker===true));
+  const gezien=new Set(); const spiegels=[]; for(const a of lijst){ if(spiegels.length>=2) break; if(gezien.has(a.it.ld)) continue; gezien.add(a.it.ld); spiegels.push(spiegelVan(a.it,'herhaal')) }
+  if(spiegels.length){ SES.titel='Spiegelopgaven bij je toets'; SES.n=spiegels.length; SES.wachtrij=spiegels.slice(1); melding('Nu '+(spiegels.length===2?'2 spiegelopgaven':'een spiegelopgave')+': dezelfde denkstap als je foute toetsvragen, met andere getallen.'); toonItem(spiegels[0]); return }
   melding('Nu 2 gerichte opgaven uit je zwakste onderdeel.');
   toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].opties?'mc':'open',bron:'oefen'}));
 }
