@@ -27,7 +27,6 @@
 body.th-nacht{--bg:#12161d;--kaart:#1d232c;--ink:#eef0f4;--zacht:#a7afbf;--lijn:#2f3744;--donker:#0b0e13;--knop:#f5a142}
 body.th-zee{--acc:#1b8fb0;--knop:#136a83}
 body.th-bos{--acc:#3f8f3a;--knop:#367c32}
-body.
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--tekst);-webkit-text-size-adjust:100%;font-variant-numeric:lining-nums}
 body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
@@ -598,13 +597,14 @@ td .chip.zacht{color:var(--zacht)}
 .ck-nr{font-weight:800;font-size:15px}
 .ck-code{font:800 22px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#171c24;background:#fff4e5;border-radius:6px;padding:4px 8px;text-align:center}
 .ck-naam{border-bottom:1px solid #9aa0a8;font-size:13px;color:#5b6270;padding-bottom:12px}
-.ck-uitleg{font-size:11px;line-height:1.35;color:#3a404a}
+.ck-uitleg{font-size:11px;line-height:1.35;color:#3a404a}.ck-uitleg b{overflow-wrap:anywhere}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff!important}
   header,nav,footer,#menu,#profiel,.geenprint,.voettekst,.melding{display:none!important}
   .kaartjes{max-width:none;margin:0}
-  .codekaartje{height:52mm;min-height:0;overflow:hidden}
+  .codekaartje{height:52mm;min-height:0;overflow:hidden;gap:4px;padding:10px 12px}
+  .ck-naam{padding-bottom:8px}
 }
 @media (max-width:700px){.kaartjes{grid-template-columns:1fr 1fr}}
 
@@ -622,7 +622,7 @@ details.kaart summary{cursor:pointer;list-style-position:inside}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.ac2b9ef984.js"></script>
+<script src="app.7de55672d5.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

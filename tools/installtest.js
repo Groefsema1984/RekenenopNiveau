@@ -25,6 +25,12 @@ const CB='Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, li
   const pl=await b.newContext(); const pp=await pl.newPage(); await pl.route(/script\.google\.com|unsplash/,r=>r.abort());
   await pp.goto(URL+'?bron=play'); await pp.waitForTimeout(500); ok(await pp.evaluate(()=>inStoreApp()),'gestart vanuit Google Play (?bron=play): inStoreApp() is waar');
   await pp.goto(URL+'?bron=web'); await pp.waitForTimeout(500); ok(!(await pp.evaluate(()=>inStoreApp())),'?bron=web zet het terug');
+  const mk=JSON.parse(fs.readFileSync('manifest-ku.webmanifest','utf8')); ok(mk.start_url==='./?school=KU'&&mk.scope===m.scope&&mk.icons.length===m.icons.length,'schoolmanifest KU: start bij het inloggen met kaartje');
+  ok(sw.includes("'./manifest-ku.webmanifest'"),'service worker bewaart het schoolmanifest');
+  [c,p]=await open(IPAD,true,'',null); await p.goto('http://127.0.0.1:8765/dekerkuil/#installeren'); await p.waitForTimeout(900);
+  ok(/Zet op beginscherm/.test(await p.locator('#app').innerText())&&/school=KU/.test(p.url()),'dekerkuil/#installeren toont de iPad-uitleg op de schoolpagina');
+  ok((await p.getAttribute('link[rel="manifest"]','href'))==='manifest-ku.webmanifest','schoolpagina gebruikt het schoolmanifest (app op beginscherm opent bij het kaartje)'); await c.close();
+  [c,p]=await open(CB,false,''); ok((await p.getAttribute('link[rel="manifest"]','href'))==='manifest.webmanifest','gewone pagina houdt het gewone manifest'); await c.close();
   // snelheid en offline: app-code in een los bestand met de bouwcode in de naam, door de service worker bewaard
   const html=fs.readFileSync('index.html','utf8'); const js=(html.match(/src="(app\.[0-9a-f]{10}\.js)"/)||[])[1];
   ok(js&&fs.existsSync(js)&&html.length<120000,'index.html is klein ('+Math.round(html.length/1000)+' kB) en laadt '+js);
