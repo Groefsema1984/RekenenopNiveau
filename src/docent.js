@@ -45,7 +45,7 @@ async function docVervang(id){ if(DOC.data.demo) return melding('In de demo kan 
 async function docWis(id){ if(DOC.data.demo) return melding('In de demo kan dit niet.');
   if(!confirm('Alle gegevens van '+id+' definitief wissen? Dit kan niet ongedaan worden gemaakt. De code werkt daarna niet meer.')) return;
   try{ await api('wis',{docentcode:DOC.code,id}); melding('De gegevens zijn gewist.'); docentVernieuw() }catch(e){ melding(esc(e.message)) } }
-function pilotLink(prefix){ return location.origin+location.pathname.replace(/index\.html$/,'')+'?school='+prefix }
+function pilotLink(prefix){ const p=PILOTS[prefix]; const basis=location.origin+location.pathname.replace(/index\.html$/,'').replace(/[^/]+\/$/,m=>p&&m===p.pad+'/'?'':m); return p&&p.pad?basis+p.pad+'/':basis+'?school='+prefix }
 SCHERMEN.codekaarten=function(){
   const c=DOC.codes||[], pl=DOC.codesPilot||{}, groepen=[...new Set(c.map(x=>x.groep))].sort((a,b)=>a-b), g=DOC.kaartGroep;
   const lijst=c.filter(x=>x.groep===g&&(x.status==='vrij'||x.status==='in gebruik')).sort((a,b)=>a.nr-b.nr), link=pilotLink(pl.prefix||'KU');
