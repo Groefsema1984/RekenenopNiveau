@@ -47,7 +47,9 @@ const alles=JSON.stringify(['Leerlingen','Data','Voortgang','Foutenlog','Toetsen
 ok(!/G5-07/.test(alles),'geen spoor van de leerling meer in de bladen');
 r=post({actie:'activeer',code:c5b}); ok(!r.ok,'gewiste code werkt niet meer');
 // rem tegen raden
-for(let i=0;i<45;i++) post({actie:'activeer',code:'KU-BBBB-BB'+String(i).padStart(2,'2').replace(/[01]/g,'2')});
+for(let i=0;i<100;i++) post({actie:'activeer',code:'KU-TIKF-OUT'+(i%9+2)});
+{ const g=codes.find(x=>x[1]===4)[0]; ok(post({actie:'activeer',code:g}).ok,'100 tikfouten op de eerste dag sluiten de school niet buiten'); }
+for(let i=0;i<300;i++) post({actie:'activeer',code:'KU-BBBB-BB'+String(i).padStart(2,'2').replace(/[01]/g,'2')});
 const goed=codes.find(x=>x[1]===3)[0]; r=post({actie:'activeer',code:goed}); ok(!r.ok&&/te veel/.test(r.fout),'na veel foute codes even dicht');
 for(const k in cache) if(k.startsWith('pfout')) delete cache[k];
 r=post({actie:'activeer',code:goed}); ok(r.ok,'daarna weer open');
