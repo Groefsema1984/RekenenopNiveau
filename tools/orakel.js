@@ -15,13 +15,24 @@ const N=300;
 const items=(id,vorm='open',n=N)=>{ const l=[]; for(let s=1;s<=n;s++){ try{ l.push(maakItem(id,{seed:s*104729+7,vorm,trede:3})) }catch(e){} } return l };
 // 1. taal en labels in alle vraagteksten
 for(const ld of LDS){ if(!ld.antw&&!ld.opties) continue;
-  for(const it of items(ld.id,ld.antw?"open":"mc",40)){ const t=tekst(it.vraag)+' '+(it.sab?tekst(it.sab.intro)+' '+(it.sab.stappen||[]).map(tekst).join(' '):'');
+  for(const it of items(ld.id,ld.antw?"open":"mc",40)){ const t2=String(it.vraag||'').replace(/<[^>]+>/g,' '); const t=tekst(it.vraag)+' '+(it.sab?tekst(it.sab.intro)+' '+(it.sab.stappen||[]).map(tekst).join(' '):'');
     if(/\bgroep [1-8]\b|\b[1-6] ?(vwo|havo|vmbo)\b|\bbrugklas\b/i.test(t)) { meld(ld.id,'klaslabel: '+t.slice(0,90)); break }
     if(/\belke (jaar|uur)\b/.test(t)) { meld(ld.id,'"elke jaar/uur": '+t.slice(0,90)); break }
     if(/&amp;(lt|gt|amp);/.test(t)) { meld(ld.id,'dubbel ge-escaped teken'); break }
     if(/\d \./.test(t)) { meld(ld.id,'spatie voor punt: '+t.slice(0,90)); break }
     if(/[a-z0-9)]\. [a-z]/.test(t.replace(/\b(bv|bijv|o\.a|ca|nr)\. /g,''))) { meld(ld.id,'kleine letter na punt: '+t.slice(0,110)); break }
     if(/(^|[\s(])-\d/.test(t)) { meld(ld.id,'koppelteken als minteken: '+t.slice(0,90)); break }
+     if(/[a-z0-9²³] [.,?!](\s|$)/i.test(t)) { meld(ld.id,'spatie voor een leesteken: '+t.slice(0,110)); break }
+    if(/\b(de|elke) (zwembad|klimbos|klaslokaal|flatgebouw|shirt|museum|stadion|boek|feest|kamp|schoolplein|park|recept|bedrag|getal|kaartje|ticket)\b/i.test(t)) { meld(ld.id,'lidwoord (het-woord): '+t.slice(0,110)); break }
+    if(/\b(\w+) \1\b/i.test(t2.replace(/\d/g,''))) { meld(ld.id,'dubbel woord: '+t.slice(0,110)); break }
+  } }
+// 1b. meerkeuze-opties: notatie en niveau
+for(const ld of LDS){ if(!ld.antw||!ld.fouten||ld.opties) continue;
+  for(let s=1;s<=60;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7349+11,vorm:'mc',trede:3}) }catch(e){ continue }
+    const fout=it.opties.find(o=>{ const t=tekst(o.t); return /\d\.\d{1,2}(?!\d)/.test(t)||/(^|[^\d,])1 (weken|minuten|dagen|jaren|bezoeken|films|personen|graden)\b/.test(t)||/\d °(?!C)/.test(t) });
+    if(fout){ meld(ld.id,'notatie in een optie: '+tekst(fout.t)); break }
+    if(it.antw>0&&!ld.negatief){ const neg=it.opties.find(o=>/^[−-]|€ −/.test(tekst(o.t))); if(neg){ meld(ld.id,'negatieve afleider bij een positief antwoord: '+tekst(neg.t)); break } }
+    if(ld.niv<=6&&Number.isInteger(it.antw)){ const k=it.opties.find(o=>!o.goed&&!o.fb&&/\d,\d/.test(tekst(o.t))); if(k){ meld(ld.id,'kommagetal als opvul-afleider op Niveau '+ld.niv+': '+tekst(k.t)); break } }
   } }
 // 2. onafhankelijk narekenen en realisme
 const check=(id,f)=>{ if(!LD[id]) return meld(id,'leerdoel bestaat niet'); for(const it of items(id)){ const m=f(it.v,it,tekst(it.vraag)); if(m){ meld(id,m+' · '+tekst(it.vraag).slice(0,100)); break } } };

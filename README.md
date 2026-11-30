@@ -10,7 +10,7 @@ Twaalf niveaus, voor de iPad:
 | 6 | groep 8 | 1S |
 | 7–12 | klas 1 t/m 6 (vmbo tot niveau 8, havo tot 11, vwo tot 12) | 2F (niveau 8) tot 3F (niveau 12) |
 
-- **App:** `index.html` (één bestand, gebouwd uit `src/` met `python3 src/build.py`)
+- **App:** `index.html` met de app-code in `app.<bouwcode>.js`, allebei gebouwd uit `src/` met `python3 src/build.py` (commit ze samen; de bouw ruimt oude app-bestanden op)
 - **Server:** `server/Code.gs` (Google Apps Script + Google Sheet)
 - **Controle van alle opgaven:** `node tools/controleer.js` (vorm) en `node tools/orakel.js` (inhoud, realisme en taal)
 - **Test van de server zonder Google:** `node tools/servertest.js` (nagebootste Sheet in `tools/gs-mock.js`)

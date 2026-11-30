@@ -57,7 +57,7 @@ L({id:'G01.plusmin',niv:1,dom:'G',sub:'bewerkingen',naam:'Plus en min tot 20',ve
   fouten:v=>[[v.op==='+'?Math.abs(v.a-v.b):v.a+v.b,v.op==='+'?'Er komen er juist bij. Dan doe je plus.':'Er gaan er juist af. Dan doe je min.'],[(v.op==='+'?v.a+v.b:v.a-v.b)+1,'Bijna! Tel nog eens precies.'],[Math.max(0,(v.op==='+'?v.a+v.b:v.a-v.b)-1),'Bijna! Tel nog eens precies.']],
   anders:v=>({tekst:`Spring op de getallenlijn. Begin bij ${v.a} en spring ${v.b} ${v.op==='+'?'vooruit':'terug'}.`,svg:FIG.lijn(0,20,1,[{x:v.a,label:String(v.a)},{x:v.op==='+'?v.a+v.b:v.a-v.b,label:'?',k:'b'}],2)})
 });
-L({id:'G01.splitsen',niv:1,dom:'G',sub:'getalbegrip',naam:'Splitsen: samen 10',verwar:['G01.plusmin'],
+L({id:'G01.splitsen',niv:1,dom:'G',sub:'getalbegrip',naam:'Splitsen en aanvullen',verwar:['G01.plusmin'],
   uitleg:'Splitsen betekent: een getal in twee stukken verdelen. 10 = 6 en 4. Ken je de "vriendjes van 10", dan reken je veel sneller.',
   gen(r){ const t=r.pick([10,10,10,8,9,12,15,20]); const a=r.int(1,t-1); const [e,m,i]=r.pick(SNOEP); return {t,a,m,i,k:kind(r)} },
   vraag:v=>`In de doos passen ${v.t} ${v.m}. Er zitten er al ${v.a} in. Hoeveel ${v.m} passen er nog bij?`,
@@ -148,8 +148,8 @@ L({id:'G02.tafels',niv:2,dom:'G',sub:'bewerkingen',naam:'De tafels van 1 tot en 
 });
 L({id:'G02.tot100',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus en min tot 100',
   uitleg:'Rijgen: eerst de tientallen, dan de eenheden. 47 + 25 = 47 + 20 + 5 = 67 + 5 = 72.',
-  gen(r){ const op=r.ja()?'+':'−'; let a,b; if(op==='+'){ a=r.int(15,75); b=r.int(12,99-a) } else { a=r.int(40,99); b=r.int(12,a-10) } return {op,a,b,c:r.pick(['bladzijden in je boek','punten bij een spel','meter in het zwembad','plaatjes in je album'])} },
-  vraag:v=>v.op==='+'?`Je hebt ${v.a} ${v.c}. Er komen ${v.b} bij. Hoeveel zijn het er nu?`:`Je hebt ${v.a} ${v.c}. Er gaan ${v.b} af. Hoeveel blijven er over?`,
+  gen(r){ const op=r.ja()?'+':'−'; let a,b; if(op==='+'){ a=r.int(15,75); b=r.int(12,99-a) } else { a=r.int(40,99); b=r.int(12,a-10) } return {op,a,b,c:r.int(0,3)} },
+  vraag:v=>v.op==='+'?[`Je hebt al ${v.a} bladzijden van je boek gelezen. Vandaag lees je er ${v.b}. Hoeveel bladzijden heb je dan gelezen?`,`Je hebt ${v.a} punten bij een spel. Je krijgt er ${v.b} bij. Hoeveel punten heb je nu?`,`Je zwemt ${v.a} meter. Daarna zwem je nog ${v.b} meter. Hoeveel meter zwem je samen?`,`Je hebt ${v.a} plaatjes in je album. Je krijgt er ${v.b} bij. Hoeveel plaatjes heb je nu?`][v.c]:[`Je boek heeft ${v.a} bladzijden. Je hebt er ${v.b} gelezen. Hoeveel bladzijden moet je nog lezen?`,`Je hebt ${v.a} punten bij een spel. Je verliest er ${v.b}. Hoeveel punten heb je nog?`,`Je moet ${v.a} meter zwemmen. Je hebt al ${v.b} meter gezwommen. Hoeveel meter moet je nog?`,`Je hebt ${v.a} plaatjes. Je geeft er ${v.b} weg. Hoeveel plaatjes heb je nog?`][v.c],
   antw:v=>v.op==='+'?v.a+v.b:v.a-v.b,
   stappen:v=>{ const t=Math.floor(v.b/10)*10,e=v.b%10,z=v.op==='+'?v.a+t:v.a-t,w=v.op==='+'?v.a+v.b:v.a-v.b; return [st(`${v.a} ${v.op} ${t} = ${z}`,z),st(`${z} ${v.op} ${e} = ${w}`,w)] },
   fouten:v=>[[v.op==='+'?v.a+v.b-10:v.a-v.b+10,'Let op bij het overschrijden van een tiental.'],[v.op==='+'?v.a-v.b:v.a+v.b,v.op==='+'?'Er komen er bij: plus.':'Er gaan er af: min.']],
@@ -420,8 +420,8 @@ L({id:'B04.lijn',niv:4,dom:'B',sub:'grafieken',naam:'Een lijngrafiek aflezen',
 });
 L({id:'B04.tabel',niv:4,dom:'B',sub:'tabellen',naam:'Rekenen met gegevens uit een tabel',
   uitleg:'Lees eerst de getallen die je nodig hebt. Schrijf ze op. Bedenk dan: plus, min, keer of delen?',
-  gen(r){ const s=[['zwembad',r.pick([3,4,5])],['dierentuin',r.pick([12,14,15])],['bioscoop',r.pick([8,9,10])],['klimbos',r.pick([15,18,20])]]; const i=r.int(0,3),n=r.int(2,5); return {s,i,n} },
-  vraag:v=>`In de tabel zie je wat een kaartje voor een kind kost. Je gaat met ${v.n} kinderen naar de ${v.s[v.i][0]}. Hoeveel euro kost dat?`,
+  gen(r){ const s=[['zwembad',r.pick([3,4,5]),'het'],['dierentuin',r.pick([12,14,15]),'de'],['bioscoop',r.pick([8,9,10]),'de'],['klimbos',r.pick([15,18,20]),'het']]; const i=r.int(0,3),n=r.int(2,5); return {s,i,n} },
+  vraag:v=>`In de tabel zie je wat een kaartje voor een kind kost. Je gaat met ${v.n} kinderen naar ${v.s[v.i][2]} ${v.s[v.i][0]}. Hoeveel euro kost dat?`,
   fig:v=>vtabelHtml(['uitje','prijs per kind (€)'],v.s.map(x=>[x[0],x[1]])),
   antw:v=>v.s[v.i][1]*v.n, eenheid:'€',
   stappen:v=>[st(`${v.s[v.i][0]}: € ${v.s[v.i][1]} per kind`,v.s[v.i][1]),st(`${v.n} × ${v.s[v.i][1]} = ${v.s[v.i][1]*v.n}`,v.s[v.i][1]*v.n)],
