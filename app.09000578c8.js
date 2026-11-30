@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 S. Groefsema. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '25d556c410';
+const BOUW = '09000578c8';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -292,6 +292,57 @@ setInterval(()=>{
   if(S.niv&&S.tijd%60===0&&typeof groeiNu==='function'){ S.gr=S.gr||{}; S.gr[w]={y:groeiNu(),u:Date.now()} }
   if(S.tijd%120===0) bewaar(); else { try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
 },15000);
+
+// ===== Schoolthema's: elke school haar eigen huisstijl in de eigen schoolomgeving =====
+// Eén blok per school (sleutel = de twee letters van de schoolcode, zoals bij PILOTS). Het thema is actief:
+//  - op de eigen schoolpagina (rekenenopniveau.nl/dekerkuil → ?school=KU), ook vóór het inloggen;
+//  - bij een leerling die met een kaartje van die school is ingelogd.
+// Op de hoofdsite (rekenenopniveau.nl zonder school) blijft altijd de gewone huisstijl van Rekenen op Niveau.
+// Herbruikbaar: Taal op Niveau neemt dit bestand en de logo's in de schoolmappen over (zelfde sleutels, zelfde bestanden).
+// Nieuwe school? Voeg een blok toe, zet het logo in <pad>/logo.webp (de map van de schoolpagina) en (optioneel) een lettertype in fonts/. Klaar.
+//
+// Leesbaarheid (kinderen, Chromebook-schermen): 'hoofd' en alle 'donker'-kleuren halen minstens 4,5:1 contrast op wit
+// (WCAG AA). De lichte schoolkleuren ('palet') worden alleen gebruikt voor vlakken en strepen, nooit voor tekst.
+// Het opvallende schoollettertype alleen voor grote koppen; gewone tekst blijft in de rustige systeemletter.
+const SCHOOLTHEMAS = {
+  KU: {
+    naam: 'Kindcentrum De Kerkuil', kort: 'De Kerkuil', pad: 'dekerkuil',
+    logo: 'dekerkuil/logo.webp', logoAlt: 'Logo Kindcentrum De Kerkuil',
+    letter: { naam: 'Slackey', bestand: 'fonts/slackey-latin.woff2' },   // Google Fonts, Apache-licentie: ook de koppen op mijnkerkuil.nl
+    hoofd: '#951b81', hoofdDonker: '#7d1a6c',                            // paars uit het logo: 7,6:1 op wit
+    palet: ['#951b81', '#94c11f', '#00b4ec', '#f39200'],                 // paars, groen, blauw, oranje (mijnkerkuil.nl)
+    donker: ['#7d1a6c', '#4e7a0f', '#0b6f93', '#a85f00'],                // dezelfde kleuren, donker genoeg voor tekst
+    achtergrond: '#f8f4f8',
+    welkom: 'Rekenen met de Kerkuil'
+  }
+};
+function actiefSchoolthema(){
+  const p = (typeof S !== 'undefined' && S && S.pilot) || '';
+  const k = SCHOOLTHEMAS[p] ? p : (typeof SCHOOL !== 'undefined' ? SCHOOL : '');
+  return SCHOOLTHEMAS[k] ? k : '';
+}
+const schoolthema = () => SCHOOLTHEMAS[actiefSchoolthema()] || null;
+// logo als <img>, of niets als er geen schoolthema actief is
+const schoolLogo = (klas = '') => { const t = schoolthema(); return t ? `<img class="schoollogo ${klas}" src="${t.logo}" alt="${t.logoAlt}" width="189" height="180" decoding="async">` : '' };
+let THEMA_NU = null, THEMA_LOGO_ORIG = null;
+function pasSchoolthemaToe(){
+  const k = actiefSchoolthema(); if (k === THEMA_NU) return; THEMA_NU = k;
+  const b = document.body, oud = document.getElementById('schoolthema-css'), logo = document.querySelector('.topnav .logo');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (logo && THEMA_LOGO_ORIG === null) THEMA_LOGO_ORIG = logo.innerHTML;
+  if (oud) oud.remove();
+  if (!k){ b.classList.remove('schoolthema'); delete b.dataset.school; if (logo) logo.innerHTML = THEMA_LOGO_ORIG; if (meta) meta.content = '#f08a09'; return; }
+  const t = SCHOOLTHEMAS[k], st = document.createElement('style'); st.id = 'schoolthema-css';
+  st.textContent = (t.letter ? `@font-face{font-family:'${t.letter.naam}';font-style:normal;font-weight:400;font-display:swap;src:url(${t.letter.bestand}) format('woff2')}` : '') +
+    `body.schoolthema{--acc:${t.hoofd};--knop:${t.hoofdDonker};--bg:${t.achtergrond};--school:${t.hoofd};` +
+    t.palet.map((c, i) => `--p${i + 1}:${c};`).join('') + t.donker.map((c, i) => `--d${i + 1}:${c};`).join('') +
+    `--display:${t.letter ? `'${t.letter.naam}',` : ''}var(--kop)}` +
+    `body.schoolthema.th-nacht{--bg:#16121a;--knop:#e7a3dc;--acc:#d27cc6}`;
+  document.head.appendChild(st);
+  b.classList.add('schoolthema'); b.dataset.school = k.toLowerCase();
+  if (meta) meta.content = t.hoofd;
+  if (logo) logo.innerHTML = `<img src="${t.logo}" alt="" width="189" height="180"><span class="lw"><b>Rekenen op <i>Niveau</i></b><small>${t.naam}</small></span>`;
+}
 
 // ===== Functionele figuren (SVG): verhoudingsbalk, -tabel, getallenlijn, breukstrook, meetkunde en grafieken =====
 const FIG = {
@@ -3781,7 +3832,7 @@ const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Rekenen op <span class="o">Niveau</span></b><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 S. Groefsema · Alle rechten voorbehouden · Foto's: Unsplash${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Rekenen op <span class="o">Niveau</span></b><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 S. Groefsema · Alle rechten voorbehouden${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:" · Foto's: Unsplash"}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -3789,6 +3840,7 @@ function go(naam,p={}){
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
   scherm=naam; param=p; document.body.dataset.scherm=naam;
+  try{ pasSchoolthemaToe() }catch(e){}   // eigen huisstijl in de schoolomgeving (schoolthema.js)
   { const n=(naam==='quiz'&&typeof Q!=='undefined'&&Q&&Q.it)?Q.it.niv:(S&&S.niv)||0; document.body.dataset.fase=!n?'':n<=2?'jong':n<=4?'midden':n<=6?'po':'vo' }   // vormgeving past zich aan het niveau aan
   const f=SCHERMEN[naam]||SCHERMEN.home; $('#app').innerHTML=f(p); menu(); profiel(); window.scrollTo(0,0);
   if(naam==='quiz') naRender();
@@ -3873,10 +3925,11 @@ const pilotSchool=()=>(S&&S.pilotSchool)||(SCHOOL&&PILOTS[SCHOOL].school)||'je s
 
 const SCHERMEN = {
 pilotWelkom(){
+  const t=schoolthema();
   return `<section class="foto held pilotheld"><div class="in"><div>
     <span class="eyebrow">Rekenen op Niveau · ${esc(pilotSchool())}</span>
-    <h1>Welkom bij de rekenpilot</h1>
-    <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p>${demoFilmKnop()}</div></div></section>
+    <h1>${t&&t.welkom?esc(t.welkom):'Welkom bij de rekenpilot'}</h1>
+    <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p>${demoFilmKnop()}</div>${schoolLogo('heldlogo')}</div></section>
    <div class="wrap" style="max-width:680px"><div class="kaart pilotkaart">
     <span class="eyebrow" style="color:var(--knop)">Inloggen</span><h3 style="margin:6px 0 0">Log in met je kaartje</h3>
     <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-XXXX-XXXX" style="font-size:22px;letter-spacing:.06em">
@@ -5169,7 +5222,7 @@ SCHERMEN.codekaarten=function(){
    <div class="nivkeuze klassen">${groepen.map(x=>`<button class="${x===g?'aan':''}" onclick="DOC.kaartGroep=${x};go('codekaarten')">Groep ${x}</button>`).join('')}</div>
    <div class="kaart" style="margin:14px 0"><p style="margin-top:0">Print de kaartjes, knip ze los en schrijf op elk kaartje de naam van de leerling. Houd ook zelf een lijst bij van naam en nummer. <b>Die lijst blijft op school</b>: de app kent alleen de nummers. Geef een kaartje pas als het toestemmingsstrookje van de ouders binnen is.</p>
    <div class="voet" style="justify-content:flex-start;margin-top:0"><button class="knop" onclick="window.print()">Afdrukken</button><button class="knop zacht" onclick="docExtraCode()">Extra code voor groep ${g}</button></div></div></div>
-   <div class="kaartjes">${lijst.map(x=>`<div class="codekaartje"><div class="ck-kop"><b>Rekenen op <span>Niveau</span></b><small>${esc(pl.school||'')}</small></div>
+   <div class="kaartjes">${lijst.map(x=>`<div class="codekaartje"><div class="ck-kop">${SCHOOLTHEMAS[pl.prefix]?`<img class="ck-logo" src="${SCHOOLTHEMAS[pl.prefix].logo}" alt="">`:''}<b>Rekenen op <span>Niveau</span></b><small>${esc(pl.school||'')}</small></div>
     <div class="ck-nr">Groep ${x.groep} · nummer ${x.nr}</div><div class="ck-code">${esc(x.code)}</div>
     <div class="ck-naam">Naam: </div>
     <div class="ck-uitleg">Ga naar <b>${esc(link.replace(/^https?:\/\//,''))}</b> en vul deze code in. Tip: zet de app op je beginscherm. Bewaar dit kaartje goed en laat niemand anders je code gebruiken.</div></div>`).join('')}</div>`;

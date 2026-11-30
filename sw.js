@@ -4,8 +4,8 @@
 // index.html is klein: de app-code zelf staat in app.<bouwcode>.js. Die naam verandert bij elke nieuwe versie, dus dat
 // bestand komt altijd direct uit de cache (snel starten op een oude Chromebook, ook met slecht wifi).
 // Zonder internet wordt altijd de laatst bewaarde versie gebruikt. Verzenden naar de server (POST) gaat er nooit doorheen.
-const APP = 'ron-app-v5', EXTRA = 'ron-extra-v1';
-const KERN = ['./', './index.html', './manifest.webmanifest', './manifest-ku.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-192.png', './icon-maskable-512.png', './fonts/raleway-latin.woff2'];
+const APP = 'ron-app-v6', EXTRA = 'ron-extra-v1';
+const KERN = ['./', './index.html', './manifest.webmanifest', './manifest-ku.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-192.png', './icon-maskable-512.png', './fonts/raleway-latin.woff2', './fonts/slackey-latin.woff2', './dekerkuil/logo.webp'];
 const WACHT_MS = 2000;
 const APPJS = /\/app\.[0-9a-f]{10}\.js$/;
 
@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
     // app-code met de bouwcode in de naam verandert nooit: uit de cache; een nieuwe versie ruimt de oude op
     if (APPJS.test(url.pathname)) { e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const k = res.clone(); caches.open(APP).then(async c => { await c.put(r, k); for (const oud of await c.keys()) if (APPJS.test(new URL(oud.url).pathname) && oud.url !== r.url) c.delete(oud); }); } return res; }))); return; }
     // lettertype en iconen veranderen niet: uit de cache
-    if (/\.(woff2|png)$/.test(url.pathname)) { e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const k = res.clone(); caches.open(APP).then(c => c.put(r, k)); } return res; }))); return; }
+    if (/\.(woff2|png|webp)$/.test(url.pathname)) { e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const k = res.clone(); caches.open(APP).then(c => c.put(r, k)); } return res; }))); return; }
     const net = fetch(r, { cache: 'no-cache' }).then(res => {
       if (res.ok) { const k = res.clone(); caches.open(APP).then(async c => {
         // een nieuwe index.html pas bewaren als zijn app-code ook bewaard is: zo start de app offline altijd

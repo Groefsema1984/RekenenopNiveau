@@ -605,7 +605,7 @@ td .chip.zacht{color:var(--zacht)}
 .pilotbalk{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pilotbalk .knop{margin-left:auto}
 .kaartjes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1000px;margin:0 auto 40px;background:#fff;color:#171c24}
 .codekaartje{border:1px dashed #9aa0a8;padding:12px 14px;min-height:170px;display:flex;flex-direction:column;gap:6px;break-inside:avoid;page-break-inside:avoid;font-family:Raleway,system-ui,sans-serif}
-.ck-kop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.ck-kop span{color:#F08A09}.ck-kop small{color:#5b6270;text-align:right}
+.ck-kop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.ck-kop span{color:#F08A09}.ck-logo{width:34px;height:auto;align-self:center;flex:none}.ck-kop b{margin-right:auto}.ck-kop small{color:#5b6270;text-align:right}
 .ck-nr{font-weight:800;font-size:15px}
 .ck-code{font:800 22px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#171c24;background:#fff4e5;border-radius:6px;padding:4px 8px;text-align:center}
 .ck-naam{border-bottom:1px solid #9aa0a8;font-size:13px;color:#5b6270;padding-bottom:12px}
@@ -625,6 +625,38 @@ td .chip.zacht{color:var(--zacht)}
 .inststappen li{margin:6px 0}
 details.kaart{margin-top:10px}
 details.kaart summary{cursor:pointer;list-style-position:inside}
+<<<<<<< HEAD
+/* ===== schoolthema (schoolthema.js): eigen huisstijl in de schoolomgeving. Kleuren komen uit de config per school. ===== */
+body.schoolthema{--r:16px;--donker:var(--knop)}
+body.schoolthema .topnav{border-bottom:0}
+body.schoolthema .topnav::after{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--p1) 0 25%,var(--p2) 25% 50%,var(--p3) 50% 75%,var(--p4) 75%)}
+body.schoolthema .logo img{width:50px;height:auto;flex:none;margin:-4px 0}
+body.schoolthema .logo .lw small{color:var(--knop);letter-spacing:.06em}
+body.schoolthema h1,body.schoolthema h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;color:var(--school)}
+body.schoolthema .foto h1,body.schoolthema .foto h2{color:#fff}
+body.schoolthema .knop{border-radius:999px}
+body.schoolthema .kaart{border-top:5px solid var(--p1)}
+body.schoolthema .kaart:nth-of-type(4n+2){border-top-color:var(--p2)}
+body.schoolthema .kaart:nth-of-type(4n+3){border-top-color:var(--p3)}
+body.schoolthema .kaart:nth-of-type(4n+4){border-top-color:var(--p4)}
+/* grote kop: paars vlak met de vier schoolkleuren als tabs, zonder foto's */
+body.schoolthema .foto{background-color:var(--school)!important;background-image:none!important}
+body.schoolthema .foto::after{background:linear-gradient(90deg,rgba(60,8,52,.35),rgba(60,8,52,0) 70%)}
+body.schoolthema .held .eyebrow,body.schoolthema .foto .eyebrow{color:#fff!important;opacity:.92}
+body.schoolthema .held h1{text-transform:none;font-size:clamp(34px,5vw,56px);line-height:1.1}
+body.schoolthema .pilotheld{background:var(--school)!important}
+body.schoolthema .held{border-bottom:8px solid;border-image:linear-gradient(90deg,var(--p1) 0 25%,var(--p2) 25% 50%,var(--p3) 50% 75%,var(--p4) 75%) 1}
+.schoollogo.heldlogo{width:clamp(120px,18vw,200px);height:auto;margin-left:auto;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+@media (max-width:640px){.schoollogo.heldlogo{display:none}body.schoolthema .logo img{width:40px}}
+body.schoolthema .menu button.aan{background:var(--school)}
+body.schoolthema .voettekst .o{color:var(--school)}
+body.schoolthema.th-nacht h1,body.schoolthema.th-nacht h2{color:#f2d4ee}
+body.schoolthema.th-nacht .foto h1{color:#fff}
+body.schoolthema .foto h1{text-transform:none}
+body.schoolthema .foto .knop:not(.rand):not(.zacht){background:#fff;color:var(--knop)}
+body.schoolthema .ck-kop span{color:var(--school)}
+
+=======
 
 /* werkbladen (docent): voorbeeld op het scherm, A4 op papier */
 .wb-opties{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
@@ -657,6 +689,7 @@ details.kaart summary{cursor:pointer;list-style-position:inside}
   .werkblad:last-child{break-after:auto}
   .wb-opgaven{grid-template-columns:1fr 1fr}
 }
+>>>>>>> origin/main
 
 </style>
 </head>
@@ -666,7 +699,7 @@ details.kaart summary{cursor:pointer;list-style-position:inside}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.25d556c410.js"></script>
+<script src="app.09000578c8.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
