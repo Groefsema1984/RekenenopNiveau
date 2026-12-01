@@ -1,0 +1,29 @@
+# Tijdelijke controle testbetaling. Repo is openbaar: geen e-mailadressen of sleutels tonen.
+name: betaal-controle
+on:
+  push:
+    branches: [claude/project-thread-o975ny]
+    paths: [.github/workflows/betaal-controle.yml]
+jobs:
+  kijk:
+    runs-on: ubuntu-latest
+    env:
+      REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      PW: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      MK: ${{ secrets.MOLLIE_API_KEY }}
+    steps:
+      - name: Mollie-sleutel
+        run: |
+          echo "soort sleutel: ${MK:0:5}"
+          curl -s -o m.json -w "HTTP %{http_code}\n" -H "Authorization: Bearer $MK" "https://api.mollie.com/v2/methods?sequenceType=first&amount[value]=0.01&amount[currency]=EUR"
+          jq -c '{methodes: [._embedded.methods[]?.id], fout: .detail}' m.json
+          curl -s -o p.json -w "HTTP %{http_code}\n" -H "Authorization: Bearer $MK" "https://api.mollie.com/v2/payments?limit=5"
+          jq -c '[._embedded.payments[]? | {createdAt, status, amount: .amount.value, sequenceType, mode}]' p.json
+      - name: Database
+        run: |
+          sudo apt-get -qq install -y postgresql-client >/dev/null 2>&1 || true
+          PGPASSWORD="$PW" psql "host=aws-1-eu-west-1.pooler.supabase.com port=5432 user=postgres.$REF dbname=postgres sslmode=require" -A -F ' | ' \
+            -c "select pakket, plan, status, proef_eind, betaald_tot, bedrag, mollie_abonnement is not null as heeft_abo, bijgewerkt from public.abonnementen" \
+            -c "select soort, bedrag, status, aangemaakt, betaald_op, verwerkt from public.betalingen order by aangemaakt desc limit 5" \
+            -c "select count(*) as kinderen from public.kinderen" \
+            -c "select tijd, soort, left(details::text, 200) from public.logboek order by tijd desc limit 15" | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<mail>/g'
