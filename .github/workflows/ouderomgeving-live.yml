@@ -61,8 +61,11 @@ jobs:
           paren=("EMAIL_HASH_SLEUTEL=$EMAIL_HASH_SLEUTEL" "SITE_URL=$SITE_URL" "APP_REKENEN_URL=$APP_REKENEN_URL" "APP_TAAL_URL=$APP_TAAL_URL" "TOEGESTANE_ORIGINS=$TOEGESTANE_ORIGINS")
           # zonder Mollie-sleutel kan de rest al klaarstaan; betalen werkt pas als de sleutel er is
           if [ -n "$MOLLIE_API_KEY" ]; then paren+=("MOLLIE_API_KEY=$MOLLIE_API_KEY"); else echo "::warning::MOLLIE_API_KEY ontbreekt nog: betalen werkt pas na het invullen en opnieuw uitrollen"; fi
-          supabase secrets set --project-ref "$REF" "${paren[@]}"
+          if supabase secrets set --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
+          supabase secrets set "${doel[@]}" "${paren[@]}"
       - name: Serverfuncties uitrollen
         env:
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
-        run: supabase functions deploy ouder app mollie-webhook --project-ref "$REF"
+        run: |
+          if supabase functions deploy --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
+          supabase functions deploy ouder app mollie-webhook "${doel[@]}"
