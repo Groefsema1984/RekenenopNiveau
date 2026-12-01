@@ -119,7 +119,7 @@ pilotWelkom(){
      <a href="#" onclick="go('pilotInfo');return false">Meer lezen (voor ouders)</a></div>
     <label class="toevink"><input type="checkbox" id="pToe"> Mijn ouder of verzorger weet dat ik meedoe aan de pilot.</label>
     <div class="voet"><button class="knop vol groot" id="pStart" onclick="pilotStart()">Start</button></div></div>
-    <p class="zacht mid klein" style="margin-top:18px">Kaartje kwijt? Vraag je juf of meester om een nieuwe code.${SCHOOL?'':' · <a href="#" onclick="go(\'inloggen\');return false">Terug</a>'}</p>${installLink()}</div>${VOET()}`;
+    <p class="zacht mid klein" style="margin-top:18px">Kaartje kwijt? Vraag je juf of meester om een nieuwe code.${SCHOOL?' · <a href="#" onclick="go(\'docentLogin\');return false">Ik ben leerkracht</a>':' · <a href="#" onclick="go(\'inloggen\');return false">Terug</a>'}</p>${installLink()}</div>${VOET()}`;
 },
 pilotInfo(){
   return `<div class="wrap smal"><h1>Over de pilot</h1><div class="kaart pilotinfo">
@@ -129,10 +129,10 @@ pilotInfo(){
     <li>Wat uw kind oefent: antwoorden, fouten, toetsuitslagen, niveau en oefentijd.</li>
     <li><b>Niet</b>: de naam, het e-mailadres of een foto van uw kind. De voornaam die uw kind invult, blijft alleen op het eigen apparaat. Welke naam bij welk nummer hoort, staat alleen op de papieren lijst van de leerkracht.</li></ul>
    <h3>Waar en wie kan erbij?</h3><ul>
-    <li>De gegevens staan in een afgeschermde Google Sheet die alleen voor deze pilot gebruikt wordt. Alleen de maker kan die openen.</li>
+    <li>De gegevens staan in een afgeschermd Google-spreadsheet, in een apart account dat alleen voor deze pilot gebruikt wordt. Alleen de maker kan dat openen. Google bewaart het bestand als opslagdienst.</li>
     <li>De leerkracht ziet met een eigen docentcode alleen de eigen groep.</li>
     <li>Er is geen reclame, er worden geen gegevens verkocht of gedeeld, en er wordt niet gevolgd met cookies.</li>
-    <li>Bij de voorleesknop gaat alleen de tekst van de opgave naar de voorleesdienst (ElevenLabs), geen gegevens van uw kind.</li></ul>
+    <li>Bij de voorleesknop gaat alleen de tekst van de opgave naar de voorleesdienst (ElevenLabs, of de voorleesstem van de computer zelf), geen gegevens van uw kind.</li></ul>
    <h3>Hoe lang?</h3><p>De pilot duurt ongeveer drie maanden${S&&S.pilotEind?' (tot en met '+esc(S.pilotEind)+')':''}. Uiterlijk vier weken na het einde worden alle gegevens gewist. Voor onderzoek naar het effect worden alleen cijfers gebruikt die niet tot een kind te herleiden zijn.</p>
    <h3>Uw rechten</h3><p>Meedoen is vrijwillig en stoppen kan altijd. U kunt vragen welke gegevens er zijn of ze laten wissen. Dat regelt de leerkracht direct vanuit het programma. Vragen over privacy kunt u stellen aan de school.</p>
    <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'account':'pilotWelkom')">← Terug</button></div></div></div>${VOET()}`;
