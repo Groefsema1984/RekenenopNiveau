@@ -9,7 +9,7 @@ const gezinUrl = ()=>GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functions/v1/app?ap
 const GEZIN_KOPPEL = (()=>{ try{ return (new URLSearchParams(location.search).get('koppel')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12) }catch(e){ return '' } })();
 // Mag dit kind nu oefenen? De server stuurt bij elke opslag mee tot wanneer het abonnement loopt (inclusief coulance).
 function gezinToegang(){ if(!S||!S.gezin) return true; const t=S.toegang; if(!t) return true; return t.ok!==false&&(!t.tot||Date.now()<t.tot) }
-function gezinBlok(naam){ return S&&S.gezin&&!gezinToegang()&&!['gezinGesloten','account','welkom','gezinKoppel','docentLogin'].includes(naam)?'gezinGesloten':naam }
+function gezinBlok(naam){ return S&&S.gezin&&!gezinToegang()&&!['gezinGesloten','account','welkom','inloggen','gezinKoppel','docentLogin'].includes(naam)?'gezinGesloten':naam }
 // na elke opslag: de server meldt de stand van het abonnement
 function gezinStand(t){ if(!S||!S.gezin||!t) return; const was=gezinToegang(); S.toegang={ok:!!t.ok,tot:t.tot||0,status:t.status||''}; try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){}
   if(was&&!gezinToegang()&&scherm!=='quiz') go('gezinGesloten'); else if(!was&&gezinToegang()&&scherm==='gezinGesloten') go(S.niv?'home':'instapIntro') }
@@ -34,7 +34,7 @@ gezinKoppel(){
    <label class="label">Koppelcode</label><input type="text" id="gzCode" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EFGH" maxlength="12" value="${esc(GEZIN_KOPPEL)}">
    <div class="voet"><button class="knop vol" id="gzStart" onclick="gezinStart()">Koppelen</button></div>
    <p class="klein zacht">Nog geen code? Je ouder maakt die op <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">het ouderportaal</a>. Een code werkt één keer en 15 minuten lang.</p></div>
-   <p class="mid"><a href="#" onclick="go('welkom');return false">Terug</a></p></div>${VOET()}`;
+   <p class="mid"><a href="#" onclick="go('inloggen');return false">Terug</a></p></div>${VOET()}`;
 },
 gezinGesloten(){
   const st=(S&&S.toegang&&S.toegang.status)||'';

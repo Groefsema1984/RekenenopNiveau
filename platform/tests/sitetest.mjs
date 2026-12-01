@@ -31,15 +31,18 @@ for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 'p
   }
   if (!(await page.$('footer a[href="contact.html"]')) && p !== 'beheer.html') meld.push('voettekst mist link naar contact');
   if (p === 'prijzen.html') {
-    const t = async () => (await page.textContent('#totaal')).replace(/\s+/g, ' ').trim();
-    if (await t() !== '€4 per maand') meld.push('standaard Rekenen + Taal per maand €4, kreeg ' + await t());
-    await page.click('label:has(input[name=n][value="2"])'); if (await t() !== '€6,40 per maand') meld.push('2 kinderen combi: €6,40, kreeg ' + await t());
-    await page.click('label:has(input[value=jaar])'); await page.click('label:has(input[name=n][value="4"])');
-    if (await t() !== '€87,50 per jaar') meld.push('4 kinderen combi per jaar: €87,50, kreeg ' + await t());
-    await page.click('label:has(input[value=rekenen])'); await page.click('label:has(input[name=n][value="1"])');
-    if (await t() !== '€20 per jaar') meld.push('Rekenen per jaar: €20, kreeg ' + await t());
-    if (await page.getAttribute('#aanmelden', 'href') !== 'account.html?aanmelden=1&pakket=rekenen&plan=jaar') meld.push('aanmeldknop geeft keuze niet mee');
-    if (!(await page.textContent('main')).includes('niet terugbetaald')) meld.push('jaar: geen terugbetaling moet erbij staan');
+    const tekst = (await page.textContent('main')).replace(/\s+/g, ' ');
+    for (const t of ['€2,50 per maand', '€20 per jaar', '€4 per maand', '€35 per jaar', '40% korting', '50% korting', '60% korting', '7 dagen gratis', 'niet terugbetaald', 'bedenktijd'])
+      if (!tekst.includes(t)) meld.push('prijzentabel mist: ' + t);
+    // de tabel moet gelijk zijn aan de tarieven die de site en de server gebruiken
+    const tarief = (() => { try { const vm = createRequire(import.meta.url)('node:vm'), fs = createRequire(import.meta.url)('node:fs'); const c = {}; vm.runInNewContext(fs.readFileSync(new URL('../site/js/tarieven.js', import.meta.url), 'utf8') + ';this.p=TARIEVEN.pakketten', c); return c; } catch (e) { return null; } })();
+    if (!tarief) meld.push('tarieven.js niet te lezen');
+    else for (const [id, pr] of Object.entries(tarief.p)) for (const plan of ['maand', 'jaar']) {
+      const bedrag = '€' + parseFloat(pr[plan]).toFixed(2).replace('.', ',').replace(/,00$/, '');
+      const cel = await page.textContent(`a[href="account.html?aanmelden=1&pakket=${id}&plan=${plan}"]`).catch(() => '');
+      if (!cel.includes(bedrag)) meld.push(`prijs ${id} ${plan} hoort ${bedrag} te zijn, tabel zegt ${cel}`);
+    }
+    if (!(await page.$('#aanmelden[href="account.html?aanmelden=1"]'))) meld.push('knop Aanmelden ontbreekt');
   }
   if (p === 'account.html' && !(await page.isVisible('#nietLive'))) meld.push('zonder instellingen hoort "Binnenkort beschikbaar" te staan');
   console.log((meld.length ? '✗ ' : '✓ ') + p + (meld.length ? ': ' + meld.join(' | ') : ''));

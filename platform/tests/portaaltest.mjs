@@ -45,6 +45,12 @@ try {
   // van de prijzenpagina: Alleen Taal, per jaar
   await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=taal&plan=jaar');
   ok((await page.textContent('#inlogKop')) === 'Aanmelden' && (await page.textContent('#gekozen')).includes('Alleen Taal, per jaar'), 'aanmelden toont uitleg en de gekozen keuze');
+  ok(await page.isChecked('input[name=kPakket][value=taal]') && await page.isChecked('input[name=kPlan][value=jaar]'), 'aanmelden: keuze van de prijzenpagina staat aangevinkt');
+  const overzicht = async () => (await page.textContent('.overzicht')).replace(/\s+/g, ' ');
+  ok((await overzicht()).includes('Alleen Taal, per jaar, 1 kind') && (await overzicht()).includes('€20 per jaar'), 'aanmelden: overzicht van wat u afneemt (€20 per jaar)');
+  await page.click('label:has(input[name=kN][value="2"])');
+  ok((await overzicht()).includes('2 kinderen') && (await overzicht()).includes('€32 per jaar') && /n=2/.test(page.url()), 'aanmelden: 2 kinderen met gezinskorting €32 per jaar');
+  await page.click('label:has(input[name=kN][value="1"])');
   await page.fill('#email', 'ouder@voorbeeld.nl'); await page.click('#fMail button[type=submit]');
   await page.waitForSelector('#fCode:not(.verborgen)'); ok(true, 'code gevraagd');
   await page.fill('#otp', '123456'); await page.click('#fCode button[type=submit]');

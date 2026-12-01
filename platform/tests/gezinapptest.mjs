@@ -30,9 +30,9 @@ const browser = await chromium.launch();
 try {
   // zonder ouderomgeving (zoals nu live): niets van te zien
   let page = await browser.newPage();
-  await page.goto('http://127.0.0.1:8765/');
+  await page.goto('http://127.0.0.1:8765/#inloggen');
   await page.waitForSelector('#aanmelden');
-  ok(!(await page.textContent('#app')).includes('ouderaccount'), 'ouderomgeving staat uit: geen koppel-link');
+  ok(!(await page.textContent('#app')).includes('Koppel dit apparaat'), 'ouderomgeving staat uit: geen koppel-link');
   await page.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');
   ok(!(await page.$('#gzCode')), 'ouderomgeving staat uit: koppel-link doet niets');
   await page.close();
@@ -42,8 +42,8 @@ try {
   await ctx.addInitScript(() => { window.GEZIN_URL = 'http://127.0.0.1:8790'; });
   page = await ctx.newPage();
   page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
-  await page.goto('http://127.0.0.1:8765/');
-  await page.waitForSelector('#aanmelden'); ok((await page.textContent('#app')).includes('Thuis oefenen met een ouderaccount'), 'welkom toont koppel-link');
+  await page.goto('http://127.0.0.1:8765/#inloggen');
+  await page.waitForSelector('#aanmelden'); ok((await page.textContent('#app')).includes('Thuis met een ouderaccount'), 'inlogpagina toont koppel-link');
   await page.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');
   await page.waitForSelector('#gzCode');
   ok(await page.inputValue('#gzCode') === 'ABCD-EFGH', 'code uit de link ingevuld');
