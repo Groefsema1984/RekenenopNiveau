@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 let fouten = 0;
 const browser = await chromium.launch();
-for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 'privacy.html', 'voorwaarden.html']) {
+for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 'privacy.html', 'voorwaarden.html', 'contact.html']) {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   const meld = [];
   // de echte config.js wijst naar Supabase; deze rooktest bekijkt de site zonder instellingen (geen netwerk naar buiten)
@@ -24,6 +24,12 @@ for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 'p
     if (kapot) { await page.evaluate(() => [...document.images].forEach(i => i.loading = 'eager')); await page.waitForTimeout(500); }
     if (await page.evaluate(() => [...document.images].filter(i => i.complete && !i.naturalWidth).length)) meld.push('afbeelding laadt niet');
   }
+  if (['privacy.html', 'voorwaarden.html', 'contact.html'].includes(p)) {
+    const tekst = await page.textContent('main');
+    if (/\[[^\]]*\]|concept|jurist/i.test(tekst)) meld.push('nog een invulplek of concepttekst op de pagina');
+    if (!tekst.includes('info@taalenrekenenopniveau.nl')) meld.push('contactadres ontbreekt');
+  }
+  if (!(await page.$('footer a[href="contact.html"]')) && p !== 'beheer.html') meld.push('voettekst mist link naar contact');
   if (p === 'prijzen.html') {
     const t = async () => (await page.textContent('#totaal')).replace(/\s+/g, ' ').trim();
     if (await t() !== '€4 per maand') meld.push('standaard Rekenen + Taal per maand €4, kreeg ' + await t());
