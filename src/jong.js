@@ -30,6 +30,7 @@ naRender=function(){
   try{
     const it=Q&&Q.it; if(!it||it.niv>4) return;
     // knop om automatisch voorlezen aan/uit te zetten
+    { const k=$('.qkop'); if(k&&!$('#tempoKnop')) k.insertAdjacentHTML('beforeend',`<button class="rmknop ${leesLangzaam()?'aan':''}" id="tempoKnop" onclick="zetLeesLangzaam(!leesLangzaam())" title="Voorlezen nog langzamer of gewoon">${leesLangzaam()?'🐢 Langzaam':'🐇 Gewoon tempo'}</button>`); }
     const kop=$('.qkop'); if(kop&&!$('#autoLeesKnop')) kop.insertAdjacentHTML('beforeend',`<button class="rmknop ${autoLezen()?'aan':''}" id="autoLeesKnop" onclick="zetAutoLezen(!autoLezen())">${autoLezen()?'🔊 Voorlezen: aan':'🔈 Voorlezen: uit'}</button>`);
     // cijfertoetsen bij open vragen
     if(['open','faded2','sab'].includes(it.vorm)&&$('#antw')){

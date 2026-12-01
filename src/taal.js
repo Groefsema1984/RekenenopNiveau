@@ -75,12 +75,63 @@ function voorlezen(){
   STEM.bezig=true;
   stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t) } });
 }
-function apparaatStem(t){
+const STEM_SLEUTEL='ron-stem';
+// ----- stem van het apparaat: altijd een Nederlandse (nl-NL) stem, rustig tempo -----
+// Veel apparaten hebben ook een Vlaamse stem (nl-BE, bv. "Ellen" op iPad/Mac, "Arnaud"/"Dena" in Edge). Die kwam vaak als eerste
+// uit de lijst. We geven daarom elke stem punten en kiezen de beste uit Nederland. Chrome laadt de stemmen pas na een moment in.
+const STEM_VL=/belg|vlaams|flemish|ellen|arnaud|dena\b/i;
+function stemScore(v){
+  const lang=String(v.lang||'').replace('_','-').toLowerCase(), naam=String(v.name||'');
+  if(!/^nl/.test(lang)&&!/dutch|nederlands/i.test(naam)) return -1;
+  let p=10;
+  if(lang==='nl-nl') p+=100; else if(lang!=='nl-be') p+=40;
+  if(lang==='nl-be'||STEM_VL.test(naam)) p-=8;     // Vlaams: alleen als er niets anders is
+  if(/natural|online|neural|premium|enhanced|verbeterd/i.test(naam)) p+=25;     // Edge/Safari: de mooiere stemmen
+  if(/google/i.test(naam)) p+=20;                                               // Chrome en Chromebook: "Google Nederlands"
+  if(/xander|claire|fenna|colette|maarten|laura|frank|hanna|ruben/i.test(naam)) p+=8;
+  return p;
+}
+let _stem=null, _stemGezocht=false;
+function besteStem(){
+  if(!('speechSynthesis' in window)) return null;
+  const lijst=speechSynthesis.getVoices()||[]; if(!lijst.length) return null;
+  let beste=null, top=-1; lijst.forEach(v=>{ const p=stemScore(v); if(p>top){ top=p; beste=v } });
+  _stemGezocht=true; _stem=top>=0?beste:null; return _stem;
+}
+function stemmenKlaar(){
+  return new Promise(ok=>{
+    if(!('speechSynthesis' in window)) return ok(null);
+    if(speechSynthesis.getVoices().length) return ok(besteStem());
+    let klaar=false; const af=()=>{ if(klaar) return; klaar=true; ok(besteStem()) };
+    try{ speechSynthesis.addEventListener('voiceschanged',af,{once:true}) }catch(e){}
+    setTimeout(af,1200);
+  });
+}
+try{ if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged',()=>{ _stem=null; besteStem() }) } }catch(e){}
+// tempo: groep 3–4 (niveau 1–2) het rustigst, daarna iets sneller. Met de knop 🐢 kan het nog langzamer.
+const leesLangzaam=()=>{ try{ if(typeof S!=='undefined'&&S&&S.leesLangzaam!==undefined) return !!S.leesLangzaam; return localStorage.getItem(STEM_SLEUTEL+'-langzaam')==='1' }catch(e){ return false } };
+function zetLeesLangzaam(aan){
+  try{ if(typeof S!=='undefined'&&S){ S.leesLangzaam=aan; bewaar(false) } }catch(e){}
+  try{ localStorage.setItem(STEM_SLEUTEL+'-langzaam',aan?'1':'0') }catch(e){}
+  const b=document.getElementById('tempoKnop'); if(b){ b.textContent=aan?'🐢 Langzaam':'🐇 Gewoon tempo'; b.classList.toggle('aan',aan) }
+  if(bezigMetVoorlezen()){ stopVoorlezen(); setTimeout(()=>{ try{ voorlezen() }catch(e){} },150) }
+}
+function leesNiveau(){ try{ if(typeof Q!=='undefined'&&Q&&Q.it&&Q.it.niv) return Q.it.niv; if(typeof S!=='undefined'&&S&&S.niv) return S.niv }catch(e){} return 6 }
+function leesTempo(){ const n=leesNiveau(); const t=n<=2?.75:n<=4?.85:.95; return leesLangzaam()?Math.round(t*.8*100)/100:t }
+// ElevenLabs-stem: dezelfde verhouding, maar die stem praat van zichzelf al rustiger
+const roosTempo=()=>Math.max(.7,Math.min(1,leesTempo()+.1));
+function zinnen(t){ return String(t).replace(/([.!?])\s+/g,'$1\n').split('\n').map(z=>z.trim()).filter(Boolean) }   // alleen bij punt + spatie: 1.000 blijft heel
+function apparaatStem(t,tempo){
   if(!('speechSynthesis' in window)){ melding('Voorlezen werkt niet in deze browser.'); return }
   const s=window.speechSynthesis; s.cancel();
-  const u=new SpeechSynthesisUtterance(t); u.lang='nl-NL'; u.rate=.92;
-  const stem=s.getVoices().find(v=>/^nl/i.test(v.lang)); if(stem) u.voice=stem;
-  s.speak(u);
+  const r=tempo||leesTempo();
+  STEM.bezig=true;
+  stemmenKlaar().then(stem=>{
+    if(!STEM.bezig) return;   // intussen gestopt
+    STEM.bezig=false;
+    // zin voor zin: geeft een korte rustpauze en voorkomt dat Chrome lange teksten halverwege afbreekt
+    zinnen(t).forEach(z=>{ const u=new SpeechSynthesisUtterance(z); u.lang=stem?stem.lang:'nl-NL'; if(stem) try{ u.voice=stem }catch(e){} u.rate=r; u.pitch=1; s.speak(u) });
+  });
 }
 async function stemSleutel(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('roos|'+t)); return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('') }
 async function stemRoos(t){
@@ -96,7 +147,7 @@ async function stemRoos(t){
       try{ if(cache) await cache.put(url,new Response(blob.slice(0),{headers:{'Content-Type':blob.type}})) }catch(e){}
     }
     if(!STEM.bezig) return true;   // intussen gestopt
-    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; a.onended=()=>{ STEM.bezig=false; STEM.audio=null };
+    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; try{ a.preservesPitch=true; a.playbackRate=roosTempo() }catch(e){} a.onended=()=>{ STEM.bezig=false; STEM.audio=null };
     await a.play(); if(!STEM.actief){ STEM.actief=true; try{ localStorage.setItem('ron-stem-actief','1') }catch(e){} } return true;
   }catch(e){ return false }
 }
