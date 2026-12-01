@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema. Browsertest van de schoolthema's (eigen huisstijl per school).
+// Rekenen op Niveau © 2026 Op Niveau. Browsertest van de schoolthema's (eigen huisstijl per school).
 // Start eerst: python3 -m http.server 8765, dan: node tools/thematest.js   (FOTO=map → schermafdrukken)
 const {chromium}=require('playwright');
 const L=h=>{ const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2] };

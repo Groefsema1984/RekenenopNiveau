@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema. Alle rechten voorbehouden. Zie LICENSE.
+// Rekenen op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 /**
  * Rekenen op Niveau – server (Google Apps Script)
  * Zelfde opzet als de economie-apps: leerling maakt een account met naam + klas,
@@ -272,7 +272,7 @@ function inschrijfCode_(c) {
 function nieuw_(d, intern) {   // intern: editorfuncties (belastingtest, testleerling) hebben geen code nodig
   if (!intern) rem_('inschr', 20);
   const ic = intern ? 'editor' : inschrijfCode_(d.inschrijfcode);
-  if (!ic) { remTel_('inschr'); throw traag_('Een nieuw account maken kan alleen met een inschrijfcode. Vraag die aan S. Groefsema.', 1200); }
+  if (!ic) { remTel_('inschr'); throw traag_('Een nieuw account maken kan alleen met een inschrijfcode. Vraag die aan je leerkracht of via Contact onderaan de pagina.', 1200); }
   const naam = schoonNaam_(d.naam);
   const klas = String(d.klas || '');
   if (naam.length < 3) throw new Error('Vul je voor- en achternaam in');

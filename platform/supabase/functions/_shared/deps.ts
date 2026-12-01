@@ -1,5 +1,5 @@
 // Koppelt de serverlogica aan de echte diensten: Postgres (Supabase), Mollie en Supabase Auth.
-// © 2026 S. Groefsema. Alle rechten voorbehouden.
+// © 2026 Op Niveau. Alle rechten voorbehouden.
 import postgres from 'npm:postgres@3.4.5';
 import { mollieClient } from './mollie.js';
 

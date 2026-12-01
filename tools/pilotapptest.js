@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema. Browsertest van de schoolpilot (inloggen met kaartcode, docent per groep, codekaartjes, demo).
+// Rekenen op Niveau © 2026 Op Niveau. Browsertest van de schoolpilot (inloggen met kaartcode, docent per groep, codekaartjes, demo).
 // Start eerst: python3 -m http.server 8765, dan: node tools/pilotapptest.js   (FOTO=map → schermafdrukken, PDF=bestand → codekaartjes als PDF)
 const {chromium}=require('playwright');
 const {maakServer}=require('./gs-mock.js');

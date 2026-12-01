@@ -45,7 +45,7 @@ Rekenen op Niveau is één doorlopende rekenleerlijn van groep 3 tot vwo-eindniv
 • Voor docenten: een overzicht van de groep, met signalen per leerling.
 
 Werkt met een account van school of van een ouder. Geen advertenties, geen tracking.
-Gemaakt door een docent; © S. Groefsema.
+Gemaakt door een docent; © Op Niveau.
 
 ## In de app
 

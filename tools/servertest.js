@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema. Test van server/Code.gs zonder Google (nagebootste Sheet, zie gs-mock.js).
+// Rekenen op Niveau © 2026 Op Niveau. Test van server/Code.gs zonder Google (nagebootste Sheet, zie gs-mock.js).
 // Draai: node tools/servertest.js
 const {maakServer}=require('./gs-mock.js');
 const {ctx,bladen,props,cache,post}=maakServer();

@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema. Browsertest van de app met de nagebootste server (gs-mock.js).
+// Rekenen op Niveau © 2026 Op Niveau. Browsertest van de app met de nagebootste server (gs-mock.js).
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/apptest.js
 const {chromium}=require('playwright');
 const {maakServer}=require('./gs-mock.js');

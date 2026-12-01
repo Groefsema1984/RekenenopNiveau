@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema · service worker voor offline gebruik.
+// Rekenen op Niveau © 2026 Op Niveau · service worker voor offline gebruik.
 // De app zelf (index.html) gaat eerst via het netwerk, zodat een nieuwe versie direct doorkomt. Antwoordt het netwerk niet binnen
 // 2 seconden (traag schoolnetwerk), dan start de bewaarde versie meteen en wordt de nieuwe op de achtergrond opgehaald.
 // index.html is klein: de app-code zelf staat in app.<bouwcode>.js. Die naam verandert bij elke nieuwe versie, dus dat

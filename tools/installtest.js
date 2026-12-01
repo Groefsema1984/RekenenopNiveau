@@ -1,4 +1,4 @@
-// © 2026 S. Groefsema. Test van 'Als app gebruiken': manifest, iconen en de installatie-uitleg per apparaat.
+// © 2026 Op Niveau. Test van 'Als app gebruiken': manifest, iconen en de installatie-uitleg per apparaat.
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/installtest.js
 const {chromium}=require('playwright'); const fs=require('fs');
 const URL='http://127.0.0.1:8765/index.html';

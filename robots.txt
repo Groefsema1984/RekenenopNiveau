@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /server/
+Disallow: /tools/
+Disallow: /platform/
+Disallow: /play/
+
+Sitemap: https://rekenenopniveau.nl/sitemap.xml

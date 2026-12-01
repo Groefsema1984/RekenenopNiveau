@@ -1,4 +1,4 @@
-// © 2026 S. Groefsema · De app installeren: op de iPad (Safari: Zet op beginscherm), Chromebook, Android en computer.
+// © 2026 Op Niveau · De app installeren: op de iPad (Safari: Zet op beginscherm), Chromebook, Android en computer.
 // Zelfde bestand in Rekenen op Niveau en Taal op Niveau. Geen tracking: alleen een vlag op het apparaat.
 const INST={prompt:null,klaar:false};
 const INST_APP=(document.querySelector('meta[name="apple-mobile-web-app-title"]')||{}).content||document.title;

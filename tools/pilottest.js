@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema. Test van de schoolpilot in server/Code.gs (kaartcodes, geen namen, docentcode per groep, wissen).
+// Rekenen op Niveau © 2026 Op Niveau. Test van de schoolpilot in server/Code.gs (kaartcodes, geen namen, docentcode per groep, wissen).
 // Draai: node tools/pilottest.js
 const {maakServer}=require('./gs-mock.js');
 const {ctx,bladen,props,cache,post}=maakServer();

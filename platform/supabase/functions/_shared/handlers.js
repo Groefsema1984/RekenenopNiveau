@@ -1,5 +1,5 @@
 // Taal en Rekenen op Niveau · serverlogica van de ouderomgeving
-// © 2026 S. Groefsema. Alle rechten voorbehouden.
+// © 2026 Op Niveau. Alle rechten voorbehouden.
 //
 // Drie ingangen (elk een Supabase edge function):
 //   ouder          ingelogde ouder: abonnement starten/opzeggen, koppelcode maken, gegevens inzien, account wissen

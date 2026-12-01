@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema. Test van werkbladen, IEP-resultaten en voortgangsgrafiek (server + browser).
+// Rekenen op Niveau © 2026 Op Niveau. Test van werkbladen, IEP-resultaten en voortgangsgrafiek (server + browser).
 // Start eerst: python3 -m http.server 8765, dan: node tools/werkbladtest.js   (FOTO=map → schermafdrukken, PDF=map → werkbladen als PDF)
 const {chromium}=require('playwright');
 const {maakServer}=require('./gs-mock.js');
