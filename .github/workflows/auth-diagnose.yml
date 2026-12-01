@@ -1,0 +1,22 @@
+# Eenmalige controle: waarom komt de inlogmail niet aan? Toont alleen niet-geheime instellingen; e-mailadressen worden weggepoetst.
+name: auth-diagnose
+on:
+  push:
+    branches: [claude/project-thread-o975ny]
+    paths: [.github/workflows/auth-diagnose.yml]
+jobs:
+  kijk:
+    runs-on: ubuntu-latest
+    env:
+      T: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - name: Auth-instellingen (zonder geheimen)
+        run: |
+          curl -s -H "Authorization: Bearer $T" "https://api.supabase.com/v1/projects/$REF/config/auth" > a.json
+          jq '{external_email_enabled, mailer_autoconfirm, mailer_otp_exp, mailer_otp_length, smtp_host, smtp_port, smtp_user_set:(.smtp_user!=null and .smtp_user!=""), smtp_pass_set:(.smtp_pass!=null), smtp_admin_email, smtp_sender_name, smtp_max_frequency, rate_limit_email_sent, rate_limit_otp, site_url, magic_has_token:(.mailer_templates_magic_link_content|tostring|contains("Token")), confirm_has_token:(.mailer_templates_confirmation_content|tostring|contains("Token")), error: .message}' a.json
+      - name: Laatste auth-meldingen (gepoetst)
+        run: |
+          SQL="select timestamp, event_message from auth_logs order by timestamp desc limit 40"
+          curl -s -G -H "Authorization: Bearer $T" "https://api.supabase.com/v1/projects/$REF/analytics/endpoints/logs.all" --data-urlencode "sql=$SQL" \
+            | jq -r '.result[]? | .event_message' | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<mail>/g; s/"(ip|remote_addr|x_forwarded_for|user_id|actor_id|referer)":"[^"]*"/"\1":"-"/g' | cut -c1-400
