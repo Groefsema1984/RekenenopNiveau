@@ -1,4 +1,4 @@
-// © 2026 S. Groefsema. Browsertest: kwaadaardige leerlinggegevens in de Sheet mogen in het docentenscherm nooit code laten draaien.
+// © 2026 Op Niveau. Browsertest: kwaadaardige leerlinggegevens in de Sheet mogen in het docentenscherm nooit code laten draaien.
 // De gegevens worden rechtstreeks in de nagebootste Sheet gezet (alsof een oudere server ze doorliet), zodat de app zelf getest wordt.
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/xsstest.js
 const {chromium}=require('playwright');

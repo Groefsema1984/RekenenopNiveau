@@ -1,4 +1,4 @@
-// Ouderportaal: abonnement, kinderen, koppelen en gegevens. © 2026 S. Groefsema
+// Ouderportaal: abonnement, kinderen, koppelen en gegevens. © 2026 Op Niveau
 'use strict';
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',

@@ -27,5 +27,5 @@ Docenten openen het docentenscherm via "Docent" met de docentcode uit `Code.gs`.
 Elke schoolomgeving (zoals rekenenopniveau.nl/dekerkuil) kan een eigen huisstijl krijgen: kleuren, logo, koplettertype en welkomsttekst. Dat staat per school in één blok in `src/schoolthema.js`; het logo staat in de map van de schoolpagina (`dekerkuil/logo.webp`). De hoofdsite houdt altijd de gewone huisstijl. Het thema is actief op de schoolpagina en bij leerlingen die met een kaartje van die school zijn ingelogd. Tekstkleuren moeten minstens 4,5:1 contrast op wit halen; `node tools/thematest.js` controleert dat. Gebruik een schoollogo pas definitief als de school daar toestemming voor heeft gegeven.
 
 ## Eigendom
-© 2026 S. Groefsema. Alle rechten voorbehouden. Dit is géén open-source software: zie [LICENSE](LICENSE).
+© 2026 Op Niveau. Alle rechten voorbehouden. Dit is géén open-source software: zie [LICENSE](LICENSE).
 De broncode is openbaar zichtbaar omdat GitHub Pages dat (gratis) vereist; dat geeft niemand het recht om hem te hergebruiken.

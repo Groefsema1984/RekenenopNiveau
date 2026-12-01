@@ -1,4 +1,4 @@
-// © 2026 S. Groefsema. Beveiligingstest van server/Code.gs (zelfde bestand in Rekenen op Niveau en Taal op Niveau).
+// © 2026 Op Niveau. Beveiligingstest van server/Code.gs (zelfde bestand in Rekenen op Niveau en Taal op Niveau).
 // Controleert: rem op raden van codes, schone invoer in de Sheet (geen formules, geen HTML), voorlezen alleen voor leerlingen,
 // sterke willekeurige codes. Draai: node tools/beveiligingstest.js
 const vm=require('vm');

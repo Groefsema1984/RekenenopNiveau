@@ -1,4 +1,4 @@
-/* Taal en Rekenen op Niveau · ouderomgeving. © 2026 S. Groefsema */
+/* Taal en Rekenen op Niveau · ouderomgeving. © 2026 Op Niveau */
 @font-face{font-family:Raleway;src:url(fonts/raleway-latin.woff2) format('woff2');font-weight:300 800;font-display:swap}
 :root{--oranje:#F08A09;--knop:#B85F00;--ink:#171C24;--zacht:#5B6270;--lijn:#E4E1DA;--bg:#FAF8F4;--kaart:#fff;--groen:#1F7A4D;--rood:#B3261E;--taal:#2F6FB3;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--ink:#F2EFE9;--zacht:#A8ADB8;--lijn:#2E3440;--bg:#12161D;--kaart:#1A1F28;--knop:#F08A09;--groen:#5FC38E;--rood:#F08A80;--taal:#7FB0E6;color-scheme:dark}}

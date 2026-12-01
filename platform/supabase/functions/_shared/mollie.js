@@ -1,5 +1,5 @@
 // Kleine Mollie-client (API v2) zonder afhankelijkheden. Alleen wat het ouderabonnement nodig heeft.
-// © 2026 S. Groefsema. Alle rechten voorbehouden.
+// © 2026 Op Niveau. Alle rechten voorbehouden.
 export function mollieClient(sleutel, fetchFn = fetch) {
   if (!/^(test|live)_[A-Za-z0-9]{20,}$/.test(sleutel || '')) throw new Error('MOLLIE_API_KEY ontbreekt of is ongeldig');
   const basis = 'https://api.mollie.com/v2';

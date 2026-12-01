@@ -1,5 +1,5 @@
 -- Taal en Rekenen op Niveau · ouderomgeving
--- © 2026 S. Groefsema. Alle rechten voorbehouden.
+-- © 2026 Op Niveau. Alle rechten voorbehouden.
 --
 -- Uitgangspunten
 -- * Elke tabel heeft Row Level Security aan. Een ouder ziet alleen de eigen rijen.

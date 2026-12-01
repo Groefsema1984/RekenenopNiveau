@@ -1,4 +1,4 @@
-// Rekenen op Niveau © 2026 S. Groefsema. Contactformulier en demofilmpje.
+// Rekenen op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
 // Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een uitlegfilmpje voor ouders (demo/demo.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.

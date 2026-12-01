@@ -1,5 +1,5 @@
 // Taal en Rekenen op Niveau · vaste regels van het ouderabonnement
-// © 2026 S. Groefsema. Alle rechten voorbehouden.
+// © 2026 Op Niveau. Alle rechten voorbehouden.
 // Gewone JavaScript zonder afhankelijkheden: draait in Supabase (Deno) en in de tests (Node).
 
 // Prijzen staan ALLEEN hier (op de server). De website stuurt alleen 'maand' of 'jaar' mee.

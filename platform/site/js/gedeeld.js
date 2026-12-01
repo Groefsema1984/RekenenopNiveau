@@ -1,4 +1,4 @@
-// Gedeelde hulpjes voor het ouderportaal en het beheerscherm. © 2026 S. Groefsema
+// Gedeelde hulpjes voor het ouderportaal en het beheerscherm. © 2026 Op Niveau
 'use strict';
 const $ = (s, el = document) => el.querySelector(s);
 const C = window.OPNIVEAU || {};

@@ -1,4 +1,4 @@
-// Beheerscherm (alleen voor beheerders, altijd met tweestapsverificatie). © 2026 S. Groefsema
+// Beheerscherm (alleen voor beheerders, altijd met tweestapsverificatie). © 2026 Op Niveau
 'use strict';
 let factor = null;
 async function stap() {
