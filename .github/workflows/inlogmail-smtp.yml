@@ -1,0 +1,24 @@
+# Stelt in via welke mailserver Supabase de inlogcodes verstuurt. Handmatig starten (Actions → inlogmail-smtp → Run workflow).
+# Nodig: secret POSTMARK_TOKEN (Postmark → Servers → API Tokens → Server API token). Overstappen naar een andere dienst = deze waarden aanpassen.
+name: inlogmail-smtp
+on:
+  workflow_dispatch:
+    inputs:
+      bevestig:
+        description: 'Typ POSTMARK om de inlogmails via Postmark te laten lopen'
+        required: true
+jobs:
+  zet:
+    if: github.event.inputs.bevestig == 'POSTMARK'
+    runs-on: ubuntu-latest
+    env:
+      T: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      PM: ${{ secrets.POSTMARK_TOKEN }}
+    steps:
+      - name: SMTP-instelling bijwerken
+        run: |
+          if [ -z "$PM" ]; then echo "::error::Secret POSTMARK_TOKEN ontbreekt"; exit 1; fi
+          jq -n --arg t "$PM" '{smtp_host:"smtp.postmarkapp.com", smtp_port:"587", smtp_user:$t, smtp_pass:$t, smtp_admin_email:"noreply@taalenrekenenopniveau.nl", smtp_sender_name:"Op Niveau"}' > b.json
+          curl -s -f -X PATCH -H "Authorization: Bearer $T" -H "Content-Type: application/json" --data @b.json "https://api.supabase.com/v1/projects/$REF/config/auth" \
+            | jq '{smtp_host, smtp_port, smtp_admin_email, smtp_sender_name, mailer_otp_length}'
