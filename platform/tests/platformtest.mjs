@@ -230,6 +230,17 @@ gelijk((await als(A, 'select id, omschrijving from public.apparaten'))[0].omschr
 ok(await mislukt(() => als(A, 'select token_hash from public.apparaten')), 'token_hash niet op te vragen');
 r = await app('rekenen', { actie: 'koppel', code: code1 }, '10.0.0.1', 'https://kwaadaardig.example'); gelijk(r.http, 403, 'app: vreemde website geweigerd');
 r = await app('schaak', { actie: 'koppel', code: code1 }); ok(!r.ok, 'onbekende app');
+{ // hooguit MAX_APPARATEN apparaten per kind per programma
+  const codes = [];
+  for (let i = 0; i < 3; i++) { const c = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); ok(c.ok, 'koppelcode ' + (i + 2)); codes.push(c.code); }
+  ok((await app('rekenen', { actie: 'koppel', code: codes[0] }, '10.0.1.1')).ok, '2e apparaat gekoppeld');
+  ok((await app('rekenen', { actie: 'koppel', code: codes[1] }, '10.0.1.2')).ok, '3e apparaat gekoppeld');
+  const vier = await app('rekenen', { actie: 'koppel', code: codes[2] }, '10.0.1.3'); gelijk(vier.http, 409, '4e apparaat geweigerd');
+  gelijk((await q("select count(*)::int n from prive.koppelcodes where gebruikt is null and kind_id = $1", [kA.id])).at(0).n >= 1, true, 'geweigerde code blijft ongebruikt');
+  r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); gelijk(r.http, 409, 'geen nieuwe koppelcode bij 3 apparaten');
+  await q("delete from public.apparaten where kind_id = $1 and id <> (select id from public.apparaten where kind_id = $1 order by aangemaakt limit 1)", [kA.id]);   // de extra apparaten weer weg (ouder ontkoppelt)
+  r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); ok(r.ok, 'na ontkoppelen weer een koppelcode');
+}
 
 // sync2: eerste keer zonder staat → server vraagt de staat
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [] }); ok(r.ok && r.vraagStaat, 'server vraagt staat');

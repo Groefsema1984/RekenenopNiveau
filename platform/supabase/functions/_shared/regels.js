@@ -23,6 +23,7 @@ export const PLANNEN = {
 // Gezinskorting: het 1e kind betaalt de volle prijs, het 2e kind 40% korting, het 3e 50%, het 4e 60%.
 export const GEZINSKORTING = [0, 0.40, 0.50, 0.60];
 export const MAX_KINDEREN = GEZINSKORTING.length;
+export const MAX_APPARATEN = 3;            // per kind per programma tegelijk gekoppeld (tegen delen met andere kinderen)
 // prijs per kind in centen, met de korting voor het n-de kind (n vanaf 1)
 export function prijsPerKind(pakket, plan, n) {
   return Math.round(Math.round(parseFloat(PRIJZEN[pakket][plan]) * 100) * (1 - GEZINSKORTING[n - 1]));

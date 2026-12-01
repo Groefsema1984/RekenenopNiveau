@@ -10,7 +10,7 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, GEZINSKORTING, MAX_KINDEREN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat,
 } from './regels.js';
@@ -230,6 +230,7 @@ async function koppelcode(deps, wie, d) {
   const t = toegang(await abonnementVan(q, wie.id), deps.nu(), d.app);
   if (!t.ok) throw new Fout(t.status === 'niet_in_pakket' ? 'Dit programma zit niet in je pakket.' : 'Start eerst je abonnement of proefperiode.', 402);
   await rem(q, 'koppelcode:' + wie.id, 20, 60);
+  if (await aantalApparaten(q, kind.id, d.app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld voor dit kind. Ontkoppel eerst een apparaat dat niet meer gebruikt wordt.`, 409);
   const code = nieuweKoppelcode(deps.rnd), verloopt = new Date(+deps.nu() + KOPPEL_MINUTEN * 60e3);
   await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), kind.id, d.app, verloopt.toISOString()]);
   const app = d.app === 'taal' ? deps.cfg.appTaal : deps.cfg.appRekenen;
@@ -289,6 +290,10 @@ async function toegangVanKind(q, deps, kind, app) {
   return toegang((await q('select a.* from public.abonnementen a join public.kinderen k on k.ouder_id = a.ouder_id where k.id = $1', [kind]))[0], deps.nu(), app);
 }
 
+const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau' };
+async function aantalApparaten(q, kind, app) {
+  return (await q('select count(*)::int n from public.apparaten where kind_id = $1 and omschrijving = $2 and ingetrokken is null', [kind, APPNAAM_APPARAAT[app]]))[0].n;
+}
 async function koppel(deps, req, app, d) {
   const q = deps.db.q, code = normaliseerKoppelcode(d.code);
   await rem(q, 'koppel:' + ip(req), 10, 15);
@@ -299,6 +304,7 @@ async function koppel(deps, req, app, d) {
     const k = (await q(`update prive.koppelcodes set gebruikt = now()
                         where hash = $1 and app = $2 and gebruikt is null and verloopt > now() returning kind_id`, [hash, app]))[0];
     if (!k) return null;
+    if (await aantalApparaten(q, k.kind_id, app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld. Vraag je ouder om eerst een oud apparaat te ontkoppelen.`, 409);
     await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [k.kind_id, await sha256(token), app === 'taal' ? 'Taal op Niveau' : 'Rekenen op Niveau']);
     return k;
   });
