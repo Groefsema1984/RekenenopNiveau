@@ -27,7 +27,7 @@ await page.route(SB + '/**', async r => {
     const d = JSON.parse(body);
     if (d.actie === 'status') return json(status());
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/test' }); }
-    if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: Date.now() + 9e5 });
+    if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: st.koppelVerloopt || Date.now() + 9e5 });
     if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, naam: d.naam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
     if (d.actie === 'opzeggen') { st.abonnement.status = 'opgezegd'; return json({ ok: true }); }
     return json({ ok: false, fout: 'onbekend' }, 400);
@@ -78,6 +78,12 @@ try {
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');
   await page.click('[data-koppel="k0"][data-app="rekenen"]'); await page.waitForSelector('#koppelKaart:not([hidden])');
   ok((await page.textContent('#kpCode')) === 'ABCD-EFGH', 'koppelcode getoond');
+  ok(/nog 1[45]:\d\d minuten geldig/.test(await page.textContent('#kpGeldig')), 'koppelcode telt af');
+  st.koppelVerloopt = Date.now() - 1000;   // een code die al verlopen is
+  await page.click('[data-koppel="k0"][data-app="rekenen"]'); await page.waitForFunction(() => /verlopen/.test(document.querySelector('#kpGeldig').textContent), null, { timeout: 5000 }).catch(() => {});
+  delete st.koppelVerloopt;
+  ok((await page.textContent('#kpNieuw')) === 'Nieuwe code maken', 'verlopen code: knop voor een nieuwe code');
+
   st.kinderen.push({ id: 'k9', naam: '<img src=x onerror=alert(1)>', groep: 'groep 3' });
   await page.reload(); await page.waitForSelector('text=Mila');
   ok(!(await page.$('#kinderen img')), 'naam wordt niet als HTML uitgevoerd');
