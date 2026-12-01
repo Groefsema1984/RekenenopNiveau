@@ -3,7 +3,8 @@
 // Gewone JavaScript zonder afhankelijkheden: draait in Supabase (Deno) en in de tests (Node).
 
 // Prijzen staan ALLEEN hier (op de server). De website stuurt alleen 'maand' of 'jaar' mee.
-export const PROEF = { bedrag: '1.00', dagen: 7 };
+// Proef: 7 dagen gratis. De iDEAL-betaling van €0,01 bevestigt alleen de bankrekening; daarmee mag Mollie na de proef automatisch incasseren.
+export const PROEF = { bedrag: '0.01', dagen: 7 };
 // Pakketten: één app los of Rekenen + Taal samen (combinatie). Bedragen per pakket en termijn.
 export const PAKKETTEN = {
   rekenen: { naam: 'Rekenen op Niveau', apps: ['rekenen'] },
@@ -13,22 +14,35 @@ export const PAKKETTEN = {
 export const PRIJZEN = {
   rekenen: { maand: '2.50', jaar: '20.00' },
   taal:    { maand: '2.50', jaar: '20.00' },
-  combi:   { maand: '4.00', jaar: '30.00' },
+  combi:   { maand: '4.00', jaar: '35.00' },
 };
 export const PLANNEN = {
   maand: { interval: '1 month',   maanden: 1,  naam: 'per maand' },
   jaar:  { interval: '12 months', maanden: 12, naam: 'per jaar' },
 };
-// alles wat de server over een pakket + termijn moet weten; null als de combinatie niet bestaat
-export function tarief(pakket, plan) {
+// Gezinskorting: het 1e kind betaalt de volle prijs, het 2e kind 40% korting, het 3e 50%, het 4e 60%.
+export const GEZINSKORTING = [0, 0.40, 0.50, 0.60];
+export const MAX_KINDEREN = GEZINSKORTING.length;
+// prijs per kind in centen, met de korting voor het n-de kind (n vanaf 1)
+export function prijsPerKind(pakket, plan, n) {
+  return Math.round(Math.round(parseFloat(PRIJZEN[pakket][plan]) * 100) * (1 - GEZINSKORTING[n - 1]));
+}
+// alles wat de server over een pakket + termijn + aantal kinderen moet weten; null als de combinatie niet bestaat
+export function tarief(pakket, plan, kinderen = 1) {
   const p = PAKKETTEN[pakket], t = PLANNEN[plan];
   if (!p || !t || !Object.prototype.hasOwnProperty.call(PAKKETTEN, pakket) || !Object.prototype.hasOwnProperty.call(PLANNEN, plan)) return null;
-  return Object.assign({}, t, { bedrag: PRIJZEN[pakket][plan], pakket, pakketNaam: p.naam, apps: p.apps });
+  const n = Math.min(MAX_KINDEREN, Math.max(1, Math.floor(Number(kinderen) || 1)));
+  let centen = 0; for (let i = 1; i <= n; i++) centen += prijsPerKind(pakket, plan, i);
+  return Object.assign({}, t, { bedrag: (centen / 100).toFixed(2), kinderen: n, pakket, pakketNaam: p.naam, apps: p.apps });
+}
+// alle bedragen die een termijn van dit pakket kan hebben (1 t/m 4 kinderen)
+export function mogelijkeBedragen(pakket, plan) {
+  return GEZINSKORTING.map((_, i) => tarief(pakket, plan, i + 1)).filter(Boolean).map(t => t.bedrag);
 }
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
 export const APPS = ['rekenen', 'taal'];
-export const VOORWAARDEN_VERSIE = '2026-12-01';
+export const VOORWAARDEN_VERSIE = '2026-12-01b';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;
