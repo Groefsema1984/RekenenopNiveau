@@ -1,4 +1,4 @@
-# run 2
+# run 3
 # Eenmalige controle: waarom komt de inlogmail niet aan? Toont alleen niet-geheime instellingen; e-mailadressen worden weggepoetst.
 name: auth-diagnose
 on:
@@ -22,7 +22,7 @@ jobs:
       - name: Laatste auth-meldingen (gepoetst)
         run: |
           SQL="select timestamp, event_message from auth_logs order by timestamp desc limit 40"
-          curl -s -G -H "Authorization: Bearer $T" "https://api.supabase.com/v1/projects/$REF/analytics/endpoints/logs.all" --data-urlencode "sql=$SQL" --data-urlencode "iso_timestamp_start=$(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ)" --data-urlencode "iso_timestamp_end=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > l.json
+          curl -s -G -H "Authorization: Bearer $T" "https://api.supabase.com/v1/projects/$REF/analytics/endpoints/logs" --data-urlencode "sql=$SQL" --data-urlencode "iso_timestamp_start=$(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ)" --data-urlencode "iso_timestamp_end=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > l.json
           jq -c 'del(.result) + {aantal: (.result|length)}' l.json | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<mail>/g' | cut -c1-300
           cat l.json \
             | jq -r '.result[]? | .event_message' | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<mail>/g; s/"(ip|remote_addr|x_forwarded_for|user_id|actor_id|referer)":"[^"]*"/"\1":"-"/g' | cut -c1-400
