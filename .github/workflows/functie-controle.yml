@@ -1,0 +1,13 @@
+name: functie-controle
+on:
+  push:
+    branches: [claude/project-thread-o975ny]
+    paths: [.github/workflows/functie-controle.yml]
+jobs:
+  kijk:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/ouder
+          echo "== OPTIONS"; curl -s -i -X OPTIONS "$U" -H "Origin: https://taalenrekenenopniveau.nl" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,apikey,content-type" | head -20
+          echo "== POST zonder login"; curl -s -i -X POST "$U" -H "Origin: https://taalenrekenenopniveau.nl" -H "apikey: sb_publishable_YJh51gvIeYXdC2mkO5r-sA_Py5yhB4I" -H "Authorization: Bearer sb_publishable_YJh51gvIeYXdC2mkO5r-sA_Py5yhB4I" -H "Content-Type: application/json" -d '{"actie":"status"}' | head -25
