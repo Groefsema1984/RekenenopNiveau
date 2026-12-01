@@ -55,7 +55,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://taalenrekenenopniveau.nl' }}
           APP_REKENEN_URL: ${{ vars.APP_REKENEN_URL || 'https://rekenenopniveau.nl' }}
           APP_TAAL_URL: ${{ vars.APP_TAAL_URL || 'https://taal-op-niveau.nl' }}
-          TOEGESTANE_ORIGINS: ${{ vars.TOEGESTANE_ORIGINS || 'https://taalenrekenenopniveau.nl,https://rekenenopniveau.nl,https://taal-op-niveau.nl' }}
+          TOEGESTANE_ORIGINS: ${{ vars.TOEGESTANE_ORIGINS || 'https://taalenrekenenopniveau.nl,https://www.taalenrekenenopniveau.nl,https://rekenenopniveau.nl,https://www.rekenenopniveau.nl,https://taal-op-niveau.nl,https://www.taal-op-niveau.nl' }}
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           paren=("EMAIL_HASH_SLEUTEL=$EMAIL_HASH_SLEUTEL" "SITE_URL=$SITE_URL" "APP_REKENEN_URL=$APP_REKENEN_URL" "APP_TAAL_URL=$APP_TAAL_URL" "TOEGESTANE_ORIGINS=$TOEGESTANE_ORIGINS")
