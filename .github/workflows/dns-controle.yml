@@ -1,0 +1,13 @@
+name: dns-controle
+on:
+  push:
+    branches: [claude/project-thread-o975ny]
+    paths: [.github/workflows/dns-controle.yml]
+jobs:
+  kijk:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          D=taalenrekenenopniveau.nl
+          for n in $D _dmarc.$D brevo1._domainkey.$D brevo2._domainkey.$D mail._domainkey.$D; do echo "== $n"; dig +short TXT $n; dig +short CNAME $n; done
+          echo "== MX"; dig +short MX $D
