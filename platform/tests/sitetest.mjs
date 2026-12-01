@@ -7,6 +7,8 @@ const browser = await chromium.launch();
 for (const p of ['index.html', 'account.html', 'beheer.html', 'privacy.html', 'voorwaarden.html']) {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   const meld = [];
+  // de echte config.js wijst naar Supabase; deze rooktest bekijkt de site zonder instellingen (geen netwerk naar buiten)
+  await page.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "window.OPNIVEAU={supabaseUrl:'',supabaseAnonKey:'',apps:{}};" }));
   page.on('pageerror', e => meld.push(e.message));
   page.on('console', m => { if (m.type() === 'error') meld.push(m.text()); });
   page.on('requestfailed', r => meld.push('laden mislukt: ' + r.url()));
