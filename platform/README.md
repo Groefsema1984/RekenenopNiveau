@@ -14,7 +14,7 @@ Ouders sluiten via de basissite (taalenrekenenopniveau.nl) een abonnement af voo
 ```
 ouder (browser)  ── taalenrekenenopniveau.nl (platform/site, statisch)
    │  inloggen met e-mailcode (Supabase Auth)
-   │  eigen kinderen/voortgang lezen ── Supabase database (Frankfurt), Row Level Security
+   │  eigen kinderen/voortgang lezen ── Supabase database (Ierland, EU), Row Level Security
    └─ functie "ouder": abonnement starten/opzeggen, koppelcode, export, account wissen
                            │
                            └── Mollie: iDEAL-betaling (first) → mandaat → abonnement (startdatum na de proef)
@@ -56,7 +56,7 @@ node platform/tests/sitetest.mjs && node platform/tests/portaaltest.mjs
 
 ## Live zetten (pas bij de lancering)
 
-1. **Supabase** – project aanmaken in regio *Frankfurt (eu-central-1)*, Pro-abonnement (dagelijkse back-ups, geen pauze). Daarna:
+1. **Supabase** – project "Op Niveau" (ref pgdnappzbdlukhtjpkhk) staat in regio *West EU (Ierland, eu-west-1)*, Pro-abonnement (dagelijkse back-ups, geen pauze). Daarna:
    - Authentication > Providers > Email: aan, "Confirm email" aan. Authentication > Emails: eigen SMTP instellen (EU-dienst, bijv. Brevo of Postmark EU) en in de mailtemplate `{{ .Token }}` opnemen (de inlogcode).
    - Authentication > URL Configuration: Site URL `https://taalenrekenenopniveau.nl`.
    - Authentication > MFA: TOTP aan.
