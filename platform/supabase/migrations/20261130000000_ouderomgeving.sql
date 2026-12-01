@@ -199,7 +199,7 @@ begin
     'per_plan',      (select coalesce(jsonb_object_agg(plan, n), '{}'::jsonb) from (select plan, count(*) n from public.abonnementen where status in ('actief','achterstand','proef') group by plan) s),
     'per_pakket',    (select coalesce(jsonb_object_agg(pakket, n), '{}'::jsonb) from (select pakket, count(*) n from public.abonnementen where status in ('actief','achterstand','proef') group by pakket) s),
     -- terugkerende omzet per maand (jaarbedragen gedeeld door 12); bedragen gelijk aan PRIJZEN in regels.js
-    'mrr',           (select coalesce(round(sum(case when pakket = 'combi' then 5.00 else 3.00 end * case plan when 'maand' then 1 else 10.0 / 12 end), 2), 0) from public.abonnementen where status in ('actief','achterstand')),
+    'mrr',           (select coalesce(round(sum(case when plan = 'maand' then (case when pakket = 'combi' then 4.00 else 2.50 end) else (case when pakket = 'combi' then 30.00 else 20.00 end) / 12 end), 2), 0) from public.abonnementen where status in ('actief','achterstand')),
     'omzet_30d',     (select coalesce(sum(bedrag), 0) from public.betalingen where status = 'paid' and betaald_op > now() - interval '30 days'),
     'omzet_totaal',  (select coalesce(sum(bedrag), 0) from public.betalingen where status = 'paid'),
     'actief_7d',     (select count(distinct kind_id) from public.voortgang where bijgewerkt > now() - interval '7 days'),

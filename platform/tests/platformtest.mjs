@@ -147,9 +147,9 @@ const p2 = Object.values(M.betalingen).at(-1); M.betalingen[p2.id].status = 'pai
 gelijk(await hook(p2.id), 200, 'webhook betaald');
 let ab = await abVan(A);
 gelijk(ab.status, 'proef', 'status proef');
-ok(Math.abs(+ab.proef_eind - (+NU + 14 * 864e5)) < 5000, 'proef duurt 14 dagen');
+ok(Math.abs(+ab.proef_eind - (+NU + 7 * 864e5)) < 5000, 'proef duurt 7 dagen');
 const sub = M.abonnementen[ab.mollie_abonnement];
-gelijk([sub.amount.value, sub.interval, sub.startDate], ['5.00', '1 month', datumNL(+NU + 14 * 864e5)], 'Mollie-abonnement combi €5/maand start na de proef');
+gelijk([sub.amount.value, sub.interval, sub.startDate], ['4.00', '1 month', datumNL(+NU + 7 * 864e5)], 'Mollie-abonnement combi €4/maand start na de proef');
 gelijk((await abVan(A)).pakket, 'combi', 'pakket combi vastgelegd');
 gelijk(await hook(p2.id), 200, 'webhook nog eens (herhaling)');
 gelijk(Object.keys(M.abonnementen).length, 1, 'herhaalde webhook maakt geen tweede abonnement');
@@ -171,7 +171,7 @@ const pB = Object.values(M.betalingen).at(-1); Object.assign(M.betalingen[pB.id]
 await hook(pB.id); gelijk((await abVan(B)).status, 'wacht_op_betaling', 'betaling met verkeerd bedrag telt niet');
 Object.assign(M.betalingen[pB.id], { amount: { currency: 'EUR', value: '1.00' } }); await hook(pB.id);
 gelijk((await abVan(B)).status, 'proef', 'B: proef na juiste betaling');
-gelijk(M.abonnementen[(await abVan(B)).mollie_abonnement].amount.value, '30.00', 'B: jaarabonnement Taal €30');
+gelijk(M.abonnementen[(await abVan(B)).mollie_abonnement].amount.value, '20.00', 'B: jaarabonnement Taal €20');
 r = await ouder('tB', { actie: 'koppelcode', kind: kB.id, app: 'rekenen' }); gelijk(r.http, 402, 'B (alleen Taal): geen koppelcode voor Rekenen');
 r = await ouder('tB', { actie: 'koppelcode', kind: kB.id, app: 'taal' }); ok(r.ok, 'B: koppelcode voor Taal wel');
 r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode werkt niet in de rekenapp');
@@ -242,26 +242,33 @@ r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [] }); 
 // 5. Na de proef: incasso's
 // =====================================================================
 const subA = (await abVan(A)).mollie_abonnement, klantA = (await q('select mollie_klant from public.ouders where id = $1', [A]))[0].mollie_klant;
-NU = new Date(+NU + 15 * 864e5);
-ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'dag 15: incasso loopt nog, toegang blijft');
-M.betalingen.tr_termijn01 = { id: 'tr_termijn01', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '5.00' }, paidAt: NU.toISOString() };
+NU = new Date(+NU + 9 * 864e5);
+ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'dag 9: incasso loopt nog, toegang blijft');
+M.betalingen.tr_termijn01 = { id: 'tr_termijn01', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '4.00' }, paidAt: NU.toISOString() };
 await hook('tr_termijn01');
 ab = await abVan(A); gelijk(ab.status, 'actief', 'eerste termijn betaald: actief');
 gelijk(ab.betaald_tot.toISOString().slice(0, 10), plusMaanden(ab.proef_eind, 1).toISOString().slice(0, 10), 'betaald tot proefeinde + 1 maand');
 await hook('tr_termijn01'); gelijk((await abVan(A)).betaald_tot.toISOString(), ab.betaald_tot.toISOString(), 'herhaalde webhook verlengt niet dubbel');
 M.betalingen.tr_termijn02 = { id: 'tr_termijn02', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '0.50' } };
 await hook('tr_termijn02'); gelijk((await abVan(A)).betaald_tot.toISOString(), ab.betaald_tot.toISOString(), 'termijn met verkeerd bedrag verlengt niet');
-M.betalingen.tr_termijn03 = { id: 'tr_termijn03', status: 'failed', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '5.00' } };
+M.betalingen.tr_termijn03 = { id: 'tr_termijn03', status: 'failed', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '4.00' } };
 await hook('tr_termijn03'); gelijk((await abVan(A)).status, 'achterstand', 'mislukte incasso: achterstand');
 NU = new Date(+ab.betaald_tot + 3 * 864e5); ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'achterstand: nog 7 dagen toegang');
 NU = new Date(+ab.betaald_tot + 8 * 864e5); ok(!(await ouder('tA', { actie: 'status' })).toegang.ok, 'achterstand: daarna dicht');
 r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); gelijk(r.http, 402, 'geen koppelcode zonder toegang');
 r = await app('taal', { actie: 'sync2', id: kA.id, code: tokTaal, staat: { niv: 3, upd: 9 }, events: [{ eid: 'x9' }] }, '10.0.0.1', 'https://taal-op-niveau.nl');
 ok(r.ok && !r.toegang.ok && r.verwerkt.length === 0, 'zonder toegang: app hoort het, niets opgeslagen, events blijven op het apparaat');
-M.betalingen.tr_termijn04 = { id: 'tr_termijn04', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '5.00' }, paidAt: NU.toISOString() };
+M.betalingen.tr_termijn04 = { id: 'tr_termijn04', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '4.00' }, paidAt: NU.toISOString() };
 await hook('tr_termijn04'); ok((await ouder('tA', { actie: 'status' })).toegang.ok && (await abVan(A)).status === 'actief', 'na betaling weer open');
 M.betalingen.tr_termijn04.amountChargedBack = { currency: 'EUR', value: '3.00' };
 await hook('tr_termijn04'); gelijk((await abVan(A)).status, 'achterstand', 'teruggeboekte incasso: achterstand');
+// achterstand: ouder betaalt zelf opnieuw met iDEAL; de oude incasso stopt, er komt een nieuw abonnement
+r = await ouder('tA', { actie: 'start', pakket: 'combi', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+ok(r.ok && M.gestopt.includes(subA) && (await abVan(A)).mollie_abonnement === null && (await abVan(A)).status === 'achterstand', 'achterstand: opnieuw betalen kan, oude incasso gestopt');
+{ const pX = Object.values(M.betalingen).at(-1); gelijk(pX.amount.value, '4.00', 'opnieuw betalen: volle maand, geen proef');
+  Object.assign(pX, { status: 'paid', paidAt: NU.toISOString() }); await hook(pX.id);
+  const abX = await abVan(A); ok(abX.status === 'actief' && abX.mollie_abonnement && abX.mollie_abonnement !== subA && +abX.betaald_tot > +NU, 'na opnieuw betalen: actief met nieuw abonnement');
+  ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'na opnieuw betalen: kinderen kunnen weer oefenen'); }
 
 // =====================================================================
 // 6. Opzeggen, export, verwijderen
@@ -288,7 +295,7 @@ ok(M.gestopt.includes(subA) && M.mandatenIn.length === 1, 'Mollie-abonnement ges
 const A2 = await nieuweGebruiker('anna@voorbeeld.nl'); tokens.tA2 = { id: A2, email: 'Anna@Voorbeeld.nl ' };
 r = await ouder('tA2', { actie: 'status' }); ok(!r.proefMogelijk, 'geen nieuwe proef voor hetzelfde e-mailadres');
 await ouder('tA2', { actie: 'start', pakket: 'rekenen', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
-gelijk(Object.values(M.betalingen).at(-1).amount.value, '3.00', 'zonder proef: eerste betaling is de volle maand');
+gelijk(Object.values(M.betalingen).at(-1).amount.value, '2.50', 'zonder proef: eerste betaling is de volle maand (€2,50)');
 ok(!JSON.stringify(await q('select * from prive.proef_gebruikt')).includes('anna'), 'e-mailadres alleen als hash bewaard');
 
 // =====================================================================

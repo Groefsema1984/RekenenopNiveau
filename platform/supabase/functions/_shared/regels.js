@@ -3,7 +3,7 @@
 // Gewone JavaScript zonder afhankelijkheden: draait in Supabase (Deno) en in de tests (Node).
 
 // Prijzen staan ALLEEN hier (op de server). De website stuurt alleen 'maand' of 'jaar' mee.
-export const PROEF = { bedrag: '1.00', dagen: 14 };
+export const PROEF = { bedrag: '1.00', dagen: 7 };
 // Pakketten: één app los of Rekenen + Taal samen (combinatie). Bedragen per pakket en termijn.
 export const PAKKETTEN = {
   rekenen: { naam: 'Rekenen op Niveau', apps: ['rekenen'] },
@@ -11,9 +11,9 @@ export const PAKKETTEN = {
   combi:   { naam: 'Rekenen + Taal op Niveau', apps: ['rekenen', 'taal'] },
 };
 export const PRIJZEN = {
-  rekenen: { maand: '3.00', jaar: '30.00' },
-  taal:    { maand: '3.00', jaar: '30.00' },
-  combi:   { maand: '5.00', jaar: '50.00' },
+  rekenen: { maand: '2.50', jaar: '20.00' },
+  taal:    { maand: '2.50', jaar: '20.00' },
+  combi:   { maand: '4.00', jaar: '30.00' },
 };
 export const PLANNEN = {
   maand: { interval: '1 month',   maanden: 1,  naam: 'per maand' },
@@ -28,7 +28,7 @@ export function tarief(pakket, plan) {
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
 export const APPS = ['rekenen', 'taal'];
-export const VOORWAARDEN_VERSIE = '2026-11-30';
+export const VOORWAARDEN_VERSIE = '2026-12-01';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;
