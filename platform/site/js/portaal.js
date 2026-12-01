@@ -41,19 +41,21 @@ function tekenAbonnement() {
     h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${PAKKET[pk].naam}</b> · ${prijs(p, pk, ab.plan)}</span></p>`;
     if (ab.status === 'proef') h += `<p>Uw proef loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${prijs(p, pk, ab.plan)} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets meer.</p>`;
     if (ab.status === 'actief') h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt automatisch verlengd.</p>`;
-    if (ab.status === 'achterstand') h += `<p>De laatste incasso is niet gelukt. Zorg dat er genoeg saldo is; we proberen het opnieuw. Uw kinderen kunnen nog even verder oefenen.</p>`;
+    if (ab.status === 'achterstand') h += st.toegang.ok
+      ? `<p><b>De laatste betaling is niet gelukt.</b> Uw kinderen kunnen nog oefenen tot en met ${datum(st.toegang.tot - 864e5)}. Betaal hieronder met iDEAL om door te gaan.</p>`
+      : '<p><b>De laatste betaling is niet gelukt</b>, daarom is het oefenen gepauzeerd. De voortgang van uw kinderen is bewaard. Betaal hieronder met iDEAL en ze kunnen direct verder.</p>';
     if (ab.status === 'opgezegd') h += st.toegang.ok ? `<p>U heeft opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(ab.betaald_tot)}.</p>` : '<p>Uw abonnement is gestopt.</p>';
     if (ab.status === 'wacht_op_betaling') h += '<p>We wachten op de bevestiging van uw betaling. Dit duurt meestal een paar seconden. <button class="knop zacht klein" id="vernieuw">Vernieuwen</button></p>';
     if (loopt) h += '<details><summary>Abonnement opzeggen</summary><p>U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>';
   }
-  if (!loopt) {
+  if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk;
-    h += `<p>${proef ? `Probeer het <b>14 dagen voor ${euro(p.proef.bedrag)}</b>. Kies wat u daarna wilt:` : 'Kies uw abonnement:'}</p>
+    h += `<p>${proef ? `Probeer het <b>${p.proef.dagen} dagen voor ${euro(p.proef.bedrag)}</b>. Kies wat u daarna wilt:` : 'Kies uw abonnement:'}</p>
       <p class="label">Pakket</p>
       ${Object.entries(PAKKET).map(([id, x], i) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${i ? '' : 'checked'}> <span><b>${x.naam}</b>: ${prijs(p, id, 'maand')} of ${prijs(p, id, 'jaar')}${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
       <p class="label">Betalen</p>
       <label class="vink"><input type="radio" name="plan" value="maand" checked> <span><b>Per maand</b>, maandelijks opzegbaar</span></label>
-      <label class="vink"><input type="radio" name="plan" value="jaar"> <span><b>Per jaar</b> (twee maanden gratis)</span></label>
+      <label class="vink"><input type="radio" name="plan" value="jaar"> <span><b>Per jaar</b> (voordeliger dan per maand)</span></label>
       <label class="vink"><input type="checkbox" id="vAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
       <label class="vink"><input type="checkbox" id="vDirect"> <span>Ik wil direct beginnen. Ik weet dat ik daardoor mijn herroepingsrecht verlies zodra de dienst geleverd is${proef ? ', en dat na de proef automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg' : ''}.</span></label>
       <p><button class="knop" id="startKnop">${proef ? 'Start proef: betaal ' + euro(p.proef.bedrag) + ' met iDEAL' : 'Betaal met iDEAL'}</button></p>

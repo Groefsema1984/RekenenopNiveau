@@ -119,12 +119,20 @@ async function start(deps, wie, d) {
   if (d.directStarten !== true) throw new Fout('Geef aan dat je direct wilt beginnen.');
   await rem(q, 'start:' + wie.id, 10, 60);
   const ab = await abonnementVan(q, wie.id), t = toegang(ab, deps.nu());
-  if (ab && ['proef', 'actief', 'achterstand'].includes(ab.status) && t.ok) throw new Fout('Je hebt al een lopend abonnement.');
+  // bij een achterstand (mislukte of teruggeboekte incasso) mag de ouder zelf opnieuw betalen met iDEAL
+  if (ab && ['proef', 'actief'].includes(ab.status) && t.ok) throw new Fout('Je hebt al een lopend abonnement.');
   const metProef = !(await proefAlGehad(q, deps, wie.id, wie.email));
   let klant = (await q('select mollie_klant from public.ouders where id = $1', [wie.id]))[0].mollie_klant;
   if (!klant) {
     klant = (await deps.mollie.maakKlant({ ouder: wie.id })).id;
     await q('update public.ouders set mollie_klant = $2 where id = $1', [wie.id, klant]);
+  }
+  if (ab && ab.status === 'achterstand' && ab.mollie_abonnement) {
+    // oude incasso stoppen; na de nieuwe iDEAL-betaling komt er een nieuw abonnement (zie eersteBetaling)
+    try { await deps.mollie.stopAbonnement(klant, ab.mollie_abonnement); }
+    catch (e) { if (e.status !== 404 && e.status !== 422) throw e; }
+    await q('update public.abonnementen set mollie_abonnement = null, bijgewerkt = now() where ouder_id = $1', [wie.id]);
+    await log(q, wie.id, 'achterstand_opnieuw_betalen', { oud: ab.mollie_abonnement });
   }
   const bedrag = metProef ? PROEF.bedrag : plan.bedrag, soort = metProef ? 'proef' : 'eerste';
   const betaling = await deps.mollie.maakBetaling({
@@ -141,9 +149,9 @@ async function start(deps, wie, d) {
     // pakket en termijn gaan pas over als de betaling binnen is (zie eersteBetaling); een opgezegd abonnement houdt tot dan het oude pakket
     await q(`insert into public.abonnementen(ouder_id, pakket, plan, status) values ($1,$3,$2,'wacht_op_betaling')
              on conflict (ouder_id) do update set bijgewerkt = now(),
-               pakket = case when public.abonnementen.status = 'opgezegd' then public.abonnementen.pakket else excluded.pakket end,
-               plan = case when public.abonnementen.status = 'opgezegd' then public.abonnementen.plan else excluded.plan end,
-               status = case when public.abonnementen.status = 'opgezegd' then 'opgezegd' else 'wacht_op_betaling' end`, [wie.id, d.plan, d.pakket]);
+               pakket = case when public.abonnementen.status in ('opgezegd','achterstand') then public.abonnementen.pakket else excluded.pakket end,
+               plan = case when public.abonnementen.status in ('opgezegd','achterstand') then public.abonnementen.plan else excluded.plan end,
+               status = case when public.abonnementen.status in ('opgezegd','achterstand') then public.abonnementen.status else 'wacht_op_betaling' end`, [wie.id, d.plan, d.pakket]);
     await q('update public.ouders set voorwaarden_versie = $2, voorwaarden_akkoord = now() where id = $1', [wie.id, VOORWAARDEN_VERSIE]);
     await log(q, wie.id, 'start', { pakket: d.pakket, plan: d.plan, soort, betaling: betaling.id });
   });

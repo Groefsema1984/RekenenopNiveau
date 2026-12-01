@@ -2,8 +2,8 @@
 
 Ouders sluiten via de basissite (taalenrekenenopniveau.nl) een abonnement af voor Rekenen op Niveau én Taal op Niveau.
 
-- **Proef:** 14 dagen voor €1 (iDEAL). Die eerste betaling legt meteen de machtiging voor automatische incasso vast.
-- **Daarna:** één programma (Rekenen of Taal) €3 per maand of €30 per jaar; combinatie Rekenen + Taal €5 per maand of €50 per jaar. Via SEPA-incasso door Mollie. Opzeggen met één knop. Bedragen staan in `PRIJZEN` (regels.js) en in `beheer_overzicht` (mrr) in de migratie.
+- **Proef:** 7 dagen voor €1 (iDEAL). Die eerste betaling legt meteen de machtiging voor automatische incasso vast.
+- **Daarna:** één programma (Rekenen of Taal) €2,50 per maand of €20 per jaar; combinatie Rekenen + Taal €4 per maand of €30 per jaar. Via SEPA-incasso door Mollie. Opzeggen met één knop. Bedragen staan in `PRIJZEN` (regels.js) en in `beheer_overzicht` (mrr) in de migratie.
 - **Gezin:** één abonnement voor hooguit 4 kinderen. Wisselen van pakket = opzeggen en opnieuw starten (de nieuwe periode sluit aan).
 - **Kind:** heeft geen e-mail of wachtwoord. De ouder maakt een koppelcode (8 tekens, 15 minuten geldig, één keer bruikbaar) en het apparaat krijgt een eigen sleutel die de ouder kan intrekken.
 
