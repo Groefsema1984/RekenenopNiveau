@@ -8,7 +8,7 @@ const ok = (v, t) => { if (v) { goed++; console.log('✓ ' + t); } else { fouten
 const SB = 'https://test.supabase.co';
 const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: 'ouder@voorbeeld.nl', aud: 'authenticated', role: 'authenticated' };
 const st = { kinderen: [], abonnement: null, toegang: { ok: false }, proefMogelijk: true, verzoeken: [] };
-const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, prijzen: { proef: { bedrag: '1.00', dagen: 14 }, pakketten: { rekenen: { maand: '3.00', jaar: '30.00' }, taal: { maand: '3.00', jaar: '30.00' }, combi: { maand: '5.00', jaar: '50.00' } } }, voorwaarden: '2026-11-30' });
+const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, prijzen: { proef: { bedrag: '1.00', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '30.00' } } }, voorwaarden: '2026-12-01' });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
@@ -46,18 +46,18 @@ try {
   await page.fill('#otp', '123456'); await page.click('#fCode button[type=submit]');
   await page.waitForSelector('#portaal:not(.verborgen)');
   await page.waitForSelector('#startKnop');
-  ok((await page.textContent('#abonnement')).includes('14 dagen voor €1') && (await page.textContent('#abonnement')).includes('€5 per maand'), 'proefaanbod met combiprijs zichtbaar');
+  ok((await page.textContent('#abonnement')).includes('7 dagen voor €1') && (await page.textContent('#abonnement')).includes('€4 per maand'), 'proefaanbod met combiprijs zichtbaar');
   await page.click('#startKnop'); await page.waitForSelector('.melding');
   ok((await page.textContent('.melding')).includes('vinkjes') && !st.start, 'zonder vinkjes niet starten');
   await page.check('input[name=pakket][value=taal]'); await page.check('input[value=jaar]'); await page.check('#vAkkoord'); await page.check('#vDirect');
   await Promise.all([page.waitForURL(/mollie\.com/).catch(() => {}), page.click('#startKnop')]);
-  ok(st.start && st.start.plan === 'jaar' && st.start.pakket === 'taal' && st.start.akkoord === '2026-11-30' && st.start.directStarten === true && !('bedrag' in st.start), 'start stuurt alleen plan en akkoord (geen bedrag)');
+  ok(st.start && st.start.plan === 'jaar' && st.start.pakket === 'taal' && st.start.akkoord === '2026-12-01' && st.start.directStarten === true && !('bedrag' in st.start), 'start stuurt alleen plan en akkoord (geen bedrag)');
   // terug van Mollie met een lopende proef
   st.abonnement = { pakket: 'combi', plan: 'jaar', status: 'proef', proef_eind: new Date(Date.now() + 14 * 864e5).toISOString(), betaald_tot: new Date(Date.now() + 14 * 864e5).toISOString() };
   st.toegang = { ok: true, status: 'proef' }; st.proefMogelijk = false;
   await page.goto('http://127.0.0.1:8766/account.html?betaling=terug');
   await page.waitForSelector('text=Proefperiode');
-  ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €50 per jaar'), 'proef, pakket en jaarprijs getoond');
+  ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €30 per jaar'), 'proef, pakket en jaarprijs getoond');
   await page.click('#kindNieuwKnop'); await page.fill('#kNaam', 'Mila'); await page.selectOption('#kGroep', 'groep 5');
   await page.click('#fKind button[type=submit]'); await page.waitForSelector('text=Mila');
   ok(st.kinderen.length === 1 && st.kinderen[0].groep === 'groep 5' && !('ouder_id' in st.kinderen[0]), 'kind toegevoegd zonder ouder_id vanuit de browser');
