@@ -47,6 +47,7 @@ jobs:
           node tools/xsstest.js
           node tools/werkbladtest.js
           node tools/contacttest.js
+          node tools/voorpaginatest.js
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: node platform/tests/platformtest.mjs
       - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)

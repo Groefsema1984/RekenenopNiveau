@@ -338,7 +338,6 @@ td .chip.zacht{color:var(--zacht)}
 .inststappen li{margin:6px 0}
 details.kaart{margin-top:10px}
 details.kaart summary{cursor:pointer;list-style-position:inside}
-<<<<<<< HEAD
 /* ===== schoolthema (schoolthema.js): eigen huisstijl in de schoolomgeving. Kleuren komen uit de config per school. ===== */
 body.schoolthema{--r:16px;--donker:var(--knop)}
 body.schoolthema .topnav{border-bottom:0}
@@ -369,7 +368,6 @@ body.schoolthema .foto h1{text-transform:none}
 body.schoolthema .foto .knop:not(.rand):not(.zacht){background:#fff;color:var(--knop)}
 body.schoolthema .ck-kop span{color:var(--school)}
 
-=======
 
 /* werkbladen (docent): voorbeeld op het scherm, A4 op papier */
 .wb-opties{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
@@ -402,4 +400,50 @@ body.schoolthema .ck-kop span{color:var(--school)}
   .werkblad:last-child{break-after:auto}
   .wb-opgaven{grid-template-columns:1fr 1fr}
 }
->>>>>>> origin/main
+
+/* ---------- voorpagina en inlogpagina (voorpagina.js) ---------- */
+body[data-scherm=welkom] .topnav .rechts{display:flex}
+.vpnavlink{font-weight:700;color:var(--ink);text-decoration:none;font-size:15px}
+.vpnavlink:hover{color:var(--knop)}
+.vpinlogknop{text-decoration:none;min-width:110px}
+.vpheld.held{min-height:520px}
+.vp{display:block}
+.vpblok{padding:64px 0}
+.vpgrijs{background:var(--kaart);border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn)}
+.vpin{max-width:1120px;margin:0 auto;padding:0 24px}
+.vp h2{font:800 clamp(28px,3.6vw,40px)/1.1 var(--kop);margin:8px 0 14px}
+.vp h3{margin:0 0 8px;font-size:20px}
+.vpey{color:var(--knop)}
+.vplead{font-size:19px;max-width:760px;color:var(--zacht);margin:0 0 28px}
+.vpkenmerken{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.vpkenmerk p{margin:0;color:var(--zacht);font-size:16px}
+.vpicoon{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--acc) 14%,var(--kaart));font-size:26px;margin-bottom:14px}
+.vpladder{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.vpladder li{background:var(--bg);border:1px solid var(--lijn);border-radius:10px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;border-bottom:4px solid color-mix(in srgb,var(--acc) calc(30% + var(--i,0)*5%),var(--lijn))}
+.vpladder b{font:800 22px/1 var(--kop);color:var(--knop)}
+.vpladder span{font-size:12px;color:var(--zacht);font-weight:600}
+.vpschermen{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.vpschermen figure{margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.vpschermen img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;object-position:top left;border-bottom:1px solid var(--lijn);background:var(--bg)}
+.vpschermen figcaption{padding:16px 18px 18px;font-size:15px;color:var(--zacht)}
+.vpschermen figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.vpfilm,.vpstart{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+.vpfilm p,.vpstart p{margin:0}
+.vptwee{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.vpdoel{display:flex;flex-direction:column}
+.vpdoel p{color:var(--zacht)}
+.vprij{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:8px}
+.vprij .knop{text-decoration:none}
+.vplink{font-weight:700}
+.vpprivacy ul{margin:6px 0 0;padding-left:20px;color:var(--zacht)}
+.vpzus{margin-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.vpzus .knop{text-decoration:none}
+.vpinlog h1{font:800 clamp(30px,4vw,42px)/1.1 var(--kop);margin:4px 0 6px}
+.vpterug{margin:0 0 12px;font-weight:600}
+.vptegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.vptegel{display:flex;flex-direction:column}
+.vptegel h3{margin:6px 0 4px}
+.vptegel p{margin:0 0 16px;font-size:15px;flex:1}
+@media (max-width:900px){.vpladder{grid-template-columns:repeat(6,1fr)}.vpheld.held{min-height:420px}}
+@media (max-width:560px){.vpblok{padding:44px 0}.vpin{padding:0 16px}.vpladder{grid-template-columns:repeat(4,1fr)}.vpnavlink{display:none}.vplead{font-size:17px}}
+body.th-nacht .vpgrijs{background:var(--kaart)}
