@@ -2,9 +2,9 @@
 
 Ouders sluiten via de basissite (taalenrekenenopniveau.nl) een abonnement af voor Rekenen op Niveau én Taal op Niveau.
 
-- **Proef:** 7 dagen voor €1 (iDEAL). Die eerste betaling legt meteen de machtiging voor automatische incasso vast.
-- **Daarna:** één programma (Rekenen of Taal) €2,50 per maand of €20 per jaar; combinatie Rekenen + Taal €4 per maand of €30 per jaar. Via SEPA-incasso door Mollie. Opzeggen met één knop. Bedragen staan in `PRIJZEN` (regels.js) en in `beheer_overzicht` (mrr) in de migratie.
-- **Gezin:** één abonnement voor hooguit 4 kinderen. Wisselen van pakket = opzeggen en opnieuw starten (de nieuwe periode sluit aan).
+- **Proef:** 7 dagen gratis. Bij de start een iDEAL-betaling van €0,01 (rekeningcontrole); die legt de machtiging voor automatische incasso vast.
+- **Daarna:** één programma (Rekenen of Taal) €2,50 per maand of €20 per jaar; combinatie Rekenen + Taal €4 per maand of €35 per jaar. Prijs geldt per kind, met gezinskorting: 2e kind 40%, 3e 50%, 4e 60% korting (`GEZINSKORTING` in regels.js). Kind erbij of eraf past het Mollie-abonnement direct aan (vanaf de volgende afschrijving). Jaar: opzeggen kan altijd, geen terugbetaling. Via SEPA-incasso door Mollie. Opzeggen met één knop. Bedragen staan in `PRIJZEN` (regels.js) en in `beheer_overzicht` (mrr) in de migratie.
+- **Gezin:** één abonnement voor hooguit 4 kinderen; kinderen toevoegen/verwijderen gaat via de functie `ouder` (kind_toevoegen, kind_verwijderen). Wisselen van pakket = opzeggen en opnieuw starten (de nieuwe periode sluit aan).
 - **Kind:** heeft geen e-mail of wachtwoord. De ouder maakt een koppelcode (8 tekens, 15 minuten geldig, één keer bruikbaar) en het apparaat krijgt een eigen sleutel die de ouder kan intrekken.
 
 **Status: gebouwd en getest, nog niet live.** In de apps staat `GEZIN.url` leeg (src/gezin.js), en in de site staat `config.js` leeg. Zolang dat zo is, ziet niemand iets van de ouderomgeving en werken de apps precies zoals nu.
@@ -31,7 +31,7 @@ kind (app) ── functie "app": koppel (code → apparaatsleutel) en sync2 (zel
 | `site/` | Basissite, ouderportaal (`account.html`), beheer (`beheer.html`), concept-voorwaarden en -privacy |
 | `tests/` | `platformtest.mjs` (database + serverlogica + nagebootste Mollie), `gezinapptest.mjs` (app in de browser), `portaaltest.mjs`, `sitetest.mjs` |
 
-Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website stuurt alleen `maand` of `jaar` mee.
+Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website stuurt alleen pakket en `maand` of `jaar` mee. `site/js/tarieven.js` is een kopie om te tonen; platformtest controleert dat die gelijk is.
 
 ## Beveiliging in het kort
 

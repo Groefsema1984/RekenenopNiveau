@@ -21,6 +21,7 @@ export function mollieClient(sleutel, fetchFn = fetch) {
     betaling: (id) => vraag('GET', '/payments/' + encodeURIComponent(id)),
     // sleutel: bij een herhaalde webhook (na een fout) maakt Mollie geen tweede abonnement
     maakAbonnement: (klant, a, sleutel) => vraag('POST', '/customers/' + encodeURIComponent(klant) + '/subscriptions', a, sleutel),
+    wijzigAbonnement: (klant, id, w) => vraag('PATCH', '/customers/' + encodeURIComponent(klant) + '/subscriptions/' + encodeURIComponent(id), w),
     stopAbonnement: (klant, id) => vraag('DELETE', '/customers/' + encodeURIComponent(klant) + '/subscriptions/' + encodeURIComponent(id)),
     trekMandaatIn: (klant, id) => vraag('DELETE', '/customers/' + encodeURIComponent(klant) + '/mandates/' + encodeURIComponent(id)),
   };
