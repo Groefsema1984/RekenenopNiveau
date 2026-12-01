@@ -1,8 +1,8 @@
 const CUR=`(()=>{ if(document.getElementById('nepmuis')) return; const m=document.createElement('div'); m.id='nepmuis';
  m.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#171C24" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
- m.style.cssText='position:fixed;left:'+(window.__mx||640)+'px;top:'+(window.__my||400)+'px;z-index:2147483647;pointer-events:none;transform:translate(-4px,-2px);transition:transform .12s';
+ m.style.cssText='position:fixed;left:'+(window.__mx||640)+'px;top:'+(window.__my||400)+'px;z-index:2147483647;pointer-events:none;transform:translate(-4px,-2px);transition:transform .12s;display:'+(window.__mx?'block':'none');
  document.documentElement.appendChild(m);
- addEventListener('mousemove',e=>{window.__mx=e.clientX;window.__my=e.clientY;m.style.left=e.clientX+'px';m.style.top=e.clientY+'px'},true);
+ addEventListener('mousemove',e=>{m.style.display='block';window.__mx=e.clientX;window.__my=e.clientY;m.style.left=e.clientX+'px';m.style.top=e.clientY+'px'},true);
  addEventListener('mousedown',e=>{m.style.transform='translate(-4px,-2px) scale(.8)'; const r=document.createElement('div'); r.style.cssText='position:fixed;left:'+(e.clientX-22)+'px;top:'+(e.clientY-22)+'px;width:44px;height:44px;border-radius:50%;background:rgba(240,138,9,.45);z-index:2147483646;pointer-events:none;transition:all .45s ease-out'; document.documentElement.appendChild(r); requestAnimationFrame(()=>{r.style.transform='scale(1.8)';r.style.opacity='0'}); setTimeout(()=>r.remove(),600)},true);
  addEventListener('mouseup',()=>{m.style.transform='translate(-4px,-2px)'},true);
  const st=document.createElement('style'); st.textContent='.melding{display:none!important} *{cursor:none!important}'; document.documentElement.appendChild(st);
