@@ -78,6 +78,11 @@ try {
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');
   await page.click('[data-koppel="k0"][data-app="rekenen"]'); await page.waitForSelector('#koppelKaart:not([hidden])');
   ok((await page.textContent('#kpCode')) === 'ABCD-EFGH', 'koppelcode getoond');
+  ok(/nog 1[45]:\d\d minuten geldig/.test(await page.textContent('#kpGeldig')), 'koppelcode telt af');
+  await page.evaluate(() => { const echt = Date.now; Date.now = () => echt() + 16 * 60e3; });
+  await page.waitForFunction(() => /verlopen/.test(document.querySelector('#kpGeldig').textContent), null, { timeout: 3000 }).catch(() => {});
+  ok((await page.textContent('#kpNieuw')) === 'Nieuwe code maken', 'verlopen code: knop voor een nieuwe code');
+
   st.kinderen.push({ id: 'k9', naam: '<img src=x onerror=alert(1)>', groep: 'groep 3' });
   await page.reload(); await page.waitForSelector('text=Mila');
   ok(!(await page.$('#kinderen img')), 'naam wordt niet als HTML uitgevoerd');
