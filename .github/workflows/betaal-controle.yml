@@ -1,4 +1,4 @@
-# Tijdelijke controle testbetaling. Repo is openbaar: geen e-mailadressen of sleutels tonen.
+# Tijdelijke controle testbetaling (2). Repo is openbaar: geen e-mailadressen of sleutels tonen.
 name: betaal-controle
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
       - name: Mollie-sleutel
         run: |
           echo "soort sleutel: ${MK:0:5}"
-          curl -s -o m.json -w "HTTP %{http_code}\n" -H "Authorization: Bearer $MK" "https://api.mollie.com/v2/methods?sequenceType=first&amount[value]=0.01&amount[currency]=EUR"
+          curl -g -s -o m.json -w "HTTP %{http_code}\n" -H "Authorization: Bearer $MK" "https://api.mollie.com/v2/methods?sequenceType=first&amount[value]=0.01&amount[currency]=EUR"
           jq -c '{methodes: [._embedded.methods[]?.id], fout: .detail}' m.json
           curl -s -o p.json -w "HTTP %{http_code}\n" -H "Authorization: Bearer $MK" "https://api.mollie.com/v2/payments?limit=5"
           jq -c '[._embedded.payments[]? | {createdAt, status, amount: .amount.value, sequenceType, mode}]' p.json
