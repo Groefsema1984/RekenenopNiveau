@@ -39,8 +39,9 @@ html{padding-left:430px!important}
   const tijden=[]; const merk=t=>tijden.push([t,(Date.now()-T0)/1000]);
 
   // 0. titel: een kaart over de app heen, zodat het inloggen en klaarzetten niet in beeld komt (geen flits);
-  // daarna vloeit de kaart weg en blijft de app met de uitleg staan.
-  const dekHtml=(html,zicht)=>`<div id="filmdek" style="pointer-events:none;position:fixed;inset:0;z-index:2147483647;background:#171C24;transition:opacity .9s ease;opacity:${zicht?1:0}"><iframe style="pointer-events:none;border:0;width:100%;height:100%;display:block" srcdoc="${html.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></iframe></div>`;
+  // Overgang via donker: eerst verdwijnt de titeltekst (alleen het donkere vlak blijft), daarna komt de app op.
+  // Zo staan titel en app nooit half door elkaar in beeld.
+  const dekHtml=(html,zicht)=>`<div id="filmdek" style="pointer-events:none;position:fixed;inset:0;z-index:2147483647;background:#171C24;transition:opacity .8s ease;opacity:${zicht?1:0}"><iframe style="pointer-events:none;border:0;width:100%;height:100%;display:block;transition:opacity .5s ease;opacity:${zicht?1:0}" srcdoc="${html.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></iframe></div>`;
   const begin=dekHtml(kaart('Zo werkt Rekenen op Niveau','Een korte uitleg voor ouders: hoe uw kind op het eigen niveau oefent, fouten herstelt en stap voor stap een niveau hoger komt.','Van groep 3 tot vwo'),true);
   await p.addInitScript(h=>{ if(window.top!==window) return; const zet=()=>{ if(document.getElementById('filmdek')||!document.documentElement) return; const t=document.createElement('template'); t.innerHTML=h; document.documentElement.appendChild(t.content.firstChild) }; zet(); document.addEventListener('DOMContentLoaded',zet) },begin);
   await p.goto(APP); await w(400); merk('begin'); const tBegin=Date.now();
@@ -48,7 +49,7 @@ html{padding-left:430px!important}
   await p.fill('#pCode','DEMO6'); await p.fill('#pNaam','Noor'); await p.check('#pToe'); await p.click('#pStart'); await w(300); await prep();
   // 1. instaptoets
   let t0=Date.now(); let t=await uitleg('Stap 1','Een korte instaptoets','Uw kind begint met een instaptoets op het niveau van de eigen groep. Is een antwoord fout, dan volgt een makkelijkere opgave; na twee goede een moeilijkere.');
-  await w(Math.max(0,5500-(Date.now()-tBegin))); await p.evaluate(()=>{ const d=document.getElementById('filmdek'); d.style.opacity=0; setTimeout(()=>d.remove(),1000) }); await w(1000); t0=Date.now();
+  await w(Math.max(0,5500-(Date.now()-tBegin))); await p.evaluate(()=>{ const d=document.getElementById('filmdek'); d.querySelector('iframe').style.opacity=0; setTimeout(()=>{ d.style.opacity=0; setTimeout(()=>d.remove(),900) },700) }); await w(1700); t0=Date.now();
   await w(1500); await muis('text=Start de instaptoets'); await prep(); await w(800);
   await licht('.top .chip'); await w(1800);
   // fout antwoord geven
@@ -132,7 +133,7 @@ html{padding-left:430px!important}
   await weg();
   merk('einde-app');
   // slot
-  await p.evaluate(h=>{ const t=document.createElement('template'); t.innerHTML=h; const d=t.content.firstChild; document.documentElement.appendChild(d); requestAnimationFrame(()=>requestAnimationFrame(()=>{ d.style.opacity=1 })) },dekHtml(kaart('Elke dag een beetje sterker','Op school of thuis, op computer, Chromebook of tablet. Zonder reclame en zonder tracking.','rekenenopniveau.nl'),false)); await w(6400);
+  await p.evaluate(h=>{ const t=document.createElement('template'); t.innerHTML=h; const d=t.content.firstChild; document.documentElement.appendChild(d); requestAnimationFrame(()=>requestAnimationFrame(()=>{ d.style.opacity=1; setTimeout(()=>{ d.querySelector('iframe').style.opacity=1 },900) })) },dekHtml(kaart('Elke dag een beetje sterker','Op school of thuis, op computer, Chromebook of tablet. Zonder reclame en zonder tracking.','rekenenopniveau.nl'),false)); await w(6400);
   merk('einde');
   const pad=await p.video().path(); await c.close(); await b.close();
   fs.writeFileSync('tijden.json',JSON.stringify(tijden)); fs.renameSync(pad,'opname.webm'); console.log(tijden);
