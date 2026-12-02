@@ -45,8 +45,8 @@ const deps = {
   async wie(t) { return tokens[t] || null; },
   async verwijderGebruiker(id) { await q('delete from auth.users where id = $1', [id]); },
   cfg: { site: 'https://taalenrekenenopniveau.nl', webhookUrl: 'https://x.supabase.co/functions/v1/mollie-webhook',
-    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl',
-    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
+    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl',
+    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://geschiedenisopniveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
 };
 // nagebootste AI-leesdienst (in productie: Claude in deps.ts)
 const LEES = { n: 0, antwoord: null };
@@ -109,6 +109,12 @@ gelijk([schoonExtra(['engels'], 'engels'), tarief('engels', 'maand', 1, ['engels
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'engels').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['engels'], betaald_tot: tot }, new Date(), 'engels').ok
     && toegang({ status: 'actief', pakket: 'engels', extra: [], betaald_tot: tot }, new Date(), 'engels').ok && !toegang({ status: 'actief', pakket: 'engels', betaald_tot: tot }, new Date(), 'taal').ok, 'toegang tot Engels alleen met pakket of extra'); }
+// Geschiedenis op Niveau: zelfde opzet als Engels (los of erbij)
+gelijk([tarief('geschiedenis', 'maand', 1).bedrag, tarief('geschiedenis', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['geschiedenis']).bedrag, tarief('combi', 'jaar', 1, ['engels', 'geschiedenis']).bedrag], ['2.50', '32.00', '6.50', '75.00'], 'Geschiedenis los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([schoonExtra(['geschiedenis'], 'geschiedenis'), tarief('geschiedenis', 'maand', 1, ['engels']).apps], [[], ['geschiedenis', 'engels']], 'Geschiedenis los + extra niet dubbel; Engels kan erbij');
+{ const tot = new Date(Date.now() + 864e5).toISOString();
+  ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok && toegang({ status: 'actief', pakket: 'rekenen', extra: ['geschiedenis'], betaald_tot: tot }, new Date(), 'geschiedenis').ok
+    && toegang({ status: 'actief', pakket: 'geschiedenis', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok, 'toegang tot Geschiedenis alleen met pakket of extra'); }
 ok(mogelijkeBedragen('taal', 'jaar').includes('40.00') && mogelijkeBedragen('taal', 'jaar').includes('52.00'), 'termijnbedragen met Engels en Woordjes erbij');
 ok(mogelijkeBedragen('combi', 'maand').includes('4.00') && mogelijkeBedragen('combi', 'maand').includes('5.50') && !mogelijkeBedragen('woordjes', 'maand').includes('3.00'), 'termijnbedragen met en zonder extra');
 { const tot = new Date(Date.now() + 864e5).toISOString();
@@ -122,7 +128,7 @@ ok(mogelijkeBedragen('combi', 'maand').includes('4.00') && mogelijkeBedragen('co
   const R = await import('../supabase/functions/_shared/regels.js');
   gelijk([T.TARIEVEN.pakketten, T.TARIEVEN.korting, T.TARIEVEN.proefDagen], [R.PRIJZEN, R.GEZINSKORTING, R.PROEF.dagen], 'website toont dezelfde prijzen, kortingen en proefduur als de server');
   gelijk(Object.fromEntries(Object.entries(R.EXTRA).map(([k, x]) => [k, { maand: x.maand, jaar: x.jaar }])), T.TARIEVEN.extra, 'website toont dezelfde prijs voor extra modules');
-  let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes', 'engels']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes'], ['engels'], ['engels', 'woordjes']])
+  let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes', 'engels', 'geschiedenis']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes'], ['engels'], ['engels', 'woordjes'], ['geschiedenis'], ['engels', 'geschiedenis', 'woordjes']])
     if ((T.gezinsprijs(pk, pl, n, T.TARIEVEN, ex).totaal / 100).toFixed(2) !== R.tarief(pk, pl, n, ex).bedrag) zelfde = false;
   ok(zelfde, 'website rekent de gezinsprijs hetzelfde uit als de server'); }
 
@@ -368,6 +374,18 @@ r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.
   r = await app('engels', { actie: 'sync2', id: kBe.id, code: tokE, staat: { upd: 5 } }, '10.0.0.2', 'https://engelsopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Engels: app hoort het');
   // weer opruimen, zodat de telling bij het verwijderen van account A verderop klopt
   await q('delete from public.voortgang where kind_id = $1', [kBe.id]); await q('delete from public.apparaten where kind_id = $1', [kBe.id]); }
+// ---------- Geschiedenis op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
+{ const kBg = (await als(B, 'select id from public.kinderen limit 1'))[0];
+  r = await ouder('tB', { actie: 'koppelcode', kind: kBg.id, app: 'geschiedenis' }); gelijk(r.http, 402, 'Taal zonder Geschiedenis: geen koppelcode voor Geschiedenis');
+  r = await ouder('tB', { actie: 'extra', module: 'geschiedenis', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Geschiedenis: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'koppelcode', kind: kBg.id, app: 'geschiedenis' }); ok(r.ok && r.link.startsWith('https://geschiedenisopniveau.nl?koppel='), 'koppellink naar geschiedenisopniveau.nl');
+  r = await app('geschiedenis', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://geschiedenisopniveau.nl'); ok(r.ok && r.toegang.ok, 'Geschiedenis-app gekoppeld');
+  const tokG = r.code;
+  r = await app('geschiedenis', { actie: 'sync2', id: kBg.id, code: tokG, staat: { v: 2, upd: 3, niv: 5, aantal: 30, week: { '2026-W49': 600 } }, events: [{ t: 'fout', eid: 'g1', niveau: 5, domein: 'C', leerdoel: 'C.12', opgave: 'x', type: 'mc' }] }, '10.0.0.2', 'https://geschiedenisopniveau.nl'); ok(r.ok && r.toegang.ok, 'Geschiedenis sync');
+  gelijk((await q("select (staat->>'niv')::int niv from public.voortgang where kind_id = $1 and app = 'geschiedenis'", [kBg.id]))[0].niv, 5, 'voortgang Geschiedenis opgeslagen');
+  r = await ouder('tB', { actie: 'extra', module: 'geschiedenis', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Geschiedenis weer uit');
+  r = await app('geschiedenis', { actie: 'sync2', id: kBg.id, code: tokG, staat: { upd: 5 } }, '10.0.0.2', 'https://geschiedenisopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Geschiedenis: app hoort het');
+  await q('delete from public.leer_events where kind_id = $1', [kBg.id]); await q('delete from public.voortgang where kind_id = $1', [kBg.id]); await q('delete from public.apparaten where kind_id = $1', [kBg.id]); }
 
 // snelheidsbeperking op koppelen
 let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }

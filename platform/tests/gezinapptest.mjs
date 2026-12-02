@@ -1,7 +1,7 @@
 // Browsertest: een kind koppelt de app met een koppelcode en oefent; daarna stopt het abonnement.
 // De app praat met de echte serverlogica (appHandler) op een echte Postgres (PGlite).
 // Nodig: python3 -m http.server 8765 in de map van de app, en playwright.
-// Gebruik: node platform/tests/gezinapptest.mjs [rekenen|taal]
+// Gebruik: node platform/tests/gezinapptest.mjs [rekenen|taal|geschiedenis]
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -16,7 +16,7 @@ const ok = (v, t) => { if (v) { goed++; console.log('✓ ' + t); } else { fouten
 const { q, db } = await maakDb();
 const ouder = (await q("insert into auth.users(email) values ('ouder@voorbeeld.nl') returning id"))[0].id;
 const kind = (await q("insert into public.kinderen(ouder_id, naam, groep) values ($1, 'Mila', 'groep 5') returning id", [ouder]))[0].id;
-await q("insert into public.abonnementen(ouder_id, plan, status, proef_eind, betaald_tot) values ($1, 'maand', 'proef', now() + interval '14 days', now() + interval '14 days')", [ouder]);
+await q("insert into public.abonnementen(ouder_id, pakket, plan, status, proef_eind, betaald_tot) values ($1, $2, 'maand', 'proef', now() + interval '14 days', now() + interval '14 days')", [ouder, ['rekenen', 'taal'].includes(APP) ? 'combi' : APP]);
 await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1, $2, $3, now() + interval '15 minutes')", [await sha256('ABCDEFGH'), kind, APP]);
 
 const handler = appHandler({ db, nu: () => new Date(), cfg: { origins: ['http://127.0.0.1:8765'] } });
@@ -32,9 +32,12 @@ try {
   let page = await browser.newPage();
   await page.goto('http://127.0.0.1:8765/#inloggen');
   await page.waitForSelector('#aanmelden');
-  ok(!(await page.textContent('#app')).includes('Koppel dit apparaat'), 'ouderomgeving staat uit: geen koppel-link');
-  await page.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');
-  ok(!(await page.$('#gzCode')), 'ouderomgeving staat uit: koppel-link doet niets');
+  // een app die alleen via de ouderomgeving werkt (Geschiedenis, Engels) heeft GEZIN.url al ingevuld: dan valt er niets uit te zetten
+  if (await page.evaluate(() => !GEZIN.url)) {
+    ok(!(await page.textContent('#app')).includes('Koppel dit apparaat'), 'ouderomgeving staat uit: geen koppel-link');
+    await page.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');
+    ok(!(await page.$('#gzCode')), 'ouderomgeving staat uit: koppel-link doet niets');
+  }
   await page.close();
 
   // met ouderomgeving

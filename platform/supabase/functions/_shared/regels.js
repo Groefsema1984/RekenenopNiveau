@@ -1,4 +1,4 @@
-// Op Niveau (Rekenen, Taal, Engels, Woordjes) · vaste regels van het ouderabonnement
+// Op Niveau (Rekenen, Taal, Engels, Geschiedenis, Woordjes) · vaste regels van het ouderabonnement
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 // Gewone JavaScript zonder afhankelijkheden: draait in Supabase (Deno) en in de tests (Node).
 
@@ -12,6 +12,7 @@ export const PAKKETTEN = {
   combi:   { naam: 'Rekenen + Taal op Niveau', apps: ['rekenen', 'taal'] },
   woordjes:{ naam: 'Woordjes op Niveau', apps: ['woordjes'] },
   engels:  { naam: 'Engels op Niveau', apps: ['engels'] },
+  geschiedenis: { naam: 'Geschiedenis op Niveau', apps: ['geschiedenis'] },
 };
 export const PRIJZEN = {
   rekenen: { maand: '2.50', jaar: '20.00' },
@@ -19,12 +20,14 @@ export const PRIJZEN = {
   combi:   { maand: '4.00', jaar: '35.00' },
   woordjes:{ maand: '1.50', jaar: '12.00' },
   engels:  { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
+  geschiedenis: { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
 };
 // Extra modules: bij een pakket bij te nemen, prijs per kind bovenop het pakket (dezelfde gezinskorting).
-// Woordjes en Engels op Niveau kunnen ook los (pakket 'woordjes' of 'engels'); dan is die app geen extra.
+// Woordjes, Engels en Geschiedenis op Niveau kunnen ook los (pakket 'woordjes', 'engels' of 'geschiedenis'); dan is die app geen extra.
 export const EXTRA = {
   woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' },
   engels:   { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' },
+  geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' },
 };
 // alleen bekende extra's, zonder dubbele, en niet de app die het pakket zelf al heeft
 export function schoonExtra(extra, pakket) {
@@ -67,7 +70,7 @@ export function mogelijkeBedragen(pakket, plan) {
 }
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
-export const APPS = ['rekenen', 'taal', 'woordjes', 'engels'];
+export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis'];
 export const VOORWAARDEN_VERSIE = '2026-12-01c';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
