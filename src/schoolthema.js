@@ -36,7 +36,7 @@ function pasSchoolthemaToe(){
   const meta = document.querySelector('meta[name="theme-color"]');
   if (logo && THEMA_LOGO_ORIG === null) THEMA_LOGO_ORIG = logo.innerHTML;
   if (oud) oud.remove();
-  if (!k){ b.classList.remove('schoolthema'); delete b.dataset.school; if (logo) logo.innerHTML = THEMA_LOGO_ORIG; if (meta) meta.content = '#f08a09'; return; }
+  if (!k){ b.classList.remove('schoolthema'); delete b.dataset.school; if (logo) logo.innerHTML = THEMA_LOGO_ORIG; if (meta) meta.content = '#0C1D48'; return; }
   const t = SCHOOLTHEMAS[k], st = document.createElement('style'); st.id = 'schoolthema-css';
   st.textContent = (t.letter ? `@font-face{font-family:'${t.letter.naam}';font-style:normal;font-weight:400;font-display:swap;src:url(${t.letter.bestand}) format('woff2')}` : '') +
     `body.schoolthema{--acc:${t.hoofd};--knop:${t.hoofdDonker};--bg:${t.achtergrond};--school:${t.hoofd};` +

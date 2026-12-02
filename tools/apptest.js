@@ -39,7 +39,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>outbox().length)===0,'weer online: alles verstuurd');
   await p.evaluate(()=>{ const l=outbox(); l.push({t:'signaal',soort:'oud',eid:'oud1',tijd:Date.now()-2*864e5}); zetOutbox(l); syncStatus='fout'; toonSync() });
   ok(/nog niet verstuurd/.test(await p.locator('#syncStatus').innerText()),'waarschuwing na een dag niet verstuurd');
-  ok(await p.evaluate(()=>document.fonts.check('700 16px Raleway')),'Raleway uit de eigen map geladen');
+  ok(await p.evaluate(()=>document.fonts.check('700 16px Montserrat')&&document.fonts.check('400 16px Lexend')),'Montserrat en Lexend uit de eigen map geladen');
   // server geeft een HTML-foutpagina (bijv. implementatie of toestemming): de reden is te lezen op het accountscherm
   kapot=true; await p.evaluate(()=>{ go('account') }); await p.click('button:has-text("Nu opslaan")'); await p.waitForTimeout(800);
   ok(/Reden: De server gaf geen geldig antwoord/.test(await p.locator('#app').innerText()),'reden van een mislukte opslag staat op het accountscherm');
