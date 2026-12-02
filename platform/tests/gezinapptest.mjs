@@ -1,7 +1,7 @@
 // Browsertest: een kind koppelt de app met een koppelcode en oefent; daarna stopt het abonnement.
 // De app praat met de echte serverlogica (appHandler) op een echte Postgres (PGlite).
 // Nodig: python3 -m http.server 8765 in de map van de app, en playwright.
-// Gebruik: node platform/tests/gezinapptest.mjs [rekenen|taal|geschiedenis|topo|verkeer|typen|burgerschap]
+// Gebruik: node platform/tests/gezinapptest.mjs [rekenen|taal|geschiedenis|topo|verkeer|typen|natuur|burgerschap]
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');

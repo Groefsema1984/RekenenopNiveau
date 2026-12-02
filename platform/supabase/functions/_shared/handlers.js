@@ -233,7 +233,7 @@ async function opzeggen(deps, wie) {
   return { abonnement: { status: nieuw, betaald_tot: ab.betaald_tot } };
 }
 
-// Extra module (Woordjes, Engels, Geschiedenis, Topo, Verkeer, Typen of Burgerschap op Niveau) aan- of uitzetten bij een lopend abonnement.
+// Extra module (Woordjes, Engels, Geschiedenis, Topo, Verkeer, Typen, Natuur & Techniek of Burgerschap op Niveau) aan- of uitzetten bij een lopend abonnement.
 // Aan: direct te gebruiken, de volgende afschrijving is hoger. Uit: direct uit, de volgende afschrijving is lager.
 async function extraWijzigen(deps, wie, d) {
   const q = deps.db.q, module = String(d.module || ''), aan = d.aan === true;
@@ -261,7 +261,7 @@ async function koppelcode(deps, wie, d) {
   if (await aantalApparaten(q, kind.id, d.app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld voor dit kind. Ontkoppel eerst een apparaat dat niet meer gebruikt wordt.`, 409);
   const code = nieuweKoppelcode(deps.rnd), verloopt = new Date(+deps.nu() + KOPPEL_MINUTEN * 60e3);
   await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), kind.id, d.app, verloopt.toISOString()]);
-  const app = { taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo, verkeer: deps.cfg.appVerkeer, typen: deps.cfg.appTypen, burgerschap: deps.cfg.appBurgerschap }[d.app];
+  const app = { taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo, verkeer: deps.cfg.appVerkeer, typen: deps.cfg.appTypen, natuur: deps.cfg.appNatuur, burgerschap: deps.cfg.appBurgerschap }[d.app];
   return { code, verloopt: +verloopt, link: app + '?koppel=' + code };
 }
 
@@ -318,7 +318,7 @@ async function toegangVanKind(q, deps, kind, app) {
   return toegang((await q('select a.* from public.abonnementen a join public.kinderen k on k.ouder_id = a.ouder_id where k.id = $1', [kind]))[0], deps.nu(), app);
 }
 
-const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', burgerschap: 'Burgerschap op Niveau' };
+const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
 async function aantalApparaten(q, kind, app) {
   return (await q('select count(*)::int n from public.apparaten where kind_id = $1 and omschrijving = $2 and ingetrokken is null', [kind, APPNAAM_APPARAAT[app]]))[0].n;
 }
