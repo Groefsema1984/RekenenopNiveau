@@ -15,6 +15,7 @@ export const PAKKETTEN = {
   geschiedenis: { naam: 'Geschiedenis op Niveau', apps: ['geschiedenis'] },
   topo:    { naam: 'Topo op Niveau', apps: ['topo'] },
   verkeer: { naam: 'Verkeer op Niveau', apps: ['verkeer'] },
+  typen:   { naam: 'Typen op Niveau', apps: ['typen'] },
 };
 export const PRIJZEN = {
   rekenen: { maand: '2.50', jaar: '20.00' },
@@ -25,15 +26,17 @@ export const PRIJZEN = {
   geschiedenis: { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
   topo:    { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
   verkeer: { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
+  typen:   { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
 };
 // Extra modules: bij een pakket bij te nemen, prijs per kind bovenop het pakket (dezelfde gezinskorting).
-// Woordjes, Engels, Geschiedenis, Topo en Verkeer op Niveau kunnen ook los (pakket 'woordjes', 'engels', 'geschiedenis', 'topo' of 'verkeer'); dan is die app geen extra.
+// Woordjes, Engels, Geschiedenis, Topo, Verkeer en Typen op Niveau kunnen ook los (pakket 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer' of 'typen'); dan is die app geen extra.
 export const EXTRA = {
   woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' },
   engels:   { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' },
   geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' },
   topo:    { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' },
   verkeer: { naam: 'Verkeer op Niveau', app: 'verkeer', maand: '2.50', jaar: '20.00' },
+  typen:   { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' },
 };
 // alleen bekende extra's, zonder dubbele, en niet de app die het pakket zelf al heeft
 export function schoonExtra(extra, pakket) {
@@ -76,7 +79,7 @@ export function mogelijkeBedragen(pakket, plan) {
 }
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
-export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer'];
+export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen'];
 export const VOORWAARDEN_VERSIE = '2026-12-01c';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
