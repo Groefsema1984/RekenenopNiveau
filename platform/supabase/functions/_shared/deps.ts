@@ -2,6 +2,8 @@
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 import postgres from 'npm:postgres@3.4.5';
 import { mollieClient } from './mollie.js';
+import Anthropic from 'npm:@anthropic-ai/sdk@1.16.0';
+import { SCHEMA, vraag } from './lezen.js';
 
 function env(naam: string): string {
   const v = Deno.env.get(naam);
@@ -41,11 +43,30 @@ export function maakDeps() {
       const r = await fetch(supabaseUrl + '/auth/v1/admin/users/' + encodeURIComponent(id), { method: 'DELETE', headers: { Authorization: 'Bearer ' + sleutel, apikey: sleutel } });
       if (!r.ok && r.status !== 404) throw new Error('Account verwijderen lukte niet (' + r.status + ')');
     },
+    // Woordjes op Niveau: foto van een woordenlijst lezen met Claude. Model aan te passen met WOORDJES_MODEL.
+    async leesFoto({ base64, type, taal }: { base64: string; type: string; taal: string }) {
+      const client = new Anthropic({ apiKey: env('ANTHROPIC_API_KEY'), timeout: 55_000, maxRetries: 1 });
+      const r = await client.beta.messages.create({
+        model: Deno.env.get('WOORDJES_MODEL') || 'claude-opus-5-5',
+        max_tokens: 16000,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
+        messages: [{ role: 'user', content: [
+          { type: 'image', source: { type: 'base64', media_type: type as 'image/jpeg', data: base64 } },
+          { type: 'text', text: vraag(taal) },
+        ] }],
+      } as never) as any;
+      if (r.stop_reason === 'refusal') throw new Error('Het lezen van de foto werd geweigerd');
+      const tekst = (r.content || []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');
+      return JSON.parse(tekst || '{}');
+    },
     cfg: {
       site,
       webhookUrl: supabaseUrl + '/functions/v1/mollie-webhook',
       appRekenen: env('APP_REKENEN_URL'),
       appTaal: env('APP_TAAL_URL'),
+      appWoordjes: Deno.env.get('APP_WOORDJES_URL') || 'https://groefsema1984.github.io/WoordjesopNiveau/',
       origins: env('TOEGESTANE_ORIGINS').split(',').map(s => s.trim()).filter(Boolean),
       emailSleutel: env('EMAIL_HASH_SLEUTEL'),
     },

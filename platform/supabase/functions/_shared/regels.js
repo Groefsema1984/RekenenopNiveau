@@ -1,4 +1,4 @@
-// Taal en Rekenen op Niveau · vaste regels van het ouderabonnement
+// Op Niveau (Rekenen, Taal, Woordjes) · vaste regels van het ouderabonnement
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 // Gewone JavaScript zonder afhankelijkheden: draait in Supabase (Deno) en in de tests (Node).
 
@@ -10,12 +10,25 @@ export const PAKKETTEN = {
   rekenen: { naam: 'Rekenen op Niveau', apps: ['rekenen'] },
   taal:    { naam: 'Taal op Niveau', apps: ['taal'] },
   combi:   { naam: 'Rekenen + Taal op Niveau', apps: ['rekenen', 'taal'] },
+  woordjes:{ naam: 'Woordjes op Niveau', apps: ['woordjes'] },
 };
 export const PRIJZEN = {
   rekenen: { maand: '2.50', jaar: '20.00' },
   taal:    { maand: '2.50', jaar: '20.00' },
   combi:   { maand: '4.00', jaar: '35.00' },
+  woordjes:{ maand: '1.50', jaar: '12.00' },
 };
+// Extra modules: bij een pakket bij te nemen, prijs per kind bovenop het pakket (dezelfde gezinskorting).
+// Woordjes op Niveau kan ook los (pakket 'woordjes'); dan is het geen extra.
+export const EXTRA = {
+  woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' },
+};
+// alleen bekende extra's, zonder dubbele, en niet de app die het pakket zelf al heeft
+export function schoonExtra(extra, pakket) {
+  const lijst = Array.isArray(extra) ? extra : typeof extra === 'string' && extra ? extra.split(',') : [];
+  const apps = PAKKETTEN[pakket] ? PAKKETTEN[pakket].apps : [];
+  return [...new Set(lijst.map(String))].filter(x => Object.prototype.hasOwnProperty.call(EXTRA, x) && !apps.includes(EXTRA[x].app)).sort();
+}
 export const PLANNEN = {
   maand: { interval: '1 month',   maanden: 1,  naam: 'per maand' },
   jaar:  { interval: '12 months', maanden: 12, naam: 'per jaar' },
@@ -25,24 +38,33 @@ export const GEZINSKORTING = [0, 0.40, 0.50, 0.60];
 export const MAX_KINDEREN = GEZINSKORTING.length;
 export const MAX_APPARATEN = 3;            // per kind per programma tegelijk gekoppeld (tegen delen met andere kinderen)
 // prijs per kind in centen, met de korting voor het n-de kind (n vanaf 1)
-export function prijsPerKind(pakket, plan, n) {
-  return Math.round(Math.round(parseFloat(PRIJZEN[pakket][plan]) * 100) * (1 - GEZINSKORTING[n - 1]));
+export function prijsPerKind(pakket, plan, n, extra = []) {
+  const basis = Math.round(parseFloat(PRIJZEN[pakket][plan]) * 100) + schoonExtra(extra, pakket).reduce((t, x) => t + Math.round(parseFloat(EXTRA[x][plan]) * 100), 0);
+  return Math.round(basis * (1 - GEZINSKORTING[n - 1]));
 }
 // alles wat de server over een pakket + termijn + aantal kinderen moet weten; null als de combinatie niet bestaat
-export function tarief(pakket, plan, kinderen = 1) {
+export function tarief(pakket, plan, kinderen = 1, extra = []) {
   const p = PAKKETTEN[pakket], t = PLANNEN[plan];
   if (!p || !t || !Object.prototype.hasOwnProperty.call(PAKKETTEN, pakket) || !Object.prototype.hasOwnProperty.call(PLANNEN, plan)) return null;
   const n = Math.min(MAX_KINDEREN, Math.max(1, Math.floor(Number(kinderen) || 1)));
-  let centen = 0; for (let i = 1; i <= n; i++) centen += prijsPerKind(pakket, plan, i);
-  return Object.assign({}, t, { bedrag: (centen / 100).toFixed(2), kinderen: n, pakket, pakketNaam: p.naam, apps: p.apps });
+  const ex = schoonExtra(extra, pakket);
+  let centen = 0; for (let i = 1; i <= n; i++) centen += prijsPerKind(pakket, plan, i, ex);
+  const naam = p.naam + ex.map(x => ' + ' + EXTRA[x].naam.replace(' op Niveau', '')).join('');
+  return Object.assign({}, t, { bedrag: (centen / 100).toFixed(2), kinderen: n, pakket, pakketNaam: naam, apps: p.apps.concat(ex.map(x => EXTRA[x].app)), extra: ex });
 }
 // alle bedragen die een termijn van dit pakket kan hebben (1 t/m 4 kinderen)
+// alle bedragen die een termijn van dit pakket kan hebben: 1 t/m 4 kinderen, met en zonder elk extra
+// (een termijn die net vóór het aan- of uitzetten van een extra is aangemaakt, blijft zo geldig)
 export function mogelijkeBedragen(pakket, plan) {
-  return GEZINSKORTING.map((_, i) => tarief(pakket, plan, i + 1)).filter(Boolean).map(t => t.bedrag);
+  const sets = [[]];
+  for (const x of Object.keys(EXTRA)) if (schoonExtra([x], pakket).length) for (const s of sets.slice()) sets.push(s.concat(x));
+  const uit = new Set();
+  for (const s of sets) GEZINSKORTING.forEach((_, i) => { const t = tarief(pakket, plan, i + 1, s); if (t) uit.add(t.bedrag); });
+  return [...uit];
 }
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
-export const APPS = ['rekenen', 'taal'];
+export const APPS = ['rekenen', 'taal', 'woordjes'];
 export const VOORWAARDEN_VERSIE = '2026-12-01c';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
@@ -68,7 +90,8 @@ export function datumNL(d) {
 export function toegang(ab, nu = new Date(), app) {
   if (!ab || !ab.betaald_tot) return { ok: false, status: ab ? ab.status : 'geen', tot: null };
   const pakket = PAKKETTEN[ab.pakket || 'combi'];
-  if (app && (!pakket || !pakket.apps.includes(app))) return { ok: false, status: 'niet_in_pakket', tot: null };
+  const apps = pakket ? pakket.apps.concat(schoonExtra(ab.extra, ab.pakket || 'combi').map(x => EXTRA[x].app)) : [];
+  if (app && !apps.includes(app)) return { ok: false, status: 'niet_in_pakket', tot: null };
   const tot = new Date(ab.betaald_tot);
   const grens = ab.status === 'opgezegd' ? tot : plusDagen(tot, COULANCE_DAGEN);
   const ok = ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) && nu < grens;

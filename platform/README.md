@@ -20,6 +20,7 @@ ouder (browser)  ── taalenrekenenopniveau.nl (platform/site, statisch)
                            └── Mollie: iDEAL-betaling (first) → mandaat → abonnement (startdatum na de proef)
 Mollie ── functie "mollie-webhook" (haalt de status zelf op bij Mollie, vertrouwt het bericht niet)
 kind (app) ── functie "app": koppel (code → apparaatsleutel) en sync2 (zelfde protocol als de Google Sheet-server)
+kind (Woordjes) ── functie "woordjes": foto van een woordenlijst laten lezen door Claude (alleen met Woordjes in het abonnement; foto wordt niet bewaard)
 ```
 
 | Map | Inhoud |
@@ -27,11 +28,14 @@ kind (app) ── functie "app": koppel (code → apparaatsleutel) en sync2 (zel
 | `supabase/migrations/` | Tabellen, Row Level Security, hulpfuncties, beheeroverzicht, dagelijks opruimen |
 | `supabase/functions/_shared/regels.js` | Prijzen, proefduur, toegangsregel, codes, samenvoegen van voortgang |
 | `supabase/functions/_shared/handlers.js` | Alle serverlogica (ouder, app, webhook) |
-| `supabase/functions/_shared/deps.ts` | Koppeling met Postgres, Mollie en Supabase Auth |
+| `supabase/functions/_shared/lezen.js` | Woordjes op Niveau: vraag aan Claude, antwoordschema en controle van foto en antwoord |
+| `supabase/functions/_shared/deps.ts` | Koppeling met Postgres, Mollie, Supabase Auth en Claude (Anthropic) |
 | `site/` | Basissite, ouderportaal (`account.html`), beheer (`beheer.html`), concept-voorwaarden en -privacy |
 | `tests/` | `platformtest.mjs` (database + serverlogica + nagebootste Mollie), `gezinapptest.mjs` (app in de browser), `portaaltest.mjs`, `sitetest.mjs` |
 
 Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website stuurt alleen pakket en `maand` of `jaar` mee. `site/js/tarieven.js` is een kopie om te tonen; platformtest controleert dat die gelijk is.
+
+**Woordjes op Niveau** (app in repo WoordjesopNiveau) kan op twee manieren: als los pakket `woordjes` (€1,50 per maand of €12 per jaar per kind) of als extra bij Rekenen, Taal of Rekenen + Taal (kolom `abonnementen.extra`, zelfde bedragen erbovenop, met gezinskorting). De ouder zet het extra aan of uit in het portaal (actie `extra`); het is meteen te gebruiken en de incasso past zich aan vanaf de volgende afschrijving. Foto's lezen: hooguit 40 per kind per dag en 3000 in totaal per dag (kostenrem). Zonder `ANTHROPIC_API_KEY` leest de app de foto in de browser (Tesseract).
 
 ## Beveiliging in het kort
 
@@ -47,7 +51,7 @@ Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website st
 
 ```
 npm install --no-save @electric-sql/pglite@0.2.17 playwright@1.49.1
-node platform/tests/platformtest.mjs                 # 320 controles
+node platform/tests/platformtest.mjs                 # 414 controles
 python3 -m http.server 8765 --bind 127.0.0.1 &       # in de map van de app
 node platform/tests/gezinapptest.mjs rekenen         # of: taal (dan taalopniveau op 8765 serveren)
 python3 -m http.server 8766 --bind 127.0.0.1 --directory platform/site &
