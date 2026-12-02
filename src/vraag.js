@@ -241,7 +241,7 @@ function foutAnalyseVraag(ld,v,r){
   f=f.filter((x,i)=>!zelfde(x[0],juist)&&f.findIndex(y=>schoon(y[1])===schoon(x[1]))===i);
   if(!f.length) return {vraag:'Welke stap uit de uitwerking is het belangrijkst om niet te vergeten?',opties:[schoon(ld.stappen(v).slice(-2)[0][0]).slice(0,120),'Het antwoord netjes afronden op hele getallen.','De getallen uit de vraag optellen.']};
   const k=r.pick(f); const eh=typeof ld.eenheid==='string'?ld.eenheid:'';
-  const waarde=(eh==='€'?'€ ':'')+nl(rondaf(k[0],4))+(eh&&eh!=='€'?' '+eh:'');
+  const waarde=eh==='€'?eur(k[0]):nl(rondaf(k[0],Math.abs(k[0])<1?4:2))+(eh&&eh!=='€'?(eh==='%'||eh==='°'?'':' ')+eh:'');
   const andere=f.filter(x=>x!==k).map(x=>schoon(x[1]));
   const vul=['Er ging niets mis: dat antwoord is ook goed.','Je mag het antwoord alleen schatten, dus het maakt niet uit.','Er is alleen een tikfout gemaakt bij het overschrijven.'];
   return {vraag:`Stel: je komt bij deze opgave op ${waarde}. Welke denkfout heb je dan gemaakt?`,opties:[schoon(k[1])].concat(andere.slice(0,2)).concat(vul).slice(0,3)};

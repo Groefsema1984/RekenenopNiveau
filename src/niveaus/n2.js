@@ -57,9 +57,9 @@ L({id:'V2.procent',niv:6,dom:'V',sub:'procent',naam:'Procent van een aantal',ver
   gen(r){ let p,y; do{ p=r.pick([5,15,20,30,35,40,45,60,65,75,80]); y=r.int(4,30)*20 }while((y*p)%100!==0); return {p,y,c:r.pick([['Van de','leerlingen op school komt','met de fiets. Hoeveel leerlingen zijn dat?'],['Een filmpje heeft','views. Van de kijkers kijkt','het tot het einde. Hoeveel kijkers zijn dat?'],['Bij een sporttoernooi doen','spelers mee;','is jonger dan 14. Hoeveel spelers zijn dat?']])} },
   vraag:v=>`${v.c[0]} ${nl(v.y)} ${v.c[1]} ${v.p}% ${v.c[2]}`,
   antw:v=>v.y*v.p/100,
-  stappen:v=>[st(`100% = ${nl(v.y)}`,v.y),st(`10% = ${nl(v.y)} : 10 = ${nl(v.y/10)}`,v.y/10),st(`${v.p}% = ${v.p/10} × ${nl(v.y/10)} = ${nl(v.y*v.p/100)}`,v.y*v.p/100)],
+  stappen:v=>[st(`100% = ${nl(v.y)}`,v.y),st(`10% = ${nl(v.y)} : 10 = ${nl(v.y/10)}`,v.y/10),st(`${v.p}% = ${nl(v.p/10)} × ${nl(v.y/10)} = ${nl(v.y*v.p/100)}`,v.y*v.p/100)],
   tabel:v=>({kop:['Procent','Aantal'],rijen:[[100,v.y],[10,v.y/10],[5,v.y/20],[v.p,v.y*v.p/100]],leeg:[[1,1],[3,1]]}),
-  fouten:v=>[[v.p,'Procent is een deel van het geheel. Reken uit hoeveel '+v.p+'% van '+v.y+' is.'],[v.y-v.y*v.p/100,'Dat is het andere deel (100% − '+v.p+'%).'],[v.y/v.p,'Je deelde door het percentage. Reken via 10% of 1%.']],
+  fouten:v=>[[v.p,'Procent is een deel van het geheel. Reken uit hoeveel '+v.p+'% van '+v.y+' is.'],[v.y-v.y*v.p/100,'Dat is het andere deel (100% − '+v.p+'%).'],[rondaf(v.y/v.p,1),'Je deelde door het percentage. Reken via 10% of 1%.']],
   anders:v=>({tekst:`Gebruik een strook van 100%. Verdeel hem in stukjes van 10%. Eén stukje is ${nl(v.y/10)}.`,svg:FIG.balk([{w:v.p,label:`${v.p}% = ${nl(v.y*v.p/100)}`,k:'b'},{w:100-v.p,label:'',k:'zacht'}],`100% = ${nl(v.y)}`)})
 });
 L({id:'V2.schaal',niv:6,dom:'V',sub:'schaal',naam:'Schaal op een kaart',

@@ -177,8 +177,8 @@ L({id:'V02.keerverdelen',niv:2,dom:'V',sub:'vtabel',naam:'Verdelen met de tafels
 });
 L({id:'V02.prijs',niv:2,dom:'V',sub:'vtabel',naam:'Hoeveel kost het samen?',
   uitleg:'Weet je wat één ding kost, dan doe je keer het aantal. Een tabel helpt: 1 → 3 euro, 4 → 12 euro.',
-  gen(r){ const p=r.int(2,9),n=r.int(2,6); return {p,n,d:r.pick(['ijsjes','kaartjes voor de kinderboerderij','ballonnen','stickervellen'])} },
-  vraag:v=>`Eén van de ${v.d} kost € ${v.p}. Je koopt er ${v.n}. Hoeveel euro betaal je?`,
+  gen(r){ const p=r.int(2,9),n=r.int(2,6); return {p,n,d:r.pick(['ijsje','kaartje voor de kinderboerderij','ballon','stickervel'])} },
+  vraag:v=>`Eén ${v.d} kost € ${v.p}. Je koopt er ${v.n}. Hoeveel euro betaal je?`,
   antw:v=>v.p*v.n, eenheid:'€',
   tabel:v=>({kop:['aantal','euro'],rijen:[[1,v.p],[v.n,v.p*v.n]],leeg:[[1,1]]}),
   stappen:v=>[st(`1 kost € ${v.p}`,v.p),st(`${v.n} × ${v.p} = ${v.p*v.n}`,v.p*v.n)],
@@ -246,7 +246,7 @@ L({id:'G03.cijferen',niv:3,dom:'G',sub:'bewerkingen',naam:'Optellen en aftrekken
 });
 L({id:'G03.keer',niv:3,dom:'G',sub:'bewerkingen',naam:'Keer met grotere getallen',
   uitleg:'Splits het grote getal: 6 × 23 = 6 × 20 + 6 × 3 = 120 + 18 = 138.',
-  gen(r){ return {a:r.int(3,9),b:r.int(12,49),c:r.pick([['rijen van','stoelen in de aula'],['dozen met','potloden'],['weken met','minuten zwemles'],['tafels met','kinderen']])} },
+  gen(r){ return {a:r.int(3,9),b:r.int(12,49),c:r.pick([['rijen van','stoelen in de aula'],['dozen met elk','potloden'],['weken met elk','minuten zwemles'],['bussen met elk','kinderen']])} },
   vraag:v=>`Er zijn ${v.a} ${v.c[0]} ${v.b} ${v.c[1].split(' ')[0]}. Hoeveel ${v.c[1].split(' ')[0]} zijn dat samen?`,
   antw:v=>v.a*v.b,
   stappen:v=>[st(`${v.a} × ${Math.floor(v.b/10)*10} = ${v.a*Math.floor(v.b/10)*10}`,v.a*Math.floor(v.b/10)*10),st(`${v.a} × ${v.b%10} = ${v.a*(v.b%10)}`,v.a*(v.b%10)),st(`Samen ${v.a*v.b}`,v.a*v.b)],
@@ -357,7 +357,7 @@ L({id:'G04.breukvan',niv:4,dom:'G',sub:'breuken',naam:'Een breuk van een aantal'
   fig:v=>FIG.strook(v.t,v.n,`${v.tot} ${v.m} in ${v.n} gelijke stukken`),
   antw:v=>v.tot/v.n*v.t,
   stappen:v=>[st(`1 stuk: ${v.tot} : ${v.n} = ${v.tot/v.n}`,v.tot/v.n),st(`${v.t} stuk${v.t>1?'ken':''}: ${v.t} × ${v.tot/v.n} = ${v.tot/v.n*v.t}`,v.tot/v.n*v.t)],
-  fouten:v=>[[v.tot/v.n,v.t>1?'Dat is 1 stuk. Je hebt er '+v.t+' nodig.':'Bijna.'],[v.tot/v.t,'Je deelde door de teller. Deel door de noemer: '+v.n+' stukken.'],[v.tot-v.t,'Je trok de teller eraf.']].filter(x=>x[0]!==v.tot/v.n*v.t),
+  fouten:v=>[[v.tot/v.n,v.t>1?'Dat is 1 stuk. Je hebt er '+v.t+' nodig.':'Bijna.'],[rondaf(v.tot/v.t,1),'Je deelde door de teller. Deel door de noemer: '+v.n+' stukken.'],[v.tot-v.t,'Je trok de teller eraf.']].filter(x=>x[0]!==v.tot/v.n*v.t),
   anders:v=>`Teken ${v.n} vakjes. Verdeel de ${v.tot} ${v.m} eerlijk: ${v.tot/v.n} per vakje. Kleur ${v.t} vakje${v.t>1?'s':''}.`
 });
 L({id:'V04.schaal',niv:4,dom:'V',sub:'schaal',naam:'Plattegrond: 1 cm is ... meter',
@@ -401,7 +401,7 @@ L({id:'M04.opp',niv:4,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een rechthoe
 });
 L({id:'M04.liter',niv:4,dom:'M',sub:'inhoud',naam:'Liters en bekers',
   uitleg:'Hoeveel bekers kun je vullen? Zet alles in dezelfde maat (ml) en deel.',
-  gen(r){ const b=r.pick([100,125,200,250]); const l=r.pick([1,1.5,2]); return {b,l} },
+  gen(r){ let b,l; do{ b=r.pick([100,125,200,250]); l=r.pick([1,1.5,2]) }while((l*1000)%b!==0); return {b,l} },
   vraag:v=>`Je hebt ${nl(v.l)} liter limonade. In een beker gaat ${v.b} ml. Hoeveel bekers kun je vullen?`,
   antw:v=>v.l*1000/v.b,
   stappen:v=>[st(`${nl(v.l)} liter = ${v.l*1000} ml`,v.l*1000),st(`${v.l*1000} : ${v.b} = ${v.l*1000/v.b}`,v.l*1000/v.b)],
@@ -411,7 +411,7 @@ L({id:'M04.liter',niv:4,dom:'M',sub:'inhoud',naam:'Liters en bekers',
 L({id:'B04.lijn',niv:4,dom:'B',sub:'grafieken',naam:'Een lijngrafiek aflezen',
   uitleg:'Een lijngrafiek laat zien hoe iets verandert. Zoek het tijdstip op de onderste as en ga recht omhoog naar de lijn.',
   gen(r){ const t=[8,10,12,14,16]; let w=[r.pick([14,16,18])]; for(let i=1;i<5;i++) w.push(w[i-1]+r.pick([-2,0,2,2,4])); if(new Set(w).size<2) w[4]+=2; let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[i]===w[j]); return {t,w,i,j,s:r.pick(['een','verschil'])} },
-  vraag:v=>v.s==='een'?`De grafiek laat de temperatuur op een zomerdag in de speeltuin zien. Hoe warm was het om ${v.t[v.i]}:00 uur?`:`Hoeveel graden scheelde het tussen ${v.t[v.i]}:00 en ${v.t[v.j]}:00 uur?`,
+  vraag:v=>v.s==='een'?`De grafiek laat de temperatuur op een zomerdag in de speeltuin zien. Hoe warm was het om ${v.t[v.i]}:00 uur?`:`Hoeveel graden scheelde het tussen ${v.t[Math.min(v.i,v.j)]}:00 en ${v.t[Math.max(v.i,v.j)]}:00?`,
   fig:v=>FIG.grafiek([{punten:v.t.map((x,k)=>[x,v.w[k]])}],{xmin:8,xmax:16,xs:2,ymin:10,ymax:Math.max(...v.w)+2,ys:2,xl:'uur',yl:'°C'}),
   antw:v=>v.s==='een'?v.w[v.i]:Math.abs(v.w[v.i]-v.w[v.j]), eenheid:'graden',
   stappen:v=>v.s==='een'?[st(`Om ${v.t[v.i]}:00 → ${v.w[v.i]} °C`,v.w[v.i])]:[st(`${v.w[v.i]} en ${v.w[v.j]}`),st(`Verschil ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))],

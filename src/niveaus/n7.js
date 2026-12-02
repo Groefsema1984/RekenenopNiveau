@@ -132,7 +132,7 @@ L({id:'B7.expformule',niv:11,dom:'B',sub:'formules',naam:'Exponentiële formules
   vraag:v=>v.zin.replace('{b}',v.b).replace('{g}',nl(v.g)).replace('{t}',v.t),
   antw:v=>rondaf(v.b*v.g**v.t,v.d),
   stappen:v=>[st(`Eerst de macht: ${nl(v.g)}${SUP(v.t)} ≈ ${nl(rondaf(v.g**v.t,4))}`,rondaf(v.g**v.t,4)),st(`Dan keer ${v.b}: ${v.b} × ${nl(rondaf(v.g**v.t,4))} ≈ ${nl(rondaf(v.b*v.g**v.t,v.d))}`,rondaf(v.b*v.g**v.t,v.d))],
-  fouten:v=>[[rondaf(v.b*v.g*v.t,v.d),'Je vermenigvuldigde met '+v.t+'. Maar t is de exponent: '+v.t+' keer met '+nl(v.g)+' vermenigvuldigen.'],[rondaf(Math.min((v.b*v.g)**v.t,1e12),v.d),'Je deed eerst '+v.b+' × '+nl(v.g)+' en daarna de macht. De macht hoort alleen bij '+nl(v.g)+'.'],[rondaf(v.b*v.g**(v.t-1),v.d),'Bij t = 0 heb je de beginwaarde. Tel de stappen vanaf 0.']],
+  fouten:v=>[[rondaf(v.b*v.g*v.t,v.d),'Je vermenigvuldigde met '+v.t+'. Maar t is de exponent: '+v.t+' keer met '+nl(v.g)+' vermenigvuldigen.'],[rondaf((v.b*v.g)**v.t,v.d),'Je deed eerst '+v.b+' × '+nl(v.g)+' en daarna de macht. De macht hoort alleen bij '+nl(v.g)+'.'],[rondaf(v.b*v.g**(v.t-1),v.d),'Bij t = 0 heb je de beginwaarde. Tel de stappen vanaf 0.']].filter(x=>x[0]<1e9),
   anders:v=>({tekst:'Maak een tabel: elke tijdstap × '+nl(v.g)+'.',tabel:{kop:['t',v.L],rijen:Array.from({length:v.t+1},(_,i)=>[i,nl(rondaf(v.b*v.g**i,2))])}}),
   v3:v=>({vraag:`In de formule ${v.L} = ${v.b} × ${nl(v.g)}<sup>t</sup>: wat betekenen ${v.b} en ${nl(v.g)}?`,
     goed:`${v.b} is de hoeveelheid bij t = 0 (de beginwaarde). ${nl(v.g)} is de groeifactor: ${v.e==='dagen'?'elke dag':'elk uur'} wordt het ${nl(v.g)} keer zo veel, dus ${v.g>1?nl(rondaf((v.g-1)*100,2))+'% erbij':nl(rondaf((1-v.g)*100,2))+'% eraf'}.`,
