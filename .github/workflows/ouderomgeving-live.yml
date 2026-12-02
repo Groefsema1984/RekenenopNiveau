@@ -63,7 +63,7 @@ jobs:
           APP_ENGELS_URL: ${{ vars.APP_ENGELS_URL || 'https://engelsopniveau.nl' }}
           APP_GESCHIEDENIS_URL: ${{ vars.APP_GESCHIEDENIS_URL || 'https://geschiedenisopniveau.nl' }}
           APP_TOPO_URL: ${{ vars.APP_TOPO_URL || 'https://topoopniveau.nl' }}
-          TOEGESTANE_ORIGINS: ${{ vars.TOEGESTANE_ORIGINS || 'https://taalenrekenenopniveau.nl,https://www.taalenrekenenopniveau.nl,https://rekenenopniveau.nl,https://www.rekenenopniveau.nl,https://taal-op-niveau.nl,https://www.taal-op-niveau.nl,https://engelsopniveau.nl,https://www.engelsopniveau.nl,https://geschiedenisopniveau.nl,https://www.geschiedenisopniveau.nl,https://topoopniveau.nl,https://www.topoopniveau.nl,https://groefsema1984.github.io' }}
+          TOEGESTANE_ORIGINS: ${{ vars.TOEGESTANE_ORIGINS || 'https://taalenrekenenopniveau.nl,https://www.taalenrekenenopniveau.nl,https://rekenenopniveau.nl,https://www.rekenenopniveau.nl,https://taal-op-niveau.nl,https://www.taal-op-niveau.nl,https://engelsopniveau.nl,https://www.engelsopniveau.nl,https://geschiedenisopniveau.nl,https://www.geschiedenisopniveau.nl,https://topoopniveau.nl,https://www.topoopniveau.nl,https://woordjesopniveau.nl,https://www.woordjesopniveau.nl,https://op-niveau.nl,https://www.op-niveau.nl,https://groefsema1984.github.io' }}
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           paren=("EMAIL_HASH_SLEUTEL=$EMAIL_HASH_SLEUTEL" "SITE_URL=$SITE_URL" "APP_REKENEN_URL=$APP_REKENEN_URL" "APP_TAAL_URL=$APP_TAAL_URL" "APP_WOORDJES_URL=$APP_WOORDJES_URL" "APP_ENGELS_URL=$APP_ENGELS_URL" "APP_GESCHIEDENIS_URL=$APP_GESCHIEDENIS_URL" "APP_TOPO_URL=$APP_TOPO_URL" "WOORDJES_MODEL=$WOORDJES_MODEL" "TOEGESTANE_ORIGINS=$TOEGESTANE_ORIGINS")
