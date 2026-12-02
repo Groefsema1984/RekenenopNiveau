@@ -4,8 +4,11 @@
 # Handmatig: kies 'proef' (rekent alles uit, verstuurt niets), 'een' (alleen naar het adres in het veld) of 'alle'.
 name: Weekoverzicht ouders
 on:
+  # Sanders keuze: zondag 17:00 Nederlandse tijd. GitHub rekent in UTC, daarom twee tijden;
+  # de stap hieronder laat alleen de run door waarbij het in Nederland 17 uur is.
   # schedule:
-  #   - cron: '0 15 * * 0'   # zondag 16:00 (winter) / 17:00 (zomer) Nederlandse tijd
+  #   - cron: '0 15 * * 0'   # 17:00 zomertijd
+  #   - cron: '0 16 * * 0'   # 17:00 wintertijd
   workflow_dispatch:
     inputs:
       soort:
@@ -27,6 +30,7 @@ jobs:
           ADRES: ${{ github.event.inputs.adres }}
         run: |
           set -euo pipefail
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Amsterdam date +%H)" != "17" ]; then echo "Niet 17 uur in Nederland, overslaan"; exit 0; fi
           if [ -n "$ADRES" ]; then echo "::add-mask::$ADRES"; fi
           TOKEN=$(printf '%s' 'weekmail-cron' | openssl dgst -sha256 -hmac "$SLEUTEL" -hex | sed 's/^.*= //')
           echo "::add-mask::$TOKEN"
