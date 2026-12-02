@@ -41,6 +41,7 @@ async function laad() {
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
     tekenStappen(); tekenAbonnement(); tekenKinderen();
+    $('#weekmail').checked = st.weekmail !== false;
   } catch (e) { melding(e.message, true); }
 }
 
@@ -241,6 +242,11 @@ async function exporteer() {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   } catch (e) { melding(e.message, true); }
 }
+async function weekmailZetten() {
+  const aan = $('#weekmail').checked;
+  try { await functie('ouder', { actie: 'weekmail', aan }); melding(aan ? 'U krijgt voortaan elke week een overzicht.' : 'U krijgt geen weekoverzicht meer.'); }
+  catch (e) { $('#weekmail').checked = !aan; melding(e.message, true); }
+}
 async function verwijder() {
   if ($('#bevestig').value.trim() !== 'VERWIJDER') return melding('Typ VERWIJDER om te bevestigen.', true);
   try { await functie('ouder', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); await sb.auth.signOut(); alert('Uw account en alle gegevens zijn verwijderd.'); location.href = './'; }
@@ -262,6 +268,7 @@ async function verwijder() {
   $('#kindAnnuleer').onclick = () => toon('#fKind', false);
   $('#fKind').addEventListener('submit', bewaarKind);
   $('#export').onclick = exporteer;
+  $('#weekmail').onchange = weekmailZetten;
   $('#verwijder').onclick = verwijder;
   $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; clearInterval(klok); };
   $('#kpKopieer').onclick = () => navigator.clipboard.writeText($('#kpLink').href).then(() => melding('Link gekopieerd.'));

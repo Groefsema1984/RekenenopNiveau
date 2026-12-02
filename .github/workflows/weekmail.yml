@@ -1,0 +1,42 @@
+# Wekelijkse voortgangsmail voor ouders. Roept de serverfunctie 'weekmail' aan met een sleutel die
+# uit EMAIL_HASH_SLEUTEL wordt afgeleid (dezelfde berekening als cronSleutel() in de functie).
+# Het vaste schema staat nog UIT: eerst Sanders akkoord, daarna de twee regels onder 'schedule' aanzetten.
+# Handmatig: kies 'proef' (rekent alles uit, verstuurt niets), 'een' (alleen naar het adres in het veld) of 'alle'.
+name: Weekoverzicht ouders
+on:
+  # schedule:
+  #   - cron: '0 15 * * 0'   # zondag 16:00 (winter) / 17:00 (zomer) Nederlandse tijd
+  workflow_dispatch:
+    inputs:
+      soort:
+        description: 'proef, een of alle'
+        required: true
+        default: proef
+      adres:
+        description: 'Alleen bij "een": het e-mailadres van de ouder'
+        required: false
+jobs:
+  versturen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Weekoverzicht versturen
+        env:
+          SLEUTEL: ${{ secrets.EMAIL_HASH_SLEUTEL }}
+          REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SOORT: ${{ github.event.inputs.soort || 'alle' }}
+          ADRES: ${{ github.event.inputs.adres }}
+        run: |
+          set -euo pipefail
+          if [ -n "$ADRES" ]; then echo "::add-mask::$ADRES"; fi
+          TOKEN=$(printf '%s' 'weekmail-cron' | openssl dgst -sha256 -hmac "$SLEUTEL" -hex | sed 's/^.*= //')
+          echo "::add-mask::$TOKEN"
+          case "$SOORT" in
+            proef) BODY='{"proef":true}' ;;
+            een)   [ -n "$ADRES" ] || { echo "::error::Vul een adres in"; exit 1; }; BODY=$(jq -cn --arg a "$ADRES" '{alleen:$a}') ;;
+            alle)  BODY='{}' ;;
+            *)     echo "::error::Kies proef, een of alle"; exit 1 ;;
+          esac
+          # alleen aantallen tonen, nooit adressen (deze repository is openbaar)
+          curl -sS --fail-with-body -X POST "https://$REF.supabase.co/functions/v1/weekmail" \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d "$BODY" \
+            | jq '{ok, verstuurd, overgeslagen, mislukt}'

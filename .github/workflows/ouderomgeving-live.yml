@@ -54,6 +54,7 @@ jobs:
           MOLLIE_API_KEY: ${{ secrets.MOLLIE_API_KEY }}
           EMAIL_HASH_SLEUTEL: ${{ secrets.EMAIL_HASH_SLEUTEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          POSTMARK_TOKEN: ${{ secrets.POSTMARK_TOKEN }}
           APP_WOORDJES_URL: ${{ vars.APP_WOORDJES_URL || 'https://groefsema1984.github.io/WoordjesopNiveau/' }}
           WOORDJES_MODEL: ${{ vars.WOORDJES_MODEL || 'claude-opus-5-5' }}
           SITE_URL: ${{ vars.SITE_URL || 'https://taalenrekenenopniveau.nl' }}
@@ -69,6 +70,8 @@ jobs:
           if [ -n "$MOLLIE_API_KEY" ]; then paren+=("MOLLIE_API_KEY=$MOLLIE_API_KEY"); else echo "::warning::MOLLIE_API_KEY ontbreekt nog: betalen werkt pas na het invullen en opnieuw uitrollen"; fi
           # zonder Anthropic-sleutel werkt Woordjes op Niveau gewoon, alleen leest de app foto's dan in de browser (minder nauwkeurig)
           if [ -n "$ANTHROPIC_API_KEY" ]; then paren+=("ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY"); else echo "::warning::ANTHROPIC_API_KEY ontbreekt nog: Woordjes op Niveau leest foto's dan alleen in de browser"; fi
+          # zonder Postmark-sleutel gaat er geen weekoverzicht de deur uit
+          if [ -n "$POSTMARK_TOKEN" ]; then paren+=("POSTMARK_TOKEN=$POSTMARK_TOKEN"); else echo "::warning::POSTMARK_TOKEN ontbreekt nog: het weekoverzicht voor ouders wordt niet verstuurd"; fi
           if supabase secrets set --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
           supabase secrets set "${doel[@]}" "${paren[@]}"
       - name: Serverfuncties uitrollen
@@ -76,4 +79,4 @@ jobs:
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           if supabase functions deploy --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
-          supabase functions deploy ouder app mollie-webhook woordjes "${doel[@]}"
+          supabase functions deploy ouder app mollie-webhook woordjes weekmail "${doel[@]}"

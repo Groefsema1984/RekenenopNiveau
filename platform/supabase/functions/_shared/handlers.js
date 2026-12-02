@@ -99,6 +99,7 @@ export function ouderHandler(deps) {
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
       case 'export':     return exporteer(deps, wie);
+      case 'weekmail':   return weekmailZetten(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -118,7 +119,15 @@ async function status(deps, wie) {
     proefMogelijk: !(await proefAlGehad(q, deps, wie.id, wie.email)),
     prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, korting: GEZINSKORTING },
     voorwaarden: VOORWAARDEN_VERSIE,
+    weekmail: ((await q('select weekmail from public.ouders where id = $1', [wie.id]))[0] || { weekmail: true }).weekmail !== false,
   };
+}
+
+// wekelijkse voortgangsmail aan of uit
+async function weekmailZetten(deps, wie, d) {
+  if (typeof d.aan !== 'boolean') throw new Fout('Geef aan of u het weekoverzicht wilt ontvangen.');
+  await deps.db.q('update public.ouders set weekmail = $2 where id = $1', [wie.id, d.aan]);
+  return { weekmail: d.aan };
 }
 
 async function start(deps, wie, d) {
@@ -261,7 +270,7 @@ async function exporteer(deps, wie) {
   return {
     export: {
       gemaakt: deps.nu().toISOString(),
-      account: { email: wie.email, ...(await q('select aangemaakt, voorwaarden_versie, voorwaarden_akkoord, proef_gebruikt from public.ouders where id = $1', [id]))[0] },
+      account: { email: wie.email, ...(await q('select aangemaakt, voorwaarden_versie, voorwaarden_akkoord, proef_gebruikt, weekmail, weekmail_laatst from public.ouders where id = $1', [id]))[0] },
       abonnement: await abonnementVan(q, id),
       betalingen: await q('select mollie_id, soort, pakket, plan, bedrag, status, aangemaakt, betaald_op from public.betalingen where ouder_id = $1 order by aangemaakt', [id]),
       kinderen: await q(`select k.id, k.naam, k.groep, k.aangemaakt,
