@@ -90,7 +90,7 @@ function tekenAbonnement() {
     if (ab.status === 'wacht_op_betaling') h += '<p class="concept" aria-live="polite"><b>Even geduld, we controleren uw betaling.</b> Deze pagina werkt zichzelf bij zodra de betaling binnen is; dat duurt meestal een paar seconden. U hoeft niets te doen. <button class="knop zacht klein" id="vernieuw">Nu controleren</button></p>';
     if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 40% korting, 3e 50%, 4e 60%).</p>`;
     // Woordjes, Engels, Geschiedenis of Topo op Niveau erbij nemen of stoppen (niet bij het pakket van die app zelf)
-    if (loopt) for (const x of Object.keys(EXTRA_INFO)) if (pk !== x && p.extra && p.extra[x]) {
+    if (loopt) for (const x of Object.keys(EXTRA_INFO)) if (pk !== x && p.extra && p.extra[x] && (zichtbaar(x) || ex.includes(x))) {
       const aan = ex.includes(x), plus = euroC(gezinsprijs(pk, ab.plan, n, p, [x]).totaal - gezinsprijs(pk, ab.plan, n, p).totaal), I = EXTRA_INFO[x];
       h += aan
         ? `<p class="klein"><b>${EXTRA_NAAM[x]}</b> staat aan. <button class="knop zacht klein extraKnop" data-module="${x}" data-aan="0">${I.kort} stoppen</button><br><span class="zacht">Stopt u, dan is de volgende afschrijving ${plus} lager.</span></p>`
@@ -102,13 +102,13 @@ function tekenAbonnement() {
   }
   if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
-    const kPakket = (ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'combi', kPlan = (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
+    const kPakket = [(ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'combi'].map(x => zichtbaar(x) || (ab && ab.status === 'achterstand') ? x : 'combi')[0], kPlan = (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
     const prijsVan = (id, plan) => euroC(gezinsprijs(id, plan, n, p).totaal);
     h += `<p>${proef ? `<b>Probeer het ${p.proef.dagen} dagen gratis.</b> Kies wat er daarna gebeurt:` : 'Kies uw abonnement:'}</p>
       ${geenKind ? '<p class="concept">Voeg eerst hieronder bij "Kinderen" uw kind toe. Daarna kunt u starten.</p>' : ''}
       <p class="label">Pakket <span class="zacht klein">(prijs voor ${kinderTekst(n)}${n > 1 ? ', met gezinskorting' : ''})</span></p>
-      ${Object.entries(PAKKET).filter(([id]) => p.pakketten && p.pakketten[id]).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
-      ${Object.keys(EXTRA_INFO).filter(x => p.extra && p.extra[x]).map(x => `<label class="vink extraRij${kPakket === x ? ' verborgen' : ''}" data-module="${x}"><input type="checkbox" class="vExtra" value="${x}" ${(KEUZE.extra || (ab && ab.status === 'achterstand' ? extraVan(ab) : [])).includes(x) ? 'checked' : ''}> <span><b>${EXTRA_NAAM[x]} erbij</b>: ${euroC(gezinsprijs('combi', 'maand', n, p, [x]).totaal - gezinsprijs('combi', 'maand', n, p).totaal)} per maand of ${euroC(gezinsprijs('combi', 'jaar', n, p, [x]).totaal - gezinsprijs('combi', 'jaar', n, p).totaal)} per jaar extra. <span class="zacht klein">${EXTRA_INFO[x].uitleg}.</span></span></label>`).join('')}
+      ${Object.entries(PAKKET).filter(([id]) => p.pakketten && p.pakketten[id] && zichtbaar(id)).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
+      ${Object.keys(EXTRA_INFO).filter(x => p.extra && p.extra[x] && zichtbaar(x)).map(x => `<label class="vink extraRij${kPakket === x ? ' verborgen' : ''}" data-module="${x}"><input type="checkbox" class="vExtra" value="${x}" ${(KEUZE.extra || (ab && ab.status === 'achterstand' ? extraVan(ab) : [])).includes(x) ? 'checked' : ''}> <span><b>${EXTRA_NAAM[x]} erbij</b>: ${euroC(gezinsprijs('combi', 'maand', n, p, [x]).totaal - gezinsprijs('combi', 'maand', n, p).totaal)} per maand of ${euroC(gezinsprijs('combi', 'jaar', n, p, [x]).totaal - gezinsprijs('combi', 'jaar', n, p).totaal)} per jaar extra. <span class="zacht klein">${EXTRA_INFO[x].uitleg}.</span></span></label>`).join('')}
       <p class="label">Betalen</p>
       <label class="vink"><input type="radio" name="plan" value="maand" ${kPlan === 'maand' ? 'checked' : ''}> <span><b>Per maand</b>, elke maand opzegbaar</span></label>
       <label class="vink"><input type="radio" name="plan" value="jaar" ${kPlan === 'jaar' ? 'checked' : ''}> <span><b>Per jaar</b>, voordeliger. Opzeggen kan altijd, maar het betaalde jaarbedrag wordt niet terugbetaald.</span></label>
