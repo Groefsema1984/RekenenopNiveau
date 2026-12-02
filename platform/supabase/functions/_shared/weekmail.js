@@ -10,6 +10,7 @@ import { PAKKETTEN, EXTRA, schoonExtra, toegang, hmac, gelijk } from './regels.j
 
 export const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', woordjes: 'Woordjes op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau' };
 const DAG_MS = 864e5;
+export const VOORBEELD_ADRES = 'info@taalenrekenenopniveau.nl';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const dagVan = t => new Date(t).toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam' });
@@ -162,7 +163,12 @@ export function weekmailHandler(deps) {
     const sleutel = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     if (!gelijk(sleutel, await cronSleutel(deps.cfg.emailSleutel))) return new Response(JSON.stringify({ ok: false }), { status: 401 });
     let d = {}; try { d = await req.json(); } catch { d = {}; }
-    const r = await verstuurWeekmails(deps, { alleenEmail: d.alleen ? String(d.alleen) : null, proef: d.proef === true });
+    const r = await verstuurWeekmails(deps, { alleenEmail: d.alleen ? String(d.alleen) : null, proef: d.proef === true || d.voorbeeld === true });
+    // voorbeeld: de eerste mail van de proef gaat naar het eigen info-adres (nooit naar een ouder), om te bekijken hoe hij eruitziet
+    if (d.voorbeeld === true && r.voorbeeld) {
+      await deps.stuurMail({ naar: VOORBEELD_ADRES, onderwerp: '[Voorbeeld] ' + r.voorbeeld.onderwerp, html: r.voorbeeld.html, tekst: r.voorbeeld.tekst, uitLink: deps.cfg.site + '/account.html' });
+      r.verstuurd = 1;
+    }
     return new Response(JSON.stringify(Object.assign({ ok: true }, r, { voorbeeld: r.voorbeeld ? { onderwerp: r.voorbeeld.onderwerp } : null })), { headers: { 'Content-Type': 'application/json' } });
   };
 }

@@ -67,6 +67,11 @@ gelijk((await roep({}, 'fout')).status, 401, 'zonder juiste sleutel: geweigerd')
 gelijk((await F(new Request('https://x.supabase.co/functions/v1/weekmail'))).status, 405, 'GET zonder afmeldlink: niet toegestaan');
 let r = await (await roep({ proef: true }, SL)).json();
 gelijk([r.verstuurd, verstuurd.length], [2, 0], 'proef rekent uit maar verstuurt niets');
+r = await (await roep({ voorbeeld: true }, SL)).json();
+gelijk(verstuurd.map(x => x.naar), ['info@taalenrekenenopniveau.nl'], 'voorbeeld gaat alleen naar het eigen info-adres');
+ok(verstuurd[0].onderwerp.startsWith('[Voorbeeld] '), 'voorbeeld herkenbaar in onderwerp');
+ok(!(await q('select weekmail_laatst from public.ouders where id = $1', [A]))[0].weekmail_laatst, 'voorbeeld telt niet als verstuurde weekmail');
+verstuurd.length = 0;
 r = await (await roep({}, SL)).json();
 gelijk([r.verstuurd, r.mislukt, r.overgeslagen], [1, 1, 2], 'alleen lopend abonnement met kind en weekmail aan; mislukte mail geteld');
 gelijk(verstuurd.map(x => x.naar), ['a@voorbeeld.nl'], 'naar de juiste ouder');
