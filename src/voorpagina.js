@@ -29,7 +29,7 @@ const VP = {
   privacy: 'In de schoolomgeving staan alleen codes en nummers op de server, geen namen.',
   scholenKop: 'Een eigen schoolomgeving',
   startKop: 'Al een account of een kaartje van school?',
-  scholen: 'Elke school krijgt een eigen omgeving met een eigen adres en de eigen huisstijl, zoals rekenenopniveau.nl/dekerkuil. Leerlingen loggen in met een code op een kaartje. De leerkracht ziet in een dashboard hoe de groep ervoor staat, maakt werkbladen en vult IEP-uitslagen in. Op de server staan geen namen.'
+  scholen: 'Elke school krijgt een eigen omgeving met een eigen adres en de eigen huisstijl, zoals rekenenopniveau.nl/dekerkuil. Leerlingen loggen in met een code op een kaartje. De leerkracht ziet in een dashboard hoe de groep ervoor staat en maakt werkbladen. Op de server staan geen namen.'
 };
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;

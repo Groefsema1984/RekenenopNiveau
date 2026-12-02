@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'c04b36e161';
+const BOUW = 'ca66a56bb5';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -3836,7 +3836,7 @@ const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-rekenen-licht.svg" alt="Rekenen op Niveau" width="249" height="64"><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><nav class="voetlinks" aria-label="Voettekst"><a href="#" onclick="go('contact');return false">Contact</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:" · Foto's: Unsplash"}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="150" height="44"><span>© 2026 Op Niveau${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:''}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span><nav class="voetlinks" aria-label="Voettekst"><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="#" onclick="go('contact');return false">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -3866,10 +3866,11 @@ function toegankelijk(root){
   $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
 // menu voor bezoekers die niet ingelogd zijn: hetzelfde als op op-niveau.nl
-const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-ziet-het-eruit" onclick="vpNaar('zo-ziet-het-eruit');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/">Voor ouders</a><a href="#voor-scholen" onclick="vpNaar('voor-scholen');return false">Voor scholen</a>`;
+const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-ziet-het-eruit" onclick="vpNaar('zo-ziet-het-eruit');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="#voor-scholen" onclick="vpNaar('voor-scholen');return false">Voor scholen</a>`;
 function menu(){
   const m=$('#menu'); if(!m) return;
-  if(!S||!S.naam){ m.innerHTML=SCHOOL?'':OPEN_MENU(); return }
+  const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!SCHOOL?OPEN_MENU():'';
+  if(!S||!S.naam){ m.innerHTML=''; return }
   if(!S.niv){ m.innerHTML=''; return }
   const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
@@ -6030,7 +6031,7 @@ const VP = {
   privacy: 'In de schoolomgeving staan alleen codes en nummers op de server, geen namen.',
   scholenKop: 'Een eigen schoolomgeving',
   startKop: 'Al een account of een kaartje van school?',
-  scholen: 'Elke school krijgt een eigen omgeving met een eigen adres en de eigen huisstijl, zoals rekenenopniveau.nl/dekerkuil. Leerlingen loggen in met een code op een kaartje. De leerkracht ziet in een dashboard hoe de groep ervoor staat, maakt werkbladen en vult IEP-uitslagen in. Op de server staan geen namen.'
+  scholen: 'Elke school krijgt een eigen omgeving met een eigen adres en de eigen huisstijl, zoals rekenenopniveau.nl/dekerkuil. Leerlingen loggen in met een code op een kaartje. De leerkracht ziet in een dashboard hoe de groep ervoor staat en maakt werkbladen. Op de server staan geen namen.'
 };
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;

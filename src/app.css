@@ -406,15 +406,21 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .vpnavlink{font-weight:700;color:var(--ink);text-decoration:none;font-size:15px}
 .vpnavlink:hover{color:var(--knop)}
 .vpinlogknop{text-decoration:none;min-width:110px}
-/* menu voor bezoekers (zoals op-niveau.nl): De apps, Zo werkt het, Prijzen, Voor ouders, Voor scholen */
-body[data-scherm=welkom] .rij2{display:block}
-.menu:empty{display:none}
-.menu a{border-radius:999px;padding:9px 18px;font:700 15px var(--kop);color:#DCE3F5;white-space:nowrap;text-decoration:none}
-.menu a:hover{background:rgba(255,255,255,.08)}
-.topnav .vpnavlink{color:#fff}
-/* voettekst: Contact, Prijzen, Privacy, Voorwaarden op elke pagina */
-.voetlinks{display:flex;flex-wrap:wrap;gap:6px 18px}
-@media (max-width:640px){.menu{flex-wrap:wrap;gap:2px;padding-top:6px;padding-bottom:8px}.menu a{padding:6px 10px;font-size:14px}.topnav .rechts{gap:10px}.topnav .knop.vpinlogknop{min-width:0;padding:8px 12px;font-size:14px;letter-spacing:0}.topnav .logo .woordmerk{height:34px}.topnav .rij1{gap:8px}}
+/* kop voor bezoekers zoals op-niveau.nl: logo, De apps, Zo werkt het, Prijzen, Voor scholen, rechts Inloggen + Aanmelden */
+.opmenu{display:flex;gap:2px;flex-wrap:wrap;margin-left:12px}
+.opmenu:empty{display:none}
+.topnav .rij2:has(.menu:empty){display:none}
+.opmenu a{border-radius:999px;padding:8px 14px;font:700 16px var(--kop);color:#DCE3F5;white-space:nowrap;text-decoration:none}
+.opmenu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.topnav .rij1:has(.opmenu:not(:empty)) .logo .vak{display:none}
+.topnav .vpnavlink{color:#fff;font:700 16px var(--kop)}
+.topnav .rechts{gap:22px}
+/* voettekst zoals op-niveau.nl: logo, © 2026 Op Niveau, rechts Prijzen, Contact, Privacy, Voorwaarden */
+.voettekst .in{align-items:center}
+.voetlinks{display:flex;flex-wrap:wrap;gap:6px 26px;margin-left:auto}
+.voetlinks a{color:#DCE3F5;font-size:16px}
+@media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
+@media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 9px;font-size:14px}.topnav .rechts{gap:8px}.topnav .vpnavlink{font-size:15px}.topnav .knop.vpinlogknop{min-width:0;padding:8px 12px;font-size:14px;letter-spacing:0}.topnav .rij1 .logo .woordmerk{height:34px}.topnav .rij1{gap:8px}.voetlinks{margin-left:0;gap:6px 18px}}
 .vpheld.held{min-height:520px}
 .vp{display:block}
 .vpblok{padding:64px 0}

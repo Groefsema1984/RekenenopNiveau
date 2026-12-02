@@ -19,10 +19,11 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok((await p.locator('.vpschermen figcaption b').first().innerText()).startsWith('1. '),'kopjes onder Zo ziet het eruit zijn genummerd');
   ok(await p.locator('.vp a[href="https://op-niveau.nl/account.html"]').count()===1,'knop Ouderportaal bij Thuis oefenen');
   ok(await p.locator('.vp a:has-text("Meer voor ouders")').count()===1,'link Meer voor ouders blijft');
-  const menu=await p.locator('#menu').innerText();
-  ok(['De apps','Zo werkt het','Prijzen','Voor ouders','Voor scholen'].every(x=>menu.includes(x)),'menu zoals op op-niveau.nl');
+  const menu=await p.locator('.topnav .rij1 #opmenu').innerText();
+  ok(['De apps','Zo werkt het','Prijzen','Voor scholen'].every(x=>menu.includes(x))&&!menu.includes('Voor ouders'),'kop zoals op op-niveau.nl: De apps, Zo werkt het, Prijzen, Voor scholen');
+  ok(await p.evaluate(()=>{ const r=e=>document.querySelector(e).getBoundingClientRect(); return Math.abs(r('#opmenu').top-r('.vpnavlink').top)<30 }),'menu staat op dezelfde regel als Inloggen');
   const voet=await p.locator('.voettekst').innerText();
-  ok(['Contact','Prijzen','Privacy','Voorwaarden'].every(x=>voet.includes(x)),'voettekst: Contact, Prijzen, Privacy, Voorwaarden');
+  ok(/© 2026 Op Niveau/.test(voet)&&/Prijzen\s*Contact\s*Privacy\s*Voorwaarden/.test(voet),'voettekst zoals op-niveau.nl: © 2026 Op Niveau, Prijzen, Contact, Privacy, Voorwaarden');
   ok(await p.locator('.topnav .vpinlogknop[href*="aanmelden=1"]').isVisible(),'knop Aanmelden rechtsboven');
   ok(await p.locator('.topnav .vpnavlink').isVisible(),'knop Inloggen rechtsboven');
   await p.click('.topnav .vpnavlink'); await p.waitForTimeout(300);
@@ -58,7 +59,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   await pm.goto(URL); await pm.waitForTimeout(400);
   ok(await pm.evaluate(()=>document.documentElement.scrollWidth<=390),'telefoon: geen horizontale scroll');
   ok(await pm.locator('.topnav .vpnavlink').isVisible()&&await pm.locator('.topnav .vpinlogknop').isVisible(),'telefoon: Inloggen en Aanmelden rechtsboven zichtbaar');
-  ok(await pm.locator('#menu a:has-text("Voor scholen")').isVisible(),'telefoon: menu onder de knoppen');
+  ok(await pm.locator('#opmenu a:has-text("Voor scholen")').isVisible(),'telefoon: menu onder de knoppen');
   await pm.screenshot({path:'/tmp/claude-0/-home-user/7582c016-6abe-504b-b0e8-474af28eb629/scratchpad/rek-mobiel.png'});
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle voorpaginatests geslaagd'); process.exit(fouten?1:0);
