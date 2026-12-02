@@ -89,6 +89,7 @@ export function maakDeps() {
       appVerkeer: Deno.env.get('APP_VERKEER_URL') || 'https://verkeeropniveau.nl',   // domein nog niet gekozen of geregistreerd
       appTypen: Deno.env.get('APP_TYPEN_URL') || 'https://typenopniveau.nl',   // domein nog niet geregistreerd
       appNatuur: Deno.env.get('APP_NATUUR_URL') || 'https://natuurentechniekopniveau.nl',   // domein nog niet geregistreerd
+      appBurgerschap: Deno.env.get('APP_BURGERSCHAP_URL') || 'https://burgerschapopniveau.nl',   // domein nog niet geregistreerd
       origins: env('TOEGESTANE_ORIGINS').split(',').map(s => s.trim()).filter(Boolean),
       emailSleutel: env('EMAIL_HASH_SLEUTEL'),
     },
