@@ -5,7 +5,7 @@
 const VP = {
   app: 'Rekenen op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
+  basis: 'https://op-niveau.nl/',
   kop: 'Rekenen oefenen op precies het goede niveau',
   intro: 'Rekenen op Niveau is een online oefenprogramma voor leerlingen van groep 3 tot en met vwo 6. Een korte instaptoets zoekt uit wat je al kunt. Daarna oefen je precies op jouw niveau, met uitleg bij elke fout.',
   usp: ['Op jouw niveau', 'Uitleg bij elke fout', 'Klaar voor de rekentoets'],
@@ -33,14 +33,9 @@ const VP = {
 };
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
-const vpNaarInloggen = () => { try { if (location.hash !== '#inloggen') history.pushState(null, '', '#inloggen') } catch (e) {} go('inloggen') };
-const vpNaarVoorpagina = () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search) } catch (e) {} go('welkom') };
-// terugknop van de browser: van de inlogpagina terug naar de voorpagina (en weer vooruit)
-window.addEventListener('popstate', () => {
-  if (S && S.naam) return;
-  if (location.hash === '#inloggen' && scherm !== 'inloggen') go('inloggen');
-  else if (location.hash !== '#inloggen' && scherm === 'inloggen') go('welkom');
-});
+// de terugknop van de browser regelt terug.js
+const vpNaarInloggen = () => go('inloggen');
+const vpNaarVoorpagina = () => go('welkom');
 
 SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
