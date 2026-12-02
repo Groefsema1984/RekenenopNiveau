@@ -7,7 +7,7 @@ const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-rekenen-licht.svg" alt="Rekenen op Niveau" width="249" height="64"><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:" · Foto's: Unsplash"}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="150" height="44"><span>© 2026 Op Niveau${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:''}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span><nav class="voetlinks" aria-label="Voettekst"><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="#" onclick="go('contact');return false">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -20,6 +20,7 @@ function go(naam,p={}){
   const f=SCHERMEN[naam]||SCHERMEN.home; $('#app').innerHTML=f(p); menu(); profiel(); window.scrollTo(0,0);
   if(naam==='quiz') naRender();
   try{ toegankelijk($('#app')) }catch(e){}
+  try{ geschiedenis(naam,p) }catch(e){}   // terugknop van de browser (terug.js)
 }
 // Toegankelijkheid na elke render: figuren krijgen een tekstalternatief (de teksten en getallen uit de figuur),
 // feedback wordt voorgelezen door schermlezers (aria-live), invoervakken en icoonknoppen krijgen een naam.
@@ -35,9 +36,13 @@ function toegankelijk(root){
   $$('input:not([aria-label]):not([id^="r"]), select:not([aria-label]), textarea:not([aria-label])',root).forEach(x=>{ if(!x.labels||!x.labels.length) x.setAttribute('aria-label',x.id==='antw'?'Jouw antwoord':x.id==='eenh'?'Eenheid':x.placeholder||'Invulvak') });
   $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
+// menu voor bezoekers die niet ingelogd zijn: hetzelfde als op op-niveau.nl
+const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-ziet-het-eruit" onclick="vpNaar('zo-ziet-het-eruit');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="#voor-scholen" onclick="vpNaar('voor-scholen');return false">Voor scholen</a>`;
 function menu(){
   const m=$('#menu'); if(!m) return;
-  if(!S||!S.naam||!S.niv){ m.innerHTML=''; return }
+  const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!SCHOOL?OPEN_MENU():'';
+  if(!S||!S.naam){ m.innerHTML=''; return }
+  if(!S.niv){ m.innerHTML=''; return }
   const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
   m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
@@ -46,7 +51,7 @@ function menu(){
 function profiel(){
   const p=$('#profiel'); if(!p) return;
   if(!S||!S.naam){ p.innerHTML=SCHOOL?(scherm==='welkom'||scherm==='pilotWelkom'?'':`<button class="knop zacht klein" onclick="go('docentLogin')">Docent</button>`):
-    `<a class="vpnavlink" href="https://taalenrekenenopniveau.nl/">Voor ouders</a>${['inloggen','docentLogin','pilotWelkom','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
+    `${['inloggen','docentLogin','pilotWelkom','gezinKoppel'].includes(scherm)?'':`<a class="vpnavlink" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}<a class="knop klein vpinlogknop" href="https://op-niveau.nl/account.html?aanmelden=1">Aanmelden</a>`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
@@ -87,7 +92,7 @@ async function pilotStart(){
     if(!p.url){ melding('De pilot van '+esc(p.school)+' is nog niet gestart.'); return } }
   if(naam.length<2){ melding('Vul je voornaam in.'); return }
   if(!$('#pToe').checked){ melding('Zet eerst het vinkje. Je ouder of verzorger moet weten dat je meedoet.'); return }
-  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
+  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,demoTot:Date.now()+36e5,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
     bewaar(false); melding('Demo: er gaat niets naar de server.',5000); go('instapIntro'); return }
   const p=pilotVan(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const j=await api('activeer',{code},p.url);

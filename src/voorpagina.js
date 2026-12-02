@@ -5,7 +5,7 @@
 const VP = {
   app: 'Rekenen op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
+  basis: 'https://op-niveau.nl/',
   kop: 'Rekenen oefenen op precies het goede niveau',
   intro: 'Rekenen op Niveau is een online oefenprogramma voor leerlingen van groep 3 tot en met vwo 6. Een korte instaptoets zoekt uit wat je al kunt. Daarna oefen je precies op jouw niveau, met uitleg bij elke fout.',
   usp: ['Op jouw niveau', 'Uitleg bij elke fout', 'Klaar voor de rekentoets'],
@@ -29,18 +29,18 @@ const VP = {
   privacy: 'In de schoolomgeving staan alleen codes en nummers op de server, geen namen.',
   scholenKop: 'Een eigen schoolomgeving',
   startKop: 'Al een account of een kaartje van school?',
-  scholen: 'Elke school krijgt een eigen omgeving met een eigen adres en de eigen huisstijl, zoals rekenenopniveau.nl/dekerkuil. Leerlingen loggen in met een code op een kaartje. De leerkracht ziet in een dashboard hoe de groep ervoor staat, maakt werkbladen en vult IEP-uitslagen in. Op de server staan geen namen.'
+  scholen: 'Elke school krijgt een eigen omgeving met een eigen adres en de eigen huisstijl, zoals rekenenopniveau.nl/dekerkuil. Leerlingen loggen in met een code op een kaartje. De leerkracht ziet in een dashboard hoe de groep ervoor staat en maakt werkbladen. Op de server staan geen namen.'
 };
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
-const vpNaarInloggen = () => { try { if (location.hash !== '#inloggen') history.pushState(null, '', '#inloggen') } catch (e) {} go('inloggen') };
-const vpNaarVoorpagina = () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search) } catch (e) {} go('welkom') };
-// terugknop van de browser: van de inlogpagina terug naar de voorpagina (en weer vooruit)
-window.addEventListener('popstate', () => {
-  if (S && S.naam) return;
-  if (location.hash === '#inloggen' && scherm !== 'inloggen') go('inloggen');
-  else if (location.hash !== '#inloggen' && scherm === 'inloggen') go('welkom');
-});
+// de terugknop van de browser regelt terug.js
+const vpNaarInloggen = () => go('inloggen');
+const vpNaarVoorpagina = () => go('welkom');
+// menu bovenaan (zoals op op-niveau.nl): springt naar een blok op de voorpagina
+function vpNaar(id) {
+  if (scherm !== 'welkom') go('welkom');
+  const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
@@ -67,14 +67,14 @@ SCHERMEN.welkom = function () {
    <section class="vpblok" id="zo-ziet-het-eruit"><div class="vpin">
     <span class="eyebrow vpey">Zo ziet het eruit</span>
     <h2>Een kijkje in de app</h2>
-    <div class="vpschermen">${VP.schermen.map(([f, t, x]) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
+    <div class="vpschermen">${VP.schermen.map(([f, t, x], i) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${i + 1}. ${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
     ${typeof DEMOFILM !== 'undefined' && DEMOFILM ? `<div class="kaart vpfilm"><div><h3>Liever een filmpje?</h3><p class="zacht">${esc(VP.film||'')}</p></div><button class="knop" onclick="demoFilm()" type="button">▶ Speel het filmpje af</button></div>` : ''}
    </div></section>
    <section class="vpblok vpgrijs"><div class="vpin"><div class="vptwee">
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor ouders</span><h3>Thuis oefenen</h3>
      <p>Met een ouderaccount oefent uw kind thuis op het eigen niveau. U ziet wat goed gaat en wat nog aandacht nodig heeft. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code.</p>
-     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
-    <div class="kaart vpdoel"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
+     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="knop zacht" href="${VP.basis}account.html">Ouderportaal</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
+    <div class="kaart vpdoel" id="voor-scholen"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
      <p>${esc(VP.scholen)}</p>
      <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>
    </div></div></section>
