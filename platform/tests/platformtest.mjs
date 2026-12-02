@@ -116,13 +116,15 @@ gelijk([schoonExtra(['geschiedenis'], 'geschiedenis'), tarief('geschiedenis', 'm
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok && toegang({ status: 'actief', pakket: 'rekenen', extra: ['geschiedenis'], betaald_tot: tot }, new Date(), 'geschiedenis').ok
     && toegang({ status: 'actief', pakket: 'geschiedenis', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok, 'toegang tot Geschiedenis alleen met pakket of extra'); }
 // Topo op Niveau: zelfde opzet als Geschiedenis (los of erbij)
-gelijk([tarief('topo', 'maand', 1).bedrag, tarief('topo', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('rekenen', 'maand', 1, ['geschiedenis', 'topo']).bedrag], ['2.50', '32.00', '6.50', '7.50'], 'Topo los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('topo', 'maand', 1).bedrag, tarief('topo', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('rekenen', 'maand', 1, ['geschiedenis', 'topo']).bedrag], ['2.50', '32.00', '5.00', '6.50'], 'Topo los en erbij: €2,50/€20 per kind, met gezinskorting en staffel');
+gelijk([tarief('rekenen', 'jaar', 1, ['topo']).bedrag, tarief('taal', 'maand', 1, ['topo']).bedrag, tarief('combi', 'jaar', 1, ['topo']).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('combi', 'jaar', 2, ['topo']).bedrag],
+  ['35.00', '4.00', '45.00', '5.00', '72.00'], 'staffel Rekenen/Taal/Topo: 1 app €2,50/€20, 2 apps €4/€35, 3 apps €5/€45 (2e kind 40% korting)');
 gelijk([schoonExtra(['topo'], 'topo'), tarief('topo', 'maand', 1, ['engels']).apps], [[], ['topo', 'engels']], 'Topo los + extra niet dubbel; Engels kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'topo').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['topo'], betaald_tot: tot }, new Date(), 'topo').ok
     && toegang({ status: 'actief', pakket: 'topo', extra: [], betaald_tot: tot }, new Date(), 'topo').ok && !toegang({ status: 'actief', pakket: 'topo', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Topo alleen met pakket of extra'); }
 // Verkeer op Niveau: zelfde opzet als Topo (los of erbij)
-gelijk([tarief('verkeer', 'maand', 1).bedrag, tarief('verkeer', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['verkeer']).bedrag, tarief('rekenen', 'maand', 1, ['topo', 'verkeer']).bedrag], ['2.50', '32.00', '6.50', '7.50'], 'Verkeer los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('verkeer', 'maand', 1).bedrag, tarief('verkeer', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['verkeer']).bedrag, tarief('rekenen', 'maand', 1, ['topo', 'verkeer']).bedrag], ['2.50', '32.00', '6.50', '6.50'], 'Verkeer los en erbij: €2,50/€20 per kind, met gezinskorting (Topo erbij bij Rekenen volgens staffel +€1,50)');
 gelijk([schoonExtra(['verkeer'], 'verkeer'), tarief('verkeer', 'maand', 1, ['topo']).apps], [[], ['verkeer', 'topo']], 'Verkeer los + extra niet dubbel; Topo kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'verkeer').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['verkeer'], betaald_tot: tot }, new Date(), 'verkeer').ok
@@ -144,6 +146,7 @@ ok(mogelijkeBedragen('combi', 'maand').includes('4.00') && mogelijkeBedragen('co
 { const { readFileSync } = await import('node:fs');
   const T = new Function(readFileSync(new URL('../site/js/tarieven.js', import.meta.url), 'utf8') + '; return { TARIEVEN, gezinsprijs };')();
   const R = await import('../supabase/functions/_shared/regels.js');
+  gelijk(T.TARIEVEN.extraStaffel, R.EXTRA_STAFFEL, 'website kent dezelfde staffel als de server');
   gelijk([T.TARIEVEN.pakketten, T.TARIEVEN.korting, T.TARIEVEN.proefDagen], [R.PRIJZEN, R.GEZINSKORTING, R.PROEF.dagen], 'website toont dezelfde prijzen, kortingen en proefduur als de server');
   gelijk(Object.fromEntries(Object.entries(R.EXTRA).map(([k, x]) => [k, { maand: x.maand, jaar: x.jaar }])), T.TARIEVEN.extra, 'website toont dezelfde prijs voor extra modules');
   let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes'], ['engels'], ['engels', 'woordjes'], ['geschiedenis'], ['engels', 'geschiedenis', 'woordjes'], ['topo'], ['geschiedenis', 'topo'], ['typen'], ['verkeer', 'typen']])
@@ -407,7 +410,7 @@ r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.
 // ---------- Topo op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
 { const kBt = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBt.id, app: 'topo' }); gelijk(r.http, 402, 'Taal zonder Topo: geen koppelcode voor Topo');
-  r = await ouder('tB', { actie: 'extra', module: 'topo', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Topo: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'topo', aan: true }); ok(r.ok && r.prijs === '35.00', 'Taal per jaar + Topo: €35 met staffel (kreeg ' + r.prijs + ')');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBt.id, app: 'topo' }); ok(r.ok && r.link.startsWith('https://topoopniveau.nl?koppel='), 'koppellink naar topoopniveau.nl');
   r = await app('topo', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://topoopniveau.nl'); ok(r.ok && r.toegang.ok, 'Topo-app gekoppeld');
   const tokT = r.code;
