@@ -92,7 +92,7 @@ export function ouderHandler(deps) {
     if (!(await q('select 1 from public.ouders where id = $1', [wie.id])).length) await q('insert into public.ouders(id) values ($1) on conflict do nothing', [wie.id]);
     switch (d.actie) {
       case 'status':     return status(deps, wie);
-      case 'start':      return start(deps, wie, d);
+      case 'start':      return start(deps, wie, d, terugSite(req, deps.cfg));
       case 'opzeggen':   return opzeggen(deps, wie);
       case 'extra':      return extraWijzigen(deps, wie, d);
       case 'koppelcode': return koppelcode(deps, wie, d);
@@ -130,7 +130,14 @@ async function weekmailZetten(deps, wie, d) {
   return { weekmail: d.aan };
 }
 
-async function start(deps, wie, d) {
+// Na de iDEAL-betaling terug naar de site waar de ouder zich aanmeldde: taalenrekenenopniveau.nl of op-niveau.nl
+const PORTAALSITES = ['https://op-niveau.nl', 'https://www.op-niveau.nl'];
+function terugSite(req, cfg) {
+  const o = req.headers.get('origin') || '';
+  return PORTAALSITES.includes(o) && (cfg.origins || []).includes(o) ? o : cfg.site;
+}
+
+async function start(deps, wie, d, site = deps.cfg.site) {
   const q = deps.db.q, plan = tarief(d.pakket, d.plan, await aantalKinderen(q, wie.id), d.extra);
   if (!plan) throw new Fout('Kies een pakket en maand of jaar.');
   if (d.akkoord !== VOORWAARDEN_VERSIE) throw new Fout('Ga eerst akkoord met de voorwaarden.');
@@ -157,7 +164,7 @@ async function start(deps, wie, d) {
     amount: { currency: 'EUR', value: bedrag },
     description: metProef ? `${plan.pakketNaam} · ${PROEF.dagen} dagen gratis (rekeningcontrole)` : `${plan.pakketNaam} · abonnement ${plan.naam}`,
     method: 'ideal', sequenceType: 'first', customerId: klant,
-    redirectUrl: deps.cfg.site + '/account.html?betaling=terug',
+    redirectUrl: site + '/account.html?betaling=terug',
     webhookUrl: deps.cfg.webhookUrl,
     locale: 'nl_NL',
     metadata: { ouder: wie.id, pakket: d.pakket, plan: d.plan, extra: plan.extra.join(','), soort },
