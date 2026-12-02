@@ -8,7 +8,7 @@ const ok = (v, t) => { if (v) { goed++; console.log('✓ ' + t); } else { fouten
 const SB = 'https://test.supabase.co';
 const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: 'ouder@voorbeeld.nl', aud: 'authenticated', role: 'authenticated' };
 const st = { kinderen: [], abonnement: null, toegang: { ok: false }, proefMogelijk: true, verzoeken: [] };
-const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' } }, korting: [0, 0.4, 0.5, 0.6] }, voorwaarden: '2026-12-01b' });
+const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' } }, korting: [0, 0.4, 0.5, 0.6] }, voorwaarden: '2026-12-01b' });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
@@ -29,7 +29,7 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/test' }); }
     if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: st.koppelVerloopt || Date.now() + 9e5 });
     if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, naam: d.naam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
-    if (d.actie === 'extra') { st.extraVerzoek = d; st.abonnement.extra = d.aan ? ['woordjes'] : []; return json({ ok: true, abonnement: { extra: st.abonnement.extra }, prijs: '1.00' }); }
+    if (d.actie === 'extra') { st.extraVerzoek = d; st.abonnement.extra = d.aan ? [...new Set((st.abonnement.extra || []).concat(d.module))].sort() : (st.abonnement.extra || []).filter(x => x !== d.module); return json({ ok: true, abonnement: { extra: st.abonnement.extra }, prijs: '1.00' }); }
     if (d.actie === 'opzeggen') { st.abonnement.status = 'opgezegd'; return json({ ok: true }); }
     return json({ ok: false, fout: 'onbekend' }, 400);
   }
@@ -53,11 +53,16 @@ try {
   await page.click('label:has(input[name=kN][value="2"])');
   ok((await overzicht()).includes('2 kinderen') && (await overzicht()).includes('€32 per jaar') && /n=2/.test(page.url()), 'aanmelden: 2 kinderen met gezinskorting €32 per jaar');
   await page.click('label:has(input[name=kN][value="1"])');
-  await page.check('input[name=kExtra]');
+  await page.check('input[name=kExtra][value=woordjes]');
   ok((await overzicht()).includes('Alleen Taal + Woordjes, per jaar, 1 kind') && (await overzicht()).includes('€32 per jaar') && /extra=woordjes/.test(page.url()), 'aanmelden: Woordjes erbij, €20 + €12 = €32 per jaar');
   await page.click('label:has(input[name=kPakket][value=woordjes])');
-  ok(await page.isHidden('#kExtraRij') && (await overzicht()).includes('Alleen Woordjes, per jaar, 1 kind') && (await overzicht()).includes('€12 per jaar'), 'aanmelden: Alleen Woordjes €12 per jaar, zonder "erbij"');
+  ok(await page.isHidden('#kExtraRij') && await page.isVisible('#kExtraRijEngels') && (await overzicht()).includes('Alleen Woordjes, per jaar, 1 kind') && (await overzicht()).includes('€12 per jaar'), 'aanmelden: Alleen Woordjes €12 per jaar, zonder "erbij"');
+  await page.click('label:has(input[name=kPakket][value=engels])');
+  ok(await page.isHidden('#kExtraRijEngels') && (await overzicht()).includes('Alleen Engels + Woordjes, per jaar, 1 kind') && (await overzicht()).includes('€32 per jaar'), 'aanmelden: Alleen Engels (€20) + Woordjes (€12), zonder "Engels erbij"');
   await page.click('label:has(input[name=kPakket][value=taal])');
+  await page.uncheck('input[name=kExtra][value=woordjes]'); await page.check('input[name=kExtra][value=engels]');
+  ok((await overzicht()).includes('Alleen Taal + Engels, per jaar, 1 kind') && (await overzicht()).includes('€40 per jaar') && /extra=engels/.test(page.url()), 'aanmelden: Engels erbij, €20 + €20 = €40 per jaar');
+  await page.uncheck('input[name=kExtra][value=engels]'); await page.check('input[name=kExtra][value=woordjes]');
   await page.fill('#email', 'ouder@voorbeeld.nl'); await page.click('#fMail button[type=submit]');
   await page.waitForSelector('#fCode:not(.verborgen)'); ok(true, 'code gevraagd');
   await page.fill('#otp', '123456'); await page.click('#fCode button[type=submit]');
@@ -101,13 +106,19 @@ try {
   ok(!(await page.$('[data-app="woordjes"]')), 'zonder Woordjes geen koppelknop voor Woordjes');
   ok((await page.textContent('#abonnement')).includes('€25,20 per jaar extra'), 'prijs van Woordjes erbij voor 3 kinderen (€12 + €7,20 + €6)');
   st.woordjesVoortgang = true;
-  await page.click('#extraKnop'); await page.waitForSelector('text=Woordjes stoppen');
+  await page.click('.extraKnop[data-module=woordjes]'); await page.waitForSelector('text=Woordjes stoppen');
   ok(st.extraVerzoek && st.extraVerzoek.module === 'woordjes' && st.extraVerzoek.aan === true, 'Woordjes erbij: verzoek naar de server');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal + Woordjes'), 'abonnement toont + Woordjes');
   ok(!!(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'koppelknop voor Woordjes');
   ok((await page.textContent('#kinderen')).includes('1 woordenlijst · 12 woordjes geoefend in de laatste week · laatste proefoverhoring 8,9'), 'voortgang Woordjes samengevat');
-  await page.click('#extraKnop'); await page.waitForSelector('text=Woordjes erbij nemen');
+  await page.click('.extraKnop[data-module=woordjes]'); await page.waitForSelector('text=Woordjes erbij nemen');
   ok(st.extraVerzoek.aan === false && !(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'Woordjes stoppen');
+  // Engels erbij nemen en weer stoppen
+  await page.click('.extraKnop[data-module=engels]'); await page.waitForSelector('text=Engels stoppen');
+  ok(st.extraVerzoek.module === 'engels' && st.extraVerzoek.aan === true && (await page.textContent('#abonnement')).includes('Rekenen + Taal + Engels'), 'Engels erbij: verzoek naar de server en zichtbaar');
+  ok(!!(await page.$('[data-koppel="k0"][data-app="engels"]')), 'koppelknop voor Engels');
+  await page.click('.extraKnop[data-module=engels]'); await page.waitForSelector('text=Engels erbij nemen');
+  ok(st.extraVerzoek.aan === false && !(await page.$('[data-koppel="k0"][data-app="engels"]')), 'Engels stoppen');
   await page.click('summary:has-text("Abonnement opzeggen")'); await page.click('#opzeggen');
   ok((await page.textContent('#abonnement')).includes('niet terugbetaald'), 'bij opzeggen jaar: geen terugbetaling vermeld');
   await page.waitForSelector('text=U heeft opgezegd');

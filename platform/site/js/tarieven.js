@@ -9,13 +9,15 @@ const TARIEVEN = {
     taal:    { maand: '2.50', jaar: '20.00' },
     combi:   { maand: '4.00', jaar: '35.00' },
     woordjes:{ maand: '1.50', jaar: '12.00' },
+    engels:  { maand: '2.50', jaar: '20.00' },
   },
-  extra: { woordjes: { maand: '1.50', jaar: '12.00' } },   // Woordjes erbij bij een ander pakket, per kind
+  extra: { woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' } },   // Woordjes of Engels erbij bij een ander pakket, per kind
   korting: [0, 0.40, 0.50, 0.60],      // 1e kind volle prijs, 2e kind 40% korting, 3e 50%, 4e 60%
 };
-const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes' };
+const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes', engels: 'Alleen Engels' };
+const EXTRAKORT = { woordjes: 'Woordjes', engels: 'Engels' };
 // prijs per kind en totaal in centen; `t` mag ook de prijzen van de server zijn ({pakketten, extra, korting})
-// `extra`: lijst van extra modules (bijv. ['woordjes']); niet bij het pakket Woordjes zelf
+// `extra`: lijst van extra modules (bijv. ['woordjes', 'engels']); niet bij het pakket van die app zelf
 function gezinsprijs(pakket, plan, kinderen, t = TARIEVEN, extra = []) {
   const n = Math.min(t.korting.length, Math.max(1, kinderen | 0));
   const ex = (extra || []).filter(x => t.extra && t.extra[x] && x !== pakket);
