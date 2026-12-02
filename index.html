@@ -116,7 +116,7 @@ body[data-scherm=quiz] .topnav{position:static}
 .foto .chip{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 /* oude kop (fallback) */
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.top h1{font:800 26px/1.2 var(--kop);margin:0;flex:1;min-width:200px}
+.top h1{font:800 26px/1.2 var(--kop);margin:0;flex:1;min-width:max-content}
 
 /* ---------- knoppen ---------- */
 .knop{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:13px 24px;font-weight:800;background:var(--knop);color:#fff;font-size:16px;letter-spacing:.03em;min-height:50px;transition:filter .1s,transform .05s}
@@ -758,7 +758,7 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.e59dd14324.js"></script>
+<script src="app.44553fd62c.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

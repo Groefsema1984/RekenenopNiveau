@@ -23,14 +23,14 @@ async function docentIn(){
 }
 // ---------- demo voor een presentatie: verzonnen leerlingen, niets naar een server ----------
 function docentDemo(){
-  let z=11; const rnd=()=>(z=(z*9301+49297)%233280)/233280; const kl=['groep 5','groep 6']; const L=[];
+  let z=11; const rnd=()=>(z=(z*9301+49297)%233280)/233280; const kl=SCHOOL?['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8']:['groep 5','groep 6']; const L=[];
   const t=PILOT_TEKENS_DEMO, kc=()=>Array.from({length:4},()=>t[Math.floor(rnd()*t.length)]).join('');
   kl.forEach(k=>{ const g=+k.split(' ')[1]; for(let i=1;i<=26;i++){ const nr=String(i).padStart(2,'0'), niv=Math.max(1,Math.min(8,g-2+Math.round((rnd()-.45)*3))), pc=()=>Math.round(25+rnd()*72);
     const sig=rnd()<.12?[{tijd:Date.now()-36e5,tekst:'vastgelopen · Niveau '+niv+' · 30% goed'}]:[];
     L.push({'Leerling-ID':`G${g}-${nr}`,'Naam':`Groep ${g} nr ${nr}`,'Klas':k,'Herstelcode':`KU-${kc()}-${kc()}`,'Laatst gezien':Date.now()-Math.floor(rnd()*6)*864e5-Math.floor(rnd()*8)*36e5,'Huidig niveau':niv,'Hoogst ontgrendeld':niv,
       'Oefentijd totaal (min)':Math.round(60+rnd()*400),'Oefentijd deze week (min)':Math.round(rnd()*75),'Opgaven gemaakt':Math.round(40+rnd()*700),'Getallen %':pc(),'Verhoudingen %':pc(),'Meten en meetkunde %':pc(),'Verbanden %':pc(),
       'Open fouten':Math.round(rnd()*12),'Zeker én fout (open)':Math.round(rnd()*4),'Toetsen geslaagd':Math.round(rnd()*2),Signalen:sig}); const l=L[L.length-1], ie=demoIep(l); if(ie.length) l.IEP=ie[ie.length-1] } });
-  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:'KU',school:'Demoschool',eind:''}}; go('docent');
+  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; go('docent');
 }
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function demoCodes(){ return {codes:DOC.data.leerlingen.map(l=>({code:l.Herstelcode,groep:+l.Klas.split(' ')[1],nr:+l['Leerling-ID'].slice(-2),status:'in gebruik',id:l['Leerling-ID']})),pilot:DOC.data.pilot} }
