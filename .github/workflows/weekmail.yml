@@ -1,15 +1,19 @@
 # Wekelijkse voortgangsmail voor ouders. Roept de serverfunctie 'weekmail' aan met een sleutel die
 # uit EMAIL_HASH_SLEUTEL wordt afgeleid (dezelfde berekening als cronSleutel() in de functie).
-# Het vaste schema staat nog UIT: eerst Sanders akkoord, daarna de twee regels onder 'schedule' aanzetten.
-# Handmatig: kies 'proef' (rekent alles uit, verstuurt niets), 'een' (alleen naar het adres in het veld) of 'alle'.
+# Sander gaf op 2-12-2026 akkoord: het vaste schema staat AAN.
+# Handmatig: 'proef' (rekent alles uit, verstuurt niets), 'voorbeeld' (één voorbeeldmail naar info@),
+# 'een' (alleen naar het adres in het veld) of 'alle'.
 name: Weekoverzicht ouders
 on:
-  # schedule:
-  #   - cron: '0 15 * * 0'   # zondag 16:00 (winter) / 17:00 (zomer) Nederlandse tijd
+  # Sanders keuze: zondag 17:00 Nederlandse tijd. GitHub rekent in UTC, daarom twee tijden;
+  # de stap hieronder laat alleen de run door waarbij het in Nederland 17 uur is.
+  schedule:
+    - cron: '0 15 * * 0'   # 17:00 zomertijd
+    - cron: '0 16 * * 0'   # 17:00 wintertijd
   workflow_dispatch:
     inputs:
       soort:
-        description: 'proef, een of alle'
+        description: 'proef, voorbeeld, een of alle'
         required: true
         default: proef
       adres:
@@ -27,14 +31,16 @@ jobs:
           ADRES: ${{ github.event.inputs.adres }}
         run: |
           set -euo pipefail
+          if [ "${{ github.event_name }}" = "schedule" ] && ! [[ "$(TZ=Europe/Amsterdam date +%H)" =~ ^1[78]$ ]]; then echo "Nog geen 17 uur in Nederland, overslaan (een tweede run binnen 6 dagen stuurt niets dubbel)"; exit 0; fi
           if [ -n "$ADRES" ]; then echo "::add-mask::$ADRES"; fi
           TOKEN=$(printf '%s' 'weekmail-cron' | openssl dgst -sha256 -hmac "$SLEUTEL" -hex | sed 's/^.*= //')
           echo "::add-mask::$TOKEN"
           case "$SOORT" in
             proef) BODY='{"proef":true}' ;;
+            voorbeeld) BODY='{"voorbeeld":true}' ;;
             een)   [ -n "$ADRES" ] || { echo "::error::Vul een adres in"; exit 1; }; BODY=$(jq -cn --arg a "$ADRES" '{alleen:$a}') ;;
             alle)  BODY='{}' ;;
-            *)     echo "::error::Kies proef, een of alle"; exit 1 ;;
+            *)     echo "::error::Kies proef, voorbeeld, een of alle"; exit 1 ;;
           esac
           # alleen aantallen tonen, nooit adressen (deze repository is openbaar)
           curl -sS --fail-with-body -X POST "https://$REF.supabase.co/functions/v1/weekmail" \

@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '5532982d89';
+const BOUW = '2dcfea4e1c';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -98,10 +98,10 @@ function migreer(st){
   st.ver=VER; return st;
 }
 const DOMEINEN = [
-  {id:'G',naam:'Getallen',kort:'Getallen',k:'#f08a09',ic:'🔢'},
-  {id:'V',naam:'Verhoudingen',kort:'Verhoudingen',k:'#1b8fb0',ic:'⚖️'},
-  {id:'M',naam:'Meten en meetkunde',kort:'Meten',k:'#3f8f3a',ic:'📐'},
-  {id:'B',naam:'Verbanden',kort:'Verbanden',k:'#7a5bd6',ic:'📈'}
+  {id:'G',naam:'Getallen',kort:'Getallen',k:'#C8651A',ic:'🔢'},
+  {id:'V',naam:'Verhoudingen',kort:'Verhoudingen',k:'#1F6FA8',ic:'⚖️'},
+  {id:'M',naam:'Meten en meetkunde',kort:'Meten',k:'#2E7D4F',ic:'📐'},
+  {id:'B',naam:'Verbanden',kort:'Verbanden',k:'#6544B8',ic:'📈'}
 ];
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
 const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
@@ -331,7 +331,7 @@ function pasSchoolthemaToe(){
   const meta = document.querySelector('meta[name="theme-color"]');
   if (logo && THEMA_LOGO_ORIG === null) THEMA_LOGO_ORIG = logo.innerHTML;
   if (oud) oud.remove();
-  if (!k){ b.classList.remove('schoolthema'); delete b.dataset.school; if (logo) logo.innerHTML = THEMA_LOGO_ORIG; if (meta) meta.content = '#f08a09'; return; }
+  if (!k){ b.classList.remove('schoolthema'); delete b.dataset.school; if (logo) logo.innerHTML = THEMA_LOGO_ORIG; if (meta) meta.content = '#0C1D48'; return; }
   const t = SCHOOLTHEMAS[k], st = document.createElement('style'); st.id = 'schoolthema-css';
   st.textContent = (t.letter ? `@font-face{font-family:'${t.letter.naam}';font-style:normal;font-weight:400;font-display:swap;src:url(${t.letter.bestand}) format('woff2')}` : '') +
     `body.schoolthema{--acc:${t.hoofd};--knop:${t.hoofdDonker};--bg:${t.achtergrond};--school:${t.hoofd};` +
@@ -3832,7 +3832,7 @@ const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Rekenen op <span class="o">Niveau</span></b><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:" · Foto's: Unsplash"}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-rekenen-licht.svg" alt="Rekenen op Niveau" width="249" height="64"><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:" · Foto's: Unsplash"}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -4386,7 +4386,7 @@ const INST_STAPPEN={
     `Klik op <b>Installeren</b>. Op een Mac met Safari: kies <b>Archief › Voeg toe aan Dock</b>.`]],
 };
 // uitlegfilmpje (zonder geluid) voor ouders: staat op rekenenopniveau.nl en wordt ook vanuit Taal gebruikt
-const INST_FILM='https://rekenenopniveau.nl/demo/installeren-v2.mp4', INST_POSTER='https://rekenenopniveau.nl/demo/installeren-poster.jpg';
+const INST_FILM='https://rekenenopniveau.nl/demo/installeren-v3.mp4', INST_POSTER='https://rekenenopniveau.nl/demo/installeren-poster.jpg';
 function INST_FILMBLOK(){ return `<details class="kaart instfilm"><summary><b>Bekijk het filmpje: zo zet u de app op uw apparaat</b> <span class="zacht">(2 min., zonder geluid)</span></summary><video controls playsinline preload="none" poster="${INST_POSTER}" style="width:100%;border-radius:10px;margin-top:12px;background:#0C1D48"><source src="${INST_FILM}" type="video/mp4">Uw browser kan dit filmpje niet afspelen.</video></details>` }
 function instKaart(k,open){
   const [titel,stappen]=INST_STAPPEN[k];

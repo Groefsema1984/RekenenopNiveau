@@ -9,10 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rekenen op Niveau">
-<meta name="theme-color" content="#f08a09">
+<meta name="theme-color" content="#0C1D48">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" href="fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="huisstijl/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="huisstijl/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <title>Rekenen op Niveau · Rekenen oefenen van groep 3 tot vwo</title>
 <meta name="description" content="Online rekenen oefenen op het eigen niveau van je kind, van groep 3 tot het eindexamen. Korte instaptoets, uitleg bij elke fout en oefenen voor 1F, 2F en 3F. Thuis en op school.">
@@ -30,14 +31,14 @@
 <meta property="og:image:alt" content="Startscherm van Rekenen op Niveau">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://rekenenopniveau.nl/#op-niveau", "name": "Op Niveau", "url": "https://rekenenopniveau.nl/", "logo": "https://rekenenopniveau.nl/icon-512.png", "email": "info@rekenenopniveau.nl", "sameAs": ["https://taal-op-niveau.nl/"]}, {"@type": "WebSite", "@id": "https://rekenenopniveau.nl/#website", "url": "https://rekenenopniveau.nl/", "name": "Rekenen op Niveau", "inLanguage": "nl-NL", "publisher": {"@id": "https://rekenenopniveau.nl/#op-niveau"}}, {"@type": "WebApplication", "@id": "https://rekenenopniveau.nl/#app", "name": "Rekenen op Niveau", "url": "https://rekenenopniveau.nl/", "description": "Online rekenen oefenen op het eigen niveau van je kind, van groep 3 tot het eindexamen. Korte instaptoets, uitleg bij elke fout en oefenen voor 1F, 2F en 3F. Thuis en op school.", "applicationCategory": "EducationalApplication", "operatingSystem": "Alle (werkt in de browser, ook op Chromebook en iPad)", "inLanguage": "nl-NL", "educationalLevel": "Groep 3 tot en met vwo 6 (referentieniveaus 1F tot en met 4F)", "about": "Rekenen en wiskunde: getallen, verhoudingen, meten en meetkunde, verbanden", "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "parent"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}], "image": "https://rekenenopniveau.nl/og-afbeelding.jpg", "publisher": {"@id": "https://rekenenopniveau.nl/#op-niveau"}}]}</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='4' y='4' width='92' height='92' rx='24' fill='%23f08a09'/><path d='M24 72 L42 54 L56 62 L76 30' fill='none' stroke='white' stroke-width='10' stroke-linejoin='round' stroke-linecap='round'/><circle cx='76' cy='30' r='8' fill='white'/></svg>">
+<link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <style>
 /*CSS*/
 </style>
 </head>
-<body>
+<body data-vak="rekenen">
 <header class="topnav"><div class="rij1">
- <button class="logo" onclick="if(S&&S.niv&&scherm!=='quiz')go('home')" aria-label="Naar het dashboard"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="11" fill="#f08a09"/><path d="M10 30 L18 22 L24 26 L33 13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="33" cy="13" r="3.4" fill="#fff"/></svg><span class="lw"><b>Rekenen op <i>Niveau</i></b><small>Groep 3 tot vwo</small></span><span class="vak">Eén leerlijn zonder klasgrenzen</span></button>
+ <button class="logo" onclick="if(S&&S.niv&&scherm!=='quiz')go('home')" aria-label="Naar het dashboard"><img class="woordmerk" src="huisstijl/logo/woordmerk-rekenen-licht.svg" alt="Rekenen op Niveau" width="249" height="64"><span class="vak">Eén leerlijn zonder klasgrenzen</span></button>
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>

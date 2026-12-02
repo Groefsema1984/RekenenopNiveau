@@ -67,10 +67,10 @@ function migreer(st){
   st.ver=VER; return st;
 }
 const DOMEINEN = [
-  {id:'G',naam:'Getallen',kort:'Getallen',k:'#f08a09',ic:'🔢'},
-  {id:'V',naam:'Verhoudingen',kort:'Verhoudingen',k:'#1b8fb0',ic:'⚖️'},
-  {id:'M',naam:'Meten en meetkunde',kort:'Meten',k:'#3f8f3a',ic:'📐'},
-  {id:'B',naam:'Verbanden',kort:'Verbanden',k:'#7a5bd6',ic:'📈'}
+  {id:'G',naam:'Getallen',kort:'Getallen',k:'#C8651A',ic:'🔢'},
+  {id:'V',naam:'Verhoudingen',kort:'Verhoudingen',k:'#1F6FA8',ic:'⚖️'},
+  {id:'M',naam:'Meten en meetkunde',kort:'Meten',k:'#2E7D4F',ic:'📐'},
+  {id:'B',naam:'Verbanden',kort:'Verbanden',k:'#6544B8',ic:'📈'}
 ];
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
 const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
