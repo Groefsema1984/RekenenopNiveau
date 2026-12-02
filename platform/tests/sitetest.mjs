@@ -17,7 +17,7 @@ for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 'p
   const breed = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   if (breed) meld.push('horizontaal scrollen op telefoonbreedte');
   if (p === 'index.html') {
-    if (!(await page.isVisible('video source[src="media/uitleg.mp4"]').catch(() => false)) && !(await page.$('video source[src="media/uitleg.mp4"]'))) meld.push('filmpje ontbreekt');
+    if (!(await page.isVisible('video source[src^="media/uitleg"]').catch(() => false)) && !(await page.$('video source[src^="media/uitleg"]'))) meld.push('filmpje ontbreekt');
     if (/€\s?\d/.test(await page.textContent('main'))) meld.push('op de voorpagina horen geen prijzen');
     for (const a of ['prijzen.html', 'account.html', 'account.html?aanmelden=1']) if (!(await page.$(`header nav a[href="${a}"]`))) meld.push('kop mist link naar ' + a);
     const kapot = await page.evaluate(() => [...document.images].filter(i => !i.complete || !i.naturalWidth).length);

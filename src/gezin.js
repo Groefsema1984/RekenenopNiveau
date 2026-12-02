@@ -3,7 +3,7 @@
 // of opent de link …/?koppel=ABCD-EFGH. Daarna slaat de app de voortgang op in de ouderomgeving (Supabase, EU) in plaats
 // van in de Google Sheet. Het kind heeft geen e-mailadres of wachtwoord nodig.
 // GEZIN.url leeg = de ouderomgeving is nog niet live: dan is er in de app niets van te zien.
-const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'', portaal:'https://taalenrekenenopniveau.nl/account.html' };
+const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'', portaal:'https://op-niveau.nl/account.html' };
 const GEZIN_APP = (typeof APP_NAAM!=='undefined'&&/taal/i.test(APP_NAAM))?'taal':'rekenen';
 const gezinUrl = ()=>GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functions/v1/app?app='+GEZIN_APP:'';
 const GEZIN_KOPPEL = (()=>{ try{ return (new URLSearchParams(location.search).get('koppel')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12) }catch(e){ return '' } })();

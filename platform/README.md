@@ -49,6 +49,8 @@ Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website st
 
 **Natuur & Techniek op Niveau** (app in privé-repo NatuurenTechniekopNiveau, nog geen domein; standaard `APP_NATUUR_URL` is https://natuurentechniekopniveau.nl) werkt net zo: los pakket `natuur` (€2,50 per maand of €20 per jaar per kind) of extra `natuur` bij elk ander pakket. Koppelen en voortgang via de functie `app?app=natuur`. Migratie `20261202130000_natuur.sql`. Op de site verborgen tot de lancering (`data-toon="natuur"`).
 
+**Burgerschap op Niveau** (app in privé-repo BurgerschapopNiveau, nog geen domein en nergens live; standaard `APP_BURGERSCHAP_URL` is https://burgerschapopniveau.nl, dat domein is nog niet geregistreerd) werkt net zo: los pakket `burgerschap` (€2,50 per maand of €20 per jaar per kind) of extra `burgerschap` bij elk ander pakket. Koppelen en voortgang via de functie `app?app=burgerschap`. Migratie `20261202140000_burgerschap.sql`. Op de site staat Burgerschap pas als `burgerschap` in `OPNIVEAU.toon` staat.
+
 ## Beveiliging in het kort
 
 - Row Level Security op elke tabel. Een ouder kan alleen eigen kinderen lezen/toevoegen/wijzigen/wissen (alleen naam en groep). Abonnementen, betalingen en apparaten schrijft alleen de server.

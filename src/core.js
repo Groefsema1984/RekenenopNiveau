@@ -142,8 +142,12 @@ let S = null;
 
 function laad(){
   const lees=k=>{ const r=localStorage.getItem(k); if(!r) return null; const o=JSON.parse(r); if(!o.ver) o.ver=1; return Object.assign(nieuweStaat(),o) };
+  // een demo-profiel geldt maar een uur; daarna (en oude demo's zonder einddatum) is het weg
+  const verlopen=o=>o&&o.demo&&!(o.demoTot>Date.now());
   try{ S=lees(KEY) }catch(e){ S=null }
+  if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY) }catch(e){} }
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
+  if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY+'-reserve') }catch(e){} }
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
 }
 function bewaar(sync=true){

@@ -3,17 +3,17 @@ const {chromium}=require('playwright'); const fs=require('fs');
 const APP='http://127.0.0.1:8765/index.html';
 eval(fs.readFileSync(__dirname+'/basis.js','utf8').replace(/^const /gm,'var '));
 const TEKST=`(()=>{ if(document.getElementById('filmtekst')) return; const st=document.createElement('style'); st.textContent=\`
-@font-face{font-family:RW;src:url(/fonts/raleway-latin.woff2)}
+@font-face{font-family:MS;src:url(/huisstijl/fonts/montserrat-latin.woff2);font-weight:600 800}@font-face{font-family:LX;src:url(/huisstijl/fonts/lexend-latin.woff2);font-weight:300 700}
 html{padding-left:430px!important}
-#filmtekst{position:fixed;left:0;top:0;bottom:0;width:430px;z-index:2147483600;background:#171C24;color:#fff;padding:40px 34px;font-family:RW,Raleway,sans-serif;display:flex;flex-direction:column;justify-content:center;box-shadow:inset -6px 0 0 #F08A09}
-#filmtekst .logo{position:absolute;top:30px;left:34px;font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px}#filmtekst .logo i{width:30px;height:30px;border-radius:8px;background:#F08A09;display:grid;place-items:center}#filmtekst .logo b{color:#F08A09}
+#filmtekst{position:fixed;left:0;top:0;bottom:0;width:430px;z-index:2147483600;background-color:#0C1D48;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(160deg,#0C1D48,#16307A);background-size:44px 44px,44px 44px,auto;color:#fff;padding:40px 34px;font-family:LX,sans-serif;display:flex;flex-direction:column;justify-content:center;box-shadow:inset -6px 0 0 #F28C28}#filmtekst::after{content:'';position:absolute;right:-10px;bottom:70px;width:260px;height:130px;background:url(/huisstijl/logo/golfpijl.svg) center/contain no-repeat;opacity:.55;pointer-events:none}
+#filmtekst .logo{position:absolute;top:28px;left:34px}#filmtekst .logo img{height:46px;display:block}
 #filmtekst .in{transition:opacity .35s,transform .35s}#filmtekst.weg .in{opacity:0;transform:translateY(14px)}
-#filmtekst .nr{font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#F08A09}
-#filmtekst h2{margin:8px 0 14px;font-size:31px;line-height:1.12;font-weight:800}
-#filmtekst p{margin:0;font-size:20px;line-height:1.5;color:#dfe3ea}
-#filmtekst .stip{position:absolute;bottom:34px;left:34px;display:flex;gap:7px}#filmtekst .stip i{width:26px;height:5px;border-radius:3px;background:#3a414d}#filmtekst .stip i.aan{background:#F08A09}
-.filmlicht{outline:4px solid #F08A09!important;outline-offset:4px;border-radius:10px}\`; document.documentElement.appendChild(st);
- const d=document.createElement('div'); d.id='filmtekst'; d.className='weg'; d.innerHTML='<div class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Rekenen op&nbsp;<b>Niveau</b></div><div class="in"></div><div class="stip"></div>'; document.documentElement.appendChild(d);
+#filmtekst .nr{font-family:MS,sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#F7C948}
+#filmtekst h2{margin:8px 0 14px;font-family:MS,sans-serif;font-size:31px;line-height:1.12;font-weight:800}
+#filmtekst p{margin:0;font-size:20px;line-height:1.55;color:#C9D2EA}
+#filmtekst .stip{position:absolute;bottom:34px;left:34px;display:flex;gap:7px}#filmtekst .stip i{width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}#filmtekst .stip i.aan{background:#F28C28}
+.filmlicht{outline:4px solid #F28C28!important;outline-offset:4px;border-radius:10px}\`; document.documentElement.appendChild(st);
+ const d=document.createElement('div'); d.id='filmtekst'; d.className='weg'; d.innerHTML='<div class="logo"><img src="/huisstijl/logo/woordmerk-rekenen-licht.svg" alt=""></div><div class="in"></div><div class="stip"></div>'; document.documentElement.appendChild(d);
  if(window.__film) { d.querySelector('.in').innerHTML=window.__film; d.querySelector('.stip').innerHTML=window.__stip||''; d.classList.remove('weg') } })()`;
 (async()=>{
   const b=await chromium.launch();
@@ -41,7 +41,7 @@ html{padding-left:430px!important}
   // 0. titel: een kaart over de app heen, zodat het inloggen en klaarzetten niet in beeld komt (geen flits);
   // Overgang via donker: eerst verdwijnt de titeltekst (alleen het donkere vlak blijft), daarna komt de app op.
   // Zo staan titel en app nooit half door elkaar in beeld.
-  const dekHtml=(html,zicht)=>`<div id="filmdek" style="pointer-events:none;position:fixed;inset:0;z-index:2147483647;background:#171C24;transition:opacity .8s ease;opacity:${zicht?1:0}"><iframe style="pointer-events:none;border:0;width:100%;height:100%;display:block;transition:opacity .5s ease;opacity:${zicht?1:0}" srcdoc="${html.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></iframe></div>`;
+  const dekHtml=(html,zicht)=>`<div id="filmdek" style="pointer-events:none;position:fixed;inset:0;z-index:2147483647;background:#0C1D48;transition:opacity .8s ease;opacity:${zicht?1:0}"><iframe style="pointer-events:none;border:0;width:100%;height:100%;display:block;transition:opacity .5s ease;opacity:${zicht?1:0}" srcdoc="${html.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></iframe></div>`;
   const begin=dekHtml(kaart('Zo werkt Rekenen op Niveau','Een korte uitleg voor ouders: hoe uw kind op het eigen niveau oefent, fouten herstelt en stap voor stap een niveau hoger komt.','Van groep 3 tot vwo'),true);
   await p.addInitScript(h=>{ if(window.top!==window) return; const zet=()=>{ if(document.getElementById('filmdek')||!document.documentElement) return; const t=document.createElement('template'); t.innerHTML=h; document.documentElement.appendChild(t.content.firstChild) }; zet(); document.addEventListener('DOMContentLoaded',zet) },begin);
   await p.goto(APP); await w(400); merk('begin'); const tBegin=Date.now();

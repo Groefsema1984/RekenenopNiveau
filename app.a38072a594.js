@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '2dcfea4e1c';
+const BOUW = 'a38072a594';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -173,8 +173,12 @@ let S = null;
 
 function laad(){
   const lees=k=>{ const r=localStorage.getItem(k); if(!r) return null; const o=JSON.parse(r); if(!o.ver) o.ver=1; return Object.assign(nieuweStaat(),o) };
+  // een demo-profiel geldt maar een uur; daarna (en oude demo's zonder einddatum) is het weg
+  const verlopen=o=>o&&o.demo&&!(o.demoTot>Date.now());
   try{ S=lees(KEY) }catch(e){ S=null }
+  if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY) }catch(e){} }
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
+  if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY+'-reserve') }catch(e){} }
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
 }
 function bewaar(sync=true){
@@ -3832,7 +3836,7 @@ const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:
 // foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
 const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
 const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-rekenen-licht.svg" alt="Rekenen op Niveau" width="249" height="64"><span>Eén adaptieve leerlijn zonder klasgrenzen, van de basisschool tot vwo-eindniveau.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:" · Foto's: Unsplash"}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><img class="voetmerk" src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="150" height="44"><span>© 2026 Op Niveau${typeof schoolthema==='function'&&schoolthema()?' · Logo: '+schoolthema().naam:''}${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span><nav class="voetlinks" aria-label="Voettekst"><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="#" onclick="go('contact');return false">Contact</a><a href="https://op-niveau.nl/privacy.html">Privacy</a><a href="https://op-niveau.nl/voorwaarden.html">Voorwaarden</a></nav></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -3845,6 +3849,7 @@ function go(naam,p={}){
   const f=SCHERMEN[naam]||SCHERMEN.home; $('#app').innerHTML=f(p); menu(); profiel(); window.scrollTo(0,0);
   if(naam==='quiz') naRender();
   try{ toegankelijk($('#app')) }catch(e){}
+  try{ geschiedenis(naam,p) }catch(e){}   // terugknop van de browser (terug.js)
 }
 // Toegankelijkheid na elke render: figuren krijgen een tekstalternatief (de teksten en getallen uit de figuur),
 // feedback wordt voorgelezen door schermlezers (aria-live), invoervakken en icoonknoppen krijgen een naam.
@@ -3860,9 +3865,13 @@ function toegankelijk(root){
   $$('input:not([aria-label]):not([id^="r"]), select:not([aria-label]), textarea:not([aria-label])',root).forEach(x=>{ if(!x.labels||!x.labels.length) x.setAttribute('aria-label',x.id==='antw'?'Jouw antwoord':x.id==='eenh'?'Eenheid':x.placeholder||'Invulvak') });
   $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
+// menu voor bezoekers die niet ingelogd zijn: hetzelfde als op op-niveau.nl
+const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-ziet-het-eruit" onclick="vpNaar('zo-ziet-het-eruit');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="#voor-scholen" onclick="vpNaar('voor-scholen');return false">Voor scholen</a>`;
 function menu(){
   const m=$('#menu'); if(!m) return;
-  if(!S||!S.naam||!S.niv){ m.innerHTML=''; return }
+  const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!SCHOOL?OPEN_MENU():'';
+  if(!S||!S.naam){ m.innerHTML=''; return }
+  if(!S.niv){ m.innerHTML=''; return }
   const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
   m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
@@ -3871,7 +3880,7 @@ function menu(){
 function profiel(){
   const p=$('#profiel'); if(!p) return;
   if(!S||!S.naam){ p.innerHTML=SCHOOL?(scherm==='welkom'||scherm==='pilotWelkom'?'':`<button class="knop zacht klein" onclick="go('docentLogin')">Docent</button>`):
-    `<a class="vpnavlink" href="https://taalenrekenenopniveau.nl/">Voor ouders</a>${['inloggen','docentLogin','pilotWelkom','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
+    `${['inloggen','docentLogin','pilotWelkom','gezinKoppel'].includes(scherm)?'':`<a class="vpnavlink" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}<a class="knop klein vpinlogknop" href="https://op-niveau.nl/account.html?aanmelden=1">Aanmelden</a>`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
@@ -3912,7 +3921,7 @@ async function pilotStart(){
     if(!p.url){ melding('De pilot van '+esc(p.school)+' is nog niet gestart.'); return } }
   if(naam.length<2){ melding('Vul je voornaam in.'); return }
   if(!$('#pToe').checked){ melding('Zet eerst het vinkje. Je ouder of verzorger moet weten dat je meedoet.'); return }
-  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
+  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,demoTot:Date.now()+36e5,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
     bewaar(false); melding('Demo: er gaat niets naar de server.',5000); go('instapIntro'); return }
   const p=pilotVan(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const j=await api('activeer',{code},p.url);
@@ -4287,7 +4296,7 @@ function zetRustig(aan){ S.rustig=aan; bewaar(false); document.body.classList.to
 // of opent de link …/?koppel=ABCD-EFGH. Daarna slaat de app de voortgang op in de ouderomgeving (Supabase, EU) in plaats
 // van in de Google Sheet. Het kind heeft geen e-mailadres of wachtwoord nodig.
 // GEZIN.url leeg = de ouderomgeving is nog niet live: dan is er in de app niets van te zien.
-const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'', portaal:'https://taalenrekenenopniveau.nl/account.html' };
+const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'', portaal:'https://op-niveau.nl/account.html' };
 const GEZIN_APP = (typeof APP_NAAM!=='undefined'&&/taal/i.test(APP_NAAM))?'taal':'rekenen';
 const gezinUrl = ()=>GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functions/v1/app?app='+GEZIN_APP:'';
 const GEZIN_KOPPEL = (()=>{ try{ return (new URLSearchParams(location.search).get('koppel')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12) }catch(e){ return '' } })();
@@ -4394,12 +4403,12 @@ function instKaart(k,open){
   return open?`<div class="kaart"><h2 style="margin-top:0">${titel}</h2>${lijst}</div>`:`<details class="kaart"><summary><b>${titel}</b></summary>${lijst}</details>`;
 }
 SCHERMEN.installeren=function(){
-  const a=apparaat(), terug=S&&S.naam?'account':(typeof SCHOOL!=='undefined'&&SCHOOL?'pilotWelkom':'welkom');
+  const a=apparaat();
   const kop=alsApp()?`<div class="kaart"><h2 style="margin-top:0">✓ ${esc(INST_APP)} staat als app op dit apparaat</h2><p style="margin:0">Je kunt hem openen via het icoon tussen je apps. Je voortgang blijft gewoon bewaard.</p></div>`
     :INST.prompt?`<div class="kaart mid"><h2 style="margin-top:0">Installeren met één klik</h2><p>Dit apparaat kan ${esc(INST_APP)} direct installeren.</p><div class="voet" style="justify-content:center"><button class="knop" onclick="installeerNu()">Installeer ${esc(INST_APP)}</button></div></div>`
     :instKaart(a,true);
   const rest=Object.keys(INST_STAPPEN).filter(k=>k!==a||alsApp()||INST.prompt);
-  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('${terug}')">← Terug</button><h1>Als app gebruiken</h1></div>
+  return `<div class="wrap smal"><div class="top"><h1>Als app gebruiken</h1></div>
    <p class="zacht">Je hebt geen App Store of Play Store nodig. Zet ${esc(INST_APP)} op je beginscherm: dan opent hij met één tik, zonder adresbalk, en werkt hij ook als het internet even weg is.</p>
    ${alsApp()?'':INST_FILMBLOK()}${kop}<h3 style="margin:22px 0 8px">Ander apparaat?</h3>${rest.map(k=>instKaart(k,false)).join('')}
    <p class="zacht klein" style="margin-top:18px"><b>Let op bij de iPad:</b> de app op je beginscherm heeft een eigen geheugen, los van Safari. Open de app na het installeren en log één keer in met je inlogcode van school, of met je leerling-ID en herstelcode. Je voortgang staat op de server en komt dan terug.</p></div>${VOET()}`;
@@ -5924,10 +5933,10 @@ if(DEV){
 // Rekenen op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
 // Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
-// Demofilm: een uitlegfilmpje voor ouders (demo/uitleg-v3.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
+// Demofilm: een uitlegfilmpje voor ouders (demo/uitleg-v4.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
 const CONTACT_APP = 'rekenen';
 const CONTACT_MAIL = 'info@rekenenopniveau.nl';
-const DEMOFILM = { src:'demo/uitleg-v3.mp4', poster:'demo/poster.jpg', duur:'3 minuten' };
+const DEMOFILM = { src:'demo/uitleg-v4.mp4', poster:'demo/poster-v4.jpg', duur:'3 minuten' };
 let contactStart = 0;
 
 SCHERMEN.contact = function(){
@@ -6001,7 +6010,7 @@ const demoFilmKnop=(licht)=>`<button class="knop groot ${licht?'':'filmknop'}" o
 const VP = {
   app: 'Rekenen op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
+  basis: 'https://op-niveau.nl/',
   kop: 'Rekenen oefenen op precies het goede niveau',
   intro: 'Rekenen op Niveau is een online oefenprogramma voor leerlingen van groep 3 tot en met vwo 6. Een korte instaptoets zoekt uit wat je al kunt. Daarna oefen je precies op jouw niveau, met uitleg bij elke fout.',
   usp: ['Op jouw niveau', 'Uitleg bij elke fout', 'Klaar voor de rekentoets'],
@@ -6025,18 +6034,18 @@ const VP = {
   privacy: 'In de schoolomgeving staan alleen codes en nummers op de server, geen namen.',
   scholenKop: 'Een eigen schoolomgeving',
   startKop: 'Al een account of een kaartje van school?',
-  scholen: 'Elke school krijgt een eigen omgeving met een eigen adres en de eigen huisstijl, zoals rekenenopniveau.nl/dekerkuil. Leerlingen loggen in met een code op een kaartje. De leerkracht ziet in een dashboard hoe de groep ervoor staat, maakt werkbladen en vult IEP-uitslagen in. Op de server staan geen namen.'
+  scholen: 'Elke school krijgt een eigen omgeving met een eigen adres en de eigen huisstijl, zoals rekenenopniveau.nl/dekerkuil. Leerlingen loggen in met een code op een kaartje. De leerkracht ziet in een dashboard hoe de groep ervoor staat en maakt werkbladen. Op de server staan geen namen.'
 };
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
-const vpNaarInloggen = () => { try { if (location.hash !== '#inloggen') history.pushState(null, '', '#inloggen') } catch (e) {} go('inloggen') };
-const vpNaarVoorpagina = () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search) } catch (e) {} go('welkom') };
-// terugknop van de browser: van de inlogpagina terug naar de voorpagina (en weer vooruit)
-window.addEventListener('popstate', () => {
-  if (S && S.naam) return;
-  if (location.hash === '#inloggen' && scherm !== 'inloggen') go('inloggen');
-  else if (location.hash !== '#inloggen' && scherm === 'inloggen') go('welkom');
-});
+// de terugknop van de browser regelt terug.js
+const vpNaarInloggen = () => go('inloggen');
+const vpNaarVoorpagina = () => go('welkom');
+// menu bovenaan (zoals op op-niveau.nl): springt naar een blok op de voorpagina
+function vpNaar(id) {
+  if (scherm !== 'welkom') go('welkom');
+  const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
@@ -6063,14 +6072,14 @@ SCHERMEN.welkom = function () {
    <section class="vpblok" id="zo-ziet-het-eruit"><div class="vpin">
     <span class="eyebrow vpey">Zo ziet het eruit</span>
     <h2>Een kijkje in de app</h2>
-    <div class="vpschermen">${VP.schermen.map(([f, t, x]) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
+    <div class="vpschermen">${VP.schermen.map(([f, t, x], i) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${i + 1}. ${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
     ${typeof DEMOFILM !== 'undefined' && DEMOFILM ? `<div class="kaart vpfilm"><div><h3>Liever een filmpje?</h3><p class="zacht">${esc(VP.film||'')}</p></div><button class="knop" onclick="demoFilm()" type="button">▶ Speel het filmpje af</button></div>` : ''}
    </div></section>
    <section class="vpblok vpgrijs"><div class="vpin"><div class="vptwee">
     <div class="kaart vpdoel"><span class="eyebrow vpey">Voor ouders</span><h3>Thuis oefenen</h3>
      <p>Met een ouderaccount oefent uw kind thuis op het eigen niveau. U ziet wat goed gaat en wat nog aandacht nodig heeft. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code.</p>
-     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
-    <div class="kaart vpdoel"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
+     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="knop zacht" href="${VP.basis}account.html">Ouderportaal</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
+    <div class="kaart vpdoel" id="voor-scholen"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
      <p>${esc(VP.scholen)}</p>
      <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>
    </div></div></section>
@@ -6114,3 +6123,41 @@ SCHERMEN.inloggen = function () {
    <p class="mid zacht" style="margin-top:22px">Ben je leerkracht? <a href="#" onclick="go('docentLogin');return false">Log hier in als docent</a>.</p>
    ${installLink()}</div>${VOET()}`;
 };
+
+// ===== Terugknop van de browser en de telefoon =====
+// Elk scherm krijgt een eigen plek in de geschiedenis van de browser. Zo werkt de gewone terugknop (laptop, telefoon,
+// swipe) overal, en hoeft niemand op "← Terug" te drukken. Het adres blijft gewoon (alleen de inlogpagina heeft #inloggen).
+let _terugBezig = false;
+const TIJDELIJK = ['quiz', 'code'];                                     // hier ga je met "terug" niet opnieuw naartoe
+const VOOR_INLOG = ['welkom', 'inloggen', 'pilotWelkom', 'gezinKoppel']; // na inloggen niet meer terug naar het inlogscherm
+const schermUrl = naam => location.pathname + location.search + (naam === 'inloggen' ? '#inloggen' : '');
+function geschiedenis(naam, p) {
+  if (_terugBezig) return;
+  const st = history.state, eigen = st && st.opniveau, url = schermUrl(naam);
+  let data; try { data = JSON.parse(JSON.stringify(p || {})) } catch (e) { data = {} }
+  const nieuw = { opniveau: 1, s: naam, p: data };
+  try {
+    if (!eigen || st.s === naam) history.replaceState(nieuw, '', url);   // eerste scherm, of hetzelfde scherm opnieuw getekend
+    else history.pushState(nieuw, '', url);
+  } catch (e) {}
+}
+window.addEventListener('popstate', e => {
+  const st = e.state, ingelogd = !!(S && S.naam);
+  if (!(st && st.opniveau) && location.hash && location.hash !== '#inloggen') return;   // de app zet zelf een #adres (bijv. #docent vlak voor herladen)
+  // midden in een toets of instaptoets: eerst vragen; bij "nee" blijft de leerling waar hij was
+  if (scherm === 'quiz' && typeof oefenActief !== 'undefined' && oefenActief && typeof SES !== 'undefined' && SES && (SES.soort === 'toets' || SES.soort === 'instap')) {
+    if (!confirm(SES.soort === 'toets' ? 'Wil je stoppen met de toets? Je antwoorden tellen dan niet.' : 'Wil je stoppen met de instaptoets? Je kunt hem later opnieuw starten.')) {
+      try { history.pushState({ opniveau: 1, s: 'quiz', p: {} }, '', schermUrl('quiz')) } catch (x) {}
+      return;
+    }
+  }
+  if (scherm === 'quiz') { try { bewaar() } catch (x) {} }
+  let doel = st && st.opniveau ? st.s : (location.hash === '#inloggen' ? 'inloggen' : (ingelogd ? 'home' : 'welkom'));
+  if (TIJDELIJK.includes(doel)) { history.back(); return }                 // een afgelopen oefenronde sla je over
+  if (ingelogd && VOOR_INLOG.includes(doel)) doel = 'home';
+  if (!ingelogd && !VOOR_INLOG.concat(['contact', 'installeren', 'docentLogin', 'pilotInfo', 'docent', 'docentLeerling', 'docentAnalyse', 'docentEffect', 'docentStem', 'werkbladen', 'codekaarten', 'iepInvoer', 'dev']).includes(doel)) doel = 'welkom';
+  if (doel === 'home' && ingelogd && typeof KLASSEN !== 'undefined' && !S.niv) doel = 'instapIntro';
+  _terugBezig = true;
+  try { go(doel, (st && st.opniveau && st.s === doel && st.p) || {}) } finally { _terugBezig = false }
+  try { const nu = history.state; if (!nu || !nu.opniveau || nu.s !== scherm) history.replaceState({ opniveau: 1, s: scherm, p: param || {} }, '', schermUrl(scherm)) } catch (x) {}
+});

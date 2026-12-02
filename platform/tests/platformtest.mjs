@@ -45,8 +45,8 @@ const deps = {
   async wie(t) { return tokens[t] || null; },
   async verwijderGebruiker(id) { await q('delete from auth.users where id = $1', [id]); },
   cfg: { site: 'https://taalenrekenenopniveau.nl', webhookUrl: 'https://x.supabase.co/functions/v1/mollie-webhook',
-    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl', appTopo: 'https://topoopniveau.nl', appVerkeer: 'https://verkeeropniveau.nl', appTypen: 'https://typenopniveau.nl', appNatuur: 'https://natuurentechniekopniveau.nl',
-    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://geschiedenisopniveau.nl', 'https://topoopniveau.nl', 'https://typenopniveau.nl', 'https://natuurentechniekopniveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
+    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl', appTopo: 'https://topoopniveau.nl', appVerkeer: 'https://verkeeropniveau.nl', appTypen: 'https://typenopniveau.nl', appBurgerschap: 'https://burgerschapopniveau.nl', appNatuur: 'https://natuurentechniekopniveau.nl',
+    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://geschiedenisopniveau.nl', 'https://topoopniveau.nl', 'https://typenopniveau.nl', 'https://natuurentechniekopniveau.nl', 'https://burgerschapopniveau.nl', 'https://op-niveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
 };
 // nagebootste AI-leesdienst (in productie: Claude in deps.ts)
 const LEES = { n: 0, antwoord: null };
@@ -138,6 +138,12 @@ gelijk([schoonExtra(['natuur'], 'natuur'), tarief('natuur', 'maand', 1, ['typen'
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'natuur').ok && toegang({ status: 'actief', pakket: 'rekenen', extra: ['natuur'], betaald_tot: tot }, new Date(), 'natuur').ok
     && toegang({ status: 'actief', pakket: 'natuur', extra: [], betaald_tot: tot }, new Date(), 'natuur').ok && !toegang({ status: 'actief', pakket: 'natuur', extra: [], betaald_tot: tot }, new Date(), 'taal').ok, 'toegang tot Natuur & Techniek alleen met pakket of extra'); }
+// Burgerschap op Niveau: zelfde opzet als Typen en Natuur & Techniek (los of erbij)
+gelijk([tarief('burgerschap', 'maand', 1).bedrag, tarief('burgerschap', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['burgerschap']).bedrag, tarief('rekenen', 'maand', 1, ['natuur', 'burgerschap']).bedrag], ['2.50', '32.00', '6.50', '7.50'], 'Burgerschap los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([schoonExtra(['burgerschap'], 'burgerschap'), tarief('burgerschap', 'maand', 1, ['topo']).apps], [[], ['burgerschap', 'topo']], 'Burgerschap los + extra niet dubbel; Topo kan erbij');
+{ const tot = new Date(Date.now() + 864e5).toISOString();
+  ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'burgerschap').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['burgerschap'], betaald_tot: tot }, new Date(), 'burgerschap').ok
+    && toegang({ status: 'actief', pakket: 'burgerschap', extra: [], betaald_tot: tot }, new Date(), 'burgerschap').ok && !toegang({ status: 'actief', pakket: 'burgerschap', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Burgerschap alleen met pakket of extra'); }
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'typen').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['typen'], betaald_tot: tot }, new Date(), 'typen').ok
     && toegang({ status: 'actief', pakket: 'typen', extra: [], betaald_tot: tot }, new Date(), 'typen').ok && !toegang({ status: 'actief', pakket: 'typen', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Typen alleen met pakket of extra'); }
@@ -155,7 +161,7 @@ ok(mogelijkeBedragen('combi', 'maand').includes('4.00') && mogelijkeBedragen('co
   gelijk(T.TARIEVEN.extraStaffel, R.EXTRA_STAFFEL, 'website kent dezelfde staffel als de server');
   gelijk([T.TARIEVEN.pakketten, T.TARIEVEN.korting, T.TARIEVEN.proefDagen], [R.PRIJZEN, R.GEZINSKORTING, R.PROEF.dagen], 'website toont dezelfde prijzen, kortingen en proefduur als de server');
   gelijk(Object.fromEntries(Object.entries(R.EXTRA).map(([k, x]) => [k, { maand: x.maand, jaar: x.jaar }])), T.TARIEVEN.extra, 'website toont dezelfde prijs voor extra modules');
-  let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes'], ['engels'], ['engels', 'woordjes'], ['geschiedenis'], ['engels', 'geschiedenis', 'woordjes'], ['topo'], ['geschiedenis', 'topo'], ['typen'], ['verkeer', 'typen']])
+  let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes'], ['engels'], ['engels', 'woordjes'], ['geschiedenis'], ['engels', 'geschiedenis', 'woordjes'], ['topo'], ['geschiedenis', 'topo'], ['typen'], ['verkeer', 'typen'], ['burgerschap'], ['natuur', 'burgerschap']])
     if ((T.gezinsprijs(pk, pl, n, T.TARIEVEN, ex).totaal / 100).toFixed(2) !== R.tarief(pk, pl, n, ex).bedrag) zelfde = false;
   ok(zelfde, 'website rekent de gezinsprijs hetzelfde uit als de server'); }
 
@@ -207,6 +213,7 @@ r = await ouder('tA', { actie: 'start', pakket: 'combi', plan: 'maand', akkoord:
 ok(r.ok && r.betaalUrl.startsWith('https://www.mollie.com/'), 'start geeft Mollie-betaallink');
 for (const pk of ['__proto__', 'constructor', 'alles', undefined]) { const x = await ouder('tA', { actie: 'start', pakket: pk, plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true }); ok(!x.ok, 'onbekend pakket geweigerd: ' + pk); }
 const p1 = Object.values(M.betalingen).at(-1);
+gelijk(p1.redirectUrl, SITE + '/account.html?betaling=terug', 'na betalen terug naar de basissite');
 gelijk([p1.amount.value, p1.method, p1.sequenceType], ['0.01', 'ideal', 'first'], 'gratis proef: alleen €0,01 rekeningcontrole via iDEAL als eerste betaling (mandaat)');
 gelijk((await abVan(A)).status, 'wacht_op_betaling', 'abonnement wacht op betaling');
 r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); gelijk(r.http, 402, 'koppelen pas na betaling');
@@ -221,8 +228,9 @@ gelijk((await abVan(A)).status, 'beeindigd', 'verlopen betaling: geen abonnement
 r = await ouder('tA', { actie: 'status' }); ok(r.proefMogelijk, 'proef nog steeds mogelijk na mislukte betaling');
 
 // opnieuw, nu betaald
-r = await ouder('tA', { actie: 'start', pakket: 'combi', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
-const p2 = Object.values(M.betalingen).at(-1); M.betalingen[p2.id].status = 'paid'; M.betalingen[p2.id].paidAt = NU.toISOString();
+r = await ouder('tA', { actie: 'start', pakket: 'combi', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true }, 'https://op-niveau.nl');
+const p2 = Object.values(M.betalingen).at(-1);
+gelijk(p2.redirectUrl, 'https://op-niveau.nl/account.html?betaling=terug', 'aangemeld op op-niveau.nl: na betalen terug naar op-niveau.nl'); M.betalingen[p2.id].status = 'paid'; M.betalingen[p2.id].paidAt = NU.toISOString();
 gelijk(await hook(p2.id), 200, 'webhook betaald');
 let ab = await abVan(A);
 gelijk(ab.status, 'proef', 'status proef');
@@ -463,6 +471,19 @@ r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.
   r = await ouder('tB', { actie: 'extra', module: 'natuur', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Natuur weer uit');
   r = await app('natuur', { actie: 'sync2', id: kBn.id, code: tokN, staat: { upd: 5 } }, '10.0.0.2', 'https://natuurentechniekopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Natuur: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBn.id]); await q('delete from public.voortgang where kind_id = $1', [kBn.id]); await q('delete from public.apparaten where kind_id = $1', [kBn.id]); }
+
+// ---------- Burgerschap op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
+{ const kBb = (await als(B, 'select id from public.kinderen limit 1'))[0];
+  r = await ouder('tB', { actie: 'koppelcode', kind: kBb.id, app: 'burgerschap' }); gelijk(r.http, 402, 'Taal zonder Burgerschap: geen koppelcode voor Burgerschap');
+  r = await ouder('tB', { actie: 'extra', module: 'burgerschap', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Burgerschap: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'koppelcode', kind: kBb.id, app: 'burgerschap' }); ok(r.ok && r.link.startsWith('https://burgerschapopniveau.nl?koppel='), 'koppellink naar burgerschapopniveau.nl');
+  r = await app('burgerschap', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://burgerschapopniveau.nl'); ok(r.ok && r.toegang.ok, 'Burgerschap-app gekoppeld');
+  const tokB = r.code;
+  r = await app('burgerschap', { actie: 'sync2', id: kBb.id, code: tokB, staat: { v: 1, upd: 3, pt: 80, niv: 7, ld: { 'grondrechten.7': { b: 90, n: 4 } } }, events: [{ t: 'item', eid: 'b1', ld: 'grondrechten.7', goed: true, sec: 12 }] }, '10.0.0.2', 'https://burgerschapopniveau.nl'); ok(r.ok && r.toegang.ok, 'Burgerschap sync');
+  gelijk((await q("select (staat->>'pt')::int pt from public.voortgang where kind_id = $1 and app = 'burgerschap'", [kBb.id]))[0].pt, 80, 'voortgang Burgerschap opgeslagen');
+  r = await ouder('tB', { actie: 'extra', module: 'burgerschap', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Burgerschap weer uit');
+  r = await app('burgerschap', { actie: 'sync2', id: kBb.id, code: tokB, staat: { upd: 5 } }, '10.0.0.2', 'https://burgerschapopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Burgerschap: app hoort het');
+  await q('delete from public.leer_events where kind_id = $1', [kBb.id]); await q('delete from public.voortgang where kind_id = $1', [kBb.id]); await q('delete from public.apparaten where kind_id = $1', [kBb.id]); }
 
 // snelheidsbeperking op koppelen
 let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
