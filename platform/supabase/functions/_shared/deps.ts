@@ -61,14 +61,31 @@ export function maakDeps() {
       const tekst = (r.content || []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');
       return JSON.parse(tekst || '{}');
     },
+    // weekoverzicht voor ouders via Postmark (stroom 'broadcast', met afmeldknop in Gmail/Outlook)
+    async stuurMail({ naar, onderwerp, html, tekst, uitLink }: { naar: string; onderwerp: string; html: string; tekst: string; uitLink: string }) {
+      const r = await fetch('https://api.postmarkapp.com/email', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Postmark-Server-Token': env('POSTMARK_TOKEN') },
+        body: JSON.stringify({
+          From: Deno.env.get('WEEKMAIL_AFZENDER') || 'Op Niveau <noreply@taalenrekenenopniveau.nl>',
+          ReplyTo: 'info@taalenrekenenopniveau.nl',
+          To: naar, Subject: onderwerp, HtmlBody: html, TextBody: tekst,
+          MessageStream: Deno.env.get('WEEKMAIL_STROOM') || 'broadcast', TrackOpens: false, TrackLinks: 'None',
+          Headers: [{ Name: 'List-Unsubscribe', Value: '<' + uitLink + '>' }, { Name: 'List-Unsubscribe-Post', Value: 'List-Unsubscribe=One-Click' }],
+        }),
+      });
+      if (!r.ok) throw new Error('Postmark ' + r.status);
+    },
     cfg: {
       site,
+      functiesUrl: supabaseUrl + '/functions/v1',
       webhookUrl: supabaseUrl + '/functions/v1/mollie-webhook',
       appRekenen: env('APP_REKENEN_URL'),
       appTaal: env('APP_TAAL_URL'),
       appWoordjes: Deno.env.get('APP_WOORDJES_URL') || 'https://groefsema1984.github.io/WoordjesopNiveau/',
       appEngels: Deno.env.get('APP_ENGELS_URL') || 'https://engelsopniveau.nl',
       appGeschiedenis: Deno.env.get('APP_GESCHIEDENIS_URL') || 'https://geschiedenisopniveau.nl',
+      appTopo: Deno.env.get('APP_TOPO_URL') || 'https://topoopniveau.nl',
       origins: env('TOEGESTANE_ORIGINS').split(',').map(s => s.trim()).filter(Boolean),
       emailSleutel: env('EMAIL_HASH_SLEUTEL'),
     },

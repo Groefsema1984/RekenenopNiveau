@@ -29,3 +29,5 @@ verify_jwt = false
 verify_jwt = false
 [functions.woordjes]
 verify_jwt = false
+[functions.weekmail]
+verify_jwt = false

@@ -99,6 +99,7 @@ export function ouderHandler(deps) {
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
       case 'export':     return exporteer(deps, wie);
+      case 'weekmail':   return weekmailZetten(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -118,7 +119,15 @@ async function status(deps, wie) {
     proefMogelijk: !(await proefAlGehad(q, deps, wie.id, wie.email)),
     prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, korting: GEZINSKORTING },
     voorwaarden: VOORWAARDEN_VERSIE,
+    weekmail: ((await q('select weekmail from public.ouders where id = $1', [wie.id]))[0] || { weekmail: true }).weekmail !== false,
   };
+}
+
+// wekelijkse voortgangsmail aan of uit
+async function weekmailZetten(deps, wie, d) {
+  if (typeof d.aan !== 'boolean') throw new Fout('Geef aan of u het weekoverzicht wilt ontvangen.');
+  await deps.db.q('update public.ouders set weekmail = $2 where id = $1', [wie.id, d.aan]);
+  return { weekmail: d.aan };
 }
 
 async function start(deps, wie, d) {
@@ -224,7 +233,7 @@ async function opzeggen(deps, wie) {
   return { abonnement: { status: nieuw, betaald_tot: ab.betaald_tot } };
 }
 
-// Extra module (Woordjes, Engels of Geschiedenis op Niveau) aan- of uitzetten bij een lopend abonnement.
+// Extra module (Woordjes, Engels, Geschiedenis of Topo op Niveau) aan- of uitzetten bij een lopend abonnement.
 // Aan: direct te gebruiken, de volgende afschrijving is hoger. Uit: direct uit, de volgende afschrijving is lager.
 async function extraWijzigen(deps, wie, d) {
   const q = deps.db.q, module = String(d.module || ''), aan = d.aan === true;
@@ -252,7 +261,7 @@ async function koppelcode(deps, wie, d) {
   if (await aantalApparaten(q, kind.id, d.app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld voor dit kind. Ontkoppel eerst een apparaat dat niet meer gebruikt wordt.`, 409);
   const code = nieuweKoppelcode(deps.rnd), verloopt = new Date(+deps.nu() + KOPPEL_MINUTEN * 60e3);
   await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), kind.id, d.app, verloopt.toISOString()]);
-  const app = { taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis }[d.app];
+  const app = { taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo }[d.app];
   return { code, verloopt: +verloopt, link: app + '?koppel=' + code };
 }
 
@@ -261,7 +270,7 @@ async function exporteer(deps, wie) {
   return {
     export: {
       gemaakt: deps.nu().toISOString(),
-      account: { email: wie.email, ...(await q('select aangemaakt, voorwaarden_versie, voorwaarden_akkoord, proef_gebruikt from public.ouders where id = $1', [id]))[0] },
+      account: { email: wie.email, ...(await q('select aangemaakt, voorwaarden_versie, voorwaarden_akkoord, proef_gebruikt, weekmail, weekmail_laatst from public.ouders where id = $1', [id]))[0] },
       abonnement: await abonnementVan(q, id),
       betalingen: await q('select mollie_id, soort, pakket, plan, bedrag, status, aangemaakt, betaald_op from public.betalingen where ouder_id = $1 order by aangemaakt', [id]),
       kinderen: await q(`select k.id, k.naam, k.groep, k.aangemaakt,
@@ -309,7 +318,7 @@ async function toegangVanKind(q, deps, kind, app) {
   return toegang((await q('select a.* from public.abonnementen a join public.kinderen k on k.ouder_id = a.ouder_id where k.id = $1', [kind]))[0], deps.nu(), app);
 }
 
-const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau' };
+const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau' };
 async function aantalApparaten(q, kind, app) {
   return (await q('select count(*)::int n from public.apparaten where kind_id = $1 and omschrijving = $2 and ingetrokken is null', [kind, APPNAAM_APPARAAT[app]]))[0].n;
 }
