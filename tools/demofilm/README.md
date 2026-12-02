@@ -1,6 +1,6 @@
 # Uitlegfilmpje voor ouders maken
 
-`demo/uitleg-v3.mp4` (±3 minuten, zonder geluid) laat in zeven stappen zien hoe de app werkt: instaptoets, oefenen op eigen niveau,
+`demo/uitleg-v4.mp4` (±3 minuten, zonder geluid) laat in zeven stappen zien hoe de app werkt: instaptoets, oefenen op eigen niveau,
 hint en uitleg bij een fout, foutenbank en herhaalplanning, de niveautoets (niet gehaald → gericht oefenen → gehaald),
 oefentoetsen en het oudersscherm. Links in beeld staat de uitleg, rechts de echte app (demo-code DEMO6, er gaat niets naar een server).
 

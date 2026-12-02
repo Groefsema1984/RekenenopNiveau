@@ -12,31 +12,31 @@
 <meta property="og:image" content="https://rekenenopniveau.nl/og-afbeelding.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://rekenenopniveau.nl/#op-niveau", "name": "Op Niveau", "url": "https://rekenenopniveau.nl/", "logo": "https://rekenenopniveau.nl/icon-512.png", "email": "info@rekenenopniveau.nl", "sameAs": ["https://taal-op-niveau.nl/"]}</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='4' y='4' width='92' height='92' rx='24' fill='%23f08a09'/><path d='M24 72 L42 54 L56 62 L76 30' fill='none' stroke='white' stroke-width='10' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<link rel="icon" href="../huisstijl/logo/icoon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:'Raleway';font-style:normal;font-weight:500 800;font-display:swap;src:url(../fonts/raleway-latin.woff2) format('woff2')}
-:root{--o:#F08A09;--od:#a85a00;--a:#171C24;--g:#5b6270;--l:#e6e3dd;--bg:#f4f3f0;--t:#2f8f6a}
-*{box-sizing:border-box}body{margin:0;font:17px/1.6 Raleway,system-ui,sans-serif;color:var(--a);background:var(--bg)}
+@font-face{font-family:'Montserrat';font-weight:600 800;font-display:swap;src:url(../huisstijl/fonts/montserrat-latin.woff2) format('woff2')}@font-face{font-family:'Lexend';font-weight:300 700;font-display:swap;src:url(../huisstijl/fonts/lexend-latin.woff2) format('woff2')}
+:root{--o:#F28C28;--od:#B4570F;--a:#17213C;--g:#5B6478;--l:#E2E5EC;--bg:#F5F6F9;--t:#127F76;--n:#0C1D48}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 Lexend,system-ui,sans-serif;color:var(--a);background:var(--bg)}
 a{color:var(--od)}.in{max-width:1080px;margin:0 auto;padding:0 20px}
-header{background:#fff;border-bottom:1px solid var(--l)}header .in{display:flex;align-items:center;gap:12px;height:72px}
+header{background:linear-gradient(120deg,#0C1D48,#16307A)}header .logo img{height:44px;display:block}header .in{display:flex;align-items:center;gap:12px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--a)}.logo span{color:var(--o)}
-header nav{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:15px}header nav a{color:var(--a);text-decoration:none}
-.held{background:linear-gradient(120deg,#171c24 0%,#2b313b 60%,#3a2a12 100%);color:#fff;padding:72px 0 64px}
-.eyebrow{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--o)}
-h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 16px;text-transform:uppercase;letter-spacing:-.01em}
-.held p{font-size:19px;max-width:640px;opacity:.95;margin:0}
+header nav{margin-left:auto;display:flex;gap:18px;font-weight:700;font-size:15px}header nav a{color:#DCE3F5;text-decoration:none;font-family:Montserrat,sans-serif}
+.held{position:relative;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(120deg,#0C1D48,#16307A);background-size:44px 44px,44px 44px,auto;color:#fff;padding:72px 0 64px}.held::after{content:'';position:absolute;right:-20px;bottom:-30px;width:min(42%,460px);height:230px;background:url(../huisstijl/logo/golfpijl.svg) right bottom/contain no-repeat}.held .in{position:relative;z-index:1}h1,h2,h3,.knop{font-family:Montserrat,sans-serif}
+.eyebrow{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#F7C948}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 16px;letter-spacing:-.01em}
+.held p{font-size:19px;max-width:640px;color:#C9D2EA;margin:0}
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:-34px auto 0;position:relative}
 .app{background:#fff;border-radius:16px;padding:26px;box-shadow:0 6px 24px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--o)}
 .app.taal{border-top-color:var(--t)}.app h2{margin:0;font-size:26px}.app ul{margin:0;padding-left:20px}
 .knop{display:inline-block;background:var(--od);color:#fff;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:10px;margin-top:auto;align-self:flex-start}
-.app.taal .knop{background:#1f6e50}
+.app.taal .knop{background:#127F76}
 section{padding:46px 0 10px}h3{font-size:24px;margin:0 0 14px}
 .stappen{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
 .stap{background:#fff;border-radius:14px;padding:20px;border:1px solid var(--l)}.stap b{display:block;font-size:18px;margin-bottom:4px}
-.stap::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;margin-bottom:10px}
+.stap::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--n);color:#fff;font-weight:800;margin-bottom:10px}
 .twee{display:grid;grid-template-columns:1fr 1fr;gap:22px}.kaart{background:#fff;border-radius:14px;padding:22px;border:1px solid var(--l)}
 .kaart ul{padding-left:20px;margin:8px 0 0}
-footer{margin-top:56px;background:var(--a);color:#cfd3da;font-size:14px;padding:26px 0}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px}footer b{color:#fff}footer span.o{color:var(--o)}
+footer{margin-top:56px;background:var(--n);color:#AEB8D6;font-size:14px;padding:0 0 26px}footer::before{content:'';display:block;height:14px;background:url(../huisstijl/logo/draad.svg) center/100% 100% no-repeat;margin-bottom:22px}footer img{height:30px;display:block}footer .in{align-items:center}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px}footer b{color:#fff}footer span.o{color:var(--o)}
 @media (max-width:760px){.apps,.twee,.stappen,.film,form .r{grid-template-columns:1fr}header nav{display:none}.held{padding:48px 0 56px}}
 .film{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.film video{width:100%;border-radius:14px;background:#000;box-shadow:0 6px 24px rgba(0,0,0,.12);display:block}
 form .r{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
@@ -45,7 +45,7 @@ button.knop{border:0;cursor:pointer;font:inherit;font-weight:800;margin-top:16px
 .melding{margin-top:14px;padding:12px 14px;border-radius:10px;background:#fff4e5;border-left:4px solid var(--o)}.melding.goed{background:#e8f5ef;border-left-color:#1f9e6e}
 </style></head>
 <body>
-<header><div class="in"><a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="11" fill="#f08a09"/><path d="M10 30 L18 22 L24 26 L33 13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Taal en Rekenen op <span>Niveau</span></a>
+<header><div class="in"><a class="logo" href="./"><img src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="261" height="64"></a>
 <nav><a href="#demo">Demo</a><a href="#ouders">Ouders</a><a href="#scholen">Scholen</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav></div></header>
 <div class="held"><div class="in"><span class="eyebrow">Oefenen op je eigen niveau</span>
 <h1>Taal en rekenen, stap voor stap sterker</h1>
@@ -59,7 +59,7 @@ button.knop{border:0;cursor:pointer;font:inherit;font-weight:800;margin-top:16px
   <a class="knop" id="naarTaal" href="https://taal-op-niveau.nl/">Naar Taal op Niveau</a></div>
 </div>
 <section id="demo"><div class="in"><div class="film">
- <video controls playsinline preload="metadata" poster="../demo/poster.jpg"><source src="../demo/uitleg-v3.mp4" type="video/mp4"></video>
+ <video controls playsinline preload="metadata" poster="../demo/poster-v4.jpg"><source src="../demo/uitleg-v4.mp4" type="video/mp4"></video>
  <div><span class="eyebrow">Uitleg voor ouders · 3 minuten</span><h3 style="margin-top:8px">Zo werkt Rekenen op Niveau</h3><p>In zeven stappen: de instaptoets, oefenen op het eigen niveau, een hint en uitleg bij een fout, fouten die terugkomen tot het foutloos gaat, de toets voor het volgende niveau, oefentoetsen voor de doorstroomtoets en meekijken als ouder.</p></div>
 </div></div></section>
 <section id="ouders"><div class="in"><h3>Zo werkt het</h3><div class="stappen">
@@ -87,7 +87,7 @@ button.knop{border:0;cursor:pointer;font:inherit;font-weight:800;margin-top:16px
   <button class="knop" id="cKnop" type="submit">Verstuur bericht</button><div id="cMelding" role="status"></div>
  </form>
  <p class="klein" style="margin-bottom:0">Liever mailen? <a href="mailto:info@rekenenopniveau.nl">info@rekenenopniveau.nl</a></p></div></div></section>
-<footer><div class="in"><b>Taal en Rekenen op <span class="o">Niveau</span></b><span>Eén leerlijn zonder klasgrenzen, van de basisschool tot het eindexamen.</span><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden</span></div></footer>
+<footer><div class="in"><img src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="261" height="64"><span>Eén leerlijn zonder klasgrenzen, van de basisschool tot het eindexamen.</span><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden</span></div></footer>
 <script>
 // Zolang de eigen domeinen nog niet gekoppeld zijn, wijzen de knoppen naar de huidige adressen op github.io.
 if(/github\.io$|^localhost$|^127\./.test(location.hostname)){
