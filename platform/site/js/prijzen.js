@@ -13,7 +13,7 @@
   for (const v of extraVakken) if (eerderExtra.includes(v.value)) v.checked = true;
   function teken() {
     const pakket = kies('pakket'), plan = kies('plan'), n = +kies('n'), per = plan === 'jaar' ? 'per jaar' : 'per maand';
-    // Woordjes of Engels erbij kan alleen bij een ander pakket dan die app zelf
+    // Woordjes, Engels of Geschiedenis erbij kan alleen bij een ander pakket dan die app zelf
     for (const v of extraVakken) { const rij = v.closest('label'); rij.classList.toggle('verborgen', pakket === v.value);
       const pr = rij.querySelector('[data-extraprijs]'); if (pr) pr.textContent = `+${euroC(Math.round(parseFloat(TARIEVEN.extra[v.value][plan]) * 100))} ${per} per kind`; }
     const extra = extraVakken.filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();

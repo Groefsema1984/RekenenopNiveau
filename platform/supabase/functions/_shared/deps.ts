@@ -68,6 +68,7 @@ export function maakDeps() {
       appTaal: env('APP_TAAL_URL'),
       appWoordjes: Deno.env.get('APP_WOORDJES_URL') || 'https://groefsema1984.github.io/WoordjesopNiveau/',
       appEngels: Deno.env.get('APP_ENGELS_URL') || 'https://engelsopniveau.nl',
+      appGeschiedenis: Deno.env.get('APP_GESCHIEDENIS_URL') || 'https://geschiedenisopniveau.nl',
       origins: env('TOEGESTANE_ORIGINS').split(',').map(s => s.trim()).filter(Boolean),
       emailSleutel: env('EMAIL_HASH_SLEUTEL'),
     },

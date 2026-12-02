@@ -39,6 +39,8 @@ Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website st
 
 **Engels op Niveau** (app in repo EngelsopNiveau, `engelsopniveau.nl`) werkt net zo: los pakket `engels` (€2,50 per maand of €20 per jaar per kind, zelfde prijs als Rekenen of Taal) of als extra `engels` bij elk ander pakket (zelfde bedragen erbovenop, met gezinskorting). De app koppelt en bewaart de voortgang via de functie `app?app=engels`; de koppellink gaat naar `APP_ENGELS_URL` (standaard https://engelsopniveau.nl). Migratie `20261202010000_engels.sql`.
 
+**Geschiedenis op Niveau** (app in repo GeschiedenisopNiveau, `geschiedenisopniveau.nl`) werkt precies zo: los pakket `geschiedenis` (€2,50 per maand of €20 per jaar per kind) of extra `geschiedenis` bij elk ander pakket. Geen eigen Google-server: de app koppelt en bewaart de voortgang alleen via de functie `app?app=geschiedenis`; de koppellink gaat naar `APP_GESCHIEDENIS_URL` (standaard https://geschiedenisopniveau.nl). Migratie `20261202020000_geschiedenis.sql`.
+
 ## Beveiliging in het kort
 
 - Row Level Security op elke tabel. Een ouder kan alleen eigen kinderen lezen/toevoegen/wijzigen/wissen (alleen naam en groep). Abonnementen, betalingen en apparaten schrijft alleen de server.
