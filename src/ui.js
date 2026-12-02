@@ -91,7 +91,7 @@ async function pilotStart(){
     if(!p.url){ melding('De pilot van '+esc(p.school)+' is nog niet gestart.'); return } }
   if(naam.length<2){ melding('Vul je voornaam in.'); return }
   if(!$('#pToe').checked){ melding('Zet eerst het vinkje. Je ouder of verzorger moet weten dat je meedoet.'); return }
-  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
+  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,demoTot:Date.now()+36e5,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
     bewaar(false); melding('Demo: er gaat niets naar de server.',5000); go('instapIntro'); return }
   const p=pilotVan(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const j=await api('activeer',{code},p.url);

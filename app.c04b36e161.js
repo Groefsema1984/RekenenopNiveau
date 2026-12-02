@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'a6ba33a098';
+const BOUW = 'c04b36e161';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -173,8 +173,12 @@ let S = null;
 
 function laad(){
   const lees=k=>{ const r=localStorage.getItem(k); if(!r) return null; const o=JSON.parse(r); if(!o.ver) o.ver=1; return Object.assign(nieuweStaat(),o) };
+  // een demo-profiel geldt maar een uur; daarna (en oude demo's zonder einddatum) is het weg
+  const verlopen=o=>o&&o.demo&&!(o.demoTot>Date.now());
   try{ S=lees(KEY) }catch(e){ S=null }
+  if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY) }catch(e){} }
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
+  if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY+'-reserve') }catch(e){} }
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
 }
 function bewaar(sync=true){
@@ -3916,7 +3920,7 @@ async function pilotStart(){
     if(!p.url){ melding('De pilot van '+esc(p.school)+' is nog niet gestart.'); return } }
   if(naam.length<2){ melding('Vul je voornaam in.'); return }
   if(!$('#pToe').checked){ melding('Zet eerst het vinkje. Je ouder of verzorger moet weten dat je meedoet.'); return }
-  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
+  if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,demoTot:Date.now()+36e5,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
     bewaar(false); melding('Demo: er gaat niets naar de server.',5000); go('instapIntro'); return }
   const p=pilotVan(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const j=await api('activeer',{code},p.url);
