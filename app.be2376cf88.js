@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '0ed36a9c2e';
+const BOUW = 'be2376cf88';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -5921,10 +5921,10 @@ if(DEV){
 // Rekenen op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
 // Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
-// Demofilm: een uitlegfilmpje voor ouders (demo/uitleg-v3.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
+// Demofilm: een uitlegfilmpje voor ouders (demo/uitleg-v4.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
 const CONTACT_APP = 'rekenen';
 const CONTACT_MAIL = 'info@rekenenopniveau.nl';
-const DEMOFILM = { src:'demo/uitleg-v3.mp4', poster:'demo/poster.jpg', duur:'3 minuten' };
+const DEMOFILM = { src:'demo/uitleg-v4.mp4', poster:'demo/poster-v4.jpg', duur:'3 minuten' };
 let contactStart = 0;
 
 SCHERMEN.contact = function(){

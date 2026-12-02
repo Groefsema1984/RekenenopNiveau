@@ -65,3 +65,4 @@ body.schoolthema .foto::after{inset:0;width:auto;height:auto;opacity:1}
 body.schoolthema .voettekst::before{background:linear-gradient(90deg,var(--p1) 0 25%,var(--p2) 25% 50%,var(--p3) 50% 75%,var(--p4) 75%);height:6px}
 .aplijst button{font:600 13.5px/1.35 var(--tekst);text-transform:none;letter-spacing:0;overflow-wrap:normal}
 body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
+.knop.filmknop{display:inline-block;text-align:center}

@@ -1,10 +1,10 @@
 // Rekenen op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
 // Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
-// Demofilm: een uitlegfilmpje voor ouders (demo/uitleg-v3.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
+// Demofilm: een uitlegfilmpje voor ouders (demo/uitleg-v4.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
 const CONTACT_APP = 'rekenen';
 const CONTACT_MAIL = 'info@rekenenopniveau.nl';
-const DEMOFILM = { src:'demo/uitleg-v3.mp4', poster:'demo/poster.jpg', duur:'3 minuten' };
+const DEMOFILM = { src:'demo/uitleg-v4.mp4', poster:'demo/poster-v4.jpg', duur:'3 minuten' };
 let contactStart = 0;
 
 SCHERMEN.contact = function(){
