@@ -37,6 +37,8 @@ Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website st
 
 **Woordjes op Niveau** (app in repo WoordjesopNiveau) kan op twee manieren: als los pakket `woordjes` (€1,50 per maand of €12 per jaar per kind) of als extra bij Rekenen, Taal of Rekenen + Taal (kolom `abonnementen.extra`, zelfde bedragen erbovenop, met gezinskorting). De ouder zet het extra aan of uit in het portaal (actie `extra`); het is meteen te gebruiken en de incasso past zich aan vanaf de volgende afschrijving. Foto's lezen: hooguit 40 per kind per dag en 3000 in totaal per dag (kostenrem). Zonder `ANTHROPIC_API_KEY` leest de app de foto in de browser (Tesseract).
 
+**Engels op Niveau** (app in repo EngelsopNiveau, `engelsopniveau.nl`) werkt net zo: los pakket `engels` (€2,50 per maand of €20 per jaar per kind, zelfde prijs als Rekenen of Taal) of als extra `engels` bij elk ander pakket (zelfde bedragen erbovenop, met gezinskorting). De app koppelt en bewaart de voortgang via de functie `app?app=engels`; de koppellink gaat naar `APP_ENGELS_URL` (standaard https://engelsopniveau.nl). Migratie `20261202010000_engels.sql`.
+
 ## Beveiliging in het kort
 
 - Row Level Security op elke tabel. Een ouder kan alleen eigen kinderen lezen/toevoegen/wijzigen/wissen (alleen naam en groep). Abonnementen, betalingen en apparaten schrijft alleen de server.

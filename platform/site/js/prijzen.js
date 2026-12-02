@@ -5,20 +5,21 @@
   const f = document.getElementById('kiezer'); if (!f) return;
   const VELD = { pakket: 'kPakket', plan: 'kPlan', n: 'kN' };   // eigen namen: het ouderportaal heeft verderop ook velden 'pakket' en 'plan'
   const kies = naam => f.querySelector(`input[name=${VELD[naam]}]:checked`).value;
-  const extraVak = f.querySelector('input[name=kExtra]');
+  const extraVakken = [...f.querySelectorAll('input[name=kExtra]')];
   const q = new URLSearchParams(location.search), eerder = typeof KEUZE !== 'undefined' ? KEUZE : {};
   const zet = (naam, w) => { const el = f.querySelector(`input[name=${VELD[naam]}][value="${String(w || '').replace(/[^a-z0-9]/g, '')}"]`); if (el) el.checked = true; };
   zet('pakket', q.get('pakket') || eerder.pakket); zet('plan', q.get('plan') || eerder.plan); zet('n', q.get('n') || eerder.n);
-  if (extraVak && (q.get('extra') || (eerder.extra || []).join(',')).split(',').includes('woordjes')) extraVak.checked = true;
+  const eerderExtra = (q.get('extra') || (eerder.extra || []).join(',')).split(',');
+  for (const v of extraVakken) if (eerderExtra.includes(v.value)) v.checked = true;
   function teken() {
     const pakket = kies('pakket'), plan = kies('plan'), n = +kies('n'), per = plan === 'jaar' ? 'per jaar' : 'per maand';
-    // Woordjes erbij kan alleen bij een ander pakket
-    const extraRij = document.getElementById('kExtraRij');
-    if (extraRij) { extraRij.classList.toggle('verborgen', pakket === 'woordjes'); document.getElementById('kExtraPrijs').textContent = `+${euroC(Math.round(parseFloat(TARIEVEN.extra.woordjes[plan]) * 100))} ${per} per kind`; }
-    const extra = extraVak && extraVak.checked && pakket !== 'woordjes' ? ['woordjes'] : [];
+    // Woordjes of Engels erbij kan alleen bij een ander pakket dan die app zelf
+    for (const v of extraVakken) { const rij = v.closest('label'); rij.classList.toggle('verborgen', pakket === v.value);
+      const pr = rij.querySelector('[data-extraprijs]'); if (pr) pr.textContent = `+${euroC(Math.round(parseFloat(TARIEVEN.extra[v.value][plan]) * 100))} ${per} per kind`; }
+    const extra = extraVakken.filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
     for (const el of f.querySelectorAll('[data-prijs]')) el.innerHTML = `${euroC(gezinsprijs(el.dataset.prijs, plan, 1).totaal)} <small>${per} per kind</small>`;
     const g = gezinsprijs(pakket, plan, n, TARIEVEN, extra);
-    document.getElementById('keuzeTekst').textContent = `${PAKKETNAAM[pakket]}${extra.length ? ' + Woordjes' : ''}, ${per}, ${n} ${n === 1 ? 'kind' : 'kinderen'}.`;
+    document.getElementById('keuzeTekst').textContent = `${PAKKETNAAM[pakket]}${extra.map(x => ' + ' + EXTRAKORT[x]).join('')}, ${per}, ${n} ${n === 1 ? 'kind' : 'kinderen'}.`;
     document.getElementById('opbouw').innerHTML = g.perKind.length > 1 ? g.perKind.map((c, i) =>
       `<div class="rij klein"><span class="ruimte">${i + 1}e kind${i ? ` (${Math.round(TARIEVEN.korting[i] * 100)}% korting)` : ''}</span><span>${euroC(c)}</span></div>`).join('') : '';
     document.getElementById('totaal').innerHTML = `${euroC(g.totaal)} <small>${per}</small>`;
