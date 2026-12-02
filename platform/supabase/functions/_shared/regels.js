@@ -38,6 +38,15 @@ export const EXTRA = {
   verkeer: { naam: 'Verkeer op Niveau', app: 'verkeer', maand: '2.50', jaar: '20.00' },
   typen:   { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' },
 };
+// Staffel Rekenen, Taal en Topo (Sander 2-12): 1 app €2,50/€20, 2 apps €4/€35, 3 apps €5/€45 (per maand/per jaar, per kind).
+// Topo erbij kost daarom minder bij Rekenen of Taal (+€1,50 of +€15) en bij Rekenen + Taal (+€1 of +€10).
+export const EXTRA_STAFFEL = {
+  topo: { rekenen: { maand: '1.50', jaar: '15.00' }, taal: { maand: '1.50', jaar: '15.00' }, combi: { maand: '1.00', jaar: '10.00' } },
+};
+export function extraPrijs(x, pakket, plan) {
+  const s = EXTRA_STAFFEL[x] && Object.prototype.hasOwnProperty.call(EXTRA_STAFFEL[x], pakket) ? EXTRA_STAFFEL[x][pakket] : EXTRA[x];
+  return s[plan];
+}
 // alleen bekende extra's, zonder dubbele, en niet de app die het pakket zelf al heeft
 export function schoonExtra(extra, pakket) {
   const lijst = Array.isArray(extra) ? extra : typeof extra === 'string' && extra ? extra.split(',') : [];
@@ -54,7 +63,7 @@ export const MAX_KINDEREN = GEZINSKORTING.length;
 export const MAX_APPARATEN = 3;            // per kind per programma tegelijk gekoppeld (tegen delen met andere kinderen)
 // prijs per kind in centen, met de korting voor het n-de kind (n vanaf 1)
 export function prijsPerKind(pakket, plan, n, extra = []) {
-  const basis = Math.round(parseFloat(PRIJZEN[pakket][plan]) * 100) + schoonExtra(extra, pakket).reduce((t, x) => t + Math.round(parseFloat(EXTRA[x][plan]) * 100), 0);
+  const basis = Math.round(parseFloat(PRIJZEN[pakket][plan]) * 100) + schoonExtra(extra, pakket).reduce((t, x) => t + Math.round(parseFloat(extraPrijs(x, pakket, plan)) * 100), 0);
   return Math.round(basis * (1 - GEZINSKORTING[n - 1]));
 }
 // alles wat de server over een pakket + termijn + aantal kinderen moet weten; null als de combinatie niet bestaat
