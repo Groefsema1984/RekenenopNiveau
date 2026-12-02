@@ -132,13 +132,13 @@ L({id:'G03.plaatswaarde',niv:3,dom:'G',sub:'getalbegrip',naam:'Wat is een cijfer
   fig:v=>FIG.blokjes(v.h,v.t,v.e),
   antw:v=>v.p==='h'?100*v.h:10*v.t,
   stappen:v=>[st(`${v.n} = ${100*v.h} + ${10*v.t} + ${v.e}`),st(`De ${v.p==='h'?v.h+' staat op de plek van de honderdtallen':v.t+' staat op de plek van de tientallen'}: ${v.p==='h'?100*v.h:10*v.t}`,v.p==='h'?100*v.h:10*v.t)],
-  fouten:v=>v.p==='h'?[[v.h,'Dat is het cijfer. Het staat op de plek van de honderden.'],[10*v.h,'Dat is de waarde op de plek van de tientallen. De '+v.h+' staat vooraan: honderdtallen.'],[100*v.h+10*v.t,'Je nam ook de tientallen mee.']]:[[v.t,'Dat is het cijfer. Het staat op de plek van de tientallen.'],[100*v.t,'Dat zou de waarde vooraan zijn. De '+v.t+' staat in het midden: tientallen.'],[10*v.h+v.t,'Dat is het aantal tientallen in het hele getal. De vraag is wat deze '+v.t+' waard is.']],
+  fouten:v=>v.p==='h'?[[v.h,'Dat is het cijfer. Het staat op de plek van de honderdtallen.'],[10*v.h,'Dat is de waarde op de plek van de tientallen. De '+v.h+' staat vooraan: honderdtallen.'],[100*v.h+10*v.t,'Je nam ook de tientallen mee.']]:[[v.t,'Dat is het cijfer. Het staat op de plek van de tientallen.'],[100*v.t,'Dat zou de waarde vooraan zijn. De '+v.t+' staat in het midden: tientallen.'],[10*v.h+v.t,'Dat is het aantal tientallen in het hele getal. De vraag is wat deze '+v.t+' waard is.']],
   anders:v=>`Zet het getal in een schema: H | T | E = ${v.h} | ${v.t} | ${v.e}. Een H is 100, een T is 10.`
 });
 L({id:'G03.breukvergelijk',niv:3,dom:'G',sub:'breuken',naam:'Welk stuk is groter?',
   uitleg:'Hoe meer stukken je maakt, hoe kleiner elk stuk. Een pizza in 8 stukken geeft kleinere stukken dan in 4 stukken. Dus 1/4 is groter dan 1/8.',
   gen(r){ let a,b; do{ a=r.pick([2,3,4,5,6,8,10]); b=r.pick([2,3,4,5,6,8,10]) }while(a===b); return {a,b,d:r.pick(['pizza','taart','reep chocola'])} },
-  vraag:v=>`Twee kinderen krijgen een stuk van een even grote ${v.d}. De ene krijgt 1/${v.a}, de andere 1/${v.b}. Welk stuk is het grootst?`,
+  vraag:v=>`Twee kinderen krijgen een stuk van een even grote ${v.d}. De ene krijgt 1/${v.a}, de andere 1/${v.b}. Welk stuk is groter?`,
   fig:v=>FIG.strook(1,v.a)+FIG.strook(1,v.b),
   opties:v=>{ const g=Math.min(v.a,v.b), k=Math.max(v.a,v.b); return [[`1/${g}`,true],[`1/${k}`,false,`${k} is een groter getal, maar de ${v.d} is in meer stukken gesneden. Dan is elk stuk kleiner.`],['Ze zijn even groot',false,'Het zijn allebei 1 stuk, maar de stukken zijn niet even groot.']] },
   anders:v=>`Vergelijk de stroken. Bij 1/${Math.max(v.a,v.b)} is de ${v.d} in meer stukken verdeeld. Kijk welk gekleurd stuk langer is.`
@@ -236,7 +236,7 @@ L({id:'B04.gemiddelde',niv:4,dom:'B',sub:'statistiek',naam:'Het gemiddelde: eerl
   fig:v=>FIG.staaf(v.w.map((x,i)=>String(i+1)),v.w,{ymax:12,ys:2}),
   antw:v=>v.w.reduce((a,b)=>a+b,0)/v.w.length,
   stappen:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return [st(`${v.w.join(' + ')} = ${s}`,s),st(`${s} : ${v.w.length} = ${s/v.w.length}`,s/v.w.length)] },
-  fouten:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return zonderGelijk(s/v.w.length,[[s,'Dat is het totaal. Deel nog door het aantal getallen ('+v.w.length+').'],[Math.max(...v.w)-Math.min(...v.w),'Dat is het verschil tussen grootste en kleinste. Het gemiddelde is: alles samen, gedeeld door het aantal.'],[s/(v.w.length-1),'Je deelde door één te weinig. Er zijn '+v.w.length+' getallen.'],[(v.w[0]+v.w[v.w.length-1])/2,'Je nam alleen het eerste en het laatste getal.']]) },
+  fouten:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return zonderGelijk(s/v.w.length,[[s,'Dat is het totaal. Deel nog door het aantal getallen ('+v.w.length+').'],[Math.max(...v.w)-Math.min(...v.w),'Dat is het verschil tussen grootste en kleinste. Het gemiddelde is: alles samen, gedeeld door het aantal.'],[rondaf(s/(v.w.length-1),1),'Je deelde door één te weinig. Er zijn '+v.w.length+' getallen.'],[(v.w[0]+v.w[v.w.length-1])/2,'Je nam alleen het eerste en het laatste getal.']]) },
   anders:v=>`Maak de staven even hoog: haal van de hoge staven af en geef het aan de lage. Hoe hoog worden ze dan allemaal?`
 });
 
@@ -249,7 +249,7 @@ L({id:'G05.kommavergelijk',niv:5,dom:'G',sub:'komma',naam:'Kommagetallen vergeli
   anders:v=>`Denk aan geld of meters: ${v.s[0]} is ${v.s[0].split(',')[1]}0 cent achter de komma, ${v.s[1]} is ${v.s[1].split(',')[1]} cent.`
 });
 L({id:'G05.negatief',niv:5,dom:'G',sub:'negatief',naam:'Rekenen onder nul',negatief:true,
-  uitleg:'Onder nul wordt kouder meer min. Van −4 en 7 graden kouder ga je 7 stappen omlaag: −11.',
+  uitleg:'Onder nul geldt: hoe kouder, hoe groter het getal achter de min. Is het −4 °C en wordt het 7 graden kouder, dan ga je 7 stappen omlaag: −11 °C.',
   gen(r){ const a=r.int(1,9),b=r.int(2,9),op=r.pick(['kouder','warmer']); return {a,b,op,w:r.pick(['Op de berg','In de vriezer','In Lapland','Op het ijs'])} },
   vraag:v=>`${v.w} is het −${v.a} °C. Het wordt ${v.b} graden ${v.op}. Hoeveel graden is het dan?`,
   antw:v=>v.op==='kouder'?-v.a-v.b:-v.a+v.b, eenheid:'°C',

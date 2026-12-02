@@ -30,15 +30,15 @@ L({id:'G3.breukoptellen',niv:7,dom:'G',sub:'breuken',naam:'Breuken optellen en a
 L({id:'G3.kommadelen',niv:7,dom:'G',sub:'komma',naam:'Delen met geld: prijs per stuk',verwar:['V3.prijsvgl'],
   uitleg:'Bij delen met geld kun je het bedrag in centen zetten, delen, en dan terug naar euro\'s. Schat eerst: past het antwoord?',
   gen(r){ const c=r.int(0,2); const p=[r.int(8,24),r.int(90,240),r.int(20,60)][c]*5, n=[r.pick([4,6,8,12]),r.pick([3,4,5,6]),r.pick([3,4,5,6])][c]; return {p,n,tot:p*n,c} },
-  vraag:v=>[`Een multipack van ${v.n} blikjes frisdrank kost ${eur(c2e(v.tot))}. Wat kost één blikje?`,`Met ${v.n} vrienden betalen jullie samen ${eur(c2e(v.tot))} voor pizza's. Hoeveel betaalt ieder?`,`Een pak met ${v.n} paar sportsokken kost ${eur(c2e(v.tot))}. Wat kost één paar?`][v.c],
+  vraag:v=>[`Een multipack van ${v.n} blikjes frisdrank kost ${eur(c2e(v.tot))}. Wat kost één blikje?`,`${v.n} vrienden betalen samen ${eur(c2e(v.tot))} voor pizza's. Hoeveel betaalt ieder?`,`Een pak met ${v.n} paar sportsokken kost ${eur(c2e(v.tot))}. Wat kost één paar?`][v.c],
   antw:v=>c2e(v.p), eenheid:'€',
   stappen:v=>[st(`${eur(c2e(v.tot))} = ${v.tot} cent`,v.tot),st(`${v.tot} : ${v.n} = ${v.p} cent`,v.p),st(`${v.p} cent = ${eur(c2e(v.p))}`,c2e(v.p))],
-  fouten:v=>[[c2e(v.p)*10,'De komma staat verkeerd. Schat: '+eur(c2e(v.tot))+' verdelen over '+v.n+' is ongeveer '+eur(Math.round(v.tot/100/v.n))+' per stuk.'],[rondaf(c2e(v.tot)*v.n,2),'Je vermenigvuldigde. Eén stuk is goedkoper dan het hele pak.'],[rondaf(c2e(v.tot)-v.n,2),'Je trok het aantal af. Je moet delen.']],
+  fouten:v=>[[c2e(v.p)*10,'De komma staat verkeerd. Schat: '+eur(c2e(v.tot))+' verdelen over '+v.n+' is ongeveer '+eur(Math.round(v.tot/100/v.n))+' per stuk.'],[rondaf(c2e(v.tot)*v.n,2),'Je vermenigvuldigde. Eén deel is goedkoper dan het geheel: je moet delen.'],[rondaf(c2e(v.tot)-v.n,2),'Je trok het aantal af. Je moet delen.']],
   anders:v=>({tekst:'Gebruik een verhoudingstabel.',tabel:{kop:['Aantal','Prijs (€)'],rijen:[[v.n,c2e(v.tot)],[1,c2e(v.p)]]}})
 });
 L({id:'G3.negatief',niv:7,dom:'G',sub:'negatief',naam:'Negatieve getallen in de praktijk',negatief:true,
   uitleg:'Gebruik een getallenlijn (of een thermometer). Onder nul tel je naar links. Het verschil tussen −4 en 7 is 4 + 7 = 11.',
-  gen(r){ const type=r.pick(['verschil','daling']); const laag=-r.int(2,12),hoog=r.int(2,15),start=r.int(1,8),d=r.int(start+2,start+12); return {type,laag,hoog,start,d,plek:r.pick(['in Oostenrijk op wintersport','in de Alpen','in Lapland','in een ijshal'])} },
+  gen(r){ const type=r.pick(['verschil','daling']); const laag=-r.int(2,12),hoog=r.int(2,15),start=r.int(1,8),d=r.int(start+2,start+12); return {type,laag,hoog,start,d,plek:r.pick(['in Oostenrijk op wintersport','in de Alpen','in Lapland','in Noorwegen'])} },
   vraag:v=>v.type==='verschil'?`Je bent ${v.plek}. 's Nachts is het ${nl(v.laag)} °C en overdag ${v.hoog} °C. Hoeveel graden is het verschil?`:`Je bent ${v.plek}. 's Middags is het ${v.start} °C. 's Nachts daalt de temperatuur ${v.d} graden. Hoe koud is het dan?`,
   antw:v=>v.type==='verschil'?v.hoog-v.laag:v.start-v.d, eenheid:'°C',
   stappen:v=>v.type==='verschil'?[st(`Van ${nl(v.laag)} naar 0: ${-v.laag} graden`,-v.laag),st(`Van 0 naar ${v.hoog}: ${v.hoog} graden`,v.hoog),st(`Samen: ${-v.laag} + ${v.hoog} = ${v.hoog-v.laag}`,v.hoog-v.laag)]:[st(`Van ${v.start} naar 0: ${v.start} graden omlaag`,v.start),st(`Nog ${v.d-v.start} graden omlaag onder nul`,v.d-v.start),st(`Temperatuur: ${nl(v.start-v.d)} °C`,v.start-v.d)],

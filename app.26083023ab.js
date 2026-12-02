@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'a38072a594';
+const BOUW = '26083023ab';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -701,7 +701,7 @@ function foutAnalyseVraag(ld,v,r){
   f=f.filter((x,i)=>!zelfde(x[0],juist)&&f.findIndex(y=>schoon(y[1])===schoon(x[1]))===i);
   if(!f.length) return {vraag:'Welke stap uit de uitwerking is het belangrijkst om niet te vergeten?',opties:[schoon(ld.stappen(v).slice(-2)[0][0]).slice(0,120),'Het antwoord netjes afronden op hele getallen.','De getallen uit de vraag optellen.']};
   const k=r.pick(f); const eh=typeof ld.eenheid==='string'?ld.eenheid:'';
-  const waarde=(eh==='€'?'€ ':'')+nl(rondaf(k[0],4))+(eh&&eh!=='€'?' '+eh:'');
+  const waarde=eh==='€'?eur(k[0]):nl(rondaf(k[0],Math.abs(k[0])<1?4:2))+(eh&&eh!=='€'?(eh==='%'||eh==='°'?'':' ')+eh:'');
   const andere=f.filter(x=>x!==k).map(x=>schoon(x[1]));
   const vul=['Er ging niets mis: dat antwoord is ook goed.','Je mag het antwoord alleen schatten, dus het maakt niet uit.','Er is alleen een tikfout gemaakt bij het overschrijven.'];
   return {vraag:`Stel: je komt bij deze opgave op ${waarde}. Welke denkfout heb je dan gemaakt?`,opties:[schoon(k[1])].concat(andere.slice(0,2)).concat(vul).slice(0,3)};
@@ -1089,7 +1089,7 @@ const SPORTEN=['voetbal','hockey','turnen','tennis','dansen','zwemmen','basketba
 L({id:'B1.staaf',niv:5,dom:'B',sub:'grafieken',naam:'Staafdiagram aflezen',
   uitleg:'Bij een staafdiagram lees je de hoogte van de staaf af op de verticale as. Kijk goed hoeveel één hokje waard is.',
   gen(r){ const s=r.shuffle(SPORTEN).slice(0,5); const stap=r.pick([2,5]); const w=s.map(()=>r.int(1,8)*stap); let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[i]===w[j]); return {s,w,stap,i,j,wat:r.pick(['meer','totaal'])} },
-  vraag:v=>v.wat==='meer'?`In het diagram zie je welke sport de leerlingen van een school het leukst vinden. Hoeveel leerlingen kiezen ${v.s[v.i]} meer of minder dan ${v.s[v.j]}? (Geef het verschil.)`:`In het diagram zie je welke sport leerlingen het leukst vinden. Hoeveel leerlingen kiezen ${v.s[v.i]} of ${v.s[v.j]} samen?`,
+  vraag:v=>v.wat==='meer'?`In het diagram zie je welke sport de leerlingen van een school het leukst vinden. Hoeveel leerlingen kiezen ${v.s[v.i]} meer of minder dan ${v.s[v.j]}? Geef het verschil.`:`In het diagram zie je welke sport leerlingen het leukst vinden. Hoeveel leerlingen kiezen ${v.s[v.i]} of ${v.s[v.j]} samen?`,
   fig:v=>FIG.staaf(v.s,v.w,{ymax:Math.max(...v.w)+v.stap*2-Math.max(...v.w)%v.stap,ys:v.stap,yl:'aantal leerlingen'}),
   antw:v=>v.wat==='meer'?Math.abs(v.w[v.i]-v.w[v.j]):v.w[v.i]+v.w[v.j],
   stappen:v=>[st(`${v.s[v.i]}: ${v.w[v.i]} leerlingen`,v.w[v.i]),st(`${v.s[v.j]}: ${v.w[v.j]} leerlingen`,v.w[v.j]),st(v.wat==='meer'?`Verschil: ${Math.abs(v.w[v.i]-v.w[v.j])}`:`Samen: ${v.w[v.i]+v.w[v.j]}`,v.wat==='meer'?Math.abs(v.w[v.i]-v.w[v.j]):v.w[v.i]+v.w[v.j])],
@@ -1357,8 +1357,8 @@ L({id:'V02.keerverdelen',niv:2,dom:'V',sub:'vtabel',naam:'Verdelen met de tafels
 });
 L({id:'V02.prijs',niv:2,dom:'V',sub:'vtabel',naam:'Hoeveel kost het samen?',
   uitleg:'Weet je wat één ding kost, dan doe je keer het aantal. Een tabel helpt: 1 → 3 euro, 4 → 12 euro.',
-  gen(r){ const p=r.int(2,9),n=r.int(2,6); return {p,n,d:r.pick(['ijsjes','kaartjes voor de kinderboerderij','ballonnen','stickervellen'])} },
-  vraag:v=>`Eén van de ${v.d} kost € ${v.p}. Je koopt er ${v.n}. Hoeveel euro betaal je?`,
+  gen(r){ const p=r.int(2,9),n=r.int(2,6); return {p,n,d:r.pick(['ijsje','kaartje voor de kinderboerderij','ballon','stickervel'])} },
+  vraag:v=>`Eén ${v.d} kost € ${v.p}. Je koopt er ${v.n}. Hoeveel euro betaal je?`,
   antw:v=>v.p*v.n, eenheid:'€',
   tabel:v=>({kop:['aantal','euro'],rijen:[[1,v.p],[v.n,v.p*v.n]],leeg:[[1,1]]}),
   stappen:v=>[st(`1 kost € ${v.p}`,v.p),st(`${v.n} × ${v.p} = ${v.p*v.n}`,v.p*v.n)],
@@ -1426,7 +1426,7 @@ L({id:'G03.cijferen',niv:3,dom:'G',sub:'bewerkingen',naam:'Optellen en aftrekken
 });
 L({id:'G03.keer',niv:3,dom:'G',sub:'bewerkingen',naam:'Keer met grotere getallen',
   uitleg:'Splits het grote getal: 6 × 23 = 6 × 20 + 6 × 3 = 120 + 18 = 138.',
-  gen(r){ return {a:r.int(3,9),b:r.int(12,49),c:r.pick([['rijen van','stoelen in de aula'],['dozen met','potloden'],['weken met','minuten zwemles'],['tafels met','kinderen']])} },
+  gen(r){ return {a:r.int(3,9),b:r.int(12,49),c:r.pick([['rijen van','stoelen in de aula'],['dozen met elk','potloden'],['weken met elk','minuten zwemles'],['bussen met elk','kinderen']])} },
   vraag:v=>`Er zijn ${v.a} ${v.c[0]} ${v.b} ${v.c[1].split(' ')[0]}. Hoeveel ${v.c[1].split(' ')[0]} zijn dat samen?`,
   antw:v=>v.a*v.b,
   stappen:v=>[st(`${v.a} × ${Math.floor(v.b/10)*10} = ${v.a*Math.floor(v.b/10)*10}`,v.a*Math.floor(v.b/10)*10),st(`${v.a} × ${v.b%10} = ${v.a*(v.b%10)}`,v.a*(v.b%10)),st(`Samen ${v.a*v.b}`,v.a*v.b)],
@@ -1537,7 +1537,7 @@ L({id:'G04.breukvan',niv:4,dom:'G',sub:'breuken',naam:'Een breuk van een aantal'
   fig:v=>FIG.strook(v.t,v.n,`${v.tot} ${v.m} in ${v.n} gelijke stukken`),
   antw:v=>v.tot/v.n*v.t,
   stappen:v=>[st(`1 stuk: ${v.tot} : ${v.n} = ${v.tot/v.n}`,v.tot/v.n),st(`${v.t} stuk${v.t>1?'ken':''}: ${v.t} × ${v.tot/v.n} = ${v.tot/v.n*v.t}`,v.tot/v.n*v.t)],
-  fouten:v=>[[v.tot/v.n,v.t>1?'Dat is 1 stuk. Je hebt er '+v.t+' nodig.':'Bijna.'],[v.tot/v.t,'Je deelde door de teller. Deel door de noemer: '+v.n+' stukken.'],[v.tot-v.t,'Je trok de teller eraf.']].filter(x=>x[0]!==v.tot/v.n*v.t),
+  fouten:v=>[[v.tot/v.n,v.t>1?'Dat is 1 stuk. Je hebt er '+v.t+' nodig.':'Bijna.'],[rondaf(v.tot/v.t,1),'Je deelde door de teller. Deel door de noemer: '+v.n+' stukken.'],[v.tot-v.t,'Je trok de teller eraf.']].filter(x=>x[0]!==v.tot/v.n*v.t),
   anders:v=>`Teken ${v.n} vakjes. Verdeel de ${v.tot} ${v.m} eerlijk: ${v.tot/v.n} per vakje. Kleur ${v.t} vakje${v.t>1?'s':''}.`
 });
 L({id:'V04.schaal',niv:4,dom:'V',sub:'schaal',naam:'Plattegrond: 1 cm is ... meter',
@@ -1581,7 +1581,7 @@ L({id:'M04.opp',niv:4,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een rechthoe
 });
 L({id:'M04.liter',niv:4,dom:'M',sub:'inhoud',naam:'Liters en bekers',
   uitleg:'Hoeveel bekers kun je vullen? Zet alles in dezelfde maat (ml) en deel.',
-  gen(r){ const b=r.pick([100,125,200,250]); const l=r.pick([1,1.5,2]); return {b,l} },
+  gen(r){ let b,l; do{ b=r.pick([100,125,200,250]); l=r.pick([1,1.5,2]) }while((l*1000)%b!==0); return {b,l} },
   vraag:v=>`Je hebt ${nl(v.l)} liter limonade. In een beker gaat ${v.b} ml. Hoeveel bekers kun je vullen?`,
   antw:v=>v.l*1000/v.b,
   stappen:v=>[st(`${nl(v.l)} liter = ${v.l*1000} ml`,v.l*1000),st(`${v.l*1000} : ${v.b} = ${v.l*1000/v.b}`,v.l*1000/v.b)],
@@ -1591,7 +1591,7 @@ L({id:'M04.liter',niv:4,dom:'M',sub:'inhoud',naam:'Liters en bekers',
 L({id:'B04.lijn',niv:4,dom:'B',sub:'grafieken',naam:'Een lijngrafiek aflezen',
   uitleg:'Een lijngrafiek laat zien hoe iets verandert. Zoek het tijdstip op de onderste as en ga recht omhoog naar de lijn.',
   gen(r){ const t=[8,10,12,14,16]; let w=[r.pick([14,16,18])]; for(let i=1;i<5;i++) w.push(w[i-1]+r.pick([-2,0,2,2,4])); if(new Set(w).size<2) w[4]+=2; let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[i]===w[j]); return {t,w,i,j,s:r.pick(['een','verschil'])} },
-  vraag:v=>v.s==='een'?`De grafiek laat de temperatuur op een zomerdag in de speeltuin zien. Hoe warm was het om ${v.t[v.i]}:00 uur?`:`Hoeveel graden scheelde het tussen ${v.t[v.i]}:00 en ${v.t[v.j]}:00 uur?`,
+  vraag:v=>v.s==='een'?`De grafiek laat de temperatuur op een zomerdag in de speeltuin zien. Hoe warm was het om ${v.t[v.i]}:00 uur?`:`Hoeveel graden scheelde het tussen ${v.t[Math.min(v.i,v.j)]}:00 en ${v.t[Math.max(v.i,v.j)]}:00?`,
   fig:v=>FIG.grafiek([{punten:v.t.map((x,k)=>[x,v.w[k]])}],{xmin:8,xmax:16,xs:2,ymin:10,ymax:Math.max(...v.w)+2,ys:2,xl:'uur',yl:'°C'}),
   antw:v=>v.s==='een'?v.w[v.i]:Math.abs(v.w[v.i]-v.w[v.j]), eenheid:'graden',
   stappen:v=>v.s==='een'?[st(`Om ${v.t[v.i]}:00 → ${v.w[v.i]} °C`,v.w[v.i])]:[st(`${v.w[v.i]} en ${v.w[v.j]}`),st(`Verschil ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))],
@@ -1851,13 +1851,13 @@ L({id:'G03.plaatswaarde',niv:3,dom:'G',sub:'getalbegrip',naam:'Wat is een cijfer
   fig:v=>FIG.blokjes(v.h,v.t,v.e),
   antw:v=>v.p==='h'?100*v.h:10*v.t,
   stappen:v=>[st(`${v.n} = ${100*v.h} + ${10*v.t} + ${v.e}`),st(`De ${v.p==='h'?v.h+' staat op de plek van de honderdtallen':v.t+' staat op de plek van de tientallen'}: ${v.p==='h'?100*v.h:10*v.t}`,v.p==='h'?100*v.h:10*v.t)],
-  fouten:v=>v.p==='h'?[[v.h,'Dat is het cijfer. Het staat op de plek van de honderden.'],[10*v.h,'Dat is de waarde op de plek van de tientallen. De '+v.h+' staat vooraan: honderdtallen.'],[100*v.h+10*v.t,'Je nam ook de tientallen mee.']]:[[v.t,'Dat is het cijfer. Het staat op de plek van de tientallen.'],[100*v.t,'Dat zou de waarde vooraan zijn. De '+v.t+' staat in het midden: tientallen.'],[10*v.h+v.t,'Dat is het aantal tientallen in het hele getal. De vraag is wat deze '+v.t+' waard is.']],
+  fouten:v=>v.p==='h'?[[v.h,'Dat is het cijfer. Het staat op de plek van de honderdtallen.'],[10*v.h,'Dat is de waarde op de plek van de tientallen. De '+v.h+' staat vooraan: honderdtallen.'],[100*v.h+10*v.t,'Je nam ook de tientallen mee.']]:[[v.t,'Dat is het cijfer. Het staat op de plek van de tientallen.'],[100*v.t,'Dat zou de waarde vooraan zijn. De '+v.t+' staat in het midden: tientallen.'],[10*v.h+v.t,'Dat is het aantal tientallen in het hele getal. De vraag is wat deze '+v.t+' waard is.']],
   anders:v=>`Zet het getal in een schema: H | T | E = ${v.h} | ${v.t} | ${v.e}. Een H is 100, een T is 10.`
 });
 L({id:'G03.breukvergelijk',niv:3,dom:'G',sub:'breuken',naam:'Welk stuk is groter?',
   uitleg:'Hoe meer stukken je maakt, hoe kleiner elk stuk. Een pizza in 8 stukken geeft kleinere stukken dan in 4 stukken. Dus 1/4 is groter dan 1/8.',
   gen(r){ let a,b; do{ a=r.pick([2,3,4,5,6,8,10]); b=r.pick([2,3,4,5,6,8,10]) }while(a===b); return {a,b,d:r.pick(['pizza','taart','reep chocola'])} },
-  vraag:v=>`Twee kinderen krijgen een stuk van een even grote ${v.d}. De ene krijgt 1/${v.a}, de andere 1/${v.b}. Welk stuk is het grootst?`,
+  vraag:v=>`Twee kinderen krijgen een stuk van een even grote ${v.d}. De ene krijgt 1/${v.a}, de andere 1/${v.b}. Welk stuk is groter?`,
   fig:v=>FIG.strook(1,v.a)+FIG.strook(1,v.b),
   opties:v=>{ const g=Math.min(v.a,v.b), k=Math.max(v.a,v.b); return [[`1/${g}`,true],[`1/${k}`,false,`${k} is een groter getal, maar de ${v.d} is in meer stukken gesneden. Dan is elk stuk kleiner.`],['Ze zijn even groot',false,'Het zijn allebei 1 stuk, maar de stukken zijn niet even groot.']] },
   anders:v=>`Vergelijk de stroken. Bij 1/${Math.max(v.a,v.b)} is de ${v.d} in meer stukken verdeeld. Kijk welk gekleurd stuk langer is.`
@@ -1955,7 +1955,7 @@ L({id:'B04.gemiddelde',niv:4,dom:'B',sub:'statistiek',naam:'Het gemiddelde: eerl
   fig:v=>FIG.staaf(v.w.map((x,i)=>String(i+1)),v.w,{ymax:12,ys:2}),
   antw:v=>v.w.reduce((a,b)=>a+b,0)/v.w.length,
   stappen:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return [st(`${v.w.join(' + ')} = ${s}`,s),st(`${s} : ${v.w.length} = ${s/v.w.length}`,s/v.w.length)] },
-  fouten:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return zonderGelijk(s/v.w.length,[[s,'Dat is het totaal. Deel nog door het aantal getallen ('+v.w.length+').'],[Math.max(...v.w)-Math.min(...v.w),'Dat is het verschil tussen grootste en kleinste. Het gemiddelde is: alles samen, gedeeld door het aantal.'],[s/(v.w.length-1),'Je deelde door één te weinig. Er zijn '+v.w.length+' getallen.'],[(v.w[0]+v.w[v.w.length-1])/2,'Je nam alleen het eerste en het laatste getal.']]) },
+  fouten:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return zonderGelijk(s/v.w.length,[[s,'Dat is het totaal. Deel nog door het aantal getallen ('+v.w.length+').'],[Math.max(...v.w)-Math.min(...v.w),'Dat is het verschil tussen grootste en kleinste. Het gemiddelde is: alles samen, gedeeld door het aantal.'],[rondaf(s/(v.w.length-1),1),'Je deelde door één te weinig. Er zijn '+v.w.length+' getallen.'],[(v.w[0]+v.w[v.w.length-1])/2,'Je nam alleen het eerste en het laatste getal.']]) },
   anders:v=>`Maak de staven even hoog: haal van de hoge staven af en geef het aan de lage. Hoe hoog worden ze dan allemaal?`
 });
 
@@ -1968,7 +1968,7 @@ L({id:'G05.kommavergelijk',niv:5,dom:'G',sub:'komma',naam:'Kommagetallen vergeli
   anders:v=>`Denk aan geld of meters: ${v.s[0]} is ${v.s[0].split(',')[1]}0 cent achter de komma, ${v.s[1]} is ${v.s[1].split(',')[1]} cent.`
 });
 L({id:'G05.negatief',niv:5,dom:'G',sub:'negatief',naam:'Rekenen onder nul',negatief:true,
-  uitleg:'Onder nul wordt kouder meer min. Van −4 en 7 graden kouder ga je 7 stappen omlaag: −11.',
+  uitleg:'Onder nul geldt: hoe kouder, hoe groter het getal achter de min. Is het −4 °C en wordt het 7 graden kouder, dan ga je 7 stappen omlaag: −11 °C.',
   gen(r){ const a=r.int(1,9),b=r.int(2,9),op=r.pick(['kouder','warmer']); return {a,b,op,w:r.pick(['Op de berg','In de vriezer','In Lapland','Op het ijs'])} },
   vraag:v=>`${v.w} is het −${v.a} °C. Het wordt ${v.b} graden ${v.op}. Hoeveel graden is het dan?`,
   antw:v=>v.op==='kouder'?-v.a-v.b:-v.a+v.b, eenheid:'°C',
@@ -2265,7 +2265,7 @@ L({id:'G06.kommaminus',niv:6,dom:'G',sub:'komma',naam:'Kaal rekenen: kommagetall
   gen(r){ let a,b; do{ a=r.int(30,250)/10; b=r.int(105,995)/100 }while(b>=a||Math.round(b*100)%10===0); return {a,b} },
   vraag:v=>`Reken uit: ${nl(v.a)} − ${nl(v.b)}`,
   antw:v=>rondaf(v.a-v.b,2),
-  stappen:v=>[st(`${nl(v.a)} = ${nl(v.a,2)}`),st(`${nl(v.a,2)} − ${nl(v.b)} = ${nl(rondaf(v.a-v.b,2))}`,rondaf(v.a-v.b,2))],
+  stappen:v=>[st(`${nl(v.a)} = ${v.a.toFixed(2).replace('.',',')}`),st(`${v.a.toFixed(2).replace('.',',')} − ${nl(v.b)} = ${nl(rondaf(v.a-v.b,2))}`,rondaf(v.a-v.b,2))],
   fouten:v=>{ const ac=Math.round(v.a*10), bc=Math.round(v.b*100); return [[rondaf(Math.floor(v.a)-Math.floor(v.b)+Math.abs((ac%10)*10-bc%100)/100,2),'Je trok achter de komma klein van groot af. Maak de getallen even lang en leen waar nodig.'],[rondaf(v.a-v.b/10,3),'De komma’s stonden niet onder elkaar.'],[rondaf(v.a-v.b+1,2),'Je leende, maar vergat de 1 bij de hele getallen eraf te halen.']] },
   anders:v=>`Denk aan geld: ${eur(v.a)} − ${eur(v.b)}. Tel op vanaf ${eur(v.b)}.`
 });
@@ -2294,7 +2294,7 @@ L({id:'G02.compenseren',niv:2,dom:'G',sub:'bewerkingen',naam:'Handig rekenen: co
   gen(r){ const k=r.pick([1,2]); const a=r.int(2,6)*10-k; let b; do{ b=r.int(21,49) }while(b%10===0); return {a,b,k,t:a+k} },
   vraag:v=>`Welke som geeft hetzelfde antwoord als <b>${v.a} + ${v.b}</b>?`,
   opties:v=>uniekOpties(`${v.t} + ${v.b} − ${v.k}`,[
-    [`${v.t} + ${v.b} + ${v.k}`,`Je maakte ${v.a} eerst ${v.k} groter. Dan moet je er straks ${v.k} áf halen, niet bij doen.`],
+    [`${v.t} + ${v.b} + ${v.k}`,`Je maakte ${v.a} eerst ${v.k} groter. Dan moet je er straks ${v.k} weer af halen, niet erbij doen.`],
     [`${v.t} + ${v.b} − ${10-v.k}`,`Je haalde ${10-v.k} eraf. Maar je had ${v.a} maar ${v.k} groter gemaakt.`],
     [`${v.t} + ${v.b+v.k}`,`Je deed bij allebei de getallen ${v.k} erbij. Dan wordt het antwoord ${2*v.k} te groot.`]]),
   anders:v=>`Denk aan geld: ${v.a} euro is bijna ${v.t} euro. Je rekent met ${v.t} en geeft daarna ${v.k} euro terug: ${v.t} + ${v.b} = ${v.t+v.b}, en ${v.t+v.b} − ${v.k} = ${v.a+v.b}.`
@@ -2391,9 +2391,9 @@ L({id:'V2.procent',niv:6,dom:'V',sub:'procent',naam:'Procent van een aantal',ver
   gen(r){ let p,y; do{ p=r.pick([5,15,20,30,35,40,45,60,65,75,80]); y=r.int(4,30)*20 }while((y*p)%100!==0); return {p,y,c:r.pick([['Van de','leerlingen op school komt','met de fiets. Hoeveel leerlingen zijn dat?'],['Een filmpje heeft','views. Van de kijkers kijkt','het tot het einde. Hoeveel kijkers zijn dat?'],['Bij een sporttoernooi doen','spelers mee;','is jonger dan 14. Hoeveel spelers zijn dat?']])} },
   vraag:v=>`${v.c[0]} ${nl(v.y)} ${v.c[1]} ${v.p}% ${v.c[2]}`,
   antw:v=>v.y*v.p/100,
-  stappen:v=>[st(`100% = ${nl(v.y)}`,v.y),st(`10% = ${nl(v.y)} : 10 = ${nl(v.y/10)}`,v.y/10),st(`${v.p}% = ${v.p/10} × ${nl(v.y/10)} = ${nl(v.y*v.p/100)}`,v.y*v.p/100)],
+  stappen:v=>[st(`100% = ${nl(v.y)}`,v.y),st(`10% = ${nl(v.y)} : 10 = ${nl(v.y/10)}`,v.y/10),st(`${v.p}% = ${nl(v.p/10)} × ${nl(v.y/10)} = ${nl(v.y*v.p/100)}`,v.y*v.p/100)],
   tabel:v=>({kop:['Procent','Aantal'],rijen:[[100,v.y],[10,v.y/10],[5,v.y/20],[v.p,v.y*v.p/100]],leeg:[[1,1],[3,1]]}),
-  fouten:v=>[[v.p,'Procent is een deel van het geheel. Reken uit hoeveel '+v.p+'% van '+v.y+' is.'],[v.y-v.y*v.p/100,'Dat is het andere deel (100% − '+v.p+'%).'],[v.y/v.p,'Je deelde door het percentage. Reken via 10% of 1%.']],
+  fouten:v=>[[v.p,'Procent is een deel van het geheel. Reken uit hoeveel '+v.p+'% van '+v.y+' is.'],[v.y-v.y*v.p/100,'Dat is het andere deel (100% − '+v.p+'%).'],[rondaf(v.y/v.p,1),'Je deelde door het percentage. Reken via 10% of 1%.']],
   anders:v=>({tekst:`Gebruik een strook van 100%. Verdeel hem in stukjes van 10%. Eén stukje is ${nl(v.y/10)}.`,svg:FIG.balk([{w:v.p,label:`${v.p}% = ${nl(v.y*v.p/100)}`,k:'b'},{w:100-v.p,label:'',k:'zacht'}],`100% = ${nl(v.y)}`)})
 });
 L({id:'V2.schaal',niv:6,dom:'V',sub:'schaal',naam:'Schaal op een kaart',
@@ -2533,15 +2533,15 @@ L({id:'G3.breukoptellen',niv:7,dom:'G',sub:'breuken',naam:'Breuken optellen en a
 L({id:'G3.kommadelen',niv:7,dom:'G',sub:'komma',naam:'Delen met geld: prijs per stuk',verwar:['V3.prijsvgl'],
   uitleg:'Bij delen met geld kun je het bedrag in centen zetten, delen, en dan terug naar euro\'s. Schat eerst: past het antwoord?',
   gen(r){ const c=r.int(0,2); const p=[r.int(8,24),r.int(90,240),r.int(20,60)][c]*5, n=[r.pick([4,6,8,12]),r.pick([3,4,5,6]),r.pick([3,4,5,6])][c]; return {p,n,tot:p*n,c} },
-  vraag:v=>[`Een multipack van ${v.n} blikjes frisdrank kost ${eur(c2e(v.tot))}. Wat kost één blikje?`,`Met ${v.n} vrienden betalen jullie samen ${eur(c2e(v.tot))} voor pizza's. Hoeveel betaalt ieder?`,`Een pak met ${v.n} paar sportsokken kost ${eur(c2e(v.tot))}. Wat kost één paar?`][v.c],
+  vraag:v=>[`Een multipack van ${v.n} blikjes frisdrank kost ${eur(c2e(v.tot))}. Wat kost één blikje?`,`${v.n} vrienden betalen samen ${eur(c2e(v.tot))} voor pizza's. Hoeveel betaalt ieder?`,`Een pak met ${v.n} paar sportsokken kost ${eur(c2e(v.tot))}. Wat kost één paar?`][v.c],
   antw:v=>c2e(v.p), eenheid:'€',
   stappen:v=>[st(`${eur(c2e(v.tot))} = ${v.tot} cent`,v.tot),st(`${v.tot} : ${v.n} = ${v.p} cent`,v.p),st(`${v.p} cent = ${eur(c2e(v.p))}`,c2e(v.p))],
-  fouten:v=>[[c2e(v.p)*10,'De komma staat verkeerd. Schat: '+eur(c2e(v.tot))+' verdelen over '+v.n+' is ongeveer '+eur(Math.round(v.tot/100/v.n))+' per stuk.'],[rondaf(c2e(v.tot)*v.n,2),'Je vermenigvuldigde. Eén stuk is goedkoper dan het hele pak.'],[rondaf(c2e(v.tot)-v.n,2),'Je trok het aantal af. Je moet delen.']],
+  fouten:v=>[[c2e(v.p)*10,'De komma staat verkeerd. Schat: '+eur(c2e(v.tot))+' verdelen over '+v.n+' is ongeveer '+eur(Math.round(v.tot/100/v.n))+' per stuk.'],[rondaf(c2e(v.tot)*v.n,2),'Je vermenigvuldigde. Eén deel is goedkoper dan het geheel: je moet delen.'],[rondaf(c2e(v.tot)-v.n,2),'Je trok het aantal af. Je moet delen.']],
   anders:v=>({tekst:'Gebruik een verhoudingstabel.',tabel:{kop:['Aantal','Prijs (€)'],rijen:[[v.n,c2e(v.tot)],[1,c2e(v.p)]]}})
 });
 L({id:'G3.negatief',niv:7,dom:'G',sub:'negatief',naam:'Negatieve getallen in de praktijk',negatief:true,
   uitleg:'Gebruik een getallenlijn (of een thermometer). Onder nul tel je naar links. Het verschil tussen −4 en 7 is 4 + 7 = 11.',
-  gen(r){ const type=r.pick(['verschil','daling']); const laag=-r.int(2,12),hoog=r.int(2,15),start=r.int(1,8),d=r.int(start+2,start+12); return {type,laag,hoog,start,d,plek:r.pick(['in Oostenrijk op wintersport','in de Alpen','in Lapland','in een ijshal'])} },
+  gen(r){ const type=r.pick(['verschil','daling']); const laag=-r.int(2,12),hoog=r.int(2,15),start=r.int(1,8),d=r.int(start+2,start+12); return {type,laag,hoog,start,d,plek:r.pick(['in Oostenrijk op wintersport','in de Alpen','in Lapland','in Noorwegen'])} },
   vraag:v=>v.type==='verschil'?`Je bent ${v.plek}. 's Nachts is het ${nl(v.laag)} °C en overdag ${v.hoog} °C. Hoeveel graden is het verschil?`:`Je bent ${v.plek}. 's Middags is het ${v.start} °C. 's Nachts daalt de temperatuur ${v.d} graden. Hoe koud is het dan?`,
   antw:v=>v.type==='verschil'?v.hoog-v.laag:v.start-v.d, eenheid:'°C',
   stappen:v=>v.type==='verschil'?[st(`Van ${nl(v.laag)} naar 0: ${-v.laag} graden`,-v.laag),st(`Van 0 naar ${v.hoog}: ${v.hoog} graden`,v.hoog),st(`Samen: ${-v.laag} + ${v.hoog} = ${v.hoog-v.laag}`,v.hoog-v.laag)]:[st(`Van ${v.start} naar 0: ${v.start} graden omlaag`,v.start),st(`Nog ${v.d-v.start} graden omlaag onder nul`,v.d-v.start),st(`Temperatuur: ${nl(v.start-v.d)} °C`,v.start-v.d)],
@@ -3063,7 +3063,7 @@ L({id:'V6.groeinperioden',niv:10,dom:'V',sub:'groei',naam:'Groei over meerdere p
   vraag:v=>v.zin.replace('{b}',v.eh==='€'?eur(v.b):nl(v.b)).replace('{p}',nl(v.p)).replace('{n}',v.n),
   antw:v=>rondaf(v.b*v.g**v.n,v.d), eenheid:v=>v.eh,
   stappen:v=>[st(`Groeifactor per ${v.per}: ${nl(v.g)}`,v.g),st(`Na ${v.n} keer: ${nl(v.b)} × ${nl(v.g)}${SUP(v.n)}`),st(`= ${nl(rondaf(v.b*v.g**v.n,v.d))}`,rondaf(v.b*v.g**v.n,v.d))],
-  fouten:v=>[[rondaf(v.b*(1+(v.up?1:-1)*v.n*v.p/100),v.d),'Je nam elke '+v.per+' hetzelfde bedrag. Maar het percentage gaat steeds over de nieuwe waarde.'],[rondaf(v.b*v.g*v.n,v.d),'Je vermenigvuldigde met '+v.n+'. Je moet '+v.n+' keer met '+nl(v.g)+' vermenigvuldigen: tot de macht '+v.n+'.'],[rondaf(v.b*v.g**(v.n-1),v.d),'Tel de perioden: het zijn er '+v.n+'.']],
+  fouten:v=>[[rondaf(v.b*(1+(v.up?1:-1)*v.n*v.p/100),v.d),'Je nam '+(v.per==='jaar'?'elk':'elke')+' '+v.per+' hetzelfde bedrag. Maar het percentage gaat steeds over de nieuwe waarde.'],[rondaf(v.b*v.g*v.n,v.d),'Je vermenigvuldigde met '+v.n+'. Je moet '+v.n+' keer met '+nl(v.g)+' vermenigvuldigen: tot de macht '+v.n+'.'],[rondaf(v.b*v.g**(v.n-1),v.d),'Tel de perioden: het zijn er '+v.n+'.']],
   anders:v=>({tekst:'Maak een tabel per '+v.per+'. Elke stap is × '+nl(v.g)+'.',tabel:{kop:[v.per,'waarde'],rijen:[0,1,2,3].map(i=>[i,nl(rondaf(v.b*v.g**i,2))]).concat([[v.n,nl(rondaf(v.b*v.g**v.n,v.d))]])}}),
   sab:v=>({intro:`Beginwaarde ${nl(v.b)}, ${v.per==='jaar'?'elk':'elke'} ${v.per} ${nl(v.p)}% ${v.up?'erbij':'eraf'}. Sem rekent de waarde na ${v.n} keer uit.`,stappen:[`${nl(v.p)}% van ${nl(v.b)} is ${nl(v.b*v.p/100)}.`,`Na ${v.n} keer is dat ${v.n} × ${nl(v.b*v.p/100)} = ${nl(v.n*v.b*v.p/100)} ${v.up?'erbij':'eraf'}.`,`Antwoord: ${nl(rondaf(v.b*(1+(v.up?1:-1)*v.n*v.p/100),v.d))}`],fout:1,juist:rondaf(v.b*v.g**v.n,v.d),check:rondaf(v.b*(1+(v.up?1:-1)*v.n*v.p/100),v.d),eenheid:v.eh,vraag:'Wat is de waarde echt?'+(v.d===0?' (rond af op een heel getal)':v.d===2?' (rond af op 2 decimalen)':''),uitleg:'Het percentage gaat '+(v.per==='jaar'?'elk':'elke')+' '+v.per+' over de nieuwe waarde. Daarom vermenigvuldig je met de groeifactor tot de macht '+v.n+'.',goed:[`Groeifactor ${nl(v.g)}`,`${nl(v.b)} × ${nl(v.g)}${SUP(v.n)} = ${nl(rondaf(v.b*v.g**v.n,v.d))}`]})
 });
@@ -3316,7 +3316,7 @@ L({id:'B7.expformule',niv:11,dom:'B',sub:'formules',naam:'Exponentiële formules
   vraag:v=>v.zin.replace('{b}',v.b).replace('{g}',nl(v.g)).replace('{t}',v.t),
   antw:v=>rondaf(v.b*v.g**v.t,v.d),
   stappen:v=>[st(`Eerst de macht: ${nl(v.g)}${SUP(v.t)} ≈ ${nl(rondaf(v.g**v.t,4))}`,rondaf(v.g**v.t,4)),st(`Dan keer ${v.b}: ${v.b} × ${nl(rondaf(v.g**v.t,4))} ≈ ${nl(rondaf(v.b*v.g**v.t,v.d))}`,rondaf(v.b*v.g**v.t,v.d))],
-  fouten:v=>[[rondaf(v.b*v.g*v.t,v.d),'Je vermenigvuldigde met '+v.t+'. Maar t is de exponent: '+v.t+' keer met '+nl(v.g)+' vermenigvuldigen.'],[rondaf(Math.min((v.b*v.g)**v.t,1e12),v.d),'Je deed eerst '+v.b+' × '+nl(v.g)+' en daarna de macht. De macht hoort alleen bij '+nl(v.g)+'.'],[rondaf(v.b*v.g**(v.t-1),v.d),'Bij t = 0 heb je de beginwaarde. Tel de stappen vanaf 0.']],
+  fouten:v=>[[rondaf(v.b*v.g*v.t,v.d),'Je vermenigvuldigde met '+v.t+'. Maar t is de exponent: '+v.t+' keer met '+nl(v.g)+' vermenigvuldigen.'],[rondaf((v.b*v.g)**v.t,v.d),'Je deed eerst '+v.b+' × '+nl(v.g)+' en daarna de macht. De macht hoort alleen bij '+nl(v.g)+'.'],[rondaf(v.b*v.g**(v.t-1),v.d),'Bij t = 0 heb je de beginwaarde. Tel de stappen vanaf 0.']].filter(x=>x[0]<1e9),
   anders:v=>({tekst:'Maak een tabel: elke tijdstap × '+nl(v.g)+'.',tabel:{kop:['t',v.L],rijen:Array.from({length:v.t+1},(_,i)=>[i,nl(rondaf(v.b*v.g**i,2))])}}),
   v3:v=>({vraag:`In de formule ${v.L} = ${v.b} × ${nl(v.g)}<sup>t</sup>: wat betekenen ${v.b} en ${nl(v.g)}?`,
     goed:`${v.b} is de hoeveelheid bij t = 0 (de beginwaarde). ${nl(v.g)} is de groeifactor: ${v.e==='dagen'?'elke dag':'elk uur'} wordt het ${nl(v.g)} keer zo veel, dus ${v.g>1?nl(rondaf((v.g-1)*100,2))+'% erbij':nl(rondaf((1-v.g)*100,2))+'% eraf'}.`,
@@ -3360,7 +3360,7 @@ L({id:'B7.gemtoename',niv:11,dom:'B',sub:'grafieken',naam:'Gemiddelde toename pe
 // ---------- Getallen ----------
 L({id:'G8.perhoofd',niv:12,dom:'G',sub:'getalbegrip',naam:'Grote getallen per persoon',rm:true,verwar:['G7.ordegrootte'],
   uitleg:'Deel het totaal door het aantal mensen. In wetenschappelijke notatie: deel de getallen en trek de exponenten af. Controleer of de uitkomst realistisch is.',
-  gen(r){ const c=r.pick([['In een land wordt per jaar','kg afval weggegooid','inwoners','kg per inwoner',[6,8,9],9,[1.5,2,1.8],7],['Een streamingdienst verwerkt per dag','minuten aan video','gebruikers','minuten per gebruiker',[3,4.5,6],9,[1.5,2,2.5],7],['Een land gebruikt per jaar','liter drinkwater','inwoners','liter per inwoner',[1.2,1.8,2.4],12,[1.5,2,1.2],7],['Een appgebruikersgroep verstuurt per dag','berichten','gebruikers','berichten per gebruiker',[5,7.5,9],10,[2,2.5,5],8]]); const m1=r.pick(c[4]),m2=r.pick(c[6]); return {c,m1,p:c[5],m2,q:c[7],d:c[5]-c[7]} },
+  gen(r){ const c=r.pick([['In een land wordt per jaar','kg afval weggegooid','inwoners','kg per inwoner',[6,8,9],9,[1.5,2,1.8],7],['Een streamingdienst verwerkt per dag','minuten aan video','gebruikers','minuten per gebruiker',[3,4.5,6],9,[1.5,2,2.5],7],['Een land gebruikt per jaar','liter drinkwater','inwoners','liter per inwoner',[1.2,1.8,2.4],12,[1.5,2,1.2],7],['De gebruikers van een chat-app versturen samen per dag','berichten','gebruikers','berichten per gebruiker',[5,7.5,9],10,[2,2.5,5],8]]); const m1=r.pick(c[4]),m2=r.pick(c[6]); return {c,m1,p:c[5],m2,q:c[7],d:c[5]-c[7]} },
   vraag:v=>`${v.c[0]} ${wn(v.m1,v.p)} ${v.c[1]}. Er zijn ${wn(v.m2,v.q)} ${v.c[2]}. Hoeveel ${v.c[3]} is dat? Rond af op een heel getal.`,
   antw:v=>rondaf(v.m1/v.m2*10**v.d,0), eenheid:'',
   stappen:v=>[st(`Getallen: ${nl(v.m1)} : ${nl(v.m2)} ≈ ${nl(rondaf(v.m1/v.m2,4))}`,rondaf(v.m1/v.m2,4)),st(`Machten: 10${SUP(v.p)} : 10${SUP(v.q)} = 10${SUP(v.d)} = ${nl(10**v.d)}`,10**v.d),st(`${nl(rondaf(v.m1/v.m2,4))} × ${nl(10**v.d)} ≈ ${nl(rondaf(v.m1/v.m2*10**v.d,0))}`,rondaf(v.m1/v.m2*10**v.d,0))],
@@ -3612,7 +3612,7 @@ L({id:'X6.record',niv:10,dom:'V',sub:'pverandering',naam:'Toetsopgave: hoeveel p
   vraag:v=>`${bron('⏱️ Persoonlijke records · '+v.sp,bronTabel(['Seizoen','Tijd','Wedstrijd','Plaats in uitslag'],[['vorig seizoen',`${Math.floor(v.ou/60)}:${String(v.ou%60).padStart(2,'0')}`,'Clubkampioenschap','4e'],['dit seizoen',`${Math.floor(v.nu/60)}:${String(v.nu%60).padStart(2,'0')}`,'Regiofinale','2e']])+'<p class="bronvoet">Tijden in minuten:seconden</p>')}Met hoeveel procent is de tijd verbeterd? Rond af op 1 decimaal.`,
   antw:v=>rondaf(v.dv/v.ou*100,1), eenheid:'%',
   stappen:v=>[st(`Oud: ${v.ou} s, nieuw: ${v.nu} s`,v.ou),st(`Verschil: ${v.dv} s`,v.dv),st(`${v.dv} : ${v.ou} × 100 ≈ ${nl(rondaf(v.dv/v.ou*100,1))}%`,rondaf(v.dv/v.ou*100,1))],
-  fouten:v=>[[rondaf(v.dv/v.nu*100,1),'Deel door de oude tijd, niet door de nieuwe.'],[v.dv,'Dat is het verschil in seconden, geen percentage.'],[rondaf((Math.floor(v.ou/60)+(v.ou%60)/100-Math.floor(v.nu/60)-(v.nu%60)/100)/(Math.floor(v.ou/60)+(v.ou%60)/100)*100,1),'Je rekende met 3:25 als 3,25. Een minuut heeft 60 seconden: reken alles om naar seconden.']],
+  fouten:v=>[[rondaf(v.dv/v.nu*100,1),'Deel door de oude tijd, niet door de nieuwe.'],[v.dv,'Dat is het verschil in seconden, geen percentage.'],[rondaf((Math.floor(v.ou/60)+(v.ou%60)/100-Math.floor(v.nu/60)-(v.nu%60)/100)/(Math.floor(v.ou/60)+(v.ou%60)/100)*100,1),'Je rekende met '+Math.floor(v.nu/60)+':'+String(v.nu%60).padStart(2,'0')+' als '+Math.floor(v.nu/60)+','+String(v.nu%60).padStart(2,'0')+'. Een minuut heeft 60 seconden: reken alles om naar seconden.']],
   anders:v=>`Zet beide tijden om naar seconden (minuten × 60 + seconden). Hoeveel seconden is er afgegaan, en welk deel is dat van de oude tijd?`
 });
 // ---------- Energie: N6 t/m N8 ----------

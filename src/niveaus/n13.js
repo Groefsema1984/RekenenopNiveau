@@ -237,7 +237,7 @@ L({id:'G06.kommaminus',niv:6,dom:'G',sub:'komma',naam:'Kaal rekenen: kommagetall
   gen(r){ let a,b; do{ a=r.int(30,250)/10; b=r.int(105,995)/100 }while(b>=a||Math.round(b*100)%10===0); return {a,b} },
   vraag:v=>`Reken uit: ${nl(v.a)} − ${nl(v.b)}`,
   antw:v=>rondaf(v.a-v.b,2),
-  stappen:v=>[st(`${nl(v.a)} = ${nl(v.a,2)}`),st(`${nl(v.a,2)} − ${nl(v.b)} = ${nl(rondaf(v.a-v.b,2))}`,rondaf(v.a-v.b,2))],
+  stappen:v=>[st(`${nl(v.a)} = ${v.a.toFixed(2).replace('.',',')}`),st(`${v.a.toFixed(2).replace('.',',')} − ${nl(v.b)} = ${nl(rondaf(v.a-v.b,2))}`,rondaf(v.a-v.b,2))],
   fouten:v=>{ const ac=Math.round(v.a*10), bc=Math.round(v.b*100); return [[rondaf(Math.floor(v.a)-Math.floor(v.b)+Math.abs((ac%10)*10-bc%100)/100,2),'Je trok achter de komma klein van groot af. Maak de getallen even lang en leen waar nodig.'],[rondaf(v.a-v.b/10,3),'De komma’s stonden niet onder elkaar.'],[rondaf(v.a-v.b+1,2),'Je leende, maar vergat de 1 bij de hele getallen eraf te halen.']] },
   anders:v=>`Denk aan geld: ${eur(v.a)} − ${eur(v.b)}. Tel op vanaf ${eur(v.b)}.`
 });

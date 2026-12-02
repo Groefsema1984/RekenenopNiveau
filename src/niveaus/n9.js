@@ -101,7 +101,7 @@ L({id:'X6.record',niv:10,dom:'V',sub:'pverandering',naam:'Toetsopgave: hoeveel p
   vraag:v=>`${bron('⏱️ Persoonlijke records · '+v.sp,bronTabel(['Seizoen','Tijd','Wedstrijd','Plaats in uitslag'],[['vorig seizoen',`${Math.floor(v.ou/60)}:${String(v.ou%60).padStart(2,'0')}`,'Clubkampioenschap','4e'],['dit seizoen',`${Math.floor(v.nu/60)}:${String(v.nu%60).padStart(2,'0')}`,'Regiofinale','2e']])+'<p class="bronvoet">Tijden in minuten:seconden</p>')}Met hoeveel procent is de tijd verbeterd? Rond af op 1 decimaal.`,
   antw:v=>rondaf(v.dv/v.ou*100,1), eenheid:'%',
   stappen:v=>[st(`Oud: ${v.ou} s, nieuw: ${v.nu} s`,v.ou),st(`Verschil: ${v.dv} s`,v.dv),st(`${v.dv} : ${v.ou} × 100 ≈ ${nl(rondaf(v.dv/v.ou*100,1))}%`,rondaf(v.dv/v.ou*100,1))],
-  fouten:v=>[[rondaf(v.dv/v.nu*100,1),'Deel door de oude tijd, niet door de nieuwe.'],[v.dv,'Dat is het verschil in seconden, geen percentage.'],[rondaf((Math.floor(v.ou/60)+(v.ou%60)/100-Math.floor(v.nu/60)-(v.nu%60)/100)/(Math.floor(v.ou/60)+(v.ou%60)/100)*100,1),'Je rekende met 3:25 als 3,25. Een minuut heeft 60 seconden: reken alles om naar seconden.']],
+  fouten:v=>[[rondaf(v.dv/v.nu*100,1),'Deel door de oude tijd, niet door de nieuwe.'],[v.dv,'Dat is het verschil in seconden, geen percentage.'],[rondaf((Math.floor(v.ou/60)+(v.ou%60)/100-Math.floor(v.nu/60)-(v.nu%60)/100)/(Math.floor(v.ou/60)+(v.ou%60)/100)*100,1),'Je rekende met '+Math.floor(v.nu/60)+':'+String(v.nu%60).padStart(2,'0')+' als '+Math.floor(v.nu/60)+','+String(v.nu%60).padStart(2,'0')+'. Een minuut heeft 60 seconden: reken alles om naar seconden.']],
   anders:v=>`Zet beide tijden om naar seconden (minuten × 60 + seconden). Hoeveel seconden is er afgegaan, en welk deel is dat van de oude tijd?`
 });
 // ---------- Energie: N6 t/m N8 ----------
