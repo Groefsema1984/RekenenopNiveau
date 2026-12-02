@@ -43,6 +43,8 @@ Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website st
 
 **Topo op Niveau** (app in repo TopoopNiveau, `topoopniveau.nl`) werkt net zo: los pakket `topo` (€2,50 per maand of €20 per jaar per kind) of extra `topo` bij elk ander pakket. Geen eigen Google-server: koppelen en voortgang lopen via de functie `app?app=topo`; de koppellink gaat naar `APP_TOPO_URL` (standaard https://topoopniveau.nl). Migratie `20261202030000_topo.sql`.
 
+**Verkeer op Niveau** (app in privé-repo VerkeeropNiveau, nog geen domein) werkt net zo: los pakket `verkeer` (€2,50 per maand of €20 per jaar per kind) of extra `verkeer` bij elk ander pakket. Koppelen en voortgang via de functie `app?app=verkeer`; de koppellink gaat naar `APP_VERKEER_URL` (standaard https://verkeeropniveau.nl, nog niet geregistreerd: eerst domein kiezen en dan ook in `TOEGESTANE_ORIGINS` zetten). Migratie `20261202110000_verkeer.sql`. Het ouderportaal en de site tonen Verkeer nog niet.
+
 ## Beveiliging in het kort
 
 - Row Level Security op elke tabel. Een ouder kan alleen eigen kinderen lezen/toevoegen/wijzigen/wissen (alleen naam en groep). Abonnementen, betalingen en apparaten schrijft alleen de server.
