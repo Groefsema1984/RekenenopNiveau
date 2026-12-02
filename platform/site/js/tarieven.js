@@ -8,13 +8,18 @@ const TARIEVEN = {
     rekenen: { maand: '2.50', jaar: '20.00' },
     taal:    { maand: '2.50', jaar: '20.00' },
     combi:   { maand: '4.00', jaar: '35.00' },
+    woordjes:{ maand: '1.50', jaar: '12.00' },
   },
+  extra: { woordjes: { maand: '1.50', jaar: '12.00' } },   // Woordjes erbij bij een ander pakket, per kind
   korting: [0, 0.40, 0.50, 0.60],      // 1e kind volle prijs, 2e kind 40% korting, 3e 50%, 4e 60%
 };
-const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal' };
-// prijs per kind en totaal in centen; `t` mag ook de prijzen van de server zijn ({pakketten, korting})
-function gezinsprijs(pakket, plan, kinderen, t = TARIEVEN) {
-  const n = Math.min(t.korting.length, Math.max(1, kinderen | 0)), basis = Math.round(parseFloat(t.pakketten[pakket][plan]) * 100);
+const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes' };
+// prijs per kind en totaal in centen; `t` mag ook de prijzen van de server zijn ({pakketten, extra, korting})
+// `extra`: lijst van extra modules (bijv. ['woordjes']); niet bij het pakket Woordjes zelf
+function gezinsprijs(pakket, plan, kinderen, t = TARIEVEN, extra = []) {
+  const n = Math.min(t.korting.length, Math.max(1, kinderen | 0));
+  const ex = (extra || []).filter(x => t.extra && t.extra[x] && x !== pakket);
+  const basis = Math.round(parseFloat(t.pakketten[pakket][plan]) * 100) + ex.reduce((s, x) => s + Math.round(parseFloat(t.extra[x][plan]) * 100), 0);
   const perKind = []; for (let i = 0; i < n; i++) perKind.push(Math.round(basis * (1 - t.korting[i])));
   return { perKind, totaal: perKind.reduce((a, b) => a + b, 0) };
 }

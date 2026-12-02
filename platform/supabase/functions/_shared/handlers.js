@@ -10,10 +10,11 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, schoonExtra, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat,
 } from './regels.js';
+import { controleerFoto, schoonAntwoord } from './lezen.js';
 
 // ---------------------------------------------------------------------------
 // HTTP-hulp
@@ -93,6 +94,7 @@ export function ouderHandler(deps) {
       case 'status':     return status(deps, wie);
       case 'start':      return start(deps, wie, d);
       case 'opzeggen':   return opzeggen(deps, wie);
+      case 'extra':      return extraWijzigen(deps, wie, d);
       case 'koppelcode': return koppelcode(deps, wie, d);
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
@@ -109,18 +111,18 @@ async function status(deps, wie) {
   try { await gezinsprijsBijwerken(deps, wie.id); } catch (e) { console.error(e); }
   const ab = await abonnementVan(q, wie.id);
   return {
-    abonnement: ab && { pakket: ab.pakket, plan: ab.plan, status: ab.status, proef_eind: ab.proef_eind, betaald_tot: ab.betaald_tot, opgezegd_op: ab.opgezegd_op,
+    abonnement: ab && { pakket: ab.pakket, extra: schoonExtra(ab.extra, ab.pakket), plan: ab.plan, status: ab.status, proef_eind: ab.proef_eind, betaald_tot: ab.betaald_tot, opgezegd_op: ab.opgezegd_op,
                         bedrag: ab.bedrag == null ? null : Number(ab.bedrag).toFixed(2) },
     kinderen: await aantalKinderen(q, wie.id),
     toegang: toegang(ab, deps.nu()),
     proefMogelijk: !(await proefAlGehad(q, deps, wie.id, wie.email)),
-    prijzen: { proef: PROEF, pakketten: PRIJZEN, korting: GEZINSKORTING },
+    prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, korting: GEZINSKORTING },
     voorwaarden: VOORWAARDEN_VERSIE,
   };
 }
 
 async function start(deps, wie, d) {
-  const q = deps.db.q, plan = tarief(d.pakket, d.plan, await aantalKinderen(q, wie.id));
+  const q = deps.db.q, plan = tarief(d.pakket, d.plan, await aantalKinderen(q, wie.id), d.extra);
   if (!plan) throw new Fout('Kies een pakket en maand of jaar.');
   if (d.akkoord !== VOORWAARDEN_VERSIE) throw new Fout('Ga eerst akkoord met de voorwaarden.');
   if (d.directStarten !== true) throw new Fout('Geef aan dat je direct wilt beginnen.');
@@ -149,7 +151,7 @@ async function start(deps, wie, d) {
     redirectUrl: deps.cfg.site + '/account.html?betaling=terug',
     webhookUrl: deps.cfg.webhookUrl,
     locale: 'nl_NL',
-    metadata: { ouder: wie.id, pakket: d.pakket, plan: d.plan, soort },
+    metadata: { ouder: wie.id, pakket: d.pakket, plan: d.plan, extra: plan.extra.join(','), soort },
   });
   await deps.db.tx(async q => {
     await q('insert into public.betalingen(mollie_id, ouder_id, soort, pakket, plan, bedrag, status) values ($1,$2,$3,$4,$5,$6,$7)', [betaling.id, wie.id, soort, d.pakket, d.plan, bedrag, betaling.status]);
@@ -160,7 +162,7 @@ async function start(deps, wie, d) {
                plan = case when public.abonnementen.status in ('opgezegd','achterstand') then public.abonnementen.plan else excluded.plan end,
                status = case when public.abonnementen.status in ('opgezegd','achterstand') then public.abonnementen.status else 'wacht_op_betaling' end`, [wie.id, d.plan, d.pakket]);
     await q('update public.ouders set voorwaarden_versie = $2, voorwaarden_akkoord = now() where id = $1', [wie.id, VOORWAARDEN_VERSIE]);
-    await log(q, wie.id, 'start', { pakket: d.pakket, plan: d.plan, soort, betaling: betaling.id });
+    await log(q, wie.id, 'start', { pakket: d.pakket, extra: plan.extra, plan: d.plan, soort, betaling: betaling.id });
   });
   const url = betaling._links && betaling._links.checkout && betaling._links.checkout.href;
   if (!url || !/^https:\/\/([a-z0-9-]+\.)*mollie\.com\//.test(url)) throw new Error('Geen geldige betaallink van Mollie');
@@ -199,7 +201,7 @@ async function prijsNaWijziging(deps, ouder) {
 async function gezinsprijsBijwerken(deps, ouder) {
   const q = deps.db.q, ab = await abonnementVan(q, ouder);
   if (!ab || !ab.mollie_abonnement || !['proef', 'actief', 'achterstand'].includes(ab.status)) return null;
-  const t = tarief(ab.pakket || 'combi', ab.plan, await aantalKinderen(q, ouder));
+  const t = tarief(ab.pakket || 'combi', ab.plan, await aantalKinderen(q, ouder), ab.extra);
   if (ab.bedrag != null && Number(ab.bedrag).toFixed(2) === t.bedrag) return t.bedrag;
   const klant = (await q('select mollie_klant from public.ouders where id = $1', [ouder]))[0].mollie_klant;
   await deps.mollie.wijzigAbonnement(klant, ab.mollie_abonnement, { amount: { currency: 'EUR', value: t.bedrag } });
@@ -222,9 +224,26 @@ async function opzeggen(deps, wie) {
   return { abonnement: { status: nieuw, betaald_tot: ab.betaald_tot } };
 }
 
+// Extra module (Woordjes op Niveau) aan- of uitzetten bij een lopend abonnement.
+// Aan: direct te gebruiken, de volgende afschrijving is hoger. Uit: direct uit, de volgende afschrijving is lager.
+async function extraWijzigen(deps, wie, d) {
+  const q = deps.db.q, module = String(d.module || ''), aan = d.aan === true;
+  if (!Object.prototype.hasOwnProperty.call(EXTRA, module)) throw new Fout('Onbekende module.');
+  await rem(q, 'extra:' + wie.id, 20, 60);
+  const ab = await abonnementVan(q, wie.id);
+  if (!ab || !ab.mollie_abonnement || !['proef', 'actief', 'achterstand'].includes(ab.status)) throw new Fout('Dit kan alleen bij een lopend abonnement. Start eerst een abonnement.', 409);
+  if (aan && !schoonExtra([module], ab.pakket).length) throw new Fout('Deze module zit al in uw pakket.');
+  const oud = schoonExtra(ab.extra, ab.pakket);
+  const nieuw = schoonExtra(aan ? oud.concat(module) : oud.filter(x => x !== module), ab.pakket);
+  if (nieuw.join(',') === oud.join(',')) return { abonnement: { extra: nieuw }, prijs: ab.bedrag == null ? null : Number(ab.bedrag).toFixed(2) };
+  await q("update public.abonnementen set extra = string_to_array($2, ',')::text[], bijgewerkt = now() where ouder_id = $1", [wie.id, nieuw.join(',')]);
+  await log(q, wie.id, aan ? 'extra_aan' : 'extra_uit', { module });
+  return { abonnement: { extra: nieuw }, prijs: await prijsNaWijziging(deps, wie.id) };
+}
+
 async function koppelcode(deps, wie, d) {
   const q = deps.db.q;
-  if (!APPS.includes(d.app)) throw new Fout('Kies Rekenen of Taal.');
+  if (!APPS.includes(d.app)) throw new Fout('Kies een programma.');
   const kind = (await q('select id from public.kinderen where id = $1 and ouder_id = $2', [String(d.kind || ''), wie.id]).catch(() => []))[0];
   if (!kind) throw new Fout('Dit kind hoort niet bij jouw account.', 404);
   const t = toegang(await abonnementVan(q, wie.id), deps.nu(), d.app);
@@ -233,7 +252,7 @@ async function koppelcode(deps, wie, d) {
   if (await aantalApparaten(q, kind.id, d.app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld voor dit kind. Ontkoppel eerst een apparaat dat niet meer gebruikt wordt.`, 409);
   const code = nieuweKoppelcode(deps.rnd), verloopt = new Date(+deps.nu() + KOPPEL_MINUTEN * 60e3);
   await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), kind.id, d.app, verloopt.toISOString()]);
-  const app = d.app === 'taal' ? deps.cfg.appTaal : deps.cfg.appRekenen;
+  const app = { taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes }[d.app];
   return { code, verloopt: +verloopt, link: app + '?koppel=' + code };
 }
 
@@ -290,7 +309,7 @@ async function toegangVanKind(q, deps, kind, app) {
   return toegang((await q('select a.* from public.abonnementen a join public.kinderen k on k.ouder_id = a.ouder_id where k.id = $1', [kind]))[0], deps.nu(), app);
 }
 
-const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau' };
+const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau' };
 async function aantalApparaten(q, kind, app) {
   return (await q('select count(*)::int n from public.apparaten where kind_id = $1 and omschrijving = $2 and ingetrokken is null', [kind, APPNAAM_APPARAAT[app]]))[0].n;
 }
@@ -305,7 +324,7 @@ async function koppel(deps, req, app, d) {
                         where hash = $1 and app = $2 and gebruikt is null and verloopt > now() returning kind_id`, [hash, app]))[0];
     if (!k) return null;
     if (await aantalApparaten(q, k.kind_id, app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld. Vraag je ouder om eerst een oud apparaat te ontkoppelen.`, 409);
-    await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [k.kind_id, await sha256(token), app === 'taal' ? 'Taal op Niveau' : 'Rekenen op Niveau']);
+    await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [k.kind_id, await sha256(token), APPNAAM_APPARAAT[app]]);
     return k;
   });
   if (!r) throw new Fout('Deze koppelcode klopt niet of is verlopen. Maak in het ouderportaal een nieuwe.');
@@ -357,6 +376,28 @@ async function sync(deps, app, d) {
 }
 
 // ---------------------------------------------------------------------------
+// 2b. woordjes: foto van een woordenlijst laten lezen (alleen gekoppelde apparaten met Woordjes in het abonnement)
+// ---------------------------------------------------------------------------
+export const LEES_PER_DAG = 40;            // per kind; ruim genoeg voor een week vol lijsten
+export const LEES_ALLE_PER_DAG = 3000;     // noodrem op de kosten
+export function woordjesHandler(deps) {
+  return req => veilig(req, deps, async () => {
+    const d = await leesJson(req, 2_200_000);
+    if (d.actie !== 'lees') throw new Fout('Onbekende actie');
+    const q = deps.db.q;
+    const apparaat = (await q('select id, kind_id, ingetrokken from public.apparaten where token_hash = $1', [await sha256(String(d.code || ''))]))[0];
+    if (!apparaat || apparaat.kind_id !== d.id || apparaat.ingetrokken) throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401);
+    const t = await toegangVanKind(q, deps, apparaat.kind_id, 'woordjes');
+    if (!t.ok) throw new Fout('Woordjes op Niveau zit (nu) niet in het abonnement.', 402);
+    const fout = controleerFoto(d); if (fout) throw new Fout(fout);
+    await rem(q, 'lees:' + apparaat.kind_id, LEES_PER_DAG, 24 * 60);
+    await rem(q, 'lees:alle', LEES_ALLE_PER_DAG, 24 * 60);
+    const r = schoonAntwoord(await deps.leesFoto({ base64: d.foto, type: d.type, taal: d.taal }));
+    return { paren: r.paren, titel: r.titel, taal: d.taal };
+  });
+}
+
+// ---------------------------------------------------------------------------
 // 3. mollie-webhook
 // ---------------------------------------------------------------------------
 // Mollie stuurt alleen een id. We vertrouwen niets uit het bericht zelf: de status halen we altijd op bij Mollie.
@@ -383,7 +424,7 @@ export async function verwerkBetaling(deps, id) {
 
 async function eersteBetaling(deps, p, nu) {
   const m = p.metadata || {};
-  const plan = tarief(m.pakket || 'combi', m.plan);
+  const plan = tarief(m.pakket || 'combi', m.plan, 1, m.extra);
   if (!plan) return;
   return deps.db.tx(async q => {
     const rij = (await q('select * from public.betalingen where mollie_id = $1 for update', [p.id]))[0];
@@ -407,7 +448,7 @@ async function eersteBetaling(deps, p, nu) {
       const basis = new Date(Math.max(+nu, oud && oud.betaald_tot ? +new Date(oud.betaald_tot) : 0));
       const tot = rij.soort === 'proef' ? plusDagen(basis, PROEF.dagen) : plusMaanden(basis, plan.maanden);
       // de incasso's rekenen met het aantal kinderen van nu (met gezinskorting); verandert dat later, dan past gezinsprijsBijwerken het aan
-      const nuTarief = tarief(plan.pakket, m.plan, await aantalKinderen(q, rij.ouder_id));
+      const nuTarief = tarief(plan.pakket, m.plan, await aantalKinderen(q, rij.ouder_id), plan.extra);
       const ab = await deps.mollie.maakAbonnement(p.customerId, {
         amount: { currency: 'EUR', value: nuTarief.bedrag },
         interval: plan.interval,
@@ -415,14 +456,14 @@ async function eersteBetaling(deps, p, nu) {
         description: `${plan.pakketNaam} ${plan.naam}`,
         mandateId: p.mandateId || undefined,
         webhookUrl: deps.cfg.webhookUrl,
-        metadata: { ouder: rij.ouder_id, pakket: plan.pakket, plan: m.plan },
+        metadata: { ouder: rij.ouder_id, pakket: plan.pakket, plan: m.plan, extra: plan.extra.join(',') },
       }, 'abonnement-' + p.id);
       await q(`update public.abonnementen set plan = $2, pakket = $8, status = $3, proef_eind = $4, betaald_tot = $5, mandaat = $6,
-               mollie_abonnement = $7, bedrag = $9, opgezegd_op = null, bijgewerkt = now() where ouder_id = $1`,
-        [rij.ouder_id, m.plan, rij.soort === 'proef' ? 'proef' : 'actief', rij.soort === 'proef' ? tot.toISOString() : null, tot.toISOString(), p.mandateId || null, ab.id, plan.pakket, nuTarief.bedrag]);
+               mollie_abonnement = $7, bedrag = $9, extra = string_to_array($10, ',')::text[], opgezegd_op = null, bijgewerkt = now() where ouder_id = $1`,
+        [rij.ouder_id, m.plan, rij.soort === 'proef' ? 'proef' : 'actief', rij.soort === 'proef' ? tot.toISOString() : null, tot.toISOString(), p.mandateId || null, ab.id, plan.pakket, nuTarief.bedrag, plan.extra.join(',')]);
       if (rij.soort === 'proef') await q('update public.ouders set proef_gebruikt = true where id = $1', [rij.ouder_id]);
       await q('update public.betalingen set verwerkt = true where mollie_id = $1', [p.id]);
-      await log(q, rij.ouder_id, 'betaald', { soort: rij.soort, pakket: plan.pakket, plan: m.plan, tot: tot.toISOString() });
+      await log(q, rij.ouder_id, 'betaald', { soort: rij.soort, pakket: plan.pakket, extra: plan.extra, plan: m.plan, tot: tot.toISOString() });
     } else if (['failed', 'canceled', 'expired'].includes(p.status)) {
       await q("update public.abonnementen set status = 'beeindigd', bijgewerkt = now() where ouder_id = $1 and status = 'wacht_op_betaling'", [rij.ouder_id]);
       await q('update public.betalingen set verwerkt = true where mollie_id = $1', [p.id]);

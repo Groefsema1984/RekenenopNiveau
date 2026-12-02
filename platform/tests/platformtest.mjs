@@ -2,8 +2,8 @@
 // Draaien: npm install --no-save @electric-sql/pglite@0.2.17 && node platform/tests/platformtest.mjs
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
-import { ouderHandler, appHandler, webhookHandler } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE } from '../supabase/functions/_shared/regels.js';
+import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG } from '../supabase/functions/_shared/handlers.js';
+import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, schoonExtra, mogelijkeBedragen } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -45,10 +45,17 @@ const deps = {
   async wie(t) { return tokens[t] || null; },
   async verwijderGebruiker(id) { await q('delete from auth.users where id = $1', [id]); },
   cfg: { site: 'https://taalenrekenenopniveau.nl', webhookUrl: 'https://x.supabase.co/functions/v1/mollie-webhook',
-    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/',
-    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl'], emailSleutel: 'test-sleutel-1234567890' },
+    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/',
+    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
 };
-const ouderF = ouderHandler(deps), appF = appHandler(deps), hookF = webhookHandler(deps);
+// nagebootste AI-leesdienst (in productie: Claude in deps.ts)
+const LEES = { n: 0, antwoord: null };
+deps.leesFoto = async ({ base64, type, taal }) => { LEES.n++; LEES.laatste = { type, taal, lengte: base64.length }; return LEES.antwoord; };
+const ouderF = ouderHandler(deps), appF = appHandler(deps), hookF = webhookHandler(deps), woordjesF = woordjesHandler(deps);
+async function woordjes(body, origin = 'https://groefsema1984.github.io') {
+  const r = await woordjesF(new Request('https://x.supabase.co/functions/v1/woordjes', { method: 'POST', headers: { origin, 'content-type': 'text/plain;charset=utf-8', 'x-forwarded-for': '10.0.5.5' }, body: JSON.stringify(body) }));
+  return Object.assign({ http: r.status }, await r.json());
+}
 const SITE = 'https://taalenrekenenopniveau.nl';
 async function ouder(token, body, origin = SITE) {
   const r = await ouderF(new Request('https://x.supabase.co/functions/v1/ouder', { method: 'POST', headers: { authorization: 'Bearer ' + token, origin, 'content-type': 'application/json' }, body: JSON.stringify(body) }));
@@ -86,13 +93,28 @@ ok(!toegang({ status: 'wacht_op_betaling', betaald_tot: null }).ok, 'wacht op be
   const fout = mollieClient('live_abcdefghijklmnopqrstuvwxyz12', async () => new Response(JSON.stringify({ detail: 'nee' }), { status: 422 }));
   ok((await mislukt(() => fout.betaling('tr_1'))).includes('422'), 'Mollie-client: fout doorgeven'); }
 
+// Woordjes op Niveau: los pakket of extra module (prijs per kind, met gezinskorting)
+gelijk(tarief('woordjes', 'maand', 1).bedrag, '1.50', 'Woordjes los: €1,50 per maand');
+gelijk(tarief('woordjes', 'jaar', 2).bedrag, '19.20', 'Woordjes los, 2 kinderen per jaar: €12 + €7,20');
+gelijk([tarief('combi', 'maand', 1, ['woordjes']).bedrag, tarief('taal', 'maand', 2, ['woordjes']).bedrag, tarief('rekenen', 'jaar', 1, 'woordjes').bedrag], ['5.50', '6.40', '32.00'], 'Woordjes erbij: +€1,50/maand of +€12/jaar per kind, met gezinskorting');
+gelijk(tarief('combi', 'maand', 1, ['woordjes']).apps, ['rekenen', 'taal', 'woordjes'], 'extra telt mee in de apps');
+gelijk(tarief('combi', 'maand', 1, ['woordjes']).pakketNaam, 'Rekenen + Taal op Niveau + Woordjes', 'naam met extra');
+gelijk([schoonExtra(['woordjes', 'woordjes', 'schaak', '__proto__'], 'combi'), schoonExtra(['woordjes'], 'woordjes'), schoonExtra('woordjes', 'taal'), schoonExtra(null, 'taal')], [['woordjes'], [], ['woordjes'], []], 'alleen bekende extra\'s, niet dubbel, niet bij het eigen pakket');
+gelijk(tarief('woordjes', 'maand', 1, ['woordjes']).bedrag, '1.50', 'Woordjes los + Woordjes extra: niet dubbel betalen');
+ok(mogelijkeBedragen('combi', 'maand').includes('4.00') && mogelijkeBedragen('combi', 'maand').includes('5.50') && !mogelijkeBedragen('woordjes', 'maand').includes('3.00'), 'termijnbedragen met en zonder extra');
+{ const tot = new Date(Date.now() + 864e5).toISOString();
+  ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'woordjes').ok, 'combi zonder extra: geen Woordjes');
+  ok(toegang({ status: 'actief', pakket: 'combi', extra: ['woordjes'], betaald_tot: tot }, new Date(), 'woordjes').ok, 'combi met extra: wel Woordjes');
+  ok(toegang({ status: 'actief', pakket: 'woordjes', extra: [], betaald_tot: tot }, new Date(), 'woordjes').ok && !toegang({ status: 'actief', pakket: 'woordjes', betaald_tot: tot }, new Date(), 'rekenen').ok, 'pakket Woordjes: alleen Woordjes'); }
+
 // de prijzen op de website (js/tarieven.js) moeten gelijk zijn aan die van de server
 { const { readFileSync } = await import('node:fs');
   const T = new Function(readFileSync(new URL('../site/js/tarieven.js', import.meta.url), 'utf8') + '; return { TARIEVEN, gezinsprijs };')();
   const R = await import('../supabase/functions/_shared/regels.js');
   gelijk([T.TARIEVEN.pakketten, T.TARIEVEN.korting, T.TARIEVEN.proefDagen], [R.PRIJZEN, R.GEZINSKORTING, R.PROEF.dagen], 'website toont dezelfde prijzen, kortingen en proefduur als de server');
-  let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++)
-    if ((T.gezinsprijs(pk, pl, n).totaal / 100).toFixed(2) !== R.tarief(pk, pl, n).bedrag) zelfde = false;
+  gelijk(Object.fromEntries(Object.entries(R.EXTRA).map(([k, x]) => [k, { maand: x.maand, jaar: x.jaar }])), T.TARIEVEN.extra, 'website toont dezelfde prijs voor extra modules');
+  let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes']])
+    if ((T.gezinsprijs(pk, pl, n, T.TARIEVEN, ex).totaal / 100).toFixed(2) !== R.tarief(pk, pl, n, ex).bedrag) zelfde = false;
   ok(zelfde, 'website rekent de gezinsprijs hetzelfde uit als de server'); }
 
 // =====================================================================
@@ -268,6 +290,58 @@ const tokTaal = r.code;
 r = await app('taal', { actie: 'sync2', id: kA.id, code: tokTaal, staat: { niv: 2, upd: 5 } }, '10.0.0.1', 'https://taal-op-niveau.nl'); ok(r.ok, 'taal sync');
 gelijk((await q('select count(*)::int n from public.voortgang where kind_id = $1', [kA.id]))[0].n, 2, 'rekenen en taal apart opgeslagen');
 
+// ---------- Woordjes op Niveau als extra bij Rekenen + Taal ----------
+r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'woordjes' }); gelijk(r.http, 402, 'combi zonder extra: geen koppelcode voor Woordjes');
+r = await ouder('tA', { actie: 'extra', module: 'schaak', aan: true }); ok(!r.ok, 'onbekende module geweigerd');
+r = await ouder('tA', { actie: 'extra', module: '__proto__', aan: true }); ok(!r.ok, 'module __proto__ geweigerd');
+r = await ouder('tA', { actie: 'extra', module: 'woordjes', aan: true });
+ok(r.ok && r.prijs === '5.50', 'Woordjes erbij: nieuwe prijs €5,50 (kreeg ' + r.prijs + ')');
+gelijk([M.abonnementen[(await abVan(A)).mollie_abonnement].amount.value, (await abVan(A)).extra], ['5.50', ['woordjes']], 'Woordjes erbij: incasso en abonnement bijgewerkt');
+r = await ouder('tA', { actie: 'extra', module: 'woordjes', aan: true }); ok(r.ok && r.prijs === '5.50', 'nog eens aanzetten: niets verandert');
+r = await ouder('tA', { actie: 'status' }); gelijk([r.abonnement.extra, r.prijzen.extra.woordjes.maand], [['woordjes'], '1.50'], 'status toont extra en prijs');
+r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'woordjes' });
+ok(r.ok && r.link === 'https://groefsema1984.github.io/WoordjesopNiveau/?koppel=' + r.code, 'koppelcode + link voor Woordjes');
+r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'woordjescode werkt niet in de rekenapp');
+r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'woordjes' });
+r = await app('woordjes', { actie: 'koppel', code: r.code }, '10.0.0.1', 'https://groefsema1984.github.io'); ok(r.ok && r.toegang.ok, 'woordjes-app gekoppeld');
+const tokW = r.code;
+gelijk((await als(A, "select omschrijving from public.apparaten where omschrijving = 'Woordjes op Niveau'")).length, 1, 'ouder ziet het Woordjes-apparaat');
+r = await app('woordjes', { actie: 'sync2', id: kA.id, code: tokW, staat: { v: 1, upd: 7, lijsten: { l1: { u: 7, naam: 'Kapitel 3', taal: 'de', woorden: [{ id: 'w1', vreemd: 'der Hund', nl: 'de hond' }] } }, week: { '2026-W49': { aantal: 12, goed: 10 } }, proef: [{ eid: 'p1', cijfer: 8.9 }] } }, '10.0.0.1', 'https://groefsema1984.github.io');
+ok(r.ok && r.toegang.ok, 'woordjes sync');
+gelijk((await q("select staat->'lijsten'->'l1'->>'naam' naam from public.voortgang where kind_id = $1 and app = 'woordjes'", [kA.id]))[0].naam, 'Kapitel 3', 'woordenlijst opgeslagen in de voortgang');
+// foto laten lezen
+const FOTO = 'iVBORw0KGgo' + 'A'.repeat(200);
+LEES.antwoord = { titel: 'Kapitel 3 <b>', paren: [{ vreemd: ' der  Hund, -e ', nl: 'de hond', twijfel: false }, { vreemd: 'die Katze', nl: 'de kat', twijfel: 'ja' }, { vreemd: '', nl: 'leeg' }, { vreemd: 'x'.repeat(500), nl: 'lang' }, null] };
+r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/png', taal: 'de' });
+ok(r.ok && r.titel === 'Kapitel 3 b' && r.paren.length === 3, 'foto gelezen en antwoord opgeschoond');
+gelijk(r.paren.slice(0, 2), [{ vreemd: 'der Hund, -e', nl: 'de hond', twijfel: false }, { vreemd: 'die Katze', nl: 'de kat', twijfel: true }], 'woordparen netjes');
+gelijk(r.paren[2].vreemd.length, 120, 'te lang woord ingekort');
+gelijk([LEES.laatste.type, LEES.laatste.taal], ['image/png', 'de'], 'foto en taal gaan naar de leesdienst');
+LEES.antwoord = { paren: 'geen lijst' }; r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/png', taal: 'de' }); ok(r.ok && r.paren.length === 0 && r.titel === '', 'raar antwoord: lege lijst');
+const nVoor = LEES.n;
+r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: 'geen foto!', type: 'image/png', taal: 'de' }); gelijk(r.http, 400, 'ongeldige foto geweigerd');
+r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/gif', taal: 'de' }); gelijk(r.http, 400, 'gif geweigerd');
+r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/png', taal: 'xx' }); gelijk(r.http, 400, 'onbekende taal geweigerd');
+r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/png', taal: 'constructor' }); gelijk(r.http, 400, 'taal constructor geweigerd');
+r = await woordjes({ actie: 'lees', id: kA.id, code: 'gz_fout', foto: FOTO, type: 'image/png', taal: 'de' }); gelijk(r.http, 401, 'lezen met verkeerd token: 401');
+r = await woordjes({ actie: 'lees', id: kB.id, code: tokW, foto: FOTO, type: 'image/png', taal: 'de' }); gelijk(r.http, 401, 'lezen met token van ander kind: 401');
+r = await woordjes({ actie: 'lees', id: kA.id, code: tok, foto: FOTO, type: 'image/png', taal: 'de' }); ok(r.ok || r.http === 402 || r.http === 401, 'rekentoken: hooguit binnen hetzelfde abonnement');
+r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/png', taal: 'de' }, 'https://kwaadaardig.example'); gelijk(r.http, 403, 'lezen vanaf vreemde website geweigerd');
+r = await woordjes({ actie: 'iets', id: kA.id, code: tokW }); ok(!r.ok, 'onbekende actie');
+ok(LEES.n - nVoor <= 1, 'bij foute verzoeken wordt de (betaalde) leesdienst niet aangeroepen');
+{ let geremd = false; for (let i = 0; i < LEES_PER_DAG + 2 && !geremd; i++) { const x = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/jpeg', taal: 'en' }); if (x.http === 429) geremd = true; }
+  ok(geremd, 'hooguit ' + LEES_PER_DAG + ' foto\'s per kind per dag');
+  await q("delete from prive.pogingen where sleutel like 'lees:%'"); }
+// Woordjes weer uit: prijs terug, app dicht, lijsten blijven bewaard
+r = await ouder('tA', { actie: 'extra', module: 'woordjes', aan: false });
+ok(r.ok && r.prijs === '4.00' && M.abonnementen[(await abVan(A)).mollie_abonnement].amount.value === '4.00', 'Woordjes uit: weer €4');
+r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/png', taal: 'de' }); gelijk(r.http, 402, 'zonder Woordjes: niet lezen');
+r = await app('woordjes', { actie: 'sync2', id: kA.id, code: tokW, staat: { upd: 8 } }, '10.0.0.1', 'https://groefsema1984.github.io'); ok(r.ok && !r.toegang.ok, 'zonder Woordjes: app hoort het');
+gelijk((await q("select count(*)::int n from public.voortgang where kind_id = $1 and app = 'woordjes'", [kA.id]))[0].n, 1, 'woordenlijsten blijven bewaard');
+// B heeft alleen Taal per jaar: Woordjes erbij = €12 per jaar extra
+r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: true }); ok(r.ok && r.prijs === '32.00', 'Taal per jaar + Woordjes: €32 (kreeg ' + r.prijs + ')');
+r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Woordjes weer uit');
+
 // snelheidsbeperking op koppelen
 let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
 ok(geremd, 'te veel koppelpogingen vanaf één adres: 429');
@@ -322,7 +396,7 @@ NU = new Date(+abB.betaald_tot + 1000); ok(!(await ouder('tB', { actie: 'status'
 NU = new Date();
 r = await ouder('tB', { actie: 'export' });
 ok(r.ok && r.export.account.email === 'bob@voorbeeld.nl' && r.export.kinderen.length === 1 && r.export.betalingen.length >= 1, 'export met alle gegevens');
-r = await ouder('tA', { actie: 'export' }); ok(r.export.kinderen[0].voortgang.length === 2 && r.export.kinderen[0].aantal_antwoorden === 2, 'export A met voortgang');
+r = await ouder('tA', { actie: 'export' }); ok(r.export.kinderen[0].voortgang.length === 3 && r.export.kinderen[0].aantal_antwoorden === 2, 'export A met voortgang');
 r = await ouder('tA', { actie: 'verwijderen', bevestig: 'ja' }); ok(!r.ok, 'verwijderen vraagt bevestiging');
 const betalingenA = (await q('select count(*)::int n from public.betalingen where ouder_id = $1', [A]))[0].n;
 r = await ouder('tA', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); ok(r.ok, 'account A verwijderd');

@@ -27,3 +27,5 @@ verify_jwt = false
 verify_jwt = false
 [functions.mollie-webhook]
 verify_jwt = false
+[functions.woordjes]
+verify_jwt = false
