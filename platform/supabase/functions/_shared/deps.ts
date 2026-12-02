@@ -86,6 +86,7 @@ export function maakDeps() {
       appEngels: Deno.env.get('APP_ENGELS_URL') || 'https://engelsopniveau.nl',
       appGeschiedenis: Deno.env.get('APP_GESCHIEDENIS_URL') || 'https://geschiedenisopniveau.nl',
       appTopo: Deno.env.get('APP_TOPO_URL') || 'https://topoopniveau.nl',
+      appTypen: Deno.env.get('APP_TYPEN_URL') || 'https://typenopniveau.nl',
       origins: env('TOEGESTANE_ORIGINS').split(',').map(s => s.trim()).filter(Boolean),
       emailSleutel: env('EMAIL_HASH_SLEUTEL'),
     },

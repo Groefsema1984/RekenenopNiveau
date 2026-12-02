@@ -43,6 +43,8 @@ Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website st
 
 **Topo op Niveau** (app in repo TopoopNiveau, `topoopniveau.nl`) werkt net zo: los pakket `topo` (€2,50 per maand of €20 per jaar per kind) of extra `topo` bij elk ander pakket. Geen eigen Google-server: koppelen en voortgang lopen via de functie `app?app=topo`; de koppellink gaat naar `APP_TOPO_URL` (standaard https://topoopniveau.nl). Migratie `20261202030000_topo.sql`.
 
+**Typen op Niveau** (app in repo TypenopNiveau, nog geen domein; standaard `APP_TYPEN_URL` is https://typenopniveau.nl) werkt net zo: los pakket `typen` (€2,50 per maand of €20 per jaar per kind) of extra `typen` bij elk ander pakket. Geen eigen Google-server: koppelen en voortgang lopen via de functie `app?app=typen`. Migratie `20261202110000_typen.sql`. Op de site staat Typen pas als `typen` in `OPNIVEAU.toon` staat.
+
 ## Beveiliging in het kort
 
 - Row Level Security op elke tabel. Een ouder kan alleen eigen kinderen lezen/toevoegen/wijzigen/wissen (alleen naam en groep). Abonnementen, betalingen en apparaten schrijft alleen de server.
