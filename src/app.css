@@ -463,3 +463,23 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 @media (max-width:900px){.vpladder{grid-template-columns:repeat(6,1fr)}.vpheld.held{min-height:420px}}
 @media (max-width:560px){.vpblok{padding:44px 0}.vpin{padding:0 16px}.vpladder{grid-template-columns:repeat(4,1fr)}.vplead{font-size:17px}}
 body.th-nacht .vpgrijs{background:var(--kaart)}
+/* vaste opbouw vakpagina (format A, 2-12) */
+.vpactie{background:var(--oranje,#F28C28);color:#1B1206;text-decoration:none}
+.vpfilmblok{max-width:960px}
+.vpvideo{margin:0;padding:0;overflow:hidden}
+.vpvideo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0C1D48}
+.vpvideo figcaption{padding:12px 18px;color:var(--zacht);font-size:15px}
+.vponderdelen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.vponderdeel{border-top:4px solid var(--acc,var(--knop))}
+.vponderdeel p{margin:0;color:var(--zacht);font-size:16px}
+.vpicoon svg{color:var(--knop)}
+.vpstartblok{display:flex;gap:22px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.vpstartblok>div:first-child{flex:1 1 420px;min-width:0}
+.vpstartblok h2{margin-top:6px}
+.vpstartblok p{color:var(--zacht);margin:0;max-width:680px}
+.vpstartblok .vprij{margin-top:0}
+.vpzussen{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.vpzuskaart{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--lijn)}
+.vpzuskaart[data-vak="rekenen"]{border-top-color:#C8651A}.vpzuskaart[data-vak="taal"]{border-top-color:#127F76}.vpzuskaart[data-vak="topo"]{border-top-color:#9A6B00}
+.vpzuskaart h3{margin:2px 0}.vpzuskaart p{margin:0 0 6px;color:var(--zacht)}.vpzuskaart b{color:var(--knop)}
+.vpzuskaart:hover{border-color:var(--knop)}
