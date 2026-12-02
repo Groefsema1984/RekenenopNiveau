@@ -46,7 +46,7 @@ const deps = {
   async verwijderGebruiker(id) { await q('delete from auth.users where id = $1', [id]); },
   cfg: { site: 'https://taalenrekenenopniveau.nl', webhookUrl: 'https://x.supabase.co/functions/v1/mollie-webhook',
     appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl', appTopo: 'https://topoopniveau.nl', appVerkeer: 'https://verkeeropniveau.nl', appTypen: 'https://typenopniveau.nl', appBurgerschap: 'https://burgerschapopniveau.nl', appNatuur: 'https://natuurentechniekopniveau.nl',
-    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://geschiedenisopniveau.nl', 'https://topoopniveau.nl', 'https://typenopniveau.nl', 'https://natuurentechniekopniveau.nl', 'https://burgerschapopniveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
+    origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://geschiedenisopniveau.nl', 'https://topoopniveau.nl', 'https://typenopniveau.nl', 'https://natuurentechniekopniveau.nl', 'https://burgerschapopniveau.nl', 'https://op-niveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
 };
 // nagebootste AI-leesdienst (in productie: Claude in deps.ts)
 const LEES = { n: 0, antwoord: null };
@@ -213,6 +213,7 @@ r = await ouder('tA', { actie: 'start', pakket: 'combi', plan: 'maand', akkoord:
 ok(r.ok && r.betaalUrl.startsWith('https://www.mollie.com/'), 'start geeft Mollie-betaallink');
 for (const pk of ['__proto__', 'constructor', 'alles', undefined]) { const x = await ouder('tA', { actie: 'start', pakket: pk, plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true }); ok(!x.ok, 'onbekend pakket geweigerd: ' + pk); }
 const p1 = Object.values(M.betalingen).at(-1);
+gelijk(p1.redirectUrl, SITE + '/account.html?betaling=terug', 'na betalen terug naar de basissite');
 gelijk([p1.amount.value, p1.method, p1.sequenceType], ['0.01', 'ideal', 'first'], 'gratis proef: alleen €0,01 rekeningcontrole via iDEAL als eerste betaling (mandaat)');
 gelijk((await abVan(A)).status, 'wacht_op_betaling', 'abonnement wacht op betaling');
 r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); gelijk(r.http, 402, 'koppelen pas na betaling');
@@ -227,8 +228,9 @@ gelijk((await abVan(A)).status, 'beeindigd', 'verlopen betaling: geen abonnement
 r = await ouder('tA', { actie: 'status' }); ok(r.proefMogelijk, 'proef nog steeds mogelijk na mislukte betaling');
 
 // opnieuw, nu betaald
-r = await ouder('tA', { actie: 'start', pakket: 'combi', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
-const p2 = Object.values(M.betalingen).at(-1); M.betalingen[p2.id].status = 'paid'; M.betalingen[p2.id].paidAt = NU.toISOString();
+r = await ouder('tA', { actie: 'start', pakket: 'combi', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true }, 'https://op-niveau.nl');
+const p2 = Object.values(M.betalingen).at(-1);
+gelijk(p2.redirectUrl, 'https://op-niveau.nl/account.html?betaling=terug', 'aangemeld op op-niveau.nl: na betalen terug naar op-niveau.nl'); M.betalingen[p2.id].status = 'paid'; M.betalingen[p2.id].paidAt = NU.toISOString();
 gelijk(await hook(p2.id), 200, 'webhook betaald');
 let ab = await abVan(A);
 gelijk(ab.status, 'proef', 'status proef');
