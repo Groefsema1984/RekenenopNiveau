@@ -45,7 +45,7 @@ const deps = {
   async wie(t) { return tokens[t] || null; },
   async verwijderGebruiker(id) { await q('delete from auth.users where id = $1', [id]); },
   cfg: { site: 'https://taalenrekenenopniveau.nl', webhookUrl: 'https://x.supabase.co/functions/v1/mollie-webhook',
-    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl', appTopo: 'https://topoopniveau.nl',
+    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl', appTopo: 'https://topoopniveau.nl', appVerkeer: 'https://verkeeropniveau.nl',
     origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://geschiedenisopniveau.nl', 'https://topoopniveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
 };
 // nagebootste AI-leesdienst (in productie: Claude in deps.ts)
@@ -121,6 +121,12 @@ gelijk([schoonExtra(['topo'], 'topo'), tarief('topo', 'maand', 1, ['engels']).ap
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'topo').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['topo'], betaald_tot: tot }, new Date(), 'topo').ok
     && toegang({ status: 'actief', pakket: 'topo', extra: [], betaald_tot: tot }, new Date(), 'topo').ok && !toegang({ status: 'actief', pakket: 'topo', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Topo alleen met pakket of extra'); }
+// Verkeer op Niveau: zelfde opzet als Topo (los of erbij)
+gelijk([tarief('verkeer', 'maand', 1).bedrag, tarief('verkeer', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['verkeer']).bedrag, tarief('rekenen', 'maand', 1, ['topo', 'verkeer']).bedrag], ['2.50', '32.00', '6.50', '7.50'], 'Verkeer los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([schoonExtra(['verkeer'], 'verkeer'), tarief('verkeer', 'maand', 1, ['topo']).apps], [[], ['verkeer', 'topo']], 'Verkeer los + extra niet dubbel; Topo kan erbij');
+{ const tot = new Date(Date.now() + 864e5).toISOString();
+  ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'verkeer').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['verkeer'], betaald_tot: tot }, new Date(), 'verkeer').ok
+    && toegang({ status: 'actief', pakket: 'verkeer', extra: [], betaald_tot: tot }, new Date(), 'verkeer').ok && !toegang({ status: 'actief', pakket: 'verkeer', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Verkeer alleen met pakket of extra'); }
 ok(mogelijkeBedragen('taal', 'jaar').includes('40.00') && mogelijkeBedragen('taal', 'jaar').includes('52.00'), 'termijnbedragen met Engels en Woordjes erbij');
 ok(mogelijkeBedragen('combi', 'maand').includes('4.00') && mogelijkeBedragen('combi', 'maand').includes('5.50') && !mogelijkeBedragen('woordjes', 'maand').includes('3.00'), 'termijnbedragen met en zonder extra');
 { const tot = new Date(Date.now() + 864e5).toISOString();
@@ -134,7 +140,7 @@ ok(mogelijkeBedragen('combi', 'maand').includes('4.00') && mogelijkeBedragen('co
   const R = await import('../supabase/functions/_shared/regels.js');
   gelijk([T.TARIEVEN.pakketten, T.TARIEVEN.korting, T.TARIEVEN.proefDagen], [R.PRIJZEN, R.GEZINSKORTING, R.PROEF.dagen], 'website toont dezelfde prijzen, kortingen en proefduur als de server');
   gelijk(Object.fromEntries(Object.entries(R.EXTRA).map(([k, x]) => [k, { maand: x.maand, jaar: x.jaar }])), T.TARIEVEN.extra, 'website toont dezelfde prijs voor extra modules');
-  let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes', 'engels', 'geschiedenis', 'topo']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes'], ['engels'], ['engels', 'woordjes'], ['geschiedenis'], ['engels', 'geschiedenis', 'woordjes'], ['topo'], ['geschiedenis', 'topo']])
+  let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes'], ['engels'], ['engels', 'woordjes'], ['geschiedenis'], ['engels', 'geschiedenis', 'woordjes'], ['topo'], ['geschiedenis', 'topo']])
     if ((T.gezinsprijs(pk, pl, n, T.TARIEVEN, ex).totaal / 100).toFixed(2) !== R.tarief(pk, pl, n, ex).bedrag) zelfde = false;
   ok(zelfde, 'website rekent de gezinsprijs hetzelfde uit als de server'); }
 
@@ -404,6 +410,18 @@ r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.
   r = await ouder('tB', { actie: 'extra', module: 'topo', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Topo weer uit');
   r = await app('topo', { actie: 'sync2', id: kBt.id, code: tokT, staat: { upd: 5 } }, '10.0.0.2', 'https://topoopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Topo: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBt.id]); await q('delete from public.voortgang where kind_id = $1', [kBt.id]); await q('delete from public.apparaten where kind_id = $1', [kBt.id]); }
+// ---------- Verkeer op Niveau als extra bij Taal (geen eigen server) ----------
+{ const kBv = (await als(B, 'select id from public.kinderen limit 1'))[0];
+  r = await ouder('tB', { actie: 'koppelcode', kind: kBv.id, app: 'verkeer' }); gelijk(r.http, 402, 'Taal zonder Verkeer: geen koppelcode voor Verkeer');
+  r = await ouder('tB', { actie: 'extra', module: 'verkeer', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Verkeer: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'koppelcode', kind: kBv.id, app: 'verkeer' }); ok(r.ok && r.link.startsWith('https://verkeeropniveau.nl?koppel='), 'koppellink naar de Verkeer-app');
+  r = await app('verkeer', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://taalenrekenenopniveau.nl'); ok(r.ok && r.toegang.ok, 'Verkeer-app gekoppeld');
+  const tokV = r.code;
+  r = await app('verkeer', { actie: 'sync2', id: kBv.id, code: tokV, staat: { v: 1, upd: 3, pt: 90, w: { '3V1-v1': { g: 2, f: 0, r: 2 } } }, events: [{ t: 'antw', eid: 'v1', id: '3V1-v1', goed: true }] }, '10.0.0.2', 'https://taalenrekenenopniveau.nl'); ok(r.ok && r.toegang.ok, 'Verkeer sync');
+  gelijk((await q("select (staat->>'pt')::int pt from public.voortgang where kind_id = $1 and app = 'verkeer'", [kBv.id]))[0].pt, 90, 'voortgang Verkeer opgeslagen');
+  r = await ouder('tB', { actie: 'extra', module: 'verkeer', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Verkeer weer uit');
+  r = await app('verkeer', { actie: 'sync2', id: kBv.id, code: tokV, staat: { upd: 5 } }, '10.0.0.2', 'https://taalenrekenenopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Verkeer: app hoort het');
+  await q('delete from public.leer_events where kind_id = $1', [kBv.id]); await q('delete from public.voortgang where kind_id = $1', [kBv.id]); await q('delete from public.apparaten where kind_id = $1', [kBv.id]); }
 
 // snelheidsbeperking op koppelen
 let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
