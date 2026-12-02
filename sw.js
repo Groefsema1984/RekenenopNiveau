@@ -4,8 +4,8 @@
 // index.html is klein: de app-code zelf staat in app.<bouwcode>.js. Die naam verandert bij elke nieuwe versie, dus dat
 // bestand komt altijd direct uit de cache (snel starten op een oude Chromebook, ook met slecht wifi).
 // Zonder internet wordt altijd de laatst bewaarde versie gebruikt. Verzenden naar de server (POST) gaat er nooit doorheen.
-const APP = 'ron-app-v6', EXTRA = 'ron-extra-v1';
-const KERN = ['./', './index.html', './manifest.webmanifest', './manifest-ku.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-192.png', './icon-maskable-512.png', './fonts/raleway-latin.woff2', './fonts/slackey-latin.woff2', './dekerkuil/logo.webp'];
+const APP = 'ron-app-v7', EXTRA = 'ron-extra-v1';
+const KERN = ['./', './index.html', './manifest.webmanifest', './manifest-ku.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-192.png', './icon-maskable-512.png', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-rekenen-licht.svg', './huisstijl/logo/golfpijl.svg', './huisstijl/logo/draad.svg', './fonts/slackey-latin.woff2', './dekerkuil/logo.webp'];
 const WACHT_MS = 2000;
 const APPJS = /\/app\.[0-9a-f]{10}\.js$/;
 

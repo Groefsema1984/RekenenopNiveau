@@ -6,7 +6,7 @@ basis=['master.js','core.js','schoolthema.js','svg.js','vraag.js','adaptief.js',
 niveaus=sorted(glob.glob(os.path.join(d,'niveaus','n*.js')))
 app=['didactiek.js','opdracht.js','ui.js','gezin.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','fit.js','schatten.js','model.js','schema.js','misconcepties.js','taal.js','rekenmachine.js','docent.js','werkblad.js','ouders.js','oefentoets.js','meting.js','dev.js','contact.js','voorpagina.js']
 js='\n'.join([r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in niveaus]+[r(f) for f in app])
-css=r('app-basis.css')+'\n'+r('app.css')
+css=r('app-basis.css')+'\n'+r('app.css')+'\n'+r('huisstijl.css')
 shell=r('shell.html').replace('/*CSS*/',css)
 url=os.environ.get('ENDPOINT','')
 if url: js=js.replace('const DATA_ENDPOINT_URL = "";','const DATA_ENDPOINT_URL = "%s";'%url)

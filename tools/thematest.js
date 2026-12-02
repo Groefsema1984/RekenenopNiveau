@@ -11,7 +11,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // hoofdsite: gewone huisstijl
   let {c,p}=await open('http://127.0.0.1:8765/index.html?school=geen');
   ok(!(await p.evaluate(()=>document.body.classList.contains('schoolthema'))),'hoofdsite: geen schoolthema');
-  ok(await p.locator('.topnav .logo img').count()===0,'hoofdsite: geen schoollogo');
+  ok(await p.locator('.topnav .logo img:not(.woordmerk)').count()===0&&await p.locator('.topnav .logo img.woordmerk').count()===1,'hoofdsite: woordmerk Op Niveau, geen schoollogo');
   // alle thema's: contrast van tekstkleuren en bestanden aanwezig
   const T=await p.evaluate(()=>SCHOOLTHEMAS);
   for(const [k,t] of Object.entries(T)){
@@ -37,7 +37,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(ext.length===0,'schoolomgeving laadt niets van andere partijen'+(ext.length?': '+ext.join(' '):''));
   // terug naar de hoofdsite op hetzelfde apparaat: gewone huisstijl
   await p.evaluate(()=>{ localStorage.clear() }); await p.goto('http://127.0.0.1:8765/index.html?school=geen'); await p.waitForTimeout(500);
-  ok(!(await p.evaluate(()=>document.body.classList.contains('schoolthema')))&&/f08a09/i.test(await p.evaluate(()=>document.querySelector('meta[name="theme-color"]').content)),'?school=geen: weer de gewone huisstijl');
+  ok(!(await p.evaluate(()=>document.body.classList.contains('schoolthema')))&&/0C1D48/i.test(await p.evaluate(()=>document.querySelector('meta[name="theme-color"]').content)),'?school=geen: weer de gewone huisstijl');
   await c.close();
   ok(errs.length===0,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' | '):''));
   await b.close(); console.log(fouten?`\n${fouten} fout(en)`:'\nAlles goed'); process.exit(fouten?1:0);
