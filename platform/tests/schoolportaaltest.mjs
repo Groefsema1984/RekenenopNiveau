@@ -58,14 +58,14 @@ try {
   const r = await (await handler(new Request(SB + '/functions/v1/school?app=engels', { method: 'POST', headers: { 'x-forwarded-for': '10.0.0.9' }, body: JSON.stringify({ actie: 'aanmelden', code: codes[1] }) }))).json();
   ok(r.ok && r.naam === 'Nr 2', 'code van het kaartje werkt in de app');
   await page.fill('[data-naam]', 'Sam'); await page.press('[data-naam]', 'Tab');
-  await page.waitForFunction(() => [...document.querySelectorAll('.melding')].some(m => m.textContent.includes('Naam opgeslagen')));
+  await page.locator('.melding', { hasText: 'Naam opgeslagen' }).first().waitFor();   // waitForFunction gebruikt eval: verboden door de CSP
   ok((await q("select count(*)::int n from public.leerlingen where naam = 'Sam'"))[0].n === 1, 'naam toegevoegd door de school');
   await page.fill('#dEmail', 'juf@testje.nl'); await page.check('input[name=dKlas]'); await page.click('#fDocent button[type=submit]');
   await page.waitForSelector('text=juf@testje.nl');
   ok((await page.textContent('#docenten')).includes('uitgenodigd'), 'leerkracht uitgenodigd voor de klas');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);
   ok(/op-niveau-Basisschool-Het-Testje\.json$/.test(dl.suggestedFilename()), 'alle gegevens te downloaden');
-  await page.click('[data-klaswis]'); await page.waitForFunction(() => document.querySelector('#klassen').textContent.includes('Nog geen klassen'));
+  await page.click('[data-klaswis]'); await page.locator('#klassen', { hasText: 'Nog geen klassen' }).waitFor();
   ok((await q('select count(*)::int n from public.leerlingen'))[0].n === 0, 'klas verwijderd na bevestiging met de naam');
 } finally { await browser.close(); }
 console.log(`schoolportaaltest: ${goed} goed, ${fouten} fout`);
