@@ -37,7 +37,7 @@ Verwijder eventuele standaard-A-records van de registrar (parkeerpagina).
 ## 3. Doorsturen en e-mail (bij de registrar)
 
 - De drie extra domeinen: "Doorsturen / URL forwarding", permanent (301), naar het hoofddomein.
-- E-mail: maak `info@rekenenopniveau.nl` aan als doorstuuradres naar je eigen mailbox (staat op de basissite).
+- E-mail: info@op-niveau.nl wordt via ImprovMX doorgestuurd naar de eigen mailbox (staat op alle sites).
 
 ## 4. Basissite taalenrekenenopniveau.nl
 
