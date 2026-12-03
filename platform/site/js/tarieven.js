@@ -16,13 +16,14 @@ const TARIEVEN = {
     typen: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
     natuur: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
     burgerschap: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
+    compleet: { jaar: '50.00' },   // Rekenen, Taal, Topo en Typen; alleen per jaar
   },
   extra: { woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, verkeer: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' } },   // Woordjes, Engels, Geschiedenis, Topo of Verkeer erbij bij een ander pakket, per kind
   // staffel Rekenen, Taal, Topo: Topo erbij bij Rekenen of Taal +€1,50/+€15, bij Rekenen + Taal +€1/+€10 (zie regels.js)
   extraStaffel: { topo: { rekenen: { maand: '1.50', jaar: '15.00' }, taal: { maand: '1.50', jaar: '15.00' }, combi: { maand: '1.00', jaar: '10.00' } } },
   korting: [0, 0.20, 0.30, 0.40],      // 1e kind volle prijs, 2e kind 20% korting, 3e 30%, 4e 40%
 };
-const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes', engels: 'Alleen Engels', geschiedenis: 'Alleen Geschiedenis', topo: 'Alleen Topo', verkeer: 'Alleen Verkeer', typen: 'Alleen Typen', natuur: 'Alleen Natuur & Techniek', burgerschap: 'Alleen Burgerschap' };
+const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes', engels: 'Alleen Engels', geschiedenis: 'Alleen Geschiedenis', topo: 'Alleen Topo', verkeer: 'Alleen Verkeer', typen: 'Alleen Typen', natuur: 'Alleen Natuur & Techniek', burgerschap: 'Alleen Burgerschap', compleet: 'Compleet (Rekenen, Taal, Topo en Typen)' };
 const EXTRAKORT = { woordjes: 'Woordjes', engels: 'Engels', geschiedenis: 'Geschiedenis', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', natuur: 'Natuur & Techniek', burgerschap: 'Burgerschap' };
 // prijs per kind en totaal in centen; `t` mag ook de prijzen van de server zijn ({pakketten, extra, korting})
 // `extra`: lijst van extra modules (bijv. ['woordjes', 'engels']); niet bij het pakket van die app zelf

@@ -18,6 +18,8 @@ export const PAKKETTEN = {
   typen:   { naam: 'Typen op Niveau', apps: ['typen'] },
   natuur:  { naam: 'Natuur & Techniek op Niveau', apps: ['natuur'] },
   burgerschap: { naam: 'Burgerschap op Niveau', apps: ['burgerschap'] },
+  // Compleet (Sander 3-12): Rekenen, Taal, Topo en Typen, alleen per jaar. Typen gaat pas open na de bedenktijd (zie TYPEN_NA_DAGEN).
+  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'topo', 'typen'] },
 };
 export const PRIJZEN = {
   rekenen: { maand: '2.50', jaar: '20.00' },
@@ -31,7 +33,10 @@ export const PRIJZEN = {
   typen:   { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
   natuur:  { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
   burgerschap: { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
+  compleet: { jaar: '50.00' },                     // alleen per jaar
 };
+// in het pakket Compleet gaat Typen pas zo veel dagen na het aanmelden open (na de bedenktijd)
+export const TYPEN_NA_DAGEN = 14;
 // Extra modules: bij een pakket bij te nemen, prijs per kind bovenop het pakket (dezelfde gezinskorting).
 // Woordjes, Engels, Geschiedenis, Topo, Verkeer, Typen, Natuur & Techniek en Burgerschap op Niveau kunnen ook los (pakket 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur' of 'burgerschap'); dan is die app geen extra.
 export const EXTRA = {
@@ -80,7 +85,7 @@ export function prijsPerKind(pakket, plan, n, extra = []) {
 // alles wat de server over een pakket + termijn + aantal kinderen moet weten; null als de combinatie niet bestaat
 export function tarief(pakket, plan, kinderen = 1, extra = []) {
   const p = PAKKETTEN[pakket], t = PLANNEN[plan];
-  if (!p || !t || !Object.prototype.hasOwnProperty.call(PAKKETTEN, pakket) || !Object.prototype.hasOwnProperty.call(PLANNEN, plan)) return null;
+  if (!p || !t || !Object.prototype.hasOwnProperty.call(PAKKETTEN, pakket) || !Object.prototype.hasOwnProperty.call(PLANNEN, plan) || !PRIJZEN[pakket][plan]) return null;
   const n = Math.min(MAX_KINDEREN, Math.max(1, Math.floor(Number(kinderen) || 1)));
   const ex = schoonExtra(extra, pakket);
   let centen = 0; for (let i = 1; i <= n; i++) centen += prijsPerKind(pakket, plan, i, ex);
@@ -89,11 +94,13 @@ export function tarief(pakket, plan, kinderen = 1, extra = []) {
 }
 // De apps die een ouder aanvinkt omzetten naar pakket + extra's. Rekenen + Taal samen is altijd het pakket 'combi'
 // (de staffel); anders is de eerste app (in de volgorde van APPS) het pakket en zijn de andere extra's. null als het niet kan.
-export function pakketUitApps(apps) {
+// Per jaar zijn Rekenen, Taal, Topo en Typen samen het pakket 'compleet'.
+export function pakketUitApps(apps, plan) {
   const set = Array.isArray(apps) ? [...new Set(apps.map(String))] : [];
   if (!set.length || set.some(a => !APPS.includes(a))) return null;
   const r = set.includes('rekenen'), t = set.includes('taal');
-  const pakket = r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : APPS.find(a => set.includes(a) && PAKKETTEN[a]);
+  const compleet = plan === 'jaar' && PAKKETTEN.compleet.apps.every(a => set.includes(a));
+  const pakket = compleet ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : APPS.find(a => set.includes(a) && PAKKETTEN[a]);
   const extra = set.filter(a => !PAKKETTEN[pakket].apps.includes(a));
   if (extra.some(a => !Object.prototype.hasOwnProperty.call(EXTRA, a))) return null;
   return { pakket, extra: extra.sort() };
@@ -111,7 +118,7 @@ export function mogelijkeBedragen(pakket, plan) {
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
 export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap'];
-export const VOORWAARDEN_VERSIE = '2026-12-03b';
+export const VOORWAARDEN_VERSIE = '2026-12-03c';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;

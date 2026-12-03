@@ -37,7 +37,7 @@ for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 's
     // de tabel moet gelijk zijn aan de tarieven die de site en de server gebruiken
     const tarief = (() => { try { const vm = createRequire(import.meta.url)('node:vm'), fs = createRequire(import.meta.url)('node:fs'); const c = {}; vm.runInNewContext(fs.readFileSync(new URL('../site/js/tarieven.js', import.meta.url), 'utf8') + ';this.p=TARIEVEN.pakketten', c); return c; } catch (e) { return null; } })();
     if (!tarief) meld.push('tarieven.js niet te lezen');
-    else for (const [id, pr] of Object.entries(tarief.p)) for (const plan of ['maand', 'jaar']) {
+    else for (const [id, pr] of Object.entries(tarief.p)) for (const plan of ['maand', 'jaar'].filter(x => pr[x])) {
       const bedrag = '€' + parseFloat(pr[plan]).toFixed(2).replace('.', ',').replace(/,00$/, '');
       const cel = await page.textContent(`a[href="account.html?aanmelden=1&pakket=${id}&plan=${plan}"]`).catch(() => '');
       if (!cel.includes(bedrag)) meld.push(`prijs ${id} ${plan} hoort ${bedrag} te zijn, tabel zegt ${cel}`);
