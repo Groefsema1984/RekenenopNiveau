@@ -87,19 +87,37 @@ function uitloggen(){ if(!confirm(S&&S.gezin?'Weet je zeker dat je dit apparaat 
 async function pilotStart(){
   const code=$('#pCode').value.trim(), naam=$('#pNaam').value.trim().replace(/\s+/g,' ').slice(0,30);
   const demo=code.replace(/\s+/g,'').match(/^demo([3-8])?$/i);
-  if(!demo){ const p=pilotVan(code);
+  if(!demo){ const p=kaartSchool(code);
     if(!p||code.replace(/[^A-Za-z0-9]/g,'').length<10){ melding('Deze code klopt niet. Kijk goed naar je kaartje.'); return }
-    if(!p.url){ melding('De pilot van '+esc(p.school)+' is nog niet gestart.'); return } }
+    if(!p.url&&!p.platform){ melding('De pilot van '+esc(p.school)+' is nog niet gestart.'); return } }
   if(naam.length<2){ melding('Vul je voornaam in.'); return }
   if(!$('#pToe').checked){ melding('Zet eerst het vinkje. Je ouder of verzorger moet weten dat je meedoet.'); return }
   if(demo){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam,klas:'groep '+(demo[1]||5),demo:true,demoTot:Date.now()+36e5,pilot:'DEMO',pilotSchool:'Demo',toestemming:Date.now()});
     bewaar(false); melding('Demo: er gaat niets naar de server.',5000); go('instapIntro'); return }
-  const p=pilotVan(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
+  const p=kaartSchool(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
+  if(p.platform) return pilotPlatform(p,code,naam,btn);
   try{ const j=await api('activeer',{code},p.url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,klas:j.klas,naam,srv:p.url,pilot:p.prefix,pilotNr:j.nr,pilotSchool:(j.pilot&&j.pilot.school)||p.school,pilotEind:(j.pilot&&j.pilot.eind)||'',toestemming:Date.now(),klasinst:j.klasinst});
     try{ localStorage.removeItem(SYNC_KEY) }catch(e){} bewaar(false);
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(naam)+'!'); go(S.niv?'home':'instapIntro');
+  }catch(e){ btn.disabled=false; btn.textContent='Start'; melding(esc(e.message)) }
+}
+// bij welke school hoort dit kaartje? Op de schoolpagina (?school=KU) die school; anders een oude pilotcode (KU-…) of het platform
+function kaartSchool(code){
+  if(SCHOOL&&PILOTS[SCHOOL]&&PILOTS[SCHOOL].platform) return Object.assign({prefix:SCHOOL},PILOTS[SCHOOL]);
+  const p=pilotVan(code); if(p&&!p.platform) return p;
+  return code.replace(/[^A-Za-z0-9]/g,'').length===10?{prefix:p?p.prefix:'SCH',school:p?p.school:'',platform:true}:null;
+}
+// school op het platform van Op Niveau: de code van het kaartje (10 tekens) geeft een apparaattoken; op de server staat alleen een nummer
+async function pilotPlatform(p,code,naam,btn){
+  try{ const srv=schoolSrv(), j=await api('aanmelden',{code},srv);
+    S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
+    const nr=+String(j.naam||'').replace(/\D/g,'')||'';
+    Object.assign(S,{id:j.id,code:j.code,klas:j.klas,naam,srv,pilot:p.prefix,pilotNr:nr,pilotSchool:j.school||p.school,pilotEind:'',toestemming:Date.now(),klasinst:j.klasinst,
+      school:{naam:String(j.school||''),klas:String(j.klasnaam||''),nr:String(j.naam||'')}});
+    try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){} bewaar(false);
+    melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
   }catch(e){ btn.disabled=false; btn.textContent='Start'; melding(esc(e.message)) }
 }
 const pilotSchool=()=>(S&&S.pilotSchool)||(SCHOOL&&PILOTS[SCHOOL].school)||'je school';
@@ -134,10 +152,10 @@ pilotInfo(){
     <li>Wat uw kind oefent: antwoorden, fouten, toetsuitslagen, niveau en oefentijd.</li>
     <li><b>Niet</b>: de naam, het e-mailadres of een foto van uw kind. De voornaam die uw kind invult, blijft alleen op het eigen apparaat. Welke naam bij welk nummer hoort, staat alleen op de papieren lijst van de leerkracht.</li></ul>
    <h3>Waar en wie kan erbij?</h3><ul>
-    <li>De gegevens staan in een afgeschermd Google-spreadsheet, in een apart account dat alleen voor deze pilot gebruikt wordt. Alleen de maker kan dat openen. Google bewaart het bestand als opslagdienst.</li>
-    <li>De leerkracht ziet met een eigen docentcode alleen de eigen groep.</li>
+    <li>De gegevens staan versleuteld op het platform van Op Niveau, op servers in de Europese Unie (Ierland). Inlogcodes staan er alleen als onleesbare code (hash) op.</li>
+    <li>De leerkracht ziet met de docentcode van de groep alleen de eigen groep. Ook de leerkracht staat niet met naam of e-mailadres op de server.</li>
     <li>Er is geen reclame, er worden geen gegevens verkocht of gedeeld, en er wordt niet gevolgd met cookies.</li>
-    <li>Bij de voorleesknop gaat alleen de tekst van de opgave naar de voorleesdienst (ElevenLabs, of de voorleesstem van de computer zelf), geen gegevens van uw kind.</li></ul>
+    <li>De voorleesknop gebruikt de stem van het apparaat zelf. Er gaat niets naar een andere dienst.</li></ul>
    <h3>Hoe lang?</h3><p>De pilot duurt ongeveer drie maanden${S&&S.pilotEind?' (tot en met '+esc(S.pilotEind)+')':''}. Uiterlijk vier weken na het einde worden alle gegevens gewist. Voor onderzoek naar het effect worden alleen cijfers gebruikt die niet tot een kind te herleiden zijn.</p>
    <h3>Uw rechten</h3><p>Meedoen is vrijwillig en stoppen kan altijd. U kunt vragen welke gegevens er zijn of ze laten wissen. Dat regelt de leerkracht direct vanuit het programma. Vragen over privacy kunt u stellen aan de school.</p>
    <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'account':'pilotWelkom')">← Terug</button></div></div></div>${VOET()}`;

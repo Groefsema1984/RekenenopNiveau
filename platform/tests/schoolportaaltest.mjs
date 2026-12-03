@@ -57,9 +57,14 @@ try {
   ok((await page.$$('#leerlingen tr')).length === 4, 'leerlingenlijst toont 3 leerlingen');
   const r = await (await handler(new Request(SB + '/functions/v1/school?app=engels', { method: 'POST', headers: { 'x-forwarded-for': '10.0.0.9' }, body: JSON.stringify({ actie: 'aanmelden', code: codes[1] }) }))).json();
   ok(r.ok && r.naam === 'Nr 2', 'code van het kaartje werkt in de app');
-  await page.fill('[data-naam]', 'Sam'); await page.press('[data-naam]', 'Tab');
-  await page.locator('.melding', { hasText: 'Naam opgeslagen' }).first().waitFor();   // waitForFunction gebruikt eval: verboden door de CSP
-  ok((await q("select count(*)::int n from public.leerlingen where naam = 'Sam'"))[0].n === 1, 'naam toegevoegd door de school');
+  ok(!(await page.$('[data-naam]')), 'geen naamveld: op de server staan geen namen');
+  // docentcode voor de klas: de leerkracht logt daarmee in, zonder e-mail
+  await page.click('[data-dc]'); await page.locator('.codekaart', { hasText: 'Docentcode' }).waitFor();
+  const dc = await page.textContent('.inlogcode');
+  ok(/^[A-Z2-9]{4}(-[A-Z2-9]{4}){3}$/.test(dc), 'docentcode getoond om te printen');
+  const d = await (await handler(new Request(SB + '/functions/v1/school?app=engels', { method: 'POST', headers: { 'x-forwarded-for': '10.0.0.9' }, body: JSON.stringify({ actie: 'docent_code', code: dc }) }))).json();
+  ok(d.ok && d.token.startsWith('dc.'), 'docentcode werkt in de app');
+  ok((await page.textContent('#klassen')).includes('Nieuwe docentcode'), 'klas heeft nu een docentcode');
   await page.fill('#dEmail', 'juf@testje.nl'); await page.check('input[name=dKlas]'); await page.click('#fDocent button[type=submit]');
   await page.waitForSelector('text=juf@testje.nl');
   ok((await page.textContent('#docenten')).includes('uitgenodigd'), 'leerkracht uitgenodigd voor de klas');

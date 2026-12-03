@@ -170,16 +170,17 @@ ok((await roep('taal', { actie: 'overzicht' }, { token: juf.t })).http === 403, 
 // ---------- schoolbeheer ----------
 r = await roep('engels', { actie: 'school', school: SCHOOL, klas: K7 }, { token: dir.t });
 ok(r.ok && r.klassen.length === 2 && r.docenten.length === 2 && r.leerlingen.length === 3 && r.leerlingen[0].apparaten === 1, 'schoolinfo: klassen, leerkrachten en leerlingen');
+// geen namen op de server: de kolom bestaat niet meer, een meegestuurde naam wordt genegeerd
+ok(!(await q("select column_name from information_schema.columns where table_schema = 'public' and table_name = 'leerlingen'")).some(c => c.column_name === 'naam'), 'leerlingen: geen naamkolom');
 r = await roep('engels', { actie: 'leerling_wijzigen', id: ID1, naam: 'Lisa' }, { token: dir.t });
-ok(r.ok, 'school mag zelf een naam toevoegen');
-ok((await roep('engels', { actie: 'overzicht' }, { token: juf.t })).leerlingen.find(l => l['Leerling-ID'] === ID1).Naam === 'Lisa', 'naam zichtbaar voor de leerkracht');
-ok((await roep('engels', { actie: 'leerling_wijzigen', id: ID1, naam: '<script>' }, { token: dir.t })).http === 400, 'naam met HTML geweigerd');
+ok(r.ok && !JSON.stringify(await q('select * from public.leerlingen')).includes('Lisa'), 'meegestuurde naam wordt niet bewaard');
+ok((await roep('engels', { actie: 'overzicht' }, { token: juf.t })).leerlingen.find(l => l['Leerling-ID'] === ID1).Naam === 'Nr 1', 'leerkracht ziet alleen het nummer');
 r = await roep('engels', { actie: 'leerling_nieuwe_code', id: ID1 }, { token: dir.t });
 ok(r.ok && r.code !== L1.code, 'nieuwe inlogcode');
 ok((await roep('engels', { actie: 'sync2', id: ID1, code: T1, events: [] })).http === 401, 'oude apparaten uitgelogd na nieuwe code');
 ok(!(await roep('engels', { actie: 'aanmelden', code: L1.code }, IP)).ok, 'oude code werkt niet meer');
 r = await roep('engels', { actie: 'aanmelden', code: r.code }, IP); T1 = r.code;
-ok(r.ok && r.staat.niv === 4 && r.naam === 'Lisa', 'met de nieuwe code: voortgang terug');
+ok(r.ok && r.staat.niv === 4 && r.naam === 'Nr 1', 'met de nieuwe code: voortgang terug');
 r = await roep('engels', { actie: 'leerling_wijzigen', id: ID1, klas: K8 }, { token: dir.t });
 ok(r.ok && r.nummer === 3, 'leerling naar een andere klas (nieuw schooljaar)');
 ok((await roep('engels', { actie: 'leerling', id: ID1 }, { token: juf.t })).http === 403, 'juf ziet de verplaatste leerling niet meer');
@@ -192,6 +193,58 @@ ok((await roep('engels', { actie: 'klas_verwijderen', klas: K8 }, { token: dir.t
 r = await roep('engels', { actie: 'export', school: SCHOOL }, { token: dir.t });
 ok(r.ok && r.export.leerlingen.length === 5 && r.export.voortgang.length === 2 && r.export.gebeurtenissen.length >= 4 && r.export.logboek.length > 5, 'export van alle schoolgegevens');
 ok(!JSON.stringify(r.export).includes('code_hash') && !JSON.stringify(r.export).includes('token'), 'export zonder hashes of tokens');
+
+// ---------- leerkracht met een docentcode (zonder e-mail of naam) ----------
+ok((await roep('engels', { actie: 'klas_docentcode', klas: K7 }, { token: juf.t })).http === 403, 'leerkracht maakt zelf geen docentcode');
+r = await roep('engels', { actie: 'klas_docentcode', klas: K7 }, { token: dir.t });
+ok(r.ok && /^[A-HJKMNP-Z2-9]{4}(-[A-HJKMNP-Z2-9]{4}){3}$/.test(r.code), 'schoolbeheerder maakt een docentcode van 16 tekens');
+const DC = r.code;
+ok(!JSON.stringify(await q('select * from public.klassen')).includes(DC.replace(/-/g, '')), 'docentcode staat alleen als hash in de database');
+r = await roep('engels', { actie: 'klas_docentcode', klas: K7 }, { token: sander.t });
+ok(r.ok && r.code !== DC, 'Op Niveau (2FA) kan elke school beheren, ook zonder eigen schoolbeheerder');
+const DC2 = r.code;
+ok(!(await roep('engels', { actie: 'docent_code', code: DC }, IP)).ok, 'oude docentcode werkt niet meer na een nieuwe');
+r = await roep('engels', { actie: 'docent_code', code: DC2.toLowerCase().replace(/-/g, ' ') }, IP);
+ok(r.ok && r.token.startsWith('dc.') && r.klas, 'leerkracht logt in met de docentcode (hoofdletters en streepjes maken niet uit)');
+const DT = r.token;
+ok(!(await q('select token_hash from prive.docent_sessies')).some(x => x.token_hash === DT), 'sessietoken alleen als hash');
+r = await roep('engels', { actie: 'overzicht' }, { token: DT });
+ok(r.ok && r.klassen.length === 1 && r.leerlingen.every(l => /^Nr \d+$/.test(l.Naam)), 'docentcode: alleen de eigen klas, leerlingen als nummer');
+ok((await roep('engels', { actie: 'ik' }, { token: DT })).docentcode === true, 'ik: ingelogd met docentcode');
+r = await roep('engels', { actie: 'klas_leerlingen' }, { token: DT });
+ok(r.ok && r.leerlingen.length >= 1 && !('code_hash' in r.leerlingen[0]), 'kaartjes van de eigen klas (zonder codes)');
+r = await roep('engels', { actie: 'leerling_erbij' }, { token: DT });
+ok(r.ok && r.leerlingen.length === 1 && r.leerlingen[0].code, 'leerkracht maakt een extra kaartje');
+const extra = r.leerlingen[0];
+r = await roep('engels', { actie: 'leerling_nieuwe_code', id: extra.id }, { token: DT });
+ok(r.ok && r.code, 'leerkracht maakt een nieuwe code voor een kaartje uit de eigen klas');
+const uitK8 = (await q('select id from public.leerlingen where klas_id = $1 limit 1', [K8]))[0];
+if (uitK8) ok((await roep('engels', { actie: 'leerling_nieuwe_code', id: uitK8.id }, { token: DT })).http === 403, 'docentcode: geen leerling uit een andere klas');
+const ookK7 = (await q('select id from public.leerlingen where klas_id = $1 and id <> $2 order by nummer limit 1', [K7, extra.id]))[0].id;
+r = await roep('engels', { actie: 'iep', rijen: [{ id: ookK7, moment: '2027-01', niveau: '6A', score: 61 }] }, { token: DT });
+ok(r.ok && r.bewaard === 1, 'IEP-resultaat opgeslagen via docentcode');
+ok((await roep('engels', { actie: 'iep', rijen: [{ id: ookK7, moment: '2027-01', niveau: '9z' }] }, { token: DT })).http === 400, 'onbekend IEP-niveau geweigerd');
+if (uitK8) ok((await roep('engels', { actie: 'iep', rijen: [{ id: uitK8.id, moment: '2027-01', niveau: '6a' }] }, { token: DT })).http === 400, 'IEP voor een leerling uit een andere klas: geweigerd');
+r = await roep('engels', { actie: 'overzicht' }, { token: DT });
+ok(r.leerlingen.find(l => l['Leerling-ID'] === ookK7).IEP.niveau === '6a', 'IEP in het klassenoverzicht');
+r = await roep('engels', { actie: 'werkbladdata' }, { token: DT });
+ok(r.ok && r.leerlingen.length >= 1 && r.leerlingen.every(l => /^Nr \d+$/.test(l.naam) && Array.isArray(l.fb)), 'werkbladdata: per nummer open fouten en zwakke leerdoelen');
+ok((await roep('engels', { actie: 'leerling_verwijderen', id: extra.id }, { token: DT })).ok, 'leerkracht wist een leerling uit de eigen klas');
+for (const actie of ['school', 'export', 'klas_maken', 'klas_docentcode', 'docent_uitnodigen', 'scholen', 'leerling_wijzigen'])
+  ok((await roep('engels', { actie, school: SCHOOL, klas: K7 }, { token: DT })).http === 403, 'docentcode mag niet: ' + actie);
+ok((await roep('taal', { actie: 'overzicht' }, { token: DT })).http === 403, 'docentcode: app die de school niet heeft');
+NU = new Date(Date.now() + 13 * 3600e3);
+await q("update prive.docent_sessies set verloopt = now() - interval '1 minute'");
+ok((await roep('engels', { actie: 'overzicht' }, { token: DT })).http === 401, 'sessie verloopt na 12 uur');
+NU = new Date();
+await q('select prive.scholen_opruimen()');
+ok((await q('select count(*)::int n from prive.docent_sessies'))[0].n === 0, 'verlopen sessies opgeruimd');
+let dcRem = 0; for (let i = 0; i < 32; i++) if ((await roep('engels', { actie: 'docent_code', code: 'AAAA-BBBB-CCCC-DDDD' }, { ipadres: '10.9.9.10' })).http === 429) dcRem++;
+ok(dcRem === 2, `raden van docentcodes geremd na 30 fouten (${dcRem} geremd)`);
+ok((await q("select count(*)::int n from public.school_logboek where soort = 'docent_ingelogd' and user_id is null"))[0].n >= 1, 'logboek: inloggen met docentcode, zonder persoon');
+r = await roep('engels', { actie: 'sjablonen', id: ID1, code: T1 });
+ok(r.ok && Array.isArray(r.blok) && Array.isArray(r.sterk), 'leerling haalt de lijst met twijfelvragen op');
+ok((await roep('engels', { actie: 'sjablonen', id: ID1, code: 'fout' })).http === 401, 'twijfelvragen alleen met geldig apparaat');
 
 // licentie voorbij
 await q("update public.scholen set eind = '2020-01-01' where id = $1", [SCHOOL]);

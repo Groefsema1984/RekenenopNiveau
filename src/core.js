@@ -2,9 +2,12 @@
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
 const BOUW = '/*BOUW*/';
-// Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
-// (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
-const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
+// Scholen. platform = de school staat op het platform van Op Niveau (Supabase, EU): leerlingen loggen in met de code van
+// hun kaartje, leerkrachten met een docentcode per groep. Op de server staan geen namen, alleen nummers.
+// (Oude opzet zonder platform: url = eigen Google Sheet van de school; niet meer gebruiken.)
+const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'', platform:true } };   // pad = eigen adres: …/dekerkuil/
+const PLATFORM_URL = 'https://pgdnappzbdlukhtjpkhk.supabase.co';   // project Op Niveau (EU, Ierland)
+const schoolSrv = ()=>PLATFORM_URL+'/functions/v1/school?app=rekenen';
 function pilotVan(code){ const m=String(code||'').toUpperCase().replace(/[^A-Z0-9:]/g,'').match(/^([A-Z]{2})/); return m&&PILOTS[m[1]]?Object.assign({prefix:m[1]},PILOTS[m[1]]):null }
 // school uit de link (?school=KU) of eerder op dit apparaat onthouden: dan toont de app alleen het inloggen met een kaartje
 const SCHOOL = (()=>{ try{ const q=(new URLSearchParams(location.search).get('school')||'').toUpperCase();
@@ -187,12 +190,21 @@ function serverUrl(data){ if(data&&data.docentcode!==undefined) return (typeof D
 let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
 // De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
+// school op het platform: de leerkracht is ingelogd met een docentcode (DOC.token); dezelfde knoppen, andere namen voor de acties
+const SCHOOL_ACTIE={codes:'klas_leerlingen',vervangcode:'leerling_nieuwe_code',extracode:'leerling_erbij',wis:'leerling_verwijderen'};
 async function api(actie,data,url){
-  let r; try{ r=await fetch(url||serverUrl(data),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+  const sch=!!(data&&data.docentcode!==undefined&&typeof DOC!=='undefined'&&DOC.token);
+  if(sch&&actie==='itemanalyse') return {ok:true,min:30,sjablonen:[]};   // de analyse van de opgaven doet Op Niveau centraal
+  if(sch&&(actie==='sjabloonstatus'||actie==='steminstelling')) throw new Error('Dit regelt Op Niveau voor alle scholen tegelijk.');
+  const body=Object.assign({actie:sch&&SCHOOL_ACTIE[actie]||actie},data), kop={'Content-Type':'text/plain;charset=utf-8'};
+  if(sch){ delete body.docentcode; kop.Authorization='Bearer '+DOC.token }
+  let r; try{ r=await fetch(sch?schoolSrv():url||serverUrl(data),{method:'POST',headers:kop,body:JSON.stringify(body)}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
   try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
-  serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout');
+  if(sch&&r.status===401){ docentSchoolUit(); throw new Error(j.fout||'Log opnieuw in met de docentcode.') }
+  serverVersie=sch?99:(j.sv||1); if(!j.ok) throw new Error(j.fout||'Serverfout');
+  if(sch) j=schoolAntwoord(actie,j);
   // docentenscherm: gegevens die (deels) door leerlingen zijn ingevuld, kunnen nooit HTML of script worden
   return data&&data.docentcode!==undefined?ontsmet(j):j;
 }
@@ -219,10 +231,12 @@ async function sync(){
   try{
     // pilot: de voornaam blijft op dit apparaat en gaat nooit mee naar de server
     // gezin: naam en groep beheert de ouder in het portaal; de stand van het abonnement hoort niet in de staat
-    const uit=()=>S.pilot||S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
-    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{}));
-    if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
-    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,pilot:S.pilot,pilotNr:S.pilotNr,pilotSchool:S.pilotSchool,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.pilot||bew.gezin) Object.assign(S,bew) }
+    // school op het platform: het klassenoverzicht krijgt bij elke opslag een kleine samenvatting (alleen getallen)
+    const uit=()=>S.pilot||S.gezin?Object.assign({},S,{naam:'',toegang:undefined,school:undefined}):S;
+    const extra=()=>S.school&&typeof samenvattingRij==='function'?{samenvatting:samenvattingRij()}:{};
+    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?Object.assign({staat:uit()},extra()):{}));
+    if(j.vraagStaat) j=await api('sync2',Object.assign({id:S.id,code:S.code,staat:uit(),events:[]},extra()));
+    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,pilot:S.pilot,pilotNr:S.pilotNr,pilotSchool:S.pilotSchool,gezin:S.gezin,toegang:S.toegang,school:S.school}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.pilot||bew.gezin) Object.assign(S,bew) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
     if(j.klasinst) S.klasinst=j.klasinst;
