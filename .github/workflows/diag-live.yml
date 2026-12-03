@@ -6,6 +6,8 @@ jobs:
   diag:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/sessie-uitlog, path: nieuw }
       - run: |
           npm i -q playwright@1.49.1 && npx playwright install --with-deps webkit chromium 2>&1 | tail -3
           cat > t.mjs <<'JS'
@@ -19,9 +21,11 @@ jobs:
           const login=async()=>(await fetch(U+'/auth/v1/token?grant_type=password',{method:'POST',headers:H,body:JSON.stringify({email:'o'+h.slice(0,40)+'@ouder.op-niveau.nl',password:norm})})).json();
           const intrekken=async t=>(await fetch(U+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:K,authorization:'Bearer '+t}})).status;
           let fout=0;
-          for (const [naam,bt] of [['webkit',webkit],['chromium',chromium]]) {
-            const br=await bt.launch(); const pg=await br.newPage();
-            pg.on('console',m=>{ if(m.type()==='error') console.log('  console:',m.text().slice(0,150)); });
+          for (const [naam,bt,versie] of [['webkit',webkit,'live'],['webkit',webkit,'nieuw'],['chromium',chromium,'nieuw']]) {
+            const br=await bt.launch(); const pg=await br.newPage(); console.log('=====',naam,versie);
+            if (versie==='nieuw') await pg.route(/op-niveau\.nl\/js\/(gedeeld|beheer)\.js/, async rt=>{ const f=new URL(rt.request().url()).pathname.split('/').pop(); await rt.fulfill({contentType:'application/javascript',body:(await import('fs')).readFileSync('nieuw/platform/site/js/'+f,'utf8')}); });
+            else await pg.addInitScript(()=>{ window.__t=setInterval(()=>{ if(window.sb && !window.__w){ window.__w=1; const o=sb.auth.signOut.bind(sb.auth); sb.auth.signOut=(...a)=>{ console.log('signOut start'); const p=o(...a); p.then(()=>console.log('signOut klaar'),e=>console.log('signOut fout '+e)); return p; }; } },10); });
+            pg.on('console',m=>{ if(m.type()==='error'||m.text().startsWith('signOut')) console.log('  console:',m.text().slice(0,150)); });
             await pg.goto('https://op-niveau.nl/beheer.html',{waitUntil:'networkidle'});
             // 1) scholen ophalen met een sessie die de server al heeft afgesloten
             let A=await login(); await pg.evaluate(async s=>{await sb.auth.setSession(s);},{access_token:A.access_token,refresh_token:A.refresh_token});
