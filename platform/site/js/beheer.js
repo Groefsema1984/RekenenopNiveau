@@ -30,7 +30,7 @@ async function scholen() {
 async function overzicht() {
   const { data, error } = await sb.rpc('beheer_overzicht');
   // geen beheeraccount (bv. nog ingelogd als ouder op dezelfde site): uitloggen en het inlogscherm tonen, geen lege pagina
-  if (error) { await sb.auth.signOut(); await stap(); melding('Dit account heeft geen toegang tot beheer. U bent uitgelogd. Log in met uw beheeraccount.', true, 10000); return false; }
+  if (error) { await sb.auth.signOut({ scope: 'local' }); await stap(); melding('Dit account heeft geen toegang tot beheer. U bent uitgelogd. Log in met uw beheeraccount.', true, 10000); return false; }
   const ps = data.per_status || {}, pp = data.per_plan || {};
   const c = [['Gezinnen', data.ouders], ['Kinderen', data.kinderen], ['In proef', ps.proef || 0], ['Betalend', (ps.actief || 0) + (ps.achterstand || 0)],
     ['Achterstand', ps.achterstand || 0], ['Opgezegd', ps.opgezegd || 0], ['Maand / jaar', (pp.maand || 0) + ' / ' + (pp.jaar || 0)], ['Rekenen / Taal / combi', ((data.per_pakket || {}).rekenen || 0) + ' / ' + ((data.per_pakket || {}).taal || 0) + ' / ' + ((data.per_pakket || {}).combi || 0)],
