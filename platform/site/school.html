@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Schoolportaal · Op Niveau</title>
+<link rel="stylesheet" href="stijl.css">
+<link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0C1D48">
+</head>
+<body>
+<header class="top geenprint"><a class="merk" href="./"><img src="huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="261" height="64"><span>Scholen</span></a><nav><button class="knop klein zacht verborgen" id="uitlog">Uitloggen</button></nav></header>
+<main class="wrap">
+  <div id="nietLive" class="kaart verborgen"><p>Het schoolportaal is nog niet open.</p></div>
+
+  <section id="inlog" class="kaart smal verborgen geenprint">
+    <h1>Schoolportaal</h1>
+    <p class="zacht">Voor leerkrachten en schoolbeheerders. Log in met het e-mailadres waarop u bent uitgenodigd; u krijgt een code per e-mail.</p>
+    <form id="fMail"><label class="label" for="email">E-mailadres</label><input type="email" id="email" autocomplete="email" required>
+      <p class="rij mt"><button class="knop" type="submit">Stuur inlogcode</button></p></form>
+    <form id="fCode" class="verborgen"><p>Code gestuurd naar <b id="naarMail"></b>.</p><label class="label" for="otp">Code uit de mail</label>
+      <input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" required>
+      <p class="rij mt"><button class="knop" type="submit">Verder</button><button class="knop zacht" type="button" id="anderMail">Ander adres</button></p></form>
+  </section>
+
+  <section id="geenSchool" class="kaart smal verborgen geenprint">
+    <h2>Nog niet gekoppeld aan een school</h2>
+    <p>Dit account hoort (nog) niet bij een school. Vraag de schoolbeheerder om u uit te nodigen met dit e-mailadres, en log daarna opnieuw in. Een uitnodiging is 14 dagen geldig.</p>
+  </section>
+
+  <section id="docent" class="kaart smal verborgen geenprint">
+    <h2>Leerkracht bij <span id="docSchool"></span></h2>
+    <p>Het docentendashboard opent u in de app zelf: kies daar <b>Docent</b> en log in met dit e-mailadres.</p>
+    <div class="rij" id="docApps"></div>
+  </section>
+
+  <section id="beheer" class="verborgen">
+    <div class="rij geenprint"><h1 id="schoolNaam" class="ruimte"></h1><select id="kiesSchool" class="verborgen" aria-label="School kiezen"></select></div>
+    <p class="zacht geenprint" id="schoolInfo"></p>
+
+    <div class="kaart geenprint" id="klassenKaart">
+      <h2>Klassen</h2>
+      <div class="tabel"><table id="klassen"></table></div>
+      <form id="fKlas" class="rij mt">
+        <input type="text" id="kNaam" maxlength="40" placeholder="Naam, bijv. Groep 7b" required aria-label="Naam van de klas">
+        <select id="kGroep" required aria-label="Leerjaar"></select>
+        <button class="knop klein" type="submit">Klas toevoegen</button>
+      </form>
+    </div>
+
+    <div class="kaart verborgen" id="klasKaart">
+      <div class="rij geenprint"><h2 class="ruimte" id="klasKop"></h2><button class="knop klein zacht" id="klasSluit" type="button">Sluiten</button></div>
+      <p class="zacht klein geenprint">Op de server staat van een leerling alleen een nummer. Een naam toevoegen mag, maar hoeft niet: u kunt de namenlijst ook op papier bewaren.</p>
+      <div class="tabel geenprint"><table id="leerlingen"></table></div>
+      <form id="fLeerlingen" class="rij mt geenprint"><label for="lAantal">Leerlingen toevoegen:</label><input type="number" id="lAantal" min="1" max="40" value="25" class="smalgetal"><button class="knop klein" type="submit">Inlogcodes maken</button></form>
+      <div id="kaartjes" class="verborgen"></div>
+    </div>
+
+    <div class="kaart geenprint">
+      <h2>Leerkrachten</h2>
+      <div class="tabel"><table id="docenten"></table></div>
+      <form id="fDocent" class="mt">
+        <div class="rij"><input type="email" id="dEmail" placeholder="naam@school.nl" required aria-label="E-mailadres leerkracht">
+          <select id="dRol" aria-label="Rol"><option value="docent">Leerkracht (eigen klassen)</option><option value="beheerder">Schoolbeheerder (alles)</option></select>
+          <button class="knop klein" type="submit">Uitnodigen</button></div>
+        <p class="zacht klein">Klassen voor deze leerkracht:</p><div class="rij" id="dKlassen"></div>
+      </form>
+    </div>
+
+    <div class="kaart geenprint">
+      <h2>Gegevens</h2>
+      <p>U bent als school verantwoordelijk voor de gegevens van uw leerlingen; Op Niveau verwerkt ze alleen voor u, op servers in de EU (Ierland).</p>
+      <p class="rij"><button class="knop zacht klein" id="export" type="button">Alle gegevens downloaden (JSON)</button></p>
+      <p class="zacht klein" id="wisInfo"></p>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="vendor/supabase-2.49.4.js"></script>
+<script src="js/gedeeld.js"></script>
+<script src="js/school.js"></script>
+</body>
+</html>
