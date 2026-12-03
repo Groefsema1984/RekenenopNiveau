@@ -63,3 +63,23 @@ begin
   insert into public.logboek(ouder_id, soort, details) values (auth.uid(), 'beheer_bekeken', '{}'::jsonb);
   return r;
 end $$;
+
+-- Proefweek één keer per bankrekening (Sander 3-12): alleen een HMAC van het rekeningnummer uit de iDEAL-cent,
+-- met een geheime sleutel die niet in de database staat. Na 2 jaar weg. Het rekeningnummer zelf bewaren we niet.
+create table prive.proef_rekeningen (
+  hash text primary key,
+  tijd timestamptz not null default now()
+);
+alter table prive.proef_rekeningen enable row level security;
+revoke all on prive.proef_rekeningen from anon, authenticated, public;
+
+create or replace function prive.opruimen() returns void
+language sql security definer set search_path = '' as $$
+  delete from prive.koppelcodes where verloopt < now() - interval '1 day';
+  delete from prive.pogingen where tijd < now() - interval '1 day';
+  delete from public.logboek where tijd < now() - interval '2 years';
+  delete from public.leer_events where tijd < now() - interval '2 years';
+  delete from prive.proef_gebruikt where tijd < now() - interval '2 years';
+  delete from prive.proef_rekeningen where tijd < now() - interval '2 years';
+$$;
+revoke all on function prive.opruimen() from anon, authenticated, public;

@@ -627,6 +627,22 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   const ab = u && (await q('select * from public.abonnementen where ouder_id = $1', [u.id]))[0];
   ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok, 'gratis account: alle apps, zonder Mollie');
   ok(!(await ouder('tS2', { actie: 'beheer_vrij_account', tot: '2020-01-01' })).ok, 'gratis account: geen datum in het verleden'); }
+// één proefweek per bankrekening: een tweede account met dezelfde rekening krijgt geen proef
+async function proefMet(rekening) {
+  const id = await nieuweGebruiker('o' + (++M.n) + 'x@ouder.op-niveau.nl'); tokens['tP' + M.n] = { id, email: 'o' + M.n + 'x@ouder.op-niveau.nl' };
+  await ouder('tP' + M.n, { actie: 'start', pakket: 'taal', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+  const p = Object.values(M.betalingen).at(-1);
+  Object.assign(M.betalingen[p.id], { status: 'paid', paidAt: NU.toISOString(), details: { consumerName: 'Test', consumerAccount: rekening } });
+  await hook(p.id); return abVan(id);
+}
+{ const a1 = await proefMet('NL55 INGB 0000 0000 01');
+  gelijk(a1.status, 'proef', 'eerste proef met deze bankrekening');
+  const a2 = await proefMet('nl55ingb0000000001');
+  ok(a2.status === 'actief' && !a2.proef_eind && +new Date(a2.betaald_tot) <= +NU + 1e3, 'zelfde bankrekening, nieuw account: geen tweede proef, abonnement begint meteen');
+  gelijk(M.abonnementen[a2.mollie_abonnement] ? M.abonnementen[a2.mollie_abonnement].startDate : datumNL(NU), datumNL(NU), 'eerste incasso vandaag');
+  gelijk((await proefMet('NL55INGB0000000002')).status, 'proef', 'andere bankrekening: wel een proef');
+  const rij = await q('select hash from prive.proef_rekeningen');
+  ok(rij.length === 2 && !JSON.stringify(rij).includes('INGB'), 'alleen een onleesbare code van de rekening bewaard, niet het nummer'); }
 // remmen
 for (let i = 0; i < 6; i++) await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1');
 ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 429, 'hooguit 5 nieuwe accounts per uur per adres');

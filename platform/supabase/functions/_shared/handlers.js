@@ -777,7 +777,15 @@ async function eersteBetaling(deps, p, nu) {
       // opnieuw beginnen terwijl een opgezegde periode nog loopt: de nieuwe periode sluit daarop aan
       const oud = (await q('select betaald_tot from public.abonnementen where ouder_id = $1', [rij.ouder_id]))[0];
       const basis = new Date(Math.max(+nu, oud && oud.betaald_tot ? +new Date(oud.betaald_tot) : 0));
-      const tot = rij.soort === 'proef' ? plusDagen(basis, PROEF.dagen) : plusMaanden(basis, plan.maanden);
+      // één proefweek per bankrekening: had deze rekening al een proef, dan begint het abonnement meteen (eerste incasso vandaag)
+      let proef = rij.soort === 'proef';
+      const rekening = proef && p.details && p.details.consumerAccount ? String(p.details.consumerAccount).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+      if (rekening) {
+        const h = await hmac(deps.cfg.emailSleutel, 'rekening:' + rekening);
+        if ((await q('select 1 from prive.proef_rekeningen where hash = $1', [h])).length) { proef = false; await log(q, rij.ouder_id, 'proef_al_gehad_rekening', {}); }
+        else await q('insert into prive.proef_rekeningen(hash) values ($1) on conflict do nothing', [h]);
+      }
+      const tot = rij.soort === 'proef' ? (proef ? plusDagen(basis, PROEF.dagen) : basis) : plusMaanden(basis, plan.maanden);
       // de incasso's rekenen met het aantal kinderen van nu (met gezinskorting); verandert dat later, dan past gezinsprijsBijwerken het aan
       const nuTarief = tarief(plan.pakket, m.plan, await aantalKinderen(q, rij.ouder_id), plan.extra);
       const ab = await deps.mollie.maakAbonnement(p.customerId, {
@@ -791,7 +799,7 @@ async function eersteBetaling(deps, p, nu) {
       }, 'abonnement-' + p.id);
       await q(`update public.abonnementen set plan = $2, pakket = $8, status = $3, proef_eind = $4, betaald_tot = $5, mandaat = $6,
                mollie_abonnement = $7, bedrag = $9, extra = string_to_array($10, ',')::text[], opgezegd_op = null, wijziging = null, bijgewerkt = now() where ouder_id = $1`,
-        [rij.ouder_id, m.plan, rij.soort === 'proef' ? 'proef' : 'actief', rij.soort === 'proef' ? tot.toISOString() : null, tot.toISOString(), p.mandateId || null, ab.id, plan.pakket, nuTarief.bedrag, plan.extra.join(',')]);
+        [rij.ouder_id, m.plan, proef ? 'proef' : 'actief', proef ? tot.toISOString() : null, tot.toISOString(), p.mandateId || null, ab.id, plan.pakket, nuTarief.bedrag, plan.extra.join(',')]);
       if (rij.soort === 'proef') await q('update public.ouders set proef_gebruikt = true where id = $1', [rij.ouder_id]);
       await q('update public.betalingen set verwerkt = true where mollie_id = $1', [p.id]);
       await log(q, rij.ouder_id, 'betaald', { soort: rij.soort, pakket: plan.pakket, extra: plan.extra, plan: m.plan, tot: tot.toISOString() });
