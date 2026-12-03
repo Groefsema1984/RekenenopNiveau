@@ -222,7 +222,8 @@ async function start(deps, wie, d, site = deps.cfg.site) {
     await log(q, wie.id, 'start', { pakket: d.pakket, extra: plan.extra, plan: d.plan, soort, betaling: betaling.id });
   });
   const url = betaling._links && betaling._links.checkout && betaling._links.checkout.href;
-  if (!url || !/^https:\/\/([a-z0-9-]+\.)*mollie\.com\//.test(url)) throw new Error('Geen geldige betaallink van Mollie');
+  // Mollie geeft de betaallink zelf (via de API met onze sleutel); bij iDEAL 2.0 kan dat ook een adres buiten mollie.com zijn (de iDEAL-omgeving van de bank)
+  if (!url || !/^https:\/\/[a-z0-9.-]+\//i.test(url)) throw new Error('Geen geldige betaallink van Mollie (status ' + betaling.status + ', host ' + (String(url || '').split('/')[2] || 'geen') + ')');
   return { betaalUrl: url };
 }
 

@@ -17,7 +17,7 @@ const EXTRA_INFO = {
   burgerschap: { kort: 'Burgerschap', uitleg: 'Democratie, rechtsstaat, grondrechten, samenleven, geld en mediawijsheid, van groep 5 tot maatschappijleer', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
 };
 const PER = { maand: 'per maand', jaar: 'per jaar' };
-let ST = null, KIND_BEWERK = null;
+let ST = null, KIND_BEWERK = null, extraTekstNu = null;
 // de keuze van de prijzenpagina (pakket en termijn) onthouden we tot het aanmelden klaar is
 const KEUZE = (() => {
   const q = new URLSearchParams(location.search), k = {};
@@ -45,7 +45,6 @@ async function laad() {
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
     tekenStappen(); tekenAbonnement(); tekenKinderen();
-    $('#weekmail').checked = st.weekmail !== false;
   } catch (e) { melding(e.message, true); }
 }
 
@@ -109,14 +108,17 @@ function tekenAbonnement() {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
     const kPakket = [(ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'combi'].map(x => zichtbaar(x) || (ab && ab.status === 'achterstand') ? x : 'combi')[0], kPlan = (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
     const prijsVan = (id, plan) => euroC(gezinsprijs(id, plan, n, p).totaal);
+    // prijs van een extra bij het gekozen pakket (Topo is goedkoper bij Rekenen of Taal: staffel)
+    const extraTekst = (x, pk) => `${euroC(gezinsprijs(pk, 'maand', n, p, [x]).totaal - gezinsprijs(pk, 'maand', n, p).totaal)} per maand of ${euroC(gezinsprijs(pk, 'jaar', n, p, [x]).totaal - gezinsprijs(pk, 'jaar', n, p).totaal)} per jaar extra.`;
+    extraTekstNu = extraTekst;
     h += `<p>${proef ? `<b>Probeer het ${p.proef.dagen} dagen gratis.</b> Kies wat er daarna gebeurt:` : 'Kies uw abonnement:'}</p>
       ${geenKind ? '<p class="concept">Voeg eerst hieronder bij "Kinderen" uw kind toe. Daarna kunt u starten.</p>' : ''}
       <p class="label">Pakket <span class="zacht klein">(prijs voor ${kinderTekst(n)}${n > 1 ? ', met gezinskorting' : ''})</span></p>
       ${Object.entries(PAKKET).filter(([id]) => p.pakketten && p.pakketten[id] && zichtbaar(id)).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
-      ${Object.keys(EXTRA_INFO).filter(x => p.extra && p.extra[x] && zichtbaar(x)).map(x => `<label class="vink extraRij${kPakket === x ? ' verborgen' : ''}" data-module="${x}"><input type="checkbox" class="vExtra" value="${x}" ${(KEUZE.extra || (ab && ab.status === 'achterstand' ? extraVan(ab) : [])).includes(x) ? 'checked' : ''}> <span><b>${EXTRA_NAAM[x]} erbij</b>: ${euroC(gezinsprijs('combi', 'maand', n, p, [x]).totaal - gezinsprijs('combi', 'maand', n, p).totaal)} per maand of ${euroC(gezinsprijs('combi', 'jaar', n, p, [x]).totaal - gezinsprijs('combi', 'jaar', n, p).totaal)} per jaar extra. <span class="zacht klein">${EXTRA_INFO[x].uitleg}.</span></span></label>`).join('')}
+      ${Object.keys(EXTRA_INFO).filter(x => p.extra && p.extra[x] && zichtbaar(x)).map(x => `<label class="vink extraRij${kPakket === x ? ' verborgen' : ''}" data-module="${x}"><input type="checkbox" class="vExtra" value="${x}" ${(KEUZE.extra || (ab && ab.status === 'achterstand' ? extraVan(ab) : [])).includes(x) ? 'checked' : ''}> <span><b>${EXTRA_NAAM[x]} erbij</b>: <span class="extraPrijs" data-module="${x}">${extraTekst(x, kPakket)}</span> <span class="zacht klein">${EXTRA_INFO[x].uitleg}.</span></span></label>`).join('')}
       <p class="label">Betalen</p>
       <label class="vink"><input type="radio" name="plan" value="maand" ${kPlan === 'maand' ? 'checked' : ''}> <span><b>Per maand</b>, elke maand opzegbaar</span></label>
-      <label class="vink"><input type="radio" name="plan" value="jaar" ${kPlan === 'jaar' ? 'checked' : ''}> <span><b>Per jaar</b>, voordeliger. Opzeggen kan altijd, maar het betaalde jaarbedrag wordt niet terugbetaald.</span></label>
+      <label class="vink"><input type="radio" name="plan" value="jaar" ${kPlan === 'jaar' ? 'checked' : ''}> <span><b>Per jaar</b>, voordeliger. Opzeggen kan altijd. Na de bedenktijd van 14 dagen krijgt u het eerste jaar niet terug.</span></label>
       <label class="vink"><input type="checkbox" id="vAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
       <label class="vink"><input type="checkbox" id="vDirect"> <span>Ik wil direct beginnen. Bedenk ik me binnen 14 dagen, dan betaal ik alleen voor de dagen die ik al gebruikte${proef ? ' na de gratis proefweek. Ik weet dat na de proefweek automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg' : ''}.</span></label>
       <p><button class="knop" id="startKnop" ${geenKind ? 'disabled' : ''}>${proef ? `Start ${p.proef.dagen} dagen gratis` : 'Betaal met iDEAL'}</button></p>
@@ -125,7 +127,7 @@ function tekenAbonnement() {
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
   for (const xk of el.querySelectorAll('.extraKnop')) xk.onclick = wisselExtra;
-  for (const r of el.querySelectorAll('input[name=pakket]')) r.onchange = () => { for (const x of el.querySelectorAll('.extraRij')) x.classList.toggle('verborgen', r.value === x.dataset.module); };
+  for (const r of el.querySelectorAll('input[name=pakket]')) r.onchange = () => { for (const x of el.querySelectorAll('.extraRij')) x.classList.toggle('verborgen', r.value === x.dataset.module); if (extraTekstNu) for (const x of el.querySelectorAll('.extraPrijs')) x.textContent = extraTekstNu(x.dataset.module, r.value); };
   const o = $('#opzeggen'); if (o) o.onclick = opzeggen;
   const hr = $('#herroepen'); if (hr) hr.onclick = herroepen;
   const v = $('#vernieuw'); if (v) v.onclick = laad;
@@ -137,7 +139,7 @@ async function start(e) {
     const plan = document.querySelector('input[name=plan]:checked').value, pakket = document.querySelector('input[name=pakket]:checked').value;
     const extra = [...document.querySelectorAll('.vExtra')].filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
     const j = await functie('ouder', { actie: 'start', pakket, plan, extra, akkoord: ST.st.voorwaarden, directStarten: true });
-    if (!/^https:\/\/([a-z0-9-]+\.)*mollie\.com\//.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
+    if (!/^https:\/\/[a-z0-9.-]+\//i.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
     location.href = j.betaalUrl;
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
@@ -258,11 +260,6 @@ async function exporteer() {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   } catch (e) { melding(e.message, true); }
 }
-async function weekmailZetten() {
-  const aan = $('#weekmail').checked;
-  try { await functie('ouder', { actie: 'weekmail', aan }); melding(aan ? 'U krijgt voortaan elke week een overzicht.' : 'U krijgt geen weekoverzicht meer.'); }
-  catch (e) { $('#weekmail').checked = !aan; melding(e.message, true); }
-}
 async function verwijder() {
   if ($('#bevestig').value.trim() !== 'VERWIJDER') return melding('Typ VERWIJDER om te bevestigen.', true);
   try { await functie('ouder', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); await sb.auth.signOut(); alert('Uw account en alle gegevens zijn verwijderd.'); location.href = './'; }
@@ -284,7 +281,6 @@ async function verwijder() {
   $('#kindAnnuleer').onclick = () => toon('#fKind', false);
   $('#fKind').addEventListener('submit', bewaarKind);
   $('#export').onclick = exporteer;
-  $('#weekmail').onchange = weekmailZetten;
   $('#verwijder').onclick = verwijder;
   $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; clearInterval(klok); };
   $('#kpKopieer').onclick = () => navigator.clipboard.writeText($('#kpLink').href).then(() => melding('Link gekopieerd.'));

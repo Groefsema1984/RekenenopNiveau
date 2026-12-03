@@ -72,7 +72,7 @@ try {
   await kindErbij('Mila', 'groep 5');
   ok(st.kinderen.length === 1 && st.kinderen[0].groep === 'groep 5' && !st.rechtstreeks, 'kind toegevoegd via de server (niet rechtstreeks in de database)');
   const ab1 = await page.textContent('#abonnement');
-  ok(ab1.includes('7 dagen gratis') && ab1.includes('€4 per maand') && ab1.includes('€35 per jaar') && ab1.includes('niet terugbetaald'), 'gratis proefweek, combiprijs en jaarvoorwaarde zichtbaar');
+  ok(ab1.includes('7 dagen gratis') && ab1.includes('€4 per maand') && ab1.includes('€35 per jaar') && ab1.includes('het eerste jaar niet terug'), 'gratis proefweek, combiprijs en jaarvoorwaarde zichtbaar');
   ok(await page.isChecked('input[name=pakket][value=taal]') && await page.isChecked('input[name=plan][value=jaar]'), 'keuze van de prijzenpagina staat al aangevinkt');
   await kindErbij('Tim', 'groep 3');
   ok((await page.textContent('#abonnement')).includes('€7,20 per maand') && (await page.textContent('#abonnement')).includes('2 kinderen'), 'gezinskorting: 2 kinderen combi €7,20 per maand');
