@@ -6,8 +6,8 @@ let goed = 0, fout = 0; const ok = (c, t) => { if (c) { goed++; console.log('✓
 const { q } = await maakDb();
 const ouder = (await q("insert into auth.users(email) values ('t@x.nl') returning id"))[0].id;
 await q('insert into public.ouders(id) values ($1) on conflict do nothing', [ouder]);
-const k1 = (await q("insert into public.kinderen(ouder_id, naam, groep) values ($1, 'Mila', 'groep 5') returning id", [ouder]))[0].id;
-const k2 = (await q("insert into public.kinderen(ouder_id, naam, groep) values ($1, 'Sem', 'groep 6') returning id", [ouder]))[0].id;
+const k1 = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Mila', 'groep 5') returning id", [ouder]))[0].id;
+const k2 = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Sem', 'groep 6') returning id", [ouder]))[0].id;
 const ev = (k, eid, data) => q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [k, 'taal', eid, JSON.stringify(data)]);
 for (let i = 0; i < 35; i++) await ev(k1, 'i' + i, { t: 'item', sj: 'S5.leestekens|mc', goed: i < 2, sec: 30, sterk: true });
 await ev(k1, 'm1', { t: 'melding', vc: 'vq:abc', sj: 'S9.hoofdletters|mc', niv: 9, reden: 'antwoord', vraag: 'Welke zin is goed?', juist: 'In de middeleeuwen …', opties: 'a | b' });

@@ -34,17 +34,20 @@ async function laad() {
   const { data } = await sb.auth.getSession();
   if (!data.session) { toon('#inlog'); toon('#portaal', false); toon('#uitlog', false); return; }
   toon('#inlog', false); toon('#portaal'); toon('#uitlog');
-  $('#wieBen').textContent = 'Ingelogd als ' + data.session.user.email;
+  const oud = !/@ouder\.op-niveau\.nl$/.test(data.session.user.email || '');
+  $('#wieBen').textContent = 'U bent ingelogd met uw accountcode.';
+  // oud account met een e-mailadres: eerst overstappen op een accountcode (het e-mailadres verdwijnt dan)
+  if (oud) return overstappen();
   try {
     const [st, kin, vg, ap] = await Promise.all([
       functie('ouder', { actie: 'status' }),
-      sb.from('kinderen').select('id, naam, groep, aangemaakt').order('aangemaakt'),
+      sb.from('kinderen').select('id, bijnaam, groep, aangemaakt').order('aangemaakt'),
       sb.from('voortgang').select('kind_id, app, staat, bijgewerkt'),
       sb.from('apparaten').select('id, kind_id, omschrijving, aangemaakt, laatst_gezien, ingetrokken').is('ingetrokken', null).order('aangemaakt'),
     ]);
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
-    tekenStappen(); tekenAbonnement(); tekenKinderen();
+    tekenStappen(); tekenAbonnement(); tekenKinderen(); laadWeek();
   } catch (e) { melding(e.message, true); }
 }
 
@@ -54,7 +57,7 @@ function tekenStappen() {
   const loopt = ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) && st.toegang.ok;
   const stappen = [
     ['Account gemaakt', true, 'U bent ingelogd.'],
-    ['Kind toevoegen', kinderen.length > 0, 'Klik bij "Kinderen" op "Kind toevoegen". Alleen een voornaam of bijnaam en de groep of klas.'],
+    ['Kind toevoegen', kinderen.length > 0, 'Klik bij "Kinderen" op "Kind toevoegen". Alleen een bijnaam en de groep of klas.'],
     ['Gratis proefweek starten', !!loopt, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
     ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Klik bij uw kind op "Koppel apparaat" en typ de code in op de iPad of laptop van uw kind.'],
   ];
@@ -261,20 +264,20 @@ function tekenKinderen() {
         ${st.toegang.ok && inAbo.includes(a) ? `<button class="knop zacht klein" data-koppel="${esc(k.id)}" data-app="${a}">Koppel apparaat</button>` : ''}</p>`;
     }).join('');
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
-    return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.naam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
+    return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
       <button class="knop zacht klein" data-bewerk="${esc(k.id)}">Wijzigen</button><button class="knop zacht klein" data-wis="${esc(k.id)}">Verwijderen</button></div>
       ${apps}${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
   }).join('');
 }
 function kindFormulier(k) {
   KIND_BEWERK = k ? k.id : null;
-  $('#kNaam').value = k ? k.naam : ''; $('#kGroep').value = k ? k.groep : '';
+  $('#kNaam').value = k ? k.bijnaam : ''; $('#kGroep').value = k ? k.groep : '';
   toon('#fKind'); $('#kNaam').focus();
 }
 async function bewaarKind(e) {
   e.preventDefault();
-  const rij = { naam: $('#kNaam').value.trim(), groep: $('#kGroep').value };
-  if (!rij.naam || /[<>"&]/.test(rij.naam)) return melding('Vul een voornaam of bijnaam in (zonder tekens als < en >).', true);
+  const rij = { bijnaam: $('#kNaam').value.trim(), groep: $('#kGroep').value };
+  if (!rij.bijnaam || rij.bijnaam.length > 20 || /[<>"&]/.test(rij.bijnaam)) return melding('Vul een bijnaam in van hooguit 20 tekens (zonder tekens als < en >).', true);
   if (!GROEPEN.includes(rij.groep)) return melding('Kies de groep of klas.', true);
   try {
     if (KIND_BEWERK) { const r = await sb.from('kinderen').update(rij).eq('id', KIND_BEWERK); if (r.error) throw r.error; }
@@ -284,7 +287,7 @@ async function bewaarKind(e) {
 }
 async function wisKind(id) {
   const k = ST.kinderen.find(x => x.id === id);
-  if (!confirm(`${k.naam} en alle voortgang definitief verwijderen?`)) return;
+  if (!confirm(`${k.bijnaam} en alle voortgang definitief verwijderen?`)) return;
   try { await functie('ouder', { actie: 'kind_verwijderen', kind: id }); } catch (err) { return melding(err.message, true); }
   melding('Verwijderd.'); await laad();
 }
@@ -292,7 +295,7 @@ let klok = null;
 async function koppel(kind, app) {
   try {
     const j = await functie('ouder', { actie: 'koppelcode', kind, app });
-    $('#kpNaam').textContent = ST.kinderen.find(x => x.id === kind).naam;
+    $('#kpNaam').textContent = ST.kinderen.find(x => x.id === kind).bijnaam;
     $('#kpApp').textContent = APPNAAM[app];
     $('#kpCode').textContent = j.code; $('#kpCode').classList.remove('verlopen');
     $('#kpLink').textContent = j.link; $('#kpLink').href = j.link;
@@ -327,6 +330,44 @@ async function exporteer() {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   } catch (e) { melding(e.message, true); }
 }
+// ---------- weekoverzicht (vervangt de wekelijkse e-mail) ----------
+async function laadWeek() {
+  try {
+    const j = await functie('ouder', { actie: 'weekoverzicht' });
+    $('#weekoverzicht').innerHTML = j.kinderen.length ? j.kinderen.map(k => {
+      const apps = k.apps.filter(a => APPNAAM[a.app]);
+      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app]}:</b> ${c.minuten ? `${c.minuten} minuten, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}${c.dagen ? `, op ${c.dagen} ${c.dagen === 1 ? 'dag' : 'dagen'}` : ''}` : 'deze week niet geoefend'}${c.niveau ? ` · niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ` · toets gehaald` : ''}</li>`).join('');
+      return `<h3 class="m0">${esc(k.bijnaam)}</h3>${regels ? `<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}`;
+    }).join('') + '<p class="klein zacht">Van de afgelopen 7 dagen. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
+      : '<p class="zacht klein">Voeg eerst een kind toe.</p>';
+  } catch (e) { $('#weekoverzicht').innerHTML = '<p class="zacht klein">Het overzicht laden lukte nu niet.</p>'; }
+}
+
+// ---------- accountcode ----------
+async function maakAccount() {
+  const knop = $('#maakAccount'); knop.disabled = true;
+  try {
+    const codes = await functieOpen('ouder', { actie: 'account_maken' });
+    toon('#aanmeldUitleg', false); toon('#fAccount', false); toon('#inlogUitleg', false);
+    toonCodes(codes, async () => { await logInMetCode(codes.accountcode); location.hash = ''; await laad(); });
+  } catch (e) { knop.disabled = false; melding(e.message, true); }
+}
+async function overstappen() {
+  toon('#portaal', false);
+  try {
+    const codes = await functie('ouder', { actie: 'nieuwe_codes' });
+    melding('We gebruiken geen e-mailadressen meer. U logt voortaan in met deze accountcode. Uw e-mailadres is verwijderd.', false, 9000);
+    toonCodes(codes, async () => { await sb.auth.signOut(); await logInMetCode(codes.accountcode); await laad(); });
+  } catch (e) { melding(e.message, true); }
+}
+async function nieuweCodes() {
+  if (!confirm('Nieuwe codes maken? De oude accountcode en reservecode werken daarna niet meer.')) return;
+  try {
+    const codes = await functie('ouder', { actie: 'nieuwe_codes' });
+    toon('#portaal', false);
+    toonCodes(codes, async () => { await sb.auth.signOut(); await logInMetCode(codes.accountcode); await laad(); });
+  } catch (e) { melding(e.message, true); }
+}
 async function verwijder() {
   if ($('#bevestig').value.trim() !== 'VERWIJDER') return melding('Typ VERWIJDER om te bevestigen.', true);
   try { await functie('ouder', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); await sb.auth.signOut(); alert('Uw account en alle gegevens zijn verwijderd.'); location.href = './'; }
@@ -340,6 +381,7 @@ async function verwijder() {
   const aanmelden = new URLSearchParams(location.search).has('aanmelden');
   $('#inlogKop').textContent = aanmelden ? 'Aanmelden' : 'Inloggen';
   toon('#aanmeldUitleg', aanmelden); toon('#aanmeldVervolg', aanmelden); toon('#inlogUitleg', !aanmelden);
+  toon('#fAccount', !aanmelden); toon('#herstelBlok', !aanmelden); toon('#oudInlog', !aanmelden);
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
   $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
   inlogFormulier(laad);
@@ -348,6 +390,8 @@ async function verwijder() {
   $('#kindAnnuleer').onclick = () => toon('#fKind', false);
   $('#fKind').addEventListener('submit', bewaarKind);
   $('#export').onclick = exporteer;
+  $('#nieuweCodes').onclick = nieuweCodes;
+  $('#maakAccount').onclick = maakAccount;
   $('#verwijder').onclick = verwijder;
   $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; clearInterval(klok); };
   $('#kpKopieer').onclick = () => navigator.clipboard.writeText($('#kpLink').href).then(() => melding('Link gekopieerd.'));

@@ -30,15 +30,71 @@ async function functie(naam, body) {
   return j;
 }
 
-// inloggen met een code per e-mail
+// serverfunctie zonder inloggen (account maken, herstel met de reservecode)
+async function functieOpen(naam, body) {
+  const r = await fetch(C.supabaseUrl + '/functions/v1/' + naam, {
+    method: 'POST', headers: { apikey: C.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const j = await r.json().catch(() => ({ ok: false, fout: 'Geen geldig antwoord van de server (' + r.status + ')' }));
+  if (!j.ok) throw new Error(j.fout || 'Er ging iets mis.');
+  return j;
+}
+
+// ---------- inloggen met een accountcode (geen e-mailadres) ----------
+// Zelfde berekening als op de server (regels.js, accountInlog): een afgeleid inlogadres (hash) en de code als wachtwoord.
+const normaliseerCode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const isAccountcode = c => /^[A-HJKMNP-Z2-9]{16}$/.test(normaliseerCode(c));
+async function accountInlog(code) {
+  const n = normaliseerCode(code);
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('opniveau-ouder:' + n));
+  const hex = Array.from(new Uint8Array(h), x => x.toString(16).padStart(2, '0')).join('');
+  return { email: 'o' + hex.slice(0, 40) + '@ouder.op-niveau.nl', password: n };
+}
+async function logInMetCode(code) {
+  if (!isAccountcode(code)) throw new Error('Een accountcode heeft 16 tekens, zoals ABCD-EFGH-JKMN-PQRS.');
+  const { error } = await sb.auth.signInWithPassword(await accountInlog(code));
+  if (error) throw new Error(error.status === 429 ? 'Te veel pogingen. Wacht een kwartier en probeer het opnieuw.' : 'Deze accountcode klopt niet.');
+}
+// de twee codes tonen om te bewaren; verder() gaat door nadat de ouder heeft aangevinkt dat ze bewaard zijn
+function toonCodes({ accountcode, reservecode }, verder) {
+  const k = $('#codesKaart');
+  $('#cAccount').textContent = accountcode; $('#cReserve').textContent = reservecode;
+  $('#cBewaard').checked = false; $('#cVerder').disabled = true;
+  $('#cBewaard').onchange = () => { $('#cVerder').disabled = !$('#cBewaard').checked; };
+  $('#cPrint').onclick = () => window.print();
+  $('#cBestand').onclick = () => {
+    const t = `Op Niveau, ouderaccount\n\nAccountcode (om in te loggen): ${accountcode}\nReservecode (als u de accountcode kwijt bent): ${reservecode}\n\nInloggen: https://op-niveau.nl/account.html\nBewaar dit bestand op een veilige plek. Iedereen met de accountcode kan in uw account.\n`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain;charset=utf-8' })); a.download = 'op-niveau-codes.txt'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  $('#cVerder').onclick = async () => { toon(k, false); document.body.classList.remove('codesprint'); await verder(); };
+  document.body.classList.add('codesprint');
+  toon(k); k.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function inlogFormulier(naDoen) {
+  const portaal = !!$('#fAccount');   // ouderportaal: accountcode; beheer en schoolportaal: code per e-mail
+  if (portaal) $('#fAccount').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { await logInMetCode($('#acode').value); } catch (err) { return melding(err.message, true); }
+    $('#acode').value = ''; naDoen();
+  });
+  if (portaal) $('#fHerstel').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const codes = await functieOpen('ouder', { actie: 'herstel', reservecode: $('#rcode').value });
+      $('#rcode').value = ''; $('#herstelBlok').open = false;
+      toonCodes(codes, async () => { await logInMetCode(codes.accountcode); naDoen(); });
+    } catch (err) { melding(err.message, true); }
+  });
+  // oude accounts met een e-mailadres: nog één keer met een code per e-mail, daarna een accountcode (zie portaal.js)
   let mail = '';
   $('#fMail').addEventListener('submit', async e => {
     e.preventDefault(); mail = $('#email').value.trim().toLowerCase();
     const knop = e.submitter; if (knop) knop.disabled = true;
-    const { error } = await sb.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: true } });
+    const { error } = await sb.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: !portaal } });
     if (knop) knop.disabled = false;
-    if (error) return melding(error.status === 429 ? 'Even wachten: er is net al een code gestuurd.' : 'Versturen lukte niet: ' + error.message, true);
+    if (error) return melding(error.status === 429 ? 'Even wachten: er is net al een code gestuurd.' : portaal ? 'Versturen lukte niet. Bestaat er een account met dit e-mailadres?' : 'Versturen lukte niet: ' + error.message, true);
     $('#naarMail').textContent = mail; toon('#fMail', false); toon('#fCode'); $('#otp').focus();
   });
   $('#fCode').addEventListener('submit', async e => {

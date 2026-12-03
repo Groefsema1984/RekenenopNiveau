@@ -15,7 +15,7 @@ const ok = (v, t) => { if (v) { goed++; console.log('✓ ' + t); } else { fouten
 
 const { q, db } = await maakDb();
 const ouder = (await q("insert into auth.users(email) values ('ouder@voorbeeld.nl') returning id"))[0].id;
-const kind = (await q("insert into public.kinderen(ouder_id, naam, groep) values ($1, 'Mila', 'groep 5') returning id", [ouder]))[0].id;
+const kind = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Mila', 'groep 5') returning id", [ouder]))[0].id;
 await q("insert into public.abonnementen(ouder_id, pakket, plan, status, proef_eind, betaald_tot) values ($1, $2, 'maand', 'proef', now() + interval '14 days', now() + interval '14 days')", [ouder, ['rekenen', 'taal'].includes(APP) ? 'combi' : APP]);
 await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1, $2, $3, now() + interval '15 minutes')", [await sha256('ABCDEFGH'), kind, APP]);
 

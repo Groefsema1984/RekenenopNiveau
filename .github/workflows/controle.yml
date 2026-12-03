@@ -65,6 +65,7 @@ jobs:
         run: |
           node platform/tests/platformtest.mjs
           node platform/tests/schooltest.mjs
+          node platform/tests/geenpersoonsgegevens.mjs
           node platform/tests/weekmailtest.mjs
           node platform/tests/terugbetaaltest.mjs
           node platform/tests/wijzigtest.mjs

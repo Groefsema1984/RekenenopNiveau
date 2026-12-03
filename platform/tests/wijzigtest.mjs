@@ -33,7 +33,7 @@ async function nieuweOuder({ pakket = 'combi', extra = '', plan = 'maand', statu
   const t = 't' + (++n), id = (await q('insert into auth.users(email) values ($1) returning id', [t + '@voorbeeld.nl']))[0].id;
   tokens[t] = { id, email: t + '@voorbeeld.nl' };
   await q('insert into public.ouders(id, mollie_klant) values ($1,$2) on conflict (id) do update set mollie_klant = $2', [id, 'cst_' + t]);
-  await q("insert into public.kinderen(ouder_id, naam, groep) values ($1, 'Kim', 'groep 5')", [id]);
+  await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Kim', 'groep 5')", [id]);
   await q("insert into public.abonnementen(ouder_id, pakket, extra, plan, status, betaald_tot, proef_eind, mollie_abonnement, bedrag, mandaat) values ($1,$2,string_to_array($3, ',')::text[],$4,$5,$6,$7,$8,$9,'mdt_1')",
     [id, pakket, extra, plan, status, tot.toISOString(), status === 'proef' ? tot.toISOString() : null, 'sub_' + t, bedrag]);
   M.abonnementen['sub_' + t] = { amount: { currency: 'EUR', value: bedrag }, interval: plan === 'jaar' ? '12 months' : '1 month' };

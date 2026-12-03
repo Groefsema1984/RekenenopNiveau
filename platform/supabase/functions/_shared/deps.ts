@@ -42,6 +42,21 @@ export function maakDeps() {
       try { aal = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal || 'aal1'; } catch (_) { /* geen geldig JWT */ }
       return { id: u.id as string, email: (u.email || '') as string, aal };
     },
+    // ouderaccount zonder e-mailadres: inlogadres en wachtwoord komen uit de accountcode (regels.js, accountInlog)
+    async maakGebruiker({ email, password }: { email: string; password: string }) {
+      const sleutel = env('SUPABASE_SERVICE_ROLE_KEY');
+      const r = await fetch(supabaseUrl + '/auth/v1/admin/users', { method: 'POST', headers: { Authorization: 'Bearer ' + sleutel, apikey: sleutel, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, email_confirm: true }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.id) throw new Error('Account maken lukte niet (' + r.status + ')');
+      return j.id as string;
+    },
+    async zetInlog(id: string, { email, password }: { email: string; password: string }) {
+      const sleutel = env('SUPABASE_SERVICE_ROLE_KEY');
+      const r = await fetch(supabaseUrl + '/auth/v1/admin/users/' + encodeURIComponent(id), { method: 'PUT', headers: { Authorization: 'Bearer ' + sleutel, apikey: sleutel, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, email_confirm: true }) });
+      if (!r.ok) throw new Error('Nieuwe accountcode maken lukte niet (' + r.status + ')');
+    },
     async verwijderGebruiker(id: string) {
       const sleutel = env('SUPABASE_SERVICE_ROLE_KEY');
       const r = await fetch(supabaseUrl + '/auth/v1/admin/users/' + encodeURIComponent(id), { method: 'DELETE', headers: { Authorization: 'Bearer ' + sleutel, apikey: sleutel } });

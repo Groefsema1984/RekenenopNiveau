@@ -34,6 +34,14 @@
     <h1>Overzicht</h1>
     <div class="grid" id="cijfers"></div>
     <div class="kaart"><h2>Gezinnen</h2><div class="tabel"><table id="ouders"></table></div></div>
+    <div class="kaart"><h2>Ouder is beide codes kwijt</h2>
+      <p class="klein zacht">Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met <code>cst_</code> begint). De oude codes werken daarna niet meer. Stuur de nieuwe codes terug als antwoord op de mail van de ouder.</p>
+      <form id="fCodes" class="rij"><input type="text" id="cKlant" placeholder="cst_…" autocomplete="off" required><button class="knop klein" type="submit">Nieuwe codes maken</button></form>
+      <p id="cUit" class="code verborgen"></p></div>
+    <div class="kaart"><h2>Gratis account met alle apps</h2>
+      <p class="klein zacht">Voor uw eigen account en het account van uw gezin. Er wordt niets betaald en niets afgeschreven. Laat de datum leeg voor een account zonder einddatum.</p>
+      <form id="fVrij" class="rij"><label>Geldig tot en met <input type="date" id="vTot"></label><button class="knop klein" type="submit">Account maken</button></form>
+      <p id="vUit" class="code verborgen"></p></div>
     <div class="kaart"><h2>Scholen</h2><div class="tabel"><table id="scholen"></table></div>
       <form id="fSchool" class="mt"><div class="rij"><input type="text" id="sNaam" maxlength="80" placeholder="Naam van de school" required aria-label="Naam van de school">
         <input type="email" id="sEmail" placeholder="e-mail schoolbeheerder" required aria-label="E-mail schoolbeheerder"></div>
