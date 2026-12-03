@@ -1,4 +1,5 @@
-# Tijdelijk (3-12): staan de nieuwe beheerbestanden echt live op op-niveau.nl? Alleen lezen.
+# Tijdelijk (3-12): werkt "sessie aan serverkant kwijt" op de LIVE beheerpagina in Safari (WebKit) en Chromium?
+# Maakt één testaccount via de openbare aanmeldroute en verwijdert het aan het eind. Alleen de openbare publishable key.
 name: Diagnose live bestanden (tijdelijk)
 on: { push: { branches: [claude/diag-live] } }
 jobs:
@@ -6,6 +7,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          set +e
-          for u in beheer.html account.html; do echo "== $u"; curl -sSI "https://op-niveau.nl/$u" | grep -iE '^(HTTP|cache-control|age|last-modified|etag)'; curl -sS "https://op-niveau.nl/$u" | grep -oE 'js/[a-z]+\.js(\?v=[0-9]+)?|config[^"]*\.js[^"]*|supabase[^"]*\.js'; done
-          for f in gedeeld.js beheer.js portaal.js school.js; do echo "== $f"; curl -sSI "https://op-niveau.nl/js/$f" | grep -iE '^(HTTP|cache-control|last-modified)'; curl -sS "https://op-niveau.nl/js/$f" | grep -nE 'status === 401|scope|uitlog' ; done
+          npm i -q playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps webkit chromium >/dev/null 2>&1
+          cat > t.mjs <<'JS'
+          import { webkit, chromium } from 'playwright';
+          const U='https://pgdnappzbdlukhtjpkhk.supabase.co', K='sb_publishable_YJh51gvIeYXdC2mkO5r-sA_Py5yhB4I';
+          const H={apikey:K,'content-type':'application/json',origin:'https://op-niveau.nl'};
+          const post=async(p,b,t)=>{const r=await fetch(U+p,{method:'POST',headers:{...H,authorization:'Bearer '+(t||K)},body:JSON.stringify(b)});return [r.status,await r.text()]};
+          let [s,x]=await post('/functions/v1/ouder',{actie:'account_maken'}); console.log('account_maken',s); if(s!==200) process.exit(1);
+          const norm=JSON.parse(x).accountcode.replace(/[^A-Z0-9]/g,'');
+          const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('opniveau-ouder:'+norm)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+          const login=async()=>(await fetch(U+'/auth/v1/token?grant_type=password',{method:'POST',headers:H,body:JSON.stringify({email:'o'+h.slice(0,40)+'@ouder.op-niveau.nl',password:norm})})).json();
+          const intrekken=async t=>(await fetch(U+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:K,authorization:'Bearer '+t}})).status;
+          const B=await login(); let fout=0;
+          for (const [naam,bt] of [['webkit',webkit],['chromium',chromium]]) {
+            const br=await bt.launch(); const pg=await br.newPage();
+            pg.on('console',m=>{ if(m.type()==='error') console.log('  console:',m.text().slice(0,150)); });
+            await pg.goto('https://op-niveau.nl/beheer.html',{waitUntil:'networkidle'});
+            // 1) scholen ophalen met een sessie die de server al heeft afgesloten
+            let A=await login(); await pg.evaluate(async s=>{await sb.auth.setSession(s);},{access_token:A.access_token,refresh_token:A.refresh_token});
+            console.log(naam,'sessie A ingetrokken',await intrekken(A.access_token));
+            const melding=await pg.evaluate(async()=>{try{await functie('school?app=rekenen',{actie:'scholen'});return 'geen fout';}catch(e){return e.message;}});
+            await pg.waitForTimeout(5000); await pg.waitForLoadState('networkidle');
+            const na1=await pg.evaluate(()=>({inlog:!document.querySelector('#inlog').classList.contains('verborgen'),dash:!document.querySelector('#dash').classList.contains('verborgen'),opslag:!!localStorage.getItem('opniveau-ouder')}));
+            console.log(naam,'scholen:',melding,'| daarna',JSON.stringify(na1)); if(!na1.inlog||na1.opslag) fout++;
+            // 2) Uitloggen-knop met een sessie die de server al heeft afgesloten
+            const C=await login(); await pg.evaluate(async s=>{await sb.auth.setSession(s); document.querySelector('#uitlog').classList.remove('verborgen');},{access_token:C.access_token,refresh_token:C.refresh_token});
+            console.log(naam,'sessie C ingetrokken',await intrekken(C.access_token));
+            await pg.click('#uitlog'); await pg.waitForTimeout(4000); await pg.waitForLoadState('networkidle');
+            const na2=await pg.evaluate(()=>({inlog:!document.querySelector('#inlog').classList.contains('verborgen'),uitlogKnop:!document.querySelector('#uitlog').classList.contains('verborgen'),opslag:!!localStorage.getItem('opniveau-ouder')}));
+            console.log(naam,'na Uitloggen',JSON.stringify(na2)); if(!na2.inlog||na2.opslag) fout++;
+            // 3) Uitloggen-knop met een geldige sessie
+            const D=await login(); await pg.evaluate(async s=>{await sb.auth.setSession(s); document.querySelector('#uitlog').classList.remove('verborgen');},{access_token:D.access_token,refresh_token:D.refresh_token});
+            await pg.click('#uitlog'); await pg.waitForTimeout(4000);
+            const na3=await pg.evaluate(()=>({inlog:!document.querySelector('#inlog').classList.contains('verborgen'),opslag:!!localStorage.getItem('opniveau-ouder')}));
+            console.log(naam,'na Uitloggen (geldige sessie)',JSON.stringify(na3)); if(!na3.inlog||na3.opslag) fout++;
+            await br.close();
+          }
+          console.log('testaccount verwijderen',(await post('/functions/v1/ouder',{actie:'verwijderen',bevestig:'VERWIJDER'},B.access_token))[0]);
+          console.log(fout?'MISLUKT: '+fout:'ALLES GOED'); process.exit(fout?1:0);
+          JS
+          node t.mjs
