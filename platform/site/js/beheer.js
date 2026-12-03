@@ -18,7 +18,14 @@ async function stap() {
     }
     return toon('#mfa');
   }
-  toon('#dash'); await overzicht();
+  toon('#dash'); await overzicht(); await scholen();
+}
+// scholen (functie school; de server eist ook hier tweestapsverificatie)
+const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
+async function scholen() {
+  let r; try { r = await functie('school?app=rekenen', { actie: 'scholen' }); } catch (e) { return melding('Scholen: ' + e.message, true); }
+  $('#scholen').innerHTML = '<tr><th>School</th><th>Apps</th><th>Licentie tot</th><th>Wissen op</th><th>Klassen</th><th>Leerlingen</th><th>Leerkrachten</th></tr>' +
+    (r.scholen.map(s => `<tr><td>${esc(s.naam)}</td><td>${esc(s.apps.join(', '))}</td><td>${datum(s.eind)}</td><td>${datum(s.wissen_op)}</td><td>${s.klassen}</td><td>${s.leerlingen}</td><td>${s.leerkrachten}</td></tr>`).join('') || '<tr><td colspan="7" class="zacht">Nog geen scholen.</td></tr>');
 }
 async function overzicht() {
   const { data, error } = await sb.rpc('beheer_overzicht');
@@ -39,6 +46,14 @@ async function overzicht() {
   if (!LIVE) return toon('#nietLive');
   inlogFormulier(stap);
   $('#uitlog').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  $('#sApps').innerHTML = SAPPS.map(a => `<label class="vink"><input type="checkbox" name="sApp" value="${a}"> ${a}</label>`).join('');
+  $('#fSchool').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { await functie('school?app=rekenen', { actie: 'school_maken', naam: $('#sNaam').value, email: $('#sEmail').value, eind: $('#sEind').value || null, wissen_op: $('#sWis').value || null,
+        apps: [...document.querySelectorAll('input[name=sApp]:checked')].map(x => x.value) });
+      melding('School aangemaakt. Stuur de schoolbeheerder de link naar het schoolportaal.'); e.target.reset(); scholen(); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
   $('#fMfa').addEventListener('submit', async e => {
     e.preventDefault();
     const r = await sb.auth.mfa.challengeAndVerify({ factorId: factor, code: $('#mfaCode').value.replace(/\D/g, '') });
