@@ -490,3 +490,28 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
 .on-sociaal svg{display:block;width:18px;height:18px}
 @media print{.on-sociaal{display:none}}
+
+/* ===== Bovenkant gelijk aan op-niveau.nl (3-12): kop en hero één doorlopend raster, zelfde maten en letters ===== */
+.topnav .rij1,.menu,.vpheld .in{max-width:1120px}
+.topnav .rij1,.menu{padding-left:max(16px,24px);padding-right:max(16px,24px)}
+.vpheld.held{min-height:0}
+.vpheld .in{padding:28px 24px 52px}
+.vpheld h1{font:800 clamp(30px,4.6vw,48px)/1.15 var(--kop);letter-spacing:normal;max-width:19ch;margin:6px 0 14px}
+.vpheld p{font-size:17.9px;line-height:1.6;max-width:56ch;margin:0 0 22px}
+.vpheld .heldknoppen{display:flex;gap:11px;flex-wrap:wrap}
+.vpheld .heldknoppen .knop{font-size:16px;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
+/* de golvende pijl klein rechtsonder, zoals op op-niveau.nl */
+.vpheld.foto::after{inset:auto -20px -30px auto;width:min(38%,420px);height:auto;aspect-ratio:2/1;background:url(huisstijl/logo/golfpijl.svg) right bottom/100% auto no-repeat;opacity:.95}
+/* kop en hero lopen naadloos in elkaar over: zelfde raster en kleurverloop (maten gezet door vpNaad() in voorpagina.js) */
+body.vpnaad:not(.schoolthema) .topnav{background-size:44px 44px,44px 44px,100% calc(var(--kopH) + var(--heldH))!important;background-repeat:repeat,repeat,no-repeat!important}
+body.vpnaad:not(.schoolthema) .topnav .rij2{border-top-color:transparent}
+body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% calc(var(--kopH) + var(--heldH))!important;background-position:0 calc(-1 * var(--kopH)),0 calc(-1 * var(--kopH)),0 calc(-1 * var(--kopH))!important;background-repeat:repeat,repeat,no-repeat!important}
+@media (max-width:560px){.vpheld .in{padding:22px 16px 46px}.topnav .rij1,.menu{padding-left:16px;padding-right:16px}}
+/* voettekst zoals Topo op Niveau: links zonder streep eronder, zelfde breedte en maten */
+.voettekst{color:#AEB8D6}
+.voettekst .in{max-width:1120px;gap:1rem 2rem;padding:16px 24px calc(22px + env(safe-area-inset-bottom))}
+.voettekst .voetmerk{height:34px}
+.voetlinks a{text-decoration:none}
+.voetlinks a:hover{text-decoration:underline;color:#fff}
+@media (max-width:560px){.voettekst .in{padding-left:16px;padding-right:16px}}
+@media (min-width:641px){.opmenu a{font-size:14.4px;padding:6px 13px}}
