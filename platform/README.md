@@ -51,6 +51,18 @@ Prijzen en proefduur staan **alleen** in `regels.js` op de server. De website st
 
 **Burgerschap op Niveau** (app in privé-repo BurgerschapopNiveau, nog geen domein en nergens live; standaard `APP_BURGERSCHAP_URL` is https://burgerschapopniveau.nl, dat domein is nog niet geregistreerd) werkt net zo: los pakket `burgerschap` (€2,50 per maand of €20 per jaar per kind) of extra `burgerschap` bij elk ander pakket. Koppelen en voortgang via de functie `app?app=burgerschap`. Migratie `20261202140000_burgerschap.sql`. Op de site staat Burgerschap pas als `burgerschap` in `OPNIVEAU.toon` staat.
 
+## Scholen (schoolaccounts en docentendashboard)
+
+Sinds 3-12-2026 kunnen scholen op hetzelfde EU-platform als de ouders, in plaats van een eigen Google Sheet per app. Code: migratie `20261203000000_scholen.sql`, serverlogica `_shared/school.js`, functie `school`, schoolportaal `site/school.html`, scholen aanmaken in `beheer.html`. Nog niets live: de functie staat pas op Supabase na de volgende run van de live-workflow, en in de apps staat de schoolinlog uit (`SCHOOL_AAN` in `src/school.js` van de app).
+
+- **Wie doet wat.** Op Niveau maakt een school aan in `beheer.html` (met tweestapsverificatie): naam, apps (licentie), licentie tot, wisdatum, en het e-mailadres van de schoolbeheerder. Die logt in op `school.html` met een code per e-mail, maakt klassen, laat per klas inlogcodes maken (kaartjes om te printen) en nodigt leerkrachten uit, per klas. Een leerkracht logt in de app in via **Docent** met e-mail en code en ziet alleen de eigen klassen.
+- **Leerling.** Inlogcode van 10 tekens (±49 bits, alleen als SHA-256 in de database, rem van 20 pogingen per kwartier per adres) → apparaattoken. Op de server staat alleen een nummer in de klas; een naam alleen als de school die zelf invult. Een naam die de leerling in de app kiest, blijft op het apparaat. Nieuwe code maken logt alle apparaten uit; de voortgang blijft.
+- **Dicht voor de API.** Alle scholentabellen hebben RLS zonder policies: alleen de functie `school` komt erbij en die controleert per verzoek de rol (leerkracht van die klas, schoolbeheerder van die school, of Op Niveau met aal2).
+- **Wissen.** `scholen.wissen_op` (einddatum plus bewaartermijn uit de verwerkersovereenkomst): daarna wist `prive.scholen_opruimen()` (dagelijks via pg_cron) de hele school. De schoolbeheerder kan altijd alles downloaden (export) en klassen of leerlingen wissen. Gebeurtenissen en het schoollogboek gaan na 2 jaar weg.
+- **Bewaard per leerling per app:** de leerstaat (zoals thuis), een kleine samenvatting voor het klassenoverzicht, en de gebeurtenissen fout, toets, signaal en niveau. Losse antwoorden ('item') niet.
+- **De Kerkuil** (Rekenen en Taal) staat nog op de Google-servers. Verhuizen pas na de demo van 8-12 en het akkoord van de school; dan per app `src/school.js` toevoegen zoals in Engels op Niveau.
+- **Nog niet in de schoolversie:** itemanalyse per opgavesjabloon en de ElevenLabs-voorleesstem (stonden in Code.gs).
+
 ## Beveiliging in het kort
 
 - Row Level Security op elke tabel. Een ouder kan alleen eigen kinderen lezen/toevoegen/wijzigen/wissen (alleen naam en groep). Abonnementen, betalingen en apparaten schrijft alleen de server.
@@ -69,7 +81,9 @@ node platform/tests/platformtest.mjs                 # 414 controles
 python3 -m http.server 8765 --bind 127.0.0.1 &       # in de map van de app
 node platform/tests/gezinapptest.mjs rekenen         # of: taal (dan taalopniveau op 8765 serveren)
 python3 -m http.server 8766 --bind 127.0.0.1 --directory platform/site &
-node platform/tests/sitetest.mjs && node platform/tests/portaaltest.mjs
+node platform/tests/sitetest.mjs && node platform/tests/portaaltest.mjs && node platform/tests/schoolportaaltest.mjs
+node platform/tests/schooltest.mjs                   # scholen: rechten, codes, wissen (100 controles)
+node platform/tests/schoolapptest.mjs engels         # met Engels op Niveau op 8765: leerling + leerkracht in de app
 ```
 
 ## Live zetten (pas bij de lancering)

@@ -36,7 +36,11 @@ export function maakDeps() {
       const r = await fetch(supabaseUrl + '/auth/v1/user', { headers: { Authorization: 'Bearer ' + token, apikey: env('SUPABASE_ANON_KEY') } });
       if (!r.ok) return null;
       const u = await r.json();
-      return u && u.id ? { id: u.id as string, email: (u.email || '') as string } : null;
+      if (!u || !u.id) return null;
+      // tweestapsverificatie (aal2) staat in het token zelf; Supabase heeft het token hierboven al gecontroleerd
+      let aal = 'aal1';
+      try { aal = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal || 'aal1'; } catch (_) { /* geen geldig JWT */ }
+      return { id: u.id as string, email: (u.email || '') as string, aal };
     },
     async verwijderGebruiker(id: string) {
       const sleutel = env('SUPABASE_SERVICE_ROLE_KEY');

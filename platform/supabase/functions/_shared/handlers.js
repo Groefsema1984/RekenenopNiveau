@@ -33,26 +33,26 @@ function corsKoppen(req, cfg) {
   });
   return k;
 }
-function json(req, cfg, body, status = 200) {
+export function json(req, cfg, body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: Object.assign({ 'Content-Type': 'application/json; charset=utf-8' }, corsKoppen(req, cfg)) });
 }
-async function leesJson(req, max = 2_000_000) {
+export async function leesJson(req, max = 2_000_000) {
   const t = await req.text();
   if (t.length > max) throw new Fout('Te veel gegevens in één keer', 413);
   try { const j = JSON.parse(t || '{}'); if (!j || typeof j !== 'object' || Array.isArray(j)) throw 0; return j; }
   catch (e) { throw new Fout('Ongeldige aanvraag'); }
 }
-function ip(req) { return (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'onbekend'; }
+export function ip(req) { return (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'onbekend'; }
 async function log(q, ouder, soort, details = {}) {
   await q('insert into public.logboek(ouder_id, soort, details) values ($1,$2,$3)', [ouder, soort, JSON.stringify(details)]);
 }
 // eenvoudige snelheidsbeperking in de database: hooguit `max` pogingen per `minuten` per sleutel
-async function rem(q, sleutel, max, minuten) {
+export async function rem(q, sleutel, max, minuten) {
   const r = await q("select count(*)::int as n from prive.pogingen where sleutel = $1 and tijd > now() - make_interval(mins => $2)", [sleutel, minuten]);
   if (r[0].n >= max) throw new Fout('Te veel pogingen. Probeer het over een kwartier opnieuw.', 429);
   await q('insert into prive.pogingen(sleutel) values ($1)', [sleutel]);
 }
-async function veilig(req, deps, fn) {
+export async function veilig(req, deps, fn) {
   const cfg = deps.cfg;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsKoppen(req, cfg) });
   if (req.method !== 'POST') return json(req, cfg, { ok: false, fout: 'Alleen POST' }, 405);
