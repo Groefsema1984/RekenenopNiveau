@@ -24,7 +24,7 @@ jobs:
           let fout=0;
           const stop=async(w)=>{console.log('TIJDSLIMIET',w);console.log('testaccount verwijderen',(await post('/functions/v1/ouder',{actie:'verwijderen',bevestig:'VERWIJDER'},(await login()).access_token))[0]);process.exit(2);};
           const lim=(p,w)=>Promise.race([p,new Promise((_,f)=>setTimeout(()=>f(new Error('hangt: '+w)),20000))]);
-          for (const [naam,bt,versie] of [['webkit',webkit,'live'],['webkit',webkit,'nieuw'],['chromium',chromium,'nieuw']]) {
+          for (const [naam,bt,versie] of [['webkit',webkit,'live'],['chromium',chromium,'live']]) {
             const br=await bt.launch(); const pg=await br.newPage(); console.log('=====',naam,versie);
             if (versie==='nieuw') await pg.route(/op-niveau\.nl\/js\/(gedeeld|beheer)\.js/, async rt=>{ const f=new URL(rt.request().url()).pathname.split('/').pop(); await rt.fulfill({contentType:'application/javascript',body:(await import('fs')).readFileSync('nieuw/platform/site/js/'+f,'utf8')}); });
             else await pg.addInitScript(()=>{ window.__t=setInterval(()=>{ if(typeof sb!=='undefined' && sb && !window.__w){ window.__w=1; const o=sb.auth.signOut.bind(sb.auth); sb.auth.signOut=(...a)=>{ console.log('signOut start'); const p=o(...a); p.then(()=>console.log('signOut klaar'),e=>console.log('signOut fout '+e)); return p; }; } },10); });
