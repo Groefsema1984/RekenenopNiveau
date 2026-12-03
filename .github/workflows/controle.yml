@@ -54,6 +54,7 @@ jobs:
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs
+          node platform/tests/schooltest.mjs
           node platform/tests/weekmailtest.mjs
       - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)
         run: |
@@ -65,3 +66,4 @@ jobs:
           sleep 1
           node platform/tests/sitetest.mjs
           node platform/tests/portaaltest.mjs
+          node platform/tests/schoolportaaltest.mjs

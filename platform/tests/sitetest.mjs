@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 let fouten = 0;
 const browser = await chromium.launch();
-for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 'privacy.html', 'voorwaarden.html', 'contact.html']) {
+for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 'school.html', 'privacy.html', 'voorwaarden.html', 'contact.html']) {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } });
   const meld = [];
   // de echte config.js wijst naar Supabase; deze rooktest bekijkt de site zonder instellingen (geen netwerk naar buiten)
@@ -29,7 +29,7 @@ for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 'p
     if (/\[[^\]]*\]|concept|jurist/i.test(tekst)) meld.push('nog een invulplek of concepttekst op de pagina');
     if (!tekst.includes('info@taalenrekenenopniveau.nl')) meld.push('contactadres ontbreekt');
   }
-  if (!(await page.$('footer a[href="contact.html"]')) && p !== 'beheer.html') meld.push('voettekst mist link naar contact');
+  if (!(await page.$('footer a[href="contact.html"]')) && !['beheer.html', 'school.html'].includes(p)) meld.push('voettekst mist link naar contact');
   if (p === 'prijzen.html') {
     const tekst = (await page.textContent('main')).replace(/\s+/g, ' ');
     for (const t of ['€2,50 per maand', '€20 per jaar', '€4 per maand', '€35 per jaar', '40% korting', '50% korting', '60% korting', '7 dagen gratis', 'niet terugbetaald', 'bedenktijd'])

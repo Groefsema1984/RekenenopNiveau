@@ -84,4 +84,4 @@ jobs:
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           if supabase functions deploy --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
-          supabase functions deploy ouder app mollie-webhook woordjes weekmail "${doel[@]}"
+          supabase functions deploy ouder app mollie-webhook woordjes weekmail school "${doel[@]}"

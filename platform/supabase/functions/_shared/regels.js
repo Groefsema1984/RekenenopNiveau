@@ -177,6 +177,6 @@ export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ?
 // velden die nooit in de database horen
 export function schoonStaat(s) {
   const o = Object.assign({}, s);
-  for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot']) delete o[k];
+  for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
   return o;
 }
