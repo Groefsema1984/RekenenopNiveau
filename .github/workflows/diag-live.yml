@@ -6,5 +6,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in beheer.html account.html school.html; do echo "== $u"; curl -sSI "https://op-niveau.nl/$u" | grep -iE '^(HTTP|cache-control|age|last-modified|etag)'; curl -sS "https://op-niveau.nl/$u" | grep -oE 'js/[a-z]+\.js(\?v=[0-9]+)?|config[^"]*\.js[^"]*|supabase[^"]*\.js'; done
+          set +e
+          for u in beheer.html account.html; do echo "== $u"; curl -sSI "https://op-niveau.nl/$u" | grep -iE '^(HTTP|cache-control|age|last-modified|etag)'; curl -sS "https://op-niveau.nl/$u" | grep -oE 'js/[a-z]+\.js(\?v=[0-9]+)?|config[^"]*\.js[^"]*|supabase[^"]*\.js'; done
           for f in gedeeld.js beheer.js portaal.js school.js; do echo "== $f"; curl -sSI "https://op-niveau.nl/js/$f" | grep -iE '^(HTTP|cache-control|last-modified)'; curl -sS "https://op-niveau.nl/js/$f" | grep -nE 'status === 401|scope|uitlog' ; done
