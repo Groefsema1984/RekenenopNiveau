@@ -546,7 +546,12 @@ async function koppel(deps, req, app, d) {
     await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [k.kind_id, await sha256(token), APPNAAM_APPARAAT[app]]);
     return k;
   });
-  if (!r) throw new Fout('Deze koppelcode klopt niet of is verlopen. Maak in het ouderportaal een nieuwe.');
+  if (!r) {
+    // een geldige code voor een andere app: zeg dat, want elke app heeft een eigen code
+    const ander = (await q('select app from prive.koppelcodes where hash = $1 and app <> $2 and gebruikt is null and verloopt > now()', [hash, app]))[0];
+    if (ander && APPNAAM_APPARAAT[ander.app]) throw new Fout(`Deze code is voor ${APPNAAM_APPARAAT[ander.app]}. Elke app heeft een eigen code: klik in het ouderportaal bij ${APPNAAM_APPARAAT[app]} op "Koppel apparaat".`);
+    throw new Fout(`Deze koppelcode klopt niet of is verlopen. Elke app heeft een eigen code: maak in het ouderportaal bij ${APPNAAM_APPARAAT[app] || 'deze app'} een nieuwe.`);
+  }
   const kind = (await q('select id, naam, groep from public.kinderen where id = $1', [r.kind_id]))[0];
   const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
   await log(q, null, 'gekoppeld', { app });
