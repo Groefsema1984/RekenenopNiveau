@@ -44,6 +44,11 @@ export const EXTRA = {
   natuur:  { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' },
   burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' },
 };
+// Losse aankopen (eenmalig, geen abonnement): geldt voor alle kinderen van het account, zo veel maanden vanaf de betaling.
+// De ouder ziet af van de bedenktijd: de cursus start direct na het betalen (Sander, 3-12).
+export const AANKOPEN = {
+  typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 },
+};
 // Staffel Rekenen, Taal en Topo (Sander 2-12): 1 app €2,50/€20, 2 apps €4/€35, 3 apps €5/€45 (per maand/per jaar, per kind).
 // Topo erbij kost daarom minder bij Rekenen of Taal (+€1,50 of +€15) en bij Rekenen + Taal (+€1 of +€10).
 export const EXTRA_STAFFEL = {
@@ -106,7 +111,7 @@ export function mogelijkeBedragen(pakket, plan) {
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
 export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap'];
-export const VOORWAARDEN_VERSIE = '2026-12-03';
+export const VOORWAARDEN_VERSIE = '2026-12-03b';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;

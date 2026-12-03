@@ -47,7 +47,7 @@ async function laad() {
     ]);
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
-    tekenStappen(); tekenAbonnement(); tekenKinderen(); laadWeek();
+    tekenStappen(); tekenAbonnement(); tekenTypcursus(); tekenKinderen(); laadWeek();
   } catch (e) { melding(e.message, true); }
 }
 
@@ -58,7 +58,7 @@ function tekenStappen() {
   const stappen = [
     ['Account gemaakt', true, 'U bent ingelogd.'],
     ['Kind toevoegen', kinderen.length > 0, 'Klik bij "Kinderen" op "Kind toevoegen". Alleen een bijnaam en de groep of klas.'],
-    ['Gratis proefweek starten', !!loopt, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
+    ['Gratis proefweek starten', !!loopt || !!(st.aankopen || []).length, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
     ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Klik bij uw kind op "Koppel apparaat" en typ de code in op de iPad of laptop van uw kind.'],
   ];
   const nu = stappen.findIndex(s => !s[1]);
@@ -142,6 +142,38 @@ async function start(e) {
     const extra = [...document.querySelectorAll('.vExtra')].filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
     const j = await functie('ouder', { actie: 'start', pakket, plan, extra, akkoord: ST.st.voorwaarden, directStarten: true });
     if (!/^https:\/\/[a-z0-9.-]+\//i.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
+    location.href = j.betaalUrl;
+  } catch (err) { e.target.disabled = false; melding(err.message, true); }
+}
+// ---------- typcursus: eenmalig kopen, 2 jaar toegang voor alle kinderen ----------
+function tekenTypcursus() {
+  const el = $('#typcursus'); if (!el) return;
+  const { st } = ST, a = st.prijzen && st.prijzen.aankopen && st.prijzen.aankopen.typen;
+  if (!a) { el.hidden = true; return; }
+  el.hidden = false;
+  const actief = (st.aankopen || []).find(x => x.product === 'typen');
+  const inAbo = st.toegang.ok && appsVan(st.abonnement).includes('typen');
+  let h = '<h2>Typcursus</h2>';
+  if (actief) h += `<p class="rij"><span class="status ok">Gekocht</span><span><b>Typen op Niveau</b> voor al uw kinderen, tot en met ${datum(new Date(actief.tot) - 864e5)}.</span></p><p class="klein zacht">Koppel bij "Kinderen" het apparaat van uw kind aan Typen op Niveau. U koos bij het kopen op ${datum(actief.gekocht)} om direct te beginnen en zag daarmee af van de bedenktijd.</p>`;
+  else if (inAbo) h += '<p>Typen op Niveau zit al in uw abonnement. U hoeft de cursus niet apart te kopen.</p>';
+  else {
+    h += `<p><b>Leer blind typen met tien vingers</b>, van de thuisrij tot het typdiploma. Voor groep 5 tot de brugklas.</p>
+      <p class="rij"><span class="ruimte">Eenmalig, voor al uw kinderen, 2 jaar toegang</span><span class="prijs">${euro(a.bedrag)}</span></p>
+      <p class="klein zacht">Geen abonnement: u betaalt één keer en er wordt daarna niets meer afgeschreven. De eerste les kan uw kind gratis proberen in de app.</p>
+      <label class="vink"><input type="checkbox" id="tAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
+      <label class="vink"><input type="checkbox" id="tAfstand"> <span>Ik wil dat de cursus direct na het betalen opengaat. Ik weet dat ik daarmee afzie van de bedenktijd van 14 dagen en het bedrag daarna niet terugkrijg.</span></label>
+      <p><button class="knop" id="kopenKnop">Koop met iDEAL</button></p>`;
+  }
+  el.innerHTML = h;
+  const k = $('#kopenKnop'); if (k) k.onclick = kopen;
+}
+async function kopen(e) {
+  if (!$('#tAkkoord').checked || !$('#tAfstand').checked) return melding('Zet eerst beide vinkjes.', true);
+  e.target.disabled = true;
+  try {
+    const j = await functie('ouder', { actie: 'kopen', product: 'typen', akkoord: ST.st.voorwaarden, afstand: true });
+    if (!/^https:\/\/[a-z0-9.-]+\//i.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
+    try { sessionStorage.setItem('opniveau-kopen', 'typen'); } catch (_) {}
     location.href = j.betaalUrl;
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
@@ -257,11 +289,12 @@ function tekenKinderen() {
   if (!kinderen.length) { el.innerHTML = '<p class="zacht">Nog geen kinderen toegevoegd.</p>'; return; }
   el.innerHTML = kinderen.map(k => {
     // apps van het abonnement, plus apps waarin het kind al eerder oefende
-    const inAbo = appsVan(st.abonnement), getoond = Object.keys(APPNAAM).filter(a => (inAbo.length ? inAbo : ['rekenen', 'taal']).includes(a) || voortgang.some(x => x.kind_id === k.id && x.app === a));
+    const inAbo = appsVan(st.abonnement), gekocht = (st.aankopen || []).map(x => x.app);
+    const getoond = Object.keys(APPNAAM).filter(a => (inAbo.length ? inAbo : ['rekenen', 'taal']).includes(a) || gekocht.includes(a) || voortgang.some(x => x.kind_id === k.id && x.app === a));
     const apps = getoond.map(a => {
       const v = voortgang.find(x => x.kind_id === k.id && x.app === a);
       return `<p class="klein"><b>${APPNAAM[a]}:</b> ${esc(samenvatting(v && v.staat, a))}${v ? ' · laatst ' + datum(v.bijgewerkt) : ''}
-        ${st.toegang.ok && inAbo.includes(a) ? `<button class="knop zacht klein" data-koppel="${esc(k.id)}" data-app="${a}">Koppel apparaat</button>` : ''}</p>`;
+        ${(st.toegang.ok && inAbo.includes(a)) || gekocht.includes(a) ? `<button class="knop zacht klein" data-koppel="${esc(k.id)}" data-app="${a}">Koppel apparaat</button>` : ''}</p>`;
     }).join('');
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
@@ -386,7 +419,7 @@ async function verwijder() {
   toon('#aanmeldUitleg', aanmelden); toon('#aanmeldVervolg', aanmelden); toon('#inlogUitleg', !aanmelden);
   toon('#fAccount', !aanmelden); toon('#herstelBlok', !aanmelden); toon('#oudInlog', !aanmelden);
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
-  $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
+  $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : `Nog geen account? <a href="account.html?aanmelden=1${new URLSearchParams(location.search).get('kopen') === 'typen' ? '&amp;kopen=typen' : ''}">Aanmelden</a> (eerst 7 dagen gratis)`;
   inlogFormulier(laad);
   $('#uitlog').onclick = async () => { try { const { error } = await sb.auth.signOut(); if (error) await sb.auth.signOut({ scope: 'local' }); } catch (_) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); } location.reload(); };
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);
@@ -410,6 +443,14 @@ async function verwijder() {
   // en ook als de ouder later terugkomt terwijl de betaling nog loopt: zelf blijven controleren (hooguit 5 minuten)
   const terug = new URLSearchParams(location.search).get('betaling') === 'terug';
   if (terug) history.replaceState(null, '', 'account.html');
+  let koopt = null; try { koopt = sessionStorage.getItem('opniveau-kopen'); } catch (_) {}
+  if (koopt && terug) {
+    const binnen = () => ST && (ST.st.aankopen || []).some(x => x.product === koopt);
+    for (let i = 0; i < 30 && !binnen(); i++) { await new Promise(r => setTimeout(r, 2000)); if (!document.hidden) await laad(); }
+    if (binnen()) { melding('Gelukt, de typcursus staat klaar! Koppel nu bij "Kinderen" het apparaat van uw kind.', false, 9000); try { sessionStorage.removeItem('opniveau-kopen'); } catch (_) {} }
+    else melding('We hebben uw betaling nog niet binnen. Vernieuw deze pagina over een paar minuten.', true);
+  }
+  if (new URLSearchParams(location.search).get('kopen') === 'typen' && ST) { const t = $('#typcursus'); if (t && !t.hidden) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   const wacht = () => ST && ST.st.abonnement && ST.st.abonnement.status === 'wacht_op_betaling';
   if (wacht()) {
     for (let i = 0; i < 100 && wacht(); i++) { await new Promise(r => setTimeout(r, i < 20 ? 2000 : 5000)); if (!document.hidden) await laad(); }
