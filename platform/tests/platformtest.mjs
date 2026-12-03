@@ -365,7 +365,7 @@ r = await ouder('tA', { actie: 'extra', module: 'woordjes', aan: true }); ok(r.o
 r = await ouder('tA', { actie: 'status' }); gelijk([r.abonnement.extra, r.prijzen.extra.woordjes.maand], [['woordjes'], '1.50'], 'status toont extra en prijs');
 r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'woordjes' });
 ok(r.ok && r.link === 'https://groefsema1984.github.io/WoordjesopNiveau/?koppel=' + r.code, 'koppelcode + link voor Woordjes');
-r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'woordjescode werkt niet in de rekenapp');
+r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok && r.fout.includes('Deze code is voor Woordjes op Niveau'), 'woordjescode werkt niet in de rekenapp en de app zegt waarom (' + r.fout + ')');
 r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'woordjes' });
 r = await app('woordjes', { actie: 'koppel', code: r.code }, '10.0.0.1', 'https://groefsema1984.github.io'); ok(r.ok && r.toegang.ok, 'woordjes-app gekoppeld');
 const tokW = r.code;

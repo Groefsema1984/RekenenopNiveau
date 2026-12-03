@@ -82,6 +82,17 @@ export function tarief(pakket, plan, kinderen = 1, extra = []) {
   const naam = p.naam + ex.map(x => ' + ' + EXTRA[x].naam.replace(' op Niveau', '')).join('');
   return Object.assign({}, t, { bedrag: (centen / 100).toFixed(2), kinderen: n, pakket, pakketNaam: naam, apps: p.apps.concat(ex.map(x => EXTRA[x].app)), extra: ex });
 }
+// De apps die een ouder aanvinkt omzetten naar pakket + extra's. Rekenen + Taal samen is altijd het pakket 'combi'
+// (de staffel); anders is de eerste app (in de volgorde van APPS) het pakket en zijn de andere extra's. null als het niet kan.
+export function pakketUitApps(apps) {
+  const set = Array.isArray(apps) ? [...new Set(apps.map(String))] : [];
+  if (!set.length || set.some(a => !APPS.includes(a))) return null;
+  const r = set.includes('rekenen'), t = set.includes('taal');
+  const pakket = r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : APPS.find(a => set.includes(a) && PAKKETTEN[a]);
+  const extra = set.filter(a => !PAKKETTEN[pakket].apps.includes(a));
+  if (extra.some(a => !Object.prototype.hasOwnProperty.call(EXTRA, a))) return null;
+  return { pakket, extra: extra.sort() };
+}
 // alle bedragen die een termijn van dit pakket kan hebben (1 t/m 4 kinderen)
 // alle bedragen die een termijn van dit pakket kan hebben: 1 t/m 4 kinderen, met en zonder elk extra
 // (een termijn die net vóór het aan- of uitzetten van een extra is aangemaakt, blijft zo geldig)
@@ -95,7 +106,7 @@ export function mogelijkeBedragen(pakket, plan) {
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
 export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap'];
-export const VOORWAARDEN_VERSIE = '2026-12-01c';
+export const VOORWAARDEN_VERSIE = '2026-12-03';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;
