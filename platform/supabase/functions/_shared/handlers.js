@@ -148,6 +148,7 @@ export function ouderHandler(deps) {
       case 'weekoverzicht': return weekoverzicht(deps, wie);
       case 'nieuwe_codes':  return nieuweCodes(deps, wie);
       case 'beheer_codes':  return beheerCodes(deps, wie, d);
+      case 'beheer_vrij_account': return beheerVrijAccount(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -220,9 +221,28 @@ async function nieuweCodes(deps, wie) {
 }
 // beheer (Sander, met tweestapsverificatie): ouder is beide codes kwijt. Zoeken op het Mollie-klantnummer, dat de ouder
 // terugvindt in de bevestiging van Mollie of op het bankafschrift. De nieuwe codes stuurt Sander zelf terug.
+async function alleenBeheer(q, wie) {
+  if (wie.aal !== 'aal2' || !(await q('select 1 from public.beheerders where user_id = $1', [wie.id])).length) throw new Fout('Alleen voor beheer met tweestapsverificatie.', 403);
+}
+// beheer: een account zonder betaling met alle apps (master-account van Op Niveau, eigen gezin). Geen Mollie, geen incasso.
+async function beheerVrijAccount(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  await rem(q, 'vrij:' + wie.id, 10, 60);
+  const tot = d.tot ? new Date(String(d.tot) + 'T23:59:59Z') : new Date('2099-12-31T23:59:59Z');
+  if (isNaN(+tot) || +tot < +deps.nu()) throw new Fout('Kies een datum in de toekomst.');
+  const code = nieuweAccountcode(deps.rnd), reserve = nieuweAccountcode(deps.rnd);
+  const id = await deps.maakGebruiker(await accountInlog(code));
+  await q('insert into public.ouders(id, proef_gebruikt) values ($1, true) on conflict do nothing', [id]);
+  await q('insert into prive.herstelcodes(hash, ouder_id) values ($1,$2)', [await sha256(normaliseerAccountcode(reserve)), id]);
+  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'combi', 'jaar', 'actief', $2, $3)",
+    [id, tot, schoonExtra(Object.keys(EXTRA), 'combi')]);
+  await log(q, id, 'beheer_vrij_account', { door: wie.id, tot: +tot });
+  return { accountcode: code, reservecode: reserve, tot: +tot };
+}
 async function beheerCodes(deps, wie, d) {
   const q = deps.db.q;
-  if (wie.aal !== 'aal2' || !(await q('select 1 from public.beheerders where user_id = $1', [wie.id])).length) throw new Fout('Alleen voor beheer met tweestapsverificatie.', 403);
+  await alleenBeheer(q, wie);
   const klant = String(d.mollie_klant || '').trim();
   if (!/^cst_[A-Za-z0-9]{4,40}$/.test(klant)) throw new Fout('Vul een Mollie-klantnummer in (cst_…).');
   const o = (await q('select id from public.ouders where mollie_klant = $1', [klant]))[0];

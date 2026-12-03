@@ -52,6 +52,12 @@ async function codesVoorOuder(e) {
 (async function () {
   if (!LIVE) return toon('#nietLive');
   $('#fCodes').addEventListener('submit', codesVoorOuder);
+  $('#fVrij').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { const r = await functie('ouder', { actie: 'beheer_vrij_account', tot: $('#vTot').value || null });
+      const uit = $('#vUit'); uit.textContent = 'Accountcode: ' + r.accountcode + '  ·  reservecode: ' + r.reservecode; uit.classList.remove('verborgen'); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
   inlogFormulier(stap);
   $('#uitlog').onclick = async () => { await sb.auth.signOut(); location.reload(); };
   $('#sApps').innerHTML = SAPPS.map(a => `<label class="vink"><input type="checkbox" name="sApp" value="${a}"> ${a}</label>`).join('');

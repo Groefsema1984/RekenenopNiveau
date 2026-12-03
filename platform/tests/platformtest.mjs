@@ -620,6 +620,13 @@ ok(!(await ouder('tS1', { actie: 'beheer_codes', mollie_klant: klantB })).ok, 'b
 ok(!(await ouder('tB', { actie: 'beheer_codes', mollie_klant: klantB })).ok, 'een ouder kan geen codes van een ander maken');
 r = await ouder('tS2', { actie: 'beheer_codes', mollie_klant: klantB });
 ok(r.ok && (await q('select email from auth.users where id = $1', [B]))[0].email === (await accountInlog(r.accountcode)).email, 'beheer maakt nieuwe codes via het Mollie-klantnummer');
+// beheer: gratis account met alle apps (master, eigen gezin)
+ok(!(await ouder('tS1', { actie: 'beheer_vrij_account' })).ok && !(await ouder('tB', { actie: 'beheer_vrij_account' })).ok, 'alleen beheer met 2FA maakt een gratis account');
+r = await ouder('tS2', { actie: 'beheer_vrij_account' });
+{ const u = (await q('select id from auth.users where email = $1', [(await accountInlog(r.accountcode)).email]))[0];
+  const ab = u && (await q('select * from public.abonnementen where ouder_id = $1', [u.id]))[0];
+  ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok, 'gratis account: alle apps, zonder Mollie');
+  ok(!(await ouder('tS2', { actie: 'beheer_vrij_account', tot: '2020-01-01' })).ok, 'gratis account: geen datum in het verleden'); }
 // remmen
 for (let i = 0; i < 6; i++) await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1');
 ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 429, 'hooguit 5 nieuwe accounts per uur per adres');
