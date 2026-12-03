@@ -5,6 +5,7 @@ on: { push: { branches: [claude/diag-live] } }
 jobs:
   diag:
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with: { ref: claude/sessie-uitlog, path: nieuw }
@@ -21,6 +22,8 @@ jobs:
           const login=async()=>(await fetch(U+'/auth/v1/token?grant_type=password',{method:'POST',headers:H,body:JSON.stringify({email:'o'+h.slice(0,40)+'@ouder.op-niveau.nl',password:norm})})).json();
           const intrekken=async t=>(await fetch(U+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:K,authorization:'Bearer '+t}})).status;
           let fout=0;
+          const stop=async(w)=>{console.log('TIJDSLIMIET',w);console.log('testaccount verwijderen',(await post('/functions/v1/ouder',{actie:'verwijderen',bevestig:'VERWIJDER'},(await login()).access_token))[0]);process.exit(2);};
+          const lim=(p,w)=>Promise.race([p,new Promise((_,f)=>setTimeout(()=>f(new Error('hangt: '+w)),20000))]);
           for (const [naam,bt,versie] of [['webkit',webkit,'live'],['webkit',webkit,'nieuw'],['chromium',chromium,'nieuw']]) {
             const br=await bt.launch(); const pg=await br.newPage(); console.log('=====',naam,versie);
             if (versie==='nieuw') await pg.route(/op-niveau\.nl\/js\/(gedeeld|beheer)\.js/, async rt=>{ const f=new URL(rt.request().url()).pathname.split('/').pop(); await rt.fulfill({contentType:'application/javascript',body:(await import('fs')).readFileSync('nieuw/platform/site/js/'+f,'utf8')}); });
@@ -30,19 +33,19 @@ jobs:
             // 1) scholen ophalen met een sessie die de server al heeft afgesloten
             let A=await login(); await pg.evaluate(async s=>{await sb.auth.setSession(s);},{access_token:A.access_token,refresh_token:A.refresh_token});
             console.log(naam,'sessie A ingetrokken',await intrekken(A.access_token));
-            const melding=await pg.evaluate(async()=>{try{await functie('school?app=rekenen',{actie:'scholen'});return 'geen fout';}catch(e){return e.message;}});
+            const melding=await lim(pg.evaluate(async()=>{try{await functie('school?app=rekenen',{actie:'scholen'});return 'geen fout';}catch(e){return e.message;}}),'scholen').catch(e=>e.message);
             await pg.waitForTimeout(5000); await pg.waitForLoadState('networkidle');
             const na1=await pg.evaluate(()=>({inlog:!document.querySelector('#inlog').classList.contains('verborgen'),dash:!document.querySelector('#dash').classList.contains('verborgen'),opslag:!!localStorage.getItem('opniveau-ouder')}));
             console.log(naam,'scholen:',melding,'| daarna',JSON.stringify(na1)); if(!na1.inlog||na1.opslag) fout++;
             // 2) Uitloggen-knop met een sessie die de server al heeft afgesloten
             const C=await login(); await pg.evaluate(async s=>{await sb.auth.setSession(s); document.querySelector('#uitlog').classList.remove('verborgen');},{access_token:C.access_token,refresh_token:C.refresh_token});
             console.log(naam,'sessie C ingetrokken',await intrekken(C.access_token));
-            await pg.click('#uitlog'); await pg.waitForTimeout(4000); await pg.waitForLoadState('networkidle');
+            await lim(pg.click('#uitlog',{noWaitAfter:true}),'klik').catch(e=>console.log(e.message)); await pg.waitForTimeout(4000); await pg.waitForLoadState('networkidle');
             const na2=await pg.evaluate(()=>({inlog:!document.querySelector('#inlog').classList.contains('verborgen'),uitlogKnop:!document.querySelector('#uitlog').classList.contains('verborgen'),opslag:!!localStorage.getItem('opniveau-ouder')}));
             console.log(naam,'na Uitloggen',JSON.stringify(na2)); if(!na2.inlog||na2.opslag) fout++;
             // 3) Uitloggen-knop met een geldige sessie
             const D=await login(); await pg.evaluate(async s=>{await sb.auth.setSession(s); document.querySelector('#uitlog').classList.remove('verborgen');},{access_token:D.access_token,refresh_token:D.refresh_token});
-            await pg.click('#uitlog'); await pg.waitForTimeout(4000);
+            await lim(pg.click('#uitlog',{noWaitAfter:true}),'klik').catch(e=>console.log(e.message)); await pg.waitForTimeout(4000);
             const na3=await pg.evaluate(()=>({inlog:!document.querySelector('#inlog').classList.contains('verborgen'),opslag:!!localStorage.getItem('opniveau-ouder')}));
             console.log(naam,'na Uitloggen (geldige sessie)',JSON.stringify(na3)); if(!na3.inlog||na3.opslag) fout++;
             await br.close();
@@ -50,4 +53,4 @@ jobs:
           console.log('testaccount verwijderen',(await post('/functions/v1/ouder',{actie:'verwijderen',bevestig:'VERWIJDER'},(await login()).access_token))[0]);
           console.log(fout?'MISLUKT: '+fout:'ALLES GOED'); process.exit(fout?1:0);
           JS
-          node t.mjs
+          timeout 300 node t.mjs
