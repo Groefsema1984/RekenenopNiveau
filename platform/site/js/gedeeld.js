@@ -26,6 +26,8 @@ async function functie(naam, body) {
     body: JSON.stringify(body),
   });
   const j = await r.json().catch(() => ({ ok: false, fout: 'Geen geldig antwoord van de server (' + r.status + ')' }));
+  // sessie is bij de server niet meer geldig (bv. elders uitgelogd): alleen hier uitloggen; daarna toont de pagina het inlogscherm
+  if (r.status === 401) { try { await sb.auth.signOut({ scope: 'local' }); } catch (_) { /* toch doorgaan */ } setTimeout(() => location.reload(), 2500); }
   if (!j.ok) throw new Error(j.fout || 'Er ging iets mis.');
   return j;
 }

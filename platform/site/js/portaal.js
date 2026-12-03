@@ -358,7 +358,10 @@ async function overstappen() {
     const codes = await functie('ouder', { actie: 'nieuwe_codes' });
     melding('We gebruiken geen e-mailadressen meer. U logt voortaan in met deze accountcode. Uw e-mailadres is verwijderd.', false, 9000);
     toonCodes(codes, async () => { await sb.auth.signOut(); await logInMetCode(codes.accountcode); await laad(); });
-  } catch (e) { await sb.auth.signOut(); await laad(); melding(e.message, true, 10000); }   // bv. een beheeraccount: niet omzetten, uitloggen
+  } catch (e) {
+    // bv. een beheeraccount: niet omzetten en NIET uitloggen (dat zou ook de sessie in beheer.html beëindigen); alleen een uitleg tonen
+    toon('#portaal', false); melding(e.message, true, 15000);
+  }
 }
 async function nieuweCodes() {
   if (!confirm('Nieuwe codes maken? De oude accountcode en reservecode werken daarna niet meer.')) return;
@@ -385,7 +388,7 @@ async function verwijder() {
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
   $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
   inlogFormulier(laad);
-  $('#uitlog').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  $('#uitlog').onclick = async () => { try { const { error } = await sb.auth.signOut(); if (error) await sb.auth.signOut({ scope: 'local' }); } catch (_) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); } location.reload(); };
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);
   $('#kindAnnuleer').onclick = () => toon('#fKind', false);
   $('#fKind').addEventListener('submit', bewaarKind);
