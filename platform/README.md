@@ -5,7 +5,8 @@ Ouders sluiten via de basissite (taalenrekenenopniveau.nl) een abonnement af voo
 - **Proef:** 7 dagen gratis. Bij de start een iDEAL-betaling van €0,01 (rekeningcontrole); die legt de machtiging voor automatische incasso vast.
 - **Daarna:** één programma (Rekenen of Taal) €2,50 per maand of €20 per jaar; combinatie Rekenen + Taal €4 per maand of €35 per jaar. Prijs geldt per kind, met gezinskorting: 2e kind 20%, 3e 30%, 4e 40% korting (`GEZINSKORTING` in regels.js). Kind erbij of eraf past het Mollie-abonnement direct aan (vanaf de volgende afschrijving). Jaar: opzeggen kan altijd, geen terugbetaling. Via SEPA-incasso door Mollie. Opzeggen met één knop. Bedragen staan in `PRIJZEN` (regels.js) en in `beheer_overzicht` (mrr) in de migratie.
 - **Gezin:** één abonnement voor hooguit 4 kinderen; kinderen toevoegen/verwijderen gaat via de functie `ouder` (kind_toevoegen, kind_verwijderen). Wisselen van pakket = opzeggen en opnieuw starten (de nieuwe periode sluit aan).
-- **Kind:** heeft geen e-mail of wachtwoord. De ouder maakt een koppelcode (8 tekens, 15 minuten geldig, één keer bruikbaar) en het apparaat krijgt een eigen sleutel die de ouder kan intrekken.
+- **Ouder:** logt in met een accountcode (16 tekens). Bij het aanmelden krijgt de ouder ook een reservecode; die logt niet in, maar vervangt beide codes als de accountcode kwijt is. Geen naam, e-mailadres of wachtwoord. Supabase Auth krijgt een afgeleid adres (`o<hash>@ouder.op-niveau.nl`, zie `accountInlog` in regels.js). Oude accounts met een e-mailadres stappen bij de eerste inlog over (`nieuwe_codes`). Beheer kan nieuwe codes maken op Mollie-klantnummer (`beheer_codes`).
+- **Kind:** heeft een bijnaam (hooguit 20 tekens), geen e-mail of wachtwoord. De ouder maakt een koppelcode (8 tekens, 15 minuten geldig, één keer bruikbaar) en het apparaat krijgt een eigen sleutel die de ouder kan intrekken.
 
 **Status: gebouwd en getest, nog niet live.** In de apps staat `GEZIN.url` leeg (src/gezin.js), en in de site staat `config.js` leeg. Zolang dat zo is, ziet niemand iets van de ouderomgeving en werken de apps precies zoals nu.
 
@@ -13,7 +14,7 @@ Ouders sluiten via de basissite (taalenrekenenopniveau.nl) een abonnement af voo
 
 ```
 ouder (browser)  ── taalenrekenenopniveau.nl (platform/site, statisch)
-   │  inloggen met e-mailcode (Supabase Auth)
+   │  inloggen met accountcode (Supabase Auth, afgeleid adres)
    │  eigen kinderen/voortgang lezen ── Supabase database (Ierland, EU), Row Level Security
    └─ functie "ouder": abonnement starten/opzeggen, koppelcode, export, account wissen
                            │
@@ -66,7 +67,7 @@ Sinds 3-12-2026 kunnen scholen op hetzelfde EU-platform als de ouders, in plaats
 ## Beveiliging in het kort
 
 - Row Level Security op elke tabel. Een ouder kan alleen eigen kinderen lezen/toevoegen/wijzigen/wissen (alleen naam en groep). Abonnementen, betalingen en apparaten schrijft alleen de server.
-- Geen geheimen leesbaar in de database: koppelcodes en apparaatsleutels staan er alleen als SHA-256-hash; e-mailadressen van oud-proefgebruikers als HMAC.
+- Geen geheimen leesbaar in de database: koppelcodes en apparaatsleutels staan er alleen als SHA-256-hash; e-mailadressen van oud-proefgebruikers (alleen oude accounts) als HMAC; reservecodes als SHA-256-hash. Geen weekmail meer: het weekoverzicht staat in het portaal.
 - Webhook: Mollie stuurt alleen een id; de server haalt de betaling zelf op en controleert klant, bedrag en valuta. Herhaalde webhooks doen niets dubbel.
 - Snelheidsbeperking op koppelen (10 per kwartier per adres) en op starten/koppelcodes per ouder.
 - Alleen verzoeken vanaf de eigen domeinen (CORS-lijst); strenge Content-Security-Policy, geen externe scripts (supabase-js zelf gehost), geen trackers.

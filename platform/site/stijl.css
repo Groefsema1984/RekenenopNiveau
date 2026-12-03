@@ -162,3 +162,7 @@ footer .voetmerk{height:30px;width:auto}
 .on-sociaal svg{display:block;width:18px;height:18px}
 @media print{.on-sociaal{display:none}}
 details.wijzig{border:1px solid var(--lijn);border-radius:12px;padding:12px 16px;margin:10px 0;background:var(--bg)}details.wijzig summary{cursor:pointer;min-height:32px;display:list-item}details.wijzig[open] summary{margin-bottom:8px}
+
+/* accountcode en reservecode: bewaren of afdrukken (alleen deze kaart op papier) */
+.codeskaart .code{font:800 24px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:10px 14px;border-radius:10px;background:var(--bg);display:inline-block;margin:4px 0 8px;user-select:all}
+@media print{body.codesprint *{visibility:hidden}body.codesprint #codesKaart,body.codesprint #codesKaart *{visibility:visible}body.codesprint #codesKaart{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}.geenprint{display:none!important}}

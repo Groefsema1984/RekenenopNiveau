@@ -191,3 +191,21 @@ export function schoonStaat(s) {
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
   return o;
 }
+
+// ---------- ouderaccount zonder e-mailadres: inloggen met een accountcode ----------
+// De accountcode (16 tekens) is het enige wat de ouder nodig heeft. Supabase Auth krijgt een kunstmatig
+// inlogadres dat uit de code is afgeleid (een hash, geen echt e-mailadres; er gaat nooit mail naartoe) en de code als wachtwoord.
+// Dezelfde berekening staat in de website (site/js/gedeeld.js, accountInlog).
+export const ACCOUNT_DOMEIN = 'ouder.op-niveau.nl';
+export function nieuweAccountcode(rnd = crypto.getRandomValues.bind(crypto)) {
+  const b = rnd(new Uint8Array(32)); let s = '';
+  for (let i = 0; s.length < 16; i++) { if (i >= b.length) return nieuweAccountcode(rnd); const v = b[i]; if (v < 248) s += ALFABET[v % 31]; }
+  return s.match(/.{4}/g).join('-');
+}
+export function normaliseerAccountcode(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+export const isAccountcode = c => /^[A-HJKMNP-Z2-9]{16}$/.test(normaliseerAccountcode(c));
+export async function accountInlog(code) {
+  const n = normaliseerAccountcode(code);
+  return { email: 'o' + (await sha256('opniveau-ouder:' + n)).slice(0, 40) + '@' + ACCOUNT_DOMEIN, password: n };
+}
+export const isAccountAdres = email => String(email || '').toLowerCase().endsWith('@' + ACCOUNT_DOMEIN);

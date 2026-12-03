@@ -6,7 +6,8 @@ let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) { goed++; console.log('✓ ' + t); } else { fouten++; console.log('✗ ' + t); } };
 
 const SB = 'https://test.supabase.co';
-const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: 'ouder@voorbeeld.nl', aud: 'authenticated', role: 'authenticated' };
+const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: '', aud: 'authenticated', role: 'authenticated' };
+const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456-789A' };
 const st = { kinderen: [], abonnement: null, toegang: { ok: false }, proefMogelijk: true, verzoeken: [] };
 const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' } }, korting: [0, 0.2, 0.3, 0.4] }, voorwaarden: '2026-12-01b' });
 
@@ -20,15 +21,21 @@ await page.route(SB + '/**', async r => {
   const u = new URL(r.request().url()), m = r.request().method(), body = r.request().postData();
   const json = (b, s = 200) => r.fulfill({ status: s, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(b) });
   st.verzoeken.push(m + ' ' + u.pathname);
-  if (u.pathname === '/auth/v1/otp') return json({});
-  if (u.pathname === '/auth/v1/verify') return json({ access_token: 'h.' + Buffer.from(JSON.stringify({ sub: gebruiker.id, exp: 9999999999 })).toString('base64url') + '.s', token_type: 'bearer', expires_in: 3600, expires_at: 9999999999, refresh_token: 'r', user: gebruiker });
+  const sessie = () => json({ access_token: 'h.' + Buffer.from(JSON.stringify({ sub: gebruiker.id, exp: 9999999999 })).toString('base64url') + '.s', token_type: 'bearer', expires_in: 3600, expires_at: 9999999999, refresh_token: 'r', user: gebruiker });
+  if (u.pathname === '/auth/v1/otp') { st.otp = JSON.parse(body); return json({}); }
+  if (u.pathname === '/auth/v1/verify') { gebruiker.email = 'ouder@voorbeeld.nl'; return sessie(); }
+  if (u.pathname === '/auth/v1/token') { const b = JSON.parse(body); st.inlog = b; return b.password === CODES.accountcode.replace(/-/g, '') && /^o[0-9a-f]{40}@ouder\.op-niveau\.nl$/.test(b.email) ? (gebruiker.email = b.email, sessie()) : json({ error: 'invalid_grant', error_description: 'Invalid login credentials' }, 400); }
   if (u.pathname === '/auth/v1/logout') return r.fulfill({ status: 204 });
   if (u.pathname === '/functions/v1/ouder') {
     const d = JSON.parse(body);
+    st.acties = (st.acties || []).concat(d.actie);
+    if (d.actie === 'account_maken') { st.zonderInlog = !r.request().headers().authorization; return json(Object.assign({ ok: true }, CODES)); }
+    if (d.actie === 'nieuwe_codes') return json(Object.assign({ ok: true }, CODES));
+    if (d.actie === 'weekoverzicht') return json({ ok: true, kinderen: st.kinderen.map(k => ({ id: k.id, bijnaam: k.bijnaam, apps: [{ app: 'rekenen', cijfers: { opgaven: 40, goed: 30, pGoed: 75, minuten: 25, dagen: 3, niveau: 6, gehaald: [] } }] })) });
     if (d.actie === 'status') return json(status());
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/test' }); }
     if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: st.koppelVerloopt || Date.now() + 9e5 });
-    if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, naam: d.naam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
+    if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, bijnaam: d.bijnaam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
     if (d.actie === 'extra') { st.extraVerzoek = d; st.abonnement.extra = d.aan ? [...new Set((st.abonnement.extra || []).concat(d.module))].sort() : (st.abonnement.extra || []).filter(x => x !== d.module); return json({ ok: true, abonnement: { extra: st.abonnement.extra }, prijs: '1.00' }); }
     if (d.actie === 'apps') { st.appsVerzoek = d; const r = d.apps.includes('rekenen'), t = d.apps.includes('taal'); st.abonnement.pakket = r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : d.apps[0]; st.abonnement.extra = d.apps.filter(a => !['rekenen', 'taal'].includes(a) || (st.abonnement.pakket !== 'combi' && a !== st.abonnement.pakket)).filter(a => a !== st.abonnement.pakket).sort(); return json({ ok: true, abonnement: { wijziging: null, betaald_tot: st.abonnement.betaald_tot }, prijs: '1.00' }); }
     if (d.actie === 'termijn') { st.termijnVerzoek = d; st.abonnement.plan = d.plan; return json({ ok: true, abonnement: { plan: d.plan, wijziging: null, betaald_tot: st.abonnement.betaald_tot }, prijs: d.plan === 'jaar' ? '63.00' : '7.20' }); }
@@ -65,10 +72,13 @@ try {
   await page.uncheck('input[name=kExtra][value=woordjes]'); await page.check('input[name=kExtra][value=engels]');
   ok((await overzicht()).includes('Alleen Taal + Engels, per jaar, 1 kind') && (await overzicht()).includes('€40 per jaar') && /extra=engels/.test(page.url()), 'aanmelden: Engels erbij, €20 + €20 = €40 per jaar');
   await page.uncheck('input[name=kExtra][value=engels]'); await page.check('input[name=kExtra][value=woordjes]');
-  await page.fill('#email', 'ouder@voorbeeld.nl'); await page.click('#fMail button[type=submit]');
-  await page.waitForSelector('#fCode:not(.verborgen)'); ok(true, 'code gevraagd');
-  await page.fill('#otp', '123456'); await page.click('#fCode button[type=submit]');
+  ok(await page.isHidden('#email') && !(await page.textContent('#aanmeldUitleg')).includes('e-mailadres in'), 'aanmelden vraagt geen e-mailadres');
+  await page.click('#maakAccount'); await page.waitForSelector('#codesKaart:not(.verborgen)');
+  ok(st.zonderInlog && (await page.textContent('#cAccount')) === CODES.accountcode && (await page.textContent('#cReserve')) === CODES.reservecode, 'account gemaakt: accountcode en reservecode getoond');
+  ok(await page.isDisabled('#cVerder'), 'pas verder als de codes bewaard zijn');
+  await page.check('#cBewaard'); await page.click('#cVerder');
   await page.waitForSelector('#portaal:not(.verborgen)');
+  ok(st.inlog && st.inlog.password === 'ABCDEFGHJKMNPQRS' && !/@voorbeeld/.test(st.inlog.email), 'ingelogd met de accountcode (afgeleid inlogadres, geen e-mailadres)');
   await page.waitForSelector('#startKnop');
   ok(await page.isDisabled('#startKnop') && (await page.textContent('#stapLijst')).includes('Kind toevoegen'), 'eerst een kind toevoegen, dan pas starten');
   await kindErbij('Mila', 'groep 5');
@@ -89,6 +99,9 @@ try {
   st.toegang = { ok: true, status: 'proef' }; st.proefMogelijk = false;
   await page.goto('http://127.0.0.1:8766/account.html?betaling=terug');
   await page.waitForSelector('#abonnement .status.ok');
+  await page.waitForSelector('#weekoverzicht h3');
+  ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 minuten, 40 opgaven, 75% goed'), 'weekoverzicht in het portaal');
+  ok(!(await page.$('#weekmail')), 'geen weekmail meer');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €63 per jaar voor 2 kinderen'), 'proef, pakket en gezinsprijs getoond');
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');
   await page.click('[data-koppel="k0"][data-app="rekenen"]'); await page.waitForSelector('#koppelKaart:not([hidden])');
@@ -99,7 +112,7 @@ try {
   delete st.koppelVerloopt;
   ok((await page.textContent('#kpNieuw')) === 'Nieuwe code maken', 'verlopen code: knop voor een nieuwe code');
 
-  st.kinderen.push({ id: 'k9', naam: '<img src=x onerror=alert(1)>', groep: 'groep 3' });
+  st.kinderen.push({ id: 'k9', bijnaam: '<img src=x onerror=alert(1)>', groep: 'groep 3' });
   await page.reload(); await page.waitForSelector('text=Mila');
   ok(!(await page.$('#kinderen img')), 'naam wordt niet als HTML uitgevoerd');
   const breed = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
@@ -136,6 +149,24 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok((await page.textContent('#abonnement')).includes('niet terugbetaald'), 'bij opzeggen jaar: geen terugbetaling vermeld');
   await page.waitForSelector('text=U heeft opgezegd');
   ok(true, 'opzeggen werkt');
+  // opnieuw inloggen met de accountcode, en een verkeerde code
+  await page.click('#uitlog'); await page.waitForSelector('#inlog:not(.verborgen)');
+  await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#fAccount:not(.verborgen)');
+  await page.fill('#acode', 'abcd efgh jkmn pqrx'); await page.click('#fAccount button[type=submit]'); await page.waitForSelector('.melding.fout');
+  ok((await page.textContent('.melding.fout')).includes('klopt niet'), 'verkeerde accountcode geweigerd');
+  await page.fill('#acode', 'abcd efgh jkmn pqrs'); await page.click('#fAccount button[type=submit]'); await page.waitForSelector('#portaal:not(.verborgen)');
+  ok(true, 'inloggen met de accountcode (kleine letters en spaties mogen)');
+  // oud account met e-mailadres: na inloggen meteen overstappen op een accountcode
+  await page.click('#uitlog'); await page.waitForSelector('#inlog:not(.verborgen)');
+  await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#oudInlog:not(.verborgen)');
+  await page.click('#oudInlog summary'); await page.fill('#email', 'ouder@voorbeeld.nl'); await page.click('#fMail button[type=submit]');
+  await page.waitForSelector('#fCode:not(.verborgen)');
+  ok(st.otp && st.otp.create_user === false, 'oud account: geen nieuw account met een e-mailadres');
+  st.acties = []; await page.fill('#otp', '123456'); await page.click('#fCode button[type=submit]');
+  await page.waitForSelector('#codesKaart:not(.verborgen)');
+  ok(st.acties.includes('nieuwe_codes') && await page.isHidden('#portaal'), 'oud account: eerst overstappen op een accountcode');
+  await page.check('#cBewaard'); await page.click('#cVerder'); await page.waitForSelector('#portaal:not(.verborgen)');
+  ok(/@ouder\.op-niveau\.nl$/.test(gebruiker.email), 'daarna ingelogd met de nieuwe accountcode');
 } finally { await browser.close(); }
 console.log(`\nOuderportaal: ${goed} goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);
