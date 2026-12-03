@@ -10,7 +10,7 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, EXTRA_STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, EXTRA_STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
 } from './regels.js';
@@ -172,6 +172,8 @@ async function status(deps, wie) {
     aankopen: await aankopenVan(q, wie.id, deps.nu()),
     voorwaarden: VOORWAARDEN_VERSIE,
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
+    // pakket Compleet: Typen gaat pas open na de bedenktijd
+    typenVanaf: await (async () => { const t = ab && ab.pakket === 'compleet' ? await toegangOuder(q, deps, wie.id, 'typen') : null; return t && t.vanaf ? new Date(t.vanaf).toISOString() : null; })(),
     // oud account met een e-mailadres: het portaal vraagt de ouder eerst een accountcode te maken
     accountcode: isAccountAdres(wie.email),
   };
@@ -437,7 +439,7 @@ function volgendVan(ab) {
   return huidigVan(ab);
 }
 const zelfdeKeuze = (a, b) => a.pakket === b.pakket && a.plan === b.plan && a.extra.join(',') === b.extra.join(',');
-const appsVanKeuze = k => tarief(k.pakket, k.plan, 1, k.extra).apps;
+const appsVanKeuze = k => PAKKETTEN[k.pakket].apps.concat(schoonExtra(k.extra, k.pakket).map(x => EXTRA[x].app));
 async function wijzigbaar(q, deps, ouder) {
   const ab = await abonnementVan(q, ouder);
   if (ab && ab.status === 'achterstand') throw new Fout('De laatste betaling is niet gelukt. Betaal eerst opnieuw met iDEAL; daarna kunt u uw abonnement wijzigen.', 409);
@@ -452,10 +454,11 @@ const wijzigAntwoord = async (q, ouder, prijs) => {
 
 // Welke apps wil de ouder (vanaf nu of vanaf de volgende afschrijving)? `d.apps`: bijv. ['rekenen', 'taal', 'topo']
 async function appsWijzigen(deps, wie, d) {
-  const q = deps.db.q, keuze = pakketUitApps(d.apps);
-  if (!keuze) throw new Fout('Kies minstens één app.');
+  const q = deps.db.q;
+  if (!pakketUitApps(d.apps)) throw new Fout('Kies minstens één app.');
   await rem(q, 'wijzig:' + wie.id, 20, 60);
-  return appsNaar(deps, q, await wijzigbaar(q, deps, wie.id), keuze);
+  const ab = await wijzigbaar(q, deps, wie.id);
+  return appsNaar(deps, q, ab, pakketUitApps(d.apps, volgendVan(ab).plan));
 }
 // Oude knop "Topo erbij / Topo stoppen": één app aan of uit bij wat er volgende periode is
 async function extraWijzigen(deps, wie, d) {
@@ -465,7 +468,7 @@ async function extraWijzigen(deps, wie, d) {
   const ab = await wijzigbaar(q, deps, wie.id), v = volgendVan(ab), apps = appsVanKeuze(v);
   if (aan && apps.includes(EXTRA[module].app) && PAKKETTEN[v.pakket].apps.includes(EXTRA[module].app)) throw new Fout('Deze module zit al in uw pakket.');
   const nieuw = aan ? apps.concat(EXTRA[module].app) : apps.filter(a => a !== EXTRA[module].app);
-  const keuze = pakketUitApps(nieuw);
+  const keuze = pakketUitApps(nieuw, v.plan);
   if (!keuze) throw new Fout('Er moet minstens één app overblijven. Wilt u stoppen, zeg dan het abonnement op.');
   return appsNaar(deps, q, ab, keuze);
 }
@@ -475,7 +478,7 @@ async function appsNaar(deps, q, ab, keuze) {
   if (zelfdeKeuze(nieuwVolgend, volgend)) return wijzigAntwoord(q, ouder, ab.bedrag == null ? null : Number(ab.bedrag).toFixed(2));
   // wat er nu te gebruiken is: in de proefweek precies de keuze; daarna wat er al was plus wat erbij komt (wat eraf gaat, blijft tot de volgende afschrijving)
   const nu = ab.status === 'proef' ? Object.assign({}, nieuwVolgend, { plan: huidig.plan })
-    : Object.assign(pakketUitApps([...new Set(appsVanKeuze(huidig).concat(appsVanKeuze(nieuwVolgend)))]), { plan: huidig.plan });
+    : Object.assign(pakketUitApps([...new Set(appsVanKeuze(huidig).concat(appsVanKeuze(nieuwVolgend)))], huidig.plan), { plan: huidig.plan });
   nu.extra = schoonExtra(nu.extra, nu.pakket);
   // per jaar al betaald: de rest van het jaar voor de app(s) erbij meteen bijbetalen via de incasso
   let bij = null;
@@ -540,6 +543,7 @@ async function termijnWijzigen(deps, wie, d) {
   await rem(q, 'wijzig:' + wie.id, 20, 60);
   const ab = await wijzigbaar(q, deps, wie.id), huidig = huidigVan(ab), volgend = volgendVan(ab);
   if (volgend.plan === plan) return wijzigAntwoord(q, wie.id, ab.bedrag == null ? null : Number(ab.bedrag).toFixed(2));
+  if (!PRIJZEN[volgend.pakket][plan]) throw new Fout('Het pakket Compleet kan alleen per jaar. Wilt u per maand betalen, haal dan eerst Typen eraf bij "Apps erbij of eraf".', 409);
   const nieuw = Object.assign({}, volgend, { plan });
   const t = tarief(nieuw.pakket, plan, await aantalKinderen(q, wie.id), nieuw.extra);
   const klant = (await q('select mollie_klant from public.ouders where id = $1', [wie.id]))[0].mollie_klant;
@@ -570,7 +574,15 @@ async function aankopenVan(q, ouder, nu) {
 }
 // toegang van een ouder tot een app: via het abonnement, of anders via een geldige aankoop
 async function toegangOuder(q, deps, ouder, app) {
-  const t = toegang(await abonnementVan(q, ouder), deps.nu(), app);
+  const ab = await abonnementVan(q, ouder), t = toegang(ab, deps.nu(), app);
+  if (t.ok && app === 'typen' && ab.pakket === 'compleet') {
+    // in Compleet gaat Typen pas open na de bedenktijd (Sander 3-12); een losse aankoop opent hem wel meteen
+    const d = await aanmeldDatum(q, ouder), vanaf = d ? plusDagen(d, TYPEN_NA_DAGEN) : null;
+    if (vanaf && +vanaf > +deps.nu()) {
+      const k = (await aankopenVan(q, ouder, deps.nu())).find(a => a.app === app);
+      return k ? { ok: true, status: 'gekocht', tot: +new Date(k.tot) } : { ok: false, status: 'typen_na_bedenktijd', tot: null, vanaf: +vanaf };
+    }
+  }
   if (t.ok || !app) return t;
   const k = (await aankopenVan(q, ouder, deps.nu())).filter(a => a.app === app).sort((a, b) => +new Date(b.tot) - +new Date(a.tot))[0];
   return k ? { ok: true, status: 'gekocht', tot: +new Date(k.tot) } : t;
@@ -623,6 +635,7 @@ async function koppelcode(deps, wie, d) {
   const kind = (await q('select id from public.kinderen where id = $1 and ouder_id = $2', [String(d.kind || ''), wie.id]).catch(() => []))[0];
   if (!kind) throw new Fout('Dit kind hoort niet bij jouw account.', 404);
   const t = await toegangOuder(q, deps, wie.id, d.app);
+  if (t.status === 'typen_na_bedenktijd') throw new Fout(`Typen gaat in het pakket Compleet open op ${new Date(t.vanaf).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' })}, na de bedenktijd van 14 dagen.`, 402);
   if (!t.ok) throw new Fout(t.status === 'niet_in_pakket' ? 'Dit programma zit niet in je pakket.' : 'Start eerst je abonnement of proefperiode.', 402);
   await rem(q, 'koppelcode:' + wie.id, 20, 60);
   if (await aantalApparaten(q, kind.id, d.app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld voor dit kind. Ontkoppel eerst een apparaat dat niet meer gebruikt wordt.`, 409);

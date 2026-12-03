@@ -9,7 +9,7 @@ const SB = 'https://test.supabase.co';
 const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: '', aud: 'authenticated', role: 'authenticated' };
 const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456-789A' };
 const st = { kinderen: [], abonnement: null, toegang: { ok: false }, proefMogelijk: true, verzoeken: [] };
-const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], voorwaarden: '2026-12-01b' });
+const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' }, compleet: { jaar: '50.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], voorwaarden: '2026-12-01b' });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
@@ -69,6 +69,10 @@ try {
   ok(await page.isHidden('#kExtraRij') && await page.isVisible('#kExtraRijEngels') && (await overzicht()).includes('Alleen Woordjes, per jaar, 1 kind') && (await overzicht()).includes('€12 per jaar'), 'aanmelden: Alleen Woordjes €12 per jaar, zonder "erbij"');
   await page.click('label:has(input[name=kPakket][value=engels])');
   ok(await page.isHidden('#kExtraRijEngels') && (await overzicht()).includes('Alleen Engels + Woordjes, per jaar, 1 kind') && (await overzicht()).includes('€32 per jaar'), 'aanmelden: Alleen Engels (€20) + Woordjes (€12), zonder "Engels erbij"');
+  await page.click('label:has(input[name=kPakket][value=compleet])');
+  ok(await page.isChecked('input[name=kPlan][value=jaar]') && (await page.textContent('[data-prijs=compleet]')).includes('€50') && (await overzicht()).includes('Compleet (Rekenen, Taal, Topo en Typen) + Woordjes, per jaar'), 'aanmelden: Compleet zet per jaar aan, €50 per jaar');
+  await page.click('label:has(input[name=kPlan][value=maand])');
+  ok(await page.isChecked('input[name=kPlan][value=jaar]'), 'aanmelden: Compleet blijft per jaar');
   await page.click('label:has(input[name=kPakket][value=taal])');
   await page.uncheck('input[name=kExtra][value=woordjes]'); await page.check('input[name=kExtra][value=engels]');
   ok((await overzicht()).includes('Alleen Taal + Engels, per jaar, 1 kind') && (await overzicht()).includes('€40 per jaar') && /extra=engels/.test(page.url()), 'aanmelden: Engels erbij, €20 + €20 = €40 per jaar');
@@ -87,6 +91,10 @@ try {
   const ab1 = await page.textContent('#abonnement');
   ok(ab1.includes('7 dagen gratis') && ab1.includes('€4 per maand') && ab1.includes('€35 per jaar') && ab1.includes('het eerste jaar niet terug'), 'gratis proefweek, combiprijs en jaarvoorwaarde zichtbaar');
   ok(await page.isChecked('input[name=pakket][value=taal]') && await page.isChecked('input[name=plan][value=jaar]'), 'keuze van de prijzenpagina staat al aangevinkt');
+  await page.check('input[name=pakket][value=compleet]');
+  ok(await page.isDisabled('input[name=plan][value=maand]') && await page.isChecked('input[name=plan][value=jaar]'), 'portaal: Compleet alleen per jaar');
+  await page.check('input[name=pakket][value=taal]');
+  ok(!(await page.isDisabled('input[name=plan][value=maand]')), 'portaal: ander pakket weer per maand mogelijk');
   await kindErbij('Tim', 'groep 3');
   ok((await page.textContent('#abonnement')).includes('€7,20 per maand') && (await page.textContent('#abonnement')).includes('2 kinderen'), 'gezinskorting: 2 kinderen combi €7,20 per maand');
   await page.click('#startKnop'); await page.waitForSelector('.melding');

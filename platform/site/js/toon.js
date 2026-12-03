@@ -5,6 +5,7 @@
 function zichtbaar(id) {
   const t = (window.OPNIVEAU || {}).toon;
   if (!Array.isArray(t)) return true;
+  // 'compleet' staat los in de lijst: Typen is dan alleen in Compleet te krijgen, niet los als abonnement
   return id === 'combi' ? t.includes('rekenen') && t.includes('taal') : t.includes(id);
 }
 document.querySelectorAll('[data-toon]').forEach(e => { if (!zichtbaar(e.dataset.toon)) e.remove(); });
