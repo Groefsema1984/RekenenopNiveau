@@ -72,7 +72,8 @@
       : 'U betaalt elke maand en kunt elke maand opzeggen.';
     if (pakket === 'compleet') document.getElementById('planUitleg').textContent += ' Compleet kan alleen per jaar. Typen gaat open na de bedenktijd van 14 dagen.';
     if (typeof KEUZE !== 'undefined') { Object.assign(KEUZE, { pakket, plan, n, extra }); try { sessionStorage.setItem('opniveau-keuze', JSON.stringify(KEUZE)); } catch (e) {} }
-    try { history.replaceState(null, '', `account.html?aanmelden=1&pakket=${pakket}&plan=${plan}&n=${n}${extra.length ? '&extra=' + extra.join(',') : ''}`); } catch (e) {}
+    // alleen op het aanmeldscherm de keuze in het adres zetten (niet bij inloggen of terugkomen van iDEAL: dan leest het portaal het adres nog)
+    if (q.has('aanmelden')) try { history.replaceState(null, '', `account.html?aanmelden=1&pakket=${pakket}&plan=${plan}&n=${n}${extra.length ? '&extra=' + extra.join(',') : ''}${q.get('kopen') === 'typen' ? '&kopen=typen' : ''}`); } catch (e) {}
   }
   f.addEventListener('change', teken);
   f.addEventListener('submit', e => e.preventDefault());

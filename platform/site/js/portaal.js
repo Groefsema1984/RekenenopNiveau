@@ -18,6 +18,8 @@ const EXTRA_INFO = {
 };
 const PER = { maand: 'per maand', jaar: 'per jaar' };
 let ST = null, KIND_BEWERK = null, extraTekstNu = null;
+// het adres bij het openen (prijzen.js kan het daarna aanpassen)
+const START = new URLSearchParams(location.search);
 // de keuze van de prijzenpagina (pakket en termijn) onthouden we tot het aanmelden klaar is
 const KEUZE = (() => {
   const q = new URLSearchParams(location.search), k = {};
@@ -426,12 +428,12 @@ async function verwijder() {
 (async function () {
   if (!LIVE) { toon('#nietLive'); return; }
   $('#kGroep').innerHTML = '<option value="">Kies…</option>' + GROEPEN.map(g => `<option>${g}</option>`).join('');
-  const aanmelden = new URLSearchParams(location.search).has('aanmelden');
+  const aanmelden = START.has('aanmelden');
   $('#inlogKop').textContent = aanmelden ? 'Aanmelden' : 'Inloggen';
   toon('#aanmeldUitleg', aanmelden); toon('#aanmeldVervolg', aanmelden); toon('#inlogUitleg', !aanmelden);
   toon('#fAccount', !aanmelden); toon('#herstelBlok', !aanmelden); toon('#oudInlog', !aanmelden);
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
-  $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : `Nog geen account? <a href="account.html?aanmelden=1${new URLSearchParams(location.search).get('kopen') === 'typen' ? '&amp;kopen=typen' : ''}">Aanmelden</a> (eerst 7 dagen gratis)`;
+  $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : `Nog geen account? <a href="account.html?aanmelden=1${START.get('kopen') === 'typen' ? '&amp;kopen=typen' : ''}">Aanmelden</a> (eerst 7 dagen gratis)`;
   inlogFormulier(laad);
   $('#uitlog').onclick = uitloggen;
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);
@@ -453,7 +455,7 @@ async function verwijder() {
   await laad();
   // terug van Mollie: de webhook is meestal binnen een paar seconden verwerkt
   // en ook als de ouder later terugkomt terwijl de betaling nog loopt: zelf blijven controleren (hooguit 5 minuten)
-  const terug = new URLSearchParams(location.search).get('betaling') === 'terug';
+  const terug = START.get('betaling') === 'terug';
   if (terug) history.replaceState(null, '', 'account.html');
   let koopt = null; try { koopt = sessionStorage.getItem('opniveau-kopen'); } catch (_) {}
   if (koopt && terug) {
@@ -462,7 +464,7 @@ async function verwijder() {
     if (binnen()) { melding('Gelukt, de typcursus staat klaar! Koppel nu bij "Kinderen" het apparaat van uw kind.', false, 9000); try { sessionStorage.removeItem('opniveau-kopen'); } catch (_) {} }
     else melding('We hebben uw betaling nog niet binnen. Vernieuw deze pagina over een paar minuten.', true);
   }
-  if (new URLSearchParams(location.search).get('kopen') === 'typen' && ST) { const t = $('#typcursus'); if (t && !t.hidden) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (START.get('kopen') === 'typen' && ST) { const t = $('#typcursus'); if (t && !t.hidden) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   const wacht = () => ST && ST.st.abonnement && ST.st.abonnement.status === 'wacht_op_betaling';
   if (wacht()) {
     for (let i = 0; i < 100 && wacht(); i++) { await new Promise(r => setTimeout(r, i < 20 ? 2000 : 5000)); if (!document.hidden) await laad(); }
