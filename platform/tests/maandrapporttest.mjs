@@ -1,0 +1,24 @@
+// Maandrapport twijfelvragen: zelfde SQL en regels als de server, op een echte (nagebootste) database
+import { maakDb } from './testdb.mjs';
+import { statsSql, meldSql } from '../supabase/functions/_shared/kwaliteit.js';
+import { maakRapport } from '../kwaliteit/maandrapport.mjs';
+let goed = 0, fout = 0; const ok = (c, t) => { if (c) { goed++; console.log('✓ ' + t); } else { fout++; console.log('✗ ' + t); } };
+const { q } = await maakDb();
+const ouder = (await q("insert into auth.users(email) values ('t@x.nl') returning id"))[0].id;
+await q('insert into public.ouders(id) values ($1) on conflict do nothing', [ouder]);
+const k1 = (await q("insert into public.kinderen(ouder_id, naam, groep) values ($1, 'Mila', 'groep 5') returning id", [ouder]))[0].id;
+const k2 = (await q("insert into public.kinderen(ouder_id, naam, groep) values ($1, 'Sem', 'groep 6') returning id", [ouder]))[0].id;
+const ev = (k, eid, data) => q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [k, 'taal', eid, JSON.stringify(data)]);
+for (let i = 0; i < 35; i++) await ev(k1, 'i' + i, { t: 'item', sj: 'S5.leestekens|mc', goed: i < 2, sec: 30, sterk: true });
+await ev(k1, 'm1', { t: 'melding', vc: 'vq:abc', sj: 'S9.hoofdletters|mc', niv: 9, reden: 'antwoord', vraag: 'Welke zin is goed?', juist: 'In de middeleeuwen …', opties: 'a | b' });
+await ev(k2, 'm2', { t: 'melding', vc: 'vq:abc', sj: 'S9.hoofdletters|mc', niv: 9, reden: 'taal', vraag: 'Welke zin is goed?', juist: 'In de middeleeuwen …', opties: 'a | b' });
+const data = { taal: { stats: await q(statsSql("'taal'")), meldingen: await q(meldSql("'taal'")) }, rekenen: { stats: [], meldingen: [] } };
+const { tekst, totaal } = maakRapport(data, '2026-12');
+ok(totaal === 2, 'twee twijfelgevallen: één gemelde vraag en één slecht sjabloon');
+ok(tekst.includes('| **uit** | 2 | 2 |') && tekst.includes('taalfout 1×'), 'gemelde vraag met aantal kinderen en redenen');
+ok(tekst.includes('S5.leestekens\\|mc') && tekst.includes('bijna iedereen fout'), 'sjabloon met slechte cijfers in het rapport');
+ok(!tekst.includes('Mila') && !tekst.includes('Sem') && !tekst.includes(k1), 'geen namen of kind-id in het rapport');
+ok(!tekst.includes('## Rekenen'), 'app zonder twijfelgevallen niet in het rapport');
+ok(maakRapport({ taal: { stats: [], meldingen: [] } }, '2026-12').tekst.includes('geen twijfelvragen'), 'lege maand: korte melding');
+console.log(`\nMaandrapport: ${goed} goed, ${fout} fout.`);
+process.exit(fout ? 1 : 0);

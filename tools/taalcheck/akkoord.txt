@@ -1,0 +1,116 @@
+# Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
+# Elke regel: regel | gemarkeerd woord | tekst
+AFKO_PUNT | nr | Groep 3 nr 3
+DUBBEL_WOORD | Rekenen Rekenen | Rekenen Rekenen op Niveau
+DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
+EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,- en je krijgt 35% korting. Sem rekent de nieuwe prijs uit.
+EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Black Friday krijg je 35% korting. Wat betaal je?
+EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
+EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
+KOMMA_MAAR | 39 maar | Je haalde 9 eraf. Maar je had 39 maar 1 groter gemaakt.
+KOMMA_MAAR | 49 maar | Je haalde 9 eraf. Maar je had 49 maar 1 groter gemaakt.
+KOMMA_MAAR | 59 maar | Je haalde 9 eraf. Maar je had 59 maar 1 groter gemaakt.
+MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek lezen
+MORFOLOGIK_RULE_NL_NL | Authenticator | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
+MORFOLOGIK_RULE_NL_NL | Brevo | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
+MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
+MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@taalenrekenenopniveau.nl
+MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
+MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
+MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Invulsom | Invulsom (fase 2)
+MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
+MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
+MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Betalingen, terugbetalingen en incasso's beheert u in het Mollie-dashboard. Elke keer dat dit overzicht wordt geopend, komt dat in het logboek.
+MORFOLOGIK_RULE_NL_NL | Mollie-kenmerk | Abonnement en betalingen (bedrag, datum, Mollie-kenmerk)
+MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
+MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
+MORFOLOGIK_RULE_NL_NL | Rekenfit | Rekenfit · 2 minutenKale sommen, vlot en foutloos 3›
+MORFOLOGIK_RULE_NL_NL | Rekenfit | Tip: doe Rekenfit elke les als warming-up. Snel én foutloos rekenen geeft je hoofd ruimte voor de lastige stappen.
+MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
+MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
+MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
+MORFOLOGIK_RULE_NL_NL | Sendinblue | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
+MORFOLOGIK_RULE_NL_NL | Supabase | Supabase (database en inloggen), servers in Dublin, Ierland (EU). Verwerkersovereenkomst afgesloten.
+MORFOLOGIK_RULE_NL_NL | Tel- | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
+MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
+MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
+MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek, B rekent € 40,- lidmaatschap pl
+MORFOLOGIK_RULE_NL_NL | Zuivelweek | Zuivelweek: yoghurt 2e halve prijs · Geldig t/m zondag · Op = op
+MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
+MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
+MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
+MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
+MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
+MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
+MORFOLOGIK_RULE_NL_NL | e-sportclub | Aantal leden van een e-sportclub: Jaar
+MORFOLOGIK_RULE_NL_NL | eenhedentrapje | Gebruik consequent het eenhedentrapje en laat leerlingen de eenheid bij elke tussenstap opschrijven.
+MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 0,- inschrijving + € 6,- per bezoek. Tarief B: € 20,- inschrijving + € 1,- per bezoek. Bij hoeveel bezoeken 
+MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 5,- inschrijving + € 5,- per bezoek. Tarief B: € 11,- inschrijving + € 3,- per bezoek. Bij hoeveel bezoeken 
+MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
+MORFOLOGIK_RULE_NL_NL | groeifactorᵗ | Elke stap hetzelfde erbij: lineair, N = begin + toename × t. Elke stap een vast percentage erbij of eraf: exponentieel, N = begin × groeifactorᵗ.
+MORFOLOGIK_RULE_NL_NL | groeifactorⁿ | Groeit iets elke periode met hetzelfde percentage, dan vermenigvuldig je elke periode met dezelfde groeifactor. Na n perioden: beginwaarde × groeifactorⁿ.
+MORFOLOGIK_RULE_NL_NL | gᵗ | In de formule N = b × gᵗ is b de beginwaarde (bij t = 0) en g de groeifactor per tijdseenheid. Reken eerst de macht uit, dan pas keer b.
+MORFOLOGIK_RULE_NL_NL | gⁿ | Wil je weten wanneer een bedrag een doel haalt, probeer dan met de groeifactor: begin × gⁿ. Verhoog n tot je over het doel heen gaat. Met de rekenmachine: telke
+MORFOLOGIK_RULE_NL_NL | honingraat-tegel | Een honingraat-tegel heeft de vorm van een regelmatige zeshoek. Hoe groot is één hoek binnenin?
+MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
+MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
+MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
+MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 25% naar 30%. Een nieuwssite schrijft over een "stijging van 5%". Noor controleert het.
+MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 20% naar 30%. Met hoeveel procentpunt is het gestegen?
+MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 25% naar 30%. Met hoeveel procent is het gestegen? Rond af op 1 decimaal.
+MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
+MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
+MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%). Oefen met een strook waarop het geheel staat.
+MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Lars rekent de prijs zonder btw uit.
+MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Wat is de prijs zonder btw?
+MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.
+MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d
+MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
+MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
+MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 2,5 × C + 10, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
+MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 3 × C + 15, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
+MORFOLOGIK_RULE_NL_NL | π-toets | Omtrek = π × diameter (= 2 × π × straal). Oppervlakte = π × straal × straal. Gebruik π ≈ 3,14 of de π-toets.
+MORFOLOGIK_RULE_NL_NL | √oppervlakte | Bij een vierkant is zijde × zijde = oppervlakte. Ken je de oppervlakte, dan is de zijde de wortel: √oppervlakte. Schat eerst tussen welke hele getallen het ligt
+NL_CHECKCASE_ALGEMENE_VOORWAARDEN | Algemene voorwaarden | Privacyverklaring · Algemene voorwaarden
+NL_SIMPLE_REPLACE_CONFIG | config | Nog niet ingesteld (config.js).
+NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,2 vermenigvuldigen.
+NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,5 vermenigvuldigen.
+NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 2 vermenigvuldigen.
+NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 6. Maar t is de exponent: 6 keer met 0,75 vermenigvuldigen.
+NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 6. Maar t is de exponent: 6 keer met 1,5 vermenigvuldigen.
+NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 7. Maar t is de exponent: 7 keer met 0,75 vermenigvuldigen.
+NL_SIMPLE_REPLACE_NÍET | níet | Dat is het deel dat níet gekleurd is.
+NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
+NL_SIMPLE_REPLACE__U | 4u | Voor een schaatsbaan geldt K = 4u + 10 (K in euro, u in uur). Iemand betaalt € 26,-. Hoeveel uur was dat?
+NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u in uur). Iemand betaalt € 10,-. Hoeveel uur was dat?
+T | t | De hoeveelheid medicijn in je bloed is M = 200 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 6 uur? Rond af op 1 decimaal.
+T | t | De hoeveelheid medicijn in je bloed is M = 400 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 7 uur? Rond af op 1 decimaal.
+T | t | Het aantal bacteriën is B = 50 × 1,2t, met t in uren. Hoeveel bacteriën zijn er na 4 uur? Rond af op een heel getal.
+T | t | Het aantal views van een filmpje is V = 200 × 2t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
+T | t | Het aantal views van een filmpje is V = 500 × 1,5t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
+T | t | Het aantal views van een filmpje is V = 800 × 1,5t, met t in dagen. Hoeveel views zijn het na 6 dagen? Rond af op een heel getal.
+T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). Laat leerlingen eerst schatten hoe groot de uitkomst wordt.
+VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke denkfout heb je dan gemaakt?
+VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
+VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?
+VEEL_DAGEN | 605 seconden | Stel: je komt bij deze opgave op 605 seconden. Welke denkfout heb je dan gemaakt?
+XXX_DING | OUDE prijs | De nieuwe prijs is een percentage van de OUDE prijs. Bij 20% korting is de nieuwe prijs 80%. Reken via 1% terug naar 100%.
+XXX_DING | OUDE prijs | Je haalde 10% van de nieuwe prijs af. De 10% hoorde bij de OUDE prijs.
+XXX_DING | OUDE prijs | Je nam 15% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.
+XXX_DING | OUDE prijs | Je nam 20% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.
+XXX_DING | OUDE prijs | Je nam 25% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.
+XXX_DING | OUDE prijs | Je nam 30% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.
+XXX_DING | OUDE waarde | Procentuele verandering = (nieuw − oud) : oud × 100%. Je deelt altijd door de OUDE waarde.
+_3G | 3g | Voor een mobiel abonnement geldt de formule K = 3g + 10. Hierin is K de prijs in euro en g het aantal GB extra. Bereken K bij 5 GB.
+_3G | 5g | 2,5g betekent 2,5 keer g.
+_3G | 5g | Voor een mobiel abonnement geldt de formule K = 2,5g + 15. Hierin is K de prijs in euro en g het aantal GB extra. Bereken K bij 22 GB.

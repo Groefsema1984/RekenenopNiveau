@@ -1,7 +1,7 @@
 // ===== Ouderoverzicht: wekelijks rapportje (sterk, moeite, tip voor thuis), te printen of te delen =====
 // Gebruikt alleen wat al op het apparaat staat; er worden geen nieuwe persoonsgegevens verzameld.
 const THUISTIP = {
-  getalbegrip:['Tel samen dingen in huis: traptreden, knopen, autos op straat. Tel ook terug en met sprongen van 2, 5 of 10.','Laat getallen op de kassabon of het nieuws hardop lezen en afronden: "ongeveer hoeveel is dat?"'],
+  getalbegrip:['Tel samen dingen in huis: traptreden, knopen, auto\'s op straat. Tel ook terug en met sprongen van 2, 5 of 10.','Laat getallen op de kassabon of het nieuws hardop lezen en afronden: "ongeveer hoeveel is dat?"'],
   bewerkingen:['Speel een dobbelspel: gooi twee stenen en tel op of trek af. Wie het eerst het antwoord zegt, wint.','Reken boodschappen uit het hoofd uit: twee pakken van € 1,79, hoeveel samen? Eerst schatten, dan precies.'],
   breuken:['Verdeel samen een pizza of een reep: wat is de helft, een kwart, een derde? Wie krijgt meer?','Gebruik een maatbeker bij het bakken: hoeveel keer past ¼ liter in 1 liter?'],
   komma:['Lees prijzen samen: is € 2,50 meer of minder dan € 2,05? Waarom?','Weeg fruit in de winkel: 1,25 kg, hoeveel gram is dat?'],

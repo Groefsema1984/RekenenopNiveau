@@ -29,7 +29,7 @@ const EXTRA_FOUTEN={
   'V03.recept':v=>[[v.h*(v.f+1),'Je deed het één keer te veel.'],[v.h+v.f,'Je telde '+v.f+' erbij. Alles wordt '+v.f+' keer zoveel.']],
   'M03.omtrek':v=>v.t==='omtrek'?[[2*v.b+v.h,'Je vergat één kant.'],[4*v.b,'Niet alle kanten zijn even lang.']]:[[v.b*v.h+v.b,'Je telde een rij te veel.'],[2*v.b+2*v.h-4,'Je telde alleen de hokjes aan de rand.']],
   'M03.tijdsduur':v=>[[v.d+60,'Je telde een uur te veel.'],[Math.floor(v.d/60)+v.d%60,'Je telde de uren als 1 minuut. Een uur is 60 minuten.']],
-  'B03.staaf':v=>v.t==='een'?[[v.w[v.i]*2,'Lees af aan de schaal links. Elke streep is al het aantal kinderen.'],[v.w[(v.i+1)%4],'Dat is een andere staaf.']]:[[v.w[v.i],'Dat is alleen de '+v.d[v.i]+'.'],[v.w[v.j],'Dat is alleen de '+v.d[v.j]+'.']],
+  'B03.staaf':v=>v.t==='een'?[[v.w[v.i]*2,'Lees af aan de schaal links. Elke streep is al het aantal kinderen.'],[v.w[(v.i+1)%4],'Dat is een andere staaf.']]:[[v.w[v.i],'Dat is alleen '+(v.d[v.i]==='konijn'?'het ':'de ')+v.d[v.i]+'.'],[v.w[v.j],'Dat is alleen '+(v.d[v.j]==='konijn'?'het ':'de ')+v.d[v.j]+'.']],
   'B03.rooster':v=>[[v.st[v.i]+v.st[v.i-1],'Je telde twee tijden uit de tabel op. Kijk alleen hoe laat de bus vertrekt en hoe laat hij aankomt.'],[v.st[v.i]+10,'Lees de minuten precies af.'],[Math.max(1,v.st[v.i]-5),'Lees de minuten precies af.']],
   'V03.perstuk':v=>[[v.b*v.a*v.p,'Je deed de prijs van '+v.a+' keer '+v.b+'. Reken eerst de prijs van één uit.'],[v.b+v.p,'Je telde op. '+v.b+' stuks is '+v.b+' keer de prijs van één.']],
   'M03.gewicht':v=>[[v.kg*1000,'Je vergat wat je gebruikt hebt.'],[v.kg-v.g/1000,'Je rekende in kilo. De vraag is in gram.'],[v.kg*1000-2*v.g,'Je haalde het twee keer eraf.']],

@@ -12,6 +12,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Taalcheck (spelling en grammatica met LanguageTool, zie KWALITEIT.md)
+        uses: actions/cache@v4
+        with:
+          path: tools/taalcheck/lt
+          key: languagetool-${{ hashFiles('tools/taalcheck/lt-pom.xml') }}
+      - name: Taalcheck uitvoeren
+        run: |
+          npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
+          node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
       - name: Afwisseling in vraagvormen (standaardroutine)
@@ -56,6 +65,7 @@ jobs:
           node platform/tests/platformtest.mjs
           node platform/tests/schooltest.mjs
           node platform/tests/weekmailtest.mjs
+          node platform/tests/maandrapporttest.mjs
       - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)
         run: |
           (python3 -m http.server 8765 --bind 127.0.0.1 &) ; sleep 1

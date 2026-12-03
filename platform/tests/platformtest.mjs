@@ -333,6 +333,18 @@ r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { groot:
 const vAls = await als(A, 'select app, staat->>\'niv\' niv from public.voortgang'); gelijk(vAls, [{ app: 'rekenen', niv: '5' }], 'ouder ziet voortgang eigen kind');
 gelijk(await als(B, 'select * from public.voortgang'), [], 'B ziet voortgang van A niet');
 
+// twijfelvragen: slechte opgavesjablonen en vragen die door twee kinderen gemeld zijn, worden niet meer aangeboden
+for (let i = 0; i < 40; i++) await q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [kA.id, 'rekenen', 'it' + i, JSON.stringify({ t: 'item', sj: 'X1.slecht|mc', goed: i < 3, sec: 20, sterk: i % 2 === 0 })]);
+for (let i = 0; i < 40; i++) await q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [kA.id, 'rekenen', 'ig' + i, JSON.stringify({ t: 'item', sj: 'X1.goed|mc', goed: i % 3 > 0, sec: 20, sterk: false })]);
+const meld = (kind, eid, vc) => q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [kind, 'rekenen', eid, JSON.stringify({ t: 'melding', vc, sj: 'X1.goed|mc', reden: 'antwoord', vraag: 'Hoeveel is 2 + 2?' })]);
+await meld(kA.id, 'm1', 'vq:twee'); await meld(kB.id, 'm2', 'vq:twee'); await meld(kA.id, 'm3', 'vq:een'); await meld(kA.id, 'm4', 'vq:een');
+r = await app('rekenen', { actie: 'sjablonen', id: kA.id, code: 'gz_fout' }); gelijk(r.http, 401, 'sjablonen: alleen voor gekoppelde apparaten');
+r = await app('rekenen', { actie: 'sjablonen', id: kA.id, code: tok });
+ok(r.ok && r.blok.includes('X1.slecht|mc') && !r.blok.includes('X1.goed|mc'), 'sjabloon met bijna iedereen fout staat uit');
+ok(r.blok.includes('vq:twee') && !r.blok.includes('vq:een'), 'vraag uit na meldingen van twee kinderen, niet na twee meldingen van één kind');
+ok(!JSON.stringify(r).includes(kA.id), 'geen kind-id in de lijst');
+await q("delete from public.leer_events where eid like 'it%' or eid like 'ig%' or eid like 'm_'");
+
 // taal-app apart
 r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'taal' });
 r = await app('taal', { actie: 'koppel', code: r.code }, '10.0.0.1', 'https://taal-op-niveau.nl'); ok(r.ok && r.link === undefined, 'taal-app gekoppeld');
