@@ -9,7 +9,7 @@ const SB = 'https://test.supabase.co';
 const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: '', aud: 'authenticated', role: 'authenticated' };
 const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456-789A' };
 const st = { kinderen: [], abonnement: null, toegang: { ok: false }, proefMogelijk: true, verzoeken: [] };
-const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' } }, korting: [0, 0.2, 0.3, 0.4] }, voorwaarden: '2026-12-01b' });
+const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], voorwaarden: '2026-12-01b' });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
@@ -33,6 +33,7 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'nieuwe_codes') return json(Object.assign({ ok: true }, CODES));
     if (d.actie === 'weekoverzicht') return json({ ok: true, kinderen: st.kinderen.map(k => ({ id: k.id, bijnaam: k.bijnaam, apps: [{ app: 'rekenen', cijfers: { opgaven: 40, goed: 30, pGoed: 75, minuten: 25, dagen: 3, niveau: 6, gehaald: [] } }] })) });
     if (d.actie === 'status') return json(status());
+    if (d.actie === 'kopen') { st.koop = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/koop' }); }
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/test' }); }
     if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: st.koppelVerloopt || Date.now() + 9e5 });
     if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, bijnaam: d.bijnaam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
@@ -149,6 +150,19 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok((await page.textContent('#abonnement')).includes('niet terugbetaald'), 'bij opzeggen jaar: geen terugbetaling vermeld');
   await page.waitForSelector('text=U heeft opgezegd');
   ok(true, 'opzeggen werkt');
+  // typcursus los kopen (eenmalig €39), met afstand van de bedenktijd
+  await page.goto('http://127.0.0.1:8766/account.html?kopen=typen'); await page.waitForSelector('#kopenKnop');
+  ok((await page.textContent('#typcursus')).includes('€39'), 'typcursus: prijs €39 zichtbaar');
+  await page.click('#kopenKnop'); await page.waitForSelector('.melding.fout');
+  ok(!st.koop, 'typcursus: zonder vinkjes niet kopen');
+  await page.check('#tAkkoord'); await page.check('#tAfstand');
+  await Promise.all([page.waitForURL('https://www.mollie.com/**'), page.click('#kopenKnop')]);
+  ok(st.koop && st.koop.product === 'typen' && st.koop.afstand === true && st.koop.akkoord === '2026-12-01b', 'typcursus: kopen met akkoord en afstand, naar iDEAL');
+  st.aankopen = [{ product: 'typen', app: 'typen', gekocht: new Date().toISOString(), tot: new Date(Date.now() + 730 * 864e5).toISOString() }];
+  await page.goto('http://127.0.0.1:8766/account.html?betaling=terug'); await page.waitForSelector('#typcursus .status.ok');
+  ok((await page.textContent('#typcursus')).includes('afgezien') || (await page.textContent('#typcursus')).includes('zag daarmee af'), 'typcursus: gekocht, afstand bedenktijd bevestigd');
+  ok(await page.isVisible('#kinderen button[data-app=typen]'), 'typcursus: koppelknop voor Typen bij het kind');
+  st.aankopen = [];
   // opnieuw inloggen met de accountcode, en een verkeerde code
   await page.click('#uitlog'); await page.waitForSelector('#inlog:not(.verborgen)');
   await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#fAccount:not(.verborgen)');
