@@ -165,13 +165,13 @@ async function startLt() {
   const lib = process.env.LT_LIB || path.join(HIER, 'lt', 'lib');
   if (!fs.existsSync(lib)) {
     console.log('LanguageTool ophalen (eenmalig, via Maven)…');
-    // Maven Central hapert soms even: tot drie keer proberen, met de plugin volledig benoemd
-    const mvn = () => new Promise(res => spawn('mvn', ['-q', '-B', '-Dmaven.wagon.http.retryHandler.count=3', '-f', path.join(HIER, 'lt-pom.xml'),
+    // Maven Central hapert soms even (bijv. 429 bij veel tegelijk): tot drie keer proberen, steeds langer wachten, -U negeert de onthouden fout
+    const mvn = poging => new Promise(res => spawn('mvn', ['-q', '-B', ...(poging > 1 ? ['-U'] : []), '-Dmaven.wagon.http.retryHandler.count=3', '-f', path.join(HIER, 'lt-pom.xml'),
       'org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies', `-DoutputDirectory=${lib}`], { stdio: 'inherit' }).on('exit', c => res(c === 0)));
     let gelukt = false;
     for (let poging = 1; poging <= 3 && !gelukt; poging++) {
-      gelukt = await mvn();
-      if (!gelukt) { fs.rmSync(lib, { recursive: true, force: true }); if (poging < 3) { console.log(`Maven mislukt, opnieuw (poging ${poging + 1} van 3)…`); await new Promise(r => setTimeout(r, 15000)); } }
+      gelukt = await mvn(poging);
+      if (!gelukt) { fs.rmSync(lib, { recursive: true, force: true }); if (poging < 3) { console.log(`Maven mislukt, opnieuw (poging ${poging + 1} van 3)…`); await new Promise(r => setTimeout(r, poging * 60000)); } }
     }
     if (!gelukt) throw new Error('LanguageTool ophalen via Maven mislukt (3 pogingen)');
   }
