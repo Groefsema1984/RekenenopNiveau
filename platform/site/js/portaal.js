@@ -421,7 +421,7 @@ async function verwijder() {
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
   $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : `Nog geen account? <a href="account.html?aanmelden=1${new URLSearchParams(location.search).get('kopen') === 'typen' ? '&amp;kopen=typen' : ''}">Aanmelden</a> (eerst 7 dagen gratis)`;
   inlogFormulier(laad);
-  $('#uitlog').onclick = async () => { try { const { error } = await sb.auth.signOut(); if (error) await sb.auth.signOut({ scope: 'local' }); } catch (_) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); } location.reload(); };
+  $('#uitlog').onclick = uitloggen;
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);
   $('#kindAnnuleer').onclick = () => toon('#fKind', false);
   $('#fKind').addEventListener('submit', bewaarKind);
