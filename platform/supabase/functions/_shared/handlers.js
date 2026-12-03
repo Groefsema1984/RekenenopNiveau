@@ -12,8 +12,9 @@
 import {
   PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, EXTRA_STAFFEL, schoonExtra, pakketUitApps, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
-  mergeStaat, schoonStaat,
+  mergeStaat, schoonStaat, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
 } from './regels.js';
+import { weekCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
 import { statsSql, meldSql, sjabloonLijst } from './kwaliteit.js';
 
@@ -80,7 +81,7 @@ async function abonnementVan(q, ouder) {
 async function proefAlGehad(q, deps, ouder, email) {
   const o = (await q('select proef_gebruikt from public.ouders where id = $1', [ouder]))[0];
   if (o && o.proef_gebruikt) return true;
-  if (!email) return false;
+  if (!email || isAccountAdres(email)) return false;   // accountcode: er is geen e-mailadres om te onthouden
   const h = await hmac(deps.cfg.emailSleutel, email);
   return (await q('select 1 from prive.proef_gebruikt where email_hash = $1', [h])).length > 0;
 }
@@ -123,10 +124,13 @@ const periodeEind = (rij, plan) => plusMaanden(new Date(rij.betaald_op), plan ==
 // ---------------------------------------------------------------------------
 export function ouderHandler(deps) {
   return req => veilig(req, deps, async () => {
+    const d = await leesJson(req, 20_000);
+    // zonder inloggen: een nieuw account maken, of met de reservecode een nieuwe accountcode
+    if (d.actie === 'account_maken') return accountMaken(deps, req);
+    if (d.actie === 'herstel') return herstel(deps, req, d);
     const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     const wie = token ? await deps.wie(token) : null;
     if (!wie || !wie.id) throw new Fout('Log opnieuw in.', 401);
-    const d = await leesJson(req, 20_000);
     const q = deps.db.q;
     if (!(await q('select 1 from public.ouders where id = $1', [wie.id])).length) await q('insert into public.ouders(id) values ($1) on conflict do nothing', [wie.id]);
     switch (d.actie) {
@@ -141,7 +145,9 @@ export function ouderHandler(deps) {
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
       case 'export':     return exporteer(deps, wie);
-      case 'weekmail':   return weekmailZetten(deps, wie, d);
+      case 'weekoverzicht': return weekoverzicht(deps, wie);
+      case 'nieuwe_codes':  return nieuweCodes(deps, wie);
+      case 'beheer_codes':  return beheerCodes(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -163,15 +169,80 @@ async function status(deps, wie) {
     prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, extraStaffel: EXTRA_STAFFEL, korting: GEZINSKORTING },
     voorwaarden: VOORWAARDEN_VERSIE,
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
-    weekmail: ((await q('select weekmail from public.ouders where id = $1', [wie.id]))[0] || { weekmail: true }).weekmail !== false,
+    // oud account met een e-mailadres: het portaal vraagt de ouder eerst een accountcode te maken
+    accountcode: isAccountAdres(wie.email),
   };
 }
 
-// wekelijkse voortgangsmail aan of uit
-async function weekmailZetten(deps, wie, d) {
-  if (typeof d.aan !== 'boolean') throw new Fout('Geef aan of u het weekoverzicht wilt ontvangen.');
-  await deps.db.q('update public.ouders set weekmail = $2 where id = $1', [wie.id, d.aan]);
-  return { weekmail: d.aan };
+// ---------- account zonder e-mailadres ----------
+// Op de server staat alleen de hash van de reservecode; de accountcode zelf kent alleen Supabase Auth (als wachtwoord, versleuteld).
+async function codesZetten(deps, ouder) {
+  const code = nieuweAccountcode(deps.rnd), reserve = nieuweAccountcode(deps.rnd);
+  await deps.zetInlog(ouder, await accountInlog(code));
+  await deps.db.q(`insert into prive.herstelcodes(hash, ouder_id) values ($1,$2)
+                   on conflict (ouder_id) do update set hash = excluded.hash, aangemaakt = now()`, [await sha256(normaliseerAccountcode(reserve)), ouder]);
+  return { accountcode: code, reservecode: reserve };
+}
+async function accountMaken(deps, req) {
+  const q = deps.db.q;
+  await rem(q, 'account:' + ip(req), 5, 60);
+  await rem(q, 'account:alle', 300, 60);
+  const code = nieuweAccountcode(deps.rnd), reserve = nieuweAccountcode(deps.rnd);
+  const id = await deps.maakGebruiker(await accountInlog(code));
+  await q('insert into public.ouders(id) values ($1) on conflict do nothing', [id]);
+  await q('insert into prive.herstelcodes(hash, ouder_id) values ($1,$2)', [await sha256(normaliseerAccountcode(reserve)), id]);
+  await log(q, id, 'account_gemaakt', {});
+  return { accountcode: code, reservecode: reserve };
+}
+// reservecode kwijt én accountcode kwijt: Op Niveau zoekt de ouder op via het Mollie-klantnummer (beheer)
+async function herstel(deps, req, d) {
+  const q = deps.db.q;
+  await remVol(q, 'herstel:' + ip(req), 10, 60);
+  await remVol(q, 'herstel:alle', 200, 60);
+  const r = isAccountcode(d.reservecode)
+    ? (await q('select ouder_id from prive.herstelcodes where hash = $1', [await sha256(normaliseerAccountcode(d.reservecode))]))[0] : null;
+  if (!r) { await noteer(q, 'herstel:' + ip(req)); await noteer(q, 'herstel:alle'); throw new Fout('Deze reservecode klopt niet.', 403); }
+  const codes = await codesZetten(deps, r.ouder_id);
+  await log(q, r.ouder_id, 'herstel_met_reservecode', {});
+  return codes;
+}
+// ingelogd: nieuwe codes (de oude werken daarna niet meer). Ook de overstap van een oud account met e-mailadres.
+async function nieuweCodes(deps, wie) {
+  await rem(deps.db.q, 'codes:' + wie.id, 5, 60);
+  const oud = !isAccountAdres(wie.email);
+  const codes = await codesZetten(deps, wie.id);
+  if (oud) {   // een proefperiode blijft gebruikt; het e-mailadres zelf verdwijnt uit Supabase Auth
+    const o = (await deps.db.q('select proef_gebruikt from public.ouders where id = $1', [wie.id]))[0];
+    if (o && o.proef_gebruikt === false && (await proefAlGehad(deps.db.q, deps, wie.id, wie.email))) await deps.db.q('update public.ouders set proef_gebruikt = true where id = $1', [wie.id]);
+  }
+  await log(deps.db.q, wie.id, oud ? 'overgestapt_op_accountcode' : 'nieuwe_accountcode', {});
+  return codes;
+}
+// beheer (Sander, met tweestapsverificatie): ouder is beide codes kwijt. Zoeken op het Mollie-klantnummer, dat de ouder
+// terugvindt in de bevestiging van Mollie of op het bankafschrift. De nieuwe codes stuurt Sander zelf terug.
+async function beheerCodes(deps, wie, d) {
+  const q = deps.db.q;
+  if (wie.aal !== 'aal2' || !(await q('select 1 from public.beheerders where user_id = $1', [wie.id])).length) throw new Fout('Alleen voor beheer met tweestapsverificatie.', 403);
+  const klant = String(d.mollie_klant || '').trim();
+  if (!/^cst_[A-Za-z0-9]{4,40}$/.test(klant)) throw new Fout('Vul een Mollie-klantnummer in (cst_…).');
+  const o = (await q('select id from public.ouders where mollie_klant = $1', [klant]))[0];
+  if (!o) throw new Fout('Geen ouder met dit Mollie-klantnummer.', 404);
+  const codes = await codesZetten(deps, o.id);
+  await log(q, o.id, 'beheer_nieuwe_accountcode', { door: wie.id });
+  return codes;
+}
+// weekoverzicht in het portaal (vervangt de wekelijkse e-mail): per kind en app de cijfers van de afgelopen 7 dagen
+async function weekoverzicht(deps, wie) {
+  const q = deps.db.q, sinds = new Date(+deps.nu() - 7 * 864e5);
+  const kinderen = [];
+  for (const k of await q('select id, bijnaam, groep from public.kinderen where ouder_id = $1 order by aangemaakt', [wie.id])) {
+    const staten = Object.fromEntries((await q('select app, staat from public.voortgang where kind_id = $1', [k.id])).map(r => [r.app, r.staat]));
+    const ev = await q('select app, data, tijd from public.leer_events where kind_id = $1 and tijd > $2 order by tijd', [k.id, sinds]);
+    const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
+    kinderen.push({ id: k.id, bijnaam: k.bijnaam, apps: apps.map(app => ({ app,
+      cijfers: weekCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app]) })) });
+  }
+  return { kinderen, van: +sinds, tot: +deps.nu() };
 }
 
 // Na de iDEAL-betaling terug naar de site waar de ouder zich aanmeldde: taalenrekenenopniveau.nl of op-niveau.nl
@@ -238,12 +309,12 @@ async function aantalKinderen(q, ouder) {
   return (await q('select count(*)::int as n from public.kinderen where ouder_id = $1', [ouder]))[0].n;
 }
 async function kindToevoegen(deps, wie, d) {
-  const q = deps.db.q, naam = String(d.naam || '').trim(), groep = String(d.groep || '');
-  if (!naam || naam.length > 30 || /[<>"&]/.test(naam)) throw new Fout('Vul een voornaam of bijnaam in (zonder tekens als < en >).');
+  const q = deps.db.q, naam = String(d.bijnaam || d.naam || '').trim(), groep = String(d.groep || '');
+  if (!naam || naam.length > 20 || /[<>"&]/.test(naam)) throw new Fout('Vul een bijnaam in van hooguit 20 tekens (zonder tekens als < en >).');
   if (!GROEPEN.includes(groep)) throw new Fout('Kies de groep of klas.');
   await rem(q, 'kind:' + wie.id, 30, 60);
   if (await aantalKinderen(q, wie.id) >= MAX_KINDEREN) throw new Fout(`U kunt hooguit ${MAX_KINDEREN} kinderen toevoegen.`);
-  const k = (await q('insert into public.kinderen(ouder_id, naam, groep) values ($1,$2,$3) returning id, naam, groep', [wie.id, naam, groep]))[0];
+  const k = (await q('insert into public.kinderen(ouder_id, bijnaam, groep) values ($1,$2,$3) returning id, bijnaam, groep', [wie.id, naam, groep]))[0];
   await log(q, wie.id, 'kind_toegevoegd', { kind: k.id });
   return { kind: k, prijs: await prijsNaWijziging(deps, wie.id) };
 }
@@ -479,10 +550,10 @@ async function exporteer(deps, wie) {
   return {
     export: {
       gemaakt: deps.nu().toISOString(),
-      account: { email: wie.email, ...(await q('select aangemaakt, voorwaarden_versie, voorwaarden_akkoord, proef_gebruikt, weekmail, weekmail_laatst from public.ouders where id = $1', [id]))[0] },
+      account: { ...(await q('select aangemaakt, voorwaarden_versie, voorwaarden_akkoord, proef_gebruikt, mollie_klant from public.ouders where id = $1', [id]))[0] },
       abonnement: await abonnementVan(q, id),
       betalingen: await q('select mollie_id, soort, pakket, plan, bedrag, status, aangemaakt, betaald_op from public.betalingen where ouder_id = $1 order by aangemaakt', [id]),
-      kinderen: await q(`select k.id, k.naam, k.groep, k.aangemaakt,
+      kinderen: await q(`select k.id, k.bijnaam, k.groep, k.aangemaakt,
           (select coalesce(json_agg(json_build_object('app', v.app, 'bijgewerkt', v.bijgewerkt, 'staat', v.staat)), '[]') from public.voortgang v where v.kind_id = k.id) as voortgang,
           (select coalesce(json_agg(json_build_object('aangemaakt', a.aangemaakt, 'laatst_gezien', a.laatst_gezien, 'ingetrokken', a.ingetrokken)), '[]') from public.apparaten a where a.kind_id = k.id) as apparaten,
           (select count(*)::int from public.leer_events e where e.kind_id = k.id) as aantal_antwoorden
@@ -501,7 +572,7 @@ async function verwijder(deps, wie, d) {
   }
   await deps.db.tx(async q => {
     const o = (await q('select proef_gebruikt from public.ouders where id = $1', [wie.id]))[0];
-    if (o && o.proef_gebruikt && wie.email) await q('insert into prive.proef_gebruikt(email_hash) values ($1) on conflict do nothing', [await hmac(deps.cfg.emailSleutel, wie.email)]);
+    if (o && o.proef_gebruikt && wie.email && !isAccountAdres(wie.email)) await q('insert into prive.proef_gebruikt(email_hash) values ($1) on conflict do nothing', [await hmac(deps.cfg.emailSleutel, wie.email)]);
     await log(q, null, 'account_verwijderd', {});
   });
   // auth.users → ouders → kinderen → voortgang, apparaten, events, koppelcodes (cascade); betalingen blijven zonder koppeling
@@ -552,7 +623,7 @@ async function koppel(deps, req, app, d) {
     if (ander && APPNAAM_APPARAAT[ander.app]) throw new Fout(`Deze code is voor ${APPNAAM_APPARAAT[ander.app]}. Elke app heeft een eigen code: klik in het ouderportaal bij ${APPNAAM_APPARAAT[app]} op "Koppel apparaat".`);
     throw new Fout(`Deze koppelcode klopt niet of is verlopen. Elke app heeft een eigen code: maak in het ouderportaal bij ${APPNAAM_APPARAAT[app] || 'deze app'} een nieuwe.`);
   }
-  const kind = (await q('select id, naam, groep from public.kinderen where id = $1', [r.kind_id]))[0];
+  const kind = (await q('select id, bijnaam as naam, groep from public.kinderen where id = $1', [r.kind_id]))[0];
   const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
   await log(q, null, 'gekoppeld', { app });
   return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), sv: 1 };
@@ -567,7 +638,7 @@ async function sync(deps, app, d) {
   await q('update public.apparaten set laatst_gezien = now() where id = $1', [apparaat.id]);
   // zonder toegang slaan we niets op; de app bewaart alles en verstuurt het weer zodra het abonnement loopt
   if (!t.ok) return { toegang: t, staat: null, verwerkt: [], sv: 1 };
-  const kind = (await q('select naam, groep from public.kinderen where id = $1', [apparaat.kind_id]))[0];
+  const kind = (await q('select bijnaam as naam, groep from public.kinderen where id = $1', [apparaat.kind_id]))[0];
   const events = Array.isArray(d.events) ? d.events.slice(0, MAX_EVENTS) : [];
   return deps.db.tx(async q => {
     const rij = (await q('select staat from public.voortgang where kind_id = $1 and app = $2 for update', [apparaat.kind_id, app]))[0];

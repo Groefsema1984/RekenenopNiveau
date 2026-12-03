@@ -1,10 +1,10 @@
-// Wekelijkse voortgangsmail voor ouders: per kind en per programma wat er deze week geoefend is.
+// Weekoverzicht voor ouders: per kind en per programma wat er deze week geoefend is.
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 // Gewone JavaScript zonder afhankelijkheden: draait in Supabase (Deno) en in de tests (Node).
 //
-// Verloop: een geplande GitHub-taak roept de functie 'weekmail' aan met een geheime sleutel (afgeleid van EMAIL_HASH_SLEUTEL).
-// De functie zoekt ouders met een lopend abonnement die de mail niet hebben uitgezet en de afgelopen 6 dagen nog geen mail kregen,
-// en stuurt ieder één mail (via Postmark, stroom 'broadcast'). Afmelden kan met één klik (link onderaan) of in het ouderportaal.
+// De wekelijkse mail is gestopt (3-12-2026, anoniem door ontwerp: we bewaren geen e-mailadressen).
+// weekCijfers() rekent het overzicht uit; het ouderportaal toont het via de actie 'weekoverzicht'.
+// De functie 'weekmail' verstuurt niets meer en een oude afmeldlink wijst naar het portaal.
 
 import { PAKKETTEN, EXTRA, schoonExtra, toegang, hmac, gelijk } from './regels.js';
 
@@ -108,67 +108,17 @@ async function uitGeldig(cfg, waarde) {
   return id && sig && gelijk(sig, (await hmac(cfg.emailSleutel, 'uit:' + id)).slice(0, 32)) ? id : null;
 }
 
-// ---------- verzamelen en versturen ----------
-export async function verstuurWeekmails(deps, { alleenEmail = null, proef = false } = {}) {
-  const q = deps.db.q, nu = deps.nu(), sinds = new Date(+nu - 7 * DAG_MS);
-  const ouders = await q(`select o.id, u.email, a.pakket, a.plan, a.status, a.betaald_tot, a.extra
-                          from public.ouders o join auth.users u on u.id = o.id join public.abonnementen a on a.ouder_id = o.id
-                          where o.weekmail and ($1::text is not null or o.weekmail_laatst is null or o.weekmail_laatst < $2)
-                            and ($1::text is null or lower(u.email) = lower($1))`,
-                         [alleenEmail, new Date(+nu - 6 * DAG_MS).toISOString()]);
-  const uit = { verstuurd: 0, overgeslagen: 0, mislukt: 0, voorbeeld: null };
-  for (const o of ouders) {
-    if (!o.email || !toegang(o, nu).ok) { uit.overgeslagen++; continue; }
-    const apps = appsVan(o);
-    const kids = await q('select id, naam from public.kinderen where ouder_id = $1 order by aangemaakt', [o.id]);
-    if (!kids.length) { uit.overgeslagen++; continue; }
-    const kinderen = [];
-    for (const k of kids) {
-      const staten = Object.fromEntries((await q('select app, staat from public.voortgang where kind_id = $1', [k.id])).map(r => [r.app, r.staat]));
-      const ev = await q('select app, data, tijd from public.leer_events where kind_id = $1 and tijd >= $2', [k.id, sinds.toISOString()]);
-      kinderen.push({ naam: k.naam, apps: apps.map(app => ({ app, cijfers: weekCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app]) })) });
-    }
-    const mail = maakWeekmail({ kinderen, portaal: deps.cfg.site + '/account.html', uitLink: await uitLinkVoor(deps.cfg, o.id) });
-    if (proef) { uit.voorbeeld = uit.voorbeeld || mail; uit.verstuurd++; continue; }
-    try {
-      await deps.stuurMail({ naar: o.email, onderwerp: mail.onderwerp, html: mail.html, tekst: mail.tekst, uitLink: await uitLinkVoor(deps.cfg, o.id) });
-      await q('update public.ouders set weekmail_laatst = $2 where id = $1', [o.id, nu.toISOString()]);
-      uit.verstuurd++;
-    } catch (e) { console.error('weekmail', e && e.message); uit.mislukt++; }
-  }
-  return uit;
-}
-
-// functie 'weekmail': POST (geplande taak, met sleutel) of GET ?uit=… (afmeldlink in de mail)
+// ---------- gestopt (besluit Sander 3-12-2026) ----------
+// Er staan geen e-mailadressen meer op het platform, dus er gaat ook geen weekmail meer uit.
+// Het weekoverzicht staat in het ouderportaal (actie 'weekoverzicht' in handlers.js, met weekCijfers hierboven).
+// De functie 'weekmail' blijft bestaan zodat oude afmeldlinks in eerder verstuurde mails nog een nette pagina geven.
 export function weekmailHandler(deps) {
   const pagina = (kop, tekst, status = 200) => new Response(`<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(kop)}</title>
 <body style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#1d1d1f"><h1 style="font-size:22px">${esc(kop)}</h1><p>${esc(tekst)}</p>
 <p><a href="${esc(deps.cfg.site)}/account.html">Naar het ouderportaal</a></p></body></html>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
   return async req => {
-    const url = new URL(req.url);
-    if (url.searchParams.has('uit')) {
-      const id = await uitGeldig(deps.cfg, url.searchParams.get('uit'));
-      if (!id) return pagina('Deze link klopt niet', 'Afmelden kan ook in het ouderportaal, bij "Uw gegevens".', 400);
-      // GET toont een knop (mailprogramma's openen links soms automatisch), POST meldt echt af (ook voor de knop "Afmelden" in Gmail/Outlook)
-      if (req.method === 'POST') {
-        await deps.db.q('update public.ouders set weekmail = false where id = $1', [id]);
-        return pagina('U bent afgemeld', 'U krijgt geen weekoverzicht meer. Aanzetten kan altijd weer in het ouderportaal.');
-      }
-      return new Response(`<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afmelden</title>
-<body style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:520px;margin:40px auto;padding:0 16px"><h1 style="font-size:22px">Geen weekoverzicht meer?</h1>
-<form method="post"><button style="font-size:16px;padding:10px 16px;border-radius:999px;border:0;background:#b5651d;color:#fff">Afmelden</button></form></body></html>`,
-        { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
-    }
+    if (new URL(req.url).searchParams.has('uit') || req.method === 'GET') return pagina('Geen weekmail meer', 'We sturen geen weekoverzicht meer per e-mail. U vindt het overzicht van elke week nu in het ouderportaal.');
     if (req.method !== 'POST') return new Response('', { status: 405 });
-    const sleutel = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-    if (!gelijk(sleutel, await cronSleutel(deps.cfg.emailSleutel))) return new Response(JSON.stringify({ ok: false }), { status: 401 });
-    let d = {}; try { d = await req.json(); } catch { d = {}; }
-    const r = await verstuurWeekmails(deps, { alleenEmail: d.alleen ? String(d.alleen) : null, proef: d.proef === true || d.voorbeeld === true });
-    // voorbeeld: de eerste mail van de proef gaat naar het eigen info-adres (nooit naar een ouder), om te bekijken hoe hij eruitziet
-    if (d.voorbeeld === true && r.voorbeeld) {
-      await deps.stuurMail({ naar: VOORBEELD_ADRES, onderwerp: '[Voorbeeld] ' + r.voorbeeld.onderwerp, html: r.voorbeeld.html, tekst: r.voorbeeld.tekst, uitLink: deps.cfg.site + '/account.html' });
-      r.verstuurd = 1;
-    }
-    return new Response(JSON.stringify(Object.assign({ ok: true }, r, { voorbeeld: r.voorbeeld ? { onderwerp: r.voorbeeld.onderwerp } : null })), { headers: { 'Content-Type': 'application/json' } });
+    return new Response(JSON.stringify({ ok: true, gestopt: true, verstuurd: 0 }), { headers: { 'Content-Type': 'application/json' } });
   };
 }

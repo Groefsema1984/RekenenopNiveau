@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, schoonExtra, mogelijkeBedragen } from '../supabase/functions/_shared/regels.js';
+import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -40,11 +40,14 @@ const mollie = {
 
 // ---------- deps zoals in productie, maar met de nagebootste onderdelen ----------
 let NU = new Date();
-const tokens = {};                                   // inlogtoken → gebruiker (nabootsing van Supabase Auth)
+const tokens = {}, WW = {};                                   // inlogtoken → gebruiker (nabootsing van Supabase Auth)
 const deps = {
   db, mollie, nu: () => NU,
   async wie(t) { return tokens[t] || null; },
   async verwijderGebruiker(id) { await q('delete from auth.users where id = $1', [id]); },
+  // nabootsing van de beheer-API van Supabase Auth: inlogadres in auth.users, wachtwoord apart (zoals bcrypt in het echt)
+  async maakGebruiker({ email, password }) { const id = (await q('insert into auth.users(email) values ($1) returning id', [email]))[0].id; WW[id] = password; return id; },
+  async zetInlog(id, { email, password }) { await q('update auth.users set email = $2 where id = $1', [id, email]); WW[id] = password; },
   cfg: { site: 'https://taalenrekenenopniveau.nl', webhookUrl: 'https://x.supabase.co/functions/v1/mollie-webhook',
     appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl', appTopo: 'https://topoopniveau.nl', appVerkeer: 'https://verkeeropniveau.nl', appTypen: 'https://typenopniveau.nl', appBurgerschap: 'https://burgerschapopniveau.nl', appNatuur: 'https://natuurentechniekopniveau.nl',
     origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://geschiedenisopniveau.nl', 'https://topoopniveau.nl', 'https://typenopniveau.nl', 'https://natuurentechniekopniveau.nl', 'https://burgerschapopniveau.nl', 'https://op-niveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
@@ -57,9 +60,9 @@ async function woordjes(body, origin = 'https://groefsema1984.github.io') {
   const r = await woordjesF(new Request('https://x.supabase.co/functions/v1/woordjes', { method: 'POST', headers: { origin, 'content-type': 'text/plain;charset=utf-8', 'x-forwarded-for': '10.0.5.5' }, body: JSON.stringify(body) }));
   return Object.assign({ http: r.status }, await r.json());
 }
-const SITE = 'https://taalenrekenenopniveau.nl';
-async function ouder(token, body, origin = SITE) {
-  const r = await ouderF(new Request('https://x.supabase.co/functions/v1/ouder', { method: 'POST', headers: { authorization: 'Bearer ' + token, origin, 'content-type': 'application/json' }, body: JSON.stringify(body) }));
+const SITE = 'https://taalenrekenenopniveau.nl'; let IPN = 0;
+async function ouder(token, body, origin = SITE, ipadres = '10.0.7.' + (1 + (++IPN % 200))) {
+  const r = await ouderF(new Request('https://x.supabase.co/functions/v1/ouder', { method: 'POST', headers: Object.assign({ origin, 'content-type': 'application/json', 'x-forwarded-for': ipadres }, token ? { authorization: 'Bearer ' + token } : {}), body: JSON.stringify(body) }));
   return Object.assign({ http: r.status, cors: r.headers.get('access-control-allow-origin') }, await r.json());
 }
 async function app(appNaam, body, ipadres = '10.0.0.1', origin = 'https://rekenenopniveau.nl') {
@@ -173,20 +176,21 @@ const A = await nieuweGebruiker('anna@voorbeeld.nl'), B = await nieuweGebruiker(
 tokens.tA = { id: A, email: 'anna@voorbeeld.nl' }; tokens.tB = { id: B, email: 'bob@voorbeeld.nl' };
 gelijk((await q('select count(*)::int n from public.ouders'))[0].n, 2, 'trigger maakt ouder aan');
 // kinderen toevoegen en verwijderen gaat via de serverfunctie (dan klopt de gezinsprijs bij Mollie meteen)
-ok(await mislukt(() => als(A, `insert into public.kinderen(naam, groep) values ('X','groep 3')`)), 'ouder kan niet zelf rechtstreeks een kind invoegen');
+ok(await mislukt(() => als(A, `insert into public.kinderen(bijnaam, groep) values ('X','groep 3')`)), 'ouder kan niet zelf rechtstreeks een kind invoegen');
 let rk = await ouder('tA', { actie: 'kind_toevoegen', naam: 'Mila', groep: 'groep 5' }); ok(rk.ok && rk.kind.id, 'kind toevoegen via de server');
 const kA = (await q('select id, ouder_id from public.kinderen where id = $1', [rk.kind.id]))[0];
 gelijk(kA.ouder_id, A, 'kind krijgt automatisch de eigen ouder');
 const kB = (await ouder('tB', { actie: 'kind_toevoegen', naam: 'Sam', groep: 'klas 2 havo' })).kind;
-gelijk((await als(A, 'select naam from public.kinderen')).map(r => r.naam), ['Mila'], 'A ziet alleen eigen kind');
+gelijk((await als(A, 'select bijnaam from public.kinderen')).map(r => r.bijnaam), ['Mila'], 'A ziet alleen eigen kind');
 gelijk((await als(null, 'select * from public.kinderen').catch(() => 'geweigerd')), 'geweigerd', 'anoniem: geen toegang tot kinderen');
-gelijk((await als(A, `update public.kinderen set naam = 'Hack' where id = $1 returning id`, [kB.id])).length, 0, 'A kan kind van B niet wijzigen');
+gelijk((await als(A, `update public.kinderen set bijnaam = 'Hack' where id = $1 returning id`, [kB.id])).length, 0, 'A kan kind van B niet wijzigen');
 ok(await mislukt(() => als(A, `delete from public.kinderen where id = $1`, [kA.id])), 'ouder kan niet zelf rechtstreeks een kind wissen');
 gelijk((await ouder('tA', { actie: 'kind_verwijderen', kind: kB.id })).http, 404, 'A kan kind van B niet wissen');
 ok(await mislukt(() => als(A, `update public.kinderen set ouder_id = $2 where id = $1`, [kA.id, B])), 'ouder_id niet te wijzigen');
-gelijk((await als(A, `update public.kinderen set naam = 'Mila' where id = $1 returning id`, [kA.id])).length, 1, 'eigen kind hernoemen mag');
+gelijk((await als(A, `update public.kinderen set bijnaam = 'Mila' where id = $1 returning id`, [kA.id])).length, 1, 'eigen kind hernoemen mag');
 ok(!(await ouder('tA', { actie: 'kind_toevoegen', naam: 'X', groep: 'groep 9' })).ok, 'alleen geldige groepen');
 ok(!(await ouder('tA', { actie: 'kind_toevoegen', naam: '<script>', groep: 'groep 3' })).ok, 'geen HTML in naam');
+ok(!(await ouder('tA', { actie: 'kind_toevoegen', bijnaam: 'Een heel lange naam van meer dan twintig', groep: 'groep 3' })).ok, 'bijnaam hooguit 20 tekens');
 const extra = [];
 for (const n of ['B2', 'C3', 'D4']) extra.push((await ouder('tA', { actie: 'kind_toevoegen', naam: n, groep: 'groep 3' })).kind.id);
 ok(!(await ouder('tA', { actie: 'kind_toevoegen', naam: 'E5', groep: 'groep 3' })).ok, 'hooguit 4 kinderen');
@@ -552,7 +556,7 @@ ok((await ouder('tB', { actie: 'status' })).toegang.ok, 'opgezegd: toegang tot e
 NU = new Date(+abB.betaald_tot + 1000); ok(!(await ouder('tB', { actie: 'status' })).toegang.ok, 'opgezegd: precies na einde proef dicht');
 NU = new Date();
 r = await ouder('tB', { actie: 'export' });
-ok(r.ok && r.export.account.email === 'bob@voorbeeld.nl' && r.export.kinderen.length === 1 && r.export.betalingen.length >= 1, 'export met alle gegevens');
+ok(r.ok && r.export.account.email === undefined && r.export.kinderen.length === 1 && r.export.kinderen[0].bijnaam === 'Sam' && r.export.betalingen.length >= 1, 'export met alle gegevens');
 r = await ouder('tA', { actie: 'export' }); ok(r.export.kinderen[0].voortgang.length === 3 && r.export.kinderen[0].aantal_antwoorden === 2, 'export A met voortgang');
 r = await ouder('tA', { actie: 'verwijderen', bevestig: 'ja' }); ok(!r.ok, 'verwijderen vraagt bevestiging');
 const betalingenA = (await q('select count(*)::int n from public.betalingen where ouder_id = $1', [A]))[0].n;
@@ -576,10 +580,49 @@ ok(!JSON.stringify(await q('select * from prive.proef_gebruikt')).includes('anna
 const S = await nieuweGebruiker('beheer@voorbeeld.nl'); await q('insert into public.beheerders(user_id) values ($1)', [S]);
 ok(await mislukt(() => als(S, 'select beheer_overzicht()', [], 'aal1')), 'beheer zonder 2FA geweigerd');
 const ov = (await als(S, 'select beheer_overzicht() o', [], 'aal2'))[0].o;
-ok(ov.ouders === 3 && ov.recent.length === 3 && ov.recent.some(x => x.email === 'bob@voorbeeld.nl'), 'beheeroverzicht met 2FA');
+ok(ov.ouders === 3 && ov.recent.length === 3 && ov.recent.some(x => x.oud_account === true && /^cst_/.test(x.mollie_klant)) && !JSON.stringify(ov).includes('@voorbeeld.nl'), 'beheeroverzicht met 2FA, zonder e-mailadressen');
 gelijk((await als(S, 'select count(*)::int n from public.kinderen', [], 'aal2'))[0].n, 1, 'beheer ziet alle kinderen');
 gelijk((await als(S, 'select count(*)::int n from public.kinderen', [], 'aal1'))[0].n, 0, 'zonder 2FA ziet beheer niets extra');
 ok((await q("select count(*)::int n from public.logboek where soort = 'beheer_bekeken'"))[0].n === 1, 'inzage beheer wordt gelogd');
+
+// =====================================================================
+// 8. Ouderaccount zonder e-mailadres: accountcode en reservecode (besluit Sander 3-12-2026)
+// =====================================================================
+const CODE = /^[A-HJKMNP-Z2-9]{4}(-[A-HJKMNP-Z2-9]{4}){3}$/;
+r = await ouder(null, { actie: 'account_maken' });
+ok(r.ok && CODE.test(r.accountcode) && CODE.test(r.reservecode) && r.accountcode !== r.reservecode, 'nieuw account: accountcode en reservecode (16 tekens)');
+const inlog1 = await accountInlog(r.accountcode), C1 = (await q('select id, email from auth.users where email = $1', [inlog1.email]))[0];
+ok(C1 && /^o[0-9a-f]{40}@ouder\.op-niveau\.nl$/.test(C1.email) && WW[C1.id] === normaliseerAccountcode(r.accountcode), 'in Supabase Auth alleen een afgeleid inlogadres, geen e-mailadres');
+ok(!JSON.stringify(await q('select * from prive.herstelcodes')).includes(normaliseerAccountcode(r.reservecode)), 'reservecode alleen als hash bewaard');
+gelijk((await accountInlog(r.accountcode.toLowerCase().replace(/-/g, ' '))).email, inlog1.email, 'accountcode werkt ook met kleine letters en spaties');
+tokens.tC = { id: C1.id, email: C1.email };
+r = await ouder('tC', { actie: 'status' }); ok(r.ok && r.accountcode === true && r.proefMogelijk === true && r.weekmail === undefined, 'status: account met accountcode, proef mogelijk, geen weekmail meer');
+ok(!(await ouder('tC', { actie: 'weekmail', aan: true })).ok, 'weekmail aanzetten bestaat niet meer');
+const kC = (await ouder('tC', { actie: 'kind_toevoegen', bijnaam: 'Vos', groep: 'groep 6' })).kind;
+ok(kC && kC.bijnaam === 'Vos', 'kind met bijnaam');
+r = await ouder('tC', { actie: 'weekoverzicht' }); ok(r.ok && r.kinderen.length === 1 && r.kinderen[0].bijnaam === 'Vos' && Array.isArray(r.kinderen[0].apps), 'weekoverzicht in het portaal');
+const eersteReserve = (await ouder(null, { actie: 'herstel', reservecode: 'AAAA-BBBB-CCCC-DDDD' }));
+ok(!eersteReserve.ok && eersteReserve.http === 403, 'verkeerde reservecode geweigerd');
+const vorige = await ouder(null, { actie: 'account_maken' });   // ander account, om de reservecode van C te testen hieronder niet te verwarren
+r = await ouder('tC', { actie: 'nieuwe_codes' }); const codesC = r;
+ok(r.ok && CODE.test(r.accountcode) && (await q('select email from auth.users where id = $1', [C1.id]))[0].email === (await accountInlog(r.accountcode)).email, 'ingelogd nieuwe codes maken: de oude accountcode werkt niet meer');
+r = await ouder(null, { actie: 'herstel', reservecode: codesC.reservecode.toLowerCase() });
+ok(r.ok && CODE.test(r.accountcode) && r.accountcode !== codesC.accountcode && (await q('select email from auth.users where id = $1', [C1.id]))[0].email === (await accountInlog(r.accountcode)).email, 'met de reservecode zelf een nieuwe accountcode maken');
+ok(!(await ouder(null, { actie: 'herstel', reservecode: codesC.reservecode })).ok, 'een gebruikte reservecode werkt niet nog eens');
+// oud account met e-mailadres stapt over
+r = await ouder('tB', { actie: 'nieuwe_codes' });
+const emailB = (await q('select email from auth.users where id = $1', [B]))[0].email;
+ok(r.ok && emailB === (await accountInlog(r.accountcode)).email && !emailB.includes('bob'), 'oud account met e-mailadres stapt over op een accountcode; het e-mailadres is weg');
+// beheer: beide codes kwijt, zoeken op Mollie-klantnummer
+const klantB = (await q('select mollie_klant from public.ouders where id = $1', [B]))[0].mollie_klant;
+tokens.tS1 = { id: S, email: 'beheer@voorbeeld.nl', aal: 'aal1' }; tokens.tS2 = { id: S, email: 'beheer@voorbeeld.nl', aal: 'aal2' };
+ok(!(await ouder('tS1', { actie: 'beheer_codes', mollie_klant: klantB })).ok, 'beheer zonder 2FA kan geen codes maken');
+ok(!(await ouder('tB', { actie: 'beheer_codes', mollie_klant: klantB })).ok, 'een ouder kan geen codes van een ander maken');
+r = await ouder('tS2', { actie: 'beheer_codes', mollie_klant: klantB });
+ok(r.ok && (await q('select email from auth.users where id = $1', [B]))[0].email === (await accountInlog(r.accountcode)).email, 'beheer maakt nieuwe codes via het Mollie-klantnummer');
+// remmen
+for (let i = 0; i < 6; i++) await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1');
+ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 429, 'hooguit 5 nieuwe accounts per uur per adres');
 
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);

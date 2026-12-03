@@ -18,7 +18,17 @@
 <main class="wrap smal">
   <div id="nietLive" class="kaart verborgen"><h2>Binnenkort beschikbaar</h2><p>Het ouderportaal is nog niet open. Kom snel terug.</p></div>
 
-  <!-- inloggen of aanmelden met een code per e-mail (geen wachtwoord) -->
+  <!-- inloggen met een accountcode (geen e-mailadres, geen wachtwoord); aanmelden maakt een nieuwe accountcode -->
+    <div id="codesKaart" class="kaart verborgen codeskaart" aria-live="polite">
+      <h2>Bewaar deze twee codes goed</h2>
+      <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af of bewaar hem als pdf.</p>
+      <p class="label">Accountcode <span class="zacht klein">(om in te loggen)</span></p><div class="code" id="cAccount"></div>
+      <p class="label">Reservecode <span class="zacht klein">(als u de accountcode kwijt bent)</span></p><div class="code" id="cReserve"></div>
+      <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt? Mail ons dan de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes.</p>
+      <p class="rij geenprint"><button class="knop zacht" type="button" id="cPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht" type="button" id="cBestand">Download als tekstbestand</button></p>
+      <label class="vink geenprint"><input type="checkbox" id="cBewaard"> <span>Ik heb beide codes bewaard.</span></label>
+      <p class="geenprint"><button class="knop" type="button" id="cVerder" disabled>Verder</button></p>
+    </div>
   <section id="inlog" class="kaart verborgen">
     <h1 id="inlogKop">Inloggen</h1>
     <div id="aanmeldUitleg" class="verborgen">
@@ -66,24 +76,35 @@
           <div class="rij"><span class="ruimte"><b>Daarna</b></span><span class="prijs" id="totaal"></span></div>
         </div>
       </form>
-      <h2 class="stapkop mt2"><b>4</b> Uw e-mailadres</h2>
-      <p class="zacht klein">Uw keuze wordt gekoppeld aan dit e-mailadres. U krijgt een mail met een code van 6 cijfers; een wachtwoord is niet nodig.</p>
+      <h2 class="stapkop mt2"><b>4</b> Uw account</h2>
+      <p class="zacht klein">U krijgt een accountcode. Daarmee logt u in. We vragen geen naam, geen e-mailadres en geen wachtwoord.</p>
       <p id="gekozen" class="verborgen"></p>
+      <p><button class="knop" type="button" id="maakAccount">Maak mijn account</button></p>
     </div>
-    <p id="inlogUitleg" class="zacht">Vul uw e-mailadres in. U krijgt een mail met een code van 6 cijfers; daarmee logt u in. Een wachtwoord is niet nodig.</p>
-    <form id="fMail"><label class="label" for="email">E-mailadres</label>
-      <input type="email" id="email" autocomplete="email" required maxlength="200">
-      <p class="rij mt"><button class="knop" type="submit" id="mailKnop">Stuur mij een code</button></p></form>
-    <form id="fCode" class="verborgen"><p>We hebben een mail gestuurd naar <b id="naarMail"></b>. Typ de code van 6 cijfers uit die mail hieronder in.</p>
-      <label class="label" for="otp">Code uit de mail</label>
-      <input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
-      <p class="rij mt"><button class="knop" type="submit">Verder</button><button class="knop zacht" type="button" id="anderMail">Opnieuw of ander e-mailadres</button></p>
-      <p class="klein zacht">Geen mail gekregen? Kijk ook bij spam of ongewenste e-mail. Bij Hotmail of Outlook staat hij soms onder Overige of Ongewenste e-mail. De mail komt van Op Niveau en de code werkt een uur. Na een minuut kunt u een nieuwe code vragen.</p></form>
+    <p id="inlogUitleg" class="zacht">Vul uw accountcode in. Die staat op de pagina die u bij het aanmelden heeft bewaard.</p>
+    <form id="fAccount"><label class="label" for="acode">Accountcode</label>
+      <input type="text" id="acode" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" required>
+      <p class="rij mt"><button class="knop" type="submit">Inloggen</button></p></form>
+    <details id="herstelBlok"><summary>Accountcode kwijt?</summary>
+      <form id="fHerstel"><p class="klein">Vul uw reservecode in. U krijgt dan een nieuwe accountcode en een nieuwe reservecode. De oude codes werken daarna niet meer.</p>
+        <label class="label" for="rcode">Reservecode</label><input type="text" id="rcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" required>
+        <p class="rij mt"><button class="knop zacht" type="submit">Nieuwe accountcode maken</button></p>
+        <p class="klein zacht">Ook de reservecode kwijt? Mail naar info@taalenrekenenopniveau.nl met de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. De oude codes werken dan niet meer.</p></form></details>
+    <details id="oudInlog"><summary>Ik heb nog een oud account met een e-mailadres</summary>
+      <p class="klein">Log nog één keer in met uw e-mailadres. U krijgt dan een accountcode en we verwijderen uw e-mailadres.</p>
+      <form id="fMail"><label class="label" for="email">E-mailadres</label>
+        <input type="email" id="email" autocomplete="email" required maxlength="200">
+        <p class="rij mt"><button class="knop zacht" type="submit" id="mailKnop">Stuur mij een code</button></p></form>
+      <form id="fCode" class="verborgen"><p>We hebben een mail gestuurd naar <b id="naarMail"></b>. Typ de code van 6 cijfers uit die mail hieronder in.</p>
+        <label class="label" for="otp">Code uit de mail</label>
+        <input type="text" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+        <p class="rij mt"><button class="knop" type="submit">Verder</button><button class="knop zacht" type="button" id="anderMail">Opnieuw of ander e-mailadres</button></p>
+        <p class="klein zacht">Geen mail gekregen? Kijk ook bij spam of ongewenste e-mail. Bij Hotmail of Outlook staat hij soms onder Overige of Ongewenste e-mail. De mail komt van Op Niveau en de code werkt een uur. Na een minuut kunt u een nieuwe code vragen.</p></form></details>
     <div id="aanmeldVervolg" class="verborgen mt">
       <h3>Zo gaat het verder</h3>
       <ol class="uitleg-inlog">
-        <li>Typ de code uit de mail in. Uw account is dan gemaakt.</li>
-        <li>Voeg uw kind toe met een voornaam of bijnaam en de groep of klas.</li>
+        <li>Bewaar uw accountcode en reservecode. Uw account is dan gemaakt.</li>
+        <li>Voeg uw kind toe met een bijnaam en de groep of klas.</li>
         <li>Start de gratis proefweek. U bevestigt eenmalig uw bankrekening met €0,01 via iDEAL. Zegt u in de eerste week op, dan betaalt u niets.</li>
         <li>Koppel de iPad, Chromebook of laptop van uw kind met een koppelcode.</li>
       </ol>
@@ -99,15 +120,17 @@
 
     <div class="kaart">
       <div class="rij"><h2 class="ruimte m0">Kinderen</h2><button class="knop klein" id="kindNieuwKnop">Kind toevoegen</button></div>
-      <form id="fKind" class="verborgen"><label class="label" for="kNaam">Voornaam of bijnaam</label>
-        <input type="text" id="kNaam" maxlength="30" required autocomplete="off">
+      <form id="fKind" class="verborgen"><label class="label" for="kNaam">Bijnaam</label>
+        <input type="text" id="kNaam" maxlength="20" required autocomplete="off">
         <label class="label" for="kGroep">Groep of klas</label><select id="kGroep" required></select>
-        <p class="klein zacht">Gebruik geen achternaam. Het programma heeft alleen een naam nodig om uw kind aan te spreken.</p>
+        <p class="klein zacht">Gebruik geen echte naam, maar een bijnaam, zoals Vos of Kapitein. Het programma spreekt uw kind daarmee aan. Zo staat er bij ons geen naam van uw kind.</p>
         <p class="rij"><button class="knop" type="submit">Opslaan</button><button class="knop zacht" type="button" id="kindAnnuleer">Annuleren</button></p></form>
       <div id="kinderen"></div>
     </div>
 
     <div class="kaart" id="abonnement"></div>
+
+    <div class="kaart" id="weekKaart"><h2>Deze week</h2><div id="weekoverzicht"><p class="zacht klein">Even laden…</p></div></div>
 
     <div class="kaart" id="koppelKaart" hidden>
       <h2>Koppelcode voor <span id="kpNaam"></span></h2>
@@ -121,6 +144,10 @@
 
     <div class="kaart">
       <h2>Uw gegevens</h2>
+      <p class="klein">U logt in met uw accountcode. We bewaren geen naam en geen e-mailadres van u.</p>
+      <details id="codesBlok"><summary>Nieuwe accountcode maken</summary>
+        <p class="klein">Denkt u dat iemand anders uw accountcode kent? Maak dan nieuwe codes. De oude accountcode en reservecode werken daarna niet meer.</p>
+        <p><button class="knop zacht klein" id="nieuweCodes">Nieuwe codes maken</button></p></details>
       <p class="rij"><button class="knop zacht klein" id="export">Download al mijn gegevens</button>
         <a class="knop zacht klein" href="privacy.html">Privacyverklaring</a></p>
       <details><summary>Account verwijderen</summary>

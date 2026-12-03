@@ -37,13 +37,21 @@ async function overzicht() {
     ['Ontvangen totaal', euro(Number(data.omzet_totaal).toFixed(2))], ['Actief laatste 7 dagen', data.actief_7d],
     ['Rekenen / Taal', ((data.per_app || {}).rekenen || 0) + ' / ' + ((data.per_app || {}).taal || 0)]];
   $('#cijfers').innerHTML = c.map(([k, v]) => `<div class="kaart"><div class="zacht klein">${esc(k)}</div><div class="cijfer">${esc(v)}</div></div>`).join('');
-  $('#ouders').innerHTML = '<tr><th>E-mail</th><th>Sinds</th><th>Status</th><th>Pakket</th><th>Plan</th><th>Tot</th><th>Kinderen</th></tr>' +
-    data.recent.map(o => `<tr><td>${esc(o.email)}</td><td>${datum(o.aangemaakt)}</td><td>${esc(o.status || '–')}</td><td>${esc(o.pakket || '–')}</td><td>${esc(o.plan || '–')}</td><td>${datum(o.betaald_tot)}</td><td>${esc(o.kinderen)}</td></tr>`).join('');
+  $('#ouders').innerHTML = '<tr><th>Mollie-klant</th><th>Sinds</th><th>Status</th><th>Pakket</th><th>Plan</th><th>Tot</th><th>Kinderen</th></tr>' +
+    data.recent.map(o => `<tr><td>${esc(o.mollie_klant || '–')}${o.oud_account ? ' <span class="zacht klein">(nog met e-mail)</span>' : ''}</td><td>${datum(o.aangemaakt)}</td><td>${esc(o.status || '–')}</td><td>${esc(o.pakket || '–')}</td><td>${esc(o.plan || '–')}</td><td>${datum(o.betaald_tot)}</td><td>${esc(o.kinderen)}</td></tr>`).join('');
   $('#log').innerHTML = '<tr><th>Tijd</th><th>Soort</th><th>Details</th></tr>' +
     data.logboek.map(l => `<tr><td>${new Date(l.tijd).toLocaleString('nl-NL')}</td><td>${esc(l.soort)}</td><td><code>${esc(JSON.stringify(l.details))}</code></td></tr>`).join('');
 }
+async function codesVoorOuder(e) {
+  e.preventDefault();
+  if (!confirm('Nieuwe codes maken voor ' + $('#cKlant').value.trim() + '? De oude codes werken dan niet meer.')) return;
+  try { const j = await functie('ouder', { actie: 'beheer_codes', mollie_klant: $('#cKlant').value.trim() });
+    $('#cUit').textContent = 'Accountcode: ' + j.accountcode + '  ·  Reservecode: ' + j.reservecode; toon('#cUit'); }
+  catch (err) { melding(err.message, true); }
+}
 (async function () {
   if (!LIVE) return toon('#nietLive');
+  $('#fCodes').addEventListener('submit', codesVoorOuder);
   inlogFormulier(stap);
   $('#uitlog').onclick = async () => { await sb.auth.signOut(); location.reload(); };
   $('#sApps').innerHTML = SAPPS.map(a => `<label class="vink"><input type="checkbox" name="sApp" value="${a}"> ${a}</label>`).join('');
