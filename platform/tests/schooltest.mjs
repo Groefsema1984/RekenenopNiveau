@@ -200,8 +200,28 @@ ok((await roep('engels', { actie: 'aanmelden', code: L2.code }, IP)).http === 40
 await q('update public.scholen set eind = null where id = $1', [SCHOOL]);
 
 // snelheidsrem op inloggen
-let rem = 0; for (let i = 0; i < 25; i++) { const x = await roep('engels', { actie: 'aanmelden', code: 'ZZZZZ-ZZZZZ' }, { ipadres: '10.7.7.7' }); if (x.http === 429) rem++; }
-ok(rem >= 5, 'te veel inlogpogingen vanaf één adres: geremd');
+// drie klassen van 30 op één schoolnetwerk (één internetadres) loggen tegelijk in, met wat typefouten ertussen
+const SCHOOLNET = { ipadres: '10.5.5.5' };
+let klasOk = 0, klasTotaal = 0;
+for (const groep of ['groep 5', 'groep 6', 'groep 7']) {
+  const k = (await roep('engels', { actie: 'klas_maken', school: SCHOOL, naam: 'Klas ' + groep, groep }, { token: dir.t })).klas.id;
+  const ll = (await roep('engels', { actie: 'leerlingen_maken', klas: k, aantal: 30 }, { token: dir.t })).leerlingen;
+  for (const [i, l] of ll.entries()) {
+    if (i % 5 === 0) await roep('engels', { actie: 'aanmelden', code: 'TYPEF-OUTJE' }, SCHOOLNET);
+    klasTotaal++; if ((await roep('engels', { actie: 'aanmelden', code: l.code }, SCHOOLNET)).ok) klasOk++;
+  }
+}
+ok(klasTotaal === 90 && klasOk === 90, `hele klassen op één schoolnetwerk kunnen inloggen (${klasOk} van ${klasTotaal})`);
+// raden: foute codes vanaf één adres worden geremd, ook een goede code daarna even
+let rem = 0, voorRem = 0;
+for (let i = 0; i < 105; i++) { const x = await roep('engels', { actie: 'aanmelden', code: 'ZZZZZ-ZZZZZ' }, { ipadres: '10.7.7.7' }); if (x.http === 429) rem++; else voorRem++; }
+ok(rem === 5 && voorRem === 100, `na 100 foute codes vanaf één adres: geremd (${voorRem} door, ${rem} geremd)`);
+ok((await roep('engels', { actie: 'aanmelden', code: L8.code }, { ipadres: '10.7.7.7' })).http === 429, 'adres dat codes raadt: ook goede code even geremd');
+ok((await roep('engels', { actie: 'aanmelden', code: L8.code }, { ipadres: '10.7.7.8' })).ok, 'ander adres heeft geen last van de rem');
+ok((await roep('engels', { actie: 'aanmelden', code: L8.code }, SCHOOLNET)).ok, 'schoolnetwerk met typefouten kan nog steeds inloggen');
+// steeds opnieuw inloggen met dezelfde code: geremd per leerling
+let perLl = 0; for (let i = 0; i < 25; i++) if ((await roep('engels', { actie: 'aanmelden', code: L8.code }, { ipadres: '10.6.' + i + '.1' })).http === 429) perLl++;
+ok(perLl >= 3, 'één code heel vaak achter elkaar: geremd per leerling');
 
 // wissen
 ok((await roep('engels', { actie: 'school_wissen', school: SCHOOL, bevestig: 'verkeerd' }, { token: sander.t })).http === 400, 'school wissen vraagt de schoolnaam');
