@@ -54,3 +54,4 @@ jobs:
           console.log(fout?'MISLUKT: '+fout:'ALLES GOED'); process.exit(fout?1:0);
           JS
           timeout 300 node t.mjs
+# 21:27
