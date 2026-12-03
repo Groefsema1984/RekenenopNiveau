@@ -71,7 +71,7 @@ export function maakDeps() {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Postmark-Server-Token': env('POSTMARK_TOKEN') },
         body: JSON.stringify({
-          From: Deno.env.get('WEEKMAIL_AFZENDER') || 'Op Niveau <noreply@taalenrekenenopniveau.nl>',
+          From: Deno.env.get('WEEKMAIL_AFZENDER') || 'Op Niveau <info@op-niveau.nl>',
           ReplyTo: 'info@op-niveau.nl',
           To: naar, Subject: onderwerp, HtmlBody: html, TextBody: tekst,
           MessageStream: Deno.env.get('WEEKMAIL_STROOM') || 'broadcast', TrackOpens: false, TrackLinks: 'None',
