@@ -62,7 +62,7 @@ function toonKaartjes(klasNaam, lijst) {
 (async function () {
   if (!LIVE) return toon('#nietLive');
   inlogFormulier(stap);
-  $('#uitlog').onclick = async () => { try { const { error } = await sb.auth.signOut(); if (error) await sb.auth.signOut({ scope: 'local' }); } catch (_) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); } location.reload(); };
+  $('#uitlog').onclick = uitloggen;
   $('#kGroep').innerHTML = '<option value="">Leerjaar…</option>' + GROEPEN.map(g => `<option>${g}</option>`).join('');
   $('#kiesSchool').onchange = e => { SCHOOL = IK.scholen.find(s => s.id === e.target.value); KLAS = null; laad(); };
   $('#klasSluit').onclick = () => { KLAS = null; toon('#kaartjes', false); laad(); };

@@ -16,6 +16,14 @@ function toon(el, aan = true) { (typeof el === 'string' ? $(el) : el).classList.
 const datum = d => d ? new Date(d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : '–';
 const euro = v => '€' + Number(v).toFixed(2).replace('.', ',').replace(/,00$/, '');
 
+// Uitloggen dat nooit blijft hangen. supabase-js kan bij een sessie die de server al heeft afgesloten
+// blijven wachten (signOut komt dan niet terug). Daarom wachten we hooguit 3 seconden en wissen we daarna zelf de opgeslagen sessie.
+async function lokaalUitloggen(overal = false) {
+  try { await Promise.race([sb.auth.signOut(overal ? undefined : { scope: 'local' }), new Promise(r => setTimeout(r, 3000))]); } catch (_) { /* toch doorgaan */ }
+  try { Object.keys(localStorage).filter(k => k.startsWith('opniveau-ouder')).forEach(k => localStorage.removeItem(k)); } catch (_) { /* geen opslag */ }
+}
+async function uitloggen() { await lokaalUitloggen(true); location.reload(); }
+
 // serverfunctie aanroepen met het inlogtoken van de ouder
 async function functie(naam, body) {
   const { data } = await sb.auth.getSession();
@@ -27,7 +35,7 @@ async function functie(naam, body) {
   });
   const j = await r.json().catch(() => ({ ok: false, fout: 'Geen geldig antwoord van de server (' + r.status + ')' }));
   // sessie is bij de server niet meer geldig (bv. elders uitgelogd): alleen hier uitloggen; daarna toont de pagina het inlogscherm
-  if (r.status === 401) { try { await sb.auth.signOut({ scope: 'local' }); } catch (_) { /* toch doorgaan */ } setTimeout(() => location.reload(), 2500); }
+  if (r.status === 401) { await lokaalUitloggen(); setTimeout(() => location.reload(), 2500); }
   if (!j.ok) throw new Error(j.fout || 'Er ging iets mis.');
   return j;
 }
