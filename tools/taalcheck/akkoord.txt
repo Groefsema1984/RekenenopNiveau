@@ -45,6 +45,7 @@ MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
+MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
 MORFOLOGIK_RULE_NL_NL | e-sportclub | Aantal leden van een e-sportclub: Jaar
 MORFOLOGIK_RULE_NL_NL | eenhedentrapje | Gebruik consequent het eenhedentrapje en laat leerlingen de eenheid bij elke tussenstap opschrijven.
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 0,- inschrijving + € 6,- per bezoek. Tarief B: € 20,- inschrijving + € 1,- per bezoek. Bij hoeveel bezoeken 
