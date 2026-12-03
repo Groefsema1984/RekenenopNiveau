@@ -25,7 +25,7 @@ const mislukt = async (fn) => { try { await fn(); return false; } catch (e) { re
 async function nieuweGebruiker(email) { return (await q('insert into auth.users(email) values ($1) returning id', [email]))[0].id; }
 
 // ---------- nagebootste Mollie ----------
-const M = { klanten: {}, betalingen: {}, abonnementen: {}, gestopt: [], mandatenIn: [], n: 0 };
+const M = { klanten: {}, betalingen: {}, abonnementen: {}, gestopt: [], mandatenIn: [], terug: [], n: 0 };
 const mollie = {
   testmodus: true,
   async maakKlant(metadata) { const id = 'cst_test' + (++M.n).toString().padStart(6, '0'); M.klanten[id] = { id, metadata }; return { id }; },
@@ -34,6 +34,7 @@ const mollie = {
   async maakAbonnement(klant, a) { const id = 'sub_test' + (++M.n); M.abonnementen[id] = Object.assign({ id, klant }, a); return { id }; },
   async wijzigAbonnement(klant, id, w) { if (M.wijzigFout) throw Object.assign(new Error('Mollie 503'), { status: 503 }); Object.assign(M.abonnementen[id], w); return M.abonnementen[id]; },
   async stopAbonnement(klant, id) { M.gestopt.push(id); return null; },
+  async terugbetalen(betaling, bedrag, omschrijving, sleutel) { if (M.terug.some(t => t.sleutel === sleutel)) return {}; M.terug.push({ betaling, bedrag, omschrijving, sleutel }); return { id: 're_' + (++M.n) }; },
   async trekMandaatIn(klant, id) { M.mandatenIn.push(id); return null; },
 };
 
@@ -95,14 +96,14 @@ ok(!toegang({ status: 'wacht_op_betaling', betaald_tot: null }).ok, 'wacht op be
 
 // Woordjes op Niveau: los pakket of extra module (prijs per kind, met gezinskorting)
 gelijk(tarief('woordjes', 'maand', 1).bedrag, '1.50', 'Woordjes los: €1,50 per maand');
-gelijk(tarief('woordjes', 'jaar', 2).bedrag, '19.20', 'Woordjes los, 2 kinderen per jaar: €12 + €7,20');
-gelijk([tarief('combi', 'maand', 1, ['woordjes']).bedrag, tarief('taal', 'maand', 2, ['woordjes']).bedrag, tarief('rekenen', 'jaar', 1, 'woordjes').bedrag], ['5.50', '6.40', '32.00'], 'Woordjes erbij: +€1,50/maand of +€12/jaar per kind, met gezinskorting');
+gelijk(tarief('woordjes', 'jaar', 2).bedrag, '21.60', 'Woordjes los, 2 kinderen per jaar: €12 + €9,60');
+gelijk([tarief('combi', 'maand', 1, ['woordjes']).bedrag, tarief('taal', 'maand', 2, ['woordjes']).bedrag, tarief('rekenen', 'jaar', 1, 'woordjes').bedrag], ['5.50', '7.20', '32.00'], 'Woordjes erbij: +€1,50/maand of +€12/jaar per kind, met gezinskorting');
 gelijk(tarief('combi', 'maand', 1, ['woordjes']).apps, ['rekenen', 'taal', 'woordjes'], 'extra telt mee in de apps');
 gelijk(tarief('combi', 'maand', 1, ['woordjes']).pakketNaam, 'Rekenen + Taal op Niveau + Woordjes', 'naam met extra');
 gelijk([schoonExtra(['woordjes', 'woordjes', 'schaak', '__proto__'], 'combi'), schoonExtra(['woordjes'], 'woordjes'), schoonExtra('woordjes', 'taal'), schoonExtra(null, 'taal')], [['woordjes'], [], ['woordjes'], []], 'alleen bekende extra\'s, niet dubbel, niet bij het eigen pakket');
 gelijk(tarief('woordjes', 'maand', 1, ['woordjes']).bedrag, '1.50', 'Woordjes los + Woordjes extra: niet dubbel betalen');
 // Engels op Niveau: los (zelfde prijs als Rekenen of Taal) of erbij bij een ander pakket
-gelijk([tarief('engels', 'maand', 1).bedrag, tarief('engels', 'jaar', 1).bedrag, tarief('engels', 'maand', 2).bedrag], ['2.50', '20.00', '4.00'], 'Engels los: €2,50 per maand, €20 per jaar, met gezinskorting');
+gelijk([tarief('engels', 'maand', 1).bedrag, tarief('engels', 'jaar', 1).bedrag, tarief('engels', 'maand', 2).bedrag], ['2.50', '20.00', '4.50'], 'Engels los: €2,50 per maand, €20 per jaar, met gezinskorting');
 gelijk([tarief('combi', 'maand', 1, ['engels']).bedrag, tarief('taal', 'jaar', 1, ['engels']).bedrag, tarief('combi', 'maand', 1, ['woordjes', 'engels']).bedrag], ['6.50', '40.00', '8.00'], 'Engels erbij: +€2,50/maand of +€20/jaar per kind');
 gelijk([tarief('combi', 'maand', 1, ['engels', 'woordjes']).apps, tarief('combi', 'maand', 1, ['engels']).pakketNaam], [['rekenen', 'taal', 'engels', 'woordjes'], 'Rekenen + Taal op Niveau + Engels'], 'Engels telt mee in apps en naam');
 gelijk([schoonExtra(['engels'], 'engels'), tarief('engels', 'maand', 1, ['engels']).bedrag, schoonExtra(['woordjes'], 'engels')], [[], '2.50', ['woordjes']], 'Engels los + Engels extra: niet dubbel; Woordjes kan wel bij Engels');
@@ -110,36 +111,36 @@ gelijk([schoonExtra(['engels'], 'engels'), tarief('engels', 'maand', 1, ['engels
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'engels').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['engels'], betaald_tot: tot }, new Date(), 'engels').ok
     && toegang({ status: 'actief', pakket: 'engels', extra: [], betaald_tot: tot }, new Date(), 'engels').ok && !toegang({ status: 'actief', pakket: 'engels', betaald_tot: tot }, new Date(), 'taal').ok, 'toegang tot Engels alleen met pakket of extra'); }
 // Geschiedenis op Niveau: zelfde opzet als Engels (los of erbij)
-gelijk([tarief('geschiedenis', 'maand', 1).bedrag, tarief('geschiedenis', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['geschiedenis']).bedrag, tarief('combi', 'jaar', 1, ['engels', 'geschiedenis']).bedrag], ['2.50', '32.00', '6.50', '75.00'], 'Geschiedenis los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('geschiedenis', 'maand', 1).bedrag, tarief('geschiedenis', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['geschiedenis']).bedrag, tarief('combi', 'jaar', 1, ['engels', 'geschiedenis']).bedrag], ['2.50', '36.00', '6.50', '75.00'], 'Geschiedenis los en erbij: €2,50/€20 per kind, met gezinskorting');
 gelijk([schoonExtra(['geschiedenis'], 'geschiedenis'), tarief('geschiedenis', 'maand', 1, ['engels']).apps], [[], ['geschiedenis', 'engels']], 'Geschiedenis los + extra niet dubbel; Engels kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok && toegang({ status: 'actief', pakket: 'rekenen', extra: ['geschiedenis'], betaald_tot: tot }, new Date(), 'geschiedenis').ok
     && toegang({ status: 'actief', pakket: 'geschiedenis', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok, 'toegang tot Geschiedenis alleen met pakket of extra'); }
 // Topo op Niveau: zelfde opzet als Geschiedenis (los of erbij)
-gelijk([tarief('topo', 'maand', 1).bedrag, tarief('topo', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('rekenen', 'maand', 1, ['geschiedenis', 'topo']).bedrag], ['2.50', '32.00', '5.00', '6.50'], 'Topo los en erbij: €2,50/€20 per kind, met gezinskorting en staffel');
+gelijk([tarief('topo', 'maand', 1).bedrag, tarief('topo', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('rekenen', 'maand', 1, ['geschiedenis', 'topo']).bedrag], ['2.50', '36.00', '5.00', '6.50'], 'Topo los en erbij: €2,50/€20 per kind, met gezinskorting en staffel');
 gelijk([tarief('rekenen', 'jaar', 1, ['topo']).bedrag, tarief('taal', 'maand', 1, ['topo']).bedrag, tarief('combi', 'jaar', 1, ['topo']).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('combi', 'jaar', 2, ['topo']).bedrag],
-  ['35.00', '4.00', '45.00', '5.00', '72.00'], 'staffel Rekenen/Taal/Topo: 1 app €2,50/€20, 2 apps €4/€35, 3 apps €5/€45 (2e kind 40% korting)');
+  ['35.00', '4.00', '45.00', '5.00', '81.00'], 'staffel Rekenen/Taal/Topo: 1 app €2,50/€20, 2 apps €4/€35, 3 apps €5/€45 (2e kind 20% korting)');
 gelijk([schoonExtra(['topo'], 'topo'), tarief('topo', 'maand', 1, ['engels']).apps], [[], ['topo', 'engels']], 'Topo los + extra niet dubbel; Engels kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'topo').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['topo'], betaald_tot: tot }, new Date(), 'topo').ok
     && toegang({ status: 'actief', pakket: 'topo', extra: [], betaald_tot: tot }, new Date(), 'topo').ok && !toegang({ status: 'actief', pakket: 'topo', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Topo alleen met pakket of extra'); }
 // Verkeer op Niveau: zelfde opzet als Topo (los of erbij)
-gelijk([tarief('verkeer', 'maand', 1).bedrag, tarief('verkeer', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['verkeer']).bedrag, tarief('rekenen', 'maand', 1, ['topo', 'verkeer']).bedrag], ['2.50', '32.00', '6.50', '6.50'], 'Verkeer los en erbij: €2,50/€20 per kind, met gezinskorting (Topo erbij bij Rekenen volgens staffel +€1,50)');
+gelijk([tarief('verkeer', 'maand', 1).bedrag, tarief('verkeer', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['verkeer']).bedrag, tarief('rekenen', 'maand', 1, ['topo', 'verkeer']).bedrag], ['2.50', '36.00', '6.50', '6.50'], 'Verkeer los en erbij: €2,50/€20 per kind, met gezinskorting (Topo erbij bij Rekenen volgens staffel +€1,50)');
 gelijk([schoonExtra(['verkeer'], 'verkeer'), tarief('verkeer', 'maand', 1, ['topo']).apps], [[], ['verkeer', 'topo']], 'Verkeer los + extra niet dubbel; Topo kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'verkeer').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['verkeer'], betaald_tot: tot }, new Date(), 'verkeer').ok
     && toegang({ status: 'actief', pakket: 'verkeer', extra: [], betaald_tot: tot }, new Date(), 'verkeer').ok && !toegang({ status: 'actief', pakket: 'verkeer', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Verkeer alleen met pakket of extra'); }
 // Typen op Niveau: zelfde opzet als Topo en Verkeer (los of erbij)
-gelijk([tarief('typen', 'maand', 1).bedrag, tarief('typen', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['typen']).bedrag, tarief('rekenen', 'maand', 1, ['verkeer', 'typen']).bedrag], ['2.50', '32.00', '6.50', '7.50'], 'Typen los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('typen', 'maand', 1).bedrag, tarief('typen', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['typen']).bedrag, tarief('rekenen', 'maand', 1, ['verkeer', 'typen']).bedrag], ['2.50', '36.00', '6.50', '7.50'], 'Typen los en erbij: €2,50/€20 per kind, met gezinskorting');
 gelijk([schoonExtra(['typen'], 'typen'), tarief('typen', 'maand', 1, ['topo']).apps], [[], ['typen', 'topo']], 'Typen los + extra niet dubbel; Topo kan erbij');
 // Natuur & Techniek op Niveau: zelfde opzet als Typen (los of erbij)
-gelijk([tarief('natuur', 'maand', 1).bedrag, tarief('natuur', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['natuur']).bedrag, tarief('rekenen', 'maand', 1, ['typen', 'natuur']).bedrag], ['2.50', '32.00', '6.50', '7.50'], 'Natuur & Techniek los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('natuur', 'maand', 1).bedrag, tarief('natuur', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['natuur']).bedrag, tarief('rekenen', 'maand', 1, ['typen', 'natuur']).bedrag], ['2.50', '36.00', '6.50', '7.50'], 'Natuur & Techniek los en erbij: €2,50/€20 per kind, met gezinskorting');
 gelijk([schoonExtra(['natuur'], 'natuur'), tarief('natuur', 'maand', 1, ['typen']).apps], [[], ['natuur', 'typen']], 'Natuur los + extra niet dubbel; Typen kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'natuur').ok && toegang({ status: 'actief', pakket: 'rekenen', extra: ['natuur'], betaald_tot: tot }, new Date(), 'natuur').ok
     && toegang({ status: 'actief', pakket: 'natuur', extra: [], betaald_tot: tot }, new Date(), 'natuur').ok && !toegang({ status: 'actief', pakket: 'natuur', extra: [], betaald_tot: tot }, new Date(), 'taal').ok, 'toegang tot Natuur & Techniek alleen met pakket of extra'); }
 // Burgerschap op Niveau: zelfde opzet als Typen en Natuur & Techniek (los of erbij)
-gelijk([tarief('burgerschap', 'maand', 1).bedrag, tarief('burgerschap', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['burgerschap']).bedrag, tarief('rekenen', 'maand', 1, ['natuur', 'burgerschap']).bedrag], ['2.50', '32.00', '6.50', '7.50'], 'Burgerschap los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('burgerschap', 'maand', 1).bedrag, tarief('burgerschap', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['burgerschap']).bedrag, tarief('rekenen', 'maand', 1, ['natuur', 'burgerschap']).bedrag], ['2.50', '36.00', '6.50', '7.50'], 'Burgerschap los en erbij: €2,50/€20 per kind, met gezinskorting');
 gelijk([schoonExtra(['burgerschap'], 'burgerschap'), tarief('burgerschap', 'maand', 1, ['topo']).apps], [[], ['burgerschap', 'topo']], 'Burgerschap los + extra niet dubbel; Topo kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'burgerschap').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['burgerschap'], betaald_tot: tot }, new Date(), 'burgerschap').ok
@@ -238,21 +239,21 @@ ok(Math.abs(+ab.proef_eind - (+NU + 7 * 864e5)) < 5000, 'proef duurt 7 dagen');
 const sub = M.abonnementen[ab.mollie_abonnement];
 gelijk([sub.amount.value, sub.interval, sub.startDate], ['4.00', '1 month', datumNL(+NU + 7 * 864e5)], 'Mollie-abonnement combi €4/maand start na de proef');
 gelijk((await abVan(A)).pakket, 'combi', 'pakket combi vastgelegd');
-// gezinskorting: tweede kind 40% korting, derde 50%, vierde 60%; de incasso past zich meteen aan
+// gezinskorting: tweede kind 20% korting, derde 30%, vierde 40%; de incasso past zich meteen aan
 gelijk(Number((await abVan(A)).bedrag).toFixed(2), '4.00', 'één kind: €4 per maand');
 const k2 = (await ouder('tA', { actie: 'kind_toevoegen', naam: 'Tim', groep: 'groep 3' })).kind;
-gelijk([M.abonnementen[ab.mollie_abonnement].amount.value, Number((await abVan(A)).bedrag).toFixed(2)], ['6.40', '6.40'], 'tweede kind: €4 + €2,40 = €6,40, ook bij Mollie');
+gelijk([M.abonnementen[ab.mollie_abonnement].amount.value, Number((await abVan(A)).bedrag).toFixed(2)], ['7.20', '7.20'], 'tweede kind: €4 + €3,20 = €7,20, ook bij Mollie');
 const k3 = (await ouder('tA', { actie: 'kind_toevoegen', naam: 'Fien', groep: 'groep 4' })).kind;
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '8.40', 'derde kind: + €2 = €8,40');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '10.00', 'derde kind: + €2,80 = €10');
 const k4 = (await ouder('tA', { actie: 'kind_toevoegen', naam: 'Bo', groep: 'groep 6' })).kind;
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '10.00', 'vierde kind: + €1,60 = €10');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '12.40', 'vierde kind: + €2,40 = €12,40');
 for (const k of [k4, k3]) await ouder('tA', { actie: 'kind_verwijderen', kind: k.id });
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '6.40', 'kinderen weg: prijs gaat weer omlaag');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '7.20', 'kinderen weg: prijs gaat weer omlaag');
 M.wijzigFout = true; ok((await ouder('tA', { actie: 'kind_verwijderen', kind: k2.id })).ok, 'kind verwijderen lukt ook als Mollie even niet bereikbaar is'); M.wijzigFout = false;
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '6.40', 'Mollie even onbereikbaar: bedrag nog oud');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '7.20', 'Mollie even onbereikbaar: bedrag nog oud');
 await ouder('tA', { actie: 'status' });
 gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '4.00', 'bij de volgende keer inloggen wordt het bedrag alsnog bijgewerkt');
-r = await ouder('tA', { actie: 'status' }); ok(r.kinderen === 1 && r.abonnement.bedrag === '4.00' && r.prijzen.korting[1] === 0.4, 'status toont aantal kinderen, bedrag en kortingen');
+r = await ouder('tA', { actie: 'status' }); ok(r.kinderen === 1 && r.abonnement.bedrag === '4.00' && r.prijzen.korting[1] === 0.2, 'status toont aantal kinderen, bedrag en kortingen');
 gelijk(await hook(p2.id), 200, 'webhook nog eens (herhaling)');
 gelijk(Object.keys(M.abonnementen).length, 1, 'herhaalde webhook maakt geen tweede abonnement');
 r = await ouder('tA', { actie: 'status' }); ok(r.toegang.ok && !r.proefMogelijk, 'toegang tijdens proef; proef niet nog eens');
@@ -262,6 +263,7 @@ M.betalingen[p1.id].status = 'paid'; await q('update public.betalingen set verwe
 await hook(p1.id);
 gelijk(Object.keys(M.abonnementen).length, 1, 'tweede betaalde link maakt geen tweede abonnement');
 ok((await q("select count(*)::int n from public.logboek where soort = 'dubbel_betaald_terugbetalen'"))[0].n === 1, 'dubbele betaling gemeld in het logboek');
+ok(M.terug.length === 1 && M.terug[0].omschrijving.includes('dubbel'), 'dubbele betaling vanzelf helemaal terugbetaald');
 
 // vervalste betaling: Mollie-betaling die wij niet gestart hebben, met metadata van A
 M.betalingen.tr_vervalst1 = { id: 'tr_vervalst1', status: 'paid', sequenceType: 'first', customerId: 'cst_ander', amount: { currency: 'EUR', value: '0.01' }, metadata: { ouder: B, plan: 'jaar', soort: 'proef' } };

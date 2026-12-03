@@ -85,6 +85,39 @@ async function proefAlGehad(q, deps, ouder, email) {
   return (await q('select 1 from prive.proef_gebruikt where email_hash = $1', [h])).length > 0;
 }
 
+// ---------- automatisch terugbetalen ----------
+export const BEDENKTIJD_DAGEN = 14;
+// de dag van aanmelden: de eerste betaling (proef of eerste periode) die de ouder ooit startte
+async function aanmeldDatum(q, ouder) {
+  const r = (await q("select min(aangemaakt) as d from public.betalingen where ouder_id = $1 and soort in ('proef','eerste')", [ouder]))[0];
+  return r && r.d ? new Date(r.d) : null;
+}
+async function herroepenTot(q, deps, ouder) {
+  const d = await aanmeldDatum(q, ouder);
+  if (!d) return null;
+  const tot = plusDagen(d, BEDENKTIJD_DAGEN);
+  return +tot > +deps.nu() ? tot : null;
+}
+const centen = x => Math.round(Number(x) * 100);
+const euro = c => (c / 100).toFixed(2);
+// betaalt `cent` terug op betaling `rij` (nooit meer dan er nog over is) en legt het vast
+async function betaalTerug(deps, q, rij, cent, reden) {
+  const over = centen(rij.bedrag) - centen(rij.terugbetaald || 0);
+  cent = Math.min(Math.floor(cent), over);
+  if (cent < 1) return 0;
+  await deps.mollie.terugbetalen(rij.mollie_id, euro(cent), 'Op Niveau: ' + reden, 'terug-' + rij.mollie_id + '-' + (centen(rij.terugbetaald || 0) + cent));
+  await q('update public.betalingen set terugbetaald = terugbetaald + $2 where mollie_id = $1', [rij.mollie_id, euro(cent)]);
+  await log(q, rij.ouder_id, 'terugbetaald', { betaling: rij.mollie_id, bedrag: euro(cent), reden });
+  return cent;
+}
+// deel van een betaalde periode [van, tot) dat na `vanaf` valt, in centen
+function restDeel(rij, van, tot, vanaf) {
+  const totaal = +tot - +van; if (totaal <= 0) return 0;
+  const rest = Math.max(0, Math.min(totaal, +tot - +vanaf));
+  return Math.floor((centen(rij.bedrag) - centen(rij.terugbetaald || 0)) * rest / totaal);
+}
+const periodeEind = (rij, plan) => plusMaanden(new Date(rij.betaald_op), plan === 'jaar' ? 12 : 1);
+
 // ---------------------------------------------------------------------------
 // 1. ouder
 // ---------------------------------------------------------------------------
@@ -100,6 +133,7 @@ export function ouderHandler(deps) {
       case 'status':     return status(deps, wie);
       case 'start':      return start(deps, wie, d, terugSite(req, deps.cfg));
       case 'opzeggen':   return opzeggen(deps, wie);
+      case 'herroepen':  return herroepen(deps, wie, d);
       case 'extra':      return extraWijzigen(deps, wie, d);
       case 'koppelcode': return koppelcode(deps, wie, d);
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
@@ -125,6 +159,7 @@ async function status(deps, wie) {
     proefMogelijk: !(await proefAlGehad(q, deps, wie.id, wie.email)),
     prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, extraStaffel: EXTRA_STAFFEL, korting: GEZINSKORTING },
     voorwaarden: VOORWAARDEN_VERSIE,
+    herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
     weekmail: ((await q('select weekmail from public.ouders where id = $1', [wie.id]))[0] || { weekmail: true }).weekmail !== false,
   };
 }
@@ -187,7 +222,8 @@ async function start(deps, wie, d, site = deps.cfg.site) {
     await log(q, wie.id, 'start', { pakket: d.pakket, extra: plan.extra, plan: d.plan, soort, betaling: betaling.id });
   });
   const url = betaling._links && betaling._links.checkout && betaling._links.checkout.href;
-  if (!url || !/^https:\/\/([a-z0-9-]+\.)*mollie\.com\//.test(url)) throw new Error('Geen geldige betaallink van Mollie');
+  // Mollie geeft de betaallink zelf (via de API met onze sleutel); bij iDEAL 2.0 kan dat ook een adres buiten mollie.com zijn (de iDEAL-omgeving van de bank)
+  if (!url || !/^https:\/\/[a-z0-9.-]+\//i.test(url)) throw new Error('Geen geldige betaallink van Mollie (status ' + betaling.status + ', host ' + (String(url || '').split('/')[2] || 'geen') + ')');
   return { betaalUrl: url };
 }
 
@@ -241,9 +277,45 @@ async function opzeggen(deps, wie) {
     catch (e) { if (e.status !== 404 && e.status !== 422) throw e; }   // al gestopt bij Mollie
   }
   const nieuw = ab.status === 'wacht_op_betaling' ? 'beeindigd' : 'opgezegd';
-  await q("update public.abonnementen set status = $2, opgezegd_op = now(), bijgewerkt = now() where ouder_id = $1", [wie.id, nieuw]);
+  // na een automatische verlenging van het jaarabonnement: opzegtermijn van één maand, de rest van het jaar betalen we vanzelf terug
+  let betaaldTot = ab.betaald_tot, terug = 0;
+  if (ab.plan === 'jaar' && nieuw === 'opgezegd') {
+    const jaren = await q("select * from public.betalingen where ouder_id = $1 and soort in ('eerste','termijn') and plan = 'jaar' and status = 'paid' and betaald_op is not null order by betaald_op", [wie.id]);
+    const laatste = jaren.at(-1), nu = deps.nu();
+    if (jaren.length >= 2 && laatste) {
+      const eind = periodeEind(laatste, 'jaar'), nieuwEind = new Date(Math.min(+plusMaanden(nu, 1), +eind));
+      if (+nieuwEind < +eind) {
+        terug = await betaalTerug(deps, q, laatste, restDeel(laatste, new Date(laatste.betaald_op), eind, nieuwEind), 'rest van het jaar na opzeggen');
+        betaaldTot = nieuwEind.toISOString();
+      }
+    }
+  }
+  await q("update public.abonnementen set status = $2, opgezegd_op = now(), betaald_tot = $3, bijgewerkt = now() where ouder_id = $1", [wie.id, nieuw, betaaldTot]);
   await log(q, wie.id, 'opgezegd', { was: ab.status });
-  return { abonnement: { status: nieuw, betaald_tot: ab.betaald_tot } };
+  return { abonnement: { status: nieuw, betaald_tot: betaaldTot }, terugbetaald: terug ? euro(terug) : null };
+}
+
+// Herroepen binnen de bedenktijd (14 dagen vanaf aanmelden): alles stopt direct en wat er voor de tijd na vandaag
+// betaald is, gaat vanzelf terug, ook de €0,01 van de rekeningcontrole.
+async function herroepen(deps, wie, d) {
+  if (d.bevestig !== true) throw new Fout('Bevestig dat u wilt herroepen.');
+  const q = deps.db.q, ab = await abonnementVan(q, wie.id), nu = deps.nu();
+  if (!ab || !['proef', 'actief', 'achterstand', 'opgezegd', 'wacht_op_betaling'].includes(ab.status)) throw new Fout('Er is geen abonnement om te herroepen.');
+  if (!(await herroepenTot(q, deps, wie.id))) throw new Fout('De bedenktijd van 14 dagen is voorbij. Opzeggen kan wel.', 409);
+  await rem(q, 'herroep:' + wie.id, 5, 60);
+  const klant = (await q('select mollie_klant from public.ouders where id = $1', [wie.id]))[0].mollie_klant;
+  if (klant && ab.mollie_abonnement) { try { await deps.mollie.stopAbonnement(klant, ab.mollie_abonnement); } catch (e) { if (e.status !== 404 && e.status !== 422) throw e; } }
+  // eerst de toegang dicht, dan terugbetalen: mislukt het terugbetalen, dan probeert de ouder het opnieuw zonder dat er iets openstaat
+  await q("update public.abonnementen set status = 'beeindigd', opgezegd_op = coalesce(opgezegd_op, now()), betaald_tot = least(coalesce(betaald_tot, now()), now()), bijgewerkt = now() where ouder_id = $1", [wie.id]);
+  let terug = 0;
+  const betaald = await q("select * from public.betalingen where ouder_id = $1 and soort in ('eerste','termijn') and status = 'paid' and betaald_op is not null order by betaald_op", [wie.id]);
+  for (const rij of await q("select * from public.betalingen where ouder_id = $1 and soort = 'proef' and status = 'paid'", [wie.id])) terug += await betaalTerug(deps, q, rij, centen(rij.bedrag), 'herroeping binnen de bedenktijd');
+  for (const rij of betaald) {
+    const van = new Date(rij.betaald_op);
+    terug += await betaalTerug(deps, q, rij, restDeel(rij, van, periodeEind(rij, rij.plan), nu), 'herroeping binnen de bedenktijd');
+  }
+  await log(q, wie.id, 'herroepen', { was: ab.status, terug: euro(terug) });
+  return { abonnement: { status: 'beeindigd' }, terugbetaald: euro(terug) };
 }
 
 // Extra module (Woordjes, Engels, Geschiedenis, Topo, Verkeer, Typen, Natuur & Techniek of Burgerschap op Niveau) aan- of uitzetten bij een lopend abonnement.
@@ -473,11 +545,12 @@ async function eersteBetaling(deps, p, nu) {
     await q('update public.betalingen set status = $2, betaald_op = $3 where mollie_id = $1', [p.id, p.status, p.paidAt || null]);
     if (rij.verwerkt) return;                                                              // al eerder afgehandeld
     if (p.status === 'paid') {
-      // twee betaallinks geopend en allebei betaald: geen tweede abonnement; Sander betaalt de tweede terug via Mollie
+      // twee betaallinks geopend en allebei betaald: geen tweede abonnement; de tweede gaat vanzelf terug
       const lopend = (await q("select 1 from public.abonnementen where ouder_id = $1 and mollie_abonnement is not null and status in ('proef','actief','achterstand')", [rij.ouder_id]))[0];
       if (lopend) {
         await q('update public.betalingen set verwerkt = true where mollie_id = $1', [p.id]);
         await log(q, rij.ouder_id, 'dubbel_betaald_terugbetalen', { betaling: p.id, bedrag: p.amount.value });
+        await betaalTerug(deps, q, Object.assign({}, rij, { bedrag: p.amount.value }), centen(p.amount.value), 'dubbel betaald');
         return;
       }
       // opnieuw beginnen terwijl een opgezegde periode nog loopt: de nieuwe periode sluit daarop aan
@@ -529,6 +602,13 @@ async function termijnBetaling(deps, p, nu) {
       return;
     }
     if (bestaand && bestaand.verwerkt) return;
+    if (p.status === 'paid' && ab.status === 'beeindigd') {
+      // een incasso die nog onderweg was toen de ouder herriep: helemaal terug, de toegang blijft dicht
+      const rij = (await q('select * from public.betalingen where mollie_id = $1', [p.id]))[0];
+      await q('update public.betalingen set verwerkt = true where mollie_id = $1', [p.id]);
+      await betaalTerug(deps, q, rij, centen(rij.bedrag), 'incasso na beeindigen');
+      return;
+    }
     if (p.status === 'paid') {
       // de incassodatum ligt vast bij Mollie; de nieuwe periode sluit aan op de vorige, ook als de incasso een paar dagen duurt
       const basis = ab.betaald_tot ? new Date(ab.betaald_tot) : nu;

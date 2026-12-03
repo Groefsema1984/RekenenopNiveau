@@ -27,12 +27,12 @@ for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 's
   if (['privacy.html', 'voorwaarden.html', 'contact.html'].includes(p)) {
     const tekst = await page.textContent('main');
     if (/\[[^\]]*\]|concept|jurist/i.test(tekst)) meld.push('nog een invulplek of concepttekst op de pagina');
-    if (!tekst.includes('info@taalenrekenenopniveau.nl')) meld.push('contactadres ontbreekt');
+    if (!tekst.includes('info@op-niveau.nl')) meld.push('contactadres ontbreekt');
   }
   if (!(await page.$('footer a[href="contact.html"]')) && !['beheer.html', 'school.html'].includes(p)) meld.push('voettekst mist link naar contact');
   if (p === 'prijzen.html') {
     const tekst = (await page.textContent('main')).replace(/\s+/g, ' ');
-    for (const t of ['€2,50 per maand', '€20 per jaar', '€4 per maand', '€35 per jaar', '40% korting', '50% korting', '60% korting', '7 dagen gratis', 'niet terugbetaald', 'bedenktijd'])
+    for (const t of ['€2,50 per maand', '€20 per jaar', '€4 per maand', '€35 per jaar', '20% korting', '30% korting', '40% korting', '7 dagen gratis', 'niet terugbetaald', 'bedenktijd'])
       if (!tekst.includes(t)) meld.push('prijzentabel mist: ' + t);
     // de tabel moet gelijk zijn aan de tarieven die de site en de server gebruiken
     const tarief = (() => { try { const vm = createRequire(import.meta.url)('node:vm'), fs = createRequire(import.meta.url)('node:fs'); const c = {}; vm.runInNewContext(fs.readFileSync(new URL('../site/js/tarieven.js', import.meta.url), 'utf8') + ';this.p=TARIEVEN.pakketten', c); return c; } catch (e) { return null; } })();

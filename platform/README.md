@@ -3,7 +3,7 @@
 Ouders sluiten via de basissite (taalenrekenenopniveau.nl) een abonnement af voor Rekenen op Niveau én Taal op Niveau.
 
 - **Proef:** 7 dagen gratis. Bij de start een iDEAL-betaling van €0,01 (rekeningcontrole); die legt de machtiging voor automatische incasso vast.
-- **Daarna:** één programma (Rekenen of Taal) €2,50 per maand of €20 per jaar; combinatie Rekenen + Taal €4 per maand of €35 per jaar. Prijs geldt per kind, met gezinskorting: 2e kind 40%, 3e 50%, 4e 60% korting (`GEZINSKORTING` in regels.js). Kind erbij of eraf past het Mollie-abonnement direct aan (vanaf de volgende afschrijving). Jaar: opzeggen kan altijd, geen terugbetaling. Via SEPA-incasso door Mollie. Opzeggen met één knop. Bedragen staan in `PRIJZEN` (regels.js) en in `beheer_overzicht` (mrr) in de migratie.
+- **Daarna:** één programma (Rekenen of Taal) €2,50 per maand of €20 per jaar; combinatie Rekenen + Taal €4 per maand of €35 per jaar. Prijs geldt per kind, met gezinskorting: 2e kind 20%, 3e 30%, 4e 40% korting (`GEZINSKORTING` in regels.js). Kind erbij of eraf past het Mollie-abonnement direct aan (vanaf de volgende afschrijving). Jaar: opzeggen kan altijd, geen terugbetaling. Via SEPA-incasso door Mollie. Opzeggen met één knop. Bedragen staan in `PRIJZEN` (regels.js) en in `beheer_overzicht` (mrr) in de migratie.
 - **Gezin:** één abonnement voor hooguit 4 kinderen; kinderen toevoegen/verwijderen gaat via de functie `ouder` (kind_toevoegen, kind_verwijderen). Wisselen van pakket = opzeggen en opnieuw starten (de nieuwe periode sluit aan).
 - **Kind:** heeft geen e-mail of wachtwoord. De ouder maakt een koppelcode (8 tekens, 15 minuten geldig, één keer bruikbaar) en het apparaat krijgt een eigen sleutel die de ouder kan intrekken.
 

@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://rekenenopniveau.nl/start/">
 <meta property="og:image" content="https://rekenenopniveau.nl/og-afbeelding.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://rekenenopniveau.nl/#op-niveau", "name": "Op Niveau", "url": "https://rekenenopniveau.nl/", "logo": "https://rekenenopniveau.nl/icon-512.png", "email": "info@rekenenopniveau.nl", "sameAs": ["https://taal-op-niveau.nl/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://rekenenopniveau.nl/#op-niveau", "name": "Op Niveau", "url": "https://rekenenopniveau.nl/", "logo": "https://rekenenopniveau.nl/icon-512.png", "email": "info@op-niveau.nl", "sameAs": ["https://taal-op-niveau.nl/"]}</script>
 <link rel="icon" href="../huisstijl/logo/icoon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:'Montserrat';font-weight:600 800;font-display:swap;src:url(../huisstijl/fonts/montserrat-latin.woff2) format('woff2')}@font-face{font-family:'Lexend';font-weight:300 700;font-display:swap;src:url(../huisstijl/fonts/lexend-latin.woff2) format('woff2')}
@@ -93,7 +93,7 @@ button.knop{border:0;cursor:pointer;font:inherit;font-weight:800;margin-top:16px
   <p class="klein">We gebruiken uw naam en e-mailadres alleen om dit bericht te beantwoorden. Na afhandeling worden ze binnen twaalf maanden gewist.</p>
   <button class="knop" id="cKnop" type="submit">Verstuur bericht</button><div id="cMelding" role="status"></div>
  </form>
- <p class="klein" style="margin-bottom:0">Liever mailen? <a href="mailto:info@rekenenopniveau.nl">info@rekenenopniveau.nl</a></p></div></div></section>
+ <p class="klein" style="margin-bottom:0">Liever mailen? <a href="mailto:info@op-niveau.nl">info@op-niveau.nl</a></p></div></div></section>
 <footer><div class="in"><img src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="261" height="64"><span>Eén leerlijn zonder klasgrenzen, van de basisschool tot het eindexamen.</span><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden</span><span data-sociaal></span></div></footer>
 <script src="sociaal.js"></script>
 <script>
@@ -122,7 +122,7 @@ $('contactForm').addEventListener('submit',async e=>{
   }catch(err){
     k.disabled=false; k.textContent='Verstuur bericht';
     if(/naam|e-mail|bericht|te veel/i.test(err.message)&&!/Onbekende actie/.test(err.message)) return cMeld(err.message.replace(/</g,'&lt;'));
-    const mail='mailto:info@rekenenopniveau.nl?subject='+encodeURIComponent(v.onderwerp||'Vraag over Taal en Rekenen op Niveau')+'&body='+encodeURIComponent(v.bericht+'\n\n'+v.naam+' ('+v.rol+')');
+    const mail='mailto:info@op-niveau.nl?subject='+encodeURIComponent(v.onderwerp||'Vraag over Taal en Rekenen op Niveau')+'&body='+encodeURIComponent(v.bericht+'\n\n'+v.naam+' ('+v.rol+')');
     cMeld('<b>Versturen lukte nu niet.</b> Stuur uw bericht per e-mail: <a href="'+mail+'">open uw mailprogramma</a> (uw tekst staat er al in).');
   }
 });

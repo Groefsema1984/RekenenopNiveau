@@ -66,6 +66,7 @@ jobs:
           node platform/tests/platformtest.mjs
           node platform/tests/schooltest.mjs
           node platform/tests/weekmailtest.mjs
+          node platform/tests/terugbetaaltest.mjs
           node platform/tests/maandrapporttest.mjs
       - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)
         run: |

@@ -10,7 +10,7 @@ import { PAKKETTEN, EXTRA, schoonExtra, toegang, hmac, gelijk } from './regels.j
 
 export const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', woordjes: 'Woordjes op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
 const DAG_MS = 864e5;
-export const VOORBEELD_ADRES = 'info@taalenrekenenopniveau.nl';
+export const VOORBEELD_ADRES = 'info@op-niveau.nl';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const dagVan = t => new Date(t).toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam' });
@@ -92,7 +92,7 @@ export function maakWeekmail({ kinderen, portaal, uitLink }) {
 <p style="margin:0 0 8px;color:#444">Een kort overzicht van de afgelopen 7 dagen.</p>
 ${blokken.join('\n')}
 <p><a href="${esc(portaal)}" style="display:inline-block;background:#b5651d;color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px">Meer zien in het ouderportaal</a></p>
-<p style="font-size:12px;color:#888;margin-top:24px">U krijgt deze mail omdat u een abonnement heeft op Op Niveau. Liever geen weekoverzicht? <a href="${esc(uitLink)}" style="color:#888">Afmelden met één klik</a>. Vragen? Mail naar info@taalenrekenenopniveau.nl.</p>
+<p style="font-size:12px;color:#888;margin-top:24px">U krijgt deze mail omdat u een abonnement heeft op Op Niveau. Liever geen weekoverzicht? <a href="${esc(uitLink)}" style="color:#888">Afmelden met één klik</a>. Vragen? Mail naar info@op-niveau.nl.</p>
 </div></body></html>`;
   const txt = `Zo ging het oefenen deze week (afgelopen 7 dagen)\n\n${tekst.join('\n')}\nMeer zien: ${portaal}\n\nGeen weekoverzicht meer? Afmelden: ${uitLink}\n`;
   return { onderwerp, html, tekst: txt };

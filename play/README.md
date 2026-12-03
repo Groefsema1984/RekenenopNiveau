@@ -32,7 +32,7 @@ Alternatief (Claude of een terminal): `npm i -g @bubblewrap/cli`, dan in deze ma
 **Naam:** Rekenen op Niveau
 **Korte beschrijving (max. 80 tekens):** Adaptief rekenen oefenen van groep 3 tot vwo, met uitleg bij elke fout.
 **Categorie:** Onderwijs · **Doelgroep:** 6 t/m 12 jaar en 13 jaar en ouder (valt onder het Families-beleid)
-**Contact:** info@rekenenopniveau.nl · **Privacyverklaring:** https://rekenenopniveau.nl/privacy (nog te maken)
+**Contact:** info@op-niveau.nl · **Privacyverklaring:** https://rekenenopniveau.nl/privacy (nog te maken)
 
 **Volledige beschrijving:**
 

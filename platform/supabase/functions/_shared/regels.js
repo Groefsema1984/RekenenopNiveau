@@ -63,8 +63,8 @@ export const PLANNEN = {
   maand: { interval: '1 month',   maanden: 1,  naam: 'per maand' },
   jaar:  { interval: '12 months', maanden: 12, naam: 'per jaar' },
 };
-// Gezinskorting: het 1e kind betaalt de volle prijs, het 2e kind 40% korting, het 3e 50%, het 4e 60%.
-export const GEZINSKORTING = [0, 0.40, 0.50, 0.60];
+// Gezinskorting: het 1e kind betaalt de volle prijs, het 2e kind 20% korting, het 3e 30%, het 4e 40%.
+export const GEZINSKORTING = [0, 0.20, 0.30, 0.40];
 export const MAX_KINDEREN = GEZINSKORTING.length;
 export const MAX_APPARATEN = 3;            // per kind per programma tegelijk gekoppeld (tegen delen met andere kinderen)
 // prijs per kind in centen, met de korting voor het n-de kind (n vanaf 1)
