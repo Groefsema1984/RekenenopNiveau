@@ -7,6 +7,7 @@ EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Bla
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
 KOMMA_MAAR | 39 maar | Je haalde 9 eraf. Maar je had 39 maar 1 groter gemaakt.
