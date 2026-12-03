@@ -211,6 +211,9 @@ async function herstel(deps, req, d) {
 async function nieuweCodes(deps, wie) {
   await rem(deps.db.q, 'codes:' + wie.id, 5, 60);
   const oud = !isAccountAdres(wie.email);
+  // een beheer- of schoolaccount (inloggen met e-mail) mag nooit worden omgezet: dan kan Sander of de school niet meer inloggen
+  if (oud && (await deps.db.q('select 1 from public.beheerders where user_id = $1 union all select 1 from public.school_docenten where user_id = $1 limit 1', [wie.id])).length)
+    throw new Fout('Dit is een beheer- of schoolaccount, geen ouderaccount. Log hier uit. Ouders loggen in met hun accountcode.', 409);
   const codes = await codesZetten(deps, wie.id);
   if (oud) {   // een proefperiode blijft gebruikt; het e-mailadres zelf verdwijnt uit Supabase Auth
     const o = (await deps.db.q('select proef_gebruikt from public.ouders where id = $1', [wie.id]))[0];

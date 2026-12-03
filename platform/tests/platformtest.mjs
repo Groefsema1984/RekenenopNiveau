@@ -617,6 +617,8 @@ ok(r.ok && emailB === (await accountInlog(r.accountcode)).email && !emailB.inclu
 const klantB = (await q('select mollie_klant from public.ouders where id = $1', [B]))[0].mollie_klant;
 tokens.tS1 = { id: S, email: 'beheer@voorbeeld.nl', aal: 'aal1' }; tokens.tS2 = { id: S, email: 'beheer@voorbeeld.nl', aal: 'aal2' };
 ok(!(await ouder('tS1', { actie: 'beheer_codes', mollie_klant: klantB })).ok, 'beheer zonder 2FA kan geen codes maken');
+{ const r0 = await ouder('tS1', { actie: 'nieuwe_codes' });
+  ok(r0.http === 409 && (await q('select email from auth.users where id = $1', [S]))[0].email === 'beheer@voorbeeld.nl', 'beheeraccount met e-mail wordt nooit omgezet naar een accountcode'); }
 ok(!(await ouder('tB', { actie: 'beheer_codes', mollie_klant: klantB })).ok, 'een ouder kan geen codes van een ander maken');
 r = await ouder('tS2', { actie: 'beheer_codes', mollie_klant: klantB });
 ok(r.ok && (await q('select email from auth.users where id = $1', [B]))[0].email === (await accountInlog(r.accountcode)).email, 'beheer maakt nieuwe codes via het Mollie-klantnummer');

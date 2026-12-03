@@ -358,7 +358,7 @@ async function overstappen() {
     const codes = await functie('ouder', { actie: 'nieuwe_codes' });
     melding('We gebruiken geen e-mailadressen meer. U logt voortaan in met deze accountcode. Uw e-mailadres is verwijderd.', false, 9000);
     toonCodes(codes, async () => { await sb.auth.signOut(); await logInMetCode(codes.accountcode); await laad(); });
-  } catch (e) { melding(e.message, true); }
+  } catch (e) { await sb.auth.signOut(); await laad(); melding(e.message, true, 10000); }   // bv. een beheeraccount: niet omzetten, uitloggen
 }
 async function nieuweCodes() {
   if (!confirm('Nieuwe codes maken? De oude accountcode en reservecode werken daarna niet meer.')) return;
