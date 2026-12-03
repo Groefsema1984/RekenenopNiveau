@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '249dc6f28c';
+const BOUW = '287356207f';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -6055,7 +6055,7 @@ if(DEV){
 // Demofilm: een uitlegfilmpje voor ouders (demo/uitleg-v4.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
 const CONTACT_APP = 'rekenen';
 const CONTACT_MAIL = 'info@op-niveau.nl';
-const DEMOFILM = { src:'demo/uitleg-v4.mp4', poster:'demo/poster-v4.jpg', duur:'3 minuten' };
+const DEMOFILM = { src:'demo/uitleg-v4.mp4', poster:'demo/poster-v5.jpg', duur:'3 minuten' };
 let contactStart = 0;
 
 SCHERMEN.contact = function(){
@@ -6137,7 +6137,7 @@ const VP = {
   kop: 'Rekenen oefenen op precies het goede niveau',
   intro: 'Rekenen op Niveau is een online oefenprogramma voor groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is, met uitleg bij elke fout.',
   usp: ['Op het eigen niveau', 'Uitleg bij elke fout', 'Klaar voor de rekentoets'],
-  film: { src: 'demo/uitleg-v4.mp4', poster: 'demo/poster-v4.jpg', tekst: 'Zo werkt Rekenen op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
+  film: { src: 'demo/uitleg-v4.mp4', poster: 'demo/poster-v5.jpg', tekst: 'Zo werkt Rekenen op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [
     ['Getallen', 'Tellen, splitsen, optellen en aftrekken, tafels, delen en cijferen. Later negatieve getallen, machten en wortels.'],
     ['Verhoudingen', 'Breuken, procenten, kommagetallen en verhoudingstabellen, vaak in een situatie uit het dagelijks leven.'],
@@ -6265,6 +6265,23 @@ SCHERMEN.inloggen = function () {
    <p class="mid zacht" style="margin-top:22px">Ben je leerkracht? <a href="#" onclick="go('docentLogin');return false">Log hier in als docent</a>.</p>
    ${installLink()}</div>${VOET()}`;
 };
+
+// Kop en hero van de voorpagina als één vlak (zoals op op-niveau.nl): de hoogtes gaan naar CSS, zodat raster en kleurverloop doorlopen.
+function vpNaad() {
+  const k = document.querySelector('.topnav'), h = document.querySelector('.vpheld');
+  if (!k || !h) { document.body.classList.remove('vpnaad'); return; }
+  document.body.style.setProperty('--kopH', k.offsetHeight + 'px');
+  document.body.style.setProperty('--heldH', h.offsetHeight + 'px');
+  document.body.classList.add('vpnaad');
+}
+(function () {
+  const app = document.getElementById('app');
+  if (app && window.MutationObserver) new MutationObserver(vpNaad).observe(app, { childList: true });
+  window.addEventListener('resize', vpNaad);
+  const k = document.querySelector('.topnav');
+  if (window.ResizeObserver) { const ro = new ResizeObserver(vpNaad); if (k) ro.observe(k); if (app) ro.observe(app); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(vpNaad);
+})();
 
 // ===== Terugknop van de browser en de telefoon =====
 // Elk scherm krijgt een eigen plek in de geschiedenis van de browser. Zo werkt de gewone terugknop (laptop, telefoon,

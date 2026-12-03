@@ -13,7 +13,7 @@ const VP = {
   kop: 'Rekenen oefenen op precies het goede niveau',
   intro: 'Rekenen op Niveau is een online oefenprogramma voor groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is, met uitleg bij elke fout.',
   usp: ['Op het eigen niveau', 'Uitleg bij elke fout', 'Klaar voor de rekentoets'],
-  film: { src: 'demo/uitleg-v4.mp4', poster: 'demo/poster-v4.jpg', tekst: 'Zo werkt Rekenen op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
+  film: { src: 'demo/uitleg-v4.mp4', poster: 'demo/poster-v5.jpg', tekst: 'Zo werkt Rekenen op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [
     ['Getallen', 'Tellen, splitsen, optellen en aftrekken, tafels, delen en cijferen. Later negatieve getallen, machten en wortels.'],
     ['Verhoudingen', 'Breuken, procenten, kommagetallen en verhoudingstabellen, vaak in een situatie uit het dagelijks leven.'],
@@ -141,3 +141,20 @@ SCHERMEN.inloggen = function () {
    <p class="mid zacht" style="margin-top:22px">Ben je leerkracht? <a href="#" onclick="go('docentLogin');return false">Log hier in als docent</a>.</p>
    ${installLink()}</div>${VOET()}`;
 };
+
+// Kop en hero van de voorpagina als één vlak (zoals op op-niveau.nl): de hoogtes gaan naar CSS, zodat raster en kleurverloop doorlopen.
+function vpNaad() {
+  const k = document.querySelector('.topnav'), h = document.querySelector('.vpheld');
+  if (!k || !h) { document.body.classList.remove('vpnaad'); return; }
+  document.body.style.setProperty('--kopH', k.offsetHeight + 'px');
+  document.body.style.setProperty('--heldH', h.offsetHeight + 'px');
+  document.body.classList.add('vpnaad');
+}
+(function () {
+  const app = document.getElementById('app');
+  if (app && window.MutationObserver) new MutationObserver(vpNaad).observe(app, { childList: true });
+  window.addEventListener('resize', vpNaad);
+  const k = document.querySelector('.topnav');
+  if (window.ResizeObserver) { const ro = new ResizeObserver(vpNaad); if (k) ro.observe(k); if (app) ro.observe(app); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(vpNaad);
+})();
