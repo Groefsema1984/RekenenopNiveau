@@ -30,6 +30,8 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: st.koppelVerloopt || Date.now() + 9e5 });
     if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, naam: d.naam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
     if (d.actie === 'extra') { st.extraVerzoek = d; st.abonnement.extra = d.aan ? [...new Set((st.abonnement.extra || []).concat(d.module))].sort() : (st.abonnement.extra || []).filter(x => x !== d.module); return json({ ok: true, abonnement: { extra: st.abonnement.extra }, prijs: '1.00' }); }
+    if (d.actie === 'apps') { st.appsVerzoek = d; const r = d.apps.includes('rekenen'), t = d.apps.includes('taal'); st.abonnement.pakket = r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : d.apps[0]; st.abonnement.extra = d.apps.filter(a => !['rekenen', 'taal'].includes(a) || (st.abonnement.pakket !== 'combi' && a !== st.abonnement.pakket)).filter(a => a !== st.abonnement.pakket).sort(); return json({ ok: true, abonnement: { wijziging: null, betaald_tot: st.abonnement.betaald_tot }, prijs: '1.00' }); }
+    if (d.actie === 'termijn') { st.termijnVerzoek = d; st.abonnement.plan = d.plan; return json({ ok: true, abonnement: { plan: d.plan, wijziging: null, betaald_tot: st.abonnement.betaald_tot }, prijs: d.plan === 'jaar' ? '63.00' : '7.20' }); }
     if (d.actie === 'opzeggen') { st.abonnement.status = 'opgezegd'; return json({ ok: true }); }
     return json({ ok: false, fout: 'onbekend' }, 400);
   }
@@ -104,21 +106,31 @@ try {
   ok(!breed, 'geen horizontaal scrollen op de telefoon');
   // Woordjes erbij nemen bij een lopend abonnement
   ok(!(await page.$('[data-app="woordjes"]')), 'zonder Woordjes geen koppelknop voor Woordjes');
-  ok((await page.textContent('#abonnement')).includes('€30 per jaar extra'), 'prijs van Woordjes erbij voor 3 kinderen (€12 + €9,60 + €8,40)');
+  await page.click('summary:has-text("Apps erbij of eraf")');
+  ok(await page.isDisabled('#appsOpslaan'), 'niets veranderd: opslaan staat uit');
   st.woordjesVoortgang = true;
-  await page.click('.extraKnop[data-module=woordjes]'); await page.waitForSelector('text=Woordjes stoppen');
-  ok(st.extraVerzoek && st.extraVerzoek.module === 'woordjes' && st.extraVerzoek.aan === true, 'Woordjes erbij: verzoek naar de server');
+  await page.check('.wApp[value=woordjes]');
+  ok((await page.textContent('#wijzigPrijs')).includes('€117,50 per jaar (nu €87,50)'), 'Woordjes erbij voor 3 kinderen: €87,50 + €30 = €117,50 per jaar (kreeg ' + (await page.textContent('#wijzigPrijs')) + ')');
+  await page.click('#appsOpslaan'); await page.waitForFunction(() => /Woordjes/.test(document.querySelector('#abonnement b').textContent));
+  ok(st.appsVerzoek && st.appsVerzoek.apps.join() === 'rekenen,taal,woordjes', 'Woordjes erbij: verzoek naar de server (' + (st.appsVerzoek && st.appsVerzoek.apps) + ')');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal + Woordjes'), 'abonnement toont + Woordjes');
   ok(!!(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'koppelknop voor Woordjes');
   ok((await page.textContent('#kinderen')).includes('1 woordenlijst · 12 woordjes geoefend in de laatste week · laatste proefoverhoring 8,9'), 'voortgang Woordjes samengevat');
-  await page.click('.extraKnop[data-module=woordjes]'); await page.waitForSelector('text=Woordjes erbij nemen');
-  ok(st.extraVerzoek.aan === false && !(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'Woordjes stoppen');
-  // Engels erbij nemen en weer stoppen
-  await page.click('.extraKnop[data-module=engels]'); await page.waitForSelector('text=Engels stoppen');
-  ok(st.extraVerzoek.module === 'engels' && st.extraVerzoek.aan === true && (await page.textContent('#abonnement')).includes('Rekenen + Taal + Engels'), 'Engels erbij: verzoek naar de server en zichtbaar');
-  ok(!!(await page.$('[data-koppel="k0"][data-app="engels"]')), 'koppelknop voor Engels');
-  await page.click('.extraKnop[data-module=engels]'); await page.waitForSelector('text=Engels erbij nemen');
-  ok(st.extraVerzoek.aan === false && !(await page.$('[data-koppel="k0"][data-app="engels"]')), 'Engels stoppen');
+  await page.click('summary:has-text("Apps erbij of eraf")'); await page.uncheck('.wApp[value=woordjes]'); await page.uncheck('.wApp[value=rekenen]');
+  ok((await page.textContent('#wijzigPrijs')).includes('Taal, '), 'alleen Taal: nieuwe prijs getoond');
+  await page.click('#appsOpslaan'); await page.waitForFunction(() => !/Woordjes/.test(document.querySelector('#abonnement b').textContent));
+  ok(st.appsVerzoek.apps.join() === 'taal' && !(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'Woordjes en Rekenen eraf');
+  await page.click('summary:has-text("Apps erbij of eraf")'); await page.uncheck('.wApp[value=taal]');
+  ok(await page.isDisabled('#appsOpslaan') && (await page.textContent('#wijzigPrijs')).includes('minstens één app'), 'geen app: niet opslaan');
+  // overstappen naar maand
+
+  await page.click('summary:has-text("Overstappen naar maandbetaling")'); await page.click('#termijnKnop');
+  await page.waitForSelector('summary:has-text("Overstappen naar jaarbetaling")');
+  ok(st.termijnVerzoek && st.termijnVerzoek.plan === 'maand', 'overstappen naar per maand: verzoek naar de server');
+  await page.click('summary:has-text("Overstappen naar jaarbetaling")');
+  ok((await page.textContent('#abonnement')).includes('na de bedenktijd van 14 dagen krijgt u het eerste jaar niet terug'), 'uitleg jaarbetaling');
+  await page.click('#termijnKnop'); await page.waitForSelector('summary:has-text("Overstappen naar maandbetaling")');
+  ok(st.termijnVerzoek.plan === 'jaar', 'terug naar per jaar');
   await page.click('summary:has-text("Abonnement opzeggen")'); await page.click('#opzeggen');
   ok((await page.textContent('#abonnement')).includes('niet terugbetaald'), 'bij opzeggen jaar: geen terugbetaling vermeld');
   await page.waitForSelector('text=U heeft opgezegd');

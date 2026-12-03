@@ -82,22 +82,18 @@ function tekenAbonnement() {
     const pk = PAKKET[ab.pakket] ? ab.pakket : 'combi', per = PER[ab.plan] || '';
     const ex = extraVan(ab);
     const bedrag = ab.bedrag ? euro(ab.bedrag) : euroC(gezinsprijs(pk, ab.plan, n, p.pakketten ? p : TARIEVEN, ex).totaal);
-    h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${PAKKET[pk].naam}${ex.map(x => ' + ' + EXTRA_NAAM[x].replace(' op Niveau', '')).join('')}</b> · ${bedrag} ${per} voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>`;
+    const w = ab.wijziging && PAKKET[ab.wijziging.pakket] ? ab.wijziging : null;
+    h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${keuzeNaam({ pakket: pk, extra: ex })}</b>${w ? '' : ` · ${bedrag} ${per}`} voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>`;
+    if (w) h += `<p class="concept">Vanaf <b>${datum(ab.betaald_tot)}</b>: ${esc(keuzeNaam(w))} · ${bedrag} ${PER[w.plan]}. Tot die datum blijft alles zoals het nu is.</p>`;
     if (ab.status === 'proef') h += `<p>Uw gratis proefweek loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${bedrag} ${per} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets.</p>`;
-    if (ab.status === 'actief') h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd.</p>`;
+    if (ab.status === 'actief') h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd${w ? '' : ` (${bedrag} ${per})`}.</p>`;
     if (ab.status === 'achterstand') h += st.toegang.ok
       ? `<p><b>De laatste betaling is niet gelukt.</b> Uw kinderen kunnen nog oefenen tot en met ${datum(st.toegang.tot - 864e5)}. Betaal hieronder met iDEAL om door te gaan.</p>`
       : '<p><b>De laatste betaling is niet gelukt</b>, daarom is het oefenen gepauzeerd. De voortgang van uw kinderen is bewaard. Betaal hieronder met iDEAL en ze kunnen direct verder.</p>';
     if (ab.status === 'opgezegd') h += st.toegang.ok ? `<p>U heeft opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(ab.betaald_tot)}.</p>` : '<p>Uw abonnement is gestopt.</p>';
     if (ab.status === 'wacht_op_betaling') h += '<p class="concept" aria-live="polite"><b>Even geduld, we controleren uw betaling.</b> Deze pagina werkt zichzelf bij zodra de betaling binnen is; dat duurt meestal een paar seconden. U hoeft niets te doen. <button class="knop zacht klein" id="vernieuw">Nu controleren</button></p>';
     if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 20% korting, 3e 30%, 4e 40%).</p>`;
-    // Woordjes, Engels, Geschiedenis of Topo op Niveau erbij nemen of stoppen (niet bij het pakket van die app zelf)
-    if (loopt) for (const x of Object.keys(EXTRA_INFO)) if (pk !== x && p.extra && p.extra[x] && (zichtbaar(x) || ex.includes(x))) {
-      const aan = ex.includes(x), plus = euroC(gezinsprijs(pk, ab.plan, n, p, [x]).totaal - gezinsprijs(pk, ab.plan, n, p).totaal), I = EXTRA_INFO[x];
-      h += aan
-        ? `<p class="klein"><b>${EXTRA_NAAM[x]}</b> staat aan. <button class="knop zacht klein extraKnop" data-module="${x}" data-aan="0">${I.kort} stoppen</button><br><span class="zacht">Stopt u, dan is de volgende afschrijving ${plus} lager.</span></p>`
-        : `<p class="klein"><b>${EXTRA_NAAM[x]} erbij?</b> ${I.uitleg}, voor ${plus} ${per} extra. <button class="knop zacht klein extraKnop" data-module="${x}" data-aan="1">${I.kort} erbij nemen</button><br><span class="zacht">U kunt het meteen gebruiken; het extra bedrag gaat mee vanaf de volgende afschrijving.</span></p>`;
-    }
+    if (loopt && ['proef', 'actief'].includes(ab.status)) h += wijzigBlok(ab, pk, ex, n, p);
     if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
       ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd en uw kinderen houden toegang tot het einde van het betaalde jaar. Het eerste jaar wordt niet terugbetaald. Is het jaar al eens automatisch verlengd, dan loopt de toegang nog één maand door en krijgt u de rest van het jaar vanzelf terug.'
       : 'U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.'}</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>`;
@@ -126,7 +122,10 @@ function tekenAbonnement() {
   }
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
-  for (const xk of el.querySelectorAll('.extraKnop')) xk.onclick = wisselExtra;
+  for (const v of el.querySelectorAll('.wApp')) v.onchange = toonWijzigPrijs;
+  if ($('#wijzigPrijs')) toonWijzigPrijs();
+  const ao = $('#appsOpslaan'); if (ao) ao.onclick = appsOpslaan;
+  const tk = $('#termijnKnop'); if (tk) tk.onclick = termijnWisselen;
   for (const r of el.querySelectorAll('input[name=pakket]')) r.onchange = () => { for (const x of el.querySelectorAll('.extraRij')) x.classList.toggle('verborgen', r.value === x.dataset.module); if (extraTekstNu) for (const x of el.querySelectorAll('.extraPrijs')) x.textContent = extraTekstNu(x.dataset.module, r.value); };
   const o = $('#opzeggen'); if (o) o.onclick = opzeggen;
   const hr = $('#herroepen'); if (hr) hr.onclick = herroepen;
@@ -143,14 +142,82 @@ async function start(e) {
     location.href = j.betaalUrl;
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
-async function wisselExtra(e) {
-  const aan = e.target.dataset.aan === '1', module = e.target.dataset.module;
-  if (!EXTRA_INFO[module]) return;
-  if (!aan && !confirm(`${EXTRA_NAAM[module]} stoppen? ${EXTRA_INFO[module].bewaard}`)) return;
+// ---------- abonnement wijzigen: apps erbij of eraf, per maand of per jaar ----------
+// zelfde volgorde en regels als pakketUitApps op de server (Rekenen + Taal samen is altijd het voordelige pakket)
+const APP_VOLGORDE = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap'];
+function keuzeUitApps(apps) {
+  const set = APP_VOLGORDE.filter(a => apps.includes(a));
+  if (!set.length) return null;
+  const r = set.includes('rekenen'), t = set.includes('taal');
+  const pakket = r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : set.find(a => PAKKET[a]);
+  if (!pakket) return null;
+  return { pakket, extra: set.filter(a => !PAKKET[pakket].apps.includes(a)) };
+}
+const keuzeApps = k => (PAKKET[k.pakket] || PAKKET.combi).apps.concat((k.extra || []).filter(x => EXTRA_NAAM[x] && !(PAKKET[k.pakket] || PAKKET.combi).apps.includes(x)));
+const keuzeNaam = k => keuzeApps(k).map(a => (APPNAAM[a] || a).replace(' op Niveau', '')).join(' + ');
+let WZ = null;
+function wijzigBlok(ab, pk, ex, n, p) {
+  const proef = ab.status === 'proef', wanneer = datum(ab.betaald_tot);
+  const volgend = ab.wijziging && PAKKET[ab.wijziging.pakket] ? ab.wijziging : { pakket: pk, extra: ex, plan: ab.plan };
+  WZ = { ab, n, p, proef, huidig: { pakket: pk, extra: ex }, volgend };
+  const gekozen = keuzeApps(volgend);
+  const lijst = APP_VOLGORDE.filter(a => APPNAAM[a] && p.pakketten && p.pakketten[a] && (zichtbaar(a) || gekozen.includes(a) || keuzeApps(WZ.huidig).includes(a)));
+  const uitleg = proef ? 'U zit in de gratis proefweek: een wijziging gaat direct in.'
+    : ab.plan === 'jaar' ? `Een app erbij kunt u direct gebruiken. Voor de rest van dit jaar betaalt u het verschil naar rato, via de automatische incasso. Een app eraf kunt u gebruiken tot ${wanneer}; daarna betaalt u minder. Voor de rest van het jaar krijgt u niets terug.`
+    : `Een app erbij kunt u direct gebruiken; vanaf de volgende afschrijving op ${wanneer} betaalt u het nieuwe bedrag. Een app eraf kunt u gebruiken tot ${wanneer}; daarna betaalt u minder.`;
+  const ander = volgend.plan === 'maand' ? 'jaar' : 'maand';
+  const prijsNu = gezinsprijs(volgend.pakket, volgend.plan, n, p, volgend.extra).totaal, prijsAnder = gezinsprijs(volgend.pakket, ander, n, p, volgend.extra).totaal;
+  const termijnTekst = ander === 'jaar'
+    ? `Per jaar betaalt u ${euroC(prijsAnder)} in plaats van ${euroC(prijsNu * 12)} (12 keer ${euroC(prijsNu)}). ${proef ? `Na de proefweek, op ${wanneer}, wordt ${euroC(prijsAnder)} afgeschreven voor een heel jaar.` : `Uw huidige maand loopt gewoon af. Op ${wanneer} wordt ${euroC(prijsAnder)} afgeschreven voor een heel jaar.`} Daarna wordt het elk jaar automatisch verlengd. Opzeggen kan altijd; na de bedenktijd van 14 dagen krijgt u het eerste jaar niet terug.`
+    : `Per maand betaalt u ${euroC(prijsAnder)}. ${proef ? `Na de proefweek, op ${wanneer}, wordt de eerste maand afgeschreven.` : `Uw betaalde jaar loopt gewoon door tot ${wanneer}. Daarna wordt elke maand ${euroC(prijsAnder)} afgeschreven. Voor het lopende jaar krijgt u niets terug.`}`;
+  return `<h3>Abonnement wijzigen</h3>
+    <details class="wijzig"><summary><b>Apps erbij of eraf</b></summary>
+      <p class="klein zacht">${uitleg}</p>
+      ${lijst.map(a => `<label class="vink"><input type="checkbox" class="wApp" value="${a}" ${gekozen.includes(a) ? 'checked' : ''}> <span><b>${APPNAAM[a]}</b></span></label>`).join('')}
+      <p class="klein" id="wijzigPrijs" aria-live="polite"></p>
+      <p><button class="knop klein" id="appsOpslaan" disabled>Wijziging opslaan</button></p>
+    </details>
+    <details class="wijzig"><summary><b>${ander === 'jaar' ? 'Overstappen naar jaarbetaling' : 'Overstappen naar maandbetaling'}</b></summary>
+      <p class="klein">${termijnTekst}</p>
+      <p><button class="knop klein" id="termijnKnop" data-plan="${ander}">${ander === 'jaar' ? 'Overstappen naar per jaar' : 'Overstappen naar per maand'}</button></p>
+    </details>`;
+}
+function wijzigKeuze() { return keuzeUitApps([...document.querySelectorAll('.wApp')].filter(v => v.checked).map(v => v.value)); }
+function toonWijzigPrijs() {
+  const el = $('#wijzigPrijs'), knop = $('#appsOpslaan'); if (!el || !WZ) return;
+  const k = wijzigKeuze(), { n, p, volgend, huidig, ab, proef } = WZ, per = PER[volgend.plan];
+  if (!k) { el.textContent = 'Kies minstens één app. Wilt u helemaal stoppen, zeg dan hieronder het abonnement op.'; knop.disabled = true; return; }
+  const zelfde = keuzeApps(k).join() === keuzeApps(volgend).join();
+  knop.disabled = zelfde;
+  const nieuw = gezinsprijs(k.pakket, volgend.plan, n, p, k.extra).totaal, oud = gezinsprijs(volgend.pakket, volgend.plan, n, p, volgend.extra).totaal;
+  let t = zelfde ? `Nu: ${keuzeNaam(volgend)}, ${euroC(oud)} ${per}.` : `Nieuw: ${keuzeNaam(k)}, ${euroC(nieuw)} ${per} (nu ${euroC(oud)}).`;
+  // per jaar: schatting van de bijbetaling voor de rest van het lopende jaar
+  const erbij = keuzeApps(k).filter(a => !keuzeApps(huidig).includes(a));
+  if (!zelfde && !proef && ab.plan === 'jaar' && erbij.length) {
+    const alle = keuzeUitApps(keuzeApps(huidig).concat(erbij)), eind = new Date(ab.betaald_tot), begin = new Date(eind); begin.setUTCFullYear(eind.getUTCFullYear() - 1);
+    const deel = Math.max(0, Math.min(1, (eind - Date.now()) / (eind - begin)));
+    const bij = Math.round((gezinsprijs(alle.pakket, 'jaar', n, p, alle.extra).totaal - gezinsprijs(huidig.pakket, 'jaar', n, p, huidig.extra).totaal) * deel);
+    if (bij >= 50) t += ` Voor de rest van dit jaar wordt eenmalig ongeveer ${euroC(bij)} afgeschreven.`;
+  }
+  el.textContent = t;
+}
+async function appsOpslaan(e) {
+  const k = wijzigKeuze(); if (!k) return;
   e.target.disabled = true;
   try {
-    await functie('ouder', { actie: 'extra', module, aan });
-    melding(aan ? `${EXTRA_NAAM[module]} staat aan. Koppel hieronder het apparaat van uw kind.` : `${EXTRA_NAAM[module]} is gestopt.`);
+    const j = await functie('ouder', { actie: 'apps', apps: keuzeApps(k) });
+    const later = j.abonnement && j.abonnement.wijziging;
+    melding('Opgeslagen.' + (j.bijbetaling ? ` Voor de rest van dit jaar wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : '') + (later ? ` Wat eraf gaat, kunt u gebruiken tot ${datum(j.abonnement.betaald_tot)}.` : '') + ' Nieuwe apps koppelt u hieronder bij uw kind.', false, 9000);
+    await laad();
+  } catch (err) { e.target.disabled = false; melding(err.message, true); }
+}
+async function termijnWisselen(e) {
+  const plan = e.target.dataset.plan; if (!PER[plan]) return;
+  if (!confirm(plan === 'jaar' ? 'Overstappen naar betalen per jaar?' : 'Overstappen naar betalen per maand?')) return;
+  e.target.disabled = true;
+  try {
+    const j = await functie('ouder', { actie: 'termijn', plan });
+    melding(`Gelukt. Vanaf ${datum(j.abonnement.betaald_tot)} betaalt u ${euro(j.prijs)} ${PER[plan]}.`, false, 9000);
     await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
