@@ -60,7 +60,7 @@ async function codesVoorOuder(e) {
     catch (x) { melding(x.message, true, 8000); }
   });
   inlogFormulier(stap);
-  $('#uitlog').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  $('#uitlog').onclick = async () => { try { const { error } = await sb.auth.signOut(); if (error) await sb.auth.signOut({ scope: 'local' }); } catch (_) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); } location.reload(); };
   $('#sApps').innerHTML = SAPPS.map(a => `<label class="vink"><input type="checkbox" name="sApp" value="${a}"> ${a}</label>`).join('');
   $('#fSchool').addEventListener('submit', async e => {
     e.preventDefault();
