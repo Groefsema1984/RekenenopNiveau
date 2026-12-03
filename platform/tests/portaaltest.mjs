@@ -160,6 +160,7 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(true, 'opzeggen werkt');
   // typcursus los kopen (eenmalig €39), met afstand van de bedenktijd
   await page.goto('http://127.0.0.1:8766/account.html?kopen=typen'); await page.waitForSelector('#kopenKnop');
+  ok(page.url().includes('kopen=typen'), 'typcursus: adres met ?kopen=typen blijft staan (niet overschreven door de aanmeldkeuze)');
   ok((await page.textContent('#typcursus')).includes('€39'), 'typcursus: prijs €39 zichtbaar');
   await page.click('#kopenKnop'); await page.waitForSelector('.melding.fout');
   ok(!st.koop, 'typcursus: zonder vinkjes niet kopen');
@@ -168,6 +169,8 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(st.koop && st.koop.product === 'typen' && st.koop.afstand === true && st.koop.akkoord === '2026-12-01b', 'typcursus: kopen met akkoord en afstand, naar iDEAL');
   st.aankopen = [{ product: 'typen', app: 'typen', gekocht: new Date().toISOString(), tot: new Date(Date.now() + 730 * 864e5).toISOString() }];
   await page.goto('http://127.0.0.1:8766/account.html?betaling=terug'); await page.waitForSelector('#typcursus .status.ok');
+  await page.waitForSelector('.melding:has-text("typcursus staat klaar")', { timeout: 8000 }).catch(() => {});
+  ok(await page.isVisible('.melding:has-text("typcursus staat klaar")'), 'typcursus: na terugkomen van iDEAL de melding dat de cursus klaarstaat');
   ok((await page.textContent('#typcursus')).includes('afgezien') || (await page.textContent('#typcursus')).includes('zag daarmee af'), 'typcursus: gekocht, afstand bedenktijd bevestigd');
   ok(await page.isVisible('#kinderen button[data-app=typen]'), 'typcursus: koppelknop voor Typen bij het kind');
   st.aankopen = [];
