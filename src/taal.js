@@ -135,7 +135,7 @@ function apparaatStem(t,tempo){
 }
 async function stemSleutel(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('roos|'+t)); return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('') }
 async function stemRoos(t){
-  if(STEM.uit||!serverModus()||t.length>400||!window.crypto||!crypto.subtle) return false;
+  if(STEM.uit||!serverModus()||(S&&S.school)||t.length>400||!window.crypto||!crypto.subtle) return false;
   try{
     const k=await stemSleutel(t), url='https://stem.rekenen-op-niveau.local/'+k; let blob=null, cache=null;
     try{ cache=await caches.open('ron-stem'); const hit=await cache.match(url); if(hit) blob=await hit.blob() }catch(e){}

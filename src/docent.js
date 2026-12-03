@@ -1,8 +1,28 @@
 // ===== Docentendashboard: klassenoverzicht, leerlingdetail, hardnekkige fouten, klasinstellingen en export =====
 let DOC={code:'',data:null,klas:''};
+// ---------- school op het platform van Op Niveau: de leerkracht logt in met de docentcode van de groep (geen e-mail, geen naam) ----------
+const DOC_SESSIE='ron-docent-sessie';
+function zetDocentSessie(x){ try{ x?sessionStorage.setItem(DOC_SESSIE,JSON.stringify(x)):sessionStorage.removeItem(DOC_SESSIE) }catch(e){} }
+(()=>{ try{ const x=JSON.parse(sessionStorage.getItem(DOC_SESSIE)||'null'); if(x&&x.t&&x.tot>Date.now()){ DOC.token=x.t; DOC.code='school' } }catch(e){} })();
+const isDocentcode=c=>/^[A-Za-z0-9]{4}[- ]?[A-Za-z0-9]{4}[- ]?[A-Za-z0-9]{4}[- ]?[A-Za-z0-9]{4}$/.test(c);
+async function docentSchoolIn(code){
+  try{ const j=await api('docent_code',{code},schoolSrv()); DOC.token=j.token; DOC.code='school'; DOC.srv=''; DOC.klas='';
+    zetDocentSessie({t:j.token,tot:Date.now()+(j.uur||12)*36e5-6e4}); await docentSchoolStart() }
+  catch(e){ melding(esc(e.message)) }
+}
+async function docentSchoolStart(){ try{ DOC.data=await api('overzicht',{docentcode:'school'}); go('docent') }catch(e){ melding(esc(e.message),7000); go('docentLogin') } }
+function docentSchoolUit(){ zetDocentSessie(null); DOC.token=''; DOC.data=null; DOC.code=''; DOC.nieuw=null }
+function docentUitloggen(){ docentSchoolUit(); go('docentLogin') }
+// antwoorden van het platform in de vorm die de schermen kennen
+function schoolAntwoord(actie,j){
+  if(actie==='overzicht') return Object.assign(j,{iep:true,platform:true,pilot:{prefix:SCHOOL||'KU',school:j.school?j.school.naam:'',eind:''}});
+  if(actie==='extracode'){ const l=(j.leerlingen||[])[0]||{}; return Object.assign(j,{code:l.code,nr:l.nummer,id:l.id}) }
+  return j;
+}
 function metStaat(st,f){ const oud=S; S=Object.assign(nieuweStaat(),st); try{ return f() } finally { S=oud } }
 
 SCHERMEN.docentLogin=function(){
+  if(DOC.token&&!DOC.data&&!DOC.bezig){ DOC.bezig=true; setTimeout(()=>docentSchoolStart().finally(()=>{DOC.bezig=false}),0) }
   if(gsMaster()&&serverModus()&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
   return `<div class="wrap" style="max-width:520px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Docent</span><h2 style="margin:6px 0 10px">Docentendashboard</h2>
    ${serverModus()?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
@@ -13,6 +33,7 @@ SCHERMEN.docentLogin=function(){
 async function docentIn(){
   let code=$('#dCode')?$('#dCode').value.trim():''; if(!code) return;
   if(/^demo$/i.test(code)) return docentDemo();
+  if(isDocentcode(code)) return docentSchoolIn(code);   // docentcode van de groep (platform van Op Niveau)
   // schoolpilot: docentcodes beginnen met de letters van de school (KU-D…); de beheerder logt in met KU:eigen-code
   const bh=code.match(/^([A-Za-z]{2}):(.+)$/); const p=pilotVan(code);
   if(bh&&p) code=bh[2].trim();
@@ -35,7 +56,7 @@ function docentDemo(){
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function demoCodes(){ return {codes:DOC.data.leerlingen.map(l=>({code:l.Herstelcode,groep:+l.Klas.split(' ')[1],nr:+l['Leerling-ID'].slice(-2),status:'in gebruik',id:l['Leerling-ID']})),pilot:DOC.data.pilot} }
 // ---------- schoolpilot: codekaartjes, code vervangen, gegevens wissen ----------
-async function docCodes(){ try{ const j=DOC.data.demo?demoCodes():await api('codes',{docentcode:DOC.code}); DOC.codes=j.codes; DOC.codesPilot=j.pilot||DOC.data.pilot; if(!DOC.kaartGroep||!j.codes.some(c=>c.groep===DOC.kaartGroep)) DOC.kaartGroep=(j.codes[0]||{}).groep; go('codekaarten') }catch(e){ melding(esc(e.message)) } }
+async function docCodes(){ if(DOC.token) return docKaartjesSchool(); try{ const j=DOC.data.demo?demoCodes():await api('codes',{docentcode:DOC.code}); DOC.codes=j.codes; DOC.codesPilot=j.pilot||DOC.data.pilot; if(!DOC.kaartGroep||!j.codes.some(c=>c.groep===DOC.kaartGroep)) DOC.kaartGroep=(j.codes[0]||{}).groep; go('codekaarten') }catch(e){ melding(esc(e.message)) } }
 async function docExtraCode(){ const g=DOC.kaartGroep; if(DOC.data.demo){ melding('In de demo kun je geen codes maken.'); return }
   if(!confirm('Een extra code maken voor groep '+g+'?')) return;
   try{ const j=await api('extracode',{docentcode:DOC.code,groep:g}); melding('Nieuwe code voor groep '+g+', nummer '+j.nr+': <b>'+esc(j.code)+'</b>',12000); docCodes() }catch(e){ melding(esc(e.message)) } }
@@ -45,6 +66,27 @@ async function docVervang(id){ if(DOC.data.demo) return melding('In de demo kan 
 async function docWis(id){ if(DOC.data.demo) return melding('In de demo kan dit niet.');
   if(!confirm('Alle gegevens van '+id+' definitief wissen? Dit kan niet ongedaan worden gemaakt. De code werkt daarna niet meer.')) return;
   try{ await api('wis',{docentcode:DOC.code,id}); melding('De gegevens zijn gewist.'); docentVernieuw() }catch(e){ melding(esc(e.message)) } }
+// school op het platform: de codes staan alleen als hash op de server, dus hier: per nummer een nieuwe code, wissen of een extra kaartje
+async function docKaartjesSchool(){ try{ DOC.kaartjes=await api('codes',{docentcode:DOC.code}); go('kaartjesSchool') }catch(e){ melding(esc(e.message)) } }
+async function docSchoolCode(id){ if(!confirm('Een nieuwe code maken voor dit nummer? De oude code werkt dan niet meer. De voortgang blijft bewaard.')) return;
+  try{ const j=await api('vervangcode',{docentcode:DOC.code,id}); const l=DOC.kaartjes.leerlingen.find(x=>x.id===id)||{}; DOC.nieuw=[{nr:j.nummer||l.nummer,code:j.code}]; docKaartjesSchool() }catch(e){ melding(esc(e.message)) } }
+async function docSchoolExtra(){ if(!confirm('Een extra kaartje maken voor een nieuwe leerling?')) return;
+  try{ const j=await api('extracode',{docentcode:DOC.code}); DOC.nieuw=[{nr:j.nr,code:j.code}]; docKaartjesSchool() }catch(e){ melding(esc(e.message)) } }
+async function docSchoolWis(id,nr){ if(!confirm('Alle gegevens van nummer '+nr+' definitief wissen? Dit kan niet ongedaan worden gemaakt. De code werkt daarna niet meer.')) return;
+  try{ await api('wis',{docentcode:DOC.code,id}); melding('De gegevens zijn gewist.'); docKaartjesSchool() }catch(e){ melding(esc(e.message)) } }
+SCHERMEN.kaartjesSchool=function(){
+  const k=DOC.kaartjes||{leerlingen:[]}, kl=k.klas||{}, pl=(DOC.data&&DOC.data.pilot)||{}, link=pilotLink(pl.prefix||'KU'), nieuw=DOC.nieuw||[];
+  return `<div class="wrap geenprint"><div class="top"><button class="terug" onclick="DOC.nieuw=null;go('docent')">← Klassenoverzicht</button><h1>Kaartjes ${esc(kl.naam||'')}</h1></div>
+   <div class="kaart" style="margin:14px 0"><p style="margin-top:0">De codes staan versleuteld op de server: niemand kan ze teruglezen, ook Op Niveau niet. Kaartje kwijt? Maak een nieuwe code voor dat nummer. Welk nummer bij welke leerling hoort, staat alleen op jouw papieren lijst.</p>
+   <div class="voet" style="justify-content:flex-start;margin-top:0">${nieuw.length?'<button class="knop" onclick="window.print()">Nieuw kaartje afdrukken</button>':''}<button class="knop zacht" onclick="docSchoolExtra()">Extra kaartje (nieuwe leerling)</button></div></div>
+   <div class="kaart tabelwrap"><table><thead><tr><th>Nummer</th><th>Laatst gezien</th><th>Apparaten</th><th></th></tr></thead><tbody>
+   ${k.leerlingen.map(l=>`<tr><td><b>${l.nummer}</b></td><td>${l.gezien?datumKort(+new Date(l.gezien)):'nog niet'}</td><td>${l.apparaten||0}</td><td><button class="knop zacht klein" onclick="docSchoolCode('${esc(l.id)}')">Nieuwe code</button> <button class="knop zacht klein" onclick="docSchoolWis('${esc(l.id)}',${+l.nummer})">Wissen</button></td></tr>`).join('')||'<tr><td colspan="4" class="zacht">Nog geen kaartjes.</td></tr>'}
+   </tbody></table></div></div>
+   <div class="kaartjes">${nieuw.map(x=>`<div class="codekaartje"><div class="ck-kop">${SCHOOLTHEMAS[pl.prefix]?`<img class="ck-logo" src="${SCHOOLTHEMAS[pl.prefix].logo}" alt="">`:''}<b>Rekenen op <span>Niveau</span></b><small>${esc(pl.school||'')}</small></div>
+    <div class="ck-nr">${esc(kl.naam||'')} · nummer ${x.nr}</div><div class="ck-code">${esc(x.code)}</div>
+    <div class="ck-naam">Naam: </div>
+    <div class="ck-uitleg">Ga naar <b>${esc(link.replace(/^https?:\/\//,''))}</b> en vul deze code in. Tip: zet de app op je beginscherm. Bewaar dit kaartje goed en laat niemand anders je code gebruiken.</div></div>`).join('')}</div>`;
+};
 function pilotLink(prefix){ const p=PILOTS[prefix]; const basis=location.origin+location.pathname.replace(/index\.html$/,'').replace(/[^/]+\/$/,m=>p&&m===p.pad+'/'?'':m); return p&&p.pad?basis+p.pad+'/':basis+'?school='+prefix }
 SCHERMEN.codekaarten=function(){
   const c=DOC.codes||[], pl=DOC.codesPilot||{}, groepen=[...new Set(c.map(x=>x.groep))].sort((a,b)=>a-b), g=DOC.kaartGroep;
@@ -66,6 +108,11 @@ async function masterIn(code,auto){
   try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; go('docent') }
   catch(e){ go(DEV?'dev':'docentLogin'); melding((DEV?'Ontwikkelaarsmodus staat aan. ':'')+'Docentendashboard: '+esc(e.message)+' (zet MASTER_CODE in de scripteigenschappen van de server).') }
 }
+// kleine samenvatting van één leerling voor het klassenoverzicht (school op het platform): alleen getallen, geen naam
+function samenvattingRij(){
+  return {'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':Math.round((S.tijd||0)/60),'Oefentijd deze week (min)':Math.round(((S.week||{})[weekId()]||0)/60),'Opgaven gemaakt':S.aantal||0,
+    'Getallen %':domB(S.niv,'G'),'Verhoudingen %':domB(S.niv,'V'),'Meten en meetkunde %':domB(S.niv,'M'),'Verbanden %':domB(S.niv,'B'),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length};
+}
 function docentLokaal(){
   if(!S||!S.naam){ melding('Er staat geen leerling op dit apparaat.'); return }
   const r={'Leerling-ID':S.id,'Naam':S.naam,'Klas':S.klas,'Herstelcode':S.code,'Laatst gezien':S.upd,'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':Math.round(S.tijd/60),'Oefentijd deze week (min)':Math.round((S.week[weekId()]||0)/60),'Opgaven gemaakt':S.aantal,
@@ -82,7 +129,7 @@ SCHERMEN.docent=function(){
   const perNiv={}; ll.forEach(l=>{ const n=l['Huidig niveau']||0; perNiv[n]=(perNiv[n]||0)+1 });
   const inst=DOC.klas&&d.klasinst?d.klasinst[DOC.klas]:null;
   const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>Pilot ${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. <button class="knop klein" onclick="docCodes()">Codekaartjes</button></div>`:'';
-  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">IEP</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
+  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">IEP</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button>${DOC.token?'':'<button class="knop zacht klein" onclick="docStem()">Voorleesstem</button>'}<button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${DOC.token?'<button class="knop zacht klein" onclick="docentUitloggen()">Uitloggen</button>':''}${d.lokaal||DOC.token?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    ${pb}
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>

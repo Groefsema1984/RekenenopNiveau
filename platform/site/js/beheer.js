@@ -51,7 +51,7 @@ async function overzicht() {
     e.preventDefault();
     try { await functie('school?app=rekenen', { actie: 'school_maken', naam: $('#sNaam').value, email: $('#sEmail').value, eind: $('#sEind').value || null, wissen_op: $('#sWis').value || null,
         apps: [...document.querySelectorAll('input[name=sApp]:checked')].map(x => x.value) });
-      melding('School aangemaakt. Stuur de schoolbeheerder de link naar het schoolportaal.'); e.target.reset(); scholen(); }
+      melding('School aangemaakt. Klassen, kaartjes en docentcodes maakt u in het schoolportaal.'); e.target.reset(); scholen(); }
     catch (x) { melding(x.message, true, 8000); }
   });
   $('#fMfa').addEventListener('submit', async e => {

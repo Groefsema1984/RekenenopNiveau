@@ -64,8 +64,21 @@ Voeg een term aan deze lijst toe als je hem in een nieuwe app gaat gebruiken.
 - Eén keer per jaar kijkt een neerlandicus of een docent Nederlands een steekproef na uit Taal niveau 9 tot 12. Een docent Engels doet hetzelfde voor Engels op de vo-niveaus. Daarvoor is een exportbestand met alle vragen van die niveaus beschikbaar.
 - Leg uitkomsten en besluiten vast in dit document, zodat ze niet opnieuw ter discussie komen.
 
+## 7. Geen persoonsgegevens
+
+Op Niveau bewaart geen gegevens die naar een persoon wijzen. Als er ooit wordt ingebroken, valt er niets bruikbaars te halen.
+
+- Een leerling is op de server alleen een nummer in de groep. Welk nummer bij welk kind hoort, staat op een papieren lijst bij de leerkracht.
+- De voornaam die een kind in de app kiest, blijft op het eigen apparaat.
+- Een leerkracht logt in met een docentcode van de groep, zonder naam of e-mailadres.
+- Ouders betalen via Mollie. Naam en rekeningnummer staan alleen bij Mollie, niet bij ons.
+- Geen Google Sheets. Contact gaat per gewone mail. Beantwoorde mail wordt na een maand verwijderd.
+- In vrije tekstvelden (zoals de naam van een groep) zetten we erbij dat er geen echte naam in hoort.
+- De automatische controle (`platform/tests/geenpersoonsgegevens.mjs`) weigert nieuwe kolommen voor persoonsgegevens.
+
 ## Besluiten
 
 - 3-12-2026: deze werkwijze is de standaard voor alle Op Niveau-apps (besluit van Sander).
 - 3-12-2026: twijfelvragen worden niet meer gebruikt en elke maand vervangen door betere (besluit van Sander).
 - 3-12-2026: komma bij directe rede volgens de algemene regel van Taaladvies.net: "Ik ben moe", zei Sem. Periodenamen met kleine letter: de middeleeuwen, de renaissance (Woordenlijst).
+- 3-12-2026: Op Niveau slaat geen persoonsgegevens op en koppelt niets aan personen, in alle apps, op school en thuis (besluit van Sander).
