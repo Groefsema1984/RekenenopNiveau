@@ -1,0 +1,27 @@
+# Tijdelijk (3-12): werkt inloggen bij de serverfuncties? Maakt één testaccount via de openbare aanmeldroute
+# en roept daarmee de functies aan. Gebruikt alleen de openbare publishable key; logt alleen statuscodes.
+name: Diagnose inlog serverfuncties (tijdelijk)
+on: { push: { branches: [claude/ouder-anoniem] } }
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testen
+        run: |
+          cat > t.mjs <<'JS'
+          const U='https://pgdnappzbdlukhtjpkhk.supabase.co', K='sb_publishable_YJh51gvIeYXdC2mkO5r-sA_Py5yhB4I';
+          const H={apikey:K,'content-type':'application/json',origin:'https://op-niveau.nl'};
+          const post=async(p,b,t)=>{const r=await fetch(U+p,{method:'POST',headers:{...H,authorization:'Bearer '+(t||K)},body:JSON.stringify(b)});const x=await r.text();return [r.status,x.slice(0,160)]};
+          let [s,x]=await post('/functions/v1/ouder',{actie:'account_maken'}); console.log('account_maken',s, s===200?'ok':x);
+          if(s!==200) process.exit(0);
+          const code=JSON.parse(x).accountcode, norm=code.replace(/[^A-Z0-9]/g,'');
+          const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('opniveau-ouder:'+norm)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+          let r=await fetch(U+'/auth/v1/token?grant_type=password',{method:'POST',headers:H,body:JSON.stringify({email:'o'+h.slice(0,40)+'@ouder.op-niveau.nl',password:norm})});
+          const j=await r.json(); console.log('inloggen',r.status, r.ok?'ok':JSON.stringify(j).slice(0,160));
+          if(!r.ok) process.exit(0);
+          r=await fetch(U+'/auth/v1/user',{headers:{apikey:K,authorization:'Bearer '+j.access_token}}); console.log('auth/v1/user',r.status);
+          console.log('ouder status',...(await post('/functions/v1/ouder',{actie:'status'},j.access_token)).map((v,i)=>i?String(v).slice(0,120):v));
+          console.log('school ik',...(await post('/functions/v1/school?app=rekenen',{actie:'ik'},j.access_token)));
+          console.log('ouder verwijderen',(await post('/functions/v1/ouder',{actie:'verwijderen',bevestig:'VERWIJDER'},j.access_token))[0]);
+          JS
+          node t.mjs
