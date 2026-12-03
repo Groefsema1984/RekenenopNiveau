@@ -4,10 +4,10 @@ name: Diagnose live bestanden (tijdelijk)
 on: { push: { branches: [claude/diag-live] } }
 jobs:
   diag:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - run: |
-          npm i -q playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps webkit chromium >/dev/null 2>&1
+          npm i -q playwright@1.49.1 && npx playwright install --with-deps webkit chromium 2>&1 | tail -3
           cat > t.mjs <<'JS'
           import { webkit, chromium } from 'playwright';
           const U='https://pgdnappzbdlukhtjpkhk.supabase.co', K='sb_publishable_YJh51gvIeYXdC2mkO5r-sA_Py5yhB4I';
