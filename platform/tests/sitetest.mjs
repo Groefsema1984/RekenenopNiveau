@@ -27,7 +27,7 @@ for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 's
   if (['privacy.html', 'voorwaarden.html', 'contact.html'].includes(p)) {
     const tekst = await page.textContent('main');
     if (/\[[^\]]*\]|concept|jurist/i.test(tekst)) meld.push('nog een invulplek of concepttekst op de pagina');
-    if (!tekst.includes('info@taalenrekenenopniveau.nl')) meld.push('contactadres ontbreekt');
+    if (!tekst.includes('info@op-niveau.nl')) meld.push('contactadres ontbreekt');
   }
   if (!(await page.$('footer a[href="contact.html"]')) && !['beheer.html', 'school.html'].includes(p)) meld.push('voettekst mist link naar contact');
   if (p === 'prijzen.html') {
