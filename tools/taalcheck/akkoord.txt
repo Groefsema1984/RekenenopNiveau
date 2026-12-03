@@ -2,6 +2,7 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
 DUBBEL_WOORD | Rekenen Rekenen | Rekenen Rekenen op Niveau
+DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,- en je krijgt 35% korting. Sem rekent de nieuwe prijs uit.
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Black Friday krijg je 35% korting. Wat betaal je?
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
