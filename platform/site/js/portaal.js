@@ -100,8 +100,10 @@ function tekenAbonnement() {
         : `<p class="klein"><b>${EXTRA_NAAM[x]} erbij?</b> ${I.uitleg}, voor ${plus} ${per} extra. <button class="knop zacht klein extraKnop" data-module="${x}" data-aan="1">${I.kort} erbij nemen</button><br><span class="zacht">U kunt het meteen gebruiken; het extra bedrag gaat mee vanaf de volgende afschrijving.</span></p>`;
     }
     if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
-      ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd. Het jaarbedrag wordt niet terugbetaald; uw kinderen houden toegang tot het einde van het betaalde jaar.'
+      ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd en uw kinderen houden toegang tot het einde van het betaalde jaar. Het eerste jaar wordt niet terugbetaald. Is het jaar al eens automatisch verlengd, dan loopt de toegang nog één maand door en krijgt u de rest van het jaar vanzelf terug.'
       : 'U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.'}</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>`;
+    // bedenktijd: alleen zichtbaar tot 14 dagen na aanmelden
+    if (st.herroepenTot) h += `<details><summary>Herroepen (bedenktijd tot en met ${datum(new Date(st.herroepenTot) - 864e5)})</summary><p>U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan direct en wat u heeft betaald voor de tijd na vandaag krijgt u vanzelf terug op uw rekening (meestal binnen een paar werkdagen). Ook de € 0,01 van het aanmelden krijgt u terug.</p><p><button class="knop gevaar klein" id="herroepen">Herroepen en terugbetalen</button></p></details>`;
   }
   if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
@@ -125,6 +127,7 @@ function tekenAbonnement() {
   for (const xk of el.querySelectorAll('.extraKnop')) xk.onclick = wisselExtra;
   for (const r of el.querySelectorAll('input[name=pakket]')) r.onchange = () => { for (const x of el.querySelectorAll('.extraRij')) x.classList.toggle('verborgen', r.value === x.dataset.module); };
   const o = $('#opzeggen'); if (o) o.onclick = opzeggen;
+  const hr = $('#herroepen'); if (hr) hr.onclick = herroepen;
   const v = $('#vernieuw'); if (v) v.onclick = laad;
 }
 async function start(e) {
@@ -149,10 +152,19 @@ async function wisselExtra(e) {
     await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
+async function herroepen(e) {
+  if (!confirm('Weet u zeker dat u wilt herroepen? Het abonnement stopt direct en uw kinderen kunnen dan niet meer oefenen.')) return;
+  e.target.disabled = true;
+  try {
+    const j = await functie('ouder', { actie: 'herroepen', bevestig: true });
+    melding(j.terugbetaald && j.terugbetaald !== '0.00' ? `Herroepen gelukt. U krijgt € ${j.terugbetaald.replace('.', ',')} terug op uw rekening.` : 'Herroepen gelukt. Er wordt niets meer afgeschreven.');
+    await laad();
+  } catch (err) { e.target.disabled = false; melding(err.message, true); }
+}
 async function opzeggen(e) {
   if (!confirm('Weet u zeker dat u wilt opzeggen?')) return;
   e.target.disabled = true;
-  try { await functie('ouder', { actie: 'opzeggen' }); melding('Uw abonnement is opgezegd. U ontvangt geen nieuwe afschrijvingen.'); await laad(); }
+  try { const j = await functie('ouder', { actie: 'opzeggen' }); melding('Uw abonnement is opgezegd. U ontvangt geen nieuwe afschrijvingen.' + (j.terugbetaald ? ` U krijgt € ${j.terugbetaald.replace('.', ',')} terug op uw rekening.` : '')); await laad(); }
   catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 

@@ -23,6 +23,8 @@ export function mollieClient(sleutel, fetchFn = fetch) {
     maakAbonnement: (klant, a, sleutel) => vraag('POST', '/customers/' + encodeURIComponent(klant) + '/subscriptions', a, sleutel),
     wijzigAbonnement: (klant, id, w) => vraag('PATCH', '/customers/' + encodeURIComponent(klant) + '/subscriptions/' + encodeURIComponent(id), w),
     stopAbonnement: (klant, id) => vraag('DELETE', '/customers/' + encodeURIComponent(klant) + '/subscriptions/' + encodeURIComponent(id)),
+    // terugbetalen (deels of helemaal); met sleutel maakt Mollie bij een herhaalde aanroep geen tweede terugbetaling
+    terugbetalen: (betaling, bedrag, omschrijving, sleutel) => vraag('POST', '/payments/' + encodeURIComponent(betaling) + '/refunds', { amount: { currency: 'EUR', value: bedrag }, description: omschrijving }, sleutel),
     trekMandaatIn: (klant, id) => vraag('DELETE', '/customers/' + encodeURIComponent(klant) + '/mandates/' + encodeURIComponent(id)),
   };
 }

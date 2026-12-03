@@ -25,7 +25,7 @@ const mislukt = async (fn) => { try { await fn(); return false; } catch (e) { re
 async function nieuweGebruiker(email) { return (await q('insert into auth.users(email) values ($1) returning id', [email]))[0].id; }
 
 // ---------- nagebootste Mollie ----------
-const M = { klanten: {}, betalingen: {}, abonnementen: {}, gestopt: [], mandatenIn: [], n: 0 };
+const M = { klanten: {}, betalingen: {}, abonnementen: {}, gestopt: [], mandatenIn: [], terug: [], n: 0 };
 const mollie = {
   testmodus: true,
   async maakKlant(metadata) { const id = 'cst_test' + (++M.n).toString().padStart(6, '0'); M.klanten[id] = { id, metadata }; return { id }; },
@@ -34,6 +34,7 @@ const mollie = {
   async maakAbonnement(klant, a) { const id = 'sub_test' + (++M.n); M.abonnementen[id] = Object.assign({ id, klant }, a); return { id }; },
   async wijzigAbonnement(klant, id, w) { if (M.wijzigFout) throw Object.assign(new Error('Mollie 503'), { status: 503 }); Object.assign(M.abonnementen[id], w); return M.abonnementen[id]; },
   async stopAbonnement(klant, id) { M.gestopt.push(id); return null; },
+  async terugbetalen(betaling, bedrag, omschrijving, sleutel) { if (M.terug.some(t => t.sleutel === sleutel)) return {}; M.terug.push({ betaling, bedrag, omschrijving, sleutel }); return { id: 're_' + (++M.n) }; },
   async trekMandaatIn(klant, id) { M.mandatenIn.push(id); return null; },
 };
 
@@ -262,6 +263,7 @@ M.betalingen[p1.id].status = 'paid'; await q('update public.betalingen set verwe
 await hook(p1.id);
 gelijk(Object.keys(M.abonnementen).length, 1, 'tweede betaalde link maakt geen tweede abonnement');
 ok((await q("select count(*)::int n from public.logboek where soort = 'dubbel_betaald_terugbetalen'"))[0].n === 1, 'dubbele betaling gemeld in het logboek');
+ok(M.terug.length === 1 && M.terug[0].omschrijving.includes('dubbel'), 'dubbele betaling vanzelf helemaal terugbetaald');
 
 // vervalste betaling: Mollie-betaling die wij niet gestart hebben, met metadata van A
 M.betalingen.tr_vervalst1 = { id: 'tr_vervalst1', status: 'paid', sequenceType: 'first', customerId: 'cst_ander', amount: { currency: 'EUR', value: '0.01' }, metadata: { ouder: B, plan: 'jaar', soort: 'proef' } };
