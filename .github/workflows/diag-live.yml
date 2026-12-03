@@ -18,7 +18,7 @@ jobs:
           const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('opniveau-ouder:'+norm)))].map(b=>b.toString(16).padStart(2,'0')).join('');
           const login=async()=>(await fetch(U+'/auth/v1/token?grant_type=password',{method:'POST',headers:H,body:JSON.stringify({email:'o'+h.slice(0,40)+'@ouder.op-niveau.nl',password:norm})})).json();
           const intrekken=async t=>(await fetch(U+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:K,authorization:'Bearer '+t}})).status;
-          const B=await login(); let fout=0;
+          let fout=0;
           for (const [naam,bt] of [['webkit',webkit],['chromium',chromium]]) {
             const br=await bt.launch(); const pg=await br.newPage();
             pg.on('console',m=>{ if(m.type()==='error') console.log('  console:',m.text().slice(0,150)); });
@@ -43,7 +43,7 @@ jobs:
             console.log(naam,'na Uitloggen (geldige sessie)',JSON.stringify(na3)); if(!na3.inlog||na3.opslag) fout++;
             await br.close();
           }
-          console.log('testaccount verwijderen',(await post('/functions/v1/ouder',{actie:'verwijderen',bevestig:'VERWIJDER'},B.access_token))[0]);
+          console.log('testaccount verwijderen',(await post('/functions/v1/ouder',{actie:'verwijderen',bevestig:'VERWIJDER'},(await login()).access_token))[0]);
           console.log(fout?'MISLUKT: '+fout:'ALLES GOED'); process.exit(fout?1:0);
           JS
           node t.mjs
