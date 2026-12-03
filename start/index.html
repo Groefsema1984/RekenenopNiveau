@@ -43,6 +43,13 @@ form .r{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;
 input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfcac2;border-radius:8px;background:#fff;color:var(--a)}
 button.knop{border:0;cursor:pointer;font:inherit;font-weight:800;margin-top:16px}.klein{font-size:14px;color:var(--g)}.verborgen{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .melding{margin-top:14px;padding:12px 14px;border-radius:10px;background:#fff4e5;border-left:4px solid var(--o)}.melding.goed{background:#e8f5ef;border-left-color:#1f9e6e}
+/* Socialemediaknoppen in de voettekst (js/sociaal.js); overal hetzelfde: ronde knop, rustige lichte kleur op navy */
+.on-sociaal{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.on-sociaal a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(220,227,245,.35);color:#DCE3F5;text-decoration:none;transition:background-color .15s,border-color .15s}
+.on-sociaal a:hover{background:rgba(255,255,255,.12);border-color:rgba(220,227,245,.75);color:#fff}
+.on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
+.on-sociaal svg{display:block;width:18px;height:18px}
+@media print{.on-sociaal{display:none}}
 </style></head>
 <body>
 <header><div class="in"><a class="logo" href="./"><img src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="261" height="64"></a>
@@ -87,7 +94,8 @@ button.knop{border:0;cursor:pointer;font:inherit;font-weight:800;margin-top:16px
   <button class="knop" id="cKnop" type="submit">Verstuur bericht</button><div id="cMelding" role="status"></div>
  </form>
  <p class="klein" style="margin-bottom:0">Liever mailen? <a href="mailto:info@rekenenopniveau.nl">info@rekenenopniveau.nl</a></p></div></div></section>
-<footer><div class="in"><img src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="261" height="64"><span>Eén leerlijn zonder klasgrenzen, van de basisschool tot het eindexamen.</span><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden</span></div></footer>
+<footer><div class="in"><img src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="261" height="64"><span>Eén leerlijn zonder klasgrenzen, van de basisschool tot het eindexamen.</span><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden</span><span data-sociaal></span></div></footer>
+<script src="sociaal.js"></script>
 <script>
 // Zolang de eigen domeinen nog niet gekoppeld zijn, wijzen de knoppen naar de huidige adressen op github.io.
 if(/github\.io$|^localhost$|^127\./.test(location.hostname)){
