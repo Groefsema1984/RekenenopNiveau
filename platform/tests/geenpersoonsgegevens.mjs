@@ -10,6 +10,8 @@ const UITZONDERING = {
   'public.klassen.naam': 'naam van de groep, bijv. 5A (de school vult geen kindnamen in; het portaal zegt dat erbij)',
   // TIJDELIJK, tot de ouderomgeving met een accountcode werkt (besluit Sander 3-12-2026): daarna weg uit deze lijst
   'prive.proef_gebruikt.email_hash': 'TIJDELIJK: versleutelde vingerafdruk van e-mailadressen van oude accounts (één proefperiode per ouder); weg zodra alle oude accounts zijn overgestapt',
+  // TIJDELIJK (akkoord Sander 3-12-2026): verdwijnt met de schoolversie (PR #73) na de demo van 8-12; dan uit deze lijst halen
+  'public.leerlingen.naam': 'TIJDELIJK: optionele naam van een leerling; de kolom gaat weg met de schoolversie na 8-12',
   'prive.school_uitnodigingen.email': 'TIJDELIJK: uitnodigen met e-mail, voor scholen zonder docentcode; 14 dagen bewaard',
 };
 
