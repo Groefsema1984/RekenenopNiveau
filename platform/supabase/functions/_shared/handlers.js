@@ -295,15 +295,25 @@ async function start(deps, wie, d, site = deps.cfg.site) {
     await log(q, wie.id, 'achterstand_opnieuw_betalen', { oud: ab.mollie_abonnement });
   }
   const bedrag = metProef ? PROEF.bedrag : plan.bedrag, soort = metProef ? 'proef' : 'eerste';
-  const betaling = await deps.mollie.maakBetaling({
+  const nieuweBetaling = klantId => deps.mollie.maakBetaling({
     amount: { currency: 'EUR', value: bedrag },
     description: metProef ? `${plan.pakketNaam} · ${PROEF.dagen} dagen gratis (rekeningcontrole)` : `${plan.pakketNaam} · abonnement ${plan.naam}`,
-    method: 'ideal', sequenceType: 'first', customerId: klant,
+    method: 'ideal', sequenceType: 'first', customerId: klantId,
     redirectUrl: site + '/account.html?betaling=terug',
     webhookUrl: deps.cfg.webhookUrl,
     locale: 'nl_NL',
     metadata: { ouder: wie.id, pakket: d.pakket, plan: d.plan, extra: plan.extra.join(','), soort },
   });
+  let betaling;
+  try { betaling = await nieuweBetaling(klant); }
+  catch (e) {
+    // klant bestaat niet (meer) bij Mollie, bijvoorbeeld een klant uit de testmodus na de overstap naar de live-sleutel: nieuwe klant maken
+    if (e.status !== 404 && e.status !== 410) throw e;
+    klant = (await deps.mollie.maakKlant({ ouder: wie.id })).id;
+    await q('update public.ouders set mollie_klant = $2 where id = $1', [wie.id, klant]);
+    await log(q, wie.id, 'mollie_klant_vernieuwd', {});
+    betaling = await nieuweBetaling(klant);
+  }
   await deps.db.tx(async q => {
     await q('insert into public.betalingen(mollie_id, ouder_id, soort, pakket, plan, bedrag, status) values ($1,$2,$3,$4,$5,$6,$7)', [betaling.id, wie.id, soort, d.pakket, d.plan, bedrag, betaling.status]);
     // pakket en termijn gaan pas over als de betaling binnen is (zie eersteBetaling); een opgezegd abonnement houdt tot dan het oude pakket

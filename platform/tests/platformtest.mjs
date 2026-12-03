@@ -29,7 +29,7 @@ const M = { klanten: {}, betalingen: {}, abonnementen: {}, gestopt: [], mandaten
 const mollie = {
   testmodus: true,
   async maakKlant(metadata) { const id = 'cst_test' + (++M.n).toString().padStart(6, '0'); M.klanten[id] = { id, metadata }; return { id }; },
-  async maakBetaling(b) { const id = 'tr_test' + (++M.n).toString().padStart(6, '0'); M.betalingen[id] = Object.assign({ id, status: 'open', mandateId: 'mdt_' + M.n }, b); return Object.assign({ _links: { checkout: { href: 'https://www.mollie.com/checkout/select-method/' + id } } }, M.betalingen[id]); },
+  async maakBetaling(b) { if (b.customerId && (M.wegKlanten || []).includes(b.customerId)) throw Object.assign(new Error('Mollie 404: customer'), { status: 404 }); const id = 'tr_test' + (++M.n).toString().padStart(6, '0'); M.betalingen[id] = Object.assign({ id, status: 'open', mandateId: 'mdt_' + M.n }, b); return Object.assign({ _links: { checkout: { href: 'https://www.mollie.com/checkout/select-method/' + id } } }, M.betalingen[id]); },
   async betaling(id) { const p = M.betalingen[id]; if (!p) { const e = new Error('404'); e.status = 404; throw e; } return JSON.parse(JSON.stringify(p)); },
   async maakAbonnement(klant, a) { const id = 'sub_test' + (++M.n); M.abonnementen[id] = Object.assign({ id, klant }, a); return { id }; },
   async wijzigAbonnement(klant, id, w) { if (M.wijzigFout) throw Object.assign(new Error('Mollie 503'), { status: 503 }); Object.assign(M.abonnementen[id], w); return M.abonnementen[id]; },
@@ -572,6 +572,10 @@ const A2 = await nieuweGebruiker('anna@voorbeeld.nl'); tokens.tA2 = { id: A2, em
 r = await ouder('tA2', { actie: 'status' }); ok(!r.proefMogelijk, 'geen nieuwe proef voor hetzelfde e-mailadres');
 await ouder('tA2', { actie: 'start', pakket: 'rekenen', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
 gelijk(Object.values(M.betalingen).at(-1).amount.value, '2.50', 'zonder proef: eerste betaling is de volle maand (€2,50)');
+{ const oudKlant = (await q('select mollie_klant from public.ouders where id = $1', [A2]))[0].mollie_klant; M.wegKlanten = [oudKlant];
+  const x = await ouder('tA2', { actie: 'start', pakket: 'rekenen', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+  const nieuwKlant = (await q('select mollie_klant from public.ouders where id = $1', [A2]))[0].mollie_klant;
+  ok(x.ok && nieuwKlant && nieuwKlant !== oudKlant && Object.values(M.betalingen).at(-1).customerId === nieuwKlant, 'klant onbekend bij Mollie (testmodus → live): nieuwe klant en toch betalen'); M.wegKlanten = []; }
 ok(!JSON.stringify(await q('select * from prive.proef_gebruikt')).includes('anna'), 'e-mailadres alleen als hash bewaard');
 
 // =====================================================================
