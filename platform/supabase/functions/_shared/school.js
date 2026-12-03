@@ -10,7 +10,7 @@
 // Wat er van een leerling op de server staat: nummer in de klas, (alleen als de school dat wil) een naam,
 // de leervoortgang per app en de gebeurtenissen (fouten, toetsen, signalen). Geen e-mail, geen geboortedatum.
 // Alle tabellen zijn dicht voor de API (RLS zonder policies); alleen deze functie komt erbij.
-import { Fout, veilig, leesJson, ip, rem } from './handlers.js';
+import { Fout, veilig, leesJson, ip, rem, remVol, noteer } from './handlers.js';
 import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, normaliseerKoppelcode, mergeStaat, schoonStaat } from './regels.js';
 
 export const SCHOOL = {
@@ -20,6 +20,14 @@ export const SCHOOL = {
   UITNODIGING_DAGEN: 14,
   SIGNAAL_DAGEN: 14,         // signalen (vastgelopen, snel klikken) zo lang in het overzicht
   EVENTS_ANALYSE: 5000,      // zoveel recente fouten per klas voor 'hardnekkigste fouten' en denkfouten
+  // Rem op inloggen met een inlogcode (per kwartier). Op school delen alle leerlingen (soms de hele school)
+  // één internetadres, dus een goede inlogcode telt daar ruim mee. Raden remmen we af op de FOUTE codes:
+  // met ±49 bits per code en hooguit 100 foute pogingen per kwartier per adres is raden kansloos.
+  INLOG_PER_ADRES: 1500,     // alle pogingen vanaf één adres (een grote school die tegelijk begint)
+  INLOG_ALLE: 30000,         // alle pogingen samen (bescherming van de database)
+  FOUT_PER_ADRES: 100,       // foute inlogcodes vanaf één adres (typefouten van meerdere klassen)
+  FOUT_ALLE: 3000,           // foute inlogcodes samen (raden vanaf veel adressen tegelijk)
+  INLOG_PER_LEERLING: 20,    // keer inloggen met dezelfde code
 };
 // soorten gebeurtenissen die we bewaren; 'item' (elke beantwoorde vraag) houden we niet bij per leerling
 const SOORTEN = new Set(['fout', 'toets', 'signaal', 'niveau']);
@@ -135,13 +143,20 @@ async function instVan(q, klas, app) {
 
 async function aanmelden(deps, req, app, d) {
   const q = deps.db.q, code = normaliseerKoppelcode(d.code);
-  await rem(q, 'school-aanmelden:' + ip(req), 20, 15);
-  await rem(q, 'school-aanmelden:alle', 3000, 15);
+  const adres = ip(req);
+  await remVol(q, 'school-fout:' + adres, SCHOOL.FOUT_PER_ADRES, 15);
+  await remVol(q, 'school-fout:alle', SCHOOL.FOUT_ALLE, 15);
+  await rem(q, 'school-aanmelden:' + adres, SCHOOL.INLOG_PER_ADRES, 15);
+  await rem(q, 'school-aanmelden:alle', SCHOOL.INLOG_ALLE, 15);
   if (code.length !== 10) throw new Fout('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.');
   const l = (await q(`select l.id, l.nummer, l.naam, l.klas_id, k.naam klasnaam, k.groep, s.id school_id, s.naam schoolnaam, s.apps, s.eind
                       from public.leerlingen l join public.klassen k on k.id = l.klas_id join public.scholen s on s.id = l.school_id
                       where l.code_hash = $1`, [await sha256(code)]))[0];
-  if (!l) throw new Fout('Deze inlogcode klopt niet. Kijk goed of vraag je leerkracht.');
+  if (!l) {
+    await noteer(q, 'school-fout:' + adres); await noteer(q, 'school-fout:alle');
+    throw new Fout('Deze inlogcode klopt niet. Kijk goed of vraag je leerkracht.');
+  }
+  await rem(q, 'school-leerling:' + l.id, SCHOOL.INLOG_PER_LEERLING, 15);
   if (!(l.apps || []).includes(app)) throw new Fout('Je school gebruikt deze app (nog) niet.', 403);
   if (!schoolOpen(l, deps)) throw new Fout('De schoollicentie is afgelopen. Vraag je leerkracht.', 403);
   const token = nieuwToken(deps.rnd);

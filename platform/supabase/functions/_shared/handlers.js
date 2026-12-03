@@ -48,10 +48,15 @@ async function log(q, ouder, soort, details = {}) {
 }
 // eenvoudige snelheidsbeperking in de database: hooguit `max` pogingen per `minuten` per sleutel
 export async function rem(q, sleutel, max, minuten) {
+  await remVol(q, sleutel, max, minuten);
+  await noteer(q, sleutel);
+}
+// alleen kijken of de rem vol is, zonder zelf een poging te noteren (bijv. als alleen mislukte pogingen tellen)
+export async function remVol(q, sleutel, max, minuten) {
   const r = await q("select count(*)::int as n from prive.pogingen where sleutel = $1 and tijd > now() - make_interval(mins => $2)", [sleutel, minuten]);
   if (r[0].n >= max) throw new Fout('Te veel pogingen. Probeer het over een kwartier opnieuw.', 429);
-  await q('insert into prive.pogingen(sleutel) values ($1)', [sleutel]);
 }
+export async function noteer(q, sleutel) { await q('insert into prive.pogingen(sleutel) values ($1)', [sleutel]); }
 export async function veilig(req, deps, fn) {
   const cfg = deps.cfg;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsKoppen(req, cfg) });
