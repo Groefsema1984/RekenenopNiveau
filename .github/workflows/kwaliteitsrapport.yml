@@ -1,0 +1,34 @@
+# Maandrapport twijfelvragen (zie KWALITEIT.md, punt 5). Op de 1e van elke maand: gemelde vragen en opgaven met slechte
+# cijfers uit de ouderomgeving, zonder persoonsgegevens. Het rapport komt op de branch "kwaliteit-rapporten" (niet op de
+# website). Claude leest het op de 2e van de maand, kijkt elke vraag na en vervangt de twijfelvragen.
+name: Maandrapport twijfelvragen
+on:
+  schedule:
+    - cron: '0 5 1 * *'   # 1e van de maand, 6:00/7:00 Nederlandse tijd
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rapport maken
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+        run: |
+          MAAND=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)
+          node platform/kwaliteit/maandrapport.mjs "/tmp/rapport-$MAAND.md"
+          echo "MAAND=$MAAND" >> "$GITHUB_ENV"
+          cat "/tmp/rapport-$MAAND.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Rapport bewaren op de branch kwaliteit-rapporten
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin kwaliteit-rapporten 2>/dev/null; then git checkout -B kwaliteit-rapporten FETCH_HEAD; else git checkout --orphan kwaliteit-rapporten && git rm -rqf .; fi
+          mkdir -p rapporten && cp "/tmp/rapport-$MAAND.md" "rapporten/$MAAND.md"
+          git add rapporten && git commit -m "Maandrapport twijfelvragen $MAAND" && git push origin kwaliteit-rapporten || echo "Geen wijziging"

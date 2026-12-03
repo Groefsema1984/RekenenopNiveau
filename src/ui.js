@@ -172,7 +172,7 @@ home(){
       <div class="dkvoet"><button class="knop klein" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="go('domein',{dom:'${d.id}'})">Bekijk je voortgang</button><button class="knop zacht klein" onclick="startOefen({modus:'domein',dom:'${d.id}'})">Oefen</button></div></div>` };
   const toets = S.diplomas[n] ? `<p>Je hebt de rekentoets van Niveau ${n} gehaald. 🎓</p>` :
     toetsOpen(n) ? `<p>Alle domeinen staan op 80% of hoger. Je mag de rekentoets van Niveau ${n} maken.</p><button class="knop vol" onclick="go('toetsIntro',{niv:${n}})">Start de rekentoets</button>` :
-    `<p class="zacht klein">De rekentoets van Niveau ${n} gaat open als alle vier domeinen op 80% staan.</p>${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
+    `<p class="zacht klein">De rekentoets van Niveau ${n} gaat open als alle vier de domeinen op 80% staan.</p>${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
   return `<section class="foto niveaukop" style="${foto('start',1800)}"><div class="in">
      <div><span class="eyebrow">Niveau ${n} · ${esc(N.ref)}</span><h1>${esc(N.titel)}</h1><p>${esc(N.sub)}</p>
      <div class="ladder">${NIVEAUS.map(x=>`<span class="${x.n<n||S.diplomas[x.n]?'af':x.n===n?'nu':''}" title="Niveau ${x.n}">${S.diplomas[x.n]?'✓':x.n}</span>`).join('')}</div></div>
@@ -395,6 +395,7 @@ function toonFeedback(it,res){
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel') fb.insertAdjacentHTML('beforeend','<p class="zacht klein">Geen zorgen: je oefent dit onderdeel straks nog eens met tussenstappen.</p>');
   }
+  try{ meldKnop(it,res) }catch(e){}
   try{ woordenMarkeren(fb) }catch(e){}
   fb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }

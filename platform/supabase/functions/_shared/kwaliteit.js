@@ -1,0 +1,70 @@
+// Op Niveau · kwaliteit van de opgaven in de ouderomgeving (zie KWALITEIT.md, punt 5)
+// © 2026 Op Niveau. Alle rechten voorbehouden.
+//
+// De apps sturen per opgave een klein event (t:'item') en, als een kind op "Klopt deze vraag niet?" drukt, een melding
+// (t:'melding'). Hier staan de regels die bepalen welke opgaven de apps niet meer aanbieden. Dezelfde regels gebruikt
+// het maandrapport (platform/kwaliteit/maandrapport.mjs) en ze komen overeen met server/Code.gs van de schoolpilot.
+// Er komen geen namen of andere persoonsgegevens in de uitkomst: alleen sleutels van opgaven en aantallen.
+
+export const ITEM = {
+  MIN: 30,            // pas vanaf zoveel pogingen oordelen
+  P_MIN: 0.15,        // minder dan 15% goed: bijna iedereen fout
+  SKIP_MAX: 0.25,     // meer dan 25% overgeslagen of vastgelopen
+  TIJD_MAX: 300,      // gemiddeld langer dan 5 minuten
+  STERK_MIN: 0.30,    // sterke leerlingen minder dan 30% goed
+  MELD_KINDEREN: 2,   // zoveel verschillende kinderen melden dezelfde vraag: uitzetten tot de maandcontrole
+  DAGEN: 365,         // alleen events van het laatste jaar tellen mee
+};
+
+// p = de plek van de app in de query: '$1' (met parameters) of een letterlijke naam (maandrapport)
+export const statsSql = p => `
+  select data->>'sj' as sj,
+    count(*) filter (where data->>'goed' in ('true','false'))::int as n,
+    count(*) filter (where data->>'goed' = 'true')::int as g,
+    count(*) filter (where data->>'skip' = 'true')::int as skip,
+    coalesce(sum(least((data->>'sec')::numeric, 1800)) filter (where data->>'goed' in ('true','false') and (data->>'sec') ~ '^[0-9.]+$'), 0)::float as sec,
+    count(*) filter (where data->>'sterk' = 'true' and data->>'goed' in ('true','false'))::int as sn,
+    count(*) filter (where data->>'sterk' = 'true' and data->>'goed' = 'true')::int as sg,
+    count(*) filter (where data->>'sterk' = 'false' and data->>'goed' in ('true','false'))::int as zn,
+    count(*) filter (where data->>'sterk' = 'false' and data->>'goed' = 'true')::int as zg
+  from public.leer_events
+  where app = ${p} and data->>'t' = 'item' and data ? 'sj' and tijd > now() - interval '${ITEM.DAGEN} days'
+  group by 1`;
+
+export const meldSql = p => `
+  select data->>'vc' as vc, max(data->>'sj') as sj, max(data->>'ld') as ld, max(data->>'niv') as niv,
+    max(data->>'vraag') as vraag, max(data->>'opties') as opties, max(data->>'juist') as juist,
+    count(distinct kind_id)::int as kinderen, count(*)::int as n,
+    count(*) filter (where data->>'reden' = 'antwoord')::int as r_antwoord,
+    count(*) filter (where data->>'reden' = 'meer')::int as r_meer,
+    count(*) filter (where data->>'reden' = 'onduidelijk')::int as r_onduidelijk,
+    count(*) filter (where data->>'reden' = 'taal')::int as r_taal,
+    min(tijd) as eerste, max(tijd) as laatste
+  from public.leer_events
+  where app = ${p} and data->>'t' = 'melding' and data->>'vc' ~ '^vq:[0-9a-z]{1,13}$' and tijd > now() - interval '${ITEM.DAGEN} days'
+  group by 1`;
+
+// oordeel over één opgavesjabloon (rij uit statsSql): blok, sterk, verdacht-maar-te-weinig of actief
+export function beoordeelSjabloon(x) {
+  const n = +x.n || 0, g = +x.g || 0, skip = +x.skip || 0, sN = +x.sn || 0, sG = +x.sg || 0, zN = +x.zn || 0, zG = +x.zg || 0;
+  const p = n ? g / n : 0, pS = sN ? sG / sN : null, pZ = zN ? zG / zN : null, D = pS !== null && pZ !== null ? pS - pZ : null, tijd = n ? (+x.sec || 0) / n : 0;
+  const cijfers = { n, skip, p: Math.round(p * 100), tijd: Math.round(tijd), D: D === null ? null : Math.round(D * 100) / 100 };
+  if (n + skip < ITEM.MIN) return { status: 'weinig', reden: `${n + skip} van ${ITEM.MIN} pogingen`, ...cijfers };
+  const reden = [];
+  if (p < ITEM.P_MIN) reden.push(`bijna iedereen fout (${Math.round(p * 100)}% goed)`);
+  if (skip / (n + skip) > ITEM.SKIP_MAX) reden.push(`vaak overgeslagen of vastgelopen (${Math.round(100 * skip / (n + skip))}%)`);
+  if (tijd > ITEM.TIJD_MAX) reden.push(`duurt gemiddeld ${Math.round(tijd / 60)} minuten`);
+  if (sN >= 10 && pS < ITEM.STERK_MIN) reden.push(`ook sterke leerlingen fout (${Math.round(pS * 100)}% goed)`);
+  if (sN >= 10 && zN >= 10 && D < -0.1) reden.push('sterke leerlingen doen het slechter dan zwakke');
+  if (reden.length) return { status: 'blok', reden: reden.join('; '), ...cijfers };
+  if (D !== null && sN >= 10 && zN >= 10 && D >= 0.2 && p >= 0.3 && p <= 0.9) return { status: 'sterk', reden: 'onderscheidt goed tussen sterk en zwak', ...cijfers };
+  return { status: 'actief', reden: p > 0.97 ? 'erg makkelijk' : '', ...cijfers };
+}
+
+// de lijst voor de apps: welke sjablonen en vragen niet meer aanbieden, welke vaker
+export function sjabloonLijst(stats, meldingen) {
+  const blok = [], sterk = [];
+  for (const r of stats) { const o = beoordeelSjabloon(r); if (o.status === 'blok') blok.push(r.sj); else if (o.status === 'sterk') sterk.push(r.sj); }
+  for (const m of meldingen) if (m.kinderen >= ITEM.MELD_KINDEREN) blok.push(m.vc);
+  return { blok, sterk };
+}

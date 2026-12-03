@@ -15,6 +15,7 @@ import {
   mergeStaat, schoonStaat,
 } from './regels.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
+import { statsSql, meldSql, sjabloonLijst } from './kwaliteit.js';
 
 // ---------------------------------------------------------------------------
 // HTTP-hulp
@@ -317,6 +318,7 @@ export function appHandler(deps) {
     const d = await leesJson(req, MAX_STAAT_BYTES + MAX_EVENTS * MAX_EVENT_BYTES);
     if (d.actie === 'koppel') return koppel(deps, req, app, d);
     if (d.actie === 'sync2') return sync(deps, app, d);
+    if (d.actie === 'sjablonen') return sjablonen(deps, app, d);
     throw new Fout('Onbekende actie');
   });
 }
@@ -389,6 +391,20 @@ async function sync(deps, app, d) {
     }
     return { toegang: t, staat: terug, verwerkt, sv: 1 };
   });
+}
+
+// Welke opgaven de apps niet meer aanbieden (twijfelvragen) en welke vaker. Alleen voor gekoppelde apparaten;
+// de uitkomst bevat geen persoonsgegevens. Hooguit eens per 6 uur per app opnieuw berekend.
+const SJ_CACHE = new Map();
+async function sjablonen(deps, app, d) {
+  const q = deps.db.q;
+  const apparaat = (await q('select kind_id, ingetrokken from public.apparaten where token_hash = $1', [await sha256(String(d.code || ''))]))[0];
+  if (!apparaat || apparaat.kind_id !== d.id || apparaat.ingetrokken) throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401);
+  const nu = +deps.nu(), c = SJ_CACHE.get(app);
+  if (c && nu - c.t < 6 * 36e5) return c.lijst;
+  const lijst = { ...sjabloonLijst(await q(statsSql('$1'), [app]), await q(meldSql('$1'), [app])), sv: 1 };
+  SJ_CACHE.set(app, { t: nu, lijst });
+  return lijst;
 }
 
 // ---------------------------------------------------------------------------

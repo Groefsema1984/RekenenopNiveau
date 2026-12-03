@@ -86,6 +86,26 @@ try {
   ok(v2.staat.tijd === 240, 'voortgang van tijdens de pauze alsnog opgeslagen');
   ok((await q('select count(*)::int n from public.leer_events where kind_id = $1', [kind]))[0].n === 2, 'bewaard antwoord alsnog verstuurd');
 
+  // twijfelvraag melden: knop onder de feedback, melding gaat mee met de opslag, het kind krijgt de vraag niet meer
+  const meld = await page.evaluate(() => {
+    const ld = LDS.find(l => l.niv >= 3 && vormen(l).includes('mc')) || LDS[0];
+    const it = maakItem(ld.id, { seed: 4242, vorm: vormen(ld).includes('mc') ? 'mc' : undefined });
+    let fb = document.getElementById('qfb'); if (!fb) { fb = document.createElement('div'); fb.id = 'qfb'; document.body.appendChild(fb); }
+    fb.innerHTML = ''; meldKnop(it, { goed: false, juist: 'x', gegeven: 'y' });
+    const knop = document.querySelector('#meldVak button'); if (!knop) return null;
+    knop.click(); document.querySelector('input[name="meldReden"][value="taal"]').click();
+    document.querySelector('#meldVak .knop:not(.zacht)').click();
+    const opnieuw = maakItem(ld.id, { seed: 4242, vorm: it.vorm });
+    return { vc: vraagCode(it), tekst: document.getElementById('meldVak').textContent, anders: vraagCode(opnieuw) !== vraagCode(it), ld: ld.id };
+  });
+  ok(meld && meld.tekst.includes('Dank je'), 'twijfelvraag gemeld via de knop');
+  ok(meld && meld.anders, 'gemelde vraag komt bij dit kind niet meer terug');
+  await page.evaluate(() => sync());
+  const m = (await q("select data from public.leer_events where kind_id = $1 and data->>'t' = 'melding'", [kind]))[0];
+  ok(m && m.data.vc === meld.vc && m.data.reden === 'taal' && m.data.vraag, 'melding opgeslagen met vraag en reden');
+  const lijst = await page.evaluate(() => api('sjablonen', { id: S.id, code: S.code }));
+  ok(lijst.ok && Array.isArray(lijst.blok), 'lijst met uitgezette opgaven opgehaald');
+
   // ontkoppeld door de ouder
   await q('update public.apparaten set ingetrokken = now()');
   await page.evaluate(() => { S.tijd = 300; bewaar(false); return sync(); });

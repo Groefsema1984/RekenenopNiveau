@@ -55,7 +55,7 @@ L({id:'V8.halvering',niv:12,dom:'V',sub:'groei',naam:'Halveringstijd',rm:true,ve
   antw:v=>v.t==='over'?v.b/2**v.k:v.h*v.k, eenheid:v=>v.t==='over'?v.e:'uur',
   stappen:v=>v.t==='over'?[st(`Aantal halveringen: ${v.h*v.k} : ${v.h} = ${v.k}`,v.k),st(`${v.b} × 0,5${SUP(v.k)} = ${v.b} : ${2**v.k} = ${nl(v.b/2**v.k)} ${v.e}`,v.b/2**v.k)]:[st(`${v.b} → ${Array.from({length:v.k},(_,i)=>nl(v.b/2**(i+1))).join(' → ')}`),st(`Dat zijn ${v.k} halveringen`,v.k),st(`${v.k} × ${v.h} = ${v.k*v.h} uur`,v.k*v.h)],
   fouten:v=>v.t==='over'?[[v.b/(2*v.k),'Na '+v.k+' halveringen deel je door 2 × 2 × … ('+v.k+' keer), niet door 2 × '+v.k+'.'],[v.b/2**(v.k-1),'Tel het aantal halveringen: '+v.h*v.k+' : '+v.h+' = '+v.k+'.'],[v.b/2,'Na één halveringstijd is de helft over, maar het waren er '+v.k+'.']]:[[v.k,'Dat is het aantal halveringen. Elke halvering duurt '+v.h+' uur.'],[v.h*(v.k+1),'Tel de halveringen nog eens.'],[v.h*(v.k-1),'Tel de halveringen nog eens.']],
-  anders:v=>({tekst:'Maak een tabel: elke '+v.h+' uur gaat het door de helft.',tabel:{kop:['uur','over ('+v.e+')'],rijen:Array.from({length:v.k+1},(_,i)=>[i*v.h,nl(v.b/2**i)])}})
+  anders:v=>({tekst:'Maak een tabel: elke '+v.h+' uur halveert de hoeveelheid.',tabel:{kop:['uur','over ('+v.e+')'],rijen:Array.from({length:v.k+1},(_,i)=>[i*v.h,nl(v.b/2**i)])}})
 });
 L({id:'V8.indexbasis',niv:12,dom:'V',sub:'procent',naam:'Indexcijfers met een ander basisjaar',rm:true,dec:1,verwar:['V7.index'],
   uitleg:'Wil je een ander basisjaar, dan deel je alle indexcijfers door het indexcijfer van het nieuwe basisjaar en vermenigvuldig je met 100.',
