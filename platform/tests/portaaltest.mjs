@@ -106,19 +106,20 @@ try {
   ok(!breed, 'geen horizontaal scrollen op de telefoon');
   // Woordjes erbij nemen bij een lopend abonnement
   ok(!(await page.$('[data-app="woordjes"]')), 'zonder Woordjes geen koppelknop voor Woordjes');
+const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1/ouder') && (r.request().postData() || '').includes('"status"'));
   await page.click('summary:has-text("Apps erbij of eraf")');
   ok(await page.isDisabled('#appsOpslaan'), 'niets veranderd: opslaan staat uit');
   st.woordjesVoortgang = true;
   await page.check('.wApp[value=woordjes]');
   ok((await page.textContent('#wijzigPrijs')).includes('€117,50 per jaar (nu €87,50)'), 'Woordjes erbij voor 3 kinderen: €87,50 + €30 = €117,50 per jaar (kreeg ' + (await page.textContent('#wijzigPrijs')) + ')');
-  await page.click('#appsOpslaan'); await page.waitForFunction(() => /Woordjes/.test(document.querySelector('#abonnement b').textContent));
+  await Promise.all([naStatus(), page.click('#appsOpslaan')]); await page.waitForSelector('#abonnement .rij b:has-text("Woordjes")');
   ok(st.appsVerzoek && st.appsVerzoek.apps.join() === 'rekenen,taal,woordjes', 'Woordjes erbij: verzoek naar de server (' + (st.appsVerzoek && st.appsVerzoek.apps) + ')');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal + Woordjes'), 'abonnement toont + Woordjes');
   ok(!!(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'koppelknop voor Woordjes');
   ok((await page.textContent('#kinderen')).includes('1 woordenlijst · 12 woordjes geoefend in de laatste week · laatste proefoverhoring 8,9'), 'voortgang Woordjes samengevat');
   await page.click('summary:has-text("Apps erbij of eraf")'); await page.uncheck('.wApp[value=woordjes]'); await page.uncheck('.wApp[value=rekenen]');
   ok((await page.textContent('#wijzigPrijs')).includes('Taal, '), 'alleen Taal: nieuwe prijs getoond');
-  await page.click('#appsOpslaan'); await page.waitForFunction(() => !/Woordjes/.test(document.querySelector('#abonnement b').textContent));
+  await Promise.all([naStatus(), page.click('#appsOpslaan')]); await page.waitForSelector('#abonnement .rij b:text-is("Taal")');
   ok(st.appsVerzoek.apps.join() === 'taal' && !(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'Woordjes en Rekenen eraf');
   await page.click('summary:has-text("Apps erbij of eraf")'); await page.uncheck('.wApp[value=taal]');
   ok(await page.isDisabled('#appsOpslaan') && (await page.textContent('#wijzigPrijs')).includes('minstens één app'), 'geen app: niet opslaan');
