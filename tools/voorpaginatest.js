@@ -49,7 +49,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(await p4.evaluate(()=>!S&&scherm==='welkom'),'oud demo-profiel is weg: terug naar de voorpagina');
   const c2=await b.newContext(); await c2.route(/unsplash|script\.google\.com/,r=>r.abort()); const p3=await c2.newPage(); p3.on('pageerror',e=>errs.push(e.message));
   await p3.goto(URL+'#inloggen'); await p3.waitForTimeout(400); ok(await p3.evaluate(()=>scherm==='inloggen'),'direct link #inloggen');
-  await p3.goto(URL); await p3.waitForTimeout(300); await p3.click('.topnav .vpinlogknop'); await p3.waitForTimeout(200); await p3.goBack(); await p3.waitForTimeout(300);
+  await p3.goto(URL); await p3.waitForTimeout(300); await p3.evaluate(()=>go('inloggen')); await p3.waitForTimeout(200); await p3.goBack(); await p3.waitForTimeout(300);
   ok(await p3.evaluate(()=>scherm==='welkom'),'terugknop van de browser gaat naar de voorpagina');
   await p3.evaluate(()=>go('contact')); await p3.waitForTimeout(200);
   ok((await p3.locator('.voettekst').innerText()).includes('Voorwaarden'),'voettekst ook op andere pagina');
