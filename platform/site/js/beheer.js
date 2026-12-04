@@ -53,10 +53,14 @@ async function codesVoorOuder(e) {
 (async function () {
   if (!LIVE) return toon('#nietLive');
   $('#fCodes').addEventListener('submit', codesVoorOuder);
+  // Safari laat een leeg datumveld grijs met de datum van vandaag zien: daarom een duidelijk vinkje voor geen einddatum
+  $('#vGeenEind').addEventListener('change', e => { $('#vTot').disabled = e.target.checked; $('#vTotLabel').classList.toggle('verborgen', e.target.checked); });
   $('#fVrij').addEventListener('submit', async e => {
     e.preventDefault();
-    try { const r = await functie('ouder', { actie: 'beheer_vrij_account', tot: $('#vTot').value || null });
-      const uit = $('#vUit'); uit.textContent = 'Accountcode: ' + r.accountcode + '  ·  reservecode: ' + r.reservecode; uit.classList.remove('verborgen'); }
+    const geenEind = $('#vGeenEind').checked;
+    if (!geenEind && !$('#vTot').value) return melding('Kies een datum, of vink "Geen einddatum" aan.', true, 8000);
+    try { const r = await functie('ouder', { actie: 'beheer_vrij_account', tot: geenEind ? null : $('#vTot').value });
+      const uit = $('#vUit'); uit.textContent = 'Accountcode: ' + r.accountcode + '  ·  reservecode: ' + r.reservecode + '  ·  geldig tot: ' + (new Date(r.tot).getUTCFullYear() >= 2099 ? 'geen einddatum' : new Date(r.tot).toLocaleDateString('nl-NL')); uit.classList.remove('verborgen'); }
     catch (x) { melding(x.message, true, 8000); }
   });
   inlogFormulier(stap);
