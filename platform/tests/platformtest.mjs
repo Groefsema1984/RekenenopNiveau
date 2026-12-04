@@ -178,6 +178,7 @@ gelijk((await q('select count(*)::int n from public.ouders'))[0].n, 2, 'trigger 
 // kinderen toevoegen en verwijderen gaat via de serverfunctie (dan klopt de gezinsprijs bij Mollie meteen)
 ok(await mislukt(() => als(A, `insert into public.kinderen(bijnaam, groep) values ('X','groep 3')`)), 'ouder kan niet zelf rechtstreeks een kind invoegen');
 let rk = await ouder('tA', { actie: 'kind_toevoegen', naam: 'Mila', groep: 'groep 5' }); ok(rk.ok && rk.kind.id, 'kind toevoegen via de server');
+ok((await ouder('tA', { actie: 'kind_toevoegen', naam: 'mila', groep: 'groep 5' })).http === 409, 'zelfde bijnaam niet twee keer (dubbel tikken)');
 const kA = (await q('select id, ouder_id from public.kinderen where id = $1', [rk.kind.id]))[0];
 gelijk(kA.ouder_id, A, 'kind krijgt automatisch de eigen ouder');
 const kB = (await ouder('tB', { actie: 'kind_toevoegen', naam: 'Sam', groep: 'klas 2 havo' })).kind;
@@ -283,6 +284,12 @@ gelijk(M.abonnementen[(await abVan(B)).mollie_abonnement].amount.value, '20.00',
 r = await ouder('tB', { actie: 'koppelcode', kind: kB.id, app: 'rekenen' }); gelijk(r.http, 402, 'B (alleen Taal): geen koppelcode voor Rekenen');
 r = await ouder('tB', { actie: 'koppelcode', kind: kB.id, app: 'taal' }); ok(r.ok, 'B: koppelcode voor Taal wel');
 r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode werkt niet in de rekenapp');
+{ const l = await ouder('tB', { actie: 'koppellinks' });
+  ok(l.ok && l.kinderen.length >= 1 && l.kinderen.every(k => k.links.length === 1 && k.links[0].app === 'taal' && k.links[0].link.endsWith('?koppel=' + k.links[0].code)), 'koppellinks: per kind alleen de apps in het pakket (Taal)');
+  ok(l.verloopt - Date.now() > 6.9 * 864e5, 'koppellink 7 dagen geldig');
+  const x = await app('taal', { actie: 'koppel', code: l.kinderen[0].links[0].code }); ok(x.ok, 'koppellink werkt in de app');
+  const y = await app('taal', { actie: 'koppel', code: l.kinderen[0].links[0].code }); ok(!y.ok, 'koppellink werkt maar één keer');
+  await q('delete from public.apparaten where kind_id = $1', [l.kinderen[0].id]); }
 // een rekenapparaat van een kind met alleen Taal (bijv. na overstap van pakket) krijgt geen toegang
 { const t = 'gz_testpakket'; await q('insert into public.apparaten(kind_id, token_hash) values ($1, $2)', [kB.id, await sha256(t)]);
   const x = await app('rekenen', { actie: 'sync2', id: kB.id, code: t, staat: { niv: 1, upd: 1 } });

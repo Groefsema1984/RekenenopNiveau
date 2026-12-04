@@ -35,6 +35,7 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'status') return json(status());
     if (d.actie === 'kopen') { st.koop = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/koop' }); }
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/test' }); }
+    if (d.actie === 'koppellinks') { st.links = (st.links || 0) + 1; return json({ ok: true, verloopt: Date.now() + 6048e5, kinderen: st.kinderen.filter(k => !d.kind || k.id === d.kind).map(k => ({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links: [{ app: 'rekenen', code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl?koppel=ABCD-EFGH' }, { app: 'taal', code: 'JKMN-PQRS', link: 'https://taal-op-niveau.nl?koppel=JKMN-PQRS' }] })) }); }
     if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: st.koppelVerloopt || Date.now() + 9e5 });
     if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, bijnaam: d.bijnaam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
     if (d.actie === 'extra') { st.extraVerzoek = d; st.abonnement.extra = d.aan ? [...new Set((st.abonnement.extra || []).concat(d.module))].sort() : (st.abonnement.extra || []).filter(x => x !== d.module); return json({ ok: true, abonnement: { extra: st.abonnement.extra }, prijs: '1.00' }); }
@@ -78,49 +79,53 @@ try {
   ok((await overzicht()).includes('Alleen Taal + Engels, per jaar, 1 kind') && (await overzicht()).includes('€40 per jaar') && /extra=engels/.test(page.url()), 'aanmelden: Engels erbij, €20 + €20 = €40 per jaar');
   await page.uncheck('input[name=kExtra][value=engels]'); await page.check('input[name=kExtra][value=woordjes]');
   ok(await page.isHidden('#email') && !(await page.textContent('#aanmeldUitleg')).includes('e-mailadres in'), 'aanmelden vraagt geen e-mailadres');
-  await page.click('#maakAccount'); await page.waitForSelector('#codesKaart:not(.verborgen)');
-  ok(st.zonderInlog && (await page.textContent('#cAccount')) === CODES.accountcode && (await page.textContent('#cReserve')) === CODES.reservecode, 'account gemaakt: accountcode en reservecode getoond');
-  ok(await page.isDisabled('#cVerder'), 'pas verder als de codes bewaard zijn');
-  await page.check('#cBewaard'); await page.click('#cVerder');
-  await page.waitForSelector('#portaal:not(.verborgen)');
-  ok(st.inlog && st.inlog.password === 'ABCDEFGHJKMNPQRS' && !/@voorbeeld/.test(st.inlog.email), 'ingelogd met de accountcode (afgeleid inlogadres, geen e-mailadres)');
-  await page.waitForSelector('#startKnop');
-  ok(await page.isDisabled('#startKnop') && (await page.textContent('#stapLijst')).includes('Kind toevoegen'), 'eerst een kind toevoegen, dan pas starten');
-  await kindErbij('Mila', 'groep 5');
-  ok(st.kinderen.length === 1 && st.kinderen[0].groep === 'groep 5' && !st.rechtstreeks, 'kind toegevoegd via de server (niet rechtstreeks in de database)');
-  const ab1 = await page.textContent('#abonnement');
-  ok(ab1.includes('7 dagen gratis') && ab1.includes('€4 per maand') && ab1.includes('€35 per jaar') && ab1.includes('het eerste jaar niet terug'), 'gratis proefweek, combiprijs en jaarvoorwaarde zichtbaar');
-  ok(await page.isChecked('input[name=pakket][value=taal]') && await page.isChecked('input[name=plan][value=jaar]'), 'keuze van de prijzenpagina staat al aangevinkt');
-  await page.check('input[name=pakket][value=compleet]');
-  ok(await page.isDisabled('input[name=plan][value=maand]') && await page.isChecked('input[name=plan][value=jaar]'), 'portaal: Compleet alleen per jaar');
-  await page.check('input[name=pakket][value=taal]');
-  ok(!(await page.isDisabled('input[name=plan][value=maand]')), 'portaal: ander pakket weer per maand mogelijk');
-  await kindErbij('Tim', 'groep 3');
-  ok((await page.textContent('#abonnement')).includes('€7,20 per maand') && (await page.textContent('#abonnement')).includes('2 kinderen'), 'gezinskorting: 2 kinderen combi €7,20 per maand');
-  await page.click('#startKnop'); await page.waitForSelector('.melding');
-  ok((await page.textContent('.melding')).includes('vinkjes') && !st.start, 'zonder vinkjes niet starten');
-  await page.check('#vAkkoord'); await page.check('#vDirect');
-  await Promise.all([page.waitForURL(/mollie\.com/).catch(() => {}), page.click('#startKnop')]);
-  ok(st.start && JSON.stringify(st.start.extra) === '["woordjes"]', 'start stuurt Woordjes erbij mee');
-  ok(st.start && st.start.plan === 'jaar' && st.start.pakket === 'taal' && st.start.akkoord === '2026-12-01b' && st.start.directStarten === true && !('bedrag' in st.start), 'start stuurt alleen plan en akkoord (geen bedrag)');
-  // terug van Mollie met een lopende proef
+  // stap 1: per kind een bijnaam en groep
+  await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=taal&plan=jaar&n=3'); await page.waitForSelector('#kindRijen .kindrij');
+  ok((await page.$$('#kindRijen .kindrij')).length === 3, 'n=3 uit het adres: drie rijen');
+  await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=taal&plan=jaar&n=1&extra=woordjes'); await page.waitForSelector('#kindRijen .kindrij');
+  await page.click('#naarUitleg'); await page.waitForSelector('.melding');
+  ok((await page.textContent('.melding')).includes('bijnaam') && await page.isHidden('#stapBetalen'), 'zonder bijnaam niet verder');
+  await page.click('input[name=kN][value="2"] + span');
+  ok((await page.$$('#kindRijen .kindrij')).length === 2, 'twee kinderen: twee rijen voor bijnaam en groep');
+  const rij = await page.$$('#kindRijen .kindrij');
+  await (await rij[0].$('.kBijnaam')).fill('Mila'); await (await rij[0].$('.kGroepKeuze')).selectOption('groep 5');
+  await (await rij[1].$('.kBijnaam')).fill('mila'); await (await rij[1].$('.kGroepKeuze')).selectOption('groep 3');
+  await page.click('#naarUitleg'); await page.waitForSelector('.melding:has-text("eigen bijnaam")');
+  ok(true, 'twee keer dezelfde bijnaam: melding');
+  await (await rij[1].$('.kBijnaam')).fill('Tim');
+  await page.click('#naarUitleg'); await page.waitForSelector('#stapBetalen:not(.verborgen)');
+  const uitleg = await page.textContent('#stapBetalen');
+  ok(uitleg.includes('Geen e-mailadres') && uitleg.includes('bankrekening') && uitleg.includes('€0,01') && uitleg.includes('één keer per bankrekening') && uitleg.includes('Mila, Tim'), 'stap 2: uitleg zonder e-mail, €0,01, waarschuwing gratis week, samenvatting');
+  ok(await page.isHidden('#kiesStap'), 'stap 1 is weg in stap 2');
+  // stap 2: zonder vinkjes niet betalen
+  await page.click('#betaalKnop'); await page.waitForSelector('.melding:has-text("vinkjes")');
+  ok(!(st.acties || []).includes('account_maken'), 'zonder vinkjes geen account en geen betaling');
+  await page.check('#bAkkoord'); await page.check('#bDirect');
+  await Promise.all([page.waitForURL(/mollie\.com/), page.click('#betaalKnop')]);
+  ok(st.zonderInlog && st.inlog && st.inlog.password === 'ABCDEFGHJKMNPQRS' && !/@voorbeeld/.test(st.inlog.email), 'account gemaakt en ingelogd met de accountcode (geen e-mailadres)');
+  ok(st.kinderen.length === 2 && st.kinderen[0].bijnaam === 'Mila' && st.kinderen[1].groep === 'groep 3' && !st.rechtstreeks, 'kinderen toegevoegd via de server');
+  ok(st.start && JSON.stringify(st.start.extra) === '["woordjes"]' && st.start.plan === 'jaar' && st.start.pakket === 'taal' && st.start.akkoord === '2026-12-01b' && st.start.directStarten === true && !('bedrag' in st.start), 'start: pakket, plan, extra en akkoord (geen bedrag)');
+  // stap 3: terug van Mollie: eerst de codes, dan per kind een koppellink
   st.abonnement = { pakket: 'combi', plan: 'jaar', status: 'proef', bedrag: '63.00', proef_eind: new Date(Date.now() + 7 * 864e5).toISOString(), betaald_tot: new Date(Date.now() + 7 * 864e5).toISOString() };
   st.toegang = { ok: true, status: 'proef' }; st.proefMogelijk = false;
   await page.goto('http://127.0.0.1:8766/account.html?betaling=terug');
+  await page.waitForSelector('#codesKaart:not(.verborgen)');
+  ok((await page.textContent('#cAccount')) === CODES.accountcode && (await page.textContent('#cReserve')) === CODES.reservecode && await page.isHidden('#portaal'), 'terug van iDEAL: eerst de codes');
+  ok((await page.textContent('#cBestand')).includes('Download') && await page.isDisabled('#cVerder'), 'downloadknop; pas verder als de codes bewaard zijn');
+  await page.check('#cBewaard'); await page.click('#cVerder');
+  await page.waitForSelector('#koppelNu:not(.verborgen) .koppelblok');
+  ok(await page.evaluate(() => !localStorage.getItem('opniveau-nieuw')), 'codes daarna niet meer in de browser');
+  const blokken = await page.$$eval('#koppelLijst [data-deel]', b => b.map(x => x.dataset.deel));
+  ok(blokken.length === 2 && blokken[0].includes('koppel.html#n=Mila') && blokken[0].includes('rekenen=') && blokken[0].includes('taal='), 'per kind één koppellink met alle apps');
+  ok((await page.$$('#koppelLijst .qr svg')).length === 2, 'per kind een QR-code');
+  await page.click('[data-link="k0"]'); await page.waitForSelector('.koppelHier[data-kind="k0"] .koppelblok');
+  ok(true, 'bij het kind: knop "Koppel iPad of laptop" maakt een nieuwe link');
   await page.waitForSelector('#abonnement .status.ok');
   await page.waitForSelector('#weekoverzicht h3');
   ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 minuten, 40 opgaven, 75% goed'), 'weekoverzicht in het portaal');
   ok(!(await page.$('#weekmail')), 'geen weekmail meer');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €63 per jaar voor 2 kinderen'), 'proef, pakket en gezinsprijs getoond');
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');
-  await page.click('[data-koppel="k0"][data-app="rekenen"]'); await page.waitForSelector('#koppelKaart:not([hidden])');
-  ok((await page.textContent('#kpCode')) === 'ABCD-EFGH', 'koppelcode getoond');
-  ok(/nog 1[45]:\d\d minuten geldig/.test(await page.textContent('#kpGeldig')), 'koppelcode telt af');
-  st.koppelVerloopt = Date.now() - 1000;   // een code die al verlopen is
-  await page.click('[data-koppel="k0"][data-app="rekenen"]'); await page.waitForFunction(() => /verlopen/.test(document.querySelector('#kpGeldig').textContent), null, { timeout: 5000 }).catch(() => {});
-  delete st.koppelVerloopt;
-  ok((await page.textContent('#kpNieuw')) === 'Nieuwe code maken', 'verlopen code: knop voor een nieuwe code');
-
   st.kinderen.push({ id: 'k9', bijnaam: '<img src=x onerror=alert(1)>', groep: 'groep 3' });
   await page.reload(); await page.waitForSelector('text=Mila');
   ok(!(await page.$('#kinderen img')), 'naam wordt niet als HTML uitgevoerd');
@@ -137,7 +142,7 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   await Promise.all([naStatus(), page.click('#appsOpslaan')]); await page.waitForSelector('#abonnement .rij b:has-text("Woordjes")');
   ok(st.appsVerzoek && st.appsVerzoek.apps.join() === 'rekenen,taal,woordjes', 'Woordjes erbij: verzoek naar de server (' + (st.appsVerzoek && st.appsVerzoek.apps) + ')');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal + Woordjes'), 'abonnement toont + Woordjes');
-  ok(!!(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'koppelknop voor Woordjes');
+  ok((await page.textContent('#kinderen')).includes('Woordjes op Niveau'), 'Woordjes staat bij het kind (koppelen met de koppellink)');
   ok((await page.textContent('#kinderen')).includes('1 woordenlijst · 12 woordjes geoefend in de laatste week · laatste proefoverhoring 8,9'), 'voortgang Woordjes samengevat');
   await page.click('summary:has-text("Apps erbij of eraf")'); await page.uncheck('.wApp[value=woordjes]'); await page.uncheck('.wApp[value=rekenen]');
   ok((await page.textContent('#wijzigPrijs')).includes('Taal, '), 'alleen Taal: nieuwe prijs getoond');
@@ -172,7 +177,7 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   await page.waitForSelector('.melding:has-text("typcursus staat klaar")', { timeout: 8000 }).catch(() => {});
   ok(await page.isVisible('.melding:has-text("typcursus staat klaar")'), 'typcursus: na terugkomen van iDEAL de melding dat de cursus klaarstaat');
   ok((await page.textContent('#typcursus')).includes('afgezien') || (await page.textContent('#typcursus')).includes('zag daarmee af'), 'typcursus: gekocht, afstand bedenktijd bevestigd');
-  ok(await page.isVisible('#kinderen button[data-app=typen]'), 'typcursus: koppelknop voor Typen bij het kind');
+  ok(await page.isVisible('#kinderen button[data-link]') && (await page.textContent('#kinderen')).includes('Typen op Niveau'), 'typcursus: Typen bij het kind, met de knop Koppel iPad of laptop');
   st.aankopen = [];
   // opnieuw inloggen met de accountcode, en een verkeerde code
   await page.click('#uitlog'); await page.waitForSelector('#inlog:not(.verborgen)');

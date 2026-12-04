@@ -142,6 +142,7 @@ export function ouderHandler(deps) {
       case 'apps':       return appsWijzigen(deps, wie, d);
       case 'termijn':    return termijnWijzigen(deps, wie, d);
       case 'koppelcode': return koppelcode(deps, wie, d);
+      case 'koppellinks': return koppellinks(deps, wie, d);
       case 'kopen':      return kopen(deps, wie, d, terugSite(req, deps.cfg));
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
@@ -341,6 +342,8 @@ async function kindToevoegen(deps, wie, d) {
   if (!GROEPEN.includes(groep)) throw new Fout('Kies de groep of klas.');
   await rem(q, 'kind:' + wie.id, 30, 60);
   if (await aantalKinderen(q, wie.id) >= MAX_KINDEREN) throw new Fout(`U kunt hooguit ${MAX_KINDEREN} kinderen toevoegen.`);
+  // dezelfde bijnaam twee keer is bijna altijd per ongeluk (twee keer op de knop gedrukt) en zou de prijs voor een extra kind laten tellen
+  if ((await q('select 1 from public.kinderen where ouder_id = $1 and lower(bijnaam) = lower($2)', [wie.id, naam])).length) throw new Fout(`${naam} staat er al. Geef elk kind een eigen bijnaam.`, 409);
   const k = (await q('insert into public.kinderen(ouder_id, bijnaam, groep) values ($1,$2,$3) returning id, bijnaam, groep', [wie.id, naam, groep]))[0];
   await log(q, wie.id, 'kind_toegevoegd', { kind: k.id });
   return { kind: k, prijs: await prijsNaWijziging(deps, wie.id) };
@@ -641,8 +644,30 @@ async function koppelcode(deps, wie, d) {
   if (await aantalApparaten(q, kind.id, d.app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld voor dit kind. Ontkoppel eerst een apparaat dat niet meer gebruikt wordt.`, 409);
   const code = nieuweKoppelcode(deps.rnd), verloopt = new Date(+deps.nu() + KOPPEL_MINUTEN * 60e3);
   await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), kind.id, d.app, verloopt.toISOString()]);
-  const app = { taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo, verkeer: deps.cfg.appVerkeer, typen: deps.cfg.appTypen, natuur: deps.cfg.appNatuur, burgerschap: deps.cfg.appBurgerschap }[d.app];
-  return { code, verloopt: +verloopt, link: app + '?koppel=' + code };
+  return { code, verloopt: +verloopt, link: appAdres(deps, d.app) + '?koppel=' + code };
+}
+const appAdres = (deps, app) => ({ taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo, verkeer: deps.cfg.appVerkeer, typen: deps.cfg.appTypen, natuur: deps.cfg.appNatuur, burgerschap: deps.cfg.appBurgerschap }[app]);
+// Per kind in één keer een koppellink voor elke app die nu open is. De ouder deelt die links met één knop.
+// Oudere links blijven werken tot ze gebruikt of verlopen zijn.
+async function koppellinks(deps, wie, d) {
+  const q = deps.db.q;
+  await rem(q, 'koppellinks:' + wie.id, 20, 60);
+  const kinderen = await q('select id, bijnaam, groep from public.kinderen where ouder_id = $1 order by aangemaakt', [wie.id]);
+  const open = [];
+  for (const app of APPS) if (appAdres(deps, app) && (await toegangOuder(q, deps, wie.id, app)).ok) open.push(app);
+  const verloopt = new Date(+deps.nu() + KOPPEL_MINUTEN * 60e3), uit = [];
+  for (const k of kinderen) {
+    if (d.kind && k.id !== String(d.kind)) continue;
+    const links = [];
+    for (const app of open) {
+      if (await aantalApparaten(q, k.id, app) >= MAX_APPARATEN) continue;
+      const code = nieuweKoppelcode(deps.rnd);
+      await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), k.id, app, verloopt.toISOString()]);
+      links.push({ app, code, link: appAdres(deps, app) + '?koppel=' + code });
+    }
+    uit.push({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links });
+  }
+  return { kinderen: uit, verloopt: +verloopt };
 }
 
 async function exporteer(deps, wie) {
