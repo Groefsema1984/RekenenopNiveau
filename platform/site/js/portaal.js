@@ -258,8 +258,9 @@ async function appsOpslaan(e) {
   try {
     const j = await functie('ouder', { actie: 'apps', apps: keuzeApps(k) });
     const later = j.abonnement && j.abonnement.wijziging;
-    melding('Opgeslagen.' + (j.bijbetaling ? ` Voor de rest van dit jaar wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : '') + (later ? ` Wat eraf gaat, kunt u gebruiken tot ${datum(j.abonnement.betaald_tot)}.` : '') + ' Nieuwe apps koppelt u hieronder bij uw kind.', false, 9000);
+    melding('Opgeslagen.' + (j.bijbetaling ? ` Voor de rest van dit jaar wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : '') + (later ? ` Wat eraf gaat, kunt u gebruiken tot ${datum(j.abonnement.betaald_tot)}.` : '') + ' Koppel de nieuwe app bovenaan bij "Koppel de iPad of laptop van uw kind".', false, 9000);
     await laad();
+    const kn = $('#koppelNu'); if (kn && !kn.classList.contains('verborgen')) kn.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 async function termijnWisselen(e) {
@@ -378,9 +379,9 @@ function koppelBlok(k) {
   const url = koppelAdres(k);
   if (!url) return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht">Er staat nu geen app open om te koppelen, of er zijn al 3 apparaten gekoppeld.</p></div>`;
   let qr = ''; try { const c = qrcode(0, 'M'); c.addData(url); c.make(); qr = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
-  return `<div class="koppelblok rij"><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div class="ruimte">
-    <h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
-    <p class="rij"><button class="knop klein" data-deel="${esc(url)}" data-naam="${esc(k.bijnaam)}">Deel koppellink</button><button class="knop zacht klein" data-kopieer="${esc(url)}">Kopieer link</button><a class="knop zacht klein" href="${esc(url)}" target="_blank" rel="noopener">Open op dit apparaat</a></p></div></div>`;
+  return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
+    <p class="klein m0 mt"><b>Scan met de camera van de iPad:</b></p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
+    <p class="klein m0">Of stuur de link:</p><p class="rij"><button class="knop klein" data-deel="${esc(url)}" data-naam="${esc(k.bijnaam)}">Deel koppellink</button><button class="knop zacht klein" data-kopieer="${esc(url)}">Kopieer link</button><a class="knop zacht klein" href="${esc(url)}" target="_blank" rel="noopener">Open op dit apparaat</a></p></div></div>`;
 }
 async function maakKoppellinks(kind) {
   const j = await functie('ouder', Object.assign({ actie: 'koppellinks' }, kind ? { kind } : {}));
@@ -388,12 +389,16 @@ async function maakKoppellinks(kind) {
 }
 // bovenaan: na het aanmelden (of zolang er nog niets gekoppeld is) meteen voor elk kind een link
 async function tekenKoppelNu() {
-  const { st, kinderen, apparaten } = ST, open = st.toegang.ok || (st.aankopen || []).length;
-  const nodig = open && kinderen.length && !apparaten.length;
+  const { st, kinderen, apparaten } = ST;
+  // apps die nu open zijn: abonnement en gekochte cursussen
+  const apps = [...new Set((st.toegang.ok ? appsVan(st.abonnement) : []).concat((st.aankopen || []).map(x => x.app)))].filter(a => APPNAAM[a] && !(a === 'typen' && st.typenVanaf && !(st.aankopen || []).some(x => x.app === 'typen'))).sort();
+  // nog niets gekoppeld, of een app (bijvoorbeeld net erbij genomen) zonder gekoppeld apparaat
+  const nodig = kinderen.length && apps.length && (!apparaten.length || apps.some(a => !apparaten.some(x => x.omschrijving === APPNAAM[a])));
   toon('#koppelNu', !!nodig); if (!nodig) return;
+  const sleutel = apps.join() + '|' + kinderen.map(k => k.id).join();
   let l = null; try { l = JSON.parse(sessionStorage.getItem(KOPPEL_KEY) || 'null'); } catch (_) {}
-  if (!l || l.tot < Date.now() || l.kinderen.length !== kinderen.length) {
-    try { l = { kinderen: await maakKoppellinks(), tot: Date.now() + 6 * 864e5 }; sessionStorage.setItem(KOPPEL_KEY, JSON.stringify(l)); }
+  if (!l || l.tot < Date.now() || l.sleutel !== sleutel) {
+    try { l = { kinderen: await maakKoppellinks(), tot: Date.now() + 6 * 864e5, sleutel }; sessionStorage.setItem(KOPPEL_KEY, JSON.stringify(l)); }
     catch (e) { $('#koppelLijst').innerHTML = `<p class="klein">${esc(e.message)}</p>`; return; }
   }
   $('#koppelLijst').innerHTML = l.kinderen.map(koppelBlok).join('');
@@ -403,7 +408,7 @@ async function koppelKind(kind, knop) {
   try {
     const [k] = await maakKoppellinks(kind);
     const plek = document.querySelector(`.koppelHier[data-kind="${CSS.escape(kind)}"]`);
-    plek.innerHTML = k ? koppelBlok(k) + '<p class="klein zacht">De link werkt 7 dagen, één keer per app. Op een iPad: zet de app op het beginscherm en open hem daar; hij koppelt vanzelf.</p>' : '';
+    plek.innerHTML = k ? koppelBlok(k) + '<p class="klein zacht">Op een iPad: zet de app op het beginscherm en open hem daar; hij koppelt vanzelf.</p>' : '';
   } catch (e) { melding(e.message, true); }
   knop.disabled = false;
 }

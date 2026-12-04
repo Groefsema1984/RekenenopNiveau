@@ -28,14 +28,48 @@
     if (new Set(l.map(k => k.bijnaam.toLowerCase())).size !== l.length) throw new Error('Geef elk kind een eigen bijnaam.');
     return l;
   }
+  // account maken (of hetzelfde account opnieuw gebruiken als iDEAL eerder werd afgebroken) en kinderen toevoegen
+  async function accountEnKinderen(l) {
+    let nieuw = null; try { nieuw = JSON.parse(localStorage.getItem('opniveau-nieuw') || 'null'); } catch (_) {}
+    const { data } = await sb.auth.getSession();
+    if (!(nieuw && data.session)) {
+      nieuw = await functieOpen('ouder', { actie: 'account_maken' });
+      // de codes tonen we na het betalen; tot dan bewaart deze browser ze (alleen hier, niet bij ons)
+      try { localStorage.setItem('opniveau-nieuw', JSON.stringify({ accountcode: nieuw.accountcode, reservecode: nieuw.reservecode })); } catch (_) {}
+      await logInMetCode(nieuw.accountcode);
+    }
+    const r = await sb.from('kinderen').select('bijnaam'); if (r.error) throw r.error;
+    const er = r.data.map(k => k.bijnaam.toLowerCase());
+    for (const k of l) if (!er.includes(k.bijnaam.toLowerCase())) await functie('ouder', Object.assign({ actie: 'kind_toevoegen' }, k));
+    return functie('ouder', { actie: 'status' });
+  }
+  // alleen de typcursus (€39 eenmalig): geen abonnement
+  if (new URLSearchParams(location.search).get('kopen') === 'typen') {
+    toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapTypen');
+    $('#tGroep').innerHTML = opties;
+    $('#typenKnop').onclick = async e => {
+      const k = { bijnaam: $('#tBijnaam').value.trim(), groep: $('#tGroep').value };
+      if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) return melding('Vul een bijnaam in van hooguit 20 tekens.', true);
+      if (!GROEPEN.includes(k.groep)) return melding('Kies de groep of klas.', true);
+      if (!$('#tbAkkoord').checked || !$('#tbAfstand').checked) return melding('Zet eerst beide vinkjes.', true);
+      const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
+      try {
+        const st = await accountEnKinderen([k]);
+        const j = await functie('ouder', { actie: 'kopen', product: 'typen', akkoord: st.voorwaarden, afstand: true });
+        if (!/^https:\/\/[a-z0-9.-]+\//i.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
+        try { sessionStorage.setItem('opniveau-kopen', 'typen'); } catch (_) {}
+        location.href = j.betaalUrl;
+      } catch (err) { knop.disabled = false; knop.textContent = 'Betaal €39 met iDEAL'; melding(err.message, true, 9000); }
+    };
+  }
   // stap 1 → 2
   $('#naarUitleg').onclick = () => {
     let l; try { l = kinderen(); } catch (e) { return melding(e.message, true); }
     const keuze = $('#keuzeTekst').textContent, totaal = $('#totaal').textContent;
-    $('#betaalSamenvatting').innerHTML = `<b>Uw keuze:</b> ${esc(keuze)} Voor ${l.map(k => esc(k.bijnaam)).join(', ')}. Eerste 7 dagen gratis, daarna ${esc(totaal)}.`;
+    $('#betaalSamenvatting').innerHTML = `${esc(keuze)}<br>Voor: <b>${l.map(k => esc(k.bijnaam)).join(', ')}</b><br>Eerste 7 dagen gratis, daarna <b>${esc(totaal)}</b>.`;
     toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapBetalen'); $('#inlog').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  $('#terugKiezen').onclick = () => { toon('#stapBetalen', false); toon('#kiesStap'); toon('#aanmeldVervolg'); };
+  $('#terugKiezen').onclick = $('#terugAanpassen').onclick = () => { toon('#stapBetalen', false); toon('#kiesStap'); toon('#aanmeldVervolg'); $('#kiezer').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
   // stap 2: account maken, kinderen toevoegen, abonnement starten en naar iDEAL
   $('#betaalKnop').onclick = async e => {
@@ -43,19 +77,7 @@
     let l; try { l = kinderen(); } catch (err) { return melding(err.message, true); }
     const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
     try {
-      // opnieuw geprobeerd (bijvoorbeeld iDEAL afgebroken)? Dan hetzelfde account gebruiken
-      let nieuw = null; try { nieuw = JSON.parse(localStorage.getItem('opniveau-nieuw') || 'null'); } catch (_) {}
-      const { data } = await sb.auth.getSession();
-      if (!(nieuw && data.session)) {
-        nieuw = await functieOpen('ouder', { actie: 'account_maken' });
-        // de codes tonen we na het betalen; tot dan bewaart deze browser ze (alleen hier, niet bij ons)
-        try { localStorage.setItem('opniveau-nieuw', JSON.stringify({ accountcode: nieuw.accountcode, reservecode: nieuw.reservecode })); } catch (_) {}
-        await logInMetCode(nieuw.accountcode);
-      }
-      const r = await sb.from('kinderen').select('bijnaam'); if (r.error) throw r.error;
-      const er = r.data.map(k => k.bijnaam.toLowerCase());
-      for (const k of l) if (!er.includes(k.bijnaam.toLowerCase())) await functie('ouder', Object.assign({ actie: 'kind_toevoegen' }, k));
-      const st = await functie('ouder', { actie: 'status' });
+      const st = await accountEnKinderen(l);
       const pakket = kies('kPakket'), plan = kies('kPlan');
       const extra = [...f.querySelectorAll('input[name=kExtra]')].filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
       const j = await functie('ouder', { actie: 'start', pakket, plan, extra, akkoord: st.voorwaarden, directStarten: true });

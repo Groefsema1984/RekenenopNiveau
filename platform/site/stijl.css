@@ -166,4 +166,5 @@ details.wijzig{border:1px solid var(--lijn);border-radius:12px;padding:12px 16px
 /* accountcode en reservecode: bewaren of afdrukken (alleen deze kaart op papier) */
 .codeskaart .code{font:800 24px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:10px 14px;border-radius:10px;background:var(--bg);display:inline-block;margin:4px 0 8px;user-select:all}
 @media print{body.codesprint *{visibility:hidden}body.codesprint #codesKaart,body.codesprint #codesKaart *{visibility:visible}body.codesprint #codesKaart{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}.geenprint{display:none!important}}
-.kindrij{gap:12px;align-items:flex-end;flex-wrap:wrap}.kindrij .ruimte{min-width:180px}.koppelblok{gap:16px;align-items:flex-start;border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px}.koppelblok .qr{width:132px;flex:none}.koppelblok .qr svg{width:100%;height:auto;display:block}
+.kindrij{gap:12px;align-items:flex-end;flex-wrap:wrap}.kindrij .ruimte{min-width:180px}.koppelblok{border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px}.koppelblok .qr{width:180px;max-width:60vw;margin:6px 0 8px}.koppelblok .qr svg{width:100%;height:auto;display:block}
+.codeveld{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;font-size:1.15em;text-transform:uppercase}

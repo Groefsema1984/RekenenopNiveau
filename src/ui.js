@@ -53,7 +53,7 @@ function menu(){
 function profiel(){
   const p=$('#profiel'); if(!p) return;
   if(!S||!S.naam){ p.innerHTML=SCHOOL?(scherm==='welkom'||scherm==='pilotWelkom'?'':`<button class="knop zacht klein" onclick="go('docentLogin')">Docent</button>`):
-    `<a class="vpnavlink" href="https://op-niveau.nl/account.html">Ouderportaal</a>${['inloggen','docentLogin','pilotWelkom','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen leerling</a>`}`; return }
+    `<a class="vpnavlink" href="https://op-niveau.nl/account.html">Inloggen</a>${['docentLogin','pilotWelkom','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="https://op-niveau.nl/account.html?aanmelden=1">Aanmelden</a>`}`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
@@ -246,7 +246,7 @@ account(){
    <p class="zacht" style="margin-bottom:2px">Inlogcode (staat op je kaartje)</p><div class="code">${esc(S.code||'–')}</div>
    <p class="klein zacht">Je voornaam staat alleen op deze computer. <a href="#" onclick="go('pilotInfo');return false">Over de pilot en je gegevens</a></p>`:
    S.gezin?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · thuis met ouderaccount</p>
-   <p class="klein zacht">Naam en groep past je ouder aan in <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">het ouderportaal</a>.${S.toegang&&S.toegang.tot?' Abonnement loopt tot '+datumKort(S.toegang.tot)+'.':''}</p>`:
+   <p class="klein zacht">Naam en groep past je ouder aan op <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">op-niveau.nl</a>.${S.toegang&&S.toegang.tot?' Abonnement loopt tot '+datumKort(S.toegang.tot)+'.':''}</p>`:
    `<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep of klas wijzigen</a></p>
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
@@ -456,7 +456,8 @@ function start(){
   if(location.hash==='#docent') return go('docentLogin');
   if(gezinOpstart()) return;
   if(location.hash==='#installeren') return go('installeren');
-  if(!S||!S.naam) return go(location.hash==='#inloggen'?'inloggen':'welkom');
+  if(location.hash==='#school') window.VP_SCHOOLINLOG=true;
+  if(!S||!S.naam) return go(location.hash==='#inloggen'||location.hash==='#school'?'inloggen':'welkom');
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
   go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500);

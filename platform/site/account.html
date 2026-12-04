@@ -21,7 +21,7 @@
   <!-- inloggen met een accountcode (geen e-mailadres, geen wachtwoord); aanmelden maakt een nieuwe accountcode -->
     <div id="codesKaart" class="kaart verborgen codeskaart" aria-live="polite">
       <h2>Gelukt! Bewaar nu uw codes</h2>
-      <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af of bewaar hem als pdf.</p>
+      <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af, bewaar hem als pdf of maak er een foto van.</p>
       <p class="label">Accountcode <span class="zacht klein">(om in te loggen)</span></p><div class="code" id="cAccount"></div>
       <p class="label">Reservecode <span class="zacht klein">(als u de accountcode kwijt bent)</span></p><div class="code" id="cReserve"></div>
       <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt? Mail ons dan de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes.</p>
@@ -84,6 +84,21 @@
       <p id="gekozen" class="verborgen"></p>
       <p class="mt2"><button class="knop" type="button" id="naarUitleg">Start 7 dagen gratis</button></p>
       </div>
+      <div id="stapTypen" class="verborgen">
+        <h2>Alleen de typcursus</h2>
+        <p><b>Typen op Niveau:</b> blind typen met tien vingers, van de thuisrij tot het typdiploma. €39 eenmalig, 2 jaar toegang, geen abonnement.</p>
+        <ul class="uitleg-inlog">
+          <li><b>Geen e-mailadres en geen wachtwoord.</b> U betaalt met iDEAL; daarna krijgt u een accountcode om later weer in te loggen.</li>
+          <li><b>Daarna koppelt u de iPad of laptop van uw kind</b> met een QR-code of link.</li>
+        </ul>
+        <div class="kindrij rij">
+          <label class="ruimte"><span class="label">Bijnaam van uw kind</span><input type="text" id="tBijnaam" maxlength="20" autocomplete="off" placeholder="bijvoorbeeld Vos"></label>
+          <label><span class="label">Groep of klas</span><select id="tGroep"></select></label></div>
+        <p class="zacht klein">Meer kinderen? Die voegt u daarna toe in uw account. De cursus geldt voor al uw kinderen.</p>
+        <label class="vink"><input type="checkbox" id="tbAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
+        <label class="vink"><input type="checkbox" id="tbAfstand"> <span>Ik wil dat de cursus direct na het betalen opengaat. Ik weet dat ik daarmee afzie van de bedenktijd van 14 dagen en het bedrag daarna niet terugkrijg.</span></label>
+        <p class="rij"><button class="knop" type="button" id="typenKnop">Betaal €39 met iDEAL</button><a class="knop zacht" href="account.html?aanmelden=1">Liever een abonnement</a></p>
+      </div>
       <div id="stapBetalen" class="verborgen">
         <h2>Zo werkt uw account</h2>
         <ul class="uitleg-inlog">
@@ -92,7 +107,8 @@
           <li><b>Daarna krijgt u uw accountcode.</b> Die downloadt u en bewaart u goed. Daarmee logt u later weer in.</li>
           <li><b>Dan koppelt u de iPad of laptop van uw kind</b> met één link die u naar dat apparaat stuurt. Een code typen is niet nodig.</li>
         </ul>
-        <p id="betaalSamenvatting"></p>
+        <div class="totaal overzicht"><h3 class="m0">Uw keuze</h3><p class="m0" id="betaalSamenvatting"></p>
+          <p class="m0 mt"><button class="knop zacht klein" type="button" id="terugAanpassen">← Terug om aan te passen</button></p></div>
         <p class="concept klein">De gratis week kan één keer per bankrekening. Had u met deze rekening al eens een gratis week? Dan start het abonnement direct en wordt het eerste bedrag binnen een paar dagen afgeschreven. Binnen 14 dagen kunt u altijd herroepen: dan betaalt u alleen voor de dagen die u al gebruikte.</p>
         <label class="vink"><input type="checkbox" id="bAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
         <label class="vink"><input type="checkbox" id="bDirect"> <span>Ik wil direct beginnen. Bedenk ik me binnen 14 dagen, dan betaal ik alleen voor de dagen die ik al gebruikte na de gratis week. Ik weet dat na de gratis week automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg.</span></label>
@@ -101,11 +117,11 @@
     </div>
     <p id="inlogUitleg" class="zacht">Vul uw accountcode in. Die staat op de pagina die u bij het aanmelden heeft bewaard.</p>
     <form id="fAccount"><label class="label" for="acode">Accountcode</label>
-      <input type="text" id="acode" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" required>
+      <input type="text" id="acode" class="codeveld" data-code="4" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="80" required>
       <p class="rij mt"><button class="knop" type="submit">Inloggen</button></p></form>
     <details id="herstelBlok"><summary>Accountcode kwijt?</summary>
       <form id="fHerstel"><p class="klein">Vul uw reservecode in. U krijgt dan een nieuwe accountcode en een nieuwe reservecode. De oude codes werken daarna niet meer.</p>
-        <label class="label" for="rcode">Reservecode</label><input type="text" id="rcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" required>
+        <label class="label" for="rcode">Reservecode</label><input type="text" id="rcode" class="codeveld" data-code="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="80" required>
         <p class="rij mt"><button class="knop zacht" type="submit">Nieuwe accountcode maken</button></p>
         <p class="klein zacht">Ook de reservecode kwijt? Mail naar info@op-niveau.nl met de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. De oude codes werken dan niet meer.</p></form></details>
     <details id="oudInlog"><summary>Ik heb nog een oud account met een e-mailadres</summary>
@@ -137,10 +153,10 @@
     <div class="kaart verborgen" id="stappen"><h2>Zo gaat u verder</h2><ol class="stapper" id="stapLijst"></ol></div>
 
     <div class="kaart verborgen" id="koppelNu"><h2>Koppel de iPad of laptop van uw kind</h2>
-      <p>Stuur de link naar het apparaat van uw kind (bijvoorbeeld via WhatsApp, Berichten of AirDrop) en open hem daar. Of scan de QR-code met de camera van de iPad.</p>
-      <ul class="klein"><li><b>Laptop of Chromebook:</b> de app koppelt meteen.</li><li><b>iPad of iPhone:</b> de app vraagt om hem op het beginscherm te zetten. Open hem daarna vanaf het beginscherm: hij koppelt vanzelf.</li></ul>
+      <p><b>Het makkelijkst: scan de QR-code met de camera van de iPad van uw kind.</b> Of stuur de link naar dat apparaat (bijvoorbeeld via WhatsApp of AirDrop) en open hem daar.</p>
       <div id="koppelLijst"></div>
-      <p class="klein zacht">Een link werkt 7 dagen, één keer per app. Een nieuw apparaat? Klik bij uw kind op "Koppel iPad of laptop".</p></div>
+      <ul class="klein"><li><b>Laptop of Chromebook:</b> de app koppelt meteen.</li><li><b>iPad of iPhone:</b> de app vraagt om hem op het beginscherm te zetten. Open hem daarna vanaf het beginscherm: hij koppelt vanzelf.</li></ul>
+      <p class="klein zacht">Eenmaal gekoppeld blijft het apparaat gekoppeld. Later een nieuw apparaat? Klik bij uw kind op "Koppel iPad of laptop".</p></div>
 
     <div class="kaart">
       <div class="rij"><h2 class="ruimte m0">Kinderen</h2><button class="knop klein" id="kindNieuwKnop">Kind toevoegen</button></div>

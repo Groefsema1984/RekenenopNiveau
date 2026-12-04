@@ -50,7 +50,7 @@ await page.route(SB + '/**', async r => {
   }
   if (u.pathname === '/rest/v1/voortgang') return json([{ kind_id: 'k0', app: 'rekenen', staat: { niv: 6, aantal: 120, week: { '2026-W48': 1800 } }, bijgewerkt: new Date().toISOString() },
     ...(st.woordjesVoortgang ? [{ kind_id: 'k0', app: 'woordjes', staat: { lijsten: { l1: { naam: 'Kapitel 3' }, l2: { naam: 'oud', weg: true } }, week: { '2026-W48': { aantal: 3 }, '2026-W49': { aantal: 12, goed: 10 } }, proef: [{ eid: 'p1', cijfer: 7.5 }, { eid: 'p2', cijfer: 8.9 }] }, bijgewerkt: new Date().toISOString() }] : [])]);
-  if (u.pathname === '/rest/v1/apparaten') return json([]);
+  if (u.pathname === '/rest/v1/apparaten') return json(st.apparaten || []);
   return json({ message: 'niet nagebootst' }, 404);
 });
 const kindErbij = async (naam, groep) => { await page.click('#kindNieuwKnop'); await page.fill('#kNaam', naam); await page.selectOption('#kGroep', groep); await page.click('#fKind button[type=submit]'); await page.waitForSelector('text=' + naam); };
@@ -79,6 +79,11 @@ try {
   ok((await overzicht()).includes('Alleen Taal + Engels, per jaar, 1 kind') && (await overzicht()).includes('€40 per jaar') && /extra=engels/.test(page.url()), 'aanmelden: Engels erbij, €20 + €20 = €40 per jaar');
   await page.uncheck('input[name=kExtra][value=engels]'); await page.check('input[name=kExtra][value=woordjes]');
   ok(await page.isHidden('#email') && !(await page.textContent('#aanmeldUitleg')).includes('e-mailadres in'), 'aanmelden vraagt geen e-mailadres');
+  // alleen de typcursus: eigen korte stap, geen abonnement
+  await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&kopen=typen'); await page.waitForSelector('#stapTypen:not(.verborgen)');
+  ok(await page.isHidden('#kiesStap') && (await page.textContent('#stapTypen')).includes('€39 eenmalig') && (await page.$$('#tGroep option')).length > 5, 'alleen typcursus: eigen stap met bijnaam en groep');
+  await page.fill('#tBijnaam', 'Vos'); await page.selectOption('#tGroep', 'groep 6'); await page.click('#typenKnop'); await page.waitForSelector('.melding:has-text("vinkjes")');
+  ok(!(st.acties || []).includes('account_maken'), 'alleen typcursus: zonder vinkjes geen account');
   // stap 1: per kind een bijnaam en groep
   await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=taal&plan=jaar&n=3'); await page.waitForSelector('#kindRijen .kindrij');
   ok((await page.$$('#kindRijen .kindrij')).length === 3, 'n=3 uit het adres: drie rijen');
@@ -120,6 +125,15 @@ try {
   ok((await page.$$('#koppelLijst .qr svg')).length === 2, 'per kind een QR-code');
   await page.click('[data-link="k0"]'); await page.waitForSelector('.koppelHier[data-kind="k0"] .koppelblok');
   ok(true, 'bij het kind: knop "Koppel iPad of laptop" maakt een nieuwe link');
+  // alles gekoppeld: geen koppelkaart meer; een app erbij (Topo): koppelkaart weer, met nieuwe links
+  const ap = (k, a) => ({ id: k + a, kind_id: k, omschrijving: a, aangemaakt: new Date().toISOString(), laatst_gezien: null, ingetrokken: null });
+  st.apparaten = ['k0', 'k1'].flatMap(k => [ap(k, 'Rekenen op Niveau'), ap(k, 'Taal op Niveau')]);
+  await page.reload(); await page.waitForSelector('#kinderen .kaart');
+  ok(await page.isHidden('#koppelNu'), 'alles gekoppeld: geen koppelkaart');
+  const voor = st.links; st.abonnement.extra = ['topo'];
+  await page.reload(); await page.waitForSelector('#koppelNu:not(.verborgen) .koppelblok');
+  ok(st.links > voor, 'Topo erbij: koppelkaart terug met nieuwe links');
+  st.apparaten = []; delete st.abonnement.extra; await page.reload(); await page.waitForSelector('#kinderen .kaart');
   await page.waitForSelector('#abonnement .status.ok');
   await page.waitForSelector('#weekoverzicht h3');
   ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 minuten, 40 opgaven, 75% goed'), 'weekoverzicht in het portaal');
@@ -182,6 +196,15 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   // opnieuw inloggen met de accountcode, en een verkeerde code
   await page.click('#uitlog'); await page.waitForSelector('#inlog:not(.verborgen)');
   await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#fAccount:not(.verborgen)');
+  // codeveld: streepjes en hoofdletters vanzelf, plakken met tekst eromheen werkt ook
+  await page.fill('#acode', ''); await page.type('#acode', 'abcdefghjkmnpqrs');
+  ok(await page.inputValue('#acode') === 'ABCD-EFGH-JKMN-PQRS', 'accountcode typen: streepjes en hoofdletters vanzelf');
+  await page.fill('#acode', ''); await page.type('#acode', 'abcd');
+  ok(await page.inputValue('#acode') === 'ABCD-', 'na 4 tekens staat het streepje er al');
+  await page.press('#acode', 'Backspace'); await page.press('#acode', 'Backspace');
+  ok(await page.inputValue('#acode') === 'ABC', 'wissen werkt gewoon');
+  await page.fill('#acode', 'Accountcode (om in te loggen): abcd-efgh-jkmn-pqrs');
+  ok(await page.inputValue('#acode') === 'ABCD-EFGH-JKMN-PQRS', 'hele regel geplakt: alleen de code blijft staan');
   await page.fill('#acode', 'abcd efgh jkmn pqrx'); await page.click('#fAccount button[type=submit]'); await page.waitForSelector('.melding.fout');
   ok((await page.textContent('.melding.fout')).includes('klopt niet'), 'verkeerde accountcode geweigerd');
   await page.fill('#acode', 'abcd efgh jkmn pqrs'); await page.click('#fAccount button[type=submit]'); await page.waitForSelector('#portaal:not(.verborgen)');

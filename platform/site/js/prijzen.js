@@ -13,8 +13,8 @@
   if (Array.isArray(TOON) && TOON.includes('topo')) {
     const grid = f.querySelector('.pakketten'), apps = ['rekenen', 'taal', 'topo'].filter(a => TOON.includes(a)).concat(COMPLEET ? ['typen'] : []);
     const box = document.createElement('div'); box.className = 'grid pakketten'; box.id = 'kApps';
-    box.innerHTML = apps.map(a => `<label class="pakket app-${{ rekenen: 'r', taal: 't', topo: 'o', typen: 'ty' }[a]}"><input type="checkbox" name="kApp" value="${a}"><span><b>${NAAM[a]} op Niveau</b>${a === 'typen' ? '<span class="zacht klein">Alleen per jaar, samen met de andere drie: pakket Compleet</span>' : ''}</span></label>`).join('') +
-      '<p class="zacht klein" id="kStaffel"></p>';
+    box.innerHTML = apps.map(a => `<label class="pakket app-${{ rekenen: 'r', taal: 't', topo: 'o', typen: 'ty' }[a]}"><input type="checkbox" name="kApp" value="${a}"><span><b>${NAAM[a]} op Niveau</b>${a === 'typen' ? '<span class="zacht klein">Alleen in Compleet (alle 4 apps, per jaar). Alleen de typcursus? Zie hieronder.</span>' : ''}</span></label>`).join('') +
+      '<p class="zacht klein" id="kStaffel"></p>' + (COMPLEET ? '<p class="klein"><a href="account.html?aanmelden=1&amp;kopen=typen">Alleen de typcursus kopen (€39 eenmalig, geen abonnement) →</a></p>' : '');
     grid.before(box); grid.classList.add('verborgen');
     for (const v of extraVakken) v.closest('label').classList.add('verborgen');
     appVakken.push(...box.querySelectorAll('input[name=kApp]'));
@@ -62,7 +62,7 @@
       const a = appVakken.filter(v => v.checked).map(v => NAAM[v.value]);
       document.getElementById('keuzeTekst').textContent = `${a.join(' + ')}, ${per}, ${n} ${n === 1 ? 'kind' : 'kinderen'}.`;
       const st = document.getElementById('kStaffel'), j = plan === 'jaar';
-      if (st) st.textContent = (j ? 'Per kind: 1 programma €20, 2 programma\'s €35, alle 3 €45 per jaar.' : 'Per kind: 1 programma €2,50, 2 programma\'s €4, alle 3 €5 per maand.') + (COMPLEET ? ` Compleet, met Typen erbij: ${euroC(gezinsprijs('compleet', 'jaar', 1).totaal)} per jaar.` : '');
+      if (st) st.innerHTML = '<a href="prijzen.html" target="_blank" rel="noopener">Bekijk alle prijzen</a>';
     }
     document.getElementById('opbouw').innerHTML = g.perKind.length > 1 ? g.perKind.map((c, i) =>
       `<div class="rij klein"><span class="ruimte">${i + 1}e kind${i ? ` (${Math.round(TARIEVEN.korting[i] * 100)}% korting)` : ''}</span><span>${euroC(c)}</span></div>`).join('') : '';
