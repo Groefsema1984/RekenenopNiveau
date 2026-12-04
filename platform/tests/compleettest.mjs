@@ -1,4 +1,4 @@
-// Test van het pakket Compleet (Rekenen, Taal, Topo en Typen): alleen per jaar, €50, Typen meteen open.
+// Test van het pakket Compleet (Rekenen, Taal, Topo en Typen): alleen per jaar, €49, Typen meteen open.
 // Echte database (PGlite) met de echte migraties en de echte serverlogica; Mollie nagebootst.
 import { maakDb } from './testdb.mjs';
 import { ouderHandler, appHandler } from '../supabase/functions/_shared/handlers.js';
@@ -31,7 +31,7 @@ const ab = async id => (await q('select * from public.abonnementen where ouder_i
 gelijk(pakketUitApps(['rekenen', 'taal', 'topo', 'typen'], 'jaar'), { pakket: 'compleet', extra: [] }, 'per jaar: alle vier = Compleet');
 gelijk(pakketUitApps(['rekenen', 'taal', 'topo', 'typen'], 'maand').pakket, 'combi', 'per maand: geen Compleet');
 gelijk(pakketUitApps(['rekenen', 'taal', 'topo'], 'jaar'), { pakket: 'combi', extra: ['topo'] }, 'zonder Typen: Rekenen + Taal met Topo');
-gelijk([tarief('compleet', 'maand'), tarief('compleet', 'jaar', 1).bedrag, tarief('compleet', 'jaar', 2).bedrag], [null, '50.00', '90.00'], 'Compleet: niet per maand, €50 per jaar, 2e kind 20% korting');
+gelijk([tarief('compleet', 'maand'), tarief('compleet', 'jaar', 1).bedrag, tarief('compleet', 'jaar', 2).bedrag], [null, '49.00', '88.20'], 'Compleet: niet per maand, €49 per jaar, 2e kind 20% korting');
 
 // ---------- starten ----------
 let n = 0;
@@ -50,10 +50,10 @@ const p = Object.values(M.betalingen).at(-1);
 gelijk([p.metadata.pakket, p.metadata.plan], ['compleet', 'jaar'], 'betaling voor Compleet per jaar');
 
 // ---------- lopend abonnement: Typen meteen open (Sander 4-12) ----------
-await q("update public.abonnementen set status = 'actief', betaald_tot = $2, mollie_abonnement = 'sub_c1', bedrag = '50.00' where ouder_id = $1", [O.id, new Date(+NU + 365 * DAG).toISOString()]);
+await q("update public.abonnementen set status = 'actief', betaald_tot = $2, mollie_abonnement = 'sub_c1', bedrag = '49.00' where ouder_id = $1", [O.id, new Date(+NU + 365 * DAG).toISOString()]);
 await q("update public.ouders set mollie_klant = 'cst_x' where id = $1", [O.id]);
 await q('update public.betalingen set aangemaakt = $2 where ouder_id = $1', [O.id, NU.toISOString()]);
-M.abonnementen.sub_c1 = { amount: { currency: 'EUR', value: '50.00' }, interval: '12 months' };
+M.abonnementen.sub_c1 = { amount: { currency: 'EUR', value: '49.00' }, interval: '12 months' };
 let s = await ouder(O.t, { actie: 'status' });
 gelijk(s.typenVanaf, null, 'status: Typen in Compleet meteen open');
 r = await ouder(O.t, { actie: 'koppelcode', kind: O.kind, app: 'typen' }); ok(r.ok, 'Typen in Compleet meteen te koppelen');
@@ -75,7 +75,7 @@ await q("insert into public.ouders(id, mollie_klant) values ($1,'cst_b') on conf
 await q("insert into public.abonnementen(ouder_id, pakket, extra, plan, status, betaald_tot, mollie_abonnement, bedrag, mandaat) values ($1,'combi','{topo}','jaar','actief',$2,'sub_b','45.00','mdt_1')", [B.id, new Date(+NU + 200 * DAG).toISOString()]);
 M.abonnementen.sub_b = { amount: { currency: 'EUR', value: '45.00' }, interval: '12 months' };
 r = await ouder(B.t, { actie: 'apps', apps: ['rekenen', 'taal', 'topo', 'typen'] });
-gelijk([r.http, (await ab(B.id)).pakket, M.abonnementen.sub_b.amount.value], [200, 'compleet', '50.00'], 'Typen erbij per jaar: Compleet, volgend jaar €50');
+gelijk([r.http, (await ab(B.id)).pakket, M.abonnementen.sub_b.amount.value], [200, 'compleet', '49.00'], 'Typen erbij per jaar: Compleet, volgend jaar €49');
 
 console.log(`\nCompleet: ${goed} goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);

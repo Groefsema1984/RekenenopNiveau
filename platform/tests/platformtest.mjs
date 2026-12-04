@@ -102,50 +102,50 @@ ok(!toegang({ status: 'wacht_op_betaling', betaald_tot: null }).ok, 'wacht op be
 // Woordjes op Niveau: los pakket of extra module (prijs per kind, met gezinskorting)
 gelijk(tarief('woordjes', 'maand', 1).bedrag, '1.50', 'Woordjes los: €1,50 per maand');
 gelijk(tarief('woordjes', 'jaar', 2).bedrag, '21.60', 'Woordjes los, 2 kinderen per jaar: €12 + €9,60');
-gelijk([tarief('combi', 'maand', 1, ['woordjes']).bedrag, tarief('taal', 'maand', 2, ['woordjes']).bedrag, tarief('rekenen', 'jaar', 1, 'woordjes').bedrag], ['5.50', '7.20', '32.00'], 'Woordjes erbij: +€1,50/maand of +€12/jaar per kind, met gezinskorting');
+gelijk([tarief('combi', 'maand', 1, ['woordjes']).bedrag, tarief('taal', 'maand', 2, ['woordjes']).bedrag, tarief('rekenen', 'jaar', 1, 'woordjes').bedrag], ['7.45', '9.81', '41.00'], 'Woordjes erbij: +€1,50/maand of +€12/jaar per kind, met gezinskorting');
 gelijk(tarief('combi', 'maand', 1, ['woordjes']).apps, ['rekenen', 'taal', 'woordjes'], 'extra telt mee in de apps');
 gelijk(tarief('combi', 'maand', 1, ['woordjes']).pakketNaam, 'Rekenen + Taal op Niveau + Woordjes', 'naam met extra');
 gelijk([schoonExtra(['woordjes', 'woordjes', 'schaak', '__proto__'], 'combi'), schoonExtra(['woordjes'], 'woordjes'), schoonExtra('woordjes', 'taal'), schoonExtra(null, 'taal')], [['woordjes'], [], ['woordjes'], []], 'alleen bekende extra\'s, niet dubbel, niet bij het eigen pakket');
 gelijk(tarief('woordjes', 'maand', 1, ['woordjes']).bedrag, '1.50', 'Woordjes los + Woordjes extra: niet dubbel betalen');
 // Engels op Niveau: los (zelfde prijs als Rekenen of Taal) of erbij bij een ander pakket
-gelijk([tarief('engels', 'maand', 1).bedrag, tarief('engels', 'jaar', 1).bedrag, tarief('engels', 'maand', 2).bedrag], ['2.50', '20.00', '4.50'], 'Engels los: €2,50 per maand, €20 per jaar, met gezinskorting');
-gelijk([tarief('combi', 'maand', 1, ['engels']).bedrag, tarief('taal', 'jaar', 1, ['engels']).bedrag, tarief('combi', 'maand', 1, ['woordjes', 'engels']).bedrag], ['6.50', '40.00', '8.00'], 'Engels erbij: +€2,50/maand of +€20/jaar per kind');
+gelijk([tarief('engels', 'maand', 1).bedrag, tarief('engels', 'jaar', 1).bedrag, tarief('engels', 'maand', 2).bedrag], ['3.95', '29.00', '7.11'], 'Engels los: €3,95 per maand, €29 per jaar, met gezinskorting');
+gelijk([tarief('combi', 'maand', 1, ['engels']).bedrag, tarief('taal', 'jaar', 1, ['engels']).bedrag, tarief('combi', 'maand', 1, ['woordjes', 'engels']).bedrag], ['9.90', '58.00', '11.40'], 'Engels erbij: +€3,95/maand of +€29/jaar per kind');
 gelijk([tarief('combi', 'maand', 1, ['engels', 'woordjes']).apps, tarief('combi', 'maand', 1, ['engels']).pakketNaam], [['rekenen', 'taal', 'engels', 'woordjes'], 'Rekenen + Taal op Niveau + Engels'], 'Engels telt mee in apps en naam');
-gelijk([schoonExtra(['engels'], 'engels'), tarief('engels', 'maand', 1, ['engels']).bedrag, schoonExtra(['woordjes'], 'engels')], [[], '2.50', ['woordjes']], 'Engels los + Engels extra: niet dubbel; Woordjes kan wel bij Engels');
+gelijk([schoonExtra(['engels'], 'engels'), tarief('engels', 'maand', 1, ['engels']).bedrag, schoonExtra(['woordjes'], 'engels')], [[], '3.95', ['woordjes']], 'Engels los + Engels extra: niet dubbel; Woordjes kan wel bij Engels');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'engels').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['engels'], betaald_tot: tot }, new Date(), 'engels').ok
     && toegang({ status: 'actief', pakket: 'engels', extra: [], betaald_tot: tot }, new Date(), 'engels').ok && !toegang({ status: 'actief', pakket: 'engels', betaald_tot: tot }, new Date(), 'taal').ok, 'toegang tot Engels alleen met pakket of extra'); }
 // Geschiedenis op Niveau: zelfde opzet als Engels (los of erbij)
-gelijk([tarief('geschiedenis', 'maand', 1).bedrag, tarief('geschiedenis', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['geschiedenis']).bedrag, tarief('combi', 'jaar', 1, ['engels', 'geschiedenis']).bedrag], ['2.50', '36.00', '6.50', '75.00'], 'Geschiedenis los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('geschiedenis', 'maand', 1).bedrag, tarief('geschiedenis', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['geschiedenis']).bedrag, tarief('combi', 'jaar', 1, ['engels', 'geschiedenis']).bedrag], ['3.95', '52.20', '9.90', '97.00'], 'Geschiedenis los en erbij: €3,95/€29 per kind, met gezinskorting');
 gelijk([schoonExtra(['geschiedenis'], 'geschiedenis'), tarief('geschiedenis', 'maand', 1, ['engels']).apps], [[], ['geschiedenis', 'engels']], 'Geschiedenis los + extra niet dubbel; Engels kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok && toegang({ status: 'actief', pakket: 'rekenen', extra: ['geschiedenis'], betaald_tot: tot }, new Date(), 'geschiedenis').ok
     && toegang({ status: 'actief', pakket: 'geschiedenis', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok, 'toegang tot Geschiedenis alleen met pakket of extra'); }
 // Topo op Niveau: zelfde opzet als Geschiedenis (los of erbij)
-gelijk([tarief('topo', 'maand', 1).bedrag, tarief('topo', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('rekenen', 'maand', 1, ['geschiedenis', 'topo']).bedrag], ['2.50', '36.00', '5.00', '6.50'], 'Topo los en erbij: €2,50/€20 per kind, met gezinskorting en staffel');
+gelijk([tarief('topo', 'maand', 1).bedrag, tarief('topo', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('rekenen', 'maand', 1, ['geschiedenis', 'topo']).bedrag], ['3.95', '52.20', '7.45', '9.90'], 'Topo los en erbij: €3,95/€29 per kind, met gezinskorting en staffel');
 gelijk([tarief('rekenen', 'jaar', 1, ['topo']).bedrag, tarief('taal', 'maand', 1, ['topo']).bedrag, tarief('combi', 'jaar', 1, ['topo']).bedrag, tarief('combi', 'maand', 1, ['topo']).bedrag, tarief('combi', 'jaar', 2, ['topo']).bedrag],
-  ['35.00', '4.00', '45.00', '5.00', '81.00'], 'staffel Rekenen/Taal/Topo: 1 app €2,50/€20, 2 apps €4/€35, 3 apps €5/€45 (2e kind 20% korting)');
+  ['39.00', '5.95', '44.00', '7.45', '79.20'], 'staffel Rekenen/Taal/Topo: 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44 (2e kind 20% korting)');
 gelijk([schoonExtra(['topo'], 'topo'), tarief('topo', 'maand', 1, ['engels']).apps], [[], ['topo', 'engels']], 'Topo los + extra niet dubbel; Engels kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'topo').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['topo'], betaald_tot: tot }, new Date(), 'topo').ok
     && toegang({ status: 'actief', pakket: 'topo', extra: [], betaald_tot: tot }, new Date(), 'topo').ok && !toegang({ status: 'actief', pakket: 'topo', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Topo alleen met pakket of extra'); }
 // Verkeer op Niveau: zelfde opzet als Topo (los of erbij)
-gelijk([tarief('verkeer', 'maand', 1).bedrag, tarief('verkeer', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['verkeer']).bedrag, tarief('rekenen', 'maand', 1, ['topo', 'verkeer']).bedrag], ['2.50', '36.00', '6.50', '6.50'], 'Verkeer los en erbij: €2,50/€20 per kind, met gezinskorting (Topo erbij bij Rekenen volgens staffel +€1,50)');
+gelijk([tarief('verkeer', 'maand', 1).bedrag, tarief('verkeer', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['verkeer']).bedrag, tarief('rekenen', 'maand', 1, ['topo', 'verkeer']).bedrag], ['3.95', '52.20', '9.90', '9.90'], 'Verkeer los en erbij: €3,95/€29 per kind, met gezinskorting (Topo erbij bij Rekenen volgens staffel +€2)');
 gelijk([schoonExtra(['verkeer'], 'verkeer'), tarief('verkeer', 'maand', 1, ['topo']).apps], [[], ['verkeer', 'topo']], 'Verkeer los + extra niet dubbel; Topo kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'verkeer').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['verkeer'], betaald_tot: tot }, new Date(), 'verkeer').ok
     && toegang({ status: 'actief', pakket: 'verkeer', extra: [], betaald_tot: tot }, new Date(), 'verkeer').ok && !toegang({ status: 'actief', pakket: 'verkeer', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Verkeer alleen met pakket of extra'); }
 // Typen op Niveau: zelfde opzet als Topo en Verkeer (los of erbij)
-gelijk([tarief('typen', 'maand', 1).bedrag, tarief('typen', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['typen']).bedrag, tarief('rekenen', 'maand', 1, ['verkeer', 'typen']).bedrag], ['2.50', '36.00', '6.50', '7.50'], 'Typen los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('typen', 'maand', 1).bedrag, tarief('typen', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['typen']).bedrag, tarief('rekenen', 'maand', 1, ['verkeer', 'typen']).bedrag], ['3.95', '52.20', '9.90', '11.85'], 'Typen los en erbij: €3,95/€29 per kind, met gezinskorting');
 gelijk([schoonExtra(['typen'], 'typen'), tarief('typen', 'maand', 1, ['topo']).apps], [[], ['typen', 'topo']], 'Typen los + extra niet dubbel; Topo kan erbij');
 // Natuur & Techniek op Niveau: zelfde opzet als Typen (los of erbij)
-gelijk([tarief('natuur', 'maand', 1).bedrag, tarief('natuur', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['natuur']).bedrag, tarief('rekenen', 'maand', 1, ['typen', 'natuur']).bedrag], ['2.50', '36.00', '6.50', '7.50'], 'Natuur & Techniek los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('natuur', 'maand', 1).bedrag, tarief('natuur', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['natuur']).bedrag, tarief('rekenen', 'maand', 1, ['typen', 'natuur']).bedrag], ['3.95', '52.20', '9.90', '11.85'], 'Natuur & Techniek los en erbij: €3,95/€29 per kind, met gezinskorting');
 gelijk([schoonExtra(['natuur'], 'natuur'), tarief('natuur', 'maand', 1, ['typen']).apps], [[], ['natuur', 'typen']], 'Natuur los + extra niet dubbel; Typen kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'natuur').ok && toegang({ status: 'actief', pakket: 'rekenen', extra: ['natuur'], betaald_tot: tot }, new Date(), 'natuur').ok
     && toegang({ status: 'actief', pakket: 'natuur', extra: [], betaald_tot: tot }, new Date(), 'natuur').ok && !toegang({ status: 'actief', pakket: 'natuur', extra: [], betaald_tot: tot }, new Date(), 'taal').ok, 'toegang tot Natuur & Techniek alleen met pakket of extra'); }
 // Burgerschap op Niveau: zelfde opzet als Typen en Natuur & Techniek (los of erbij)
-gelijk([tarief('burgerschap', 'maand', 1).bedrag, tarief('burgerschap', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['burgerschap']).bedrag, tarief('rekenen', 'maand', 1, ['natuur', 'burgerschap']).bedrag], ['2.50', '36.00', '6.50', '7.50'], 'Burgerschap los en erbij: €2,50/€20 per kind, met gezinskorting');
+gelijk([tarief('burgerschap', 'maand', 1).bedrag, tarief('burgerschap', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['burgerschap']).bedrag, tarief('rekenen', 'maand', 1, ['natuur', 'burgerschap']).bedrag], ['3.95', '52.20', '9.90', '11.85'], 'Burgerschap los en erbij: €3,95/€29 per kind, met gezinskorting');
 gelijk([schoonExtra(['burgerschap'], 'burgerschap'), tarief('burgerschap', 'maand', 1, ['topo']).apps], [[], ['burgerschap', 'topo']], 'Burgerschap los + extra niet dubbel; Topo kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'burgerschap').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['burgerschap'], betaald_tot: tot }, new Date(), 'burgerschap').ok
@@ -153,8 +153,8 @@ gelijk([schoonExtra(['burgerschap'], 'burgerschap'), tarief('burgerschap', 'maan
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'typen').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['typen'], betaald_tot: tot }, new Date(), 'typen').ok
     && toegang({ status: 'actief', pakket: 'typen', extra: [], betaald_tot: tot }, new Date(), 'typen').ok && !toegang({ status: 'actief', pakket: 'typen', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Typen alleen met pakket of extra'); }
-ok(mogelijkeBedragen('taal', 'jaar').includes('40.00') && mogelijkeBedragen('taal', 'jaar').includes('52.00'), 'termijnbedragen met Engels en Woordjes erbij');
-ok(mogelijkeBedragen('combi', 'maand').includes('4.00') && mogelijkeBedragen('combi', 'maand').includes('5.50') && !mogelijkeBedragen('woordjes', 'maand').includes('3.00'), 'termijnbedragen met en zonder extra');
+ok(mogelijkeBedragen('taal', 'jaar').includes('58.00') && mogelijkeBedragen('taal', 'jaar').includes('70.00'), 'termijnbedragen met Engels en Woordjes erbij');
+ok(mogelijkeBedragen('combi', 'maand').includes('5.95') && mogelijkeBedragen('combi', 'maand').includes('7.45') && !mogelijkeBedragen('woordjes', 'maand').includes('3.00'), 'termijnbedragen met en zonder extra');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'woordjes').ok, 'combi zonder extra: geen Woordjes');
   ok(toegang({ status: 'actief', pakket: 'combi', extra: ['woordjes'], betaald_tot: tot }, new Date(), 'woordjes').ok, 'combi met extra: wel Woordjes');
@@ -244,23 +244,23 @@ let ab = await abVan(A);
 gelijk(ab.status, 'proef', 'status proef');
 ok(Math.abs(+ab.proef_eind - (+NU + 7 * 864e5)) < 5000, 'proef duurt 7 dagen');
 const sub = M.abonnementen[ab.mollie_abonnement];
-gelijk([sub.amount.value, sub.interval, sub.startDate], ['4.00', '1 month', datumNL(+NU + 7 * 864e5)], 'Mollie-abonnement combi €4/maand start na de proef');
+gelijk([sub.amount.value, sub.interval, sub.startDate], ['5.95', '1 month', datumNL(+NU + 7 * 864e5)], 'Mollie-abonnement combi €5,95/maand start na de proef');
 gelijk((await abVan(A)).pakket, 'combi', 'pakket combi vastgelegd');
 // gezinskorting: tweede kind 20% korting, derde 30%, vierde 40%; de incasso past zich meteen aan
-gelijk(Number((await abVan(A)).bedrag).toFixed(2), '4.00', 'één kind: €4 per maand');
+gelijk(Number((await abVan(A)).bedrag).toFixed(2), '5.95', 'één kind: €5,95 per maand');
 const k2 = (await ouder('tA', { actie: 'kind_toevoegen', naam: 'Tim', groep: 'groep 3' })).kind;
-gelijk([M.abonnementen[ab.mollie_abonnement].amount.value, Number((await abVan(A)).bedrag).toFixed(2)], ['7.20', '7.20'], 'tweede kind: €4 + €3,20 = €7,20, ook bij Mollie');
+gelijk([M.abonnementen[ab.mollie_abonnement].amount.value, Number((await abVan(A)).bedrag).toFixed(2)], ['10.71', '10.71'], 'tweede kind: €5,95 + €4,76 = €10,71, ook bij Mollie');
 const k3 = (await ouder('tA', { actie: 'kind_toevoegen', naam: 'Fien', groep: 'groep 4' })).kind;
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '10.00', 'derde kind: + €2,80 = €10');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '14.88', 'derde kind: + €4,17 = €14,88');
 const k4 = (await ouder('tA', { actie: 'kind_toevoegen', naam: 'Bo', groep: 'groep 6' })).kind;
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '12.40', 'vierde kind: + €2,40 = €12,40');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '18.45', 'vierde kind: + €3,57 = €18,45');
 for (const k of [k4, k3]) await ouder('tA', { actie: 'kind_verwijderen', kind: k.id });
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '7.20', 'kinderen weg: prijs gaat weer omlaag');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '10.71', 'kinderen weg: prijs gaat weer omlaag');
 M.wijzigFout = true; ok((await ouder('tA', { actie: 'kind_verwijderen', kind: k2.id })).ok, 'kind verwijderen lukt ook als Mollie even niet bereikbaar is'); M.wijzigFout = false;
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '7.20', 'Mollie even onbereikbaar: bedrag nog oud');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '10.71', 'Mollie even onbereikbaar: bedrag nog oud');
 await ouder('tA', { actie: 'status' });
-gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '4.00', 'bij de volgende keer inloggen wordt het bedrag alsnog bijgewerkt');
-r = await ouder('tA', { actie: 'status' }); ok(r.kinderen === 1 && r.abonnement.bedrag === '4.00' && r.prijzen.korting[1] === 0.2, 'status toont aantal kinderen, bedrag en kortingen');
+gelijk(M.abonnementen[ab.mollie_abonnement].amount.value, '5.95', 'bij de volgende keer inloggen wordt het bedrag alsnog bijgewerkt');
+r = await ouder('tA', { actie: 'status' }); ok(r.kinderen === 1 && r.abonnement.bedrag === '5.95' && r.prijzen.korting[1] === 0.2, 'status toont aantal kinderen, bedrag en kortingen');
 gelijk(await hook(p2.id), 200, 'webhook nog eens (herhaling)');
 gelijk(Object.keys(M.abonnementen).length, 1, 'herhaalde webhook maakt geen tweede abonnement');
 r = await ouder('tA', { actie: 'status' }); ok(r.toegang.ok && !r.proefMogelijk, 'toegang tijdens proef; proef niet nog eens');
@@ -282,7 +282,7 @@ const pB = Object.values(M.betalingen).at(-1); Object.assign(M.betalingen[pB.id]
 await hook(pB.id); gelijk((await abVan(B)).status, 'wacht_op_betaling', 'betaling met verkeerd bedrag telt niet');
 Object.assign(M.betalingen[pB.id], { amount: { currency: 'EUR', value: '0.01' } }); await hook(pB.id);
 gelijk((await abVan(B)).status, 'proef', 'B: proef na juiste betaling');
-gelijk(M.abonnementen[(await abVan(B)).mollie_abonnement].amount.value, '20.00', 'B: jaarabonnement Taal €20');
+gelijk(M.abonnementen[(await abVan(B)).mollie_abonnement].amount.value, '29.00', 'B: jaarabonnement Taal €29');
 r = await ouder('tB', { actie: 'koppelcode', kind: kB.id, app: 'rekenen' }); gelijk(r.http, 402, 'B (alleen Taal): geen koppelcode voor Rekenen');
 r = await ouder('tB', { actie: 'koppelcode', kind: kB.id, app: 'taal' }); ok(r.ok, 'B: koppelcode voor Taal wel');
 r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode werkt niet in de rekenapp');
@@ -372,9 +372,9 @@ r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'woordjes' }); ge
 r = await ouder('tA', { actie: 'extra', module: 'schaak', aan: true }); ok(!r.ok, 'onbekende module geweigerd');
 r = await ouder('tA', { actie: 'extra', module: '__proto__', aan: true }); ok(!r.ok, 'module __proto__ geweigerd');
 r = await ouder('tA', { actie: 'extra', module: 'woordjes', aan: true });
-ok(r.ok && r.prijs === '5.50', 'Woordjes erbij: nieuwe prijs €5,50 (kreeg ' + r.prijs + ')');
-gelijk([M.abonnementen[(await abVan(A)).mollie_abonnement].amount.value, (await abVan(A)).extra], ['5.50', ['woordjes']], 'Woordjes erbij: incasso en abonnement bijgewerkt');
-r = await ouder('tA', { actie: 'extra', module: 'woordjes', aan: true }); ok(r.ok && r.prijs === '5.50', 'nog eens aanzetten: niets verandert');
+ok(r.ok && r.prijs === '7.45', 'Woordjes erbij: nieuwe prijs €7,45 (kreeg ' + r.prijs + ')');
+gelijk([M.abonnementen[(await abVan(A)).mollie_abonnement].amount.value, (await abVan(A)).extra], ['7.45', ['woordjes']], 'Woordjes erbij: incasso en abonnement bijgewerkt');
+r = await ouder('tA', { actie: 'extra', module: 'woordjes', aan: true }); ok(r.ok && r.prijs === '7.45', 'nog eens aanzetten: niets verandert');
 r = await ouder('tA', { actie: 'status' }); gelijk([r.abonnement.extra, r.prijzen.extra.woordjes.maand], [['woordjes'], '1.50'], 'status toont extra en prijs');
 r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'woordjes' });
 ok(r.ok && r.link === 'https://groefsema1984.github.io/WoordjesopNiveau/?koppel=' + r.code, 'koppelcode + link voor Woordjes');
@@ -411,17 +411,17 @@ ok(LEES.n - nVoor <= 1, 'bij foute verzoeken wordt de (betaalde) leesdienst niet
   await q("delete from prive.pogingen where sleutel like 'lees:%'"); }
 // Woordjes weer uit: prijs terug, app dicht, lijsten blijven bewaard
 r = await ouder('tA', { actie: 'extra', module: 'woordjes', aan: false });
-ok(r.ok && r.prijs === '4.00' && M.abonnementen[(await abVan(A)).mollie_abonnement].amount.value === '4.00', 'Woordjes uit: weer €4');
+ok(r.ok && r.prijs === '5.95' && M.abonnementen[(await abVan(A)).mollie_abonnement].amount.value === '5.95', 'Woordjes uit: weer €5,95');
 r = await woordjes({ actie: 'lees', id: kA.id, code: tokW, foto: FOTO, type: 'image/png', taal: 'de' }); gelijk(r.http, 402, 'zonder Woordjes: niet lezen');
 r = await app('woordjes', { actie: 'sync2', id: kA.id, code: tokW, staat: { upd: 8 } }, '10.0.0.1', 'https://groefsema1984.github.io'); ok(r.ok && !r.toegang.ok, 'zonder Woordjes: app hoort het');
 gelijk((await q("select count(*)::int n from public.voortgang where kind_id = $1 and app = 'woordjes'", [kA.id]))[0].n, 1, 'woordenlijsten blijven bewaard');
 // B heeft alleen Taal per jaar: Woordjes erbij = €12 per jaar extra
-r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: true }); ok(r.ok && r.prijs === '32.00', 'Taal per jaar + Woordjes: €32 (kreeg ' + r.prijs + ')');
-r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Woordjes weer uit');
+r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: true }); ok(r.ok && r.prijs === '41.00', 'Taal per jaar + Woordjes: €41 (kreeg ' + r.prijs + ')');
+r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Woordjes weer uit');
 // ---------- Engels op Niveau als extra bij Taal ----------
 { const kBe = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBe.id, app: 'engels' }); gelijk(r.http, 402, 'Taal zonder Engels: geen koppelcode voor Engels');
-  r = await ouder('tB', { actie: 'extra', module: 'engels', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Engels: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'engels', aan: true }); ok(r.ok && r.prijs === '58.00', 'Taal per jaar + Engels: €58 (kreeg ' + r.prijs + ')');
   gelijk((await abVan(B)).extra, ['engels'], 'Engels staat in het abonnement');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBe.id, app: 'engels' }); ok(r.ok && r.link.startsWith('https://engelsopniveau.nl?koppel='), 'koppellink naar engelsopniveau.nl');
   const codeE = r.code;
@@ -432,83 +432,83 @@ r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.
   r = await app('engels', { actie: 'sync2', id: kBe.id, code: tokE, staat: { v: 2, upd: 3, niv: 7, aantal: 40, week: { '2026-W49': 900 } } }, '10.0.0.2', 'https://engelsopniveau.nl'); ok(r.ok && r.toegang.ok, 'Engels sync');
   gelijk((await q("select (staat->>'niv')::int niv from public.voortgang where kind_id = $1 and app = 'engels'", [kBe.id]))[0].niv, 7, 'voortgang Engels opgeslagen');
   r = await app('engels', { actie: 'sync2', id: kBe.id, code: tokE, staat: { upd: 4 } }, '10.0.0.2', 'https://kwaadaardig.example'); gelijk(r.http, 403, 'Engels vanaf vreemde website geweigerd');
-  r = await ouder('tB', { actie: 'extra', module: 'engels', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Engels weer uit');
+  r = await ouder('tB', { actie: 'extra', module: 'engels', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Engels weer uit');
   r = await app('engels', { actie: 'sync2', id: kBe.id, code: tokE, staat: { upd: 5 } }, '10.0.0.2', 'https://engelsopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Engels: app hoort het');
   // weer opruimen, zodat de telling bij het verwijderen van account A verderop klopt
   await q('delete from public.voortgang where kind_id = $1', [kBe.id]); await q('delete from public.apparaten where kind_id = $1', [kBe.id]); }
 // ---------- Geschiedenis op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
 { const kBg = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBg.id, app: 'geschiedenis' }); gelijk(r.http, 402, 'Taal zonder Geschiedenis: geen koppelcode voor Geschiedenis');
-  r = await ouder('tB', { actie: 'extra', module: 'geschiedenis', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Geschiedenis: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'geschiedenis', aan: true }); ok(r.ok && r.prijs === '58.00', 'Taal per jaar + Geschiedenis: €58 (kreeg ' + r.prijs + ')');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBg.id, app: 'geschiedenis' }); ok(r.ok && r.link.startsWith('https://geschiedenisopniveau.nl?koppel='), 'koppellink naar geschiedenisopniveau.nl');
   r = await app('geschiedenis', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://geschiedenisopniveau.nl'); ok(r.ok && r.toegang.ok, 'Geschiedenis-app gekoppeld');
   const tokG = r.code;
   r = await app('geschiedenis', { actie: 'sync2', id: kBg.id, code: tokG, staat: { v: 2, upd: 3, niv: 5, aantal: 30, week: { '2026-W49': 600 } }, events: [{ t: 'fout', eid: 'g1', niveau: 5, domein: 'C', leerdoel: 'C.12', opgave: 'x', type: 'mc' }] }, '10.0.0.2', 'https://geschiedenisopniveau.nl'); ok(r.ok && r.toegang.ok, 'Geschiedenis sync');
   gelijk((await q("select (staat->>'niv')::int niv from public.voortgang where kind_id = $1 and app = 'geschiedenis'", [kBg.id]))[0].niv, 5, 'voortgang Geschiedenis opgeslagen');
-  r = await ouder('tB', { actie: 'extra', module: 'geschiedenis', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Geschiedenis weer uit');
+  r = await ouder('tB', { actie: 'extra', module: 'geschiedenis', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Geschiedenis weer uit');
   r = await app('geschiedenis', { actie: 'sync2', id: kBg.id, code: tokG, staat: { upd: 5 } }, '10.0.0.2', 'https://geschiedenisopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Geschiedenis: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBg.id]); await q('delete from public.voortgang where kind_id = $1', [kBg.id]); await q('delete from public.apparaten where kind_id = $1', [kBg.id]); }
 // ---------- Topo op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
 { const kBt = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBt.id, app: 'topo' }); gelijk(r.http, 402, 'Taal zonder Topo: geen koppelcode voor Topo');
-  r = await ouder('tB', { actie: 'extra', module: 'topo', aan: true }); ok(r.ok && r.prijs === '35.00', 'Taal per jaar + Topo: €35 met staffel (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'topo', aan: true }); ok(r.ok && r.prijs === '39.00', 'Taal per jaar + Topo: €39 met staffel (kreeg ' + r.prijs + ')');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBt.id, app: 'topo' }); ok(r.ok && r.link.startsWith('https://topoopniveau.nl?koppel='), 'koppellink naar topoopniveau.nl');
   r = await app('topo', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://topoopniveau.nl'); ok(r.ok && r.toegang.ok, 'Topo-app gekoppeld');
   const tokT = r.code;
   r = await app('topo', { actie: 'sync2', id: kBt.id, code: tokT, staat: { v: 1, upd: 3, pt: 120, w: { 'prov:drenthe': { g: 2, f: 0, r: 2 } } }, events: [{ t: 'fout', eid: 't1', niveau: 1, domein: 'nl', leerdoel: 'prov:drenthe', opgave: 'Drenthe', type: 'aan' }] }, '10.0.0.2', 'https://topoopniveau.nl'); ok(r.ok && r.toegang.ok, 'Topo sync');
   gelijk((await q("select (staat->>'pt')::int pt from public.voortgang where kind_id = $1 and app = 'topo'", [kBt.id]))[0].pt, 120, 'voortgang Topo opgeslagen');
-  r = await ouder('tB', { actie: 'extra', module: 'topo', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Topo weer uit');
+  r = await ouder('tB', { actie: 'extra', module: 'topo', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Topo weer uit');
   r = await app('topo', { actie: 'sync2', id: kBt.id, code: tokT, staat: { upd: 5 } }, '10.0.0.2', 'https://topoopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Topo: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBt.id]); await q('delete from public.voortgang where kind_id = $1', [kBt.id]); await q('delete from public.apparaten where kind_id = $1', [kBt.id]); }
 // ---------- Verkeer op Niveau als extra bij Taal (geen eigen server) ----------
 { const kBv = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBv.id, app: 'verkeer' }); gelijk(r.http, 402, 'Taal zonder Verkeer: geen koppelcode voor Verkeer');
-  r = await ouder('tB', { actie: 'extra', module: 'verkeer', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Verkeer: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'verkeer', aan: true }); ok(r.ok && r.prijs === '58.00', 'Taal per jaar + Verkeer: €58 (kreeg ' + r.prijs + ')');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBv.id, app: 'verkeer' }); ok(r.ok && r.link.startsWith('https://verkeeropniveau.nl?koppel='), 'koppellink naar de Verkeer-app');
   r = await app('verkeer', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://taalenrekenenopniveau.nl'); ok(r.ok && r.toegang.ok, 'Verkeer-app gekoppeld');
   const tokV = r.code;
   r = await app('verkeer', { actie: 'sync2', id: kBv.id, code: tokV, staat: { v: 1, upd: 3, pt: 90, w: { '3V1-v1': { g: 2, f: 0, r: 2 } } }, events: [{ t: 'antw', eid: 'v1', id: '3V1-v1', goed: true }] }, '10.0.0.2', 'https://taalenrekenenopniveau.nl'); ok(r.ok && r.toegang.ok, 'Verkeer sync');
   gelijk((await q("select (staat->>'pt')::int pt from public.voortgang where kind_id = $1 and app = 'verkeer'", [kBv.id]))[0].pt, 90, 'voortgang Verkeer opgeslagen');
-  r = await ouder('tB', { actie: 'extra', module: 'verkeer', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Verkeer weer uit');
+  r = await ouder('tB', { actie: 'extra', module: 'verkeer', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Verkeer weer uit');
   r = await app('verkeer', { actie: 'sync2', id: kBv.id, code: tokV, staat: { upd: 5 } }, '10.0.0.2', 'https://taalenrekenenopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Verkeer: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBv.id]); await q('delete from public.voortgang where kind_id = $1', [kBv.id]); await q('delete from public.apparaten where kind_id = $1', [kBv.id]); }
 
 // ---------- Typen op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
 { const kBy = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBy.id, app: 'typen' }); gelijk(r.http, 402, 'Taal zonder Typen: geen koppelcode voor Typen');
-  r = await ouder('tB', { actie: 'extra', module: 'typen', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Typen: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'typen', aan: true }); ok(r.ok && r.prijs === '58.00', 'Taal per jaar + Typen: €58 (kreeg ' + r.prijs + ')');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBy.id, app: 'typen' }); ok(r.ok && r.link.startsWith('https://typenopniveau.nl?koppel='), 'koppellink naar typenopniveau.nl');
   r = await app('typen', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://typenopniveau.nl'); ok(r.ok && r.toegang.ok, 'Typen-app gekoppeld');
   const tokY = r.code;
   r = await app('typen', { actie: 'sync2', id: kBy.id, code: tokY, staat: { v: 1, upd: 3, pt: 80, les: { l1: { ok: true, st: 2, apm: 31, nk: 96, n: 1 } } }, events: [{ t: 'item', eid: 'y1', soort: 'les', goed: true, sec: 45, apm: 31, nk: 96 }] }, '10.0.0.2', 'https://typenopniveau.nl'); ok(r.ok && r.toegang.ok, 'Typen sync');
   gelijk((await q("select (staat->>'pt')::int pt from public.voortgang where kind_id = $1 and app = 'typen'", [kBy.id]))[0].pt, 80, 'voortgang Typen opgeslagen');
-  r = await ouder('tB', { actie: 'extra', module: 'typen', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Typen weer uit');
+  r = await ouder('tB', { actie: 'extra', module: 'typen', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Typen weer uit');
   r = await app('typen', { actie: 'sync2', id: kBy.id, code: tokY, staat: { upd: 5 } }, '10.0.0.2', 'https://typenopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Typen: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBy.id]); await q('delete from public.voortgang where kind_id = $1', [kBy.id]); await q('delete from public.apparaten where kind_id = $1', [kBy.id]); }
 
 // ---------- Natuur & Techniek op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
 { const kBn = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBn.id, app: 'natuur' }); gelijk(r.http, 402, 'Taal zonder Natuur: geen koppelcode voor Natuur');
-  r = await ouder('tB', { actie: 'extra', module: 'natuur', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Natuur: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'natuur', aan: true }); ok(r.ok && r.prijs === '58.00', 'Taal per jaar + Natuur: €58 (kreeg ' + r.prijs + ')');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBn.id, app: 'natuur' }); ok(r.ok && r.link.startsWith('https://natuurentechniekopniveau.nl?koppel='), 'koppellink naar natuurentechniekopniveau.nl');
   r = await app('natuur', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://natuurentechniekopniveau.nl'); ok(r.ok && r.toegang.ok, 'Natuur-app gekoppeld');
   const tokN = r.code;
   r = await app('natuur', { actie: 'sync2', id: kBn.id, code: tokN, staat: { ver: 2, upd: 3, niv: 4, pt: 80, ld: { 'M4.lichaam': { b: 60, n: 3 } } }, events: [{ t: 'item', eid: 'n1', ld: 'M4.lichaam', goed: true, sec: 12 }] }, '10.0.0.2', 'https://natuurentechniekopniveau.nl'); ok(r.ok && r.toegang.ok, 'Natuur sync');
   gelijk((await q("select (staat->>'pt')::int pt from public.voortgang where kind_id = $1 and app = 'natuur'", [kBn.id]))[0].pt, 80, 'voortgang Natuur opgeslagen');
-  r = await ouder('tB', { actie: 'extra', module: 'natuur', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Natuur weer uit');
+  r = await ouder('tB', { actie: 'extra', module: 'natuur', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Natuur weer uit');
   r = await app('natuur', { actie: 'sync2', id: kBn.id, code: tokN, staat: { upd: 5 } }, '10.0.0.2', 'https://natuurentechniekopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Natuur: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBn.id]); await q('delete from public.voortgang where kind_id = $1', [kBn.id]); await q('delete from public.apparaten where kind_id = $1', [kBn.id]); }
 
 // ---------- Burgerschap op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
 { const kBb = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBb.id, app: 'burgerschap' }); gelijk(r.http, 402, 'Taal zonder Burgerschap: geen koppelcode voor Burgerschap');
-  r = await ouder('tB', { actie: 'extra', module: 'burgerschap', aan: true }); ok(r.ok && r.prijs === '40.00', 'Taal per jaar + Burgerschap: €40 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'burgerschap', aan: true }); ok(r.ok && r.prijs === '58.00', 'Taal per jaar + Burgerschap: €58 (kreeg ' + r.prijs + ')');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBb.id, app: 'burgerschap' }); ok(r.ok && r.link.startsWith('https://burgerschapopniveau.nl?koppel='), 'koppellink naar burgerschapopniveau.nl');
   r = await app('burgerschap', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://burgerschapopniveau.nl'); ok(r.ok && r.toegang.ok, 'Burgerschap-app gekoppeld');
   const tokB = r.code;
   r = await app('burgerschap', { actie: 'sync2', id: kBb.id, code: tokB, staat: { v: 1, upd: 3, pt: 80, niv: 7, ld: { 'grondrechten.7': { b: 90, n: 4 } } }, events: [{ t: 'item', eid: 'b1', ld: 'grondrechten.7', goed: true, sec: 12 }] }, '10.0.0.2', 'https://burgerschapopniveau.nl'); ok(r.ok && r.toegang.ok, 'Burgerschap sync');
   gelijk((await q("select (staat->>'pt')::int pt from public.voortgang where kind_id = $1 and app = 'burgerschap'", [kBb.id]))[0].pt, 80, 'voortgang Burgerschap opgeslagen');
-  r = await ouder('tB', { actie: 'extra', module: 'burgerschap', aan: false }); ok(r.ok && r.prijs === '20.00', 'B: Burgerschap weer uit');
+  r = await ouder('tB', { actie: 'extra', module: 'burgerschap', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Burgerschap weer uit');
   r = await app('burgerschap', { actie: 'sync2', id: kBb.id, code: tokB, staat: { upd: 5 } }, '10.0.0.2', 'https://burgerschapopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Burgerschap: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBb.id]); await q('delete from public.voortgang where kind_id = $1', [kBb.id]); await q('delete from public.apparaten where kind_id = $1', [kBb.id]); }
 
@@ -529,28 +529,28 @@ r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [] }); 
 const subA = (await abVan(A)).mollie_abonnement, klantA = (await q('select mollie_klant from public.ouders where id = $1', [A]))[0].mollie_klant;
 NU = new Date(+NU + 9 * 864e5);
 ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'dag 9: incasso loopt nog, toegang blijft');
-M.betalingen.tr_termijn01 = { id: 'tr_termijn01', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '4.00' }, paidAt: NU.toISOString() };
+M.betalingen.tr_termijn01 = { id: 'tr_termijn01', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '5.95' }, paidAt: NU.toISOString() };
 await hook('tr_termijn01');
 ab = await abVan(A); gelijk(ab.status, 'actief', 'eerste termijn betaald: actief');
 gelijk(ab.betaald_tot.toISOString().slice(0, 10), plusMaanden(ab.proef_eind, 1).toISOString().slice(0, 10), 'betaald tot proefeinde + 1 maand');
 await hook('tr_termijn01'); gelijk((await abVan(A)).betaald_tot.toISOString(), ab.betaald_tot.toISOString(), 'herhaalde webhook verlengt niet dubbel');
 M.betalingen.tr_termijn02 = { id: 'tr_termijn02', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '0.50' } };
 await hook('tr_termijn02'); gelijk((await abVan(A)).betaald_tot.toISOString(), ab.betaald_tot.toISOString(), 'termijn met verkeerd bedrag verlengt niet');
-M.betalingen.tr_termijn03 = { id: 'tr_termijn03', status: 'failed', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '4.00' } };
+M.betalingen.tr_termijn03 = { id: 'tr_termijn03', status: 'failed', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '5.95' } };
 await hook('tr_termijn03'); gelijk((await abVan(A)).status, 'achterstand', 'mislukte incasso: achterstand');
 NU = new Date(+ab.betaald_tot + 3 * 864e5); ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'achterstand: nog 7 dagen toegang');
 NU = new Date(+ab.betaald_tot + 8 * 864e5); ok(!(await ouder('tA', { actie: 'status' })).toegang.ok, 'achterstand: daarna dicht');
 r = await ouder('tA', { actie: 'koppelcode', kind: kA.id, app: 'rekenen' }); gelijk(r.http, 402, 'geen koppelcode zonder toegang');
 r = await app('taal', { actie: 'sync2', id: kA.id, code: tokTaal, staat: { niv: 3, upd: 9 }, events: [{ eid: 'x9' }] }, '10.0.0.1', 'https://taal-op-niveau.nl');
 ok(r.ok && !r.toegang.ok && r.verwerkt.length === 0, 'zonder toegang: app hoort het, niets opgeslagen, events blijven op het apparaat');
-M.betalingen.tr_termijn04 = { id: 'tr_termijn04', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '4.00' }, paidAt: NU.toISOString() };
+M.betalingen.tr_termijn04 = { id: 'tr_termijn04', status: 'paid', sequenceType: 'recurring', subscriptionId: subA, customerId: klantA, amount: { currency: 'EUR', value: '5.95' }, paidAt: NU.toISOString() };
 await hook('tr_termijn04'); ok((await ouder('tA', { actie: 'status' })).toegang.ok && (await abVan(A)).status === 'actief', 'na betaling weer open');
 M.betalingen.tr_termijn04.amountChargedBack = { currency: 'EUR', value: '3.00' };
 await hook('tr_termijn04'); gelijk((await abVan(A)).status, 'achterstand', 'teruggeboekte incasso: achterstand');
 // achterstand: ouder betaalt zelf opnieuw met iDEAL; de oude incasso stopt, er komt een nieuw abonnement
 r = await ouder('tA', { actie: 'start', pakket: 'combi', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
 ok(r.ok && M.gestopt.includes(subA) && (await abVan(A)).mollie_abonnement === null && (await abVan(A)).status === 'achterstand', 'achterstand: opnieuw betalen kan, oude incasso gestopt');
-{ const pX = Object.values(M.betalingen).at(-1); gelijk(pX.amount.value, '4.00', 'opnieuw betalen: volle maand, geen proef');
+{ const pX = Object.values(M.betalingen).at(-1); gelijk(pX.amount.value, '5.95', 'opnieuw betalen: volle maand, geen proef');
   Object.assign(pX, { status: 'paid', paidAt: NU.toISOString() }); await hook(pX.id);
   const abX = await abVan(A); ok(abX.status === 'actief' && abX.mollie_abonnement && abX.mollie_abonnement !== subA && +abX.betaald_tot > +NU, 'na opnieuw betalen: actief met nieuw abonnement');
   ok((await ouder('tA', { actie: 'status' })).toegang.ok, 'na opnieuw betalen: kinderen kunnen weer oefenen'); }
@@ -570,8 +570,8 @@ r = await ouder('tA', { actie: 'export' }); ok(r.export.kinderen[0].voortgang.le
 r = await ouder('tA', { actie: 'verwijderen', bevestig: 'ja' }); ok(!r.ok, 'verwijderen vraagt bevestiging');
 const betalingenA = (await q('select count(*)::int n from public.betalingen where ouder_id = $1', [A]))[0].n;
 // een incasso die al onderweg is (nog te annuleren) en een die niet meer te annuleren is
-M.betalingen.tr_onderweg = { id: 'tr_onderweg', customerId: klantA, subscriptionId: subA, status: 'pending', isCancelable: true, sequenceType: 'recurring', amount: { currency: 'EUR', value: '4.00' } };
-M.betalingen.tr_laat0001 = { id: 'tr_laat0001', customerId: klantA, subscriptionId: subA, status: 'pending', isCancelable: false, sequenceType: 'recurring', amount: { currency: 'EUR', value: '4.00' } };
+M.betalingen.tr_onderweg = { id: 'tr_onderweg', customerId: klantA, subscriptionId: subA, status: 'pending', isCancelable: true, sequenceType: 'recurring', amount: { currency: 'EUR', value: '5.95' } };
+M.betalingen.tr_laat0001 = { id: 'tr_laat0001', customerId: klantA, subscriptionId: subA, status: 'pending', isCancelable: false, sequenceType: 'recurring', amount: { currency: 'EUR', value: '5.95' } };
 r = await ouder('tA', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); ok(r.ok, 'account A verwijderd');
 gelijk((await q('select count(*)::int n from public.kinderen where ouder_id = $1', [A]))[0].n, 0, 'kinderen weg');
 gelijk((await q('select count(*)::int n from public.voortgang'))[0].n, 0, 'voortgang weg');
@@ -581,13 +581,13 @@ gelijk((await q('select count(*)::int n from public.betalingen where ouder_id is
 ok(M.gestopt.includes(subA) && M.mandatenIn.length === 1, 'Mollie-abonnement gestopt en mandaat ingetrokken');
 ok((M.geannuleerd || []).includes('tr_onderweg') && !(M.geannuleerd || []).includes('tr_laat0001'), 'verwijderen: incasso die al onderweg is wordt geannuleerd');
 M.betalingen.tr_laat0001.status = 'paid'; await hook('tr_laat0001');
-ok(M.terug.some(t => t.betaling === 'tr_laat0001' && t.bedrag === '4.00'), 'verwijderen: incasso die toch binnenkomt wordt helemaal terugbetaald');
+ok(M.terug.some(t => t.betaling === 'tr_laat0001' && t.bedrag === '5.95'), 'verwijderen: incasso die toch binnenkomt wordt helemaal terugbetaald');
 await hook('tr_laat0001'); gelijk(M.terug.filter(t => t.betaling === 'tr_laat0001').length, 1, 'webhook twee keer: maar één keer terugbetaald');
 // zelfde e-mailadres, nieuw account: geen tweede proef
 const A2 = await nieuweGebruiker('anna@voorbeeld.nl'); tokens.tA2 = { id: A2, email: 'Anna@Voorbeeld.nl ' };
 r = await ouder('tA2', { actie: 'status' }); ok(!r.proefMogelijk, 'geen nieuwe proef voor hetzelfde e-mailadres');
 await ouder('tA2', { actie: 'start', pakket: 'rekenen', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
-gelijk(Object.values(M.betalingen).at(-1).amount.value, '2.50', 'zonder proef: eerste betaling is de volle maand (€2,50)');
+gelijk(Object.values(M.betalingen).at(-1).amount.value, '3.95', 'zonder proef: eerste betaling is de volle maand (€3,95)');
 ok(!JSON.stringify(await q('select * from prive.proef_gebruikt')).includes('anna'), 'e-mailadres alleen als hash bewaard');
 
 // =====================================================================

@@ -32,7 +32,7 @@ async function nieuweOuder({ plan = 'maand', aangemeld, status = 'actief', tot, 
   const t = 't' + (++n), id = (await q('insert into auth.users(email) values ($1) returning id', [t + '@voorbeeld.nl']))[0].id;
   tokens[t] = { id, email: t + '@voorbeeld.nl' };
   await q('insert into public.ouders(id, mollie_klant) values ($1,$2) on conflict (id) do update set mollie_klant = $2', [id, 'cst_' + t]);
-  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, mollie_abonnement, bedrag) values ($1,'combi',$2,$3,$4,$5,'4.00')", [id, plan, status, tot.toISOString(), 'sub_' + t]);
+  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, mollie_abonnement, bedrag) values ($1,'combi',$2,$3,$4,$5,'5.95')", [id, plan, status, tot.toISOString(), 'sub_' + t]);
   await q("insert into public.betalingen(mollie_id, ouder_id, soort, plan, bedrag, status, aangemaakt, betaald_op, verwerkt) values ($1,$2,'proef',$3,'0.01','paid',$4,$4,true)", ['tr_proef' + t, id, plan, aangemeld.toISOString()]);
   for (const [i, b] of betalingen.entries()) await q("insert into public.betalingen(mollie_id, ouder_id, soort, plan, bedrag, status, aangemaakt, betaald_op, verwerkt) values ($1,$2,'termijn',$3,$4,'paid',$5,$5,true)", [`tr_${t}x${i}`, id, plan, b.bedrag, b.op.toISOString()]);
   return { t, id };
@@ -51,21 +51,21 @@ gelijk(M.terug.length, 1, 'alleen de €0,01-controle terug');
 ok(!(await ouder(A.t, { actie: 'status' })).herroepenTot, 'na herroepen geen knop meer');
 
 // ---------- 2. herroepen op dag 10, maand betaald op dag 7: rest naar rato terug ----------
-const B = await nieuweOuder({ aangemeld: new Date(+NU - 10 * DAG), tot: new Date(+NU + 27 * DAG), betalingen: [{ bedrag: '4.00', op: new Date(+NU - 3 * DAG) }] });
+const B = await nieuweOuder({ aangemeld: new Date(+NU - 10 * DAG), tot: new Date(+NU + 27 * DAG), betalingen: [{ bedrag: '5.95', op: new Date(+NU - 3 * DAG) }] });
 r = await ouder(B.t, { actie: 'herroepen', bevestig: true });
 const maand = +new Date('2027-02-07T12:00:00Z') - +new Date('2027-01-07T12:00:00Z');
-const verwacht = (Math.floor(400 * (maand - 3 * DAG) / maand) / 100).toFixed(2);
+const verwacht = (Math.floor(595 * (maand - 3 * DAG) / maand) / 100).toFixed(2);
 gelijk([r.terugbetaald, M.terug.at(-1).bedrag, await terugOp('tr_' + B.t + 'x0')], [(Number(verwacht) + 0.01).toFixed(2), verwacht, verwacht], 'dag 10: naar rato terug (' + verwacht + ') plus de €0,01');
 ok(M.terug.at(-1).omschrijving.includes('herroeping'), 'omschrijving bij Mollie');
 // een incasso die nog onderweg was: komt binnen na het herroepen → helemaal terug, toegang blijft dicht
-M.betalingen.tr_laat12345 = { id: 'tr_laat12345', status: 'paid', subscriptionId: 'sub_' + B.t, customerId: 'cst_' + B.t, amount: { currency: 'EUR', value: '4.00' }, paidAt: NU.toISOString() };
+M.betalingen.tr_laat12345 = { id: 'tr_laat12345', status: 'paid', subscriptionId: 'sub_' + B.t, customerId: 'cst_' + B.t, amount: { currency: 'EUR', value: '5.95' }, paidAt: NU.toISOString() };
 await hook('tr_laat12345');
-gelijk([await terugOp('tr_laat12345'), (await ab(B.id)).status], ['4.00', 'beeindigd'], 'incasso na herroepen: helemaal terug, blijft beeindigd');
+gelijk([await terugOp('tr_laat12345'), (await ab(B.id)).status], ['5.95', 'beeindigd'], 'incasso na herroepen: helemaal terug, blijft beeindigd');
 await hook('tr_laat12345');
 gelijk(M.terug.filter(t => t.betaling === 'tr_laat12345').length, 1, 'webhook twee keer: maar één keer terugbetaald');
 
 // ---------- 3. na 14 dagen: geen herroepen meer ----------
-const C = await nieuweOuder({ aangemeld: new Date(+NU - 15 * DAG), tot: new Date(+NU + 20 * DAG), betalingen: [{ bedrag: '4.00', op: new Date(+NU - 8 * DAG) }] });
+const C = await nieuweOuder({ aangemeld: new Date(+NU - 15 * DAG), tot: new Date(+NU + 20 * DAG), betalingen: [{ bedrag: '5.95', op: new Date(+NU - 8 * DAG) }] });
 ok(!(await ouder(C.t, { actie: 'status' })).herroepenTot, 'dag 15: knop weg');
 r = await ouder(C.t, { actie: 'herroepen', bevestig: true });
 gelijk([r.http, (await ab(C.id)).status], [409, 'actief'], 'dag 15: herroepen geweigerd, abonnement loopt door');
