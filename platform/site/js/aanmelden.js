@@ -19,13 +19,30 @@
   // prijzen.js zet het aantal kinderen uit het adres (n=2) pas daarna, zonder change-event
   document.addEventListener('DOMContentLoaded', tekenRijen);
 
+  // een fout bij het veld zelf laten zien: rode rand, de uitleg eronder en de cursor erin
+  const veldFout = (el, tekst) => Object.assign(new Error(tekst), { veld: el });
+  function toonFout(err) {
+    for (const x of document.querySelectorAll('.veldmelding')) x.remove();
+    for (const x of document.querySelectorAll('.veldfout')) x.classList.remove('veldfout');
+    const el = err && err.veld;
+    if (!el) return melding(err.message, true);
+    el.classList.add('veldfout');
+    const p = document.createElement('p'); p.className = 'veldmelding'; p.setAttribute('role', 'alert'); p.textContent = err.message;
+    (el.closest('label') || el).after(p);
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); try { el.focus({ preventScroll: true }); } catch (_) {}
+    const weg = () => { el.classList.remove('veldfout'); p.remove(); el.removeEventListener('input', weg); el.removeEventListener('change', weg); };
+    el.addEventListener('input', weg); el.addEventListener('change', weg);
+  }
   function kinderen() {
-    const l = [...rijen.querySelectorAll('.kindrij')].map(r => ({ bijnaam: $('.kBijnaam', r).value.trim(), groep: $('.kGroepKeuze', r).value }));
-    for (const k of l) {
-      if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) throw new Error('Vul voor elk kind een bijnaam in van hooguit 20 tekens.');
-      if (!GROEPEN.includes(k.groep)) throw new Error(`Kies de groep of klas van ${k.bijnaam}.`);
-    }
-    if (new Set(l.map(k => k.bijnaam.toLowerCase())).size !== l.length) throw new Error('Geef elk kind een eigen bijnaam.');
+    const app = document.querySelector('input[name=kApp]');
+    if (app && !document.querySelector('input[name=kApp]:checked')) throw veldFout(app, 'Kies eerst minstens één app.');
+    const r = [...rijen.querySelectorAll('.kindrij')], l = r.map(x => ({ bijnaam: $('.kBijnaam', x).value.trim(), groep: $('.kGroepKeuze', x).value }));
+    l.forEach((k, i) => {
+      if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) throw veldFout($('.kBijnaam', r[i]), k.bijnaam ? 'Een bijnaam is hooguit 20 tekens, zonder tekens als < en >.' : 'Vul een bijnaam in, bijvoorbeeld Vos.');
+      if (!GROEPEN.includes(k.groep)) throw veldFout($('.kGroepKeuze', r[i]), `Kies de groep of klas van ${k.bijnaam}.`);
+    });
+    const namen = l.map(k => k.bijnaam.toLowerCase()), dubbel = namen.findIndex((n, i) => namen.indexOf(n) !== i);
+    if (dubbel >= 0) throw veldFout($('.kBijnaam', r[dubbel]), 'Geef elk kind een eigen bijnaam.');
     return l;
   }
   // account maken (of hetzelfde account opnieuw gebruiken als iDEAL eerder werd afgebroken) en kinderen toevoegen
@@ -49,9 +66,10 @@
     $('#tGroep').innerHTML = opties;
     $('#typenKnop').onclick = async e => {
       const k = { bijnaam: $('#tBijnaam').value.trim(), groep: $('#tGroep').value };
-      if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) return melding('Vul een bijnaam in van hooguit 20 tekens.', true);
-      if (!GROEPEN.includes(k.groep)) return melding('Kies de groep of klas.', true);
-      if (!$('#tbAkkoord').checked || !$('#tbAfstand').checked) return melding('Zet eerst beide vinkjes.', true);
+      if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) return toonFout(veldFout($('#tBijnaam'), k.bijnaam ? 'Een bijnaam is hooguit 20 tekens, zonder tekens als < en >.' : 'Vul een bijnaam in, bijvoorbeeld Vos.'));
+      if (!GROEPEN.includes(k.groep)) return toonFout(veldFout($('#tGroep'), 'Kies de groep of klas.'));
+      if (!$('#tbAkkoord').checked) return toonFout(veldFout($('#tbAkkoord'), 'Zet hier een vinkje om verder te gaan.'));
+      if (!$('#tbAfstand').checked) return toonFout(veldFout($('#tbAfstand'), 'Zet hier een vinkje om verder te gaan.'));
       const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
       try {
         const st = await accountEnKinderen([k]);
@@ -64,7 +82,7 @@
   }
   // stap 1 → 2
   $('#naarUitleg').onclick = () => {
-    let l; try { l = kinderen(); } catch (e) { return melding(e.message, true); }
+    let l; try { l = kinderen(); } catch (e) { return toonFout(e); }
     const keuze = $('#keuzeTekst').textContent, totaal = $('#totaal').textContent;
     $('#betaalSamenvatting').innerHTML = `${esc(keuze)}<br>Voor: <b>${l.map(k => esc(k.bijnaam)).join(', ')}</b><br>Eerste 7 dagen gratis, daarna <b>${esc(totaal)}</b>.`;
     toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapBetalen'); $('#inlog').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -73,8 +91,9 @@
 
   // stap 2: account maken, kinderen toevoegen, abonnement starten en naar iDEAL
   $('#betaalKnop').onclick = async e => {
-    if (!$('#bAkkoord').checked || !$('#bDirect').checked) return melding('Zet eerst beide vinkjes.', true);
-    let l; try { l = kinderen(); } catch (err) { return melding(err.message, true); }
+    if (!$('#bAkkoord').checked) return toonFout(veldFout($('#bAkkoord'), 'Zet hier een vinkje om verder te gaan.'));
+    if (!$('#bDirect').checked) return toonFout(veldFout($('#bDirect'), 'Zet hier een vinkje om verder te gaan.'));
+    let l; try { l = kinderen(); } catch (err) { return toonFout(err); }
     const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
     try {
       const st = await accountEnKinderen(l);

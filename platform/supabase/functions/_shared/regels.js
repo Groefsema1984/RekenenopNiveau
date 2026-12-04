@@ -18,7 +18,7 @@ export const PAKKETTEN = {
   typen:   { naam: 'Typen op Niveau', apps: ['typen'] },
   natuur:  { naam: 'Natuur & Techniek op Niveau', apps: ['natuur'] },
   burgerschap: { naam: 'Burgerschap op Niveau', apps: ['burgerschap'] },
-  // Compleet (Sander 3-12): Rekenen, Taal, Topo en Typen, alleen per jaar. Typen gaat pas open na de bedenktijd (zie TYPEN_NA_DAGEN).
+  // Compleet (Sander 3-12): Rekenen, Taal, Topo en Typen, alleen per jaar. Typen gaat sinds 4-12 meteen open (TYPEN_NA_DAGEN = 0).
   compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'topo', 'typen'] },
 };
 export const PRIJZEN = {
@@ -35,8 +35,9 @@ export const PRIJZEN = {
   burgerschap: { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
   compleet: { jaar: '50.00' },                     // alleen per jaar
 };
-// in het pakket Compleet gaat Typen pas zo veel dagen na het aanmelden open (na de bedenktijd)
-export const TYPEN_NA_DAGEN = 14;
+// in het pakket Compleet gaat Typen zo veel dagen na het aanmelden open. Sander 4-12: meteen (0), net als de andere apps;
+// herroepen binnen 14 dagen blijft kunnen, de ouder betaalt dan naar rato voor de dagen na de proefweek.
+export const TYPEN_NA_DAGEN = 0;
 // Extra modules: bij een pakket bij te nemen, prijs per kind bovenop het pakket (dezelfde gezinskorting).
 // Woordjes, Engels, Geschiedenis, Topo, Verkeer, Typen, Natuur & Techniek en Burgerschap op Niveau kunnen ook los (pakket 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur' of 'burgerschap'); dan is die app geen extra.
 export const EXTRA = {
@@ -118,7 +119,7 @@ export function mogelijkeBedragen(pakket, plan) {
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
 export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap'];
-export const VOORWAARDEN_VERSIE = '2026-12-03c';
+export const VOORWAARDEN_VERSIE = '2026-12-04';
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;
