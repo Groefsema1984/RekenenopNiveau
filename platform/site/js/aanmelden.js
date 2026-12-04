@@ -16,6 +16,8 @@
   }
   f.addEventListener('change', e => { if (e.target.name === 'kN') tekenRijen(); });
   tekenRijen();
+  // prijzen.js zet het aantal kinderen uit het adres (n=2) pas daarna, zonder change-event
+  document.addEventListener('DOMContentLoaded', tekenRijen);
 
   function kinderen() {
     const l = [...rijen.querySelectorAll('.kindrij')].map(r => ({ bijnaam: $('.kBijnaam', r).value.trim(), groep: $('.kGroepKeuze', r).value }));

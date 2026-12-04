@@ -80,6 +80,9 @@ try {
   await page.uncheck('input[name=kExtra][value=engels]'); await page.check('input[name=kExtra][value=woordjes]');
   ok(await page.isHidden('#email') && !(await page.textContent('#aanmeldUitleg')).includes('e-mailadres in'), 'aanmelden vraagt geen e-mailadres');
   // stap 1: per kind een bijnaam en groep
+  await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=taal&plan=jaar&n=3'); await page.waitForSelector('#kindRijen .kindrij');
+  ok((await page.$$('#kindRijen .kindrij')).length === 3, 'n=3 uit het adres: drie rijen');
+  await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=taal&plan=jaar&n=1&extra=woordjes'); await page.waitForSelector('#kindRijen .kindrij');
   await page.click('#naarUitleg'); await page.waitForSelector('.melding');
   ok((await page.textContent('.melding')).includes('bijnaam') && await page.isHidden('#stapBetalen'), 'zonder bijnaam niet verder');
   await page.click('input[name=kN][value="2"] + span');
@@ -87,7 +90,7 @@ try {
   const rij = await page.$$('#kindRijen .kindrij');
   await (await rij[0].$('.kBijnaam')).fill('Mila'); await (await rij[0].$('.kGroepKeuze')).selectOption('groep 5');
   await (await rij[1].$('.kBijnaam')).fill('mila'); await (await rij[1].$('.kGroepKeuze')).selectOption('groep 3');
-  await page.click('#naarUitleg'); await page.waitForFunction(() => /eigen bijnaam/.test(document.querySelector('.melding').textContent));
+  await page.click('#naarUitleg'); await page.waitForSelector('.melding:has-text("eigen bijnaam")');
   ok(true, 'twee keer dezelfde bijnaam: melding');
   await (await rij[1].$('.kBijnaam')).fill('Tim');
   await page.click('#naarUitleg'); await page.waitForSelector('#stapBetalen:not(.verborgen)');
@@ -95,7 +98,7 @@ try {
   ok(uitleg.includes('Geen e-mailadres') && uitleg.includes('bankrekening') && uitleg.includes('€0,01') && uitleg.includes('één keer per bankrekening') && uitleg.includes('Mila, Tim'), 'stap 2: uitleg zonder e-mail, €0,01, waarschuwing gratis week, samenvatting');
   ok(await page.isHidden('#kiesStap'), 'stap 1 is weg in stap 2');
   // stap 2: zonder vinkjes niet betalen
-  await page.click('#betaalKnop'); await page.waitForFunction(() => /vinkjes/.test(document.querySelector('.melding').textContent));
+  await page.click('#betaalKnop'); await page.waitForSelector('.melding:has-text("vinkjes")');
   ok(!(st.acties || []).includes('account_maken'), 'zonder vinkjes geen account en geen betaling');
   await page.check('#bAkkoord'); await page.check('#bDirect');
   await Promise.all([page.waitForURL(/mollie\.com/), page.click('#betaalKnop')]);
