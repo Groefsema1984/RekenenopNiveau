@@ -4,15 +4,15 @@
 // Leerlingen die al ingelogd zijn gaan meteen naar hun dashboard; een schoollink (/dekerkuil) opent meteen het inlogscherm van de school.
 // Vaste opbouw van elke vakpagina (zelfde in Rekenen, Taal en Topo; keuze Sander 2-12, "format A"):
 // kop zoals op-niveau.nl · hero · filmpje · wat oefent uw kind · zo werkt het (4 vaste kaarten) · zo ziet het eruit (6)
-// · voor wie en welke niveaus · aan de slag (alles via op-niveau.nl) · ook Op Niveau (de andere twee vakken) · voettekst.
+// · voor wie en welke niveaus · aan de slag (alles via op-niveau.nl) · ook Op Niveau (de andere vakken) · voettekst.
 // Alleen het VP-blok hieronder verschilt per vak. Aanmelden, prijzen, ouderportaal, scholen, contact en privacy staan op op-niveau.nl.
 const VP = {
   app: 'Rekenen op Niveau', vak: 'rekenen',
   basis: 'https://op-niveau.nl/',
   doelgroep: 'groep 3 tot en met 6 vwo',
   kop: 'Rekenen oefenen op precies het goede niveau',
-  intro: 'Rekenen op Niveau is een online oefenprogramma voor groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is, met uitleg bij elke fout.',
-  usp: ['Op het eigen niveau', 'Uitleg bij elke fout', 'Klaar voor de rekentoets'],
+  intro: 'Rekenen op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is: uitdagend, maar nooit te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
+  usp: ['Groeit mee', 'Leren van fouten', 'Blijvend onthouden', 'Klaar voor de rekentoets'],
   film: { src: 'demo/uitleg-v4.mp4', poster: 'demo/poster-v5.jpg', tekst: 'Zo werkt Rekenen op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [
     ['Getallen', 'Tellen, splitsen, optellen en aftrekken, tafels, delen en cijferen. Later negatieve getallen, machten en wortels.'],
@@ -21,10 +21,10 @@ const VP = {
     ['Verbanden', 'Tabellen, grafieken en diagrammen lezen en maken, tot formules en verbanden in het voortgezet onderwijs.']
   ],
   werkt: [
-    'Een korte instaptoets bepaalt waar uw kind begint. Gaat het goed, dan worden de opgaven moeilijker; gaat het mis, dan makkelijker.',
+    'Een korte instaptoets bepaalt waar uw kind begint. Gaat het goed, dan worden de opgaven moeilijker; gaat het mis, dan makkelijker. Een niveau is pas gehaald na een niveautoets.',
     'Bij een fout krijgt uw kind eerst een hint die past bij de denkfout, bijvoorbeeld bij breuken. Daarna volgt uitleg stap voor stap en meteen een vergelijkbare opgave.',
-    'Wat geleerd is, komt na een paar dagen, een week en een maand terug. Fouten gaan naar de foutenbank en worden later opnieuw geoefend.',
-    'Een niveau is pas gehaald na een niveautoets. Voor groep 7 en 8 zijn er oefentoetsen voor de doorstroomtoets, in het voortgezet onderwijs voor 1F, 2F en 3F.'
+    'Wat uw kind beheerst, komt terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Fouten gaan naar de foutenbank en komen later opnieuw.',
+    'Per onderdeel ziet uw kind hoe ver het is. Voor groep 7 en 8 zijn er oefentoetsen voor de doorstroomtoets, in het voortgezet onderwijs voor 1F, 2F en 3F.'
   ],
   schermen: [
     ['instaptoets', 'Korte instaptoets', 'De toets past zich aan: na een fout komt een makkelijkere opgave, na twee goede een moeilijkere.'],
@@ -32,22 +32,23 @@ const VP = {
     ['hint', 'Hulp bij een fout', 'Eerst een hint bij de denkfout, daarna uitleg stap voor stap.'],
     ['oefentoets', 'Oefentoetsen', 'Oefenen voor de doorstroomtoets in groep 8 en voor de rekentoets 1F, 2F en 3F.'],
     ['ouders', 'Meekijken als ouder', 'Hoeveel er is geoefend, wat goed gaat en wat nog moeite kost, met een tip voor thuis.'],
-    ['niveaus', 'Twaalf niveaus', 'Van tellen in groep 3 tot het eindniveau van het vwo. Iedereen gaat in zijn eigen tempo omhoog.']
+    ['niveaus', 'Twaalf niveaus', 'Van tellen in groep 3 tot het eindniveau van het vwo. Elk kind gaat in zijn eigen tempo omhoog.']
   ],
   niveaus: 'Twaalf niveaus, van de eerste sommen in groep 3 tot het eindniveau van 6 vwo. Uw kind begint op het niveau dat past, niet op het niveau van de klas.'
 };
-// De drie vakken, in dezelfde volgorde en met dezelfde tekst als op op-niveau.nl
+// De vier vakken, in dezelfde volgorde en met dezelfde tekst als op op-niveau.nl
 const VP_VAKKEN = [
   ['rekenen', 'Rekenen op Niveau', 'Groep 3 tot en met 6 vwo', 'Getallen, verhoudingen, meten en meetkunde, verbanden.', 'https://rekenenopniveau.nl/'],
   ['taal', 'Taal op Niveau', 'Groep 3 tot en met 6 vwo', 'Lezen, woordenschat, spelling en grammatica, met voorleesknop.', 'https://taal-op-niveau.nl/'],
-  ['topo', 'Topo op Niveau', 'Groep 4 tot en met de brugklas', 'Nederland, Europa en de wereld op een echte kaart.', 'https://topoopniveau.nl/']
+  ['topo', 'Topo op Niveau', 'Groep 4 tot en met de brugklas', 'Nederland, Europa en de wereld op een echte kaart.', 'https://topoopniveau.nl/'],
+  ['typen', 'Typen op Niveau', 'Groep 5 tot volwassen', 'Blind typen met tien vingers, tot het typdiploma.', 'https://typenopniveau.nl/']
 ];
 // Vier vaste kaarten "Zo werkt het" (koppen en iconen zijn in elk vak gelijk)
 const VP_WERKT = [
-  ['Op het eigen niveau', '<path d="M4 18h4v-4h4v-4h4V6h4"/><path d="M16 6h4v4"/>'],
-  ['Uitleg bij elke fout', '<path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/>'],
-  ['Slim herhalen', '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>'],
-  ['Toetsen', '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4.5"/>']
+  ['Groeit met uw kind mee', '<path d="M4 18h4v-4h4v-4h4V6h4"/><path d="M16 6h4v4"/>'],
+  ['Leren van fouten', '<path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/>'],
+  ['Blijvend onthouden', '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>'],
+  ['Zelf zien dat je groeit', '<path d="M4 20h16"/><path d="M7 16v-3M12 16V9M17 16V5"/>']
 ];
 const vpIcoon = d => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 
