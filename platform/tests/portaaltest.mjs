@@ -9,7 +9,7 @@ const SB = 'https://test.supabase.co';
 const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: '', aud: 'authenticated', role: 'authenticated' };
 const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456-789A' };
 const st = { kinderen: [], abonnement: null, toegang: { ok: false }, proefMogelijk: true, verzoeken: [] };
-const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' }, compleet: { jaar: '50.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], voorwaarden: '2026-12-01b' });
+const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '2.50', jaar: '20.00' }, taal: { maand: '2.50', jaar: '20.00' }, combi: { maand: '4.00', jaar: '35.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' }, compleet: { jaar: '50.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], herroepenTot: st.herroepenTot, voorwaarden: '2026-12-01b' });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
@@ -33,6 +33,7 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'nieuwe_codes') return json(Object.assign({ ok: true }, CODES));
     if (d.actie === 'weekoverzicht') return json({ ok: true, kinderen: st.kinderen.map(k => ({ id: k.id, bijnaam: k.bijnaam, apps: [{ app: 'rekenen', cijfers: { opgaven: 40, goed: 30, pGoed: 75, minuten: 25, dagen: 3, niveau: 6, gehaald: [] } }] })) });
     if (d.actie === 'status') return json(status());
+    if (d.actie === 'export') return json({ ok: true, export: { gemaakt: new Date().toISOString(), account: { aangemaakt: '2026-12-04', voorwaarden_akkoord: '2026-12-04', proef_gebruikt: true, mollie_klant: 'cst_test' }, abonnement: st.abonnement, betalingen: [{ bedrag: '0.01', status: 'paid', aangemaakt: '2026-12-04', betaald_op: '2026-12-04' }], kinderen: st.kinderen.map(k => ({ ...k, voortgang: [{ app: 'rekenen', bijgewerkt: '2026-12-04' }], apparaten: [], aantal_antwoorden: 12 })) } });
     if (d.actie === 'kopen') { st.koop = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/koop' }); }
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/test' }); }
     if (d.actie === 'koppellinks') { st.links = (st.links || 0) + 1; return json({ ok: true, verloopt: Date.now() + 6048e5, kinderen: st.kinderen.filter(k => !d.kind || k.id === d.kind).map(k => ({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links: [{ app: 'rekenen', code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl?koppel=ABCD-EFGH' }, { app: 'taal', code: 'JKMN-PQRS', link: 'https://taal-op-niveau.nl?koppel=JKMN-PQRS' }] })) }); }
@@ -134,6 +135,16 @@ try {
   await page.reload(); await page.waitForSelector('#koppelNu:not(.verborgen) .koppelblok');
   ok(st.links > voor, 'Topo erbij: koppelkaart terug met nieuwe links');
   st.apparaten = []; delete st.abonnement.extra; await page.reload(); await page.waitForSelector('#kinderen .kaart');
+  // proefweek: opzeggen (week afmaken) groot bovenaan, herroepen kleiner eronder met uitleg
+  st.herroepenTot = new Date(Date.now() + 14 * 864e5).toISOString(); await page.reload(); await page.waitForSelector('.stopkeuze #opzeggen');
+  ok((await page.textContent('.stopkeuze')).includes('daarna niets betalen') && (await page.textContent('#abonnement')).includes('Meteen stoppen en geld terug'), 'proefweek: Opzeggen bovenaan, herroepen apart');
+  await page.click('summary:has-text("Meteen stoppen en geld terug")'); await page.click('#herroepen'); await page.waitForSelector('dialog.vraag');
+  ok((await page.textContent('dialog.vraag')).includes('stopt vandaag') && (await page.textContent('dialog.vraag')).includes('gratis week afmaken'), 'herroepen: bevestiging zegt dat het vandaag stopt en wijst op opzeggen');
+  await page.click('#vraagNee'); ok(!(st.acties || []).includes('herroepen') && !(await page.$('dialog.vraag')), 'herroepen: "Nee, terug" doet niets');
+  delete st.herroepenTot;
+  // gegevens: leesbaar overzicht in plaats van een ruw bestand
+  await page.click('summary:has-text("bekijk welke gegevens")'); await page.click('#export'); await page.waitForSelector('#gegevensOverzicht');
+  ok((await page.textContent('#gegevensOverzicht')).includes('Mila') && (await page.textContent('#gegevensOverzicht')).includes('niet bewaard') && await page.isVisible('#gegevensPrint'), 'gegevens: leesbaar overzicht met pdf-knop');
   await page.waitForSelector('#abonnement .status.ok');
   await page.waitForSelector('#weekoverzicht h3');
   ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 minuten, 40 opgaven, 75% goed'), 'weekoverzicht in het portaal');
@@ -173,8 +184,9 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok((await page.textContent('#abonnement')).includes('na de bedenktijd van 14 dagen krijgt u het eerste jaar niet terug'), 'uitleg jaarbetaling');
   await page.click('#termijnKnop'); await page.waitForSelector('summary:has-text("Overstappen naar maandbetaling")');
   ok(st.termijnVerzoek.plan === 'jaar', 'terug naar per jaar');
-  await page.click('summary:has-text("Abonnement opzeggen")'); await page.click('#opzeggen');
-  ok((await page.textContent('#abonnement')).includes('niet terugbetaald'), 'bij opzeggen jaar: geen terugbetaling vermeld');
+  await page.click('.stopkeuze #opzeggen'); await page.waitForSelector('dialog.vraag');
+  ok((await page.textContent('dialog.vraag')).includes('oefenen gewoon door tot en met') && (await page.textContent('dialog.vraag')).includes('U betaalt niets'), 'opzeggen in de proefweek: bevestiging in gewone taal, met tot wanneer');
+  await page.click('#vraagJa');
   await page.waitForSelector('text=U heeft opgezegd');
   ok(true, 'opzeggen werkt');
   // typcursus los kopen (eenmalig €39), met afstand van de bedenktijd

@@ -105,6 +105,7 @@ T | t | Het aantal views van een filmpje is V = 200 × 2t, met t in dagen. Hoeve
 T | t | Het aantal views van een filmpje is V = 500 × 1,5t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 800 × 1,5t, met t in dagen. Hoeveel views zijn het na 6 dagen? Rond af op een heel getal.
 T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). Laat leerlingen eerst schatten hoe groot de uitkomst wordt.
+U | U | Meteen stoppen en geld terug (herroepen, kan tot en met 3) 3 U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan dir
 VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
 VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?

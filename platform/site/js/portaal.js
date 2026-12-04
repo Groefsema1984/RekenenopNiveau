@@ -99,11 +99,13 @@ function tekenAbonnement() {
     if (ab.status === 'wacht_op_betaling') h += '<p class="concept" aria-live="polite"><b>Even geduld, we controleren uw betaling.</b> Deze pagina werkt zichzelf bij zodra de betaling binnen is; dat duurt meestal een paar seconden. U hoeft niets te doen. <button class="knop zacht klein" id="vernieuw">Nu controleren</button></p>';
     if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 20% korting, 3e 30%, 4e 40%).</p>`;
     if (loopt && ['proef', 'actief'].includes(ab.status)) h += wijzigBlok(ab, pk, ex, n, p);
-    if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
+    // proefweek: opzeggen = de gratis week afmaken en daarna niets betalen (groot en bovenaan); herroepen staat kleiner eronder
+    if (loopt && ab.status === 'proef') h += `<div class="concept stopkeuze"><h3>Niet verder na de gratis week?</h3><p>Zeg dan op. Uw kinderen oefenen gewoon door tot en met <b>${datum(ab.proef_eind)}</b>. Daarna stopt het vanzelf en betaalt u niets.</p><p><button class="knop klein" id="opzeggen">Opzeggen: gratis week afmaken, daarna niets betalen</button></p></div>`;
+    else if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
       ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd en uw kinderen houden toegang tot het einde van het betaalde jaar. Het eerste jaar wordt niet terugbetaald. Is het jaar al eens automatisch verlengd, dan loopt de toegang nog één maand door en krijgt u de rest van het jaar vanzelf terug.'
       : 'U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.'}</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>`;
     // bedenktijd: alleen zichtbaar tot 14 dagen na aanmelden
-    if (st.herroepenTot) h += `<details><summary>Herroepen (bedenktijd tot en met ${datum(new Date(st.herroepenTot) - 864e5)})</summary><p>U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan direct en wat u heeft betaald voor de tijd na vandaag krijgt u vanzelf terug op uw rekening (meestal binnen een paar werkdagen). Ook de € 0,01 van het aanmelden krijgt u terug.</p><p><button class="knop gevaar klein" id="herroepen">Herroepen en terugbetalen</button></p></details>`;
+    if (st.herroepenTot) h += `<details><summary>Meteen stoppen en geld terug (herroepen, kan tot en met ${datum(new Date(st.herroepenTot) - 864e5)})</summary>${ab.status === 'proef' ? '<p><b>Let op:</b> herroepen stopt vandaag al. Wilt u de gratis week afmaken? Kies dan hierboven <b>Opzeggen</b>.</p>' : ''}<p>U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan direct en wat u heeft betaald voor de tijd na vandaag krijgt u vanzelf terug op uw rekening (meestal binnen een paar werkdagen). Ook de € 0,01 van het aanmelden krijgt u terug.</p><p><button class="knop gevaar klein" id="herroepen">Herroepen en terugbetalen</button></p></details>`;
   }
   if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
@@ -273,8 +275,21 @@ async function termijnWisselen(e) {
     await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
+// bevestigen in gewone taal (in plaats van een kaal "Weet u het zeker?")
+function vraag(titel, tekst, ja, gevaar) {
+  return new Promise(klaar => {
+    const d = document.createElement('dialog'); d.className = 'vraag';
+    d.innerHTML = `<h2>${esc(titel)}</h2>${tekst}<p class="rij"><button class="knop${gevaar ? ' gevaar' : ''}" id="vraagJa">${esc(ja)}</button><button class="knop zacht" id="vraagNee">Nee, terug</button></p>`;
+    document.body.appendChild(d);
+    const sluit = v => { d.close(); d.remove(); klaar(v); };
+    d.querySelector('#vraagJa').onclick = () => sluit(true); d.querySelector('#vraagNee').onclick = () => sluit(false);
+    d.addEventListener('cancel', e => { e.preventDefault(); sluit(false); });
+    d.showModal();
+  });
+}
 async function herroepen(e) {
-  if (!confirm('Weet u zeker dat u wilt herroepen? Het abonnement stopt direct en uw kinderen kunnen dan niet meer oefenen.')) return;
+  const ab = ST.st.abonnement || {};
+  if (!await vraag('Meteen stoppen en geld terug?', `<ul><li>Het abonnement stopt <b>vandaag</b>. Uw kinderen kunnen vanaf nu niet meer oefenen.</li><li>U krijgt terug wat u betaald heeft${ab.status === 'proef' ? ', ook de € 0,01 van het aanmelden' : ' voor de tijd na vandaag'}.</li><li>De voortgang van uw kinderen blijft bewaard.</li></ul>${ab.status === 'proef' ? `<p>Liever de gratis week afmaken (tot en met ${datum(ab.proef_eind)})? Kies dan <b>Nee, terug</b> en daarna <b>Opzeggen</b>.</p>` : ''}`, 'Ja, stop meteen', true)) return;
   e.target.disabled = true;
   try {
     const j = await functie('ouder', { actie: 'herroepen', bevestig: true });
@@ -283,9 +298,10 @@ async function herroepen(e) {
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 async function opzeggen(e) {
-  if (!confirm('Weet u zeker dat u wilt opzeggen?')) return;
+  const ab = ST.st.abonnement || {}, tot = ab.status === 'proef' ? ab.proef_eind : ab.betaald_tot;
+  if (!await vraag('Abonnement opzeggen?', `<ul><li>Uw kinderen oefenen gewoon door tot en met <b>${datum(tot)}</b>.</li><li>Daarna stopt het vanzelf. ${ab.status === 'proef' ? 'U betaalt niets.' : 'Er wordt niets meer afgeschreven.'}</li><li>De voortgang van uw kinderen blijft bewaard. Later weer beginnen kan altijd.</li></ul>`, 'Ja, opzeggen')) return;
   e.target.disabled = true;
-  try { const j = await functie('ouder', { actie: 'opzeggen' }); melding('Uw abonnement is opgezegd. U ontvangt geen nieuwe afschrijvingen.' + (j.terugbetaald ? ` U krijgt € ${j.terugbetaald.replace('.', ',')} terug op uw rekening.` : '')); await laad(); }
+  try { const j = await functie('ouder', { actie: 'opzeggen' }); melding(`Opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(tot)}. Daarna wordt er niets afgeschreven.` + (j.terugbetaald ? ` U krijgt € ${j.terugbetaald.replace('.', ',')} terug op uw rekening.` : '')); await laad(); }
   catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 
@@ -431,13 +447,27 @@ async function trekIn(id) {
 }
 
 // ---------- gegevens ----------
+// leesbaar overzicht (inzagerecht AVG), af te drukken of op te slaan als pdf; het ruwe bestand kan ook nog
 async function exporteer() {
-  try {
-    const j = await functie('ouder', { actie: 'export' });
-    const blob = new Blob([JSON.stringify(j.export, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mijn-gegevens-op-niveau.json'; a.click();
+  let x; try { x = (await functie('ouder', { actie: 'export' })).export; } catch (e) { return melding(e.message, true); }
+  const ab = x.abonnement, rij = (k, v) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`, ja = v => v ? 'ja' : 'nee';
+  const appNaam = a => esc(APPNAAM[a] || a);
+  let h = `<div id="gegevensOverzicht"><h3>Wat we over u bewaren</h3><p class="klein zacht">Opgevraagd op ${datum(x.gemaakt)}.</p>
+    <h4>Uw account</h4><table class="gegevens">${rij('Aangemaakt', datum(x.account.aangemaakt))}${rij('Akkoord met de voorwaarden', x.account.voorwaarden_akkoord ? datum(x.account.voorwaarden_akkoord) : '–')}${rij('Gratis week gebruikt', ja(x.account.proef_gebruikt))}${rij('Klantnummer bij Mollie (betalen)', esc(x.account.mollie_klant || '–'))}${rij('Naam of e-mailadres', 'niet bewaard')}</table>
+    <h4>Abonnement</h4>${ab ? `<table class="gegevens">${rij('Apps', esc(keuzeNaam({ pakket: ab.pakket, extra: extraVan(ab) })))}${rij('Betalen', esc(PER[ab.plan] || ab.plan || '–'))}${rij('Stand', esc((STATUS[ab.status] || [ab.status])[0]))}${rij('Loopt tot', datum(ab.betaald_tot))}</table>` : '<p class="klein">Geen abonnement.</p>'}
+    <h4>Betalingen</h4>${x.betalingen.length ? `<table class="gegevens"><tr><th>Datum</th><th>Bedrag</th><th>Stand</th></tr>${x.betalingen.map(b => `<tr><td>${datum(b.betaald_op || b.aangemaakt)}</td><td>${euro(b.bedrag)}</td><td>${b.status === 'paid' ? 'betaald' : esc(b.status)}</td></tr>`).join('')}</table>` : '<p class="klein">Nog geen betalingen.</p>'}
+    <h4>Kinderen</h4>${x.kinderen.length ? x.kinderen.map(k => `<table class="gegevens">${rij('Bijnaam', esc(k.bijnaam))}${rij('Groep of klas', esc(k.groep))}${rij('Toegevoegd', datum(k.aangemaakt))}${rij('Geoefend in', (k.voortgang || []).length ? k.voortgang.map(v => `${appNaam(v.app)} (laatst ${datum(v.bijgewerkt)})`).join(', ') : 'nog niets')}${rij('Gekoppelde apparaten', String((k.apparaten || []).filter(a => !a.ingetrokken).length))}${rij('Antwoorden bewaard', String(k.aantal_antwoorden || 0))}</table>`).join('') : '<p class="klein">Nog geen kinderen.</p>'}
+    </div><p class="rij geenprint"><button class="knop zacht klein" id="gegevensPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht klein" id="gegevensBestand">Download als bestand (voor techneuten)</button></p>`;
+  $('#gegevens').innerHTML = h;
+  $('#gegevensPrint').onclick = () => {
+    const v = document.createElement('div'); v.id = 'printVak'; v.innerHTML = $('#gegevensOverzicht').innerHTML; document.body.appendChild(v);
+    document.body.classList.add('drukVak'); const weg = () => { document.body.classList.remove('drukVak'); v.remove(); window.removeEventListener('afterprint', weg); };
+    window.addEventListener('afterprint', weg); window.print(); setTimeout(() => { if (!matchMedia('print').matches) weg(); }, 1000);
+  };
+  $('#gegevensBestand').onclick = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(x, null, 2)], { type: 'application/json' })); a.download = 'mijn-gegevens-op-niveau.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  } catch (e) { melding(e.message, true); }
+  };
 }
 // ---------- weekoverzicht (vervangt de wekelijkse e-mail) ----------
 async function laadWeek() {
