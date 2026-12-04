@@ -644,7 +644,12 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
 { const u = (await q('select id from auth.users where email = $1', [(await accountInlog(r.accountcode)).email]))[0];
   const ab = u && (await q('select * from public.abonnementen where ouder_id = $1', [u.id]))[0];
   ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok, 'gratis account: alle apps, zonder Mollie');
-  ok(!(await ouder('tS2', { actie: 'beheer_vrij_account', tot: '2020-01-01' })).ok, 'gratis account: geen datum in het verleden'); }
+  ok(!(await ouder('tS2', { actie: 'beheer_vrij_account', tot: '2020-01-01' })).ok, 'gratis account: geen datum in het verleden');
+  tokens.tVrij = { id: u.id, email: (await accountInlog(r.accountcode)).email };
+  ok((await ouder('tVrij', { actie: 'status' })).gratis === true && !(await ouder('tB', { actie: 'status' })).gratis, 'status meldt een gratis account (en een betaald account niet)');
+  const mollieVoor = JSON.stringify([M.abonnementen, M.betalingen]);
+  for (const naam of ['Vrij1', 'Vrij2']) ok((await ouder('tVrij', { actie: 'kind_toevoegen', bijnaam: naam, groep: 'groep 5' })).ok, 'gratis account: kind toevoegen');
+  ok(JSON.stringify([M.abonnementen, M.betalingen]) === mollieVoor && (await ouder('tVrij', { actie: 'status' })).toegang.ok, 'gratis account: kind erbij brengt niets in rekening bij Mollie'); }
 // één proefweek per bankrekening: een tweede account met dezelfde rekening krijgt geen proef
 let laatsteP = '';
 async function proefMet(rekening) {

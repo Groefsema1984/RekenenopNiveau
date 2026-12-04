@@ -84,7 +84,12 @@ function tekenAbonnement() {
   const { st } = ST, ab = st.abonnement, el = $('#abonnement'), p = st.prijzen, n = Math.max(1, ST.kinderen.length);
   const loopt = ab && ['proef', 'actief', 'achterstand'].includes(ab.status) && st.toegang.ok;
   let h = '<h2>Abonnement</h2>';
-  if (ab && ab.status !== 'beeindigd') {
+  // gratis account (door beheer gemaakt): geen bedragen, geen wijzigen of opzeggen
+  if (ab && st.gratis) {
+    const eind = ab.betaald_tot && new Date(ab.betaald_tot).getFullYear() < 2100 ? `Het account is geldig tot en met <b>${datum(ab.betaald_tot)}</b>.` : 'Er is geen einddatum.';
+    h += `<p class="rij"><span class="status ok">Gratis</span><span><b>Gratis account</b> voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>
+      <p>Alle apps staan open en u betaalt niets. ${eind} Een kind erbij kost ook niets. Er wordt nooit iets afgeschreven.</p>`;
+  } else if (ab && ab.status !== 'beeindigd') {
     const [t, k] = STATUS[ab.status] || [ab.status, ''];
     const pk = PAKKET[ab.pakket] ? ab.pakket : 'combi', per = PER[ab.plan] || '';
     const ex = extraVan(ab);
@@ -345,6 +350,7 @@ function tekenKinderen() {
 // wat een kind erbij kost (gezinskorting), zodat de ouder het weet voordat hij opslaat
 function kindPrijsTekst() {
   const { st } = ST, ab = st.abonnement, n = ST.kinderen.length;
+  if (st.gratis) return '';   // gratis account: een kind erbij kost niets
   if (!n || !ab || !['proef', 'actief', 'achterstand'].includes(ab.status) || !st.toegang.ok) return '';
   const p = st.prijzen && st.prijzen.pakketten ? st.prijzen : TARIEVEN, pk = PAKKET[ab.pakket] ? ab.pakket : 'combi', ex = extraVan(ab), per = PER[ab.plan] || '';
   const oud = gezinsprijs(pk, ab.plan, n, p, ex).totaal, nieuw = gezinsprijs(pk, ab.plan, n + 1, p, ex).totaal;
