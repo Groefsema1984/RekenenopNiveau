@@ -30,7 +30,7 @@ const browser = await chromium.launch();
 try {
   // zonder ouderomgeving (zoals nu live): niets van te zien
   let page = await browser.newPage();
-  await page.goto('http://127.0.0.1:8765/#inloggen');
+  await page.goto('http://127.0.0.1:8765/#school');
   await page.waitForSelector('#aanmelden');
   // een app die alleen via de ouderomgeving werkt (Geschiedenis, Engels) heeft GEZIN.url al ingevuld: dan valt er niets uit te zetten
   if (await page.evaluate(() => !GEZIN.url)) {
@@ -46,7 +46,11 @@ try {
   page = await ctx.newPage();
   page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
   await page.goto('http://127.0.0.1:8765/#inloggen');
-  await page.waitForSelector('#aanmelden'); ok((await page.textContent('#app')).includes('Thuis met een ouderaccount'), 'inlogpagina toont koppel-link');
+  await page.waitForSelector('.vpinlog a[href$="account.html"]');
+  ok((await page.textContent('#app')).includes('Met een ouderaccount') && !(await page.$('#aanmelden')) && !(await page.textContent('#app')).includes('kaartje van school'), 'inlogpagina: alleen de gewone manier (op-niveau.nl), geen schoolkaartje');
+  ok(await page.evaluate(() => [...document.querySelectorAll('a')].some(a => a.textContent.trim() === 'Aanmelden' && a.href.startsWith('https://op-niveau.nl/account.html?aanmelden'))), 'kop: Aanmelden gaat naar op-niveau.nl');
+  await page.goto('http://127.0.0.1:8765/#school'); await page.reload(); await page.waitForSelector('#aanmelden');
+  ok((await page.textContent('#app')).includes('Thuis met een ouderaccount'), '#school: volledige inlogpagina');
   // iPad in Safari: de link koppelt nog niet, maar zegt "Zet op beginscherm"; het startadres van de beginscherm-app bevat de code
   const IPAD = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
   const ios = await browser.newContext({ userAgent: IPAD, hasTouch: true });
@@ -79,6 +83,8 @@ try {
   await page.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGX');
   await page.waitForSelector('.melding'); ok((await page.textContent('.melding')).includes('klopt niet'), 'verkeerde code: nette melding');
   ok(await page.inputValue('#gzCode') === 'ABCD-EFGX', 'code uit de link ingevuld');
+  await page.fill('#gzCode', ''); await page.type('#gzCode', 'wxyz 2345');
+  ok(await page.inputValue('#gzCode') === 'WXYZ-2345', 'koppelcode typen: streepje en hoofdletters vanzelf');
   await page.goto('http://127.0.0.1:8765/?koppel=hjkl-mnpq');
   await page.waitForFunction(() => document.body.dataset.scherm === 'instapIntro' || document.body.dataset.scherm === 'home');
   const S = await page.evaluate(() => S);

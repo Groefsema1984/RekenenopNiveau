@@ -515,3 +515,12 @@ body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% c
 .voetlinks a:hover{text-decoration:underline;color:#fff}
 @media (max-width:560px){.voettekst .in{padding-left:16px;padding-right:16px}}
 @media (min-width:641px){.opmenu a{font-size:14.4px;padding:6px 13px}}
+
+/* Voor ouders: staafjes per dag en groeilijn */
+.og-kop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.og-wissel{display:inline-flex;border:1px solid var(--lijn);border-radius:999px;overflow:hidden}
+.og-knop{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:5px 14px;cursor:pointer;min-height:32px}
+.og-knop.aan{background:var(--knop);color:#fff;font-weight:700}
+.og-staaf{width:100%;max-width:420px;height:auto;display:block}
+.og-groei{width:100%;height:auto;display:block;margin-top:6px}
+.og-as{font-size:11px;fill:var(--zacht)}

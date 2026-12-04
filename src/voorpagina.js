@@ -5,7 +5,7 @@
 // Vaste opbouw van elke vakpagina (zelfde in Rekenen, Taal en Topo; keuze Sander 2-12, "format A"):
 // kop zoals op-niveau.nl · hero · filmpje · wat oefent uw kind · zo werkt het (4 vaste kaarten) · zo ziet het eruit (6)
 // · voor wie en welke niveaus · aan de slag (alles via op-niveau.nl) · ook Op Niveau (de andere vakken) · voettekst.
-// Alleen het VP-blok hieronder verschilt per vak. Aanmelden, prijzen, ouderportaal, scholen, contact en privacy staan op op-niveau.nl.
+// Alleen het VP-blok hieronder verschilt per vak. Aanmelden, prijzen, inloggen, scholen, contact en privacy staan op op-niveau.nl.
 const VP = {
   app: 'Rekenen op Niveau', vak: 'rekenen',
   basis: 'https://op-niveau.nl/',
@@ -101,14 +101,14 @@ SCHERMEN.welkom = function () {
    </div></section>
    <section class="vpblok vpgrijs" id="aan-de-slag"><div class="vpin">
     <div class="kaart vpstartblok"><div><span class="eyebrow vpey">Aan de slag</span><h2>Probeer 7 dagen gratis</h2>
-     <p>U regelt alles op op-niveau.nl: een ouderaccount maken, een of meer apps kiezen en uw kind toevoegen. De eerste 7 dagen zijn gratis, daarna vanaf €2,50 per maand. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code uit het ouderportaal.</p></div>
-     <div class="vprij"><a class="knop vpactie" href="${B}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${B}prijzen.html">Prijzen</a><a class="knop zacht" href="${B}account.html">Ouderportaal</a></div></div>
+     <p>U regelt alles op op-niveau.nl: een ouderaccount maken, een of meer apps kiezen en uw kind toevoegen. De eerste 7 dagen zijn gratis, daarna vanaf €2,50 per maand. Uw kind heeft geen e-mailadres of wachtwoord nodig: na het inloggen koppelt u het apparaat met een QR-code of link.</p></div>
+     <div class="vprij"><a class="knop vpactie" href="${B}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${B}prijzen.html">Prijzen</a><a class="knop zacht" href="${B}account.html">Inloggen</a></div></div>
    </div></section>
    <section class="vpblok"><div class="vpin">
     <span class="eyebrow vpey">Ook Op Niveau</span>
     <h2>Combineer met een andere app</h2>
     <div class="vpzussen">${VP_VAKKEN.filter(v => v[0] !== VP.vak).map(([k, n, g, x, u]) => `<a class="kaart vpzuskaart" data-vak="${k}" href="${u}"><span class="eyebrow">${esc(g)}</span><h3>${esc(n)}</h3><p>${esc(x)}</p><b>Meer over ${esc(n.replace(' op Niveau', ''))} →</b></a>`).join('')}</div>
-    <div class="kaart vpstart"><div><h3>Heeft uw kind al een koppelcode of een kaartje van school?</h3><p class="zacht">Dan logt het hier in en gaat het verder waar het gebleven was.</p></div><button class="knop" onclick="vpNaarInloggen()">Inloggen leerling</button></div>
+    <div class="kaart vpstart"><div><h3>Al een account?</h3><p class="zacht">Log in op op-niveau.nl. Daar koppelt u ook de iPad of laptop van uw kind, met een QR-code of link.</p></div><a class="knop" href="${VP.basis}account.html">Inloggen</a></div>
     ${installLink()}
    </div></section></main>${VOET()}`;
 };
@@ -116,10 +116,19 @@ SCHERMEN.welkom = function () {
 // Inlogpagina: alle manieren om binnen te komen op één plek.
 SCHERMEN.inloggen = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
+  if (location.hash === '#school') window.VP_SCHOOLINLOG = true;
+  if (!window.VP_SCHOOLINLOG && typeof GEZIN !== 'undefined' && GEZIN.url) return `<div class="wrap vpinlog" style="max-width:640px">
+   <p class="vpterug"><a href="#" onclick="vpNaarVoorpagina();return false">← Terug naar de voorpagina</a></p>
+   <h1>Inloggen</h1>
+   <div class="kaart"><h3 style="margin-top:0">Met een ouderaccount</h3>
+    <p>Uw ouderaccount regelt u op op-niveau.nl. Daar koppelt u ook dit apparaat: scan de QR-code of open de koppellink op dit apparaat. Dan gaat ${esc(typeof INST_APP !== 'undefined' ? INST_APP : 'de app')} vanzelf open.</p>
+    <div class="vprij"><a class="knop" href="${VP.basis}account.html">Inloggen op op-niveau.nl</a><a class="knop zacht" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a></div>
+    <p class="klein zacht" style="margin-bottom:0">Heb je een koppelcode gekregen? <a href="#" onclick="go('gezinKoppel');return false">Typ hem hier in</a>.</p></div>
+   ${installLink()}</div>${VOET()}`;
   const tegel = (ey, t, x, knop, actie) => `<div class="kaart vptegel"><span class="eyebrow vpey">${ey}</span><h3>${t}</h3><p class="zacht">${x}</p><button class="knop vol" onclick="${actie}">${knop}</button></div>`;
   const tegels = [
     typeof PILOTS !== 'undefined' ? tegel('School', 'Ik heb een kaartje van school', 'Log in met de code op je kaartje.', 'Inloggen met kaartje', "go('pilotWelkom')") : '',
-    typeof GEZIN !== 'undefined' && GEZIN.url ? tegel('Thuis', 'Thuis met een ouderaccount', 'Je ouder maakt een koppelcode in het ouderportaal.', 'Koppel dit apparaat', "go('gezinKoppel')") : '',
+    typeof GEZIN !== 'undefined' && GEZIN.url ? tegel('Thuis', 'Thuis met een ouderaccount', 'Je ouder maakt een koppelcode op op-niveau.nl.', 'Koppel dit apparaat', "go('gezinKoppel')") : '',
     typeof demoStart === 'function' ? tegel('Demo', 'Eerst rondkijken', 'Probeer de app zonder account. Er wordt niets bewaard.', 'Bekijk de demo', 'demoStart()') : ''
   ].filter(Boolean);
   return `<div class="wrap vpinlog" style="max-width:1000px">

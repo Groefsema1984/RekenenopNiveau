@@ -1,5 +1,21 @@
 // Gedeelde hulpjes voor het ouderportaal en het beheerscherm. © 2026 Op Niveau
 'use strict';
+// Codevelden (data-code="aantal groepen van 4"): hoofdletters vanzelf, het streepje komt vanzelf, plakken van een hele code werkt ook.
+document.addEventListener('input', e => {
+  const el = e.target, n = el && el.dataset ? +el.dataset.code : 0; if (!n) return;
+  const max = n * 4, schoon = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  let ruw = el.value;
+  // geplakt met tekst eromheen (bijvoorbeeld "Accountcode: ABCD-EFGH-…")? Pak dan alleen de code.
+  if (schoon(ruw).length > max) { const m = ruw.toUpperCase().match(new RegExp('[A-Z0-9]{4}(?:[-\\s]?[A-Z0-9]{4}){' + (n - 1) + '}')); if (m) ruw = m[0]; }
+  const pos = el.selectionStart == null ? ruw.length : el.selectionStart, aanEind = pos >= el.value.length;
+  const s = schoon(ruw).slice(0, max), voor = Math.min(schoon(el.value.slice(0, pos)).length, s.length);
+  let v = (s.match(/.{1,4}/g) || []).join('-');
+  if (s.length && s.length % 4 === 0 && s.length < max && !String(e.inputType || '').startsWith('delete')) v += '-';
+  if (v === el.value) return;
+  el.value = v;
+  const p = aanEind ? v.length : voor + Math.floor(Math.max(voor - 1, 0) / 4);
+  try { el.setSelectionRange(p, p); } catch (_) {}
+});
 const $ = (s, el = document) => el.querySelector(s);
 const C = window.OPNIVEAU || {};
 const LIVE = !!(C.supabaseUrl && C.supabaseAnonKey);

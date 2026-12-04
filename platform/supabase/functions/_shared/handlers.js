@@ -268,7 +268,7 @@ async function weekoverzicht(deps, wie) {
     const ev = await q('select app, data, tijd from public.leer_events where kind_id = $1 and tijd > $2 order by tijd', [k.id, sinds]);
     const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
     kinderen.push({ id: k.id, bijnaam: k.bijnaam, apps: apps.map(app => ({ app,
-      cijfers: weekCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app]) })) });
+      cijfers: weekCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], deps.nu()) })) });
   }
   return { kinderen, van: +sinds, tot: +deps.nu() };
 }

@@ -166,4 +166,16 @@ details.wijzig{border:1px solid var(--lijn);border-radius:12px;padding:12px 16px
 /* accountcode en reservecode: bewaren of afdrukken (alleen deze kaart op papier) */
 .codeskaart .code{font:800 24px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:10px 14px;border-radius:10px;background:var(--bg);display:inline-block;margin:4px 0 8px;user-select:all}
 @media print{body.codesprint *{visibility:hidden}body.codesprint #codesKaart,body.codesprint #codesKaart *{visibility:visible}body.codesprint #codesKaart{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}.geenprint{display:none!important}}
-.kindrij{gap:12px;align-items:flex-end;flex-wrap:wrap}.kindrij .ruimte{min-width:180px}.koppelblok{gap:16px;align-items:flex-start;border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px}.koppelblok .qr{width:132px;flex:none}.koppelblok .qr svg{width:100%;height:auto;display:block}
+.kindrij{gap:12px;align-items:flex-end;flex-wrap:wrap}.kindrij .ruimte{min-width:180px}.koppelblok{border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px}.koppelblok .qr{width:180px;max-width:60vw;margin:6px 0 8px}.koppelblok .qr svg{width:100%;height:auto;display:block}
+.codeveld{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;font-size:1.15em;text-transform:uppercase}
+.stopkeuze{margin:14px 0}.stopkeuze h3{margin:0 0 6px;font-size:18px}
+dialog.vraag{max-width:520px;width:calc(100% - 32px);border:1px solid var(--lijn);border-radius:16px;padding:22px;background:var(--kaart);color:var(--ink)}
+dialog.vraag::backdrop{background:rgba(12,29,72,.45)}dialog.vraag h2{margin-top:0}
+table.gegevens{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}table.gegevens th,table.gegevens td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--lijn);vertical-align:top}table.gegevens th{width:45%;font-weight:600}
+#printVak{display:none}
+@media print{body.drukVak>*:not(#printVak){display:none!important}body.drukVak #printVak{display:block}}
+details.typenaanbod{background:color-mix(in srgb,var(--oranje) 14%,var(--kaart));border-color:var(--oranje)}
+.weekkind{margin:6px 0 18px}.weekkind h3{margin:0 0 4px}.weektotaal{margin:0 0 6px}
+.weekgrafiek{width:100%;max-width:300px;height:auto;display:block;margin:4px 0 8px}
+.weekgrafiek .staaf{fill:color-mix(in srgb,var(--taal) 70%,var(--kaart))}.weekgrafiek .staaf.vandaag{fill:var(--taal)}
+.weekgrafiek text{font-size:11px;fill:var(--zacht)}

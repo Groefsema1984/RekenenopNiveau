@@ -99,11 +99,13 @@ function tekenAbonnement() {
     if (ab.status === 'wacht_op_betaling') h += '<p class="concept" aria-live="polite"><b>Even geduld, we controleren uw betaling.</b> Deze pagina werkt zichzelf bij zodra de betaling binnen is; dat duurt meestal een paar seconden. U hoeft niets te doen. <button class="knop zacht klein" id="vernieuw">Nu controleren</button></p>';
     if (loopt) h += `<p class="klein zacht">Voegt u een kind toe of haalt u er een weg, dan past het bedrag zich aan vanaf de volgende afschrijving (2e kind 20% korting, 3e 30%, 4e 40%).</p>`;
     if (loopt && ['proef', 'actief'].includes(ab.status)) h += wijzigBlok(ab, pk, ex, n, p);
-    if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
+    // proefweek: opzeggen = de gratis week afmaken en daarna niets betalen (groot en bovenaan); herroepen staat kleiner eronder
+    if (loopt && ab.status === 'proef') h += `<div class="concept stopkeuze"><h3>Niet verder na de gratis week?</h3><p>Zeg dan op. Uw kinderen oefenen gewoon door tot en met <b>${datum(ab.proef_eind)}</b>. Daarna stopt het vanzelf en betaalt u niets.</p><p><button class="knop klein" id="opzeggen">Opzeggen: gratis week afmaken, daarna niets betalen</button></p></div>`;
+    else if (loopt) h += `<details><summary>Abonnement opzeggen</summary><p>${ab.plan === 'jaar'
       ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd en uw kinderen houden toegang tot het einde van het betaalde jaar. Het eerste jaar wordt niet terugbetaald. Is het jaar al eens automatisch verlengd, dan loopt de toegang nog één maand door en krijgt u de rest van het jaar vanzelf terug.'
       : 'U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.'}</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>`;
     // bedenktijd: alleen zichtbaar tot 14 dagen na aanmelden
-    if (st.herroepenTot) h += `<details><summary>Herroepen (bedenktijd tot en met ${datum(new Date(st.herroepenTot) - 864e5)})</summary><p>U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan direct en wat u heeft betaald voor de tijd na vandaag krijgt u vanzelf terug op uw rekening (meestal binnen een paar werkdagen). Ook de € 0,01 van het aanmelden krijgt u terug.</p><p><button class="knop gevaar klein" id="herroepen">Herroepen en terugbetalen</button></p></details>`;
+    if (st.herroepenTot) h += `<details><summary>Meteen stoppen en geld terug (herroepen, kan tot en met ${datum(new Date(st.herroepenTot) - 864e5)})</summary>${ab.status === 'proef' ? '<p><b>Let op:</b> herroepen stopt vandaag al. Wilt u de gratis week afmaken? Kies dan hierboven <b>Opzeggen</b>.</p>' : ''}<p>U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan direct en wat u heeft betaald voor de tijd na vandaag krijgt u vanzelf terug op uw rekening (meestal binnen een paar werkdagen). Ook de € 0,01 van het aanmelden krijgt u terug.</p><p><button class="knop gevaar klein" id="herroepen">Herroepen en terugbetalen</button></p></details>`;
   }
   if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
@@ -163,7 +165,7 @@ function tekenTypcursus() {
   else if (inAbo) h += `<p>Typen op Niveau zit al in uw abonnement. U hoeft de cursus niet apart te kopen.${st.typenVanaf ? ` Typen gaat open op ${datum(st.typenVanaf)}, na de bedenktijd van 14 dagen.` : ''}</p>`;
   else {
     // los te koop, als extra: ingeklapt, zodat het niet lijkt alsof het bij het abonnement hoort (alleen open via de knop in de Typen-app)
-    h = `<details class="wijzig"${START.get('kopen') === 'typen' ? ' open' : ''}><summary><b>Extra, los te koop: typcursus</b> <span class="zacht klein">(${euro(a.bedrag)} eenmalig, niet nodig voor uw abonnement)</span></summary>`;
+    h = `<details class="wijzig typenaanbod"${START.get('kopen') === 'typen' ? ' open' : ''}><summary><b>Typcursus: ${euro(a.bedrag)} eenmalig, 2 jaar toegang</b><br><span class="klein">Geen abonnement. Heeft u Compleet? Dan zit Typen er al in.</span></summary>`;
     h += `<p><b>Leer blind typen met tien vingers</b>, van de thuisrij tot het typdiploma. Voor groep 5 tot de brugklas.</p>
       <p class="rij"><span class="ruimte">Eenmalig, voor al uw kinderen, 2 jaar toegang</span><span class="prijs">${euro(a.bedrag)}</span></p>
       <p class="klein zacht">Geen abonnement: u betaalt één keer en er wordt daarna niets meer afgeschreven. De eerste les kan uw kind gratis proberen in de app.</p>
@@ -258,8 +260,9 @@ async function appsOpslaan(e) {
   try {
     const j = await functie('ouder', { actie: 'apps', apps: keuzeApps(k) });
     const later = j.abonnement && j.abonnement.wijziging;
-    melding('Opgeslagen.' + (j.bijbetaling ? ` Voor de rest van dit jaar wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : '') + (later ? ` Wat eraf gaat, kunt u gebruiken tot ${datum(j.abonnement.betaald_tot)}.` : '') + ' Nieuwe apps koppelt u hieronder bij uw kind.', false, 9000);
+    melding('Opgeslagen.' + (j.bijbetaling ? ` Voor de rest van dit jaar wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : '') + (later ? ` Wat eraf gaat, kunt u gebruiken tot ${datum(j.abonnement.betaald_tot)}.` : '') + ' Koppel de nieuwe app bovenaan bij "Koppel de iPad of laptop van uw kind".', false, 9000);
     await laad();
+    const kn = $('#koppelNu'); if (kn && !kn.classList.contains('verborgen')) kn.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 async function termijnWisselen(e) {
@@ -272,8 +275,21 @@ async function termijnWisselen(e) {
     await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
+// bevestigen in gewone taal (in plaats van een kaal "Weet u het zeker?")
+function vraag(titel, tekst, ja, gevaar) {
+  return new Promise(klaar => {
+    const d = document.createElement('dialog'); d.className = 'vraag';
+    d.innerHTML = `<h2>${esc(titel)}</h2>${tekst}<p class="rij"><button class="knop${gevaar ? ' gevaar' : ''}" id="vraagJa">${esc(ja)}</button><button class="knop zacht" id="vraagNee">Nee, terug</button></p>`;
+    document.body.appendChild(d);
+    const sluit = v => { d.close(); d.remove(); klaar(v); };
+    d.querySelector('#vraagJa').onclick = () => sluit(true); d.querySelector('#vraagNee').onclick = () => sluit(false);
+    d.addEventListener('cancel', e => { e.preventDefault(); sluit(false); });
+    d.showModal();
+  });
+}
 async function herroepen(e) {
-  if (!confirm('Weet u zeker dat u wilt herroepen? Het abonnement stopt direct en uw kinderen kunnen dan niet meer oefenen.')) return;
+  const ab = ST.st.abonnement || {};
+  if (!await vraag('Meteen stoppen en geld terug?', `<ul><li>Het abonnement stopt <b>vandaag</b>. Uw kinderen kunnen vanaf nu niet meer oefenen.</li><li>U krijgt terug wat u betaald heeft${ab.status === 'proef' ? ', ook de € 0,01 van het aanmelden' : ' voor de tijd na vandaag'}.</li><li>De voortgang van uw kinderen blijft bewaard.</li></ul>${ab.status === 'proef' ? `<p>Liever de gratis week afmaken (tot en met ${datum(ab.proef_eind)})? Kies dan <b>Nee, terug</b> en daarna <b>Opzeggen</b>.</p>` : ''}`, 'Ja, stop meteen', true)) return;
   e.target.disabled = true;
   try {
     const j = await functie('ouder', { actie: 'herroepen', bevestig: true });
@@ -282,9 +298,10 @@ async function herroepen(e) {
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 async function opzeggen(e) {
-  if (!confirm('Weet u zeker dat u wilt opzeggen?')) return;
+  const ab = ST.st.abonnement || {}, tot = ab.status === 'proef' ? ab.proef_eind : ab.betaald_tot;
+  if (!await vraag('Abonnement opzeggen?', `<ul><li>Uw kinderen oefenen gewoon door tot en met <b>${datum(tot)}</b>.</li><li>Daarna stopt het vanzelf. ${ab.status === 'proef' ? 'U betaalt niets.' : 'Er wordt niets meer afgeschreven.'}</li><li>De voortgang van uw kinderen blijft bewaard. Later weer beginnen kan altijd.</li></ul>`, 'Ja, opzeggen')) return;
   e.target.disabled = true;
-  try { const j = await functie('ouder', { actie: 'opzeggen' }); melding('Uw abonnement is opgezegd. U ontvangt geen nieuwe afschrijvingen.' + (j.terugbetaald ? ` U krijgt € ${j.terugbetaald.replace('.', ',')} terug op uw rekening.` : '')); await laad(); }
+  try { const j = await functie('ouder', { actie: 'opzeggen' }); melding(`Opgezegd. Uw kinderen kunnen oefenen tot en met ${datum(tot)}. Daarna wordt er niets afgeschreven.` + (j.terugbetaald ? ` U krijgt € ${j.terugbetaald.replace('.', ',')} terug op uw rekening.` : '')); await laad(); }
   catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 
@@ -378,9 +395,9 @@ function koppelBlok(k) {
   const url = koppelAdres(k);
   if (!url) return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht">Er staat nu geen app open om te koppelen, of er zijn al 3 apparaten gekoppeld.</p></div>`;
   let qr = ''; try { const c = qrcode(0, 'M'); c.addData(url); c.make(); qr = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
-  return `<div class="koppelblok rij"><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div class="ruimte">
-    <h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
-    <p class="rij"><button class="knop klein" data-deel="${esc(url)}" data-naam="${esc(k.bijnaam)}">Deel koppellink</button><button class="knop zacht klein" data-kopieer="${esc(url)}">Kopieer link</button><a class="knop zacht klein" href="${esc(url)}" target="_blank" rel="noopener">Open op dit apparaat</a></p></div></div>`;
+  return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
+    <p class="klein m0 mt"><b>Scan met de camera van de iPad:</b></p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
+    <p class="klein m0">Of stuur de link:</p><p class="rij"><button class="knop klein" data-deel="${esc(url)}" data-naam="${esc(k.bijnaam)}">Deel koppellink</button><button class="knop zacht klein" data-kopieer="${esc(url)}">Kopieer link</button><a class="knop zacht klein" href="${esc(url)}" target="_blank" rel="noopener">Open op dit apparaat</a></p></div></div>`;
 }
 async function maakKoppellinks(kind) {
   const j = await functie('ouder', Object.assign({ actie: 'koppellinks' }, kind ? { kind } : {}));
@@ -388,12 +405,16 @@ async function maakKoppellinks(kind) {
 }
 // bovenaan: na het aanmelden (of zolang er nog niets gekoppeld is) meteen voor elk kind een link
 async function tekenKoppelNu() {
-  const { st, kinderen, apparaten } = ST, open = st.toegang.ok || (st.aankopen || []).length;
-  const nodig = open && kinderen.length && !apparaten.length;
+  const { st, kinderen, apparaten } = ST;
+  // apps die nu open zijn: abonnement en gekochte cursussen
+  const apps = [...new Set((st.toegang.ok ? appsVan(st.abonnement) : []).concat((st.aankopen || []).map(x => x.app)))].filter(a => APPNAAM[a] && !(a === 'typen' && st.typenVanaf && !(st.aankopen || []).some(x => x.app === 'typen'))).sort();
+  // nog niets gekoppeld, of een app (bijvoorbeeld net erbij genomen) zonder gekoppeld apparaat
+  const nodig = kinderen.length && apps.length && (!apparaten.length || apps.some(a => !apparaten.some(x => x.omschrijving === APPNAAM[a])));
   toon('#koppelNu', !!nodig); if (!nodig) return;
+  const sleutel = apps.join() + '|' + kinderen.map(k => k.id).join();
   let l = null; try { l = JSON.parse(sessionStorage.getItem(KOPPEL_KEY) || 'null'); } catch (_) {}
-  if (!l || l.tot < Date.now() || l.kinderen.length !== kinderen.length) {
-    try { l = { kinderen: await maakKoppellinks(), tot: Date.now() + 6 * 864e5 }; sessionStorage.setItem(KOPPEL_KEY, JSON.stringify(l)); }
+  if (!l || l.tot < Date.now() || l.sleutel !== sleutel) {
+    try { l = { kinderen: await maakKoppellinks(), tot: Date.now() + 6 * 864e5, sleutel }; sessionStorage.setItem(KOPPEL_KEY, JSON.stringify(l)); }
     catch (e) { $('#koppelLijst').innerHTML = `<p class="klein">${esc(e.message)}</p>`; return; }
   }
   $('#koppelLijst').innerHTML = l.kinderen.map(koppelBlok).join('');
@@ -403,7 +424,7 @@ async function koppelKind(kind, knop) {
   try {
     const [k] = await maakKoppellinks(kind);
     const plek = document.querySelector(`.koppelHier[data-kind="${CSS.escape(kind)}"]`);
-    plek.innerHTML = k ? koppelBlok(k) + '<p class="klein zacht">De link werkt 7 dagen, één keer per app. Op een iPad: zet de app op het beginscherm en open hem daar; hij koppelt vanzelf.</p>' : '';
+    plek.innerHTML = k ? koppelBlok(k) + '<p class="klein zacht">Op een iPad: zet de app op het beginscherm en open hem daar; hij koppelt vanzelf.</p>' : '';
   } catch (e) { melding(e.message, true); }
   knop.disabled = false;
 }
@@ -426,23 +447,48 @@ async function trekIn(id) {
 }
 
 // ---------- gegevens ----------
+// leesbaar overzicht (inzagerecht AVG), af te drukken of op te slaan als pdf; het ruwe bestand kan ook nog
 async function exporteer() {
-  try {
-    const j = await functie('ouder', { actie: 'export' });
-    const blob = new Blob([JSON.stringify(j.export, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mijn-gegevens-op-niveau.json'; a.click();
+  let x; try { x = (await functie('ouder', { actie: 'export' })).export; } catch (e) { return melding(e.message, true); }
+  const ab = x.abonnement, rij = (k, v) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`, ja = v => v ? 'ja' : 'nee';
+  const appNaam = a => esc(APPNAAM[a] || a);
+  let h = `<div id="gegevensOverzicht"><h3>Wat we over u bewaren</h3><p class="klein zacht">Opgevraagd op ${datum(x.gemaakt)}.</p>
+    <h4>Uw account</h4><table class="gegevens">${rij('Aangemaakt', datum(x.account.aangemaakt))}${rij('Akkoord met de voorwaarden', x.account.voorwaarden_akkoord ? datum(x.account.voorwaarden_akkoord) : '–')}${rij('Gratis week gebruikt', ja(x.account.proef_gebruikt))}${rij('Klantnummer bij Mollie (betalen)', esc(x.account.mollie_klant || '–'))}${rij('Naam of e-mailadres', 'niet bewaard')}</table>
+    <h4>Abonnement</h4>${ab ? `<table class="gegevens">${rij('Apps', esc(keuzeNaam({ pakket: ab.pakket, extra: extraVan(ab) })))}${rij('Betalen', esc(PER[ab.plan] || ab.plan || '–'))}${rij('Stand', esc((STATUS[ab.status] || [ab.status])[0]))}${rij('Loopt tot', datum(ab.betaald_tot))}</table>` : '<p class="klein">Geen abonnement.</p>'}
+    <h4>Betalingen</h4>${x.betalingen.length ? `<table class="gegevens"><tr><th>Datum</th><th>Bedrag</th><th>Stand</th></tr>${x.betalingen.map(b => `<tr><td>${datum(b.betaald_op || b.aangemaakt)}</td><td>${euro(b.bedrag)}</td><td>${b.status === 'paid' ? 'betaald' : esc(b.status)}</td></tr>`).join('')}</table>` : '<p class="klein">Nog geen betalingen.</p>'}
+    <h4>Kinderen</h4>${x.kinderen.length ? x.kinderen.map(k => `<table class="gegevens">${rij('Bijnaam', esc(k.bijnaam))}${rij('Groep of klas', esc(k.groep))}${rij('Toegevoegd', datum(k.aangemaakt))}${rij('Geoefend in', (k.voortgang || []).length ? k.voortgang.map(v => `${appNaam(v.app)} (laatst ${datum(v.bijgewerkt)})`).join(', ') : 'nog niets')}${rij('Gekoppelde apparaten', String((k.apparaten || []).filter(a => !a.ingetrokken).length))}${rij('Antwoorden bewaard', String(k.aantal_antwoorden || 0))}</table>`).join('') : '<p class="klein">Nog geen kinderen.</p>'}
+    </div><p class="rij geenprint"><button class="knop zacht klein" id="gegevensPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht klein" id="gegevensBestand">Download als bestand (voor techneuten)</button></p>`;
+  $('#gegevens').innerHTML = h;
+  $('#gegevensPrint').onclick = () => {
+    const v = document.createElement('div'); v.id = 'printVak'; v.innerHTML = $('#gegevensOverzicht').innerHTML; document.body.appendChild(v);
+    document.body.classList.add('drukVak'); const weg = () => { document.body.classList.remove('drukVak'); v.remove(); window.removeEventListener('afterprint', weg); };
+    window.addEventListener('afterprint', weg); window.print(); setTimeout(() => { if (!matchMedia('print').matches) weg(); }, 1000);
+  };
+  $('#gegevensBestand').onclick = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(x, null, 2)], { type: 'application/json' })); a.download = 'mijn-gegevens-op-niveau.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  } catch (e) { melding(e.message, true); }
+  };
 }
 // ---------- weekoverzicht (vervangt de wekelijkse e-mail) ----------
+// staafjes: minuten per dag (oudste links, vandaag rechts)
+function grafiek(min, dagNaam) {
+  const max = Math.max(15, ...min), B = 28, G = 12, H = 60;
+  const staaf = (m, i) => { const h = m ? Math.max(3, Math.round(H * m / max)) : 0, x = i * (B + G);
+    return `<g><title>${dagNaam(i)}: ${m} min</title><rect class="staaf${i === 6 ? ' vandaag' : ''}" x="${x}" y="${H - h + 14}" width="${B}" height="${h}" rx="4"></rect>${m ? `<text x="${x + B / 2}" y="${H - h + 10}" text-anchor="middle">${m}</text>` : ''}<text x="${x + B / 2}" y="${H + 30}" text-anchor="middle">${dagNaam(i)}</text></g>`; };
+  return `<svg class="weekgrafiek" viewBox="0 0 ${7 * B + 6 * G} ${H + 34}" role="img" aria-label="Minuten geoefend per dag: ${min.map((m, i) => `${dagNaam(i)} ${m}`).join(', ')}">${min.map(staaf).join('')}</svg>`;
+}
 async function laadWeek() {
   try {
     const j = await functie('ouder', { actie: 'weekoverzicht' });
+    const tot = j.tot ? new Date(j.tot) : new Date();
+    const dagNaam = i => new Date(+tot - (6 - i) * 864e5).toLocaleDateString('nl-NL', { weekday: 'short' }).replace('.', '');
     $('#weekoverzicht').innerHTML = j.kinderen.length ? j.kinderen.map(k => {
       const apps = k.apps.filter(a => APPNAAM[a.app]);
-      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app]}:</b> ${c.minuten ? `${c.minuten} minuten, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}${c.dagen ? `, op ${c.dagen} ${c.dagen === 1 ? 'dag' : 'dagen'}` : ''}` : 'deze week niet geoefend'}${c.niveau ? ` · niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ` · toets gehaald` : ''}</li>`).join('');
-      return `<h3 class="m0">${esc(k.bijnaam)}</h3>${regels ? `<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}`;
-    }).join('') + '<p class="klein zacht">Van de afgelopen 7 dagen. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
+      const totaal = apps.reduce((t, a) => t + (a.cijfers.minuten || 0), 0);
+      const perDag = Array.from({ length: 7 }, (_, i) => apps.reduce((t, a) => t + ((a.cijfers.perDag || [])[i] || 0), 0));
+      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app].replace(' op Niveau', '')}:</b> ${c.minuten || c.opgaven ? `${c.minuten} min, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}` : 'deze week niet geoefend'}${c.niveau ? ` · nu niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ' · <b>een niveau omhoog!</b>' : ''}</li>`).join('');
+      return `<div class="weekkind"><h3>Zo oefende ${esc(k.bijnaam)} deze week</h3>${apps.length ? `<p class="weektotaal"><b>${totaal} minuten</b> in totaal</p>${grafiek(perDag, dagNaam)}<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}</div>`;
+    }).join('') + '<p class="klein zacht">De afgelopen 7 dagen. Meer details ziet u in de app zelf, bij het ouderdeel. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
       : '<p class="zacht klein">Voeg eerst een kind toe.</p>';
   } catch (e) { $('#weekoverzicht').innerHTML = '<p class="zacht klein">Het overzicht laden lukte nu niet.</p>'; }
 }
