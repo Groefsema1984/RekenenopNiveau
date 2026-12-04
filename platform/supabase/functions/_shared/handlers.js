@@ -341,6 +341,8 @@ async function kindToevoegen(deps, wie, d) {
   if (!GROEPEN.includes(groep)) throw new Fout('Kies de groep of klas.');
   await rem(q, 'kind:' + wie.id, 30, 60);
   if (await aantalKinderen(q, wie.id) >= MAX_KINDEREN) throw new Fout(`U kunt hooguit ${MAX_KINDEREN} kinderen toevoegen.`);
+  // dezelfde bijnaam twee keer is bijna altijd per ongeluk (twee keer op de knop gedrukt) en zou de prijs voor een extra kind laten tellen
+  if ((await q('select 1 from public.kinderen where ouder_id = $1 and lower(bijnaam) = lower($2)', [wie.id, naam])).length) throw new Fout(`${naam} staat er al. Geef elk kind een eigen bijnaam.`, 409);
   const k = (await q('insert into public.kinderen(ouder_id, bijnaam, groep) values ($1,$2,$3) returning id, bijnaam, groep', [wie.id, naam, groep]))[0];
   await log(q, wie.id, 'kind_toegevoegd', { kind: k.id });
   return { kind: k, prijs: await prijsNaWijziging(deps, wie.id) };

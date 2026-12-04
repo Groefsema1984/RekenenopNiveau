@@ -326,10 +326,13 @@ async function bewaarKind(e) {
   const rij = { bijnaam: $('#kNaam').value.trim(), groep: $('#kGroep').value };
   if (!rij.bijnaam || rij.bijnaam.length > 20 || /[<>"&]/.test(rij.bijnaam)) return melding('Vul een bijnaam in van hooguit 20 tekens (zonder tekens als < en >).', true);
   if (!GROEPEN.includes(rij.groep)) return melding('Kies de groep of klas.', true);
+  const knop = $('#fKind button[type=submit]'); if (knop.disabled) return;
+  knop.disabled = true;   // niet twee keer hetzelfde kind toevoegen
   try {
     if (KIND_BEWERK) { const r = await sb.from('kinderen').update(rij).eq('id', KIND_BEWERK); if (r.error) throw r.error; }
     else await functie('ouder', Object.assign({ actie: 'kind_toevoegen' }, rij));
-  } catch (err) { return melding('Opslaan lukte niet: ' + err.message, true); }
+  } catch (err) { knop.disabled = false; return melding('Opslaan lukte niet: ' + err.message, true); }
+  knop.disabled = false;
   toon('#fKind', false); await laad();
 }
 async function wisKind(id) {

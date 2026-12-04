@@ -178,6 +178,7 @@ gelijk((await q('select count(*)::int n from public.ouders'))[0].n, 2, 'trigger 
 // kinderen toevoegen en verwijderen gaat via de serverfunctie (dan klopt de gezinsprijs bij Mollie meteen)
 ok(await mislukt(() => als(A, `insert into public.kinderen(bijnaam, groep) values ('X','groep 3')`)), 'ouder kan niet zelf rechtstreeks een kind invoegen');
 let rk = await ouder('tA', { actie: 'kind_toevoegen', naam: 'Mila', groep: 'groep 5' }); ok(rk.ok && rk.kind.id, 'kind toevoegen via de server');
+ok((await ouder('tA', { actie: 'kind_toevoegen', naam: 'mila', groep: 'groep 5' })).http === 409, 'zelfde bijnaam niet twee keer (dubbel tikken)');
 const kA = (await q('select id, ouder_id from public.kinderen where id = $1', [rk.kind.id]))[0];
 gelijk(kA.ouder_id, A, 'kind krijgt automatisch de eigen ouder');
 const kB = (await ouder('tB', { actie: 'kind_toevoegen', naam: 'Sam', groep: 'klas 2 havo' })).kind;
