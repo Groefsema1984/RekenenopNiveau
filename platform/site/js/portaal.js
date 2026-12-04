@@ -63,7 +63,7 @@ function tekenStappen() {
     ['Account gemaakt', true, 'U bent ingelogd.'],
     ['Kind toevoegen', kinderen.length > 0, 'Klik bij "Kinderen" op "Kind toevoegen". Alleen een bijnaam en de groep of klas.'],
     ['Gratis proefweek starten', !!loopt || !!(st.aankopen || []).length, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
-    ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Stuur bij "Koppel de iPad of laptop van uw kind" de link naar het apparaat van uw kind en open hem daar.'],
+    ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Kies bij "Koppel het apparaat van uw kind" welk apparaat uw kind gebruikt en volg de stappen.'],
   ];
   const nu = stappen.findIndex(s => !s[1]);
   toon('#stappen', nu >= 0);
@@ -93,7 +93,8 @@ function tekenAbonnement() {
     h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${keuzeNaam({ pakket: pk, extra: ex })}</b>${w ? '' : ` · ${bedrag} ${per}`} voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>`;
     if (w) h += `<p class="concept">Vanaf <b>${datum(ab.betaald_tot)}</b>: ${esc(keuzeNaam(w))} · ${bedrag} ${PER[w.plan]}. Tot die datum blijft alles zoals het nu is.</p>`;
     if (ab.status === 'proef') h += `<p>Uw gratis proefweek loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${bedrag} ${per} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets.</p>`;
-    if (ab.status === 'actief') h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd${w ? '' : ` (${bedrag} ${per})`}.</p>`;
+    if (ab.status === 'actief' && st.proefGeweigerd) h += `<p class="concept"><b>Uw bankrekening had al eens een gratis week.</b> Daarom is uw abonnement meteen gestart, zonder gratis week. Het eerste bedrag (${bedrag}) wordt binnen een paar dagen afgeschreven. Wilt u dat niet? Kies dan hieronder "Meteen stoppen en geld terug": u krijgt alles terug.</p>`;
+    if (ab.status === 'actief' && !st.proefGeweigerd) h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd${w ? '' : ` (${bedrag} ${per})`}.</p>`;
     if (ab.status === 'achterstand') h += st.toegang.ok
       ? `<p><b>De laatste betaling is niet gelukt.</b> Uw kinderen kunnen nog oefenen tot en met ${datum(st.toegang.tot - 864e5)}. Betaal hieronder met iDEAL om door te gaan.</p>`
       : '<p><b>De laatste betaling is niet gelukt</b>, daarom is het oefenen gepauzeerd. De voortgang van uw kinderen is bewaard. Betaal hieronder met iDEAL en ze kunnen direct verder.</p>';
@@ -204,6 +205,10 @@ const keuzeNaam = k => keuzeApps(k).map(a => (APPNAAM[a] || a).replace(' op Nive
 let WZ = null;
 function wijzigBlok(ab, pk, ex, n, p) {
   const proef = ab.status === 'proef', wanneer = datum(ab.betaald_tot);
+  // vlak voor (of tijdens) een afschrijving kan de server even niets wijzigen: zeg dat meteen, in plaats van pas na "opslaan"
+  const af = Math.max(+new Date(ab.betaald_tot || Date.now()), Date.now());
+  if (!proef && (!ab.betaald_tot || new Date(ab.betaald_tot) - Date.now() < 2 * 864e5)) return `<h3>Abonnement wijzigen</h3>
+    <p class="concept"><b>Op dit moment kunt u even niets wijzigen.</b> De afschrijving van ${datum(af)} is onderweg. Zodra die binnen is (meestal binnen een week, rond ${datum(af + 7 * 864e5)}), kunt u hier weer apps erbij of eraf zetten en overstappen tussen per maand en per jaar. Opzeggen of herroepen kan wel altijd.</p>`;
   const volgend = ab.wijziging && PAKKET[ab.wijziging.pakket] ? ab.wijziging : { pakket: pk, extra: ex, plan: ab.plan };
   WZ = { ab, n, p, proef, huidig: { pakket: pk, extra: ex }, volgend };
   const gekozen = keuzeApps(volgend);
@@ -333,7 +338,7 @@ function tekenKinderen() {
     }).join('');
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
-      ${st.toegang.ok || gekocht.length ? `<button class="knop klein" data-link="${esc(k.id)}">Koppel iPad of laptop</button>` : ''}<button class="knop zacht klein" data-bewerk="${esc(k.id)}">Wijzigen</button><button class="knop zacht klein" data-wis="${esc(k.id)}">Verwijderen</button></div>
+      ${st.toegang.ok || gekocht.length ? `<button class="knop klein" data-link="${esc(k.id)}">Koppel een apparaat</button>` : ''}<button class="knop zacht klein" data-bewerk="${esc(k.id)}">Wijzigen</button><button class="knop zacht klein" data-wis="${esc(k.id)}">Verwijderen</button></div>
       ${apps}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
   }).join('');
 }
@@ -415,10 +420,49 @@ function koppelBlok(k) {
   }
   let qr = ''; try { const c = qrcode(0, 'M'); c.addData(url); c.make(); qr = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
   return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
-    <p class="klein m0 mt"><b>Scan met de camera van de iPad:</b></p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
+    <p class="klein m0 mt"><b>Scan met de camera van het apparaat van ${esc(k.bijnaam)}:</b></p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
     <p class="klein m0">Of stuur de link:</p><p class="rij"><button class="knop klein" data-deel="${esc(url)}" data-naam="${esc(k.bijnaam)}">Deel koppellink</button><button class="knop zacht klein" data-kopieer="${esc(url)}">Kopieer link</button></p>
-    <p class="klein zacht m0">Open de link alleen op de iPad of laptop van ${esc(k.bijnaam)}, niet op uw eigen telefoon. Anders wordt uw telefoon gekoppeld.</p></div></div>`;
+    <p class="klein zacht m0">Open de link alleen op het apparaat van ${esc(k.bijnaam)}, niet op uw eigen telefoon. Anders wordt uw telefoon gekoppeld.</p></div></div>`;
 }
+// welk apparaat gebruikt het kind? Per apparaat de stappen om te koppelen en de app op het beginscherm te zetten
+const APPARAAT_KEY = 'opniveau-apparaat';
+const APPARAAT_STAPPEN = {
+  ios: ['iPad of iPhone', [
+    'Pak de iPad of iPhone van uw kind. Open de <b>Camera</b> en richt die op de QR-code hieronder. Tik op de gele link die verschijnt. (Of stuur de koppellink naar dat apparaat en tik hem daar aan.)',
+    'De app opent in Safari. Tik op de drie puntjes <b>⋯</b> (op de iPhone onderin, op de iPad naast het adres) en kies <b>Deel</b>. Ziet u meteen het icoon om te delen (een vierkantje met een pijl omhoog)? Tik daar dan op.',
+    'Scrol omlaag en kies <b>Zet op beginscherm</b>. Tik daarna op <b>Voeg toe</b>.',
+    'Open de app met het nieuwe icoon op het beginscherm. De app koppelt dan vanzelf. Uw kind hoeft niets te typen.',
+    'Meer dan één app? Ga terug naar Safari, tik op de volgende app en doe stap 2 tot en met 4 opnieuw.']],
+  android: ['Android', [
+    'Pak de tablet of telefoon van uw kind. Open de <b>Camera</b> (of Google Lens) en richt die op de QR-code hieronder. Tik op de link die verschijnt. (Of stuur de koppellink naar dat apparaat en tik hem daar aan.)',
+    'De app opent in Chrome en koppelt meteen.',
+    'Zet de app op het startscherm: tik rechtsboven op het menu <b>⋮</b> en kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>. Tik daarna op <b>Installeren</b> of <b>Toevoegen</b>.',
+    'Meer dan één app? Ga terug, tik op de volgende app en doe stap 3 opnieuw.']],
+  laptop: ['Laptop of Chromebook', [
+    'Een laptop kan meestal geen QR-code scannen. Stuur daarom de koppellink naar de laptop, bijvoorbeeld per e-mail of via WhatsApp Web. Gebruik daarvoor hieronder de knop <b>Deel koppellink</b> of <b>Kopieer link</b>.',
+    'Klik op de laptop op de link. De app opent in de browser en koppelt meteen.',
+    'Handig voor de volgende keer: klik in Chrome of Edge rechts in de adresbalk op het icoon om te installeren en kies <b>Installeren</b>. Of maak een bladwijzer. Op een Chromebook staat de app daarna tussen uw apps.',
+    'Meer dan één app? Ga terug en klik op de volgende app.']],
+};
+function apparaatGekozen() { try { const a = localStorage.getItem(APPARAAT_KEY); return APPARAAT_STAPPEN[a] ? a : ''; } catch (e) { return ''; } }
+function apparaatStappen(a) {
+  const s = APPARAAT_STAPPEN[a];
+  return s ? `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>` : '<p class="klein zacht m0">Kies hierboven het apparaat. Dan ziet u precies wat u moet doen.</p>';
+}
+function apparaatKeuze() {
+  const a = apparaatGekozen(), naam = 'app' + Math.random().toString(36).slice(2, 7);
+  return `<div class="apparaatkeuze"><p class="m0"><b>Op welk apparaat gaat uw kind oefenen?</b></p>
+    <div class="schakel" role="radiogroup" aria-label="Apparaat van uw kind">${Object.keys(APPARAAT_STAPPEN).map(k => `<label><input type="radio" name="${naam}" class="apparaatKies" value="${k}" ${a === k ? 'checked' : ''}><span>${APPARAAT_STAPPEN[k][0]}</span></label>`).join('')}</div>
+    <div class="apparaatStappen" aria-live="polite">${apparaatStappen(a)}</div></div>`;
+}
+function apparaatWissel(e) {
+  const r = e.target; if (!r.classList || !r.classList.contains('apparaatKies')) return;
+  try { localStorage.setItem(APPARAAT_KEY, r.value); } catch (_) {}
+  // alle keuzes op de pagina gelijk houden (bovenaan en bij elk kind)
+  for (const x of document.querySelectorAll('.apparaatKies')) x.checked = x.value === r.value;
+  for (const d of document.querySelectorAll('.apparaatStappen')) d.innerHTML = apparaatStappen(r.value);
+}
+document.addEventListener('change', apparaatWissel);
 async function maakKoppellinks(kind) {
   const j = await functie('ouder', Object.assign({ actie: 'koppellinks' }, kind ? { kind } : {}));
   return j.kinderen;
@@ -437,19 +481,19 @@ async function tekenKoppelNu() {
     try { l = { kinderen: await maakKoppellinks(), tot: Date.now() + 6 * 864e5, sleutel }; sessionStorage.setItem(KOPPEL_KEY, JSON.stringify(l)); }
     catch (e) { $('#koppelLijst').innerHTML = `<p class="klein">${esc(e.message)}</p>`; return; }
   }
-  $('#koppelLijst').innerHTML = l.kinderen.map(koppelBlok).join('');
+  $('#koppelLijst').innerHTML = apparaatKeuze() + l.kinderen.map(koppelBlok).join('');
 }
 async function koppelKind(kind, knop) {
   knop.disabled = true;
   try {
     const [k] = await maakKoppellinks(kind);
     const plek = document.querySelector(`.koppelHier[data-kind="${CSS.escape(kind)}"]`);
-    plek.innerHTML = k ? koppelBlok(k) + '<p class="klein zacht">Op een iPad: zet de app op het beginscherm en open hem daar; hij koppelt vanzelf.</p>' : '';
+    plek.innerHTML = k ? apparaatKeuze() + koppelBlok(k) : '';
   } catch (e) { melding(e.message, true); }
   knop.disabled = false;
 }
 async function deelLink(url, naam) {
-  const tekst = `Open deze link op de iPad of laptop van ${naam} om Op Niveau te koppelen.`;
+  const tekst = `Open deze link op het apparaat van ${naam} (iPad, tablet of laptop) om Op Niveau te koppelen.`;
   if (navigator.share) { try { await navigator.share({ title: 'Koppel ' + naam, text: tekst, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(url); melding('Link gekopieerd. Plak hem in een bericht aan het apparaat van ' + naam + '.'); } catch (e) { prompt('Kopieer deze link:', url); }
 }
@@ -543,7 +587,7 @@ async function nieuweCodes() {
 }
 async function verwijder() {
   if ($('#bevestig').value.trim() !== 'VERWIJDER') return melding('Typ VERWIJDER om te bevestigen.', true);
-  try { await functie('ouder', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); await sb.auth.signOut(); alert('Uw account en alle gegevens zijn verwijderd.'); location.href = './'; }
+  try { await functie('ouder', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); await sb.auth.signOut(); alert('Uw account en alle gegevens zijn verwijderd. Er wordt niets meer afgeschreven. De apps op de apparaten van uw kinderen stoppen zodra die weer online zijn.'); location.href = './'; }
   catch (e) { melding(e.message, true); }
 }
 

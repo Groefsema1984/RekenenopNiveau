@@ -169,6 +169,8 @@ async function status(deps, wie) {
     kinderen: await aantalKinderen(q, wie.id),
     toegang: toegang(ab, deps.nu()),
     proefMogelijk: !(await proefAlGehad(q, deps, wie.id, wie.email)),
+    // net aangemeld, maar de bankrekening had al een gratis week: het abonnement startte meteen (het portaal zegt dat)
+    proefGeweigerd: !!(ab && ab.status === 'actief' && (await q("select 1 from public.logboek where ouder_id = $1 and soort = 'proef_al_gehad_rekening' and tijd > $2 and not exists (select 1 from public.betalingen b where b.ouder_id = $1 and b.soort = 'termijn' and b.status = 'paid')", [wie.id, plusDagen(deps.nu(), -14).toISOString()])).length),
     prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, extraStaffel: EXTRA_STAFFEL, korting: GEZINSKORTING, aankopen: AANKOPEN },
     aankopen: await aankopenVan(q, wie.id, deps.nu()),
     voorwaarden: VOORWAARDEN_VERSIE,
@@ -447,7 +449,11 @@ async function wijzigbaar(q, deps, ouder) {
   const ab = await abonnementVan(q, ouder);
   if (ab && ab.status === 'achterstand') throw new Fout('De laatste betaling is niet gelukt. Betaal eerst opnieuw met iDEAL; daarna kunt u uw abonnement wijzigen.', 409);
   if (!ab || !ab.mollie_abonnement || !['proef', 'actief'].includes(ab.status)) throw new Fout('Dit kan alleen bij een lopend abonnement. Start eerst een abonnement.', 409);
-  if (!ab.betaald_tot || +new Date(ab.betaald_tot) - +deps.nu() < WIJZIG_MARGE_MS) throw new Fout('De volgende afschrijving is al onderweg. Over een paar dagen, als die binnen is, kunt u weer wijzigen.', 409);
+  if (!ab.betaald_tot || +new Date(ab.betaald_tot) - +deps.nu() < WIJZIG_MARGE_MS) {
+    const dag = d => new Date(d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
+    const af = new Date(Math.max(+new Date(ab.betaald_tot || deps.nu()), +deps.nu()));
+    throw new Fout(`Er is niets gewijzigd. De afschrijving van ${dag(af)} is al onderweg. Zodra die binnen is (meestal binnen een week, rond ${dag(plusDagen(af, 7))}), kunt u weer wijzigen. Opzeggen of herroepen kan wel altijd.`, 409);
+  }
   return ab;
 }
 const wijzigAntwoord = async (q, ouder, prijs) => {
@@ -695,6 +701,14 @@ async function verwijder(deps, wie, d) {
     if (ab.mollie_abonnement) { try { await deps.mollie.stopAbonnement(klant, ab.mollie_abonnement); } catch (e) { if (e.status !== 404 && e.status !== 422) throw e; } }
     if (ab.mandaat) { try { await deps.mollie.trekMandaatIn(klant, ab.mandaat); } catch (e) { if (e.status !== 404 && e.status !== 422) throw e; } }
   }
+  // een incasso die al onderweg is (Mollie maakt die een paar dagen voor de afschrijving aan): annuleren als dat nog kan.
+  // Lukt dat niet meer, dan betaalt de webhook hem na binnenkomst vanzelf terug (zie termijnBetaling: geen abonnement meer).
+  if (klant && deps.mollie.betalingenVanKlant) {
+    try {
+      const l = await deps.mollie.betalingenVanKlant(klant), lijst = (l && l._embedded && l._embedded.payments) || [];
+      for (const p of lijst) if (p.isCancelable && ['open', 'pending'].includes(p.status)) { try { await deps.mollie.annuleerBetaling(p.id); } catch (e) { console.error(e); } }
+    } catch (e) { console.error(e); }
+  }
   await deps.db.tx(async q => {
     const o = (await q('select proef_gebruikt from public.ouders where id = $1', [wie.id]))[0];
     if (o && o.proef_gebruikt && wie.email && !isAccountAdres(wie.email)) await q('insert into prive.proef_gebruikt(email_hash) values ($1) on conflict do nothing', [await hmac(deps.cfg.emailSleutel, wie.email)]);
@@ -921,7 +935,17 @@ async function eersteBetaling(deps, p, nu) {
 async function termijnBetaling(deps, p, nu) {
   return deps.db.tx(async q => {
     const ab = (await q('select * from public.abonnementen where mollie_abonnement = $1 for update', [p.subscriptionId]))[0];
-    if (!ab) return;
+    if (!ab) {
+      // het account is verwijderd terwijl deze incasso al onderweg was: alles terug, er is niets meer om voor te betalen
+      const terug = p.amountRefunded ? parseFloat(p.amountRefunded.value) : 0;
+      const weg = !(await q('select 1 from public.ouders where mollie_klant = $1', [p.customerId])).length;
+      if (weg && p.status === 'paid' && p.amount && terug === 0 && !(p.amountChargedBack && parseFloat(p.amountChargedBack.value) > 0)) {
+        await deps.mollie.terugbetalen(p.id, p.amount.value, 'Op Niveau: account verwijderd', 'terug-verwijderd-' + p.id);
+        await q("update public.betalingen set terugbetaald = bedrag where mollie_id = $1 and ouder_id is null", [p.id]);
+        await log(q, null, 'terugbetaald_na_verwijderen', { betaling: p.id, bedrag: p.amount.value });
+      }
+      return;
+    }
     const ouder = (await q('select mollie_klant from public.ouders where id = $1', [ab.ouder_id]))[0];
     if (!ouder || ouder.mollie_klant !== p.customerId) return;
     // een wijziging (andere termijn of een app eraf) gaat in met deze afschrijving

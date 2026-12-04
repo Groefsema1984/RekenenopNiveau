@@ -127,6 +127,11 @@ try {
   const blokken = await page.$$eval('#koppelLijst [data-deel]', b => b.map(x => x.dataset.deel));
   ok(blokken.length === 2 && blokken[0].includes('koppel.html#n=Mila') && blokken[0].includes('rekenen=') && blokken[0].includes('taal='), 'per kind één koppellink met alle apps');
   ok((await page.$$('#koppelLijst .qr svg')).length === 2, 'per kind een QR-code');
+  ok((await page.textContent('#koppelLijst')).includes('Op welk apparaat') && !(await page.textContent('#koppelLijst')).includes('camera van de iPad'), 'koppelen: eerst het apparaat kiezen, QR-tekst niet alleen voor de iPad');
+  await page.click('#koppelLijst label:has(input.apparaatKies[value=android])');
+  ok((await page.textContent('#koppelLijst .apparaatStappen')).includes('Toevoegen aan startscherm'), 'Android gekozen: stappen voor het startscherm');
+  await page.click('#koppelLijst label:has(input.apparaatKies[value=ios])');
+  ok((await page.textContent('#koppelLijst .apparaatStappen')).includes('Zet op beginscherm') && await page.evaluate(() => localStorage.getItem('opniveau-apparaat')) === 'ios', 'iPad gekozen: stappen voor het beginscherm, keuze onthouden');
   await page.click('[data-link="k0"]'); await page.waitForSelector('.koppelHier[data-kind="k0"] .koppelblok');
   ok(true, 'bij het kind: knop "Koppel iPad of laptop" maakt een nieuwe link');
   // alles gekoppeld: geen koppelkaart meer; een app erbij (Topo): koppelkaart weer, met nieuwe links

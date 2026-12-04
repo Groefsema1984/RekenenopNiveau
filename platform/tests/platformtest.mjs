@@ -36,6 +36,8 @@ const mollie = {
   async stopAbonnement(klant, id) { M.gestopt.push(id); return null; },
   async terugbetalen(betaling, bedrag, omschrijving, sleutel) { if (M.terug.some(t => t.sleutel === sleutel)) return {}; M.terug.push({ betaling, bedrag, omschrijving, sleutel }); return { id: 're_' + (++M.n) }; },
   async trekMandaatIn(klant, id) { M.mandatenIn.push(id); return null; },
+  async betalingenVanKlant(klant) { return { _embedded: { payments: Object.values(M.betalingen).filter(p => p.customerId === klant) } }; },
+  async annuleerBetaling(id) { M.betalingen[id].status = 'canceled'; (M.geannuleerd = M.geannuleerd || []).push(id); return M.betalingen[id]; },
 };
 
 // ---------- deps zoals in productie, maar met de nagebootste onderdelen ----------
@@ -567,6 +569,9 @@ ok(r.ok && r.export.account.email === undefined && r.export.kinderen.length === 
 r = await ouder('tA', { actie: 'export' }); ok(r.export.kinderen[0].voortgang.length === 3 && r.export.kinderen[0].aantal_antwoorden === 2, 'export A met voortgang');
 r = await ouder('tA', { actie: 'verwijderen', bevestig: 'ja' }); ok(!r.ok, 'verwijderen vraagt bevestiging');
 const betalingenA = (await q('select count(*)::int n from public.betalingen where ouder_id = $1', [A]))[0].n;
+// een incasso die al onderweg is (nog te annuleren) en een die niet meer te annuleren is
+M.betalingen.tr_onderweg = { id: 'tr_onderweg', customerId: klantA, subscriptionId: subA, status: 'pending', isCancelable: true, sequenceType: 'recurring', amount: { currency: 'EUR', value: '4.00' } };
+M.betalingen.tr_laat0001 = { id: 'tr_laat0001', customerId: klantA, subscriptionId: subA, status: 'pending', isCancelable: false, sequenceType: 'recurring', amount: { currency: 'EUR', value: '4.00' } };
 r = await ouder('tA', { actie: 'verwijderen', bevestig: 'VERWIJDER' }); ok(r.ok, 'account A verwijderd');
 gelijk((await q('select count(*)::int n from public.kinderen where ouder_id = $1', [A]))[0].n, 0, 'kinderen weg');
 gelijk((await q('select count(*)::int n from public.voortgang'))[0].n, 0, 'voortgang weg');
@@ -574,6 +579,10 @@ gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 0, 'ant
 gelijk((await q('select count(*)::int n from public.apparaten'))[0].n, 0, 'apparaten weg');
 gelijk((await q('select count(*)::int n from public.betalingen where ouder_id is null'))[0].n >= betalingenA, true, 'betalingen bewaard zonder koppeling (bewaarplicht)');
 ok(M.gestopt.includes(subA) && M.mandatenIn.length === 1, 'Mollie-abonnement gestopt en mandaat ingetrokken');
+ok((M.geannuleerd || []).includes('tr_onderweg') && !(M.geannuleerd || []).includes('tr_laat0001'), 'verwijderen: incasso die al onderweg is wordt geannuleerd');
+M.betalingen.tr_laat0001.status = 'paid'; await hook('tr_laat0001');
+ok(M.terug.some(t => t.betaling === 'tr_laat0001' && t.bedrag === '4.00'), 'verwijderen: incasso die toch binnenkomt wordt helemaal terugbetaald');
+await hook('tr_laat0001'); gelijk(M.terug.filter(t => t.betaling === 'tr_laat0001').length, 1, 'webhook twee keer: maar één keer terugbetaald');
 // zelfde e-mailadres, nieuw account: geen tweede proef
 const A2 = await nieuweGebruiker('anna@voorbeeld.nl'); tokens.tA2 = { id: A2, email: 'Anna@Voorbeeld.nl ' };
 r = await ouder('tA2', { actie: 'status' }); ok(!r.proefMogelijk, 'geen nieuwe proef voor hetzelfde e-mailadres');
@@ -637,9 +646,10 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok, 'gratis account: alle apps, zonder Mollie');
   ok(!(await ouder('tS2', { actie: 'beheer_vrij_account', tot: '2020-01-01' })).ok, 'gratis account: geen datum in het verleden'); }
 // één proefweek per bankrekening: een tweede account met dezelfde rekening krijgt geen proef
+let laatsteP = '';
 async function proefMet(rekening) {
-  const id = await nieuweGebruiker('o' + (++M.n) + 'x@ouder.op-niveau.nl'); tokens['tP' + M.n] = { id, email: 'o' + M.n + 'x@ouder.op-niveau.nl' };
-  await ouder('tP' + M.n, { actie: 'start', pakket: 'taal', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+  const id = await nieuweGebruiker('o' + (++M.n) + 'x@ouder.op-niveau.nl'); laatsteP = 'tP' + M.n; tokens[laatsteP] = { id, email: 'o' + M.n + 'x@ouder.op-niveau.nl' };
+  await ouder(laatsteP, { actie: 'start', pakket: 'taal', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
   const p = Object.values(M.betalingen).at(-1);
   Object.assign(M.betalingen[p.id], { status: 'paid', paidAt: NU.toISOString(), details: { consumerName: 'Test', consumerAccount: rekening } });
   await hook(p.id); return abVan(id);
@@ -649,7 +659,10 @@ async function proefMet(rekening) {
   const a2 = await proefMet('nl55ingb0000000001');
   ok(a2.status === 'actief' && !a2.proef_eind && +new Date(a2.betaald_tot) <= +NU + 1e3, 'zelfde bankrekening, nieuw account: geen tweede proef, abonnement begint meteen');
   gelijk(M.abonnementen[a2.mollie_abonnement] ? M.abonnementen[a2.mollie_abonnement].startDate : datumNL(NU), datumNL(NU), 'eerste incasso vandaag');
+  ok((await ouder(laatsteP, { actie: 'status' })).proefGeweigerd === true, 'portaal hoort dat de proef geweigerd is (rekening had al een proef)');
+  ok((await ouder(laatsteP, { actie: 'status' })).toegang.ok, 'zonder proef: wel meteen toegang (de incasso volgt)');
   gelijk((await proefMet('NL55INGB0000000002')).status, 'proef', 'andere bankrekening: wel een proef');
+  ok(!(await ouder(laatsteP, { actie: 'status' })).proefGeweigerd, 'met proef: geen melding over een geweigerde proef');
   const rij = await q('select hash from prive.proef_rekeningen');
   ok(rij.length === 2 && !JSON.stringify(rij).includes('INGB'), 'alleen een onleesbare code van de rekening bewaard, niet het nummer'); }
 // remmen

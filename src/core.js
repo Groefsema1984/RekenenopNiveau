@@ -6,9 +6,10 @@ const BOUW = '/*BOUW*/';
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
 function pilotVan(code){ const m=String(code||'').toUpperCase().replace(/[^A-Z0-9:]/g,'').match(/^([A-Z]{2})/); return m&&PILOTS[m[1]]?Object.assign({prefix:m[1]},PILOTS[m[1]]):null }
-// school uit de link (?school=KU) of eerder op dit apparaat onthouden: dan toont de app alleen het inloggen met een kaartje
-const SCHOOL = (()=>{ try{ const q=(new URLSearchParams(location.search).get('school')||'').toUpperCase();
-  if(q==='GEEN'){ localStorage.removeItem('ron-school'); return '' } if(PILOTS[q]){ localStorage.setItem('ron-school',q); return q } const o=localStorage.getItem('ron-school'); return PILOTS[o]?o:'' }catch(e){ return '' } })();
+// school uit de link (?school=KU) of eerder op dit apparaat onthouden: dan toont de app alleen het inloggen met een kaartje.
+// Een koppellink van een ouder (?koppel=…) is thuisgebruik: dan vergeten we een eerder onthouden school (bijvoorbeeld van een demo).
+const SCHOOL = (()=>{ try{ const z=new URLSearchParams(location.search), q=(z.get('school')||'').toUpperCase();
+  if(q==='GEEN'||(!q&&z.get('koppel'))){ localStorage.removeItem('ron-school'); return '' } if(PILOTS[q]){ localStorage.setItem('ron-school',q); return q } const o=localStorage.getItem('ron-school'); return PILOTS[o]?o:'' }catch(e){ return '' } })();
 // Installeren vanaf de schoolpagina: de app op het beginscherm moet weer bij het inloggen met een kaartje openen.
 // Op de iPad heeft die app een eigen geheugen (dus geen onthouden school): daarom een eigen manifest met ?school=KU.
 if(SCHOOL){ try{ const l=document.querySelector('link[rel="manifest"]'); if(l) l.href='manifest-'+SCHOOL.toLowerCase()+'.webmanifest' }catch(e){} }
@@ -192,7 +193,7 @@ async function api(actie,data,url){
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
   try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
-  serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout');
+  serverVersie=j.sv||1; if(!j.ok){ const f=new Error(j.fout||'Serverfout'); f.status=r.status; throw f }
   // docentenscherm: gegevens die (deels) door leerlingen zijn ingevuld, kunnen nooit HTML of script worden
   return data&&data.docentcode!==undefined?ontsmet(j):j;
 }
@@ -232,6 +233,8 @@ async function sync(){
     syncStatus='ok'; syncTijd=Date.now(); syncFout=''; syncMislukt=0; syncNietVoor=0;
     if(evs.length>=300&&outbox().length) setTimeout(()=>planSync(2000,true),0);   // er staat nog meer klaar
   }catch(e){
+    // gezin: de server kent dit apparaat niet meer (ouder ontkoppelde het of verwijderde het account): dan stopt het oefenen hier
+    if(e.status===401&&S&&S.gezin&&typeof gezinOntkoppeld==='function'){ bezig=false; gezinOntkoppeld(); toonSync(); return }
     syncStatus=navigator.onLine===false?'offline':'fout'; syncFout=String(e.message||e); syncMislukt++;
     const terug=Math.min(300000,30000*Math.pow(2,Math.min(4,syncMislukt-1)));   // 30 s, 1, 2, 4, 5 minuten
     syncNietVoor=Date.now()+terug; setTimeout(()=>planSync(terug,true),0);

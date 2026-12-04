@@ -73,6 +73,7 @@ gelijk([(await ab(B.id)).wijziging, sub(B.t).amount.value, sub(B.t).interval], [
 await ouder(B.t, { actie: 'termijn', plan: 'jaar' });
 NU = new Date(+NU + 20 * DAG);
 r = await ouder(B.t, { actie: 'apps', apps: ['rekenen'] }); gelijk(r.http, 409, 'afschrijving onderweg: even niet wijzigen');
+ok(/niets gewijzigd/.test(r.fout) && /rond \d+ \w+/.test(r.fout), 'melding zegt dat er niets gewijzigd is en vanaf wanneer het weer kan: ' + r.fout);
 await termijn(B, 'tr_jaar000001', '45.00');
 const bNa = await ab(B.id);
 gelijk([bNa.plan, bNa.wijziging, bNa.status], ['jaar', null, 'actief'], 'jaarbedrag binnen: nu per jaar');
