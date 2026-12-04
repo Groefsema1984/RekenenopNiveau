@@ -21,19 +21,20 @@ export const PAKKETTEN = {
   // Compleet (Sander 3-12): Rekenen, Taal, Topo en Typen, alleen per jaar. Typen gaat sinds 4-12 meteen open (TYPEN_NA_DAGEN = 0).
   compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'topo', 'typen'] },
 };
+// Prijzen per kind (Sander 4-12 16:33): 1 app €3,95/mnd of €29/jr, 2 apps €5,95 of €39, 3 apps €7,45 of €44, Compleet €49/jr.
 export const PRIJZEN = {
-  rekenen: { maand: '2.50', jaar: '20.00' },
-  taal:    { maand: '2.50', jaar: '20.00' },
-  combi:   { maand: '4.00', jaar: '35.00' },
+  rekenen: { maand: '3.95', jaar: '29.00' },
+  taal:    { maand: '3.95', jaar: '29.00' },
+  combi:   { maand: '5.95', jaar: '39.00' },
   woordjes:{ maand: '1.50', jaar: '12.00' },
-  engels:  { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
-  geschiedenis: { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
-  topo:    { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
-  verkeer: { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
-  typen:   { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
-  natuur:  { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
-  burgerschap: { maand: '2.50', jaar: '20.00' },   // zelfde prijs als Rekenen of Taal los
-  compleet: { jaar: '50.00' },                     // alleen per jaar
+  engels:  { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  geschiedenis: { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  topo:    { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  verkeer: { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  typen:   { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  natuur:  { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  burgerschap: { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  compleet: { jaar: '49.00' },                     // alleen per jaar
 };
 // in het pakket Compleet gaat Typen zo veel dagen na het aanmelden open. Sander 4-12: meteen (0), net als de andere apps;
 // herroepen binnen 14 dagen blijft kunnen, de ouder betaalt dan naar rato voor de dagen na de proefweek.
@@ -42,23 +43,23 @@ export const TYPEN_NA_DAGEN = 0;
 // Woordjes, Engels, Geschiedenis, Topo, Verkeer, Typen, Natuur & Techniek en Burgerschap op Niveau kunnen ook los (pakket 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur' of 'burgerschap'); dan is die app geen extra.
 export const EXTRA = {
   woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' },
-  engels:   { naam: 'Engels op Niveau', app: 'engels', maand: '2.50', jaar: '20.00' },
-  geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '2.50', jaar: '20.00' },
-  topo:    { naam: 'Topo op Niveau', app: 'topo', maand: '2.50', jaar: '20.00' },
-  verkeer: { naam: 'Verkeer op Niveau', app: 'verkeer', maand: '2.50', jaar: '20.00' },
-  typen:   { naam: 'Typen op Niveau', app: 'typen', maand: '2.50', jaar: '20.00' },
-  natuur:  { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '2.50', jaar: '20.00' },
-  burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '2.50', jaar: '20.00' },
+  engels:   { naam: 'Engels op Niveau', app: 'engels', maand: '3.95', jaar: '29.00' },
+  geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '3.95', jaar: '29.00' },
+  topo:    { naam: 'Topo op Niveau', app: 'topo', maand: '3.95', jaar: '29.00' },
+  verkeer: { naam: 'Verkeer op Niveau', app: 'verkeer', maand: '3.95', jaar: '29.00' },
+  typen:   { naam: 'Typen op Niveau', app: 'typen', maand: '3.95', jaar: '29.00' },
+  natuur:  { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '3.95', jaar: '29.00' },
+  burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '3.95', jaar: '29.00' },
 };
 // Losse aankopen (eenmalig, geen abonnement): geldt voor alle kinderen van het account, zo veel maanden vanaf de betaling.
 // De ouder ziet af van de bedenktijd: de cursus start direct na het betalen (Sander, 3-12).
 export const AANKOPEN = {
   typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 },
 };
-// Staffel Rekenen, Taal en Topo (Sander 2-12): 1 app €2,50/€20, 2 apps €4/€35, 3 apps €5/€45 (per maand/per jaar, per kind).
-// Topo erbij kost daarom minder bij Rekenen of Taal (+€1,50 of +€15) en bij Rekenen + Taal (+€1 of +€10).
+// Staffel Rekenen, Taal en Topo (Sander 4-12): 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44 (per maand/per jaar, per kind).
+// Topo erbij kost daarom minder bij Rekenen of Taal (+€2 of +€10) en bij Rekenen + Taal (+€1,50 of +€5).
 export const EXTRA_STAFFEL = {
-  topo: { rekenen: { maand: '1.50', jaar: '15.00' }, taal: { maand: '1.50', jaar: '15.00' }, combi: { maand: '1.00', jaar: '10.00' } },
+  topo: { rekenen: { maand: '2.00', jaar: '10.00' }, taal: { maand: '2.00', jaar: '10.00' }, combi: { maand: '1.50', jaar: '5.00' } },
 };
 export function extraPrijs(x, pakket, plan) {
   const s = EXTRA_STAFFEL[x] && Object.prototype.hasOwnProperty.call(EXTRA_STAFFEL[x], pakket) ? EXTRA_STAFFEL[x][pakket] : EXTRA[x];
@@ -119,7 +120,7 @@ export function mogelijkeBedragen(pakket, plan) {
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
 export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap'];
-export const VOORWAARDEN_VERSIE = '2026-12-04';
+export const VOORWAARDEN_VERSIE = '2026-12-04-prijzen';   // nieuwe prijzen (Sander 4-12)
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;

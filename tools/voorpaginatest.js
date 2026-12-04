@@ -19,7 +19,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   const imgs=await p.evaluate(async()=>{ const r=[]; for(const i of document.querySelectorAll('.vpschermen img')) r.push((await fetch(i.src,{method:'HEAD'})).ok); return r });
   ok(imgs.length===6&&imgs.every(Boolean),'zes schermafbeeldingen aanwezig');
   ok(await p.locator('.vp a[href*="op-niveau.nl"]').count()>=2,'ouders gaan voor prijzen en aanmelden naar op-niveau.nl');
-  ok(!/€\s?(4|5|20|35|45)\b/.test(t),'geen prijstabel op de voorpagina (alleen vanaf €2,50)');
+  ok(!/€\s?[0-9]/.test(t),'geen prijzen op de voorpagina (die staan op op-niveau.nl)');
   ok((await p.locator('.vpschermen figcaption b').first().innerText()).startsWith('1. '),'kopjes onder Zo ziet het eruit zijn genummerd');
   ok(await p.locator('.vp a[href="https://op-niveau.nl/account.html"]').count()>=1&&!(await p.locator('.vp').innerText()).includes('Ouderportaal'),'knop Inloggen bij Aan de slag, nergens Ouderportaal');
   ok(await p.locator('.held a[href="https://op-niveau.nl/account.html?aanmelden=1"]').count()===1,'Probeer 7 dagen gratis gaat naar aanmelden op op-niveau.nl');

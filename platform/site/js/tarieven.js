@@ -5,22 +5,22 @@
 const TARIEVEN = {
   proefDagen: 7,
   pakketten: {
-    rekenen: { maand: '2.50', jaar: '20.00' },
-    taal:    { maand: '2.50', jaar: '20.00' },
-    combi:   { maand: '4.00', jaar: '35.00' },
+    rekenen: { maand: '3.95', jaar: '29.00' },
+    taal:    { maand: '3.95', jaar: '29.00' },
+    combi:   { maand: '5.95', jaar: '39.00' },
     woordjes:{ maand: '1.50', jaar: '12.00' },
-    engels:  { maand: '2.50', jaar: '20.00' },
-    geschiedenis: { maand: '2.50', jaar: '20.00' },
-    topo: { maand: '2.50', jaar: '20.00' },
-    verkeer: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
-    typen: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
-    natuur: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
-    burgerschap: { maand: '2.50', jaar: '20.00' },   // nog niet op de site (OPNIVEAU.toon)
-    compleet: { jaar: '50.00' },   // Rekenen, Taal, Topo en Typen; alleen per jaar
+    engels:  { maand: '3.95', jaar: '29.00' },
+    geschiedenis: { maand: '3.95', jaar: '29.00' },
+    topo: { maand: '3.95', jaar: '29.00' },
+    verkeer: { maand: '3.95', jaar: '29.00' },   // nog niet op de site (OPNIVEAU.toon)
+    typen: { maand: '3.95', jaar: '29.00' },   // nog niet op de site (OPNIVEAU.toon)
+    natuur: { maand: '3.95', jaar: '29.00' },   // nog niet op de site (OPNIVEAU.toon)
+    burgerschap: { maand: '3.95', jaar: '29.00' },   // nog niet op de site (OPNIVEAU.toon)
+    compleet: { jaar: '49.00' },   // Rekenen, Taal, Topo en Typen; alleen per jaar
   },
-  extra: { woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '2.50', jaar: '20.00' }, geschiedenis: { maand: '2.50', jaar: '20.00' }, topo: { maand: '2.50', jaar: '20.00' }, verkeer: { maand: '2.50', jaar: '20.00' }, typen: { maand: '2.50', jaar: '20.00' }, natuur: { maand: '2.50', jaar: '20.00' }, burgerschap: { maand: '2.50', jaar: '20.00' } },   // Woordjes, Engels, Geschiedenis, Topo of Verkeer erbij bij een ander pakket, per kind
-  // staffel Rekenen, Taal, Topo: Topo erbij bij Rekenen of Taal +€1,50/+€15, bij Rekenen + Taal +€1/+€10 (zie regels.js)
-  extraStaffel: { topo: { rekenen: { maand: '1.50', jaar: '15.00' }, taal: { maand: '1.50', jaar: '15.00' }, combi: { maand: '1.00', jaar: '10.00' } } },
+  extra: { woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '3.95', jaar: '29.00' }, geschiedenis: { maand: '3.95', jaar: '29.00' }, topo: { maand: '3.95', jaar: '29.00' }, verkeer: { maand: '3.95', jaar: '29.00' }, typen: { maand: '3.95', jaar: '29.00' }, natuur: { maand: '3.95', jaar: '29.00' }, burgerschap: { maand: '3.95', jaar: '29.00' } },   // Woordjes, Engels, Geschiedenis, Topo of Verkeer erbij bij een ander pakket, per kind
+  // staffel Rekenen, Taal, Topo: Topo erbij bij Rekenen of Taal +€2/+€10, bij Rekenen + Taal +€1,50/+€5 (zie regels.js)
+  extraStaffel: { topo: { rekenen: { maand: '2.00', jaar: '10.00' }, taal: { maand: '2.00', jaar: '10.00' }, combi: { maand: '1.50', jaar: '5.00' } } },
   korting: [0, 0.20, 0.30, 0.40],      // 1e kind volle prijs, 2e kind 20% korting, 3e 30%, 4e 40%
 };
 const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes', engels: 'Alleen Engels', geschiedenis: 'Alleen Geschiedenis', topo: 'Alleen Topo', verkeer: 'Alleen Verkeer', typen: 'Alleen Typen', natuur: 'Alleen Natuur & Techniek', burgerschap: 'Alleen Burgerschap', compleet: 'Compleet (Rekenen, Taal, Topo en Typen)' };
