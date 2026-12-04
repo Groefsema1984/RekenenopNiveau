@@ -867,6 +867,8 @@ body[data-scherm=quiz] .topnav .logo .vak{display:none}
 
 /* ---------- koppen: geen foto's meer, maar nachtblauw met de golvende pijl ---------- */
 .foto{background-color:var(--navy)!important;background-image:var(--raster)!important;background-size:44px 44px,44px 44px,auto!important}
+/* kop in de app: effen donkerblauw vlak, het raster (streepjes) alleen in de bovenbalk; zelfde in Topo en Typen op Niveau (4-12) */
+.niveaukop.foto,.paginakop.foto{background-image:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%)!important;background-size:auto!important}
 .foto::after{inset:auto 0 0 auto;width:min(42%,480px);height:100%;background:url(huisstijl/logo/golfpijl.svg) right -18px bottom -26px/100% auto no-repeat;opacity:.95}
 .paginakop.foto::after,.paginakop::after{width:min(38%,320px);background:url(huisstijl/logo/golfpijl.svg) right -12px bottom -18px/100% auto no-repeat}
 .foto .eyebrow,.held .eyebrow,.niveaukop .eyebrow{color:var(--geel)}
@@ -897,6 +899,7 @@ body.schoolthema .voettekst::before{background:linear-gradient(90deg,var(--p1) 0
 .aplijst button{font:600 13.5px/1.35 var(--tekst);text-transform:none;letter-spacing:0;overflow-wrap:normal}
 body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
 .knop.filmknop{display:inline-block;text-align:center}
+.niveaukop .niveautitel{color:#fff;font:800 19px/1.5 var(--kop)}
 
 </style>
 </head>
@@ -907,7 +910,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.6d017484df.js"></script>
+<script src="app.ce3ca345c5.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
