@@ -23,7 +23,8 @@ export function appsVan(ab) {
 }
 
 // cijfers van één programma uit de antwoorden van de afgelopen week (events) en de opgeslagen stand (staat)
-export function weekCijfers(events, staat) {
+// nu: dan ook de minuten per dag van de laatste 7 dagen (oudste eerst), voor het grafiekje in het portaal
+export function weekCijfers(events, staat, nu) {
   const items = events.filter(e => e.t === 'item' && !e.skip && e.goed !== null && e.goed !== undefined);
   const goed = items.filter(e => e.goed === true).length;
   const sec = items.reduce((t, e) => t + Math.max(0, Math.min(Number(e.sec) || 0, 1800)), 0);
@@ -33,6 +34,11 @@ export function weekCijfers(events, staat) {
   const omlaag = events.some(e => e.t === 'niveau' && Number(e.naar) < Number(e.van));
   const fouten = events.filter(e => e.t === 'fout').length;
   const c = { opgaven: items.length, goed, pGoed: items.length ? Math.round(100 * goed / items.length) : null, minuten: Math.round(sec / 60), dagen, niveau: staat && staat.niv || null, gehaald, instap, omlaag, fouten };
+  if (nu) {
+    const dag = Array.from({ length: 7 }, (_, i) => dagVan(+nu - (6 - i) * 864e5)), s = dag.map(() => 0);
+    for (const e of items) { const i = dag.indexOf(dagVan(e.tijd || e._tijd)); if (i >= 0) s[i] += Math.max(0, Math.min(Number(e.sec) || 0, 1800)); }
+    c.perDag = s.map(x => Math.round(x / 60));
+  }
   // Woordjes op Niveau houdt zelf per week bij hoeveel woordjes er geoefend zijn
   if (!items.length && staat && staat.week && typeof staat.week === 'object') {
     const wk = Object.keys(staat.week).sort().at(-1), w = wk ? staat.week[wk] : null;

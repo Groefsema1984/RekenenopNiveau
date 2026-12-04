@@ -165,7 +165,7 @@ function tekenTypcursus() {
   else if (inAbo) h += `<p>Typen op Niveau zit al in uw abonnement. U hoeft de cursus niet apart te kopen.${st.typenVanaf ? ` Typen gaat open op ${datum(st.typenVanaf)}, na de bedenktijd van 14 dagen.` : ''}</p>`;
   else {
     // los te koop, als extra: ingeklapt, zodat het niet lijkt alsof het bij het abonnement hoort (alleen open via de knop in de Typen-app)
-    h = `<details class="wijzig"${START.get('kopen') === 'typen' ? ' open' : ''}><summary><b>Extra, los te koop: typcursus</b> <span class="zacht klein">(${euro(a.bedrag)} eenmalig, niet nodig voor uw abonnement)</span></summary>`;
+    h = `<details class="wijzig typenaanbod"${START.get('kopen') === 'typen' ? ' open' : ''}><summary><b>Typcursus: ${euro(a.bedrag)} eenmalig, 2 jaar toegang</b><br><span class="klein">Geen abonnement. Heeft u Compleet? Dan zit Typen er al in.</span></summary>`;
     h += `<p><b>Leer blind typen met tien vingers</b>, van de thuisrij tot het typdiploma. Voor groep 5 tot de brugklas.</p>
       <p class="rij"><span class="ruimte">Eenmalig, voor al uw kinderen, 2 jaar toegang</span><span class="prijs">${euro(a.bedrag)}</span></p>
       <p class="klein zacht">Geen abonnement: u betaalt één keer en er wordt daarna niets meer afgeschreven. De eerste les kan uw kind gratis proberen in de app.</p>
@@ -470,14 +470,25 @@ async function exporteer() {
   };
 }
 // ---------- weekoverzicht (vervangt de wekelijkse e-mail) ----------
+// staafjes: minuten per dag (oudste links, vandaag rechts)
+function grafiek(min, dagNaam) {
+  const max = Math.max(15, ...min), B = 28, G = 12, H = 60;
+  const staaf = (m, i) => { const h = m ? Math.max(3, Math.round(H * m / max)) : 0, x = i * (B + G);
+    return `<g><title>${dagNaam(i)}: ${m} min</title><rect class="staaf${i === 6 ? ' vandaag' : ''}" x="${x}" y="${H - h + 14}" width="${B}" height="${h}" rx="4"></rect>${m ? `<text x="${x + B / 2}" y="${H - h + 10}" text-anchor="middle">${m}</text>` : ''}<text x="${x + B / 2}" y="${H + 30}" text-anchor="middle">${dagNaam(i)}</text></g>`; };
+  return `<svg class="weekgrafiek" viewBox="0 0 ${7 * B + 6 * G} ${H + 34}" role="img" aria-label="Minuten geoefend per dag: ${min.map((m, i) => `${dagNaam(i)} ${m}`).join(', ')}">${min.map(staaf).join('')}</svg>`;
+}
 async function laadWeek() {
   try {
     const j = await functie('ouder', { actie: 'weekoverzicht' });
+    const tot = j.tot ? new Date(j.tot) : new Date();
+    const dagNaam = i => new Date(+tot - (6 - i) * 864e5).toLocaleDateString('nl-NL', { weekday: 'short' }).replace('.', '');
     $('#weekoverzicht').innerHTML = j.kinderen.length ? j.kinderen.map(k => {
       const apps = k.apps.filter(a => APPNAAM[a.app]);
-      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app]}:</b> ${c.minuten ? `${c.minuten} minuten, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}${c.dagen ? `, op ${c.dagen} ${c.dagen === 1 ? 'dag' : 'dagen'}` : ''}` : 'deze week niet geoefend'}${c.niveau ? ` · niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ` · toets gehaald` : ''}</li>`).join('');
-      return `<h3 class="m0">${esc(k.bijnaam)}</h3>${regels ? `<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}`;
-    }).join('') + '<p class="klein zacht">Van de afgelopen 7 dagen. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
+      const totaal = apps.reduce((t, a) => t + (a.cijfers.minuten || 0), 0);
+      const perDag = Array.from({ length: 7 }, (_, i) => apps.reduce((t, a) => t + ((a.cijfers.perDag || [])[i] || 0), 0));
+      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app].replace(' op Niveau', '')}:</b> ${c.minuten || c.opgaven ? `${c.minuten} min, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}` : 'deze week niet geoefend'}${c.niveau ? ` · nu niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ' · <b>een niveau omhoog!</b>' : ''}</li>`).join('');
+      return `<div class="weekkind"><h3>Zo oefende ${esc(k.bijnaam)} deze week</h3>${apps.length ? `<p class="weektotaal"><b>${totaal} minuten</b> in totaal</p>${grafiek(perDag, dagNaam)}<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}</div>`;
+    }).join('') + '<p class="klein zacht">De afgelopen 7 dagen. Meer details ziet u in de app zelf, bij het ouderdeel. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
       : '<p class="zacht klein">Voeg eerst een kind toe.</p>';
   } catch (e) { $('#weekoverzicht').innerHTML = '<p class="zacht klein">Het overzicht laden lukte nu niet.</p>'; }
 }

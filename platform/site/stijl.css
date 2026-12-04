@@ -174,3 +174,8 @@ dialog.vraag::backdrop{background:rgba(12,29,72,.45)}dialog.vraag h2{margin-top:
 table.gegevens{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:15px}table.gegevens th,table.gegevens td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--lijn);vertical-align:top}table.gegevens th{width:45%;font-weight:600}
 #printVak{display:none}
 @media print{body.drukVak>*:not(#printVak){display:none!important}body.drukVak #printVak{display:block}}
+details.typenaanbod{background:color-mix(in srgb,var(--oranje) 14%,var(--kaart));border-color:var(--oranje)}
+.weekkind{margin:6px 0 18px}.weekkind h3{margin:0 0 4px}.weektotaal{margin:0 0 6px}
+.weekgrafiek{width:100%;max-width:300px;height:auto;display:block;margin:4px 0 8px}
+.weekgrafiek .staaf{fill:color-mix(in srgb,var(--taal) 70%,var(--kaart))}.weekgrafiek .staaf.vandaag{fill:var(--taal)}
+.weekgrafiek text{font-size:11px;fill:var(--zacht)}

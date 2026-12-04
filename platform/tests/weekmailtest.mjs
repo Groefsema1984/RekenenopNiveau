@@ -60,6 +60,7 @@ const OF = ouderHandler(deps);
 r = await OF(new Request('https://x.supabase.co/functions/v1/ouder', { method: 'POST', headers: { authorization: 'Bearer t', 'content-type': 'application/json' }, body: JSON.stringify({ actie: 'weekoverzicht' }) }));
 j = await r.json();
 ok(j.ok && j.kinderen.length === 1 && j.kinderen[0].bijnaam === 'Vos' && j.kinderen[0].apps[0].app === 'rekenen' && j.kinderen[0].apps[0].cijfers.opgaven === 1, 'portaal: weekoverzicht per kind en programma');
+ok(Array.isArray(j.kinderen[0].apps[0].cijfers.perDag) && j.kinderen[0].apps[0].cijfers.perDag.length === 7, 'portaal: minuten per dag (7 dagen) voor het grafiekje');
 
 console.log(`weekmailtest: ${goed} goed, ${fouten} fout`);
 process.exit(fouten ? 1 : 0);

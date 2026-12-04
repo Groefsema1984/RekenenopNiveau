@@ -31,7 +31,7 @@ await page.route(SB + '/**', async r => {
     st.acties = (st.acties || []).concat(d.actie);
     if (d.actie === 'account_maken') { st.zonderInlog = !r.request().headers().authorization; return json(Object.assign({ ok: true }, CODES)); }
     if (d.actie === 'nieuwe_codes') return json(Object.assign({ ok: true }, CODES));
-    if (d.actie === 'weekoverzicht') return json({ ok: true, kinderen: st.kinderen.map(k => ({ id: k.id, bijnaam: k.bijnaam, apps: [{ app: 'rekenen', cijfers: { opgaven: 40, goed: 30, pGoed: 75, minuten: 25, dagen: 3, niveau: 6, gehaald: [] } }] })) });
+    if (d.actie === 'weekoverzicht') return json({ ok: true, kinderen: st.kinderen.map(k => ({ id: k.id, bijnaam: k.bijnaam, apps: [{ app: 'rekenen', cijfers: { opgaven: 40, goed: 30, pGoed: 75, perDag: [0, 10, 0, 5, 0, 10, 0], minuten: 25, dagen: 3, niveau: 6, gehaald: [] } }] })) });
     if (d.actie === 'status') return json(status());
     if (d.actie === 'export') return json({ ok: true, export: { gemaakt: new Date().toISOString(), account: { aangemaakt: '2026-12-04', voorwaarden_akkoord: '2026-12-04', proef_gebruikt: true, mollie_klant: 'cst_test' }, abonnement: st.abonnement, betalingen: [{ bedrag: '0.01', status: 'paid', aangemaakt: '2026-12-04', betaald_op: '2026-12-04' }], kinderen: st.kinderen.map(k => ({ ...k, voortgang: [{ app: 'rekenen', bijgewerkt: '2026-12-04' }], apparaten: [], aantal_antwoorden: 12 })) } });
     if (d.actie === 'kopen') { st.koop = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/koop' }); }
@@ -147,7 +147,8 @@ try {
   ok((await page.textContent('#gegevensOverzicht')).includes('Mila') && (await page.textContent('#gegevensOverzicht')).includes('niet bewaard') && await page.isVisible('#gegevensPrint'), 'gegevens: leesbaar overzicht met pdf-knop');
   await page.waitForSelector('#abonnement .status.ok');
   await page.waitForSelector('#weekoverzicht h3');
-  ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 minuten, 40 opgaven, 75% goed'), 'weekoverzicht in het portaal');
+  ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 min, 40 opgaven, 75% goed') && (await page.textContent('#weekoverzicht')).includes('Zo oefende Mila deze week'), 'weekoverzicht in het portaal');
+  ok((await page.$$('#weekoverzicht .weekgrafiek')).length >= 1 && (await page.$$('.weekgrafiek rect')).length >= 7, 'weekoverzicht: staafjes per dag');
   ok(!(await page.$('#weekmail')), 'geen weekmail meer');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €63 per jaar voor 2 kinderen'), 'proef, pakket en gezinsprijs getoond');
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');
