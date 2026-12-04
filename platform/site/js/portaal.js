@@ -162,12 +162,14 @@ function tekenTypcursus() {
   if (actief) h += `<p class="rij"><span class="status ok">Gekocht</span><span><b>Typen op Niveau</b> voor al uw kinderen, tot en met ${datum(new Date(actief.tot) - 864e5)}.</span></p><p class="klein zacht">Koppel bij "Kinderen" het apparaat van uw kind aan Typen op Niveau. U koos bij het kopen op ${datum(actief.gekocht)} om direct te beginnen en zag daarmee af van de bedenktijd.</p>`;
   else if (inAbo) h += `<p>Typen op Niveau zit al in uw abonnement. U hoeft de cursus niet apart te kopen.${st.typenVanaf ? ` Typen gaat open op ${datum(st.typenVanaf)}, na de bedenktijd van 14 dagen.` : ''}</p>`;
   else {
+    // los te koop, als extra: ingeklapt, zodat het niet lijkt alsof het bij het abonnement hoort (alleen open via de knop in de Typen-app)
+    h = `<details class="wijzig"${START.get('kopen') === 'typen' ? ' open' : ''}><summary><b>Extra, los te koop: typcursus</b> <span class="zacht klein">(${euro(a.bedrag)} eenmalig, niet nodig voor uw abonnement)</span></summary>`;
     h += `<p><b>Leer blind typen met tien vingers</b>, van de thuisrij tot het typdiploma. Voor groep 5 tot de brugklas.</p>
       <p class="rij"><span class="ruimte">Eenmalig, voor al uw kinderen, 2 jaar toegang</span><span class="prijs">${euro(a.bedrag)}</span></p>
       <p class="klein zacht">Geen abonnement: u betaalt één keer en er wordt daarna niets meer afgeschreven. De eerste les kan uw kind gratis proberen in de app.</p>
       <label class="vink"><input type="checkbox" id="tAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
       <label class="vink"><input type="checkbox" id="tAfstand"> <span>Ik wil dat de cursus direct na het betalen opengaat. Ik weet dat ik daarmee afzie van de bedenktijd van 14 dagen en het bedrag daarna niet terugkrijg.</span></label>
-      <p><button class="knop" id="kopenKnop">Koop met iDEAL</button></p>`;
+      <p><button class="knop" id="kopenKnop">Koop de typcursus met iDEAL</button></p></details>`;
   }
   el.innerHTML = h;
   const k = $('#kopenKnop'); if (k) k.onclick = kopen;
