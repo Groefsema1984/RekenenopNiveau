@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Ouderportaal · Taal en Rekenen op Niveau</title>
-<link rel="stylesheet" href="stijl.css?v=5">
+<link rel="stylesheet" href="stijl.css?v=6">
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0C1D48">
 </head>
@@ -62,6 +62,7 @@
           <label><input type="radio" name="kPlan" value="jaar"><span>Per jaar</span></label>
         </div>
         <p class="zacht klein" id="planUitleg"></p>
+        <p class="concept verborgen" id="typenWeg" role="status"></p>
         <h2 class="stapkop mt2"><b>3</b> Hoeveel kinderen?</h2>
         <div class="schakel" role="radiogroup" aria-label="Aantal kinderen">
           <label><input type="radio" name="kN" value="1" checked><span>1</span></label>
@@ -89,7 +90,7 @@
         <p><b>Typen op Niveau:</b> blind typen met tien vingers, van de thuisrij tot het typdiploma. €39 eenmalig, 2 jaar toegang, geen abonnement.</p>
         <ul class="uitleg-inlog">
           <li><b>Geen e-mailadres en geen wachtwoord.</b> U betaalt met iDEAL; daarna krijgt u een accountcode om later weer in te loggen.</li>
-          <li><b>Daarna koppelt u de iPad of laptop van uw kind</b> met een QR-code of link.</li>
+          <li><b>Daarna koppelt u het apparaat van uw kind</b> (iPad, tablet, telefoon of laptop) met een QR-code of link.</li>
         </ul>
         <div class="kindrij rij">
           <label class="ruimte"><span class="label">Bijnaam van uw kind</span><input type="text" id="tBijnaam" maxlength="20" autocomplete="off" placeholder="bijvoorbeeld Vos"></label>
@@ -105,7 +106,7 @@
           <li><b>Geen e-mailadres en geen wachtwoord.</b> We vragen niet wie u bent. Zo kan er bij ons niets over u uitlekken.</li>
           <li><b>Uw account hoort bij uw bankrekening.</b> U betaalt eenmalig €0,01 met iDEAL. Daarmee bevestigt u uw rekening en geeft u toestemming voor de automatische incasso na de gratis week.</li>
           <li><b>Daarna krijgt u uw accountcode.</b> Die downloadt u en bewaart u goed. Daarmee logt u later weer in.</li>
-          <li><b>Dan koppelt u de iPad of laptop van uw kind</b> met één link die u naar dat apparaat stuurt. Een code typen is niet nodig.</li>
+          <li><b>Dan koppelt u het apparaat van uw kind</b> (iPad, tablet, telefoon of laptop) met één link die u naar dat apparaat stuurt. Een code typen is niet nodig.</li>
         </ul>
         <div class="totaal overzicht"><h3 class="m0">Uw keuze</h3><p class="m0" id="betaalSamenvatting"></p>
           <p class="m0 mt"><button class="knop zacht klein" type="button" id="terugAanpassen">← Terug om aan te passen</button></p></div>
@@ -140,7 +141,7 @@
         <li>Kies de apps en vul per kind een bijnaam en de groep in.</li>
         <li>Betaal eenmalig €0,01 met iDEAL. Daarmee hoort uw account bij uw bankrekening. Een e-mailadres is niet nodig.</li>
         <li>Download uw accountcode en bewaar hem goed.</li>
-        <li>Stuur per kind één koppellink naar de iPad of laptop van uw kind. Klaar.</li>
+        <li>Koppel per kind het apparaat met één QR-code of link. Klaar.</li>
       </ol>
     </div>
     <p class="klein zacht mt" id="wissel"></p>
@@ -152,11 +153,10 @@
 
     <div class="kaart verborgen" id="stappen"><h2>Zo gaat u verder</h2><ol class="stapper" id="stapLijst"></ol></div>
 
-    <div class="kaart verborgen" id="koppelNu"><h2>Koppel de iPad of laptop van uw kind</h2>
-      <p><b>Het makkelijkst: scan de QR-code met de camera van de iPad van uw kind.</b> Of stuur de link naar dat apparaat (bijvoorbeeld via WhatsApp of AirDrop) en open hem daar.</p>
+    <div class="kaart verborgen" id="koppelNu"><h2>Koppel het apparaat van uw kind</h2>
+      <p>Elk apparaat met een camera kan de QR-code scannen: een iPad, een tablet of een telefoon. Op een laptop stuurt u de link. Kies hieronder het apparaat, dan ziet u de stappen.</p>
       <div id="koppelLijst"></div>
-      <ul class="klein"><li><b>Laptop of Chromebook:</b> de app koppelt meteen.</li><li><b>iPad of iPhone:</b> de app vraagt om hem op het beginscherm te zetten. Open hem daarna vanaf het beginscherm: hij koppelt vanzelf.</li></ul>
-      <p class="klein zacht">Eenmaal gekoppeld blijft het apparaat gekoppeld. Later een nieuw apparaat? Klik bij uw kind op "Koppel iPad of laptop".</p></div>
+      <p class="klein zacht">Eenmaal gekoppeld blijft het apparaat gekoppeld. Later een nieuw apparaat? Klik bij uw kind op "Koppel een apparaat".</p></div>
 
     <div class="kaart">
       <div class="rij"><h2 class="ruimte m0">Kinderen</h2><button class="knop klein" id="kindNieuwKnop">Kind toevoegen</button></div>
@@ -197,6 +197,11 @@
         <p class="klein"><a href="privacy.html">Privacyverklaring</a></p></details>
       <details><summary>Account verwijderen</summary>
         <p>Hiermee stopt het abonnement direct en worden uw account, uw kinderen en alle voortgang definitief gewist. Betalingsgegevens bewaren we 7 jaar zonder koppeling aan u, omdat de wet dat verplicht.</p>
+        <ul class="klein">
+          <li><b>Er wordt daarna niets meer afgeschreven.</b> Was een afschrijving al onderweg, dan stoppen we die. Lukt dat niet meer, dan krijgt u het bedrag vanzelf terug.</li>
+          <li><b>De apps stoppen</b> zodra het apparaat van uw kind weer verbinding met internet heeft.</li>
+          <li>Geld terug voor de periode die al betaald is, krijgt u alleen met "Meteen stoppen en geld terug" bij Abonnement (binnen 14 dagen na aanmelden). Doe dat dan eerst.</li>
+        </ul>
         <label class="label" for="bevestig">Typ VERWIJDER om te bevestigen</label><input type="text" id="bevestig" autocomplete="off">
         <p><button class="knop gevaar klein" id="verwijder">Account definitief verwijderen</button></p></details>
     </div>
@@ -209,8 +214,8 @@
 <script src="js/gedeeld.js"></script>
 <script src="js/tarieven.js?v=2"></script><script src="js/toon.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=13"></script>
+<script src="js/portaal.js?v=15"></script>
 <script src="js/aanmelden.js?v=2"></script>
-<script src="js/prijzen.js?v=4"></script>
+<script src="js/prijzen.js?v=5"></script>
 </body>
 </html>

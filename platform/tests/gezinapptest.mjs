@@ -142,7 +142,21 @@ try {
   // ontkoppeld door de ouder
   await q('update public.apparaten set ingetrokken = now()');
   await page.evaluate(() => { S.tijd = 300; bewaar(false); return sync(); });
-  ok(await page.evaluate(() => syncStatus) === 'fout' && (await page.evaluate(() => syncFout)).includes('ontkoppeld'), 'ingetrokken apparaat kan niet meer opslaan');
+  ok(await page.evaluate(() => S.toegang && S.toegang.status === 'ontkoppeld' && !gezinToegang()), 'ingetrokken apparaat (of verwijderd account): oefenen stopt meteen');
+  await page.waitForTimeout(300);
+  ok((await page.textContent('body')).includes('niet meer gekoppeld'), 'kind ziet dat het apparaat niet meer gekoppeld is');
+  // een nieuwe koppelcode werkt daarna weer
+  await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1, $2, $3, now() + interval '1 day')", [await sha256('STUVWXYZ'), kind, APP]);
+  await page.evaluate(() => go('gezinKoppel')); await page.fill('#gzCode', 'STUV-WXYZ'); await page.click('#gzStart'); await page.waitForTimeout(800);
+  ok(await page.evaluate(() => gezinToegang() && S.gezin && S.toegang.status !== 'ontkoppeld'), 'nieuwe code: weer gekoppeld en oefenen kan weer');
+  if (APP === 'rekenen') {
+    // eerder op dit apparaat de schoolpagina (/dekerkuil) geopend, daarna een koppellink van de ouder: niet in de school terechtkomen
+    const p2 = await browser.newPage();
+    await p2.goto('http://127.0.0.1:8765/?school=KU'); ok(await p2.evaluate(() => SCHOOL === 'KU'), 'schoolpagina onthoudt de school');
+    await p2.goto('http://127.0.0.1:8765/?koppel=ZZZZ-ZZZZ');
+    ok(await p2.evaluate(() => SCHOOL === '' && !localStorage.getItem('ron-school')), 'koppellink van de ouder: onthouden school vergeten (geen De Kerkuil)');
+    await p2.close();
+  }
 } finally { await browser.close(); server.close(); }
 console.log(`\nGezin in de app (${APP}): ${goed} goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);

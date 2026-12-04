@@ -10,7 +10,7 @@
   const TOON = (window.OPNIVEAU || {}).toon, NAAM = { rekenen: 'Rekenen', taal: 'Taal', topo: 'Topo', typen: 'Typen' };
   const COMPLEET = Array.isArray(TOON) && TOON.includes('compleet');
   const appVakken = [];
-  let GEEN = false;
+  let GEEN = false, TYPEN_WEG = '';   // TYPEN_WEG: Typen ging net vanzelf uit ('maand' of 'app')
   // van welke app-site komt de ouder? Alleen die app vinken we vooraf aan (Sander 4-12); anders niets.
   const BRON = (() => {
     const a = new URLSearchParams(location.search).get('app'); if (['rekenen', 'taal', 'topo'].includes(a)) return a;
@@ -32,8 +32,8 @@
     const ty = appVakken.find(v => v.value === 'typen');
     if (ty) {
       const doel = e && e.target;
-      if (doel === ty && ty.checked) { for (const v of appVakken) v.checked = true; zet('plan', 'jaar'); }
-      else if (ty.checked && ((doel && doel.name === VELD.plan && kies('plan') === 'maand') || (doel && doel.name === 'kApp' && !doel.checked))) ty.checked = false;
+      if (doel === ty && ty.checked) { for (const v of appVakken) v.checked = true; zet('plan', 'jaar'); TYPEN_WEG = ''; }
+      else if (ty.checked && ((doel && doel.name === VELD.plan && kies('plan') === 'maand') || (doel && doel.name === 'kApp' && !doel.checked))) { ty.checked = false; TYPEN_WEG = doel.name === VELD.plan ? 'maand' : 'app'; }
       else if (ty.checked) zet('plan', 'jaar');
     }
     if (ty && ty.checked) { zet('pakket', 'compleet'); for (const v of extraVakken) v.checked = false; return; }
@@ -65,6 +65,12 @@
       const pr = rij.querySelector('[data-extraprijs]'); if (pr) pr.textContent = `+${euroC(Math.round(parseFloat(TARIEVEN.extra[v.value][plan]) * 100))} ${per} per kind`; }
     const extra = extraVakken.filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
     for (const el of f.querySelectorAll('[data-prijs]')) { const pl = TARIEVEN.pakketten[el.dataset.prijs][plan] ? plan : 'jaar'; el.innerHTML = `${euroC(gezinsprijs(el.dataset.prijs, pl, 1).totaal)} <small>${pl === 'jaar' ? 'per jaar' : 'per maand'} per kind</small>`; }
+    // Typen ging net uit (per maand gekozen of een andere app uitgezet): zeg dat, anders verdwijnt het vinkje ongemerkt
+    const tyM = document.getElementById('typenWeg');
+    if (tyM) { tyM.textContent = TYPEN_WEG && pakket !== 'compleet' && (TYPEN_WEG !== 'maand' || plan === 'maand') ? (TYPEN_WEG === 'maand'
+      ? 'Let op: Typen staat nu uit. Typen kan alleen in het pakket Compleet, en dat betaalt u per jaar. Wilt u Typen erbij? Kies dan "per jaar" en vink Typen weer aan.'
+      : 'Let op: Typen staat nu uit. Typen kan alleen in het pakket Compleet, samen met Rekenen, Taal en Topo. Wilt u Typen erbij? Vink Typen dan weer aan.') : '';
+      tyM.classList.toggle('verborgen', !tyM.textContent); }
     const g = gezinsprijs(pakket, plan, n, TARIEVEN, extra);
     document.getElementById('keuzeTekst').textContent = `${PAKKETNAAM[pakket]}${extra.map(x => ' + ' + EXTRAKORT[x]).join('')}, ${per}, ${n} ${n === 1 ? 'kind' : 'kinderen'}.`;
     if (appVakken.length && GEEN) {
