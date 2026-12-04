@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Ouderportaal · Taal en Rekenen op Niveau</title>
-<link rel="stylesheet" href="stijl.css?v=3">
+<link rel="stylesheet" href="stijl.css?v=4">
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0C1D48">
 </head>
@@ -20,18 +20,19 @@
 
   <!-- inloggen met een accountcode (geen e-mailadres, geen wachtwoord); aanmelden maakt een nieuwe accountcode -->
     <div id="codesKaart" class="kaart verborgen codeskaart" aria-live="polite">
-      <h2>Bewaar deze twee codes goed</h2>
+      <h2>Gelukt! Bewaar nu uw codes</h2>
       <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af of bewaar hem als pdf.</p>
       <p class="label">Accountcode <span class="zacht klein">(om in te loggen)</span></p><div class="code" id="cAccount"></div>
       <p class="label">Reservecode <span class="zacht klein">(als u de accountcode kwijt bent)</span></p><div class="code" id="cReserve"></div>
       <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt? Mail ons dan de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes.</p>
-      <p class="rij geenprint"><button class="knop zacht" type="button" id="cPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht" type="button" id="cBestand">Download als tekstbestand</button></p>
+      <p class="rij geenprint"><button class="knop zacht" type="button" id="cPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht" type="button" id="cBestand">Download codes</button></p>
       <label class="vink geenprint"><input type="checkbox" id="cBewaard"> <span>Ik heb beide codes bewaard.</span></label>
       <p class="geenprint"><button class="knop" type="button" id="cVerder" disabled>Verder</button></p>
     </div>
   <section id="inlog" class="kaart verborgen">
     <h1 id="inlogKop">Inloggen</h1>
     <div id="aanmeldUitleg" class="verborgen">
+      <div id="kiesStap">
       <p class="zacht">Eerst 7 dagen gratis. Kies hieronder wat u wilt; u ziet meteen wat het kost.</p>
       <form id="kiezer">
         <h2 class="stapkop"><b>1</b> Kies een programma</h2>
@@ -76,11 +77,27 @@
           <div class="rij"><span class="ruimte"><b>Eerste 7 dagen</b></span><b>gratis</b></div>
           <div class="rij"><span class="ruimte"><b>Daarna</b></span><span class="prijs" id="totaal"></span></div>
         </div>
+        <h2 class="stapkop mt2"><b>4</b> Uw kinderen</h2>
+        <p class="zacht klein">Een bijnaam is genoeg, zoals Vos of Kapitein. Gebruik geen echte naam: zo staat er bij ons geen naam van uw kind.</p>
+        <div id="kindRijen"></div>
       </form>
-      <h2 class="stapkop mt2"><b>4</b> Uw account</h2>
-      <p class="zacht klein">U krijgt een accountcode. Daarmee logt u in. We vragen geen naam, geen e-mailadres en geen wachtwoord.</p>
       <p id="gekozen" class="verborgen"></p>
-      <p><button class="knop" type="button" id="maakAccount">Maak mijn account</button></p>
+      <p class="mt2"><button class="knop" type="button" id="naarUitleg">Start 7 dagen gratis</button></p>
+      </div>
+      <div id="stapBetalen" class="verborgen">
+        <h2>Zo werkt uw account</h2>
+        <ul class="uitleg-inlog">
+          <li><b>Geen e-mailadres en geen wachtwoord.</b> We vragen niet wie u bent. Zo kan er bij ons niets over u uitlekken.</li>
+          <li><b>Uw account hoort bij uw bankrekening.</b> U betaalt eenmalig €0,01 met iDEAL. Daarmee bevestigt u uw rekening en geeft u toestemming voor de automatische incasso na de gratis week.</li>
+          <li><b>Daarna krijgt u uw accountcode.</b> Die downloadt u en bewaart u goed. Daarmee logt u later weer in.</li>
+          <li><b>Dan koppelt u de iPad of laptop van uw kind</b> met één link die u naar dat apparaat stuurt. Een code typen is niet nodig.</li>
+        </ul>
+        <p id="betaalSamenvatting"></p>
+        <p class="concept klein">De gratis week kan één keer per bankrekening. Had u met deze rekening al eens een gratis week? Dan start het abonnement direct en wordt het eerste bedrag binnen een paar dagen afgeschreven. Binnen 14 dagen kunt u altijd herroepen: dan betaalt u alleen voor de dagen die u al gebruikte.</p>
+        <label class="vink"><input type="checkbox" id="bAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
+        <label class="vink"><input type="checkbox" id="bDirect"> <span>Ik wil direct beginnen. Bedenk ik me binnen 14 dagen, dan betaal ik alleen voor de dagen die ik al gebruikte na de gratis week. Ik weet dat na de gratis week automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg.</span></label>
+        <p class="rij"><button class="knop" type="button" id="betaalKnop">Betaal €0,01 met iDEAL</button><button class="knop zacht" type="button" id="terugKiezen">Terug</button></p>
+      </div>
     </div>
     <p id="inlogUitleg" class="zacht">Vul uw accountcode in. Die staat op de pagina die u bij het aanmelden heeft bewaard.</p>
     <form id="fAccount"><label class="label" for="acode">Accountcode</label>
@@ -104,10 +121,10 @@
     <div id="aanmeldVervolg" class="verborgen mt">
       <h3>Zo gaat het verder</h3>
       <ol class="uitleg-inlog">
-        <li>Bewaar uw accountcode en reservecode. Uw account is dan gemaakt.</li>
-        <li>Voeg uw kind toe met een bijnaam en de groep of klas.</li>
-        <li>Start de gratis proefweek. U bevestigt eenmalig uw bankrekening met €0,01 via iDEAL. Zegt u in de eerste week op, dan betaalt u niets. De proefweek kan één keer per bankrekening.</li>
-        <li>Koppel de iPad, Chromebook of laptop van uw kind met een koppelcode.</li>
+        <li>Kies de apps en vul per kind een bijnaam en de groep in.</li>
+        <li>Betaal eenmalig €0,01 met iDEAL. Daarmee hoort uw account bij uw bankrekening. Een e-mailadres is niet nodig.</li>
+        <li>Download uw accountcode en bewaar hem goed.</li>
+        <li>Stuur per kind één koppellink naar de iPad of laptop van uw kind. Klaar.</li>
       </ol>
     </div>
     <p class="klein zacht mt" id="wissel"></p>
@@ -118,6 +135,12 @@
     <p class="zacht" id="wieBen"></p>
 
     <div class="kaart verborgen" id="stappen"><h2>Zo gaat u verder</h2><ol class="stapper" id="stapLijst"></ol></div>
+
+    <div class="kaart verborgen" id="koppelNu"><h2>Koppel de iPad of laptop van uw kind</h2>
+      <p>Stuur de link naar het apparaat van uw kind (bijvoorbeeld via WhatsApp, Berichten of AirDrop) en open hem daar. Of scan de QR-code met de camera van de iPad.</p>
+      <ul class="klein"><li><b>Laptop of Chromebook:</b> de app koppelt meteen.</li><li><b>iPad of iPhone:</b> de app vraagt om hem op het beginscherm te zetten. Open hem daarna vanaf het beginscherm: hij koppelt vanzelf.</li></ul>
+      <div id="koppelLijst"></div>
+      <p class="klein zacht">Een link werkt 7 dagen, één keer per app. Een nieuw apparaat? Klik bij uw kind op "Koppel iPad of laptop".</p></div>
 
     <div class="kaart">
       <div class="rij"><h2 class="ruimte m0">Kinderen</h2><button class="knop klein" id="kindNieuwKnop">Kind toevoegen</button></div>
@@ -166,7 +189,9 @@
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js"></script>
 <script src="js/tarieven.js?v=2"></script><script src="js/toon.js"></script>
-<script src="js/portaal.js?v=9"></script>
+<script src="vendor/qrcode-generator-1.4.4.js"></script>
+<script src="js/portaal.js?v=12"></script>
+<script src="js/aanmelden.js?v=1"></script>
 <script src="js/prijzen.js?v=3"></script>
 </body>
 </html>

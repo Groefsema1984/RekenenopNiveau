@@ -1,0 +1,64 @@
+// Aanmelden in drie stappen (account.html?aanmelden=1):
+// 1. apps, per maand of per jaar en per kind een bijnaam en groep  2. uitleg (geen e-mailadres) en €0,01 met iDEAL
+// 3. terug van iDEAL: accountcode downloaden en per kind één koppellink delen (portaal.js). © 2026 Op Niveau
+'use strict';
+(function () {
+  const f = document.getElementById('kiezer'); if (!f || !new URLSearchParams(location.search).has('aanmelden')) return;
+  const rijen = $('#kindRijen'), opties = '<option value="">Groep of klas…</option>' + GROEPEN.map(g => `<option>${g}</option>`).join('');
+  const kies = naam => (f.querySelector(`input[name=${naam}]:checked`) || {}).value;
+  // de bijnamen blijven staan als de ouder het aantal kinderen verandert
+  function tekenRijen() {
+    const n = +kies('kN') || 1, oud = [...rijen.querySelectorAll('.kindrij')].map(r => ({ b: $('.kBijnaam', r).value, g: $('.kGroepKeuze', r).value }));
+    rijen.innerHTML = Array.from({ length: n }, (_, i) => `<div class="kindrij rij">
+      <label class="ruimte"><span class="label">${n > 1 ? `Bijnaam kind ${i + 1}` : 'Bijnaam'}</span><input type="text" class="kBijnaam" maxlength="20" autocomplete="off" placeholder="bijvoorbeeld Vos"></label>
+      <label><span class="label">Groep of klas</span><select class="kGroepKeuze">${opties}</select></label></div>`).join('');
+    [...rijen.querySelectorAll('.kindrij')].forEach((r, i) => { if (oud[i]) { $('.kBijnaam', r).value = oud[i].b; $('.kGroepKeuze', r).value = oud[i].g; } });
+  }
+  f.addEventListener('change', e => { if (e.target.name === 'kN') tekenRijen(); });
+  tekenRijen();
+
+  function kinderen() {
+    const l = [...rijen.querySelectorAll('.kindrij')].map(r => ({ bijnaam: $('.kBijnaam', r).value.trim(), groep: $('.kGroepKeuze', r).value }));
+    for (const k of l) {
+      if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) throw new Error('Vul voor elk kind een bijnaam in van hooguit 20 tekens.');
+      if (!GROEPEN.includes(k.groep)) throw new Error(`Kies de groep of klas van ${k.bijnaam}.`);
+    }
+    if (new Set(l.map(k => k.bijnaam.toLowerCase())).size !== l.length) throw new Error('Geef elk kind een eigen bijnaam.');
+    return l;
+  }
+  // stap 1 → 2
+  $('#naarUitleg').onclick = () => {
+    let l; try { l = kinderen(); } catch (e) { return melding(e.message, true); }
+    const keuze = $('#keuzeTekst').textContent, totaal = $('#totaal').textContent;
+    $('#betaalSamenvatting').innerHTML = `<b>Uw keuze:</b> ${esc(keuze)} Voor ${l.map(k => esc(k.bijnaam)).join(', ')}. Eerste 7 dagen gratis, daarna ${esc(totaal)}.`;
+    toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapBetalen'); $('#inlog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  $('#terugKiezen').onclick = () => { toon('#stapBetalen', false); toon('#kiesStap'); toon('#aanmeldVervolg'); };
+
+  // stap 2: account maken, kinderen toevoegen, abonnement starten en naar iDEAL
+  $('#betaalKnop').onclick = async e => {
+    if (!$('#bAkkoord').checked || !$('#bDirect').checked) return melding('Zet eerst beide vinkjes.', true);
+    let l; try { l = kinderen(); } catch (err) { return melding(err.message, true); }
+    const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
+    try {
+      // opnieuw geprobeerd (bijvoorbeeld iDEAL afgebroken)? Dan hetzelfde account gebruiken
+      let nieuw = null; try { nieuw = JSON.parse(localStorage.getItem('opniveau-nieuw') || 'null'); } catch (_) {}
+      const { data } = await sb.auth.getSession();
+      if (!(nieuw && data.session)) {
+        nieuw = await functieOpen('ouder', { actie: 'account_maken' });
+        // de codes tonen we na het betalen; tot dan bewaart deze browser ze (alleen hier, niet bij ons)
+        try { localStorage.setItem('opniveau-nieuw', JSON.stringify({ accountcode: nieuw.accountcode, reservecode: nieuw.reservecode })); } catch (_) {}
+        await logInMetCode(nieuw.accountcode);
+      }
+      const r = await sb.from('kinderen').select('bijnaam'); if (r.error) throw r.error;
+      const er = r.data.map(k => k.bijnaam.toLowerCase());
+      for (const k of l) if (!er.includes(k.bijnaam.toLowerCase())) await functie('ouder', Object.assign({ actie: 'kind_toevoegen' }, k));
+      const st = await functie('ouder', { actie: 'status' });
+      const pakket = kies('kPakket'), plan = kies('kPlan');
+      const extra = [...f.querySelectorAll('input[name=kExtra]')].filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
+      const j = await functie('ouder', { actie: 'start', pakket, plan, extra, akkoord: st.voorwaarden, directStarten: true });
+      if (!/^https:\/\/[a-z0-9.-]+\//i.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
+      location.href = j.betaalUrl;
+    } catch (err) { knop.disabled = false; knop.textContent = 'Betaal €0,01 met iDEAL'; melding(err.message, true, 9000); }
+  };
+})();

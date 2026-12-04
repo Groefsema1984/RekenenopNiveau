@@ -116,7 +116,7 @@ export function mogelijkeBedragen(pakket, plan) {
   return [...uit];
 }
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
-export const KOPPEL_MINUTEN = 15;         // zo lang is een koppelcode geldig
+export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
 export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap'];
 export const VOORWAARDEN_VERSIE = '2026-12-03c';
 export const MAX_STAAT_BYTES = 1_500_000;

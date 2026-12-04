@@ -47,12 +47,39 @@ try {
   page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
   await page.goto('http://127.0.0.1:8765/#inloggen');
   await page.waitForSelector('#aanmelden'); ok((await page.textContent('#app')).includes('Thuis met een ouderaccount'), 'inlogpagina toont koppel-link');
-  await page.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');
-  await page.waitForSelector('#gzCode');
-  ok(await page.inputValue('#gzCode') === 'ABCD-EFGH', 'code uit de link ingevuld');
-  await page.fill('#gzCode', 'ABCD-EFGX'); await page.click('#gzStart');
+  // iPad in Safari: de link koppelt nog niet, maar zegt "Zet op beginscherm"; het startadres van de beginscherm-app bevat de code
+  const IPAD = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+  const ios = await browser.newContext({ userAgent: IPAD, hasTouch: true });
+  await ios.addInitScript(() => { window.GEZIN_URL = 'http://127.0.0.1:8790'; });
+  let ip = await ios.newPage();
+  await ip.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');
+  await ip.waitForSelector('#gzIos');
+  await ip.waitForTimeout(400);
+  ok((await ip.textContent('#gzIos')).includes('beginscherm') && (await ip.textContent('#gzIos')).includes('vanzelf'), 'iPad in Safari: uitleg beginscherm, koppelt vanzelf');
+  ok(!(await ip.$('link[rel="manifest"]')), 'iPad in Safari: geen manifest, zodat het beginscherm dit adres met de code bewaart');
+  ok((await q('select gebruikt from prive.koppelcodes where hash = $1', [await sha256('ABCDEFGH')]))[0].gebruikt === null, 'iPad in Safari: code nog niet verbruikt');
+  ok((await ios.cookies()).some(c => c.name === 'opn-koppel' && c.value === 'ABCD-EFGH'), 'iPad in Safari: code als reserve bewaard');
+  await ip.close();
+  // de app op het beginscherm (standalone) opent met hetzelfde adres en koppelt zichzelf
+  await ios.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { get: () => true }); });
+  ip = await ios.newPage();
+  ip.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina (iPad): ' + e.message); });
+  await ip.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');
+  await ip.waitForFunction(() => document.body.dataset.scherm === 'instapIntro' || document.body.dataset.scherm === 'home');
+  ok(await ip.evaluate(() => !!(S && S.gezin && S.naam === 'Mila')), 'beginscherm-app: vanzelf gekoppeld, zonder typen');
+  // volgende keer openen: zelfde startadres met de (gebruikte) code; de app blijft gewoon gekoppeld
+  await ip.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');
+  await ip.waitForFunction(() => document.body.dataset.scherm === 'instapIntro' || document.body.dataset.scherm === 'home');
+  ok(await ip.evaluate(() => !!(S && S.gezin)) && !(await ip.$('.melding')), 'beginscherm-app later weer geopend: blijft gekoppeld, geen foutmelding');
+  await ios.close();
+  await q("delete from public.apparaten where kind_id = $1", [kind]);
+  await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1, $2, $3, now() + interval '7 days')", [await sha256('HJKLMNPQ'), kind, APP]);
+
+  // laptop: een verkeerde link geeft een nette melding; een goede link koppelt meteen
+  await page.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGX');
   await page.waitForSelector('.melding'); ok((await page.textContent('.melding')).includes('klopt niet'), 'verkeerde code: nette melding');
-  await page.fill('#gzCode', 'abcd efgh'); await page.click('#gzStart');
+  ok(await page.inputValue('#gzCode') === 'ABCD-EFGX', 'code uit de link ingevuld');
+  await page.goto('http://127.0.0.1:8765/?koppel=hjkl-mnpq');
   await page.waitForFunction(() => document.body.dataset.scherm === 'instapIntro' || document.body.dataset.scherm === 'home');
   const S = await page.evaluate(() => S);
   ok(S.gezin && S.id && S.code.startsWith('gz_') && S.naam === 'Mila' && S.klas === 'groep 5', 'gekoppeld: naam en groep van de ouder');

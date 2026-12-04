@@ -454,7 +454,7 @@ function start(){
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   if(S&&S.rustig) document.body.classList.add('rustig');
   if(location.hash==='#docent') return go('docentLogin');
-  if(GEZIN_KOPPEL&&GEZIN.url) return go('gezinKoppel');
+  if(gezinOpstart()) return;
   if(location.hash==='#installeren') return go('installeren');
   if(!S||!S.naam) return go(location.hash==='#inloggen'?'inloggen':'welkom');
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
