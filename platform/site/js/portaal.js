@@ -426,10 +426,12 @@ function koppelBlok(k) {
 }
 // welk apparaat gebruikt het kind? Per apparaat de stappen om te koppelen en de app op het beginscherm te zetten
 const APPARAAT_KEY = 'opniveau-apparaat';
+// het menuknopje van Safari links naast het webadres: twee lange streepjes en een korte
+const MENU_IOS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-label="knopje met streepjes" style="vertical-align:-4px"><path d="M4 7h16M4 12h16M4 17h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const APPARAAT_STAPPEN = {
   ios: ['iPad of iPhone', [
     'Pak de iPad of iPhone van uw kind. Open de <b>Camera</b> en richt die op de QR-code hieronder. Tik op de gele link die verschijnt. (Of stuur de koppellink naar dat apparaat en tik hem daar aan.)',
-    'De app opent in Safari. Tik op de drie puntjes <b>⋯</b> (op de iPhone onderin, op de iPad naast het adres) en kies <b>Deel</b>. Ziet u meteen het icoon om te delen (een vierkantje met een pijl omhoog)? Tik daar dan op.',
+    `De app opent in Safari. Tik op het knopje met de streepjes ${MENU_IOS} links naast het webadres en kies <b>Deel</b>. Ziet u meteen het icoon om te delen (een vierkantje met een pijl omhoog)? Tik daar dan op.`,
     'Scrol omlaag en kies <b>Zet op beginscherm</b>. Tik daarna op <b>Voeg toe</b>.',
     'Open de app met het nieuwe icoon op het beginscherm. De app koppelt dan vanzelf. Uw kind hoeft niets te typen.',
     'Meer dan één app? Ga terug naar Safari, tik op de volgende app en doe stap 2 tot en met 4 opnieuw.']],
