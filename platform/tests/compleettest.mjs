@@ -1,4 +1,4 @@
-// Test van het pakket Compleet (Rekenen, Taal, Topo en Typen): alleen per jaar, €50, Typen pas open na de bedenktijd.
+// Test van het pakket Compleet (Rekenen, Taal, Topo en Typen): alleen per jaar, €50, Typen meteen open.
 // Echte database (PGlite) met de echte migraties en de echte serverlogica; Mollie nagebootst.
 import { maakDb } from './testdb.mjs';
 import { ouderHandler, appHandler } from '../supabase/functions/_shared/handlers.js';
@@ -49,19 +49,17 @@ ok(r.ok && r.betaalUrl, 'Compleet per jaar starten: betaallink');
 const p = Object.values(M.betalingen).at(-1);
 gelijk([p.metadata.pakket, p.metadata.plan], ['compleet', 'jaar'], 'betaling voor Compleet per jaar');
 
-// ---------- lopend abonnement: Typen pas na 14 dagen ----------
+// ---------- lopend abonnement: Typen meteen open (Sander 4-12) ----------
 await q("update public.abonnementen set status = 'actief', betaald_tot = $2, mollie_abonnement = 'sub_c1', bedrag = '50.00' where ouder_id = $1", [O.id, new Date(+NU + 365 * DAG).toISOString()]);
 await q("update public.ouders set mollie_klant = 'cst_x' where id = $1", [O.id]);
 await q('update public.betalingen set aangemaakt = $2 where ouder_id = $1', [O.id, NU.toISOString()]);
 M.abonnementen.sub_c1 = { amount: { currency: 'EUR', value: '50.00' }, interval: '12 months' };
 let s = await ouder(O.t, { actie: 'status' });
-ok(s.typenVanaf && new Date(s.typenVanaf).toISOString().slice(0, 10) === '2027-01-24', 'status: Typen open vanaf 24 januari');
-r = await ouder(O.t, { actie: 'koppelcode', kind: O.kind, app: 'typen' });
-ok(r.http === 402 && /na de bedenktijd/.test(r.fout || r.error || JSON.stringify(r)), 'binnen 14 dagen: geen koppelcode voor Typen');
+gelijk(s.typenVanaf, null, 'status: Typen in Compleet meteen open');
+r = await ouder(O.t, { actie: 'koppelcode', kind: O.kind, app: 'typen' }); ok(r.ok, 'Typen in Compleet meteen te koppelen');
 r = await ouder(O.t, { actie: 'koppelcode', kind: O.kind, app: 'topo' }); ok(r.ok, 'Topo meteen te koppelen');
 NU = new Date('2027-01-24T13:00:00Z');
-s = await ouder(O.t, { actie: 'status' }); gelijk(s.typenVanaf, null, 'na 14 dagen: Typen open');
-r = await ouder(O.t, { actie: 'koppelcode', kind: O.kind, app: 'typen' }); ok(r.ok, 'na 14 dagen: koppelcode voor Typen');
+r = await ouder(O.t, { actie: 'koppelcode', kind: O.kind, app: 'typen' }); ok(r.ok, 'na 14 dagen nog steeds: koppelcode voor Typen');
 const k = await app('typen', { actie: 'koppel', code: r.code }); ok(k.ok && k.toegang.ok, 'Typen-app: toegang');
 
 // ---------- wijzigen ----------

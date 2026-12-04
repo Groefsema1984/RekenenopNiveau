@@ -80,23 +80,26 @@ try {
   ok((await overzicht()).includes('Alleen Taal + Engels, per jaar, 1 kind') && (await overzicht()).includes('€40 per jaar') && /extra=engels/.test(page.url()), 'aanmelden: Engels erbij, €20 + €20 = €40 per jaar');
   await page.uncheck('input[name=kExtra][value=engels]'); await page.check('input[name=kExtra][value=woordjes]');
   ok(await page.isHidden('#email') && !(await page.textContent('#aanmeldUitleg')).includes('e-mailadres in'), 'aanmelden vraagt geen e-mailadres');
+  // "Typcursus kopen" (prijzenpagina, Typen-app) zonder account: meteen naar alleen de typcursus
+  await page.goto('http://127.0.0.1:8766/account.html?kopen=typen'); await page.waitForSelector('#stapTypen:not(.verborgen)');
+  ok(/aanmelden=1/.test(page.url()), 'typcursus kopen zonder account: door naar aanmelden voor alleen de typcursus');
   // alleen de typcursus: eigen korte stap, geen abonnement
   await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&kopen=typen'); await page.waitForSelector('#stapTypen:not(.verborgen)');
   ok(await page.isHidden('#kiesStap') && (await page.textContent('#stapTypen')).includes('€39 eenmalig') && (await page.$$('#tGroep option')).length > 5, 'alleen typcursus: eigen stap met bijnaam en groep');
-  await page.fill('#tBijnaam', 'Vos'); await page.selectOption('#tGroep', 'groep 6'); await page.click('#typenKnop'); await page.waitForSelector('.melding:has-text("vinkjes")');
+  await page.fill('#tBijnaam', 'Vos'); await page.selectOption('#tGroep', 'groep 6'); await page.click('#typenKnop'); await page.waitForSelector('.veldmelding:has-text("vinkje")');
   ok(!(st.acties || []).includes('account_maken'), 'alleen typcursus: zonder vinkjes geen account');
   // stap 1: per kind een bijnaam en groep
   await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=taal&plan=jaar&n=3'); await page.waitForSelector('#kindRijen .kindrij');
   ok((await page.$$('#kindRijen .kindrij')).length === 3, 'n=3 uit het adres: drie rijen');
   await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=taal&plan=jaar&n=1&extra=woordjes'); await page.waitForSelector('#kindRijen .kindrij');
-  await page.click('#naarUitleg'); await page.waitForSelector('.melding');
-  ok((await page.textContent('.melding')).includes('bijnaam') && await page.isHidden('#stapBetalen'), 'zonder bijnaam niet verder');
+  await page.click('#naarUitleg'); await page.waitForSelector('.veldmelding');
+  ok((await page.textContent('.veldmelding')).includes('bijnaam') && await page.isHidden('#stapBetalen') && await page.$('.kBijnaam.veldfout'), 'zonder bijnaam niet verder, melding bij het veld');
   await page.click('input[name=kN][value="2"] + span');
   ok((await page.$$('#kindRijen .kindrij')).length === 2, 'twee kinderen: twee rijen voor bijnaam en groep');
   const rij = await page.$$('#kindRijen .kindrij');
   await (await rij[0].$('.kBijnaam')).fill('Mila'); await (await rij[0].$('.kGroepKeuze')).selectOption('groep 5');
   await (await rij[1].$('.kBijnaam')).fill('mila'); await (await rij[1].$('.kGroepKeuze')).selectOption('groep 3');
-  await page.click('#naarUitleg'); await page.waitForSelector('.melding:has-text("eigen bijnaam")');
+  await page.click('#naarUitleg'); await page.waitForSelector('.veldmelding:has-text("eigen bijnaam")');
   ok(true, 'twee keer dezelfde bijnaam: melding');
   await (await rij[1].$('.kBijnaam')).fill('Tim');
   await page.click('#naarUitleg'); await page.waitForSelector('#stapBetalen:not(.verborgen)');
@@ -104,7 +107,7 @@ try {
   ok(uitleg.includes('Geen e-mailadres') && uitleg.includes('bankrekening') && uitleg.includes('€0,01') && uitleg.includes('één keer per bankrekening') && uitleg.includes('Mila, Tim'), 'stap 2: uitleg zonder e-mail, €0,01, waarschuwing gratis week, samenvatting');
   ok(await page.isHidden('#kiesStap'), 'stap 1 is weg in stap 2');
   // stap 2: zonder vinkjes niet betalen
-  await page.click('#betaalKnop'); await page.waitForSelector('.melding:has-text("vinkjes")');
+  await page.click('#betaalKnop'); await page.waitForSelector('.veldmelding:has-text("vinkje")');
   ok(!(st.acties || []).includes('account_maken'), 'zonder vinkjes geen account en geen betaling');
   await page.check('#bAkkoord'); await page.check('#bDirect');
   await Promise.all([page.waitForURL(/mollie\.com/), page.click('#betaalKnop')]);
@@ -224,7 +227,9 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(true, 'inloggen met de accountcode (kleine letters en spaties mogen)');
   // oud account met e-mailadres: na inloggen meteen overstappen op een accountcode
   await page.click('#uitlog'); await page.waitForSelector('#inlog:not(.verborgen)');
-  await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#oudInlog:not(.verborgen)');
+  await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#fAccount:not(.verborgen)');
+  ok(await page.isHidden('#oudInlog'), 'oude e-mailinlog niet zichtbaar voor nieuwe ouders');
+  await page.goto('http://127.0.0.1:8766/account.html?oud=1'); await page.waitForSelector('#oudInlog:not(.verborgen)');
   await page.click('#oudInlog summary'); await page.fill('#email', 'ouder@voorbeeld.nl'); await page.click('#fMail button[type=submit]');
   await page.waitForSelector('#fCode:not(.verborgen)');
   ok(st.otp && st.otp.create_user === false, 'oud account: geen nieuw account met een e-mailadres');

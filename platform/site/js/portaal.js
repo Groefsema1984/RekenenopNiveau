@@ -13,7 +13,7 @@ const EXTRA_INFO = {
   geschiedenis: { kort: 'Geschiedenis', uitleg: 'De tien tijdvakken en de Canon van Nederland, van groep 5 tot klas 3', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
   topo: { kort: 'Topo', uitleg: 'Topografie van Nederland, Europa en de wereld op een echte kaart, van groep 4 tot de brugklas', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
   natuur: { kort: 'Natuur & Techniek', uitleg: 'Je lichaam, dieren en planten, stoffen, energie, aarde en techniek, met proefjes, van groep 3 tot klas 3', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
-  typen: { kort: 'Typen', uitleg: 'Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot de brugklas', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
+  typen: { kort: 'Typen', uitleg: 'Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot volwassen', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
   burgerschap: { kort: 'Burgerschap', uitleg: 'Democratie, rechtsstaat, grondrechten, samenleven, geld en mediawijsheid, van groep 5 tot maatschappijleer', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
 };
 const PER = { maand: 'per maand', jaar: 'per jaar' };
@@ -34,6 +34,8 @@ const KEUZE = (() => {
 
 async function laad() {
   const { data } = await sb.auth.getSession();
+  // "Typcursus kopen" zonder account: meteen naar het kopen van alleen de typcursus (wie al een account heeft, logt daar in)
+  if (!data.session && START.get('kopen') === 'typen' && !START.has('aanmelden') && !START.has('inloggen')) { location.replace('account.html?aanmelden=1&kopen=typen'); return; }
   if (!data.session) { toon('#inlog'); toon('#portaal', false); toon('#uitlog', false); return; }
   toon('#inlog', false); toon('#portaal', !window.CODES_OPEN); toon('#uitlog');
   const oud = !/@ouder\.op-niveau\.nl$/.test(data.session.user.email || '');
@@ -117,7 +119,7 @@ function tekenAbonnement() {
     h += `<p>${proef ? `<b>Probeer het ${p.proef.dagen} dagen gratis.</b> Kies wat er daarna gebeurt:` : 'Kies uw abonnement:'}</p>
       ${geenKind ? '<p class="concept">Voeg eerst hieronder bij "Kinderen" uw kind toe. Daarna kunt u starten.</p>' : ''}
       <p class="label">Pakket <span class="zacht klein">(prijs voor ${kinderTekst(n)}${n > 1 ? ', met gezinskorting' : ''})</span></p>
-      ${Object.entries(PAKKET).filter(([id]) => p.pakketten && p.pakketten[id] && zichtbaar(id)).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${x.alleenJaar ? `${prijsVan(id, 'jaar')} per jaar, alleen per jaar. Typen gaat open na de bedenktijd van 14 dagen` : `${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar`}${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
+      ${Object.entries(PAKKET).filter(([id]) => p.pakketten && p.pakketten[id] && zichtbaar(id)).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${x.alleenJaar ? `${prijsVan(id, 'jaar')} per jaar, alleen per jaar` : `${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar`}${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
       ${Object.keys(EXTRA_INFO).filter(x => p.extra && p.extra[x] && zichtbaar(x)).map(x => `<label class="vink extraRij${PAKKET[kPakket].apps.includes(x) ? ' verborgen' : ''}" data-module="${x}"><input type="checkbox" class="vExtra" value="${x}" ${(KEUZE.extra || (ab && ab.status === 'achterstand' ? extraVan(ab) : [])).includes(x) ? 'checked' : ''}> <span><b>${EXTRA_NAAM[x]} erbij</b>: <span class="extraPrijs" data-module="${x}">${extraTekst(x, kPakket)}</span> <span class="zacht klein">${EXTRA_INFO[x].uitleg}.</span></span></label>`).join('')}
       <p class="label">Betalen</p>
       <label class="vink"><input type="radio" name="plan" value="maand" ${kPlan === 'maand' ? 'checked' : ''}> <span><b>Per maand</b>, elke maand opzegbaar</span></label>
@@ -166,7 +168,7 @@ function tekenTypcursus() {
   else {
     // los te koop, als extra: ingeklapt, zodat het niet lijkt alsof het bij het abonnement hoort (alleen open via de knop in de Typen-app)
     h = `<details class="wijzig typenaanbod"${START.get('kopen') === 'typen' ? ' open' : ''}><summary><b>Typcursus: ${euro(a.bedrag)} eenmalig, 2 jaar toegang</b><br><span class="klein">Geen abonnement. Heeft u Compleet? Dan zit Typen er al in.</span></summary>`;
-    h += `<p><b>Leer blind typen met tien vingers</b>, van de thuisrij tot het typdiploma. Voor groep 5 tot de brugklas.</p>
+    h += `<p><b>Leer blind typen met tien vingers</b>, van de thuisrij tot het typdiploma. Voor groep 5 tot volwassen.</p>
       <p class="rij"><span class="ruimte">Eenmalig, voor al uw kinderen, 2 jaar toegang</span><span class="prijs">${euro(a.bedrag)}</span></p>
       <p class="klein zacht">Geen abonnement: u betaalt één keer en er wordt daarna niets meer afgeschreven. De eerste les kan uw kind gratis proberen in de app.</p>
       <label class="vink"><input type="checkbox" id="tAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
@@ -335,9 +337,19 @@ function tekenKinderen() {
       ${apps}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
   }).join('');
 }
+// wat een kind erbij kost (gezinskorting), zodat de ouder het weet voordat hij opslaat
+function kindPrijsTekst() {
+  const { st } = ST, ab = st.abonnement, n = ST.kinderen.length;
+  if (!n || !ab || !['proef', 'actief', 'achterstand'].includes(ab.status) || !st.toegang.ok) return '';
+  const p = st.prijzen && st.prijzen.pakketten ? st.prijzen : TARIEVEN, pk = PAKKET[ab.pakket] ? ab.pakket : 'combi', ex = extraVan(ab), per = PER[ab.plan] || '';
+  const oud = gezinsprijs(pk, ab.plan, n, p, ex).totaal, nieuw = gezinsprijs(pk, ab.plan, n + 1, p, ex).totaal;
+  if (nieuw <= oud) return '';
+  return `Met dit kind erbij betaalt u ${euroC(nieuw)} ${per} in plaats van ${euroC(oud)}, vanaf de volgende afschrijving.`;
+}
 function kindFormulier(k) {
   KIND_BEWERK = k ? k.id : null;
   $('#kNaam').value = k ? k.bijnaam : ''; $('#kGroep').value = k ? k.groep : '';
+  const pr = $('#kPrijs'); if (pr) { const t = k ? '' : kindPrijsTekst(); pr.textContent = t; toon('#kPrijs', !!t); }
   toon('#fKind'); $('#kNaam').focus();
 }
 async function bewaarKind(e) {
@@ -346,6 +358,8 @@ async function bewaarKind(e) {
   if (!rij.bijnaam || rij.bijnaam.length > 20 || /[<>"&]/.test(rij.bijnaam)) return melding('Vul een bijnaam in van hooguit 20 tekens (zonder tekens als < en >).', true);
   if (!GROEPEN.includes(rij.groep)) return melding('Kies de groep of klas.', true);
   const knop = $('#fKind button[type=submit]'); if (knop.disabled) return;
+  const prijs = KIND_BEWERK ? '' : kindPrijsTekst();
+  if (prijs && !confirm(prijs + ' Kind toevoegen?')) return;
   knop.disabled = true;   // niet twee keer hetzelfde kind toevoegen
   try {
     if (KIND_BEWERK) { const r = await sb.from('kinderen').update(rij).eq('id', KIND_BEWERK); if (r.error) throw r.error; }
@@ -393,11 +407,17 @@ function koppelAdres(k) {
 }
 function koppelBlok(k) {
   const url = koppelAdres(k);
-  if (!url) return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht">Er staat nu geen app open om te koppelen, of er zijn al 3 apparaten gekoppeld.</p></div>`;
+  if (!url) {
+    // hooguit 3 apparaten per app per kind (MAX_APPARATEN op de server)
+    const per = {}; for (const a of (ST && ST.apparaten) || []) if (a.kind_id === k.id) per[a.omschrijving] = (per[a.omschrijving] || 0) + 1;
+    const vol = Object.values(per).some(n => n >= 3);
+    return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht">${vol ? 'Er zijn al 3 apparaten gekoppeld. Wilt u een nieuw apparaat koppelen? Klik dan eerst bij een oud apparaat op "Ontkoppelen".' : 'Er staat nu geen app open om te koppelen.'}</p></div>`;
+  }
   let qr = ''; try { const c = qrcode(0, 'M'); c.addData(url); c.make(); qr = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
   return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
     <p class="klein m0 mt"><b>Scan met de camera van de iPad:</b></p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
-    <p class="klein m0">Of stuur de link:</p><p class="rij"><button class="knop klein" data-deel="${esc(url)}" data-naam="${esc(k.bijnaam)}">Deel koppellink</button><button class="knop zacht klein" data-kopieer="${esc(url)}">Kopieer link</button><a class="knop zacht klein" href="${esc(url)}" target="_blank" rel="noopener">Open op dit apparaat</a></p></div></div>`;
+    <p class="klein m0">Of stuur de link:</p><p class="rij"><button class="knop klein" data-deel="${esc(url)}" data-naam="${esc(k.bijnaam)}">Deel koppellink</button><button class="knop zacht klein" data-kopieer="${esc(url)}">Kopieer link</button></p>
+    <p class="klein zacht m0">Open de link alleen op de iPad of laptop van ${esc(k.bijnaam)}, niet op uw eigen telefoon. Anders wordt uw telefoon gekoppeld.</p></div></div>`;
 }
 async function maakKoppellinks(kind) {
   const j = await functie('ouder', Object.assign({ actie: 'koppellinks' }, kind ? { kind } : {}));
@@ -534,9 +554,9 @@ async function verwijder() {
   const aanmelden = START.has('aanmelden');
   $('#inlogKop').textContent = aanmelden ? 'Aanmelden' : 'Inloggen';
   toon('#aanmeldUitleg', aanmelden); toon('#aanmeldVervolg', aanmelden); toon('#inlogUitleg', !aanmelden);
-  toon('#fAccount', !aanmelden); toon('#herstelBlok', !aanmelden); toon('#oudInlog', !aanmelden);
+  toon('#fAccount', !aanmelden); toon('#herstelBlok', !aanmelden); toon('#oudInlog', !aanmelden && START.has('oud'));   // oude e-mailinlog alleen via account.html?oud=1
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
-  $('#wissel').innerHTML = aanmelden ? 'Heeft u al een account? <a href="account.html">Inloggen</a>' : `Nog geen account? <a href="account.html?aanmelden=1${START.get('kopen') === 'typen' ? '&amp;kopen=typen' : ''}">Aanmelden</a> (eerst 7 dagen gratis)`;
+  $('#wissel').innerHTML = aanmelden ? `Heeft u al een account? <a href="account.html${START.get('kopen') === 'typen' ? '?kopen=typen&amp;inloggen=1' : ''}">Inloggen</a>` : START.get('kopen') === 'typen' ? 'Nog geen account? <a href="account.html?aanmelden=1&amp;kopen=typen">Koop alleen de typcursus</a> of <a href="account.html?aanmelden=1">meld u aan</a> (eerst 7 dagen gratis)' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
   inlogFormulier(laad);
   $('#uitlog').onclick = uitloggen;
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);

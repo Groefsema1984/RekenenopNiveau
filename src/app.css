@@ -438,6 +438,7 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .vpladder li{background:var(--bg);border:1px solid var(--lijn);border-radius:10px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;border-bottom:4px solid color-mix(in srgb,var(--acc) calc(30% + var(--i,0)*5%),var(--lijn))}
 .vpladder b{font:800 22px/1 var(--kop);color:var(--knop)}
 .vpladder span{font-size:12px;color:var(--zacht);font-weight:600}
+.vpladder .vpref{font-size:11px;font-weight:500;opacity:.85}
 .vpschermen{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .vpschermen figure{margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
 .vpschermen img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;object-position:top left;border-bottom:1px solid var(--lijn);background:var(--bg)}

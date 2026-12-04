@@ -64,7 +64,9 @@ function vpNaar(id) {
 
 SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
-  const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(x.ref)}</span></li>`).join('');
+  // ouders kennen 1F, 1S, 2F en 3F vaak niet: per niveau ook ongeveer welke groep of klas (zie de kop van src/niveaus/n*.js)
+  const ONGEVEER = { 5: 'groep 7', 6: 'groep 8', 7: 'klas 1', 8: 'klas 2', 9: 'klas 3', 10: 'klas 4', 11: 'klas 5', 12: 'havo/vwo' };
+  const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(ONGEVEER[x.n] ? ONGEVEER[x.n].replace(/^./, c => c.toUpperCase()) : x.ref)}</span>${ONGEVEER[x.n] ? `<span class="vpref">${esc(x.ref)}</span>` : ''}</li>`).join('');
   const B = VP.basis;
   return `<section class="foto held vpheld" style="${foto('start', 1800)}"><div class="in"><div>
     <span class="eyebrow">${esc(VP.app)} · ${esc(VP.doelgroep)}</span>
@@ -98,6 +100,7 @@ SCHERMEN.welkom = function () {
     <h2>Van ${esc(VP.doelgroep)}</h2>
     <p class="vplead">${esc(VP.niveaus)}</p>
     <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
+    ${NIVEAUS.some(x => /F$/.test(x.ref)) ? '<p class="klein zacht" style="margin-top:10px">De groep of klas is een richtlijn: uw kind begint op het eigen niveau. 1F, 2F en 3F zijn de landelijke rekenniveaus. 1F hoort bij het eind van de basisschool, 1S is het streefniveau voor groep 8, 2F hoort bij het vmbo en de onderbouw, 3F bij havo en vwo.</p>' : ''}
    </div></section>
    <section class="vpblok vpgrijs" id="aan-de-slag"><div class="vpin">
     <div class="kaart vpstartblok"><div><span class="eyebrow vpey">Aan de slag</span><h2>Probeer 7 dagen gratis</h2>
@@ -128,7 +131,7 @@ SCHERMEN.inloggen = function () {
   const tegel = (ey, t, x, knop, actie) => `<div class="kaart vptegel"><span class="eyebrow vpey">${ey}</span><h3>${t}</h3><p class="zacht">${x}</p><button class="knop vol" onclick="${actie}">${knop}</button></div>`;
   const tegels = [
     typeof PILOTS !== 'undefined' ? tegel('School', 'Ik heb een kaartje van school', 'Log in met de code op je kaartje.', 'Inloggen met kaartje', "go('pilotWelkom')") : '',
-    typeof GEZIN !== 'undefined' && GEZIN.url ? tegel('Thuis', 'Thuis met een ouderaccount', 'Je ouder maakt een koppelcode op op-niveau.nl.', 'Koppel dit apparaat', "go('gezinKoppel')") : '',
+    typeof GEZIN !== 'undefined' && GEZIN.url ? tegel('Thuis', 'Thuis met een ouderaccount', 'Je ouder stuurt je een koppellink van op-niveau.nl. Open die op dit apparaat, of typ hier de code.', 'Koppel dit apparaat', "go('gezinKoppel')") : '',
     typeof demoStart === 'function' ? tegel('Demo', 'Eerst rondkijken', 'Probeer de app zonder account. Er wordt niets bewaard.', 'Bekijk de demo', 'demoStart()') : ''
   ].filter(Boolean);
   return `<div class="wrap vpinlog" style="max-width:1000px">
