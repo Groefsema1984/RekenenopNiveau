@@ -117,7 +117,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '0a5600b48a';
+const BOUW = 'ae26ff6fe1';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -341,6 +341,7 @@ async function sync(){
     if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
     if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,pilot:S.pilot,pilotNr:S.pilotNr,pilotSchool:S.pilotSchool,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.pilot||bew.gezin) Object.assign(S,bew) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
+    if(j.steun&&S&&S.gezin&&typeof steunVanServer==='function') steunVanServer(j.steun);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
     if(j.klasinst) S.klasinst=j.klasinst;
     const klaar=new Set(j.verwerkt||[]); zetOutbox(outbox().filter(e=>!klaar.has(e.eid)));
@@ -890,7 +891,7 @@ function verwerk(it,res){
   if(it.bron==='spiegel'){ if(!res.goed) x.tr=Math.min(x.tr||3,2) }
   else if(x.tr===0){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
   else if(it.trede===1){ x.tr=2 }
-  else if(it.trede===2){ if(res.goed){ x.tr=3; x.frij=0 } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
+  else if(it.trede===2){ if(res.goed&&rekenSteun()&&!x.t2r){ x.t2r=1 } else if(res.goed){ x.tr=3; x.frij=0; delete x.t2r } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
   else if(res.metHint){ x.rij=0; if(!res.goed){ x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
   else { if(res.goed){ x.rij=(x.rij||0)+1; x.frij=0 } else { x.rij=0; x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
   // signaal 'snel klikken': 5 van de laatste 10 zelfstandige antwoorden binnen 3 seconden én fout = waarschijnlijk niet gelezen
@@ -3927,14 +3928,15 @@ function docentExtraHtml(){
   const hand=zwak.length?`<p class="klein"><b>Lastige leerdoelen op dit niveau naar handelingsniveau:</b> ${Object.entries(per).map(([k,v])=>`${HANDELING_NAAM[k]||k} ${v}`).join(' · ')}. ${per.formeel>=2?'Tip: laat bij deze onderdelen eerst een model tekenen (strook, getallenlijn, verhoudingstabel).':''}</p>`:'';
   const op=Object.entries(S.opdr||{}); const opd=op.length?`<p class="klein"><b>Opdrachten:</b> ${op.map(([k,v])=>`${v.g} van ${v.n} goed (${datumKort(v.u)})`).join(' · ')}</p>`:'';
   const vast=S.vast&&Object.keys(S.vast).length?`<p class="klein"><b>Vastgelopen op:</b> ${Object.entries(S.vast).map(([n,t])=>`Niveau ${n} (${datumKort(t)})`).join(', ')}</p>`:'';
-  const hulp=(S.tafelkaart||S.rustig)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.tafelkaart?'tafelkaart':'',S.rustig?'rustige modus (50% extra tijd bij oefentoetsen)':''].filter(x=>x).join(', ')}</p>`:'';
+  const hulp=(S.tafelkaart||S.rustig||S.leessteun||S.rekensteun)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.leessteun?'dyslexiemodus':'',S.rekensteun?'dyscalculiemodus':'',S.tafelkaart?'tafelkaart':'',S.rustig?'rustige modus':'',extraTijd()?'50% extra tijd bij toetsen':''].filter(x=>x).join(', ')}</p>`:'';
   return tempo+hand+opd+vast+hulp;
 }
 didactiekLabels();
 // ----- hulpmiddel tafelkaart (Protocol ERWD): aan te zetten bij Account, vooral voor leerlingen met dyscalculie -----
 // Alleen bij oefenen en op niveaus zonder rekenmachine; in toetsen niet. Gebruik wordt bij de opgave bewaard.
 function tafelkaartKnop(it){
-  if(!S.tafelkaart||it.rm||!SES||SES.soort!=='oefen') return '';
+  if(!(S.tafelkaart||rekenSteun())||it.rm||!SES||SES.soort!=='oefen') return '';
+  if(rekenSteun()) return `<button class="rmknop" onclick="toonHulpkaart('tafel')" title="Tafelkaart, honderdveld en plaatswaarde">📋 Hulpkaart</button>`;
   return `<button class="rmknop" onclick="toonTafelkaart()" title="Tafelkaart">✖️ Tafelkaart</button>`;
 }
 function toonTafelkaart(){
@@ -3945,6 +3947,117 @@ function toonTafelkaart(){
   el.innerHTML=`<div class="kaart tafelkaart"><div class="mkop"><b>Tafelkaart</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><div class="tabelwrap"><table><thead><tr><th>×</th>${[...Array(10)].map((_,j)=>`<th>${j+1}</th>`).join('')}</tr></thead><tbody>${r}</tbody></table></div></div>`;
 }
 function zetTafelkaart(aan){ S.tafelkaart=aan; bewaar(); melding(aan?'De tafelkaart staat aan bij het oefenen.':'De tafelkaart staat uit.'); if(scherm==='account') go('account') }
+
+// ===== Dyslexiemodus en dyscalculiemodus =====
+// Twee neutrale schakelaars per kind: S.leessteun (dyslexiemodus) en S.rekensteun (dyscalculiemodus).
+// De ouder zet ze aan in het portaal op op-niveau.nl (dan komen ze mee bij koppelen en opslaan), of het kind zet ze
+// aan bij Account. We bewaren alleen aan of uit: geen reden, geen verklaring. Ieder kind mag ze gebruiken.
+// We gebruiken alleen hulpmiddelen uit de landelijke richtlijnen voor scholen (Rijksoverheid, Protocol ERWD):
+// voorlezen, meer ruimte in de tekst, extra tijd zonder klok, spelling niet meetellen buiten spelling, minder typen;
+// bij rekenen ook hulpkaarten (tafelkaart, honderdveld, plaatswaarde), stap voor stap en kortere rondes.
+// Bewust NIET: een speciaal dyslexielettertype (onderzoek: helpt niet) en een leesliniaal (geen bewijs).
+// Dit bestand is in Rekenen en Taal hetzelfde; alleen HULP_VAK verschilt per app.
+const HULP_VAK = 'rekenen';
+const leesSteun = () => !!(typeof S !== 'undefined' && S && S.leessteun);
+const rekenSteun = () => !!(typeof S !== 'undefined' && S && S.rekensteun);
+const extraTijd = () => !!(typeof S !== 'undefined' && S && (S.rustig || S.leessteun || S.rekensteun));
+// Per vak alleen wat in dat vak echt gebeurt (zo staat het ook in het ouderportaal).
+const HULP_LEES = {
+  rekenen: ['De vraag en de antwoorden worden vanzelf voorgelezen.', 'Meer ruimte tussen letters, woorden en regels.', '50% extra tijd bij toetsen. De klok staat standaard uit.', 'Een rustig scherm zonder bewegende plaatjes.'],
+  taal: ['De vraag en de antwoorden worden vanzelf voorgelezen.', 'Meer ruimte tussen letters, woorden en regels.', '50% extra tijd bij toetsen. De klok staat standaard uit.', 'Bij Lezen en Woordenschat telt een kleine spelfout niet mee. Bij Spelling wel.', 'Een rustig scherm zonder bewegende plaatjes.'],
+};
+const HULP_TEKST = {
+  leessteun: { naam: 'Dyslexiemodus', sub: 'extra leessteun', punten: HULP_LEES[HULP_VAK] || HULP_LEES.taal },
+  rekensteun: { naam: 'Dyscalculiemodus', sub: 'extra rekensteun', alleen: 'rekenen', punten: [
+    '50% extra tijd bij toetsen. De klok staat standaard uit.',
+    'Hulpkaarten die je altijd kunt openen: tafelkaart, honderdveld en plaatswaarde.',
+    'Getallen krijgen een kleur per plaats: eenheden, tientallen, honderdtallen, duizendtallen.',
+    'Vaker eerst een voorbeeld, daarna de som in stapjes.',
+    'Kortere rondes en vaker herhalen.'] },
+};
+function hulpstandToepassen() {
+  if (typeof document === 'undefined' || !document.body) return;
+  document.body.classList.toggle('leessteun', leesSteun());
+  document.body.classList.toggle('rekensteun', rekenSteun());
+  document.body.classList.toggle('rustig', !!(S && S.rustig) || leesSteun() || rekenSteun());
+}
+function zetSteun(veld, aan) {
+  if (!S || !HULP_TEKST[veld]) return;
+  S[veld] = !!aan; bewaar(); hulpstandToepassen();
+  melding(HULP_TEKST[veld].naam + (aan ? ' staat aan.' : ' staat uit.'));
+  if (typeof scherm !== 'undefined' && scherm === 'account') go('account');
+}
+// Stand uit het ouderportaal. Alleen overnemen als de ouder iets veranderde: zet het kind zelf iets om,
+// dan blijft dat staan tot de ouder het in het portaal weer wijzigt.
+function steunVanServer(st) {
+  if (!S || !st || typeof st !== 'object') return;
+  const was = S.steunSrv || {}; let anders = false;
+  for (const [k, veld] of [['lezen', 'leessteun'], ['rekenen', 'rekensteun']]) {
+    if (typeof st[k] === 'boolean' && st[k] !== was[k]) { if (!!S[veld] !== st[k]) anders = true; S[veld] = st[k]; }
+  }
+  S.steunSrv = { lezen: !!st.lezen, rekenen: !!st.rekenen };
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (anders) hulpstandToepassen();
+}
+function steunKaart() {
+  const blok = veld => { const t = HULP_TEKST[veld], aan = !!S[veld];
+    return `<div class="steunblok"><label class="steunvink"><input type="checkbox" ${aan ? 'checked' : ''} onchange="zetSteun('${veld}',this.checked)"> <b>${t.naam}</b> <span class="zacht">(${t.sub})</span></label>
+     <ul class="klein">${t.punten.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`; };
+  return `<div class="kaart steunkaart"><h2 style="margin-top:0">Extra steun</h2>
+   ${Object.keys(HULP_TEKST).filter(v => !HULP_TEKST[v].alleen || HULP_TEKST[v].alleen === HULP_VAK).map(blok).join('')}
+   <p class="klein zacht">Deze hulpmiddelen komen uit de landelijke richtlijnen voor scholen. Je hebt geen verklaring nodig. We bewaren alleen of het aan is.${S.gezin ? ' Je ouder kan het ook aanzetten op op-niveau.nl.' : ''}</p></div>`;
+}
+
+// ---------- dyslexiemodus: vanzelf voorlezen ----------
+// Na het tonen van een opgave lezen we die vanzelf voor (de knop Lees voor blijft om opnieuw te luisteren of te stoppen).
+function steunNaRender() {
+  if (leesSteun() && typeof voorlezen === 'function') setTimeout(() => { try { if (!bezigMetVoorlezen() && document.querySelector('#qbody')) voorlezen(); } catch (e) {} }, 350);
+  if (rekenSteun() && HULP_VAK === 'rekenen') try { plaatswaardeKleuren(document.querySelector('#qbody')); } catch (e) {}
+}
+
+// ---------- dyscalculiemodus: kleur per plaatswaarde ----------
+// Hele getallen van 10 tot en met 9.999 krijgen per cijfer een vaste kleur (E, T, H, D). Kommagetallen en
+// getallen in invulvakken, figuren en formules blijven zoals ze zijn. De tekst zelf verandert niet (voorlezen klopt).
+const PW_RE = /(^|[^\d.,])(\d\.\d{3}|\d{2,4})(?![\d]|[.,]\d)/g;
+function plaatswaardeKleuren(root) {
+  if (!root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    n.parentElement && !n.parentElement.closest('svg,input,textarea,select,button,.pw,.formule,.katex,code') && /\d{2}/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const lijst = []; while (w.nextNode()) lijst.push(w.currentNode);
+  for (const n of lijst) {
+    const t = n.nodeValue; if (!PW_RE.test(t)) continue; PW_RE.lastIndex = 0;
+    const f = document.createDocumentFragment(); let i = 0, m;
+    while ((m = PW_RE.exec(t))) {
+      const start = m.index + m[1].length, getal = m[2], cijfers = getal.replace('.', '');
+      if (+cijfers > 9999) continue;
+      f.append(t.slice(i, start));
+      const s = document.createElement('span'); s.className = 'pw';
+      let pos = cijfers.length;
+      for (const c of getal) { if (c === '.') { s.append('.'); continue; } pos--; const d = document.createElement('span'); d.className = 'pw' + pos; d.textContent = c; s.append(d); }
+      f.append(s); i = start + getal.length;
+    }
+    if (!i) continue;
+    f.append(t.slice(i)); n.replaceWith(f);
+  }
+}
+
+// ---------- dyscalculiemodus: hulpkaarten ----------
+function toonHulpkaart(soort) {
+  const el = $('#rekenmachine'); if (!el) return;
+  if (!el.hidden && el.dataset.kaart === soort) { el.hidden = true; return; }
+  el.hidden = false; el.dataset.kaart = soort; el.dataset.soort = 'hk';
+  if (typeof Q !== 'undefined' && Q && Q.it) Q.it.tkGebruikt = true;
+  const tabs = rekenSteun() ? `<div class="hktabs">${[['tafel', 'Tafels'], ['honderd', 'Honderdveld'], ['plaats', 'Plaatswaarde']].map(([k, t]) => `<button class="knop klein ${k === soort ? '' : 'zacht'}" onclick="toonHulpkaart('${k}')">${t}</button>`).join('')}</div>` : '';
+  let inhoud = '';
+  if (soort === 'honderd') inhoud = `<div class="tabelwrap"><table class="honderdveld"><tbody>${[...Array(10)].map((_, r) => `<tr>${[...Array(10)].map((_, k) => { const g = r * 10 + k + 1; return `<td class="${g % 10 === 0 ? 'tien' : ''}">${g}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  else if (soort === 'plaats') inhoud = `<table class="plaatskaart"><thead><tr><th class="pw3">D</th><th class="pw2">H</th><th class="pw1">T</th><th class="pw0">E</th></tr></thead><tbody>
+     <tr><td class="pw3">duizendtallen</td><td class="pw2">honderdtallen</td><td class="pw1">tientallen</td><td class="pw0">eenheden</td></tr>
+     <tr><td class="pw3">1000</td><td class="pw2">100</td><td class="pw1">10</td><td class="pw0">1</td></tr>
+     <tr><td class="pw3">3</td><td class="pw2">4</td><td class="pw1">0</td><td class="pw0">7</td></tr></tbody></table>
+     <p class="klein">Voorbeeld: <span class="pw"><span class="pw3">3</span>.<span class="pw2">4</span><span class="pw1">0</span><span class="pw0">7</span></span> = 3 duizendtallen, 4 honderdtallen, 0 tientallen en 7 eenheden.</p>`;
+  else inhoud = `<div class="tabelwrap"><table><thead><tr><th>×</th>${[...Array(10)].map((_, j) => `<th>${j + 1}</th>`).join('')}</tr></thead><tbody>${[...Array(10)].map((_, i) => `<tr><th>${i + 1}</th>${[...Array(10)].map((_, j) => `<td>${(i + 1) * (j + 1)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  el.innerHTML = `<div class="kaart tafelkaart"><div class="mkop"><b>${rekenSteun() ? 'Hulpkaart' : 'Tafelkaart'}</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div>${tabs}${inhoud}</div>`;
+}
 
 // ===== Opdracht van de docent: een leerdoel, domein of niveau klaarzetten voor de klas, met einddatum =====
 // De opdracht komt via de klasinstelling van de server mee (S.klasinst.opdracht). De leerling ziet hem bovenaan
@@ -4232,7 +4345,7 @@ account(){
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
    <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
-   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetTafelkaart(!S.tafelkaart)">${S.tafelkaart?'Tafelkaart uitzetten':'Tafelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${installLink()}</div>`;
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetTafelkaart(!S.tafelkaart)">${S.tafelkaart?'Tafelkaart uitzetten':'Tafelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${steunKaart()}${installLink()}</div>`;
 },
 quiz(){ return quizHtml() },
 uitslag(p){ return p.html },
@@ -4245,7 +4358,7 @@ let SES=null;
 function startOefen(ctx){
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
   const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
-  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
+  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||(rekenSteun()?6:10),i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
 function volgendeItem(){
@@ -4284,6 +4397,7 @@ function naRender(){
   $$('#qbody input').forEach(x=>x.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); enterGedrukt() } }));
   if(Q.it.vorm==='v3') $('#kCheck').textContent='Verder';
   if(!rendertGoed()) return opgaveOverslaan(); _overslaan=0;
+  steunNaRender();
 }
 // Vangnet: rendert een opgave niet goed (lege kolom, onzichtbare knoppen, NaN in de tekst),
 // dan krijgt de leerling een vervangende opgave in plaats van vast te lopen.
@@ -4436,7 +4550,7 @@ function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] b
 function start(){
   laad();
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
-  if(S&&S.rustig) document.body.classList.add('rustig');
+  hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
   if(gezinOpstart()) return;
   if(location.hash==='#installeren') return go('installeren');
@@ -4448,7 +4562,7 @@ function start(){
 }
 
 // Rustige modus (dyscalculie, dyslexie, prikkelgevoelig): meer ruimte, rustiger beeld, geen bewegingen, 50% extra tijd bij oefentoetsen.
-function zetRustig(aan){ S.rustig=aan; bewaar(false); document.body.classList.toggle('rustig',aan); melding(aan?'Rustige modus staat aan.':'Rustige modus staat uit.'); if(scherm==='account') go('account') }
+function zetRustig(aan){ S.rustig=aan; bewaar(false); hulpstandToepassen(); melding(aan?'Rustige modus staat aan.':'Rustige modus staat uit.'); if(scherm==='account') go('account') }
 
 // ===== Thuis met ouderaccount (ouderabonnement) =====
 // De ouder maakt op op-niveau.nl (account) een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
@@ -4526,7 +4640,8 @@ async function gezinStart(){
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
-    bewaar(false); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
+    if(j.steun) steunVanServer(j.steun);
+    bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
     if(opnNaKoppelen()) return;
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(j.naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
   }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
@@ -6086,7 +6201,7 @@ const EXAMENS=[
 SCHERMEN.oefentoets=function(){
   const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
   return `<div class="wrap smal"><div class="top"><h1>Oefentoets</h1></div><p class="zacht">Oefen onder toetsomstandigheden: met een vaste tijd, zonder uitleg tussendoor en zonder hulpmiddelen. De klok is verborgen tot je hem zelf aanzet; in de laatste 5 minuten zie je hem altijd. Na afloop zie je je score per domein en bekijk je je fouten.</p>
-   ${EXAMENS.map(e=>{ const l=laatste(e.id); return `<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">${esc(e.voor)} · ${e.ref}</span><h2 style="margin:6px 0">${esc(e.naam)}</h2><p>${esc(e.info)}</p><p class="zacht klein">${e.n} opgaven · ${Math.round(e.min*(S.rustig?1.5:1))} minuten${S.rustig?' (met extra tijd)':''}${l?` · vorige keer ${l.totaal}% (${datumKort(l.tijd)})`:''}</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefentoets('${e.id}')">Start oefentoets</button></div></div>` }).join('')}</div>`;
+   ${EXAMENS.map(e=>{ const l=laatste(e.id); return `<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">${esc(e.voor)} · ${e.ref}</span><h2 style="margin:6px 0">${esc(e.naam)}</h2><p>${esc(e.info)}</p><p class="zacht klein">${e.n} opgaven · ${Math.round(e.min*(extraTijd()?1.5:1))} minuten${extraTijd()?' (met extra tijd)':''}${l?` · vorige keer ${l.totaal}% (${datumKort(l.tijd)})`:''}</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefentoets('${e.id}')">Start oefentoets</button></div></div>` }).join('')}</div>`;
 };
 function maakToetsItems(niveaus,n,bron,rmMag=true){
   const items=[], per=Math.ceil(n/4);
@@ -6114,7 +6229,7 @@ function maakToetsVolgensWijzer(e,bron){
 }
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=e.verdeling?maakToetsVolgensWijzer(e,'toets'):maakToetsItems(e.niveaus,e.n,'toets',e.rm);
-  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items,antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
+  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items,antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiële cesuur)
@@ -6167,7 +6282,7 @@ function startMeting(soort){
   if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){
@@ -6179,7 +6294,7 @@ SCHERMEN.meting=function(){
   const m=metingStaat(), dagen=m.voor?Math.floor((Date.now()-m.voor.tijd)/864e5):0;
   const rij=(x,l)=>x?`<div class="minirij"><span>${l}</span>${balk(x.totaal,'var(--knop)')}<b>${x.totaal}%</b></div>`:'';
   return `<div class="wrap smal"><div class="top"><h1>Voor- en nameting</h1></div>
-   <div class="kaart"><p style="margin-top:0">Met een voormeting en later een nameting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${METING.n} opgaven van dezelfde soort (met andere getallen) en duren maximaal ${Math.round(METING.min*(S.rustig?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
+   <div class="kaart"><p style="margin-top:0">Met een voormeting en later een nameting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${METING.n} opgaven van dezelfde soort (met andere getallen) en duren maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
     ${rij(m.voor,'Voormeting')}${rij(m.na,'Nameting')}
     ${m.voor&&m.na?`<p><b>${m.na.totaal-m.voor.totaal>=0?'+':''}${m.na.totaal-m.voor.totaal} procentpunt</b> ${m.na.totaal>m.voor.totaal?'vooruit. Goed gedaan!':m.na.totaal===m.voor.totaal?'gelijk gebleven.':'achteruit. Bespreek dit met je docent.'}</p>`:''}
     <div class="voet" style="justify-content:flex-start">

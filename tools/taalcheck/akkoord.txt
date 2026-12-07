@@ -51,6 +51,10 @@ MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
 MORFOLOGIK_RULE_NL_NL | cst | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
+MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Of de dyslexiemodus of dyscalculiemodus aan is (alleen aan of uit, geen reden of verklaring)
+MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | dyslexiemodus en dyscalculiemodus
+MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Of de dyslexiemodus of dyscalculiemodus aan is (alleen aan of uit, geen reden of verklaring)
+MORFOLOGIK_RULE_NL_NL | dyslexiemodus | dyslexiemodus en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | e-sportclub | Aantal leden van een e-sportclub: Jaar
 MORFOLOGIK_RULE_NL_NL | eenhedentrapje | Gebruik consequent het eenhedentrapje en laat leerlingen de eenheid bij elke tussenstap opschrijven.
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 0,- inschrijving + € 6,- per bezoek. Tarief B: € 20,- inschrijving + € 1,- per bezoek. Bij hoeveel bezoeken 
