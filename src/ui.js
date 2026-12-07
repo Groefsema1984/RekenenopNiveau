@@ -24,6 +24,7 @@ function go(naam,p={}){
   if(naam==='quiz') naRender();
   try{ toegankelijk($('#app')) }catch(e){}
   try{ geschiedenis(naam,p) }catch(e){}   // terugknop van de browser (terug.js)
+  if(typeof opnKnop==='function') opnKnop(naam, naam==='welkom'&&!(typeof SCHOOL!=='undefined'&&SCHOOL));   // winkel-app (opnapp.js)
 }
 // Toegankelijkheid na elke render: figuren krijgen een tekstalternatief (de teksten en getallen uit de figuur),
 // feedback wordt voorgelezen door schermlezers (aria-live), invoervakken en icoonknoppen krijgen een naam.
