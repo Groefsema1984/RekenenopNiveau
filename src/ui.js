@@ -54,7 +54,7 @@ function menu(){
 }
 function profiel(){
   const p=$('#profiel'); if(!p) return;
-  if(!S||!S.naam){ p.innerHTML=SCHOOL?(scherm==='welkom'||scherm==='pilotWelkom'?'':`<button class="knop zacht klein" onclick="go('docentLogin')">Docent</button>`):
+  if(!S||!S.naam){ p.innerHTML=SCHOOL?(/^docent/.test(scherm)?'':`<button class="knop zacht klein" onclick="go('docentLogin')">Ik ben leerkracht</button>`):
     (['docentLogin','pilotWelkom','gezinKoppel'].includes(scherm)?'':`<a class="vpnavlink" href="https://op-niveau.nl/account.html">Inloggen</a><a class="knop klein vpinlogknop" href="https://op-niveau.nl/account.html?aanmelden=1">Aanmelden</a>`); return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
