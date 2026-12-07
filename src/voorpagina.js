@@ -62,6 +62,18 @@ function vpNaar(id) {
   const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// Slimme Start: een kwartier oefenen dat de app zelf kiest, op het startscherm van Op Niveau (op-niveau.nl/app en de app)
+function vpSlim() {
+  const vak = VP.app.replace(' op Niveau', ''), typen = VP.vak === 'typen';
+  return `<div class="kaart vpslim"><div class="vpslimkop"><span class="vpslimic" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 22V14M20 22l6 4M15 4h10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+     <div><span class="eyebrow vpey">Nieuw</span><h3>Slimme Start: de app kiest wat uw kind oefent</h3></div></div>
+     <p>Met Slimme Start kiest de app zelf wat uw kind het beste kan oefenen. Uw kind oefent ${typen ? 'met de toetsen die nog lastig zijn' : 'met vragen die het bijna kan, en met vragen die het eerder fout had'}. Een klokje laat zien hoeveel minuten er nog over zijn.</p>
+     <ul><li><b>Slimme Start bij ${esc(vak)}:</b> 15 minuten oefenen in dit vak.</li>
+      <li><b>Slimme Start voor alle vakken:</b> 20 minuten. Eerst 10 minuten herhalen in het vak waar het meeste klaarstaat om te herhalen, daarna 10 minuten nieuwe stof in een ander vak.</li>
+      <li><b>Niveau en voortgang:</b> op het startscherm ziet uw kind per vak het niveau (van 1 tot 12), hoeveel procent het al op weg is naar het volgende niveau, en per onderdeel een cirkel die zich vult.</li></ul>
+     <p class="klein zacht">U vindt Slimme Start op het startscherm van Op Niveau: <a href="https://op-niveau.nl/app/">op-niveau.nl/app</a>.</p></div>`;
+}
+
 SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
   // ouders kennen 1F, 1S, 2F en 3F vaak niet: per niveau ook ongeveer welke groep of klas (zie de kop van src/niveaus/n*.js)
@@ -89,6 +101,7 @@ SCHERMEN.welkom = function () {
     <span class="eyebrow vpey">Zo werkt het</span>
     <h2>Elke app werkt op dezelfde slimme manier</h2>
     <div class="vpkenmerken">${VP_WERKT.map(([t, ic], i) => `<div class="kaart vpkenmerk"><span class="vpicoon">${vpIcoon(ic)}</span><h3>${esc(t)}</h3><p>${esc(VP.werkt[i])}</p></div>`).join('')}</div>
+    ${vpSlim()}
    </div></section>
    <section class="vpblok vpgrijs" id="zo-ziet-het-eruit"><div class="vpin">
     <span class="eyebrow vpey">Zo ziet het eruit</span>

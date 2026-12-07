@@ -16,18 +16,27 @@ const OPN_TERUG = (() => { try {
 } catch (e) { return ''; } })();
 // ?koppelen=1: de app opent dit vak om een koppelcode in te typen (knop op het startscherm van de app)
 let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(location.search); } catch (e) { return false; } })();
-// Slimme Start (?slim=15): meteen Slim oefenen, een kwartier lang. Daarna terug naar alle vakken.
+// Slimme Start (?slim=15): meteen oefenen, een kwartier lang. Daarna terug naar alle vakken.
+// Slimme Start voor alle vakken bestaat uit twee delen van 10 minuten: ?slim=10&deel=herhaal&volgend=Taal (eerst herhalen in dit vak),
+// daarna via het startscherm ?slim=10&deel=nieuw in een ander vak (nieuwe stof).
 (() => { try {
-  const m = /[?&]slim=(\d+)/.exec(location.search);
-  if (m) { sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[1])) * 60000)); sessionStorage.setItem('opn-slim-start', '1'); }
+  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || '');
+  if (m) {
+    sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); sessionStorage.setItem('opn-slim-start', '1');
+    const deel = q.get('deel'), volgend = q.get('volgend') || '';
+    if (deel === 'herhaal' || deel === 'nieuw') sessionStorage.setItem('opn-slim-deel', deel); else sessionStorage.removeItem('opn-slim-deel');
+    if (deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend)) sessionStorage.setItem('opn-slim-volgend', volgend); else sessionStorage.removeItem('opn-slim-volgend');
+  }
 } catch (e) { } })();
+const opnSlimDeel = () => { try { return sessionStorage.getItem('opn-slim-deel') || ''; } catch (e) { return ''; } };
+const opnSlimVolgend = () => { try { return sessionStorage.getItem('opn-slim-volgend') || ''; } catch (e) { return ''; } };
 const opnSlimTot = () => { try { return +sessionStorage.getItem('opn-slim-tot') || 0; } catch (e) { return 0; } };
 // Het adres van het startscherm, met de voortgang van dit vak erbij (alleen getallen: niveau, procent, per onderdeel).
 function opnStartUrl() {
   let u = OPN_APP ? OPN_START : 'https://op-niveau.nl/app/';
   try {
     const v = typeof OPN_VAK !== 'undefined' && OPN_VAK.voortgang && OPN_VAK.voortgang();
-    if (v && v.d) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + [OPN_VAK.id, v.n || 0, Math.round(v.p || 0), v.d.map(x => Math.max(0, Math.min(100, Math.round(x || 0)))).join('.')].join('~');
+    if (v && v.d) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + [OPN_VAK.id, v.n || 0, Math.round(v.p || 0), v.d.map(x => Math.max(0, Math.min(100, Math.round(x || 0)))).join('.'), Math.max(0, Math.min(999, Math.round(v.h || 0)))].join('~');
   } catch (e) { }
   return u;
 }
@@ -49,10 +58,12 @@ function opnKnop(scherm, reclame) {
     // winkelregels: geen links naar prijzen, het ouderportaal of aanmelden, ook niet in het menu of de voettekst
     document.querySelectorAll('a[href]').forEach(l => { if (/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href') || '')) l.style.display = 'none'; });
   }
-  // Slimme Start: zodra het kind op het beginscherm van het vak is (ingelogd), meteen Slim oefenen
+  // Slimme Start: zodra het kind op het beginscherm van het vak is (ingelogd), meteen beginnen (herhalen of slim oefenen)
   try {
     if (scherm === 'home' && sessionStorage.getItem('opn-slim-start') && typeof OPN_VAK !== 'undefined' && OPN_VAK.slim) {
-      sessionStorage.removeItem('opn-slim-start'); setTimeout(() => OPN_VAK.slim(), 0);
+      sessionStorage.removeItem('opn-slim-start');
+      const herhaal = opnSlimDeel() === 'herhaal' && OPN_VAK.herhaal;
+      setTimeout(() => herhaal ? OPN_VAK.herhaal() : OPN_VAK.slim(), 0);
     }
   } catch (e) { }
   let a = document.getElementById('opnAlle');
@@ -66,19 +77,25 @@ function opnKnop(scherm, reclame) {
   a.hidden = !['home', 'welkom', 'voorpagina', 'instapIntro'].includes(scherm);
   opnSlimBalk();
 }
-// Knopje rechtsboven tijdens Slimme Start: hoeveel minuten nog, daarna "Kwartier geoefend! Terug naar alle vakken".
+// Knopje rechtsboven tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
 function opnSlimBalk() {
   const tot = opnSlimTot(); let b = document.getElementById('opnSlim');
   if (!tot) { if (b) b.hidden = true; return; }
+  const deel = opnSlimDeel(), volgend = opnSlimVolgend();
+  const klaarUrl = () => { const u = opnStartUrl(); return volgend ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'verder=1' : u; };
   if (!b) {
     b = document.createElement('a'); b.id = 'opnSlim'; b.setAttribute('role', 'status');
     b.style.cssText = 'position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:61;background:#F28C28;color:#0C1D48;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:70vw';
-    b.onclick = e => { if (Date.now() < opnSlimTot()) { e.preventDefault(); return; } try { sessionStorage.removeItem('opn-slim-tot'); } catch (x) { } b.href = opnStartUrl(); };
+    b.onclick = e => { if (Date.now() < opnSlimTot()) { e.preventDefault(); return; } b.href = klaarUrl(); try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); } catch (x) { } };
     document.body.appendChild(b);
     setInterval(opnSlimBalk, 20000);
   }
   b.hidden = false;
   const rest = Math.ceil((tot - Date.now()) / 60000);
-  if (rest > 0) { b.textContent = '⏱ Slimme Start · nog ' + rest + ' min'; b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
-  else { b.textContent = '✓ Kwartier geoefend! Terug naar alle vakken'; b.href = opnStartUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1'; }
+  const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
+  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · nog ' + rest + ' min'; b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
+  else {
+    b.textContent = volgend ? '✓ Deel 1 klaar! Door naar deel 2: ' + volgend : deel === 'nieuw' ? '✓ Klaar voor vandaag! Terug naar alle vakken' : '✓ Kwartier geoefend! Terug naar alle vakken';
+    b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1';
+  }
 }

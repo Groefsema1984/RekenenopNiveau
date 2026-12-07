@@ -34,6 +34,16 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     ok(/nog 15 min/.test(await p.textContent('#opnSlim')),'Slimme Start: knopje met de minuten');
     await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000))); await p.evaluate(()=>opnSlimBalk());
     ok(/op-niveau\.nl\/app\//.test(await p.getAttribute('#opnSlim','href')||'')&&/Terug naar alle vakken/.test(await p.textContent('#opnSlim'))&&/vg=/.test(await p.getAttribute('#opnSlim','href')),'na een kwartier: terug naar alle vakken, met voortgang'); }
+  { await p.goto(URL+'?slim=10&deel=herhaal&volgend=Taal'); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm)==='quiz','Slimme Start deel 1 (herhalen) begint meteen');
+    ok(/Deel 1 · herhalen · nog 10 min/.test(await p.textContent('#opnSlim')),'deel 1: knopje met herhalen en de minuten');
+    await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000))); await p.evaluate(()=>opnSlimBalk());
+    ok(/Door naar deel 2: Taal/.test(await p.textContent('#opnSlim'))&&/verder=1/.test(await p.getAttribute('#opnSlim','href')||''),'na deel 1: door naar deel 2 via het startscherm');
+    await p.goto(URL+'?slim=10&deel=nieuw'); await p.waitForTimeout(900);
+    ok(/Deel 2 · nieuwe stof/.test(await p.textContent('#opnSlim')),'deel 2: knopje nieuwe stof');
+    await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000))); await p.evaluate(()=>opnSlimBalk());
+    ok(/Klaar voor vandaag/.test(await p.textContent('#opnSlim'))&&!/verder=1/.test(await p.getAttribute('#opnSlim','href')||''),'na deel 2: klaar voor vandaag, terug naar alle vakken');
+    ok(await p.evaluate(()=>typeof OPN_VAK.voortgang().h==='number'),'voortgang telt wat klaarstaat om te herhalen'); }
   await p.goto(URL+'?koppel=ABCD-EFGH&terug='+encodeURIComponent(terug));
   await p.waitForURL(u=>String(u).startsWith('https://op-niveau.nl/koppel.html'),{timeout:10000}).catch(()=>{});
   ok(p.url().startsWith('https://op-niveau.nl/koppel.html'),'al gekoppeld: meteen door naar de koppelpagina');
