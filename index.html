@@ -828,6 +828,42 @@ body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% c
 .og-staaf{width:100%;max-width:420px;height:auto;display:block}
 .og-groei{width:100%;height:auto;display:block;margin-top:6px}
 .og-as{font-size:11px;fill:var(--zacht)}
+/* ===== Startscherm "Alle vakken" (schil.js) ===== */
+.schil{max-width:980px}
+.schilwelkom{display:flex;gap:18px;align-items:center;margin:8px 0 18px}
+.schilwelkom h1{margin:4px 0 2px;font-family:var(--display,var(--kop))}
+.schilwelkom .schillogo{width:84px;height:auto;flex:none}
+.schilraster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.schilvak{display:flex;flex-direction:column;gap:12px;text-align:left;width:100%;background:var(--kaart);border:1px solid var(--lijn);border-top:6px solid var(--vk);border-radius:14px;padding:16px;box-shadow:var(--schaduw);cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.schilvak.open:hover,.schilvak.open:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px rgba(23,28,36,.12)}
+.schilvak.dicht{border-top-color:var(--lijn)}
+.schilvak.dicht .schilkop b{opacity:.55}.schilvak.dicht .schilic{opacity:.8}
+.schilkop{display:flex;align-items:center;gap:12px}
+.schilkop b{display:block;font:800 22px/1.2 var(--kop)}
+.schilkop small{display:block;color:var(--zacht);font-size:14px;margin-top:2px}
+.schilic{width:48px;height:48px;flex:none;display:block;border-radius:12px}.schilslot{vertical-align:-1px;margin-right:2px}
+.schilic.groot{width:72px;height:72px;border-radius:17px;margin:0 auto 8px}
+.schilpijl{margin-left:auto;font:800 24px var(--kop);color:var(--vk)}
+.schilringen{display:flex;flex-wrap:wrap;gap:10px 14px}
+.schilring{margin:0;width:72px;text-align:center}
+.schilring svg{width:64px;height:64px;display:block;margin:0 auto}
+.schilring figcaption{font-size:13px;color:var(--zacht);margin-top:2px;line-height:1.25}
+.schilgetal{font:700 15px var(--kop);fill:var(--ink)}
+.schilvoet{text-align:center;margin-top:22px;font-size:13px}
+.schildlg{position:fixed;inset:0;background:rgba(12,29,72,.55);display:grid;place-items:center;padding:18px;z-index:60}
+.schildlgin{background:var(--kaart);color:var(--ink);border-radius:16px;max-width:460px;width:100%;padding:24px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.schildlgin h2{margin:4px 0 10px;font-family:var(--kop)}
+.schilopening{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:var(--school,#0C1D48);color:#fff;transition:opacity .45s ease;cursor:pointer}
+.schilopening.weg{opacity:0;pointer-events:none}
+.schilopin{text-align:center;animation:schilin .9s cubic-bezier(.2,.8,.2,1) both}
+.schilopicoon{width:120px;height:120px;background:#fff;border-radius:28px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.schilopnaam{font:800 40px/1.1 var(--kop);margin-top:16px;letter-spacing:.01em}
+.schilopnaam i{font-style:normal;color:#F7C948}
+.schilopschool{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font:700 18px var(--display,var(--kop));animation:schilin .9s .35s cubic-bezier(.2,.8,.2,1) both}
+.schilopschool img{width:44px;height:auto;background:#fff;border-radius:10px;padding:3px}
+@keyframes schilin{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@media (max-width:520px){.schilwelkom .schillogo{width:60px}.schilring{width:64px}.schilring svg{width:56px;height:56px}.schilopnaam{font-size:32px}}
+body.rustig .schilvak.open:hover{transform:none}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -910,7 +946,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.d27f1bac5a.js"></script>
+<script src="app.2906382de9.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
