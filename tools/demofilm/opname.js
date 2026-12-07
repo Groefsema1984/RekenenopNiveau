@@ -92,7 +92,7 @@ html{padding-left:430px!important}
   t=await uitleg('Stap 4','Fouten komen terug','Elke fout gaat naar de foutenbank. De som komt terug met andere getallen, tot uw kind hem twee keer achter elkaar goed heeft.');
   await w(1500); await scroll(260,1400); await w(Math.max(0,t-2900)); await scroll(0,600);
   await gaNaar('planning'); await prep();
-  t=await uitleg('Stap 4','Herhalen op het juiste moment','Wat uw kind al beheerst, komt na 2 dagen, 1 week, 2 weken en 1 maand terug. Zo blijft het hangen en gaat het rekenen steeds foutlozer.');
+  t=await uitleg('Stap 4','Herhalen op het juiste moment','Wat uw kind al beheerst, komt na 2 dagen, 1 week, 2 weken en 1 maand terug. Zo onthoudt uw kind het en gaat het rekenen steeds foutlozer.');
   await w(t);
 
   // 5. niveautoets
