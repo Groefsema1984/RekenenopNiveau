@@ -1,9 +1,14 @@
 // ===== Op Niveau-app (App Store en Google Play) · © 2026 Op Niveau =====
 // De winkel-app zet "OpNiveauApp" in de user-agent. Dan: geen uitleg over het beginscherm, geen betaalknoppen (inStoreApp),
 // een knop terug naar alle vakken, en na het koppelen terug naar op-niveau.nl (zo koppelt één link alle vakken achter elkaar).
-// Zelfde bestand in Rekenen, Taal, Topo en Typen.
+// Ook vanaf het startscherm op op-niveau.nl/app in de browser (?schil=1): knop terug, voortgang mee terug, Slimme Start.
+// Zelfde bestand in Rekenen, Taal, Topo en Typen. Wat per vak anders is, staat in OPN_VAK (src/opnvak.js).
 const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
 const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
+const OPN_SCHIL = OPN_APP || (() => { try {
+  if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
+  return sessionStorage.getItem('opn-schil') === '1';
+} catch (e) { return false; } })();
 const OPN_TERUG = (() => { try {
   const t = new URLSearchParams(location.search).get('terug') || '';
   if (/^https:\/\/op-niveau\.nl\/[^\s<>"']*$/.test(t)) sessionStorage.setItem('opn-terug', t);
@@ -11,29 +16,71 @@ const OPN_TERUG = (() => { try {
 } catch (e) { return ''; } })();
 // ?koppelen=1: de app opent dit vak om een koppelcode in te typen (knop op het startscherm van de app)
 let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(location.search); } catch (e) { return false; } })();
+// Slimme Start (?slim=15): meteen Slim oefenen, een kwartier lang. Daarna terug naar alle vakken.
+(() => { try {
+  const m = /[?&]slim=(\d+)/.exec(location.search);
+  if (m) { sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[1])) * 60000)); sessionStorage.setItem('opn-slim-start', '1'); }
+} catch (e) { } })();
+const opnSlimTot = () => { try { return +sessionStorage.getItem('opn-slim-tot') || 0; } catch (e) { return 0; } };
+// Het adres van het startscherm, met de voortgang van dit vak erbij (alleen getallen: niveau, procent, per onderdeel).
+function opnStartUrl() {
+  let u = OPN_APP ? OPN_START : 'https://op-niveau.nl/app/';
+  try {
+    const v = typeof OPN_VAK !== 'undefined' && OPN_VAK.voortgang && OPN_VAK.voortgang();
+    if (v && v.d) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + [OPN_VAK.id, v.n || 0, Math.round(v.p || 0), v.d.map(x => Math.max(0, Math.min(100, Math.round(x || 0)))).join('.')].join('~');
+  } catch (e) { }
+  return u;
+}
 // na het koppelen (of als dit apparaat al gekoppeld was): terug naar de koppelpagina op op-niveau.nl voor het volgende vak
 function opnNaKoppelen() { if (!OPN_TERUG) return false; try { sessionStorage.removeItem('opn-terug'); } catch (e) { } location.href = OPN_TERUG; return true; }
-// knop "Alle vakken" (alleen in de winkel-app, alleen op het beginscherm van het vak).
+// knop "Alle vakken" (in de winkel-app en vanaf het startscherm, alleen op het beginscherm van het vak).
 // reclame: dit scherm is de voorpagina of het koopscherm van het vak (standaard: schermnaam 'voorpagina' of 'kopen').
 function opnKnop(scherm, reclame) {
-  if (!OPN_APP || typeof document === 'undefined' || !document.body) return;
+  if (!OPN_SCHIL || typeof document === 'undefined' || !document.body) return;
   if (OPN_KOPPELEN && scherm !== 'gezinKoppel') {
     OPN_KOPPELEN = false;
     const al = typeof S !== 'undefined' && S && S.gezin;
     if (al && opnNaKoppelen()) return;   // al gekoppeld: meteen terug
     if (!al && typeof go === 'function') { setTimeout(() => go('gezinKoppel'), 0); return; }
   }
-  // de voorpagina en het koopscherm van een vak (met prijzen en aanmelden) horen niet in de winkel-app: terug naar alle vakken
-  if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(OPN_START); return; }
-  // winkelregels: geen links naar prijzen, het ouderportaal of aanmelden, ook niet in het menu of de voettekst
-  document.querySelectorAll('a[href]').forEach(l => { if (/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href') || '')) l.style.display = 'none'; });
+  if (OPN_APP) {
+    // de voorpagina en het koopscherm van een vak (met prijzen en aanmelden) horen niet in de winkel-app: terug naar alle vakken
+    if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(OPN_START); return; }
+    // winkelregels: geen links naar prijzen, het ouderportaal of aanmelden, ook niet in het menu of de voettekst
+    document.querySelectorAll('a[href]').forEach(l => { if (/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href') || '')) l.style.display = 'none'; });
+  }
+  // Slimme Start: zodra het kind op het beginscherm van het vak is (ingelogd), meteen Slim oefenen
+  try {
+    if (scherm === 'home' && sessionStorage.getItem('opn-slim-start') && typeof OPN_VAK !== 'undefined' && OPN_VAK.slim) {
+      sessionStorage.removeItem('opn-slim-start'); setTimeout(() => OPN_VAK.slim(), 0);
+    }
+  } catch (e) { }
   let a = document.getElementById('opnAlle');
   if (!a) {
-    a = document.createElement('a'); a.id = 'opnAlle'; a.href = OPN_START; a.textContent = '← Alle vakken';
+    a = document.createElement('a'); a.id = 'opnAlle'; a.textContent = '← Alle vakken';
     a.style.cssText = 'position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#0C1D48;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+    a.onclick = () => { a.href = opnStartUrl(); };
     document.body.appendChild(a);
   }
+  a.href = opnStartUrl();
   a.hidden = !['home', 'welkom', 'voorpagina', 'instapIntro'].includes(scherm);
+  opnSlimBalk();
+}
+// Knopje rechtsboven tijdens Slimme Start: hoeveel minuten nog, daarna "Kwartier geoefend! Terug naar alle vakken".
+function opnSlimBalk() {
+  const tot = opnSlimTot(); let b = document.getElementById('opnSlim');
+  if (!tot) { if (b) b.hidden = true; return; }
+  if (!b) {
+    b = document.createElement('a'); b.id = 'opnSlim'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:61;background:#F28C28;color:#0C1D48;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:70vw';
+    b.onclick = e => { if (Date.now() < opnSlimTot()) { e.preventDefault(); return; } try { sessionStorage.removeItem('opn-slim-tot'); } catch (x) { } b.href = opnStartUrl(); };
+    document.body.appendChild(b);
+    setInterval(opnSlimBalk, 20000);
+  }
+  b.hidden = false;
+  const rest = Math.ceil((tot - Date.now()) / 60000);
+  if (rest > 0) { b.textContent = '⏱ Slimme Start · nog ' + rest + ' min'; b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
+  else { b.textContent = '✓ Kwartier geoefend! Terug naar alle vakken'; b.href = opnStartUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1'; }
 }
 
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
@@ -70,7 +117,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '487bd48d66';
+const BOUW = '0a5600b48a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -6588,4 +6635,17 @@ SCHERMEN.schil = () => {
       <span class="eyebrow">${esc(t ? t.naam : 'Op Niveau')}</span><h1>Hallo ${esc(S.naam || '')}!</h1><p class="zacht">Kies een vak. De cirkels laten zien hoe ver je bent.</p></div></div>
     <div class="schilraster">${SCHIL_VAKKEN.map(schilKaart).join('')}</div>
     <p class="zacht schilvoet">Op Niveau · oefenen op jouw eigen niveau</p></div>`;
+};
+
+// ===== Op Niveau-app: dit vak op het startscherm · © 2026 Op Niveau =====
+// Voortgang die mee teruggaat naar het startscherm (alleen getallen) en hoe Slimme Start begint. Zie opnapp.js.
+// n = niveau (1 t/m 12), p = hoe ver op weg in dat niveau (gemiddelde van de domeinen), d = procent per domein.
+const OPN_VAK = {
+  id: 'rekenen',
+  voortgang() {
+    if (typeof S === 'undefined' || !S || !S.niv) return null;
+    const d = DOMEINEN.map(x => domB(S.niv, x.id));
+    return { n: S.niv, p: d.reduce((a, b) => a + b, 0) / d.length, d };
+  },
+  slim() { if (S && S.niv) startOefen({ modus: 'slim' }); }
 };
