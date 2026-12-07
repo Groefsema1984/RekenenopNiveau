@@ -37,9 +37,9 @@ function schilRing(d, dicht){
 function schilKaart(v){
   const open = schilOpen(v.id), delen = v.delen();
   const actie = open ? `schilNaar('${v.id}')` : `schilDicht('${v.id}')`;
-  const sub = open ? (v.id === 'rekenen' && S && S.niv ? `Niveau ${S.niv}` : 'Begin hier') : '🔒 Nog niet open';
+  const sub = open ? (v.id === 'rekenen' && S && S.niv ? `Niveau ${S.niv}` : 'Begin hier') : '<svg class="schilslot" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> Nog niet open';
   return `<button class="schilvak ${open ? 'open' : 'dicht'}" style="--vk:${v.k}" onclick="${actie}" aria-label="${esc(v.naam)}${open ? '' : ', nog niet open'}">
-    <span class="schilkop"><span class="schilic" aria-hidden="true">${v.ic}</span><span><b>${esc(v.naam)}</b><small>${sub}</small></span>${open ? '<span class="schilpijl" aria-hidden="true">→</span>' : ''}</span>
+    <span class="schilkop"><img class="schilic" src="huisstijl/logo/vak/${v.id}.svg" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${sub}</small></span>${open ? '<span class="schilpijl" aria-hidden="true">→</span>' : ''}</span>
     <span class="schilringen">${delen.map(d => schilRing(d, !open)).join('')}</span></button>`;
 }
 function schilNaar(id){
@@ -51,7 +51,7 @@ function schilDicht(id){
   const v = SCHIL_VAKKEN.find(x => x.id === id); const t = schoolthema();
   const oud = document.getElementById('schildlg'); if (oud) oud.remove();
   const d = document.createElement('div'); d.id = 'schildlg'; d.className = 'schildlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'schildlgkop');
-  d.innerHTML = `<div class="schildlgin"><span class="schilic groot" aria-hidden="true">${v ? v.ic : '🔒'}</span>
+  d.innerHTML = `<div class="schildlgin"><img class="schilic groot" src="huisstijl/logo/vak/${v ? v.id : 'rekenen'}.svg" alt="" width="72" height="72">
     <h2 id="schildlgkop">${esc(v ? v.naam : 'Dit vak')} staat nog niet open</h2>
     <p>In de pilot van ${esc(t ? t.kort : 'jouw school')} oefen je met <b>Rekenen</b>. De andere vakken staan nog dicht.</p>
     <p class="zacht">Voor ouders: wilt u thuis ook ${esc(v ? v.naam : 'dit vak')} en de andere vakken gebruiken? Dat kan met de volledige app van Op Niveau, via <b>op-niveau.nl</b>.</p>

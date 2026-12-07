@@ -837,12 +837,12 @@ body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% c
 .schilvak{display:flex;flex-direction:column;gap:12px;text-align:left;width:100%;background:var(--kaart);border:1px solid var(--lijn);border-top:6px solid var(--vk);border-radius:14px;padding:16px;box-shadow:var(--schaduw);cursor:pointer;font:inherit;color:inherit;min-height:44px}
 .schilvak.open:hover,.schilvak.open:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px rgba(23,28,36,.12)}
 .schilvak.dicht{border-top-color:var(--lijn)}
-.schilvak.dicht .schilkop b,.schilvak.dicht .schilic{opacity:.55}
+.schilvak.dicht .schilkop b{opacity:.55}.schilvak.dicht .schilic{opacity:.8}
 .schilkop{display:flex;align-items:center;gap:12px}
 .schilkop b{display:block;font:800 22px/1.2 var(--kop)}
 .schilkop small{display:block;color:var(--zacht);font-size:14px;margin-top:2px}
-.schilic{font-size:30px;line-height:1;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--bg)}
-.schilic.groot{font-size:40px;width:68px;height:68px;margin:0 auto 6px}
+.schilic{width:48px;height:48px;flex:none;display:block;border-radius:12px}.schilslot{vertical-align:-1px;margin-right:2px}
+.schilic.groot{width:72px;height:72px;border-radius:17px;margin:0 auto 8px}
 .schilpijl{margin-left:auto;font:800 24px var(--kop);color:var(--vk)}
 .schilringen{display:flex;flex-wrap:wrap;gap:10px 14px}
 .schilring{margin:0;width:72px;text-align:center}
@@ -946,7 +946,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.a02412e233.js"></script>
+<script src="app.d7ffe35f28.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
