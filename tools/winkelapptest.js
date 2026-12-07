@@ -29,6 +29,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(['home','instapIntro'].includes(sch),'gekoppeld: beginscherm van het vak ('+sch+')');
   ok(await p.isVisible('#opnAlle'),'knop Alle vakken zichtbaar');
   ok(await p.evaluate(()=>inStoreApp()&&alsApp()&&!gezinEerstBeginscherm()),'telt als winkel-app: geen betaalscherm, geen beginscherm-uitleg');
+  { await p.evaluate(()=>{S.niv=S.niv||5;bewaar()}); await p.goto(URL+'?slim=15'); await p.waitForTimeout(900);
+    ok(await p.evaluate(()=>scherm)==='quiz','Slimme Start (?slim=15) begint meteen met Slim oefenen');
+    ok(/nog 15 min/.test(await p.textContent('#opnSlim')),'Slimme Start: knopje met de minuten');
+    await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000))); await p.evaluate(()=>opnSlimBalk());
+    ok(/op-niveau\.nl\/app\//.test(await p.getAttribute('#opnSlim','href')||'')&&/Terug naar alle vakken/.test(await p.textContent('#opnSlim'))&&/vg=/.test(await p.getAttribute('#opnSlim','href')),'na een kwartier: terug naar alle vakken, met voortgang'); }
   await p.goto(URL+'?koppel=ABCD-EFGH&terug='+encodeURIComponent(terug));
   await p.waitForURL(u=>String(u).startsWith('https://op-niveau.nl/koppel.html'),{timeout:10000}).catch(()=>{});
   ok(p.url().startsWith('https://op-niveau.nl/koppel.html'),'al gekoppeld: meteen door naar de koppelpagina');
