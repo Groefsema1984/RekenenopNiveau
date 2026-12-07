@@ -1,0 +1,40 @@
+// © 2026 Op Niveau. De Op Niveau-app uit de App Store en Google Play (user-agent "OpNiveauApp"): voorpagina overgeslagen,
+// na het koppelen terug naar op-niveau.nl, knop "Alle vakken". Start eerst python3 -m http.server 8765, dan: node tools/winkelapptest.js
+const {chromium}=require('playwright');
+const URL='http://127.0.0.1:'+(process.env.POORT||8765)+'/index.html';
+const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 OpNiveauApp';
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+(async()=>{
+  const b=await chromium.launch(); const errs=[];
+  const c=await b.newContext({viewport:{width:390,height:844},userAgent:UA});
+  await c.route(/script\.google\.com|unsplash/,r=>r.abort());
+  await c.route('https://op-niveau.nl/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>op-niveau</title>'}));
+  await c.route('https://pgdnappzbdlukhtjpkhk.supabase.co/**',r=>r.fulfill({status:200,contentType:'application/json',
+    body:JSON.stringify({ok:true,id:'k1',code:'X',naam:'Kim',klas:'groep 6',staat:null,toegang:{ok:true,tot:Date.now()+864e5}})}));
+  const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(URL); await p.waitForURL(/op-niveau\.nl\/app\//,{timeout:8000}).catch(()=>{});
+  ok(/op-niveau\.nl\/app\/\?winkel=1/.test(p.url()),'zonder koppeling: voorpagina (met prijzen) overgeslagen, terug naar alle vakken');
+  await p.goto(URL+'?koppelen=1&terug='+encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=rekenen'));
+  await p.waitForSelector('#gzCode',{timeout:8000}).catch(()=>{}); ok(await p.isVisible('#gzCode'),'?koppelen=1 opent het koppelscherm');
+  if(await p.isVisible('#gzCode')){ await p.fill('#gzCode','ABCD-EFGH'); await p.click('#gzStart');
+    await p.waitForURL(/gekoppeld=rekenen/,{timeout:10000}).catch(()=>{}); ok(/gekoppeld=rekenen/.test(p.url()),'na het typen van de code terug naar het startscherm van de app') }
+  await c.clearCookies(); await p.goto(URL+'#leeg'); await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});
+  const terug='https://op-niveau.nl/koppel.html#n=Kim&volgende=1';
+  await p.goto(URL+'?koppel=ABCD-EFGH&terug='+encodeURIComponent(terug));
+  await p.waitForURL(u=>String(u).startsWith('https://op-niveau.nl/koppel.html'),{timeout:10000}).catch(()=>{});
+  ok(p.url().startsWith('https://op-niveau.nl/koppel.html'),'na koppelen terug naar de koppelpagina');
+  await p.goto(URL); await p.waitForTimeout(800);
+  const sch=await p.evaluate(()=>scherm);
+  ok(['home','instapIntro'].includes(sch),'gekoppeld: beginscherm van het vak ('+sch+')');
+  ok(await p.isVisible('#opnAlle'),'knop Alle vakken zichtbaar');
+  ok(await p.evaluate(()=>inStoreApp()&&alsApp()&&!gezinEerstBeginscherm()),'telt als winkel-app: geen betaalscherm, geen beginscherm-uitleg');
+  await p.goto(URL+'?koppel=ABCD-EFGH&terug='+encodeURIComponent(terug));
+  await p.waitForURL(u=>String(u).startsWith('https://op-niveau.nl/koppel.html'),{timeout:10000}).catch(()=>{});
+  ok(p.url().startsWith('https://op-niveau.nl/koppel.html'),'al gekoppeld: meteen door naar de koppelpagina');
+  const p2=await c.newPage(); await p2.goto(URL+'?terug='+encodeURIComponent('https://boos.example/')); await p2.waitForTimeout(500);
+  ok(await p2.evaluate(()=>OPN_TERUG)==='','vreemd terug-adres genegeerd');
+  const g=await b.newContext(); await g.route(/script\.google\.com|unsplash/,r=>r.abort()); const p3=await g.newPage(); await p3.goto(URL); await p3.waitForTimeout(600);
+  ok(p3.url().startsWith('http://127.0.0.1')&&!(await p3.$('#opnAlle')),'gewone browser: niets anders');
+  ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
+  await b.close(); if(fouten){ console.log(fouten+' fout(en)'); process.exit(1) } console.log('winkel-app: alles in orde');
+})();
