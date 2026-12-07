@@ -45,7 +45,7 @@ async function laad() {
   try {
     const [st, kin, vg, ap] = await Promise.all([
       functie('ouder', { actie: 'status' }),
-      sb.from('kinderen').select('id, bijnaam, groep, aangemaakt').order('aangemaakt'),
+      sb.from('kinderen').select('*').order('aangemaakt'),   // * : ook leessteun/rekensteun (dyslexie- en dyscalculiemodus)
       sb.from('voortgang').select('kind_id, app, staat, bijgewerkt'),
       sb.from('apparaten').select('id, kind_id, omschrijving, aangemaakt, laatst_gezien, ingetrokken').is('ingetrokken', null).order('aangemaakt'),
     ]);
@@ -344,8 +344,42 @@ function tekenKinderen() {
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
       ${st.toegang.ok || gekocht.length ? `<button class="knop klein" data-link="${esc(k.id)}">Koppel een apparaat</button>` : ''}<button class="knop zacht klein" data-bewerk="${esc(k.id)}">Wijzigen</button><button class="knop zacht klein" data-wis="${esc(k.id)}">Verwijderen</button></div>
-      ${apps}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
+      ${apps}${steunBlok(k)}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
   }).join('');
+}
+// ---------- dyslexiemodus en dyscalculiemodus ----------
+// Twee vinkjes per kind. We slaan alleen aan of uit op (geen reden, geen verklaring). De apps nemen de stand over bij
+// de volgende keer opslaan. Alleen hulpmiddelen uit de landelijke richtlijnen voor scholen (Rijksoverheid, Protocol ERWD).
+const STEUN = [
+  { veld: 'leessteun', naam: 'Dyslexiemodus', sub: 'extra leessteun', intro: 'Als u dit aanvinkt, krijgt uw kind:', punten: [
+    'De vraag en de antwoorden worden vanzelf voorgelezen (Rekenen, Taal, Topo).',
+    'Meer ruimte tussen letters, woorden en regels, in een gewoon lettertype.',
+    'Extra tijd en geen klok in beeld.',
+    'Spelfouten tellen niet mee, behalve bij spellingvragen (Topo en Taal).',
+    'Typen op Niveau: geen snelheidsdoel, alleen nauwkeurig typen.'] },
+  { veld: 'rekensteun', naam: 'Dyscalculiemodus', sub: 'extra rekensteun', intro: 'Als u dit aanvinkt, krijgt uw kind bij Rekenen:', punten: [
+    'Extra tijd en geen klok in beeld.',
+    'Hulpkaarten die altijd open kunnen: tafelkaart, honderdveld en plaatswaarde.',
+    'Getallen in een vaste kleur per plaats: eenheden, tientallen, honderdtallen, duizendtallen.',
+    'Vaker eerst een voorbeeld, daarna de som in stapjes.',
+    'Kortere rondes en vaker herhalen.'] },
+];
+function steunBlok(k) {
+  const aan = STEUN.filter(x => k[x.veld]).map(x => x.naam);
+  return `<details class="steun"${aan.length ? ' open' : ''}><summary><b>Extra steun</b> <span class="zacht klein">${aan.length ? esc(aan.join(' en ')) + ' staat aan' : 'dyslexiemodus en dyscalculiemodus'}</span></summary>
+    ${STEUN.map(x => `<div class="steunblok"><label class="rij"><input type="checkbox" data-steun="${x.veld}" data-kind="${esc(k.id)}"${k[x.veld] ? ' checked' : ''}> <span><b>${x.naam}</b> <span class="zacht">(${x.sub})</span></span></label>
+      <p class="klein m0">${x.intro}</p><ul class="klein">${x.punten.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}
+    <p class="klein zacht">Deze hulpmiddelen komen uit de landelijke richtlijnen voor scholen (Rijksoverheid en Protocol ERWD). Een verklaring is niet nodig: u bepaalt zelf of het uw kind helpt. We slaan alleen op dát de stand aan staat, niet waarom. U kunt het altijd weer uitzetten. De modus vervangt geen begeleiding of behandeling.</p></details>`;
+}
+async function zetSteun(inp) {
+  const k = ST.kinderen.find(x => x.id === inp.dataset.kind), veld = inp.dataset.steun, t = STEUN.find(x => x.veld === veld);
+  if (!k || !t) return;
+  inp.disabled = true;
+  const r = await sb.from('kinderen').update({ [veld]: inp.checked }).eq('id', k.id);
+  inp.disabled = false;
+  if (r.error) { inp.checked = !inp.checked; return melding('Opslaan lukte niet: ' + r.error.message, true); }
+  k[veld] = inp.checked;
+  melding(`${t.naam} staat ${inp.checked ? 'aan' : 'uit'} voor ${k.bijnaam}. De app neemt het over bij de volgende keer oefenen.`);
 }
 // wat een kind erbij kost (gezinskorting), zodat de ouder het weet voordat hij opslaat
 function kindPrijsTekst() {
@@ -621,6 +655,7 @@ async function verwijder() {
   $('#verwijder').onclick = verwijder;
   $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; clearInterval(klok); };
   $('#kpKopieer').onclick = () => navigator.clipboard.writeText($('#kpLink').href).then(() => melding('Link gekopieerd.'));
+  $('#kinderen').addEventListener('change', e => { if (e.target.dataset && e.target.dataset.steun) zetSteun(e.target); });
   $('#kinderen').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.koppel) koppel(b.dataset.koppel, b.dataset.app);

@@ -45,14 +45,15 @@ function docentExtraHtml(){
   const hand=zwak.length?`<p class="klein"><b>Lastige leerdoelen op dit niveau naar handelingsniveau:</b> ${Object.entries(per).map(([k,v])=>`${HANDELING_NAAM[k]||k} ${v}`).join(' · ')}. ${per.formeel>=2?'Tip: laat bij deze onderdelen eerst een model tekenen (strook, getallenlijn, verhoudingstabel).':''}</p>`:'';
   const op=Object.entries(S.opdr||{}); const opd=op.length?`<p class="klein"><b>Opdrachten:</b> ${op.map(([k,v])=>`${v.g} van ${v.n} goed (${datumKort(v.u)})`).join(' · ')}</p>`:'';
   const vast=S.vast&&Object.keys(S.vast).length?`<p class="klein"><b>Vastgelopen op:</b> ${Object.entries(S.vast).map(([n,t])=>`Niveau ${n} (${datumKort(t)})`).join(', ')}</p>`:'';
-  const hulp=(S.tafelkaart||S.rustig)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.tafelkaart?'tafelkaart':'',S.rustig?'rustige modus (50% extra tijd bij oefentoetsen)':''].filter(x=>x).join(', ')}</p>`:'';
+  const hulp=(S.tafelkaart||S.rustig||S.leessteun||S.rekensteun)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.leessteun?'dyslexiemodus':'',S.rekensteun?'dyscalculiemodus':'',S.tafelkaart?'tafelkaart':'',S.rustig?'rustige modus':'',extraTijd()?'50% extra tijd bij toetsen':''].filter(x=>x).join(', ')}</p>`:'';
   return tempo+hand+opd+vast+hulp;
 }
 didactiekLabels();
 // ----- hulpmiddel tafelkaart (Protocol ERWD): aan te zetten bij Account, vooral voor leerlingen met dyscalculie -----
 // Alleen bij oefenen en op niveaus zonder rekenmachine; in toetsen niet. Gebruik wordt bij de opgave bewaard.
 function tafelkaartKnop(it){
-  if(!S.tafelkaart||it.rm||!SES||SES.soort!=='oefen') return '';
+  if(!(S.tafelkaart||rekenSteun())||it.rm||!SES||SES.soort!=='oefen') return '';
+  if(rekenSteun()) return `<button class="rmknop" onclick="toonHulpkaart('tafel')" title="Tafelkaart, honderdveld en plaatswaarde">📋 Hulpkaart</button>`;
   return `<button class="rmknop" onclick="toonTafelkaart()" title="Tafelkaart">✖️ Tafelkaart</button>`;
 }
 function toonTafelkaart(){

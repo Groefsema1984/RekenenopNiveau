@@ -48,6 +48,8 @@ await page.route(SB + '/**', async r => {
   if (u.pathname === '/rest/v1/kinderen') {
     if (m === 'GET') return json(st.kinderen);
     if (m === 'POST') { st.rechtstreeks = true; return json({ message: 'permission denied' }, 403); }
+    if (m === 'PATCH') { const id = (u.searchParams.get('id') || '').replace(/^eq\./, ''), k = st.kinderen.find(x => x.id === id), d = JSON.parse(body || '{}');
+      if (!k || Object.keys(d).some(x => !['bijnaam', 'groep', 'leessteun', 'rekensteun'].includes(x))) return json({ message: 'permission denied' }, 403); Object.assign(k, d); st.steunGezet = d; return json([]); }
   }
   if (u.pathname === '/rest/v1/voortgang') return json([{ kind_id: 'k0', app: 'rekenen', staat: { niv: 6, aantal: 120, week: { '2026-W48': 1800 } }, bijgewerkt: new Date().toISOString() },
     ...(st.woordjesVoortgang ? [{ kind_id: 'k0', app: 'woordjes', staat: { lijsten: { l1: { naam: 'Kapitel 3' }, l2: { naam: 'oud', weg: true } }, week: { '2026-W48': { aantal: 3 }, '2026-W49': { aantal: 12, goed: 10 } }, proef: [{ eid: 'p1', cijfer: 7.5 }, { eid: 'p2', cijfer: 8.9 }] }, bijgewerkt: new Date().toISOString() }] : [])]);
@@ -160,6 +162,14 @@ try {
   ok(!(await page.$('#weekmail')), 'geen weekmail meer');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €63 per jaar voor 2 kinderen'), 'proef, pakket en gezinsprijs getoond');
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');
+  { // dyslexiemodus en dyscalculiemodus per kind
+    const blok = await page.textContent('#kinderen details.steun');
+    ok(blok.includes('Dyslexiemodus') && blok.includes('Dyscalculiemodus') && blok.includes('landelijke richtlijnen') && blok.includes('Een verklaring is niet nodig'), 'steun: vinkjes met wat er aangaat en de uitleg');
+    await page.click('#kinderen details.steun summary');
+    await page.check('#kinderen input[data-steun=leessteun]');
+    await page.waitForSelector('text=Dyslexiemodus staat aan');
+    ok(st.steunGezet && st.steunGezet.leessteun === true && Object.keys(st.steunGezet).length === 1, 'steun: alleen het vinkje wordt opgeslagen');
+    await page.uncheck('#kinderen input[data-steun=leessteun]'); await page.waitForSelector('text=Dyslexiemodus staat uit'); }
   st.kinderen.push({ id: 'k9', bijnaam: '<img src=x onerror=alert(1)>', groep: 'groep 3' });
   await page.reload(); await page.waitForSelector('text=Mila');
   ok(!(await page.$('#kinderen img')), 'naam wordt niet als HTML uitgevoerd');
