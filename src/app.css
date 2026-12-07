@@ -571,3 +571,20 @@ body.rustig .schilvak.open:hover{transform:none}
 .vpslim ul{margin:10px 0;padding-left:1.2rem}
 .vpslim li{margin:6px 0}
 .vpslim p{margin:8px 0}
+/* ===== Dyslexiemodus en dyscalculiemodus (hulpstand.js) ===== */
+/* Dyslexiemodus: meer ruimte tussen letters, woorden en regels (onderzoek: ruimte helpt een beetje, een speciaal lettertype niet) */
+body.leessteun .vraag,body.leessteun #qbody,body.leessteun #qbody p,body.leessteun .optie,body.leessteun .stappen li,body.leessteun #qfb{letter-spacing:.05em;word-spacing:.18em;line-height:1.85}
+body.leessteun #qbody{font-size:1.08em}
+.steunkaart .steunblok{margin:10px 0 4px}
+.steunkaart .steunvink{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:1.05em}
+.steunkaart .steunvink input{width:22px;height:22px;accent-color:var(--knop)}
+.steunkaart ul{margin:4px 0 0 30px;padding:0}
+/* Dyscalculiemodus: vaste kleur per plaatswaarde (E, T, H, D) */
+.pw0{color:#1f6fb2}.pw1{color:#1c8a5a}.pw2{color:#c2571a}.pw3{color:#7b55d6}
+.pw span{font-weight:700}
+body.th-nacht .pw0{color:#7fb8ec}body.th-nacht .pw1{color:#6fd3a5}body.th-nacht .pw2{color:#f2a36b}body.th-nacht .pw3{color:#b9a3f3}
+.hktabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.honderdveld td{min-width:2.2em;text-align:center;padding:3px}
+.honderdveld td.tien{font-weight:700;background:var(--zacht-bg,#f3f1ec)}
+.plaatskaart{border-collapse:collapse;width:100%;text-align:center}
+.plaatskaart th,.plaatskaart td{padding:6px;border:1px solid #ddd;font-weight:700}

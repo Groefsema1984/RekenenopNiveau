@@ -686,7 +686,7 @@ async function exporteer(deps, wie) {
       account: { ...(await q('select aangemaakt, voorwaarden_versie, voorwaarden_akkoord, proef_gebruikt, mollie_klant from public.ouders where id = $1', [id]))[0] },
       abonnement: await abonnementVan(q, id),
       betalingen: await q('select mollie_id, soort, pakket, plan, bedrag, status, aangemaakt, betaald_op from public.betalingen where ouder_id = $1 order by aangemaakt', [id]),
-      kinderen: await q(`select k.id, k.bijnaam, k.groep, k.aangemaakt,
+      kinderen: await q(`select k.id, k.bijnaam, k.groep, k.leessteun, k.rekensteun, k.aangemaakt,
           (select coalesce(json_agg(json_build_object('app', v.app, 'bijgewerkt', v.bijgewerkt, 'staat', v.staat)), '[]') from public.voortgang v where v.kind_id = k.id) as voortgang,
           (select coalesce(json_agg(json_build_object('aangemaakt', a.aangemaakt, 'laatst_gezien', a.laatst_gezien, 'ingetrokken', a.ingetrokken)), '[]') from public.apparaten a where a.kind_id = k.id) as apparaten,
           (select count(*)::int from public.leer_events e where e.kind_id = k.id) as aantal_antwoorden
@@ -765,11 +765,14 @@ async function koppel(deps, req, app, d) {
     if (ander && APPNAAM_APPARAAT[ander.app]) throw new Fout(`Deze code is voor ${APPNAAM_APPARAAT[ander.app]}. Elke app heeft een eigen code: klik in het ouderportaal bij ${APPNAAM_APPARAAT[app]} op "Koppel apparaat".`);
     throw new Fout(`Deze koppelcode klopt niet of is verlopen. Elke app heeft een eigen code: maak in het ouderportaal bij ${APPNAAM_APPARAAT[app] || 'deze app'} een nieuwe.`);
   }
-  const kind = (await q('select id, bijnaam as naam, groep from public.kinderen where id = $1', [r.kind_id]))[0];
+  const kind = (await q('select id, bijnaam as naam, groep, leessteun, rekensteun from public.kinderen where id = $1', [r.kind_id]))[0];
   const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
   await log(q, null, 'gekoppeld', { app });
-  return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), sv: 1 };
+  return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), steun: steunVan(kind), sv: 1 };
 }
+
+// Dyslexie- en dyscalculiemodus: twee neutrale schakelaars die de ouder in het portaal zet (geen reden, geen verklaring).
+const steunVan = k => ({ lezen: !!(k && k.leessteun), rekenen: !!(k && k.rekensteun) });
 
 async function sync(deps, app, d) {
   const q = deps.db.q;
@@ -780,7 +783,8 @@ async function sync(deps, app, d) {
   await q('update public.apparaten set laatst_gezien = now() where id = $1', [apparaat.id]);
   // zonder toegang slaan we niets op; de app bewaart alles en verstuurt het weer zodra het abonnement loopt
   if (!t.ok) return { toegang: t, staat: null, verwerkt: [], sv: 1 };
-  const kind = (await q('select bijnaam as naam, groep from public.kinderen where id = $1', [apparaat.kind_id]))[0];
+  const kind = (await q('select bijnaam as naam, groep, leessteun, rekensteun from public.kinderen where id = $1', [apparaat.kind_id]))[0];
+  const steun = steunVan(kind);
   const events = Array.isArray(d.events) ? d.events.slice(0, MAX_EVENTS) : [];
   return deps.db.tx(async q => {
     const rij = (await q('select staat from public.voortgang where kind_id = $1 and app = $2 for update', [apparaat.kind_id, app]))[0];
@@ -799,7 +803,7 @@ async function sync(deps, app, d) {
       Object.assign(binnen, { id: apparaat.kind_id, naam: kind.naam, klas: kind.groep, upd: nieuw.upd });
       if (tekst !== JSON.stringify(binnen)) terug = nieuw;
     } else if (!oud) {
-      return { toegang: t, staat: null, vraagStaat: true, verwerkt: [], sv: 1 };
+      return { toegang: t, staat: null, vraagStaat: true, verwerkt: [], steun, sv: 1 };
     }
     const verwerkt = [];
     for (const e of events) {
@@ -808,7 +812,7 @@ async function sync(deps, app, d) {
       await q('insert into public.leer_events(kind_id, app, eid, data) values ($1,$2,$3,$4) on conflict do nothing', [apparaat.kind_id, app, e.eid, tekst]);
       verwerkt.push(e.eid);
     }
-    return { toegang: t, staat: terug, verwerkt, sv: 1 };
+    return { toegang: t, staat: terug, verwerkt, steun, sv: 1 };
   });
 }
 

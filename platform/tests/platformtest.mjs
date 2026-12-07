@@ -311,6 +311,15 @@ r = await app('taal', { actie: 'koppel', code: code1 }); ok(!r.ok, 'rekencode we
 r = await app('rekenen', { actie: 'koppel', code: code1.toLowerCase() });
 ok(r.ok && r.id === kA.id && r.naam === 'Mila' && r.klas === 'groep 5' && r.code.startsWith('gz_') && r.toegang.ok, 'kind gekoppeld');
 const tok = r.code;
+gelijk(r.steun, { lezen: false, rekenen: false }, 'koppelen: dyslexie- en dyscalculiemodus staan standaard uit');
+{ // dyslexie- en dyscalculiemodus: de ouder zet ze zelf aan (alleen eigen kind), de app krijgt de stand mee bij opslaan
+  await als(A, 'update public.kinderen set leessteun = true, rekensteun = true where id = $1', [kA.id]);
+  await als(A, 'update public.kinderen set leessteun = true where id = $1', [kB.id]);   // kind van een ander: RLS laat niets door
+  gelijk((await q('select leessteun from public.kinderen where id = $1', [kB.id]))[0].leessteun, false, 'steun: ouder kan kind van een ander niet wijzigen');
+  const x = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok });
+  gelijk(x.steun, { lezen: true, rekenen: true }, 'steun: app krijgt de stand van de ouder mee');
+  ok(await mislukt(() => als(A, 'update public.kinderen set ouder_id = ouder_id where id = $1', [kA.id])), 'steun: alleen de steunvelden zijn extra te wijzigen');
+  await als(A, 'update public.kinderen set leessteun = false, rekensteun = false where id = $1', [kA.id]); }
 gelijk((await q('select count(*)::int n from public.apparaten where token_hash = $1', [tok]))[0].n, 0, 'token niet leesbaar opgeslagen');
 r = await app('rekenen', { actie: 'koppel', code: code1 }); ok(!r.ok, 'koppelcode is maar één keer bruikbaar');
 gelijk((await als(A, 'select id, omschrijving from public.apparaten'))[0].omschrijving, 'Rekenen op Niveau', 'ouder ziet eigen apparaat');

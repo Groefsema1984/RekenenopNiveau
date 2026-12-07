@@ -188,3 +188,6 @@ details.typenaanbod{background:color-mix(in srgb,var(--oranje) 14%,var(--kaart))
 .apparaatkeuze .schakel span{padding:9px 14px}
 .apparaatlijst{margin:8px 0 0;padding-left:1.4em}
 .apparaatlijst li{margin:4px 0}
+/* dyslexiemodus en dyscalculiemodus per kind */
+details.steun{border:1px solid var(--lijn);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--bg)}details.steun summary{cursor:pointer;min-height:32px;display:list-item}details.steun[open] summary{margin-bottom:6px}
+details.steun .steunblok{margin:8px 0}details.steun input[type=checkbox]{width:22px;height:22px;accent-color:var(--knop,#F28C28)}details.steun ul{margin:4px 0 0 22px;padding:0}
