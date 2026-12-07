@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'd7ffe35f28';
+const BOUW = '70c6d8227c';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -6473,12 +6473,15 @@ function schilEerst(naam){
   try { if (sessionStorage.getItem(SCHIL_SESSIE)) return naam; sessionStorage.setItem(SCHIL_SESSIE, '1') } catch (e) { return naam }
   return 'schil';
 }
-// kleine cirkel per onderdeel; dicht = grijze ring zonder getal
-function schilRing(d, dicht){
+// kleine cirkel per onderdeel; dicht = grijze ring zonder getal. Open cirkels vullen in de vier Op Niveau-kleuren
+// (oranje, turkoois, paars, geel), in die volgorde per onderdeel, in elk vak hetzelfde.
+const SCHIL_KLEUREN = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948'];
+function schilRing(d, dicht, i){
+  const k = SCHIL_KLEUREN[(i || 0) % SCHIL_KLEUREN.length];
   const W = 64, c = W / 2, r = c - 7, sw = 8, b = dicht ? 0 : Math.max(0, Math.min(100, d.b || 0));
   const lab = dicht ? `${d.naam}: nog niet open` : `${d.naam}: ${b}%`;
-  return `<figure class="schilring"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${esc(lab)}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--ring)" stroke-width="${sw}"/>` +
-    (b > 0 ? `<path d="${boog(c, c, r, 0, Math.min(359.9, 3.6 * b))}" fill="none" stroke="${d.k}" stroke-width="${sw}" stroke-linecap="round"/>` : '') +
+  return `<figure class="schilring"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${esc(lab)}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${dicht ? 'var(--ring)' : k}" stroke-opacity="${dicht ? 1 : .2}" stroke-width="${sw}"/>` +
+    (b > 0 ? `<path d="${boog(c, c, r, 0, Math.min(359.9, 3.6 * b))}" fill="none" stroke="${k}" stroke-width="${sw}" stroke-linecap="round"/>` : '') +
     `<text x="${c}" y="${c + 5}" text-anchor="middle" class="schilgetal">${dicht ? '' : b + '%'}</text></svg><figcaption>${esc(d.naam)}</figcaption></figure>`;
 }
 function schilKaart(v){
@@ -6487,7 +6490,7 @@ function schilKaart(v){
   const sub = open ? (v.id === 'rekenen' && S && S.niv ? `Niveau ${S.niv}` : 'Begin hier') : '<svg class="schilslot" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg> Nog niet open';
   return `<button class="schilvak ${open ? 'open' : 'dicht'}" style="--vk:${v.k}" onclick="${actie}" aria-label="${esc(v.naam)}${open ? '' : ', nog niet open'}">
     <span class="schilkop"><img class="schilic" src="huisstijl/logo/vak/${v.id}.svg" alt="" width="48" height="48"><span><b>${esc(v.naam)}</b><small>${sub}</small></span>${open ? '<span class="schilpijl" aria-hidden="true">→</span>' : ''}</span>
-    <span class="schilringen">${delen.map(d => schilRing(d, !open)).join('')}</span></button>`;
+    <span class="schilringen">${delen.map((d, i) => schilRing(d, !open, i)).join('')}</span></button>`;
 }
 function schilNaar(id){
   if (id !== 'rekenen') return;
