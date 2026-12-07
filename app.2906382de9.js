@@ -32,7 +32,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '70c6d8227c';
+const BOUW = '2906382de9';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
 // (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
 const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
@@ -6307,7 +6307,7 @@ SCHERMEN.welkom = function () {
     <span class="eyebrow">${esc(VP.app)} · ${esc(VP.doelgroep)}</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
-    <div class="heldknoppen"><a class="knop groot vpactie" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a>${VP.film ? `<button class="knop groot filmknop" type="button" onclick="vpNaar('filmpje')">▶ Bekijk het filmpje</button>` : ''}</div>
+    <div class="heldknoppen"><a class="knop groot vpactie" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a><a class="knop groot filmknop" href="https://op-niveau.nl/demo/?vak=${VP.vak}">Probeer een paar vragen</a>${VP.film ? `<button class="knop groot filmknop" type="button" onclick="vpNaar('filmpje')">▶ Bekijk het filmpje</button>` : ''}</div>
     <ul class="usp">${VP.usp.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div></section>
    <main class="vp">
    ${VP.film ? `<section class="vpblok" id="filmpje"><div class="vpin vpfilmblok">

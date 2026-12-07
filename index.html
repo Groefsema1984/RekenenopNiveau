@@ -803,7 +803,7 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .vpheld h1{font:800 clamp(30px,4.6vw,48px)/1.15 var(--kop);letter-spacing:normal;max-width:19ch;margin:6px 0 14px}
 .vpheld p{font-size:17.9px;line-height:1.6;max-width:56ch;margin:0 0 22px}
 .vpheld .heldknoppen{display:flex;gap:11px;flex-wrap:wrap}
-.vpheld .heldknoppen .knop{font-size:16px;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
+.vpheld .heldknoppen .knop{font-size:16px;text-decoration:none;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
 /* de golvende pijl klein rechtsonder, zoals op op-niveau.nl */
 .vpheld.foto::after{inset:auto -20px -30px auto;width:min(38%,420px);height:auto;aspect-ratio:2/1;background:url(huisstijl/logo/golfpijl.svg) right bottom/100% auto no-repeat;opacity:.95}
 /* kop en hero lopen naadloos in elkaar over: zelfde raster en kleurverloop (maten gezet door vpNaad() in voorpagina.js) */
@@ -946,7 +946,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.70c6d8227c.js"></script>
+<script src="app.2906382de9.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
