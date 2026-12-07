@@ -80,9 +80,11 @@ const STEM_SLEUTEL='ron-stem';
 // Veel apparaten hebben ook een Vlaamse stem (nl-BE, bv. "Ellen" op iPad/Mac, "Arnaud"/"Dena" in Edge). Die kwam vaak als eerste
 // uit de lijst. We geven daarom elke stem punten en kiezen de beste uit Nederland. Chrome laadt de stemmen pas na een moment in.
 const STEM_VL=/belg|vlaams|flemish|ellen|arnaud|dena\b/i;
+const STEM_GEK=/\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
 function stemScore(v){
   const lang=String(v.lang||'').replace('_','-').toLowerCase(), naam=String(v.name||'');
   if(!/^nl/.test(lang)&&!/dutch|nederlands/i.test(naam)) return -1;
+  if(STEM_GEK.test(naam)) return -1;   // zing- en grapstemmen van de Mac (Bells, Organ, Cellos...): klinken als muziek, nooit kiezen
   let p=10;
   if(lang==='nl-nl') p+=100; else if(lang!=='nl-be') p+=40;
   if(lang==='nl-be'||STEM_VL.test(naam)) p-=8;     // Vlaams: alleen als er niets anders is
