@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uitleg voor de leerkracht · Rekenen op Niveau</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:M;src:url(../huisstijl/fonts/montserrat-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:L;src:url(../huisstijl/fonts/lexend-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--navy:#0C1D48;--oranje:#F28C28;--geel:#F7C948;--tekst:#17213C;--zacht:#5B6478;--lijn:#E2E5EC;--bg:#F6F7FA}
+*{box-sizing:border-box}
+body{margin:0;font-family:L,system-ui,sans-serif;color:var(--tekst);background:var(--bg);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:18px 16px 22px}
+.in{max-width:980px;margin:0 auto}
+header img{height:36px;display:block;margin-bottom:14px}
+h1{font:800 clamp(24px,4vw,34px)/1.15 M,sans-serif;margin:0 0 6px}
+header p{margin:0;color:#C9D2EA}
+main{padding:18px 16px 40px}
+video{width:100%;display:block;border-radius:12px;background:#000;aspect-ratio:16/9}
+h2{font:800 18px M,sans-serif;color:var(--navy);margin:22px 0 10px}
+.stappen{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:0;margin:0;list-style:none}
+.stappen button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font:600 15px L,sans-serif;color:var(--tekst);background:#fff;border:1px solid var(--lijn);border-radius:10px;padding:10px 12px;cursor:pointer}
+.stappen button:hover,.stappen button:focus-visible{border-color:var(--oranje);outline:none}
+.stappen button.nu{border-color:var(--oranje);box-shadow:0 0 0 2px var(--oranje) inset}
+.stappen b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--geel);color:var(--navy);font:800 14px M,sans-serif}
+.stappen small{display:block;color:var(--zacht);font-weight:400;font-size:12px}
+.blok{background:#fff;border:1px solid var(--lijn);border-radius:12px;padding:14px 16px;margin-top:22px}
+.blok a.knop{display:inline-block;margin-top:6px;background:var(--oranje);color:#fff;text-decoration:none;font:700 15px M,sans-serif;padding:10px 16px;border-radius:999px}
+footer{color:var(--zacht);font-size:13px;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<img src="../huisstijl/logo/woordmerk-rekenen-licht.svg" alt="Rekenen op Niveau">
+<h1>Uitleg voor de leerkracht</h1>
+<p>Van envelop tot dashboard, in ruim vijf minuten. Zonder geluid, met uitleg in beeld.</p>
+</div></header>
+<main><div class="in">
+<video id="film" controls playsinline preload="metadata" poster="uitleg-leerkracht-poster.jpg"><source src="uitleg-leerkracht-v2.mp4" type="video/mp4">Uw browser kan dit filmpje niet afspelen. <a href="uitleg-leerkracht-v2.mp4">Download het filmpje</a>.</video>
+<h2>Ga naar een stap</h2>
+<ol class="stappen" id="stappen"></ol>
+<div class="blok">
+<h2 style="margin-top:0">De handleiding</h2>
+<p style="margin:0">Alles uit het filmpje staat ook in de handleiding voor leerkrachten: de eerste les, het dashboard, privacy en wat u doet als een kaartje kwijt is.</p>
+<a class="knop" href="handleiding-leerkrachten.pdf">Open de handleiding (pdf)</a>
+</div>
+</div></main>
+<footer>Op Niveau · info@op-niveau.nl</footer>
+<script>
+// [stapnummer, titel, korte uitleg, starttijd in seconden]
+const STAPPEN=[[1, "Uw envelop", "Kaartjes, naamlijst, docentcode en handleiding", 0], [2, "De naamlijst invullen", "Welk nummer hoort bij welk kind", 36], [3, "De Chromebooks", "Het programma installeren of openen in Chrome", 69], [4, "De leerling logt in", "Inloggen met het kaartje, en wat als het kwijt is", 87], [5, "De instaptoets", "20 opgaven, met Zeker of Gok", 136], [6, "Inloggen als leerkracht", "Rechtsboven op Ik ben leerkracht", 156], [7, "Het dashboard", "Rondleiding, overzicht en signalen", 168], [8, "Terugblik van vandaag", "Een uitlegopgave op het digibord", 239], [9, "Denkfouten", "Fouten per denkfout en instructiegroepjes", 260], [10, "Opdracht klaarzetten", "Onderwerp, aantal sommen en einddatum", 279], [11, "Werkbladen", "Een werkblad per leerling printen", 293], [12, "Kaartje kwijt?", "Eén leerling bekijken en een nieuwe code maken", 306]];
+const v=document.getElementById('film'), ol=document.getElementById('stappen');
+ol.innerHTML=STAPPEN.map(([n,t,u,s])=>`<li><button data-s="${s}"><b>${n}</b><span>${t}<small>${u}</small></span></button></li>`).join('');
+ol.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; v.currentTime=+b.dataset.s; v.play().catch(()=>{}); v.scrollIntoView({behavior:'smooth',block:'start'})});
+const kleur=()=>{let k=-1; STAPPEN.forEach(([,,,s],i)=>{ if(v.currentTime>=s-0.3) k=i }); ol.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('nu',i===k))}; v.addEventListener('timeupdate',kleur); v.addEventListener('seeked',kleur);
+const h=location.hash.match(/^#stap(\d+)$/); if(h){ const st=STAPPEN.find(x=>x[0]==+h[1]); if(st){ const zet=()=>{ v.currentTime=st[3] }; if(v.readyState>=1) zet(); else v.addEventListener('loadedmetadata',zet,{once:true}) } }
+</script>
+</body>
+</html>
