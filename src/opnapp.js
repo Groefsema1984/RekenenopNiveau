@@ -25,6 +25,8 @@ function opnKnop(scherm, reclame) {
   }
   // de voorpagina en het koopscherm van een vak (met prijzen en aanmelden) horen niet in de winkel-app: terug naar alle vakken
   if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(OPN_START); return; }
+  // winkelregels: geen links naar prijzen, het ouderportaal of aanmelden, ook niet in het menu of de voettekst
+  document.querySelectorAll('a[href]').forEach(l => { if (/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href') || '')) l.style.display = 'none'; });
   let a = document.getElementById('opnAlle');
   if (!a) {
     a = document.createElement('a'); a.id = 'opnAlle'; a.href = OPN_START; a.textContent = '← Alle vakken';

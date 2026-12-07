@@ -16,6 +16,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(/op-niveau\.nl\/app\/\?winkel=1/.test(p.url()),'zonder koppeling: voorpagina (met prijzen) overgeslagen, terug naar alle vakken');
   await p.goto(URL+'?koppelen=1&terug='+encodeURIComponent('https://op-niveau.nl/app/?winkel=1&gekoppeld=rekenen'));
   await p.waitForSelector('#gzCode',{timeout:8000}).catch(()=>{}); ok(await p.isVisible('#gzCode'),'?koppelen=1 opent het koppelscherm');
+  ok(await p.evaluate(()=>![...document.querySelectorAll('a[href]')].some(a=>a.offsetParent&&/prijzen|account\.html|aanmelden|kopen/.test(a.getAttribute('href')))),'koppelscherm: geen links naar prijzen, portaal of aanmelden');
   if(await p.isVisible('#gzCode')){ await p.fill('#gzCode','ABCD-EFGH'); await p.click('#gzStart');
     await p.waitForURL(/gekoppeld=rekenen/,{timeout:10000}).catch(()=>{}); ok(/gekoppeld=rekenen/.test(p.url()),'na het typen van de code terug naar het startscherm van de app') }
   await c.clearCookies(); await p.goto(URL+'#leeg'); await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});
