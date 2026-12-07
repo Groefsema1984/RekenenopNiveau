@@ -47,6 +47,19 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.goto(URL+'?koppel=ABCD-EFGH&terug='+encodeURIComponent(terug));
   await p.waitForURL(u=>String(u).startsWith('https://op-niveau.nl/koppel.html'),{timeout:10000}).catch(()=>{});
   ok(p.url().startsWith('https://op-niveau.nl/koppel.html'),'al gekoppeld: meteen door naar de koppelpagina');
+  { // gratis niveautest (?test=1): zonder account de instaptoets, daarna dicht; een tweede keer meteen dicht
+    const t=await b.newContext({viewport:{width:390,height:844},userAgent:UA}); await t.route(/script\.google\.com|unsplash|supabase/,r=>r.abort());
+    await t.route('https://op-niveau.nl/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>op-niveau</title>'}));
+    const q=await t.newPage(); q.on('pageerror',e=>errs.push(e.message)); await q.goto(URL+'?test=1'); await q.waitForTimeout(1000);
+    ok(await q.evaluate(()=>scherm==='klasKiezen'&&S.opnTest&&S.demo&&S.naam==='Gast'),'niveautest: anoniem beginnen met groep kiezen');
+    await q.selectOption('#kKlas','groep 6'); await q.evaluate(()=>kiesKlas()); await q.waitForTimeout(300);
+    await q.evaluate(()=>startInstap()); await q.evaluate(()=>instapKlaar(4)); await q.waitForTimeout(300);
+    ok(await q.evaluate(()=>scherm==='uitslag')&&/"n":4/.test(await q.evaluate(()=>localStorage.getItem('opn-test-rekenen')||'')),'niveautest: uitslag van de instaptoets, bewaard op het apparaat');
+    await q.evaluate(()=>go('home')); await q.waitForTimeout(300);
+    ok(await q.isVisible('#opnTestKoppel')&&!(await q.isVisible('a[href*="prijzen"]')),'na de niveautest: vak dicht, koppelcode, geen kooplinks');
+    await q.goto(URL+'?test=1'); await q.waitForTimeout(800); ok(await q.isVisible('#opnTestKoppel'),'niveautest kan maar één keer');
+    await q.click('#opnTestKoppel'); await q.waitForTimeout(300); ok(await q.evaluate(()=>scherm)==='gezinKoppel','vanuit het dichte vak naar koppelen');
+    await t.close(); }
   const p2=await c.newPage(); await p2.goto(URL+'?terug='+encodeURIComponent('https://boos.example/')); await p2.waitForTimeout(500);
   ok(await p2.evaluate(()=>OPN_TERUG)==='','vreemd terug-adres genegeerd');
   const g=await b.newContext(); await g.route(/script\.google\.com|unsplash/,r=>r.abort()); const p3=await g.newPage(); await p3.goto(URL); await p3.waitForTimeout(600);
