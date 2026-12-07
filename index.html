@@ -910,7 +910,7 @@ body[data-scherm=quiz] .topnav .logo .vak{display:none}
 .paginakop.foto::after,.paginakop::after{width:min(38%,320px);background:url(huisstijl/logo/golfpijl.svg) right -12px bottom -18px/100% auto no-repeat}
 .foto .eyebrow,.held .eyebrow,.niveaukop .eyebrow{color:var(--geel)}
 .foto p{color:var(--bannertekst);opacity:1}
-.foto .knop:not(.zacht):not(.rand):not(.filmknop){background:var(--oranje);color:#1B1206}
+.foto .knop:not(.zacht):not(.rand):not(.filmknop):not(.demoknop){background:var(--oranje);color:#1B1206}
 .foto .knop.zacht{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .held h1,.niveaukop h1{text-transform:none;letter-spacing:-.01em}
 .paneel{background:rgba(255,255,255,.08)}
@@ -937,6 +937,10 @@ body.schoolthema .voettekst::before{background:linear-gradient(90deg,var(--p1) 0
 body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
 .knop.filmknop{display:inline-block;text-align:center}
 .niveaukop .niveautitel{color:#fff;font:800 19px/1.5 var(--kop)}
+/* Heldknoppen in de kleuren van de golfpijl: demo turkoois, filmpje paars */
+.knop.demoknop{display:inline-block;text-align:center;background:#22B8A7;border:2px solid #22B8A7;color:#0C1D48}
+.knop.filmknop.paarsknop{background:#7B55D6;border-color:#7B55D6;color:#fff}
+.knop.demoknop:hover,.knop.filmknop.paarsknop:hover{filter:brightness(1.08)}
 
 </style>
 </head>
@@ -947,7 +951,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.f5a1642980.js"></script>
+<script src="app.5583f197d3.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
