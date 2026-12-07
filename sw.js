@@ -22,6 +22,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url);
+  // losse pagina's, zoals de zoekpagina's (/tafels-oefenen/), gewoon van het netwerk: alleen de app zelf hoort als ./index.html in de cache
+  if (r.mode === 'navigate' && url.origin === location.origin && !/^\/(index\.html)?$/.test(url.pathname) && !url.pathname.startsWith('/dekerkuil')) return;
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
   // filmpjes niet via de service worker: Safari vraagt video in stukjes op (Range) en dat moet rechtstreeks naar het netwerk
   if (/\.(mp4|webm|vtt)$/.test(url.pathname)) return;
