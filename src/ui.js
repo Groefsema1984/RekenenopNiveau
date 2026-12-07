@@ -14,6 +14,7 @@ const voetSociaal=()=>(SCHOOL||(S&&S.pilot)||(typeof schoolthema==='function'&&s
 let scherm='welkom', param={};
 function go(naam,p={}){
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
+  if(typeof schilEerst==='function') naam=schilEerst(naam);   // schoolomgeving: eerst het startscherm met alle vakken (schil.js)
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
   scherm=naam; param=p; document.body.dataset.scherm=naam;
@@ -45,7 +46,7 @@ function menu(){
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!SCHOOL?OPEN_MENU():'';
   if(!S||!S.naam){ m.innerHTML=''; return }
   if(!S.niv){ m.innerHTML=''; return }
-  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
+  const items=(typeof schilActief==='function'&&schilActief()?[['schil','Alle vakken']]:[]).concat([['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']]);
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
   m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
     `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;

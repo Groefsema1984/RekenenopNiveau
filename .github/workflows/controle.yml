@@ -61,6 +61,7 @@ jobs:
           node tools/contacttest.js
           node tools/voorpaginatest.js
           node tools/terugtest.js
+          node tools/schiltest.js
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs
