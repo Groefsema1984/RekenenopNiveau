@@ -354,11 +354,11 @@ const STEUN = [
   { veld: 'leessteun', naam: 'Dyslexiemodus', sub: 'extra leessteun', intro: 'Als u dit aanvinkt, krijgt uw kind:', punten: [
     'De vraag en de antwoorden worden vanzelf voorgelezen (Rekenen, Taal, Topo).',
     'Meer ruimte tussen letters, woorden en regels, in een gewoon lettertype.',
-    'Extra tijd en geen klok in beeld.',
-    'Spelfouten tellen niet mee, behalve bij spellingvragen (Topo en Taal).',
+    'Extra tijd: 50% meer bij toetsen en bij de snelheidsrace in Topo. De klok staat standaard uit.',
+    'Een kleine spelfout telt niet mee bij lezen en woordenschat (Taal) en bij Topo. Bij spelling wel.',
     'Typen op Niveau: geen snelheidsdoel, alleen nauwkeurig typen.'] },
   { veld: 'rekensteun', naam: 'Dyscalculiemodus', sub: 'extra rekensteun', intro: 'Als u dit aanvinkt, krijgt uw kind bij Rekenen:', punten: [
-    'Extra tijd en geen klok in beeld.',
+    '50% extra tijd bij toetsen. De klok staat standaard uit.',
     'Hulpkaarten die altijd open kunnen: tafelkaart, honderdveld en plaatswaarde.',
     'Getallen in een vaste kleur per plaats: eenheden, tientallen, honderdtallen, duizendtallen.',
     'Vaker eerst een voorbeeld, daarna de som in stapjes.',
@@ -369,7 +369,7 @@ function steunBlok(k) {
   return `<details class="steun"${aan.length ? ' open' : ''}><summary><b>Extra steun</b> <span class="zacht klein">${aan.length ? esc(aan.join(' en ')) + ' staat aan' : 'dyslexiemodus en dyscalculiemodus'}</span></summary>
     ${STEUN.map(x => `<div class="steunblok"><label class="rij"><input type="checkbox" data-steun="${x.veld}" data-kind="${esc(k.id)}"${k[x.veld] ? ' checked' : ''}> <span><b>${x.naam}</b> <span class="zacht">(${x.sub})</span></span></label>
       <p class="klein m0">${x.intro}</p><ul class="klein">${x.punten.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}
-    <p class="klein zacht">Deze hulpmiddelen komen uit de landelijke richtlijnen voor scholen (Rijksoverheid en Protocol ERWD). Een verklaring is niet nodig: u bepaalt zelf of het uw kind helpt. We slaan alleen op dát de stand aan staat, niet waarom. U kunt het altijd weer uitzetten. De modus vervangt geen begeleiding of behandeling.</p></details>`;
+    <p class="klein zacht">Deze hulpmiddelen komen uit de landelijke richtlijnen voor scholen (Rijksoverheid en Protocol ERWD). Een verklaring is niet nodig: u bepaalt zelf of het uw kind helpt. We slaan alleen op dát de stand aan is, niet waarom. U kunt het altijd weer uitzetten. De modus vervangt geen begeleiding of behandeling.</p></details>`;
 }
 async function zetSteun(inp) {
   const k = ST.kinderen.find(x => x.id === inp.dataset.kind), veld = inp.dataset.steun, t = STEUN.find(x => x.veld === veld);
