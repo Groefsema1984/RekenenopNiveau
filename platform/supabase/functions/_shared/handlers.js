@@ -10,7 +10,7 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, EXTRA_STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
 } from './regels.js';
@@ -173,7 +173,7 @@ async function status(deps, wie) {
     gratis: !!(ab && !ab.mollie_abonnement && ab.status === 'actief'),
     // net aangemeld, maar de bankrekening had al een gratis week: het abonnement startte meteen (het portaal zegt dat)
     proefGeweigerd: !!(ab && ab.status === 'actief' && (await q("select 1 from public.logboek where ouder_id = $1 and soort = 'proef_al_gehad_rekening' and tijd > $2 and not exists (select 1 from public.betalingen b where b.ouder_id = $1 and b.soort = 'termijn' and b.status = 'paid')", [wie.id, plusDagen(deps.nu(), -14).toISOString()])).length),
-    prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, extraStaffel: EXTRA_STAFFEL, korting: GEZINSKORTING, aankopen: AANKOPEN },
+    prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, staffel: STAFFEL, korting: GEZINSKORTING, aankopen: AANKOPEN },
     aankopen: await aankopenVan(q, wie.id, deps.nu()),
     voorwaarden: VOORWAARDEN_VERSIE,
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,

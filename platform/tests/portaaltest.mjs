@@ -74,12 +74,12 @@ try {
   await page.click('label:has(input[name=kPakket][value=engels])');
   ok(await page.isHidden('#kExtraRijEngels') && (await overzicht()).includes('Alleen Engels + Woordjes, per jaar, 1 kind') && (await overzicht()).includes('€41 per jaar'), 'aanmelden: Alleen Engels (€29) + Woordjes (€12), zonder "Engels erbij"');
   await page.click('label:has(input[name=kPakket][value=compleet])');
-  ok(await page.isChecked('input[name=kPlan][value=jaar]') && (await page.textContent('[data-prijs=compleet]')).includes('€49') && (await overzicht()).includes('Compleet (Rekenen, Taal, Topo en Typen) + Woordjes, per jaar'), 'aanmelden: Compleet zet per jaar aan, €49 per jaar');
+  ok(await page.isChecked('input[name=kPlan][value=jaar]') && (await page.textContent('[data-prijs=compleet]')).includes('€49') && (await overzicht()).includes('Compleet (Rekenen, Taal, Topo, Typen en Engels) + Woordjes, per jaar'), 'aanmelden: Compleet zet per jaar aan, €49 per jaar');
   await page.click('label:has(input[name=kPlan][value=maand])');
   ok(await page.isChecked('input[name=kPlan][value=jaar]'), 'aanmelden: Compleet blijft per jaar');
   await page.click('label:has(input[name=kPakket][value=taal])');
   await page.uncheck('input[name=kExtra][value=woordjes]'); await page.check('input[name=kExtra][value=engels]');
-  ok((await overzicht()).includes('Alleen Taal + Engels, per jaar, 1 kind') && (await overzicht()).includes('€58 per jaar') && /extra=engels/.test(page.url()), 'aanmelden: Engels erbij, €29 + €29 = €58 per jaar');
+  ok((await overzicht()).includes('Alleen Taal + Engels, per jaar, 1 kind') && (await overzicht()).includes('€39 per jaar') && /extra=engels/.test(page.url()), 'aanmelden: Engels erbij telt mee in de staffel: 2 apps €39 per jaar');
   await page.uncheck('input[name=kExtra][value=engels]'); await page.check('input[name=kExtra][value=woordjes]');
   ok(await page.isHidden('#email') && !(await page.textContent('#aanmeldUitleg')).includes('e-mailadres in'), 'aanmelden vraagt geen e-mailadres');
   // "Typcursus kopen" (prijzenpagina, Typen-app) zonder account: meteen naar alleen de typcursus

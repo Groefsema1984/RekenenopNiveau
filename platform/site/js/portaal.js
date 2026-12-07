@@ -4,7 +4,7 @@ const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
 const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
-const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, compleet: { naam: 'Compleet (Rekenen, Taal, Topo en Typen)', apps: ['rekenen', 'taal', 'topo', 'typen'], alleenJaar: true } };
+const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, compleet: { naam: 'Compleet (Rekenen, Taal, Topo, Typen en Engels)', apps: ['rekenen', 'taal', 'topo', 'typen', 'engels'], alleenJaar: true } };
 // extra modules bij een pakket (de prijs komt van de server)
 const EXTRA_NAAM = { woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
 const EXTRA_INFO = {
@@ -201,7 +201,7 @@ function keuzeUitApps(apps, plan) {
   const set = APP_VOLGORDE.filter(a => apps.includes(a));
   if (!set.length) return null;
   const r = set.includes('rekenen'), t = set.includes('taal');
-  const pakket = plan === 'jaar' && PAKKET.compleet.apps.every(a => set.includes(a)) ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : set.find(a => PAKKET[a]);
+  const pakket = plan === 'jaar' && ['rekenen', 'taal', 'topo'].every(a => set.includes(a)) && (set.includes('typen') || set.includes('engels')) ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : set.find(a => PAKKET[a]);
   if (!pakket) return null;
   return { pakket, extra: set.filter(a => !PAKKET[pakket].apps.includes(a)) };
 }
