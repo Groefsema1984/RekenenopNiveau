@@ -10,7 +10,8 @@
   let hTekst = location.hash.slice(1);
   try { if (inApp && hTekst) sessionStorage.setItem('opn-koppel-hash', hTekst); if (inApp && !hTekst && /[?&]verder=1/.test(location.search)) hTekst = sessionStorage.getItem('opn-koppel-hash') || ''; } catch (e) {}
   const h = new URLSearchParams(hTekst), naam = (h.get('n') || '').slice(0, 20);
-  const apps = Object.keys(NAAM).filter(a => h.has(a) && eigen(h.get(a)));
+  const LIVE = (window.OPNIVEAU || {}).vakken || ['rekenen', 'taal', 'topo', 'typen'];   // nog niet gelanceerde vakken niet tonen
+  const apps = Object.keys(NAAM).filter(a => LIVE.includes(a) && h.has(a) && eigen(h.get(a)));
   if (!apps.length) { document.getElementById('koppelen').classList.add('verborgen'); document.getElementById('kapot').classList.remove('verborgen'); return; }
   document.getElementById('hoi').textContent = naam ? `Hoi ${naam}!` : 'Hoi!';
   // bij meer apps: nummer per app en een vinkje bij de apps die op dit apparaat al zijn geopend
@@ -27,6 +28,8 @@
     const k = e.target.closest('a[data-link]'); if (!k) return;
     if (!geopend.includes(k.dataset.link)) geopend.push(k.dataset.link);
     try { localStorage.setItem(KEY, JSON.stringify(geopend.slice(-20))); } catch (_) {}
+    // het startscherm op op-niveau.nl/app toont dit vak dan als open (zelfde als in de app)
+    try { const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}, u = new URL(k.dataset.link); v[apps.find(a => h.get(a) === k.dataset.link)] = u.origin + u.pathname; localStorage.setItem('opn-vakken', JSON.stringify(v)); } catch (_) {}
   });
   // In de Op Niveau-app (App Store, Google Play): alle vakken achter elkaar koppelen. Elk vak stuurt na het koppelen terug
   // naar deze pagina (?terug=), dan gaat de volgende. De app onthoudt welke vakken open zijn (opn-vakken), daarna naar het startscherm.
