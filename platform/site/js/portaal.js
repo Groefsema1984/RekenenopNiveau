@@ -490,9 +490,21 @@ const APPARAAT_STAPPEN = {
     'Meer dan één app? Ga terug en klik op de volgende app.']],
 };
 function apparaatGekozen() { try { const a = localStorage.getItem(APPARAAT_KEY); return APPARAAT_STAPPEN[a] ? a : ''; } catch (e) { return ''; } }
+// Staat de Op Niveau-app in de winkel (adres in OP_NIVEAU_WINKELS, js/sociaal.js)? Dan eerst de app, het beginscherm als tweede keuze.
+const APP_WINKEL = { ios: ['ios', 'Download in de', 'App Store', 'iPad of iPhone'], android: ['android', 'Ontdek het op', 'Google Play', 'tablet of telefoon'] };
+function appStappen(a) {
+  const w = APP_WINKEL[a], url = w && typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS[w[0]] : '';
+  if (!url || !/^https:\/\//.test(url)) return '';
+  return `<ol class="klein apparaatlijst">
+    <li>Zet de gratis app <b>Op Niveau</b> op de ${w[3]} van uw kind.<br><a class="on-winkel" href="${esc(url)}" target="_blank" rel="noopener"><small>${w[1]}</small><b>${w[2]}</b></a></li>
+    <li>Open op datzelfde apparaat de <b>Camera</b> en richt die op de QR-code hieronder. Tik op de link die verschijnt. (Of stuur de koppellink naar dat apparaat en tik hem daar aan.)</li>
+    <li>De koppelpagina opent. Tik op <b>Open in de app</b>. De app koppelt alle vakken in één keer. Uw kind hoeft niets te typen.</li></ol>`;
+}
 function apparaatStappen(a) {
   const s = APPARAAT_STAPPEN[a];
-  return s ? `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>` : '<p class="klein zacht m0">Kies hierboven het apparaat. Dan ziet u precies wat u moet doen.</p>';
+  if (!s) return '<p class="klein zacht m0">Kies hierboven het apparaat. Dan ziet u precies wat u moet doen.</p>';
+  const oud = `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>`, app = appStappen(a);
+  return app ? app + `<details class="klein"><summary>Liever zonder app? Zet de website op het beginscherm</summary>${oud}</details>` : oud;
 }
 function apparaatKeuze() {
   const a = apparaatGekozen(), naam = 'app' + Math.random().toString(36).slice(2, 7);
