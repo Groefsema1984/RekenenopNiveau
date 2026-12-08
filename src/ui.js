@@ -101,7 +101,7 @@ async function pilotStart(){
   const p=pilotVan(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const j=await api('activeer',{code},p.url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
-    Object.assign(S,{id:j.id,code:j.code,klas:j.klas,naam,srv:p.url,pilot:p.prefix,pilotNr:j.nr,pilotSchool:(j.pilot&&j.pilot.school)||p.school,pilotEind:(j.pilot&&j.pilot.eind)||'',toestemming:Date.now(),klasinst:j.klasinst});
+    Object.assign(S,{id:j.id,code:j.code,klas:j.klas,naam,srv:p.url,pilot:p.prefix,pilotNr:j.nr,pilotSchool:(j.pilot&&j.pilot.school)||p.school,pilotEind:(j.pilot&&j.pilot.eind)||j.eind||'',toestemming:Date.now(),klasinst:j.klasinst});
     try{ localStorage.removeItem(SYNC_KEY) }catch(e){} bewaar(false);
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(naam)+'!'); go(S.niv?'home':'instapIntro');
   }catch(e){ btn.disabled=false; btn.textContent='Start'; melding(esc(e.message)) }
@@ -117,7 +117,7 @@ pilotWelkom(){
     <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p>${demoFilmKnop()}</div>${schoolLogo('heldlogo')}</div></section>
    <div class="wrap" style="max-width:680px"><div class="kaart pilotkaart">
     <span class="eyebrow" style="color:var(--knop)">Inloggen</span><h3 style="margin:6px 0 0">Log in met je kaartje</h3>
-    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-XXXX-XXXX" style="font-size:22px;letter-spacing:.06em">
+    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-ABCDE-FGHJK" style="font-size:22px;letter-spacing:.06em">
     <label class="label" for="pNaam">Je voornaam <span class="zacht">(blijft alleen op deze computer)</span></label><input type="text" id="pNaam" autocomplete="off" maxlength="30">
     <div class="pilotuitleg"><b>Zo werkt de pilot</b><ul>
      <li>Je oefent met rekenen op jouw niveau.</li>
@@ -138,10 +138,10 @@ pilotInfo(){
     <li>Wat uw kind oefent: antwoorden, fouten, toetsuitslagen, niveau en oefentijd.</li>
     <li><b>Niet</b>: de naam, het e-mailadres of een foto van uw kind. De voornaam die uw kind invult, blijft alleen op het eigen apparaat. Welke naam bij welk nummer hoort, staat alleen op de papieren lijst van de leerkracht.</li></ul>
    <h3>Waar en wie kan erbij?</h3><ul>
-    <li>De gegevens staan in een afgeschermd Google-spreadsheet, in een apart account dat alleen voor deze pilot gebruikt wordt. Alleen de maker kan dat openen. Google bewaart het bestand als opslagdienst.</li>
-    <li>De leerkracht ziet met een eigen docentcode alleen de eigen groep.</li>
+    <li>De gegevens staan in een beveiligde database in de Europese Unie (Ierland). Niemand kan die rechtstreeks openen; alles loopt via het programma.</li>
+    <li>De leerkracht ziet met een eigen docentcode alleen de eigen groep. De directie en intern begeleider zien met een kwaliteitscode de hele school, aan de nummers. Het bestuur ziet alleen totalen van de school.</li>
     <li>Er is geen reclame, er worden geen gegevens verkocht of gedeeld, en er wordt niet gevolgd met cookies.</li>
-    <li>Bij de voorleesknop gaat alleen de tekst van de opgave naar de voorleesdienst (ElevenLabs, of de voorleesstem van de computer zelf), geen gegevens van uw kind.</li></ul>
+    <li>Bij de voorleesknop gaat alleen de tekst van de opgave naar de voorleesdienst (een voorleesstem van Google via onze eigen server, of de voorleesstem van de computer zelf), geen gegevens van uw kind.</li></ul>
    <h3>Hoe lang?</h3><p>De pilot duurt ongeveer drie maanden${S&&S.pilotEind?' (tot en met '+esc(S.pilotEind)+')':''}. Uiterlijk vier weken na het einde worden alle gegevens gewist. Voor onderzoek naar het effect worden alleen cijfers gebruikt die niet tot een kind te herleiden zijn.</p>
    <h3>Uw rechten</h3><p>Meedoen is vrijwillig en stoppen kan altijd. U kunt vragen welke gegevens er zijn of ze laten wissen. Dat regelt de leerkracht direct vanuit het programma. Vragen over privacy kunt u stellen aan de school.</p>
    <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'account':'pilotWelkom')">← Terug</button></div></div></div>${VOET()}`;

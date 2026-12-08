@@ -7,6 +7,7 @@ import { maakDb } from './testdb.mjs';
 const VERBODEN = /(^|_)(naam|namen|name|voornaam|achternaam|email|e_?mail|mail|telefoon|phone|tel|mobiel|adres|address|straat|postcode|woonplaats|geboorte\w*|geboren|birth\w*|bsn|iban|rekening\w*|ip|ip_?adres|foto|photo|geslacht|gender|leeftijd)(_|$)/i;
 const UITZONDERING = {
   'public.scholen.naam': 'naam van de school (een organisatie, geen persoon)',
+  'public.besturen.naam': 'naam van het schoolbestuur (een organisatie, geen persoon)',
   'public.klassen.naam': 'naam van de groep, bijv. 5A (de school vult geen kindnamen in; het portaal zegt dat erbij)',
   // TIJDELIJK, tot de ouderomgeving met een accountcode werkt (besluit Sander 3-12-2026): daarna weg uit deze lijst
   'prive.proef_gebruikt.email_hash': 'TIJDELIJK: versleutelde vingerafdruk van e-mailadressen van oude accounts (één proefperiode per ouder); weg zodra alle oude accounts zijn overgestapt',

@@ -24,8 +24,49 @@ async function stap() {
 const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
 async function scholen() {
   let r; try { r = await functie('school?app=rekenen', { actie: 'scholen' }); } catch (e) { return melding('Scholen: ' + e.message, true); }
-  $('#scholen').innerHTML = '<tr><th>School</th><th>Apps</th><th>Licentie tot</th><th>Wissen op</th><th>Klassen</th><th>Leerlingen</th><th>Leerkrachten</th></tr>' +
-    (r.scholen.map(s => `<tr><td>${esc(s.naam)}</td><td>${esc(s.apps.join(', '))}</td><td>${datum(s.eind)}</td><td>${datum(s.wissen_op)}</td><td>${s.klassen}</td><td>${s.leerlingen}</td><td>${s.leerkrachten}</td></tr>`).join('') || '<tr><td colspan="7" class="zacht">Nog geen scholen.</td></tr>');
+  $('#scholen').innerHTML = '<tr><th>School</th><th>Letters</th><th>Bestuur</th><th>Apps</th><th>Licentie tot</th><th>Wissen op</th><th>Groepen</th><th>Leerlingen</th></tr>' +
+    (r.scholen.map(s => `<tr><td>${esc(s.naam)}</td><td>${esc(s.prefix || '–')}</td><td>${esc(s.bestuur || '–')}</td><td>${esc(s.apps.join(', '))}</td><td>${datum(s.eind)}</td><td>${datum(s.wissen_op)}</td><td>${s.klassen}</td><td>${s.leerlingen}</td></tr>`).join('') || '<tr><td colspan="8" class="zacht">Nog geen scholen.</td></tr>');
+  const opties = r.scholen.map(s => `<option value="${esc(s.id)}">${esc(s.naam)}${s.prefix ? ' (' + esc(s.prefix) + ')' : ''}</option>`).join('');
+  $('#iSchool').innerHTML = $('#kSchool').innerHTML = opties || '<option value="">Eerst een school aanmaken</option>';
+  SCHOLEN = r.scholen;
+  await besturenLaden();
+}
+let SCHOLEN = [];
+async function besturenLaden() {
+  let r; try { r = await functie('school?app=rekenen', { actie: 'besturen' }); } catch (e) { return melding('Besturen: ' + e.message, true); }
+  $('#besturen').innerHTML = '<tr><th>Bestuur</th><th>Scholen</th><th>Sinds</th><th></th></tr>' +
+    (r.besturen.map(b => `<tr><td>${esc(b.naam)}</td><td>${b.scholen}</td><td>${datum(b.aangemaakt)}</td><td><button class="knop zacht klein" type="button" data-bestuur="${esc(b.id)}" data-naam="${esc(b.naam)}">Nieuwe bestuurscode</button></td></tr>`).join('') || '<tr><td colspan="4" class="zacht">Nog geen besturen.</td></tr>');
+  $('#sBestuur').innerHTML = '<option value="">Geen bestuur</option>' + r.besturen.map(b => `<option value="${esc(b.id)}">${esc(b.naam)}</option>`).join('');
+}
+// "Groep 5A" -> leerjaar "groep 5"; zonder cijfer 3-8 in de naam: fout, zodat geen groep een verkeerd leerjaar krijgt
+function groepenUitTekst(tekst) {
+  return tekst.split('\n').map(r => r.trim().replace(/\s+/g, ' ')).filter(Boolean).map(naam => {
+    const m = naam.match(/[3-8]/);
+    if (!m) throw new Error(`Bij "${naam}" staat geen groepsnummer 3 tot en met 8.`);
+    return { naam, groep: 'groep ' + m[0] };
+  });
+}
+// afdrukbare codebladen: per groep een blad voor de leerkracht (docentcode + naamlijst) en kaartjes om te knippen
+function codebladen(r, adres) {
+  const school = esc(r.school.naam), adr = esc(adres);
+  const kwal = r.kwaliteitscode ? `<div class="kaart codeblad"><h2>${school} · Kwaliteitscode</h2>
+    <p>Voor directie, intern begeleider en kwaliteitsmedewerker. Inloggen op <b>rekenenopniveau.nl/kwaliteit</b>. U ziet alle groepen, leerlingen alleen met een nummer.</p>
+    <p class="inlogcode">${esc(r.kwaliteitscode)}</p><p class="klein zacht">Bewaar deze code goed. Kwijt? Op Niveau maakt een nieuwe; de oude werkt dan niet meer.</p></div>` : '';
+  const groepen = (r.groepen || []).map(g => `<div class="kaart codeblad"><h2>${school} · ${esc(g.naam)} · voor de leerkracht</h2>
+    <p>Uw docentcode (log in op <b>${adr}</b> via <i>Ik ben leerkracht</i>). U ziet alleen deze groep.</p>
+    <p class="inlogcode">${esc(g.docentcode)}</p>
+    <p class="klein">Schrijf bij elk nummer de naam van de leerling. Deze lijst blijft op school; Op Niveau krijgt geen namen.</p>
+    <table class="naamlijst"><tr><th>Nr</th><th>Naam leerling</th><th>Nr</th><th>Naam leerling</th></tr>${paren(g.leerlingen).map(([a, b]) => `<tr><td>${a.nr}</td><td></td><td>${b ? b.nr : ''}</td><td></td></tr>`).join('')}</table></div>
+    <div class="kaart codeblad"><h2>${school} · ${esc(g.naam)} · kaartjes</h2><div class="kaartjes">${g.leerlingen.map(l => `<div class="codekaart"><div class="klein zacht">${school} · ${esc(g.naam)}</div><div><b>Nr ${l.nr}</b></div><div class="inlogcode">${esc(l.code)}</div><div class="klein">Ga naar <b>${adr}</b> en log in met deze code.</div></div>`).join('')}</div></div>`).join('');
+  return `<div class="kaart geenprint"><h2>Codes voor ${school}</h2><p><b>Druk dit nu af of bewaar het als pdf.</b> De codes zijn hierna niet meer op te vragen.</p>
+    <p><button class="knop klein" type="button" id="codesPrint">Afdrukken</button> <button class="knop zacht klein" type="button" id="codesWeg">Sluiten</button></p></div>${kwal}${groepen}`;
+}
+function paren(l) { const h = Math.ceil(l.length / 2); return l.slice(0, h).map((a, i) => [a, l[h + i]]); }
+function toonCodes(r, adres) {
+  const uit = $('#codesUit'); uit.innerHTML = codebladen(r, adres); toon('#codesUit'); document.body.classList.add('afdrukcodes');
+  $('#codesPrint').onclick = () => window.print();
+  $('#codesWeg').onclick = () => { if (confirm('Heeft u de codes afgedrukt of bewaard? Daarna zijn ze niet meer te zien.')) { uit.innerHTML = ''; toon('#codesUit', false); document.body.classList.remove('afdrukcodes'); } };
+  uit.scrollIntoView({ behavior: 'smooth' });
 }
 async function overzicht() {
   const { data, error } = await sb.rpc('beheer_overzicht');
@@ -42,6 +83,9 @@ async function overzicht() {
     data.recent.map(o => `<tr><td>${esc(o.mollie_klant || '–')}${o.oud_account ? ' <span class="zacht klein">(nog met e-mail)</span>' : ''}</td><td>${datum(o.aangemaakt)}</td><td>${esc(o.status || '–')}</td><td>${esc(o.pakket || '–')}</td><td>${esc(o.plan || '–')}</td><td>${datum(o.betaald_tot)}</td><td>${esc(o.kinderen)}</td></tr>`).join('');
   $('#log').innerHTML = '<tr><th>Tijd</th><th>Soort</th><th>Details</th></tr>' +
     data.logboek.map(l => `<tr><td>${new Date(l.tijd).toLocaleString('nl-NL')}</td><td>${esc(l.soort)}</td><td><code>${esc(JSON.stringify(l.details))}</code></td></tr>`).join('');
+}
+function bestuurscode(r) {
+  const uit = $('#bUit'); uit.textContent = `Bestuurscode ${r.bestuur.naam}: ${r.bestuurscode}  ·  alleen nu te zien, noteer hem direct.`; toon('#bUit');
 }
 async function codesVoorOuder(e) {
   e.preventDefault();
@@ -68,9 +112,41 @@ async function codesVoorOuder(e) {
   $('#sApps').innerHTML = SAPPS.map(a => `<label class="vink"><input type="checkbox" name="sApp" value="${a}"> ${a}</label>`).join('');
   $('#fSchool').addEventListener('submit', async e => {
     e.preventDefault();
-    try { await functie('school?app=rekenen', { actie: 'school_maken', naam: $('#sNaam').value, email: $('#sEmail').value, eind: $('#sEind').value || null, wissen_op: $('#sWis').value || null,
+    try { await functie('school?app=rekenen', { actie: 'school_maken', naam: $('#sNaam').value, email: $('#sEmail').value.trim() || null, eind: $('#sEind').value || null, wissen_op: $('#sWis').value || null,
+        prefix: $('#sPrefix').value.trim().toUpperCase() || null, bestuur: $('#sBestuur').value || null,
         apps: [...document.querySelectorAll('input[name=sApp]:checked')].map(x => x.value) });
-      melding('School aangemaakt. Stuur de schoolbeheerder de link naar het schoolportaal.'); e.target.reset(); scholen(); }
+      melding('School aangemaakt. Richt de school hieronder in met codes.'); e.target.reset(); scholen(); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#fInricht').addEventListener('submit', async e => {
+    e.preventDefault();
+    let klassen; try { klassen = groepenUitTekst($('#iGroepen').value); } catch (x) { return melding(x.message, true, 8000); }
+    const school = SCHOLEN.find(s => s.id === $('#iSchool').value);
+    if (!school) return melding('Kies een school.', true);
+    const aantal = Number($('#iAantal').value);
+    if (!confirm(`${school.naam}: ${klassen.length} groepen met elk ${aantal} kaartjes maken? Bestaande docentcodes en de kwaliteitscode worden vervangen.`)) return;
+    try { const r = await functie('school?app=rekenen', { actie: 'school_inrichten', school: school.id, klassen, leerlingen: aantal });
+      toonCodes(r, $('#iAdres').value.trim() || 'rekenenopniveau.nl'); scholen(); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#fKwal').addEventListener('submit', async e => {
+    e.preventDefault();
+    const school = SCHOLEN.find(s => s.id === $('#kSchool').value);
+    if (!school || !confirm(`Nieuwe kwaliteitscode voor ${school.naam}? De oude werkt dan niet meer.`)) return;
+    try { const r = await functie('school?app=rekenen', { actie: 'codes_vernieuwen', school: school.id });
+      toonCodes({ school, kwaliteitscode: r.kwaliteitscode, groepen: [] }, ''); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#fBestuur').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { const r = await functie('school?app=rekenen', { actie: 'bestuur_maken', naam: $('#bNaam').value });
+      bestuurscode(r); e.target.reset(); besturenLaden(); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#besturen').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-bestuur]'); if (!b) return;
+    if (!confirm(`Nieuwe bestuurscode voor ${b.dataset.naam}? De oude werkt dan niet meer.`)) return;
+    try { bestuurscode(await functie('school?app=rekenen', { actie: 'bestuur_maken', bestuur: b.dataset.bestuur })); }
     catch (x) { melding(x.message, true, 8000); }
   });
   $('#fMfa').addEventListener('submit', async e => {

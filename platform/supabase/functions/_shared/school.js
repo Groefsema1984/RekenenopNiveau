@@ -3,7 +3,9 @@
 //
 // Drie soorten gebruikers, elk met een eigen manier van inloggen:
 //   leerling         inlogcode van het kaartje (10 tekens) → apparaattoken; daarna sync2 zoals thuis
-//   leerkracht       Supabase-account (e-mail + code), uitgenodigd door de school; ziet alleen de eigen klassen
+//   leerkracht       docentcode van de groep (zonder e-mail; sinds 8-12-2026) of nog een Supabase-account (e-mail + code)
+//   kwaliteit        kwaliteitscode van de school (directie, intern begeleider): alle groepen, alleen lezen + kwaliteitsdashboard
+//   bestuur          bestuurscode: alleen totalen per school, nooit groepen of leerlingen
 //   schoolbeheerder  idem, rol 'beheerder': klassen, leerlingen, inlogcodes, leerkrachten, export en wissen
 //   Op Niveau        beheerder van het platform (tabel beheerders + tweestapsverificatie): scholen aanmaken
 //
@@ -95,8 +97,13 @@ export function schoolHandler(deps) {
     // leerling (geen account, wel een inlogcode of apparaattoken)
     if (d.actie === 'aanmelden') return aanmelden(deps, req, app, d);
     if (d.actie === 'sync2') return syncLeerling(deps, app, d);
-    // leerkracht, schoolbeheerder of Op Niveau: ingelogd met een Supabase-account
+    if (d.actie === 'activeer') return activeer(deps, req, app, d);
+    // leerkracht, directie of bestuur met een code (geen account, geen e-mailadres)
     const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    if (!token && d.bestuurscode !== undefined) return bestuurActie(await bestuurCtx(deps, req, app, d.bestuurscode), d);
+    const code = d.kwaliteitscode !== undefined ? d.kwaliteitscode : d.docentcode;
+    if (!token && code !== undefined) return codeActie(await codeCtx(deps, req, app, code), d);
+    // leerkracht, schoolbeheerder of Op Niveau: ingelogd met een Supabase-account
     const wie = token ? await deps.wie(token) : null;
     if (!wie || !wie.id) throw new Fout('Log opnieuw in.', 401);
     const q = deps.db.q;
@@ -128,6 +135,10 @@ export function schoolHandler(deps) {
       case 'school_maken':       return schoolMaken(ctx, d);
       case 'school_wijzigen':    return schoolWijzigen(ctx, d);
       case 'school_wissen':      return schoolWissen(ctx, d);
+      case 'school_inrichten':   return schoolInrichten(ctx, d);
+      case 'codes_vernieuwen':   return codesVernieuwen(ctx, d);
+      case 'besturen':           return besturen(ctx);
+      case 'bestuur_maken':      return bestuurMaken(ctx, d);
       default: throw new Fout('Onbekende actie');
     }
   });
@@ -149,7 +160,7 @@ async function aanmelden(deps, req, app, d) {
   await rem(q, 'school-aanmelden:' + adres, SCHOOL.INLOG_PER_ADRES, 15);
   await rem(q, 'school-aanmelden:alle', SCHOOL.INLOG_ALLE, 15);
   if (code.length !== 10) throw new Fout('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.');
-  const l = (await q(`select l.id, l.nummer, l.naam, l.klas_id, k.naam klasnaam, k.groep, s.id school_id, s.naam schoolnaam, s.apps, s.eind
+  const l = (await q(`select l.id, l.nummer, l.naam, l.klas_id, k.naam klasnaam, k.groep, s.id school_id, s.naam schoolnaam, s.apps, s.eind, s.prefix
                       from public.leerlingen l join public.klassen k on k.id = l.klas_id join public.scholen s on s.id = l.school_id
                       where l.code_hash = $1`, [await sha256(code)]))[0];
   if (!l) {
@@ -169,7 +180,8 @@ async function aanmelden(deps, req, app, d) {
   });
   const v = (await q('select staat from public.leerling_voortgang where leerling_id = $1 and app = $2', [l.id, app]))[0];
   await logS(q, l.school_id, null, 'leerling_ingelogd', { app, klas: l.klasnaam, nummer: l.nummer });
-  return { id: l.id, code: token, naam: weergaveNaam(l), klas: l.groep, klasnaam: l.klasnaam, school: l.schoolnaam,
+  return { id: l.id, code: token, naam: weergaveNaam(l), nr: l.nummer, klas: l.groep, klasnaam: l.klasnaam, school: l.schoolnaam,
+    eind: l.eind ? String(l.eind instanceof Date ? l.eind.toISOString().slice(0, 10) : l.eind).slice(0, 10) : '', prefix: l.prefix || '',
     staat: v ? v.staat : null, klasinst: await instVan(q, l.klas_id, app), sv: 1 };
 }
 
@@ -244,6 +256,7 @@ async function platformBeheer(ctx) {
   if (!isPlatformBeheer(ctx)) throw new Fout('Alleen voor Op Niveau-beheer met tweestapsverificatie.', 403);
 }
 async function mijnScholen(ctx) {
+  if (ctx.code) return ctx.q('select s.id, s.naam, s.apps, s.eind, s.wissen_op, s.prefix, $2::text rol from public.scholen s where s.id = $1', [ctx.code.school_id, ctx.code.soort]);
   return ctx.q(`select s.id, s.naam, s.apps, s.eind, s.wissen_op, d.rol from public.school_docenten d join public.scholen s on s.id = d.school_id
                 where d.user_id = $1 order by s.naam`, [ctx.wie.id]);
 }
@@ -253,8 +266,9 @@ async function zichtbareKlassen(ctx, schoolId) {
   if (!sc.length) throw new Fout('Je bent (nog) niet gekoppeld aan een school. Vraag de schoolbeheerder om een uitnodiging.', 403);
   const s = sc[0];
   if (!(s.apps || []).includes(ctx.app)) throw new Fout('Deze school gebruikt deze app (nog) niet.', 403);
-  const klassen = s.rol === 'beheerder'
+  const klassen = s.rol === 'beheerder' || s.rol === 'kwaliteit'
     ? await ctx.q('select id, naam, groep from public.klassen where school_id = $1 order by naam', [s.id])
+    : ctx.code ? await ctx.q('select id, naam, groep from public.klassen where id = $1 and school_id = $2', [ctx.code.klas_id, s.id])
     : await ctx.q(`select k.id, k.naam, k.groep from public.klassen k join public.klas_docenten kd on kd.klas_id = k.id
                    where k.school_id = $1 and kd.user_id = $2 order by k.naam`, [s.id, ctx.wie.id]);
   return { school: s, klassen };
@@ -586,12 +600,13 @@ async function docentVerwijderen(ctx, d) {
 }
 // alles van de school in één bestand (recht op inzage / overdracht; de school is verwerkingsverantwoordelijke)
 async function exporteer(ctx, d) {
-  const s = await schoolBeheerder(ctx, d.school);
+  const s = ctx.code ? (await mijnScholen(ctx))[0] : await schoolBeheerder(ctx, d.school);
   const q = ctx.q;
   const uit = {
     school: (await q('select id, naam, apps, eind, wissen_op, aangemaakt from public.scholen where id = $1', [s.id]))[0],
     klassen: await q('select id, naam, groep, aangemaakt from public.klassen where school_id = $1 order by naam', [s.id]),
     leerkrachten: await q('select u.email, d.rol, d.aangemaakt from public.school_docenten d join auth.users u on u.id = d.user_id where d.school_id = $1', [s.id]),
+    codes: await q('select soort, klas_id, aangemaakt, gebruikt from prive.school_codes where school_id = $1', [s.id]),
     leerlingen: await q('select id, klas_id, nummer, naam, aangemaakt from public.leerlingen where school_id = $1 order by klas_id, nummer', [s.id]),
     voortgang: await q('select v.leerling_id, v.app, v.staat, v.bijgewerkt from public.leerling_voortgang v join public.leerlingen l on l.id = v.leerling_id where l.school_id = $1', [s.id]),
     gebeurtenissen: await q('select e.leerling_id, e.app, e.soort, e.tijd, e.data from public.leerling_events e join public.leerlingen l on l.id = e.leerling_id where l.school_id = $1 order by e.tijd', [s.id]),
@@ -608,7 +623,8 @@ function schoneApps(a) { return [...new Set((Array.isArray(a) ? a : []).filter(x
 function schoneDatum(x) { if (x === null || x === '' || x === undefined) return null; if (!/^\d{4}-\d{2}-\d{2}$/.test(String(x))) throw new Fout('Ongeldige datum'); return String(x); }
 async function scholen(ctx) {
   await platformBeheer(ctx);
-  return { scholen: await ctx.q(`select s.id, s.naam, s.apps, s.eind, s.wissen_op, s.aangemaakt,
+  return { scholen: await ctx.q(`select s.id, s.naam, s.apps, s.eind, s.wissen_op, s.aangemaakt, s.prefix, s.bestuur_id,
+      (select b.naam from public.besturen b where b.id = s.bestuur_id) bestuur,
       (select count(*)::int from public.klassen k where k.school_id = s.id) klassen,
       (select count(*)::int from public.leerlingen l where l.school_id = s.id) leerlingen,
       (select count(*)::int from public.school_docenten d where d.school_id = s.id) leerkrachten
@@ -618,11 +634,14 @@ async function schoolMaken(ctx, d) {
   await platformBeheer(ctx);
   const naam = String(d.naam || '').trim().replace(/\s+/g, ' ');
   if (naam.length < 2 || naam.length > 80 || /[<>"&]/.test(naam)) throw new Fout('Geef een schoolnaam (2 tot 80 tekens).');
+  const pre = schonePrefix(d.prefix);
+  if (pre && (await ctx.q('select 1 from public.scholen where prefix = $1', [pre])).length) throw new Fout('Deze schoolletters zijn al in gebruik bij een andere school.', 409);
+  // een e-mailadres van een schoolbeheerder is niet meer nodig: scholen werken met codes (sinds 8-12-2026)
   const email = String(d.email || '').trim().toLowerCase();
-  if (!EMAIL.test(email)) throw new Fout('Vul het e-mailadres van de schoolbeheerder in.');
-  const s = (await ctx.q('insert into public.scholen(naam, apps, eind, wissen_op) values ($1,$2,$3,$4) returning id, naam, apps, eind, wissen_op',
-    [naam, schoneApps(d.apps), schoneDatum(d.eind), schoneDatum(d.wissen_op)]))[0];
-  await ctx.q(`insert into prive.school_uitnodigingen(email, school_id, rol, verloopt) values ($1,$2,'beheerder', now() + make_interval(days => $3))`, [email, s.id, SCHOOL.UITNODIGING_DAGEN]);
+  if (email && !EMAIL.test(email)) throw new Fout('Dit e-mailadres klopt niet. Laat het leeg om met codes te werken.');
+  const s = (await ctx.q('insert into public.scholen(naam, apps, eind, wissen_op, prefix, bestuur_id) values ($1,$2,$3,$4,$5,$6) returning id, naam, apps, eind, wissen_op, prefix',
+    [naam, schoneApps(d.apps), schoneDatum(d.eind), schoneDatum(d.wissen_op), pre, d.bestuur ? uuid(d.bestuur, 'bestuur') : null]))[0];
+  if (email) await ctx.q(`insert into prive.school_uitnodigingen(email, school_id, rol, verloopt) values ($1,$2,'beheerder', now() + make_interval(days => $3))`, [email, s.id, SCHOOL.UITNODIGING_DAGEN]);
   await logS(ctx.q, s.id, ctx.wie.id, 'school_gemaakt', { naam, apps: s.apps });
   return { school: s };
 }
@@ -632,6 +651,11 @@ async function schoolWijzigen(ctx, d) {
   if (d.apps !== undefined) upd.apps = schoneApps(d.apps);
   if (d.eind !== undefined) upd.eind = schoneDatum(d.eind);
   if (d.wissen_op !== undefined) upd.wissen_op = schoneDatum(d.wissen_op);
+  if (d.prefix !== undefined) {
+    upd.prefix = schonePrefix(d.prefix);
+    if (upd.prefix && (await ctx.q('select 1 from public.scholen where prefix = $1 and id <> $2', [upd.prefix, id])).length) throw new Fout('Deze schoolletters zijn al in gebruik bij een andere school.', 409);
+  }
+  if (d.bestuur !== undefined) upd.bestuur_id = d.bestuur ? uuid(d.bestuur, 'bestuur') : null;
   const v = Object.keys(upd); if (!v.length) return {};
   await ctx.q(`update public.scholen set ${v.map((k, i) => k + ' = $' + (i + 2)).join(', ')} where id = $1`, [id, ...v.map(k => upd[k])]);
   await logS(ctx.q, id, ctx.wie.id, 'school_gewijzigd', upd);
@@ -645,4 +669,299 @@ async function schoolWissen(ctx, d) {
   await ctx.q('delete from public.scholen where id = $1', [s.id]);
   await logS(ctx.q, s.id, ctx.wie.id, 'school_gewist', { naam: s.naam });
   return {};
+}
+
+// ---------------------------------------------------------------------------
+// Inloggen met een code (sinds 8-12-2026): docentcode per groep, kwaliteitscode per school, bestuurscode per bestuur.
+// Geen account en geen e-mailadres; van elke code staat alleen de hash in de database.
+// ---------------------------------------------------------------------------
+export const MIN_GROEP = 5;   // het bestuur ziet cijfers van een school pas vanaf zoveel leerlingen (niemand herkenbaar)
+function schonePrefix(x) {
+  if (x === null || x === undefined || x === '') return null;
+  const p = String(x).trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(p)) throw new Fout('De schoolletters zijn precies twee letters, bijvoorbeeld KU.');
+  return p;
+}
+// een code zoals op het kaartje: schoolletters + 10 tekens (KU-ABCDE-FGHJK); zonder letters alleen de 10 tekens
+const metPrefix = (prefix, code) => (prefix ? prefix + '-' : '') + code;
+async function codeRem(q, req) {
+  const adres = ip(req);
+  await remVol(q, 'school-codefout:' + adres, SCHOOL.FOUT_PER_ADRES, 15);
+  await remVol(q, 'school-codefout:alle', SCHOOL.FOUT_ALLE, 15);
+  await rem(q, 'school-code:' + adres, SCHOOL.INLOG_PER_ADRES, 15);
+  return async () => { await noteer(q, 'school-codefout:' + adres); await noteer(q, 'school-codefout:alle'); };
+}
+async function codeCtx(deps, req, app, code) {
+  const q = deps.db.q, fout = await codeRem(q, req);
+  const c = normaliseerKoppelcode(code);
+  const r = c.length >= 10 && c.length <= 14 ? (await q(`select c.code_hash, c.soort, c.klas_id, c.school_id from prive.school_codes c where c.code_hash = $1`, [await sha256(c)]))[0] : null;
+  if (!r) { await fout(); throw new Fout('Deze code klopt niet. Kijk goed of vraag de school om de juiste code.', 403); }
+  await rem(q, 'school-codegebruik:' + r.code_hash.slice(0, 16), 600, 10);
+  await q('update prive.school_codes set gebruikt = now() where code_hash = $1', [r.code_hash]);
+  return { deps, app, q, wie: { id: null }, code: { soort: r.soort, school_id: r.school_id, klas_id: r.klas_id } };
+}
+async function codeActie(ctx, d) {
+  const s = (await mijnScholen(ctx))[0];
+  if (!s) throw new Fout('Deze school bestaat niet meer.', 404);
+  if (!schoolOpen(s, ctx.deps)) throw new Fout('De schoollicentie is afgelopen.', 403);
+  const docent = ctx.code.soort === 'docent';
+  switch (d.actie) {
+    case 'ik':           return { school: { id: s.id, naam: s.naam, prefix: s.prefix || '' }, rol: ctx.code.soort, apps: s.apps };
+    case 'overzicht':    return Object.assign(await overzicht(ctx, d), { pilot: { prefix: s.prefix || '', school: s.naam, eind: s.eind ? String(s.eind instanceof Date ? s.eind.toISOString().slice(0, 10) : s.eind).slice(0, 10) : '' }, rol: ctx.code.soort });
+    case 'leerling':     return leerlingDetail(ctx, d);
+    case 'analyse':      return analyse(ctx, d);
+    case 'effect':       return effect(ctx, d);
+    case 'itemanalyse':  return { sjablonen: [], min: 30 };   // kwaliteitscontrole per sjabloon: alleen op de eigen server van Op Niveau
+    case 'kwaliteit':    if (docent) break; return kwaliteit(ctx, s);
+    case 'export':       if (docent) break; return exporteer(ctx, d);
+    case 'klasinstelling': if (!docent) break; return klasinstelling(ctx, d);
+    case 'codes':        if (!docent) break; return codesVanKlas(ctx, s);
+    case 'extracode':    if (!docent) break; return extraLeerling(ctx, s);
+    case 'vervangcode':  if (!docent) break; return vervangCode(ctx, s, d);
+    case 'wis':          if (!docent) break; return wisLeerling(ctx, d);
+  }
+  throw new Fout(docent ? 'Dit kan niet met een docentcode.' : 'Met de kwaliteitscode kunt u alleen kijken, niet wijzigen.', 403);
+}
+// kaartjes: de codes zelf staan niet op de server (alleen de hash). De leerkracht ziet welke nummers in gebruik zijn.
+async function codesVanKlas(ctx, s) {
+  const k = (await zichtbareKlassen(ctx, s.id)).klassen[0];
+  const r = await ctx.q(`select l.id, l.nummer, (select count(*)::int from prive.leerling_apparaten a where a.leerling_id = l.id and a.app = $2) apparaten
+                         from public.leerlingen l where l.klas_id = $1 order by l.nummer`, [k.id, ctx.app]);
+  const g = Number((String(k.groep).match(/\d/) || [0])[0]);
+  return { codes: r.map(x => ({ code: '', groep: g, nr: x.nummer, status: x.apparaten ? 'in gebruik' : 'vrij', id: x.id })), opPapier: true,
+    pilot: { prefix: s.prefix || '', school: s.naam }, klas: k.naam };
+}
+async function extraLeerling(ctx, s) {
+  const k = (await zichtbareKlassen(ctx, s.id)).klassen[0];
+  const code = nieuweInlogcode(ctx.deps.rnd);
+  const nr = await ctx.deps.db.tx(async q => {
+    const m = (await q('select coalesce(max(nummer), 0)::int m, count(*)::int n from public.leerlingen where klas_id = $1', [k.id]))[0];
+    if (m.n >= SCHOOL.MAX_PER_KLAS) throw new Fout(`Een groep heeft hooguit ${SCHOOL.MAX_PER_KLAS} leerlingen.`);
+    await q('insert into public.leerlingen(school_id, klas_id, nummer, code_hash) values ($1,$2,$3,$4)', [s.id, k.id, m.m + 1, await sha256(normaliseerKoppelcode(code))]);
+    return m.m + 1;
+  });
+  await logS(ctx.q, s.id, null, 'leerling_extra', { klas: k.naam, nummer: nr });
+  return { nr, code: metPrefix(s.prefix, code) };
+}
+async function vervangCode(ctx, s, d) {
+  const l = await leerlingVanDocent(ctx, d.id);
+  const code = nieuweInlogcode(ctx.deps.rnd);
+  await ctx.deps.db.tx(async q => {
+    await q('update public.leerlingen set code_hash = $2 where id = $1', [l.id, await sha256(normaliseerKoppelcode(code))]);
+    await q('update prive.leerling_apparaten set ingetrokken = now() where leerling_id = $1 and ingetrokken is null', [l.id]);
+  });
+  await logS(ctx.q, s.id, null, 'leerling_nieuwe_code', { nummer: l.nummer });
+  return { nr: l.nummer, code: metPrefix(s.prefix, code) };
+}
+async function wisLeerling(ctx, d) {
+  const l = await leerlingVanDocent(ctx, d.id);
+  await ctx.q('delete from public.leerlingen where id = $1', [l.id]);
+  await logS(ctx.q, l.school_id, null, 'leerling_verwijderd', { nummer: l.nummer });
+  return {};
+}
+// leerling met een kaartje van de school (Rekenen op Niveau gebruikt 'activeer' met de code KU-ABCDE-FGHJK)
+async function activeer(deps, req, app, d) {
+  const c = normaliseerKoppelcode(d.code);
+  const code = c.length === 12 && /^[A-Z]{2}/.test(c) ? c.slice(2) : c;
+  return aanmelden(deps, req, app, Object.assign({}, d, { code }));
+}
+
+// ---------- kwaliteitsdashboard: de hele school, per groep en per leerlingnummer (zonder naam) ----------
+const DOMS = [['G', 'Getallen %'], ['V', 'Verhoudingen %'], ['M', 'Meten en meetkunde %'], ['B', 'Verbanden %']];
+const MAANDEN = ['aug', 'sep', 'okt', 'nov', 'dec', 'jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul'];
+const BEHEERST = 70;
+const gem = a => { const b = a.filter(x => x !== null && x !== undefined && isFinite(x)); return b.length ? b.reduce((s, x) => s + x, 0) / b.length : null; };
+const rond = (x, n = 1) => x === null ? null : Math.round(x * 10 ** n) / 10 ** n;
+function schooljaarStart(nu) { const d = new Date(nu); const j = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1; return new Date(j, 7, 1); }
+function leerjaarVan(groep) { const m = String(groep).match(/^groep ([3-8])$/); return m ? Number(m[1]) : null; }
+function effectVan(paren) {
+  const p = paren.filter(x => x.voor !== null && x.na !== null);
+  if (p.length < MIN_GROEP) return p.length ? { n: p.length, voor: null, na: null, d: null } : null;
+  const v = p.map(x => x.voor), w = p.map(x => x.na - x.voor), gv = gem(v);
+  const sd = Math.sqrt(v.reduce((s, x) => s + (x - gv) ** 2, 0) / Math.max(1, v.length - 1));
+  return { n: p.length, voor: Math.round(gv), na: Math.round(gem(p.map(x => x.na))), d: sd > 0 ? rond(gem(w) / sd, 2) : null };
+}
+export async function kwaliteitVanSchool(ctx, s) {
+  const nu = +ctx.deps.nu(), start = schooljaarStart(nu);
+  const klassen = await ctx.q('select id, naam, groep from public.klassen where school_id = $1 order by naam', [s.id]);
+  const ids = klassen.map(k => k.id);
+  const rijen = ids.length ? await ctx.q(`select l.id, l.nummer, l.klas_id, v.samenvatting, v.bijgewerkt,
+        (select max(coalesce(a.laatst_gezien, a.aangemaakt)) from prive.leerling_apparaten a where a.leerling_id = l.id and a.app = $2) gezien
+      from public.leerlingen l left join public.leerling_voortgang v on v.leerling_id = l.id and v.app = $2
+      where l.klas_id = any($1::uuid[]) order by l.nummer`, [ids, ctx.app]) : [];
+  const ev = ids.length ? await ctx.q(`select e.leerling_id, e.soort, e.tijd, e.data from public.leerling_events e join public.leerlingen l on l.id = e.leerling_id
+      where l.klas_id = any($1::uuid[]) and e.app = $2 and e.soort in ('toets','niveau','signaal') and e.tijd >= $3 order by e.tijd`, [ids, ctx.app, start]) : [];
+  const perL = {};
+  for (const e of ev) (perL[e.leerling_id] = perL[e.leerling_id] || []).push(e);
+  // maanden van dit schooljaar tot en met nu (vanaf september; augustus alleen als er toen al geoefend is)
+  const nuM = new Date(nu), aantalM = (nuM.getFullYear() - start.getFullYear()) * 12 + nuM.getMonth() - 7 + 1;
+  const eindM = i => +new Date(start.getFullYear(), 7 + i + 1, 1);
+  const maandIdx = Array.from({ length: Math.max(1, Math.min(12, aantalM)) }, (_, i) => i).filter(i => i > 0 || ev.some(e => +new Date(e.tijd) < eindM(0)));
+  const maandenSindsSep = Math.max(0, (nuM.getFullYear() - start.getFullYear()) * 12 + nuM.getMonth() - 8 + nuM.getDate() / 31);
+  const ll = rijen.map(r => {
+    const sam = r.samenvatting || {}, e = perL[r.id] || [];
+    const niv = getal(sam['Huidig niveau']);
+    const doms = Object.fromEntries(DOMS.map(([k, n]) => [k, getal(sam[n])]));
+    const fractie = gem(Object.values(doms));
+    const niveau = niv ? rond(niv + (fractie === null ? 0 : Math.min(.99, fractie / 100)), 1) : null;
+    // verloop: niveau aan het eind van elke maand uit de toetsen (instaptoets, geslaagde niveautoets, niveau omlaag)
+    let cur = null; const punten = [];
+    for (const x of e) {
+      const dt = x.data || {};
+      if (x.soort === 'toets' && dt.soort === 'Instaptoets' && getal(dt.niveau)) cur = getal(dt.niveau);
+      else if (x.soort === 'toets' && !dt.soort && dt.geslaagd && getal(dt.niveau)) cur = Math.max(cur || 0, getal(dt.niveau) + 1);
+      else if (x.soort === 'niveau' && getal(dt.naar)) cur = getal(dt.naar);
+      punten.push([+new Date(x.tijd), cur]);
+    }
+    const startNiv = getal(sam['Startniveau']) || (punten.find(p => p[1]) || [])[1] || niv || null;
+    const verloop = maandIdx.map((i, j) => {
+      if (j === maandIdx.length - 1) return niveau;
+      const v = punten.filter(p => p[0] < eindM(i) && p[1]).pop();
+      return v ? v[1] : null;
+    });
+    const voor = e.filter(x => x.soort === 'toets' && (x.data || {}).soort === 'Voormeting')[0];
+    const na = e.filter(x => x.soort === 'toets' && (x.data || {}).soort === 'Nameting').pop();
+    const laatst = r.bijgewerkt ? +new Date(r.bijgewerkt) : r.gezien ? +new Date(r.gezien) : null;
+    const dagen = laatst ? Math.floor((nu - laatst) / 864e5) : null;
+    const signalen = [];
+    if (laatst === null) signalen.push('Nog niet ingelogd');
+    else if (dagen >= 14) signalen.push('Meer dan twee weken niet geoefend');
+    const zf = getal(sam['Zeker én fout (open)']) || 0;
+    if (zf >= 5) signalen.push('Vaak zeker én fout: hardnekkige denkfout');
+    const recent = e.filter(x => x.soort === 'signaal' && nu - +new Date(x.tijd) < SCHOOL.SIGNAAL_DAGEN * 864e5).map(x => tekst((x.data || {}).soort, 40));
+    for (const t of [...new Set(recent)]) signalen.push(t === 'vastgelopen' ? 'Vastgelopen: noodrem ingezet' : t === 'snel klikken' ? 'Klikt snel door zonder te lezen' : t);
+    return { klas_id: r.klas_id, nr: r.nummer, niveauStart: startNiv, niveau, groei: niveau !== null && startNiv ? rond(Math.max(0, niveau - startNiv), 1) : null,
+      minWeek: Math.round((getal(sam['Oefentijd 4 weken (min)']) || 0) / 4), beheersing: doms, laatst, signalen, zekerFout: zf, verloop,
+      voor: voor ? getal(voor.data.totaal) : null, na: na ? getal(na.data.totaal) : null, toetsen: getal(sam['Toetsen geslaagd']) || 0,
+      actief: dagen !== null && dagen < 28 };
+  });
+  const groepen = klassen.map(k => {
+    const l = ll.filter(x => x.klas_id === k.id), act = l.filter(x => x.actief), met = l.filter(x => x.niveau !== null);
+    const lj = leerjaarVan(k.groep);
+    return { naam: k.naam, leerjaar: lj, n: l.length, actief: act.length, minWeek: Math.round(gem(act.map(x => x.minWeek)) || 0),
+      niveau: rond(gem(met.map(x => x.niveau))), verwacht: lj ? rond(lj - 2 + Math.min(.9, maandenSindsSep / 10)) : null,
+      groei: rond(gem(met.map(x => x.groei)), 2) || 0,
+      beheersing: Object.fromEntries(DOMS.map(([d]) => { const m = met.filter(x => x.beheersing[d] !== null); return [d, m.length ? Math.round(100 * m.filter(x => x.beheersing[d] >= BEHEERST).length / m.length) : null]; })),
+      signalen: l.filter(x => x.signalen.length).length, zekerFout: l.reduce((a, x) => a + x.zekerFout, 0), toetsen: l.reduce((a, x) => a + x.toetsen, 0),
+      verloop: maandIdx.map((_, j) => rond(gem(l.map(x => x.verloop[j])), 2)), effect: effectVan(l) };
+  });
+  const naam = Object.fromEntries(klassen.map(k => [k.id, k.naam]));
+  const tot = ll.length, act = ll.filter(x => x.actief);
+  const met = ll.filter(x => x.niveau !== null);
+  const eff = effectVan(ll);
+  return { school: { naam: s.naam }, peildatum: nu, schooljaar: start.getFullYear() + '-' + (start.getFullYear() + 1), maanden: maandIdx.map(i => MAANDEN[i]), vak: ctx.app,
+    kpi: { leerlingen: tot, actief: act.length, minWeek: Math.round(gem(act.map(x => x.minWeek)) || 0), niveausOmhoog: Math.round(met.reduce((a, x) => a + (x.groei || 0), 0)), effect: eff || { n: 0, d: null, voor: null, na: null } },
+    groepen, leerlingen: ll.map(x => { const o = Object.assign({ groep: naam[x.klas_id] }, x); delete o.klas_id; delete o.actief; return o; }),
+    beheersing: Object.fromEntries(DOMS.map(([d]) => { const m = met.filter(x => x.beheersing[d] !== null); return [d, m.length ? Math.round(100 * m.filter(x => x.beheersing[d] >= BEHEERST).length / m.length) : null]; })),
+    _ids: ids, _naam: naam };
+}
+async function kwaliteit(ctx, s) {
+  const k = await kwaliteitVanSchool(ctx, s);
+  // denkfouten schoolbreed, met de groepen waarin ze het meest voorkomen
+  const fouten = await foutenVan(ctx, k._ids, null);
+  const klasVan = Object.fromEntries((k._ids.length ? await ctx.q('select id, klas_id from public.leerlingen where klas_id = any($1::uuid[])', [k._ids]) : []).map(r => [r.id, k._naam[r.klas_id]]));
+  const per = {};
+  for (const f of fouten) { const m = tekst(f.e.misc, 80); if (!m || m === 'Overige denkfout') continue; const t = per[m] || (per[m] = { naam: m, aantal: 0, groepen: {} }); t.aantal++; const g = klasVan[f.id]; if (g) t.groepen[g] = (t.groepen[g] || 0) + 1; }
+  const denkfouten = Object.values(per).sort((a, b) => b.aantal - a.aantal).slice(0, 8)
+    .map(t => ({ naam: t.naam, aantal: t.aantal, groepen: Object.keys(t.groepen).sort((a, b) => t.groepen[b] - t.groepen[a]).slice(0, 4) }));
+  delete k._ids; delete k._naam;
+  await logS(ctx.q, s.id, null, 'kwaliteit_bekeken', { app: ctx.app });
+  return Object.assign(k, { denkfouten, rol: 'kwaliteit', sv: 1 });
+}
+
+// ---------- bestuur: alleen totalen per school ----------
+async function bestuurCtx(deps, req, app, code) {
+  const q = deps.db.q, fout = await codeRem(q, req);
+  const c = normaliseerKoppelcode(code);
+  const b = c.length >= 10 && c.length <= 14 ? (await q('select id, naam from public.besturen where code_hash = $1', [await sha256(c)]))[0] : null;
+  if (!b) { await fout(); throw new Fout('Deze bestuurscode klopt niet.', 403); }
+  return { deps, app, q, wie: { id: null }, bestuur: b };
+}
+async function bestuurActie(ctx, d) {
+  if (d.actie !== 'bestuur') throw new Fout('Met de bestuurscode ziet u alleen het bestuursoverzicht.', 403);
+  const sc = await ctx.q('select id, naam, apps, eind from public.scholen where bestuur_id = $1 order by naam', [ctx.bestuur.id]);
+  const scholen = [];
+  for (const s of sc) {
+    if (!(s.apps || []).includes(ctx.app)) continue;
+    const k = await kwaliteitVanSchool(ctx, s);
+    const n = k.kpi.leerlingen, genoeg = n >= MIN_GROEP;
+    scholen.push({ naam: s.naam, leerlingen: n, actief: genoeg ? k.kpi.actief : null, minWeek: genoeg ? k.kpi.minWeek : null,
+      groei: genoeg ? rond(gem(k.leerlingen.map(x => x.groei)), 2) : null, beheersing: genoeg ? k.beheersing : { G: null, V: null, M: null, B: null },
+      effect: genoeg && k.kpi.effect ? k.kpi.effect.d : null });
+    await logS(ctx.q, s.id, null, 'bestuur_bekeken', { app: ctx.app });
+  }
+  return { bestuur: { naam: ctx.bestuur.naam, scholen }, rol: 'bestuur', peildatum: +ctx.deps.nu(), vak: ctx.app, sv: 1 };
+}
+
+// ---------- Op Niveau-beheer: school inrichten met codes, besturen ----------
+async function nieuweSchoolcode(q, rnd, schoolId, soort, klasId, prefix) {
+  const code = nieuweInlogcode(rnd), vol = metPrefix(prefix, code);
+  await q('insert into prive.school_codes(code_hash, school_id, soort, klas_id) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(vol)), schoolId, soort, klasId]);
+  return vol;
+}
+// maakt de groepen (als ze er nog niet zijn), per groep leerlingen met kaartjes en een docentcode, en één kwaliteitscode.
+// Alle codes zijn alleen in dit antwoord te zien: daarna staat alleen de hash in de database.
+async function schoolInrichten(ctx, d) {
+  await platformBeheer(ctx);
+  const s = (await ctx.q('select id, naam, prefix from public.scholen where id = $1', [uuid(d.school, 'school')]))[0];
+  if (!s) throw new Fout('Onbekende school', 404);
+  const lijst = (Array.isArray(d.klassen) ? d.klassen : []).slice(0, SCHOOL.MAX_KLASSEN).map(schoneKlas);
+  if (!lijst.length) throw new Fout('Geef minstens één groep.');
+  const aantal = Math.floor(Number(d.leerlingen));
+  if (!(aantal >= 1 && aantal <= SCHOOL.MAX_PER_KLAS)) throw new Fout(`Kies 1 tot ${SCHOOL.MAX_PER_KLAS} leerlingen per groep.`);
+  const uit = await ctx.deps.db.tx(async q => {
+    const groepen = [];
+    for (const { naam, groep } of lijst) {
+      let k = (await q('select id, naam, groep from public.klassen where school_id = $1 and naam = $2', [s.id, naam]))[0];
+      if (!k) k = (await q('insert into public.klassen(school_id, naam, groep) values ($1,$2,$3) returning id, naam, groep', [s.id, naam, groep]))[0];
+      const m = (await q('select coalesce(max(nummer), 0)::int m, count(*)::int n from public.leerlingen where klas_id = $1', [k.id]))[0];
+      if (m.n + aantal > SCHOOL.MAX_PER_KLAS) throw new Fout(`${naam} heeft al ${m.n} leerlingen; samen hooguit ${SCHOOL.MAX_PER_KLAS}.`);
+      const leerlingen = [];
+      for (let i = 1; i <= aantal; i++) {
+        const code = nieuweInlogcode(ctx.deps.rnd);
+        await q('insert into public.leerlingen(school_id, klas_id, nummer, code_hash) values ($1,$2,$3,$4)', [s.id, k.id, m.m + i, await sha256(normaliseerKoppelcode(code))]);
+        leerlingen.push({ nr: m.m + i, code: metPrefix(s.prefix, code) });
+      }
+      await q("delete from prive.school_codes where klas_id = $1 and soort = 'docent'", [k.id]);
+      groepen.push({ naam: k.naam, groep: k.groep, docentcode: await nieuweSchoolcode(q, ctx.deps.rnd, s.id, 'docent', k.id, s.prefix), leerlingen });
+    }
+    await q("delete from prive.school_codes where school_id = $1 and soort = 'kwaliteit'", [s.id]);
+    return { groepen, kwaliteitscode: await nieuweSchoolcode(q, ctx.deps.rnd, s.id, 'kwaliteit', null, s.prefix) };
+  });
+  await logS(ctx.q, s.id, ctx.wie.id, 'school_ingericht', { groepen: lijst.length, leerlingen: aantal });
+  return Object.assign({ school: { id: s.id, naam: s.naam, prefix: s.prefix || '' } }, uit);
+}
+// nieuwe docentcode voor één groep of nieuwe kwaliteitscode (oude werkt dan niet meer)
+async function codesVernieuwen(ctx, d) {
+  await platformBeheer(ctx);
+  const s = (await ctx.q('select id, naam, prefix from public.scholen where id = $1', [uuid(d.school, 'school')]))[0];
+  if (!s) throw new Fout('Onbekende school', 404);
+  if (d.klas) {
+    const k = (await ctx.q('select id, naam from public.klassen where id = $1 and school_id = $2', [uuid(d.klas, 'klas'), s.id]))[0];
+    if (!k) throw new Fout('Onbekende groep', 404);
+    const code = await ctx.deps.db.tx(async q => { await q("delete from prive.school_codes where klas_id = $1 and soort = 'docent'", [k.id]); return nieuweSchoolcode(q, ctx.deps.rnd, s.id, 'docent', k.id, s.prefix); });
+    await logS(ctx.q, s.id, ctx.wie.id, 'docentcode_vernieuwd', { klas: k.naam });
+    return { klas: k.naam, docentcode: code };
+  }
+  const code = await ctx.deps.db.tx(async q => { await q("delete from prive.school_codes where school_id = $1 and soort = 'kwaliteit'", [s.id]); return nieuweSchoolcode(q, ctx.deps.rnd, s.id, 'kwaliteit', null, s.prefix); });
+  await logS(ctx.q, s.id, ctx.wie.id, 'kwaliteitscode_vernieuwd', {});
+  return { kwaliteitscode: code };
+}
+async function besturen(ctx) {
+  await platformBeheer(ctx);
+  return { besturen: await ctx.q(`select b.id, b.naam, b.aangemaakt, (select count(*)::int from public.scholen s where s.bestuur_id = b.id) scholen from public.besturen b order by b.naam`) };
+}
+// nieuw bestuur, of (met d.bestuur) een nieuwe bestuurscode voor een bestaand bestuur
+async function bestuurMaken(ctx, d) {
+  await platformBeheer(ctx);
+  const code = 'BS-' + nieuweInlogcode(ctx.deps.rnd), hash = await sha256(normaliseerKoppelcode(code));
+  if (d.bestuur) {
+    const b = (await ctx.q('update public.besturen set code_hash = $2 where id = $1 returning id, naam', [uuid(d.bestuur, 'bestuur'), hash]))[0];
+    if (!b) throw new Fout('Onbekend bestuur', 404);
+    return { bestuur: b, bestuurscode: code };
+  }
+  const naam = String(d.naam || '').trim().replace(/\s+/g, ' ');
+  if (naam.length < 2 || naam.length > 80 || /[<>"&]/.test(naam)) throw new Fout('Geef de naam van het bestuur (2 tot 80 tekens).');
+  const b = (await ctx.q('insert into public.besturen(naam, code_hash) values ($1,$2) returning id, naam', [naam, hash]))[0];
+  return { bestuur: b, bestuurscode: code };
 }

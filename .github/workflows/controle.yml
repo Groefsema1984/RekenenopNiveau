@@ -70,6 +70,7 @@ jobs:
         run: |
           node platform/tests/platformtest.mjs
           node platform/tests/schooltest.mjs
+          node platform/tests/schoolcodetest.mjs
           node platform/tests/geenpersoonsgegevens.mjs
           node platform/tests/weekmailtest.mjs
           node platform/tests/terugbetaaltest.mjs
@@ -81,6 +82,7 @@ jobs:
         run: |
           (python3 -m http.server 8765 --bind 127.0.0.1 &) ; sleep 1
           node platform/tests/gezinapptest.mjs rekenen
+          node platform/tests/pilotschooltest.mjs
       - name: Ouderwebsite en ouderportaal
         run: |
           python3 -m http.server 8766 --bind 127.0.0.1 --directory platform/site &

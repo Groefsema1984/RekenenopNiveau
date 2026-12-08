@@ -15,9 +15,10 @@
 <header class="kop geenprint">
   <div class="kopbinnen">
     <a class="merk" href="./"><img src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="196" height="48"><span>Kwaliteitsdashboard</span></a>
-    <div class="kopinfo"><b id="schoolNaam">Voorbeeldschool</b><span id="kopSub">Rekenen · schooljaar 2026-2027</span></div>
+    <div class="kopinfo"><b id="schoolNaam"></b><span id="kopSub"></span></div>
+    <button type="button" class="knop zacht klein verborgen" id="uitlog" data-actie="uitloggen">Uitloggen</button>
   </div>
-  <nav class="tabs" id="tabs" aria-label="Onderdelen">
+  <nav class="tabs verborgen" id="tabs" aria-label="Onderdelen">
     <button type="button" data-tab="overzicht" class="aan">Overzicht</button>
     <button type="button" data-tab="groepen">Groepen</button>
     <button type="button" data-tab="leerlingen">Leerlingen</button>
@@ -27,11 +28,12 @@
     <button type="button" data-tab="downloaden">Downloaden</button>
   </nav>
 </header>
-<div class="demoband geenprint" id="demoband">Voorbeeld met verzonnen gegevens. Er staan geen echte leerlingen in.</div>
+<div class="demoband geenprint verborgen" id="demoband">Voorbeeld met verzonnen gegevens. Er staan geen echte leerlingen in.</div>
 <main class="wrap" id="inhoud" tabindex="-1"></main>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <footer class="voet geenprint"><p>Op Niveau · anoniem door ontwerp: leerlingen zijn nummers, de naamlijst blijft bij de leerkracht.</p></footer>
 <script src="demo.js"></script>
+<script src="../src/misconcepties.js"></script>
 <script src="kwaliteit.js"></script>
 </body>
 </html>
