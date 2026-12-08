@@ -61,7 +61,7 @@ try {
   ok((await page.textContent('#app')).includes('Groep 6B'), 'kwaliteitscode ziet in de app alle groepen');
   await page.click('text=Kwaliteitsdashboard');
   await page.waitForSelector('.paginakop h1');
-  await page.waitForFunction(() => document.querySelector('.paginakop h1').textContent.includes('Overzicht school'));
+  await page.locator('.paginakop h1', { hasText: 'Overzicht school' }).waitFor();
   ok((await page.textContent('#schoolNaam')) === 'Kindcentrum De Kerkuil', 'kwaliteitsdashboard opent vanzelf met de echte school');
   ok(await page.isHidden('#demoband') && await page.isHidden('#tabs [data-tab="bestuur"]'), 'geen demoband, geen bestuurstab voor de school');
   for (const t of ['groepen', 'leerlingen', 'denkfouten', 'effect', 'downloaden']) {
@@ -73,7 +73,7 @@ try {
 
   // ---------- bestuur ----------
   await page.fill('#code', b.bestuurscode); await page.click('#fCode button[type=submit]');
-  await page.waitForFunction(() => document.querySelector('.paginakop h1') && document.querySelector('.paginakop h1').textContent.includes('Bestuursoverzicht'));
+  await page.locator('.paginakop h1', { hasText: 'Bestuursoverzicht' }).waitFor();
   ok(await page.isHidden('#tabs [data-tab="groepen"]') && (await page.textContent('#inhoud')).includes('Kindcentrum De Kerkuil'), 'bestuur ziet alleen het bestuursoverzicht');
   ok(!(await page.textContent('#inhoud')).includes('Groep 5A'), 'bestuur ziet geen groepen');
   await page.click('#uitlog'); await page.waitForSelector('#code');
