@@ -492,6 +492,14 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
 .on-sociaal svg{display:block;width:18px;height:18px}
 @media print{.on-sociaal{display:none}}
+/* Winkelknoppen (src/sociaal.js, winkelKnoppen): donker, afgerond, twee regels zoals de knoppen van de winkels zelf */
+.on-winkels{display:inline-flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.on-winkel{display:inline-flex;flex-direction:column;justify-content:center;min-width:150px;min-height:48px;padding:6px 16px;border-radius:10px;background:#0C1D48;color:#fff;border:1px solid rgba(220,227,245,.55);text-decoration:none;line-height:1.15;margin:.35rem 0}
+.on-winkel small{font-size:12px;opacity:.85}
+.on-winkel b{font-size:18px;font-weight:700}
+.on-winkel:hover{background:#13285A;color:#fff}
+.on-winkel:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
+@media print{.on-winkels{display:none}}
 
 /* ===== Bovenkant gelijk aan op-niveau.nl (3-12): kop en hero één doorlopend raster, zelfde maten en letters ===== */
 .topnav .rij1,.menu,.vpheld .in{max-width:1120px}
