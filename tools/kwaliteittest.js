@@ -6,7 +6,7 @@ const fs = require('fs');
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const fouten = []; p.on('pageerror', e => fouten.push(e.message)); p.on('console', m => { if (m.type() === 'error') fouten.push(m.text()) });
   const mis = (x, t) => { if (!x) { console.error('FOUT: ' + t); process.exitCode = 1 } };
-  await p.goto('http://127.0.0.1:8765/kwaliteit/#overzicht');
+  await p.goto('http://127.0.0.1:8765/kwaliteit/?demo#overzicht');
   for (const t of ['overzicht', 'groepen', 'leerlingen', 'denkfouten', 'effect', 'bestuur', 'downloaden']) {
     await p.click(`#tabs [data-tab="${t}"]`);
     const h = await p.textContent('#inhoud h1'); mis(h && h.length > 3, 'geen kop op ' + t);

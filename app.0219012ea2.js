@@ -185,10 +185,12 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '860684be20';
-// Schoolpilots. De code op het kaartje begint met de twee letters van de school; de app praat dan met de eigen server van die school
-// (aparte Google Sheet, alleen codes, geen namen). url = de web-app-URL van die server (leeg = pilot nog niet gestart).
-const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:'' } };   // pad = eigen adres: …/dekerkuil/
+const BOUW = '0219012ea2';
+// Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
+// scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
+// url leeg = pilot nog niet gestart.
+const SCHOLENPLATFORM = 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/school?app=rekenen';
+const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:SCHOLENPLATFORM } };   // pad = eigen adres: …/dekerkuil/
 function pilotVan(code){ const m=String(code||'').toUpperCase().replace(/[^A-Z0-9:]/g,'').match(/^([A-Z]{2})/); return m&&PILOTS[m[1]]?Object.assign({prefix:m[1]},PILOTS[m[1]]):null }
 // school uit de link (?school=KU) of eerder op dit apparaat onthouden: dan toont de app alleen het inloggen met een kaartje.
 // Een koppellink van een ouder (?koppel=…) is thuisgebruik: dan vergeten we een eerder onthouden school (bijvoorbeeld van een demo).
@@ -405,7 +407,9 @@ async function sync(){
     // pilot: de voornaam blijft op dit apparaat en gaat nooit mee naar de server
     // gezin: naam en groep beheert de ouder in het portaal; de stand van het abonnement hoort niet in de staat
     const uit=()=>S.pilot||S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
-    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{}));
+    // school (scholenplatform): een kleine samenvatting met alleen getallen voor het klassenoverzicht en het kwaliteitsdashboard
+    const sam=S.pilot&&typeof samenvattingRij==='function'?{samenvatting:samenvattingRij()}:{};
+    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{},sam));
     if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
     if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,pilot:S.pilot,pilotNr:S.pilotNr,pilotSchool:S.pilotSchool,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.pilot||bew.gezin) Object.assign(S,bew) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
@@ -4290,7 +4294,7 @@ async function pilotStart(){
   const p=pilotVan(code), btn=$('#pStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const j=await api('activeer',{code},p.url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
-    Object.assign(S,{id:j.id,code:j.code,klas:j.klas,naam,srv:p.url,pilot:p.prefix,pilotNr:j.nr,pilotSchool:(j.pilot&&j.pilot.school)||p.school,pilotEind:(j.pilot&&j.pilot.eind)||'',toestemming:Date.now(),klasinst:j.klasinst});
+    Object.assign(S,{id:j.id,code:j.code,klas:j.klas,naam,srv:p.url,pilot:p.prefix,pilotNr:j.nr,pilotSchool:(j.pilot&&j.pilot.school)||p.school,pilotEind:(j.pilot&&j.pilot.eind)||j.eind||'',toestemming:Date.now(),klasinst:j.klasinst});
     try{ localStorage.removeItem(SYNC_KEY) }catch(e){} bewaar(false);
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(naam)+'!'); go(S.niv?'home':'instapIntro');
   }catch(e){ btn.disabled=false; btn.textContent='Start'; melding(esc(e.message)) }
@@ -4306,7 +4310,7 @@ pilotWelkom(){
     <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p>${demoFilmKnop()}</div>${schoolLogo('heldlogo')}</div></section>
    <div class="wrap" style="max-width:680px"><div class="kaart pilotkaart">
     <span class="eyebrow" style="color:var(--knop)">Inloggen</span><h3 style="margin:6px 0 0">Log in met je kaartje</h3>
-    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-XXXX-XXXX" style="font-size:22px;letter-spacing:.06em">
+    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-ABCDE-FGHJK" style="font-size:22px;letter-spacing:.06em">
     <label class="label" for="pNaam">Je voornaam <span class="zacht">(blijft alleen op deze computer)</span></label><input type="text" id="pNaam" autocomplete="off" maxlength="30">
     <div class="pilotuitleg"><b>Zo werkt de pilot</b><ul>
      <li>Je oefent met rekenen op jouw niveau.</li>
@@ -4327,10 +4331,10 @@ pilotInfo(){
     <li>Wat uw kind oefent: antwoorden, fouten, toetsuitslagen, niveau en oefentijd.</li>
     <li><b>Niet</b>: de naam, het e-mailadres of een foto van uw kind. De voornaam die uw kind invult, blijft alleen op het eigen apparaat. Welke naam bij welk nummer hoort, staat alleen op de papieren lijst van de leerkracht.</li></ul>
    <h3>Waar en wie kan erbij?</h3><ul>
-    <li>De gegevens staan in een afgeschermd Google-spreadsheet, in een apart account dat alleen voor deze pilot gebruikt wordt. Alleen de maker kan dat openen. Google bewaart het bestand als opslagdienst.</li>
-    <li>De leerkracht ziet met een eigen docentcode alleen de eigen groep.</li>
+    <li>De gegevens staan in een beveiligde database in de Europese Unie (Ierland). Niemand kan die rechtstreeks openen; alles loopt via het programma.</li>
+    <li>De leerkracht ziet met een eigen docentcode alleen de eigen groep. De directie en intern begeleider zien met een kwaliteitscode de hele school, aan de nummers. Het bestuur ziet alleen totalen van de school.</li>
     <li>Er is geen reclame, er worden geen gegevens verkocht of gedeeld, en er wordt niet gevolgd met cookies.</li>
-    <li>Bij de voorleesknop gaat alleen de tekst van de opgave naar de voorleesdienst (ElevenLabs, of de voorleesstem van de computer zelf), geen gegevens van uw kind.</li></ul>
+    <li>Bij de voorleesknop gaat alleen de tekst van de opgave naar de voorleesdienst (een voorleesstem van Google via onze eigen server, of de voorleesstem van de computer zelf), geen gegevens van uw kind.</li></ul>
    <h3>Hoe lang?</h3><p>De pilot duurt ongeveer drie maanden${S&&S.pilotEind?' (tot en met '+esc(S.pilotEind)+')':''}. Uiterlijk vier weken na het einde worden alle gegevens gewist. Voor onderzoek naar het effect worden alleen cijfers gebruikt die niet tot een kind te herleiden zijn.</p>
    <h3>Uw rechten</h3><p>Meedoen is vrijwillig en stoppen kan altijd. U kunt vragen welke gegevens er zijn of ze laten wissen. Dat regelt de leerkracht direct vanuit het programma. Vragen over privacy kunt u stellen aan de school.</p>
    <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'account':'pilotWelkom')">← Terug</button></div></div></div>${VOET()}`;
@@ -5797,7 +5801,7 @@ function docentDemo(){
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function demoCodes(){ return {codes:DOC.data.leerlingen.map(l=>({code:l.Herstelcode,groep:+l.Klas.split(' ')[1],nr:+l['Leerling-ID'].slice(-2),status:'in gebruik',id:l['Leerling-ID']})),pilot:DOC.data.pilot} }
 // ---------- schoolpilot: codekaartjes, code vervangen, gegevens wissen ----------
-async function docCodes(){ try{ const j=DOC.data.demo?demoCodes():await api('codes',{docentcode:DOC.code}); DOC.codes=j.codes; DOC.codesPilot=j.pilot||DOC.data.pilot; if(!DOC.kaartGroep||!j.codes.some(c=>c.groep===DOC.kaartGroep)) DOC.kaartGroep=(j.codes[0]||{}).groep; go('codekaarten') }catch(e){ melding(esc(e.message)) } }
+async function docCodes(){ try{ const j=DOC.data.demo?demoCodes():await api('codes',{docentcode:DOC.code}); DOC.codes=j.codes; DOC.codesOpPapier=!!j.opPapier; DOC.codesPilot=j.pilot||DOC.data.pilot; if(!DOC.kaartGroep||!j.codes.some(c=>c.groep===DOC.kaartGroep)) DOC.kaartGroep=(j.codes[0]||{}).groep; go('codekaarten') }catch(e){ melding(esc(e.message)) } }
 async function docExtraCode(){ const g=DOC.kaartGroep; if(DOC.data.demo){ melding('In de demo kun je geen codes maken.'); return }
   if(!confirm('Een extra code maken voor groep '+g+'?')) return;
   try{ const j=await api('extracode',{docentcode:DOC.code,groep:g}); melding('Nieuwe code voor groep '+g+', nummer '+j.nr+': <b>'+esc(j.code)+'</b>',12000); docCodes() }catch(e){ melding(esc(e.message)) } }
@@ -5815,7 +5819,8 @@ SCHERMEN.codekaarten=function(){
    <div class="nivkeuze klassen">${groepen.map(x=>`<button class="${x===g?'aan':''}" onclick="DOC.kaartGroep=${x};go('codekaarten')">Groep ${x}</button>`).join('')}</div>
    <div class="kaart" style="margin:14px 0"><p style="margin-top:0">Print de kaartjes, knip ze los en schrijf op elk kaartje de naam van de leerling. Houd ook zelf een lijst bij van naam en nummer. <b>Die lijst blijft op school</b>: de app kent alleen de nummers. Geef een kaartje pas als het toestemmingsstrookje van de ouders binnen is.</p>
    <div class="voet" style="justify-content:flex-start;margin-top:0"><button class="knop" onclick="window.print()">Afdrukken</button><button class="knop zacht" onclick="docExtraCode()">Extra code voor groep ${g}</button></div></div></div>
-   <div class="kaartjes">${lijst.map(x=>`<div class="codekaartje"><div class="ck-kop">${SCHOOLTHEMAS[pl.prefix]?`<img class="ck-logo" src="${SCHOOLTHEMAS[pl.prefix].logo}" alt="">`:''}<b>Rekenen op <span>Niveau</span></b><small>${esc(pl.school||'')}</small></div>
+   ${DOC.codesOpPapier?`<div class="kaart geenprint"><p style="margin-top:0"><b>De kaartjes van uw groep zitten in de envelop.</b> De codes zelf staan niet op de server, alleen een onherkenbare versie ervan. Daarom kunt u ze hier niet opnieuw afdrukken.</p><p>Kaartje kwijt? Open de leerling in het klassenoverzicht en kies <b>Nieuwe code</b>. Nieuwe leerling? Kies <b>Extra code</b>.</p><p class="zacht klein" style="margin-bottom:0">Nummers in gebruik: ${lijst.filter(x=>x.status==='in gebruik').map(x=>x.nr).join(', ')||'nog geen'}.</p></div>`:''}
+   <div class="kaartjes">${DOC.codesOpPapier?'':lijst.map(x=>`<div class="codekaartje"><div class="ck-kop">${SCHOOLTHEMAS[pl.prefix]?`<img class="ck-logo" src="${SCHOOLTHEMAS[pl.prefix].logo}" alt="">`:''}<b>Rekenen op <span>Niveau</span></b><small>${esc(pl.school||'')}</small></div>
     <div class="ck-nr">Groep ${x.groep} · nummer ${x.nr}</div><div class="ck-code">${esc(x.code)}</div>
     <div class="ck-naam">Naam: </div>
     <div class="ck-uitleg">Ga naar <b>${esc(link.replace(/^https?:\/\//,''))}</b> en vul deze code in. Tip: zet de app op je beginscherm. Bewaar dit kaartje goed en laat niemand anders je code gebruiken.</div></div>`).join('')}</div>`;
@@ -5827,6 +5832,16 @@ async function masterIn(code,auto){
   if(!serverModus()) return go(DEV?'dev':'docentLogin');
   try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; go('docent') }
   catch(e){ go(DEV?'dev':'docentLogin'); melding((DEV?'Ontwikkelaarsmodus staat aan. ':'')+'Docentendashboard: '+esc(e.message)+' (zet MASTER_CODE in de scripteigenschappen van de server).') }
+}
+// kleine samenvatting van deze leerling, alleen getallen (scholenplatform: klassenoverzicht en kwaliteitsdashboard)
+// directie of intern begeleider (kwaliteitscode): door naar het kwaliteitsdashboard; de code gaat mee voor dit tabblad
+function naarKwaliteit(){ try{ sessionStorage.setItem('opn-kwaliteitscode',DOC.code) }catch(e){} location.href='/kwaliteit/' }
+function samenvattingRij(){
+  const w=[0,1,2,3].reduce((s,i)=>s+((S.week||{})[weekId(new Date(Date.now()-i*7*864e5))]||0),0);
+  return {'Huidig niveau':S.niv||'','Startniveau':S.plaatsing?S.plaatsing.niv:'','Hoogst ontgrendeld':S.max||'','Oefentijd totaal (min)':Math.round((S.tijd||0)/60),
+    'Oefentijd deze week (min)':Math.round(((S.week||{})[weekId()]||0)/60),'Oefentijd 4 weken (min)':Math.round(w/60),'Opgaven gemaakt':S.aantal||0,
+    'Getallen %':S.niv?domB(S.niv,'G'):'','Verhoudingen %':S.niv?domB(S.niv,'V'):'','Meten en meetkunde %':S.niv?domB(S.niv,'M'):'','Verbanden %':S.niv?domB(S.niv,'B'):'',
+    'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length};
 }
 function docentLokaal(){
   if(!S||!S.naam){ melding('Er staat geen leerling op dit apparaat.'); return }
@@ -5843,7 +5858,7 @@ SCHERMEN.docent=function(){
   const pc=v=>v===''||v==null?'<td class="zacht">–</td>':`<td><span class="pctcel ${v>=80?'hoog':v<50?'laag':''}">${v}%</span></td>`;
   const perNiv={}; ll.forEach(l=>{ const n=l['Huidig niveau']||0; perNiv[n]=(perNiv[n]||0)+1 });
   const inst=DOC.klas&&d.klasinst?d.klasinst[DOC.klas]:null;
-  const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>Pilot ${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. <button class="knop klein" onclick="docCodes()">Codekaartjes</button></div>`:'';
+  const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>Pilot ${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. ${d.rol==='kwaliteit'?`<button class="knop klein" onclick="naarKwaliteit()">Kwaliteitsdashboard</button>`:`<button class="knop klein" onclick="docCodes()">Codekaartjes</button>`}</div>`:'';
   return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">IEP</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    ${pb}
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>

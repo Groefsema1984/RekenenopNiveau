@@ -201,3 +201,9 @@ details.typenaanbod{background:color-mix(in srgb,var(--oranje) 14%,var(--kaart))
 /* dyslexiemodus en dyscalculiemodus per kind */
 details.steun{border:1px solid var(--lijn);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--bg)}details.steun summary{cursor:pointer;min-height:32px;display:list-item}details.steun[open] summary{margin-bottom:6px}
 details.steun .steunblok{margin:8px 0}details.steun input[type=checkbox]{width:22px;height:22px;accent-color:var(--knop,#F28C28)}details.steun ul{margin:4px 0 0 22px;padding:0}
+/* beheer: codebladen voor een school (kwaliteitscode, per groep docentcode + naamlijst + kaartjes); elk blad op een eigen pagina */
+.codeblad h2{font-size:18px}
+.naamlijst{width:100%;border-collapse:collapse;margin-top:8px}
+.naamlijst th,.naamlijst td{border:1px solid var(--lijn);padding:6px 8px;text-align:left;height:26px}
+.naamlijst td:nth-child(odd),.naamlijst th:nth-child(odd){width:44px}
+@media print{body.afdrukcodes #dash>:not(#codesUit){display:none!important}body.afdrukcodes .codeblad{break-after:page}.naamlijst td{height:22px}}
