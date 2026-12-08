@@ -6,7 +6,7 @@ const BOUW = '/*BOUW*/';
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
 const SCHOLENPLATFORM = 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/school?app=rekenen';
-const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:SCHOLENPLATFORM } };   // pad = eigen adres: …/dekerkuil/
+const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:SCHOLENPLATFORM }, VB: { school:'Uw school', pad:'uwschool', url:'' } };   // VB = voorbeeldschool voor folders, alleen demo   // pad = eigen adres: …/dekerkuil/
 function pilotVan(code){ const m=String(code||'').toUpperCase().replace(/[^A-Z0-9:]/g,'').match(/^([A-Z]{2})/); return m&&PILOTS[m[1]]?Object.assign({prefix:m[1]},PILOTS[m[1]]):null }
 // school uit de link (?school=KU) of eerder op dit apparaat onthouden: dan toont de app alleen het inloggen met een kaartje.
 // Een koppellink van een ouder (?koppel=…) is thuisgebruik: dan vergeten we een eerder onthouden school (bijvoorbeeld van een demo).

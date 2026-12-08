@@ -114,19 +114,19 @@ pilotWelkom(){
   return `<section class="foto held pilotheld"><div class="in"><div>
     <span class="eyebrow">Rekenen op Niveau · ${esc(pilotSchool())}</span>
     <h1>${t&&t.welkom?esc(t.welkom):'Welkom bij de rekenpilot'}</h1>
-    <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p>${demoFilmKnop()}</div>${schoolLogo('heldlogo')}</div></section>
+    <p>${t&&t.voorbeeld?'Je oefent met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg. Probeer het met de code <b>DEMO</b>.':'Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.'}</p>${demoFilmKnop()}</div>${schoolLogo('heldlogo')}</div></section>
    <div class="wrap" style="max-width:680px"><div class="kaart pilotkaart">
     <span class="eyebrow" style="color:var(--knop)">Inloggen</span><h3 style="margin:6px 0 0">Log in met je kaartje</h3>
-    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-ABCDE-FGHJK" style="font-size:22px;letter-spacing:.06em">
+    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="${t&&t.voorbeeld?'DEMO':'KU-ABCDE-FGHJK'}" style="font-size:22px;letter-spacing:.06em">
     <label class="label" for="pNaam">Je voornaam <span class="zacht">(blijft alleen op deze computer)</span></label><input type="text" id="pNaam" autocomplete="off" maxlength="30">
-    <div class="pilotuitleg"><b>Zo werkt de pilot</b><ul>
+    <div class="pilotuitleg"><b>${t&&t.voorbeeld?'Zo werkt het':'Zo werkt de pilot'}</b><ul>
      <li>Je oefent met rekenen op jouw niveau.</li>
      <li>Je juf of meester ziet hoe het gaat, aan je nummer. Je naam staat er niet bij.</li>
      <li>Je naam gaat niet over internet. Alleen je code en wat je oefent.</li>
-     <li>Na de pilot wordt alles gewist.</li>
-     <li>Wil je stoppen? Dat mag altijd. Zeg het tegen je juf of meester.</li></ul>
-     <a href="#" onclick="go('pilotInfo');return false">Meer lezen (voor ouders)</a></div>
-    <label class="toevink"><input type="checkbox" id="pToe"> Mijn ouder of verzorger weet dat ik meedoe aan de pilot.</label>
+     ${t&&t.voorbeeld?'':`<li>Na de pilot wordt alles gewist.</li>
+     <li>Wil je stoppen? Dat mag altijd. Zeg het tegen je juf of meester.</li>`}</ul>
+     ${t&&t.voorbeeld?'':`<a href="#" onclick="go('pilotInfo');return false">Meer lezen (voor ouders)</a>`}</div>
+    <label class="toevink"><input type="checkbox" id="pToe"> ${t&&t.voorbeeld?'Mijn ouder of verzorger weet dat ik hiermee oefen.':'Mijn ouder of verzorger weet dat ik meedoe aan de pilot.'}</label>
     <div class="voet"><button class="knop vol groot" id="pStart" onclick="pilotStart()">Start</button></div></div>
     <p class="zacht mid klein" style="margin-top:18px">Kaartje kwijt? Vraag je juf of meester om een nieuwe code.${SCHOOL?' · <a href="#" onclick="go(\'docentLogin\');return false">Ik ben leerkracht</a>':' · <a href="#" onclick="go(\'inloggen\');return false">Terug</a>'}</p>${installLink()}</div>${VOET()}`;
 },

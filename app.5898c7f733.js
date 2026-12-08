@@ -185,12 +185,12 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '0219012ea2';
+const BOUW = '5898c7f733';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
 const SCHOLENPLATFORM = 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/school?app=rekenen';
-const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:SCHOLENPLATFORM } };   // pad = eigen adres: …/dekerkuil/
+const PILOTS = { KU: { school:'Kindcentrum De Kerkuil', pad:'dekerkuil', url:SCHOLENPLATFORM }, VB: { school:'Uw school', pad:'uwschool', url:'' } };   // VB = voorbeeldschool voor folders, alleen demo   // pad = eigen adres: …/dekerkuil/
 function pilotVan(code){ const m=String(code||'').toUpperCase().replace(/[^A-Z0-9:]/g,'').match(/^([A-Z]{2})/); return m&&PILOTS[m[1]]?Object.assign({prefix:m[1]},PILOTS[m[1]]):null }
 // school uit de link (?school=KU) of eerder op dit apparaat onthouden: dan toont de app alleen het inloggen met een kaartje.
 // Een koppellink van een ouder (?koppel=…) is thuisgebruik: dan vergeten we een eerder onthouden school (bijvoorbeeld van een demo).
@@ -544,6 +544,17 @@ const SCHOOLTHEMAS = {
     donker: ['#7d1a6c', '#4e7a0f', '#0b6f93', '#a85f00'],                // dezelfde kleuren, donker genoeg voor tekst
     achtergrond: '#f8f4f8',
     welkom: 'Rekenen met de Kerkuil'
+  },
+  // Voorbeeldschool voor folders en promotie (rekenenopniveau.nl/uwschool, code DEMO): laat zien hoe een school
+  // er in de eigen huisstijl uitziet, zonder echte schoolnaam. Geen pilot: alleen de demo werkt.
+  VB: {
+    naam: 'Uw school', kort: 'uw school', pad: 'uwschool', voorbeeld: true,
+    logo: 'uwschool/logo.png', logoAlt: 'Voorbeeldlogo van een school',
+    hoofd: '#1F6F5C', hoofdDonker: '#185747',                            // groen: 6,4:1 en 8,4:1 op wit
+    palet: ['#1F6F5C', '#E0A526', '#3C8DBC', '#D9534F'],
+    donker: ['#185747', '#7A5600', '#1F5F86', '#A8322E'],
+    achtergrond: '#F3F7F5',
+    welkom: 'Rekenen op onze school'
   }
 };
 function actiefSchoolthema(){
@@ -4307,19 +4318,19 @@ pilotWelkom(){
   return `<section class="foto held pilotheld"><div class="in"><div>
     <span class="eyebrow">Rekenen op Niveau · ${esc(pilotSchool())}</span>
     <h1>${t&&t.welkom?esc(t.welkom):'Welkom bij de rekenpilot'}</h1>
-    <p>Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.</p>${demoFilmKnop()}</div>${schoolLogo('heldlogo')}</div></section>
+    <p>${t&&t.voorbeeld?'Je oefent met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg. Probeer het met de code <b>DEMO</b>.':'Je oefent een paar maanden met rekenen, precies op jouw niveau. Je begint met een korte instaptoets. Bij elke fout krijg je uitleg.'}</p>${demoFilmKnop()}</div>${schoolLogo('heldlogo')}</div></section>
    <div class="wrap" style="max-width:680px"><div class="kaart pilotkaart">
     <span class="eyebrow" style="color:var(--knop)">Inloggen</span><h3 style="margin:6px 0 0">Log in met je kaartje</h3>
-    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KU-ABCDE-FGHJK" style="font-size:22px;letter-spacing:.06em">
+    <label class="label" for="pCode">Inlogcode (staat op je kaartje)</label><input type="text" id="pCode" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="${t&&t.voorbeeld?'DEMO':'KU-ABCDE-FGHJK'}" style="font-size:22px;letter-spacing:.06em">
     <label class="label" for="pNaam">Je voornaam <span class="zacht">(blijft alleen op deze computer)</span></label><input type="text" id="pNaam" autocomplete="off" maxlength="30">
-    <div class="pilotuitleg"><b>Zo werkt de pilot</b><ul>
+    <div class="pilotuitleg"><b>${t&&t.voorbeeld?'Zo werkt het':'Zo werkt de pilot'}</b><ul>
      <li>Je oefent met rekenen op jouw niveau.</li>
      <li>Je juf of meester ziet hoe het gaat, aan je nummer. Je naam staat er niet bij.</li>
      <li>Je naam gaat niet over internet. Alleen je code en wat je oefent.</li>
-     <li>Na de pilot wordt alles gewist.</li>
-     <li>Wil je stoppen? Dat mag altijd. Zeg het tegen je juf of meester.</li></ul>
-     <a href="#" onclick="go('pilotInfo');return false">Meer lezen (voor ouders)</a></div>
-    <label class="toevink"><input type="checkbox" id="pToe"> Mijn ouder of verzorger weet dat ik meedoe aan de pilot.</label>
+     ${t&&t.voorbeeld?'':`<li>Na de pilot wordt alles gewist.</li>
+     <li>Wil je stoppen? Dat mag altijd. Zeg het tegen je juf of meester.</li>`}</ul>
+     ${t&&t.voorbeeld?'':`<a href="#" onclick="go('pilotInfo');return false">Meer lezen (voor ouders)</a>`}</div>
+    <label class="toevink"><input type="checkbox" id="pToe"> ${t&&t.voorbeeld?'Mijn ouder of verzorger weet dat ik hiermee oefen.':'Mijn ouder of verzorger weet dat ik meedoe aan de pilot.'}</label>
     <div class="voet"><button class="knop vol groot" id="pStart" onclick="pilotStart()">Start</button></div></div>
     <p class="zacht mid klein" style="margin-top:18px">Kaartje kwijt? Vraag je juf of meester om een nieuwe code.${SCHOOL?' · <a href="#" onclick="go(\'docentLogin\');return false">Ik ben leerkracht</a>':' · <a href="#" onclick="go(\'inloggen\');return false">Terug</a>'}</p>${installLink()}</div>${VOET()}`;
 },
@@ -5793,10 +5804,10 @@ function docentDemo(){
   const t=PILOT_TEKENS_DEMO, kc=()=>Array.from({length:4},()=>t[Math.floor(rnd()*t.length)]).join('');
   kl.forEach(k=>{ const g=+k.split(' ')[1]; for(let i=1;i<=26;i++){ const nr=String(i).padStart(2,'0'), niv=Math.max(1,Math.min(8,g-2+Math.round((rnd()-.45)*3))), pc=()=>Math.round(25+rnd()*72);
     const sig=rnd()<.12?[{tijd:Date.now()-36e5,tekst:'vastgelopen · Niveau '+niv+' · 30% goed'}]:[];
-    L.push({'Leerling-ID':`G${g}-${nr}`,'Naam':`Groep ${g} nr ${nr}`,'Klas':k,'Herstelcode':`KU-${kc()}-${kc()}`,'Laatst gezien':Date.now()-Math.floor(rnd()*6)*864e5-Math.floor(rnd()*8)*36e5,'Huidig niveau':niv,'Hoogst ontgrendeld':niv,
+    L.push({'Leerling-ID':`G${g}-${nr}`,'Naam':`Groep ${g} nr ${nr}`,'Klas':k,'Herstelcode':`${SCHOOL||'KU'}-${kc()}-${kc()}`,'Laatst gezien':Date.now()-Math.floor(rnd()*6)*864e5-Math.floor(rnd()*8)*36e5,'Huidig niveau':niv,'Hoogst ontgrendeld':niv,
       'Oefentijd totaal (min)':Math.round(60+rnd()*400),'Oefentijd deze week (min)':Math.round(rnd()*75),'Opgaven gemaakt':Math.round(40+rnd()*700),'Getallen %':pc(),'Verhoudingen %':pc(),'Meten en meetkunde %':pc(),'Verbanden %':pc(),
       'Open fouten':Math.round(rnd()*12),'Zeker én fout (open)':Math.round(rnd()*4),'Toetsen geslaagd':Math.round(rnd()*2),Signalen:sig}); const l=L[L.length-1], ie=demoIep(l); if(ie.length) l.IEP=ie[ie.length-1] } });
-  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; go('docent');
+  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; go('docent');
 }
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function demoCodes(){ return {codes:DOC.data.leerlingen.map(l=>({code:l.Herstelcode,groep:+l.Klas.split(' ')[1],nr:+l['Leerling-ID'].slice(-2),status:'in gebruik',id:l['Leerling-ID']})),pilot:DOC.data.pilot} }
@@ -5858,7 +5869,7 @@ SCHERMEN.docent=function(){
   const pc=v=>v===''||v==null?'<td class="zacht">–</td>':`<td><span class="pctcel ${v>=80?'hoog':v<50?'laag':''}">${v}%</span></td>`;
   const perNiv={}; ll.forEach(l=>{ const n=l['Huidig niveau']||0; perNiv[n]=(perNiv[n]||0)+1 });
   const inst=DOC.klas&&d.klasinst?d.klasinst[DOC.klas]:null;
-  const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>Pilot ${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. ${d.rol==='kwaliteit'?`<button class="knop klein" onclick="naarKwaliteit()">Kwaliteitsdashboard</button>`:`<button class="knop klein" onclick="docCodes()">Codekaartjes</button>`}</div>`:'';
+  const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>${SCHOOLTHEMAS[SCHOOL]&&SCHOOLTHEMAS[SCHOOL].voorbeeld?'':'Pilot '}${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. ${d.rol==='kwaliteit'?`<button class="knop klein" onclick="naarKwaliteit()">Kwaliteitsdashboard</button>`:`<button class="knop klein" onclick="docCodes()">Codekaartjes</button>`}</div>`:'';
   return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">IEP</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    ${pb}
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
@@ -6861,7 +6872,7 @@ window.addEventListener('popstate', e => {
 // elk met een cirkel per onderdeel. Welke vakken open staan, bepaalt de school (SCHIL_SCHOLEN). In de pilot van
 // De Kerkuil staat alleen Rekenen open; de andere vakken zijn zichtbaar met een slotje en een korte uitleg.
 // Op de gewone site (zonder school) verandert er niets: daar blijft het Rekenen-dashboard het beginscherm.
-const SCHIL_SCHOLEN = { KU: { open: ['rekenen'] } };
+const SCHIL_SCHOLEN = { KU: { open: ['rekenen'] }, VB: { open: ['rekenen'] } };
 // Een vak openzetten voor een school (bijvoorbeeld Topo in de weken voor de topotoets): naam toevoegen aan 'open'.
 const SCHIL_VAKKEN = [
   { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢',
@@ -6914,7 +6925,7 @@ function schilDicht(id){
   const d = document.createElement('div'); d.id = 'schildlg'; d.className = 'schildlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'schildlgkop');
   d.innerHTML = `<div class="schildlgin"><img class="schilic groot" src="huisstijl/logo/vak/${v ? v.id : 'rekenen'}.svg" alt="" width="72" height="72">
     <h2 id="schildlgkop">${esc(v ? v.naam : 'Dit vak')} staat nog niet open</h2>
-    <p>In de pilot van ${esc(t ? t.kort : 'jouw school')} oefen je met <b>Rekenen</b>. De andere vakken staan nog dicht.</p>
+    <p>${t && t.voorbeeld ? 'In dit voorbeeld oefen je met <b>Rekenen</b>. Welke vakken openstaan, kiest de school.' : `In de pilot van ${esc(t ? t.kort : 'jouw school')} oefen je met <b>Rekenen</b>. De andere vakken staan nog dicht.`}</p>
     <p class="zacht">Voor ouders: wilt u thuis ook ${esc(v ? v.naam : 'dit vak')} en de andere vakken gebruiken? Dat kan met de volledige app van Op Niveau, via <b>op-niveau.nl</b>.</p>
     <div class="voet" style="justify-content:center"><button class="knop" onclick="schilSluit()">Terug naar mijn vakken</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });

@@ -19,6 +19,17 @@ const SCHOOLTHEMAS = {
     donker: ['#7d1a6c', '#4e7a0f', '#0b6f93', '#a85f00'],                // dezelfde kleuren, donker genoeg voor tekst
     achtergrond: '#f8f4f8',
     welkom: 'Rekenen met de Kerkuil'
+  },
+  // Voorbeeldschool voor folders en promotie (rekenenopniveau.nl/uwschool, code DEMO): laat zien hoe een school
+  // er in de eigen huisstijl uitziet, zonder echte schoolnaam. Geen pilot: alleen de demo werkt.
+  VB: {
+    naam: 'Uw school', kort: 'uw school', pad: 'uwschool', voorbeeld: true,
+    logo: 'uwschool/logo.png', logoAlt: 'Voorbeeldlogo van een school',
+    hoofd: '#1F6F5C', hoofdDonker: '#185747',                            // groen: 6,4:1 en 8,4:1 op wit
+    palet: ['#1F6F5C', '#E0A526', '#3C8DBC', '#D9534F'],
+    donker: ['#185747', '#7A5600', '#1F5F86', '#A8322E'],
+    achtergrond: '#F3F7F5',
+    welkom: 'Rekenen op onze school'
   }
 };
 function actiefSchoolthema(){
