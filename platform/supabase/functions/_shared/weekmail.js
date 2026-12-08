@@ -8,7 +8,7 @@
 
 import { PAKKETTEN, EXTRA, schoonExtra, toegang, hmac, gelijk } from './regels.js';
 
-export const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', woordjes: 'Woordjes op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
+export const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', woordjes: 'Woordjes op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau' };
 const DAG_MS = 864e5;
 export const VOORBEELD_ADRES = 'info@op-niveau.nl';
 
