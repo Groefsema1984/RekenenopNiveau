@@ -2,7 +2,7 @@
 // Draaien: npm install --no-save @electric-sql/pglite@0.2.17 && node platform/tests/platformtest.mjs
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
-import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG } from '../supabase/functions/_shared/handlers.js';
+import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
 import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
@@ -682,6 +682,26 @@ async function proefMet(rekening) {
 // remmen
 for (let i = 0; i < 6; i++) await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1');
 ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 429, 'hooguit 5 nieuwe accounts per uur per adres');
+
+// voorleesstem Aoede: elke zin één keer opnemen, daarna hetzelfde bestand; niets over het kind; kostenrem per dag
+{ const OPN = []; deps.spreek = async ({ t, taal, stem }) => { OPN.push({ t, taal, stem }); return new Uint8Array([1, 2, 3]); };
+  const BEWAARD = {}; deps.bewaarStem = async (pad, mp3) => { BEWAARD[pad] = mp3.length; }; deps.stemUrl = pad => 'https://x.supabase.co/storage/v1/object/public/stem/' + pad;
+  const stemF = stemHandler(deps);
+  const stem = async (body, ipadres = '10.0.3.1', origin = 'https://rekenenopniveau.nl') => { const r = await stemF(new Request('https://x.supabase.co/functions/v1/stem', { method: 'POST', headers: { origin, 'content-type': 'text/plain;charset=utf-8', 'x-forwarded-for': ipadres }, body: JSON.stringify(body) })); return Object.assign({ http: r.status }, await r.json()); };
+  const a = await stem({ t: 'Hoeveel is  7 keer 8?', taal: 'nl' });
+  ok(a.ok && /\/stem\/nl\/[0-9a-f]{32}\.mp3$/.test(a.url) && OPN.length === 1 && OPN[0].stem === 'nl-NL-Chirp3-HD-Aoede' && OPN[0].t === 'Hoeveel is 7 keer 8?', 'stem: zin opgenomen met Aoede (Nederlands) en bewaard');
+  const b = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' }, '10.0.3.2');
+  ok(b.ok && b.url === a.url && OPN.length === 1, 'stem: dezelfde zin wordt niet opnieuw opgenomen');
+  const e = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'en' });
+  ok(e.ok && e.url !== a.url && OPN[1].stem === 'en-GB-Chirp3-HD-Aoede', 'stem: Engels apart, met de Britse stem');
+  ok((await stem({ t: 'x'.repeat(301), taal: 'nl' })).http === 400 && (await stem({ t: 'hoi', taal: 'de' })).http === 400 && (await stem({ t: '   ', taal: 'nl' })).http === 400, 'stem: te lange tekst, andere taal of lege tekst geweigerd');
+  ok((await stem({ t: 'hoi', taal: 'nl' }, '10.0.3.9', 'https://kwaadaardig.example')).http === 403, 'stem: alleen vanaf de eigen sites');
+  ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' }, '10.0.3.9', 'https://raw.githack.com')).ok, 'stem: ook vanaf de testlinks');
+  const rij = await q('select * from prive.stem'); ok(rij.length === 2 && Object.keys(rij[0]).sort().join() === 'gemaakt,sleutel,taal,tekens', 'stem: alleen sleutel, taal, aantal tekens en tijd bewaard (geen tekst, niets over het kind)');
+  await q("insert into prive.stem (sleutel, taal, tekens) values ('vol', 'nl', $1)", [STEM_TEKENS_PER_DAG]);
+  const v = await stem({ t: 'Een nieuwe zin.', taal: 'nl' }); ok(v.http === 429 && v.fout === 'vol' && OPN.length === 2, 'stem: kostenrem per dag vol, dan geen nieuwe opnames');
+  ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' })).ok, 'stem: bestaande zinnen blijven werken als de rem vol is');
+  await q("delete from prive.stem where sleutel = 'vol'"); }
 
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);

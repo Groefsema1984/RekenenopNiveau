@@ -3,6 +3,7 @@
 # Nodig (Settings > Secrets and variables > Actions):
 #   SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SUPABASE_DB_PASSWORD,
 #   MOLLIE_API_KEY (eerst test_…, bij lancering live_…), EMAIL_HASH_SLEUTEL (lange willekeurige tekst)
+#   GOOGLE_TTS_KEY (optioneel; voorleesstem Aoede via Google Cloud Text-to-Speech)
 #   ANTHROPIC_API_KEY (optioneel; nodig om in Woordjes op Niveau een foto van een woordenlijst te laten lezen)
 # Variabelen (tab Variables) zijn optioneel: SITE_URL, APP_REKENEN_URL, APP_TAAL_URL, APP_WOORDJES_URL, APP_ENGELS_URL, APP_GESCHIEDENIS_URL, APP_TOPO_URL, APP_VERKEER_URL, APP_TYPEN_URL, APP_NATUUR_URL, APP_BURGERSCHAP_URL, WOORDJES_MODEL, TOEGESTANE_ORIGINS
 # hebben hieronder de eigen domeinen als standaard.
@@ -55,6 +56,7 @@ jobs:
           EMAIL_HASH_SLEUTEL: ${{ secrets.EMAIL_HASH_SLEUTEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           POSTMARK_TOKEN: ${{ secrets.POSTMARK_TOKEN }}
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
           APP_WOORDJES_URL: ${{ vars.APP_WOORDJES_URL || 'https://groefsema1984.github.io/WoordjesopNiveau/' }}
           WOORDJES_MODEL: ${{ vars.WOORDJES_MODEL || 'claude-opus-5-5' }}
           SITE_URL: ${{ vars.SITE_URL || 'https://op-niveau.nl' }}
@@ -77,6 +79,8 @@ jobs:
           if [ -n "$ANTHROPIC_API_KEY" ]; then paren+=("ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY"); else echo "::warning::ANTHROPIC_API_KEY ontbreekt nog: Woordjes op Niveau leest foto's dan alleen in de browser"; fi
           # zonder Postmark-sleutel gaat er geen weekoverzicht de deur uit
           if [ -n "$POSTMARK_TOKEN" ]; then paren+=("POSTMARK_TOKEN=$POSTMARK_TOKEN"); else echo "::warning::POSTMARK_TOKEN ontbreekt nog: het weekoverzicht voor ouders wordt niet verstuurd"; fi
+          # zonder Google-sleutel lezen de apps voor met de stem van het apparaat (geen Aoede)
+          if [ -n "$GOOGLE_TTS_KEY" ]; then paren+=("GOOGLE_TTS_KEY=$GOOGLE_TTS_KEY"); else echo "::warning::GOOGLE_TTS_KEY ontbreekt nog: voorlezen gaat dan met de stem van het apparaat"; fi
           if supabase secrets set --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
           supabase secrets set "${doel[@]}" "${paren[@]}"
       - name: Serverfuncties uitrollen
@@ -84,4 +88,4 @@ jobs:
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           if supabase functions deploy --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
-          supabase functions deploy ouder app mollie-webhook woordjes weekmail school "${doel[@]}"
+          supabase functions deploy ouder app mollie-webhook woordjes weekmail school stem "${doel[@]}"
