@@ -65,7 +65,7 @@ export const AANKOPEN = {
 // Staffel (Sander 4-12, Engels erbij 7-12): Rekenen, Taal, Topo en Engels in elke combinatie, per kind.
 // 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44, 4 apps €8,95 per maand. Per jaar zijn 4 apps vanzelf Compleet (€49).
 // Andere apps (Woordjes, Geschiedenis, ...) komen er los bij voor hun eigen prijs.
-// Begrijpend Lezen erbij (Sander 7-12: telt als vak): 5 apps per maand ook €8,95, per jaar Compleet €49. (prijs nog te bevestigen)
+// Begrijpend Lezen erbij (Sander 7-12: telt als vak): 5 apps per maand ook €8,95, per jaar Compleet €49. Sander koos dit 8-12.
 export const STAFFEL = {
   apps: ['rekenen', 'taal', 'topo', 'engels', 'lezen'],
   maand: ['3.95', '5.95', '7.45', '8.95', '8.95'],
