@@ -434,7 +434,7 @@ async function koppel(kind, app) {
     const tot = j.verloopt || Date.now() + 15 * 60e3;
     const tik = () => {
       const s = Math.max(0, Math.round((tot - Date.now()) / 1000));
-      if (s > 0) { $('#kpGeldig').textContent = `Deze code werkt één keer en is nog ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} minuten geldig.`; $('#kpNieuw').textContent = 'Andere code maken'; return; }
+      if (s > 0) { $('#kpGeldig').textContent = s > 3600 ? `Deze code werkt één keer en is geldig tot ${new Date(tot).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}.` : `Deze code werkt één keer en is nog ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} minuten geldig.`; $('#kpNieuw').textContent = 'Andere code maken'; return; }
       clearInterval(klok); $('#kpCode').classList.add('verlopen');
       $('#kpGeldig').textContent = 'Deze code is verlopen. Geen probleem: maak een nieuwe code en typ die in op het apparaat van uw kind.';
       $('#kpNieuw').textContent = 'Nieuwe code maken';
