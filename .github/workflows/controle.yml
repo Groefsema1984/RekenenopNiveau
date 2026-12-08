@@ -57,6 +57,7 @@ jobs:
           node tools/steuntest.js
           node tools/pilotapptest.js
           node tools/thematest.js
+          node tools/kwaliteittest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/werkbladtest.js
