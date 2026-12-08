@@ -18,7 +18,7 @@ var OP_NIVEAU_SOCIAAL = [
 ];
 
 var OP_NIVEAU_WINKELS = {
-  ios: '',       // https://apps.apple.com/nl/app/id6844096679 (in de EU zichtbaar na de controle van de handelaarsgegevens door Apple)
+  ios: 'https://apps.apple.com/nl/app/id6844096679',
   android: ''    // https://play.google.com/store/apps/details?id=nl.opniveau.app (na goedkeuring door Google)
 };
 
