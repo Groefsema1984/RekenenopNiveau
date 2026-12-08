@@ -994,3 +994,37 @@ async function termijnBetaling(deps, p, nu) {
     }
   });
 }
+
+// ---------------------------------------------------------------------------
+// stem: voorlezen met de stem Aoede (Google Chirp 3 HD) in alle apps
+// ---------------------------------------------------------------------------
+// De app stuurt alleen de tekst van een zin en de taal: geen id, geen code, niets over het kind.
+// Elke zin wordt één keer opgenomen en als mp3 bewaard; daarna krijgt iedereen hetzelfde bestand.
+// Kostenrem: per dag hooguit STEM_TEKENS_PER_DAG nieuwe tekens (zo blijft het binnen het gratis deel van Google,
+// 1 miljoen tekens per maand). Is de rem vol, dan leest de app voor met de stem van het apparaat.
+export const STEM_TEKENS_PER_DAG = 30000;
+export const STEM_MAX_TEKENS = 300;
+export const STEMMEN = { nl: 'nl-NL-Chirp3-HD-Aoede', en: 'en-GB-Chirp3-HD-Aoede' };
+export function schoneZin(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); }
+export async function stemSleutel(taal, t) { return (await sha256(taal + '|' + STEMMEN[taal] + '|' + t)).slice(0, 32); }
+// testlinks van de apps (raw.githack.com) mogen de stem ook gebruiken: daar luistert Sander vóór iets live gaat
+export const STEM_TEST_ORIGINS = ['https://raw.githack.com'];
+export function stemHandler(deps) {
+  const d2 = Object.assign({}, deps, { cfg: Object.assign({}, deps.cfg, { origins: (deps.cfg.origins || []).concat(STEM_TEST_ORIGINS) }) });
+  return req => veilig(req, d2, async () => {
+    const d = await leesJson(req, 4000);
+    const taal = d.taal === 'en' ? 'en' : d.taal === 'nl' ? 'nl' : '';
+    const t = schoneZin(d.t);
+    if (!taal || !t || t.length > STEM_MAX_TEKENS || !/[\p{L}\p{N}]/u.test(t)) throw new Fout('Deze tekst lees ik niet voor.');
+    const q = deps.db.q;
+    const sleutel = await stemSleutel(taal, t), pad = taal + '/' + sleutel + '.mp3';
+    if ((await q('select 1 from prive.stem where sleutel = $1', [sleutel])).length) return { url: deps.stemUrl(pad) };
+    await rem(q, 'stem:' + ip(req), 600, 60);   // nieuwe zinnen per apparaat/netwerk per uur
+    const r = await q("select coalesce(sum(tekens), 0)::int as n from prive.stem where gemaakt > now() - interval '1 day'");
+    if (r[0].n + t.length > STEM_TEKENS_PER_DAG) throw new Fout('vol', 429);
+    const mp3 = await deps.spreek({ t, taal, stem: STEMMEN[taal] });   // gewoon tempo; de app speelt rustiger af voor jonge kinderen
+    await deps.bewaarStem(pad, mp3);
+    await q('insert into prive.stem (sleutel, taal, tekens) values ($1, $2, $3) on conflict (sleutel) do nothing', [sleutel, taal, t.length]);
+    return { url: deps.stemUrl(pad) };
+  });
+}

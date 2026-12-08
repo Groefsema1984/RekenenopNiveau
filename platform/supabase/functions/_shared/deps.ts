@@ -80,6 +80,22 @@ export function maakDeps() {
       const tekst = (r.content || []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');
       return JSON.parse(tekst || '{}');
     },
+    // voorleesstem Aoede (Google Cloud Text-to-Speech, Chirp 3 HD). Alleen de tekst gaat naar Google.
+    async spreek({ t, taal, stem }: { t: string; taal: string; stem: string }) {
+      const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', { method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': env('GOOGLE_TTS_KEY') },
+        body: JSON.stringify({ input: { text: t }, voice: { languageCode: taal === 'en' ? 'en-GB' : 'nl-NL', name: stem }, audioConfig: { audioEncoding: 'MP3', sampleRateHertz: 24000 } }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.audioContent) throw new Error('Google-stem ' + r.status + ': ' + ((j.error && j.error.message) || ''));
+      return Uint8Array.from(atob(j.audioContent), c => c.charCodeAt(0));
+    },
+    async bewaarStem(pad: string, mp3: Uint8Array) {
+      const sleutel = env('SUPABASE_SERVICE_ROLE_KEY');
+      const r = await fetch(supabaseUrl + '/storage/v1/object/stem/' + pad, { method: 'POST',
+        headers: { Authorization: 'Bearer ' + sleutel, apikey: sleutel, 'Content-Type': 'audio/mpeg', 'x-upsert': 'true', 'Cache-Control': 'max-age=31536000' }, body: mp3 });
+      if (!r.ok) throw new Error('Stem bewaren lukte niet (' + r.status + ')');
+    },
+    stemUrl: (pad: string) => supabaseUrl + '/storage/v1/object/public/stem/' + pad,
     // weekoverzicht voor ouders via Postmark (stroom 'broadcast', met afmeldknop in Gmail/Outlook)
     async stuurMail({ naar, onderwerp, html, tekst, uitLink }: { naar: string; onderwerp: string; html: string; tekst: string; uitLink: string }) {
       const r = await fetch('https://api.postmarkapp.com/email', {
