@@ -29,9 +29,11 @@ const ab = async id => (await q('select * from public.abonnementen where ouder_i
 
 // ---------- regels ----------
 gelijk(pakketUitApps(['rekenen', 'taal', 'topo', 'typen'], 'jaar'), { pakket: 'compleet', extra: [] }, 'per jaar: alle vier = Compleet');
-gelijk(pakketUitApps(['rekenen', 'taal', 'topo', 'typen'], 'maand').pakket, 'combi', 'per maand: geen Compleet');
-gelijk(pakketUitApps(['rekenen', 'taal', 'topo'], 'jaar'), { pakket: 'combi', extra: ['topo'] }, 'zonder Typen: Rekenen + Taal met Topo');
-gelijk([tarief('compleet', 'maand'), tarief('compleet', 'jaar', 1).bedrag, tarief('compleet', 'jaar', 2).bedrag], [null, '49.00', '88.20'], 'Compleet: niet per maand, €49 per jaar, 2e kind 20% korting');
+gelijk(pakketUitApps(['rekenen', 'taal', 'topo', 'typen'], 'maand').pakket, 'compleet', 'per maand: ook Compleet (Sander 9-12)');
+gelijk(pakketUitApps(['rekenen', 'taal', 'topo'], 'jaar'), { pakket: 'compleet', extra: [] }, 'Rekenen + Taal + Topo is Compleet');
+gelijk([pakketUitApps(['taal']), pakketUitApps(['engels'])], [{ pakket: 'taal', extra: [] }, { pakket: 'engels', extra: [] }], 'één vak: dat vak los');
+ok(['rekenen', 'taal', 'topo', 'engels', 'lezen', 'typen', 'geschiedenis', 'natuur', 'verkeer', 'burgerschap', 'woordjes'].every(a => tarief('compleet', 'maand').apps.includes(a)), 'Compleet: alle vakken, ook de vakken die nog komen');
+gelijk([tarief('compleet', 'maand', 1).bedrag, tarief('compleet', 'maand', 2).bedrag, tarief('compleet', 'jaar', 1).bedrag, tarief('compleet', 'jaar', 2).bedrag], ['7.95', '14.31', '49.00', '88.20'], 'Compleet: €7,95 per maand of €49 per jaar, 2e kind 20% korting');
 
 // ---------- starten ----------
 let n = 0;
@@ -43,7 +45,9 @@ async function nieuweOuder() {
 }
 const O = await nieuweOuder();
 let r = await ouder(O.t, { actie: 'start', pakket: 'compleet', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
-gelijk(r.http, 400, 'Compleet per maand starten: geweigerd');
+ok(r.ok && r.betaalUrl, 'Compleet per maand starten: betaallink');
+gelijk(Object.values(M.betalingen).at(-1).metadata.plan, 'maand', 'betaling voor Compleet per maand');
+await q('delete from public.abonnementen where ouder_id = $1', [O.id]);
 r = await ouder(O.t, { actie: 'start', pakket: 'compleet', plan: 'jaar', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
 ok(r.ok && r.betaalUrl, 'Compleet per jaar starten: betaallink');
 const p = Object.values(M.betalingen).at(-1);
@@ -63,11 +67,11 @@ r = await ouder(O.t, { actie: 'koppelcode', kind: O.kind, app: 'typen' }); ok(r.
 const k = await app('typen', { actie: 'koppel', code: r.code }); ok(k.ok && k.toegang.ok, 'Typen-app: toegang');
 
 // ---------- wijzigen ----------
-r = await ouder(O.t, { actie: 'termijn', plan: 'maand' }); gelijk(r.http, 409, 'Compleet naar per maand: geweigerd met uitleg');
-r = await ouder(O.t, { actie: 'apps', apps: ['rekenen', 'taal', 'topo'] });
+r = await ouder(O.t, { actie: 'apps', apps: ['taal'] });
 const w = (await ab(O.id)).wijziging;
-gelijk([r.http, w && w.pakket, w && w.extra], [200, 'combi', ['topo']], 'Typen eraf: volgend jaar Rekenen + Taal + Topo');
-r = await ouder(O.t, { actie: 'termijn', plan: 'maand' }); gelijk(r.http, 200, 'zonder Typen: wel naar per maand');
+gelijk([r.http, w && w.pakket, w && w.extra], [200, 'taal', []], 'Compleet naar één vak: volgend jaar alleen Taal');
+r = await ouder(O.t, { actie: 'apps', apps: ['rekenen', 'taal', 'topo', 'engels', 'lezen', 'typen'] }); gelijk([r.http, (await ab(O.id)).wijziging], [200, null], 'toch weer Compleet: wijziging vervalt');
+r = await ouder(O.t, { actie: 'termijn', plan: 'maand' }); gelijk([r.http, M.abonnementen.sub_c1.amount.value], [200, '7.95'], 'Compleet naar per maand: volgende keer €7,95');
 
 // van Rekenen + Taal + Topo per jaar naar Compleet
 const B = await nieuweOuder();

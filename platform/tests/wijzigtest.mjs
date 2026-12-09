@@ -45,7 +45,7 @@ const termijn = async (o, id, bedrag) => {
 };
 
 // ---------- regels: apps → pakket ----------
-gelijk(pakketUitApps(['taal', 'rekenen', 'topo']), { pakket: 'combi', extra: ['topo'] }, 'Rekenen + Taal + Topo = combi met Topo');
+gelijk(pakketUitApps(['taal', 'rekenen', 'topo']), { pakket: 'compleet', extra: [] }, 'Rekenen + Taal + Topo = Compleet (Sander 9-12)');
 gelijk(pakketUitApps(['topo', 'taal']), { pakket: 'taal', extra: ['topo'] }, 'Taal + Topo = Taal met Topo (staffel)');
 gelijk(pakketUitApps(['topo']), { pakket: 'topo', extra: [] }, 'alleen Topo = pakket Topo');
 gelijk([pakketUitApps([]), pakketUitApps(['schaak']), pakketUitApps('rekenen')], [null, null, null], 'leeg of onbekend: geweigerd');
@@ -88,7 +88,7 @@ r = await ouder(C.t, { actie: 'apps', apps: ['taal'] });
 const cAb = await ab(C.id);
 gelijk([r.prijs, cAb.pakket, cAb.wijziging.pakket, cAb.wijziging.extra, cAb.wijziging.plan, sub(C.t).amount.value], ['3.95', 'combi', 'taal', [], 'maand', '3.95'], 'maand: Rekenen eraf, blijft tot de volgende afschrijving, daarna €3,95');
 r = await ouder(C.t, { actie: 'extra', module: 'topo', aan: true });
-gelijk([(await ab(C.id)).extra, (await ab(C.id)).wijziging.extra, sub(C.t).amount.value], [['topo'], ['topo'], '5.95'], 'oude Topo-knop werkt mee: Topo direct, volgende maand Taal + Topo €5,95');
+gelijk([(await ab(C.id)).extra, (await ab(C.id)).wijziging.extra, sub(C.t).amount.value], [[], ['topo'], '5.95'], 'oude Topo-knop werkt mee: deze maand Compleet, volgende maand Taal + Topo €5,95');
 NU = new Date(+NU + 15 * DAG);
 await termijn(C, 'tr_maand00001', '5.95');
 gelijk([(await ab(C.id)).pakket, (await ab(C.id)).extra, (await ab(C.id)).wijziging], ['taal', ['topo'], null], 'na de afschrijving: alleen nog Taal + Topo');

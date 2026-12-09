@@ -207,3 +207,5 @@ details.steun .steunblok{margin:8px 0}details.steun input[type=checkbox]{width:2
 .naamlijst th,.naamlijst td{border:1px solid var(--lijn);padding:6px 8px;text-align:left;height:26px}
 .naamlijst td:nth-child(odd),.naamlijst th:nth-child(odd){width:44px}
 @media print{body.afdrukcodes #dash>:not(#codesUit){display:none!important}body.afdrukcodes .codeblad{break-after:page}.naamlijst td{height:22px}}
+.vakkeuze{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px 12px;margin:4px 0 8px}
+.vakkeuze input{accent-color:var(--knop)}
