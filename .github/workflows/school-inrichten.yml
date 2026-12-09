@@ -1,0 +1,61 @@
+# Richt een school in op het scholenplatform zonder beheerinlog (bestuur, school, groepen, kaartjes, docent- en kwaliteitscodes).
+# De codes zelf komen alleen versleuteld in het logboek (met platform/tools/inrichten-sleutel.pem); alleen Op Niveau kan ze lezen.
+# In de database staan alleen hashes. Draait alleen vanaf main en alleen met bevestig = INRICHTEN.
+name: school-inrichten
+on:
+  workflow_dispatch:
+    inputs:
+      school: { description: 'Naam van de school', required: true }
+      prefix: { description: 'Twee schoolletters (bv. KU)', required: true }
+      bestuur: { description: 'Nieuw bestuur (leeg = geen)', required: false, default: '' }
+      groepen: { description: 'Groepen, met komma', required: true, default: 'Groep 3A,Groep 3B,Groep 4A,Groep 4B,Groep 5A,Groep 5B,Groep 6A,Groep 6B,Groep 7A,Groep 7B,Groep 8A,Groep 8B' }
+      aantal: { description: 'Kaartjes per groep', required: true, default: '30' }
+      apps: { description: 'Apps, met komma', required: true, default: 'rekenen' }
+      eind: { description: 'Licentie tot en met (JJJJ-MM-DD, leeg = doorlopend)', required: false, default: '' }
+      wissen_op: { description: 'Alles wissen op (JJJJ-MM-DD, leeg = niet automatisch)', required: false, default: '' }
+      bevestig: { description: 'Typ INRICHTEN', required: true }
+permissions:
+  contents: read
+jobs:
+  inrichten:
+    if: ${{ github.event.inputs.bevestig == 'INRICHTEN' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: productie
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Koppelen aan het project
+        working-directory: platform
+        run: supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+      - name: Codes maken en versleutelen
+        env:
+          SCHOOL: ${{ github.event.inputs.school }}
+          PREFIX: ${{ github.event.inputs.prefix }}
+          BESTUUR: ${{ github.event.inputs.bestuur }}
+          GROEPEN: ${{ github.event.inputs.groepen }}
+          AANTAL: ${{ github.event.inputs.aantal }}
+          APPS: ${{ github.event.inputs.apps }}
+          EIND: ${{ github.event.inputs.eind }}
+          WISSEN_OP: ${{ github.event.inputs.wissen_op }}
+        run: |
+          set -euo pipefail
+          umask 077
+          node platform/tools/school-inrichten.mjs "$RUNNER_TEMP/inrichten.sql" "$RUNNER_TEMP/codes.json"
+          openssl rand -out "$RUNNER_TEMP/sleutel.bin" 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/codes.json" -out "$RUNNER_TEMP/codes.enc" -pass "file:$RUNNER_TEMP/sleutel.bin"
+          openssl pkeyutl -encrypt -pubin -inkey platform/tools/inrichten-sleutel.pem -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/sleutel.bin" -out "$RUNNER_TEMP/sleutel.enc"
+          shred -u "$RUNNER_TEMP/codes.json" "$RUNNER_TEMP/sleutel.bin"
+      - name: In de database zetten (alleen hashes)
+        working-directory: platform
+        run: supabase db query --remote --yes -f "$RUNNER_TEMP/inrichten.sql" > /dev/null
+      - name: Versleutelde codes (alleen leesbaar voor Op Niveau)
+        run: |
+          echo "=== SLEUTEL ==="; base64 -w0 "$RUNNER_TEMP/sleutel.enc"; echo
+          echo "=== CODES ==="; base64 -w0 "$RUNNER_TEMP/codes.enc"; echo
+          echo "=== EINDE ==="
