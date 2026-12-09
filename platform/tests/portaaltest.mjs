@@ -74,7 +74,7 @@ try {
   await page.click('label:has(input[name=kPakket][value=engels])');
   ok(await page.isHidden('#kExtraRijEngels') && (await overzicht()).includes('Alleen Engels + Woordjes, per jaar, 1 kind') && (await overzicht()).includes('€41 per jaar'), 'aanmelden: Alleen Engels (€29) + Woordjes (€12), zonder "Engels erbij"');
   await page.click('label:has(input[name=kPakket][value=compleet])');
-  ok(await page.isChecked('input[name=kPlan][value=jaar]') && (await page.textContent('[data-prijs=compleet]')).includes('€49') && (await overzicht()).includes('Compleet (Rekenen, Taal, Topo, Typen en Begrijpend Lezen) + Woordjes, per jaar'), 'aanmelden: Compleet zet per jaar aan, €49 per jaar');
+  ok(await page.isChecked('input[name=kPlan][value=jaar]') && (await page.textContent('[data-prijs=compleet]')).includes('€49') && (await overzicht()).includes('Compleet (Rekenen, Taal, Topo, Typen, Engels en Begrijpend Lezen) + Woordjes, per jaar'), 'aanmelden: Compleet zet per jaar aan, €49 per jaar');
   await page.click('label:has(input[name=kPlan][value=maand])');
   ok(await page.isChecked('input[name=kPlan][value=jaar]'), 'aanmelden: Compleet blijft per jaar');
   await page.click('label:has(input[name=kPakket][value=taal])');
