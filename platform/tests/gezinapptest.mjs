@@ -155,6 +155,14 @@ try {
     await p2.goto('http://127.0.0.1:8765/?school=KU'); ok(await p2.evaluate(() => SCHOOL === 'KU'), 'schoolpagina onthoudt de school');
     await p2.goto('http://127.0.0.1:8765/?koppel=ZZZZ-ZZZZ');
     ok(await p2.evaluate(() => SCHOOL === '' && !localStorage.getItem('ron-school')), 'koppellink van de ouder: onthouden school vergeten (geen De Kerkuil)');
+    // gratis instaptoets of koppelcode vanaf het startscherm van Op Niveau: ook dan geen school
+    for (const q of ['schil=1&test=1', 'koppelen=1']) {
+      await p2.goto('http://127.0.0.1:8765/?school=KU'); await p2.goto('http://127.0.0.1:8765/?' + q);
+      ok(await p2.evaluate(() => SCHOOL === '' && !localStorage.getItem('ron-school')), 'vanaf het startscherm (?' + q + '): onthouden school vergeten (geen De Kerkuil)');
+    }
+    // een gewoon bezoek zonder link laat de onthouden school staan (leerlingen van de school)
+    await p2.goto('http://127.0.0.1:8765/?school=KU'); await p2.goto('http://127.0.0.1:8765/');
+    ok(await p2.evaluate(() => SCHOOL === 'KU'), 'gewoon bezoek: de onthouden school blijft staan');
     await p2.close();
   }
 } finally { await browser.close(); server.close(); }
