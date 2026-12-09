@@ -17,9 +17,12 @@ KOMMA_MAAR | 59 maar | Je haalde 9 eraf. Maar je had 59 maar 1 groter gemaakt.
 MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek lezen
 MORFOLOGIK_RULE_NL_NL | Authenticator | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | Brevo | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
+MORFOLOGIK_RULE_NL_NL | Bussommen | Bussommen: wie stapt er in en uit?
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
+MORFOLOGIK_RULE_NL_NL | Erafsommen | Erafsommen tot 10 met plaatjes
+MORFOLOGIK_RULE_NL_NL | Erbijsommen | Erbijsommen tot 10 met plaatjes
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Invulsom | Invulsom (fase 2)
@@ -58,6 +61,8 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Of de dyslexiemodus of dyscalculiemodus 
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | dyslexiemodus en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | e-sportclub | Aantal leden van een e-sportclub: Jaar
 MORFOLOGIK_RULE_NL_NL | eenhedentrapje | Gebruik consequent het eenhedentrapje en laat leerlingen de eenheid bij elke tussenstap opschrijven.
+MORFOLOGIK_RULE_NL_NL | erafsom | Bij een erafsom gaat er iets af. Streep weg wat eraf gaat. Tel wat er overblijft.
+MORFOLOGIK_RULE_NL_NL | erbijsom | Bij een erbijsom komt er iets bij. Tel eerst de eerste groep. Tel dan verder met de tweede groep.
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 0,- inschrijving + € 6,- per bezoek. Tarief B: € 20,- inschrijving + € 1,- per bezoek. Bij hoeveel bezoeken 
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 5,- inschrijving + € 5,- per bezoek. Tarief B: € 11,- inschrijving + € 3,- per bezoek. Bij hoeveel bezoeken 
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart

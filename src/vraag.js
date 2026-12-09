@@ -24,6 +24,16 @@ function vormen(ld){
   return v;
 }
 
+// Welke beeldtrede? De eerste 4 opgaven met plaatjes, tot 10 opgaven (en zolang het nog niet goed gaat) plaatje én som, daarna alleen de som.
+// In toetsen altijd alleen de som: daar meten we wat het kind zelf kan.
+function beeldStap(ld,bron){
+  if(['toets','instap'].includes(bron)) return 3;
+  const x=(typeof S!=='undefined'&&S&&S.ld&&S.ld[ld.id])||{n:0,b:0};
+  if(x.n<4) return 1;
+  if((x.n<10&&(x.b||0)<70)||(x.frij||0)>=2) return 2;
+  return 3;
+}
+
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -40,6 +50,9 @@ function maakItem(ldId,opt={}){
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:ld.rm, r:RNG(seed+99) };
   it.vraag = ld.vraag?ld.vraag(v):'';
   it.fig = ld.fig?ld.fig(v):'';
+  // Groep 3 en 4: van concreet naar abstract. Trede 1: alleen het plaatje (zonder som), trede 2: plaatje en som, trede 3: alleen de som.
+  if(ld.beeld){ it.beeldStap=opt.beeldStap||beeldStap(ld,it.bron); const b=it.beeldStap<3?ld.beeld(v):'';
+    if(b){ it.fig=b+it.fig; if(it.beeldStap===1&&ld.beeldVraag) it.vraag=ld.beeldVraag(v) } else it.beeldStap=3 }
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = eenheidVan(ld,v);
   if(vorm==='mc'){
@@ -75,6 +88,16 @@ function maakItem(ldId,opt={}){
 const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].opties?'mc':(LD[it.ld].antw?'open':null),bron});
 
 // ---------- tonen ----------
+// Korte leeropdracht (groep 3 en 4): bij een nieuw leerdoel eerst uitleg met een uitgewerkt voorbeeld, daarna zelf proberen.
+function leeropdrachtHtml(it){
+  if(!it.leeropdracht) return ''; const ld=LD[it.ld]; let vb='';
+  try{ const ex=maakItem(it.ld,{seed:it.seed+101,trede:3,vorm:ld.opties?'mc':'open',beeldStap:ld.beeld?2:undefined,bron:'voorbeeld'});
+    const goed=ld.antw?antwTekst(ld,ex.v):((ex.opties||[]).find(o=>o.goed)||{}).t||'';
+    const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${String(s[0]).replace(/\{\?\}/,s[1]!=null?antwTekst(ld,ex.v,s[1]):'')}</li>`).join('')}</ol>`:'';
+    vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is ${goed}.</b></p>`:''}`;
+  }catch(e){ vb='' }
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}</div><p class="eyebrow">Nu jij!</p>`;
+}
 const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invulsom',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',tabel:'Verhoudingstabel',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken'};
 // Contrast bij het uitgewerkte voorbeeld: naast de goede aanpak ook de meest gemaakte denkfout laten zien (goed én fout voorbeeld vergelijken).
 function contrastHtml(it){
