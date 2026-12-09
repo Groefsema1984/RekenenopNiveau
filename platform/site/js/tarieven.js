@@ -16,15 +16,16 @@ const TARIEVEN = {
     typen: { maand: '3.95', jaar: '29.00' },   // nog niet op de site (OPNIVEAU.toon)
     natuur: { maand: '3.95', jaar: '29.00' },   // nog niet op de site (OPNIVEAU.toon)
     burgerschap: { maand: '3.95', jaar: '29.00' },   // nog niet op de site (OPNIVEAU.toon)
-    compleet: { jaar: '49.00' },   // Rekenen, Taal, Topo, Typen en Engels; alleen per jaar
+    lezen: { maand: '3.95', jaar: '29.00' },   // Begrijpend Lezen; nog niet op de site (OPNIVEAU.toon)
+    compleet: { jaar: '49.00' },   // Rekenen, Taal, Topo, Typen, Engels en Begrijpend Lezen; alleen per jaar
   },
-  extra: { woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '3.95', jaar: '29.00' }, geschiedenis: { maand: '3.95', jaar: '29.00' }, topo: { maand: '3.95', jaar: '29.00' }, verkeer: { maand: '3.95', jaar: '29.00' }, typen: { maand: '3.95', jaar: '29.00' }, natuur: { maand: '3.95', jaar: '29.00' }, burgerschap: { maand: '3.95', jaar: '29.00' } },   // Woordjes, Engels, Geschiedenis, Topo of Verkeer erbij bij een ander pakket, per kind
-  // staffel Rekenen, Taal, Topo en Engels in elke combinatie: 1, 2, 3 of 4 apps (zie STAFFEL in regels.js)
-  staffel: { apps: ['rekenen', 'taal', 'topo', 'engels'], maand: ['3.95', '5.95', '7.45', '8.95'], jaar: ['29.00', '39.00', '44.00', '49.00'] },
+  extra: { woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '3.95', jaar: '29.00' }, geschiedenis: { maand: '3.95', jaar: '29.00' }, topo: { maand: '3.95', jaar: '29.00' }, verkeer: { maand: '3.95', jaar: '29.00' }, typen: { maand: '3.95', jaar: '29.00' }, natuur: { maand: '3.95', jaar: '29.00' }, burgerschap: { maand: '3.95', jaar: '29.00' }, lezen: { maand: '3.95', jaar: '29.00' } },   // Woordjes, Engels, Geschiedenis, Topo of Verkeer erbij bij een ander pakket, per kind
+  // staffel Rekenen, Taal, Topo, Engels en Begrijpend Lezen in elke combinatie: 1 t/m 5 apps (zie STAFFEL in regels.js)
+  staffel: { apps: ['rekenen', 'taal', 'topo', 'engels', 'lezen'], maand: ['3.95', '5.95', '7.45', '8.95', '8.95'], jaar: ['29.00', '39.00', '44.00', '49.00', '49.00'] },
   korting: [0, 0.20, 0.30, 0.40],      // 1e kind volle prijs, 2e kind 20% korting, 3e 30%, 4e 40%
 };
-const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes', engels: 'Alleen Engels', geschiedenis: 'Alleen Geschiedenis', topo: 'Alleen Topo', verkeer: 'Alleen Verkeer', typen: 'Alleen Typen', natuur: 'Alleen Natuur & Techniek', burgerschap: 'Alleen Burgerschap', compleet: 'Compleet (Rekenen, Taal, Topo, Typen en Engels)' };
-const EXTRAKORT = { woordjes: 'Woordjes', engels: 'Engels', geschiedenis: 'Geschiedenis', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', natuur: 'Natuur & Techniek', burgerschap: 'Burgerschap' };
+const PAKKETNAAM = { combi: 'Rekenen + Taal', rekenen: 'Alleen Rekenen', taal: 'Alleen Taal', woordjes: 'Alleen Woordjes', engels: 'Alleen Engels', geschiedenis: 'Alleen Geschiedenis', topo: 'Alleen Topo', verkeer: 'Alleen Verkeer', typen: 'Alleen Typen', natuur: 'Alleen Natuur & Techniek', burgerschap: 'Alleen Burgerschap', lezen: 'Alleen Begrijpend Lezen', compleet: 'Compleet (Rekenen, Taal, Topo, Typen, Engels en Begrijpend Lezen)' };
+const EXTRAKORT = { woordjes: 'Woordjes', engels: 'Engels', geschiedenis: 'Geschiedenis', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', natuur: 'Natuur & Techniek', burgerschap: 'Burgerschap', lezen: 'Begrijpend Lezen' };
 // prijs per kind en totaal in centen; `t` mag ook de prijzen van de server zijn ({pakketten, extra, korting})
 // `extra`: lijst van extra modules (bijv. ['woordjes', 'engels']); niet bij het pakket van die app zelf
 // zelfde rekenregel als basisCenten in regels.js: staffel-apps samen één staffelprijs, andere apps los erbij

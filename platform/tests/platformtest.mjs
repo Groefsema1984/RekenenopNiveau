@@ -51,7 +51,7 @@ const deps = {
   async maakGebruiker({ email, password }) { const id = (await q('insert into auth.users(email) values ($1) returning id', [email]))[0].id; WW[id] = password; return id; },
   async zetInlog(id, { email, password }) { await q('update auth.users set email = $2 where id = $1', [id, email]); WW[id] = password; },
   cfg: { site: 'https://taalenrekenenopniveau.nl', webhookUrl: 'https://x.supabase.co/functions/v1/mollie-webhook',
-    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl', appTopo: 'https://topoopniveau.nl', appVerkeer: 'https://verkeeropniveau.nl', appTypen: 'https://typenopniveau.nl', appBurgerschap: 'https://burgerschapopniveau.nl', appNatuur: 'https://natuurentechniekopniveau.nl',
+    appRekenen: 'https://rekenenopniveau.nl/', appTaal: 'https://taal-op-niveau.nl/', appWoordjes: 'https://groefsema1984.github.io/WoordjesopNiveau/', appEngels: 'https://engelsopniveau.nl', appGeschiedenis: 'https://geschiedenisopniveau.nl', appTopo: 'https://topoopniveau.nl', appVerkeer: 'https://verkeeropniveau.nl', appTypen: 'https://typenopniveau.nl', appLezen: 'https://op-niveau.nl/begrijpend-lezen/', appBurgerschap: 'https://burgerschapopniveau.nl', appNatuur: 'https://natuurentechniekopniveau.nl',
     origins: ['https://taalenrekenenopniveau.nl', 'https://rekenenopniveau.nl', 'https://taal-op-niveau.nl', 'https://engelsopniveau.nl', 'https://geschiedenisopniveau.nl', 'https://topoopniveau.nl', 'https://typenopniveau.nl', 'https://natuurentechniekopniveau.nl', 'https://burgerschapopniveau.nl', 'https://op-niveau.nl', 'https://groefsema1984.github.io'], emailSleutel: 'test-sleutel-1234567890' },
 };
 // nagebootste AI-leesdienst (in productie: Claude in deps.ts)
@@ -512,6 +512,24 @@ r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.
   r = await ouder('tB', { actie: 'extra', module: 'natuur', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Natuur weer uit');
   r = await app('natuur', { actie: 'sync2', id: kBn.id, code: tokN, staat: { upd: 5 } }, '10.0.0.2', 'https://natuurentechniekopniveau.nl'); ok(r.ok && !r.toegang.ok, 'zonder Natuur: app hoort het');
   await q('delete from public.leer_events where kind_id = $1', [kBn.id]); await q('delete from public.voortgang where kind_id = $1', [kBn.id]); await q('delete from public.apparaten where kind_id = $1', [kBn.id]); }
+
+// Begrijpend Lezen op Niveau (Sander 7-12): telt als vak in de staffel en zit in Compleet
+gelijk([tarief('lezen', 'maand', 1).bedrag, tarief('combi', 'maand', 1, ['lezen']).bedrag, tarief('combi', 'maand', 1, ['engels', 'lezen', 'topo']).bedrag, tarief('taal', 'jaar', 1, ['lezen']).bedrag], ['3.95', '7.45', '8.95', '39.00'], 'Begrijpend Lezen in de staffel');
+gelijk([pakketUitApps(['rekenen', 'taal', 'topo', 'lezen'], 'jaar').pakket, pakketUitApps(['lezen'], 'maand').pakket, pakketUitApps(['taal', 'lezen'], 'maand').extra], ['compleet', 'lezen', ['lezen']], 'Begrijpend Lezen: Compleet per jaar, los, of erbij');
+{ const tot = new Date(Date.now() + 864e5).toISOString();
+  ok(toegang({ status: 'actief', pakket: 'compleet', extra: [], betaald_tot: tot }, new Date(), 'lezen').ok && !toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'lezen').ok, 'Begrijpend Lezen open in Compleet, niet in Rekenen + Taal'); }
+
+// ---------- Begrijpend Lezen als extra bij Taal (op op-niveau.nl: koppelen en voortgang via Supabase) ----------
+{ const kBl = (await als(B, 'select id from public.kinderen limit 1'))[0];
+  r = await ouder('tB', { actie: 'koppelcode', kind: kBl.id, app: 'lezen' }); gelijk(r.http, 402, 'Taal zonder Begrijpend Lezen: geen koppelcode');
+  r = await ouder('tB', { actie: 'extra', module: 'lezen', aan: true }); ok(r.ok && r.prijs === '39.00', 'Taal per jaar + Begrijpend Lezen: staffel €39 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'koppelcode', kind: kBl.id, app: 'lezen' }); ok(r.ok && r.link.startsWith('https://op-niveau.nl/begrijpend-lezen/?koppel='), 'koppellink naar op-niveau.nl/begrijpend-lezen/');
+  r = await app('lezen', { actie: 'koppel', code: r.code }, '10.0.0.2', 'https://op-niveau.nl'); ok(r.ok && r.toegang.ok, 'Begrijpend Lezen gekoppeld');
+  const tokL = r.code;
+  r = await app('lezen', { actie: 'sync2', id: kBl.id, code: tokL, staat: { v: 1, upd: 3, niv: 4, klaar: { 'n4-bij-1': 5 } } }, '10.0.0.2', 'https://op-niveau.nl'); ok(r.ok && r.toegang.ok, 'Begrijpend Lezen sync');
+  gelijk((await q("select (staat->>'niv')::int niv from public.voortgang where kind_id = $1 and app = 'lezen'", [kBl.id]))[0].niv, 4, 'voortgang Begrijpend Lezen opgeslagen');
+  r = await ouder('tB', { actie: 'extra', module: 'lezen', aan: false }); ok(r.ok && r.prijs === '29.00', 'B: Begrijpend Lezen weer uit');
+  await q('delete from public.leer_events where kind_id = $1', [kBl.id]); await q('delete from public.voortgang where kind_id = $1', [kBl.id]); await q('delete from public.apparaten where kind_id = $1', [kBl.id]); }
 
 // ---------- Burgerschap op Niveau als extra bij Taal (geen eigen server: koppelen en voortgang via Supabase) ----------
 { const kBb = (await als(B, 'select id from public.kinderen limit 1'))[0];
