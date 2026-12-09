@@ -1,4 +1,4 @@
-// Op Niveau (Rekenen, Taal, Engels, Geschiedenis, Topo, Verkeer, Typen, Natuur & Techniek, Burgerschap, Woordjes) · vaste regels van het ouderabonnement
+// Op Niveau (Rekenen, Taal, Begrijpend Lezen, Engels, Geschiedenis, Topo, Verkeer, Typen, Natuur & Techniek, Burgerschap, Woordjes) · vaste regels van het ouderabonnement
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 // Gewone JavaScript zonder afhankelijkheden: draait in Supabase (Deno) en in de tests (Node).
 
@@ -18,10 +18,14 @@ export const PAKKETTEN = {
   typen:   { naam: 'Typen op Niveau', apps: ['typen'] },
   natuur:  { naam: 'Natuur & Techniek op Niveau', apps: ['natuur'] },
   burgerschap: { naam: 'Burgerschap op Niveau', apps: ['burgerschap'] },
+  lezen:   { naam: 'Begrijpend Lezen op Niveau', apps: ['lezen'] },
   // Compleet (Sander 3-12): Rekenen, Taal, Topo en Typen, alleen per jaar. Typen gaat sinds 4-12 meteen open (TYPEN_NA_DAGEN = 0).
-  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'topo', 'typen'] },
+  // Sander 7-12: Engels zit er ook in (zelfde prijs). Wie al Compleet heeft, krijgt Engels er vanzelf bij.
+  // Sander 7-12: Begrijpend Lezen telt als vak in de staffel en in Compleet (prijs: zie STAFFEL).
+  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'topo', 'typen', 'engels', 'lezen'] },
 };
 // Prijzen per kind (Sander 4-12 16:33): 1 app €3,95/mnd of €29/jr, 2 apps €5,95 of €39, 3 apps €7,45 of €44, Compleet €49/jr.
+// Sander 7-12: 4 apps (met Engels) €8,95 per maand; zie STAFFEL. PRIJZEN geldt voor één app los (en combi).
 export const PRIJZEN = {
   rekenen: { maand: '3.95', jaar: '29.00' },
   taal:    { maand: '3.95', jaar: '29.00' },
@@ -34,6 +38,7 @@ export const PRIJZEN = {
   typen:   { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   natuur:  { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   burgerschap: { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  lezen:   { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   compleet: { jaar: '49.00' },                     // alleen per jaar
 };
 // in het pakket Compleet gaat Typen zo veel dagen na het aanmelden open. Sander 4-12: meteen (0), net als de andere apps;
@@ -50,20 +55,36 @@ export const EXTRA = {
   typen:   { naam: 'Typen op Niveau', app: 'typen', maand: '3.95', jaar: '29.00' },
   natuur:  { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '3.95', jaar: '29.00' },
   burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '3.95', jaar: '29.00' },
+  lezen:   { naam: 'Begrijpend Lezen op Niveau', app: 'lezen', maand: '3.95', jaar: '29.00' },
 };
 // Losse aankopen (eenmalig, geen abonnement): geldt voor alle kinderen van het account, zo veel maanden vanaf de betaling.
 // De ouder ziet af van de bedenktijd: de cursus start direct na het betalen (Sander, 3-12).
 export const AANKOPEN = {
   typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 },
 };
-// Staffel Rekenen, Taal en Topo (Sander 4-12): 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44 (per maand/per jaar, per kind).
-// Topo erbij kost daarom minder bij Rekenen of Taal (+€2 of +€10) en bij Rekenen + Taal (+€1,50 of +€5).
-export const EXTRA_STAFFEL = {
-  topo: { rekenen: { maand: '2.00', jaar: '10.00' }, taal: { maand: '2.00', jaar: '10.00' }, combi: { maand: '1.50', jaar: '5.00' } },
+// Staffel (Sander 4-12, Engels erbij 7-12): Rekenen, Taal, Topo en Engels in elke combinatie, per kind.
+// 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44, 4 apps €8,95 per maand. Per jaar zijn 4 apps vanzelf Compleet (€49).
+// Andere apps (Woordjes, Geschiedenis, ...) komen er los bij voor hun eigen prijs.
+// Begrijpend Lezen erbij (Sander 7-12: telt als vak): 5 apps per maand ook €8,95, per jaar Compleet €49. Sander koos dit 8-12.
+export const STAFFEL = {
+  apps: ['rekenen', 'taal', 'topo', 'engels', 'lezen'],
+  maand: ['3.95', '5.95', '7.45', '8.95', '8.95'],
+  jaar: ['29.00', '39.00', '44.00', '49.00', '49.00'],
 };
-export function extraPrijs(x, pakket, plan) {
-  const s = EXTRA_STAFFEL[x] && Object.prototype.hasOwnProperty.call(EXTRA_STAFFEL[x], pakket) ? EXTRA_STAFFEL[x][pakket] : EXTRA[x];
-  return s[plan];
+const centen = b => Math.round(parseFloat(b) * 100);
+// prijs per kind zonder korting, in centen
+function basisCenten(pakket, plan, ex) {
+  if (pakket === 'compleet') return centen(PRIJZEN.compleet[plan]) + ex.reduce((t, x) => t + centen(EXTRA[x][plan]), 0);
+  const apps = PAKKETTEN[pakket].apps.concat(ex.map(x => EXTRA[x].app));
+  const s = apps.filter(a => STAFFEL.apps.includes(a)).length;
+  const los = (PAKKETTEN[pakket].apps.some(a => STAFFEL.apps.includes(a)) ? 0 : centen(PRIJZEN[pakket][plan]))
+    + ex.filter(x => !STAFFEL.apps.includes(EXTRA[x].app)).reduce((t, x) => t + centen(EXTRA[x][plan]), 0);
+  return (s ? centen(STAFFEL[plan][Math.min(s, STAFFEL[plan].length) - 1]) : 0) + los;
+}
+// wat één extra bij dit pakket kost (het verschil), in euro's als tekst
+export function extraPrijs(x, pakket, plan, andere = []) {
+  const zonder = schoonExtra(andere.filter(a => a !== x), pakket);
+  return ((basisCenten(pakket, plan, schoonExtra(zonder.concat(x), pakket)) - basisCenten(pakket, plan, zonder)) / 100).toFixed(2);
 }
 // alleen bekende extra's, zonder dubbele, en niet de app die het pakket zelf al heeft
 export function schoonExtra(extra, pakket) {
@@ -81,7 +102,7 @@ export const MAX_KINDEREN = GEZINSKORTING.length;
 export const MAX_APPARATEN = 3;            // per kind per programma tegelijk gekoppeld (tegen delen met andere kinderen)
 // prijs per kind in centen, met de korting voor het n-de kind (n vanaf 1)
 export function prijsPerKind(pakket, plan, n, extra = []) {
-  const basis = Math.round(parseFloat(PRIJZEN[pakket][plan]) * 100) + schoonExtra(extra, pakket).reduce((t, x) => t + Math.round(parseFloat(extraPrijs(x, pakket, plan)) * 100), 0);
+  const basis = basisCenten(pakket, plan, schoonExtra(extra, pakket));
   return Math.round(basis * (1 - GEZINSKORTING[n - 1]));
 }
 // alles wat de server over een pakket + termijn + aantal kinderen moet weten; null als de combinatie niet bestaat
@@ -96,12 +117,12 @@ export function tarief(pakket, plan, kinderen = 1, extra = []) {
 }
 // De apps die een ouder aanvinkt omzetten naar pakket + extra's. Rekenen + Taal samen is altijd het pakket 'combi'
 // (de staffel); anders is de eerste app (in de volgorde van APPS) het pakket en zijn de andere extra's. null als het niet kan.
-// Per jaar zijn Rekenen, Taal, Topo en Typen samen het pakket 'compleet'.
+// Per jaar is het pakket 'compleet' als de ouder Rekenen, Taal en Topo kiest met Typen, Engels of Begrijpend Lezen erbij.
 export function pakketUitApps(apps, plan) {
   const set = Array.isArray(apps) ? [...new Set(apps.map(String))] : [];
   if (!set.length || set.some(a => !APPS.includes(a))) return null;
   const r = set.includes('rekenen'), t = set.includes('taal');
-  const compleet = plan === 'jaar' && PAKKETTEN.compleet.apps.every(a => set.includes(a));
+  const compleet = plan === 'jaar' && ['rekenen', 'taal', 'topo'].every(a => set.includes(a)) && (set.includes('typen') || set.includes('engels') || set.includes('lezen'));
   const pakket = compleet ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : APPS.find(a => set.includes(a) && PAKKETTEN[a]);
   const extra = set.filter(a => !PAKKETTEN[pakket].apps.includes(a));
   if (extra.some(a => !Object.prototype.hasOwnProperty.call(EXTRA, a))) return null;
@@ -119,7 +140,7 @@ export function mogelijkeBedragen(pakket, plan) {
 }
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
-export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap'];
+export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen'];
 export const VOORWAARDEN_VERSIE = '2026-12-04-prijzen';   // nieuwe prijzen (Sander 4-12)
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;

@@ -10,7 +10,7 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, EXTRA_STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
 } from './regels.js';
@@ -173,7 +173,7 @@ async function status(deps, wie) {
     gratis: !!(ab && !ab.mollie_abonnement && ab.status === 'actief'),
     // net aangemeld, maar de bankrekening had al een gratis week: het abonnement startte meteen (het portaal zegt dat)
     proefGeweigerd: !!(ab && ab.status === 'actief' && (await q("select 1 from public.logboek where ouder_id = $1 and soort = 'proef_al_gehad_rekening' and tijd > $2 and not exists (select 1 from public.betalingen b where b.ouder_id = $1 and b.soort = 'termijn' and b.status = 'paid')", [wie.id, plusDagen(deps.nu(), -14).toISOString()])).length),
-    prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, extraStaffel: EXTRA_STAFFEL, korting: GEZINSKORTING, aankopen: AANKOPEN },
+    prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, staffel: STAFFEL, korting: GEZINSKORTING, aankopen: AANKOPEN },
     aankopen: await aankopenVan(q, wie.id, deps.nu()),
     voorwaarden: VOORWAARDEN_VERSIE,
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
@@ -654,7 +654,7 @@ async function koppelcode(deps, wie, d) {
   await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), kind.id, d.app, verloopt.toISOString()]);
   return { code, verloopt: +verloopt, link: appAdres(deps, d.app) + '?koppel=' + code };
 }
-const appAdres = (deps, app) => ({ taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo, verkeer: deps.cfg.appVerkeer, typen: deps.cfg.appTypen, natuur: deps.cfg.appNatuur, burgerschap: deps.cfg.appBurgerschap }[app]);
+const appAdres = (deps, app) => ({ taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo, verkeer: deps.cfg.appVerkeer, typen: deps.cfg.appTypen, natuur: deps.cfg.appNatuur, burgerschap: deps.cfg.appBurgerschap, lezen: deps.cfg.appLezen }[app]);
 // Per kind in één keer een koppellink voor elke app die nu open is. De ouder deelt die links met één knop.
 // Oudere links blijven werken tot ze gebruikt of verlopen zijn.
 async function koppellinks(deps, wie, d) {
@@ -741,7 +741,7 @@ async function toegangVanKind(q, deps, kind, app) {
   return k ? toegangOuder(q, deps, k.ouder_id, app) : { ok: false, status: 'geen', tot: null };
 }
 
-const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
+const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau' };
 async function aantalApparaten(q, kind, app) {
   return (await q('select count(*)::int n from public.apparaten where kind_id = $1 and omschrijving = $2 and ingetrokken is null', [kind, APPNAAM_APPARAAT[app]]))[0].n;
 }

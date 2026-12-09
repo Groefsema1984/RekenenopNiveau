@@ -5,7 +5,7 @@
 #   MOLLIE_API_KEY (eerst test_…, bij lancering live_…), EMAIL_HASH_SLEUTEL (lange willekeurige tekst)
 #   GOOGLE_TTS_KEY (optioneel; voorleesstem Aoede via Google Cloud Text-to-Speech)
 #   ANTHROPIC_API_KEY (optioneel; nodig om in Woordjes op Niveau een foto van een woordenlijst te laten lezen)
-# Variabelen (tab Variables) zijn optioneel: SITE_URL, APP_REKENEN_URL, APP_TAAL_URL, APP_WOORDJES_URL, APP_ENGELS_URL, APP_GESCHIEDENIS_URL, APP_TOPO_URL, APP_VERKEER_URL, APP_TYPEN_URL, APP_NATUUR_URL, APP_BURGERSCHAP_URL, WOORDJES_MODEL, TOEGESTANE_ORIGINS
+# Variabelen (tab Variables) zijn optioneel: SITE_URL, APP_REKENEN_URL, APP_TAAL_URL, APP_WOORDJES_URL, APP_ENGELS_URL, APP_GESCHIEDENIS_URL, APP_TOPO_URL, APP_VERKEER_URL, APP_TYPEN_URL, APP_NATUUR_URL, APP_BURGERSCHAP_URL, APP_LEZEN_URL, WOORDJES_MODEL, TOEGESTANE_ORIGINS
 # hebben hieronder de eigen domeinen als standaard.
 name: Ouderomgeving live zetten
 on:
@@ -69,10 +69,11 @@ jobs:
           APP_TYPEN_URL: ${{ vars.APP_TYPEN_URL || 'https://typenopniveau.nl' }}
           APP_NATUUR_URL: ${{ vars.APP_NATUUR_URL || 'https://natuurentechniekopniveau.nl' }}
           APP_BURGERSCHAP_URL: ${{ vars.APP_BURGERSCHAP_URL || 'https://burgerschapopniveau.nl' }}
+          APP_LEZEN_URL: ${{ vars.APP_LEZEN_URL || 'https://op-niveau.nl/begrijpend-lezen/' }}
           TOEGESTANE_ORIGINS: ${{ vars.TOEGESTANE_ORIGINS || 'https://taalenrekenenopniveau.nl,https://www.taalenrekenenopniveau.nl,https://rekenenopniveau.nl,https://www.rekenenopniveau.nl,https://taal-op-niveau.nl,https://www.taal-op-niveau.nl,https://engelsopniveau.nl,https://www.engelsopniveau.nl,https://geschiedenisopniveau.nl,https://www.geschiedenisopniveau.nl,https://topoopniveau.nl,https://www.topoopniveau.nl,https://typenopniveau.nl,https://www.typenopniveau.nl,https://burgerschapopniveau.nl,https://www.burgerschapopniveau.nl,https://natuurentechniekopniveau.nl,https://www.natuurentechniekopniveau.nl,https://woordjesopniveau.nl,https://www.woordjesopniveau.nl,https://op-niveau.nl,https://www.op-niveau.nl,https://groefsema1984.github.io' }}
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
-          paren=("EMAIL_HASH_SLEUTEL=$EMAIL_HASH_SLEUTEL" "SITE_URL=$SITE_URL" "APP_REKENEN_URL=$APP_REKENEN_URL" "APP_TAAL_URL=$APP_TAAL_URL" "APP_WOORDJES_URL=$APP_WOORDJES_URL" "APP_ENGELS_URL=$APP_ENGELS_URL" "APP_GESCHIEDENIS_URL=$APP_GESCHIEDENIS_URL" "APP_TOPO_URL=$APP_TOPO_URL" "APP_VERKEER_URL=$APP_VERKEER_URL" "APP_TYPEN_URL=$APP_TYPEN_URL" "APP_NATUUR_URL=$APP_NATUUR_URL" "APP_BURGERSCHAP_URL=$APP_BURGERSCHAP_URL" "WOORDJES_MODEL=$WOORDJES_MODEL" "TOEGESTANE_ORIGINS=$TOEGESTANE_ORIGINS")
+          paren=("EMAIL_HASH_SLEUTEL=$EMAIL_HASH_SLEUTEL" "SITE_URL=$SITE_URL" "APP_REKENEN_URL=$APP_REKENEN_URL" "APP_TAAL_URL=$APP_TAAL_URL" "APP_WOORDJES_URL=$APP_WOORDJES_URL" "APP_ENGELS_URL=$APP_ENGELS_URL" "APP_GESCHIEDENIS_URL=$APP_GESCHIEDENIS_URL" "APP_TOPO_URL=$APP_TOPO_URL" "APP_VERKEER_URL=$APP_VERKEER_URL" "APP_TYPEN_URL=$APP_TYPEN_URL" "APP_NATUUR_URL=$APP_NATUUR_URL" "APP_BURGERSCHAP_URL=$APP_BURGERSCHAP_URL" "APP_LEZEN_URL=$APP_LEZEN_URL" "WOORDJES_MODEL=$WOORDJES_MODEL" "TOEGESTANE_ORIGINS=$TOEGESTANE_ORIGINS")
           # zonder Mollie-sleutel kan de rest al klaarstaan; betalen werkt pas als de sleutel er is
           if [ -n "$MOLLIE_API_KEY" ]; then paren+=("MOLLIE_API_KEY=$MOLLIE_API_KEY"); else echo "::warning::MOLLIE_API_KEY ontbreekt nog: betalen werkt pas na het invullen en opnieuw uitrollen"; fi
           # zonder Anthropic-sleutel werkt Woordjes op Niveau gewoon, alleen leest de app foto's dan in de browser (minder nauwkeurig)
