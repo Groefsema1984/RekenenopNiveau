@@ -1,0 +1,28 @@
+// Test kwaliteitsdashboard (kwaliteit/): alle onderdelen tekenen zonder fouten, downloads bevatten geen namen.
+// Verwacht een webserver op poort 8765 in de hoofdmap (zie .github/workflows/controle.yml).
+const { chromium } = require('playwright');
+const fs = require('fs');
+(async () => {
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const fouten = []; p.on('pageerror', e => fouten.push(e.message)); p.on('console', m => { if (m.type() === 'error') fouten.push(m.text()) });
+  const mis = (x, t) => { if (!x) { console.error('FOUT: ' + t); process.exitCode = 1 } };
+  await p.goto('http://127.0.0.1:8765/kwaliteit/?demo#overzicht');
+  for (const t of ['overzicht', 'groepen', 'leerlingen', 'denkfouten', 'effect', 'bestuur', 'downloaden']) {
+    await p.click(`#tabs [data-tab="${t}"]`);
+    const h = await p.textContent('#inhoud h1'); mis(h && h.length > 3, 'geen kop op ' + t);
+    mis(await p.$$eval('#inhoud', e => !/undefined|NaN|\[object/.test(e[0].innerText)), 'rare waarde op ' + t);
+  }
+  await p.click('#tabs [data-tab="leerlingen"]'); await p.click('tr.klik >> nth=1');
+  mis(await p.isVisible('text=nummer 2'), 'leerlingdetail opent niet');
+  await p.click('#tabs [data-tab="downloaden"]');
+  for (const k of ['csvGroepen', 'csvLeerlingen', 'csvBestuur']) {
+    const [d] = await Promise.all([p.waitForEvent('download'), p.click(`[data-actie="${k}"]`)]);
+    const csv = fs.readFileSync(await d.path(), 'utf8');
+    mis(csv.split('\n').length > 3, 'lege download ' + k);
+    mis(!/naam|e-mail|geboorte/i.test(csv.split('\n')[0]), 'download ' + k + ' heeft een kolom met persoonsgegevens');
+  }
+  await p.setViewportSize({ width: 390, height: 800 }); await p.click('#tabs [data-tab="overzicht"]');
+  mis(await p.evaluate(() => document.documentElement.scrollWidth <= 400), 'pagina breder dan telefoon');
+  mis(!fouten.length, 'fouten in de console: ' + fouten.join(' | '));
+  await b.close(); if (!process.exitCode) console.log('kwaliteitsdashboard: alles goed');
+})();

@@ -3,7 +3,10 @@
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
-const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
+const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', verkeer: 'Verkeer op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
+// Alleen gelanceerde vakken laten zien (ook bij een gratis account met alle apps). Erbij: OPNIVEAU.vakken in config.js.
+const VAK_LIVE = (window.OPNIVEAU || {}).vakken;   // zonder lijst: alle apps (zoals bij toon)
+const APPNAAM = Array.isArray(VAK_LIVE) ? Object.fromEntries(Object.entries(APPNAAM_ALLE).filter(([a]) => VAK_LIVE.includes(a))) : APPNAAM_ALLE;
 const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, compleet: { naam: 'Compleet (Rekenen, Taal, Topo, Typen en Engels)', apps: ['rekenen', 'taal', 'topo', 'typen', 'engels'], alleenJaar: true } };
 // extra modules bij een pakket (de prijs komt van de server)
 const EXTRA_NAAM = { woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
@@ -434,7 +437,7 @@ async function koppel(kind, app) {
     const tot = j.verloopt || Date.now() + 15 * 60e3;
     const tik = () => {
       const s = Math.max(0, Math.round((tot - Date.now()) / 1000));
-      if (s > 0) { $('#kpGeldig').textContent = `Deze code werkt één keer en is nog ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} minuten geldig.`; $('#kpNieuw').textContent = 'Andere code maken'; return; }
+      if (s > 0) { $('#kpGeldig').textContent = s > 3600 ? `Deze code werkt één keer en is geldig tot ${new Date(tot).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}.` : `Deze code werkt één keer en is nog ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} minuten geldig.`; $('#kpNieuw').textContent = 'Andere code maken'; return; }
       clearInterval(klok); $('#kpCode').classList.add('verlopen');
       $('#kpGeldig').textContent = 'Deze code is verlopen. Geen probleem: maak een nieuwe code en typ die in op het apparaat van uw kind.';
       $('#kpNieuw').textContent = 'Nieuwe code maken';
@@ -487,9 +490,21 @@ const APPARAAT_STAPPEN = {
     'Meer dan één app? Ga terug en klik op de volgende app.']],
 };
 function apparaatGekozen() { try { const a = localStorage.getItem(APPARAAT_KEY); return APPARAAT_STAPPEN[a] ? a : ''; } catch (e) { return ''; } }
+// Staat de Op Niveau-app in de winkel (adres in OP_NIVEAU_WINKELS, js/sociaal.js)? Dan eerst de app, het beginscherm als tweede keuze.
+const APP_WINKEL = { ios: ['ios', 'Download in de', 'App Store', 'iPad of iPhone'], android: ['android', 'Ontdek het op', 'Google Play', 'tablet of telefoon'] };
+function appStappen(a) {
+  const w = APP_WINKEL[a], url = w && typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS[w[0]] : '';
+  if (!url || !/^https:\/\//.test(url)) return '';
+  return `<ol class="klein apparaatlijst">
+    <li>Zet de gratis app <b>Op Niveau</b> op de ${w[3]} van uw kind.<br><a class="on-winkel" href="${esc(url)}" target="_blank" rel="noopener"><small>${w[1]}</small><b>${w[2]}</b></a></li>
+    <li>Open op datzelfde apparaat de <b>Camera</b> en richt die op de QR-code hieronder. Tik op de link die verschijnt. (Of stuur de koppellink naar dat apparaat en tik hem daar aan.)</li>
+    <li>De koppelpagina opent. Tik op <b>Open in de app</b>. De app koppelt alle vakken in één keer. Uw kind hoeft niets te typen.</li></ol>`;
+}
 function apparaatStappen(a) {
   const s = APPARAAT_STAPPEN[a];
-  return s ? `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>` : '<p class="klein zacht m0">Kies hierboven het apparaat. Dan ziet u precies wat u moet doen.</p>';
+  if (!s) return '<p class="klein zacht m0">Kies hierboven het apparaat. Dan ziet u precies wat u moet doen.</p>';
+  const oud = `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>`, app = appStappen(a);
+  return app ? app + `<details class="klein"><summary>Liever zonder app? Zet de website op het beginscherm</summary>${oud}</details>` : oud;
 }
 function apparaatKeuze() {
   const a = apparaatGekozen(), naam = 'app' + Math.random().toString(36).slice(2, 7);
@@ -507,7 +522,7 @@ function apparaatWissel(e) {
 document.addEventListener('change', apparaatWissel);
 async function maakKoppellinks(kind) {
   const j = await functie('ouder', Object.assign({ actie: 'koppellinks' }, kind ? { kind } : {}));
-  return j.kinderen;
+  return j.kinderen.map(k => Object.assign({}, k, { links: (k.links || []).filter(l => APPNAAM[l.app]) }));
 }
 // bovenaan: na het aanmelden (of zolang er nog niets gekoppeld is) meteen voor elk kind een link
 async function tekenKoppelNu() {

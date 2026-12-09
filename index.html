@@ -795,6 +795,14 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
 .on-sociaal svg{display:block;width:18px;height:18px}
 @media print{.on-sociaal{display:none}}
+/* Winkelknoppen (src/sociaal.js, winkelKnoppen): donker, afgerond, twee regels zoals de knoppen van de winkels zelf */
+.on-winkels{display:inline-flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.on-winkel{display:inline-flex;flex-direction:column;justify-content:center;min-width:150px;min-height:48px;padding:6px 16px;border-radius:10px;background:#0C1D48;color:#fff;border:1px solid rgba(220,227,245,.55);text-decoration:none;line-height:1.15;margin:.35rem 0}
+.on-winkel small{font-size:12px;opacity:.85}
+.on-winkel b{font-size:18px;font-weight:700}
+.on-winkel:hover{background:#13285A;color:#fff}
+.on-winkel:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
+@media print{.on-winkels{display:none}}
 
 /* ===== Bovenkant gelijk aan op-niveau.nl (3-12): kop en hero één doorlopend raster, zelfde maten en letters ===== */
 .topnav .rij1,.menu,.vpheld .in{max-width:1120px}
@@ -865,6 +873,15 @@ body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% c
 @keyframes schilin{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
 @media (max-width:520px){.schilwelkom .schillogo{width:60px}.schilring{width:64px}.schilring svg{width:56px;height:56px}.schilopnaam{font-size:32px}}
 body.rustig .schilvak.open:hover{transform:none}
+
+/* Slimme Start op de voorpagina */
+.vpslim{margin-top:22px;border-left:6px solid #F28C28}
+.vpslimkop{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.vpslimkop h3{margin:2px 0 0}
+.vpslimic{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:14px;background:#FDEBD8;color:#C8651A}
+.vpslim ul{margin:10px 0;padding-left:1.2rem}
+.vpslim li{margin:6px 0}
+.vpslim p{margin:8px 0}
 /* ===== Dyslexiemodus en dyscalculiemodus (hulpstand.js) ===== */
 /* Dyslexiemodus: meer ruimte tussen letters, woorden en regels (onderzoek: ruimte helpt een beetje, een speciaal lettertype niet) */
 body.leessteun .vraag,body.leessteun #qbody,body.leessteun #qbody p,body.leessteun .optie,body.leessteun .stappen li,body.leessteun #qfb{letter-spacing:.05em;word-spacing:.18em;line-height:1.85}
@@ -882,6 +899,7 @@ body.th-nacht .pw0{color:#7fb8ec}body.th-nacht .pw1{color:#6fd3a5}body.th-nacht 
 .honderdveld td.tien{font-weight:700;background:var(--zacht-bg,#f3f1ec)}
 .plaatskaart{border-collapse:collapse;width:100%;text-align:center}
 .plaatskaart th,.plaatskaart td{padding:6px;border:1px solid #ddd;font-weight:700}
+.vpslimey{color:#C8651A}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -968,7 +986,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.ae26ff6fe1.js"></script>
+<script src="app.78a9e0b214.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

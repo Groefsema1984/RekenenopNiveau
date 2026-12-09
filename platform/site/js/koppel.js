@@ -10,7 +10,8 @@
   let hTekst = location.hash.slice(1);
   try { if (inApp && hTekst) sessionStorage.setItem('opn-koppel-hash', hTekst); if (inApp && !hTekst && /[?&]verder=1/.test(location.search)) hTekst = sessionStorage.getItem('opn-koppel-hash') || ''; } catch (e) {}
   const h = new URLSearchParams(hTekst), naam = (h.get('n') || '').slice(0, 20);
-  const apps = Object.keys(NAAM).filter(a => h.has(a) && eigen(h.get(a)));
+  const LIVE = (window.OPNIVEAU || {}).vakken || ['rekenen', 'taal', 'topo', 'typen'];   // nog niet gelanceerde vakken niet tonen
+  const apps = Object.keys(NAAM).filter(a => LIVE.includes(a) && h.has(a) && eigen(h.get(a)));
   if (!apps.length) { document.getElementById('koppelen').classList.add('verborgen'); document.getElementById('kapot').classList.remove('verborgen'); return; }
   document.getElementById('hoi').textContent = naam ? `Hoi ${naam}!` : 'Hoi!';
   // bij meer apps: nummer per app en een vinkje bij de apps die op dit apparaat al zijn geopend
@@ -27,6 +28,8 @@
     const k = e.target.closest('a[data-link]'); if (!k) return;
     if (!geopend.includes(k.dataset.link)) geopend.push(k.dataset.link);
     try { localStorage.setItem(KEY, JSON.stringify(geopend.slice(-20))); } catch (_) {}
+    // het startscherm op op-niveau.nl/app toont dit vak dan als open (zelfde als in de app)
+    try { const v = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}, u = new URL(k.dataset.link); v[apps.find(a => h.get(a) === k.dataset.link)] = u.origin + u.pathname; localStorage.setItem('opn-vakken', JSON.stringify(v)); } catch (_) {}
   });
   // In de Op Niveau-app (App Store, Google Play): alle vakken achter elkaar koppelen. Elk vak stuurt na het koppelen terug
   // naar deze pagina (?terug=), dan gaat de volgende. De app onthoudt welke vakken open zijn (opn-vakken), daarna naar het startscherm.
@@ -52,10 +55,24 @@
     return;
   }
   // In de browser op een telefoon of tablet: knop om de koppellink in de Op Niveau-app te openen (als die er is).
-  if (/iPad|iPhone|iPod|Android/.test(navigator.userAgent || '') || (/Macintosh/.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1)) {
-    const p = document.createElement('p'); p.className = 'klein zacht';
-    p.innerHTML = 'Heb je de Op Niveau-app op dit apparaat? <a href="opniveau://koppel' + esc(location.hash) + '">Open deze link in de app</a>. Dan koppelen alle vakken in één keer.';
-    document.getElementById('koppelen').appendChild(p);
+  // Staat de app in de winkel (OP_NIVEAU_WINKELS in js/sociaal.js)? Dan bovenaan een grote knop, met de winkelknop eronder.
+  const uaM = navigator.userAgent || '', iosM = /iPad|iPhone|iPod/.test(uaM) || (/Macintosh/.test(uaM) && navigator.maxTouchPoints > 1);
+  if (iosM || /Android/.test(uaM)) {
+    const W = typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS : {}, url = iosM ? W.ios : W.android;
+    const open = 'opniveau://koppel' + esc(location.hash);
+    if (url) {
+      const d = document.createElement('div'); d.className = 'inapp';
+      d.innerHTML = '<p class="m0"><b>Heb je de Op Niveau-app op dit apparaat?</b> Tik dan hier. Alle vakken koppelen in één keer.</p>' +
+        '<p><a class="knop vol" href="' + open + '">Open in de app</a></p>' +
+        '<p class="klein m0">Nog geen app? Zet hem eerst op dit apparaat en tik daarna op deze link opnieuw.<br>' +
+        '<a class="on-winkel" href="' + esc(url) + '" target="_blank" rel="noopener"><small>' + (iosM ? 'Download in de' : 'Ontdek het op') + '</small><b>' + (iosM ? 'App Store' : 'Google Play') + '</b></a></p>' +
+        '<p class="klein zacht m0">Liever zonder app? Tik hieronder op een vak.</p>';
+      const kop = document.getElementById('koppelen'); kop.insertBefore(d, kop.children[1] || null);
+    } else {
+      const p = document.createElement('p'); p.className = 'klein zacht';
+      p.innerHTML = 'Heb je de Op Niveau-app op dit apparaat? <a href="' + open + '">Open deze link in de app</a>. Dan koppelen alle vakken in één keer.';
+      document.getElementById('koppelen').appendChild(p);
+    }
   }
   if (apps.length > 1) document.getElementById('tikUitleg').textContent = `Je hebt ${apps.length} apps. Tik ze een voor een aan. Elke app wordt dan op dit apparaat gekoppeld.`;
   const ua = navigator.userAgent || '', ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);

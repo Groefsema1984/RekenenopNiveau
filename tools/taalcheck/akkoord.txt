@@ -29,6 +29,7 @@ MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Betalingen, terugbetalingen en incass
 MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | Mollie-kenmerk | Abonnement en betalingen (bedrag, datum, Mollie-kenmerk)
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat?
+MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat? Tik dan hier. Alle vakken koppelen in één keer.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Rekenfit | Rekenfit · 2 minutenKale sommen, vlot en foutloos 3›
@@ -77,6 +78,7 @@ MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarspr
 MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
+MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%).
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%). Oefen met een strook waarop het geheel staat.
 MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Lars rekent de prijs zonder btw uit.

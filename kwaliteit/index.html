@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Kwaliteitsdashboard · Op Niveau</title>
+<link rel="stylesheet" href="kwaliteit.css">
+<link rel="icon" href="../huisstijl/logo/icoon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0C1D48">
+</head>
+<body>
+<header class="kop geenprint">
+  <div class="kopbinnen">
+    <a class="merk" href="./"><img src="../huisstijl/logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" width="196" height="48"><span>Kwaliteitsdashboard</span></a>
+    <div class="kopinfo"><b id="schoolNaam"></b><span id="kopSub"></span></div>
+    <button type="button" class="knop zacht klein verborgen" id="uitlog" data-actie="uitloggen">Uitloggen</button>
+  </div>
+  <nav class="tabs verborgen" id="tabs" aria-label="Onderdelen">
+    <button type="button" data-tab="overzicht" class="aan">Overzicht</button>
+    <button type="button" data-tab="groepen">Groepen</button>
+    <button type="button" data-tab="leerlingen">Leerlingen</button>
+    <button type="button" data-tab="denkfouten">Denkfouten</button>
+    <button type="button" data-tab="effect">Effect</button>
+    <button type="button" data-tab="bestuur">Bestuur</button>
+    <button type="button" data-tab="downloaden">Downloaden</button>
+  </nav>
+</header>
+<div class="demoband geenprint verborgen" id="demoband">Voorbeeld met verzonnen gegevens. Er staan geen echte leerlingen in.</div>
+<main class="wrap" id="inhoud" tabindex="-1"></main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<footer class="voet geenprint"><p>Op Niveau · anoniem door ontwerp: leerlingen zijn nummers, de naamlijst blijft bij de leerkracht.</p></footer>
+<script src="demo.js"></script>
+<script src="../src/misconcepties.js"></script>
+<script src="kwaliteit.js"></script>
+</body>
+</html>

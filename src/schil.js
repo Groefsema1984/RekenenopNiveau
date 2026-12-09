@@ -3,7 +3,7 @@
 // elk met een cirkel per onderdeel. Welke vakken open staan, bepaalt de school (SCHIL_SCHOLEN). In de pilot van
 // De Kerkuil staat alleen Rekenen open; de andere vakken zijn zichtbaar met een slotje en een korte uitleg.
 // Op de gewone site (zonder school) verandert er niets: daar blijft het Rekenen-dashboard het beginscherm.
-const SCHIL_SCHOLEN = { KU: { open: ['rekenen'] } };
+const SCHIL_SCHOLEN = { KU: { open: ['rekenen'] }, VB: { open: ['rekenen'] } };
 // Een vak openzetten voor een school (bijvoorbeeld Topo in de weken voor de topotoets): naam toevoegen aan 'open'.
 const SCHIL_VAKKEN = [
   { id: 'rekenen', naam: 'Rekenen', k: '#C8651A', ic: '🔢',
@@ -56,7 +56,7 @@ function schilDicht(id){
   const d = document.createElement('div'); d.id = 'schildlg'; d.className = 'schildlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'schildlgkop');
   d.innerHTML = `<div class="schildlgin"><img class="schilic groot" src="huisstijl/logo/vak/${v ? v.id : 'rekenen'}.svg" alt="" width="72" height="72">
     <h2 id="schildlgkop">${esc(v ? v.naam : 'Dit vak')} staat nog niet open</h2>
-    <p>In de pilot van ${esc(t ? t.kort : 'jouw school')} oefen je met <b>Rekenen</b>. De andere vakken staan nog dicht.</p>
+    <p>${t && t.voorbeeld ? 'In dit voorbeeld oefen je met <b>Rekenen</b>. Welke vakken openstaan, kiest de school.' : `In de pilot van ${esc(t ? t.kort : 'jouw school')} oefen je met <b>Rekenen</b>. De andere vakken staan nog dicht.`}</p>
     <p class="zacht">Voor ouders: wilt u thuis ook ${esc(v ? v.naam : 'dit vak')} en de andere vakken gebruiken? Dat kan met de volledige app van Op Niveau, via <b>op-niveau.nl</b>.</p>
     <div class="voet" style="justify-content:center"><button class="knop" onclick="schilSluit()">Terug naar mijn vakken</button></div></div>`;
   d.addEventListener('click', e => { if (e.target === d) schilSluit() });

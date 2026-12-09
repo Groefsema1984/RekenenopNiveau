@@ -45,11 +45,38 @@
       <p id="vUit" class="code verborgen"></p></div>
     <div class="kaart"><h2>Scholen</h2><div class="tabel"><table id="scholen"></table></div>
       <form id="fSchool" class="mt"><div class="rij"><input type="text" id="sNaam" maxlength="80" placeholder="Naam van de school" required aria-label="Naam van de school">
-        <input type="email" id="sEmail" placeholder="e-mail schoolbeheerder" required aria-label="E-mail schoolbeheerder"></div>
+        <input type="text" id="sPrefix" maxlength="2" placeholder="Letters, bv. KU" aria-label="Twee schoolletters voor de kaartjes" class="smalgetal">
+        <select id="sBestuur" aria-label="Bestuur"><option value="">Geen bestuur</option></select>
+        <input type="email" id="sEmail" placeholder="e-mail schoolbeheerder (mag leeg)" aria-label="E-mail schoolbeheerder (mag leeg)"></div>
         <div class="rij mt"><label>Licentie tot en met <input type="date" id="sEind"></label><label>Alles wissen op <input type="date" id="sWis"></label></div>
         <div class="rij" id="sApps"></div>
         <p><button class="knop klein" type="submit">School aanmaken</button></p>
-        <p class="zacht klein">De schoolbeheerder krijgt geen mail van ons: stuur zelf de link naar het schoolportaal (school.html) en zeg met welk e-mailadres hij inlogt. De uitnodiging is 14 dagen geldig.</p></form></div>
+        <p class="zacht klein">Laat het e-mailadres leeg: scholen werken met codes (docentcode per groep, kwaliteitscode voor directie en intern begeleider). De twee letters staan voor elke code op de kaartjes.</p></form></div>
+    <div class="kaart geenprint"><h2>School inrichten met codes</h2>
+      <p class="klein zacht">Maakt de groepen, per groep de kaartjes voor leerlingen en een docentcode, en één kwaliteitscode voor de school. <b>De codes zijn alleen nu te zien</b>: op de server staat daarna alleen een onherkenbare versie. Druk ze direct af of bewaar ze als pdf.</p>
+      <form id="fInricht"><div class="rij"><select id="iSchool" required aria-label="School"></select>
+        <label>Leerlingen per groep <input type="number" id="iAantal" min="1" max="40" value="30" class="smalgetal"></label>
+        <label>Adres op het kaartje <input type="text" id="iAdres" value="rekenenopniveau.nl/dekerkuil" maxlength="80"></label></div>
+        <label class="label mt" for="iGroepen">Groepen, één per regel (bijvoorbeeld Groep 5A)</label>
+        <textarea id="iGroepen" rows="6" required>Groep 3A
+Groep 3B
+Groep 4A
+Groep 4B
+Groep 5A
+Groep 5B
+Groep 6A
+Groep 6B
+Groep 7A
+Groep 7B
+Groep 8A
+Groep 8B</textarea>
+        <p><button class="knop klein" type="submit">Inrichten en codes maken</button></p></form>
+      <form id="fKwal" class="rij mt"><select id="kSchool" required aria-label="School"></select><button class="knop zacht klein" type="submit">Nieuwe kwaliteitscode</button></form></div>
+    <div class="kaart geenprint"><h2>Besturen</h2><div class="tabel"><table id="besturen"></table></div>
+      <form id="fBestuur" class="rij mt"><input type="text" id="bNaam" maxlength="80" placeholder="Naam van het bestuur" required aria-label="Naam van het bestuur"><button class="knop klein" type="submit">Bestuur aanmaken</button></form>
+      <p id="bUit" class="code verborgen"></p>
+      <p class="klein zacht">Het bestuur logt met de bestuurscode in op rekenenopniveau.nl/kwaliteit en ziet alleen totalen per school. Koppel een school aan het bestuur bij het aanmaken.</p></div>
+    <div id="codesUit" class="verborgen"></div>
     <div class="kaart"><h2>Logboek</h2><div class="tabel"><table id="log"></table></div></div>
     <p class="klein zacht">Betalingen, terugbetalingen en incasso's beheert u in het Mollie-dashboard. Elke keer dat dit overzicht wordt geopend, komt dat in het logboek.</p>
   </section>
