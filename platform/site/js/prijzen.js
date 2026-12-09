@@ -41,7 +41,8 @@
     }
     // met Engels of Begrijpend Lezen: Rekenen, Taal, Topo en een van die twee per jaar is vanzelf Compleet (€49), dan gaat alles open
     const aanK = x => appVakken.some(v => v.value === x && v.checked);
-    if (ty && ERBIJ.length && !ty.checked && kies('plan') === 'jaar' && ['rekenen', 'taal', 'topo'].every(aanK) && ERBIJ.some(aanK)) { ty.checked = true; for (const v of appVakken) v.checked = true; }
+    const uitgezet = e && e.target && e.target.name === 'kApp' && !e.target.checked;   // net een app uitgezet: niet meteen alles weer aanzetten
+    if (ty && ERBIJ.length && !ty.checked && !uitgezet && kies('plan') === 'jaar' && ['rekenen', 'taal', 'topo'].every(aanK) && ERBIJ.some(aanK)) { ty.checked = true; for (const v of appVakken) v.checked = true; }
     if (ty && ty.checked) { zet('pakket', 'compleet'); for (const v of extraVakken) v.checked = false; return; }
     const a = appVakken.filter(v => v.checked).map(v => v.value);
     GEEN = !a.length; if (GEEN) return;   // nog niets gekozen: geen prijs, en verder kan pas na een keuze
