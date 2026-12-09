@@ -32,12 +32,12 @@ for (const p of ['index.html', 'prijzen.html', 'account.html', 'beheer.html', 's
   if (!(await page.$('footer a[href="contact.html"]')) && !['beheer.html', 'school.html'].includes(p)) meld.push('voettekst mist link naar contact');
   if (p === 'prijzen.html') {
     const tekst = (await page.textContent('main')).replace(/\s+/g, ' ');
-    for (const t of ['€3,95 per maand', '€29 per jaar', '€5,95 per maand', '€39 per jaar', '€7,45 per maand', '€44 per jaar', '€49 per jaar', '20% korting', '30% korting', '40% korting', '7 dagen gratis', 'niet terugbetaald', 'bedenktijd'])
+    for (const t of ['€3,95 per maand', '€29 per jaar', '€7,95 per maand', '€49 per jaar', 'Compleet', 'één vak', '20% korting', '30% korting', '40% korting', '7 dagen gratis', 'niet terugbetaald', 'bedenktijd'])
       if (!tekst.includes(t)) meld.push('prijzentabel mist: ' + t);
     // de tabel moet gelijk zijn aan de tarieven die de site en de server gebruiken
     const tarief = (() => { try { const vm = createRequire(import.meta.url)('node:vm'), fs = createRequire(import.meta.url)('node:fs'); const c = {}; vm.runInNewContext(fs.readFileSync(new URL('../site/js/tarieven.js', import.meta.url), 'utf8') + ';this.p=TARIEVEN.pakketten', c); return c; } catch (e) { return null; } })();
     if (!tarief) meld.push('tarieven.js niet te lezen');
-    else for (const [id, pr] of Object.entries(tarief.p)) for (const plan of ['maand', 'jaar'].filter(x => pr[x])) {
+    else for (const [id, pr] of Object.entries(tarief.p).filter(([id]) => ['compleet', 'rekenen', 'taal', 'topo', 'engels', 'lezen'].includes(id))) for (const plan of ['maand', 'jaar'].filter(x => pr[x])) {
       const bedrag = '€' + parseFloat(pr[plan]).toFixed(2).replace('.', ',').replace(/,00$/, '');
       const cel = await page.textContent(`a[href="account.html?aanmelden=1&pakket=${id}&plan=${plan}"]`).catch(() => '');
       if (!cel.includes(bedrag)) meld.push(`prijs ${id} ${plan} hoort ${bedrag} te zijn, tabel zegt ${cel}`);

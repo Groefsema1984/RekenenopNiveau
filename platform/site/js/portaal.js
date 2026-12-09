@@ -7,7 +7,9 @@ const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woo
 // Alleen gelanceerde vakken laten zien (ook bij een gratis account met alle apps). Erbij: OPNIVEAU.vakken in config.js.
 const VAK_LIVE = (window.OPNIVEAU || {}).vakken;   // zonder lijst: alle apps (zoals bij toon)
 const APPNAAM = Array.isArray(VAK_LIVE) ? Object.fromEntries(Object.entries(APPNAAM_ALLE).filter(([a]) => VAK_LIVE.includes(a))) : APPNAAM_ALLE;
-const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, lezen: { naam: 'Alleen Begrijpend Lezen', apps: ['lezen'] }, compleet: { naam: 'Compleet (Rekenen, Taal, Topo, Typen, Engels en Begrijpend Lezen)', apps: ['rekenen', 'taal', 'topo', 'typen', 'engels', 'lezen'], alleenJaar: true } };
+const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, lezen: { naam: 'Alleen Begrijpend Lezen', apps: ['lezen'] }, compleet: { naam: 'Compleet (alle vakken)', apps: ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen'] } };
+// Sander 9-12: kiezen is nog maar Compleet (alle vakken, per maand of per jaar) of één vak. Typen los is de typcursus.
+const KEUZES = ['compleet', 'rekenen', 'taal', 'topo', 'engels', 'lezen'];
 // extra modules bij een pakket (de prijs komt van de server)
 const EXTRA_NAAM = { woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau' };
 const EXTRA_INFO = {
@@ -121,7 +123,7 @@ function tekenAbonnement() {
   }
   if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
-    const kPakket = [(ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'combi'].map(x => zichtbaar(x) || (ab && ab.status === 'achterstand') ? x : 'combi')[0], kPlan = (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
+    const kPakket = [(ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'compleet'].map(x => (KEUZES.includes(x) && zichtbaar(x)) || (ab && ab.status === 'achterstand') ? x : 'compleet')[0], kPlan = (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
     const prijsVan = (id, plan) => euroC(gezinsprijs(id, plan, n, p).totaal);
     // prijs van een extra bij het gekozen pakket (Topo is goedkoper bij Rekenen of Taal: staffel)
     const extraTekst = (x, pk) => PAKKET[pk] && PAKKET[pk].alleenJaar ? `${euroC(gezinsprijs(pk, 'jaar', n, p, [x]).totaal - gezinsprijs(pk, 'jaar', n, p).totaal)} per jaar extra.` : `${euroC(gezinsprijs(pk, 'maand', n, p, [x]).totaal - gezinsprijs(pk, 'maand', n, p).totaal)} per maand of ${euroC(gezinsprijs(pk, 'jaar', n, p, [x]).totaal - gezinsprijs(pk, 'jaar', n, p).totaal)} per jaar extra.`;
@@ -129,8 +131,8 @@ function tekenAbonnement() {
     h += `<p>${proef ? `<b>Probeer het ${p.proef.dagen} dagen gratis.</b> Kies wat er daarna gebeurt:` : 'Kies uw abonnement:'}</p>
       ${geenKind ? '<p class="concept">Voeg eerst hieronder bij "Kinderen" uw kind toe. Daarna kunt u starten.</p>' : ''}
       <p class="label">Pakket <span class="zacht klein">(prijs voor ${kinderTekst(n)}${n > 1 ? ', met gezinskorting' : ''})</span></p>
-      ${Object.entries(PAKKET).filter(([id]) => p.pakketten && p.pakketten[id] && zichtbaar(id)).map(([id, x]) => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${x.naam}</b>: ${x.alleenJaar ? `${prijsVan(id, 'jaar')} per jaar, alleen per jaar` : `${prijsVan(id, 'maand')} per maand of ${prijsVan(id, 'jaar')} per jaar`}${id === 'combi' ? ' <span class="status ok">voordeligst</span>' : ''}</span></label>`).join('')}
-      ${Object.keys(EXTRA_INFO).filter(x => p.extra && p.extra[x] && zichtbaar(x)).map(x => `<label class="vink extraRij${PAKKET[kPakket].apps.includes(x) ? ' verborgen' : ''}" data-module="${x}"><input type="checkbox" class="vExtra" value="${x}" ${(KEUZE.extra || (ab && ab.status === 'achterstand' ? extraVan(ab) : [])).includes(x) ? 'checked' : ''}> <span><b>${EXTRA_NAAM[x]} erbij</b>: <span class="extraPrijs" data-module="${x}">${extraTekst(x, kPakket)}</span> <span class="zacht klein">${EXTRA_INFO[x].uitleg}.</span></span></label>`).join('')}
+      ${KEUZES.concat(KEUZES.includes(kPakket) ? [] : [kPakket]).filter(id => PAKKET[id] && p.pakketten && p.pakketten[id] && (zichtbaar(id) || id === kPakket)).map(id => `<label class="vink"><input type="radio" name="pakket" value="${id}" ${id === kPakket ? 'checked' : ''}> <span><b>${PAKKET[id].naam}</b>: ${p.pakketten[id].maand ? `${prijsVan(id, 'maand')} per maand of ` : ''}${prijsVan(id, 'jaar')} per jaar${id === 'compleet' ? ' <span class="status ok">aanbevolen</span> <span class="zacht klein">Nieuwe vakken komen er vanzelf bij.</span>' : ''}</span></label>`).join('')}
+      ${Object.keys(EXTRA_INFO).filter(x => p.extra && p.extra[x] && zichtbaar(x) && ab && ab.status === 'achterstand' && extraVan(ab).includes(x)).map(x => `<label class="vink extraRij${PAKKET[kPakket].apps.includes(x) ? ' verborgen' : ''}" data-module="${x}"><input type="checkbox" class="vExtra" value="${x}" ${(KEUZE.extra || (ab && ab.status === 'achterstand' ? extraVan(ab) : [])).includes(x) ? 'checked' : ''}> <span><b>${EXTRA_NAAM[x]} erbij</b>: <span class="extraPrijs" data-module="${x}">${extraTekst(x, kPakket)}</span> <span class="zacht klein">${EXTRA_INFO[x].uitleg}.</span></span></label>`).join('')}
       <p class="label">Betalen</p>
       <label class="vink"><input type="radio" name="plan" value="maand" ${kPlan === 'maand' ? 'checked' : ''}> <span><b>Per maand</b>, elke maand opzegbaar</span></label>
       <label class="vink"><input type="radio" name="plan" value="jaar" ${kPlan === 'jaar' ? 'checked' : ''}> <span><b>Per jaar</b>, voordeliger. Opzeggen kan altijd. Na de bedenktijd van 14 dagen krijgt u het eerste jaar niet terug.</span></label>
@@ -141,7 +143,7 @@ function tekenAbonnement() {
   }
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
-  for (const v of el.querySelectorAll('.wApp')) v.onchange = toonWijzigPrijs;
+  for (const v of el.querySelectorAll('.wKeuze')) v.onchange = toonWijzigPrijs;
   if ($('#wijzigPrijs')) toonWijzigPrijs();
   const ao = $('#appsOpslaan'); if (ao) ao.onclick = appsOpslaan;
   const tk = $('#termijnKnop'); if (tk) tk.onclick = termijnWisselen;
@@ -205,12 +207,12 @@ function keuzeUitApps(apps, plan) {
   const set = APP_VOLGORDE.filter(a => apps.includes(a));
   if (!set.length) return null;
   const r = set.includes('rekenen'), t = set.includes('taal');
-  const pakket = plan === 'jaar' && ['rekenen', 'taal', 'topo'].every(a => set.includes(a)) && (set.includes('typen') || set.includes('engels')) ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : set.find(a => PAKKET[a]);
+  const pakket = ['rekenen', 'taal', 'topo'].every(a => set.includes(a)) ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : set.find(a => PAKKET[a]);
   if (!pakket) return null;
   return { pakket, extra: set.filter(a => !PAKKET[pakket].apps.includes(a)) };
 }
 const keuzeApps = k => (PAKKET[k.pakket] || PAKKET.combi).apps.concat((k.extra || []).filter(x => EXTRA_NAAM[x] && !(PAKKET[k.pakket] || PAKKET.combi).apps.includes(x)));
-const keuzeNaam = k => keuzeApps(k).map(a => (APPNAAM[a] || a).replace(' op Niveau', '')).join(' + ');
+const keuzeNaam = k => k.pakket === 'compleet' ? 'Compleet (alle vakken)' : keuzeApps(k).map(a => (APPNAAM[a] || a).replace(' op Niveau', '')).join(' + ');
 let WZ = null;
 function wijzigBlok(ab, pk, ex, n, p) {
   const proef = ab.status === 'proef', wanneer = datum(ab.betaald_tot);
@@ -220,24 +222,24 @@ function wijzigBlok(ab, pk, ex, n, p) {
     <p class="concept"><b>Op dit moment kunt u even niets wijzigen.</b> De afschrijving van ${datum(af)} is onderweg. Zodra die binnen is (meestal binnen een week, rond ${datum(af + 7 * 864e5)}), kunt u hier weer apps erbij of eraf zetten en overstappen tussen per maand en per jaar. Opzeggen of herroepen kan wel altijd.</p>`;
   const volgend = ab.wijziging && PAKKET[ab.wijziging.pakket] ? ab.wijziging : { pakket: pk, extra: ex, plan: ab.plan };
   WZ = { ab, n, p, proef, huidig: { pakket: pk, extra: ex }, volgend };
-  const gekozen = keuzeApps(volgend);
-  // Typen alleen per jaar, in het pakket Compleet (als Compleet op de site staat)
-  const metCompleet = volgend.plan === 'jaar' && p.pakketten && p.pakketten.compleet && zichtbaar('compleet');
-  const lijst = APP_VOLGORDE.filter(a => APPNAAM[a] && p.pakketten && p.pakketten[a] && (zichtbaar(a) || (a === 'typen' && metCompleet) || gekozen.includes(a) || keuzeApps(WZ.huidig).includes(a)));
+  // Compleet of één vak (Sander 9-12); een oud pakket (bijv. Rekenen + Taal) staat erbij tot de ouder iets anders kiest
+  const nuKeuze = !(volgend.extra || []).length && KEUZES.includes(volgend.pakket) ? volgend.pakket : 'oud';
+  const lijst = KEUZES.filter(id => p.pakketten && p.pakketten[id] && zichtbaar(id));
+  if (!lijst.includes(nuKeuze)) lijst.push(nuKeuze);
   const uitleg = proef ? 'U zit in de gratis proefweek: een wijziging gaat direct in.'
-    : ab.plan === 'jaar' ? `Een app erbij kunt u direct gebruiken. Voor de rest van dit jaar betaalt u het verschil naar rato, via de automatische incasso. Een app eraf kunt u gebruiken tot ${wanneer}; daarna betaalt u minder. Voor de rest van het jaar krijgt u niets terug.`
-    : `Een app erbij kunt u direct gebruiken; vanaf de volgende afschrijving op ${wanneer} betaalt u het nieuwe bedrag. Een app eraf kunt u gebruiken tot ${wanneer}; daarna betaalt u minder.`;
+    : ab.plan === 'jaar' ? `Kiest u Compleet, dan kunt u alle vakken direct gebruiken. Voor de rest van dit jaar betaalt u het verschil naar rato, via de automatische incasso. Kiest u minder, dan kunt u alles gebruiken tot ${wanneer}; daarna betaalt u minder. Voor de rest van het jaar krijgt u niets terug.`
+    : `Kiest u Compleet, dan kunt u alle vakken direct gebruiken; vanaf de volgende afschrijving op ${wanneer} betaalt u het nieuwe bedrag. Kiest u minder, dan kunt u alles gebruiken tot ${wanneer}; daarna betaalt u minder.`;
   const ander = volgend.plan === 'maand' ? 'jaar' : 'maand';
-  const alleenJaar = PAKKET[volgend.pakket] && PAKKET[volgend.pakket].alleenJaar;
+  const alleenJaar = !(p.pakketten[volgend.pakket] || {}).maand;
   const prijsNu = gezinsprijs(volgend.pakket, volgend.plan, n, p, volgend.extra).totaal, prijsAnder = alleenJaar ? 0 : gezinsprijs(volgend.pakket, ander, n, p, volgend.extra).totaal;
-  const termijnTekst = alleenJaar ? 'Het pakket Compleet kan alleen per jaar. Wilt u per maand betalen, haal dan eerst Typen eraf bij "Apps erbij of eraf".'
+  const termijnTekst = alleenJaar ? 'Dit pakket kan alleen per jaar. Kies hierboven eerst Compleet of één vak.'
     : ander === 'jaar'
     ? `Per jaar betaalt u ${euroC(prijsAnder)} in plaats van ${euroC(prijsNu * 12)} (12 keer ${euroC(prijsNu)}). ${proef ? `Na de proefweek, op ${wanneer}, wordt ${euroC(prijsAnder)} afgeschreven voor een heel jaar.` : `Uw huidige maand loopt gewoon af. Op ${wanneer} wordt ${euroC(prijsAnder)} afgeschreven voor een heel jaar.`} Daarna wordt het elk jaar automatisch verlengd. Opzeggen kan altijd; na de bedenktijd van 14 dagen krijgt u het eerste jaar niet terug.`
     : `Per maand betaalt u ${euroC(prijsAnder)}. ${proef ? `Na de proefweek, op ${wanneer}, wordt de eerste maand afgeschreven.` : `Uw betaalde jaar loopt gewoon door tot ${wanneer}. Daarna wordt elke maand ${euroC(prijsAnder)} afgeschreven. Voor het lopende jaar krijgt u niets terug.`}`;
   return `<h3>Abonnement wijzigen</h3>
-    <details class="wijzig"><summary><b>Apps erbij of eraf</b></summary>
+    <details class="wijzig"><summary><b>Ander pakket: Compleet of één vak</b></summary>
       <p class="klein zacht">${uitleg}</p>
-      ${lijst.map(a => `<label class="vink"><input type="checkbox" class="wApp" value="${a}" ${gekozen.includes(a) ? 'checked' : ''}> <span><b>${APPNAAM[a]}</b>${a === 'typen' && metCompleet ? ` <span class="zacht klein">alleen in het pakket Compleet, samen met Rekenen, Taal en Topo (${euroC(gezinsprijs('compleet', 'jaar', n, p).totaal)} per jaar)</span>` : ''}</span></label>`).join('')}
+      ${lijst.map(id => `<label class="vink"><input type="radio" name="wKeuze" class="wKeuze" value="${id}" ${id === nuKeuze ? 'checked' : ''}> <span><b>${id === 'oud' ? esc(keuzeNaam(volgend)) + ' (uw huidige pakket)' : PAKKET[id].naam}</b>${id === 'oud' ? '' : `: ${euroC(gezinsprijs(id, volgend.plan, n, p).totaal)} ${PER[volgend.plan]}`}${id === 'compleet' ? ' <span class="status ok">aanbevolen</span>' : ''}</span></label>`).join('')}
       <p class="klein" id="wijzigPrijs" aria-live="polite"></p>
       <p><button class="knop klein" id="appsOpslaan" disabled>Wijziging opslaan</button></p>
     </details>
@@ -247,15 +249,13 @@ function wijzigBlok(ab, pk, ex, n, p) {
     </details>`;
 }
 function wijzigKeuze() {
-  // Typen aan: dan ook Rekenen, Taal en Topo (pakket Compleet)
-  const typen = document.querySelector('.wApp[value=typen]');
-  if (typen && typen.checked && WZ && WZ.volgend.plan === 'jaar') for (const v of document.querySelectorAll('.wApp')) if (PAKKET.compleet.apps.includes(v.value)) v.checked = true;
-  return keuzeUitApps([...document.querySelectorAll('.wApp')].filter(v => v.checked).map(v => v.value), WZ ? WZ.volgend.plan : 'maand');
+  const r = document.querySelector('.wKeuze:checked'); if (!r || !WZ) return null;
+  return r.value === 'oud' ? { pakket: WZ.volgend.pakket, extra: WZ.volgend.extra || [] } : { pakket: r.value, extra: [] };
 }
 function toonWijzigPrijs() {
   const el = $('#wijzigPrijs'), knop = $('#appsOpslaan'); if (!el || !WZ) return;
   const k = wijzigKeuze(), { n, p, volgend, huidig, ab, proef } = WZ, per = PER[volgend.plan];
-  if (!k) { el.textContent = 'Kies minstens één app. Wilt u helemaal stoppen, zeg dan hieronder het abonnement op.'; knop.disabled = true; return; }
+  if (!k) { el.textContent = 'Kies Compleet of één vak. Wilt u helemaal stoppen, zeg dan hieronder het abonnement op.'; knop.disabled = true; return; }
   const zelfde = keuzeApps(k).join() === keuzeApps(volgend).join();
   knop.disabled = zelfde;
   const nieuw = gezinsprijs(k.pakket, volgend.plan, n, p, k.extra).totaal, oud = gezinsprijs(volgend.pakket, volgend.plan, n, p, volgend.extra).totaal;
