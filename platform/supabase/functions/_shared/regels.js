@@ -19,9 +19,11 @@ export const PAKKETTEN = {
   natuur:  { naam: 'Natuur & Techniek op Niveau', apps: ['natuur'] },
   burgerschap: { naam: 'Burgerschap op Niveau', apps: ['burgerschap'] },
   // Compleet (Sander 3-12): Rekenen, Taal, Topo en Typen, alleen per jaar. Typen gaat sinds 4-12 meteen open (TYPEN_NA_DAGEN = 0).
-  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'topo', 'typen'] },
+  // Sander 7-12: Engels zit er ook in (zelfde prijs). Wie al Compleet heeft, krijgt Engels er vanzelf bij.
+  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'topo', 'typen', 'engels'] },
 };
 // Prijzen per kind (Sander 4-12 16:33): 1 app €3,95/mnd of €29/jr, 2 apps €5,95 of €39, 3 apps €7,45 of €44, Compleet €49/jr.
+// Sander 7-12: 4 apps (met Engels) €8,95 per maand; zie STAFFEL. PRIJZEN geldt voor één app los (en combi).
 export const PRIJZEN = {
   rekenen: { maand: '3.95', jaar: '29.00' },
   taal:    { maand: '3.95', jaar: '29.00' },
@@ -56,14 +58,28 @@ export const EXTRA = {
 export const AANKOPEN = {
   typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 },
 };
-// Staffel Rekenen, Taal en Topo (Sander 4-12): 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44 (per maand/per jaar, per kind).
-// Topo erbij kost daarom minder bij Rekenen of Taal (+€2 of +€10) en bij Rekenen + Taal (+€1,50 of +€5).
-export const EXTRA_STAFFEL = {
-  topo: { rekenen: { maand: '2.00', jaar: '10.00' }, taal: { maand: '2.00', jaar: '10.00' }, combi: { maand: '1.50', jaar: '5.00' } },
+// Staffel (Sander 4-12, Engels erbij 7-12): Rekenen, Taal, Topo en Engels in elke combinatie, per kind.
+// 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44, 4 apps €8,95 per maand. Per jaar zijn 4 apps vanzelf Compleet (€49).
+// Andere apps (Woordjes, Geschiedenis, ...) komen er los bij voor hun eigen prijs.
+export const STAFFEL = {
+  apps: ['rekenen', 'taal', 'topo', 'engels'],
+  maand: ['3.95', '5.95', '7.45', '8.95'],
+  jaar: ['29.00', '39.00', '44.00', '49.00'],
 };
-export function extraPrijs(x, pakket, plan) {
-  const s = EXTRA_STAFFEL[x] && Object.prototype.hasOwnProperty.call(EXTRA_STAFFEL[x], pakket) ? EXTRA_STAFFEL[x][pakket] : EXTRA[x];
-  return s[plan];
+const centen = b => Math.round(parseFloat(b) * 100);
+// prijs per kind zonder korting, in centen
+function basisCenten(pakket, plan, ex) {
+  if (pakket === 'compleet') return centen(PRIJZEN.compleet[plan]) + ex.reduce((t, x) => t + centen(EXTRA[x][plan]), 0);
+  const apps = PAKKETTEN[pakket].apps.concat(ex.map(x => EXTRA[x].app));
+  const s = apps.filter(a => STAFFEL.apps.includes(a)).length;
+  const los = (PAKKETTEN[pakket].apps.some(a => STAFFEL.apps.includes(a)) ? 0 : centen(PRIJZEN[pakket][plan]))
+    + ex.filter(x => !STAFFEL.apps.includes(EXTRA[x].app)).reduce((t, x) => t + centen(EXTRA[x][plan]), 0);
+  return (s ? centen(STAFFEL[plan][Math.min(s, STAFFEL[plan].length) - 1]) : 0) + los;
+}
+// wat één extra bij dit pakket kost (het verschil), in euro's als tekst
+export function extraPrijs(x, pakket, plan, andere = []) {
+  const zonder = schoonExtra(andere.filter(a => a !== x), pakket);
+  return ((basisCenten(pakket, plan, schoonExtra(zonder.concat(x), pakket)) - basisCenten(pakket, plan, zonder)) / 100).toFixed(2);
 }
 // alleen bekende extra's, zonder dubbele, en niet de app die het pakket zelf al heeft
 export function schoonExtra(extra, pakket) {
@@ -81,7 +97,7 @@ export const MAX_KINDEREN = GEZINSKORTING.length;
 export const MAX_APPARATEN = 3;            // per kind per programma tegelijk gekoppeld (tegen delen met andere kinderen)
 // prijs per kind in centen, met de korting voor het n-de kind (n vanaf 1)
 export function prijsPerKind(pakket, plan, n, extra = []) {
-  const basis = Math.round(parseFloat(PRIJZEN[pakket][plan]) * 100) + schoonExtra(extra, pakket).reduce((t, x) => t + Math.round(parseFloat(extraPrijs(x, pakket, plan)) * 100), 0);
+  const basis = basisCenten(pakket, plan, schoonExtra(extra, pakket));
   return Math.round(basis * (1 - GEZINSKORTING[n - 1]));
 }
 // alles wat de server over een pakket + termijn + aantal kinderen moet weten; null als de combinatie niet bestaat
@@ -96,12 +112,12 @@ export function tarief(pakket, plan, kinderen = 1, extra = []) {
 }
 // De apps die een ouder aanvinkt omzetten naar pakket + extra's. Rekenen + Taal samen is altijd het pakket 'combi'
 // (de staffel); anders is de eerste app (in de volgorde van APPS) het pakket en zijn de andere extra's. null als het niet kan.
-// Per jaar zijn Rekenen, Taal, Topo en Typen samen het pakket 'compleet'.
+// Per jaar is het pakket 'compleet' als de ouder Rekenen, Taal en Topo kiest met Typen of Engels erbij (of alle vijf).
 export function pakketUitApps(apps, plan) {
   const set = Array.isArray(apps) ? [...new Set(apps.map(String))] : [];
   if (!set.length || set.some(a => !APPS.includes(a))) return null;
   const r = set.includes('rekenen'), t = set.includes('taal');
-  const compleet = plan === 'jaar' && PAKKETTEN.compleet.apps.every(a => set.includes(a));
+  const compleet = plan === 'jaar' && ['rekenen', 'taal', 'topo'].every(a => set.includes(a)) && (set.includes('typen') || set.includes('engels'));
   const pakket = compleet ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : APPS.find(a => set.includes(a) && PAKKETTEN[a]);
   const extra = set.filter(a => !PAKKETTEN[pakket].apps.includes(a));
   if (extra.some(a => !Object.prototype.hasOwnProperty.call(EXTRA, a))) return null;

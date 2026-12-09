@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode } from '../supabase/functions/_shared/regels.js';
+import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -109,14 +109,14 @@ gelijk([schoonExtra(['woordjes', 'woordjes', 'schaak', '__proto__'], 'combi'), s
 gelijk(tarief('woordjes', 'maand', 1, ['woordjes']).bedrag, '1.50', 'Woordjes los + Woordjes extra: niet dubbel betalen');
 // Engels op Niveau: los (zelfde prijs als Rekenen of Taal) of erbij bij een ander pakket
 gelijk([tarief('engels', 'maand', 1).bedrag, tarief('engels', 'jaar', 1).bedrag, tarief('engels', 'maand', 2).bedrag], ['3.95', '29.00', '7.11'], 'Engels los: €3,95 per maand, €29 per jaar, met gezinskorting');
-gelijk([tarief('combi', 'maand', 1, ['engels']).bedrag, tarief('taal', 'jaar', 1, ['engels']).bedrag, tarief('combi', 'maand', 1, ['woordjes', 'engels']).bedrag], ['9.90', '58.00', '11.40'], 'Engels erbij: +€3,95/maand of +€29/jaar per kind');
+gelijk([tarief('combi', 'maand', 1, ['engels']).bedrag, tarief('taal', 'jaar', 1, ['engels']).bedrag, tarief('combi', 'maand', 1, ['woordjes', 'engels']).bedrag], ['7.45', '39.00', '8.95'], 'Engels erbij telt mee in de staffel (Sander 7-12)');
 gelijk([tarief('combi', 'maand', 1, ['engels', 'woordjes']).apps, tarief('combi', 'maand', 1, ['engels']).pakketNaam], [['rekenen', 'taal', 'engels', 'woordjes'], 'Rekenen + Taal op Niveau + Engels'], 'Engels telt mee in apps en naam');
 gelijk([schoonExtra(['engels'], 'engels'), tarief('engels', 'maand', 1, ['engels']).bedrag, schoonExtra(['woordjes'], 'engels')], [[], '3.95', ['woordjes']], 'Engels los + Engels extra: niet dubbel; Woordjes kan wel bij Engels');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'engels').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['engels'], betaald_tot: tot }, new Date(), 'engels').ok
     && toegang({ status: 'actief', pakket: 'engels', extra: [], betaald_tot: tot }, new Date(), 'engels').ok && !toegang({ status: 'actief', pakket: 'engels', betaald_tot: tot }, new Date(), 'taal').ok, 'toegang tot Engels alleen met pakket of extra'); }
 // Geschiedenis op Niveau: zelfde opzet als Engels (los of erbij)
-gelijk([tarief('geschiedenis', 'maand', 1).bedrag, tarief('geschiedenis', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['geschiedenis']).bedrag, tarief('combi', 'jaar', 1, ['engels', 'geschiedenis']).bedrag], ['3.95', '52.20', '9.90', '97.00'], 'Geschiedenis los en erbij: €3,95/€29 per kind, met gezinskorting');
+gelijk([tarief('geschiedenis', 'maand', 1).bedrag, tarief('geschiedenis', 'jaar', 2).bedrag, tarief('combi', 'maand', 1, ['geschiedenis']).bedrag, tarief('combi', 'jaar', 1, ['engels', 'geschiedenis']).bedrag], ['3.95', '52.20', '9.90', '73.00'], 'Geschiedenis los en erbij: €3,95/€29 per kind, met gezinskorting');
 gelijk([schoonExtra(['geschiedenis'], 'geschiedenis'), tarief('geschiedenis', 'maand', 1, ['engels']).apps], [[], ['geschiedenis', 'engels']], 'Geschiedenis los + extra niet dubbel; Engels kan erbij');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'geschiedenis').ok && toegang({ status: 'actief', pakket: 'rekenen', extra: ['geschiedenis'], betaald_tot: tot }, new Date(), 'geschiedenis').ok
@@ -153,7 +153,12 @@ gelijk([schoonExtra(['burgerschap'], 'burgerschap'), tarief('burgerschap', 'maan
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'typen').ok && toegang({ status: 'actief', pakket: 'taal', extra: ['typen'], betaald_tot: tot }, new Date(), 'typen').ok
     && toegang({ status: 'actief', pakket: 'typen', extra: [], betaald_tot: tot }, new Date(), 'typen').ok && !toegang({ status: 'actief', pakket: 'typen', extra: [], betaald_tot: tot }, new Date(), 'rekenen').ok, 'toegang tot Typen alleen met pakket of extra'); }
-ok(mogelijkeBedragen('taal', 'jaar').includes('58.00') && mogelijkeBedragen('taal', 'jaar').includes('70.00'), 'termijnbedragen met Engels en Woordjes erbij');
+ok(mogelijkeBedragen('taal', 'jaar').includes('39.00') && mogelijkeBedragen('taal', 'jaar').includes('51.00'), 'termijnbedragen met Engels (staffel) en Woordjes erbij');
+// staffel met Engels (Sander 7-12): elke combinatie van Rekenen, Taal, Topo en Engels; 4 apps €8,95 per maand
+gelijk(['engels', 'combi', 'rekenen', 'topo'].map((pk, i) => tarief(pk, 'maand', 1, [[], ['engels'], ['topo', 'engels'], ['engels']][i]).bedrag), ['3.95', '7.45', '7.45', '5.95'], 'staffel met Engels: 1, 3, 3 en 2 apps per maand');
+gelijk([tarief('combi', 'maand', 1, ['topo', 'engels']).bedrag, tarief('combi', 'jaar', 1, ['engels']).bedrag, tarief('rekenen', 'maand', 1, ['engels', 'geschiedenis']).bedrag], ['8.95', '44.00', '9.90'], '4 apps €8,95 per maand; andere apps los erbij');
+gelijk([pakketUitApps(['rekenen', 'taal', 'topo', 'engels'], 'jaar'), pakketUitApps(['rekenen', 'taal', 'topo', 'engels'], 'maand'), pakketUitApps(['topo', 'engels'], 'maand')], [{ pakket: 'compleet', extra: [] }, { pakket: 'combi', extra: ['engels', 'topo'] }, { pakket: 'engels', extra: ['topo'] }], 'per jaar 4 apps = Compleet; per maand de staffel');
+{ const tot = new Date(Date.now() + 864e5).toISOString(); ok(toegang({ status: 'actief', pakket: 'compleet', extra: [], betaald_tot: tot }, new Date(), 'engels').ok, 'Compleet geeft ook Engels'); }
 ok(mogelijkeBedragen('combi', 'maand').includes('5.95') && mogelijkeBedragen('combi', 'maand').includes('7.45') && !mogelijkeBedragen('woordjes', 'maand').includes('3.00'), 'termijnbedragen met en zonder extra');
 { const tot = new Date(Date.now() + 864e5).toISOString();
   ok(!toegang({ status: 'actief', pakket: 'combi', extra: [], betaald_tot: tot }, new Date(), 'woordjes').ok, 'combi zonder extra: geen Woordjes');
@@ -164,7 +169,7 @@ ok(mogelijkeBedragen('combi', 'maand').includes('5.95') && mogelijkeBedragen('co
 { const { readFileSync } = await import('node:fs');
   const T = new Function(readFileSync(new URL('../site/js/tarieven.js', import.meta.url), 'utf8') + '; return { TARIEVEN, gezinsprijs };')();
   const R = await import('../supabase/functions/_shared/regels.js');
-  gelijk(T.TARIEVEN.extraStaffel, R.EXTRA_STAFFEL, 'website kent dezelfde staffel als de server');
+  gelijk(T.TARIEVEN.staffel, R.STAFFEL, 'website kent dezelfde staffel als de server');
   gelijk([T.TARIEVEN.pakketten, T.TARIEVEN.korting, T.TARIEVEN.proefDagen], [R.PRIJZEN, R.GEZINSKORTING, R.PROEF.dagen], 'website toont dezelfde prijzen, kortingen en proefduur als de server');
   gelijk(Object.fromEntries(Object.entries(R.EXTRA).map(([k, x]) => [k, { maand: x.maand, jaar: x.jaar }])), T.TARIEVEN.extra, 'website toont dezelfde prijs voor extra modules');
   let zelfde = true; for (const pk of ['rekenen', 'taal', 'combi', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap']) for (const pl of ['maand', 'jaar']) for (let n = 1; n <= 4; n++) for (const ex of [[], ['woordjes'], ['engels'], ['engels', 'woordjes'], ['geschiedenis'], ['engels', 'geschiedenis', 'woordjes'], ['topo'], ['geschiedenis', 'topo'], ['typen'], ['verkeer', 'typen'], ['burgerschap'], ['natuur', 'burgerschap']])
@@ -430,7 +435,7 @@ r = await ouder('tB', { actie: 'extra', module: 'woordjes', aan: false }); ok(r.
 // ---------- Engels op Niveau als extra bij Taal ----------
 { const kBe = (await als(B, 'select id from public.kinderen limit 1'))[0];
   r = await ouder('tB', { actie: 'koppelcode', kind: kBe.id, app: 'engels' }); gelijk(r.http, 402, 'Taal zonder Engels: geen koppelcode voor Engels');
-  r = await ouder('tB', { actie: 'extra', module: 'engels', aan: true }); ok(r.ok && r.prijs === '58.00', 'Taal per jaar + Engels: €58 (kreeg ' + r.prijs + ')');
+  r = await ouder('tB', { actie: 'extra', module: 'engels', aan: true }); ok(r.ok && r.prijs === '39.00', 'Taal per jaar + Engels: €39, staffel (kreeg ' + r.prijs + ')');
   gelijk((await abVan(B)).extra, ['engels'], 'Engels staat in het abonnement');
   r = await ouder('tB', { actie: 'koppelcode', kind: kBe.id, app: 'engels' }); ok(r.ok && r.link.startsWith('https://engelsopniveau.nl?koppel='), 'koppellink naar engelsopniveau.nl');
   const codeE = r.code;
