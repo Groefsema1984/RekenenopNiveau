@@ -1,15 +1,15 @@
 # Dekking van het Referentiekader rekenen
 
-Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextopgave in rekentoetsstijl.
+Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextopgave in rekentoetsstijl.
 
 | Niveau | Referentie | Getallen | Verhoudingen | Meten en meetkunde | Verbanden |
 |---|---|---|---|---|---|
-| 1 | Groep 3 | 7 | 3 | 4 | 4 |
-| 2 | Groep 4 | 6 | 3 | 6 | 4 |
-| 3 | Groep 5 | 9 | 4 | 5 | 3 |
-| 4 | Groep 6 | 5 | 3 | 5 | 5 |
-| 5 | 1F | 8 | 6 | 6 | 4 |
-| 6 | 1S | 10 | 5 | 6 | 4 |
+| 1 | Groep 3 | 19 | 4 | 7 | 6 |
+| 2 | Groep 4 | 11 | 4 | 7 | 4 |
+| 3 | Groep 5 | 15 | 4 | 5 | 3 |
+| 4 | Groep 6 | 11 | 3 | 5 | 5 |
+| 5 | 1F | 14 | 7 | 6 | 4 |
+| 6 | 1S | 15 | 5 | 6 | 4 |
 | 7 | 1S → 2F | 5 | 9 | 6 | 4 |
 | 8 | 2F | 5 | 6 | 8 | 6 |
 | 9 | 2F → 3F | 5 | 5 | 7 | 4 |
@@ -30,17 +30,30 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 
 - Hoeveel kralen? Tellen met het rekenrek _(Getalbegrip)_
 - Plus en min tot 20 _(Bewerkingen)_
-- Splitsen: samen 10 _(Getalbegrip)_
+- Splitsen en aanvullen _(Getalbegrip)_
 - Getallen tot 100: buren en tientallen _(Getalbegrip)_
 - Sprongen: tel verder met 2, 5 of 10 _(Getalbegrip)_
 - Welk getal is het grootst? _(Getalbegrip)_
 - Dubbelen en bijna-dubbelen _(Bewerkingen)_
+- Erbijsommen tot 10 met plaatjes _(Bewerkingen)_
+- Erafsommen tot 10 met plaatjes _(Bewerkingen)_
+- Bussommen: wie stapt er in en uit? _(Bewerkingen)_
+- Vleksommen: wat zit onder de vlek? _(Getalbegrip)_
+- Splitshuisjes tot 10 _(Getalbegrip)_
+- Dobbelstenen: hoeveel ogen samen? _(Getalbegrip)_
+- De getallenlijn tot 20 _(Getalbegrip)_
+- Hoeveel zie je? Tellen tot 10 _(Getalbegrip)_
+- Dobbelsteen: zie je het meteen? _(Getalbegrip)_
+- Meer of minder? _(Getalbegrip)_
+- Welk getal komt erna of ervoor? (tot 10) _(Getalbegrip)_
+- Vingers: vijf en nog wat _(Getalbegrip)_
 
 **Verhoudingen**
 
 - Dubbel en de helft _(Verhoudingstabel)_
 - Eerlijk verdelen _(Verhoudingstabel)_
 - Groepjes van evenveel _(Verhoudingstabel)_
+- Eerlijk delen met twee _(Verhoudingstabel)_
 
 **Meten en meetkunde**
 
@@ -48,6 +61,9 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - Geld tellen tot 20 euro _(Tijd en geld)_
 - Lengtes vergelijken met blokjes _(Eenheden omrekenen)_
 - Vormen: hoeveel hoeken? _(Meetkunde)_
+- Wegen: wat is zwaarder? _(Eenheden omrekenen)_
+- Welke toren is het hoogst of het laagst? _(Meetkunde)_
+- Rondjes, vierkanten en driehoeken _(Meetkunde)_
 
 **Verbanden**
 
@@ -55,6 +71,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - Turven en een tabel lezen _(Tabellen)_
 - Een beeldgrafiek lezen _(Grafieken)_
 - Dagen van de week _(Tabellen)_
+- Wat komt hierna? Patronen met plaatjes _(Formules)_
+- De eerste, de tweede, de derde _(Tabellen)_
 
 ## Niveau 2 · Groep 4 · Tafels en getallen tot 1000
 
@@ -66,12 +84,18 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - De helft van … _(Breuken)_
 - Hoeveel scheelt het? _(Bewerkingen)_
 - Handig rekenen: compenseren _(Bewerkingen)_
+- Plus over de 10: eerst naar 10 _(Bewerkingen)_
+- Min onder de 10: eerst terug naar 10 _(Bewerkingen)_
+- Plus tot 100 met tientallen en losse _(Bewerkingen)_
+- Aanvullen tot het volgende tiental _(Getalbegrip)_
+- Het honderdveld _(Getalbegrip)_
 
 **Verhoudingen**
 
 - Verdelen met de tafels _(Verhoudingstabel)_
 - Hoeveel kost het samen? _(Verhoudingstabel)_
 - Twee keer, drie keer zoveel _(Verhoudingstabel)_
+- Keersommen met groepjes _(Verhoudingstabel)_
 
 **Meten en meetkunde**
 
@@ -81,6 +105,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - Ruimtefiguren: kubus, bol, cilinder _(Meetkunde)_
 - Inhoud: hoeveel bekers? _(Inhoud)_
 - Oppervlakte: hokjes tellen _(Omtrek en oppervlakte)_
+- Digitale klok: hele en halve uren _(Tijd en geld)_
 
 **Verbanden**
 
@@ -102,6 +127,12 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - Geld met een komma: wisselgeld _(Kommagetallen)_
 - Handig rekenen: keer met splitsen _(Bewerkingen)_
 - Handig rekenen: aanvullen bij aftrekken _(Bewerkingen)_
+- Kleur een breuk van de strook _(Breuken)_
+- Getallen tot 1000 op de getallenlijn _(Getalbegrip)_
+- Denkvraag: welke twee zijn samen 100? _(Bewerkingen)_
+- Denkvraag: welke som hoort er niet bij? _(Bewerkingen)_
+- Denkvraag: welke som is groter, zonder uitrekenen? _(Bewerkingen)_
+- Onder elkaar optellen, kolom voor kolom _(Bewerkingen)_
 
 **Verhoudingen**
 
@@ -133,6 +164,12 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - Een breuk van een aantal _(Breuken)_
 - Onder nul: temperatuur _(Negatief en machten)_
 - Delen door splitsen _(Bewerkingen)_
+- Kleur een breuk: meer stukken dan de noemer _(Breuken)_
+- Kommagetallen op de getallenlijn _(Kommagetallen)_
+- Denkvraag: welke twee zijn samen 1000? _(Bewerkingen)_
+- Denkvraag: welke deelsom hoort er niet bij? _(Bewerkingen)_
+- Denkvraag: keer en delen vergelijken, zonder uitrekenen _(Bewerkingen)_
+- Onder elkaar aftrekken met lenen, kolom voor kolom _(Bewerkingen)_
 
 **Verhoudingen**
 
@@ -168,6 +205,12 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - Rekenen onder nul _(Negatief en machten)_
 - ★ Toetsopgave: genoeg kopen voor een traktatie _(Bewerkingen)_
 - Kaal rekenen: vermenigvuldigen _(Bewerkingen)_
+- Breuken en kommagetallen op de getallenlijn _(Breuken)_
+- Denkvraag: welke twee kommagetallen zijn samen 1? _(Kommagetallen)_
+- Denkvraag: breuk, kommagetal of procent: welke hoort er niet bij? _(Breuken)_
+- Denkvraag: rekenen met kommagetallen vergelijken, zonder uitrekenen _(Kommagetallen)_
+- Onder elkaar vermenigvuldigen, regel voor regel _(Bewerkingen)_
+- Staartdeling stap voor stap _(Bewerkingen)_
 
 **Verhoudingen**
 
@@ -177,6 +220,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - Schaal 1 : 50.000 op de wandelkaart _(Schaal en snelheid)_
 - ★ Toetsopgave: aanbieding uit een folder _(Verhoudingstabel)_
 - Handig rekenen: procenten met een ankerbreuk _(Procenten)_
+- Kleur een percentage van de strook _(Procenten)_
 
 **Meten en meetkunde**
 
@@ -208,6 +252,11 @@ Automatisch gemaakt met `node tools/dekking.js`. 255 leerdoelen. ★ = contextop
 - Breuk, kommagetal en procent _(Breuken)_
 - Delen met rest: wat betekent de rest? _(Bewerkingen)_
 - ★ Toetsopgave: bestellen in een webshop _(Bewerkingen)_
+- Grote getallen, honderdsten en negatieve getallen op de getallenlijn _(Getalbegrip)_
+- Denkvraag: welke twee kommagetallen zijn samen 10? _(Kommagetallen)_
+- Denkvraag: lastige breuken: welke hoort er niet bij? _(Breuken)_
+- Denkvraag: breuken en procenten vergelijken, zonder uitrekenen _(Breuken)_
+- Staartdeling door een getal van twee cijfers _(Bewerkingen)_
 
 **Verhoudingen**
 
