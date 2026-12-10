@@ -69,7 +69,7 @@ function schoonOpdracht(o) {
 // start leeg = de app kiest zelf het startpunt bij het leerjaar
 export function klasInst(inst) {
   const k = inst || {};
-  const o = { max: NIVEAUS.includes(k.max) ? k.max : 12, toetsVrij: k.toetsVrij !== false, microfoon: k.microfoon === true, opdracht: k.opdracht || null };
+  const o = { max: NIVEAUS.includes(k.max) ? k.max : 12, toetsVrij: k.toetsVrij !== false, microfoon: k.microfoon === true, opdracht: k.opdracht || null, nameting: k.nameting === true };
   if (NIVEAUS.includes(k.start)) o.start = k.start;
   return o;
 }
@@ -395,6 +395,7 @@ async function klasinstelling(ctx, d) {
     toetsVrij: d.toetsVrij === undefined ? oud.toetsVrij : d.toetsVrij !== false,
     microfoon: d.microfoon === undefined ? oud.microfoon : d.microfoon === true,   // spreken met de microfoon: op school standaard uit
     opdracht: d.opdracht === undefined ? (oud.opdracht || null) : schoonOpdracht(d.opdracht),
+    nameting: d.nameting === undefined ? oud.nameting : d.nameting === true,   // schoolpilot: leerkracht zet de eindmeting open voor de groep
   };
   if (start) nieuw.start = start;
   await ctx.q(`insert into public.klas_instellingen(klas_id, app, inst) values ($1,$2,$3)
