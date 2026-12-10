@@ -15,7 +15,7 @@ SCHERMEN.oefentoets=function(){
 };
 function maakToetsItems(niveaus,n,bron,rmMag=true){
   const items=[], per=Math.ceil(n/4);
-  DOMEINEN.forEach(d=>{ const lds=shuffle(LDS.filter(l=>niveaus.includes(l.niv)&&l.dom===d.id).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)));
+  DOMEINEN.forEach(d=>{ const lds=shuffle(LDS.filter(l=>niveaus.includes(l.niv)&&l.dom===d.id&&!l.kort).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)));
     for(let i=0;i<per&&lds.length;i++){ const ld=lds[i%lds.length]; let it; try{ it=maakItem(ld.id,{trede:3,bron}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron}) }catch(e){ continue } if(!rmMag) it.rm=false; items.push(it) } });
   return geenDrieMc(shuffle(items).slice(0,n),bron);
 }
@@ -30,7 +30,7 @@ function maakToetsVolgensWijzer(e,bron){
   shuffle(slots.filter(x=>LDS.some(l=>l.kaal&&l.niv===x.niv&&l.dom===x.dom))).slice(0,kaalDoel).forEach(x=>x.kaal=true);
   const items=[]; let kaal=0;
   const maak=id=>{ let it=maakItem(id,{trede:3,bron}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron}); return it };
-  slots.forEach(x=>{ const lds=shuffle(LDS.filter(l=>l.niv===x.niv&&l.dom===x.dom)).sort((a,b)=>x.kaal?(b.kaal?1:0)-(a.kaal?1:0):(b.ctx?1:0)-(a.ctx?1:0)); let gekozen=null;
+  slots.forEach(x=>{ const lds=shuffle(LDS.filter(l=>l.niv===x.niv&&l.dom===x.dom&&!l.kort)).sort((a,b)=>x.kaal?(b.kaal?1:0)-(a.kaal?1:0):(b.ctx?1:0)-(a.ctx?1:0)); let gekozen=null;
     for(const ld of lds){ if(items.some(y=>y.ld===ld.id)&&!(x.kaal&&ld.kaal&&items.filter(y=>y.ld===ld.id).length<2)) continue; let it; try{ it=maak(ld.id) }catch(err){ continue }
       if(!x.kaal&&isKaal(it)) continue; gekozen=it; break }
     if(!gekozen&&lds.length){ try{ gekozen=maak(lds[0].id) }catch(err){} }
