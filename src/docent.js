@@ -34,7 +34,10 @@ function docentDemo(){
   const vakDemo=(n0)=>({n:Math.max(1,Math.min(8,n0)),p:Math.round(rnd()*95),od:Math.round(3+rnd()*30)});
   DOC.dossier={klassen:kl,leerlingen:L.map(l=>{ const g=+l.Klas.split(' ')[1], niv=l['Huidig niveau'], v={rekenen:vakDemo(niv),taal:vakDemo(niv+Math.round((rnd()-.5)*2)),lezen:vakDemo(g-2+Math.round((rnd()-.6)*2))};
     if(g>=5&&rnd()<.6) v.engels=vakDemo(g-4+Math.round(rnd())); if(rnd()<.5) v.topo=vakDemo(g-2); return {nummer:+l['Leerling-ID'].slice(-2),klas:l.Klas,vakken:v} })}; demoHist(DOC.dossier);
-  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; go('docent');
+  // verzonnen denkfouten voor de demo: een paar leerlingen per groep per denkfout
+  DOC.data_topmisc=MISCONCEPTIES.slice(0,5).map((m,i)=>{ const wie=L.filter(()=>rnd()<.12-.015*i).map(l=>({id:l['Leerling-ID'],naam:l.Naam,keer:1+Math.floor(rnd()*4)}));
+    return {naam:m.naam,keer:wie.reduce((a,w)=>a+w.keer,0),zeker:Math.floor(wie.length/3),leerlingen:wie.length,wie,leerdoelen:[]} }).filter(t=>t.wie.length);
+  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; DOC.data.topmisc=DOC.data_topmisc; delete DOC.data_topmisc; go('docent');
 }
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function demoCodes(){ return {codes:DOC.data.leerlingen.map(l=>({code:l.Herstelcode,groep:+l.Klas.split(' ')[1],nr:+l['Leerling-ID'].slice(-2),status:'in gebruik',id:l['Leerling-ID']})),pilot:DOC.data.pilot} }
@@ -188,7 +191,7 @@ function groepsoverzichtHtml(ll){
   return `<div id="grOverzicht"><h2 class="sectie">Groepsoverzicht${DOC.klas?' '+esc(DOC.klas):''}</h2>
     <div class="statstrook grtegels">${tegels}</div>
     <p class="zacht klein">${uitleg} Algemeen is het gemiddelde van Rekenen, Taal en Begrijpend lezen. Een niveau met een deel erachter (4,5) betekent: niveau 4 en halverwege op weg naar niveau 5.</p>
-    <div class="grpanelen">${panelen}</div></div>` }
+    <div class="grpanelen">${panelen}</div>${klassen.length===1&&typeof rActieHtml==='function'&&ll.some(l=>l.hist)?rActieHtml(klassen[0],ll,rPlus(rNuWeek(),-1),rNuWeek()):''}</div>` }
 // ---------- signalen: wie oefent niet, wie zit vast, wie klikt zonder te lezen ----------
 function signalenVan(l){ const s=[]; const laatst=+l['Laatst gezien']||0;
   if(laatst&&Date.now()-laatst>7*DAG) s.push({k:'stil',t:`${Math.floor((Date.now()-laatst)/DAG)} dagen niet geoefend`});

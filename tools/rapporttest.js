@@ -21,6 +21,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.locator('.rapportblad').count()===1 && /Weekrapport groep 5/.test(await p.locator('.rapportblad h1').textContent()),'weekrapport van één groep');
   ok(await p.locator('.rtabel tbody tr').count()===26,'weekrapport: rij per leerlingnummer');
   ok(!(await p.locator('.rapportblad').textContent()).includes('Groep 5 nr'),'weekrapport zonder namen');
+  const actie=await p.locator('.rapportblad .ractie').textContent();
+  ok(/Instructiegroepje: leerlingnummers \d/.test(actie)&&/denkfout/.test(actie),'weekrapport: actie voor deze week met instructiegroepje (nummers + denkfout)');
+  ok(await p.evaluate(()=>{ const ll=DOC.dossier.leerlingen.filter(l=>l.klas==='groep 5'), s=rSterk(ll,rPlus(rNuWeek(),-1),rNuWeek()); return s.length>0&&s.length<=6 }),'sterke groei: hooguit zes leerlingen met een plusje');
+  ok(await p.evaluate(()=>{ const g=rGroepje('groep 5'); return !g||g.nummers.every(n=>DOC.dossier.leerlingen.some(l=>l.klas==='groep 5'&&l.nummer===n)) }),'instructiegroepje bevat alleen leerlingen van die groep');
   await p.evaluate(()=>{ DOC.klas=''; rapportOpen('week',rNuWeek()) });
   ok(await p.locator('.rapportblad').count()===6,'weekrapport alle groepen: één blad per groep');
   await p.evaluate(()=>rapportOpen('vier',rNuWeek()));

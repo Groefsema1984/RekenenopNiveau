@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '65b0e056f1';
+const BOUW = '3fcd100b4c';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6787,7 +6787,10 @@ function docentDemo(){
   const vakDemo=(n0)=>({n:Math.max(1,Math.min(8,n0)),p:Math.round(rnd()*95),od:Math.round(3+rnd()*30)});
   DOC.dossier={klassen:kl,leerlingen:L.map(l=>{ const g=+l.Klas.split(' ')[1], niv=l['Huidig niveau'], v={rekenen:vakDemo(niv),taal:vakDemo(niv+Math.round((rnd()-.5)*2)),lezen:vakDemo(g-2+Math.round((rnd()-.6)*2))};
     if(g>=5&&rnd()<.6) v.engels=vakDemo(g-4+Math.round(rnd())); if(rnd()<.5) v.topo=vakDemo(g-2); return {nummer:+l['Leerling-ID'].slice(-2),klas:l.Klas,vakken:v} })}; demoHist(DOC.dossier);
-  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; go('docent');
+  // verzonnen denkfouten voor de demo: een paar leerlingen per groep per denkfout
+  DOC.data_topmisc=MISCONCEPTIES.slice(0,5).map((m,i)=>{ const wie=L.filter(()=>rnd()<.12-.015*i).map(l=>({id:l['Leerling-ID'],naam:l.Naam,keer:1+Math.floor(rnd()*4)}));
+    return {naam:m.naam,keer:wie.reduce((a,w)=>a+w.keer,0),zeker:Math.floor(wie.length/3),leerlingen:wie.length,wie,leerdoelen:[]} }).filter(t=>t.wie.length);
+  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; DOC.data.topmisc=DOC.data_topmisc; delete DOC.data_topmisc; go('docent');
 }
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function demoCodes(){ return {codes:DOC.data.leerlingen.map(l=>({code:l.Herstelcode,groep:+l.Klas.split(' ')[1],nr:+l['Leerling-ID'].slice(-2),status:'in gebruik',id:l['Leerling-ID']})),pilot:DOC.data.pilot} }
@@ -6941,7 +6944,7 @@ function groepsoverzichtHtml(ll){
   return `<div id="grOverzicht"><h2 class="sectie">Groepsoverzicht${DOC.klas?' '+esc(DOC.klas):''}</h2>
     <div class="statstrook grtegels">${tegels}</div>
     <p class="zacht klein">${uitleg} Algemeen is het gemiddelde van Rekenen, Taal en Begrijpend lezen. Een niveau met een deel erachter (4,5) betekent: niveau 4 en halverwege op weg naar niveau 5.</p>
-    <div class="grpanelen">${panelen}</div></div>` }
+    <div class="grpanelen">${panelen}</div>${klassen.length===1&&typeof rActieHtml==='function'&&ll.some(l=>l.hist)?rActieHtml(klassen[0],ll,rPlus(rNuWeek(),-1),rNuWeek()):''}</div>` }
 // ---------- signalen: wie oefent niet, wie zit vast, wie klikt zonder te lezen ----------
 function signalenVan(l){ const s=[]; const laatst=+l['Laatst gezien']||0;
   if(laatst&&Date.now()-laatst>7*DAG) s.push({k:'stil',t:`${Math.floor((Date.now()-laatst)/DAG)} dagen niet geoefend`});
@@ -7156,6 +7159,33 @@ async function ijkOpslaan(){
   try{ const j=await api('ijkmomenten',{docentcode:DOC.code,ijkmomenten:lijst}); DOC.dossier.ijkmomenten=j.ijkmomenten; RAP.bewerk=false; await laadDossier(); go('docent') }catch(e){ melding(esc(e.message)) }
 }
 
+
+// ---------- actie voor de les: een instructiegroepje per groep en wie sterk groeit ----------
+// Onderzoek (o.a. Knoop-van Campen & Molenaar 2020; meta-analyse datagebruik 2025): data helpt pas als de leraar er in de les
+// iets mee doet. Daarom eindigt elk overzicht met één concrete actie: een groepje leerlingnummers met dezelfde denkfout + een tip.
+function rNummerVan(id){ const l=((DOC.data&&DOC.data.leerlingen)||[]).find(x=>x['Leerling-ID']===id); if(!l) return null;
+  return l.Nummer!=null&&l.Nummer!==''?+l.Nummer:+String(l['Leerling-ID']).replace(/\D/g,'').slice(-2)||null }
+function rKlasVan(id){ const l=((DOC.data&&DOC.data.leerlingen)||[]).find(x=>x['Leerling-ID']===id); return l?l.Klas:null }
+function rGroepje(k){
+  // denkfouten van de laatste weken (alleen Rekenen meet die nu), beperkt tot de leerlingen van deze groep
+  const m=((DOC.data&&DOC.data.topmisc)||[]).map(t=>Object.assign({},t,{wie:(t.wie||[]).filter(w=>rKlasVan(w.id)===k)})).filter(t=>t.wie.length>=2);
+  if(!m.length) return null;
+  const beste=m.find(t=>t.wie.length>=3&&t.wie.length<=6)||m[0];
+  return {naam:beste.naam,nummers:beste.wie.slice(0,6).map(w=>rNummerVan(w.id)).filter(n=>n!=null).sort((a,b)=>a-b),meer:Math.max(0,beste.wie.length-6),tip:typeof misTip==='function'?misTip(beste.naam):''} }
+function rSterk(ll,van,tot){
+  const g=ll.map(l=>({l,g:rWaarde(l,tot,'alg')!=null&&rWaarde(l,van,'alg')!=null?rWaarde(l,tot,'alg')-rWaarde(l,van,'alg'):null})).filter(x=>x.g!=null);
+  if(!g.length) return []; const s=g.map(x=>x.g).sort((a,b)=>a-b), med=s[Math.floor(s.length/2)];
+  return g.filter(x=>x.g>=Math.max(.03,1.5*med)).sort((a,b)=>b.g-a.g).slice(0,6).map(x=>x.l) }
+function rActieHtml(k,ll,van,tot){
+  const gr=rGroepje(k), sterk=rSterk(ll,van,tot), verw=grVerwacht(k);
+  const onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,tot,id); return w!=null&&w<verw }).length>=2);
+  const zwak=!gr&&onder.length?onder.filter(l=>!sterk.includes(l)).slice(0,6):[];
+  return `<div class="kaart ractie"><h3>Actie voor deze week</h3>
+    ${gr?`<p><b>Instructiegroepje:</b> leerlingnummers ${gr.nummers.join(', ')}${gr.meer?` en nog ${gr.meer}`:''} · denkfout <b>${esc(gr.naam)}</b> (Rekenen).</p>${gr.tip?`<p class="klein">Tip: ${esc(gr.tip)}</p>`:''}`
+      :zwak.length?`<p><b>Extra instructie:</b> leerlingnummers ${zwak.map(l=>l.nummer).join(', ')}. Ze zitten in twee of meer vakken onder groepsniveau en groeien niet sneller dan de groep.</p>`
+      :'<p>Geen groepje nodig: er is geen denkfout die bij meerdere leerlingen terugkomt.</p>'}
+    ${sterk.length?`<p><b>Sterke groei</b> <span class="rplus">+</span> leerlingnummers ${sterk.map(l=>l.nummer+(onder.includes(l)?' (nog onder groepsniveau, maar haalt in)':'')).join(', ')}. Geef deze leerlingen een compliment.</p>`:''}
+  </div>` }
 // ---------- het rapport zelf ----------
 SCHERMEN.rapport=function(){
   if(!DOC.dossier||!RAP.soort) return SCHERMEN.docent();
@@ -7171,17 +7201,18 @@ function weekrapportHtml(school){
   const d=DOC.dossier, wk=RAP.week, vorig=rPlus(wk,-1), weken=Array.from({length:8},(_,i)=>rPlus(wk,i-7));
   const klassen=(DOC.klas?[DOC.klas]:d.klassen).filter(k=>d.leerlingen.some(l=>l.klas===k));
   return klassen.map(k=>{ const ll=d.leerlingen.filter(l=>l.klas===k).sort((a,b)=>a.nummer-b.nummer), vk=rVakkenVan(ll), alleVk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.hist&&l.hist[wk]&&l.hist[wk][id]));
-    const verw=grVerwacht(k), niet=ll.filter(l=>rOefendagen(l,wk)-rOefendagen(l,vorig)<=0), onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,wk,id); return w!=null&&w<verw }).length>=2);
+    const sterk=rSterk(ll,vorig,wk), verw=grVerwacht(k), niet=ll.filter(l=>rOefendagen(l,wk)-rOefendagen(l,vorig)<=0), onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,wk,id); return w!=null&&w<verw }).length>=2);
     const cel=(l,id)=>{ const b=l.hist&&l.hist[wk]&&l.hist[wk][id]; if(!b) return '<td class="zacht">–</td>'; const a=rWaarde(l,vorig,id), w=rWaarde(l,wk,id), g=rGroeiPct(a,w);
       return `<td><b>${b[0]}</b> <span class="zacht">${b[0]<12?b[1]+'%':''}</span>${g&&g!=='±0'?` <span class="rgroei ${g[0]==='+'?'plus':'min'}">${g}</span>`:''}</td>` };
     return `<section class="rapportblad">${rKop('Weekrapport '+k,'Week '+rWeekNr(wk)+' · '+rPeriode(wk,wk),school)}
       ${rTegels(ll,vorig,wk,vk,'deze week')}
+      ${rActieHtml(k,ll,vorig,wk)}
       <div class="kaart"><h3>Gemiddeld niveau per week</h3>${rLijnSvg(null,weken.map(w=>'wk '+rWeekNr(w)),rSeries(ll,weken),verw)}</div>
-      <div class="rtwee"><div class="kaart"><h3>Niet geoefend deze week</h3><p>${niet.length?niet.map(l=>'Nr '+l.nummer).join(', '):'Iedereen heeft geoefend.'}</p></div>
-      <div class="kaart"><h3>Onder groepsniveau in twee of meer vakken</h3><p>${onder.length?onder.map(l=>'Nr '+l.nummer).join(', '):'Geen leerlingen.'}</p></div></div>
+      <div class="rtwee"><div class="kaart"><h3>Niet geoefend deze week</h3><p>${niet.length?'Leerlingnummers '+niet.map(l=>l.nummer).join(', '):'Iedereen heeft geoefend.'}</p></div>
+      <div class="kaart"><h3>Onder groepsniveau in twee of meer vakken</h3><p>${onder.length?'Leerlingnummers '+onder.map(l=>l.nummer).join(', '):'Geen leerlingen.'}</p></div></div>
       <div class="kaart tabelwrap"><table class="rtabel"><thead><tr><th>Nr</th>${alleVk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen deze week</th></tr></thead><tbody>
-      ${ll.map(l=>`<tr><td><b>${l.nummer}</b></td>${alleVk.map(([id])=>cel(l,id)).join('')}<td>${Math.max(0,rOefendagen(l,wk)-rOefendagen(l,vorig))}</td></tr>`).join('')}</tbody></table>
-      <p class="klein zacht">Per vak: niveau, procent op weg naar het volgende niveau en (in kleur) hoeveel procent de leerling deze week is opgeschoten.</p></div>
+      ${ll.map(l=>`<tr><td><b>${l.nummer}</b>${sterk.includes(l)?' <span class="rplus" title="Sterke groei deze week">+</span>':''}</td>${alleVk.map(([id])=>cel(l,id)).join('')}<td>${Math.max(0,rOefendagen(l,wk)-rOefendagen(l,vorig))}</td></tr>`).join('')}</tbody></table>
+      <p class="klein zacht">Per vak: niveau, procent op weg naar het volgende niveau en (in kleur) hoeveel procent de leerling deze week is opgeschoten. Een + bij het nummer: sterke groei deze week.</p></div>
       ${rVoet()}</section>` }).join('') }
 
 function vierwekenHtml(school){
@@ -7214,7 +7245,7 @@ function demoHist(dos){
   if(!dos.ijkmomenten||!dos.ijkmomenten.length){ const j=new Date().getMonth()>=7?new Date().getFullYear():new Date().getFullYear()-1;
     dos.ijkmomenten=[{titel:'Begin schooljaar',datum:j+'-09-15'},{titel:'Na de herfstvakantie',datum:j+'-11-02'},{titel:'Midden schooljaar',datum:(j+1)+'-02-01'},{titel:'Eind schooljaar',datum:(j+1)+'-06-15'}] }
   dos.week=nu; const weken=rapportWeken().concat(dos.ijkmomenten.map(m=>rMaandag(rDag(m.datum))).filter(w=>w<=nu));
-  dos.leerlingen.forEach(l=>{ l.hist={}; const tempo={}; Object.keys(l.vakken).forEach(v=>tempo[v]=.015+rnd()*.05);
+  dos.leerlingen.forEach(l=>{ l.hist={}; const tempo={}; Object.keys(l.vakken).forEach(v=>tempo[v]=.008+Math.pow(rnd(),2)*.11);
     weken.forEach(wk=>{ const terug=Math.round((rDag(nu)-rDag(wk))/6048e5), h={};
       Object.entries(l.vakken).forEach(([v,x])=>{ const w=Math.max(1,x.n+x.p/100-tempo[v]*terug); h[v]=[Math.floor(w),Math.min(99,Math.round(100*(w-Math.floor(w)))),Math.max(0,x.od-Math.round(terug*(1.5+rnd())))] });
       l.hist[wk]=h }) });
