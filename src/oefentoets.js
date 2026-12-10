@@ -17,7 +17,7 @@ function maakToetsItems(niveaus,n,bron,rmMag=true){
   const items=[], per=Math.ceil(n/4);
   DOMEINEN.forEach(d=>{ const lds=shuffle(LDS.filter(l=>niveaus.includes(l.niv)&&l.dom===d.id).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)));
     for(let i=0;i<per&&lds.length;i++){ const ld=lds[i%lds.length]; let it; try{ it=maakItem(ld.id,{trede:3,bron}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron}) }catch(e){ continue } if(!rmMag) it.rm=false; items.push(it) } });
-  return shuffle(items).slice(0,n);
+  return geenDrieMc(shuffle(items).slice(0,n),bron);
 }
 // kale opgave = rekensom zonder verhaal (doorstroomtoets: hoogstens 35% kaal, de rest context)
 const isKaal = it => { if(LD[it.ld]&&LD[it.ld].kaal) return true; const t=String(it.vraag||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); return /^(Reken uit|Welk getal|Schrijf|Hoeveel is)\b/.test(t)&&t.length<90 || t.length<45 };
@@ -35,7 +35,7 @@ function maakToetsVolgensWijzer(e,bron){
       if(!x.kaal&&isKaal(it)) continue; gekozen=it; break }
     if(!gekozen&&lds.length){ try{ gekozen=maak(lds[0].id) }catch(err){} }
     if(gekozen){ if(isKaal(gekozen)) kaal++; if(!e.rm) gekozen.rm=false; items.push(gekozen) } });
-  return shuffle(items);
+  return geenDrieMc(shuffle(items),bron);
 }
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=e.verdeling?maakToetsVolgensWijzer(e,'toets'):maakToetsItems(e.niveaus,e.n,'toets',e.rm);
