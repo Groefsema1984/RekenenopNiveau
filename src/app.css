@@ -608,3 +608,11 @@ details.fout-open>summary::after{content:"▾";margin-left:auto;opacity:.6}
 details.fout-open[open]>summary::after{content:"▴"}
 details.fout-open .foutnr{flex:none;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--fout);color:#fff;font-size:.85rem}
 details.fout-open[open]>summary{margin-bottom:8px}
+
+/* meeloopbalk bij voorlezen (aoede.js): loopt mee met de stem */
+.luisterbalk{height:8px;max-width:420px;margin:-4px 0 14px;border-radius:99px;background:rgba(12,29,72,.12);overflow:hidden;opacity:.55;transition:opacity .3s}
+.luisterbalk.aan{opacity:1}
+.luisterbalk>span{display:block;height:100%;width:0;border-radius:inherit;background:#F28C28}
+.luisterbalk.vast{position:fixed;left:0;right:0;top:0;max-width:none;height:6px;margin:0;border-radius:0;z-index:9999;opacity:0;pointer-events:none}
+.luisterbalk.vast.aan{opacity:1}
+@media (prefers-reduced-motion:reduce){.luisterbalk{transition:none}}
