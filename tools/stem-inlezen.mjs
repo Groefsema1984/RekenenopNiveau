@@ -15,7 +15,8 @@ const MAX_TEKENS = +arg('--max', 15000);
 // met een eigen kleine grens, en alleen tot QUIZ_TOT. Zo schuift het inlezen van groep 3 Rekenen en Taal niet op.
 const MAX_QUIZ = +arg('--max-quiz', 8000);
 const QUIZ_TOT = process.env.QUIZ_TOT || '2026-12-21';
-const QUIZ_BRON = process.env.QUIZ_BRON || 'https://raw.githubusercontent.com/Groefsema1984/doorsturen-op-niveau/claude/project-thread-mgm9l0/app/';
+// Live tak (alvmdi) én de tak die bij de app-lancering live gaat (mgm9l0); dubbele zinnen vallen weg. Komma-lijst via QUIZ_BRON.
+const QUIZ_BRON = (process.env.QUIZ_BRON || ['claude/project-thread-alvmdi', 'claude/project-thread-mgm9l0'].map(t => `https://raw.githubusercontent.com/Groefsema1984/doorsturen-op-niveau/${t}/app/`).join(',')).split(',').map(s => s.trim()).filter(Boolean);
 const DROOG = process.argv.includes('--droog');
 // zinnen die er al zijn, bewaard tussen de nachten (actions/cache), zodat we ze niet elke nacht opnieuw vragen
 const BEKEND_PAD = arg('--bekend', '.stem-bekend.json');
@@ -63,16 +64,16 @@ async function quizZinnen() {
   if (new Date() > new Date(QUIZ_TOT + 'T23:59:59Z')) return [];
   const punt = t => /[.!?]$/.test(t) ? t : t + '.', tel = new Map();
   const zet = (t, niv, voorrang) => zinnenUit(t).forEach(z => { const o = tel.get(z); if (o) { o.n++; o.niv = Math.min(o.niv, niv); o.v = Math.min(o.v, voorrang); } else tel.set(z, { n: 1, niv, v: voorrang }); });
-  for (const [bestand, naam, eerst] of [['kerst-vragen.js', 'KERST_VRAGEN', 0], ['nieuwjaar-vragen.js', 'NJ_VRAGEN', 2]]) {   // kerst eerst (nu live), nieuwjaar vanaf ~20-12
+  for (const bron of QUIZ_BRON) for (const [bestand, naam, eerst] of [['kerst-vragen.js', 'KERST_VRAGEN', 0], ['nieuwjaar-vragen.js', 'NJ_VRAGEN', 2]]) {   // kerst eerst (nu live), nieuwjaar vanaf ~20-12
     let vragen = [];
-    try { const r = await fetch(QUIZ_BRON + bestand); if (!r.ok) throw new Error('http ' + r.status); vragen = new Function(await r.text() + ';return ' + naam)(); }
-    catch (e) { console.log(`Quiz ${bestand}: niet op te halen (${e.message})`); continue; }
+    try { const r = await fetch(bron + bestand); if (!r.ok) throw new Error('http ' + r.status); vragen = new Function(await r.text() + ';return ' + naam)(); }
+    catch (e) { console.log(`Quiz ${bron}${bestand}: niet op te halen (${e.message})`); continue; }
     for (const q of vragen) {
       const vraagTekst = q.vorm === 'wn' ? ['Waar of niet waar?', punt(q.vraag)] : [punt(q.vraag)].concat(q.vorm === 'mc' ? q.opties.map(punt) : []);
       zet(vraagTekst.join(' '), q.niv, eerst);   // eerst wat er bij "Lees voor" komt
       zet(['Goed zo!', 'Nu goed!', q.uitleg].join(' '), q.niv, eerst + 1);   // dan de uitleg
     }
-    console.log(`Quiz ${bestand}: ${vragen.length} vragen`);
+    console.log(`Quiz ${bron}${bestand}: ${vragen.length} vragen`);
   }
   return [...tel].map(([z, o]) => ({ z, niv: o.niv, n: o.n, v: o.v, vak: 'Quiz', origin: 'https://op-niveau.nl' }))
     .sort((a, b) => a.v - b.v || a.niv - b.niv || b.n - a.n);
