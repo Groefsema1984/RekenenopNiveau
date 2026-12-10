@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '65b0e056f1';
+const BOUW = 'bf9303a07d';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6026,8 +6026,8 @@ function maakNietMc(ld,bron){ for(const vorm of nietMcVormen(ld)){ try{ const it
 function geenDrieMc(items,bron){
   for(let i=2;i<items.length;i++){ if(!(items[i].vorm==='mc'&&items[i-1].vorm==='mc'&&items[i-2].vorm==='mc')) continue;
     let n=maakNietMc(LD[items[i].ld],bron);
-    if(!n){ for(const ld of shuffle(LDS.filter(l=>l.dom===items[i].dom&&l.niv===items[i].niv))){ n=maakNietMc(ld,bron); if(n) break } }
-    if(!n&&!items.some((x,k)=>k>i&&x.vorm!=='mc')){ for(const ld of shuffle(LDS.filter(l=>l.niv===items[i].niv))){ n=maakNietMc(ld,bron); if(n) break } }
+    if(!n){ for(const ld of shuffle(LDS.filter(l=>l.dom===items[i].dom&&l.niv===items[i].niv&&!l.kort))){ n=maakNietMc(ld,bron); if(n) break } }
+    if(!n&&!items.some((x,k)=>k>i&&x.vorm!=='mc')){ for(const ld of shuffle(LDS.filter(l=>l.niv===items[i].niv&&!l.kort))){ n=maakNietMc(ld,bron); if(n) break } }
     if(n) items[i]=n; else { const j=items.findIndex((x,k)=>k>i&&x.vorm!=='mc'); if(j>0){ const t=items[i]; items[i]=items[j]; items[j]=t } } }
   return items;
 }
@@ -6036,7 +6036,7 @@ const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
 // ---------- instaptoets: blokken van 4 (één per domein), trapsgewijs omhoog of omlaag ----------
 function instapBlok(k){
-  return DOMEINEN.map(d=>{ const l=ldsVan(k,d.id); const ld=l[Math.floor(Math.random()*l.length)]; const it=maakItem(ld.id,{trede:3,bron:'instap'}); if(!['open','mc'].includes(it.vorm)) return maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it });
+  return DOMEINEN.map(d=>{ const l=toetsLds(k,d.id); const ld=l[Math.floor(Math.random()*l.length)]; const it=maakItem(ld.id,{trede:3,bron:'instap'}); if(!['open','mc'].includes(it.vorm)) return maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it });
 }
 // Per vraag adaptief (trap): start op het niveau van de klas. Fout → volgende vraag één niveau lager.
 // Twee keer achter elkaar goed op hetzelfde niveau → één niveau hoger. Zo komt de leerling uit op het
@@ -6050,7 +6050,9 @@ function instapVorm(ld){ if(ld.opties) return 'mc'; if(!ld.antw) return null; if
 // de leerling daar, met twee keer goed gaat hij door naar niveau 1. Op niveau 1 zelf komen de beginleerdoelen niet terug.
 const heeftBegin = () => LDS.some(l=>l.begin);
 const instapMin = () => heeftBegin() ? 0 : nivMin();
-function instapLds(k,d){ if(k<1){ const b=LDS.filter(l=>l.begin&&l.dom===d); return b.length?b:LDS.filter(l=>l.begin) } const l=ldsVan(k,d); const z=l.filter(x=>!x.begin); return z.length?z:l }
+// korte contextopgaven in eenvoudige taal (kort:true, n97.js) zijn om te oefenen; toetsen gebruiken de gewone toetstaal
+const toetsLds = (n,d) => { const l=ldsVan(n,d); const z=l.filter(x=>!x.kort); return z.length?z:l };
+function instapLds(k,d){ if(k<1){ const b=LDS.filter(l=>l.begin&&l.dom===d); return b.length?b:LDS.filter(l=>l.begin) } const l=toetsLds(k,d); const z=l.filter(x=>!x.begin); return z.length?z:l }
 function instapVraag(){
   const d=DOMEINEN[SES.log.length%4].id; let l=instapLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=instapLds(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
@@ -6145,9 +6147,9 @@ SCHERMEN.toetsIntro=function(p){
 };
 function startToets(n){
   const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[];
-  doms.forEach(d=>{ const lds=shuffle(ldsVan(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3'||DENKVORMEN.includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items.push(it) } });
+  doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3'||DENKVORMEN.includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items.push(it) } });
   // minstens 3 contextopgaven in rekentoetsstijl (als het niveau ze heeft)
-  const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
+  const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&!l.kort&&doms.includes(l.dom)));
   for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items[j]=it } }
   if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}) } }
   SES={soort:'toets',titel:'Rekentoets Niveau '+n,niv:n,herk,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now()};
@@ -6166,7 +6168,7 @@ function toetsDomeinUitslag(d){
 function toetsVerlengen(){
   const doms=SES.herk||DOMEINEN.map(d=>d.id); if(SES.verlengd) return false;
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
-  const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(ldsVan(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
+  const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
     for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); extra.push(it) } });
   SES.items=SES.items.slice(0,SES.i).concat(geenDrieMc(SES.items.slice(SES.i).concat(shuffle(extra)),'toets')); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
@@ -7592,7 +7594,7 @@ SCHERMEN.oefentoets=function(){
 };
 function maakToetsItems(niveaus,n,bron,rmMag=true){
   const items=[], per=Math.ceil(n/4);
-  DOMEINEN.forEach(d=>{ const lds=shuffle(LDS.filter(l=>niveaus.includes(l.niv)&&l.dom===d.id).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)));
+  DOMEINEN.forEach(d=>{ const lds=shuffle(LDS.filter(l=>niveaus.includes(l.niv)&&l.dom===d.id&&!l.kort).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)));
     for(let i=0;i<per&&lds.length;i++){ const ld=lds[i%lds.length]; let it; try{ it=maakItem(ld.id,{trede:3,bron}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron}) }catch(e){ continue } if(!rmMag) it.rm=false; items.push(it) } });
   return geenDrieMc(shuffle(items).slice(0,n),bron);
 }
@@ -7607,7 +7609,7 @@ function maakToetsVolgensWijzer(e,bron){
   shuffle(slots.filter(x=>LDS.some(l=>l.kaal&&l.niv===x.niv&&l.dom===x.dom))).slice(0,kaalDoel).forEach(x=>x.kaal=true);
   const items=[]; let kaal=0;
   const maak=id=>{ let it=maakItem(id,{trede:3,bron}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron}); return it };
-  slots.forEach(x=>{ const lds=shuffle(LDS.filter(l=>l.niv===x.niv&&l.dom===x.dom)).sort((a,b)=>x.kaal?(b.kaal?1:0)-(a.kaal?1:0):(b.ctx?1:0)-(a.ctx?1:0)); let gekozen=null;
+  slots.forEach(x=>{ const lds=shuffle(LDS.filter(l=>l.niv===x.niv&&l.dom===x.dom&&!l.kort)).sort((a,b)=>x.kaal?(b.kaal?1:0)-(a.kaal?1:0):(b.ctx?1:0)-(a.ctx?1:0)); let gekozen=null;
     for(const ld of lds){ if(items.some(y=>y.ld===ld.id)&&!(x.kaal&&ld.kaal&&items.filter(y=>y.ld===ld.id).length<2)) continue; let it; try{ it=maak(ld.id) }catch(err){ continue }
       if(!x.kaal&&isKaal(it)) continue; gekozen=it; break }
     if(!gekozen&&lds.length){ try{ gekozen=maak(lds[0].id) }catch(err){} }
