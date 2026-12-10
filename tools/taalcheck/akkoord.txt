@@ -1,6 +1,9 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
+DE_LEESTEKEN | de: | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te, en wanneer de?
+DE_ONVERWACHT | de? | Nu jij! Gisteren ... ik naar school. Het werkwoord is fietsen. Schrijf je te of de?
 DUBBEL_WOORD | Rekenen Rekenen | Rekenen Rekenen op Niveau
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,- en je krijgt 35% korting. Sem rekent de nieuwe prijs uit.
@@ -79,6 +82,18 @@ MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenr
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 20% naar 30%. Met hoeveel procentpunt is het gestegen?
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 25% naar 30%. Met hoeveel procent is het gestegen? Rond af op 1 decimaal.
 MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Kilometer, hectometer, decameter, meter, decimeter, centimeter, millimeter.
+MORFOLOGIK_RULE_NL_NL | ng | Hoi! Vandaag leer je woorden met ng en nk.
+MORFOLOGIK_RULE_NL_NL | ng | Luister: ring. Aan het eind hoor je geen k. Je schrijft ng.
+MORFOLOGIK_RULE_NL_NL | ng | Met ng! In slang hoor je aan het eind geen k.
+MORFOLOGIK_RULE_NL_NL | ng | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | ng | ng en nk
+MORFOLOGIK_RULE_NL_NL | ng | ng of nk
+MORFOLOGIK_RULE_NL_NL | nk | Hoi! Vandaag leer je woorden met ng en nk.
+MORFOLOGIK_RULE_NL_NL | nk | Luister: bank. Aan het eind hoor je wel een k. Je schrijft nk.
+MORFOLOGIK_RULE_NL_NL | nk | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | nk | Zeg het woord langzaam. Hoor je de k? Dan schrijf je nk.
+MORFOLOGIK_RULE_NL_NL | nk | ng en nk
+MORFOLOGIK_RULE_NL_NL | nk | ng of nk
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
@@ -103,6 +118,9 @@ MORFOLOGIK_RULE_NL_NL | π-toets | Omtrek = π × diameter (= 2 × π × straal)
 MORFOLOGIK_RULE_NL_NL | √oppervlakte | Bij een vierkant is zijde × zijde = oppervlakte. Ken je de oppervlakte, dan is de zijde de wortel: √oppervlakte. Schat eerst tussen welke hele getallen het ligt
 NL_CHECKCASE_ALGEMENE_VOORWAARDEN | Algemene voorwaarden | Privacyverklaring · Algemene voorwaarden
 NL_SIMPLE_REPLACE_CONFIG | config | Nog niet ingesteld (config.js).
+NL_SIMPLE_REPLACE_DT | dt | Let op bij een zin als: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
+NL_SIMPLE_REPLACE_JE_WORD | je word | Hoi! Vandaag leer je wanneer je word schrijft, en wanneer wordt.
+NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! ... jij morgen twaalf? Schrijf je word of wordt?
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,2 vermenigvuldigen.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,5 vermenigvuldigen.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 2 vermenigvuldigen.
@@ -115,18 +133,44 @@ NL_SIMPLE_REPLACE_NÍET | níet | Dat is het deel dat níet gekleurd is.
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE__U | 4u | Voor een schaatsbaan geldt K = 4u + 10 (K in euro, u in uur). Iemand betaalt € 26,-. Hoeveel uur was dat?
 NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u in uur). Iemand betaalt € 10,-. Hoeveel uur was dat?
+STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.
+STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is stam plus t.
+T | t | Bij hij, zij, het en jij schrijf je stam plus t: hij werkt.
+T | t | Bij jij ook: jij wordt. Maar staat jij achter het werkwoord? Dan geen t: word jij ook groot?
 T | t | De hoeveelheid medicijn in je bloed is M = 200 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 6 uur? Rond af op 1 decimaal.
 T | t | De hoeveelheid medicijn in je bloed is M = 400 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 7 uur? Rond af op 1 decimaal.
+T | t | Eindigt het op een t of een d? Gebruik weer 't kofschip.
 T | t | Het aantal bacteriën is B = 50 × 1,2t, met t in uren. Hoeveel bacteriën zijn er na 4 uur? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 200 × 2t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 500 × 1,5t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 800 × 1,5t, met t in dagen. Hoeveel views zijn het na 6 dagen? Rond af op een heel getal.
+T | t | Hij fietst! De stam is fiets. Bij hij komt er een t bij.
+T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je twee t's.
+T | t | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
+T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord langer.
+T | t | Nu jij! Ik heb veel ... Het werkwoord is leren. Eindigt het op een t of een d?
 T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). Laat leerlingen eerst schatten hoe groot de uitkomst wordt.
+T | t | Stam en stam plus t
+T | t | Word! Jij staat achter het werkwoord. Dan komt er geen t bij.
+T | t | d of t aan het eind
+T | t | woorden met d of t
+T2 | 't | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dan schrijf je te: werkte.
+T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.
+T2 | 't | Eindigt het op een t of een d? Gebruik weer 't kofschip.
+T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip.
+T2 | 't | Geleerd, met een d! De stam leer eindigt op een r. Die zit niet in 't kofschip.
+T2 | 't | Kijk naar de laatste letter van de stam. Gebruik daarvoor het woord 't kofschip.
+T2 | 't | Verleden tijd met 't kofschip
 U | U | Meteen stoppen en geld terug (herroepen, kan tot en met 3) 3 U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan dir
 VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
 VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 605 seconden | Stel: je komt bij deze opgave op 605 seconden. Welke denkfout heb je dan gemaakt?
+VINDT_IK | Staat | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
+WORD_ZONDER_IK | word | Het werkwoord is worden. De stam is word. Bij ik schrijf je de stam: ik word.
+WORD_ZONDER_IK | word | word of wordt
 XXX_DING | OUDE prijs | De nieuwe prijs is een percentage van de OUDE prijs. Bij 20% korting is de nieuwe prijs 80%. Reken via 1% terug naar 100%.
 XXX_DING | OUDE prijs | Je haalde 10% van de nieuwe prijs af. De 10% hoorde bij de OUDE prijs.
 XXX_DING | OUDE prijs | Je nam 15% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.

@@ -61,12 +61,12 @@ html.zonder #bord{top:104px}
 #einde{position:absolute;inset:0;background:var(--navy);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:6}
 #einde img{height:64px}#einde p{font:600 34px Lexend;margin:0}
 </style></head><body>
-<div id="kop"><img src="woordmerk-rekenen-licht.svg" alt=""><span id="koptitel"></span></div>
+<div id="kop"><img class="wm" src="woordmerk-rekenen-licht.svg" alt=""><span id="koptitel"></span></div>
 <div id="bord"></div>
 <div id="ondertitel"></div>
 <div id="denk"><div></div></div>
-<div id="titelkaart"><span class="groep" id="tgroep"></span><h1 id="ttitel"></h1><img src="woordmerk-rekenen-licht.svg" alt=""></div>
-<div id="einde"><img src="woordmerk-rekenen-licht.svg" alt=""><p>Oefen het zelf in de app.</p></div>
+<div id="titelkaart"><span class="groep" id="tgroep"></span><h1 id="ttitel"></h1><img class="wm" src="woordmerk-rekenen-licht.svg" alt=""></div>
+<div id="einde"><img class="wm" src="woordmerk-rekenen-licht.svg" alt=""><p>Oefen het zelf in de app.</p></div>
 <script src="../films.js"></script>
 <script>if(!/ondertitel=1/.test(location.search)) document.documentElement.classList.add('zonder')</script>
 <script>
@@ -211,10 +211,18 @@ function rooster(id,b,h,x,y){ const z=56; let g=`<div style="position:relative;p
   for(let i=0;i<b*h;i++) g+=`<div id="${id}-c${i}" style="border:1px solid #c9ccd4;background:#fff;transition:background .4s"></div>`; el(id,g+'</div></div>',x,y); B.dataset[id]=b*h; }
 function roosterRand(id){ $(id+'-v').style.outline='8px solid #F28C28'; }
 function roosterVul(id){ const n=+B.dataset[id]; for(let i=0;i<n;i++) setTimeout(()=>$(id+'-c'+i).style.background='rgba(34,184,167,.45)',i*90); }
+
+// woord in (klank)hokjes; rand=false: gewoon woord
+function delen(id,d,x,y,rand,vraag){ const h=d.map((t,i)=>`<span id="${id}-${i}" style="display:inline-block;min-width:${rand?96:0}px;padding:0 ${rand?14:0}px;margin:0 ${rand?6:0}px;${rand?'border:5px solid #0C1D48;border-radius:14px;background:#fff;':''}text-align:center;font:700 84px Lexend;line-height:116px;${t==='?'?'color:#7B55D6;':''}">${t}</span>`).join('');
+  el(id,`<div style="white-space:nowrap">${h}</div>`,x,y); }
+function rijWoorden(id,lijst,x,y){ el(id,`<div style="display:flex;gap:44px">${lijst.map((w,j)=>`<div style="white-space:nowrap">${w.map((t,i)=>`<span style="display:inline-block;padding:0 10px;margin:0 3px;border:4px solid #0C1D48;border-radius:12px;background:${t.length>1?'rgba(247,201,72,.5)':'#fff'};font:700 56px Lexend;line-height:80px">${t}</span>`).join('')}</div>`).join('')}</div>`,x,y); }
+// zin met losse woorden
+function zin(id,w,x,y){ el(id,`<div style="display:flex;gap:26px;font:600 72px Lexend">${w.map((t,i)=>`<span id="${id}-${i}" style="border-bottom:5px dashed #c9ccd4;padding:0 6px">${t}</span>`).join('')}</div>`,x,y); }
+function zinZet(id,i,t){ const e=$(id+'-'+i); e.textContent=t; licht(id+'-'+i); }
 function einde(){ $('einde').style.display='flex'; }
 // afspelen: TIJDEN[i] = duur van zin i in seconden (uit de mp3), of een schatting
 async function START(film, tijden){
-  const F=FILMS.find(f=>f.id===film); window.LOG=[]; const t0=performance.now();
+  const F=FILMS.find(f=>f.id===film); const vak=F.vak||'rekenen'; document.querySelectorAll('img.wm').forEach(i=>i.src=`woordmerk-${vak}-licht.svg`); window.LOG=[]; const t0=performance.now();
   for(let i=0;i<F.stappen.length;i++){ const s=F.stappen[i];
     LOG.push({i,t:(performance.now()-t0)/1000});
     window.DUUR=(tijden&&tijden[i]) || Math.max(1.6, s.zeg.split(' ').length*0.42);
