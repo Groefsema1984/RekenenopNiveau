@@ -24,7 +24,7 @@ SCHERMEN.meting=function(){
     ${rij(m.voor,'Voormeting')}${rij(m.na,'Nameting')}
     ${m.voor&&m.na?`<p><b>${m.na.totaal-m.voor.totaal>=0?'+':''}${m.na.totaal-m.voor.totaal} procentpunt</b> ${m.na.totaal>m.voor.totaal?'vooruit. Goed gedaan!':m.na.totaal===m.voor.totaal?'gelijk gebleven.':'achteruit. Bespreek dit met je docent.'}</p>`:''}
     <div class="voet" style="justify-content:flex-start">
-     ${!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start voormeting (niveau ${S.niv})</button>`:
+     ${S.pilot?(m.na?'':`<p class="zacht klein" style="margin:0 12px 0 0">De eindmeting komt vanzelf als je leerkracht hem openzet.</p>`):!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start voormeting (niveau ${S.niv})</button>`:
        `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De voormeting is pas ${dagen} dagen geleden. Een nameting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start nameting (niveau ${m.voor.niv})</button>`}
      <button class="knop zacht" onclick="go('oefentoets')">Terug</button></div>
     ${m.voor?`<p class="zacht klein">Voormeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
@@ -51,3 +51,30 @@ function exportEffect(){
   const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Voormeting %','Datum voor','Nameting %','Datum na','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
   const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='effectmeting.csv'; a.click();
 }
+// ===== Schoolpilot: meting voor en na, anoniem per groep (kwaliteitsdashboard, onderdeel Effect) =====
+// Na de instaptoets maakt elke pilotleerling één keer de startmeting (= voormeting). De eindmeting (= nameting, dezelfde
+// soorten opgaven met andere getallen) gaat open als de leerkracht hem voor de groep openzet, of vanzelf in de laatste
+// 14 dagen van de pilot. Alleen getallen gaan naar de school; geen namen.
+const PILOT_EIND_DAGEN = 14;
+function pilotMetingNodig(){
+  if(!S||!S.pilot||!S.niv||S.metingBezig) return null;
+  const m=metingStaat();
+  if(!m.voor) return 'Voormeting';
+  if(m.na) return null;
+  const dagen=Math.floor((Date.now()-m.voor.tijd)/864e5);
+  if(dagen<METING.minDagen) return null;
+  const open=S.klasinst&&S.klasinst.nameting===true;
+  const eind=S.pilotEind?Math.floor((new Date(S.pilotEind+'T23:59:59')-Date.now())/864e5):null;
+  return (open||(eind!==null&&eind<=PILOT_EIND_DAGEN))?'Nameting':null;
+}
+function metingEerst(naam){ return (naam==='home'&&pilotMetingNodig())?'pilotMeting':naam }
+SCHERMEN.pilotMeting=function(){
+  const soort=pilotMetingNodig()||'Voormeting', start=soort==='Voormeting';
+  return `<div class="wrap smal"><div class="top"><h1>${start?'Startmeting':'Eindmeting'}</h1></div>
+   <div class="kaart"><p style="margin-top:0">${start
+     ?'Voordat je gaat oefenen, maak je één keer de startmeting. Zo kunnen we later zien hoeveel je groeit.'
+     :'Je hebt een tijd geoefend. Maak nu de eindmeting. Dan zie je hoeveel je vooruit bent gegaan.'}</p>
+    <ul><li>${METING.n} opgaven, maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten.</li><li>Je krijgt geen uitleg tussendoor. Doe gewoon je best.</li><li>Weet je iets niet? Dat is niet erg. Kies dan wat je denkt.</li></ul>
+    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startPilotMeting('${soort}')">Start de ${start?'startmeting':'eindmeting'}</button></div></div></div>`;
+};
+function startPilotMeting(soort){ startMeting(soort) }

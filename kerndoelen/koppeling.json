@@ -1,0 +1,1696 @@
+{
+ "versie": "2026",
+ "vak": "rekenen-wiskunde",
+ "bron": "https://www.fisme.science.uu.nl/publicaties/literatuur/2025_definitieve-conceptkerndoelen-rekenen-wiskunde.pdf",
+ "toelichting": "Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen.",
+ "leerdoelen": {
+  "G1.afronden": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G1.nullen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G1.cijferen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G1.breukvan": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1F"
+  },
+  "V1.vtabel": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "V1.procent": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "V1.verdelen": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "M1.eenheden": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "M1.tijd": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "M1.rechthoek": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "B1.tabel": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1F"
+  },
+  "B1.staaf": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1F"
+  },
+  "B1.patroon": {
+   "kd": [
+    "PO-13A"
+   ],
+   "ref": "1F"
+  },
+  "G2.verdelen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "M3.temperatuur": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "B4.cirkeldiagram": {
+   "kd": [
+    "VO-11A",
+    "VO-12A"
+   ],
+   "ref": "2F"
+  },
+  "M4.prijsm2": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "M5.tijdzone": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M6.download": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B6.misleidend": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G01.tellen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.plusmin": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.splitsen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.buren": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V01.dubbel": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V01.eerlijk": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M01.klok": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M01.geld": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B01.patroon": {
+   "kd": [
+    "PO-13A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B01.turven": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.tafels": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.tot100": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.tot1000": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V02.keerverdelen": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V02.prijs": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.klok": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.meten": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.wisselgeld": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B02.tabel": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B02.patroon": {
+   "kd": [
+    "PO-13A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.cijferen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.keer": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.rest": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.breuk": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V03.tabel": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V03.recept": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M03.omtrek": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M03.tijdsduur": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B03.staaf": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B03.rooster": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.groot": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.kommageld": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.breukvan": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V04.schaal": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V04.verhouding": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.eenheden": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.opp": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.liter": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B04.lijn": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B04.tabel": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V01.groepjes": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M01.lengte": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B01.picto": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V02.keerzoveel": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B02.staaf": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V03.perstuk": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M03.gewicht": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B03.reeks": {
+   "kd": [
+    "PO-13A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V04.korting": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B04.staaf": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.sprongen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.groter": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.dubbel": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M01.vormen": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B01.kalender": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.halveren": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.verschil": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.vormen3d": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.kannen": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.hokjes": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B02.kalender": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.plaatswaarde": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.breukvergelijk": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.wisselgeld": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V03.kaart": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M03.flessen": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M03.symmetrie": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.negatief": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.deelsom": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.tijdsduur": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.hoeken": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B04.taxi": {
+   "kd": [
+    "PO-13A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B04.gemiddelde": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.kommavergelijk": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G05.negatief": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "V05.schaal": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "M05.aquarium": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "M05.draaien": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1F"
+  },
+  "B05.gemiddelde": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1F"
+  },
+  "X5.traktatie": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G06.midden": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "G06.rood": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "V06.procentstijging": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "M06.hoeken": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1S"
+  },
+  "X6.zwemabonnement": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "G07.ordenen": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V07.procentdaling": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V07.rente": {
+   "kd": [
+    "VO-12A"
+   ],
+   "ref": "2F"
+  },
+  "M07.reistijd": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V08.bouwtekening": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "G08.deelvaneen": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "M08.dikte": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "M08.veelhoek": {
+   "kd": [
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "G09.kommadelen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M09.trapezium": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M10.tempo": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B11.schijven": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V12.nettoverandering": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B12.gemverandering": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M12.mantel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X5.folder": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "G05.keersom": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "M05.omrekenen": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "G06.kommaminus": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "V06.procentvan": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "G02.compenseren": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.splitskeer": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G03.aanvullen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V05.anker": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "G01.erbij10": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.eraf10": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.bus": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.vlek": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.huisje": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.dobbel": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G01.lijn20": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M01.zwaar": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.over10": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.onder10": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.blokjes": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.vlek100": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.honderdveld": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V02.groepjeskeer": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.digitaal": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G00.hoeveel": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G00.dobbel": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G00.meer": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G00.erna": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G00.vingers": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V00.eerlijk": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M00.hoogst": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M00.vormen": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B00.rij": {
+   "kd": [
+    "PO-13A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B00.plek": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G2.wisselgeld": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "G2.kommakeer": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "G2.breukkomma": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1S"
+  },
+  "G2.delenrest": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "V2.vtabel": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "V2.procent": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "V2.schaal": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "M2.eenheden": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
+  "M2.lvorm": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
+  "M2.inhoud": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
+  "M2.uurloon": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
+  "B2.lijngrafiek": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "B2.gemiddelde": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "B2.woordformule": {
+   "kd": [
+    "PO-13A"
+   ],
+   "ref": "1S"
+  },
+  "B2.dienstregeling": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "G3.volgorde": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "G3.breukoptellen": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "G3.kommadelen": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "G3.negatief": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V3.korting": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V3.hoeveelprocent": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V3.schaal": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V3.snelheid": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V3.prijsvgl": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "M3.oppeenheden": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "M3.driehoek": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "M3.liters": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "M3.hoeken": {
+   "kd": [
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "B3.formule": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B3.tweelijnen": {
+   "kd": [
+    "VO-11A",
+    "VO-12A"
+   ],
+   "ref": "2F"
+  },
+  "B3.mediaan": {
+   "kd": [
+    "VO-11A"
+   ],
+   "ref": "2F"
+  },
+  "B3.procenttabel": {
+   "kd": [
+    "VO-11A"
+   ],
+   "ref": "2F"
+  },
+  "G4.afronden": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "G4.miljoen": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "G4.negatief": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "G4.kommakeerkomma": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V4.terugrekenen": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V4.btw": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V4.recept": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "V4.procentverandering": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "M4.snelheid": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "M4.cirkel": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "M4.inhoudmaten": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "M4.plattegrond": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "B4.formuleterug": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B4.afstandtijd": {
+   "kd": [
+    "VO-11A",
+    "VO-12A"
+   ],
+   "ref": "2F"
+  },
+  "B4.frequentie": {
+   "kd": [
+    "VO-11A"
+   ],
+   "ref": "2F"
+  },
+  "B4.grafiekverhaal": {
+   "kd": [
+    "VO-11A",
+    "VO-12A"
+   ],
+   "ref": "2F"
+  },
+  "G5.machten": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G5.breukdelen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G5.schatten": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G5.wortel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V5.tweekortingen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V5.groeifactor": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V5.mengverhouding": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V5.procentvan": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M5.kmums": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M5.cilinder": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M5.gemsnelheid": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M5.vergroten": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B5.tabelformule": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B5.helling": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B5.gewogen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B5.kruistabel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G6.wetnot": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G6.rekenvolgorde": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G6.breukrekenen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G6.wortelschatten": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V6.groeinperioden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V6.btwexcl": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V6.wisselkoers": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V6.verdelen3": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M6.pythagoras": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M6.prisma": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M6.inhoudeenheden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M6.schaalopp": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B6.tweepunten": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B6.exptabel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B6.snijpunt": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B6.gemhalen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G7.wetnotrekenen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G7.voorvoegsels": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G7.negmachten": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G7.ordegrootte": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V7.rentejaren": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V7.index": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V7.procentpunt": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V7.terugfactor": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M7.gelijkvormig": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M7.inhoudk3": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M7.piramide": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M7.atletiekbaan": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B7.expformule": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B7.kwartielen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B7.omvormen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B7.gemtoename": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G8.perhoofd": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G8.machtregels": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G8.samenwerken": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G8.afwijking": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V8.reeel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V8.halvering": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V8.indexbasis": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V8.groeiperiode": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M8.verbruik": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M8.dichtheid": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M8.zwembad": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M8.maquette": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B8.breakeven": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B8.linexp": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B8.klassen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B8.formulekiezen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X2.webshop": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "X3.webshop": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X4.webshop": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X5.webshop": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X2.bus": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
+  "X4.reis": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X3.kamp": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X4.bundel": {
+   "kd": [
+    "VO-11A"
+   ],
+   "ref": "2F"
+  },
+  "X5.hardlopen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X6.record": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X6.energie": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X8.terugverdien": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X7.afbetalen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X7.tweelijnen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G03.kleurbreuk": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.kleurbreuk": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "V05.kleurprocent": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "G03.tiklijn": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.tiklijn": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.tiklijn": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1F"
+  },
+  "G06.tiklijn": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "G03.samen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.samen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.samen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G06.samen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "G03.nietbij": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.nietbij": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.nietbij": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1F"
+  },
+  "G06.nietbij": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1S"
+  },
+  "G03.vergelijk": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.vergelijk": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.vergelijk": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G06.vergelijk": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1S"
+  },
+  "G03.cijferplus": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G04.cijfermin": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.cijferkeer": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G05.staart": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G06.staart": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  }
+ },
+ "kerndoelen": {
+  "PO-10A": "Gehele en decimale getallen: rekenen, ordenen, getalrelaties en rekenvormen",
+  "PO-10B": "Breuken als getal, verhouding en deling, met decimalen en procenten",
+  "PO-10C": "Verhoudingen, procenten, schaal en samengestelde grootheden",
+  "PO-11A": "Meten en rekenen met grootheden en eenheden, omtrek, oppervlakte en inhoud",
+  "PO-12A": "Data in tabellen, gemiddelden en grafieken interpreteren en weergeven",
+  "PO-13A": "Patronen en verbanden herkennen, beschrijven en voortzetten",
+  "PO-14A": "Meetkundige figuren, plaatsbepaling, plattegronden, draaien en spiegelen",
+  "VO-10A": "Redeneren en rekenen met getallen en grootheden, ook machten en eenheden",
+  "VO-10B": "Vergelijkingen opstellen en oplossen",
+  "VO-11A": "Data interpreteren en analyseren: gemiddelde, modus, mediaan, spreiding",
+  "VO-12A": "Patronen en verbanden: formules, functies en standaardverbanden",
+  "VO-13A": "Redeneren over twee- en driedimensionale figuren, transformaties en hoeken"
+ }
+}
