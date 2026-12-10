@@ -56,6 +56,7 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--bg
 #denk{position:absolute;left:340px;right:340px;bottom:110px;height:16px;border-radius:8px;background:#e2e5ec;overflow:hidden;opacity:0;transition:opacity .4s}
 #denk div{height:100%;width:100%;background:var(--turk);border-radius:8px}
 html.zonder #ondertitel{display:none}
+html.zonder #denk{bottom:34px}
 html.zonder #bord{top:104px}
 #einde{position:absolute;inset:0;background:var(--navy);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:6}
 #einde img{height:64px}#einde p{font:600 34px Lexend;margin:0}
@@ -95,16 +96,17 @@ function busIn(id,k,direct){ let n=+B.dataset[id]; for(let j=0;j<k;j++,n++){ con
 function busUit(id,k){ let n=+B.dataset[id]; for(let j=0;j<k;j++){ n--; const s=$(id+'-r'+n).firstChild; setTimeout(()=>s.classList.add('uit'),300+j*500); } B.dataset[id]=n; }
 function telBus(id){ const n=+B.dataset[id]; for(let i=0;i<n;i++) setTimeout(()=>{ const r=$(id+'-r'+i); r.style.outline='4px solid var(--paars)'; setTimeout(()=>r.style.outline='',380) },i*400); }
 // getallenlijn
-function lijn(id,van,tot,x,y,breed){ const st=breed/(tot-van); let h=`<div class="lijn" style="width:${breed}px;height:6px;position:relative"><div class="streep"></div>`;
-  for(let i=van;i<=tot;i++){ const px=(i-van)*st; const groot=tot-van<=20?i%5===0:i%10===0; h+=`<div class="tik${groot?'':' klein'}" style="left:${px}px"></div>`; if(groot||tot-van<=20) h+=`<div class="nr" id="${id}-${i}" style="left:${px}px;${groot?'':'font-size:20px;color:#5B6478'}">${i}</div>`; }
-  h+=`<svg id="${id}-svg" width="${breed}" height="240"></svg></div>`; el(id,h,x,y); B.dataset[id]=[van,tot,breed].join('|'); }
+function lijn(id,van,tot,x,y,breed,schaal){ const L=i=>schaal?String(i/schaal).replace('.',','):i; const st=breed/(tot-van); let h=`<div class="lijn" style="width:${breed}px;height:6px;position:relative"><div class="streep"></div>`;
+  const R=tot-van, stap=R>100?10:1, gr=schaal||(R<=20?5:R<=100?10:100);
+  for(let i=van;i<=tot;i+=stap){ const px=(i-van)*st; const groot=i%gr===0; h+=`<div class="tik${groot?'':' klein'}" style="left:${px}px"></div>`; if(groot||tot-van<=20) h+=`<div class="nr" id="${id}-${i}" style="left:${px}px;${groot?'':'font-size:20px;color:#5B6478'}">${L(i)}</div>`; }
+  h+=`<svg id="${id}-svg" width="${breed}" height="240"></svg></div>`; el(id,h,x,y); B.dataset[id]=[van,tot,breed,schaal||0].join('|'); }
 function lijnX(id,n){ const [van,tot,breed]=B.dataset[id].split('|').map(Number); return (n-van)*breed/(tot-van); }
 function boog(id,a,b,kleur,vertr,label){ const s=$(id+'-svg'), x1=lijnX(id,a), x2=lijnX(id,b), hgt=Math.min(150,30+Math.abs(x2-x1)*.35), mx=(x1+x2)/2;
   const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',`M${x1} 218 Q${mx} ${218-hgt*2} ${x2} 218`); p.setAttribute('fill','none'); p.setAttribute('stroke',kleur); p.setAttribute('stroke-width','5'); p.setAttribute('stroke-linecap','round');
   const len=Math.abs(x2-x1)*1.6+hgt; p.style.strokeDasharray=len; p.style.strokeDashoffset=len; p.style.transition='stroke-dashoffset .6s ease'; s.appendChild(p); if(label){ const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',mx); t.setAttribute('y',218-hgt-14); t.setAttribute('text-anchor','middle'); t.setAttribute('font-family','Lexend'); t.setAttribute('font-weight','700'); t.setAttribute('font-size','30'); t.setAttribute('fill',kleur); t.textContent=label; t.style.opacity=0; t.style.transition='opacity .4s .5s'; s.appendChild(t); setTimeout(()=>t.style.opacity=1,vertr||30); } setTimeout(()=>{p.style.strokeDashoffset=0; if($(id+'-'+b)){ licht(id+'-'+b); $(id+'-'+b).classList.add('aan') } else setTimeout(()=>punt(id,b),550); },vertr||30); }
 function sprong(id,a,b,label){ boog(id,a,b,'#F28C28',0,label); }
 function stapjes(id,a,b){ const d=b>a?1:-1; let i=0; for(let n=a;n!==b;n+=d,i++){ const v=n; setTimeout(()=>boog(id,v,v+d,d>0?'#22B8A7':'#7B55D6'),i*750); } }
-function wis(id){ $(id+'-svg').innerHTML=''; document.querySelectorAll('.lijn .nr').forEach(e=>e.classList.remove('licht')); document.querySelectorAll('.lijn .nr.aan').forEach(e=>e.classList.remove('aan')); const p=$(id+'-pijl'); if(p) p.remove(); }
+function wis(id){ $(id+'-svg').innerHTML=''; document.querySelectorAll('.lijn .nr').forEach(e=>{e.classList.remove('licht'); e.style.opacity=''}); document.querySelectorAll('.lijn .nr.aan').forEach(e=>e.classList.remove('aan')); const p=$(id+'-pijl'); if(p) p.remove(); }
 function pijlBij(id,n){ const d=document.createElement('div'); d.className='pijl'; d.id=id+'-pijl'; d.textContent='▼'; d.style.left=lijnX(id,n)+'px'; $(id).firstChild.parentNode.appendChild(d); }
 // rekenrek: bovenste rij van tien
 function rek(id,n,_,x,y){ let h='<div class="rek"><div class="rij"><div class="stang"></div>'; for(let i=0;i<10;i++) h+=`<div class="kraal ${i<5?'r':'w'}${i<n?' aan':''}" id="${id}-k${i}"></div>`;
@@ -112,7 +114,7 @@ function rek(id,n,_,x,y){ let h='<div class="rek"><div class="rij"><div class="s
 function rekBij(id,k){ let n=+B.dataset[id]; for(let j=0;j<k;j++,n++){ const e=$(id+'-k'+n); setTimeout(()=>{ e.classList.add('aan','nieuw') },j*450); } B.dataset[id]=n; }
 
 // getal bij de lijn zetten (als het er nog niet staat)
-function punt(id,n){ let e=$(id+'-'+n); if(!e){ e=document.createElement('div'); e.className='nr'; e.id=id+'-'+n; e.textContent=n; e.style.left=lijnX(id,n)+'px'; $(id).firstChild.appendChild(e); } e.classList.add('aan'); licht(id+'-'+n); for(let d=-2;d<=2;d++){ const b=$(id+'-'+(n+d)); if(d&&b&&!b.classList.contains('aan')) b.style.opacity=.2; } }
+function punt(id,n){ const sc=+B.dataset[id].split('|')[3]; let e=$(id+'-'+n); if(!e){ e=document.createElement('div'); e.className='nr'; e.id=id+'-'+n; e.textContent=sc?String(n/sc).replace('.',','):n; e.style.left=lijnX(id,n)+'px'; $(id).firstChild.appendChild(e); } e.classList.add('aan'); licht(id+'-'+n); if(!sc) for(let d=-2;d<=2;d++){ const b=$(id+'-'+(n+d)); if(d&&b&&!b.classList.contains('aan')) b.style.opacity=.2; } }
 // MAB: staven van tien en losse blokjes
 function blokken(id,t,e,x,y){ let h='<div style="display:flex;gap:18px;align-items:flex-end">';
   for(let i=0;i<t;i++) h+=`<div style="display:grid;grid-template-rows:repeat(10,22px);gap:2px;padding:3px;background:#1d6fd1;border-radius:6px">${'<div style="width:22px;background:#4a96ee;border-radius:3px"></div>'.repeat(10)}</div>`;
@@ -121,7 +123,7 @@ function blokken(id,t,e,x,y){ let h='<div style="display:flex;gap:18px;align-ite
   el(id,h+'</div>',x,y); licht(id); }
 // groepjes op bordjes
 function groepjes(id,g,n,emoji,x,y){ let h='<div style="display:flex;gap:46px">';
-  for(let i=0;i<g;i++){ h+=`<div id="${id}-g${i}" style="position:relative;width:230px;height:230px;border-radius:50%;background:#fff;border:6px solid #d6dae3;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:30px;font-size:50px">${emoji.repeat(n).match(/./gu).map(c=>`<span>${c}</span>`).join('')}<div class="teller" id="${id}-t${i}" style="font-size:30px;top:-18px;right:-6px"></div></div>`; }
+  for(let i=0;i<g;i++){ h+=`<div id="${id}-g${i}" style="position:relative;width:230px;height:230px;border-radius:50%;background:#fff;border:6px solid #d6dae3;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:30px;font-size:50px">${(emoji.repeat(n).match(/./gu)||[]).map(c=>`<span>${c}</span>`).join('')}<div class="teller" id="${id}-t${i}" style="font-size:30px;top:-18px;right:-6px"></div></div>`; }
   el(id,h+'</div>',x,y); B.dataset[id]=g; }
 function telGroepjes(id,n){ const g=+B.dataset[id]; for(let i=0;i<g;i++) setTimeout(()=>{ const t=$(id+'-t'+i); t.textContent=(i+1)*n; t.style.opacity=1; $(id+'-g'+i).style.borderColor='#7B55D6'; },i*900); }
 // klok
@@ -132,6 +134,83 @@ function klok(id,u,m,x,y){ let h=`<svg width="320" height="320" viewBox="-160 -1
   el(id,h,x,y); klokZet(id,u,m); }
 function klokZet(id,u,m){ $(id+'-kort').style.transform=`rotate(${(u%12)*30+m*0.5}deg)`; $(id+'-lang').style.transform=`rotate(${m*6}deg)`; }
 function denkbalk(sec){ const d=$('denk'), b=d.firstChild; b.style.transition='none'; b.style.width='100%'; d.style.opacity=1; setTimeout(()=>{ b.style.transition=`width ${sec}s linear`; b.style.width='0%' }, (window.DUUR||3)*1000); setTimeout(()=>d.style.opacity=0, ((window.DUUR||3)+sec+0.4)*1000); }
+
+function terug(id,a,b,label){ boog(id,a,b,'#7B55D6',0,label); }
+// eerlijk verdelen: een voor een rond de bordjes
+function verdeel(id,g,n,emoji){ for(let k=0;k<n;k++) setTimeout(()=>{ const bord=$(id+'-g'+(k%g)); const sp=document.createElement('span'); sp.textContent=emoji; sp.style.opacity=0; sp.style.transition='opacity .4s'; bord.insertBefore(sp,bord.lastChild); requestAnimationFrame(()=>sp.style.opacity=1); },k*330); }
+// MAB met plakken van honderd
+function plakken(id,h,t,e,x,y){ let html='<div style="display:flex;gap:18px;align-items:flex-end">';
+  const plak='<div style="display:grid;grid-template-columns:repeat(10,13px);grid-template-rows:repeat(10,13px);gap:2px;padding:3px;background:#0f5a6e;border-radius:6px">'+'<div style="background:#22B8A7;border-radius:2px"></div>'.repeat(100)+'</div>';
+  const staaf='<div style="display:grid;grid-template-rows:repeat(10,13px);gap:2px;padding:3px;background:#1d6fd1;border-radius:6px">'+'<div style="width:13px;background:#4a96ee;border-radius:2px"></div>'.repeat(10)+'</div>';
+  for(let i=0;i<h;i++) html+=plak; if(t) html+='<div style="width:16px"></div>'; for(let i=0;i<t;i++) html+=staaf; if(e) html+='<div style="width:16px"></div>';
+  for(let i=0;i<e;i++) html+='<div style="width:18px;height:18px;background:#F28C28;border-radius:4px;border:2px solid #c96d12"></div>';
+  el(id,html+'</div>',x,y); }
+// plaatswaarde: H T E
+function plekken(id,c,x,y){ const kop=['H','T','E']; let h='<div style="display:flex;gap:10px">';
+  c.forEach((v,i)=>{ h+=`<div style="width:110px;text-align:center"><div style="font:700 26px Lexend;color:#5B6478">${kop[i]}</div><div style="font:700 64px Lexend;border:4px solid #d6dae3;border-radius:14px;background:#fff">${v}</div></div>` });
+  el(id,h+'</div>',x,y); licht(id); }
+// kwartier als gekleurd taartpunt op de klok
+function kwartvlak(id,van,tot){ const svg=$(id).querySelector('svg'); let p=svg.querySelector('.vlak'); if(!p){ p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('class','vlak'); p.setAttribute('fill','rgba(247,201,72,.45)'); svg.insertBefore(p,svg.children[1]); }
+  if(tot<=van){ p.setAttribute('d',''); return; } const a1=van/60*2*Math.PI, a2=tot/60*2*Math.PI, r=146;
+  p.setAttribute('d',`M0 0 L${Math.sin(a1)*r} ${-Math.cos(a1)*r} A${r} ${r} 0 ${a2-a1>Math.PI?1:0} 1 ${Math.sin(a2)*r} ${-Math.cos(a2)*r} Z`); }
+
+// strook voor breuken
+function strook(id,n,k,x,y,breed){ let h=`<div style="display:flex;width:${breed}px;height:90px;border:5px solid #0C1D48;border-radius:10px;overflow:hidden;background:#fff">`;
+  for(let i=0;i<n;i++) h+=`<div id="${id}-${i}" style="flex:1;${i?'border-left:4px solid #0C1D48;':''}background:${i<k?'#F28C28':'#fff'};transition:background .8s"></div>`;
+  el(id,h+'</div>',x,y); B.dataset[id]=n; }
+function kleur(id,k){ const n=+B.dataset[id]; for(let i=0;i<n;i++) setTimeout(()=>{ $(id+'-'+i).style.background=i<k?'#F28C28':'#fff' },i*350); }
+function breuk(id,t,n,x,y){ el(id,`<div style="display:inline-flex;flex-direction:column;align-items:center;font:700 72px Lexend;line-height:1.05"><span id="${id}-t" style="padding:0 14px">${t}</span><span style="width:90px;height:6px;background:#17213C;border-radius:3px"></span><span id="${id}-n" style="padding:0 14px">${n}</span></div>`,x,y); }
+// cijferen onder elkaar: regels rechts uitgelijnd, kolom 0 = honderdtallen
+function onder(id,regels,x,y){ const w=3; let h=`<div style="font:700 72px Lexend;line-height:1.25;position:relative">`;
+  h+=`<div style="display:flex;justify-content:flex-end;height:44px">${Array.from({length:w},(_,c)=>`<span id="${id}-ont${c}" style="width:62px;text-align:center;font-size:34px;color:#7B55D6"></span>`).join('')}</div>`;
+  regels.forEach(r=>{ const teken=/^[+−-]/.test(r)?r[0]:''; const g=r.replace(/^[+−-]/,'').padStart(w,' ');
+    h+=`<div style="display:flex;justify-content:flex-end"><span style="width:62px;text-align:center">${teken}</span>${[...g].map((c,i)=>`<span class="${id}-k${i}" style="width:62px;text-align:center;border-radius:10px;transition:background .5s">${c.trim()}</span>`).join('')}</div>`; });
+  h+=`<div style="height:6px;background:#17213C;margin:6px 0 6px 62px;border-radius:3px"></div><div id="${id}-som" style="display:flex;justify-content:flex-end">${Array.from({length:w},(_,c)=>`<span id="${id}-s${c}" class="${id}-k${c}" style="width:62px;text-align:center;border-radius:10px;transition:background .5s"></span>`).join('')}</div></div>`;
+  el(id,h,x,y); }
+function kolom(id,c){ document.querySelectorAll(`[class^="${id}-k"]`).forEach(e=>e.style.background=''); if(c>=0) document.querySelectorAll('.'+id+'-k'+c).forEach(e=>e.style.background='rgba(247,201,72,.45)'); }
+function zetCijfer(id,c,v){ const e=$(id+'-s'+c); e.textContent=v; }
+function onthoud(id,c,v){ $(id+'-ont'+c).textContent=v; }
+// oppervlaktemodel voor splitsen bij keer
+function vlakken(id,r,a,b,x,y){ const sc=Math.min(26,700/(a+b)), hh=Math.min(36,220/r)*r;
+  el(id,`<div style="display:flex;gap:8px;align-items:stretch;font:700 30px Lexend">
+    <div style="display:flex;align-items:center;padding-right:8px">${r}</div>
+    <div id="${id}-a" style="width:${a*sc}px;height:${hh}px;background:rgba(34,184,167,.35);border:4px solid #22B8A7;border-radius:8px;display:flex;align-items:center;justify-content:center">${r} × ${a}</div>
+    <div id="${id}-b" style="width:${Math.max(b*sc,110)}px;height:${hh}px;background:rgba(242,140,40,.3);border:4px solid #F28C28;border-radius:8px;display:flex;align-items:center;justify-content:center">${r} × ${b}</div></div>`,x,y); }
+
+// honderdveld
+function honderd(id,k,x,y){ let h='<div style="display:grid;grid-template-columns:repeat(10,34px);gap:3px;padding:6px;background:#0C1D48;border-radius:10px">';
+  for(let i=0;i<100;i++) h+=`<div id="${id}-${i}" style="height:34px;background:#fff;border-radius:3px;transition:background .5s"></div>`; el(id,h+'</div>',x,y); honderdKleur(id,k); }
+function honderdKleur(id,k){ for(let i=0;i<100;i++){ const e=$(id+'-'+i); const aan=i<k; if((e.dataset.aan==='1')!==aan) setTimeout(()=>{ e.style.background=aan?'#22B8A7':'#fff' },aan?i*25:0); e.dataset.aan=aan?'1':'0'; } }
+// lijstje regels (happen)
+function regels(id,x,y){ el(id,'<div style="font:600 46px Lexend;display:flex;flex-direction:column;gap:12px;align-items:flex-start"></div>',x,y); }
+function regel(id,t){ const d=document.createElement('div'); d.textContent=t; d.style.opacity=0; d.style.transition='opacity .6s'; if(/^=/.test(t)) d.style.color='#22B8A7'; $(id).firstChild.appendChild(d); requestAnimationFrame(()=>d.style.opacity=1); }
+// maatjestrap
+const TRAP=['km','hm','dam','m','dm','cm','mm'];
+function trap(id,x,y){ let h='<div style="position:relative;width:840px;height:330px">';
+  TRAP.forEach((m,i)=>{ h+=`<div id="${id}-${i}" style="position:absolute;left:${i*118}px;top:${i*40}px;width:110px;height:56px;background:${m==='m'?'#F7C948':'#fff'};border:4px solid #0C1D48;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 30px Lexend;transition:background .5s">${m}</div>` });
+  h+=`<div id="${id}-pijl" style="position:absolute;font:700 34px Lexend;color:#7B55D6;opacity:0;transition:all .6s"></div></div>`; el(id,h,x,y); }
+function trapPijl(id,a,b,t){ TRAP.forEach((m,i)=>{ $(id+'-'+i).style.background=(i===a||i===b)?'#F7C948':(m==='m'&&a<0?'#F7C948':'#fff') }); const p=$(id+'-pijl');
+  if(a<0){ p.style.opacity=0; return; } const lo=Math.min(a,b), hi=Math.max(a,b); p.textContent=(b>a?'↘ ':'↖ ')+t; p.style.left=((lo+hi)/2*118+150)+'px'; p.style.top=((lo+hi)/2*40-50)+'px'; p.style.opacity=1; }
+// verhoudingstabel
+function tabel(id,kop,kols,x,y){ let h=`<div style="position:relative"><div id="${id}-pijlen" style="display:flex;margin-left:190px;height:56px"></div><div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,84px);border:4px solid #0C1D48;border-radius:12px;overflow:hidden;background:#fff;font:700 44px Lexend" id="${id}-g">`;
+  h+=kop.map(k=>`<div style="width:190px;display:flex;align-items:center;padding-left:18px;font-size:30px;color:#5B6478;background:#F5F6F9;border-bottom:2px solid #d6dae3">${k}</div>`).join('');
+  h+='</div></div>'; el(id,h,x,y); B.dataset[id]=0; kols.forEach(c=>kolomErbij(id,c,'')); }
+function kolomErbij(id,c,pijl){ const n=+B.dataset[id]; const g=$(id+'-g');
+  c.forEach((v,r)=>{ const d=document.createElement('div'); d.id=`${id}-${n}-${r}`; d.textContent=v; d.style.cssText='border-radius:0;width:150px;display:flex;align-items:center;justify-content:center;border-left:3px solid #0C1D48;border-bottom:2px solid #d6dae3;opacity:0;transition:opacity .6s,background .5s'+(v==='?'?';color:#7B55D6':''); g.appendChild(d); requestAnimationFrame(()=>d.style.opacity=1); });
+  const p=document.createElement('div'); p.style.cssText='width:150px;text-align:center;font:700 30px Lexend;color:#7B55D6;transform:translateX(-75px)'; p.textContent=pijl?pijl+' ⤵':''; $(id+'-pijlen').appendChild(p);
+  B.dataset[id]=n+1; }
+function zetCel(id,k,r,v){ const e=$(`${id}-${k}-${r}`); e.textContent=v; e.style.color=''; e.style.opacity=1; licht(`${id}-${k}-${r}`); }
+// plaatswaardeschema met komma
+const PL=['H','T','E','t','h'];
+function plaats(id,c,x,y){ let h='<div style="display:flex;align-items:flex-end;gap:6px">';
+  PL.forEach((k,i)=>{ h+=`<div style="width:110px;text-align:center"><div style="font:700 28px Lexend;color:#5B6478">${k}</div><div id="${id}-${i}" style="font:700 66px Lexend;height:96px;line-height:96px;border:4px solid #d6dae3;border-radius:14px;background:#fff;transition:all .8s">${c[i]}</div></div>`; if(k==='E') h+='<div style="font:700 80px Lexend;padding-bottom:8px">,</div>'; });
+  el(id,h+'</div>',x,y); }
+function plaatsZet(id,c){ PL.forEach((k,i)=>{ const e=$(id+'-'+i); if(e.textContent!==c[i]){ e.style.opacity=0; setTimeout(()=>{ e.textContent=c[i]; e.style.opacity=1; licht(id+'-'+i) },500); } }); }
+// rooster voor omtrek en oppervlakte
+function rooster(id,b,h,x,y){ const z=56; let g=`<div style="position:relative;padding:40px 0 0 80px"><div style="position:absolute;top:0;left:80px;width:${b*z}px;text-align:center;font:700 28px Lexend">${b} m</div><div style="position:absolute;left:0;top:40px;width:68px;height:${h*z}px;display:flex;align-items:center;justify-content:flex-end;font:700 28px Lexend">${h} m</div><div id="${id}-v" style="display:grid;grid-template-columns:repeat(${b},${z}px);grid-template-rows:repeat(${h},${z}px);outline:3px solid #9aa0ad;transition:outline .6s">`;
+  for(let i=0;i<b*h;i++) g+=`<div id="${id}-c${i}" style="border:1px solid #c9ccd4;background:#fff;transition:background .4s"></div>`; el(id,g+'</div></div>',x,y); B.dataset[id]=b*h; }
+function roosterRand(id){ $(id+'-v').style.outline='8px solid #F28C28'; }
+function roosterVul(id){ const n=+B.dataset[id]; for(let i=0;i<n;i++) setTimeout(()=>$(id+'-c'+i).style.background='rgba(34,184,167,.45)',i*90); }
 function einde(){ $('einde').style.display='flex'; }
 // afspelen: TIJDEN[i] = duur van zin i in seconden (uit de mp3), of een schatting
 async function START(film, tijden){
