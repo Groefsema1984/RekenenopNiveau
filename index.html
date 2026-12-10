@@ -964,6 +964,12 @@ input.cvak.fout{border:2px solid var(--fout);background:color-mix(in srgb,var(--
 .cfstaart input.cvak.breed{width:84px;text-align:center;height:44px}
 .cfstaart li.slot{list-style:none;margin-left:-22px;padding-top:8px;border-top:2px solid var(--lijn)}
 @media (max-width:520px){ .tegels{grid-template-columns:repeat(2,1fr)} .tegels.drie{grid-template-columns:1fr} .cftab td{width:38px} .cftab input.cvak{width:36px} }
+/* groepsoverzicht in het docentendashboard */
+.grtegels{margin:0 0 14px}
+.grtegels .klein{display:block;margin-top:2px}
+.grpanelen{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(300px,calc(50% - 14px)),1fr));gap:14px;margin:12px 0 8px}
+.grpaneel h3{margin:0 0 8px;font-size:17px}
+.grpaneel .grafiek{display:block;width:100%;height:auto;max-width:520px}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -1050,7 +1056,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.aa31a815b3.js"></script>
+<script src="app.e59da3da1e.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
