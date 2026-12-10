@@ -10,7 +10,7 @@ on:
 jobs:
   zet:
     if: github.event.inputs.bevestig == 'POSTMARK'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       T: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       REF: ${{ secrets.SUPABASE_PROJECT_REF }}

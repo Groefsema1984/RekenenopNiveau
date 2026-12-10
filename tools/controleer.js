@@ -6,7 +6,7 @@ const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,isFinite,is
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{}};
 vm.createContext(ctx);
 const files=['core.js','svg.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'niveaus')).filter(f=>/^n\d+\.js$/.test(f)).sort().map(f=>path.join(src,'niveaus',f)));
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;',ctx,{filename:'alles.js'});
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vtabModelRijen=vtabModelRijen;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;',ctx,{filename:'alles.js'});
 const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS}=ctx; let fouten=0; const meld=(ld,m)=>{ if(fouten<60) console.log('✗',ld.id,m); fouten++ };
 const dec=x=>{ const s=String(Math.abs(x)); return s.includes('e')?9:(s.split('.')[1]||'').length };
 const tekst=s=>String(s).replace(/<[^>]+>/g,'');
@@ -39,6 +39,28 @@ for(const ld of LDS){
       if(vorm==='tabel'){ for(const [c,r] of it.tab.leeg){ const x=it.tab.rijen[c][r]; if(typeof x!=='number'||!isFinite(x)||dec(x)>(ld.dec??2)) { meld(ld,'tabelvak '+x); break } } }
       if(vorm==='koppel'){ const l=it.paren.map(p=>p[0]),r=it.paren.map(p=>p[1]); if(new Set(l).size!==l.length||new Set(r).size!==r.length) { meld(ld,'koppel niet uniek '+JSON.stringify(it.paren)); break } }
     }
+  }
+  // nieuwe vormen groep 5-8 (10-12): kleuren, tikken, denkvragen, cijferen, model
+  for(let s=1;s<=300;s++){ const seed=s*7919+29;
+    for(const vorm of ['kleur','tiklijn','kies2','nietbij','vergelijk','cijfer'].filter(k=>ld[k])){
+      let it; try{ it=maakItem(ld.id,{seed,vorm,trede:3}) }catch(e){ meld(ld,vorm+': '+e.message); break }
+      const k=it[vorm], v=it.v; if(/undefined|NaN|Infinity|\[object/.test(JSON.stringify(k))) { meld(ld,vorm+' tekst: '+JSON.stringify(k).slice(0,160)); break }
+      if(vorm==='kleur'&&!(k.doel>0&&k.doel<k.n&&k.n<=20)) { meld(ld,'kleur doel '+k.doel+' van '+k.n); break }
+      if(vorm==='tiklijn'){ const sp=(k.b-k.a)/k.n; if(!(k.doel>k.a&&k.doel<k.b)) { meld(ld,'tiklijn doel buiten de lijn '+k.doel); break } if(k.tol>=sp/2) { meld(ld,'tiklijn: marge '+k.tol+' te groot voor streepjes van '+sp); break } }
+      if(vorm==='kies2'){ const w=k.getallen.map(g=>g.w); let n=0; for(let i=0;i<w.length;i++) for(let j=i+1;j<w.length;j++) if(Math.abs(w[i]+w[j]-k.doel)<1e-9) n++;
+        if(n!==1||Math.abs(w[k.paar[0]]+w[k.paar[1]]-k.doel)>1e-9) { meld(ld,'kies2 niet precies één goed paar: '+w.join(',')); break }
+        if(new Set(k.getallen.map(g=>g.t)).size!==w.length) { meld(ld,'kies2 dubbele tegel'); break } }
+      if(vorm==='nietbij'){ const wv=v.waarden; const anders=wv.filter((x,i)=>i!==k.fout); if(k.kaarten.length!==4||new Set(k.kaarten).size!==4||anders.some(x=>Math.abs(x-anders[0])>1e-9)||Math.abs(wv[k.fout]-anders[0])<1e-9) { meld(ld,'nietbij klopt niet: '+tekst(k.kaarten.join(' | '))+' '+wv.join(',')); break } }
+      if(vorm==='vergelijk'){ const j=Math.abs(v.wl-v.wr)<1e-9?1:v.wl>v.wr?0:2; if(j!==k.juist) { meld(ld,'vergelijk: verkeerd antwoord'); break } }
+      if(vorm==='cijfer'){ const nv=(k.html.match(/class="cvak/g)||[]).length; if(nv!==k.velden.length||k.velden.some(f=>typeof f.juist!=='number'||!isFinite(f.juist))) { meld(ld,'cijfer: vakjes '+nv+' / velden '+k.velden.length); break }
+        const last=k.velden[k.velden.length-1].juist, digits=+k.velden.map(f=>f.juist).reverse().join('');
+        if(!(Math.abs(last-it.antw)<1e-9||digits===it.antw)) { meld(ld,'cijfer: vakjes geven niet de uitkomst '+it.antw); break } }
+    }
+    if(ld.model){ const it=maakItem(ld.id,{seed,vorm:ld.opties?'mc':'open',trede:3,beeldStap:1}); if(!it.model) { meld(ld,'model ontbreekt'); break }
+      if(/undefined|NaN/.test(it.fig)) { meld(ld,'model tekst '+tekst(it.fig).slice(0,100)); break }
+      // verhoudingstabel als model: staat het antwoord al in dezelfde rij als het lege vakje met het antwoord?
+      if(ld.tabel&&it.antw!=null){ const t=ld.tabel(it.v), rij=t.leeg.filter(l=>Math.abs(t.rijen[l[0]][l[1]]-it.antw)<1e-9).map(l=>l[1]);
+        const m=ctx.vtabModelRijen(ld,it.v); if(rij.some(ri=>m.some(c=>c[ri]!==null&&Math.abs(c[ri]-it.antw)<1e-9))) { meld(ld,'model verraadt het antwoord '+it.antw+': '+JSON.stringify(m)); break } } }
   }
   if(ld.fouten){ let weinig=0; for(let s=1;s<=200;s++){ const it=maakItem(ld.id,{seed:s*31+5,vorm:'mc'}); if(it.opties.length<3) weinig++ } if(weinig) meld(ld,'mc met < 3 opties in '+weinig+'/200'); }
 }

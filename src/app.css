@@ -619,3 +619,45 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .luisterbalk.vast{position:fixed;left:0;right:0;top:0;max-width:none;height:6px;margin:0;border-radius:0;z-index:9999;opacity:0;pointer-events:none}
 .luisterbalk.vast.aan{opacity:1}
 @media (prefers-reduced-motion:reduce){.luisterbalk{transition:none}}
+/* ===== Groep 5-8 (10-12): model als plaatje, kleuren, getallenlijn, denkvragen, cijferen ===== */
+.modelplaatje{margin:4px 0 12px}
+.modelplaatje .vtab{margin:4px 0}
+.kleurstrook{margin:8px 0 6px}
+.kleurstrook .strook{height:64px;color:var(--ink)}
+.kleurstrook.goed .strook{border-color:var(--goed)}.kleurstrook.fout .strook{border-color:var(--fout)}
+.tlijn{position:relative;height:96px;margin:14px 28px 6px;touch-action:none;cursor:pointer;outline:none;color:var(--ink)}
+.tlijn .tas{position:absolute;left:0;right:0;top:44px;border-top:3px solid currentColor}
+.tlijn i{position:absolute;top:37px;height:16px;border-left:2px solid currentColor;transform:translateX(-1px)}
+.tlijn i.groot{top:31px;height:28px;border-left-width:3px}
+.tlijn i span{position:absolute;top:32px;left:0;transform:translateX(-50%);font:700 15px var(--kop);white-space:nowrap}
+.tlijn .tpunt{position:absolute;top:8px;transform:translateX(-50%);font-size:24px;line-height:1;color:var(--knop);pointer-events:none}
+.tlijn .tpunt.goed{color:var(--goed)}.tlijn #tgoed{top:auto;bottom:-6px}
+.tlijn .tpunt.fout{color:var(--fout)}
+.tlijn:focus-visible{box-shadow:0 0 0 3px var(--acc);border-radius:6px}
+.tegels{grid-template-columns:repeat(3,1fr)}.tegels.twee{grid-template-columns:repeat(2,1fr)}
+.optie.tegel{justify-content:center;text-align:center;font:700 22px var(--kop);min-height:64px}
+.tegels.drie .optie.tegel{font-size:17px}
+.vgl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}
+.vkaart{border:2px solid var(--lijn);border-radius:10px;padding:12px;text-align:center;background:var(--kaart)}
+.vkaart b{display:block;font:800 24px var(--kop);margin-top:6px}
+.cijferblok{overflow-x:auto;margin:8px 0}
+.cftab{border-collapse:collapse;font:700 28px var(--kop);color:var(--ink);width:auto;margin:0}
+.cftab td,.cftab tr{border:0;background:none;vertical-align:middle}
+.cftab td{width:46px;height:50px;text-align:center;padding:2px}
+.cftab td.op{width:34px;color:var(--zacht)}
+.cftab tr.uit td{border-top:3px solid currentColor;padding-top:6px}
+.cftab tr.uit td:first-child{border-top:0}
+.cftab input.cvak{width:42px;min-height:0;height:48px;padding:0;text-align:center;font:800 26px var(--kop)}
+.cftab input.conth{width:26px;min-height:0;height:28px;padding:0;text-align:center;font-size:15px;border-style:dashed}
+.cftab.keer td{width:auto}.cftab.keer td.r{text-align:right;min-width:150px}
+.cftab.keer td.zacht{font:500 14px var(--tekst,inherit);text-align:left;padding-left:12px;white-space:nowrap}
+input.cvak.breed{width:140px;text-align:right;font:800 24px var(--kop);min-height:0;height:48px;padding:0 10px}
+input.cvak.goed{border:2px solid var(--goed);background:color-mix(in srgb,var(--goed) 10%,var(--kaart))}
+input.cvak.fout{border:2px solid var(--fout);background:color-mix(in srgb,var(--fout) 9%,var(--kaart))}
+.cfstaart .cfkop{font:800 26px var(--kop);margin-bottom:6px}
+.cfstaart ol{margin:0;padding-left:22px}
+.cfstaart li{margin:10px 0;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cfstaart li::marker{font-weight:700}
+.cfstaart input.cvak.breed{width:84px;text-align:center;height:44px}
+.cfstaart li.slot{list-style:none;margin-left:-22px;padding-top:8px;border-top:2px solid var(--lijn)}
+@media (max-width:520px){ .tegels{grid-template-columns:repeat(2,1fr)} .tegels.drie{grid-template-columns:1fr} .cftab td{width:38px} .cftab input.cvak{width:36px} }

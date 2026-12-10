@@ -95,6 +95,10 @@ try {
   ok(v && v.staat.niv === 3 && !v.staat.code && !v.staat.toegang, 'voortgang opgeslagen in de ouderomgeving (zonder token)');
   ok((await q('select count(*)::int n from public.leer_events where kind_id = $1', [kind]))[0].n === 1, 'antwoord opgeslagen');
   ok(await page.evaluate(() => outbox().length) === 0, 'outbox leeg na opslaan');
+  if (await page.evaluate(() => typeof opnDossierVak === 'function')) {
+    const vk = (await q('select vak from public.voortgang where kind_id = $1 and app = $2', [kind, APP]))[0].vak;
+    ok(vk && vk.n >= 1 && vk.n <= 12 && typeof vk.p === 'number' && Array.isArray(vk.d) && !JSON.stringify(vk).includes('Mila'), 'leerlingdossier: kleine samenvatting van dit vak opgeslagen (alleen getallen)');
+  }
   await page.evaluate(() => go('account'));
   ok((await page.textContent('#app')).includes('thuis met ouderaccount'), 'accountscherm toont ouderaccount');
 
