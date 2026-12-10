@@ -1,0 +1,46 @@
+# Stem Aoede 's nachts rustig inlezen (Sander 10-12). Elke nacht om 1:15 (Nederlandse wintertijd) neemt
+# tools/stem-inlezen.mjs maximaal 15.000 tekens aan nieuwe zinnen op, laagste niveaus eerst. Dat gaat van de gewone
+# daglimiet van de stemfunctie af (30.000 per dag), dus overdag blijft er genoeg over en het blijft binnen het gratis deel
+# van Google. Wat al gedaan is, onthoudt de cache .stem-bekend.json tussen de nachten.
+name: Stem inlezen
+on:
+  schedule:
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Maximaal aantal nieuwe tekens'
+        default: '15000'
+permissions:
+  contents: read
+concurrency:
+  group: stem-inlezen
+  cancel-in-progress: false
+jobs:
+  inlezen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Bekende zinnen ophalen
+        uses: actions/cache/restore@v4
+        with:
+          path: .stem-bekend.json
+          key: stem-bekend-${{ github.run_id }}
+          restore-keys: stem-bekend-
+      - name: Inlezen
+        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '15000' }}"
+      - name: Bekende zinnen bewaren
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .stem-bekend.json
+          key: stem-bekend-${{ github.run_id }}
