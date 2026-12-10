@@ -141,3 +141,8 @@ input[type=password],input[type=text]{font:inherit;font-size:18px;letter-spacing
 .knop.klein{padding:6px 12px;font-size:13px}
 #uitlog{margin-left:6px}
 .kop .knop.zacht{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.kaart.eerlijk{border-left:4px solid #B4570F}
+.bespreking h3{font-size:16px;margin:12px 0 4px}
+.bespreekvraag{display:block;margin-top:12px}
+.bespreekvraag textarea{display:block;width:100%;margin-top:4px;font:inherit;padding:8px 10px;border:1px solid var(--lijn);border-radius:8px;resize:vertical}
+@media print{.bespreekvraag textarea{border:1px solid #999}}

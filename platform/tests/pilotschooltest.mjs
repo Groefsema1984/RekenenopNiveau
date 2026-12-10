@@ -47,7 +47,9 @@ try {
 
   // ---------- meting voor en na (anoniem per groep) ----------
   await page.evaluate(() => { try { sessionStorage.setItem(SCHIL_SESSIE, '1') } catch (e) {} go('home'); });
-  ok(await page.evaluate(() => document.body.dataset.scherm === 'pilotMeting' && /Startmeting/.test(document.body.innerText)), 'na de instaptoets eerst de startmeting');
+  ok(await page.evaluate(() => document.body.dataset.scherm === 'pilotMetingLater' && /volgende keer/.test(document.body.innerText)), 'direct na de instaptoets: klaar voor vandaag, startmeting de volgende keer');
+  await page.evaluate(() => { S.plaatsing.tijd = Date.now() - 4 * 36e5; go('home'); });
+  ok(await page.evaluate(() => document.body.dataset.scherm === 'pilotMeting' && /Startmeting/.test(document.body.innerText)), 'volgende sessie: eerst de startmeting');
   await page.evaluate(async () => { S.meting = { voor: { tijd: Date.now() - 40 * 864e5, niv: 3, totaal: 55, per: {}, lds: [] } }; bewaar(false);
     event({ t: 'toets', soort: 'Voormeting', niveau: 3, totaal: 55 }); await sync(); go('home'); });
   ok(await page.evaluate(() => document.body.dataset.scherm === 'home'), 'na de startmeting gewoon oefenen; eindmeting nog dicht');
