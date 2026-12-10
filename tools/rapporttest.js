@@ -19,7 +19,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.locator('#grOverzicht svg[aria-label="Leerlingen per niveau"]').count()===4,'één groep: verdeling over de niveaus');
   await p.evaluate(()=>rapportOpen('week',rNuWeek()));
   ok(await p.locator('.rapportblad').count()===1 && /Weekrapport groep 5/.test(await p.locator('.rapportblad h1').textContent()),'weekrapport van één groep');
-  ok(await p.locator('.rtabel tbody tr').count()===26,'weekrapport: rij per leerlingnummer');
+  ok(await p.locator('.rapportblad > .tabelwrap .rtabel tbody tr').count()===26,'weekrapport: rij per leerlingnummer');
+  const kd=await p.evaluate(()=>{ const e=document.querySelector('.rkerndoelen'); return e?e.innerText:'' });
+  ok(/Kerndoelen en referentieniveau/.test(kd)&&/PO-10A/.test(kd)&&/Rekenen/.test(kd)&&/Taal/.test(kd),'weekrapport: kerndoelen per vak (Rekenen en Taal)');
+  ok(/op weg naar 1F|1F|1S|2F/.test(kd),'weekrapport: referentieniveau staat erbij');
   ok(!(await p.locator('.rapportblad').textContent()).includes('Groep 5 nr'),'weekrapport zonder namen');
   const actie=await p.locator('.rapportblad .ractie').textContent();
   ok(/Instructiegroepje: leerlingnummers \d/.test(actie)&&/denkfout/.test(actie),'weekrapport: actie voor deze week met instructiegroepje (nummers + denkfout)');
@@ -28,7 +31,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.evaluate(()=>{ DOC.klas=''; rapportOpen('week',rNuWeek()) });
   ok(await p.locator('.rapportblad').count()===6,'weekrapport alle groepen: één blad per groep');
   await p.evaluate(()=>rapportOpen('vier',rNuWeek()));
-  ok(await p.locator('.rapportblad .rtabel tbody tr').count()===6 && await p.locator('.rapportblad .grpaneel').count()===4,'vierwekenrapport: tabel per groep en grafieken');
+  ok(await p.locator('.rapportblad > .tabelwrap:not(.rkerndoelen) .rtabel tbody tr').count()===6 && await p.locator('.rkerndoelen .rtabel tbody tr').count()===6 && await p.locator('.rapportblad .grpaneel').count()===4,'vierwekenrapport: tabel per groep en grafieken');
   await p.evaluate(()=>rapportOpen('ijk',''));
   ok(await p.locator('.rapportblad .rtabel').count()===4,'rapport ijkmomenten: tabel per vak');
   // ijkmomenten instellen (demo: alleen in het geheugen)
