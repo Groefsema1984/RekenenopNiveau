@@ -27,6 +27,7 @@ const FOTO=process.env.FOTO; const foto=async(p,n)=>{ if(FOTO) await p.screensho
   await p.evaluate(()=>{ tmStart(); tmKlas('groep 5') }); const ids=await p.evaluate(()=>tmLdLijst().slice(0,3).map(l=>l.id));
   for(const id of ids) await p.locator(`.tm-lds input`).nth(await p.evaluate(i=>tmLdLijst().findIndex(l=>l.id===i),id)).check();
   await p.waitForTimeout(100); await foto(p,'1-intake');
+  await p.evaluate(()=>window.scrollTo(0,600)); await p.locator('.tm-lds input').nth(5).check(); ok(await p.evaluate(()=>window.scrollY)>=500,'aanvinken springt niet naar boven'); await p.locator('.tm-lds input').nth(5).uncheck();
   ok(await p.evaluate(()=>TM.lds.size)===3,'drie leerdoelen aangevinkt');
   await p.click('text=Maak de toets'); await p.waitForTimeout(200); await foto(p,'2-concept');
   ok(await p.evaluate(()=>TM.controle.ok&&TM.plan.length===15),'groep 5, 30 minuten: 15 vragen en alle controles in orde');

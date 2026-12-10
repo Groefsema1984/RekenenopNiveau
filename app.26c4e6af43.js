@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'ac4b900b9a';
+const BOUW = '26c4e6af43';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7735,12 +7735,14 @@ function tmNummers(){ const d=DOC.data; const n=d&&d.leerlingen?d.leerlingen.fil
 const tmVersieVan=nr=>TM.versies===2&&nr%2===0?'B':'A';
 const tmRecept=()=>[TM.niv,[...TM.lds].sort().join('+'),TM.tijd,TM.versies,TM.doel].join('|');
 
+// opnieuw tekenen zonder naar boven te springen als je op hetzelfde scherm blijft (aanvinken, andere vraag, scores)
+function tmGa(naam,p){ const zelfde=scherm===naam, y=window.scrollY; go(naam,p); if(zelfde) window.scrollTo(0,y) }
 function tmStart(){ const d=DOC.data; if(!d) return go('docentLogin');
-  const k=DOC.klas||(d.klassen||[])[0]||''; TM=Object.assign(tmLeeg(),{klas:k,niv:startNiveau(String(k).toLowerCase())||3}); TM.docs.antwoordblad=TM.niv>=4; go('toetsMaken') }
-function tmZet(sleutel,waarde){ TM[sleutel]=waarde; if(sleutel==='niv'||sleutel==='doel'){ const ok=new Set(tmLdLijst().map(l=>l.id)); TM.lds=new Set([...TM.lds].filter(id=>ok.has(id))) } if(sleutel==='niv') TM.docs.antwoordblad=waarde>=4; go('toetsMaken') }
+  const k=DOC.klas||(d.klassen||[])[0]||''; TM=Object.assign(tmLeeg(),{klas:k,niv:startNiveau(String(k).toLowerCase())||3}); TM.docs.antwoordblad=TM.niv>=4; tmGa('toetsMaken') }
+function tmZet(sleutel,waarde){ TM[sleutel]=waarde; if(sleutel==='niv'||sleutel==='doel'){ const ok=new Set(tmLdLijst().map(l=>l.id)); TM.lds=new Set([...TM.lds].filter(id=>ok.has(id))) } if(sleutel==='niv') TM.docs.antwoordblad=waarde>=4; tmGa('toetsMaken') }
 function tmKlas(k){ TM.klas=k; tmZet('niv',startNiveau(String(k).toLowerCase())||TM.niv) }
-function tmLd(id,aan){ TM.lds[aan?'add':'delete'](id); go('toetsMaken') }
-function tmDomein(dom,aan){ tmLdLijst().filter(l=>l.dom===dom).forEach(l=>TM.lds[aan?'add':'delete'](l.id)); go('toetsMaken') }
+function tmLd(id,aan){ TM.lds[aan?'add':'delete'](id); tmGa('toetsMaken') }
+function tmDomein(dom,aan){ tmLdLijst().filter(l=>l.dom===dom).forEach(l=>TM.lds[aan?'add':'delete'](l.id)); tmGa('toetsMaken') }
 
 // ---------- de toets samenstellen ----------
 // Elk leerdoel krijgt evenveel vragen. Per leerdoel wisselen open vragen en meerkeuze af (ongeveer 1 op 3 meerkeuze) en
@@ -7784,10 +7786,10 @@ function tmBouw(){ TM.plan=tmPlan(); TM.toets={}; const bezet=new Set();
 function tmControle(){ const namen={}; TM.lds.forEach(id=>namen[id]=LD[id].naam); const versies={};
   Object.entries(TM.toets).forEach(([v,l])=>versies[v]=l.map((it,i)=>tmPlat(it,i+1,TM.plan[i])));
   return TK.controleer({niv:TM.niv,tijd:TM.tijd,lds:[...TM.lds],namen,versies}) }
-function tmMaak(){ if(!TM.lds.size) return melding('Kies eerst minstens één leerdoel.'); TM.wissel={}; TM.toon='A'; TM.scores=null; TM.digi=null; tmBouw(); go('toetsConcept') }
+function tmMaak(){ if(!TM.lds.size) return melding('Kies eerst minstens één leerdoel.'); TM.wissel={}; TM.toon='A'; TM.scores=null; TM.digi=null; tmBouw(); tmGa('toetsConcept') }
 function tmWissel(i){ TM.wissel[i]=(TM.wissel[i]||0)+1; const bezet=new Set();
   Object.values(TM.toets).forEach(l=>l.forEach((it,j)=>{ if(it&&j!==i) bezet.add(tmPlat(it,j+1,TM.plan[j]).tekst) }));
-  Object.keys(TM.toets).forEach(v=>{ TM.toets[v][i]=tmItem(TM.plan[i],v,i,bezet) }); TM.controle=tmControle(); go('toetsConcept') }
+  Object.keys(TM.toets).forEach(v=>{ TM.toets[v][i]=tmItem(TM.plan[i],v,i,bezet) }); TM.controle=tmControle(); tmGa('toetsConcept') }
 function tmJuist(it){ if(!it) return '–'; if(it.vorm==='mc'){ const i=it.opties.findIndex(o=>o.goed); return 'ABCD'[i]+' ('+tmStrip(it.opties[i].t)+')' } return tmStrip(antwTekst(LD[it.ld],it.v)) }
 function tmDenkfouten(it){ if(!it) return []; const ld=LD[it.ld];
   if(it.vorm==='mc') return it.opties.map((o,i)=>!o.goed&&o.fb?'ABCD'[i]+': '+tmStrip(o.fb):'').filter(Boolean);
@@ -7823,7 +7825,7 @@ function tmKaartRijen(){ const l=TM.plan; return [...TM.lds].map(id=>({id,nrs:l.
 SCHERMEN.toetsConcept=function(){
   if(!TM||!TM.toets) return SCHERMEN.docent();
   const c=TM.controle, v=TM.toon, l=TM.toets[v];
-  const tabs=TM.versies===2?`<div class="nivkeuze" style="margin:0 0 12px">${['A','B'].map(x=>`<button class="${v===x?'aan':''}" onclick="TM.toon='${x}';go('toetsConcept')">Versie ${x}</button>`).join('')}</div>`:'';
+  const tabs=TM.versies===2?`<div class="nivkeuze" style="margin:0 0 12px">${['A','B'].map(x=>`<button class="${v===x?'aan':''}" onclick="TM.toon='${x}';tmGa('toetsConcept')">Versie ${x}</button>`).join('')}</div>`:'';
   const vragen=l.map((it,i)=>{ const ld=LD[TM.plan[i].ld];
     if(!it) return `<div class="kaart tm-vraag"><div class="tm-vkop"><b class="tm-nr">${i+1}</b><span class="chip">${esc(ld.naam)}</span><button class="knop zacht klein" onclick="tmWissel(${i})">Andere vraag</button></div><p class="tm-let">Hier kon geen vraag gemaakt worden.</p></div>`;
     return `<div class="kaart tm-vraag"><div class="tm-vkop"><b class="tm-nr">${i+1}</b><span class="chip">${esc(ld.naam)}</span><span class="klein zacht">${it.vorm==='mc'?'meerkeuze':'open'}</span><button class="knop zacht klein" onclick="tmWissel(${i})">Andere vraag</button></div>
@@ -7832,13 +7834,13 @@ SCHERMEN.toetsConcept=function(){
   const kaart=`<table class="tm-tabel klein"><thead><tr><th>Leerdoel</th><th>Vragen</th></tr></thead><tbody>${tmKaartRijen().map(r=>`<tr><td>${esc(LD[r.id].naam)}</td><td>${r.nrs.length} <small class="zacht">(${r.nrs.join(', ')||'–'})</small></td></tr>`).join('')}</tbody></table>
     <p class="klein zacht" style="margin:8px 0 0">${tmNivNaam(TM.niv)} · ${TM.tijd} minuten · ${l.length} vragen · ${TM.versies===2?'versie A en B':'één versie'}</p>`;
   const knop=(t,f,vol)=>`<button class="knop ${vol?'vol':''}" onclick="${f}" ${c.ok?'':'disabled'}>${t}</button>`;
-  return `<div class="wrap"><div class="top"><button class="terug" onclick="go('toetsMaken')">← Intake aanpassen</button><h1>Je toets</h1><span class="chip zacht">Prototype</span></div>
+  return `<div class="wrap"><div class="top"><button class="terug" onclick="tmGa('toetsMaken')">← Intake aanpassen</button><h1>Je toets</h1><span class="chip zacht">Prototype</span></div>
    <div class="tm-raster"><div>${tabs}${vragen}</div>
    <aside><div class="kaart"><h3 style="margin-top:0">Toetskaart</h3>${kaart}</div>
     <div class="kaart" style="margin-top:14px"><h3 style="margin-top:0">Kwaliteitscontroles</h3>${tmControlesHtml()}
      <p class="klein ${c.ok?'zacht':'tm-let'}" style="margin:10px 0 0">${c.ok?(c.oranje.length?'Oranje is een signaal: je kunt door, maar kijk er even naar.':'Alle controles zijn groen.'):'Los eerst de rode punten op. Kies "Andere vraag" of pas de intake aan.'}</p></div>
     <div class="kaart" style="margin-top:14px"><h3 style="margin-top:0">Hoe neem je de toets af?</h3>
-     <div style="display:flex;flex-direction:column;gap:8px">${knop('Printen op papier',"go('toetsPrint')",true)}${knop('Digitaal klaarzetten','tmDigitaal()')}</div></div></aside></div></div>`;
+     <div style="display:flex;flex-direction:column;gap:8px">${knop('Printen op papier',"tmGa('toetsPrint')",true)}${knop('Digitaal klaarzetten','tmDigitaal()')}</div></div></aside></div></div>`;
 };
 
 // ---------- scherm 3: het printpakket ----------
@@ -7871,9 +7873,9 @@ function tmScorelijstHtml(v){ const l=TM.toets[v], nrs=tmNummers().filter(nr=>tm
 SCHERMEN.toetsPrint=function(){
   if(!TM||!TM.toets||!TM.controle.ok) return SCHERMEN.toetsConcept();
   const vs=Object.keys(TM.toets), D=TM.docs;
-  const vink=(k,t)=>`<label class="klein"><input type="checkbox" ${D[k]?'checked':''} onchange="TM.docs.${k}=this.checked;go('toetsPrint')"> ${t}</label>`;
+  const vink=(k,t)=>`<label class="klein"><input type="checkbox" ${D[k]?'checked':''} onchange="TM.docs.${k}=this.checked;tmGa('toetsPrint')"> ${t}</label>`;
   let html=''; if(D.leerling) vs.forEach(v=>html+=tmLeerlingHtml(v)); if(D.antwoordblad) vs.forEach(v=>html+=tmAntwoordbladHtml(v)); if(D.correctie) vs.forEach(v=>html+=tmCorrectieHtml(v)); if(D.kaart) html+=tmToetskaartHtml(); if(D.scorelijst) vs.forEach(v=>html+=tmScorelijstHtml(v));
-  return `<div class="wrap geenprint"><div class="top"><button class="terug" onclick="go('toetsConcept')">← Terug naar de toets</button><h1>Printen</h1></div>
+  return `<div class="wrap geenprint"><div class="top"><button class="terug" onclick="tmGa('toetsConcept')">← Terug naar de toets</button><h1>Printen</h1></div>
    <div class="kaart" style="margin:0 0 14px"><p style="margin-top:0">Het hele pakket in één keer. Elk document begint op een nieuwe pagina en een vraag loopt nooit over twee pagina's.</p>
     <div class="wb-opties">${vink('leerling','Toets voor de leerlingen')}${vink('antwoordblad','Antwoordblad')}${vink('correctie','Correctievoorschrift')}${vink('kaart','Toetskaart')}${vink('scorelijst','Scorelijst')}</div>
     <div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="window.print()">Afdrukken</button><button class="knop zacht" onclick="tmScoresStart()">Scores invoeren na de toets</button></div></div>
@@ -7881,36 +7883,36 @@ SCHERMEN.toetsPrint=function(){
 };
 
 // ---------- scherm 4a: scores invoeren (papier) ----------
-function tmScoresStart(){ if(!TM.scores){ TM.scores={}; tmNummers().forEach(nr=>TM.scores[nr]={nr,versie:tmVersieVan(nr),s:TM.plan.map(()=>null),verlaten:0,bron:'papier'}) } go('toetsScores') }
+function tmScoresStart(){ if(!TM.scores){ TM.scores={}; tmNummers().forEach(nr=>TM.scores[nr]={nr,versie:tmVersieVan(nr),s:TM.plan.map(()=>null),verlaten:0,bron:'papier'}) } tmGa('toetsScores') }
 function tmCel(nr,i){ const s=TM.scores[nr].s; s[i]=s[i]===null?1:s[i]===1?0:null; const b=document.getElementById('c'+nr+'_'+i); if(b){ b.className='tm-cel'+(s[i]===1?' g':s[i]===0?' f':''); b.textContent=s[i]===1?'1':s[i]===0?'0':'' } }
-function tmRijGoed(nr){ TM.scores[nr].s=TM.scores[nr].s.map(()=>1); go('toetsScores') }
-function tmProefscores(){ tmSimuleer(Object.keys(TM.scores).map(Number),false); go('toetsScores') }
+function tmRijGoed(nr){ TM.scores[nr].s=TM.scores[nr].s.map(()=>1); tmGa('toetsScores') }
+function tmProefscores(){ tmSimuleer(Object.keys(TM.scores).map(Number),false); tmGa('toetsScores') }
 SCHERMEN.toetsScores=function(){
   if(!TM||!TM.scores) return SCHERMEN.docent(); const n=TM.plan.length;
   const rijen=Object.values(TM.scores).map(r=>`<tr><th>${r.nr}${TM.versies===2?' <small class="zacht">'+r.versie+'</small>':''}</th>${r.s.map((x,i)=>`<td><button id="c${r.nr}_${i}" class="tm-cel${x===1?' g':x===0?' f':''}" onclick="tmCel(${r.nr},${i})" aria-label="Nummer ${r.nr} vraag ${i+1}">${x===1?'1':x===0?'0':''}</button></td>`).join('')}<td><button class="knop zacht klein" onclick="tmRijGoed(${r.nr})">alles goed</button></td></tr>`).join('');
-  return `<div class="wrap"><div class="top"><button class="terug" onclick="go('toetsPrint')">← Printen</button><h1>Scores invoeren</h1></div>
+  return `<div class="wrap"><div class="top"><button class="terug" onclick="tmGa('toetsPrint')">← Printen</button><h1>Scores invoeren</h1></div>
    <p class="zacht" style="max-width:70ch">Tik per leerlingnummer op een vakje: één keer is goed (1), twee keer is fout (0), drie keer maakt het weer leeg. Een leerling die niet meedeed, laat je leeg. Namen zijn niet nodig.</p>
    <div class="kaart tabelwrap"><table class="tm-score"><thead><tr><th>Nr</th>${TM.plan.map((_,i)=>`<th>${i+1}</th>`).join('')}<th></th></tr></thead><tbody>${rijen}</tbody></table></div>
-   <div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="go('toetsUitslag')">Bekijk de uitslag</button><button class="knop zacht" onclick="tmProefscores()">Vul proefscores in (demo)</button></div>
+   <div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="tmGa('toetsUitslag')">Bekijk de uitslag</button><button class="knop zacht" onclick="tmProefscores()">Vul proefscores in (demo)</button></div>
    <p class="klein zacht">${n} vragen · de scores blijven op dit apparaat.</p></div>`;
 };
 
 // ---------- scherm 4b: digitaal klaarzetten ----------
 function tmDigitaal(){ if(!TM.controle.ok) return; const r=RNG(tmHash(tmRecept()+Date.now())), t='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   TM.digi={code:Array.from({length:6},()=>t[Math.floor(r.f()*t.length)]).join(''),ontgrendel:String(1000+Math.floor(r.f()*9000)),sessies:{},open:true};
-  TM.scores=null; go('toetsDigitaal') }
+  TM.scores=null; tmGa('toetsDigitaal') }
 function tmSimuleer(nrs,digitaal){ // proefantwoorden voor de demo: sterke en zwakke leerlingen, moeilijke en makkelijke vragen
   nrs.forEach(nr=>{ const r=RNG(tmHash(tmRecept()+'|ll|'+nr)), th=(r.f()+r.f()+r.f()-1.5)*1.6, v=tmVersieVan(nr);
     const s=TM.plan.map((p,i)=>{ const b=(RNG(tmHash(tmRecept()+'|v|'+i)).f()-.6)*2.2; return r.f()<1/(1+Math.exp(-(1.5*th-b)))?1:0 });
     const rij={nr,versie:v,s,verlaten:digitaal&&r.f()<.12?1:0,bron:digitaal?'digitaal':'papier',klaar:true};
     if(digitaal) TM.digi.sessies[nr]=rij; else TM.scores[nr]=rij }) }
-function tmDigiStop(){ TM.digi.open=false; TM.scores={}; Object.values(TM.digi.sessies).forEach(r=>TM.scores[r.nr]=r); go('toetsUitslag') }
+function tmDigiStop(){ TM.digi.open=false; TM.scores={}; Object.values(TM.digi.sessies).forEach(r=>TM.scores[r.nr]=r); tmGa('toetsUitslag') }
 SCHERMEN.toetsDigitaal=function(){
   if(!TM||!TM.digi) return SCHERMEN.docent(); if(tmLuister||document.body.classList.contains('tm-schil-aan')) tmSchilUit(); const D=TM.digi, nrs=tmNummers();
   const status=nr=>{ const s=D.sessies[nr]; if(!s) return '<span class="zacht">nog niet begonnen</span>'; if(s.klaar) return '<b style="color:#2E7D4F">ingeleverd</b>'+(s.verlaten?` <span class="tm-let">· ${s.verlaten}× verlaten</span>`:'');
     if(s.pauze) return `<b class="tm-let">op pauze, toets verlaten (${s.verlaten}×)</b>`; return `bezig · ${s.s.filter(x=>x!==null).length} van ${TM.plan.length}` };
   const klaar=Object.values(D.sessies).filter(s=>s.klaar).length;
-  return `<div class="wrap"><div class="top"><button class="terug" onclick="go('toetsConcept')">← Terug naar de toets</button><h1>Digitale toets</h1><span class="chip zacht">Prototype</span></div>
+  return `<div class="wrap"><div class="top"><button class="terug" onclick="tmGa('toetsConcept')">← Terug naar de toets</button><h1>Digitale toets</h1><span class="chip zacht">Prototype</span></div>
    <div class="tm-raster"><div>
     <div class="kaart"><p style="margin-top:0">Laat de leerlingen in de app op <b>Toets</b> tikken en deze code typen, met hun nummer:</p><div class="tm-code">${D.code}</div>
      <p class="klein zacht">De toets opent schermvullend, zonder menu, oefenknoppen of uitleg${TM.voorlees?'; voorlezen staat aan':''}. Verlaat een leerling de toets, dan gaat die op pauze. Jij geeft de leerling weer toegang met de ontgrendelcode <b>${D.ontgrendel}</b>.</p>
@@ -7918,13 +7920,13 @@ SCHERMEN.toetsDigitaal=function(){
     <h2 class="sectie">Klas · ${klaar} van ${nrs.length} ingeleverd</h2>
     <div class="kaart tabelwrap"><table><thead><tr><th>Nummer</th>${TM.versies===2?'<th>Versie</th>':''}<th>Status</th></tr></thead><tbody>${nrs.map(nr=>`<tr><td><b>${nr}</b></td>${TM.versies===2?`<td>${tmVersieVan(nr)}</td>`:''}<td>${status(nr)}</td></tr>`).join('')}</tbody></table></div></div>
    <aside><div class="kaart"><h3 style="margin-top:0">Proberen</h3><p class="klein">Bekijk zelf hoe de toets er voor een leerling uitziet. Klik tijdens de toets een ander tabblad aan om de pauze te zien.</p>
-     <div style="display:flex;flex-direction:column;gap:8px"><button class="knop vol" onclick="tmSchilOpen()">Probeer als leerling</button><button class="knop zacht" onclick="tmSimuleer(tmNummers().filter(nr=>!(TM.digi.sessies[nr]&&TM.digi.sessies[nr].klaar)),true);go('toetsDigitaal')">Vul de rest van de klas met proefantwoorden</button>
+     <div style="display:flex;flex-direction:column;gap:8px"><button class="knop vol" onclick="tmSchilOpen()">Probeer als leerling</button><button class="knop zacht" onclick="tmSimuleer(tmNummers().filter(nr=>!(TM.digi.sessies[nr]&&TM.digi.sessies[nr].klaar)),true);tmGa('toetsDigitaal')">Vul de rest van de klas met proefantwoorden</button>
      <button class="knop" onclick="tmDigiStop()" ${klaar?'':'disabled'}>Stop de toets en bekijk de uitslag</button></div></div></aside></div></div>`;
 };
 
 // ---------- de toetsschil voor de leerling ----------
 let tmLuister=null;
-function tmSchilOpen(){ TM.sch={fase:'code',nr:null,versie:'A',i:0,a:[],fout:''}; go('toetsSchil') }
+function tmSchilOpen(){ TM.sch={fase:'code',nr:null,versie:'A',i:0,a:[],fout:''}; tmGa('toetsSchil') }
 function tmSchilAan(){ document.body.classList.add('tm-schil-aan'); const s=TM.sch;
   try{ const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if(p&&p.then) p.then(()=>{ s.fs=true }).catch(()=>{}) }catch(e){}
   if(!tmLuister){ tmLuister={vis:()=>{ if(document.hidden) tmVerlaat() },blur:()=>tmVerlaat(),fs:()=>{ if(!document.fullscreenElement&&TM.sch&&TM.sch.fs){ TM.sch.fs=false; tmVerlaat() } }};
@@ -7934,18 +7936,18 @@ function tmSchilUit(){ document.body.classList.remove('tm-schil-aan');
   try{ if(document.fullscreenElement) document.exitFullscreen() }catch(e){} }
 function tmSessie(){ const s=TM.sch; if(!s.nr) return; const oud=TM.digi.sessies[s.nr]||{verlaten:0};
   TM.digi.sessies[s.nr]={nr:s.nr,versie:s.versie,s:TM.plan.map((p,i)=>s.a[i]==null||s.a[i]===''?null:tmGoed(TM.toets[s.versie][i],s.a[i])),verlaten:s.verlaten||oud.verlaten||0,pauze:!!s.pauze,klaar:s.fase==='klaar',bron:'digitaal'} }
-function tmVerlaat(){ const s=TM&&TM.sch; if(!s||s.fase!=='vraag'||s.pauze||scherm!=='toetsSchil') return; tmBewaarAntw(); s.pauze=true; s.verlaten=(s.verlaten||0)+1; tmSessie(); go('toetsSchil') }
+function tmVerlaat(){ const s=TM&&TM.sch; if(!s||s.fase!=='vraag'||s.pauze||scherm!=='toetsSchil') return; tmBewaarAntw(); s.pauze=true; s.verlaten=(s.verlaten||0)+1; tmSessie(); tmGa('toetsSchil') }
 function tmSchilStart(){ const s=TM.sch, code=($('#tmCode').value||'').trim().toUpperCase(), nr=+($('#tmNr').value||0);
-  if(!TM.digi.open||code!==TM.digi.code){ s.fout='Deze code klopt niet. Kijk nog eens op het bord.'; return go('toetsSchil') }
-  if(!tmNummers().includes(nr)){ s.fout='Vul je nummer in.'; return go('toetsSchil') }
-  if(TM.digi.sessies[nr]&&TM.digi.sessies[nr].klaar){ s.fout='Nummer '+nr+' heeft de toets al ingeleverd.'; return go('toetsSchil') }
-  Object.assign(s,{fase:'vraag',nr,versie:tmVersieVan(nr),i:0,a:TM.plan.map(()=>null),fout:'',verlaten:0,pauze:false}); tmSchilAan(); tmSessie(); go('toetsSchil') }
+  if(!TM.digi.open||code!==TM.digi.code){ s.fout='Deze code klopt niet. Kijk nog eens op het bord.'; return tmGa('toetsSchil') }
+  if(!tmNummers().includes(nr)){ s.fout='Vul je nummer in.'; return tmGa('toetsSchil') }
+  if(TM.digi.sessies[nr]&&TM.digi.sessies[nr].klaar){ s.fout='Nummer '+nr+' heeft de toets al ingeleverd.'; return tmGa('toetsSchil') }
+  Object.assign(s,{fase:'vraag',nr,versie:tmVersieVan(nr),i:0,a:TM.plan.map(()=>null),fout:'',verlaten:0,pauze:false}); tmSchilAan(); tmSessie(); tmGa('toetsSchil') }
 function tmBewaarAntw(){ const s=TM.sch, el=document.getElementById('tmAntw'); if(el) s.a[s.i]=el.value }
-function tmNaar(i){ tmBewaarAntw(); const s=TM.sch; s.i=Math.max(0,Math.min(TM.plan.length-1,i)); s.check=false; tmSessie(); go('toetsSchil') }
-function tmKies(j){ const s=TM.sch; s.a[s.i]=j; tmSessie(); go('toetsSchil') }
-function tmOntgrendel(){ const s=TM.sch; if(($('#tmOnt').value||'').trim()===TM.digi.ontgrendel){ s.pauze=false; s.fout=''; tmSchilAan(); tmSessie() } else s.fout='Deze code klopt niet.'; go('toetsSchil') }
+function tmNaar(i){ tmBewaarAntw(); const s=TM.sch; s.i=Math.max(0,Math.min(TM.plan.length-1,i)); s.check=false; tmSessie(); tmGa('toetsSchil') }
+function tmKies(j){ const s=TM.sch; s.a[s.i]=j; tmSessie(); tmGa('toetsSchil') }
+function tmOntgrendel(){ const s=TM.sch; if(($('#tmOnt').value||'').trim()===TM.digi.ontgrendel){ s.pauze=false; s.fout=''; tmSchilAan(); tmSessie() } else s.fout='Deze code klopt niet.'; tmGa('toetsSchil') }
 function tmInleveren(zeker){ tmBewaarAntw(); const s=TM.sch, leeg=s.a.filter(x=>x==null||x==='').length;
-  if(leeg&&!zeker){ s.check=true; return go('toetsSchil') } s.fase='klaar'; tmSessie(); tmSchilUit(); go('toetsSchil') }
+  if(leeg&&!zeker){ s.check=true; return tmGa('toetsSchil') } s.fase='klaar'; tmSessie(); tmSchilUit(); tmGa('toetsSchil') }
 function tmGoed(it,a){ if(!it||a==null||a==='') return 0; if(it.vorm==='mc') return it.opties[a]&&it.opties[a].goed?1:0;
   const ld=LD[it.ld], tol=typeof ld.tol==='function'?ld.tol(it.v):(ld.tol||1e-6);
   if(typeof it.antw==='number'){ const x=parseGetal(String(a)); return zelfde(x,it.antw,tol)?1:0 }
@@ -7956,11 +7958,11 @@ SCHERMEN.toetsSchil=function(){
     <label>Toetscode<br><input type="text" id="tmCode" class="invoer" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="${esc(TM.digi.code)}"></label>
     <p class="klein zacht" style="margin:2px 0 10px">Voor het proberen staat de code er al.</p>
     <label>Je nummer<br><input type="text" id="tmNr" class="invoer" inputmode="numeric" value="${tmNummers().find(nr=>!TM.digi.sessies[nr])||1}"></label>
-    ${s.fout?`<p class="tm-let">${esc(s.fout)}</p>`:''}<div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="tmSchilStart()">Begin</button><button class="knop zacht" onclick="go('toetsDigitaal')">Terug</button></div></div></div>`;
+    ${s.fout?`<p class="tm-let">${esc(s.fout)}</p>`:''}<div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="tmSchilStart()">Begin</button><button class="knop zacht" onclick="tmGa('toetsDigitaal')">Terug</button></div></div></div>`;
   if(s.fase==='klaar'){ const r=TM.digi.sessies[s.nr], l=TM.toets[s.versie]; const goedLd=[...TM.lds].filter(id=>{ const i=TM.plan.map((p,j)=>p.ld===id?j:-1).filter(j=>j>=0); return i.length&&i.filter(j=>r.s[j]===1).length/i.length>=.8 });
     return `<div class="tm-schil"><div class="kaart" style="max-width:520px;margin:40px auto;text-align:center"><h1 style="margin-top:0">Klaar!</h1><p>Je hebt de toets ingeleverd.</p>
       ${goedLd.length?`<p><b>Dit kun je al:</b></p><ul style="text-align:left">${goedLd.map(id=>'<li>'+esc(LD[id].naam)+'</li>').join('')}</ul>`:''}<p class="zacht">Je juf of meester bekijkt de rest met je.</p>
-      <button class="knop vol" onclick="TM.sch=null;go('toetsDigitaal')">Sluiten</button><p class="klein zacht">(In het echt gaat het kind terug naar de app. ${l.length} vragen.)</p></div></div>` }
+      <button class="knop vol" onclick="TM.sch=null;tmGa('toetsDigitaal')">Sluiten</button><p class="klein zacht">(In het echt gaat het kind terug naar de app. ${l.length} vragen.)</p></div></div>` }
   if(s.pauze) return `<div class="tm-schil"><div class="kaart tm-pauze"><div style="font-size:44px">⏸</div><h1>De toets staat op pauze</h1><p>Je bent uit de toets gegaan. Vraag je juf of meester om verder te gaan.</p>
     <label class="klein">Code van de juf of meester<br><input type="text" id="tmOnt" class="invoer" inputmode="numeric" style="max-width:160px;text-align:center"></label>${s.fout?`<p class="tm-let">${esc(s.fout)}</p>`:''}
     <div class="voet" style="justify-content:center"><button class="knop vol" onclick="tmOntgrendel()">Verder</button></div><p class="klein zacht">Proberen: de code staat op het scherm van de juf (${TM.digi.ontgrendel}).</p></div></div>`;
@@ -7968,7 +7970,7 @@ SCHERMEN.toetsSchil=function(){
   const dots=l.map((_,i)=>`<button class="tm-dot ${s.a[i]!=null&&s.a[i]!==''?'gemaakt':''} ${i===s.i?'nu':''}" onclick="tmNaar(${i})" aria-label="Vraag ${i+1}">${i+1}</button>`).join('');
   const inv=it.vorm==='mc'?`<div class="opties">${it.opties.map((o,j)=>`<button class="optie ${a===j?'gekozen':''}" onclick="tmKies(${j})"><b>${'ABCD'[j]}</b> ${o.t}</button>`).join('')}</div>`
     :`<div class="tm-invoer"><input type="text" id="tmAntw" class="invoer" inputmode="decimal" autocomplete="off" value="${esc(a==null?'':a)}" aria-label="Je antwoord" onkeydown="if(event.key==='Enter')tmNaar(${s.i+1})">${it.eenheid?' <span>'+esc(it.eenheid)+'</span>':''}</div>`;
-  const check=s.check?`<div class="kaart tm-let" style="margin-top:14px">Je hebt ${s.a.filter(x=>x==null||x==='').length} vragen nog niet gemaakt. <button class="knop klein" onclick="tmInleveren(true)">Toch inleveren</button> <button class="knop zacht klein" onclick="TM.sch.check=false;go('toetsSchil')">Verder maken</button></div>`:'';
+  const check=s.check?`<div class="kaart tm-let" style="margin-top:14px">Je hebt ${s.a.filter(x=>x==null||x==='').length} vragen nog niet gemaakt. <button class="knop klein" onclick="tmInleveren(true)">Toch inleveren</button> <button class="knop zacht klein" onclick="TM.sch.check=false;tmGa('toetsSchil')">Verder maken</button></div>`:'';
   return `<div class="tm-schil"><div class="tm-schilbalk"><b>Nummer ${s.nr}</b><span class="zacht">Vraag ${s.i+1} van ${l.length}</span></div><div class="tm-dots">${dots}</div>
    <div class="kaart"><div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${inv}</div>
    <div class="tm-nav"><button class="knop zacht" onclick="tmNaar(${s.i-1})" ${s.i?'':'disabled'}>← Vorige</button>${laatste?`<button class="knop vol" onclick="tmInleveren(false)">Inleveren</button>`:`<button class="knop vol" onclick="tmNaar(${s.i+1})">Volgende →</button>`}</div>${check}</div>`;
@@ -7983,10 +7985,10 @@ function tmUitslagData(){
   const klasLd=lds.map(x=>{ const f=ll.map(l=>l.ld[x.id]).filter(v=>v!=null); const tel={beheerst:0,bijna:0,'nog niet':0}; f.forEach(v=>tel[TK.beheersing(v)]++);
     return {id:x.id,n:x.idx.length,gem:f.length?f.reduce((t,v)=>t+v,0)/f.length:null,tel,onzeker:x.idx.length<3} });
   return {rijen,perVersie,ll,klasLd} }
-function tmWerkbladen(soort){ TM.wbSoort=soort; go('toetsWerkblad') }
+function tmWerkbladen(soort){ TM.wbSoort=soort; tmGa('toetsWerkblad') }
 SCHERMEN.toetsUitslag=function(){
   if(!TM||!TM.scores) return SCHERMEN.docent(); const U=tmUitslagData(), n=U.ll.length;
-  const terug=TM.digi?`<button class="terug" onclick="go('toetsDigitaal')">← Digitale toets</button>`:`<button class="terug" onclick="go('toetsScores')">← Scores</button>`;
+  const terug=TM.digi?`<button class="terug" onclick="tmGa('toetsDigitaal')">← Digitale toets</button>`:`<button class="terug" onclick="tmGa('toetsScores')">← Scores</button>`;
   if(!n) return `<div class="wrap"><div class="top">${terug}<h1>Uitslag</h1></div><p>Er zijn nog geen scores ingevoerd.</p></div>`;
   const pct=x=>x==null?'–':Math.round(x*100)+'%', bol=f=>{ const b=TK.beheersing(f); return `<span class="tm-b ${b.replace(' ','')}" title="${b}" aria-label="${b}"></span>` };
   const gem=U.ll.reduce((t,l)=>t+l.tot,0)/n/TM.plan.length;
@@ -8017,7 +8019,7 @@ SCHERMEN.toetsWerkblad=function(){
     bladen=wbBlad(TM.klas||tmNivNaam(TM.niv),'Oefenblad na de toets',doelen).html }
   else U.ll.sort((a,b)=>a.nr-b.nr).forEach(l=>{ const doelen=[...TM.lds].filter(id=>l.ld[id]!=null&&l.ld[id]<.8&&bruikbaar(id)).sort((a,b)=>l.ld[a]-l.ld[b]).slice(0,3).map(id=>({id}));
     if(doelen.length) bladen+=wbBlad('Nummer '+l.nr,tmNivNaam(TM.niv)+' · oefenblad na de toets',doelen).html });
-  return `<div class="wrap geenprint"><div class="top"><button class="terug" onclick="go('toetsUitslag')">← Uitslag</button><h1>Werkbladen na de toets</h1></div>
+  return `<div class="wrap geenprint"><div class="top"><button class="terug" onclick="tmGa('toetsUitslag')">← Uitslag</button><h1>Werkbladen na de toets</h1></div>
    <div class="kaart" style="margin:0 0 14px"><p style="margin-top:0">${TM.wbSoort==='groep'?'Eén werkblad met de leerdoelen die de meeste leerlingen nog niet beheersen.':'Per leerling een werkblad met de leerdoelen die nog niet of bijna lukken (hoogstens drie). Leerlingen die alles beheersen, krijgen geen blad.'} Met uitgewerkt voorbeeld en nieuwe getallen.</p>
     <div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="window.print()">Afdrukken</button></div></div><h2 class="sectie">Voorbeeld van de afdruk</h2></div>
    <div class="wb-print">${bladen||'<p class="wrap">Geen werkbladen nodig.</p>'}</div>`;
