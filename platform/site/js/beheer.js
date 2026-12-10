@@ -18,7 +18,7 @@ async function stap() {
     }
     return toon('#mfa');
   }
-  toon('#dash'); if (await overzicht() === false) return; await scholen();
+  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes();
 }
 // scholen (functie school; de server eist ook hier tweestapsverificatie)
 const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
@@ -94,6 +94,13 @@ async function codesVoorOuder(e) {
     $('#cUit').textContent = 'Accountcode: ' + j.accountcode + '  ·  Reservecode: ' + j.reservecode; toon('#cUit'); }
   catch (err) { melding(err.message, true); }
 }
+// democodes: alleen omschrijving, einddatum en hoe vaak gekoppeld (de code zelf staat nergens)
+async function democodes() {
+  try { const r = await functie('ouder', { actie: 'beheer_democodes' });
+    $('#democodes').innerHTML = r.codes.length ? '<tr><th>Omschrijving</th><th>Geldig tot en met</th><th>Keer gekoppeld</th></tr>' + r.codes.map(c =>
+      `<tr><td>${esc(c.omschrijving || '–')}</td><td>${new Date(c.tot).toLocaleDateString('nl-NL')}</td><td>${c.gebruikt}</td></tr>`).join('') : ''; }
+  catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
+}
 (async function () {
   if (!LIVE) return toon('#nietLive');
   $('#fCodes').addEventListener('submit', codesVoorOuder);
@@ -105,6 +112,13 @@ async function codesVoorOuder(e) {
     if (!geenEind && !$('#vTot').value) return melding('Kies een datum, of vink "Geen einddatum" aan.', true, 8000);
     try { const r = await functie('ouder', { actie: 'beheer_vrij_account', tot: geenEind ? null : $('#vTot').value });
       const uit = $('#vUit'); uit.textContent = 'Accountcode: ' + r.accountcode + '  ·  reservecode: ' + r.reservecode + '  ·  geldig tot: ' + (new Date(r.tot).getUTCFullYear() >= 2099 ? 'geen einddatum' : new Date(r.tot).toLocaleDateString('nl-NL')); uit.classList.remove('verborgen'); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#fDemo').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { const r = await functie('ouder', { actie: 'beheer_democode', omschrijving: $('#dOmschrijving').value.trim() });
+      const uit = $('#dUit'); uit.textContent = 'Democode: ' + r.democode + '  ·  geldig tot en met ' + new Date(r.tot).toLocaleDateString('nl-NL'); uit.classList.remove('verborgen');
+      e.target.reset(); democodes(); }
     catch (x) { melding(x.message, true, 8000); }
   });
   inlogFormulier(stap);
