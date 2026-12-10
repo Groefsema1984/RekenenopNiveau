@@ -28,7 +28,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     await p.locator('.schilvak.open').click(); await p.waitForTimeout(300);
     ok(['instapIntro','home','klasKiezen'].includes(await p.evaluate(()=>scherm)),`${naam}: Rekenen opent de rekenapp`);
     ok(await p.locator('#menu button',{hasText:'Alle vakken'}).count()===1||!(await p.evaluate(()=>S.niv)),`${naam}: menu heeft "Alle vakken"`);
-    await p.evaluate(()=>{ S.niv=6; S.max=6; bewaar(false); go('home') }); await p.waitForTimeout(200);
+    await p.evaluate(()=>{ S.niv=6; S.max=6; S.meting={voor:{tijd:Date.now(),niv:6,totaal:60,per:{},lds:[]}}; bewaar(false); go('home') }); await p.waitForTimeout(200);   // startmeting al gemaakt (anders eerst pilotMeting)
     ok(await p.evaluate(()=>scherm)==='home',`${naam}: daarna gewoon het dashboard (schil één keer per bezoek)`);
     ok(await p.locator('#menu button',{hasText:'Alle vakken'}).count()===1,`${naam}: menu heeft "Alle vakken"`);
     await p.locator('#menu button',{hasText:'Alle vakken'}).click(); await p.waitForTimeout(300);

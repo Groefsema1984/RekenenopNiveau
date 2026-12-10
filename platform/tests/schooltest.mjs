@@ -38,7 +38,7 @@ ok(/^[A-HJKMNP-Z2-9]{5}-[A-HJKMNP-Z2-9]{5}$/.test(c), 'inlogcode: 10 tekens zond
 ok(new Set(Array.from({ length: 200 }, () => nieuweInlogcode())).size === 200, 'inlogcodes zijn uniek');
 gelijk(schoneSamenvatting({ 'Huidig niveau': 4, 'Naam': 'x', 'Lezen %': '', 'kwaad<script>': 3, 'tekst': 'abc', 'Opgaven gemaakt': 12.345 }),
   { 'Huidig niveau': 4, 'Lezen %': '', 'kwaadscript': 3, 'Opgaven gemaakt': 12.3 }, 'samenvatting: alleen getallen, geen naam, geen HTML');
-gelijk(klasInst(null), { max: 12, toetsVrij: true, microfoon: false, opdracht: null }, 'klasinstelling standaard: microfoon uit, geen startniveau');
+gelijk(klasInst(null), { max: 12, toetsVrij: true, microfoon: false, opdracht: null, nameting: false }, 'klasinstelling standaard: microfoon uit, geen startniveau');
 
 // ---------- RLS: niets via de API ----------
 const sander = await gebruiker('sander@op-niveau.nl', 'aal2');
@@ -112,7 +112,7 @@ r = await roep('rekenen', { actie: 'aanmelden', code: L1.code }, IP);
 ok(r.http === 403 && /gebruikt deze app/.test(r.fout), 'app die de school niet heeft: geweigerd');
 r = await roep('engels', { actie: 'aanmelden', code: ' ' + L1.code.toLowerCase().replace('-', ' ') + ' ' }, IP);
 ok(r.ok && r.code.startsWith('gz_') && r.naam === 'Nr 1' && r.klas === 'groep 7' && r.klasnaam === 'Groep 7a' && r.school === 'De Test', 'leerling ingelogd: nummer, leerjaar, klas en school');
-gelijk(r.klasinst, { max: 12, toetsVrij: true, microfoon: false, opdracht: null }, 'klasinstelling mee bij inloggen');
+gelijk(r.klasinst, { max: 12, toetsVrij: true, microfoon: false, opdracht: null, nameting: false }, 'klasinstelling mee bij inloggen');
 let T1 = r.code; const ID1 = r.id;
 ok(r.staat === null, 'nog geen voortgang');
 
