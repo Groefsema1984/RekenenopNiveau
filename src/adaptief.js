@@ -162,7 +162,8 @@ function volgende(ctx){
   const prof=S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[doms[0]]; const zwakDom=ctx.modus==='slim'&&prof&&prof<niv&&domB(prof,doms[0])<DREMPEL;
   if(ctx.modus==='slim'&&Math.random()<(zwakDom?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
   if(!kand.length) kand=LDS.filter(l=>l.niv===niv);
-  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
+  // beginstof groep 3 eerst: zolang die nog niet goed gaat, krijgt hij voorrang
+  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (l.begin&&x.b<80?35:0) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
   kand.sort((a,b)=>score(b)-score(a));
   return itemVoor(kand[0].id);
 }

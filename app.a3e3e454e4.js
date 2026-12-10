@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '7406b5d54f';
+const BOUW = 'a3e3e454e4';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1135,7 +1135,8 @@ function volgende(ctx){
   const prof=S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[doms[0]]; const zwakDom=ctx.modus==='slim'&&prof&&prof<niv&&domB(prof,doms[0])<DREMPEL;
   if(ctx.modus==='slim'&&Math.random()<(zwakDom?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
   if(!kand.length) kand=LDS.filter(l=>l.niv===niv);
-  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
+  // beginstof groep 3 eerst: zolang die nog niet goed gaat, krijgt hij voorrang
+  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (l.begin&&x.b<80?35:0) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
   kand.sort((a,b)=>score(b)-score(a));
   return itemVoor(kand[0].id);
 }
@@ -2849,6 +2850,119 @@ LD['G01.plusmin'].beeld=v=>v.op==='+'?(v.a<=10&&v.b<=10?FIG.samen(v.a,v.b,v.i):'
 LD['G01.plusmin'].beeldVraag=v=>v.op==='+'?`${v.k} heeft ${v.a} ${v.m} en krijgt er ${v.b} bij. Hoeveel ${v.m} zijn het samen?`:`${v.k} had ${v.a} ${v.m}. De doorgestreepte ${v.m} geeft ${v.k} weg. Hoeveel ${v.m} zijn er over?`;
 LD['G01.dubbel'].beeld=v=>FIG.samen(v.a,v.b,'🔵');
 LD['G01.dubbel'].beeldVraag=v=>`Hoeveel knikkers zijn het samen?`;
+
+// ===== Begin groep 3: de eerste stap onder niveau 1 =====
+// Wat een kind aan het begin van groep 3 al kan of nu leert (SLO-tussendoelen gecijferdheid, eind groep 2 en begin groep 3):
+// tellen tot 10 en verder, hoeveelheden in één keer zien (dobbelsteen, vingers), meer en minder, getallen ervoor en erna,
+// eerlijk verdelen met kleine aantallen, lengtes vergelijken, vormen herkennen en patronen voortzetten.
+// Leerdoelen met `begin: true` horen bij niveau 1, maar komen eerst: de instaptoets van groep 3 begint hier,
+// en bij het oefenen krijgen ze voorrang zolang ze nog niet goed gaan.
+const NIEUW_BEGIN_LDS=LDS.length;
+const BEGIN_DING=[['appel','appels','🍎'],['bal','ballen','⚽'],['ster','sterren','⭐'],['vis','vissen','🐟'],['eend','eenden','🦆'],['bloem','bloemen','🌼']];
+const telWoord = n => ['nul','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien'][n];
+FIG.vormen=lijst=>{ let o=''; lijst.forEach((v,i)=>{ const x=40+(i%6)*70, y=40+Math.floor(i/6)*70;
+  if(v==='rondje') o+=`<circle cx="${x}" cy="${y}" r="24" class="vlak a"/>`;
+  else if(v==='vierkant') o+=`<rect x="${x-22}" y="${y-22}" width="44" height="44" class="vlak b"/>`;
+  else o+=`<polygon points="${x},${y-26} ${x+26},${y+20} ${x-26},${y+20}" class="vlak c"/>` });
+  return FIG.wrap(o,Math.min(6,lijst.length)*70+10,Math.ceil(lijst.length/6)*70+10,'style="max-width:440px"') };
+FIG.torens=hs=>{ let o=''; hs.forEach((h,i)=>{ const x=30+i*90; for(let k=0;k<h;k++) o+=`<rect x="${x}" y="${200-(k+1)*22}" width="50" height="20" rx="3" class="vlak ${['a','b','c'][i%3]}"/>`; o+=FIG.t(x+25,224,'ABC'[i],{fs:18}) });
+  return FIG.wrap(o,30+hs.length*90,232,'style="max-width:320px"') };
+
+L({id:'G00.hoeveel',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Hoeveel zie je? Tellen tot 10',
+  uitleg:'Wijs elk plaatje één keer aan en tel hardop mee. Het laatste getal dat je zegt, is hoeveel het er zijn. Een rijtje van vijf zie je in één keer.',
+  gen(r){ const [e,m,i]=r.pick(BEGIN_DING); return {n:r.int(3,10),m,i} },
+  vraag:v=>`Hoeveel ${v.m} zie je?`,
+  fig:v=>FIG.rij(v.n,v.i),
+  antw:v=>v.n,
+  stappen:v=>[st(v.n>5?`Eerst een rijtje van 5`:`Tel: ${Array.from({length:v.n},(_,k)=>k+1).join(', ')}`,v.n>5?5:v.n),st(v.n>5?`5 en nog ${v.n-5} is ${v.n}`:`Het zijn er ${v.n}`,v.n)],
+  fouten:v=>[[v.n+1,'Je telde er één te veel. Wijs elk plaatje één keer aan.'],[v.n-1,'Je bent er één vergeten. Wijs elk plaatje aan.'],[v.n>5?5:v.n+2,v.n>5?'Dat is alleen het eerste rijtje. Tel de rest erbij.':'Tel nog eens, langzaam.']],
+  anders:v=>`Leg je vinger op het eerste plaatje. Zeg "een". Schuif door naar het volgende en zeg "twee". Ga zo door tot het laatste plaatje.`
+});
+L({id:'G00.dobbel',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Dobbelsteen: zie je het meteen?',verwar:['G00.hoeveel'],
+  uitleg:'De ogen op een dobbelsteen staan altijd op dezelfde plek. Vijf is een kruisje met een stip in het midden. Als je de plaatjes kent, hoef je niet te tellen.',
+  gen(r){ return {a:r.int(1,6)} },
+  vraag:v=>`Hoeveel ogen gooide je?`,
+  fig:v=>FIG.dobbel(v.a),
+  antw:v=>v.a,
+  stappen:v=>[st(`Tel de ogen: ${Array.from({length:v.a},(_,k)=>k+1).join(', ')}`,v.a)],
+  fouten:v=>zonderGelijk(v.a,[[v.a+1,'Eén te veel. Tel elk oog één keer.'],[Math.max(1,v.a-1),'Eén te weinig. Kijk ook naar het midden.'],[7-v.a,'Dat is de onderkant van de dobbelsteen. Tel de ogen die je ziet.']]),
+  anders:v=>`Wijs elk oog aan en tel hardop. Probeer het daarna te zien zonder tellen.`
+});
+L({id:'G00.meer',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Meer of minder?',
+  uitleg:'Meer betekent: het grootste aantal. Leg de plaatjes in gedachten naast elkaar. Waar blijven er over? Daar zijn er meer.',
+  gen(r){ const [a,b]=r.shuffle(BEGIN_DING).slice(0,2); let x,y; do{ x=r.int(2,9); y=r.int(2,9) }while(Math.abs(x-y)<2); return {a,b,x,y,w:r.ja()?'meer':'minder'} },
+  vraag:v=>`Zijn er ${v.w} ${v.a[1]} of ${v.w} ${v.b[1]}?`,
+  fig:v=>FIG.rij(v.x,v.a[2])+FIG.rij(v.y,v.b[2]),
+  opties:v=>{ const meerA=v.x>v.y, goedA=v.w==='meer'?meerA:!meerA; return [[`${v.w[0].toUpperCase()+v.w.slice(1)} ${v.a[1]}`,goedA,goedA?'':`Tel ze allebei. Er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`],[`${v.w[0].toUpperCase()+v.w.slice(1)} ${v.b[1]}`,!goedA,!goedA?'':`Tel ze allebei. Er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`],['Evenveel',false,`Het is niet evenveel: er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`]] },
+  anders:v=>`Tel de ${v.a[1]}: ${v.x}. Tel de ${v.b[1]}: ${v.y}. Welk getal is groter? Daar zijn er meer.`
+});
+L({id:'G00.erna',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Welk getal komt erna of ervoor? (tot 10)',verwar:['G00.hoeveel'],
+  uitleg:'Tel hardop vanaf 1. Het getal erna is één meer. Het getal ervoor is één minder.',
+  gen(r){ const t=r.ja(.65)?'na':'voor'; return {t,x:t==='na'?r.int(1,9):r.int(2,10)} },
+  vraag:v=>v.t==='na'?`Welk getal komt na ${v.x}?`:`Welk getal komt vóór ${v.x}?`,
+  fig:v=>FIG.lijn(0,10,1,[{x:v.x,label:String(v.x)}],1),
+  antw:v=>v.t==='na'?v.x+1:v.x-1,
+  stappen:v=>[st(`Tel: ${Array.from({length:Math.min(v.x+1,10)},(_,k)=>k+1).join(', ')}`),st(`${v.t==='na'?'Na':'Vóór'} ${v.x} komt ${v.t==='na'?v.x+1:v.x-1}`,v.t==='na'?v.x+1:v.x-1)],
+  fouten:v=>[[v.t==='na'?v.x-1:v.x+1,v.t==='na'?'Dat getal komt juist ervoor. Erna is één meer.':'Dat getal komt juist erna. Ervoor is één minder.'],[v.x,'Dat is hetzelfde getal. Tel één verder.'],[v.t==='na'?v.x+2:v.x-2,'Dat is twee stapjes. Je zoekt het getal direct ernaast: één stapje.']].filter(x=>x[0]>=0&&x[0]<=11),
+  anders:v=>`Kijk op de getallenlijn. ${v.t==='na'?'Eén stapje naar rechts':'Eén stapje naar links'} vanaf ${v.x}.`
+});
+L({id:'G00.vingers',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Vingers: vijf en nog wat',verwar:['G00.dobbel'],
+  uitleg:'Een hele hand is vijf. Je hoeft die vingers niet te tellen. Tel daarna de andere vingers erbij: vijf, zes, zeven.',
+  gen(r){ return {n:r.int(5,10)} },
+  vraag:v=>`Hoeveel vingers steken er omhoog?`,
+  fig:v=>{ const H={1:'☝️',2:'✌️',3:'🤟',4:'🖖',5:'🖐️'}; return FIG.wrap(`<text x="10" y="60" font-size="56">🖐️</text>${v.n>5?`<text x="90" y="60" font-size="56">${H[v.n-5]}</text>`:''}`,180,76,'style="max-width:200px"') },
+  antw:v=>v.n,
+  stappen:v=>[st('Een hele hand is 5',5),st(v.n>5?`5 en nog ${v.n-5} is ${v.n}`:'Er is geen tweede hand',v.n)],
+  fouten:v=>[[v.n-5||6,v.n>5?'Kijk ook naar de eerste hand. Die is 5.':'Tel de vingers van één hand.'],[v.n+1,'Eén te veel. Een hele hand is precies 5.'],[5,'Dat is één hand. Tel de andere vingers erbij.']].filter(x=>x[0]!==v.n),
+  anders:v=>`Steek zelf ${v.n} vingers op. Eerst een hele hand: dat is 5.${v.n>5?` Dan nog ${v.n-5} erbij.`:''}`
+});
+L({id:'V00.eerlijk',niv:1,begin:true,dom:'V',sub:'vtabel',naam:'Eerlijk delen met twee',
+  uitleg:'Eerlijk delen betekent: iedereen krijgt evenveel. Geef om de beurt één: één voor jou, één voor mij.',
+  gen(r){ const [e,m,i]=r.pick(SNOEP); const a=kind(r); let b; do{ b=kind(r) }while(b===a); return {n:r.pick([2,4,6,8,10]),m,i,a,b} },
+  vraag:v=>`${v.a} en ${v.b} delen ${v.n} ${v.m} eerlijk. Hoeveel krijgt ieder?`,
+  fig:v=>FIG.stapel(v.n,v.i),
+  antw:v=>v.n/2,
+  stappen:v=>[st('Om de beurt één geven'),st(`${v.n} eerlijk delen met twee: ieder ${v.n/2}`,v.n/2)],
+  fouten:v=>[[v.n,'Dat zijn ze allemaal. Ze moeten ze samen delen.'],[v.n/2+1,'Dan krijgt de ander er minder. Eerlijk is evenveel.'],[Math.max(1,v.n/2-1),'Dan blijven er over. Geef ze allemaal weg.']].filter(x=>x[0]!==v.n/2),
+  anders:v=>`Pak ${v.n} blokjes. Leg ze om de beurt neer: één links, één rechts. Hoeveel liggen er links?`
+});
+L({id:'M00.hoogst',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Welke toren is het hoogst of het laagst?',
+  uitleg:'Zet de torens in gedachten naast elkaar. De hoogste komt het verst omhoog. De laagste is het kleinst.',
+  gen(r){ const hs=r.shuffle([2,3,4,5,6,7,8]).slice(0,3); return {hs,w:r.ja()?'hoogst':'laagst'} },
+  vraag:v=>`Welke toren is het ${v.w}?`,
+  fig:v=>FIG.torens(v.hs),
+  opties:v=>{ const g=v.w==='hoogst'?Math.max(...v.hs):Math.min(...v.hs); return v.hs.map((h,i)=>[`Toren ${'ABC'[i]}`,h===g,h===g?'':`Toren ${'ABC'[i]} heeft ${h} blokken. Kijk welke toren ${v.w==='hoogst'?'het verst omhoog komt':'het kleinst is'}.`]) },
+  anders:v=>`Tel de blokken van elke toren: ${v.hs.map((h,i)=>'ABC'[i]+' heeft '+h).join(', ')}.`
+});
+L({id:'M00.vormen',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Rondjes, vierkanten en driehoeken',
+  uitleg:'Een rondje is helemaal rond. Een vierkant heeft vier rechte kanten die even lang zijn. Een driehoek heeft drie punten.',
+  gen(r){ const soort=r.pick(['rondje','vierkant','driehoek']); const n=r.int(2,5); const rest=r.int(3,6); const lijst=r.shuffle(Array(n).fill(soort).concat(Array.from({length:rest},()=>r.pick(['rondje','vierkant','driehoek'].filter(x=>x!==soort))))); return {soort,n,lijst} },
+  vraag:v=>`Hoeveel ${({rondje:'rondjes',vierkant:'vierkanten',driehoek:'driehoeken'})[v.soort]} zie je?`,
+  fig:v=>FIG.vormen(v.lijst),
+  antw:v=>v.n,
+  stappen:v=>[st(`Zoek alleen de ${({rondje:'rondjes',vierkant:'vierkanten',driehoek:'driehoeken'})[v.soort]}`),st(`Het zijn er ${v.n}`,v.n)],
+  fouten:v=>[[v.lijst.length,'Je telde alle vormen. Tel alleen deze vorm.'],[v.n+1,'Eén te veel. Kijk goed naar de vorm.'],[v.n-1,'Je bent er één vergeten.']].filter(x=>x[0]!==v.n&&x[0]>0),
+  anders:v=>`Wijs alle ${({rondje:'rondjes',vierkant:'vierkanten',driehoek:'driehoeken'})[v.soort]} één voor één aan en tel mee.`
+});
+L({id:'B00.rij',niv:1,begin:true,dom:'B',sub:'formules',naam:'Wat komt hierna? Patronen met plaatjes',
+  uitleg:'Kijk wat er steeds terugkomt. Zeg het hardop: appel, bal, appel, bal... Dan hoor je wat er hierna komt.',
+  gen(r){ const d=r.shuffle(BEGIN_DING).slice(0,3); const p=r.pick([[0,1],[0,1],[0,0,1],[0,1,2],[0,1,1]]); const len=p.length*2+r.int(0,p.length-1); return {d,p,len} },
+  vraag:v=>`Wat komt hierna?`,
+  fig:v=>FIG.wrap(Array.from({length:v.len},(_,k)=>`<text x="${8+k*40}" y="40" font-size="30">${v.d[v.p[k%v.p.length]][2]}</text>`).join('')+`<text x="${8+v.len*40}" y="40" font-size="30">❓</text>`,v.len*40+50,56),
+  opties:v=>{ const g=v.p[v.len%v.p.length]; const gebruikt=[...new Set(v.p)]; const andere=[0,1,2].filter(x=>x!==g); return [[v.d[g][2]+' '+v.d[g][0],true]].concat(andere.map(x=>[v.d[x][2]+' '+v.d[x][0],false,gebruikt.includes(x)?'Zeg het rijtje hardop en ga één verder.':'Dit plaatje zit niet in het rijtje.'])) },
+  anders:v=>`Zeg het rijtje hardop: ${Array.from({length:v.len},(_,k)=>v.d[v.p[k%v.p.length]][0]).join(', ')}... Wat zeg je daarna?`
+});
+L({id:'B00.plek',niv:1,begin:true,dom:'B',sub:'tabellen',naam:'De eerste, de tweede, de derde',
+  uitleg:'Tel vanaf het begin van de rij: de eerste, de tweede, de derde. Het begin is links.',
+  gen(r){ const dieren=r.shuffle([['het konijn','🐰'],['de kip','🐔'],['de vis','🐟'],['de eend','🦆'],['de poes','🐱']]).slice(0,5); return {dieren,p:r.int(1,5)} },
+  vraag:v=>`De rij begint links. Op welke plek staat ${v.dieren[v.p-1][0]}?`,
+  fig:v=>FIG.wrap(v.dieren.map((d,k)=>`<text x="${10+k*56}" y="44" font-size="38">${d[1]}</text>`).join('')+`<line x1="10" y1="58" x2="290" y2="58" class="ax"/>`,300,64,'style="max-width:340px"'),
+  antw:v=>v.p,
+  stappen:v=>[st('Begin links met tellen'),st(`${v.dieren[v.p-1][0][0].toUpperCase()+v.dieren[v.p-1][0].slice(1)} staat op plek ${v.p}`,v.p)],
+  fouten:v=>[[6-v.p,'Je begon rechts. De rij begint links.'],[v.p+1,'Eén te ver. Tel vanaf het eerste dier.'],[v.p-1,'Eén te weinig. Het eerste dier is plek 1.']].filter(x=>x[0]!==v.p&&x[0]>0),
+  anders:v=>`Wijs het eerste dier links aan en zeg "een". Wijs het volgende aan en zeg "twee". Ga door tot ${v.dieren[v.p-1][0]}.`
+});
+LDS.slice(NIEUW_BEGIN_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10) });
 
 // ===== Niveau 2 · 1S · ongeveer groep 8 =====
 const c2e = c => rondaf(c/100,2);   // centen → euro
@@ -5396,24 +5510,29 @@ function instapBlok(k){
 const INSTAP_N = 20;
 // open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
 function instapVorm(ld){ if(ld.opties) return 'mc'; if(!ld.antw) return null; if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.fouten) return 'mc'; return 'open' }
+// Begin groep 3: trede 0 onder niveau 1 (leerdoelen met `begin`). De instaptoets van groep 3 begint daar; bij fouten blijft
+// de leerling daar, met twee keer goed gaat hij door naar niveau 1. Op niveau 1 zelf komen de beginleerdoelen niet terug.
+const heeftBegin = () => LDS.some(l=>l.begin);
+const instapMin = () => heeftBegin() ? 0 : nivMin();
+function instapLds(k,d){ if(k<1){ const b=LDS.filter(l=>l.begin&&l.dom===d); return b.length?b:LDS.filter(l=>l.begin) } const l=ldsVan(k,d); const z=l.filter(x=>!x.begin); return z.length?z:l }
 function instapVraag(){
-  const d=DOMEINEN[SES.log.length%4].id; let l=ldsVan(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=ldsVan(SES.k,d);
+  const d=DOMEINEN[SES.log.length%4].id; let l=instapLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=instapLds(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
   const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
   // twee meerkeuzevragen gehad? dan nu een open vraag (eerst dit leerdoel, anders een ander leerdoel)
   const vormen=SES.vormen=SES.vormen||[];
   if(it.vorm==='mc'&&vormen.slice(-2).length===2&&vormen.slice(-2).every(v=>v==='mc')){
     let n=maakNietMc(ld,'instap'); if(!n) for(const x of shuffle(l)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } }
-    if(!n){ const alle=shuffle(DOMEINEN.flatMap(dd=>ldsVan(SES.k,dd.id))); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
+    if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>instapLds(SES.k,dd.id)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
     if(n) it=n }
   // nooit twee keer dezelfde vraag in één instaptoets
   const sleutel=x=>[vraagTekstVan(x),x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join()].map(y=>String(y==null?'':y).replace(/<[^>]+>/g,'').trim()).join('|'), gehad=SES.vragen=SES.vragen||[];
   for(let poging=0;gehad.includes(sleutel(it))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
-  gehad.push(sleutel(it)); vormen.push(it.vorm);
+  gehad.push(sleutel(it)); vormen.push(it.vorm); it.instapK=SES.k;
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
-  const k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax()));
+  let k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax())); if(k===nivMin()&&heeftBegin()) k=0;   // groep 3: begin bij de beginstof
   SES={soort:'instap',titel:'Instaptoets',k,startK:k,reeks:0,gebruikt:[],log:[],res:[],i:0,n:INSTAP_N,start:Date.now()};
   instapVraag(); volgendeItem();
 }
@@ -5423,7 +5542,7 @@ function instapNiveau(log){
   const ok=Object.keys(st).map(Number).filter(n=>st[n][1]>=3&&st[n][0]/st[n][1]>=.6);
   if(ok.length) return Math.max(...ok);
   // geen niveau met genoeg bewijs: het laagste niveau van de laatste 6 vragen (daar kwam de trap op uit)
-  return Math.max(nivMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
+  return Math.max(instapMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
 }
 // Profiel per domein: op welk niveau zit de leerling in dit domein ongeveer? Hoogste niveau waarop dit domein
 // een (zeker) goed antwoord had, maar nooit hoger dan het plaatsingsniveau; een fout op of onder het plaatsingsniveau
@@ -5437,9 +5556,9 @@ function instapProfiel(log,niv){
   return p;
 }
 function instapAntwoord(res){
-  const it=Q.it; SES.log.push({niv:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
+  const it=Q.it; SES.log.push({niv:it.instapK!=null?it.instapK:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
   if(res.goed){ SES.reeks++; if(SES.reeks>=2&&SES.k<nivMax()){ SES.k++; SES.reeks=0 } }
-  else { SES.reeks=0; if(SES.k>nivMin()) SES.k--; }
+  else { SES.reeks=0; if(SES.k>instapMin()) SES.k--; }
   if(SES.log.length>=INSTAP_N) return instapKlaar(instapNiveau(SES.log));
   instapVraag(); volgendeItem();
 }
@@ -5453,12 +5572,12 @@ function foutenLijstHtml(fout){
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Zo zit het</span>${uitwerkingHtml(it)||andersHtml(it)}</div></details>` }).join('')}</div>`;
 }
 function instapKlaar(niv){
-  oefenActief=false;
+  oefenActief=false; const begin=niv<nivMin(); niv=Math.max(nivMin(),niv);
   // goed beantwoorde leerdoelen hoeven niet met het uitgewerkte voorbeeld te beginnen
   SES.log.forEach(x=>{ const s=ldS(x.ld); if(x.goed&&s.tr===0) S.ld[x.ld]=Object.assign({},s,{b:Math.max(s.b,x.zeker===false?20:35),n:1,tr:x.zeker===false?2:3,l:Date.now(),u:Date.now()}) });
   const vorige=S.niv;
   S.niv=niv; S.max=Math.max(S.max||0,niv); S.rec=[]; S.recNiv=niv;
-  S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
+  S.plaatsing={niv,begin,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
   DOMEINEN.forEach(d=>werkDomBij(niv,d.id));
   const perNiv={}; SES.log.forEach(x=>{ perNiv[x.niv]=perNiv[x.niv]||[0,0]; perNiv[x.niv][1]++; if(x.goed) perNiv[x.niv][0]++ });
   const perDom={}; DOMEINEN.forEach(d=>{ const l=SES.log.filter(x=>x.dom===d.id); perDom[d.id]=l.length?Math.round(100*l.filter(x=>x.goed).length/l.length):'' });
@@ -5467,8 +5586,8 @@ function instapKlaar(niv){
   const N=NIVEAUS[niv-1];
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Uitslag instaptoets</span><div class="nivbadge">${niv}</div>
    <h2 style="margin:6px 0">Je start op Niveau ${niv}</h2><p class="zacht">${esc(N.titel)} · ${esc(N.ref)}</p>
-   <p>Je maakte ${S.plaatsing.vragen} opgaven en had er ${S.plaatsing.goed} goed. ${vorige&&vorige!==niv?`Je stond eerst op Niveau ${vorige}.`:''}</p>
-   <div style="text-align:left;margin:16px auto;max-width:380px">${Object.keys(perNiv).sort().map(n=>`<div class="minirij"><span>Niveau ${n}</span>${balk(100*perNiv[n][0]/perNiv[n][1])}<b>${perNiv[n][0]}/${perNiv[n][1]}</b></div>`).join('')}</div>
+   ${begin?'<p>Je begint bij de eerste stappen van groep 3: tellen, getallen tot 10 en meer of minder. Gaat dat goed, dan komt de rest van Niveau 1 vanzelf.</p>':''}<p>Je maakte ${S.plaatsing.vragen} opgaven en had er ${S.plaatsing.goed} goed. ${vorige&&vorige!==niv?`Je stond eerst op Niveau ${vorige}.`:''}</p>
+   <div style="text-align:left;margin:16px auto;max-width:380px">${Object.keys(perNiv).sort().map(n=>`<div class="minirij"><span>${+n<1?'Beginstof groep 3':'Niveau '+n}</span>${balk(100*perNiv[n][0]/perNiv[n][1])}<b>${perNiv[n][0]}/${perNiv[n][1]}</b></div>`).join('')}</div>
    ${DOMEINEN.some(d=>S.plaatsing.profiel[d.id]<niv)?`<div class="kaart melden" style="text-align:left"><b>Extra aandacht:</b> in ${DOMEINEN.filter(d=>S.plaatsing.profiel[d.id]<niv).map(d=>`${d.naam} (rond Niveau ${S.plaatsing.profiel[d.id]})`).join(', ')} ging het nog wat lastiger. Daar krijg je in het begin vaker opgaven van een lager niveau om de basis stevig te maken.</div>`:''}
    ${foutenLijstHtml(SES.log.filter(x=>!x.goed&&x.it))}
    <p>Vanaf nu oefen je op jouw niveau. Elk onderdeel begint met een uitgelegd voorbeeld, daarna doe je het steeds meer zelf. Staan alle vier de domeinen op 80%, dan maak je de rekentoets en ga je naar het volgende niveau.</p>
