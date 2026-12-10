@@ -45,6 +45,14 @@ try {
   const alles = JSON.stringify(await q('select * from public.leerlingen')) + JSON.stringify(await q('select * from public.leerling_voortgang')) + JSON.stringify(await q('select * from public.leerling_events'));
   ok(!alles.includes('Noor'), 'de voornaam van de leerling staat nergens op de server');
 
+  // ---------- meting voor en na (anoniem per groep) ----------
+  await page.evaluate(() => { try { sessionStorage.setItem(SCHIL_SESSIE, '1') } catch (e) {} go('home'); });
+  ok(await page.evaluate(() => document.body.dataset.scherm === 'pilotMeting' && /Startmeting/.test(document.body.innerText)), 'na de instaptoets eerst de startmeting');
+  await page.evaluate(async () => { S.meting = { voor: { tijd: Date.now() - 40 * 864e5, niv: 3, totaal: 55, per: {}, lds: [] } }; bewaar(false);
+    event({ t: 'toets', soort: 'Voormeting', niveau: 3, totaal: 55 }); await sync(); go('home'); });
+  ok(await page.evaluate(() => document.body.dataset.scherm === 'home'), 'na de startmeting gewoon oefenen; eindmeting nog dicht');
+  ok(await page.evaluate(() => !/Start nameting/.test(SCHERMEN.meting())), 'pilotleerling kan de eindmeting niet zelf te vroeg starten');
+
   // ---------- leerkracht met docentcode ----------
   await page.evaluate(() => go('docentLogin'));
   await page.fill('#dCode', inr.groepen[0].docentcode); await page.evaluate(() => docentIn());
@@ -57,6 +65,12 @@ try {
   ok((await q('select vak from public.leerling_voortgang'))[0].vak.n === 3, 'samenvatting voor het leerlingdossier staat op de server (niveau 3)');
   await page.evaluate(() => docCodes()); await page.waitForFunction(() => document.body.dataset.scherm === 'codekaarten');
   ok((await page.textContent('#app')).includes('zitten in de envelop'), 'kaartjes: uitleg dat de codes op papier staan');
+  await page.evaluate(async () => { await klasInstZet('Groep 5A', 'nameting', true); });
+  ok((await q("select inst from public.klas_instellingen"))[0].inst.nameting === true, 'leerkracht zet de eindmeting open voor de groep');
+  await page.evaluate(async () => { await sync(); go('home'); });
+  ok(await page.evaluate(() => S.klasinst.nameting === true && document.body.dataset.scherm === 'pilotMeting' && /Eindmeting/.test(document.body.innerText)), 'leerling krijgt daarna de eindmeting');
+  await page.evaluate(async () => { S.meting.na = { tijd: Date.now(), niv: 3, totaal: 70, per: {}, lds: [] }; bewaar(false); event({ t: 'toets', soort: 'Nameting', niveau: 3, totaal: 70 }); await sync(); go('home'); });
+  ok(await page.evaluate(() => document.body.dataset.scherm === 'home'), 'na de eindmeting gewoon verder oefenen');
 
   // ---------- directie met kwaliteitscode: in de app en door naar het kwaliteitsdashboard ----------
   await page.evaluate(() => { DOC.data = null; go('docentLogin') });
