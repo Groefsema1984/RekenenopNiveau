@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '8833fa717d';
+const BOUW = '7406b5d54f';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -5369,6 +5369,19 @@ function ditKunJeNuHtml(){
 // ===== Instaptoets (plaatsing) en formatieve rekentoets per niveau =====
 const VAST = it => { const l=LD[it.ld]; return l.opties?'mc':(l.antw?(Math.random()<.65?'open':(l.fouten?'mc':'open')):null) };
 
+// Nooit drie meerkeuzevragen achter elkaar (afspraak voor alle vakken): de derde wordt een open vraag
+// (jonge leerlingen krijgen daar grote cijfertoetsen bij).
+function nietMcVormen(ld){ return ld.antw?['open']:[] }
+function maakNietMc(ld,bron){ for(const vorm of nietMcVormen(ld)){ try{ const it=maakItem(ld.id,{trede:3,vorm,bron}); if(it.vorm!=='mc') return it }catch(e){} } return null }
+function geenDrieMc(items,bron){
+  for(let i=2;i<items.length;i++){ if(!(items[i].vorm==='mc'&&items[i-1].vorm==='mc'&&items[i-2].vorm==='mc')) continue;
+    let n=maakNietMc(LD[items[i].ld],bron);
+    if(!n){ for(const ld of shuffle(LDS.filter(l=>l.dom===items[i].dom&&l.niv===items[i].niv))){ n=maakNietMc(ld,bron); if(n) break } }
+    if(!n&&!items.some((x,k)=>k>i&&x.vorm!=='mc')){ for(const ld of shuffle(LDS.filter(l=>l.niv===items[i].niv))){ n=maakNietMc(ld,bron); if(n) break } }
+    if(n) items[i]=n; else { const j=items.findIndex((x,k)=>k>i&&x.vorm!=='mc'); if(j>0){ const t=items[i]; items[i]=items[j]; items[j]=t } } }
+  return items;
+}
+
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
 // ---------- instaptoets: blokken van 4 (één per domein), trapsgewijs omhoog of omlaag ----------
@@ -5387,6 +5400,16 @@ function instapVraag(){
   const d=DOMEINEN[SES.log.length%4].id; let l=ldsVan(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=ldsVan(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
   const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
+  // twee meerkeuzevragen gehad? dan nu een open vraag (eerst dit leerdoel, anders een ander leerdoel)
+  const vormen=SES.vormen=SES.vormen||[];
+  if(it.vorm==='mc'&&vormen.slice(-2).length===2&&vormen.slice(-2).every(v=>v==='mc')){
+    let n=maakNietMc(ld,'instap'); if(!n) for(const x of shuffle(l)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } }
+    if(!n){ const alle=shuffle(DOMEINEN.flatMap(dd=>ldsVan(SES.k,dd.id))); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
+    if(n) it=n }
+  // nooit twee keer dezelfde vraag in één instaptoets
+  const sleutel=x=>[vraagTekstVan(x),x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join()].map(y=>String(y==null?'':y).replace(/<[^>]+>/g,'').trim()).join('|'), gehad=SES.vragen=SES.vragen||[];
+  for(let poging=0;gehad.includes(sleutel(it))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
+  gehad.push(sleutel(it)); vormen.push(it.vorm);
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
@@ -5472,7 +5495,7 @@ function startToets(n){
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
   for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items[j]=it } }
   if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}) } }
-  SES={soort:'toets',titel:'Rekentoets Niveau '+n,niv:n,herk,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now()};
+  SES={soort:'toets',titel:'Rekentoets Niveau '+n,niv:n,herk,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now()};
   volgendeItem();
 }
 // Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
@@ -5490,7 +5513,7 @@ function toetsVerlengen(){
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
   const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(ldsVan(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
     for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); extra.push(it) } });
-  SES.items=SES.items.concat(shuffle(extra)); SES.n=SES.items.length;
+  SES.items=SES.items.slice(0,SES.i).concat(geenDrieMc(SES.items.slice(SES.i).concat(shuffle(extra)),'toets')); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
   return true;
 }
@@ -6660,7 +6683,7 @@ function maakToetsItems(niveaus,n,bron,rmMag=true){
   const items=[], per=Math.ceil(n/4);
   DOMEINEN.forEach(d=>{ const lds=shuffle(LDS.filter(l=>niveaus.includes(l.niv)&&l.dom===d.id).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)));
     for(let i=0;i<per&&lds.length;i++){ const ld=lds[i%lds.length]; let it; try{ it=maakItem(ld.id,{trede:3,bron}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron}) }catch(e){ continue } if(!rmMag) it.rm=false; items.push(it) } });
-  return shuffle(items).slice(0,n);
+  return geenDrieMc(shuffle(items).slice(0,n),bron);
 }
 // kale opgave = rekensom zonder verhaal (doorstroomtoets: hoogstens 35% kaal, de rest context)
 const isKaal = it => { if(LD[it.ld]&&LD[it.ld].kaal) return true; const t=String(it.vraag||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); return /^(Reken uit|Welk getal|Schrijf|Hoeveel is)\b/.test(t)&&t.length<90 || t.length<45 };
@@ -6678,7 +6701,7 @@ function maakToetsVolgensWijzer(e,bron){
       if(!x.kaal&&isKaal(it)) continue; gekozen=it; break }
     if(!gekozen&&lds.length){ try{ gekozen=maak(lds[0].id) }catch(err){} }
     if(gekozen){ if(isKaal(gekozen)) kaal++; if(!e.rm) gekozen.rm=false; items.push(gekozen) } });
-  return shuffle(items);
+  return geenDrieMc(shuffle(items),bron);
 }
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=e.verdeling?maakToetsVolgensWijzer(e,'toets'):maakToetsItems(e.niveaus,e.n,'toets',e.rm);
@@ -6735,7 +6758,7 @@ function startMeting(soort){
   if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){

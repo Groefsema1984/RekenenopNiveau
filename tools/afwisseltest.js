@@ -26,6 +26,16 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const tel={}; r.uit.filter(x=>x!=='|').forEach(x=>tel[x]=(tel[x]||0)+1);
   console.log('  vormen: '+Object.entries(tel).map(([k,v])=>k+' '+v).join(', '));
   if(r.jong) ok(!/(^|,)mc,mc,mc(,|$)/.test(r.tik.join(',')),'tikfase (groep 3-4): nooit drie keer meerkeuze ('+r.jong+' leerdoelen met tikvorm)');
+  // instaptoets en niveautoets: nooit drie meerkeuzevragen achter elkaar, nooit twee keer dezelfde vraag
+  const reeks=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={};
+    const klassen=Object.keys(STARTNIVEAU_KLAS).filter(k=>/groep [3478]/.test(k));
+    for(const klas of klassen) for(let ronde=0;ronde<5;ronde++){ S.klas=klas; S.ld={}; startInstap(); const v=[]; let n=0;
+      while(n<INSTAP_N){ v.push(Q.it.vorm); instapAntwoord({goed:n%2===0,zeker:true}); n++ }
+      if(new Set(SES.vragen).size!==SES.vragen.length) return klas+': dubbele vraag: '+SES.vragen.filter((x,i,a)=>a.indexOf(x)!==i).join(' # ');
+      const s=v.join(','); if(/mc,mc,mc/.test(s)) return klas+': '+s; uit[klas]=s }
+    for(const n of [...new Set(LDS.map(l=>l.niv))]){ startToets(n); const s=SES.items.map(x=>x.vorm).join(','); if(/mc,mc,mc/.test(s)) return 'toets '+n+': '+s }
+    S=kopie; bewaar(false); go('home'); return uit });
+  ok(reeks&&typeof reeks==='object','instaptoets en niveautoets: nooit drie keer meerkeuze, geen dubbele vraag '+JSON.stringify(reeks).slice(0,300));
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
   await b.close();
   console.log(fouten?`\n${fouten} afwisseltest(s) mislukt`:'\nAfwisselregel werkt'); process.exit(fouten?1:0);
