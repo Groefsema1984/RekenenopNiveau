@@ -1,0 +1,25 @@
+{
+ "uitleg": "Volgorde waarin de niveaubestanden geladen worden. Een later bestand mag helpers en leerdoelen uit eerdere bestanden gebruiken. n99.js (extra afleiders) blijft als laatste. Een nieuw bestand moet hier staan, anders stopt build.py.",
+ "bestanden": [
+  "n0.js",
+  "n1.js",
+  "n10.js",
+  "n11.js",
+  "n12.js",
+  "n13.js",
+  "n14.js",
+  "n15.js",
+  "n16.js",
+  "n2.js",
+  "n3.js",
+  "n4.js",
+  "n5.js",
+  "n6.js",
+  "n7.js",
+  "n8.js",
+  "n9.js",
+  "n97.js",
+  "n98.js",
+  "n99.js"
+ ]
+}

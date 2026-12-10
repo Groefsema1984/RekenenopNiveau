@@ -3,7 +3,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm');const src=path.join(__dirname,'..','src');
 const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,isFinite,isNaN,parseFloat,parseInt,setTimeout:()=>{},setInterval:()=>{},window:{addEventListener(){}},document:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},navigator:{}};
 vm.createContext(ctx);
-const files=['core.js','svg.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'niveaus')).filter(f=>/^n\d+\.js$/.test(f)).sort().map(f=>path.join(src,'niveaus',f)));
+const files=['core.js','svg.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(require('./niveaubestanden.js')().map(f=>path.join(src,'niveaus',f)));
 vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+';globalThis.X={LDS,NIVEAUS,DOMEINEN,SUBDOMEINEN};',ctx);
 const {LDS,NIVEAUS,DOMEINEN,SUBDOMEINEN}=ctx.X;
 const REF={G:'Getallen: getalbegrip, bewerkingen, breuken/kommagetallen, negatieve getallen en machten, schatten',V:'Verhoudingen: verhoudingstaal, verhoudingstabel, schaal, procenten, procentuele verandering, groei, rente, index',M:'Meten en meetkunde: meten en eenheden, tijd en geld, omtrek/oppervlakte/inhoud, meetkunde (Pythagoras, gelijkvormigheid)',B:'Verbanden: tabellen, grafieken en diagrammen, formules, statistiek'};

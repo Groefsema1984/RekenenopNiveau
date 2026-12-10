@@ -48,6 +48,7 @@ function verwerk(it,res){
   if(res.goed&&!res.metHint&&it.trede===3&&['open','sab','tabel'].includes(it.vorm)) x.og=(x.og||0)+1;
   x.b = rondaf(x.b + w*((res.goed?100:0)-x.b),1);
   if(x.og===0&&heeftOpen(ld)&&x.b>=DREMPEL) x.b=DREMPEL-1;
+  taalladderBij(ld,it,res,x);
   // tempo bij automatiseren (tafels, sommen tot 20): lopend gemiddelde van de tijd bij goede antwoorden, los van de beheersing
   if(ld.auto&&res.goed&&!res.metHint&&it.trede===3&&Q&&Q.t0){ const sec=Math.min(60,(Date.now()-Q.t0)/1000); x.tempo=x.tempo?rondaf(.7*x.tempo+.3*sec,1):rondaf(sec,1); x.snel=(x.snel||0)+(sec<=AUTO_SEC?1:0) }
   if(zelfstandig||it.bron==='spiegel') x.n++;
@@ -217,3 +218,21 @@ const BADGES = [
   {id:'3f',e:'🏆',naam:'Niveau 12 (3F-niveau)',uit:'Rekentoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
+
+// ---------- taalladder (alleen leerdoelen met kort:true en een lange versie ld.lang) ----------
+// Korte contextopgaven in eenvoudige taal zijn een opstap. Na 3 keer zelfstandig goed krijgt de leerling dezelfde som
+// met de gewone toetstekst (meer tekst, ook informatie die je niet nodig hebt). Zonder goede lange versie blijft de
+// beheersing onder goud (hoogstens 90). Leerdoelen zonder kort:true (alle opgaven van Taal en Engels) merken hier niets van.
+const LADDER_GOED = 3, LADDER_MAX_KORT = 90;
+function taalladder(it){
+  if(!it||it.trede!==3) return it; const ld=LD[it.ld]; if(!ld||!ld.kort||typeof ld.lang!=='function') return it;
+  if((ldS(it.ld).g3||0)<LADDER_GOED) return it;
+  try{ it.vraag=ld.lang(it.v); it.lang=true }catch(e){}
+  return it;
+}
+function taalladderBij(ld,it,res,x){
+  if(!ld||!ld.kort||typeof ld.lang!=='function') return;
+  if(it.lang&&res.goed&&it.trede===3&&!res.metHint) x.lg=(x.lg||0)+1;
+  if(!x.lg&&x.b>LADDER_MAX_KORT) x.b=LADDER_MAX_KORT;
+}
+{ const _volgende=volgende; volgende=function(ctx){ return taalladder(_volgende(ctx)) } }

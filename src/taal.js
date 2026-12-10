@@ -5,6 +5,11 @@ const WOORDEN = {
   'procent':'Procent betekent "per honderd". 25% = 25 van de 100 = een kwart.',
   'procentpunt':'Het verschil tussen twee percentages. Van 40% naar 50% = 10 procentpunt.',
   'korting':'Het bedrag dat van de prijs af gaat.',
+  'verbruik':'Hoeveel een apparaat of voertuig gebruikt, bijvoorbeeld hoeveel kilometer een scooter rijdt op 1 liter benzine.',
+  'afronden':'Een getal vervangen door een rond getal dat er dichtbij ligt. € 3,95 afgerond op hele euro’s is € 4.',
+  'voordeligst':'Het goedkoopst als je kijkt naar de prijs per stuk, per kilo of per liter.',
+  'gemiddeld':'Wat je krijgt als je alles eerlijk verdeelt: alles optellen en delen door het aantal.',
+  'kwh':'Kilowattuur: de eenheid voor stroomverbruik. 1000 watt die 1 uur aanstaat, is 1 kWh.',
   'btw':'Belasting die bij de prijs zit. In Nederland meestal 21% (of 9% op eten). De btw is een percentage van de prijs zónder btw.',
   'inclusief':'Met iets erbij inbegrepen. Inclusief btw = de btw zit al in de prijs.',
   'exclusief':'Zonder. Exclusief btw = de btw zit er nog niet in.',
@@ -65,7 +70,7 @@ function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.schat,.schema,#modelpaneel,.cijferpad,#padTerug,.l').forEach(x=>x.remove());
   kloon.querySelectorAll('.optie,.sabstap,li').forEach(o=>{ o.textContent=' '+o.textContent.trim().replace(/[.?!]?$/,'. ') }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
-  return kloon.textContent.replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/³/g,' kubiek').replace(/≈/g,' ongeveer ').replace(/\s+/g,' ').trim();
+  return kloon.textContent.replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/³/g,' kubiek').replace(/≈/g,' ongeveer ').replace(/\s+/g,' ').trim();
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
