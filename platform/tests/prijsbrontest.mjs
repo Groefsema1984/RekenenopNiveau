@@ -31,7 +31,7 @@ for (const pk of NIEUW) {
 }
 
 // bedragen in een pagina die geen prijs zijn (rekenvragen in de demo e.d.), per bestand
-const GEEN_PRIJS = { 'index.html': ['€20', '€55', '€60', '€80'] };
+const GEEN_PRIJS = { 'index.html': ['€20', '€55', '€60', '€80', '€240'] };   // €240: voorbeeldvraag fiets in de nieuwe voorpagina
 
 function bedragenIn(html) {
   const tekst = html.replace(/<script[\s\S]*?<\/script>/g, ' ');
