@@ -358,9 +358,10 @@ ok(r.staat && r.staat.ld.a.b === 50, 'apparaat met oudere staat krijgt de sameng
 gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 2, 'dubbel event niet opnieuw opgeslagen');
 
 // leerlingdossier: elk vak stuurt een kleine samenvatting met alleen getallen mee; de app kan alle vakken opvragen
-r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p: 42.4, d: [50, 40, '30', 999], h: 3, od: 12, naam: 'Mila', x: { y: 1 } } });
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p: 42.4, d: [50, 40, '30', 999], h: 3, od: 12, naam: 'Mila', x: { lt: 1500, gs: '4', naam: 'Mila', Gs: 3, tekst: 'hoi', l: { a: 1 } } } });
 ok(r.ok, 'sync2 met vak-samenvatting');
-{ const vk = (await q("select vak from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].vak; gelijk(['n', 'p', 'd', 'h', 'od'].map(k => vk[k]).concat(Object.keys(vk).length), [5, 42, [50, 40, 30, 100], 3, 12, 5], 'vak-samenvatting: alleen getallen, naam en rest vallen weg'); }
+{ const vk = (await q("select vak from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].vak; gelijk(['n', 'p', 'd', 'h', 'od'].map(k => vk[k]).concat(Object.keys(vk).length), [5, 42, [50, 40, 30, 100], 3, 12, 6], 'vak-samenvatting: alleen getallen, naam en rest vallen weg');
+  gelijk(vk.x, { gs: 4, lt: 999 }, 'vak-eigen kolommen x: alleen korte sleutels met gehele getallen 0-999'); }
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 15, p: 10 } });
 gelijk((await q("select vak->>'n' n from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].n, '5', 'onmogelijk niveau: oude samenvatting blijft');
 r = await app('rekenen', { actie: 'dossier', id: kA.id, code: tok });
