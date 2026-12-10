@@ -24,17 +24,19 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--bg
 .huis .onder{display:flex;border:5px solid var(--oranje);border-top:none;height:130px;background:#fff}
 .huis .onder .vak{flex:1}
 .huis .onder .vak+.vak{border-left:5px solid var(--oranje)}
-.licht{animation:licht 1.4s ease 2}
-@keyframes lichtsvg{50%{filter:drop-shadow(0 0 12px #F7C948) brightness(1.5)}}
-.lichtsvg{animation:lichtsvg 1.4s ease 2}
-@keyframes licht{50%{transform:scale(1.18);filter:drop-shadow(0 0 14px var(--geel))}}
+.licht{animation:licht 2.4s ease 1;border-radius:16px}
+@keyframes lichtsvg{30%,70%{filter:drop-shadow(0 0 8px #F7C948)}}
+.lichtsvg{animation:lichtsvg 2.4s ease 1}
+@keyframes lichtin{30%,70%{background-color:rgba(247,201,72,.45)}}
+.huis .vak.licht{animation-name:lichtin;border-radius:0}
+@keyframes licht{0%,100%{box-shadow:0 0 0 0 rgba(247,201,72,0);background-color:rgba(247,201,72,0)}30%,70%{box-shadow:0 0 0 12px rgba(247,201,72,.45);background-color:rgba(247,201,72,.45)}}
 .vraagteken{color:var(--paars)}
 .goed{color:var(--goed)!important}
 .lijn .streep{position:absolute;height:6px;background:var(--ink);left:0;right:0;top:0;border-radius:3px}
 .lijn .tik{position:absolute;top:-10px;width:3px;height:26px;background:var(--ink);transform:translateX(-50%)}
 .lijn .tik.klein{top:-5px;height:16px;width:2px}
 .lijn .nr{position:absolute;top:26px;transform:translateX(-50%);font:600 26px Lexend;transition:all .4s}
-.lijn .nr.aan{color:var(--oranje);transform:translateX(-50%) scale(1.5)}
+.lijn .nr.aan{color:#c2620a;background:rgba(247,201,72,.5);border-radius:50%;box-shadow:0 0 0 8px rgba(247,201,72,.5)}
 .lijn svg{position:absolute;left:0;top:-220px;overflow:visible}
 .pijl{position:absolute;top:-80px;transform:translateX(-50%);font-size:46px;color:var(--paars)}
 .rek .rij{display:flex;gap:8px;align-items:center;height:70px;position:relative}
@@ -79,7 +81,7 @@ function wegDingen(id){ const n=+B.dataset[id].split('|')[0]; for(let i=0;i<n;i+
 // splitshuis
 function huis(id,t,l,r,x,y){ el(id,`<div class="huis"><div class="dak" id="${id}-dak"><div class="boven" id="${id}-t">${t}</div></div><div class="onder"><div class="vak" id="${id}-l">${l}</div><div class="vak" id="${id}-r">${r}</div></div></div>`,x,y); }
 function huisZet(id,l,r,goed){ const L=$(id+'-l'),R=$(id+'-r'); if(L.textContent!=String(l)){L.textContent=l; licht(id+'-l')} if(R.textContent!=String(r)){R.textContent=r; licht(id+'-r')} R.classList.remove('vraagteken'); if(goed) R.classList.add('goed'); }
-function huisNieuw(id,t,l,r){ $(id+'-t').textContent=t; licht(id+'-dak'); huisZet(id,l,r); $(id+'-r').classList.remove('goed'); if(r==='?') $(id+'-r').classList.add('vraagteken'); }
+function huisNieuw(id,t,l,r){ $(id+'-t').textContent=t; licht(id+'-t'); huisZet(id,l,r); $(id+'-r').classList.remove('goed'); if(r==='?') $(id+'-r').classList.add('vraagteken'); }
 // bus met kinderen
 const KIND=['👧','👦','🧒','👧🏽','👦🏻','🧒🏾','👧🏼','👦🏿','🧒🏻','👧🏾'];
 function bus(id,n){ el(id,`<div class="bus"><div class="ramen">${Array.from({length:10},(_,i)=>`<div class="raam" id="${id}-r${i}"></div>`).join('')}</div><div class="deur"></div><div class="wiel" style="left:70px"></div><div class="wiel" style="right:150px"></div></div>`,640,290); B.dataset[id]=0; busIn(id,n,true); }

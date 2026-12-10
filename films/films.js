@@ -9,7 +9,7 @@ const FILMS = [
   { zeg: 'Je kunt ze verdelen in twee groepjes.', doe: "splits('a',4,90)" },
   { zeg: 'Vier appels en drie appels. Samen zijn dat er zeven.', doe: "tekst('s','4 en 3 is samen 7',640,470,54)" },
   { zeg: 'Dat schrijf je in een splitshuis.', doe: "weg('s'); omhoog('a',150); huis('h',7,4,3,640,390)" },
-  { zeg: 'Bovenin staat het hele getal. Onderin staan de twee delen.', doe: "licht('h-dak'); setTimeout(()=>licht('h-l','h-r'),2600)" },
+  { zeg: 'Bovenin staat het hele getal. Onderin staan de twee delen.', doe: "licht('h-t'); setTimeout(()=>licht('h-l','h-r'),2600)" },
   { zeg: 'Je kunt zeven ook anders splitsen.', doe: "wegDingen('a')" },
   { zeg: 'Vijf en twee.', doe: "huisZet('h',5,2)" },
   { zeg: 'Of zes en één.', doe: "huisZet('h',6,1)" },
