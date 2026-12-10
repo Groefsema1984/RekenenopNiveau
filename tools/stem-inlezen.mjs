@@ -11,6 +11,11 @@ import { createHash } from 'node:crypto';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const MAX_TEKENS = +arg('--max', 15000);
+// Kerstquiz en nieuwjaarsquiz van op-niveau.nl (thread 14, akkoord thread 20 op 10-12): pas NA het vakkenwerk van de nacht,
+// met een eigen kleine grens, en alleen tot QUIZ_TOT. Zo schuift het inlezen van groep 3 Rekenen en Taal niet op.
+const MAX_QUIZ = +arg('--max-quiz', 8000);
+const QUIZ_TOT = process.env.QUIZ_TOT || '2026-12-21';
+const QUIZ_BRON = process.env.QUIZ_BRON || 'https://raw.githubusercontent.com/Groefsema1984/doorsturen-op-niveau/claude/project-thread-mgm9l0/app/';
 const DROOG = process.argv.includes('--droog');
 // zinnen die er al zijn, bewaard tussen de nachten (actions/cache), zodat we ze niet elke nacht opnieuw vragen
 const BEKEND_PAD = arg('--bekend', '.stem-bekend.json');
@@ -52,6 +57,27 @@ async function zinnenVan(browser, vak) {
   return lijst.map(x => ({ ...x, vak: vak.naam, origin: new URL(vak.url).origin }));
 }
 
+// Precies de zinnen die de knop "Lees voor" in app/kerst.js voorleest (voorleesVraag en de uitleg na het antwoord).
+const zinnenUit = t => String(t).replace(/([.!?])\s+/g, '$1\n').split('\n').map(z => z.replace(/\s+/g, ' ').trim()).filter(z => z && z.length <= 300 && /[A-Za-zÀ-ÿ0-9]/.test(z));
+async function quizZinnen() {
+  if (new Date() > new Date(QUIZ_TOT + 'T23:59:59Z')) return [];
+  const punt = t => /[.!?]$/.test(t) ? t : t + '.', tel = new Map();
+  const zet = (t, niv, voorrang) => zinnenUit(t).forEach(z => { const o = tel.get(z); if (o) { o.n++; o.niv = Math.min(o.niv, niv); o.v = Math.min(o.v, voorrang); } else tel.set(z, { n: 1, niv, v: voorrang }); });
+  for (const [bestand, naam, eerst] of [['kerst-vragen.js', 'KERST_VRAGEN', 0], ['nieuwjaar-vragen.js', 'NJ_VRAGEN', 2]]) {   // kerst eerst (nu live), nieuwjaar vanaf ~20-12
+    let vragen = [];
+    try { const r = await fetch(QUIZ_BRON + bestand); if (!r.ok) throw new Error('http ' + r.status); vragen = new Function(await r.text() + ';return ' + naam)(); }
+    catch (e) { console.log(`Quiz ${bestand}: niet op te halen (${e.message})`); continue; }
+    for (const q of vragen) {
+      const vraagTekst = q.vorm === 'wn' ? ['Waar of niet waar?', punt(q.vraag)] : [punt(q.vraag)].concat(q.vorm === 'mc' ? q.opties.map(punt) : []);
+      zet(vraagTekst.join(' '), q.niv, eerst);   // eerst wat er bij "Lees voor" komt
+      zet(['Goed zo!', 'Nu goed!', q.uitleg].join(' '), q.niv, eerst + 1);   // dan de uitleg
+    }
+    console.log(`Quiz ${bestand}: ${vragen.length} vragen`);
+  }
+  return [...tel].map(([z, o]) => ({ z, niv: o.niv, n: o.n, v: o.v, vak: 'Quiz', origin: 'https://op-niveau.nl' }))
+    .sort((a, b) => a.v - b.v || a.niv - b.niv || b.n - a.n);
+}
+
 async function vraag(x) {
   const r = await fetch(STEM, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', Origin: x.origin }, body: JSON.stringify({ t: x.z, taal: 'nl' }) });
   let j = null; try { j = await r.json(); } catch (e) { }
@@ -67,25 +93,37 @@ const totaal = alle.length; alle = alle.filter(x => !BEKEND.has(sleutel(x.z)));
 console.log(`Samen ${totaal} zinnen, waarvan ${totaal - alle.length} al eerder gedaan. Grens deze nacht: ${MAX_TEKENS} nieuwe tekens.`);
 if (DROOG) process.exit(0);
 
-let nieuw = 0, bekend = 0, tekens = 0, mis = 0; const t0 = Date.now();
-for (let i = 0; i < alle.length; i++) {
-  const x = alle[i];
-  if (tekens + x.z.length > MAX_TEKENS) { console.log('Grens voor deze nacht bereikt.'); break; }
-  const t1 = Date.now(); const j = await vraag(x);
-  if (j.fout === 'vol') { console.log('Daglimiet van de server bereikt, morgen verder.'); break; }
-  if (j.url) BEKEND.add(sleutel(x.z));
-  if (!j.url) { mis++; if (mis > 25) { console.log('Te veel fouten, gestopt:', j.fout); break; } continue; }
-  // Voorzichtig tellen: elke zin die we nog niet kenden telt mee voor de grens, ook als de server hem al had
-  // (bijvoorbeeld omdat een kind hem overdag liet voorlezen). Zo blijft er overdag altijd genoeg over voor de kinderen.
-  tekens += x.z.length;
-  // een zin die al bestond komt binnen een paar honderd ms terug; een nieuwe opname duurt langer: dan even wachten
-  if (Date.now() - t1 > 900) { nieuw++; await new Promise(r => setTimeout(r, 6500)); }   // max ~550 nieuwe per uur per netwerk
-  else bekend++;
-  if (i % 500 === 0) { bewaar(); console.log(`… ${i}/${alle.length} (niveau ${x.niv}), nieuw ${nieuw}, al aanwezig ${bekend}`); }
+const t0 = Date.now();
+async function lees(lijst, grens, wat) {
+  let nieuw = 0, bekend = 0, tekens = 0, mis = 0, vol = false;
+  for (let i = 0; i < lijst.length; i++) {
+    const x = lijst[i];
+    if (tekens + x.z.length > grens) { console.log(`${wat}: grens voor deze nacht bereikt.`); break; }
+    const t1 = Date.now(); const j = await vraag(x);
+    if (j.fout === 'vol') { console.log('Daglimiet van de server bereikt, morgen verder.'); vol = true; break; }
+    if (j.url) BEKEND.add(sleutel(x.z));
+    if (!j.url) { mis++; if (mis > 25) { console.log('Te veel fouten, gestopt:', j.fout); break; } continue; }
+    // Voorzichtig tellen: elke zin die we nog niet kenden telt mee voor de grens, ook als de server hem al had
+    // (bijvoorbeeld omdat een kind hem overdag liet voorlezen). Zo blijft er overdag altijd genoeg over voor de kinderen.
+    tekens += x.z.length;
+    // een zin die al bestond komt binnen een paar honderd ms terug; een nieuwe opname duurt langer: dan even wachten
+    if (Date.now() - t1 > 900) { nieuw++; await new Promise(r => setTimeout(r, 6500)); }   // max ~550 nieuwe per uur per netwerk
+    else bekend++;
+    if (i % 500 === 0) { bewaar(); console.log(`… ${wat} ${i}/${lijst.length} (niveau ${x.niv}), nieuw ${nieuw}, al aanwezig ${bekend}`); }
+  }
+  bewaar();
+  return { nieuw, bekend, tekens, mis, vol, nogTe: Math.max(0, lijst.length - nieuw - bekend) };
 }
-bewaar();
+const V = await lees(alle, MAX_TEKENS, 'Vakken');
+let Q = null;
+if (!V.vol && MAX_QUIZ > 0) {
+  const quiz = (await quizZinnen()).filter(x => !BEKEND.has(sleutel(x.z)));
+  if (quiz.length) { console.log(`Quiz: ${quiz.length} zinnen nog te doen, grens ${MAX_QUIZ} tekens.`); Q = await lees(quiz, MAX_QUIZ, 'Quiz'); }
+}
+const { nieuw, bekend, tekens, mis } = V;
 const s = `Ingelezen: ${nieuw + bekend} zinnen (${tekens} tekens), waarvan ${nieuw} nieuw opgenomen, ${mis} fouten, ${Math.round((Date.now() - t0) / 60000)} min.`;
 console.log(s);
-const nogTe = alle.length - nieuw - bekend;
-console.log(`Nog te doen: ongeveer ${Math.max(0, nogTe)} zinnen.`);
-if (process.env.GITHUB_STEP_SUMMARY) { fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + `\nNog te doen: ongeveer ${Math.max(0, nogTe)} zinnen.\n`); }
+const nogTe = V.nogTe;
+const sq = Q ? `\nQuiz (kerst en nieuwjaar): ${Q.nieuw + Q.bekend} zinnen (${Q.tekens} tekens), ${Q.nieuw} nieuw, nog ongeveer ${Q.nogTe} te doen.` : '';
+console.log(`Nog te doen: ongeveer ${nogTe} zinnen.` + sq);
+if (process.env.GITHUB_STEP_SUMMARY) { fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + `\nNog te doen: ongeveer ${nogTe} zinnen.\n` + sq + '\n'); }
