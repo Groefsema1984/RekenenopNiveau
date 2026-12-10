@@ -25,7 +25,8 @@ function devItem(id,vorm){
   try{ toonItem(maakItem(id,{vorm,trede:vorm==='faded1'?1:vorm==='faded2'?2:3,bron:'oefen'})) }catch(e){ melding('Fout bij maken van '+id+'|'+vorm+': '+esc(e.message)) }
 }
 function devToets(){ startToets(S.niv) }
-function devInstap(){ go('instapIntro'); startInstap() }
+// de gekozen groep in het keuzemenu telt meteen, ook zonder eerst op Klas opslaan te tikken
+function devInstap(){ const k=$('#devKlasSel'); if(k&&k.value&&k.value!==S.klas){ S.klas=k.value; bewaar(false) } go('instapIntro'); startInstap() }
 SCHERMEN.dev=function(){
   if(!DEV) return SCHERMEN.home();
   const n=S.niv, N=NIVEAUS[n-1];
