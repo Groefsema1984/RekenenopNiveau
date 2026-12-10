@@ -1,0 +1,33 @@
+# Uitlegfilmpjes: zinnen uit films/zinnen.json inlezen met de stem Aoede (stemfunctie Op Niveau) en de mp3's
+# terugzetten in films/stem/. Draait alleen op werktakken van Claude, niet op main.
+name: Film stem
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['films/zinnen.json']
+permissions:
+  contents: write
+jobs:
+  stem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inlezen
+        run: |
+          mkdir -p films/stem
+          node -e '
+          const fs=require("fs"),c=require("crypto");
+          const z=JSON.parse(fs.readFileSync("films/zinnen.json","utf8"));
+          (async()=>{ for(const t of z){
+            const k=c.createHash("sha1").update(t).digest("hex").slice(0,16), pad="films/stem/"+k+".mp3";
+            if(fs.existsSync(pad)) continue;
+            for(let poging=0;poging<3;poging++){ try{
+              const r=await fetch("https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8",Origin:"https://rekenenopniveau.nl"},body:JSON.stringify({t,taal:"nl"})});
+              const j=await r.json(); if(!j.url) throw new Error(JSON.stringify(j));
+              const m=await fetch(j.url); fs.writeFileSync(pad,Buffer.from(await m.arrayBuffer())); console.log("ok",k,t.slice(0,50)); break;
+            }catch(e){ console.log("fout",t.slice(0,50),e.message); await new Promise(r=>setTimeout(r,3000)); } }
+          } })();'
+      - name: Terugzetten
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add films/stem && git commit -m "Film stem: mp3's ingelezen" && git push || echo "niets nieuw"
