@@ -245,6 +245,12 @@ export function schoonVak(v) {
   if (Array.isArray(v.d)) o.d = v.d.slice(0, 8).map(x => heel(x, 0, 100) ?? 0);
   const h = heel(v.h, 0, 9999); if (h !== null) o.h = h;
   const od = heel(v.od, 0, 99999); if (od !== null) o.od = od;
+  // x: vak-eigen kolommen (bijv. Engels: lt, kt, gs, gsg), alleen platte gehele getallen 0-999, hooguit 12 sleutels
+  if (v.x && typeof v.x === 'object' && !Array.isArray(v.x)) {
+    const x = {};
+    for (const [k, w] of Object.entries(v.x).slice(0, 12)) { if (!/^[a-z]{1,4}$/.test(k)) continue; const g = heel(w, 0, 999); if (g !== null) x[k] = g; }
+    if (Object.keys(x).length) o.x = x;
+  }
   return o;
 }
 export function schoonStaat(s) {
