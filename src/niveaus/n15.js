@@ -138,7 +138,7 @@ L({id:'M01.zwaar',niv:1,dom:'M',sub:'eenheden',naam:'Wegen: wat is zwaarder?',
   vraag:v=>`Kijk naar de weegschaal. Wat is ${v.vraagZwaar?'zwaarder':'lichter'}?`,
   fig:v=>FIG.weegschaal(v.l[0],v.r[0],v.zl),
   opties:v=>{ const zwaar=v.zl?v.l:v.r, licht=v.zl?v.r:v.l; const goed=v.vraagZwaar?zwaar:licht, fout=v.vraagZwaar?licht:zwaar;
-    return [[goed[1],true],[fout[1],false,v.vraagZwaar?'Deze kant gaat omhoog. Dat is de lichte kant.':'Deze kant zakt naar beneden. Dat is de zware kant.'],['Ze zijn even zwaar',false,'Dan zou de weegschaal recht hangen. Hij hangt scheef.']] },
+    return [[goed[1],true],[fout[1],false,v.vraagZwaar?'Deze kant gaat omhoog. Dat is de lichte kant.':'Deze kant zakt naar beneden. Dat is de zware kant.'],['Ze zijn even zwaar',false,'Dan zou de weegschaal recht staan. Hij staat scheef.']] },
   anders:v=>`Doe het na met je armen: wat zwaar is, trekt je arm naar beneden.`
 });
 
