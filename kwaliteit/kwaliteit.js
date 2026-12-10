@@ -38,10 +38,11 @@ function labelNiveau(g) {
 }
 function labelEffect(d) {
   if (d === null || d === undefined) return '<span class="zacht">–</span>';
-  if (d >= .8) return '<span class="lab goed">Groot</span>';
-  if (d >= .5) return '<span class="lab goed">Middelgroot</span>';
-  if (d >= .2) return '<span class="lab let">Klein</span>';
-  return '<span class="lab fout">Nauwelijks</span>';
+  // bewust "groei" en niet "effect": zonder vergelijkingsgroep is dit geen bewijs dat de groei door de app komt
+  if (d >= .8) return '<span class="lab goed">Grote groei</span>';
+  if (d >= .5) return '<span class="lab goed">Duidelijke groei</span>';
+  if (d >= .2) return '<span class="lab let">Kleine groei</span>';
+  return '<span class="lab fout">Nauwelijks groei</span>';
 }
 
 // ---------- start ----------
@@ -51,6 +52,7 @@ function start() {
   document.addEventListener('submit', e => { if (e.target.id === 'fCode') { e.preventDefault(); inloggen($('#code').value) } });
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) kies(b.dataset.tab) });
   document.addEventListener('click', klik);
+  document.addEventListener('input', bespreekBewaar);
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr.klik')) { e.preventDefault(); klik(e) } });
   document.addEventListener('change', e => { if (e.target.id === 'kiesGroep') { KW.groep = e.target.value; KW.leerling = null; teken() } });
   window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (t !== KW.tab && $(`#tabs [data-tab="${t}"]`)) kies(t) });
@@ -155,7 +157,7 @@ function overzicht() {
     ${tegel('Leerlingen actief', `${nl(k.actief)} <small>van ${nl(k.leerlingen)}</small>`, 'oefenden de afgelopen vier weken')}
     ${tegel('Oefentijd per week', `${nl(k.minWeek)} <small>min</small>`, 'gemiddeld per actieve leerling')}
     ${tegel('Niveaus omhoog', nl(k.niveausOmhoog), 'samen, sinds het begin van het schooljaar')}
-    ${tegel('Groei voor- en nameting', plus(k.effect && k.effect.d, 2), k.effect && k.effect.d !== null ? `effectgrootte, ${nl(k.effect.n)} leerlingen met beide metingen` : 'nog geen voor- en nameting van genoeg leerlingen')}
+    ${tegel('Groei voor- en nameting', plus(k.effect && k.effect.d, 2), k.effect && k.effect.d !== null ? `groeimaat (d), ${nl(k.effect.n)} leerlingen met beide metingen` : 'nog geen voor- en nameting van genoeg leerlingen')}
   </div>
   <div class="raster2">
     <section class="kaart">
@@ -233,7 +235,32 @@ function groeiBalken(groepen) {
 // =====================================================================================
 // Groepen: alle groepen naast elkaar, en één groep in detail
 // =====================================================================================
-function groepen() {
+function groepen() { return groepenBasis() + bespreking() }
+// ---------- groepsbespreking (datateam-cyclus, Schildkamp & Poortman): wat valt op, waardoor, wat doen we, wanneer kijken we weer ----------
+// De antwoorden blijven alleen op dit apparaat (localStorage), nooit op de server: anoniem door ontwerp.
+const BESPREEK_VELDEN = [['oorzaak', 'Waardoor komt dit, denken we?', 'Bijvoorbeeld: breuken nog niet behandeld in de methode'],
+  ['aanpak', 'Wat gaan we doen?', 'Bijvoorbeeld: 2 keer per week 10 minuten verlengde instructie breuken voor het groepje met dit signaal'],
+  ['opnieuw', 'Wanneer kijken we opnieuw, en waarnaar?', 'Bijvoorbeeld: na 4 weken, beheersing breuken in deze groep']];
+const bespreekSleutel = g => 'opn-bespreking-' + ((KW.data.school && KW.data.school.prefix) || (KW.data.school && KW.data.school.naam) || 'school') + '-' + g;
+function bespreekLees(g) { try { return JSON.parse(localStorage.getItem(bespreekSleutel(g)) || '{}') } catch (e) { return {} } }
+function bespreking() {
+  const d = KW.data, g = d.groepen.find(x => x.naam === KW.groep) || d.groepen[0];
+  if (!g || d.rol === 'bestuur') return '';
+  const r = redenen(g), b = bespreekLees(g.naam);
+  return `<section class="kaart bespreking"><h2>Groepsbespreking ${esc(g.naam)}</h2>
+    <p class="uitleg">Vier vragen voor het overleg met de leerkracht, bijvoorbeeld bij het tussengesprek na 6 weken. Zo wordt een cijfer een afspraak.</p>
+    <h3>1. Wat valt op?</h3>
+    ${r.length ? `<ul>${r.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="klein">Niets bijzonders: deze groep zit rond de verwachting, is actief en groeit.</p>'}
+    ${BESPREEK_VELDEN.map(([k, vraag, voorbeeld], i) => `<label class="bespreekvraag"><b>${i + 2}. ${vraag}</b>
+      <textarea rows="2" maxlength="600" data-bespreek="${k}" data-groep="${esc(g.naam)}" placeholder="${esc(voorbeeld)}">${esc(b[k] || '')}</textarea></label>`).join('')}
+    <p class="klein zacht">Dit wordt alleen op dit apparaat bewaard, niet op de server. Schrijf geen namen van leerlingen op; gebruik nummers. Afdrukken kan met Ctrl+P (op een Mac: Cmd+P).</p></section>`;
+}
+function bespreekBewaar(e) {
+  const t = e.target.closest('textarea[data-bespreek]'); if (!t) return;
+  const g = t.dataset.groep, b = bespreekLees(g); b[t.dataset.bespreek] = t.value.slice(0, 600); b.tijd = Date.now();
+  try { localStorage.setItem(bespreekSleutel(g), JSON.stringify(b)) } catch (x) {}
+}
+function groepenBasis() {
   const d = KW.data, g = d.groepen.find(x => x.naam === KW.groep) || d.groepen[0];
   if (!g) return '<section class="kaart"><p class="leeg">Er zijn nog geen groepen.</p></section>';
   const lln = d.leerlingen.filter(l => l.groep === g.naam);
@@ -333,21 +360,23 @@ function denkfouten() {
 function effect() {
   const d = KW.data, k = d.kpi.effect || { n: 0, d: null, voor: null, na: null };
   return `
-  <div class="paginakop"><div><h1>Effect van het oefenen</h1><p>Voor- en nameting per groep. Zo ziet u of een aanpak, zoals extra rekentijd, echt werkt.</p></div></div>
+  <div class="paginakop"><div><h1>Groei tussen voor- en nameting</h1><p>Per groep: hoeveel beter leerlingen de nameting maakten dan de voormeting.</p></div></div>
   <div class="tegels">
     ${tegel('Voormeting school', pct(k.voor), 'gemiddeld goed')}
     ${tegel('Nameting school', pct(k.na), 'gemiddeld goed')}
-    ${tegel('Effectgrootte', plus(k.d, 2), labelEffect(k.d))}
+    ${tegel('Groeimaat (d)', plus(k.d, 2), labelEffect(k.d))}
     ${tegel('Leerlingen gemeten', nl(k.n), 'met een voor- én een nameting')}
   </div>
+  <section class="kaart eerlijk"><h2>Wat dit wel en niet zegt</h2>
+    <p class="klein">Dit is de groei van uw leerlingen, nog niet het bewezen effect van Op Niveau. Er is geen vergelijkingsgroep. Leerlingen groeien ook door de gewone lessen, en bij de nameting kennen ze de soort opgaven al. Vergelijk de groei daarom met de verwachting per leerjaar (zie Overzicht en Groepen) en met de toetsen uit uw leerlingvolgsysteem. Wilt u het effect echt weten? Laat dan een groep later starten en vergelijk de groei van beide groepen.</p></section>
   <section class="kaart">
     <h2>Voor- en nameting per groep</h2>
     <p class="uitleg">Percentage goed op de meting van het eigen leerjaar. De lijn tussen de punten is de groei.</p>
     <div class="legenda"><span><i class="voor"></i>Voormeting</span><span><i class="na"></i>Nameting</span></div>
     ${halter(d.groepen)}
   </section>
-  <section class="kaart"><h3>Hoe lees ik de effectgrootte?</h3>
-    <p class="klein">De effectgrootte (Cohens d) zegt hoe groot de groei is, vergeleken met de verschillen tussen leerlingen. Vanaf 0,2 is er een klein effect, vanaf 0,5 een middelgroot en vanaf 0,8 een groot effect. Bij minder dan ${MIN_GROEP} leerlingen met beide metingen tonen we geen effectgrootte.</p>
+  <section class="kaart"><h3>Hoe lees ik de groeimaat?</h3>
+    <p class="klein">De groeimaat (Cohens d) zegt hoe groot de groei is, vergeleken met de verschillen tussen leerlingen. Vanaf 0,2 spreken we van kleine groei, vanaf 0,5 van duidelijke en vanaf 0,8 van grote groei. Bij minder dan ${MIN_GROEP} leerlingen met beide metingen tonen we geen groeimaat.</p>
     <p class="klein zacht">De metingen zijn nog niet landelijk genormeerd. Gebruik ze om groepen en aanpakken binnen uw school te vergelijken, naast de toetsen uit uw leerlingvolgsysteem.</p></section>`;
 }
 function halter(groepen) {
@@ -358,7 +387,7 @@ function halter(groepen) {
     const y = top + i * rh + rh / 2, e = g.effect;
     s += `<text x="0" y="${y + 4}" class="ink">${esc(g.naam)}</text>`;
     if (!e || e.n < MIN_GROEP || e.voor === null) { s += `<text x="${lw}" y="${y + 4}">nog te weinig metingen</text>`; return }
-    s += `<g data-tip="<b>${esc(g.naam)}</b><br>Voormeting ${e.voor}%, nameting ${e.na}%<br>Effectgrootte ${nl(e.d, 2)} (${e.n} leerlingen)" tabindex="0">
+    s += `<g data-tip="<b>${esc(g.naam)}</b><br>Voormeting ${e.voor}%, nameting ${e.na}%<br>Groeimaat ${nl(e.d, 2)} (${e.n} leerlingen)" tabindex="0">
       <rect class="raak" x="0" y="${y - rh / 2}" width="${W}" height="${rh}"/>
       <line x1="${sx(e.voor)}" x2="${sx(e.na)}" y1="${y}" y2="${y}" class="l-voor" stroke-width="2"/>
       <circle cx="${sx(e.voor)}" cy="${y}" r="5.5" class="f-voor" stroke="#fff" stroke-width="2"/>
@@ -377,11 +406,11 @@ function bestuur() {
   <div class="paginakop"><div><h1>Bestuursoverzicht</h1><p>${esc(b.naam)} · alle scholen samen. Het bestuur ziet alleen totalen per school, nooit groepen of leerlingen.</p></div></div>
   <p class="privacy"><span><b>Alleen totalen.</b> Het bestuur logt in met een eigen bestuurscode en ziet per school de cijfers hieronder. Gegevens van groepen of leerlingen zijn voor het bestuur niet zichtbaar.</span></p>
   <section class="kaart mt"><div class="tabel"><table>
-    <thead><tr><th>School</th><th class="getal">Leerlingen</th><th class="getal">Actief</th><th class="getal">Min. per week</th><th class="getal">Groei</th>${DOMS.map(x => `<th>${x.id === 'M' ? 'Meten' : x.naam}</th>`).join('')}<th class="getal">Effect</th></tr></thead>
+    <thead><tr><th>School</th><th class="getal">Leerlingen</th><th class="getal">Actief</th><th class="getal">Min. per week</th><th class="getal">Groei</th>${DOMS.map(x => `<th>${x.id === 'M' ? 'Meten' : x.naam}</th>`).join('')}<th class="getal">Groei voor/na (d)</th></tr></thead>
     <tbody>${b.scholen.map(s => `<tr><td><b>${esc(s.naam)}</b></td><td class="getal">${s.leerlingen}</td><td class="getal">${s.actief === null ? '–' : pct(s.actief / s.leerlingen * 100)}</td><td class="getal">${nl(s.minWeek)}</td><td class="getal">${plus(s.groei, 2)}</td>
       ${DOMS.map(x => `<td class="klein"><span class="mini"><i data-w="${breedte(s.beheersing[x.id])}"></i></span>${pct(s.beheersing[x.id])}</td>`).join('')}<td class="getal">${nl(s.effect, 2)}</td></tr>`).join('') || '<tr><td colspan="10" class="leeg">Nog geen scholen.</td></tr>'}</tbody>
   </table></div>
-  <p class="klein zacht mt">Bij scholen met minder dan ${MIN_GROEP} leerlingen tonen we alleen het aantal, zodat niemand herkenbaar is. Beheersing per domein = percentage leerlingen dat het domein op het eigen niveau beheerst. Effect = effectgrootte tussen voor- en nameting.</p></section>`;
+  <p class="klein zacht mt">Bij scholen met minder dan ${MIN_GROEP} leerlingen tonen we alleen het aantal, zodat niemand herkenbaar is. Beheersing per domein = percentage leerlingen dat het domein op het eigen niveau beheerst. Groei voor/na = groeimaat (d) tussen voor- en nameting, zonder vergelijkingsgroep.</p></section>`;
 }
 
 // =====================================================================================
@@ -404,11 +433,11 @@ function downloaden() {
 function downloadCsv(soort) {
   const d = KW.data, dn = DOMS.map(x => x.naam + ' %');
   let r;
-  if (soort === 'groepen') r = [['Groep', 'Leerlingen', 'Actief', 'Min. per week', 'Gem. niveau', 'Verwacht niveau', 'Groei (niveaus)'].concat(dn, ['Voormeting %', 'Nameting %', 'Effectgrootte'])]
+  if (soort === 'groepen') r = [['Groep', 'Leerlingen', 'Actief', 'Min. per week', 'Gem. niveau', 'Verwacht niveau', 'Groei (niveaus)'].concat(dn, ['Voormeting %', 'Nameting %', 'Groeimaat d (geen vergelijkingsgroep)'])]
     .concat(d.groepen.map(g => [g.naam, g.n, g.actief, g.minWeek, g.niveau, g.verwacht, g.groei].concat(DOMS.map(x => g.beheersing[x.id]), g.effect ? [g.effect.voor, g.effect.na, g.effect.d] : ['', '', ''])));
   else if (soort === 'leerlingen') r = [['Groep', 'Nummer', 'Niveau start', 'Niveau nu', 'Groei', 'Min. per week'].concat(dn, ['Voormeting %', 'Nameting %', 'Signalen'])]
     .concat(d.leerlingen.map(l => [l.groep, l.nr, l.niveauStart, l.niveau, l.groei, l.minWeek].concat(DOMS.map(x => l.beheersing[x.id]), [l.voor, l.na ?? '', l.signalen.join('; ')])));
-  else r = [['School', 'Leerlingen', 'Actief', 'Min. per week', 'Groei'].concat(dn, ['Effectgrootte'])]
+  else r = [['School', 'Leerlingen', 'Actief', 'Min. per week', 'Groei'].concat(dn, ['Groeimaat d (geen vergelijkingsgroep)'])]
     .concat(d.bestuur.scholen.map(s => [s.naam, s.leerlingen, s.actief, s.minWeek, s.groei].concat(DOMS.map(x => s.beheersing[x.id]), [s.effect])));
   const csv = '﻿' + r.map(rij => rij.map(c => { const t = typeof c === 'number' ? String(c).replace('.', ',') : String(c ?? ''); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t }).join(';')).join('\r\n');
   const a = document.createElement('a');
