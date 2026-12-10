@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Uitlegfilm</title>
+<style>
+@font-face{font-family:Lexend;src:url(lexend-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Montserrat;src:url(montserrat-latin.woff2) format('woff2');font-weight:100 900}
+:root{--navy:#0C1D48;--oranje:#F28C28;--geel:#F7C948;--turk:#22B8A7;--paars:#7B55D6;--ink:#17213C;--zacht:#5B6478;--bg:#F5F6F9;--goed:#2E8B57}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--bg);font-family:Lexend,sans-serif;color:var(--ink)}
+#kop{position:absolute;left:0;top:0;right:0;height:64px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:#fff;font:700 22px Montserrat}
+#kop img{height:30px}
+#bord{position:absolute;left:0;top:64px;width:1280px;height:576px}
+.el{position:absolute;transform:translate(-50%,-50%);transition:all .7s cubic-bezier(.3,.7,.3,1)}
+.tekst{font-weight:600;white-space:pre;text-align:center}
+.ding{font-size:64px;line-height:1}
+#ondertitel{position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;align-items:center;justify-content:center;background:#fff;border-top:4px solid var(--geel);font-size:30px;font-weight:500;padding:0 60px;text-align:center}
+#titelkaart{position:absolute;inset:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s;z-index:5}
+#titelkaart h1{font:800 76px Montserrat;margin:0}
+#titelkaart .groep{font:700 30px Montserrat;color:var(--navy);background:var(--geel);padding:6px 22px;border-radius:30px}
+#titelkaart img{height:46px;margin-top:30px}
+.huis{width:300px}
+.huis .dak{width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-bottom:90px solid var(--oranje);position:relative}
+.huis .vak{display:flex;align-items:center;justify-content:center;font:700 64px Lexend;transition:all .5s}
+.huis .boven{position:absolute;left:0;right:0;top:22px;color:#fff;font:700 56px Lexend;text-align:center;transition:all .5s}
+.huis .onder{display:flex;border:5px solid var(--oranje);border-top:none;height:130px;background:#fff}
+.huis .onder .vak{flex:1}
+.huis .onder .vak+.vak{border-left:5px solid var(--oranje)}
+.licht{animation:licht 1.4s ease 2}
+@keyframes lichtsvg{50%{filter:drop-shadow(0 0 12px #F7C948) brightness(1.5)}}
+.lichtsvg{animation:lichtsvg 1.4s ease 2}
+@keyframes licht{50%{transform:scale(1.18);filter:drop-shadow(0 0 14px var(--geel))}}
+.vraagteken{color:var(--paars)}
+.goed{color:var(--goed)!important}
+.lijn .streep{position:absolute;height:6px;background:var(--ink);left:0;right:0;top:0;border-radius:3px}
+.lijn .tik{position:absolute;top:-10px;width:3px;height:26px;background:var(--ink);transform:translateX(-50%)}
+.lijn .tik.klein{top:-5px;height:16px;width:2px}
+.lijn .nr{position:absolute;top:26px;transform:translateX(-50%);font:600 26px Lexend;transition:all .4s}
+.lijn .nr.aan{color:var(--oranje);transform:translateX(-50%) scale(1.5)}
+.lijn svg{position:absolute;left:0;top:-220px;overflow:visible}
+.pijl{position:absolute;top:-80px;transform:translateX(-50%);font-size:46px;color:var(--paars)}
+.rek .rij{display:flex;gap:8px;align-items:center;height:70px;position:relative}
+.rek .stang{position:absolute;left:-20px;right:-20px;top:33px;height:5px;background:#9aa0ad;border-radius:3px;z-index:0}
+.rek .kraal{width:56px;height:56px;border-radius:50%;z-index:1;transition:all .6s;opacity:.15;background:#bbb}
+.rek .kraal.r{background:#d9443a}.rek .kraal.w{background:#fff;border:3px solid #c9ccd4}
+.rek .kraal.aan{opacity:1}.rek .kraal.nieuw{box-shadow:0 0 0 5px var(--turk)}
+.rek .kraal:nth-child(6){margin-left:24px}
+.bus{width:640px;height:230px;background:var(--geel);border-radius:28px 60px 20px 20px;position:relative;border:5px solid #d7a92b}
+.bus .ramen{position:absolute;left:26px;right:110px;top:24px;display:flex;gap:10px}
+.bus .raam{flex:1;height:92px;background:#cfe8ff;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;font-size:52px;overflow:hidden}
+.bus .deur{position:absolute;right:30px;top:24px;width:64px;height:180px;background:#cfe8ff;border-radius:10px;border:4px solid #d7a92b}
+.bus .wiel{position:absolute;bottom:-34px;width:68px;height:68px;border-radius:50%;background:#333;border:10px solid #777}
+.kind{transition:all .8s}
+.kind.uit{opacity:.25;filter:grayscale(1)}
+.teller{position:absolute;top:-6px;right:4px;font:700 22px Lexend;background:var(--paars);color:#fff;border-radius:14px;padding:0 8px;opacity:0;transition:opacity .3s}
+#einde{position:absolute;inset:0;background:var(--navy);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:6}
+#einde img{height:64px}#einde p{font:600 34px Lexend;margin:0}
+</style></head><body>
+<div id="kop"><img src="woordmerk-rekenen-licht.svg" alt=""><span id="koptitel"></span></div>
+<div id="bord"></div>
+<div id="ondertitel"></div>
+<div id="titelkaart"><span class="groep" id="tgroep"></span><h1 id="ttitel"></h1><img src="woordmerk-rekenen-licht.svg" alt=""></div>
+<div id="einde"><img src="woordmerk-rekenen-licht.svg" alt=""><p>Oefen het zelf in de app.</p></div>
+<script src="../films.js"></script>
+<script>
+const $=id=>document.getElementById(id), B=$('bord');
+const slaap=ms=>new Promise(r=>setTimeout(r,ms));
+function el(id,html,x,y,cls=''){ let e=$(id); if(!e){ e=document.createElement('div'); e.id=id; B.appendChild(e); }
+  e.className='el '+cls; e.innerHTML=html; e.style.left=x+'px'; e.style.top=y+'px'; return e; }
+function weg(...ids){ ids.forEach(id=>{ const e=$(id); if(e){ e.style.opacity=0; setTimeout(()=>e.remove(),700) } }) }
+function bord(){ B.innerHTML=''; $('titelkaart').style.opacity=0; }
+function titel(t,g){ $('ttitel').textContent=t; $('tgroep').textContent=g; $('koptitel').textContent=t; $('titelkaart').style.opacity=1; }
+function tekst(id,t,x,y,size=48){ const e=el(id,'',x,y,'tekst'); e.textContent=t; e.style.fontSize=size+'px'; e.classList.remove('licht'); void e.offsetWidth; e.classList.add('licht'); return e; }
+function licht(...ids){ ids.forEach(id=>{ const e=$(id); if(!e) return; const c=e instanceof SVGElement?'lichtsvg':'licht'; e.classList.remove(c); void e.getBoundingClientRect(); e.classList.add(c); }) }
+// dingen in een rij, daarna in twee groepjes
+function dingen(id,n,emoji,x,y){ for(let i=0;i<n;i++){ const e=el(id+'-'+i,emoji,x+(i-(n-1)/2)*84,y,'ding'); e.style.opacity=0; setTimeout(()=>e.style.opacity=1,i*180) } $(id+'-0').dataset.n=n; B.dataset[id]=n+'|'+x+'|'+y; }
+function splits(id,a,gat){ const [n,x,y]=B.dataset[id].split('|').map(Number); for(let i=0;i<n;i++){ const e=$(id+'-'+i); const links=i<a; const k=links?i:i-a; const m=links?a:n-a;
+  const cx=links?x-gat-(m*84)/2:x+gat+((m)*84)/2; e.style.left=(cx+(k-(m-1)/2)*84-(links?0:0))+'px'; } }
+function omhoog(id,y){ const n=+B.dataset[id].split('|')[0]; for(let i=0;i<n;i++) $(id+'-'+i).style.top=y+'px'; }
+function wegDingen(id){ const n=+B.dataset[id].split('|')[0]; for(let i=0;i<n;i++) weg(id+'-'+i); }
+// splitshuis
+function huis(id,t,l,r,x,y){ el(id,`<div class="huis"><div class="dak" id="${id}-dak"><div class="boven" id="${id}-t">${t}</div></div><div class="onder"><div class="vak" id="${id}-l">${l}</div><div class="vak" id="${id}-r">${r}</div></div></div>`,x,y); }
+function huisZet(id,l,r,goed){ const L=$(id+'-l'),R=$(id+'-r'); if(L.textContent!=String(l)){L.textContent=l; licht(id+'-l')} if(R.textContent!=String(r)){R.textContent=r; licht(id+'-r')} R.classList.remove('vraagteken'); if(goed) R.classList.add('goed'); }
+function huisNieuw(id,t,l,r){ $(id+'-t').textContent=t; licht(id+'-dak'); huisZet(id,l,r); $(id+'-r').classList.remove('goed'); if(r==='?') $(id+'-r').classList.add('vraagteken'); }
+// bus met kinderen
+const KIND=['👧','👦','🧒','👧🏽','👦🏻','🧒🏾','👧🏼','👦🏿','🧒🏻','👧🏾'];
+function bus(id,n){ el(id,`<div class="bus"><div class="ramen">${Array.from({length:10},(_,i)=>`<div class="raam" id="${id}-r${i}"></div>`).join('')}</div><div class="deur"></div><div class="wiel" style="left:70px"></div><div class="wiel" style="right:150px"></div></div>`,640,290); B.dataset[id]=0; busIn(id,n,true); }
+function busIn(id,k,direct){ let n=+B.dataset[id]; for(let j=0;j<k;j++,n++){ const r=$(id+'-r'+n); const s=document.createElement('span'); s.className='kind'; s.textContent=KIND[n]; if(!direct){ s.style.transform='translateX(400px)'; s.style.opacity=0; setTimeout(()=>{s.style.transform='';s.style.opacity=1},300+j*500) } r.appendChild(s);} B.dataset[id]=n; }
+function busUit(id,k){ let n=+B.dataset[id]; for(let j=0;j<k;j++){ n--; const s=$(id+'-r'+n).firstChild; setTimeout(()=>s.classList.add('uit'),300+j*500); } B.dataset[id]=n; }
+function telBus(id){ const n=+B.dataset[id]; for(let i=0;i<n;i++) setTimeout(()=>{ const r=$(id+'-r'+i); r.style.outline='4px solid var(--paars)'; setTimeout(()=>r.style.outline='',380) },i*400); }
+// getallenlijn
+function lijn(id,van,tot,x,y,breed){ const st=breed/(tot-van); let h=`<div class="lijn" style="width:${breed}px;height:6px;position:relative"><div class="streep"></div>`;
+  for(let i=van;i<=tot;i++){ const px=(i-van)*st; const groot=tot-van<=20?i%5===0:i%10===0; h+=`<div class="tik${groot?'':' klein'}" style="left:${px}px"></div>`; if(groot||tot-van<=20) h+=`<div class="nr" id="${id}-${i}" style="left:${px}px;${groot?'':'font-size:20px;color:#5B6478'}">${i}</div>`; }
+  h+=`<svg id="${id}-svg" width="${breed}" height="240"></svg></div>`; el(id,h,x,y); B.dataset[id]=[van,tot,breed].join('|'); }
+function lijnX(id,n){ const [van,tot,breed]=B.dataset[id].split('|').map(Number); return (n-van)*breed/(tot-van); }
+function boog(id,a,b,kleur,vertr,label){ const s=$(id+'-svg'), x1=lijnX(id,a), x2=lijnX(id,b), hgt=Math.min(150,30+Math.abs(x2-x1)*.35), mx=(x1+x2)/2;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',`M${x1} 218 Q${mx} ${218-hgt*2} ${x2} 218`); p.setAttribute('fill','none'); p.setAttribute('stroke',kleur); p.setAttribute('stroke-width','5'); p.setAttribute('stroke-linecap','round');
+  const len=Math.abs(x2-x1)*1.6+hgt; p.style.strokeDasharray=len; p.style.strokeDashoffset=len; p.style.transition='stroke-dashoffset .6s ease'; s.appendChild(p); if(label){ const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',mx); t.setAttribute('y',218-hgt-14); t.setAttribute('text-anchor','middle'); t.setAttribute('font-family','Lexend'); t.setAttribute('font-weight','700'); t.setAttribute('font-size','30'); t.setAttribute('fill',kleur); t.textContent=label; t.style.opacity=0; t.style.transition='opacity .4s .5s'; s.appendChild(t); setTimeout(()=>t.style.opacity=1,vertr||30); } setTimeout(()=>{p.style.strokeDashoffset=0; if($(id+'-'+b)){ licht(id+'-'+b); $(id+'-'+b).classList.add('aan') } else setTimeout(()=>punt(id,b),550); },vertr||30); }
+function sprong(id,a,b,label){ boog(id,a,b,'#F28C28',0,label); }
+function stapjes(id,a,b){ const d=b>a?1:-1; let i=0; for(let n=a;n!==b;n+=d,i++){ const v=n; setTimeout(()=>boog(id,v,v+d,d>0?'#22B8A7':'#7B55D6'),i*750); } }
+function wis(id){ $(id+'-svg').innerHTML=''; document.querySelectorAll('.lijn .nr').forEach(e=>e.classList.remove('licht')); document.querySelectorAll('.lijn .nr.aan').forEach(e=>e.classList.remove('aan')); const p=$(id+'-pijl'); if(p) p.remove(); }
+function pijlBij(id,n){ const d=document.createElement('div'); d.className='pijl'; d.id=id+'-pijl'; d.textContent='▼'; d.style.left=lijnX(id,n)+'px'; $(id).firstChild.parentNode.appendChild(d); }
+// rekenrek: bovenste rij van tien
+function rek(id,n,_,x,y){ let h='<div class="rek"><div class="rij"><div class="stang"></div>'; for(let i=0;i<10;i++) h+=`<div class="kraal ${i<5?'r':'w'}${i<n?' aan':''}" id="${id}-k${i}"></div>`;
+  h+='</div><div class="rij"><div class="stang"></div>'; for(let i=10;i<20;i++) h+=`<div class="kraal ${i<15?'r':'w'}${i<n?' aan':''}" id="${id}-k${i}"></div>`; h+='</div></div>'; el(id,h,x,y); B.dataset[id]=n; }
+function rekBij(id,k){ let n=+B.dataset[id]; for(let j=0;j<k;j++,n++){ const e=$(id+'-k'+n); setTimeout(()=>{ e.classList.add('aan','nieuw') },j*450); } B.dataset[id]=n; }
+
+// getal bij de lijn zetten (als het er nog niet staat)
+function punt(id,n){ let e=$(id+'-'+n); if(!e){ e=document.createElement('div'); e.className='nr'; e.id=id+'-'+n; e.textContent=n; e.style.left=lijnX(id,n)+'px'; $(id).firstChild.appendChild(e); } e.classList.add('aan'); licht(id+'-'+n); for(let d=-2;d<=2;d++){ const b=$(id+'-'+(n+d)); if(d&&b&&!b.classList.contains('aan')) b.style.opacity=.2; } }
+// MAB: staven van tien en losse blokjes
+function blokken(id,t,e,x,y){ let h='<div style="display:flex;gap:18px;align-items:flex-end">';
+  for(let i=0;i<t;i++) h+=`<div style="display:grid;grid-template-rows:repeat(10,22px);gap:2px;padding:3px;background:#1d6fd1;border-radius:6px">${'<div style="width:22px;background:#4a96ee;border-radius:3px"></div>'.repeat(10)}</div>`;
+  h+='<div style="width:30px"></div>';
+  for(let i=0;i<e;i++) h+='<div style="width:28px;height:28px;background:#F28C28;border-radius:5px;border:3px solid #c96d12"></div>';
+  el(id,h+'</div>',x,y); licht(id); }
+// groepjes op bordjes
+function groepjes(id,g,n,emoji,x,y){ let h='<div style="display:flex;gap:46px">';
+  for(let i=0;i<g;i++){ h+=`<div id="${id}-g${i}" style="position:relative;width:230px;height:230px;border-radius:50%;background:#fff;border:6px solid #d6dae3;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:30px;font-size:50px">${emoji.repeat(n).match(/./gu).map(c=>`<span>${c}</span>`).join('')}<div class="teller" id="${id}-t${i}" style="font-size:30px;top:-18px;right:-6px"></div></div>`; }
+  el(id,h+'</div>',x,y); B.dataset[id]=g; }
+function telGroepjes(id,n){ const g=+B.dataset[id]; for(let i=0;i<g;i++) setTimeout(()=>{ const t=$(id+'-t'+i); t.textContent=(i+1)*n; t.style.opacity=1; $(id+'-g'+i).style.borderColor='#7B55D6'; },i*900); }
+// klok
+function klok(id,u,m,x,y){ let h=`<svg width="320" height="320" viewBox="-160 -160 320 320"><circle r="150" fill="#fff" stroke="#0C1D48" stroke-width="8"/>`;
+  for(let i=1;i<=12;i++){ const a=i*Math.PI/6; h+=`<text x="${Math.sin(a)*118}" y="${-Math.cos(a)*118+12}" text-anchor="middle" font-family="Lexend" font-weight="600" font-size="34" fill="#17213C">${i}</text>`; }
+  for(let i=0;i<60;i++){ const a=i*Math.PI/30, r1=i%5?140:134; h+=`<line x1="${Math.sin(a)*r1}" y1="${-Math.cos(a)*r1}" x2="${Math.sin(a)*146}" y2="${-Math.cos(a)*146}" stroke="#17213C" stroke-width="${i%5?2:4}"/>`; }
+  h+=`<g id="${id}-kort" style="transition:transform 1.6s ease;transform-origin:0 0"><line y2="-62" stroke="#F28C28" stroke-width="14" stroke-linecap="round"/></g><g id="${id}-lang" style="transition:transform 1.6s ease;transform-origin:0 0"><line y2="-100" stroke="#0C1D48" stroke-width="8" stroke-linecap="round"/></g><circle r="10" fill="#0C1D48"/></svg>`;
+  el(id,h,x,y); klokZet(id,u,m); }
+function klokZet(id,u,m){ $(id+'-kort').style.transform=`rotate(${(u%12)*30+m*0.5}deg)`; $(id+'-lang').style.transform=`rotate(${m*6}deg)`; }
+function einde(){ $('einde').style.display='flex'; }
+// afspelen: TIJDEN[i] = duur van zin i in seconden (uit de mp3), of een schatting
+async function START(film, tijden){
+  const F=FILMS.find(f=>f.id===film); window.LOG=[]; const t0=performance.now();
+  for(let i=0;i<F.stappen.length;i++){ const s=F.stappen[i];
+    LOG.push({i,t:(performance.now()-t0)/1000});
+    try{ (0,eval)(s.doe) }catch(e){ console.log('FOUT stap',i,e.message) }
+    if(i>0) $('ondertitel').textContent=s.zeg; else $('ondertitel').textContent='';
+    const duur=(tijden&&tijden[i]) || Math.max(1.6, s.zeg.split(' ').length*0.42);
+    await slaap((duur+(s.rust||0)+0.7)*1000);
+  }
+  await slaap(1200); return LOG;
+}
+</script></body></html>
