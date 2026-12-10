@@ -356,6 +356,17 @@ v = (await q('select staat from public.voortgang where kind_id = $1', [kA.id]))[
 gelijk([v.niv, v.tijd, v.ld.a.b, v.ld.b.b, v.upd], [5, 300, 50, 10, 1000], 'samenvoegen: nieuwste wint, oefentijd max, leerdoelen per u');
 ok(r.staat && r.staat.ld.a.b === 50, 'apparaat met oudere staat krijgt de samengevoegde terug');
 gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 2, 'dubbel event niet opnieuw opgeslagen');
+
+// leerlingdossier: elk vak stuurt een kleine samenvatting met alleen getallen mee; de app kan alle vakken opvragen
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p: 42.4, d: [50, 40, '30', 999], h: 3, od: 12, naam: 'Mila', x: { y: 1 } } });
+ok(r.ok, 'sync2 met vak-samenvatting');
+{ const vk = (await q("select vak from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].vak; gelijk(['n', 'p', 'd', 'h', 'od'].map(k => vk[k]).concat(Object.keys(vk).length), [5, 42, [50, 40, 30, 100], 3, 12, 5], 'vak-samenvatting: alleen getallen, naam en rest vallen weg'); }
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 15, p: 10 } });
+gelijk((await q("select vak->>'n' n from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].n, '5', 'onmogelijk niveau: oude samenvatting blijft');
+r = await app('rekenen', { actie: 'dossier', id: kA.id, code: tok });
+ok(r.ok && r.vakken.rekenen && r.vakken.rekenen.n === 5 && r.vakken.rekenen.p === 42 && r.vakken.rekenen.t > 0 && !JSON.stringify(r).includes('Mila'), 'dossier: alle vakken van het kind, zonder naam');
+gelijk((await app('taal', { actie: 'dossier', id: kA.id, code: 'gz_fout' })).http, 401, 'dossier met verkeerd token: 401');
+gelijk((await app('rekenen', { actie: 'dossier', id: kB.id, code: tok })).http, 401, 'dossier van ander kind: 401');
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: 'gz_fout', staat: staat1 }); gelijk(r.http, 401, 'verkeerd token: 401');
 r = await app('rekenen', { actie: 'sync2', id: kB.id, code: tok, staat: staat1 }); gelijk(r.http, 401, 'token van ander kind: 401');
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { groot: 'x'.repeat(1_600_000) } }); ok(!r.ok, 'te grote staat geweigerd');
