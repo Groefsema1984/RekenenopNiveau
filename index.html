@@ -602,6 +602,9 @@ td .chip.zacht{color:var(--zacht)}
 .wdag{flex:1;text-align:center;font:700 12px var(--kop);padding:6px 0;border-radius:8px;background:var(--lijn,#e8e8ea);color:var(--zacht,#5b6170)}
 .wdag.ja{background:var(--goed);color:#fff}
 .wdag.nu{outline:2px solid var(--ink);outline-offset:1px}
+.groeimeter{display:grid;grid-template-columns:1fr 46px;gap:10px;align-items:center}
+.groeimeter b{text-align:right;font-family:var(--kop)}
+.groeimeter .balk{height:14px}
 .ditkan{background:color-mix(in srgb,var(--goed) 10%,transparent);border-radius:12px;padding:10px 14px;margin:8px 0}
 .ditkan ul{margin:6px 0 0;padding-left:18px}
 /* docent: bordweergave van een uitlegopgave */
@@ -1047,7 +1050,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.16d8a1924d.js"></script>
+<script src="app.aa31a815b3.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
