@@ -215,6 +215,13 @@ export function merge(a, b, pad = '') {
     const ab = a.concat(b);
     if (ab.length && ab.every(x => x && typeof x === 'object' && x.eid)) { const s = new Set(), u = []; ab.forEach(x => { if (!s.has(x.eid)) { s.add(x.eid); u.push(x); } }); return u.sort((x, y) => (x.tijd || 0) - (y.tijd || 0)); }
     if (ab.length && ab.every(x => typeof x === 'string')) { const u = a.slice(); b.forEach(x => { if (!u.includes(x)) u.push(x); }); return u; }
+    // Topo: overhoringen van school zet de ouder ook in het portaal klaar. Samenvoegen per id; de versie met de laatste
+    // wijzigtijd u wint (zonder u: die uit de nieuwste staat). Verwijderen gaat met weg: true, zodat niets terugkomt.
+    if (pad === '.overhoringen' && ab.every(x => x && typeof x === 'object' && typeof x.id === 'string')) {
+      const pos = new Map(), u = [];
+      for (const x of ab) { if (!pos.has(x.id)) { pos.set(x.id, u.length); u.push(x); } else { const i = pos.get(x.id); if ((x.u || 0) >= (u[i].u || 0)) u[i] = x; } }
+      return u;
+    }
     return b;
   }
   if (typeof a === 'object' && typeof b === 'object') {

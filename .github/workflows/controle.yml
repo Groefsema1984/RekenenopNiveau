@@ -91,4 +91,5 @@ jobs:
           sleep 1
           node platform/tests/sitetest.mjs
           node platform/tests/portaaltest.mjs
+          node platform/tests/overhoringportaaltest.mjs
           node platform/tests/schoolportaaltest.mjs

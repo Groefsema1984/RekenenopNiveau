@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode } from '../supabase/functions/_shared/regels.js';
+import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -736,6 +736,36 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   const v = await stem({ t: 'Een nieuwe zin.', taal: 'nl' }); ok(v.http === 429 && v.fout === 'vol' && OPN.length === 2, 'stem: kostenrem per dag vol, dan geen nieuwe opnames');
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' })).ok, 'stem: bestaande zinnen blijven werken als de rem vol is');
   await q("delete from prive.stem where sleutel = 'vol'"); }
+
+// ---------- Topo: overhoring van school klaarzetten in het portaal ----------
+{ const OV = await nieuweGebruiker('topo-ouder@voorbeeld.nl'), OV2 = await nieuweGebruiker('topo-ander@voorbeeld.nl');
+  tokens.tOV = { id: OV, email: 'topo-ouder@voorbeeld.nl' }; tokens.tOV2 = { id: OV2, email: 'topo-ander@voorbeeld.nl' };
+  const kind = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Lot', 'groep 7') returning id", [OV]))[0].id;
+  const ov = { naam: 'Topo blok 3', datum: '2026-12-18', gebied: 'nl', items: ['prov:groningen', 'plaats:nl:assen', 'prov:groningen'] };
+  let x = await ouder('tOV', { actie: 'overhoring', kind, overhoring: ov });
+  ok(x.ok && x.overhoringen.length === 1 && x.overhoringen[0].items.length === 2 && x.overhoringen[0].u, 'overhoring: klaargezet (dubbele plek eruit)');
+  const id = x.overhoringen[0].id;
+  const rij = (await q("select staat, upd from public.voortgang where kind_id = $1 and app = 'topo'", [kind]))[0];
+  ok(rij && rij.staat.overhoringen[0].naam === 'Topo blok 3' && +rij.upd === 0, 'overhoring: in de Topo-voortgang, zonder de wijzigtijd van de staat op te hogen');
+  gelijk((await ouder('tOV2', { actie: 'overhoring', kind, overhoring: ov })).http, 404, 'overhoring: niet bij het kind van een ander');
+  gelijk((await ouder('tOV', { actie: 'overhoring', kind, overhoring: Object.assign({}, ov, { gebied: 'mars' }) })).http, 400, 'overhoring: onbekend gebied geweigerd');
+  gelijk((await ouder('tOV', { actie: 'overhoring', kind, overhoring: Object.assign({}, ov, { items: ['<script>'] }) })).http, 400, 'overhoring: onbekende plek geweigerd');
+  gelijk((await ouder('tOV', { actie: 'overhoring', kind, overhoring: Object.assign({}, ov, { items: [] }) })).http, 400, 'overhoring: zonder plekken geweigerd');
+  gelijk((await ouder('tOV', { actie: 'overhoring', kind, overhoring: Object.assign({}, ov, { naam: '<b>x</b>' }) })).http, 400, 'overhoring: geen < > in de naam');
+  gelijk((await ouder('tOV', { actie: 'overhoring', kind, overhoring: Object.assign({}, ov, { datum: '18-12-2026' }) })).http, 400, 'overhoring: rare datum geweigerd');
+  // de app oefende intussen verder (nieuwere staat zonder deze overhoring): samenvoegen houdt hem, en de voortgang van het kind wint
+  const server = (await q("select staat from public.voortgang where kind_id = $1 and app = 'topo'", [kind]))[0].staat;
+  const appStaat = { upd: 5000, pt: 12, overhoringen: [{ id: 'oeigen', naam: 'Eigen', gebied: 'eu', items: ['land:ALB'] }] };
+  let m = mergeStaat(server, appStaat);
+  ok(m.pt === 12 && m.overhoringen.map(o => o.id).sort().join() === [id, 'oeigen'].sort().join(), 'overhoring: samenvoegen met de app houdt beide overhoringen en de nieuwste voortgang');
+  // weghalen in het portaal: de oude versie in de app brengt hem niet terug
+  x = await ouder('tOV', { actie: 'overhoring', kind, wis: id });
+  ok(x.ok && x.overhoringen.length === 0, 'overhoring: weggehaald');
+  const na = (await q("select staat from public.voortgang where kind_id = $1 and app = 'topo'", [kind]))[0].staat;
+  m = mergeStaat(na, Object.assign({}, appStaat, { upd: 9e15, overhoringen: [server.overhoringen[0]] }));
+  ok(m.overhoringen.find(o => o.id === id).weg === true, 'overhoring: weghalen wint van een oudere versie in de app');
+  gelijk((await ouder('tOV', { actie: 'overhoring', kind, wis: id })).http, 404, 'overhoring: twee keer weghalen gaat niet');
+  await q("delete from public.voortgang where kind_id = $1 and app = 'topo'", [kind]); }
 
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);
