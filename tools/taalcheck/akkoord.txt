@@ -51,6 +51,8 @@ MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbi
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Zuivelweek | Zuivelweek: yoghurt 2e halve prijs · Geldig t/m zondag · Op = op
+MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig?
+MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | Ook kinderen werkten in fabrieken, lange dagen. In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.
 MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
@@ -112,6 +114,9 @@ MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voor
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig.
+MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.
+MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk naar de eerste twee cijfers: zestien.
+MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Tel er één bij op. Zestien plus één is zeventien. Het jaar zestienhonderdvijftig ligt in de zeventiende eeuw.
 MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 2,5 × C + 10, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
 MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 3 × C + 15, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
 MORFOLOGIK_RULE_NL_NL | π-toets | Omtrek = π × diameter (= 2 × π × straal). Oppervlakte = π × straal × straal. Gebruik π ≈ 3,14 of de π-toets.
