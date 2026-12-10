@@ -53,15 +53,21 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--bg
 .kind{transition:all .8s}
 .kind.uit{opacity:.25;filter:grayscale(1)}
 .teller{position:absolute;top:-6px;right:4px;font:700 22px Lexend;background:var(--paars);color:#fff;border-radius:14px;padding:0 8px;opacity:0;transition:opacity .3s}
+#denk{position:absolute;left:340px;right:340px;bottom:110px;height:16px;border-radius:8px;background:#e2e5ec;overflow:hidden;opacity:0;transition:opacity .4s}
+#denk div{height:100%;width:100%;background:var(--turk);border-radius:8px}
+html.zonder #ondertitel{display:none}
+html.zonder #bord{top:104px}
 #einde{position:absolute;inset:0;background:var(--navy);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:6}
 #einde img{height:64px}#einde p{font:600 34px Lexend;margin:0}
 </style></head><body>
 <div id="kop"><img src="woordmerk-rekenen-licht.svg" alt=""><span id="koptitel"></span></div>
 <div id="bord"></div>
 <div id="ondertitel"></div>
+<div id="denk"><div></div></div>
 <div id="titelkaart"><span class="groep" id="tgroep"></span><h1 id="ttitel"></h1><img src="woordmerk-rekenen-licht.svg" alt=""></div>
 <div id="einde"><img src="woordmerk-rekenen-licht.svg" alt=""><p>Oefen het zelf in de app.</p></div>
 <script src="../films.js"></script>
+<script>if(!/ondertitel=1/.test(location.search)) document.documentElement.classList.add('zonder')</script>
 <script>
 const $=id=>document.getElementById(id), B=$('bord');
 const slaap=ms=>new Promise(r=>setTimeout(r,ms));
@@ -125,14 +131,16 @@ function klok(id,u,m,x,y){ let h=`<svg width="320" height="320" viewBox="-160 -1
   h+=`<g id="${id}-kort" style="transition:transform 1.6s ease;transform-origin:0 0"><line y2="-62" stroke="#F28C28" stroke-width="14" stroke-linecap="round"/></g><g id="${id}-lang" style="transition:transform 1.6s ease;transform-origin:0 0"><line y2="-100" stroke="#0C1D48" stroke-width="8" stroke-linecap="round"/></g><circle r="10" fill="#0C1D48"/></svg>`;
   el(id,h,x,y); klokZet(id,u,m); }
 function klokZet(id,u,m){ $(id+'-kort').style.transform=`rotate(${(u%12)*30+m*0.5}deg)`; $(id+'-lang').style.transform=`rotate(${m*6}deg)`; }
+function denkbalk(sec){ const d=$('denk'), b=d.firstChild; b.style.transition='none'; b.style.width='100%'; d.style.opacity=1; setTimeout(()=>{ b.style.transition=`width ${sec}s linear`; b.style.width='0%' }, (window.DUUR||3)*1000); setTimeout(()=>d.style.opacity=0, ((window.DUUR||3)+sec+0.4)*1000); }
 function einde(){ $('einde').style.display='flex'; }
 // afspelen: TIJDEN[i] = duur van zin i in seconden (uit de mp3), of een schatting
 async function START(film, tijden){
   const F=FILMS.find(f=>f.id===film); window.LOG=[]; const t0=performance.now();
   for(let i=0;i<F.stappen.length;i++){ const s=F.stappen[i];
     LOG.push({i,t:(performance.now()-t0)/1000});
+    window.DUUR=(tijden&&tijden[i]) || Math.max(1.6, s.zeg.split(' ').length*0.42);
     try{ (0,eval)(s.doe) }catch(e){ console.log('FOUT stap',i,e.message) }
-    if(i>0) $('ondertitel').textContent=s.zeg; else $('ondertitel').textContent='';
+    if(i>0) $('ondertitel').textContent=s.stil?$('ondertitel').textContent:s.zeg; else $('ondertitel').textContent='';
     const duur=(tijden&&tijden[i]) || Math.max(1.6, s.zeg.split(' ').length*0.42);
     await slaap((duur+(s.rust||0)+0.7)*1000);
   }

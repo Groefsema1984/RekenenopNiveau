@@ -31,6 +31,13 @@ const tijden = F.stappen.map(s => fs.existsSync(mp3(s.zeg)) ? duur(mp3(s.zeg)) :
   args.push('-c:v', 'libx264', '-crf', '24', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-movflags', '+faststart', path.join(uit, id + '.mp4'));
   execFileSync('ffmpeg', args);
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '4', '-i', path.join(uit, id + '.mp4'), '-frames:v', '1', path.join(uit, id + '-poster.jpg')]);
+  // ondertitels als los bestand (WebVTT), zodat ze aan en uit kunnen
+  const tc = x => { const ms = Math.max(0, Math.round(x * 1000)); const h = n => String(n).padStart(2, '0');
+    return `${h(Math.floor(ms / 3600000))}:${h(Math.floor(ms / 60000) % 60)}:${h(Math.floor(ms / 1000) % 60)}.${String(ms % 1000).padStart(3, '0')}`; };
+  let vtt = 'WEBVTT\n\n';
+  F.stappen.forEach((s, i) => { if (i === 0) return; const a = log[i].t + 0.2, b = i + 1 < log.length ? log[i + 1].t : eind - start;
+    vtt += `${i}\n${tc(a)} --> ${tc(b)}\n${s.zeg}\n\n`; });
+  fs.writeFileSync(path.join(uit, id + '.vtt'), vtt);
   fs.rmSync(ruw);
   console.log(id, (eind - start).toFixed(1) + 's', zinnen.length + '/' + F.stappen.length + ' zinnen met stem');
 })();
