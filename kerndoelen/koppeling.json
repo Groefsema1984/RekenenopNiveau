@@ -1534,6 +1534,94 @@
    "kd": [],
    "ref": "3F"
   },
+  "X6.prijskaart": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "X6.bijbaan": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
+  "X7.btw": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X7.voordeel": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X7.terras": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "X7.wandelkaart": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X7.glazen": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "X7.fietshuur": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "X8.score": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X8.verbruik": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X8.rit": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X8.bekers": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X8.recept": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X8.aquarium": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
   "G03.kleurbreuk": {
    "kd": [
     "PO-10B"

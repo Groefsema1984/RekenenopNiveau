@@ -1,6 +1,6 @@
 # Dekking van het Referentiekader rekenen
 
-Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextopgave in rekentoetsstijl.
+Automatisch gemaakt met `node tools/dekking.js`. 318 leerdoelen. ★ = contextopgave in rekentoetsstijl.
 
 | Niveau | Referentie | Getallen | Verhoudingen | Meten en meetkunde | Verbanden |
 |---|---|---|---|---|---|
@@ -9,9 +9,9 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 | 3 | Groep 5 | 15 | 4 | 5 | 3 |
 | 4 | Groep 6 | 11 | 3 | 5 | 5 |
 | 5 | 1F | 14 | 7 | 6 | 4 |
-| 6 | 1S | 15 | 5 | 6 | 4 |
-| 7 | 1S → 2F | 5 | 9 | 6 | 4 |
-| 8 | 2F | 5 | 6 | 8 | 6 |
+| 6 | 1S | 15 | 6 | 7 | 4 |
+| 7 | 1S → 2F | 5 | 12 | 8 | 5 |
+| 8 | 2F | 6 | 10 | 9 | 6 |
 | 9 | 2F → 3F | 5 | 5 | 7 | 4 |
 | 10 | 3F | 4 | 5 | 7 | 5 |
 | 11 | 3F | 4 | 5 | 4 | 6 |
@@ -265,6 +265,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 - Verhoudingstabel met gewicht en prijs _(Verhoudingstabel)_
 - Procent van een aantal _(Procenten)_
 - Schaal op een kaart _(Schaal en snelheid)_
+- ★ Contextopgave: korting op het prijskaartje _(Procenten)_
 
 **Meten en meetkunde**
 
@@ -274,6 +275,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 - Inhoud van een balk in liters _(Inhoud)_
 - Rekenen met tijd en geld _(Tijd en geld)_
 - ★ Toetsopgave: welke bus moet je nemen? _(Tijd en geld)_
+- ★ Contextopgave: loon voor je bijbaan _(Tijd en geld)_
 
 **Verbanden**
 
@@ -303,6 +305,9 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 - Welke aanbieding is het voordeligst? _(Verhoudingstabel)_
 - ★ Toetsopgave: korting en verzendkosten _(Procenten, rekenmachine)_
 - ★ Toetsopgave: boodschappen voor het kamp _(Verhoudingstabel, rekenmachine)_
+- ★ Contextopgave: btw op de bon _(Procenten, rekenmachine)_
+- ★ Contextopgave: welk pak is het voordeligst? _(Verhoudingstabel, rekenmachine)_
+- ★ Contextopgave: afstand op de wandelkaart _(Schaal en snelheid, rekenmachine)_
 
 **Meten en meetkunde**
 
@@ -312,6 +317,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 - Oppervlakte van een driehoek _(Omtrek en oppervlakte)_
 - Inhoud in m³ en liters _(Inhoud)_
 - Hoeken in driehoeken en vierhoeken _(Meetkunde)_
+- ★ Contextopgave: tegels voor het terras _(Omtrek en oppervlakte)_
+- ★ Contextopgave: glazen vullen _(Inhoud)_
 
 **Verbanden**
 
@@ -319,6 +326,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 - Twee lijnen vergelijken: wanneer even duur? _(Grafieken)_
 - Mediaan en modus _(Statistiek)_
 - Percentages uit een tabel _(Tabellen)_
+- ★ Contextopgave: fiets huren _(Formules)_
 
 ## Niveau 8 · 2F · Niveau 2F
 
@@ -329,6 +337,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 - Grote getallen: duizend, miljoen, miljard _(Getalbegrip)_
 - Rekenen met negatieve getallen _(Negatief en machten)_
 - Kommagetal keer kommagetal _(Kommagetallen)_
+- ★ Contextopgave: hoeveel dozen kopen? _(Bewerkingen, rekenmachine)_
 
 **Verhoudingen**
 
@@ -338,6 +347,10 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 - Een recept omrekenen _(Verhoudingstabel)_
 - Toename of afname in procenten _(Procentuele verandering, rekenmachine)_
 - ★ Toetsopgave: actie "2e halve prijs" _(Procenten, rekenmachine)_
+- ★ Contextopgave: hoeveel procent goed? _(Procenten, rekenmachine)_
+- ★ Contextopgave: hoe zuinig is de scooter? _(Verhoudingstabel, rekenmachine)_
+- ★ Contextopgave: hoe lang duurt de rit? _(Schaal en snelheid, rekenmachine)_
+- ★ Contextopgave: recept voor meer personen _(Verhoudingstabel, rekenmachine)_
 
 **Meten en meetkunde**
 
@@ -349,6 +362,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 304 leerdoelen. ★ = contextop
 - Inhoudsmaten omrekenen _(Inhoud)_
 - Oppervlakte via een plattegrond met schaal _(Omtrek en oppervlakte, rekenmachine)_
 - ★ Toetsopgave: reis met overstap _(Tijd en geld)_
+- ★ Contextopgave: water in het aquarium _(Inhoud, rekenmachine)_
 
 **Verbanden**
 
