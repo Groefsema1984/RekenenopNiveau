@@ -11,7 +11,7 @@ const ctx = { console: { log() {}, warn() {}, error() {} }, Math, Date, JSON, Nu
 vm.createContext(ctx);
 const map = fs.existsSync(path.join(SRC, 'inhoud')) ? 'inhoud' : 'niveaus';
 const files = ['core.js', 'svg.js', 'vraag.js', 'adaptief.js'].filter(f => fs.existsSync(path.join(SRC, f))).map(f => path.join(SRC, f))
-  .concat(fs.readdirSync(path.join(SRC, map)).filter(f => /\.js$/.test(f)).sort().map(f => path.join(SRC, map, f)));
+  .concat((fs.existsSync(path.join(SRC, map, 'volgorde.json')) ? JSON.parse(fs.readFileSync(path.join(SRC, map, 'volgorde.json'), 'utf8')).bestanden : fs.readdirSync(path.join(SRC, map)).filter(f => /\.js$/.test(f)).sort()).map(f => path.join(SRC, map, f)));
 vm.runInContext(files.map(f => fs.readFileSync(f, 'utf8')).join('\n') + '\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=typeof vormen!=="undefined"?vormen:null;', ctx);
 const { LDS, maakItem, vormen } = ctx;
 const T = s => String(s == null ? '' : s).replace(/<svg[\s\S]*?<\/svg>/g, '[figuur]').replace(/<br\s*\/?>/g, ' / ').replace(/<\/(p|li|div|td|th|tr|h[1-6])>/g, ' ')

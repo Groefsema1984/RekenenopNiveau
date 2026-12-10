@@ -6,7 +6,7 @@ const src=path.join(__dirname,'..','src');
 const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,isFinite,isNaN,parseFloat,parseInt,setTimeout:()=>{},setInterval:()=>{},clearTimeout:()=>{},
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{}};
 vm.createContext(ctx);
-const files=['core.js','svg.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'niveaus')).filter(f=>/^n\d+\.js$/.test(f)).sort().map(f=>path.join(src,'niveaus',f)));
+const files=['core.js','svg.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(require('./niveaubestanden.js')().map(f=>path.join(src,'niveaus',f)));
 vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.LD=LD;globalThis.parseGetal=parseGetal;',ctx,{filename:'alles.js'});
 const {LDS,maakItem,LD,parseGetal}=ctx; let fouten=0;
 const meld=(id,m)=>{ if(fouten<80) console.log('✗',id,m); fouten++ };

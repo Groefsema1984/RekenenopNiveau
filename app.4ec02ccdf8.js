@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'bf9303a07d';
+const BOUW = '4ec02ccdf8';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1105,6 +1105,7 @@ function verwerk(it,res){
   if(res.goed&&!res.metHint&&it.trede===3&&['open','sab','tabel'].includes(it.vorm)) x.og=(x.og||0)+1;
   x.b = rondaf(x.b + w*((res.goed?100:0)-x.b),1);
   if(x.og===0&&heeftOpen(ld)&&x.b>=DREMPEL) x.b=DREMPEL-1;
+  taalladderBij(ld,it,res,x);
   // tempo bij automatiseren (tafels, sommen tot 20): lopend gemiddelde van de tijd bij goede antwoorden, los van de beheersing
   if(ld.auto&&res.goed&&!res.metHint&&it.trede===3&&Q&&Q.t0){ const sec=Math.min(60,(Date.now()-Q.t0)/1000); x.tempo=x.tempo?rondaf(.7*x.tempo+.3*sec,1):rondaf(sec,1); x.snel=(x.snel||0)+(sec<=AUTO_SEC?1:0) }
   if(zelfstandig||it.bron==='spiegel') x.n++;
@@ -1274,6 +1275,24 @@ const BADGES = [
   {id:'3f',e:'🏆',naam:'Niveau 12 (3F-niveau)',uit:'Rekentoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
+
+// ---------- taalladder (alleen leerdoelen met kort:true en een lange versie ld.lang) ----------
+// Korte contextopgaven in eenvoudige taal zijn een opstap. Na 3 keer zelfstandig goed krijgt de leerling dezelfde som
+// met de gewone toetstekst (meer tekst, ook informatie die je niet nodig hebt). Zonder goede lange versie blijft de
+// beheersing onder goud (hoogstens 90). Leerdoelen zonder kort:true (alle opgaven van Taal en Engels) merken hier niets van.
+const LADDER_GOED = 3, LADDER_MAX_KORT = 90;
+function taalladder(it){
+  if(!it||it.trede!==3) return it; const ld=LD[it.ld]; if(!ld||!ld.kort||typeof ld.lang!=='function') return it;
+  if((ldS(it.ld).g3||0)<LADDER_GOED) return it;
+  try{ it.vraag=ld.lang(it.v); it.lang=true }catch(e){}
+  return it;
+}
+function taalladderBij(ld,it,res,x){
+  if(!ld||!ld.kort||typeof ld.lang!=='function') return;
+  if(it.lang&&res.goed&&it.trede===3&&!res.metHint) x.lg=(x.lg||0)+1;
+  if(!x.lg&&x.b>LADDER_MAX_KORT) x.b=LADDER_MAX_KORT;
+}
+{ const _volgende=volgende; volgende=function(ctx){ return taalladder(_volgende(ctx)) } }
 
 // ===== Voortgangsgrafieken (huisstijlkleuren): ringen, donuts en het onderdelenwiel =====
 function boog(cx,cy,r,a0,a1){ // a in graden, 0 = boven, met de klok mee
@@ -4513,9 +4532,118 @@ L({id:'X8.aquarium',niv:8,dom:'M',sub:'inhoud',naam:'Contextopgave: water in het
   anders:v=>`Reken in dm: ${nl(v.l/10)} dm × ${nl(v.b/10)} dm × ${nl((v.h-v.x)/10)} dm. 1 dm³ = 1 liter.`
 });
 
+// ---------- Uitbreiding 10-12 avond: Verbanden en Meten (voorstel 4 van de verbeterslag) ----------
+L({id:'X7.temperatuur',niv:7,dom:'G',sub:'negatief',naam:'Contextopgave: verschil in temperatuur',ctx:true,kort:true,verwar:['M3.temperatuur'],
+  uitleg:'Tel eerst van de temperatuur onder nul tot 0. Tel daarna van 0 tot de temperatuur boven nul. Tel die twee op.',
+  gen(r){ return {k:r.int(2,9),w:r.int(3,14),plaats:r.pick(['Groningen','Maastricht','Alkmaar','Zwolle'])} },
+  vraag:v=>`${kaartje('🌡️ Weerbericht '+v.plaats,[`Vannacht: <b>−${v.k} °C</b>`,`Vanmiddag: <b>${v.w} °C</b>`])}Hoeveel graden wordt het warmer?`,
+  antw:v=>v.k+v.w, eenheid:'graden',
+  stappen:v=>[st(`Van −${v.k} naar 0 is ${v.k} graden`,v.k,'graden'),st(`Van 0 naar ${v.w} is ${v.w} graden`,v.w,'graden'),st(`${v.k} + ${v.w} = ${v.k+v.w}`,v.k+v.w)],
+  fouten:v=>[[Math.abs(v.w-v.k),'Je deed min. Onder nul tel je de graden tot 0 erbij.'],[v.w,'Je vergat de graden onder nul.'],[v.k,'Je vergat de graden boven nul.']],
+  anders:v=>`Teken een thermometer. Tel van −${v.k} omhoog naar 0, en dan door naar ${v.w}.`
+});
+L({id:'X7.dienstregeling',niv:7,dom:'M',sub:'tijd',naam:'Contextopgave: hoe lang duurt de busrit?',ctx:true,kort:true,verwar:['X2.bus'],
+  uitleg:'Tel eerst door tot het volgende hele uur. Tel daarna de minuten na het hele uur erbij.',
+  gen(r){ const v=r.int(7,17)*60+r.pick([12,25,38,47,53]); const d=r.int(22,58); return {v,d,a:v+d,lijn:r.pick([3,14,55,170])} },
+  vraag:v=>`${bron('🚌 Lijn '+v.lijn,bronTabel(['Halte','Tijd'],[['Station',tijdStr(v.v)],['Ziekenhuis',tijdStr(v.a)]]))}Hoeveel minuten duurt de rit van Station naar Ziekenhuis?`,
+  antw:v=>v.d, eenheid:'minuten',
+  stappen:v=>{ const h=Math.ceil((v.v+1)/60)*60; return h>=v.a?[st(`${tijdStr(v.v)} → ${tijdStr(v.a)} = ${v.d} minuten`,v.d)]:[st(`${tijdStr(v.v)} → ${tijdStr(h)} = ${h-v.v} minuten`,h-v.v,'minuten'),st(`${tijdStr(h)} → ${tijdStr(v.a)} = ${v.a-h} minuten`,v.a-h,'minuten'),st(`${h-v.v} + ${v.a-h} = ${v.d}`,v.d)] },
+  fouten:v=>[[(Math.floor(v.a/60)*100+v.a%60)-(Math.floor(v.v/60)*100+v.v%60),'Je rekende alsof een uur 100 minuten heeft. Een uur heeft 60 minuten.'],[v.d+60,'Je telde een uur te veel.'],[Math.abs(v.a%60-v.v%60),'Je keek alleen naar de minuten. Kijk ook naar het uur.']],
+  anders:v=>`Tel in stappen: van ${tijdStr(v.v)} naar het hele uur, en dan verder naar ${tijdStr(v.a)}.`
+});
+L({id:'X7.schatten',niv:7,dom:'G',sub:'bewerkingen',naam:'Contextopgave: boodschappen schatten',ctx:true,kort:true,
+  uitleg:'Bij schatten rond je elke prijs af op hele euro’s. Tel daarna de afgeronde bedragen op.',
+  gen(r){ const p=Array.from({length:4},()=>r.int(1,6)+r.pick([0.05,0.1,0.9,0.95,0.98,0.15])); return {p:p.map(x=>rondaf(x,2)),n:r.pick(['chips','drinken','fruit','koekjes'])} },
+  vraag:v=>`${bron('🧺 Boodschappen voor de klassenavond',bronTabel(['Wat','Prijs'],[['chips',eur(v.p[0],true)],['drinken',eur(v.p[1],true)],['fruit',eur(v.p[2],true)],['koekjes',eur(v.p[3],true)]]))}Rond elke prijs af op hele euro’s. Hoeveel is het samen ongeveer?`,
+  antw:v=>v.p.reduce((s,x)=>s+Math.round(x),0), eenheid:'€',
+  stappen:v=>[st(`Afgerond: ${v.p.map(x=>Math.round(x)).join(' + ')}`),st(`${v.p.map(x=>Math.round(x)).join(' + ')} = ${v.p.reduce((s,x)=>s+Math.round(x),0)}`,v.p.reduce((s,x)=>s+Math.round(x),0))],
+  fouten:v=>[[v.p.reduce((s,x)=>s+Math.floor(x),0),'Je liet de centen weg. Bij € 3,95 rond je af naar € 4.'],[rondaf(v.p.reduce((s,x)=>s+x,0),2),'Dat is precies uitgerekend. De vraag is: rond eerst af en tel dan op.'],[v.p.reduce((s,x)=>s+Math.ceil(x),0),'Je rondde alles naar boven af. Bij € 2,10 rond je af naar € 2.']],
+  anders:v=>`Is ${eur(v.p[0],true)} dichter bij ${Math.floor(v.p[0])} of bij ${Math.ceil(v.p[0])} euro? Doe dat bij elke prijs.`
+});
+const AFSTAND=[['Alkmaar','Heiloo',6],['Alkmaar','Castricum',11],['Alkmaar','Bergen',6],['Heiloo','Castricum',6],['Heiloo','Bergen',9],['Castricum','Bergen',14]];
+L({id:'X7.afstanden',niv:7,dom:'B',sub:'tabellen',naam:'Contextopgave: afstanden in een tabel',ctx:true,kort:true,
+  uitleg:'Zoek de ene plaats links in de tabel. Zoek de andere plaats bovenaan. Waar rij en kolom elkaar raken, staat de afstand.',
+  gen(r){ const p=r.shuffle(['Alkmaar','Heiloo','Castricum','Bergen']); return {a:p[0],b:p[1],c:p[2],t:r.pick([2,4,5])} },
+  vraag:v=>{ const pl=['Alkmaar','Heiloo','Castricum','Bergen']; return `${bron('🚲 Fietsafstanden in km',bronTabel(['',...pl],pl.map(x=>[x,...pl.map(y=>x===y?'–':afst(x,y))])))}Je fietst ${v.t} keer per week van ${v.a} naar ${v.b} en terug. Hoeveel km is dat per week?` },
+  antw:v=>afst(v.a,v.b)*2*v.t, eenheid:'km',
+  stappen:v=>[st(`${v.a} – ${v.b}: ${afst(v.a,v.b)} km`,afst(v.a,v.b),'km'),st(`Heen en terug: 2 × ${afst(v.a,v.b)} = ${2*afst(v.a,v.b)} km`,2*afst(v.a,v.b),'km'),st(`${v.t} keer: ${v.t} × ${2*afst(v.a,v.b)} = ${2*afst(v.a,v.b)*v.t}`,2*afst(v.a,v.b)*v.t)],
+  fouten:v=>[[afst(v.a,v.b)*v.t,'Je vergat de terugweg.'],[afst(v.a,v.b)*2,`Dat is één keer heen en terug. Je fietst ${v.t} keer.`],[afst(v.a,v.c)*2*v.t,'Kijk goed in welke rij en kolom je zoekt.']],
+  anders:v=>`Zoek eerst de afstand ${v.a} – ${v.b}. Hoeveel km is heen en terug? Doe dat keer ${v.t}.`
+});
+function afst(x,y){ const r=AFSTAND.find(a=>(a[0]===x&&a[1]===y)||(a[0]===y&&a[1]===x)); return r?r[2]:0 }
+L({id:'X7.hek',niv:7,dom:'M',sub:'oppervlak',naam:'Contextopgave: een hek om de tuin',ctx:true,kort:true,verwar:['M1.rechthoek'],
+  uitleg:'Een hek gaat om de rand. Je rekent dus de omtrek uit: alle zijden bij elkaar. Haal de opening voor het poortje eraf.',
+  gen(r){ return {l:r.int(6,15),b:r.int(4,9),p:r.pick([1,2])} },
+  vraag:v=>`${kaartje('🌳 Tuin',[`Lengte <b>${v.l} m</b>, breedte <b>${v.b} m</b>`,`Het poortje is <b>${v.p} m</b> breed.`])}Er komt een hek om de tuin, behalve bij het poortje. Hoeveel meter hek is nodig?`,
+  antw:v=>2*(v.l+v.b)-v.p, eenheid:'m',
+  stappen:v=>[st(`Omtrek: ${v.l} + ${v.b} + ${v.l} + ${v.b} = ${2*(v.l+v.b)} m`,2*(v.l+v.b),'m'),st(`Zonder poortje: ${2*(v.l+v.b)} − ${v.p} = ${2*(v.l+v.b)-v.p}`,2*(v.l+v.b)-v.p)],
+  fouten:v=>[[v.l*v.b,'Dat is de oppervlakte. Een hek gaat om de rand.'],[2*(v.l+v.b),'Je vergat het poortje eraf te halen.'],[v.l+v.b-v.p,'Een tuin heeft vier zijden, niet twee.']],
+  anders:v=>`Loop in gedachten om de tuin: ${v.l} m, ${v.b} m, ${v.l} m, ${v.b} m. Haal dan ${v.p} m af.`
+});
+L({id:'X8.stroom',niv:8,dom:'M',sub:'eenheden',naam:'Contextopgave: stroom van een apparaat',rm:true,ctx:true,kort:true,dec:2,
+  uitleg:'Kilowattuur (kWh) = kilowatt × uren. 1000 watt = 1 kilowatt.',
+  gen(r){ const [n,w,u]=r.pick([['lamp',10,[3,5,8]],['laptop',60,[2,3,4]],['tv',100,[2,3,4]],['spelcomputer',150,[1,2,3]]]); return {n,w,u:r.pick(u),d:r.pick([7,30])} },
+  vraag:v=>`${kaartje('🔌 Energielabel',[`${v.n[0].toUpperCase()+v.n.slice(1)}: <b>${nl(v.w)} watt</b>`,`Aan: <b>${v.u} uur per dag</b>`])}Hoeveel kWh gebruikt het apparaat in ${v.d} dagen?`,
+  antw:v=>rondaf(v.w/1000*v.u*v.d,2), eenheid:'kWh',
+  stappen:v=>[st(`${nl(v.w)} watt = ${nl(v.w/1000)} kilowatt`,v.w/1000,'kW'),st(`Per dag: ${nl(v.w/1000)} × ${v.u} = ${nl(rondaf(v.w/1000*v.u,3))} kWh`,rondaf(v.w/1000*v.u,3),'kWh'),st(`${v.d} dagen: ${v.d} × ${nl(rondaf(v.w/1000*v.u,3))} = ${nl(rondaf(v.w/1000*v.u*v.d,2))}`,rondaf(v.w/1000*v.u*v.d,2))],
+  fouten:v=>[[v.w*v.u*v.d,'Dat is in wattuur. Deel door 1000 voor kWh.'],[rondaf(v.w/1000*v.u,3),`Dat is voor één dag. Doe keer ${v.d}.`],[rondaf(v.w/100*v.u*v.d,2),'1 kilowatt is 1000 watt, niet 100.']],
+  anders:v=>`Reken eerst de watt om naar kilowatt: deel door 1000. Doe dan keer de uren en keer de dagen.`
+});
+L({id:'X8.grafiek',niv:8,dom:'B',sub:'grafieken',naam:'Contextopgave: staafgrafiek lezen',ctx:true,kort:true,
+  uitleg:'Lees bij elke staaf af hoe hoog hij komt. Gebruik de lijnen van de grafiek.',
+  gen(r){ const m=['jan','feb','mrt','apr','mei','jun']; const w=m.map(()=>r.int(2,14)*10); let i,j; do{ i=r.int(0,5); j=r.int(0,5) }while(i===j||w[i]===w[j]); return {m,w,i,j} },
+  vraag:v=>`${bron('📊 Bezoekers van de skatebaan per maand',FIG.staaf(v.m,v.w,{ymax:150,ys:10,yl:'bezoekers'}))}Hoeveel bezoekers waren er in ${MAAND_LANG[v.i]} meer of minder dan in ${MAAND_LANG[v.j]}? Geef het verschil.`,
+  antw:v=>Math.abs(v.w[v.i]-v.w[v.j]), eenheid:'bezoekers',
+  stappen:v=>[st(`${MAAND_LANG[v.i]}: ${v.w[v.i]}`,v.w[v.i],'bezoekers'),st(`${MAAND_LANG[v.j]}: ${v.w[v.j]}`,v.w[v.j],'bezoekers'),st(`Verschil: ${Math.max(v.w[v.i],v.w[v.j])} − ${Math.min(v.w[v.i],v.w[v.j])} = ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))],
+  fouten:v=>[[v.w[v.i]+v.w[v.j],'Je telde op. Het verschil vind je met min.'],[Math.abs(v.w[v.i]-v.w[v.j])/10,'Elke lijn is 10 bezoekers, niet 1.'],[v.w[v.i],'Dat is alleen de eerste maand.']],
+  anders:v=>`Leg een liniaal bij de bovenkant van elke staaf. Welk getal staat ernaast?`
+});
+const MAAND_LANG=['januari','februari','maart','april','mei','juni'];
+L({id:'X8.gemiddeld',niv:8,dom:'B',sub:'statistiek',naam:'Contextopgave: je gemiddelde cijfer',rm:true,ctx:true,kort:true,dec:1,verwar:['B2.gemiddelde'],
+  uitleg:'Gemiddelde = alle cijfers bij elkaar opgeteld, gedeeld door het aantal cijfers.',
+  gen(r){ const n=r.pick([3,4,5]); return {c:Array.from({length:n},()=>r.int(4,9)+r.pick([0,0.5])),vak:r.pick(['Nederlands','wiskunde','geschiedenis','Engels'])} },
+  vraag:v=>`${bron('📒 Cijfers '+v.vak,bronTabel(['Toets',...v.c.map((x,i)=>i+1)],[['Cijfer',...v.c.map(x=>nl(x))]]))}Wat is je gemiddelde cijfer? Rond af op 1 decimaal.`,
+  antw:v=>rondaf(v.c.reduce((s,x)=>s+x,0)/v.c.length,1), eenheid:'',
+  stappen:v=>[st(`Samen: ${v.c.map(x=>nl(x)).join(' + ')} = ${nl(v.c.reduce((s,x)=>s+x,0))}`,v.c.reduce((s,x)=>s+x,0),''),st(`${nl(v.c.reduce((s,x)=>s+x,0))} : ${v.c.length} ≈ ${nl(rondaf(v.c.reduce((s,x)=>s+x,0)/v.c.length,1))}`,rondaf(v.c.reduce((s,x)=>s+x,0)/v.c.length,1))],
+  fouten:v=>[[rondaf(v.c.reduce((s,x)=>s+x,0),1),`Dat is de som. Deel nog door ${v.c.length}.`],[rondaf((Math.max(...v.c)+Math.min(...v.c))/2,1),'Je nam het midden van het hoogste en laagste cijfer. Tel alle cijfers mee.'],[rondaf(v.c.reduce((s,x)=>s+x,0)/(v.c.length+1),1),`Je deelde door ${v.c.length+1}. Je hebt ${v.c.length} cijfers.`]],
+  anders:v=>`Tel alle ${v.c.length} cijfers op. Verdeel het totaal eerlijk over ${v.c.length} toetsen.`
+});
+
 // foute antwoorden: alleen positief, nooit gelijk aan het goede antwoord, geen dubbele
 LDS.slice(NIEUW_KORT_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,22);
   if(l.fouten&&l.antw){ const f=l.fouten; l.fouten=v=>{ const a=l.antw(v); return f(v).filter((x,i,al)=>x[0]>0&&Math.abs(x[0]-a)>1e-9&&al.findIndex(y=>Math.abs(y[0]-x[0])<1e-9)===i) } } });
+
+// ---------- Taalladder: de gewone toetstekst bij elke korte opgave (voorstel 3 van de verbeterslag) ----------
+// Na 3 keer goed met de korte tekst geeft adaptief.js (taalladder) deze versie: dezelfde getallen, langere zinnen,
+// en informatie die je niet nodig hebt (ruis). Zo groeit de leerling naar de taal van echte toetsen.
+const LANG = {
+  'X6.prijskaart':v=>`${bron('🏷️ Sportwinkel Sprint',`<p>${v.ding[0].toUpperCase()+v.ding.slice(1)}, nieuwe collectie: ${eur(v.p)}</p><p>Alleen deze week: ${v.k}% korting op alle artikelen.</p><p class="bronvoet">Gratis bezorgen vanaf € 25 · Ruilen binnen 30 dagen</p>`)}Daan heeft ${eur(v.p+20)} gespaard. Hij koopt de ${v.ding} deze week. Hoeveel moet hij betalen voor de ${v.ding}?`,
+  'X6.bijbaan':v=>`${bron('🛒 Rooster supermarkt',`<p>Uurloon voor jouw leeftijd: ${eur(v.u)}</p><p>Zaterdag: ${tijdStr(v.b)} – ${tijdStr(v.e)}</p><p class="bronvoet">Personeelskorting 10% · Werkkleding krijg je van de winkel</p>`)}Sanne werkt zaterdag volgens het rooster. Ze krijgt alleen haar uurloon. Hoeveel euro verdient Sanne op zaterdag?`,
+  'X7.btw':v=>`${bron('🧾 '+v.w,bronTabel(['Omschrijving','Bedrag'],[['Reparatie (arbeid en onderdelen), exclusief btw',eur(v.p)],['Btw 21%','…'],['Totaal te betalen','…']])+'<p class="bronvoet">Betalen kan met pinpas · Garantie 3 maanden</p>')}Op de bon staat de prijs nog zonder btw. Je moet ook 21% btw betalen. Welk bedrag moet je in totaal betalen?`,
+  'X7.voordeel':v=>`${bron('🛒 Aanbiedingen deze week',bronTabel(['Verpakking','Prijs','Houdbaar tot'],v.n.map((n,i)=>[`${n} ${v.ding[0]}`,eur(n*v.per[i],true),['maart','juni','september'][i]])))}Voor het schoolkamp wil je zo goedkoop mogelijk inkopen. Het maakt niet uit hoeveel je er per pak krijgt. Bij welke verpakking betaal je het minst per ${v.ding[1]}?`,
+  'X7.terras':v=>`${bron('🧱 Bouwmarkt · Tuin',`<p>Betontegel grijs, ${v.t[0]} × ${v.t[0]} cm, dikte 4,5 cm</p><p>Prijs per tegel: ${eur(v.t[0]===50?2.49:0.89,true)}</p>`)}Het terras achter het huis van Emma is ${v.l} meter lang en ${v.b} meter breed. Ze wil het hele terras betegelen met deze tegels. Hoeveel tegels heeft ze nodig?`,
+  'X7.wandelkaart':v=>`${bron('🗺️ Wandelkaart Schoorlse Duinen',`<p>Schaal 1 : 25 000</p><p>Groene route: ${v.c} cm op de kaart</p><p class="bronvoet">Hoogste punt: 54 meter · Parkeren bij het bezoekerscentrum</p>`)}Je loopt de groene route. Op de kaart meet je hoe lang de route is. Hoeveel kilometer loop je in het echt?`,
+  'X7.glazen':v=>`${bron('🥤 Verjaardagsfeest',`<p>In de koelkast: ${v.n} ${v.n===1?'fles':'flessen'} limonade van ${nl(v.L)} liter</p><p>Plastic bekers van ${v.g} ml</p><p class="bronvoet">Er komen 14 kinderen · Het feest duurt van 14:00 tot 17:00</p>`)}Je vult de bekers helemaal tot de rand. Hoeveel bekers kun je vullen met alle limonade?`,
+  'X7.fietshuur':v=>`${bron('🚲 Fietsverhuur De Duinfiets',`<p>Huurprijs: ${eur(v.vast)} vast bedrag, plus ${eur(v.u,v.u%1!==0)} per begonnen uur</p><p class="bronvoet">Borg € 50 (krijg je terug) · Helm gratis</p>`)}Jamal huurt een fiets van 10:00 tot ${10+v.h}:00. Hij brengt de fiets op tijd terug. Hoeveel betaalt Jamal voor de huur?`,
+  'X8.score':v=>`${bron('📝 Uitslag toets '+v.vak,bronTabel(['Aantal vragen','Goed','Tijd'],[[v.t,v.g,'50 minuten']])+'<p class="bronvoet">Voldoende vanaf 55% goed</p>')}Je wilt weten hoe goed je de toets hebt gemaakt. Hoeveel procent van alle vragen had je goed?`,
+  'X8.verbruik':v=>`${bron('🛵 Ritje naar de kust',`<p>Kilometerteller bij vertrek: 12 480 km</p><p>Gereden: ${nl(v.k*v.l)} km · Getankt na de rit: ${nl(v.l)} liter</p><p class="bronvoet">Benzine: € 2,09 per liter</p>`)}Na de rit tank je de scooter weer helemaal vol. Hoeveel kilometer rijdt de scooter gemiddeld op 1 liter benzine?`,
+  'X8.rit':v=>`${bron(v.w==='trein'?'🚆 Reisinformatie':v.w==='bus'?'🚌 Reisinformatie':'🚗 Routeplanner',`<p>Afstand: ${v.a} km</p><p>Gemiddelde snelheid: ${v.s} km per uur</p><p class="bronvoet">Vertrek om 8:15 · 2 tussenstops</p>`)}Je wilt weten hoe lang je onderweg bent. Hoeveel minuten duurt de rit volgens deze gegevens?`,
+  'X8.bekers':v=>`${bron('🎉 Schoolfeest',`<p>Aanmeldingen: ${v.n} ${v.ding} nodig</p><p>Groothandel: ${v.ding} per doos van ${v.d} stuks</p><p class="bronvoet">Levering op vrijdag · Een doos kost € 4,75</p>`)}De feestcommissie wil genoeg ${v.ding} hebben voor iedereen. Je kunt alleen hele dozen kopen. Hoeveel dozen moet de commissie bestellen?`,
+  'X8.recept':v=>`${bron('🍝 Recept voor '+v.p+' personen',`<p>${v.a} gram ${v.ing}</p><p>1 ui, 2 teentjes knoflook, 1 blik tomaten</p><p class="bronvoet">Bereidingstijd: 25 minuten</p>`)}Je kookt voor ${v.t} personen. Je wilt dat iedereen evenveel krijgt als in het recept. Hoeveel gram ${v.ing} heb je nodig?`,
+  'X8.aquarium':v=>`${bron('🐠 Aquarium',`<p>Lengte ${v.l} cm, breedte ${v.b} cm, hoogte ${v.h} cm</p><p class="bronvoet">Glasdikte 6 mm · Geschikt voor 12 vissen</p>`)}Je vult het aquarium met water. Het water komt tot ${v.x} cm onder de rand. Hoeveel liter water zit er in het aquarium?`,
+  'X7.temperatuur':v=>`${bron('🌡️ Weerbericht '+v.plaats,`<p>Vannacht −${v.k} °C, kans op gladheid</p><p>Vanmiddag ${v.w} °C, wind uit het zuidwesten</p>`)}Vroeg in de ochtend is het het koudst. In de middag is het het warmst. Hoeveel graden loopt de temperatuur op?`,
+  'X7.dienstregeling':v=>`${bron('🚌 Lijn '+v.lijn,bronTabel(['Halte','Vertrek'],[['Station',tijdStr(v.v)],['Centrum',tijdStr(v.v+Math.floor(v.d/3))],['Ziekenhuis',tijdStr(v.a)]])+'<p class="bronvoet">Rijdt niet op zondag · Rolstoeltoegankelijk</p>')}Oma stapt in bij het station en gaat naar het ziekenhuis. Ze blijft in de bus zitten. Hoeveel minuten zit oma in de bus?`,
+  'X7.schatten':v=>`${bron('🧺 Kassabon',bronTabel(['Artikel','Prijs'],[['chips',eur(v.p[0],true)],['drinken',eur(v.p[1],true)],['fruit',eur(v.p[2],true)],['koekjes',eur(v.p[3],true)]])+'<p class="bronvoet">Bonuskaart: 12 punten gespaard</p>')}Je wilt snel weten of je genoeg geld bij je hebt. Je rondt elke prijs af op hele euro’s. Hoeveel euro is het samen ongeveer?`,
+  'X7.afstanden':v=>{ const pl=['Alkmaar','Heiloo','Castricum','Bergen']; return `${bron('🚲 Fietsafstanden in km',bronTabel(['',...pl],pl.map(x=>[x,...pl.map(y=>x===y?'–':afst(x,y))]))+'<p class="bronvoet">Via fietspaden · Bergen ligt aan zee</p>')}Lotte woont in ${v.a} en traint in ${v.b}. Ze fietst ${v.t} keer per week heen en weer. Hoeveel kilometer fietst ze per week?` },
+  'X7.hek':v=>`${bron('🌳 Achtertuin',`<p>Rechthoekig, ${v.l} m lang en ${v.b} m breed</p><p>Poortje: ${v.p} m breed</p><p class="bronvoet">Hek: € 18 per meter · Grasveld in het midden</p>`)}Rond de hele tuin komt een hek. Bij het poortje komt geen hek. Hoeveel meter hek moet er komen?`,
+  'X8.stroom':v=>`${bron('🔌 Energieverbruik',`<p>${v.n[0].toUpperCase()+v.n.slice(1)}: ${nl(v.w)} watt</p><p>Gebruik: ${v.u} uur per dag</p><p class="bronvoet">Energielabel A · Stroomprijs € 0,30 per kWh</p>`)}Je wilt weten hoeveel stroom het apparaat gebruikt. Hoeveel kWh gebruikt het in ${v.d} dagen?`,
+  'X8.grafiek':v=>`${bron('📊 Bezoekers van de skatebaan per maand',FIG.staaf(v.m,v.w,{ymax:150,ys:10,yl:'bezoekers'})+'<p class="bronvoet">Geopend van 9:00 tot 21:00 · Toegang gratis</p>')}De gemeente vergelijkt de maanden. Hoeveel bezoekers scheelt het tussen ${MAAND_LANG[v.i]} en ${MAAND_LANG[v.j]}?`,
+  'X8.gemiddeld':v=>`${bron('📒 Cijferlijst '+v.vak,bronTabel(['Toets',...v.c.map((x,i)=>i+1)],[['Cijfer',...v.c.map(x=>nl(x))],['Weging',...v.c.map(()=>'1')]]))}Alle toetsen tellen even zwaar. Wat is je gemiddelde cijfer voor ${v.vak}? Rond af op 1 decimaal.`
+};
+Object.entries(LANG).forEach(([id,f])=>{ if(LD[id]) LD[id].lang=f });
+// procentmodel (dubbele getallenlijn) ook bij btw en procent goed (voorstel 5); in de lange versie blijft het weg
+LD['X7.btw'].model=v=>({svg:FIG.dubbel(['procent','euro'],[[100,v.p],[121,null]]),tekst:'Zonder btw is 100%. Met btw is 121%.'});
+LD['X8.score'].model=v=>({svg:FIG.dubbel(['vragen','procent'],[[v.t,100],[v.g,null]]),tekst:'Alle vragen samen zijn 100%.'});
 
 // ===== Groep 5 t/m 8 (niveau 3-6): modellen, kleuren en tikken, denkvragen en cijferen stap voor stap =====
 // Advies "Wat leren we van Junior Einstein", vervolg groep 5-8 (akkoord Sander 10-12-2026):
@@ -6567,6 +6695,11 @@ const WOORDEN = {
   'procent':'Procent betekent "per honderd". 25% = 25 van de 100 = een kwart.',
   'procentpunt':'Het verschil tussen twee percentages. Van 40% naar 50% = 10 procentpunt.',
   'korting':'Het bedrag dat van de prijs af gaat.',
+  'verbruik':'Hoeveel een apparaat of voertuig gebruikt, bijvoorbeeld hoeveel kilometer een scooter rijdt op 1 liter benzine.',
+  'afronden':'Een getal vervangen door een rond getal dat er dichtbij ligt. € 3,95 afgerond op hele euro’s is € 4.',
+  'voordeligst':'Het goedkoopst als je kijkt naar de prijs per stuk, per kilo of per liter.',
+  'gemiddeld':'Wat je krijgt als je alles eerlijk verdeelt: alles optellen en delen door het aantal.',
+  'kwh':'Kilowattuur: de eenheid voor stroomverbruik. 1000 watt die 1 uur aanstaat, is 1 kWh.',
   'btw':'Belasting die bij de prijs zit. In Nederland meestal 21% (of 9% op eten). De btw is een percentage van de prijs zónder btw.',
   'inclusief':'Met iets erbij inbegrepen. Inclusief btw = de btw zit al in de prijs.',
   'exclusief':'Zonder. Exclusief btw = de btw zit er nog niet in.',
@@ -6627,7 +6760,7 @@ function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.schat,.schema,#modelpaneel,.cijferpad,#padTerug,.l').forEach(x=>x.remove());
   kloon.querySelectorAll('.optie,.sabstap,li').forEach(o=>{ o.textContent=' '+o.textContent.trim().replace(/[.?!]?$/,'. ') }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
-  return kloon.textContent.replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/³/g,' kubiek').replace(/≈/g,' ongeveer ').replace(/\s+/g,' ').trim();
+  return kloon.textContent.replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/³/g,' kubiek').replace(/≈/g,' ongeveer ').replace(/\s+/g,' ').trim();
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);

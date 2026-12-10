@@ -5,7 +5,7 @@ const src=path.join(__dirname,'..','src');
 const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,isFinite,isNaN,parseFloat,parseInt,setTimeout:()=>{},setInterval:()=>{},clearTimeout:()=>{},
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{}};
 vm.createContext(ctx);
-const files=['core.js','svg.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'niveaus')).filter(f=>/^n\d+\.js$/.test(f)).sort().map(f=>path.join(src,'niveaus',f)));
+const files=['core.js','svg.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(require('./niveaubestanden.js')().map(f=>path.join(src,'niveaus',f)));
 vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vtabModelRijen=vtabModelRijen;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;',ctx,{filename:'alles.js'});
 const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS}=ctx; let fouten=0; const meld=(ld,m)=>{ if(fouten<60) console.log('✗',ld.id,m); fouten++ };
 const dec=x=>{ const s=String(Math.abs(x)); return s.includes('e')?9:(s.split('.')[1]||'').length };
@@ -18,6 +18,13 @@ for(const ld of LDS){
     const zinnen=it=>{ const h=String(it.vraag), i=h.lastIndexOf('</div>'); return tekst(i>=0?h.slice(i+6):h).split(/[.?!](?:\s|$)/).map(z=>z.trim()).filter(Boolean) };
     for(let s=1;s<=60;s++){ const it=maakItem(ld.id,{seed:s*7919+41,vorm:ld.opties?'mc':'open',trede:3});
       const lang=zinnen(it).find(z=>z.split(/\s+/).filter(w=>/[a-zà-ÿ]/i.test(w)).length>12); if(lang){ meld(ld,'zin te lang voor eenvoudige taal: '+lang); break } }
+    // taalladder: elke korte opgave heeft een lange versie (gewone toetstekst) met dezelfde getallen
+    if(typeof ld.lang!=='function') meld(ld,'kort zonder lange versie (lang)');
+    else for(let s=1;s<=60;s++){ const it=maakItem(ld.id,{seed:s*7919+43,vorm:ld.opties?'mc':'open',trede:3}); let h; try{ h=ld.lang(it.v) }catch(e){ meld(ld,'lang: '+e.message); break }
+      if(/undefined|NaN/.test(tekst(h))) { meld(ld,'lang tekst: '+tekst(h)); break }
+      const i=h.lastIndexOf('</div>'); const vr=tekst(i>=0?h.slice(i+6):h); const max=ld.niv<=6?15:20;
+      const lang=vr.split(/[.?!](?:\s|$)/).map(z=>z.trim()).filter(Boolean).find(z=>z.split(/\s+/).filter(w=>/[a-zà-ÿ]/i.test(w)).length>max); if(lang){ meld(ld,'lange versie: zin langer dan '+max+' woorden: '+lang); break }
+      if(vr.length<=tekst(String(it.vraag).slice(String(it.vraag).lastIndexOf('</div>')+6)).length) { meld(ld,'lange versie is niet langer dan de korte'); break } }
     [].concat(ld.uitleg||[]).join(' ').split(/[.?!](?:\s|$)/).map(z=>z.trim()).filter(Boolean).forEach(z=>{ if(z.split(/\s+/).filter(w=>/[a-zà-ÿ]/i.test(w)).length>15) meld(ld,'uitlegzin te lang: '+z) }); }
   const vs=[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
   for(let s=1;s<=400;s++){
