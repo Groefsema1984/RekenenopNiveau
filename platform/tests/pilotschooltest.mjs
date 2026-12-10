@@ -51,6 +51,10 @@ try {
   await page.waitForFunction(() => document.body.dataset.scherm === 'docent');
   const tekst = await page.textContent('#app');
   ok(tekst.includes('Nr 1') && tekst.includes('Groep 5A') && !tekst.includes('Groep 6B'), 'leerkracht ziet de eigen groep, met nummers');
+  await page.waitForSelector('#dossierKaart table', { timeout: 5000 }).catch(() => {});
+  const dos = await page.textContent('#dossierKaart').catch(() => '');
+  ok(dos.includes('Alle vakken') && dos.includes('Rekenen') && dos.includes('Nr 1'), 'leerkracht ziet het leerlingdossier: alle vakken per leerlingnummer');
+  ok((await q('select vak from public.leerling_voortgang'))[0].vak.n === 3, 'samenvatting voor het leerlingdossier staat op de server (niveau 3)');
   await page.evaluate(() => docCodes()); await page.waitForFunction(() => document.body.dataset.scherm === 'codekaarten');
   ok((await page.textContent('#app')).includes('zitten in de envelop'), 'kaartjes: uitleg dat de codes op papier staan');
 
