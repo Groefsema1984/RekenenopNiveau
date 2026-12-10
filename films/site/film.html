@@ -96,7 +96,7 @@ function busIn(id,k,direct){ let n=+B.dataset[id]; for(let j=0;j<k;j++,n++){ con
 function busUit(id,k){ let n=+B.dataset[id]; for(let j=0;j<k;j++){ n--; const s=$(id+'-r'+n).firstChild; setTimeout(()=>s.classList.add('uit'),300+j*500); } B.dataset[id]=n; }
 function telBus(id){ const n=+B.dataset[id]; for(let i=0;i<n;i++) setTimeout(()=>{ const r=$(id+'-r'+i); r.style.outline='4px solid var(--paars)'; setTimeout(()=>r.style.outline='',380) },i*400); }
 // getallenlijn
-function lijn(id,van,tot,x,y,breed,schaal){ const L=i=>schaal?String(i/schaal).replace('.',','):i; const st=breed/(tot-van); let h=`<div class="lijn" style="width:${breed}px;height:6px;position:relative"><div class="streep"></div>`;
+function lijn(id,van,tot,x,y,breed,schaal){ const L=i=>(schaal?String(i/schaal).replace('.',','):String(i)).replace('-','−'); const st=breed/(tot-van); let h=`<div class="lijn" style="width:${breed}px;height:6px;position:relative"><div class="streep"></div>`;
   const R=tot-van, stap=R>100?10:1, gr=schaal||(R<=20?5:R<=100?10:100);
   for(let i=van;i<=tot;i+=stap){ const px=(i-van)*st; const groot=i%gr===0; h+=`<div class="tik${groot?'':' klein'}" style="left:${px}px"></div>`; if(groot||tot-van<=20) h+=`<div class="nr" id="${id}-${i}" style="left:${px}px;${groot?'':'font-size:20px;color:#5B6478'}">${L(i)}</div>`; }
   h+=`<svg id="${id}-svg" width="${breed}" height="240"></svg></div>`; el(id,h,x,y); B.dataset[id]=[van,tot,breed,schaal||0].join('|'); }
@@ -219,6 +219,14 @@ function rijWoorden(id,lijst,x,y){ el(id,`<div style="display:flex;gap:44px">${l
 // zin met losse woorden
 function zin(id,w,x,y){ el(id,`<div style="display:flex;gap:26px;font:600 72px Lexend">${w.map((t,i)=>`<span id="${id}-${i}" style="border-bottom:5px dashed #c9ccd4;padding:0 6px">${t}</span>`).join('')}</div>`,x,y); }
 function zinZet(id,i,t){ const e=$(id+'-'+i); e.textContent=t; licht(id+'-'+i); }
+
+// geld: eigen munten (cirkels met waarde)
+function munten(id,lijst,x,y){ el(id,`<div style="display:flex;gap:28px;align-items:center">${lijst.map((m,i)=>{ const ct=/ct$/.test(m); const d=ct?96:120;
+  return `<div id="${id}-${i}" style="width:${d}px;height:${d}px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ${ct?28:38}px Lexend;color:#0C1D48;background:${ct?'#E8B04A':'radial-gradient(circle,#D9DCE3 0 55%,#E8C25A 56%)'};border:5px solid #B8862B">${ct?m.replace(' ct','<span style=font-size:20px>&nbsp;ct</span>'):'€'+m}</div>`}).join('')}</div>`,x,y); }
+// staafgrafiek met eigen staven; staafZet laat een staaf rustig groeien of krimpen
+function staven(id,labels,w,x,y,max){ const sc=260/max; el(id,`<div style="position:relative;display:flex;gap:40px;align-items:flex-end;height:300px;border-bottom:4px solid #0C1D48;border-left:4px solid #0C1D48;padding:0 30px">${w.map((v,i)=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div id="${id}-w${i}" style="font:700 30px Lexend;margin-bottom:6px">${v}</div><div id="${id}-${i}" style="width:90px;height:${v*sc}px;background:#4a96ee;border-radius:8px 8px 0 0;transition:height 1.2s ease"></div><div style="position:absolute;bottom:-46px;font:600 26px Lexend;color:#5B6478;transform:translateX(0)">${labels[i]}</div></div>`).join('')}<div id="${id}-gem" style="position:absolute;left:0;right:0;border-top:5px dashed #F28C28;opacity:0;transition:opacity .6s"></div></div>`,x,y); B.dataset[id]=sc; }
+function staafZet(id,i,v){ const sc=+B.dataset[id]; $(id+'-'+i).style.height=v*sc+'px'; $(id+'-w'+i).textContent=v; }
+function gemLijn(id,v){ const sc=+B.dataset[id]; const g=$(id+'-gem'); g.style.bottom=v*sc+'px'; g.style.opacity=1; }
 function einde(){ $('einde').style.display='flex'; }
 // afspelen: TIJDEN[i] = duur van zin i in seconden (uit de mp3), of een schatting
 async function START(film, tijden){
