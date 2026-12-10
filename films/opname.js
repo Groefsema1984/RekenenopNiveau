@@ -8,8 +8,9 @@ const id = process.argv[2], uit = process.argv[3] || '/tmp/films-uit';
 const F = FILMS.find(f => f.id === id); if (!F) { console.log('onbekende film', id); process.exit(1); }
 fs.mkdirSync(uit, { recursive: true });
 const mp3 = t => path.join(__dirname, 'stem', crypto.createHash('sha1').update(t).digest('hex').slice(0, 16) + '.mp3');
+const sl = s => (s.en ? 'en:' : '') + s.zeg;   // Engelse zinnen krijgen de Engelse stem (sleutel met en:)
 const duur = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
-const tijden = F.stappen.map(s => fs.existsSync(mp3(s.zeg)) ? duur(mp3(s.zeg)) : 0);
+const tijden = F.stappen.map(s => fs.existsSync(mp3(sl(s))) ? duur(mp3(sl(s))) : 0);
 (async () => {
   const b = await chromium.launch();
   const c = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: uit + '/ruw', size: { width: 1280, height: 720 } } });
@@ -21,7 +22,7 @@ const tijden = F.stappen.map(s => fs.existsSync(mp3(s.zeg)) ? duur(mp3(s.zeg)) :
   const eind = (Date.now() - T0) / 1000;
   const v = p.video(); await c.close(); const ruw = await v.path(); await b.close();
   // geluid: elke zin op zijn eigen moment
-  const zinnen = F.stappen.map((s, i) => ({ f: mp3(s.zeg), t: log[i].t + 0.25 })).filter(z => fs.existsSync(z.f));
+  const zinnen = F.stappen.map((s, i) => ({ f: mp3(sl(s)), t: log[i].t + 0.25 })).filter(z => fs.existsSync(z.f));
   const args = ['-y', '-loglevel', 'error', '-ss', String(start), '-t', String(eind - start), '-i', ruw];
   zinnen.forEach(z => args.push('-i', z.f));
   if (zinnen.length) {

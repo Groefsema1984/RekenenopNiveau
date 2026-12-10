@@ -1,6 +1,9 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
+AN | an | Begint het woord met een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
+AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woordje an gebruikt.
+AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
 DE_LEESTEKEN | de: | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te, en wanneer de?
 DE_ONVERWACHT | de? | Nu jij! Gisteren ... ik naar school. Het werkwoord is fietsen. Schrijf je te of de?
@@ -36,6 +39,7 @@ MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Vraag de ouder om de datum en het bed
 MORFOLOGIK_RULE_NL_NL | Mollie-kenmerk | Abonnement en betalingen (bedrag, datum, Mollie-kenmerk)
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat?
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat? Tik dan hier. Alle vakken koppelen in één keer.
+MORFOLOGIK_RULE_NL_NL | One | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Rekenfit | Rekenfit · 2 minutenKale sommen, vlot en foutloos 3›
@@ -50,10 +54,12 @@ MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek, B rekent € 40,- lidmaatschap pl
+MORFOLOGIK_RULE_NL_NL | Yellow | Red. Blue. Yellow.
 MORFOLOGIK_RULE_NL_NL | Zuivelweek | Zuivelweek: yoghurt 2e halve prijs · Geldig t/m zondag · Op = op
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig?
 MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | Ook kinderen werkten in fabrieken, lange dagen. In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.
 MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
+MORFOLOGIK_RULE_NL_NL | apple | An apple. An egg.
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
@@ -66,10 +72,15 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Of de dyslexiemodus of dyscalculiemodus 
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | dyslexiemodus en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | e-sportclub | Aantal leden van een e-sportclub: Jaar
 MORFOLOGIK_RULE_NL_NL | eenhedentrapje | Gebruik consequent het eenhedentrapje en laat leerlingen de eenheid bij elke tussenstap opschrijven.
+MORFOLOGIK_RULE_NL_NL | egg | An apple. An egg.
+MORFOLOGIK_RULE_NL_NL | eight | Six, seven, eight, nine, ten.
+MORFOLOGIK_RULE_NL_NL | elephant | An elephant.
 MORFOLOGIK_RULE_NL_NL | erafsom | Bij een erafsom gaat er iets af. Streep weg wat eraf gaat. Tel wat er overblijft.
 MORFOLOGIK_RULE_NL_NL | erbijsom | Bij een erbijsom komt er iets bij. Tel eerst de eerste groep. Tel dan verder met de tweede groep.
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 0,- inschrijving + € 6,- per bezoek. Tarief B: € 20,- inschrijving + € 1,- per bezoek. Bij hoeveel bezoeken 
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 5,- inschrijving + € 5,- per bezoek. Tarief B: € 11,- inschrijving + € 3,- per bezoek. Bij hoeveel bezoeken 
+MORFOLOGIK_RULE_NL_NL | four | One, two, three, four, five.
+MORFOLOGIK_RULE_NL_NL | friend | He is my friend.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | groeifactorᵗ | Elke stap hetzelfde erbij: lineair, N = begin + toename × t. Elke stap een vast percentage erbij of eraf: exponentieel, N = begin × groeifactorᵗ.
 MORFOLOGIK_RULE_NL_NL | groeifactorⁿ | Groeit iets elke periode met hetzelfde percentage, dan vermenigvuldig je elke periode met dezelfde groeifactor. Na n perioden: beginwaarde × groeifactorⁿ.
@@ -84,12 +95,14 @@ MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenr
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 20% naar 30%. Met hoeveel procentpunt is het gestegen?
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 25% naar 30%. Met hoeveel procent is het gestegen? Rond af op 1 decimaal.
 MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Kilometer, hectometer, decameter, meter, decimeter, centimeter, millimeter.
+MORFOLOGIK_RULE_NL_NL | my | He is my friend.
 MORFOLOGIK_RULE_NL_NL | ng | Hoi! Vandaag leer je woorden met ng en nk.
 MORFOLOGIK_RULE_NL_NL | ng | Luister: ring. Aan het eind hoor je geen k. Je schrijft ng.
 MORFOLOGIK_RULE_NL_NL | ng | Met ng! In slang hoor je aan het eind geen k.
 MORFOLOGIK_RULE_NL_NL | ng | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
 MORFOLOGIK_RULE_NL_NL | ng | ng en nk
 MORFOLOGIK_RULE_NL_NL | ng | ng of nk
+MORFOLOGIK_RULE_NL_NL | nine | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | nk | Hoi! Vandaag leer je woorden met ng en nk.
 MORFOLOGIK_RULE_NL_NL | nk | Luister: bank. Aan het eind hoor je wel een k. Je schrijft nk.
 MORFOLOGIK_RULE_NL_NL | nk | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
@@ -107,10 +120,14 @@ MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Lars rekent de prijs zonder btw uit.
 MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Wat is de prijs zonder btw?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | seven | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.
 MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | three | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Samen is dat tweehonderddrieënveertig.
+MORFOLOGIK_RULE_NL_NL | two | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d
+MORFOLOGIK_RULE_NL_NL | you | Do you like pizza?
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig.

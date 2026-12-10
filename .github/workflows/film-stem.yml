@@ -5,6 +5,11 @@ on:
   push:
     branches: ['claude/**']
     paths: ['films/zinnen.json']
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Hoeveel nieuwe tekens deze run hooguit'
+        default: '8000'
 permissions:
   contents: write
 jobs:
@@ -13,17 +18,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Inlezen
+        env:
+          MAX: ${{ github.event.inputs.max || '8000' }}
         run: |
           mkdir -p films/stem
           node -e '
           const fs=require("fs"),c=require("crypto");
           const z=JSON.parse(fs.readFileSync("films/zinnen.json","utf8"));
-          (async()=>{ for(const t of z){
-            const k=c.createHash("sha1").update(t).digest("hex").slice(0,16), pad="films/stem/"+k+".mp3";
+          // MAX: zoveel nieuwe tekens per run, zodat de apps genoeg over houden van de daglimiet van de stemserver
+          const MAX=+(process.env.MAX||8000); let gebruikt=0, vol=false;
+          (async()=>{ for(const z0 of z){ if(vol) break;
+            const en=z0.startsWith("en:"), t=en?z0.slice(3):z0, taal=en?"en":"nl";
+            const k=c.createHash("sha1").update(z0).digest("hex").slice(0,16), pad="films/stem/"+k+".mp3";
             if(fs.existsSync(pad)) continue;
+            if(gebruikt+t.length>MAX){ console.log("max bereikt",gebruikt); break; }
             for(let poging=0;poging<3;poging++){ try{
-              const r=await fetch("https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8",Origin:"https://rekenenopniveau.nl"},body:JSON.stringify({t,taal:"nl"})});
-              const j=await r.json(); if(!j.url) throw new Error(JSON.stringify(j));
+              const r=await fetch("https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8",Origin:"https://rekenenopniveau.nl"},body:JSON.stringify({t,taal})});
+              const j=await r.json(); if(j.fout==="vol"){ vol=true; console.log("daglimiet vol, stop"); break; } if(!j.url) throw new Error(JSON.stringify(j)); gebruikt+=t.length;
               const m=await fetch(j.url); fs.writeFileSync(pad,Buffer.from(await m.arrayBuffer())); console.log("ok",k,t.slice(0,50)); break;
             }catch(e){ console.log("fout",t.slice(0,50),e.message); await new Promise(r=>setTimeout(r,3000)); } }
           } })();'
