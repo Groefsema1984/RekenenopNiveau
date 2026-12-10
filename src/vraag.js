@@ -16,12 +16,17 @@ const ENKELVOUD = {weken:'week',minuten:'minuut',seconden:'seconde',dagen:'dag',
 const antwTekst = (ld,v,x=ld.antw(v)) => { if(ld.toon) return ld.toon(x,v); let e=eenheidVan(ld,v); if(typeof x!=='number') return String(x); if(Math.abs(x)===1&&ENKELVOUD[e]) e=ENKELVOUD[e]; return e==='€'?eur(x):nl(x)+(e?(e==='%'||e==='°'?e:' '+e):'') };
 
 // welke vraagvormen kan dit leerdoel op trede 3?
+// Nieuwe vormen groep 5-8 (10-12): kleuren in een strook, tikken op de getallenlijn, drie denkvragen en cijferen stap voor stap.
+// Ze tellen twee keer mee, zodat ze ongeveer even vaak komen als de open vraag.
+const DENKVORMEN=['kleur','tiklijn','kies2','nietbij','vergelijk','cijfer'];
+const TIKVORMEN=['kleur','tiklijn','kies2','nietbij','vergelijk'];     // alleen tikken, geen typen: past ook bij de jongste leerlingen
 function vormen(ld){
-  const v=[]; if(ld.opties) return ['mc'].concat(ld.sab?['sab']:[],ld.koppel?['koppel']:[],ld.v3?['v3']:[]);
+  const extra=DENKVORMEN.filter(k=>ld[k]).flatMap(k=>[k,k]);
+  const v=[]; if(ld.opties) return ['mc'].concat(ld.sab?['sab']:[],ld.koppel?['koppel']:[],ld.v3?['v3']:[],extra);
   if(ld.antw) v.push('open','open'); if(ld.antw&&ld.fouten) v.push('mc');
   if(ld.sab) v.push('sab'); if(ld.tabel) v.push('tabel'); if(ld.volgorde&&ld.stappen) v.push('volgorde');
   if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
-  return v;
+  return v.concat(extra);
 }
 
 // Welke beeldtrede? De eerste 4 opgaven met plaatjes, tot 10 opgaven (en zolang het nog niet goed gaat) plaatje én som, daarna alleen de som.
@@ -44,6 +49,7 @@ function maakItem(ldId,opt={}){
     const blok=k=>typeof sjGeblokkeerd==='function'&&sjGeblokkeerd(ldId+'|'+k);
     if(trede===1&&ld.stappen&&!blok('faded1')) vorm='faded1';
     else if(trede<=2&&ld.stappen&&!blok('faded2')) vorm='faded2';
+    else if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&vormen(ld).some(x=>TIKVORMEN.includes(x)&&!blok(x))) vorm=RNG(seed+7).pick(vormen(ld).filter(x=>TIKVORMEN.includes(x)&&!blok(x)));
     else if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&vormen(ld).includes('mc')&&!blok('mc')) vorm='mc';   // jonge leerlingen: eerst tikken, later typen
     else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
@@ -53,6 +59,12 @@ function maakItem(ldId,opt={}){
   // Groep 3 en 4: van concreet naar abstract. Trede 1: alleen het plaatje (zonder som), trede 2: plaatje en som, trede 3: alleen de som.
   if(ld.beeld){ it.beeldStap=opt.beeldStap||beeldStap(ld,it.bron); const b=it.beeldStap<3?ld.beeld(v):'';
     if(b){ it.fig=b+it.fig; if(it.beeldStap===1&&ld.beeldVraag) it.vraag=ld.beeldVraag(v) } else it.beeldStap=3 }
+  // Groep 5-8: bij breuken, procenten en verhoudingen eerst met een model (strook, dubbele getallenlijn of verhoudingstabel), daarna zonder.
+  // Zelfde opbouw als de beeldtreden van groep 3-4. In toetsen nooit een model.
+  if(ld.model&&['open','mc'].includes(vorm)&&!['toets','instap'].includes(it.bron)){
+    const stap=opt.beeldStap||beeldStap(ld,it.bron);
+    if(stap<3){ let m=null; try{ m=ld.model(v) }catch(e){} if(m){ const o=typeof m==='string'?{svg:m}:m; it.model=true;
+      it.fig=`<div class="model modelplaatje"><span class="eyebrow">Model</span><div class="figuur">${o.svg}</div>${o.tekst?`<p class="klein zacht">${o.tekst}</p>`:''}</div>`+it.fig } } }
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = eenheidVan(ld,v);
   if(vorm==='mc'){
@@ -85,6 +97,7 @@ function maakItem(ldId,opt={}){
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
   if(ld.eenheden&&(vorm==='open')) it.eenheden=it.r.shuffle(ld.eenheden.slice());
+  if(DENKVORMEN.includes(vorm)){ const k=ld[vorm](v); it[vorm]=k; it.vraag=k.vraag; it.fig=k.fig||'' }
   return it;
 }
 const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].opties?'mc':(LD[it.ld].antw?'open':null),bron});
@@ -100,7 +113,8 @@ function leeropdrachtHtml(it){
   }catch(e){ vb='' }
   return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}</div><p class="eyebrow">Nu jij!</p>`;
 }
-const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invulsom',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',tabel:'Verhoudingstabel',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken'};
+const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invulsom',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',tabel:'Verhoudingstabel',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',
+  kleur:'Kleur in het model',tiklijn:'Tik op de getallenlijn',kies2:'Denkvraag: kies er twee',nietbij:'Denkvraag: wat hoort er niet bij?',vergelijk:'Denkvraag: zonder uitrekenen',cijfer:'Stap voor stap onder elkaar'};
 // Contrast bij het uitgewerkte voorbeeld: naast de goede aanpak ook de meest gemaakte denkfout laten zien (goed én fout voorbeeld vergelijken).
 function contrastHtml(it){
   try{ const ld=LD[it.ld]; if(!ld.fouten||it.antw==null) return ''; const f=ld.fouten(it.v).find(x=>x&&isFinite(x[0])&&!zelfde(x[0],it.antw,1e-9)&&x[1]); if(!f) return '';
@@ -144,6 +158,25 @@ function itemHtml(it){
     case 'koppel':
       h=`<div class="vraag">${it.kvraag}</div><p class="zacht">Tik links, dan rechts om een paar te maken.</p><div class="koppelgrid"><div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
       break;
+    case 'kleur': { const k=it.kleur;
+      h=vraag+`<div class="kleurstrook" id="kleurstrook"><div class="strook">${Array.from({length:k.n},(_,i)=>`<button class="svak" data-i="${i}" onclick="tikKleur(${i})" aria-label="Stuk ${i+1}"></button>`).join('')}</div>${k.schaal?`<div class="strookschaal">${k.schaal.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div><p class="zacht klein">Tik op een stuk om het te kleuren. Nog een keer tikken maakt het weer wit.</p>`;
+      break; }
+    case 'tiklijn': { const t=it.tiklijn; let st='';
+      for(let k=0;k<=t.n;k++){ const lab=t.labels[k]; st+=`<i class="${lab!=null?'groot':''}" style="left:${100*k/t.n}%">${lab!=null?`<span>${lab}</span>`:''}</i>` }
+      h=vraag+`<div class="tlijn" id="tlijn" tabindex="0" role="slider" aria-label="Getallenlijn: tik waar het getal staat" onpointerdown="tikLijn(event)" onkeydown="tikLijnToets(event)"><div class="tas"></div>${st}<b class="tpunt" id="tpunt" hidden>▼</b><b class="tpunt goed" id="tgoed" hidden>▲</b></div><p class="zacht klein">Tik op de lijn. Je mag nog verschuiven tot je kiest.</p>`;
+      break; }
+    case 'kies2':
+      h=vraag+`<div class="opties tegels">${it.kies2.getallen.map((g,i)=>`<button class="optie tegel" data-i="${i}" onclick="tikKies2(${i})">${g.t}</button>`).join('')}</div><p class="zacht klein">Tik twee getallen aan.</p>`;
+      break;
+    case 'nietbij':
+      h=vraag+`<div class="opties tegels twee">${it.nietbij.kaarten.map((k,i)=>`<button class="optie tegel" data-i="${i}" onclick="kiesOptie(${i})">${k}</button>`).join('')}</div>`;
+      break;
+    case 'vergelijk': { const g=it.vergelijk;
+      h=vraag+`<div class="vgl"><div class="vkaart"><span class="eyebrow">Links</span><b>${g.links}</b></div><div class="vkaart"><span class="eyebrow">Rechts</span><b>${g.rechts}</b></div></div><div class="opties tegels drie">${VGL_KEUZES.map((t,i)=>`<button class="optie tegel" data-i="${i}" onclick="kiesOptie(${i})">${t}</button>`).join('')}</div>`;
+      break; }
+    case 'cijfer':
+      h=vraag+`<div class="cijferblok">${it.cijfer.html}</div><p class="zacht klein">${it.cijfer.tip||'Vul elk vakje in.'}</p>`;
+      break;
     case 'v3':
       h=`<div class="vraag">${it.v3.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}<label class="label">Stap 1 · Schrijf kort hoe jij het aanpakt</label><textarea id="eigen" rows="3" placeholder="Mijn aanpak…"></textarea><div id="v3deel2" hidden></div>`;
       break;
@@ -170,6 +203,21 @@ function tekenKoppel(){
   Object.entries(Q.paar).forEach(([l,r],n)=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}"></i>`)}) });
 }
 
+// --- nieuwe vormen: kleuren, tikken op de getallenlijn, twee kiezen, cijferen ---
+const VGL_KEUZES=['Links is groter','Ze zijn even groot','Rechts is groter'];
+function tikKleur(i){ if(Q.klaar) return; Q.aan=Q.aan||[]; Q.aan=Q.aan.includes(i)?Q.aan.filter(x=>x!==i):Q.aan.concat([i]); $$('#kleurstrook .svak').forEach(b=>b.classList.toggle('aan',Q.aan.includes(+b.dataset.i))) }
+function zetLijnPunt(id,p){ const e=$('#'+id); if(!e) return; e.hidden=false; e.style.left=(100*Math.max(0,Math.min(1,p)))+'%' }
+function tikLijn(e){ if(Q.klaar) return; const l=$('#tlijn'); const r=l.getBoundingClientRect(); const p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)); const t=Q.it.tiklijn;
+  Q.tx=t.a+p*(t.b-t.a); zetLijnPunt('tpunt',p);
+  if(!Q.lijnSleep){ Q.lijnSleep=true; const mv=ev=>{ if(!Q.klaar&&(ev.buttons||ev.pointerType==='touch')) tikLijn(ev) }; l.addEventListener('pointermove',mv); try{ l.setPointerCapture(e.pointerId) }catch(x){} } }
+function tikLijnToets(e){ if(Q.klaar||!['ArrowLeft','ArrowRight'].includes(e.key)) return; e.preventDefault(); const t=Q.it.tiklijn, d=(t.b-t.a)/(t.n*4);
+  Q.tx=Math.max(t.a,Math.min(t.b,(Q.tx??(t.a+t.b)/2)+(e.key==='ArrowRight'?d:-d))); zetLijnPunt('tpunt',(Q.tx-t.a)/(t.b-t.a)) }
+function tikKies2(i){ if(Q.klaar) return; Q.k2=Q.k2||[]; if(Q.k2.includes(i)) Q.k2=Q.k2.filter(x=>x!==i); else { Q.k2.push(i); if(Q.k2.length>2) Q.k2.shift() }
+  $$('.tegel').forEach(b=>b.classList.toggle('kies',Q.k2.includes(+b.dataset.i))) }
+// cijferen: één vakje per cijfer (of per regel); na een cijfer door naar het volgende vakje
+function cvak(i,breed=false){ return `<input type="text" class="cvak${breed?' breed':''}" data-i="${i}" inputmode="numeric" autocomplete="off" ${breed?'':'maxlength="1"'} aria-label="Vakje ${i+1}" oninput="cvakVerder(this)">` }
+function cvakVerder(el){ if(el.classList.contains('breed')||el.value.length<1) return; const n=$(`.cvak[data-i="${+el.dataset.i+1}"]`); if(n&&!n.value) n.focus() }
+
 // is er iets ingevuld? (voordat Zeker/Gok werkt)
 function heeftAntwoord(){
   const it=Q.it;
@@ -181,6 +229,11 @@ function heeftAntwoord(){
     case 'volgorde': return (Q.volg||[]).length===it.stappen.length;
     case 'koppel': return Object.keys(Q.paar||{}).length===it.paren.length;
     case 'v3': return true;
+    case 'kleur': return (Q.aan||[]).length>0;
+    case 'tiklijn': return Q.tx!=null;
+    case 'kies2': return (Q.k2||[]).length===2;
+    case 'nietbij': case 'vergelijk': return Q.keuze!=null;
+    case 'cijfer': return $$('.cvak').every(x=>x.value.trim()!=='');
   }
   return true;
 }
@@ -188,7 +241,7 @@ const zelfde = (a,b,tol=1e-6) => typeof a==='number'&&typeof b==='number'&&Math.
 
 // nakijken → {goed, gegeven, juist, fb (html), misconceptie}
 function nakijk(){
-  const it=Q.it, ld=LD[it.ld]; const tol=typeof ld.tol==='function'?ld.tol(it.v):(ld.tol||1e-6); let goed=false, gegeven='', fb='', mis='';
+  const it=Q.it, ld=LD[it.ld]; const tol=typeof ld.tol==='function'?ld.tol(it.v):(ld.tol||1e-6); let goed=false, gegeven='', fb='', mis='', juistX=null;
   switch(it.vorm){
     case 'open': {
       const x=parseGetal($('#antw').value); gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
@@ -230,7 +283,30 @@ function nakijk(){
       $$('.kp.links').forEach(b=>{ const i=+b.dataset.i; b.classList.add(Q.paar[i]===i?'goed':'fout') });
       if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
       break; }
+    case 'kleur': { const k=it.kleur, n=(Q.aan||[]).length; goed=n===k.doel; gegeven=`${n} van de ${k.n} stukken`; juistX=`${k.doel} van de ${k.n} stukken`;
+      $('#kleurstrook').classList.add(goed?'goed':'fout'); if(!goed) fb=`Je kleurde ${n} van de ${k.n} stukken. ${k.uitleg}`; else fb=k.uitleg;
+      break; }
+    case 'tiklijn': { const t=it.tiklijn; goed=Math.abs(Q.tx-t.doel)<=t.tol+1e-9; gegeven='ongeveer '+nl(rondaf(Q.tx,t.dec??2)); juistX=t.doelTekst;
+      $('#tpunt').classList.add(goed?'goed':'fout'); if(!goed){ zetLijnPunt('tgoed',(t.doel-t.a)/(t.b-t.a)); fb=t.uitleg }
+      break; }
+    case 'kies2': { const k=it.kies2, g=Q.k2.map(i=>k.getallen[i]); const som=g[0].w+g[1].w; goed=Math.abs(som-k.doel)<1e-9;
+      gegeven=g.map(x=>x.t).join(' en '); juistX=k.paar.map(i=>k.getallen[i].t).join(' en ');
+      $$('.tegel').forEach(b=>{ const i=+b.dataset.i; if(k.paar.includes(i)) b.classList.add('goed'); else if(Q.k2.includes(i)) b.classList.add('fout') });
+      fb=goed?k.uitleg:`${g[0].t} + ${g[1].t} = ${k.toon(som)}. Dat is ${som>k.doel?'meer':'minder'} dan ${k.toon(k.doel)}. ${k.uitleg}`; if(!goed&&k.mis&&Math.abs(som-k.mis[0])<1e-9){ fb=`${g[0].t} + ${g[1].t} = ${k.toon(som)}. ${k.mis[1]} ${k.uitleg}`; mis='misconceptie' }
+      break; }
+    case 'nietbij': { const k=it.nietbij; goed=Q.keuze===k.fout; gegeven=String(k.kaarten[Q.keuze]).replace(/<[^>]+>/g,''); juistX=String(k.kaarten[k.fout]).replace(/<[^>]+>/g,'');
+      $$('.tegel').forEach(b=>{ const i=+b.dataset.i; if(i===k.fout) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') }); fb=k.uitleg;
+      break; }
+    case 'vergelijk': { const k=it.vergelijk; goed=Q.keuze===k.juist; gegeven=VGL_KEUZES[Q.keuze]; juistX=VGL_KEUZES[k.juist];
+      $$('.tegel').forEach(b=>{ const i=+b.dataset.i; if(i===k.juist) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') }); fb=k.reden;
+      break; }
+    case 'cijfer': { const k=it.cijfer, vak=$$('.cvak'); let eerste=-1;
+      vak.forEach(x=>{ const i=+x.dataset.i, ok=zelfde(parseGetal(x.value),k.velden[i].juist,1e-9); x.classList.add(ok?'goed':'fout'); if(!ok&&(eerste<0||i<eerste)) eerste=i });
+      goed=eerste<0; gegeven=vak.sort((a,b)=>a.dataset.i-b.dataset.i).map(x=>x.value).join(' '); juistX=k.juist;
+      if(!goed){ fb=`<b>Hier ging het mis:</b> ${k.velden[eerste].uitleg}`; mis=k.velden[eerste].mis||'' }
+      break; }
   }
+  if(juistX!=null) return {goed,gegeven,juist:juistX,fb,mis};
   const juist = it.vorm==='sab'?antwTekstVrij(it.sab.juist,it.sab.eenheid??it.eenheid):it.vorm==='faded2'?nl(it.stappen[it.leeg][1]):(it.vorm==='mc'||it.vorm==='faded1')?((it.vorm==='mc'?it.opties:it.check.opties).find(o=>o.goed).t.replace(/<[^>]+>/g,'')):(it.antw!=null?antwTekst(ld,it.v):'');
   return {goed,gegeven,juist,fb,mis};
 }
