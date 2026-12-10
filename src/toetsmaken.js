@@ -307,3 +307,7 @@ SCHERMEN.toetsWerkblad=function(){
     <div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="window.print()">Afdrukken</button></div></div><h2 class="sectie">Voorbeeld van de afdruk</h2></div>
    <div class="wb-print">${bladen||'<p class="wrap">Geen werkbladen nodig.</p>'}</div>`;
 };
+// Tijdens de toets kan een leerling niet weg via de terugknop van de browser of een ander scherm: dat telt als verlaten.
+{ const _go=go; go=function(naam,p){ const s=TM&&TM.sch;
+  if(s&&s.fase==='vraag'&&naam!=='toetsSchil'){ if(!s.pauze){ try{ tmBewaarAntw() }catch(e){} s.pauze=true; s.verlaten=(s.verlaten||0)+1; tmSessie() } naam='toetsSchil' }
+  return _go(naam,p) } }

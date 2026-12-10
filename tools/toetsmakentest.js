@@ -68,6 +68,8 @@ const FOTO=process.env.FOTO; const foto=async(p,n)=>{ if(FOTO) await p.screensho
   ok(await p.evaluate(()=>TM.digi.sessies[TM.sch.nr].pauze&&TM.digi.sessies[TM.sch.nr].verlaten===1),'juf ziet dat de leerling de toets verliet');
   await p.fill('#tmOnt','0000'); await p.click('button:has-text("Verder")'); ok(await p.evaluate(()=>TM.sch.pauze),'verkeerde ontgrendelcode: blijft op pauze');
   await p.fill('#tmOnt',await p.evaluate(()=>TM.digi.ontgrendel)); await p.click('button:has-text("Verder")'); ok(await p.evaluate(()=>!TM.sch.pauze&&TM.sch.i===1),'juf ontgrendelt: verder bij dezelfde vraag');
+  await p.evaluate(()=>go('home')); ok(await p.evaluate(()=>scherm==='toetsSchil'&&TM.sch.pauze&&TM.sch.verlaten===2),'ander scherm of terugknop tijdens de toets: pauze');
+  await p.fill('#tmOnt',await p.evaluate(()=>TM.digi.ontgrendel)); await p.click('button:has-text("Verder")');
   await p.evaluate(()=>tmNaar(TM.plan.length-1)); await p.click('button:has-text("Inleveren")'); await p.click('text=Toch inleveren'); await p.waitForTimeout(100);
   ok(await p.evaluate(()=>{ const s=TM.digi.sessies[TM.sch.nr]; return s.klaar&&s.s[0]===1&&s.s.slice(1).every(x=>x===null||x===0) }),'ingeleverd en automatisch nagekeken');
   ok(await p.evaluate(()=>!document.body.classList.contains('tm-schil-aan')),'na inleveren is de schil weer uit');
