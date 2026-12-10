@@ -10,7 +10,7 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
 } from './regels.js';
@@ -152,6 +152,8 @@ export function ouderHandler(deps) {
       case 'nieuwe_codes':  return nieuweCodes(deps, wie);
       case 'beheer_codes':  return beheerCodes(deps, wie, d);
       case 'beheer_vrij_account': return beheerVrijAccount(deps, wie, d);
+      case 'beheer_democode':     return beheerDemocode(deps, wie, d);
+      case 'beheer_democodes':    return beheerDemocodes(deps, wie);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -252,6 +254,45 @@ async function beheerVrijAccount(deps, wie, d) {
     [id, tot, schoonExtra(Object.keys(EXTRA), 'combi')]);
   await log(q, id, 'beheer_vrij_account', { door: wie.id, tot: +tot });
   return { accountcode: code, reservecode: reserve, tot: +tot };
+}
+// beheer: democode voor een school (promotiepakket, Sander 10-12). Werkt 30 dagen als koppelcode in elke app, op elk apparaat.
+// Achter de code: een gratis account zonder betaling; elk gekoppeld apparaat krijgt daarin een eigen proefleerling "Demo".
+// Alleen de hash van de code wordt bewaard: de code is maar één keer te zien, net als bij de schoolcodes.
+async function demoOpruimen(deps) {
+  const q = deps.db.q;
+  const oud = await q('select distinct ouder_id from prive.democodes where verloopt < $1', [deps.nu().toISOString()]);
+  for (const r of oud) { await q('delete from public.ouders where id = $1', [r.ouder_id]); await deps.verwijderGebruiker(r.ouder_id).catch(() => {}); }
+  return oud.length;
+}
+async function beheerDemocode(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  await rem(q, 'democode:' + wie.id, 30, 60);
+  const omschrijving = String(d.omschrijving || '').trim().slice(0, 40);
+  if (/[<>"&]/.test(omschrijving)) throw new Fout('Gebruik in de omschrijving geen < > " of &.');
+  await demoOpruimen(deps);
+  const tot = plusDagen(deps.nu(), DEMO_DAGEN);
+  const id = await deps.maakGebruiker(await accountInlog(nieuweAccountcode(deps.rnd)));   // niemand logt hiermee in: de accountcode wordt niet bewaard of getoond
+  await q('insert into public.ouders(id, proef_gebruikt) values ($1, true) on conflict do nothing', [id]);
+  // status opgezegd: de toegang stopt precies op de einddatum, zonder de gewone coulance van 7 dagen
+  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'combi', 'jaar', 'opgezegd', $2, $3)",
+    [id, tot, schoonExtra(Object.keys(EXTRA), 'combi')]);
+  let code, hash;
+  for (let i = 0; i < 5; i++) {
+    code = nieuweKoppelcode(deps.rnd); hash = await sha256(normaliseerKoppelcode(code));
+    const bezet = (await q('select 1 from prive.koppelcodes where hash = $1 union all select 1 from prive.democodes where code_hash = $1', [hash])).length;
+    if (!bezet) break;
+  }
+  await q('insert into prive.democodes(code_hash, ouder_id, omschrijving, verloopt) values ($1,$2,$3,$4)', [hash, id, omschrijving, tot.toISOString()]);
+  await log(q, id, 'beheer_democode', { door: wie.id, tot: +tot });
+  return { democode: code, tot: +tot, omschrijving };
+}
+async function beheerDemocodes(deps, wie) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const gewist = await demoOpruimen(deps);
+  const rijen = await q('select omschrijving, verloopt, gebruikt, aangemaakt from prive.democodes order by aangemaakt desc limit 200');
+  return { gewist, codes: rijen.map(r => ({ omschrijving: r.omschrijving, tot: +new Date(r.verloopt), gebruikt: r.gebruikt, aangemaakt: +new Date(r.aangemaakt) })) };
 }
 async function beheerCodes(deps, wie, d) {
   const q = deps.db.q;
@@ -802,9 +843,11 @@ async function aantalApparaten(q, kind, app) {
 }
 async function koppel(deps, req, app, d) {
   const q = deps.db.q, code = normaliseerKoppelcode(d.code);
-  await rem(q, 'koppel:' + ip(req), 10, 15);
-  await rem(q, 'koppel:alle', 2000, 15);
-  if (code.length !== 8) throw new Fout('Deze koppelcode klopt niet.');
+  // alleen mislukte pogingen tellen: zo kan een heel team achter één school-IP met een democode koppelen
+  await remVol(q, 'koppel:' + ip(req), 10, 15);
+  await remVol(q, 'koppel:alle', 2000, 15);
+  const mis = async () => { await noteer(q, 'koppel:' + ip(req)); await noteer(q, 'koppel:alle'); };
+  if (code.length !== 8) { await mis(); throw new Fout('Deze koppelcode klopt niet.'); }
   const hash = await sha256(code), token = nieuwToken(deps.rnd);
   const r = await deps.db.tx(async q => {
     const k = (await q(`update prive.koppelcodes set gebruikt = now()
@@ -815,6 +858,9 @@ async function koppel(deps, req, app, d) {
     return k;
   });
   if (!r) {
+    const demo = await demoKoppel(deps, app, hash, token);
+    if (demo) return demo;
+    await mis();
     // een geldige code voor een andere app: zeg dat, want elke app heeft een eigen code
     const ander = (await q('select app from prive.koppelcodes where hash = $1 and app <> $2 and gebruikt is null and verloopt > now()', [hash, app]))[0];
     if (ander && APPNAAM_APPARAAT[ander.app]) throw new Fout(`Deze code is voor ${APPNAAM_APPARAAT[ander.app]}. Elke app heeft een eigen code: klik in het ouderportaal bij ${APPNAAM_APPARAAT[app]} op "Koppel apparaat".`);
@@ -824,6 +870,19 @@ async function koppel(deps, req, app, d) {
   const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
   await log(q, null, 'gekoppeld', { app });
   return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), steun: steunVan(kind), sv: 1 };
+}
+
+// democode van een school: elk apparaat krijgt een eigen proefleerling "Demo" in het demo-account, in elk vak
+async function demoKoppel(deps, app, hash, token) {
+  return deps.db.tx(async q => {
+    const dc = (await q('update prive.democodes set gebruikt = gebruikt + 1 where code_hash = $1 and verloopt > $2 and gebruikt < $3 returning ouder_id',
+      [hash, deps.nu().toISOString(), MAX_DEMO_APPARATEN]))[0];
+    if (!dc) return null;
+    const kind = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Demo', 'groep 6') returning id, bijnaam as naam, groep, leessteun, rekensteun", [dc.ouder_id]))[0];
+    await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [kind.id, await sha256(token), APPNAAM_APPARAAT[app]]);
+    await log(q, null, 'gekoppeld_demo', { app });
+    return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: null, toegang: await toegangOuder(q, deps, dc.ouder_id, app), steun: steunVan(kind), demo: true, sv: 1 };
+  });
 }
 
 // Dyslexie- en dyscalculiemodus: twee neutrale schakelaars die de ouder in het portaal zet (geen reden, geen verklaring).
