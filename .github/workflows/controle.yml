@@ -23,6 +23,8 @@ jobs:
           node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
+      - name: Kwaliteitsregels Toets maken
+        run: node tools/toetskwaliteittest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Alle opgaven (inhoud, realisme en taal)
@@ -65,6 +67,7 @@ jobs:
           node tools/installtest.js
           node tools/xsstest.js
           node tools/werkbladtest.js
+          node tools/toetsmakentest.js
           node tools/contacttest.js
           node tools/voorpaginatest.js
           node tools/terugtest.js
