@@ -42,6 +42,19 @@ export function nieuweInlogcode(rnd = crypto.getRandomValues.bind(crypto)) {
   for (let i = 0; s.length < 10; i++) { if (i >= b.length) return nieuweInlogcode(rnd); if (b[i] < 248) s += ALFABET[b[i] % 31]; }
   return s.slice(0, 5) + '-' + s.slice(5);   // ±49 bits; met de rem op pogingen niet te raden
 }
+// maandag van de week waarin 'nu' valt, in Nederlandse tijd (jjjj-mm-dd)
+export function maandagNL(nu) { const d = new Date(vandaagNL(nu) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); }
+const DATUM = /^\d{4}-\d{2}-\d{2}$/;
+// ijkmomenten die de school zelf kiest; zonder keuze: begin, midden en eind van het schooljaar
+export function schoneIjkmomenten(lijst) {
+  if (!Array.isArray(lijst)) return [];
+  return lijst.slice(0, 8).map(m => ({ titel: String((m && m.titel) || '').replace(/[<>"&]/g, '').trim().slice(0, 40), datum: String((m && m.datum) || '') }))
+    .filter(m => m.titel && DATUM.test(m.datum) && !isNaN(new Date(m.datum + 'T12:00:00Z'))).sort((a, b) => a.datum.localeCompare(b.datum));
+}
+export function standaardIjkmomenten(nu) {
+  const d = new Date(nu), j = d.getUTCMonth() >= 7 ? d.getUTCFullYear() : d.getUTCFullYear() - 1;
+  return [{ titel: 'Begin schooljaar', datum: j + '-09-15' }, { titel: 'Midden schooljaar', datum: (j + 1) + '-02-01' }, { titel: 'Eind schooljaar', datum: (j + 1) + '-06-15' }];
+}
 const vandaagNL = nu => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(nu);
 const tekst = (x, max = 200) => String(x == null ? '' : x).replace(/[<>"&'`\\]/g, '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 const isUuid = x => typeof x === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
@@ -222,7 +235,13 @@ async function syncLeerling(deps, app, d) {
     }
     // leerlingdossier: de kleine samenvatting van dit vak (alleen getallen) voor het overzicht van alle vakken
     const vak = schoonVak(d.vak);
-    if (vak) await q('update public.leerling_voortgang set vak = $3 where leerling_id = $1 and app = $2', [a.id, app, JSON.stringify(vak)]);
+    if (vak) {
+      await q('update public.leerling_voortgang set vak = $3 where leerling_id = $1 and app = $2', [a.id, app, JSON.stringify(vak)]);
+      // momentopname van deze week (voor het weekrapport, het vierwekenrapport en de ijkmomenten)
+      await q(`insert into public.leerling_week(leerling_id, app, week, n, p, od) values ($1,$2,$3,$4,$5,$6)
+               on conflict (leerling_id, app, week) do update set n = excluded.n, p = excluded.p, od = excluded.od`,
+        [a.id, app, maandagNL(deps.nu()), vak.n, vak.p || 0, vak.od || 0]);
+    }
     const verwerkt = [];
     for (const e of events) {
       if (!e || typeof e !== 'object' || typeof e.eid !== 'string' || e.eid.length > 64) continue;
@@ -718,6 +737,7 @@ async function codeActie(ctx, d) {
     case 'itemanalyse':  return { sjablonen: [], min: 30 };   // kwaliteitscontrole per sjabloon: alleen op de eigen server van Op Niveau
     case 'dossier':      return dossierKlas(ctx, d);
     case 'kwaliteit':    if (docent) break; return kwaliteit(ctx, s);
+    case 'ijkmomenten':  if (docent) break; return zetIjkmomenten(ctx, s, d);
     case 'export':       if (docent) break; return exporteer(ctx, d);
     case 'klasinstelling': if (!docent) break; return klasinstelling(ctx, d);
     case 'codes':        if (!docent) break; return codesVanKlas(ctx, s);
@@ -730,7 +750,7 @@ async function codeActie(ctx, d) {
 // Leerlingdossier voor de leerkracht: per leerling(nummer) alle vakken naast elkaar, uit de kleine samenvatting per vak.
 // Docentcode: alleen de eigen groep. Kwaliteitscode: alle groepen van de school. Geen namen (die staan niet op de server).
 async function dossierKlas(ctx, d) {
-  const { klassen } = await zichtbareKlassen(ctx, null);
+  const { school: sch, klassen } = await zichtbareKlassen(ctx, null);
   const gekozen = d.klas ? klassen.filter(k => k.naam === d.klas) : klassen;
   const ids = gekozen.map(k => k.id);
   const rijen = ids.length ? await ctx.q(`select l.id, l.nummer, l.klas_id, v.app, v.vak, v.bijgewerkt
@@ -742,7 +762,28 @@ async function dossierKlas(ctx, d) {
     if (!per.has(r.id)) per.set(r.id, { nummer: r.nummer, klas: klasNaam[r.klas_id], vakken: {} });
     if (r.app && r.vak) per.get(r.id).vakken[r.app] = Object.assign({}, r.vak, { t: +new Date(r.bijgewerkt) });
   }
-  return { klassen: klassen.map(k => k.naam), leerlingen: [...per.values()], sv: 1 };
+  const s = (await ctx.q('select ijkmomenten from public.scholen where id = $1', [sch.id]))[0];
+  const eigen = schoneIjkmomenten(s && s.ijkmomenten), ijk = eigen.length ? eigen : standaardIjkmomenten(+ctx.deps.nu());
+  // momentopnamen: per gevraagde week (maandag) de laatste stand op of vóór die week, per leerling en vak;
+  // de weken van de ijkmomenten die al voorbij zijn komen er vanzelf bij
+  const nuWk = maandagNL(ctx.deps.nu());
+  const ijkWeken = ijk.map(m => maandagNL(new Date(m.datum + 'T12:00:00Z'))).filter(w => w <= nuWk);
+  const weken = [...new Set((Array.isArray(d.weken) ? d.weken : []).map(String).filter(w => DATUM.test(w)).slice(0, 24).concat(ijkWeken))].sort();
+  if (weken.length && ids.length) {
+    const hist = await ctx.q(`select w.wk::text wk, s.leerling_id, s.app, s.n, s.p, s.od from unnest($2::date[]) w(wk)
+        cross join lateral (select distinct on (lw.leerling_id, lw.app) lw.leerling_id, lw.app, lw.n, lw.p, lw.od
+          from public.leerling_week lw join public.leerlingen l on l.id = lw.leerling_id
+          where l.klas_id = any($1::uuid[]) and lw.week <= w.wk order by lw.leerling_id, lw.app, lw.week desc) s`, [ids, weken]);
+    for (const r of hist) { const l = per.get(r.leerling_id); if (!l) continue;
+      const wk = String(r.wk).slice(0, 10); (l.hist = l.hist || {})[wk] = l.hist[wk] || {}; l.hist[wk][r.app] = [r.n, r.p, r.od]; }
+  }
+  return { klassen: klassen.map(k => k.naam), leerlingen: [...per.values()], week: nuWk, ijkmomenten: ijk, ijkEigen: !!eigen.length, sv: 2 };
+}
+// de schoolleiding (kwaliteitscode) kiest de ijkmomenten van de school
+async function zetIjkmomenten(ctx, s, d) {
+  const ijk = schoneIjkmomenten(d.ijkmomenten);
+  await ctx.q('update public.scholen set ijkmomenten = $2 where id = $1', [s.id, JSON.stringify(ijk)]);
+  return { ijkmomenten: ijk.length ? ijk : standaardIjkmomenten(+ctx.deps.nu()), ijkEigen: !!ijk.length };
 }
 // kaartjes: de codes zelf staan niet op de server (alleen de hash). De leerkracht ziet welke nummers in gebruik zijn.
 async function codesVanKlas(ctx, s) {

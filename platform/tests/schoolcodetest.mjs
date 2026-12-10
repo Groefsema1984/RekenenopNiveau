@@ -2,7 +2,7 @@
 // en het kwaliteitsdashboard. Echte Postgres (PGlite) met de echte migraties en de echte serverlogica.
 // Draaien: npm install --no-save @electric-sql/pglite@0.2.17 && node platform/tests/schoolcodetest.mjs
 import { maakDb } from './testdb.mjs';
-import { schoolHandler, MIN_GROEP } from '../supabase/functions/_shared/school.js';
+import { schoolHandler, MIN_GROEP, maandagNL } from '../supabase/functions/_shared/school.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -125,6 +125,20 @@ const KCODE2 = r.kwaliteitscode;
   ok(!JSON.stringify(x).includes('Piet') && !('naam' in nr6), 'dossier zonder namen');
   x = await roep({ actie: 'dossier', kwaliteitscode: KCODE2 });
   ok(x.ok && x.klassen.length === 2 && x.leerlingen.some(l => l.klas === 'Groep 6A'), 'dossier met kwaliteitscode: alle groepen');
+  // momentopnamen per week + ijkmomenten
+  const wk = maandagNL(NU);
+  const vorig = new Date(wk + 'T12:00:00Z'); vorig.setUTCDate(vorig.getUTCDate() - 7);
+  const vw = vorig.toISOString().slice(0, 10);
+  ok(new Date(wk + 'T12:00:00Z').getUTCDay() === 1, 'week begint op maandag');
+  x = await roep({ actie: 'dossier', docentcode: G5.docentcode, weken: [vw, wk, 'onzin'] });
+  const h6 = (x.leerlingen || []).find(l => l.nummer === 6).hist || {};
+  ok(x.week === wk && h6[wk] && h6[wk].rekenen[0] === 6 && h6[wk].rekenen[1] === 55 && !h6[vw], 'momentopname van deze week, niets in de week ervoor');
+  ok(x.ijkmomenten.length === 3 && !x.ijkEigen, 'zonder keuze: drie standaard-ijkmomenten');
+  ok((await roep({ actie: 'ijkmomenten', docentcode: G5.docentcode, ijkmomenten: [] })).http === 403, 'leerkracht kan ijkmomenten niet wijzigen');
+  x = await roep({ actie: 'ijkmomenten', kwaliteitscode: KCODE2, ijkmomenten: [{ titel: 'Na de herfst<b>', datum: '2026-11-02' }, { titel: 'Start', datum: '2026-09-07' }, { titel: 'Fout', datum: '2026-13-45' }] });
+  ok(x.ok && x.ijkEigen && x.ijkmomenten.length === 2 && x.ijkmomenten[0].titel === 'Start' && x.ijkmomenten[1].titel === 'Na de herfstb', 'schoolleiding kiest ijkmomenten (opgeschoond, op volgorde)');
+  x = await roep({ actie: 'dossier', docentcode: G5.docentcode });
+  ok(x.ijkEigen && x.ijkmomenten.length === 2, 'leerkracht ziet de ijkmomenten van de school');
 }
 // ---------- rem op raden ----------
 let laatste;

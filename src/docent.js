@@ -30,6 +30,10 @@ function docentDemo(){
     L.push({'Leerling-ID':`G${g}-${nr}`,'Naam':`Groep ${g} nr ${nr}`,'Klas':k,'Herstelcode':`${SCHOOL||'KU'}-${kc()}-${kc()}`,'Laatst gezien':Date.now()-Math.floor(rnd()*6)*864e5-Math.floor(rnd()*8)*36e5,'Huidig niveau':niv,'Hoogst ontgrendeld':niv,
       'Oefentijd totaal (min)':Math.round(60+rnd()*400),'Oefentijd deze week (min)':Math.round(rnd()*75),'Opgaven gemaakt':Math.round(40+rnd()*700),'Getallen %':pc(),'Verhoudingen %':pc(),'Meten en meetkunde %':pc(),'Verbanden %':pc(),
       'Open fouten':Math.round(rnd()*12),'Zeker én fout (open)':Math.round(rnd()*4),'Toetsen geslaagd':Math.round(rnd()*2),Signalen:sig}); const l=L[L.length-1], ie=demoIep(l); if(ie.length) l.IEP=ie[ie.length-1] } });
+  // Verzonnen dossier voor de demo: Rekenen volgt het niveau hierboven, Taal en Begrijpend lezen liggen er een beetje omheen.
+  const vakDemo=(n0)=>({n:Math.max(1,Math.min(8,n0)),p:Math.round(rnd()*95),od:Math.round(3+rnd()*30)});
+  DOC.dossier={klassen:kl,leerlingen:L.map(l=>{ const g=+l.Klas.split(' ')[1], niv=l['Huidig niveau'], v={rekenen:vakDemo(niv),taal:vakDemo(niv+Math.round((rnd()-.5)*2)),lezen:vakDemo(g-2+Math.round((rnd()-.6)*2))};
+    if(g>=5&&rnd()<.6) v.engels=vakDemo(g-4+Math.round(rnd())); if(rnd()<.5) v.topo=vakDemo(g-2); return {nummer:+l['Leerling-ID'].slice(-2),klas:l.Klas,vakken:v} })}; demoHist(DOC.dossier);
   DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; go('docent');
 }
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -81,7 +85,7 @@ function docentLokaal(){
   if(!S||!S.naam){ melding('Er staat geen leerling op dit apparaat.'); return }
   const r={'Leerling-ID':S.id,'Naam':S.naam,'Klas':S.klas,'Herstelcode':S.code,'Laatst gezien':S.upd,'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':Math.round(S.tijd/60),'Oefentijd deze week (min)':Math.round((S.week[weekId()]||0)/60),'Opgaven gemaakt':S.aantal,
     'Getallen %':domB(S.niv,'G'),'Verhoudingen %':domB(S.niv,'V'),'Meten en meetkunde %':domB(S.niv,'M'),'Verbanden %':domB(S.niv,'B'),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas).length};
-  DOC.data={klassen:KLASSEN,leerlingen:[r],topfouten:[],klasinst:{},lokaal:true}; go('docent');
+  DOC.data={klassen:KLASSEN,leerlingen:[r],topfouten:[],klasinst:{},lokaal:true}; DOC.dossier=null; go('docent');
 }
 async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent'); laadDossier() }catch(e){ melding(esc(e.message)) } }
 
@@ -116,7 +120,7 @@ SCHERMEN.docent=function(){
 const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap']];
 async function laadDossier(){
   if(!DOC.code||!DOC.data||DOC.data.lokaal||DOC.data.demo||!serverModus()) return;
-  try{ DOC.dossier=await api('dossier',{docentcode:DOC.code}); const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml() }catch(e){}
+  try{ DOC.dossier=await api('dossier',{docentcode:DOC.code,weken:rapportWeken()}); const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml() }catch(e){}
 }
 function dossierHtml(){
   const d=DOC.dossier; if(!d||!Array.isArray(d.leerlingen)) return '<div id="dossierKaart"></div>';
@@ -124,12 +128,67 @@ function dossierHtml(){
   const vk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.vakken&&l.vakken[id]));
   if(!vk.length) return '<div id="dossierKaart"></div>';
   const cel=v=>v&&v.n?`<td><b>${v.n}</b> <span class="zacht klein">${v.n<12?(v.p||0)+'%':''}</span></td>`:'<td class="zacht">–</td>';
-  return `<div id="dossierKaart"><h2 class="sectie">Alle vakken${DOC.klas?' in '+esc(DOC.klas):''}</h2>
+  return `<div id="dossierKaart">${groepsoverzichtHtml(ll)}${rapportenKaartHtml()}<h2 class="sectie">Alle vakken${DOC.klas?' in '+esc(DOC.klas):''}</h2>
     <p class="zacht klein">Per leerling het niveau in elk vak van Op Niveau en hoe ver de leerling op weg is naar het volgende niveau. Een streepje: in dat vak nog niet geoefend.</p>
     <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen</th></tr></thead><tbody>
     ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l.vakken[id])).join('')}<td>${Math.max(0,...Object.values(l.vakken||{}).map(v=>v.od||0))||'–'}</td></tr>`).join('')}
     </tbody></table></div></div>`;
 }
+// ---------- groepsoverzicht: grafieken per groep voor Algemeen, Rekenen, Taal en Begrijpend lezen ----------
+// Waarde van een leerling in een vak = niveau + deel op weg naar het volgende niveau (niveau 4, 50% = 4,5).
+// Algemeen = gemiddelde van Rekenen, Taal en Begrijpend lezen (alleen de vakken waarin de leerling oefent).
+// Groep 3 hoort bij niveau 1, groep 8 bij niveau 6: dat is het streepje in de grafieken.
+const GR_VAKKEN=[['alg','Algemeen'],['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen']];
+const grGroep=k=>{ const m=String(k||'').match(/\d+/); return m?+m[0]:0 };
+const grVerwacht=k=>{ const g=grGroep(k); return g>=3&&g<=8?g-2:null };
+const grWaarde=v=>v&&v.n?Math.min(12,v.n+(v.n<12?Math.max(0,Math.min(99,+v.p||0))/100:0)):null;
+function grLeerling(l,id){ const vk=l.vakken||{};
+  if(id!=='alg') return grWaarde(vk[id]);
+  const w=['rekenen','taal','lezen'].map(v=>grWaarde(vk[v])).filter(x=>x!=null); return w.length?w.reduce((a,b)=>a+b,0)/w.length:null }
+const grGem=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function grBalk(x,y,w,h){ if(w<=0) return ''; const r=Math.min(4,w,h/2); return `<path d="M${x} ${y}h${w-r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 -${r} ${r}h-${w-r}z" fill="var(--knop)"/>` }
+// Liggende balken: per groep het gemiddelde niveau, streepje = niveau van de groep.
+function grPerGroepSvg(rijen,max){
+  const L=64,R=36,W=320,bh=14,rh=28,top=6,H=top+rijen.length*rh+22, sx=v=>L+(W-L-R)*v/max;
+  let g=''; for(let n=0;n<=max;n++){ g+=`<line x1="${sx(n)}" x2="${sx(n)}" y1="${top}" y2="${H-20}" stroke="var(--lijn)" stroke-width="1"/>`+(n%1===0&&(max<=8||n%2===0)?`<text x="${sx(n)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--zacht)">${n}</text>`:'') }
+  rijen.forEach((r,i)=>{ const y=top+i*rh+(rh-bh)/2;
+    g+=`<text x="${L-8}" y="${y+bh-3}" text-anchor="end" font-size="12" fill="var(--ink)">${esc(r.naam)}</text>`;
+    if(r.gem!=null){ g+=grBalk(sx(0),y,sx(r.gem)-sx(0),bh)+`<text x="${sx(r.gem)+5}" y="${y+bh-3}" font-size="12" font-weight="700" fill="var(--ink)">${nl(r.gem,1)}</text>` }
+    else g+=`<text x="${sx(0)+4}" y="${y+bh-3}" font-size="11" fill="var(--zacht)">nog geen gegevens</text>`;
+    if(r.verw!=null) g+=`<line x1="${sx(r.verw)}" x2="${sx(r.verw)}" y1="${y-4}" y2="${y+bh+4}" stroke="var(--ink)" stroke-width="2"/>`;
+    g+=`<rect x="0" y="${top+i*rh}" width="${W}" height="${rh}" fill="transparent"><title>${esc(r.naam)}: ${r.gem!=null?'gemiddeld niveau '+nl(r.gem,1)+' ('+r.n+' leerlingen)':'nog geen gegevens'}${r.verw!=null?' · hoort bij niveau '+r.verw:''}${r.op!=null?' · '+r.op+'% op of boven het niveau van de groep':''}</title></rect>` });
+  return `<svg class="grafiek" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gemiddeld niveau per groep">${g}</svg>` }
+// Staafjes: hoeveel leerlingen op elk niveau zitten, met een merkteken bij het niveau van de groep.
+function grVerdelingSvg(tel,max,verw){
+  const L=8,W=320,top=16,H=150,bodem=H-24,bw=Math.min(24,(W-2*L)/max-6), sx=n=>L+(W-2*L)*(n-.5)/max, hoogste=Math.max(1,...tel);
+  let g=`<line x1="${L}" x2="${W-L}" y1="${bodem}" y2="${bodem}" stroke="var(--lijn)" stroke-width="1"/>`;
+  for(let n=1;n<=max;n++){ const c=tel[n-1]||0, h=(bodem-top)*c/hoogste, x=sx(n)-bw/2, r=Math.min(4,h/2,bw/2);
+    if(c) g+=`<path d="M${x} ${bodem}v-${h-r}a${r} ${r} 0 0 1 ${r} -${r}h${bw-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-r}z" fill="var(--knop)"/><text x="${sx(n)}" y="${bodem-h-4}" text-anchor="middle" font-size="11" fill="var(--ink)">${c}</text>`;
+    g+=`<text x="${sx(n)}" y="${H-8}" text-anchor="middle" font-size="11" ${n===verw?'font-weight="800" fill="var(--ink)"':'fill="var(--zacht)"'}>${n}</text>`;
+    g+=`<rect x="${sx(n)-(W-2*L)/max/2}" y="0" width="${(W-2*L)/max}" height="${H}" fill="transparent"><title>Niveau ${n}: ${c} ${c===1?'leerling':'leerlingen'}${n===verw?' · niveau van de groep':''}</title></rect>` }
+  if(verw) g+=`<line x1="${sx(verw)-12}" x2="${sx(verw)+12}" y1="${H-1}" y2="${H-1}" stroke="var(--ink)" stroke-width="2"/>`;
+  return `<svg class="grafiek" viewBox="0 0 ${W} ${H}" role="img" aria-label="Leerlingen per niveau">${g}</svg>` }
+function groepsoverzichtHtml(ll){
+  const vk=GR_VAKKEN.filter(([id])=>ll.some(l=>grLeerling(l,id)!=null)); if(!vk.length) return '';
+  const klassen=[...new Set(ll.map(l=>l.klas))].sort((a,b)=>grGroep(a)-grGroep(b)||String(a).localeCompare(String(b)));
+  const opNiv=(rij,id)=>{ const m=rij.filter(l=>grVerwacht(l.klas)!=null&&grLeerling(l,id)!=null); return m.length?Math.round(100*m.filter(l=>grLeerling(l,id)>=grVerwacht(l.klas)).length/m.length):null };
+  const tegels=vk.map(([id,naam])=>{ const w=ll.map(l=>grLeerling(l,id)).filter(x=>x!=null), op=opNiv(ll,id);
+    return `<div><small>${esc(naam)}</small><span class="getal">${nl(grGem(w),1)}</span><span class="klein zacht">${op!=null?op+'% op of boven groepsniveau':w.length+' leerlingen'}</span></div>` }).join('');
+  const max=Math.max(6,...ll.flatMap(l=>vk.map(([id])=>Math.ceil(grLeerling(l,id)||0))),...klassen.map(k=>(grVerwacht(k)||0)+1));
+  let panelen;
+  if(klassen.length>1){
+    panelen=vk.map(([id,naam])=>{ const rijen=klassen.map(k=>{ const m=ll.filter(l=>l.klas===k), w=m.map(l=>grLeerling(l,id)).filter(x=>x!=null); return {naam:k,gem:grGem(w),n:w.length,verw:grVerwacht(k),op:opNiv(m,id)} });
+      return `<div class="kaart grpaneel"><h3>${esc(naam)}</h3>${grPerGroepSvg(rijen,max)}</div>` }).join('');
+  } else {
+    const verw=grVerwacht(klassen[0]);
+    panelen=vk.map(([id,naam])=>{ const tel=Array(max).fill(0); ll.forEach(l=>{ const w=grLeerling(l,id); if(w!=null) tel[Math.min(max,Math.max(1,Math.floor(w)))-1]++ });
+      return `<div class="kaart grpaneel"><h3>${esc(naam)}</h3>${grVerdelingSvg(tel,max,verw)}</div>` }).join('');
+  }
+  const uitleg=klassen.length>1?'Per groep het gemiddelde niveau. Het zwarte streepje is het niveau dat bij de groep hoort (groep 3 = niveau 1, groep 8 = niveau 6). Ga met de muis over een balk voor de details.':'Hoeveel leerlingen op elk niveau zitten. Het onderstreepte niveau hoort bij de groep (groep 3 = niveau 1, groep 8 = niveau 6). Ga met de muis over een staaf voor de details.';
+  return `<div id="grOverzicht"><h2 class="sectie">Groepsoverzicht${DOC.klas?' '+esc(DOC.klas):''}</h2>
+    <div class="statstrook grtegels">${tegels}</div>
+    <p class="zacht klein">${uitleg} Algemeen is het gemiddelde van Rekenen, Taal en Begrijpend lezen. Een niveau met een deel erachter (4,5) betekent: niveau 4 en halverwege op weg naar niveau 5.</p>
+    <div class="grpanelen">${panelen}</div></div>` }
 // ---------- signalen: wie oefent niet, wie zit vast, wie klikt zonder te lezen ----------
 function signalenVan(l){ const s=[]; const laatst=+l['Laatst gezien']||0;
   if(laatst&&Date.now()-laatst>7*DAG) s.push({k:'stil',t:`${Math.floor((Date.now()-laatst)/DAG)} dagen niet geoefend`});
