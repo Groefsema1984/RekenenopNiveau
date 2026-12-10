@@ -496,11 +496,77 @@ const FILMS = [
   { zeg: 'Nu jij! Een fles bevat anderhalve liter. Hoeveel milliliter is dat?', doe: "bord(); tekst('p','🍾',640,120,90); tabel('t',['liter','ml'],[['1','1000'],['1½','?']],640,300)", denk: true },
   { zeg: 'Vijftienhonderd milliliter! Duizend plus vijfhonderd.', doe: "zetCel('t',1,1,'1500')" },
 ]},
+{ id: 'b3-titel-plaatje', vak: 'lezen', groep: 3, oefen: 'lezen', titel: 'Kijk eerst naar titel en plaatje', stappen: [
+  { zeg: 'Hoi! Vandaag leer je wat je doet voordat je gaat lezen.', doe: "titel('Eerst kijken, dan lezen','Groep 3 en 4')" },
+  { zeg: 'Kijk eerst naar de titel. Deze titel is: De kat in de boom.', doe: "bord(); tekst('t','De kat in de boom',640,110,60)" },
+  { zeg: 'Kijk dan naar het plaatje. Je ziet een kat en een boom.', doe: "tekst('p','🐈 🌳',640,280,120)" },
+  { zeg: 'Denk nu: waar gaat het verhaal over? Misschien zit de kat vast in de boom.', doe: "tekst('s','Waar gaat het over?',640,450,48)" },
+  { zeg: 'Zo weet je al een beetje wat je gaat lezen. Dan begrijp je het verhaal beter.', doe: "" },
+  { zeg: 'Nu jij! De titel is: Een dag aan zee. Waar speelt dit verhaal?', doe: "bord(); tekst('t','Een dag aan zee',640,110,60); tekst('p','🏖️ 🌊',640,280,120)", denk: true },
+  { zeg: 'Aan zee, op het strand! Dat zie je aan de titel en aan het plaatje.', doe: "licht('t'); setTimeout(()=>licht('p'),1500)" },
+]},
+{ id: 'b4-wie-wat-waar', vak: 'lezen', groep: 4, oefen: 'lezen', titel: 'Wie, wat en waar', stappen: [
+  { zeg: 'Hoi! Vandaag leer je vragen stellen bij een tekst: wie, wat en waar.', doe: "titel('Wie, wat, waar?','Groep 4')" },
+  { zeg: 'Lees mee. Sem gaat naar het park. Hij speelt met zijn hond Max. Ze rennen over het gras.', doe: "bord(); lees('l','{Sem} gaat naar {het park}. Hij speelt met zijn hond {Max}. Ze {rennen over het gras}.',640,220)" },
+  { zeg: 'Wie zijn er in het verhaal? Sem en zijn hond Max.', doe: "onderstreep('l-0','l-2'); tekst('a','Wie? Sem en Max',640,440,44)" },
+  { zeg: 'Waar zijn ze? In het park.', doe: "onderstreep('l-1'); tekst('b','Waar? In het park',640,510,44)" },
+  { zeg: 'Nu jij! Wat doen Sem en Max?', doe: "weg('a','b')", denk: true },
+  { zeg: 'Ze rennen over het gras! Dat staat in de laatste zin.', doe: "onderstreep('l-3'); tekst('a','Wat? Ze rennen over het gras',640,460,44)" },
+]},
+{ id: 'b5-verwijswoorden', vak: 'lezen', groep: 5, oefen: 'verwijswoorden', titel: 'Verwijswoorden', stappen: [
+  { zeg: 'Hoi! Vandaag leer je wat verwijswoorden zijn.', doe: "titel('Verwijswoorden','Groep 5')" },
+  { zeg: 'Lees mee. Lisa heeft een nieuwe fiets. Ze vindt hem heel mooi.', doe: "bord(); lees('l','{Lisa} heeft een nieuwe {fiets}. {Ze} vindt {hem} heel mooi.',640,220)" },
+  { zeg: 'Ze en hem zijn verwijswoorden. Ze wijzen terug naar iets wat al eerder in de tekst stond.', doe: "onderstreep('l-2','l-3')" },
+  { zeg: 'Wie is ze? Dat is Lisa. En wat is hem? Dat is de fiets.', doe: "licht('l-0'); setTimeout(()=>licht('l-1'),2500); tekst('s','ze = Lisa      hem = de fiets',640,450,44)" },
+  { zeg: 'Nu jij! Tom en Ali bouwen een hut. Zij werken de hele middag. Wie zijn zij?', doe: "bord(); lees('l','{Tom en Ali} bouwen een hut. {Zij} werken de hele middag.',640,220)", denk: true },
+  { zeg: 'Tom en Ali! Zij wijst terug naar Tom en Ali.', doe: "onderstreep('l-1'); licht('l-0'); tekst('s','zij = Tom en Ali',640,450,44)" },
+]},
+{ id: 'b5-moeilijk-woord', vak: 'lezen', groep: 5, oefen: 'moeilijke woorden', titel: 'Een moeilijk woord snappen', stappen: [
+  { zeg: 'Hoi! Vandaag leer je wat je doet bij een moeilijk woord.', doe: "titel('Een moeilijk woord','Groep 5')" },
+  { zeg: 'Lees mee. De hond was uitgeput. Hij had de hele dag gerend en viel meteen in slaap.', doe: "bord(); lees('l','De hond was {uitgeput}. {Hij had de hele dag gerend} en {viel meteen in slaap}.',640,220)" },
+  { zeg: 'Ken je het woord uitgeput niet? Lees dan verder. De zinnen eromheen helpen je.', doe: "onderstreep('l-0')" },
+  { zeg: 'De hond had de hele dag gerend. En hij viel meteen in slaap. Dan is uitgeput: heel erg moe.', doe: "licht('l-1'); setTimeout(()=>licht('l-2'),2500); tekst('s','uitgeput = heel erg moe',640,450,44)" },
+  { zeg: 'Nu jij! De taart was verrukkelijk. Iedereen wilde nog een stuk. Wat betekent verrukkelijk?', doe: "bord(); lees('l','De taart was {verrukkelijk}. {Iedereen wilde nog een stuk}.',640,220)", denk: true },
+  { zeg: 'Heel erg lekker! Iedereen wilde nog een stuk. Dan was de taart dus heel lekker.', doe: "onderstreep('l-0'); licht('l-1'); tekst('s','verrukkelijk = heel erg lekker',640,450,44)" },
+]},
+{ id: 'b6-signaalwoorden', vak: 'lezen', groep: 6, oefen: 'signaalwoorden', titel: 'Signaalwoorden', stappen: [
+  { zeg: 'Hoi! Vandaag leer je signaalwoorden.', doe: "titel('Signaalwoorden','Groep 6')" },
+  { zeg: 'Een signaalwoord laat zien hoe zinnen bij elkaar horen. Het is een soort verkeersbord in de tekst.', doe: "bord(); tekst('p','🚦',640,130,90)" },
+  { zeg: 'Lees mee. Ik wilde buiten spelen, maar het regende. Maar laat een tegenstelling zien.', doe: "lees('l','Ik wilde buiten spelen, {maar} het regende.',640,300); onderstreep('l-0')" },
+  { zeg: 'Andere signaalwoorden zijn want en daarna. Want geeft een reden. Daarna geeft de volgorde.', doe: "onderstreep('l-0'); tekst('s','maar = tegenstelling     want = reden     daarna = volgorde',640,480,34)" },
+  { zeg: 'Nu jij! We gingen niet naar het strand, want het was koud. Wat laat het woord want hier zien?', doe: "bord(); lees('l','We gingen niet naar het strand, {want} {het was koud}.',640,250)", denk: true },
+  { zeg: 'Een reden! Het was koud. Daarom gingen ze niet naar het strand.', doe: "onderstreep('l-0'); licht('l-1'); tekst('s','want = reden',640,450,48)" },
+]},
+{ id: 'b6-hoofdgedachte', vak: 'lezen', groep: 6, oefen: 'de hoofdgedachte', titel: 'De hoofdgedachte', stappen: [
+  { zeg: 'Hoi! Vandaag leer je de hoofdgedachte van een stukje tekst vinden.', doe: "titel('De hoofdgedachte','Groep 6')" },
+  { zeg: 'Lees mee. Egels zie je in de winter bijna niet. Ze zoeken een warm plekje onder bladeren. Daar slapen ze tot het voorjaar.', doe: "bord(); tekst('p','🦔',640,90,70); lees('l','Egels zie je in de winter bijna niet. Ze zoeken een warm plekje onder bladeren. Daar slapen ze tot het voorjaar.',640,300)" },
+  { zeg: 'De hoofdgedachte is het belangrijkste van de tekst, in één korte zin.', doe: "" },
+  { zeg: 'Vraag jezelf: waar gaat het vooral over? Over egels die in de winter slapen.', doe: "tekst('s','Egels houden een winterslaap.',640,520,46)" },
+  { zeg: 'Nu jij! Bijen vliegen van bloem naar bloem. Ze nemen stuifmeel mee. Zo helpen ze planten om vruchten te maken. Wat is de hoofdgedachte?', doe: "bord(); tekst('p','🐝',640,90,70); lees('l','Bijen vliegen van bloem naar bloem. Ze nemen stuifmeel mee. Zo helpen ze planten om vruchten te maken.',640,300)", denk: true },
+  { zeg: 'Bijen helpen planten om vruchten te maken! Dat is het belangrijkste van de tekst.', doe: "tekst('s','Bijen helpen planten om vruchten te maken.',640,520,42)" },
+]},
+{ id: 'b7-feit-mening', vak: 'lezen', groep: 7, oefen: 'feit of mening', titel: 'Feit of mening', stappen: [
+  { zeg: 'Hoi! Vandaag leer je het verschil tussen een feit en een mening.', doe: "titel('Feit of mening?','Groep 7')" },
+  { zeg: 'De Eiffeltoren staat in Parijs. Dat is een feit. Je kunt het opzoeken en het klopt.', doe: "bord(); lees('a','De Eiffeltoren staat in Parijs.',640,160,900)" },
+  { zeg: 'De Eiffeltoren is het mooiste gebouw van de wereld. Dat is een mening. Niet iedereen vindt dat.', doe: "lees('b','De Eiffeltoren is het {mooiste} gebouw van de wereld.',640,330,900)" },
+  { zeg: 'Let op woorden als mooi, leuk, stom, vinden en denken. Die wijzen vaak op een mening.', doe: "onderstreep('b-0'); tekst('s','mooi   leuk   stom   ik vind   ik denk',640,500,40)" },
+  { zeg: 'Nu jij! Voetbal is de leukste sport. Is dat een feit of een mening?', doe: "bord(); lees('a','Voetbal is de {leukste} sport.',640,250,900)", denk: true },
+  { zeg: 'Een mening! Niet iedereen vindt voetbal de leukste sport.', doe: "onderstreep('a-0'); tekst('s','mening',640,440,56)" },
+]},
+{ id: 'b8-tekstdoel', vak: 'lezen', groep: 8, oefen: 'het doel van een tekst', titel: 'Waarom is een tekst geschreven?', stappen: [
+  { zeg: 'Hoi! Vandaag leer je waarom een tekst geschreven is: het doel van de schrijver.', doe: "titel('Het tekstdoel','Groep 8')" },
+  { zeg: 'Een schrijver kan je iets willen vertellen. Dan is het doel informeren. Zoals in een tekst over de maan.', doe: "bord(); tekst('a','🌙 informeren',640,130,48)" },
+  { zeg: 'Een recept legt uit hoe je iets doet. Het doel is instrueren.', doe: "tekst('b','🍰 instrueren',640,230,48)" },
+  { zeg: 'Een grappig verhaal wil je laten lachen. Het doel is amuseren.', doe: "tekst('c','😄 amuseren',640,330,48)" },
+  { zeg: 'Een reclame wil dat je iets doet of koopt. Het doel is overtuigen.', doe: "tekst('d','📣 overtuigen',640,430,48)" },
+  { zeg: 'Nu jij! Koop nu de nieuwe Superfiets! De snelste fiets van het land! Wat is het doel van deze tekst?', doe: "bord(); lees('l','Koop nu de nieuwe Superfiets! De snelste fiets van het land!',640,250,900)", denk: true },
+  { zeg: 'Overtuigen! De schrijver wil dat jij de fiets koopt.', doe: "tekst('s','📣 overtuigen',640,450,52)" },
+]},
 ];
 // "Nu jij!": daarna een vaste denkzin en een rustige balk (groep 3-4 zes seconden, groep 5-8 vijf)
 const DENKZIN = 'Denk even na. Meer tijd nodig? Zet het filmpje op pauze.';
 const SLOT = 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.';
 FILMS.forEach(f => { const t = f.groep <= 4 ? 6 : 5;
-  if (f.oefen) f.stappen.push({ zeg: SLOT, doe: '' }, { zeg: `Oefen ${f.oefen} in ${({ taal: 'Taal', lezen: 'Begrijpend Lezen' })[f.vak] || 'Rekenen'} op Niveau.`, doe: 'einde()' });
+  if (f.oefen) f.stappen.push({ zeg: SLOT, doe: '' }, { zeg: `Oefen ${f.oefen} in ${({ taal: 'Taal', lezen: 'Begrijpend Lezen', nt: 'Natuur en Techniek', geschiedenis: 'Geschiedenis', engels: 'Engels', burgerschap: 'Burgerschap', topo: 'Topo', verkeer: 'Verkeer' })[f.vak] || 'Rekenen'} op Niveau.`, doe: 'einde()' });
   f.stappen = f.stappen.flatMap(s => s.denk ? [{ zeg: s.zeg, doe: s.doe }, { zeg: DENKZIN, doe: `denkbalk(${t})`, rust: t, stil: true }] : [s]); });
 if (typeof module !== 'undefined') module.exports = FILMS;
