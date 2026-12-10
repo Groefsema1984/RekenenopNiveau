@@ -1,0 +1,38 @@
+// Rekenen op Niveau © 2026 Op Niveau. Browsertest groepsoverzicht en rapporten (weekrapport, vierwekenrapport, ijkmomenten)
+// in de demo van het docentendashboard (verzonnen leerlingen, niets naar een server).
+// Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/rapporttest.js
+const {chromium}=require('playwright');
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+(async()=>{
+  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1100,height:900}});
+  await c.route(/unsplash|script\.google|supabase/,r=>r.abort());
+  const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.goto('http://127.0.0.1:8765/index.html?school=KU'); await p.waitForTimeout(800);
+  await p.evaluate(()=>docentDemo()); await p.waitForTimeout(500);
+  ok(await p.locator('#grOverzicht .grpaneel').count()===4,'groepsoverzicht: vier grafieken (Algemeen, Rekenen, Taal, Begrijpend lezen)');
+  ok(await p.locator('#grOverzicht .grtegels > div').count()===4,'groepsoverzicht: vier tegels');
+  ok(await p.locator('.rapportkaart .rknoppen').count()===3,'rapportenkaart: weekrapport, vierwekenrapport en ijkmomenten');
+  // gemiddelde in de tegel klopt met de gegevens
+  const t=await p.evaluate(()=>{ const ll=DOC.dossier.leerlingen, w=ll.map(l=>grLeerling(l,'rekenen')).filter(x=>x!=null); return [nl(w.reduce((a,b)=>a+b,0)/w.length,1), document.querySelectorAll('#grOverzicht .grtegels .getal')[1].textContent] });
+  ok(t[0]===t[1],'tegel Rekenen = gemiddelde van de leerlingen ('+t[1]+')');
+  await p.evaluate(()=>{ DOC.klas='groep 5'; go('docent') });
+  ok(await p.locator('#grOverzicht svg[aria-label="Leerlingen per niveau"]').count()===4,'één groep: verdeling over de niveaus');
+  await p.evaluate(()=>rapportOpen('week',rNuWeek()));
+  ok(await p.locator('.rapportblad').count()===1 && /Weekrapport groep 5/.test(await p.locator('.rapportblad h1').textContent()),'weekrapport van één groep');
+  ok(await p.locator('.rtabel tbody tr').count()===26,'weekrapport: rij per leerlingnummer');
+  ok(!(await p.locator('.rapportblad').textContent()).includes('Groep 5 nr'),'weekrapport zonder namen');
+  await p.evaluate(()=>{ DOC.klas=''; rapportOpen('week',rNuWeek()) });
+  ok(await p.locator('.rapportblad').count()===6,'weekrapport alle groepen: één blad per groep');
+  await p.evaluate(()=>rapportOpen('vier',rNuWeek()));
+  ok(await p.locator('.rapportblad .rtabel tbody tr').count()===6 && await p.locator('.rapportblad .grpaneel').count()===4,'vierwekenrapport: tabel per groep en grafieken');
+  await p.evaluate(()=>rapportOpen('ijk',''));
+  ok(await p.locator('.rapportblad .rtabel').count()===4,'rapport ijkmomenten: tabel per vak');
+  // ijkmomenten instellen (demo: alleen in het geheugen)
+  await p.evaluate(()=>{ RAP.bewerk=true; go('docent') });
+  await p.locator('.ijkrij .ijkt').last().fill('Na de kerstvakantie'); await p.locator('.ijkrij .ijkd').last().fill('2027-01-11');
+  await p.evaluate(()=>ijkOpslaan());
+  ok(await p.evaluate(()=>DOC.dossier.ijkmomenten.length===5&&DOC.dossier.ijkmomenten.some(m=>m.titel==='Na de kerstvakantie')),'ijkmoment toegevoegd');
+  ok(await p.evaluate(()=>rWeekNr('2026-12-07')===50&&rWeekNr('2027-01-04')===1&&rMaandag(new Date(2026,11,13))==='2026-12-07'),'weeknummers en maandagen kloppen');
+  ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
+  await b.close(); console.log(fouten?fouten+' fout(en)':'Alle rapporttests geslaagd'); process.exit(fouten?1:0);
+})();

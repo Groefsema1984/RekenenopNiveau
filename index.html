@@ -970,6 +970,31 @@ input.cvak.fout{border:2px solid var(--fout);background:color-mix(in srgb,var(--
 .grpanelen{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(300px,calc(50% - 14px)),1fr));gap:14px;margin:12px 0 8px}
 .grpaneel h3{margin:0 0 8px;font-size:17px}
 .grpaneel .grafiek{display:block;width:100%;height:auto;max-width:520px}
+/* rapporten (weekrapport, vierwekenrapport, ijkmomenten) */
+.rapportkaart{margin:18px 0}.rapportkaart h3{margin:0 0 4px}
+.rknoppen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.rknoppen>b{min-width:230px}
+.ijkinstel{margin-top:14px;border-top:1px solid var(--lijn);padding-top:12px}
+.ijkrij{display:flex;gap:8px;margin:6px 0}.ijkrij .ijkt{flex:1;max-width:320px}
+.rapportwrap .top{gap:10px;align-items:center;flex-wrap:wrap}
+.rapportblad{margin-bottom:40px}
+.rkop{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--knop);padding-bottom:12px;margin:8px 0 18px}
+.rkop h1{margin:2px 0 4px;font-size:30px}.rkop p{margin:0;color:var(--zacht)}
+.rlogo{font:800 18px var(--kop);color:var(--knop)}
+.rapportblad .kaart{margin-bottom:14px}.rapportblad .kaart h3{margin:0 0 8px;font-size:17px}
+.rapportblad .grafiek{display:block;width:100%;height:auto}
+.rtwee{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rtwee p{margin:0}
+.rlegenda{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink);margin-bottom:4px}
+.rlegenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rlegenda i.streep{height:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:3px}
+.rtabel td,.rtabel th{padding:6px 10px}
+.rgroei{font-weight:700;font-size:13px}.rgroei.plus{color:var(--goed)}.rgroei.min{color:var(--zacht)}
+.goedtekst{color:var(--goed)}
+.rvoet{font-size:12px;color:var(--zacht);margin-top:10px}
+@media (max-width:560px){.rtwee{grid-template-columns:1fr}.rknoppen>b{min-width:0;width:100%}}
+@page{size:A4;margin:12mm}
+@media print{.geenprint{display:none!important}.rapportblad{break-after:page;margin:0}.rapportblad:last-child{break-after:auto}.rapportwrap{padding:0;max-width:none}
+  .rapportblad .kaart,.rapportblad .statstrook{break-inside:avoid;box-shadow:none}.rapportblad .grpanelen{grid-template-columns:1fr 1fr}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rtabel{font-size:11px}.rtabel td,.rtabel th{padding:3px 6px}}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -1056,7 +1081,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.e59da3da1e.js"></script>
+<script src="app.e99e5e5432.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

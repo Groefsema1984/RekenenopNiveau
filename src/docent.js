@@ -33,7 +33,7 @@ function docentDemo(){
   // Verzonnen dossier voor de demo: Rekenen volgt het niveau hierboven, Taal en Begrijpend lezen liggen er een beetje omheen.
   const vakDemo=(n0)=>({n:Math.max(1,Math.min(8,n0)),p:Math.round(rnd()*95),od:Math.round(3+rnd()*30)});
   DOC.dossier={klassen:kl,leerlingen:L.map(l=>{ const g=+l.Klas.split(' ')[1], niv=l['Huidig niveau'], v={rekenen:vakDemo(niv),taal:vakDemo(niv+Math.round((rnd()-.5)*2)),lezen:vakDemo(g-2+Math.round((rnd()-.6)*2))};
-    if(g>=5&&rnd()<.6) v.engels=vakDemo(g-4+Math.round(rnd())); if(rnd()<.5) v.topo=vakDemo(g-2); return {nummer:+l['Leerling-ID'].slice(-2),klas:l.Klas,vakken:v} })};
+    if(g>=5&&rnd()<.6) v.engels=vakDemo(g-4+Math.round(rnd())); if(rnd()<.5) v.topo=vakDemo(g-2); return {nummer:+l['Leerling-ID'].slice(-2),klas:l.Klas,vakken:v} })}; demoHist(DOC.dossier);
   DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; go('docent');
 }
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -120,7 +120,7 @@ SCHERMEN.docent=function(){
 const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap']];
 async function laadDossier(){
   if(!DOC.code||!DOC.data||DOC.data.lokaal||DOC.data.demo||!serverModus()) return;
-  try{ DOC.dossier=await api('dossier',{docentcode:DOC.code}); const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml() }catch(e){}
+  try{ DOC.dossier=await api('dossier',{docentcode:DOC.code,weken:rapportWeken()}); const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml() }catch(e){}
 }
 function dossierHtml(){
   const d=DOC.dossier; if(!d||!Array.isArray(d.leerlingen)) return '<div id="dossierKaart"></div>';
@@ -128,7 +128,7 @@ function dossierHtml(){
   const vk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.vakken&&l.vakken[id]));
   if(!vk.length) return '<div id="dossierKaart"></div>';
   const cel=v=>v&&v.n?`<td><b>${v.n}</b> <span class="zacht klein">${v.n<12?(v.p||0)+'%':''}</span></td>`:'<td class="zacht">–</td>';
-  return `<div id="dossierKaart">${groepsoverzichtHtml(ll)}<h2 class="sectie">Alle vakken${DOC.klas?' in '+esc(DOC.klas):''}</h2>
+  return `<div id="dossierKaart">${groepsoverzichtHtml(ll)}${rapportenKaartHtml()}<h2 class="sectie">Alle vakken${DOC.klas?' in '+esc(DOC.klas):''}</h2>
     <p class="zacht klein">Per leerling het niveau in elk vak van Op Niveau en hoe ver de leerling op weg is naar het volgende niveau. Een streepje: in dat vak nog niet geoefend.</p>
     <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen</th></tr></thead><tbody>
     ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l.vakken[id])).join('')}<td>${Math.max(0,...Object.values(l.vakken||{}).map(v=>v.od||0))||'–'}</td></tr>`).join('')}
