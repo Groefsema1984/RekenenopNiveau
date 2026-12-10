@@ -21,6 +21,14 @@ const fs = require('fs');
     mis(csv.split('\n').length > 3, 'lege download ' + k);
     mis(!/naam|e-mail|geboorte/i.test(csv.split('\n')[0]), 'download ' + k + ' heeft een kolom met persoonsgegevens');
   }
+  await p.click('#tabs [data-tab="effect"]');
+  const eff = await p.textContent('#inhoud');
+  mis(/geen vergelijkingsgroep/.test(eff) && !/Middelgroot|middelgroot effect/.test(eff), 'voor en na: eerlijk over effect (geen vergelijkingsgroep, geen effectclaim)');
+  await p.click('#tabs [data-tab="groepen"]');
+  mis(await p.isVisible('text=Groepsbespreking'), 'groepsbespreking ontbreekt');
+  await p.fill('textarea[data-bespreek="aanpak"]', 'Verlengde instructie breuken, nummers 3 en 7');
+  await p.reload(); await p.click('#tabs [data-tab="groepen"]');
+  mis((await p.inputValue('textarea[data-bespreek="aanpak"]')).includes('breuken'), 'groepsbespreking blijft niet bewaard op dit apparaat');
   await p.setViewportSize({ width: 390, height: 800 }); await p.click('#tabs [data-tab="overzicht"]');
   mis(await p.evaluate(() => document.documentElement.scrollWidth <= 400), 'pagina breder dan telefoon');
   mis(!fouten.length, 'fouten in de console: ' + fouten.join(' | '));

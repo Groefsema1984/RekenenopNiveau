@@ -52,10 +52,12 @@ function exportEffect(){
   const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='effectmeting.csv'; a.click();
 }
 // ===== Schoolpilot: meting voor en na, anoniem per groep (kwaliteitsdashboard, onderdeel Effect) =====
-// Na de instaptoets maakt elke pilotleerling één keer de startmeting (= voormeting). De eindmeting (= nameting, dezelfde
+// Na de instaptoets maakt elke pilotleerling één keer de startmeting (= voormeting), aan het begin van de VOLGENDE sessie:
+// zo blijft elke sessie kort (instaptoets en startmeting samen zijn voor groep 3 en 4 te lang) en is er nog niet geoefend. De eindmeting (= nameting, dezelfde
 // soorten opgaven met andere getallen) gaat open als de leerkracht hem voor de groep openzet, of vanzelf in de laatste
 // 14 dagen van de pilot. Alleen getallen gaan naar de school; geen namen.
-const PILOT_EIND_DAGEN = 14;
+const PILOT_EIND_DAGEN = 14, INSTAP_RUST_UUR = 3;
+const instapNet = () => !!(S&&S.plaatsing&&S.plaatsing.tijd&&Date.now()-S.plaatsing.tijd<INSTAP_RUST_UUR*36e5);
 function pilotMetingNodig(){
   if(!S||!S.pilot||!S.niv||S.metingBezig) return null;
   const m=metingStaat();
@@ -67,7 +69,13 @@ function pilotMetingNodig(){
   const eind=S.pilotEind?Math.floor((new Date(S.pilotEind+'T23:59:59')-Date.now())/864e5):null;
   return (open||(eind!==null&&eind<=PILOT_EIND_DAGEN))?'Nameting':null;
 }
-function metingEerst(naam){ return (naam==='home'&&pilotMetingNodig())?'pilotMeting':naam }
+function metingEerst(naam){ if(naam!=='home') return naam; const m=pilotMetingNodig(); if(!m) return naam; return (m==='Voormeting'&&instapNet())?'pilotMetingLater':'pilotMeting' }
+SCHERMEN.pilotMetingLater=function(){
+  return `<div class="wrap smal"><div class="top"><h1>Goed gedaan!</h1></div>
+   <div class="kaart"><p style="margin-top:0">Je instaptoets is klaar. Nu weten we op welk niveau je begint.</p>
+    <p>De volgende keer begin je met de <b>startmeting</b>. Dat is geen cijfer. Daarna ga je oefenen op je eigen niveau.</p>
+    <p class="zacht klein">Je mag nu stoppen. Leg je kaartje weer op een veilige plek.</p></div></div>`;
+};
 SCHERMEN.pilotMeting=function(){
   const soort=pilotMetingNodig()||'Voormeting', start=soort==='Voormeting';
   return `<div class="wrap smal"><div class="top"><h1>${start?'Startmeting':'Eindmeting'}</h1></div>
