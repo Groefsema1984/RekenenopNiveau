@@ -103,10 +103,11 @@ function maakItem(ldId,opt={}){
 const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].opties?'mc':(LD[it.ld].antw?'open':null),bron});
 
 // ---------- tonen ----------
-// Korte leeropdracht (groep 3 en 4): bij een nieuw leerdoel eerst uitleg met een uitgewerkt voorbeeld, daarna zelf proberen.
+// Korte leeropdracht (alle niveaus): bij een nieuw leerdoel eerst uitleg met een uitgewerkt voorbeeld, daarna zelf proberen.
 function leeropdrachtHtml(it){
   if(!it.leeropdracht) return ''; const ld=LD[it.ld]; let vb='';
   try{ const ex=maakItem(it.ld,{seed:it.seed+101,trede:3,vorm:ld.opties?'mc':'open',beeldStap:ld.beeld?2:undefined,bron:'voorbeeld'});
+    if(!String(ex.vraag||'').trim()&&!ex.fig) throw 0; // geen bruikbaar voorbeeld: alleen de uitleg tonen
     const goed=ld.antw?antwTekst(ld,ex.v):((ex.opties||[]).find(o=>o.goed)||{}).t||'';
     const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${String(s[0]).replace(/\{\?\}/,s[1]!=null?antwTekst(ld,ex.v,s[1]):'')}</li>`).join('')}</ol>`:'';
     vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is ${goed}.</b></p>`:''}`;
