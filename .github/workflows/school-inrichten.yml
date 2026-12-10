@@ -19,7 +19,7 @@ permissions:
 jobs:
   inrichten:
     if: ${{ github.event.inputs.bevestig == 'INRICHTEN' && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: productie
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
