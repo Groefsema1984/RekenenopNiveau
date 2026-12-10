@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'a26cbf4d7b';
+const BOUW = '4281ff961a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -771,7 +771,9 @@ function maakItem(ldId,opt={}){
       const a=it.antw, stap=Math.pow(10,Math.max(0,Math.floor(Math.log10(Math.abs(a)||1))-1))*(ld.dec===0?1:1);
       // op de basisschool (Niveau 1–6) bij een heel antwoord alleen hele getallen als opvulling: geen 0,2 knikkers in groep 3
       const heel=Number.isInteger(a)&&ld.niv<=6;
-      for(const x of [a*10,a/10,a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap]){ if(uniek.length>=3) break; const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.some(u=>Math.abs(u[0]-xr)<1e-9)&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) uniek.push([xr,'']) }
+      // groep 3-5 (niveau 1-3) met kleine getallen: geen factor 10 (160 hokjes, 90 knikkers valt meteen af), maar bijna-goed
+      const jongKlein=ld.niv<=3&&Math.abs(a)<100;
+      for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,a+10,a-10,a+3*stap]:[a*10,a/10,a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap])){ if(uniek.length>=3) break; const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.some(u=>Math.abs(u[0]-xr)<1e-9)&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) uniek.push([xr,'']) }
       it.opties=it.r.shuffle([{t:antwTekst(ld,v),goed:true}].concat(uniek.slice(0,3).map(x=>({t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
     }
   }
@@ -2770,7 +2772,7 @@ L({id:'M01.zwaar',niv:1,dom:'M',sub:'eenheden',naam:'Wegen: wat is zwaarder?',
   vraag:v=>`Kijk naar de weegschaal. Wat is ${v.vraagZwaar?'zwaarder':'lichter'}?`,
   fig:v=>FIG.weegschaal(v.l[0],v.r[0],v.zl),
   opties:v=>{ const zwaar=v.zl?v.l:v.r, licht=v.zl?v.r:v.l; const goed=v.vraagZwaar?zwaar:licht, fout=v.vraagZwaar?licht:zwaar;
-    return [[goed[1],true],[fout[1],false,v.vraagZwaar?'Deze kant gaat omhoog. Dat is de lichte kant.':'Deze kant zakt naar beneden. Dat is de zware kant.'],['Ze zijn even zwaar',false,'Dan zou de weegschaal recht hangen. Hij hangt scheef.']] },
+    return [[goed[1],true],[fout[1],false,v.vraagZwaar?'Deze kant gaat omhoog. Dat is de lichte kant.':'Deze kant zakt naar beneden. Dat is de zware kant.'],['Ze zijn even zwaar',false,'Dan zou de weegschaal recht staan. Hij staat scheef.']] },
   anders:v=>`Doe het na met je armen: wat zwaar is, trekt je arm naar beneden.`
 });
 
