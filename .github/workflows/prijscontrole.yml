@@ -1,0 +1,23 @@
+name: Prijscontrole
+# Eén bron voor alle prijzen: de server (regels.js). Faalt als het portaal of op-niveau.nl een ander bedrag toont.
+# Draait bij elke wijziging en elke ochtend (op-niveau.nl staat in een andere repo en kan los veranderen).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prijzen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prijzen server = portaal = op-niveau.nl
+        run: node platform/tests/prijsbrontest.mjs

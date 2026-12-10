@@ -1622,6 +1622,56 @@
    ],
    "ref": "2F"
   },
+  "X7.temperatuur": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X7.dienstregeling": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X7.schatten": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X7.afstanden": {
+   "kd": [
+    "VO-11A"
+   ],
+   "ref": "2F"
+  },
+  "X7.hek": {
+   "kd": [
+    "VO-10A",
+    "VO-13A"
+   ],
+   "ref": "2F"
+  },
+  "X8.stroom": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
+  },
+  "X8.grafiek": {
+   "kd": [
+    "VO-11A",
+    "VO-12A"
+   ],
+   "ref": "2F"
+  },
+  "X8.gemiddeld": {
+   "kd": [
+    "VO-11A"
+   ],
+   "ref": "2F"
+  },
   "G03.kleurbreuk": {
    "kd": [
     "PO-10B"

@@ -1,6 +1,6 @@
 # Dekking van het Referentiekader rekenen
 
-Automatisch gemaakt met `node tools/dekking.js`. 318 leerdoelen. ★ = contextopgave in rekentoetsstijl.
+Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextopgave in rekentoetsstijl.
 
 | Niveau | Referentie | Getallen | Verhoudingen | Meten en meetkunde | Verbanden |
 |---|---|---|---|---|---|
@@ -10,8 +10,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 318 leerdoelen. ★ = contextop
 | 4 | Groep 6 | 11 | 3 | 5 | 5 |
 | 5 | 1F | 14 | 7 | 6 | 4 |
 | 6 | 1S | 15 | 6 | 7 | 4 |
-| 7 | 1S → 2F | 5 | 12 | 8 | 5 |
-| 8 | 2F | 6 | 10 | 9 | 6 |
+| 7 | 1S → 2F | 7 | 12 | 10 | 6 |
+| 8 | 2F | 6 | 10 | 10 | 8 |
 | 9 | 2F → 3F | 5 | 5 | 7 | 4 |
 | 10 | 3F | 4 | 5 | 7 | 5 |
 | 11 | 3F | 4 | 5 | 4 | 6 |
@@ -293,6 +293,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 318 leerdoelen. ★ = contextop
 - Breuken optellen en aftrekken _(Breuken)_
 - Delen met geld: prijs per stuk _(Kommagetallen)_
 - Negatieve getallen in de praktijk _(Negatief en machten)_
+- ★ Contextopgave: verschil in temperatuur _(Negatief en machten)_
+- ★ Contextopgave: boodschappen schatten _(Bewerkingen)_
 
 **Verhoudingen**
 
@@ -319,6 +321,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 318 leerdoelen. ★ = contextop
 - Hoeken in driehoeken en vierhoeken _(Meetkunde)_
 - ★ Contextopgave: tegels voor het terras _(Omtrek en oppervlakte)_
 - ★ Contextopgave: glazen vullen _(Inhoud)_
+- ★ Contextopgave: hoe lang duurt de busrit? _(Tijd en geld)_
+- ★ Contextopgave: een hek om de tuin _(Omtrek en oppervlakte)_
 
 **Verbanden**
 
@@ -327,6 +331,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 318 leerdoelen. ★ = contextop
 - Mediaan en modus _(Statistiek)_
 - Percentages uit een tabel _(Tabellen)_
 - ★ Contextopgave: fiets huren _(Formules)_
+- ★ Contextopgave: afstanden in een tabel _(Tabellen)_
 
 ## Niveau 8 · 2F · Niveau 2F
 
@@ -363,6 +368,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 318 leerdoelen. ★ = contextop
 - Oppervlakte via een plattegrond met schaal _(Omtrek en oppervlakte, rekenmachine)_
 - ★ Toetsopgave: reis met overstap _(Tijd en geld)_
 - ★ Contextopgave: water in het aquarium _(Inhoud, rekenmachine)_
+- ★ Contextopgave: stroom van een apparaat _(Eenheden omrekenen, rekenmachine)_
 
 **Verbanden**
 
@@ -372,6 +378,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 318 leerdoelen. ★ = contextop
 - Gemiddelde uit een frequentietabel _(Statistiek, rekenmachine)_
 - Grafiek bij een verhaal kiezen _(Grafieken)_
 - ★ Toetsopgave: het goedkoopste abonnement _(Tabellen, rekenmachine)_
+- ★ Contextopgave: staafgrafiek lezen _(Grafieken)_
+- ★ Contextopgave: je gemiddelde cijfer _(Statistiek, rekenmachine)_
 
 ## Niveau 9 · 2F → 3F · Op weg naar 3F
 

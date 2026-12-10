@@ -5,7 +5,9 @@ const vm=require('vm'),fs=require('fs'),path=require('path');
 function lds(repo){
   const src=path.join(repo,'src'), b=fs.readFileSync(path.join(src,'build.py'),'utf8');
   const basis=eval(b.match(/basis=(\[[^\]]*\])/)[1]), map=(b.match(/glob\(os\.path\.join\(d,'(\w+)','[^']*'\)\)/)||[])[1];
-  const inh=fs.readdirSync(path.join(src,map)).filter(f=>f.endsWith('.js')).sort().map(f=>path.join(src,map,f));
+  const vj=path.join(src,'niveaus','volgorde.json');
+  const inh=fs.existsSync(vj)?JSON.parse(fs.readFileSync(vj,'utf8')).bestanden.map(f=>path.join(src,'niveaus',f))
+    :fs.readdirSync(path.join(src,map)).filter(f=>f.endsWith('.js')).sort().map(f=>path.join(src,map,f));
   const js=[...basis.map(f=>path.join(src,f)),...inh].map(f=>fs.readFileSync(f,'utf8')).join('\n');
   const stub=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':stub,apply:()=>stub,construct:()=>stub});
   const ctx={console:{log(){},warn(){},error(){}},Math,Date,JSON,Object,Array,String,Number,RegExp,Set,Map,Promise,URLSearchParams,encodeURIComponent,decodeURIComponent,parseInt,parseFloat,isNaN,
