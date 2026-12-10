@@ -143,6 +143,7 @@ export function ouderHandler(deps) {
       case 'termijn':    return termijnWijzigen(deps, wie, d);
       case 'koppelcode': return koppelcode(deps, wie, d);
       case 'koppellinks': return koppellinks(deps, wie, d);
+      case 'overhoring': return overhoring(deps, wie, d);
       case 'kopen':      return kopen(deps, wie, d, terugSite(req, deps.cfg));
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
@@ -653,6 +654,59 @@ async function koppelcode(deps, wie, d) {
   const code = nieuweKoppelcode(deps.rnd), verloopt = new Date(+deps.nu() + KOPPEL_MINUTEN * 60e3);
   await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), kind.id, d.app, verloopt.toISOString()]);
   return { code, verloopt: +verloopt, link: appAdres(deps, d.app) + '?koppel=' + code };
+}
+// Topo op Niveau: de ouder zet in het portaal een overhoring van school klaar (of haalt hem weg).
+// De overhoring komt in de Topo-voortgang van het kind; de app haalt hem op bij de volgende keer opslaan.
+// Alleen plek-id's, een korte naam en een datum: geen namen van leerkrachten of scholen nodig.
+export const MAX_OVERHORINGEN = 40, MAX_OV_PLEKKEN = 400;
+const OV_GEBIEDEN = ['nl', 'eu', 'wereld'];
+async function overhoring(deps, wie, d) {
+  const q = deps.db.q;
+  const kind = (await q('select id from public.kinderen where id = $1 and ouder_id = $2', [String(d.kind || ''), wie.id]).catch(() => []))[0];
+  if (!kind) throw new Fout('Dit kind hoort niet bij jouw account.', 404);
+  await rem(q, 'overhoring:' + wie.id, 60, 60);
+  const nu = +deps.nu();
+  let nieuw = null, wis = null;
+  if (d.wis !== undefined) {
+    wis = String(d.wis || '');
+    if (!/^[a-z0-9]{2,24}$/i.test(wis)) throw new Fout('Deze overhoring bestaat niet.', 404);
+  } else {
+    const o = d.overhoring || {};
+    const naam = String(o.naam || '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Overhoring van school';
+    if (/[<>]/.test(naam)) throw new Fout('Gebruik geen tekens als < en > in de naam.');
+    const datum = String(o.datum || '');
+    if (datum && !/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(datum)) throw new Fout('Kies een geldige toetsdatum.');
+    if (!OV_GEBIEDEN.includes(o.gebied)) throw new Fout('Kies Nederland, Europa of de wereld.');
+    const items = Array.isArray(o.items) ? [...new Set(o.items.map(String))] : [];
+    if (!items.length) throw new Fout('Kies eerst de plekken die op het werkblad staan.');
+    if (items.length > MAX_OV_PLEKKEN) throw new Fout(`Kies hooguit ${MAX_OV_PLEKKEN} plekken.`);
+    if (!items.every(i => /^[a-z]+(:[A-Za-z0-9_.-]{1,60}){1,3}$/.test(i))) throw new Fout('Er zit een onbekende plek in de keuze.');
+    nieuw = { id: 'o' + nu.toString(36) + Math.floor(Math.random() * 1296).toString(36), naam, datum, gebied: o.gebied, items, u: nu };
+  }
+  return deps.db.tx(async q => {
+    const rij = (await q("select staat from public.voortgang where kind_id = $1 and app = 'topo' for update", [kind.id]))[0];
+    const staat = rij && rij.staat && typeof rij.staat === 'object' ? rij.staat : {};
+    let lijst = Array.isArray(staat.overhoringen) ? staat.overhoringen.filter(x => x && typeof x === 'object' && typeof x.id === 'string') : [];
+    if (wis) {
+      const o = lijst.find(x => x.id === wis);
+      if (!o || o.weg) throw new Fout('Deze overhoring bestaat niet (meer).', 404);
+      Object.assign(o, { weg: true, klaar: true, items: [], u: Math.max(nu, (+o.u || 0) + 1) });
+    } else {
+      if (lijst.filter(x => !x.weg).length >= MAX_OVERHORINGEN) throw new Fout(`Er staan al ${MAX_OVERHORINGEN} overhoringen klaar. Haal eerst een oude weg.`, 409);
+      lijst.push(nieuw);
+    }
+    // oude weggehaalde overhoringen na 60 dagen echt opruimen
+    lijst = lijst.filter(x => !x.weg || nu - (x.u || 0) < 60 * 864e5);
+    // upd blijft gelijk: anders zou deze staat bij het samenvoegen winnen van wat het kind net nog oefende.
+    // De overhoringen zelf worden per id samengevoegd (zie merge in regels.js), dus de app krijgt ze toch.
+    staat.overhoringen = lijst; staat.upd = +staat.upd || 0;
+    const tekst = JSON.stringify(staat);
+    if (tekst.length > MAX_STAAT_BYTES) throw new Fout('De opgeslagen voortgang is te groot.', 413);
+    await q(`insert into public.voortgang(kind_id, app, staat, upd, bijgewerkt) values ($1,'topo',$2,$3,now())
+             on conflict (kind_id, app) do update set staat = excluded.staat, upd = excluded.upd, bijgewerkt = now()`, [kind.id, tekst, Math.floor(staat.upd)]);
+    await log(q, wie.id, wis ? 'overhoring_weg' : 'overhoring', { app: 'topo' });
+    return { overhoringen: lijst.filter(x => !x.weg) };
+  });
 }
 const appAdres = (deps, app) => ({ taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo, verkeer: deps.cfg.appVerkeer, typen: deps.cfg.appTypen, natuur: deps.cfg.appNatuur, burgerschap: deps.cfg.appBurgerschap, lezen: deps.cfg.appLezen }[app]);
 // Per kind in één keer een koppellink voor elke app die nu open is. De ouder deelt die links met één knop.

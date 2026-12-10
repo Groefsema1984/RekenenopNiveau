@@ -209,3 +209,9 @@ details.steun .steunblok{margin:8px 0}details.steun input[type=checkbox]{width:2
 @media print{body.afdrukcodes #dash>:not(#codesUit){display:none!important}body.afdrukcodes .codeblad{break-after:page}.naamlijst td{height:22px}}
 .vakkeuze{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px 12px;margin:4px 0 8px}
 .vakkeuze input{accent-color:var(--knop)}
+/* Topo: overhoring van school klaarzetten in het portaal */
+details.ov .ovlijst{list-style:none;margin:8px 0;padding:0}details.ov .ovlijst li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--lijn)}
+.ovform{margin-top:10px}.ovform select,.ovform input[type=search]{font-size:16px;padding:8px;border:1px solid var(--lijn);border-radius:10px;max-width:100%}
+.ovform .ovkeus label{display:flex;flex-direction:column;gap:4px}
+.ovform .vinkjes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px;max-height:320px;overflow:auto;border:1px solid var(--lijn);border-radius:10px;padding:10px;margin:10px 0;background:var(--kaart,#fff)}
+.ovform .vinkjes label{display:flex;gap:8px;align-items:center;min-height:32px}.ovform .vinkjes input{width:20px;height:20px;accent-color:var(--knop,#F28C28)}

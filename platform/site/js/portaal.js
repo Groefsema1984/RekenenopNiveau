@@ -323,7 +323,7 @@ async function opzeggen(e) {
 
 // ---------- kinderen ----------
 function samenvatting(s, app, vak) {
-  if (!s) return 'nog niet geoefend';
+  if (!s || (app === 'topo' && !s.upd)) return 'nog niet geoefend';   // Topo: alleen een overhoring uit het portaal is nog geen oefening
   if (app === 'woordjes') {
     const lijsten = Object.values(s.lijsten || {}).filter(l => l && !l.weg), weken = Object.keys(s.week || {}).sort(), wk = weken.length ? s.week[weken.at(-1)] : null;
     const proef = Array.isArray(s.proef) && s.proef.length ? s.proef[s.proef.length - 1] : null;
@@ -337,6 +337,7 @@ function samenvatting(s, app, vak) {
   return [s.niv ? 'niveau ' + s.niv : 'instaptoets nog niet gedaan', (s.aantal || 0) + ' opgaven', dezeWeek + ' min. in de laatste week'].join(' · ');
 }
 function tekenKinderen() {
+  if (OV) ovBewaarVelden();
   const { kinderen, voortgang, apparaten, st } = ST, el = $('#kinderen');
   if (!kinderen.length) { el.innerHTML = '<p class="zacht">Nog geen kinderen toegevoegd.</p>'; return; }
   el.innerHTML = kinderen.map(k => {
@@ -351,9 +352,106 @@ function tekenKinderen() {
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
       ${st.toegang.ok || gekocht.length ? `<button class="knop klein" data-link="${esc(k.id)}">Koppel een apparaat</button>` : ''}<button class="knop zacht klein" data-bewerk="${esc(k.id)}">Wijzigen</button><button class="knop zacht klein" data-wis="${esc(k.id)}">Verwijderen</button></div>
-      ${apps}${steunBlok(k)}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
-  }).join('');
+      ${apps}${steunBlok(k)}${getoond.includes('topo') ? ovBlok(k) : ''}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
+  }).join('');  if (OV && topoLijst) ovTeken();
 }
+// ---------- Topo: overhoring van school klaarzetten ----------
+// De ouder kiest de plekken van het werkblad van school. Ze komen in Topo op Niveau bovenaan als "Overhoring van school",
+// met een aftelling naar de toets. De lijst met plekken (zonder kaarten) komt van topoopniveau.nl/data/lijst.json.
+// We bewaren alleen plek-codes, een korte naam en de datum.
+const TOPO_LIJST = 'https://topoopniveau.nl/data/lijst.json';
+let topoLijst = null, OV = null;   // OV = het formulier dat open staat: { kind, gebied, set, gekozen: Set }
+function laadTopoLijst() {
+  if (!topoLijst) topoLijst = fetch(TOPO_LIJST, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('De lijst met plekken laadt niet.'); return r.json(); })
+    .catch(e => { topoLijst = null; throw e; });
+  return topoLijst;
+}
+function ovVan(k) {
+  const v = ST.voortgang.find(x => x.kind_id === k.id && x.app === 'topo');
+  return (v && v.staat && Array.isArray(v.staat.overhoringen) ? v.staat.overhoringen : []).filter(o => o && !o.weg && !o.klaar);
+}
+const OV_GEBIED = { nl: 'Nederland', eu: 'Europa', wereld: 'De wereld' };
+function ovBlok(k) {
+  const lijst = ovVan(k), open = OV && OV.kind === k.id;
+  const rijen = lijst.map(o => `<li><b>${esc(o.naam)}</b> <span class="zacht">${esc(OV_GEBIED[o.gebied] || '')} · ${(o.items || []).length} plekken${o.datum ? ' · toets ' + datum(o.datum + 'T12:00') : ''}</span>
+    <button class="knop zacht klein" data-ovwis="${esc(o.id)}" data-kind="${esc(k.id)}">Weghalen</button></li>`).join('');
+  return `<details class="steun ov"${open || lijst.length ? ' open' : ''}><summary><b>Overhoring van school</b> <span class="zacht klein">Topo · ${lijst.length ? lijst.length + ' klaargezet' : 'plekken van het werkblad klaarzetten'}</span></summary>
+    <p class="klein m0">Kies de plekken die op het werkblad van school staan. ${esc(k.bijnaam)} ziet ze in Topo op Niveau bovenaan als <b>Overhoring van school</b>, met de dagen tot de toets.</p>
+    ${rijen ? `<ul class="klein ovlijst">${rijen}</ul>` : ''}
+    ${open ? '<div class="ovform" id="ovForm"><p class="zacht klein">Even laden…</p></div>' : `<p class="rij"><button class="knop klein" data-ovnieuw="${esc(k.id)}">Nieuwe overhoring klaarzetten</button></p>`}
+    <p class="klein zacht m0">De app haalt een nieuwe overhoring op zodra ${esc(k.bijnaam)} Topo op Niveau weer opent.</p></details>`;
+}
+async function ovOpen(kind) {
+  OV = { kind, gebied: 'nl', set: '', gekozen: new Set(), naam: '', datum: '' };
+  tekenKinderen();
+  try { await laadTopoLijst(); } catch (e) { const f = $('#ovForm'); if (f) f.innerHTML = `<p class="melding fout">${esc(e.message)} Probeer het later opnieuw.</p>`; return; }
+  ovTeken();
+  const f = $('#ovForm'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function ovGebied(L) { return L.gebieden.find(g => g.id === OV.gebied) || L.gebieden[0]; }
+function ovTeken() {
+  const f = $('#ovForm'); if (!f || !OV) return;
+  topoLijst.then(L => {
+    const g = ovGebied(L), sets = g.lagen.flatMap(l => l.sets.map(s => Object.assign({ laag: l }, s)));
+    if (!sets.some(s => s.id === OV.set)) OV.set = sets[0].id;
+    const vandaag = new Date().toISOString().slice(0, 10);
+    f.innerHTML = `<div class="rij ovkeus"><label class="klein">Kaart <select id="ovGebied">${L.gebieden.map(x => `<option value="${x.id}"${x.id === g.id ? ' selected' : ''}>${esc(x.naam)}</option>`).join('')}</select></label>
+      <label class="klein">Onderdeel <select id="ovSet">${sets.map(s => `<option value="${esc(s.id)}"${s.id === OV.set ? ' selected' : ''}>${s.laag.nr}. ${esc(s.naam)}</option>`).join('')}</select></label></div>
+      <div class="rij"><button type="button" class="knop zacht klein" id="ovAlle">Alles aan</button><button type="button" class="knop zacht klein" id="ovGeen">Alles uit</button>
+        <input type="search" id="ovZoek" placeholder="Zoek een plek om toe te voegen" autocomplete="off" aria-label="Zoek een plek"></div>
+      <div class="vinkjes" id="ovVinkjes"></div>
+      <p class="klein" id="ovTel" aria-live="polite"></p>
+      <label class="label" for="ovNaam">Naam van de overhoring</label><input type="text" id="ovNaam" maxlength="60" placeholder="Bijvoorbeeld: Topo blok 3" value="${esc(OV.naam)}" autocomplete="off">
+      <label class="label" for="ovDatum">Datum van de toets (mag leeg)</label><input type="date" id="ovDatum" min="${vandaag}" value="${esc(OV.datum)}">
+      <p class="klein zacht">Zet geen namen van leerkrachten of de school in de naam. Dat is niet nodig.</p>
+      <p class="rij"><button type="button" class="knop" id="ovOpslaan">Klaarzetten</button><button type="button" class="knop zacht" id="ovAnnuleer">Annuleren</button></p>`;
+    ovVinkjes(L);
+  });
+}
+function ovVinkjes(L, zoek) {
+  const g = ovGebied(L), el = $('#ovVinkjes'); if (!el) return;
+  let ids;
+  const q = String(zoek || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  if (q.length >= 2) ids = Object.keys(g.items).filter(i => g.items[i][0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q)).slice(0, 40);
+  else { const s = g.lagen.flatMap(l => l.sets).find(x => x.id === OV.set); ids = (s ? s.items : []).concat([...OV.gekozen].filter(i => g.items[i] && !(s && s.items.includes(i)))); }
+  el.innerHTML = ids.length ? ids.map(i => `<label><input type="checkbox" data-ovi="${esc(i)}"${OV.gekozen.has(i) ? ' checked' : ''}> ${esc(g.items[i][0])}</label>`).join('') : '<p class="zacht klein">Niets gevonden.</p>';
+  const n = OV.gekozen.size; $('#ovTel').textContent = n ? (n === 1 ? '1 plek gekozen.' : n + ' plekken gekozen.') : 'Nog geen plekken gekozen.';
+}
+async function ovOpslaan(knop) {
+  if (!OV.gekozen.size) return melding('Kies eerst de plekken die op het werkblad staan.', true);
+  knop.disabled = true;
+  try {
+    await functie('ouder', { actie: 'overhoring', kind: OV.kind, overhoring: { naam: $('#ovNaam').value.trim(), datum: $('#ovDatum').value || '', gebied: OV.gebied, items: [...OV.gekozen] } });
+  } catch (e) { knop.disabled = false; return melding(e.message, true); }
+  const k = ST.kinderen.find(x => x.id === OV.kind); OV = null;
+  melding(`Klaargezet. ${k ? k.bijnaam : 'Uw kind'} ziet de overhoring zodra Topo op Niveau weer opent.`); await laad();
+}
+async function ovWis(id, kind) {
+  if (!confirm('Deze overhoring weghalen? De voortgang op de plekken zelf blijft bewaard.')) return;
+  try { await functie('ouder', { actie: 'overhoring', kind, wis: id }); } catch (e) { return melding(e.message, true); }
+  melding('Weggehaald.'); await laad();
+}
+function ovKliks(e) {
+  const b = e.target.closest('button'); if (!b) return false;
+  if (b.dataset.ovnieuw) { ovOpen(b.dataset.ovnieuw); return true; }
+  if (b.dataset.ovwis) { ovWis(b.dataset.ovwis, b.dataset.kind); return true; }
+  if (!OV || !topoLijst) return false;
+  if (b.id === 'ovAnnuleer') { OV = null; tekenKinderen(); return true; }
+  if (b.id === 'ovOpslaan') { ovOpslaan(b); return true; }
+  if (b.id === 'ovAlle' || b.id === 'ovGeen') {
+    topoLijst.then(L => { const s = ovGebied(L).lagen.flatMap(l => l.sets).find(x => x.id === OV.set); if (s) s.items.forEach(i => b.id === 'ovAlle' ? OV.gekozen.add(i) : OV.gekozen.delete(i)); $('#ovZoek').value = ''; ovVinkjes(L); });
+    return true;
+  }
+  return false;
+}
+function ovWijzig(e) {
+  if (!OV || !topoLijst) return; const t = e.target;
+  if (t.dataset && t.dataset.ovi) { t.checked ? OV.gekozen.add(t.dataset.ovi) : OV.gekozen.delete(t.dataset.ovi); const n = OV.gekozen.size; $('#ovTel').textContent = n ? (n === 1 ? '1 plek gekozen.' : n + ' plekken gekozen.') : 'Nog geen plekken gekozen.'; return; }
+  if (t.id === 'ovGebied') { if (OV.gekozen.size && !confirm('Een andere kaart kiezen? De plekken die u nu heeft gekozen, vallen dan weg.')) { t.value = OV.gebied; return; } OV.gebied = t.value; OV.set = ''; OV.gekozen = new Set(); ovBewaarVelden(); ovTeken(); }
+  if (t.id === 'ovSet') { OV.set = t.value; $('#ovZoek').value = ''; topoLijst.then(L => ovVinkjes(L)); }
+}
+function ovBewaarVelden() { const n = $('#ovNaam'), d = $('#ovDatum'); if (n) OV.naam = n.value; if (d) OV.datum = d.value; }
+
 // ---------- dyslexiemodus en dyscalculiemodus ----------
 // Twee vinkjes per kind. We slaan alleen aan of uit op (geen reden, geen verklaring). De apps nemen de stand over bij
 // de volgende keer opslaan. Alleen hulpmiddelen uit de landelijke richtlijnen voor scholen (Rijksoverheid, Protocol ERWD).
@@ -675,8 +773,11 @@ async function verwijder() {
   $('#kpSluit').onclick = () => { $('#koppelKaart').hidden = true; clearInterval(klok); };
   $('#kpKopieer').onclick = () => navigator.clipboard.writeText($('#kpLink').href).then(() => melding('Link gekopieerd.'));
   $('#kinderen').addEventListener('change', e => { if (e.target.dataset && e.target.dataset.steun) zetSteun(e.target); });
+  $('#kinderen').addEventListener('change', ovWijzig);
+  $('#kinderen').addEventListener('input', e => { if (e.target.id === 'ovZoek' && OV && topoLijst) topoLijst.then(L => ovVinkjes(L, e.target.value)); });
   $('#kinderen').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (ovKliks(e)) return;
     if (b.dataset.koppel) koppel(b.dataset.koppel, b.dataset.app);
     if (b.dataset.link) koppelKind(b.dataset.link, b);
     koppelKliks(e);
