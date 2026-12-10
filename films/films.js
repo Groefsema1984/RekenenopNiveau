@@ -408,7 +408,7 @@ const FILMS = [
   { zeg: 'Na zegt komt een dubbele punt. Wat Sam zegt, staat tussen aanhalingstekens. Het begint met een hoofdletter.', doe: "licht('s')" },
   { zeg: 'Staat het stukje met zegt achteraan? Dan komt er een komma voor het laatste aanhalingsteken.', doe: "tekst('t','\"Ik heb honger,\" zegt Sam.',640,360,60)" },
   { zeg: 'Nu jij! Mama roept: kom eten. Welke leestekens moeten erbij?', doe: "bord(); tekst('s','Mama roept kom eten',640,240,60)", denk: true },
-  { zeg: 'Een dubbele punt na roept. Daarna aanhalingstekens, een hoofdletter bij kom, en een uitroepteken.', doe: "tekst('s','Mama roept: \"Kom eten!\"',640,240,60)" },
+  { zeg: 'Een dubbele punt na roept. Daarna aanhalingstekens en een hoofdletter bij kom. Aan het eind mag een punt, maar mama roept. Dan past een uitroepteken het best.', doe: "tekst('s','Mama roept: \"Kom eten!\"',640,240,60)" },
 ]},
 { id: 'g3-geld', groep: 3, oefen: 'rekenen met geld', titel: 'Betalen met munten', stappen: [
   { zeg: 'Hoi! Vandaag leer je betalen met munten.', doe: "titel('Betalen met munten','Groep 3')" },
