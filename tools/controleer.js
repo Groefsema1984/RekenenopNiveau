@@ -13,6 +13,12 @@ const tekst=s=>String(s).replace(/<[^>]+>/g,'');
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
   (ld.verwar||[]).forEach(id=>{ if(!LD[id]) meld(ld,'verwar naar onbekend leerdoel '+id) });
+  // eenvoudige taal (kort:true): de info staat in het kaartje, de vraag eronder heeft hoogstens 12 woorden per zin
+  if(ld.kort){ if(!ld.ctx) meld(ld,'kort zonder ctx');
+    const zinnen=it=>{ const h=String(it.vraag), i=h.lastIndexOf('</div>'); return tekst(i>=0?h.slice(i+6):h).split(/[.?!](?:\s|$)/).map(z=>z.trim()).filter(Boolean) };
+    for(let s=1;s<=60;s++){ const it=maakItem(ld.id,{seed:s*7919+41,vorm:ld.opties?'mc':'open',trede:3});
+      const lang=zinnen(it).find(z=>z.split(/\s+/).filter(w=>/[a-zà-ÿ]/i.test(w)).length>12); if(lang){ meld(ld,'zin te lang voor eenvoudige taal: '+lang); break } }
+    [].concat(ld.uitleg||[]).join(' ').split(/[.?!](?:\s|$)/).map(z=>z.trim()).filter(Boolean).forEach(z=>{ if(z.split(/\s+/).filter(w=>/[a-zà-ÿ]/i.test(w)).length>15) meld(ld,'uitlegzin te lang: '+z) }); }
   const vs=[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
   for(let s=1;s<=400;s++){
     for(const vorm of vs){
