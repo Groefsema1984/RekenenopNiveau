@@ -692,3 +692,6 @@ input.cvak.fout{border:2px solid var(--fout);background:color-mix(in srgb,var(--
 @media print{.geenprint{display:none!important}.rapportblad{break-after:page;margin:0}.rapportblad:last-child{break-after:auto}.rapportwrap{padding:0;max-width:none}
   .rapportblad .kaart,.rapportblad .statstrook{break-inside:avoid;box-shadow:none}.rapportblad .grpanelen{grid-template-columns:1fr 1fr}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.rtabel{font-size:11px}.rtabel td,.rtabel th{padding:3px 6px}}
+.ractie{border-left:4px solid var(--goed)}.ractie p{margin:6px 0}
+.rplus{display:inline-block;min-width:18px;text-align:center;font-weight:800;color:#fff;background:var(--goed);border-radius:9px;font-size:12px;line-height:18px}
+.rkd{display:inline-block;font-size:.8em;font-weight:700;padding:1px 6px;margin:1px 0;border-radius:6px;background:var(--bg);border:1px solid var(--lijn);white-space:nowrap}.rkerndoelen .rtabel td{vertical-align:top}.rkduitleg{line-height:1.5}

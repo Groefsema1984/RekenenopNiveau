@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '54a5a22aab';
+const BOUW = '2a97c2dcf3';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6886,6 +6886,9 @@ function rmReken(s){
 }
 function rmNaarAntw(){ const a=$('#antw'); if(a&&!a.disabled&&RM.uit&&RM.uit!=='Fout'){ a.value=RM.uit; $('#rekenmachine').hidden=true } }
 
+// Gemaakt met tools/kerndoelen-per-niveau.js uit kerndoelen/koppeling.json van elk vak. Niet met de hand bewerken.
+const KERNDOELEN={"rekenen":{"bron":"https://www.fisme.science.uu.nl/publicaties/literatuur/2025_definitieve-conceptkerndoelen-rekenen-wiskunde.pdf","niv":{"1":{"kd":["PO-10A","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"2":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"3":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"4":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"5":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["1F"]},"6":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["1S"]},"7":{"kd":["VO-10A","VO-10B","VO-11A","VO-12A","VO-13A"],"ref":["2F"]},"8":{"kd":["VO-10A","VO-10B","VO-11A","VO-12A","VO-13A"],"ref":["2F"]},"9":{"kd":[],"ref":["3F"]},"10":{"kd":[],"ref":["3F"]},"11":{"kd":[],"ref":["3F"]},"12":{"kd":[],"ref":["3F"]}},"ld":{"G1.afronden":["PO-10A"],"G1.nullen":["PO-10A"],"G1.cijferen":["PO-10A"],"G1.breukvan":["PO-10B"],"V1.vtabel":["PO-10C"],"V1.procent":["PO-10C"],"V1.verdelen":["PO-10C"],"M1.eenheden":["PO-11A"],"M1.tijd":["PO-11A"],"M1.rechthoek":["PO-11A"],"B1.tabel":["PO-12A"],"B1.staaf":["PO-12A"],"B1.patroon":["PO-13A"],"G2.verdelen":["PO-10A"],"M3.temperatuur":["VO-10A"],"B4.cirkeldiagram":["VO-11A","VO-12A"],"M4.prijsm2":["VO-10A","VO-13A"],"G01.tellen":["PO-10A"],"G01.plusmin":["PO-10A"],"G01.splitsen":["PO-10A"],"G01.buren":["PO-10A"],"V01.dubbel":["PO-10C"],"V01.eerlijk":["PO-10C"],"M01.klok":["PO-11A"],"M01.geld":["PO-11A"],"B01.patroon":["PO-13A"],"B01.turven":["PO-12A"],"G02.tafels":["PO-10A"],"G02.tot100":["PO-10A"],"G02.tot1000":["PO-10A"],"V02.keerverdelen":["PO-10C"],"V02.prijs":["PO-10C"],"M02.klok":["PO-11A"],"M02.meten":["PO-11A"],"M02.wisselgeld":["PO-11A"],"B02.tabel":["PO-12A"],"B02.patroon":["PO-13A"],"G03.cijferen":["PO-10A"],"G03.keer":["PO-10A"],"G03.rest":["PO-10A"],"G03.breuk":["PO-10B"],"V03.tabel":["PO-10C"],"V03.recept":["PO-10C"],"M03.omtrek":["PO-11A"],"M03.tijdsduur":["PO-11A"],"B03.staaf":["PO-12A"],"B03.rooster":["PO-12A"],"G04.groot":["PO-10A"],"G04.kommageld":["PO-10A"],"G04.breukvan":["PO-10B"],"V04.schaal":["PO-10C"],"V04.verhouding":["PO-10C"],"M04.eenheden":["PO-11A"],"M04.opp":["PO-11A"],"M04.liter":["PO-11A"],"B04.lijn":["PO-12A"],"B04.tabel":["PO-12A"],"V01.groepjes":["PO-10C"],"M01.lengte":["PO-11A"],"B01.picto":["PO-12A"],"V02.keerzoveel":["PO-10C"],"B02.staaf":["PO-12A"],"V03.perstuk":["PO-10C"],"M03.gewicht":["PO-11A"],"B03.reeks":["PO-13A"],"V04.korting":["PO-10C"],"B04.staaf":["PO-12A"],"G01.sprongen":["PO-10A"],"G01.groter":["PO-10A"],"G01.dubbel":["PO-10A"],"M01.vormen":["PO-14A"],"B01.kalender":["PO-12A"],"G02.halveren":["PO-10B"],"G02.verschil":["PO-10A"],"M02.vormen3d":["PO-14A"],"M02.kannen":["PO-11A"],"M02.hokjes":["PO-11A"],"B02.kalender":["PO-12A"],"G03.plaatswaarde":["PO-10A"],"G03.breukvergelijk":["PO-10B"],"G03.wisselgeld":["PO-10A"],"V03.kaart":["PO-10C"],"M03.flessen":["PO-11A"],"M03.symmetrie":["PO-14A"],"G04.negatief":["PO-10A"],"G04.deelsom":["PO-10A"],"M04.tijdsduur":["PO-11A"],"M04.hoeken":["PO-14A"],"B04.taxi":["PO-13A"],"B04.gemiddelde":["PO-12A"],"G05.kommavergelijk":["PO-10A"],"G05.negatief":["PO-10A"],"V05.schaal":["PO-10C"],"M05.aquarium":["PO-11A"],"M05.draaien":["PO-14A"],"B05.gemiddelde":["PO-12A"],"X5.traktatie":["PO-10A"],"G06.midden":["PO-10A"],"G06.rood":["PO-10A"],"V06.procentstijging":["PO-10C"],"M06.hoeken":["PO-14A"],"X6.zwemabonnement":["PO-10A"],"G07.ordenen":["VO-10A"],"V07.procentdaling":["VO-10A"],"V07.rente":["VO-12A"],"M07.reistijd":["VO-10A"],"V08.bouwtekening":["VO-10A"],"G08.deelvaneen":["VO-10A"],"M08.dikte":["VO-10A"],"M08.veelhoek":["VO-13A"],"X5.folder":["PO-10C"],"G05.keersom":["PO-10A"],"M05.omrekenen":["PO-11A"],"G06.kommaminus":["PO-10A"],"V06.procentvan":["PO-10C"],"G02.compenseren":["PO-10A"],"G03.splitskeer":["PO-10A"],"G03.aanvullen":["PO-10A"],"V05.anker":["PO-10C"],"G01.erbij10":["PO-10A"],"G01.eraf10":["PO-10A"],"G01.bus":["PO-10A"],"G01.vlek":["PO-10A"],"G01.huisje":["PO-10A"],"G01.dobbel":["PO-10A"],"G01.lijn20":["PO-10A"],"M01.zwaar":["PO-11A"],"G02.over10":["PO-10A"],"G02.onder10":["PO-10A"],"G02.blokjes":["PO-10A"],"G02.vlek100":["PO-10A"],"G02.honderdveld":["PO-10A"],"V02.groepjeskeer":["PO-10C"],"M02.digitaal":["PO-11A"],"G00.hoeveel":["PO-10A"],"G00.dobbel":["PO-10A"],"G00.meer":["PO-10A"],"G00.erna":["PO-10A"],"G00.vingers":["PO-10A"],"V00.eerlijk":["PO-10C"],"M00.hoogst":["PO-14A"],"M00.vormen":["PO-14A"],"B00.rij":["PO-13A"],"B00.plek":["PO-12A"],"G2.wisselgeld":["PO-10A"],"G2.kommakeer":["PO-10A"],"G2.breukkomma":["PO-10B"],"G2.delenrest":["PO-10A"],"V2.vtabel":["PO-10C"],"V2.procent":["PO-10C"],"V2.schaal":["PO-10C"],"M2.eenheden":["PO-11A"],"M2.lvorm":["PO-11A"],"M2.inhoud":["PO-11A"],"M2.uurloon":["PO-11A"],"B2.lijngrafiek":["PO-12A"],"B2.gemiddelde":["PO-12A"],"B2.woordformule":["PO-13A"],"B2.dienstregeling":["PO-12A"],"G3.volgorde":["VO-10A"],"G3.breukoptellen":["VO-10A"],"G3.kommadelen":["VO-10A"],"G3.negatief":["VO-10A"],"V3.korting":["VO-10A"],"V3.hoeveelprocent":["VO-10A"],"V3.schaal":["VO-10A"],"V3.snelheid":["VO-10A"],"V3.prijsvgl":["VO-10A"],"M3.oppeenheden":["VO-10A"],"M3.driehoek":["VO-10A","VO-13A"],"M3.liters":["VO-10A","VO-13A"],"M3.hoeken":["VO-13A"],"B3.formule":["VO-12A","VO-10B"],"B3.tweelijnen":["VO-11A","VO-12A"],"B3.mediaan":["VO-11A"],"B3.procenttabel":["VO-11A"],"G4.afronden":["VO-10A"],"G4.miljoen":["VO-10A"],"G4.negatief":["VO-10A"],"G4.kommakeerkomma":["VO-10A"],"V4.terugrekenen":["VO-10A"],"V4.btw":["VO-10A"],"V4.recept":["VO-10A"],"V4.procentverandering":["VO-10A"],"M4.snelheid":["VO-10A"],"M4.cirkel":["VO-10A","VO-13A"],"M4.inhoudmaten":["VO-10A","VO-13A"],"M4.plattegrond":["VO-10A","VO-13A"],"B4.formuleterug":["VO-12A","VO-10B"],"B4.afstandtijd":["VO-11A","VO-12A"],"B4.frequentie":["VO-11A"],"B4.grafiekverhaal":["VO-11A","VO-12A"],"X2.webshop":["PO-10A"],"X3.webshop":["VO-10A"],"X4.webshop":["VO-10A"],"X2.bus":["PO-11A"],"X4.reis":["VO-10A"],"X3.kamp":["VO-10A"],"X4.bundel":["VO-11A"],"X6.prijskaart":["PO-10C"],"X6.bijbaan":["PO-11A"],"X7.btw":["VO-10A"],"X7.voordeel":["VO-10A"],"X7.terras":["VO-10A","VO-13A"],"X7.wandelkaart":["VO-10A"],"X7.glazen":["VO-10A","VO-13A"],"X7.fietshuur":["VO-12A","VO-10B"],"X8.score":["VO-10A"],"X8.verbruik":["VO-10A"],"X8.rit":["VO-10A"],"X8.bekers":["VO-10A"],"X8.recept":["VO-10A"],"X8.aquarium":["VO-10A","VO-13A"],"X7.temperatuur":["VO-10A"],"X7.dienstregeling":["VO-10A"],"X7.schatten":["VO-10A"],"X7.afstanden":["VO-11A"],"X7.hek":["VO-10A","VO-13A"],"X8.stroom":["VO-10A"],"X8.grafiek":["VO-11A","VO-12A"],"X8.gemiddeld":["VO-11A"],"G03.kleurbreuk":["PO-10B"],"G04.kleurbreuk":["PO-10B"],"V05.kleurprocent":["PO-10C"],"G03.tiklijn":["PO-10A"],"G04.tiklijn":["PO-10A"],"G05.tiklijn":["PO-10B"],"G06.tiklijn":["PO-10A"],"G03.samen":["PO-10A"],"G04.samen":["PO-10A"],"G05.samen":["PO-10A"],"G06.samen":["PO-10A"],"G03.nietbij":["PO-10A"],"G04.nietbij":["PO-10A"],"G05.nietbij":["PO-10B"],"G06.nietbij":["PO-10B"],"G03.vergelijk":["PO-10A"],"G04.vergelijk":["PO-10A"],"G05.vergelijk":["PO-10A"],"G06.vergelijk":["PO-10B"],"G03.cijferplus":["PO-10A"],"G04.cijfermin":["PO-10A"],"G05.cijferkeer":["PO-10A"],"G05.staart":["PO-10A"],"G06.staart":["PO-10A"]},"kerndoelen":{"PO-10A":"Gehele en decimale getallen: rekenen, ordenen, getalrelaties en rekenvormen","PO-10B":"Breuken als getal, verhouding en deling, met decimalen en procenten","PO-10C":"Verhoudingen, procenten, schaal en samengestelde grootheden","PO-11A":"Meten en rekenen met grootheden en eenheden, omtrek, oppervlakte en inhoud","PO-12A":"Data in tabellen, gemiddelden en grafieken interpreteren en weergeven","PO-13A":"Patronen en verbanden herkennen, beschrijven en voortzetten","PO-14A":"Meetkundige figuren, plaatsbepaling, plattegronden, draaien en spiegelen","VO-10A":"Redeneren en rekenen met getallen en grootheden, ook machten en eenheden","VO-10B":"Vergelijkingen opstellen en oplossen","VO-11A":"Data interpreteren en analyseren: gemiddelde, modus, mediaan, spreiding","VO-12A":"Patronen en verbanden: formules, functies en standaardverbanden","VO-13A":"Redeneren over twee- en driedimensionale figuren, transformaties en hoeken"}},"taal":{"bron":"https://slo.nl/publish/pages/22236/definitieve-conceptkerndoelen-nederlands-toelichtingsdocument.pdf","niv":{"1":{"kd":["PO-3","PO-4","PO-12","PO-13","PO-18","PO-19"],"ref":["op weg naar 1F"]},"2":{"kd":["PO-3","PO-4","PO-5","PO-7","PO-9","PO-12","PO-13","PO-18","PO-19"],"ref":["op weg naar 1F"]},"3":{"kd":["PO-3","PO-4","PO-5","PO-7","PO-8","PO-12","PO-13","PO-18","PO-19"],"ref":["op weg naar 1F"]},"4":{"kd":["PO-2","PO-3","PO-4","PO-5","PO-7","PO-8","PO-9","PO-12","PO-13","PO-18","PO-19"],"ref":["op weg naar 1F"]},"5":{"kd":["PO-2","PO-3","PO-4","PO-5","PO-7","PO-8","PO-12","PO-13","PO-15","PO-18","PO-19"],"ref":["1F"]},"6":{"kd":["PO-2","PO-3","PO-4","PO-5","PO-7","PO-8","PO-9","PO-12","PO-13","PO-15","PO-18","PO-19"],"ref":["2F"]},"7":{"kd":["VO-2","VO-3","VO-4","VO-5","VO-7","VO-8","VO-12","VO-13","VO-15","VO-20","VO-21"],"ref":["2F"]},"8":{"kd":["VO-2","VO-3","VO-4","VO-5","VO-7","VO-8","VO-9","VO-12","VO-13","VO-15","VO-20","VO-21"],"ref":["2F"]},"9":{"kd":[],"ref":["2F → 3F"]},"10":{"kd":[],"ref":["3F"]},"11":{"kd":[],"ref":["3F"]},"12":{"kd":[],"ref":["4F"]}},"kerndoelen":{"PO-2":"Taal in de leergebieden","PO-3":"Luisteren en lezen met begrip","PO-4":"Luisteren en lezen met diep begrip","PO-5":"Doelgericht spreken en schrijven","PO-7":"Schrijven om te leren","PO-8":"Betrouwbaarheid van bronnen verkennen","PO-9":"Doelgericht gesprekken voeren","PO-12":"Relatie tussen vorm en betekenis van taal","PO-13":"Spelling, formulering en interpunctie","PO-15":"Taalvariatie en taalverandering","PO-18":"Inzicht in verhalende teksten","PO-19":"Inzicht in genrekenmerken van literatuur","VO-2":"Taal in de leergebieden","VO-3":"Luisteren en lezen met begrip","VO-4":"Luisteren en lezen met diep begrip","VO-5":"Doelgericht spreken en schrijven","VO-7":"Schrijven om te leren","VO-8":"Betrouwbaarheid van bronnen verkennen","VO-9":"Doelgericht gesprekken voeren","VO-12":"Relatie tussen vorm en betekenis van taal","VO-13":"Spelling, formulering en interpunctie","VO-15":"Taalvariatie en taalverandering","VO-20":"Inzicht in verhalende teksten","VO-21":"Inzicht in genrekenmerken van literatuur"}}};
+
 // ===== Docentendashboard: klassenoverzicht, leerlingdetail, hardnekkige fouten, klasinstellingen en export =====
 let DOC={code:'',data:null,klas:''};
 function metStaat(st,f){ const oud=S; S=Object.assign(nieuweStaat(),st); try{ return f() } finally { S=oud } }
@@ -6922,7 +6925,10 @@ function docentDemo(){
   const vakDemo=(n0)=>({n:Math.max(1,Math.min(8,n0)),p:Math.round(rnd()*95),od:Math.round(3+rnd()*30)});
   DOC.dossier={klassen:kl,leerlingen:L.map(l=>{ const g=+l.Klas.split(' ')[1], niv=l['Huidig niveau'], v={rekenen:vakDemo(niv),taal:vakDemo(niv+Math.round((rnd()-.5)*2)),lezen:vakDemo(g-2+Math.round((rnd()-.6)*2))};
     if(g>=5&&rnd()<.6) v.engels=vakDemo(g-4+Math.round(rnd())); if(rnd()<.5) v.topo=vakDemo(g-2); return {nummer:+l['Leerling-ID'].slice(-2),klas:l.Klas,vakken:v} })}; demoHist(DOC.dossier);
-  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; go('docent');
+  // verzonnen denkfouten voor de demo: een paar leerlingen per groep per denkfout
+  DOC.data_topmisc=MISCONCEPTIES.slice(0,5).map((m,i)=>{ const wie=L.filter(()=>rnd()<.12-.015*i).map(l=>({id:l['Leerling-ID'],naam:l.Naam,keer:1+Math.floor(rnd()*4)}));
+    return {naam:m.naam,keer:wie.reduce((a,w)=>a+w.keer,0),zeker:Math.floor(wie.length/3),leerlingen:wie.length,wie,leerdoelen:LDS.filter(l=>l.niv>=3&&l.niv<=5&&l.dom===(i<2?'V':'G')).slice(i,i+2).map(l=>l.id)} }).filter(t=>t.wie.length);
+  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; DOC.data.topmisc=DOC.data_topmisc; delete DOC.data_topmisc; go('docent');
 }
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function demoCodes(){ return {codes:DOC.data.leerlingen.map(l=>({code:l.Herstelcode,groep:+l.Klas.split(' ')[1],nr:+l['Leerling-ID'].slice(-2),status:'in gebruik',id:l['Leerling-ID']})),pilot:DOC.data.pilot} }
@@ -7076,7 +7082,7 @@ function groepsoverzichtHtml(ll){
   return `<div id="grOverzicht"><h2 class="sectie">Groepsoverzicht${DOC.klas?' '+esc(DOC.klas):''}</h2>
     <div class="statstrook grtegels">${tegels}</div>
     <p class="zacht klein">${uitleg} Algemeen is het gemiddelde van Rekenen, Taal en Begrijpend lezen. Een niveau met een deel erachter (4,5) betekent: niveau 4 en halverwege op weg naar niveau 5.</p>
-    <div class="grpanelen">${panelen}</div></div>` }
+    <div class="grpanelen">${panelen}</div>${klassen.length===1&&typeof rActieHtml==='function'&&ll.some(l=>l.hist)?rActieHtml(klassen[0],ll,rPlus(rNuWeek(),-1),rNuWeek())+rKerndoelenHtml(klassen[0],ll,rNuWeek()):''}</div>` }
 // ---------- signalen: wie oefent niet, wie zit vast, wie klikt zonder te lezen ----------
 function signalenVan(l){ const s=[]; const laatst=+l['Laatst gezien']||0;
   if(laatst&&Date.now()-laatst>7*DAG) s.push({k:'stil',t:`${Math.floor((Date.now()-laatst)/DAG)} dagen niet geoefend`});
@@ -7291,6 +7297,58 @@ async function ijkOpslaan(){
   try{ const j=await api('ijkmomenten',{docentcode:DOC.code,ijkmomenten:lijst}); DOC.dossier.ijkmomenten=j.ijkmomenten; RAP.bewerk=false; await laadDossier(); go('docent') }catch(e){ melding(esc(e.message)) }
 }
 
+
+// ---------- actie voor de les: een instructiegroepje per groep en wie sterk groeit ----------
+// Onderzoek (o.a. Knoop-van Campen & Molenaar 2020; meta-analyse datagebruik 2025): data helpt pas als de leraar er in de les
+// iets mee doet. Daarom eindigt elk overzicht met één concrete actie: een groepje leerlingnummers met dezelfde denkfout + een tip.
+function rNummerVan(id){ const l=((DOC.data&&DOC.data.leerlingen)||[]).find(x=>x['Leerling-ID']===id); if(!l) return null;
+  return l.Nummer!=null&&l.Nummer!==''?+l.Nummer:+String(l['Leerling-ID']).replace(/\D/g,'').slice(-2)||null }
+function rKlasVan(id){ const l=((DOC.data&&DOC.data.leerlingen)||[]).find(x=>x['Leerling-ID']===id); return l?l.Klas:null }
+function rGroepje(k){
+  // denkfouten van de laatste weken (alleen Rekenen meet die nu), beperkt tot de leerlingen van deze groep
+  const m=((DOC.data&&DOC.data.topmisc)||[]).map(t=>Object.assign({},t,{wie:(t.wie||[]).filter(w=>rKlasVan(w.id)===k)})).filter(t=>t.wie.length>=2);
+  if(!m.length) return null;
+  const beste=m.find(t=>t.wie.length>=3&&t.wie.length<=6)||m[0];
+  return {naam:beste.naam,nummers:beste.wie.slice(0,6).map(w=>rNummerVan(w.id)).filter(n=>n!=null).sort((a,b)=>a-b),meer:Math.max(0,beste.wie.length-6),tip:typeof misTip==='function'?misTip(beste.naam):'',kd:rKdDenkfout(beste)} }
+function rSterk(ll,van,tot){
+  const g=ll.map(l=>({l,g:rWaarde(l,tot,'alg')!=null&&rWaarde(l,van,'alg')!=null?rWaarde(l,tot,'alg')-rWaarde(l,van,'alg'):null})).filter(x=>x.g!=null);
+  if(!g.length) return []; const s=g.map(x=>x.g).sort((a,b)=>a-b), med=s[Math.floor(s.length/2)];
+  return g.filter(x=>x.g>=Math.max(.03,1.5*med)).sort((a,b)=>b.g-a.g).slice(0,6).map(x=>x.l) }
+// ---------- kerndoelen en referentieniveau (KERNDOELEN uit src/kerndoelen.js) ----------
+const RKD_VAKKEN=[['rekenen','Rekenen'],['taal','Taal']];
+function rKdVan(vak,niv){ const k=typeof KERNDOELEN!=='undefined'&&KERNDOELEN[vak]; return k&&niv?k.niv[Math.max(1,Math.min(12,Math.round(niv)))]||null:null }
+function rKdCodes(codes){ return codes.map(c=>`<span class="rkd">${esc(c)}</span>`).join(' ') }
+// Per vak: kerndoelen en referentieniveau op groepsniveau, en hoeveel leerlingen op of boven dat niveau zitten.
+function rKerndoelenHtml(k,ll,wk){
+  const verw=grVerwacht(k); if(verw==null) return '';
+  const rij=RKD_VAKKEN.map(([id,naam])=>{ const kd=rKdVan(id,verw); if(!kd||!ll.some(l=>rWaarde(l,wk,id)!=null)) return '';
+    const op=rOpNiv(ll,wk,id);
+    return `<tr><td><b>${esc(naam)}</b></td><td>${kd.kd.length?rKdCodes(kd.kd):'<span class="zacht">examenprogramma</span>'}</td><td>${esc(kd.ref[0]||'')}</td><td>${op!=null?op+'%':'–'}</td></tr>` }).join('');
+  if(!rij) return '';
+  return `<div class="kaart rkerndoelen"><h3>Kerndoelen en referentieniveau (groep ${grGroep(k)})</h3>
+    <table class="rtabel"><thead><tr><th>Vak</th><th>Kerndoelen op dit niveau</th><th>Referentieniveau</th><th>Op of boven groepsniveau</th></tr></thead><tbody>${rij}</tbody></table>
+    <p class="klein zacht rkduitleg">${RKD_VAKKEN.map(([id,naam])=>rKdVan(id,verw)?`${esc(naam)}: `+(rKdVan(id,verw).kd.map(c=>{ const t=KERNDOELEN[id].kerndoelen[c]; return t?`<b>${esc(c)}</b> ${esc(t)}`:'' }).filter(Boolean).join(' · ')):'').filter(Boolean).join('<br>')}</p>
+    <p class="klein zacht">Volgens de conceptkerndoelen 2025 (SLO) en de referentieniveaus. Begrijpend lezen valt onder de kerndoelen Nederlands; de koppeling per tekst volgt nog.</p></div>` }
+// Schoolleiding: per groep het referentieniveau en hoeveel leerlingen op of boven groepsniveau zitten.
+function rKdSchoolHtml(klassen,ll,wk){
+  const vk=RKD_VAKKEN.filter(([id])=>ll.some(l=>rWaarde(l,wk,id)!=null)); if(!vk.length||typeof KERNDOELEN==='undefined') return '';
+  const rij=k=>{ const v=grVerwacht(k), m=ll.filter(l=>l.klas===k); if(v==null) return '';
+    return `<tr><td><b>${esc(k)}</b></td>${vk.map(([id])=>{ const kd=rKdVan(id,v), op=rOpNiv(m,wk,id); return `<td>${kd?esc(kd.ref[0]||''):'–'}</td><td>${op!=null?op+'%':'–'}</td>` }).join('')}</tr>` };
+  return `<div class="kaart tabelwrap rkerndoelen"><h3>Referentieniveaus per groep</h3><table class="rtabel"><thead><tr><th rowspan="2">Groep</th>${vk.map(([,n])=>`<th colspan="2">${esc(n)}</th>`).join('')}</tr><tr>${vk.map(()=>'<th>Werkt aan</th><th>Op of boven groepsniveau</th>').join('')}</tr></thead><tbody>${klassen.map(rij).join('')}</tbody></table>
+    <p class="klein zacht">"Werkt aan": het referentieniveau dat bij de stof van deze groep hoort. Rekenen streeft in groep 8 naar 1S, Taal naar 2F. Bron: conceptkerndoelen 2025 (SLO) en de referentieniveaus.</p></div>` }
+// Kerndoelen bij een denkfout (alleen Rekenen): codes van de leerdoelen waar de denkfout bij voorkomt.
+function rKdDenkfout(t){ const m=typeof KERNDOELEN!=='undefined'&&KERNDOELEN.rekenen&&KERNDOELEN.rekenen.ld; if(!m||!t||!t.leerdoelen) return [];
+  return [...new Set(t.leerdoelen.flatMap(x=>m[x]||[]))].sort((a,b)=>a.localeCompare(b,'nl',{numeric:true})) }
+function rActieHtml(k,ll,van,tot){
+  const gr=rGroepje(k), sterk=rSterk(ll,van,tot), verw=grVerwacht(k);
+  const onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,tot,id); return w!=null&&w<verw }).length>=2);
+  const zwak=!gr&&onder.length?onder.filter(l=>!sterk.includes(l)).slice(0,6):[];
+  return `<div class="kaart ractie"><h3>Actie voor deze week</h3>
+    ${gr?`<p><b>Instructiegroepje:</b> leerlingnummers ${gr.nummers.join(', ')}${gr.meer?` en nog ${gr.meer}`:''} · denkfout <b>${esc(gr.naam)}</b> (Rekenen${gr.kd&&gr.kd.length?', kerndoel '+gr.kd.join(', '):''}).</p>${gr.tip?`<p class="klein">Tip: ${esc(gr.tip)}</p>`:''}`
+      :zwak.length?`<p><b>Extra instructie:</b> leerlingnummers ${zwak.map(l=>l.nummer).join(', ')}. Ze zitten in twee of meer vakken onder groepsniveau en groeien niet sneller dan de groep.</p>`
+      :'<p>Geen groepje nodig: er is geen denkfout die bij meerdere leerlingen terugkomt.</p>'}
+    ${sterk.length?`<p><b>Sterke groei</b> <span class="rplus">+</span> leerlingnummers ${sterk.map(l=>l.nummer+(onder.includes(l)?' (nog onder groepsniveau, maar haalt in)':'')).join(', ')}. Geef deze leerlingen een compliment.</p>`:''}
+  </div>` }
 // ---------- het rapport zelf ----------
 SCHERMEN.rapport=function(){
   if(!DOC.dossier||!RAP.soort) return SCHERMEN.docent();
@@ -7306,17 +7364,19 @@ function weekrapportHtml(school){
   const d=DOC.dossier, wk=RAP.week, vorig=rPlus(wk,-1), weken=Array.from({length:8},(_,i)=>rPlus(wk,i-7));
   const klassen=(DOC.klas?[DOC.klas]:d.klassen).filter(k=>d.leerlingen.some(l=>l.klas===k));
   return klassen.map(k=>{ const ll=d.leerlingen.filter(l=>l.klas===k).sort((a,b)=>a.nummer-b.nummer), vk=rVakkenVan(ll), alleVk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.hist&&l.hist[wk]&&l.hist[wk][id]));
-    const verw=grVerwacht(k), niet=ll.filter(l=>rOefendagen(l,wk)-rOefendagen(l,vorig)<=0), onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,wk,id); return w!=null&&w<verw }).length>=2);
+    const sterk=rSterk(ll,vorig,wk), verw=grVerwacht(k), niet=ll.filter(l=>rOefendagen(l,wk)-rOefendagen(l,vorig)<=0), onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,wk,id); return w!=null&&w<verw }).length>=2);
     const cel=(l,id)=>{ const b=l.hist&&l.hist[wk]&&l.hist[wk][id]; if(!b) return '<td class="zacht">–</td>'; const a=rWaarde(l,vorig,id), w=rWaarde(l,wk,id), g=rGroeiPct(a,w);
       return `<td><b>${b[0]}</b> <span class="zacht">${b[0]<12?b[1]+'%':''}</span>${g&&g!=='±0'?` <span class="rgroei ${g[0]==='+'?'plus':'min'}">${g}</span>`:''}</td>` };
     return `<section class="rapportblad">${rKop('Weekrapport '+k,'Week '+rWeekNr(wk)+' · '+rPeriode(wk,wk),school)}
       ${rTegels(ll,vorig,wk,vk,'deze week')}
+      ${rActieHtml(k,ll,vorig,wk)}
+      ${rKerndoelenHtml(k,ll,wk)}
       <div class="kaart"><h3>Gemiddeld niveau per week</h3>${rLijnSvg(null,weken.map(w=>'wk '+rWeekNr(w)),rSeries(ll,weken),verw)}</div>
-      <div class="rtwee"><div class="kaart"><h3>Niet geoefend deze week</h3><p>${niet.length?niet.map(l=>'Nr '+l.nummer).join(', '):'Iedereen heeft geoefend.'}</p></div>
-      <div class="kaart"><h3>Onder groepsniveau in twee of meer vakken</h3><p>${onder.length?onder.map(l=>'Nr '+l.nummer).join(', '):'Geen leerlingen.'}</p></div></div>
+      <div class="rtwee"><div class="kaart"><h3>Niet geoefend deze week</h3><p>${niet.length?'Leerlingnummers '+niet.map(l=>l.nummer).join(', '):'Iedereen heeft geoefend.'}</p></div>
+      <div class="kaart"><h3>Onder groepsniveau in twee of meer vakken</h3><p>${onder.length?'Leerlingnummers '+onder.map(l=>l.nummer).join(', '):'Geen leerlingen.'}</p></div></div>
       <div class="kaart tabelwrap"><table class="rtabel"><thead><tr><th>Nr</th>${alleVk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen deze week</th></tr></thead><tbody>
-      ${ll.map(l=>`<tr><td><b>${l.nummer}</b></td>${alleVk.map(([id])=>cel(l,id)).join('')}<td>${Math.max(0,rOefendagen(l,wk)-rOefendagen(l,vorig))}</td></tr>`).join('')}</tbody></table>
-      <p class="klein zacht">Per vak: niveau, procent op weg naar het volgende niveau en (in kleur) hoeveel procent de leerling deze week is opgeschoten.</p></div>
+      ${ll.map(l=>`<tr><td><b>${l.nummer}</b>${sterk.includes(l)?' <span class="rplus" title="Sterke groei deze week">+</span>':''}</td>${alleVk.map(([id])=>cel(l,id)).join('')}<td>${Math.max(0,rOefendagen(l,wk)-rOefendagen(l,vorig))}</td></tr>`).join('')}</tbody></table>
+      <p class="klein zacht">Per vak: niveau, procent op weg naar het volgende niveau en (in kleur) hoeveel procent de leerling deze week is opgeschoten. Een + bij het nummer: sterke groei deze week.</p></div>
       ${rVoet()}</section>` }).join('') }
 
 function vierwekenHtml(school){
@@ -7330,6 +7390,7 @@ function vierwekenHtml(school){
     <div class="kaart"><h3>Gemiddeld niveau van de school per week</h3>${rLijnSvg(null,weken.map(w=>'wk '+rWeekNr(w)),rSeries(ll,weken),null)}</div>
     <div class="kaart tabelwrap"><h3>Per groep</h3><table class="rtabel"><thead><tr><th>Groep</th><th>Leerlingen</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Op groepsniveau</th><th>Oefendagen per leerling</th></tr></thead><tbody>${klassen.map(rij).join('')}</tbody></table>
     <p class="klein zacht">Gemiddeld niveau aan het eind van de periode en (in kleur) de groei in deze vier weken. "Op groepsniveau" gaat over Algemeen: het gemiddelde van Rekenen, Taal en Begrijpend lezen.</p></div>
+    ${rKdSchoolHtml(klassen,ll,eind)}
     <div class="grpanelen">${panelen}</div>${rVoet()}</section>` }
 
 function ijkrapportHtml(school){
@@ -7349,7 +7410,7 @@ function demoHist(dos){
   if(!dos.ijkmomenten||!dos.ijkmomenten.length){ const j=new Date().getMonth()>=7?new Date().getFullYear():new Date().getFullYear()-1;
     dos.ijkmomenten=[{titel:'Begin schooljaar',datum:j+'-09-15'},{titel:'Na de herfstvakantie',datum:j+'-11-02'},{titel:'Midden schooljaar',datum:(j+1)+'-02-01'},{titel:'Eind schooljaar',datum:(j+1)+'-06-15'}] }
   dos.week=nu; const weken=rapportWeken().concat(dos.ijkmomenten.map(m=>rMaandag(rDag(m.datum))).filter(w=>w<=nu));
-  dos.leerlingen.forEach(l=>{ l.hist={}; const tempo={}; Object.keys(l.vakken).forEach(v=>tempo[v]=.015+rnd()*.05);
+  dos.leerlingen.forEach(l=>{ l.hist={}; const tempo={}; Object.keys(l.vakken).forEach(v=>tempo[v]=.008+Math.pow(rnd(),2)*.11);
     weken.forEach(wk=>{ const terug=Math.round((rDag(nu)-rDag(wk))/6048e5), h={};
       Object.entries(l.vakken).forEach(([v,x])=>{ const w=Math.max(1,x.n+x.p/100-tempo[v]*terug); h[v]=[Math.floor(w),Math.min(99,Math.round(100*(w-Math.floor(w)))),Math.max(0,x.od-Math.round(terug*(1.5+rnd())))] });
       l.hist[wk]=h }) });
