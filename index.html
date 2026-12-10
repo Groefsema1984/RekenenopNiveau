@@ -999,6 +999,70 @@ input.cvak.fout{border:2px solid var(--fout);background:color-mix(in srgb,var(--
 .rplus{display:inline-block;min-width:18px;text-align:center;font-weight:800;color:#fff;background:var(--goed);border-radius:9px;font-size:12px;line-height:18px}
 .rkd{display:inline-block;font-size:.8em;font-weight:700;padding:1px 6px;margin:1px 0;border-radius:6px;background:var(--bg);border:1px solid var(--lijn);white-space:nowrap}.rkerndoelen .rtabel td{vertical-align:top}.rkduitleg{line-height:1.5}
 
+/* ---------- Toets maken (toetsmaken.js): intake, concept, printpakket, toetsschil, uitslag ---------- */
+.tm-stap{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;margin:0 0 14px}
+.tm-stapnr{width:34px;height:34px;border-radius:50%;background:var(--knop);color:#fff;display:grid;place-items:center;font-weight:800}
+.tm-stap h3{margin:5px 0 6px}
+.tm-keuzes{display:flex;flex-wrap:wrap;gap:8px}
+.tm-keuzes label{display:flex;gap:7px;align-items:center;border:1px solid var(--lijn);border-radius:10px;padding:8px 12px;cursor:pointer;background:#fff}
+.tm-keuzes label.aan{border-color:var(--knop);outline:1px solid var(--knop)}
+.tm-dom{margin:12px 0 4px;font-weight:800}.tm-dom label{font-weight:400;margin-left:8px}
+.tm-lds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.tm-lds label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;line-height:1.35;cursor:pointer}
+.tm-lds input{margin-top:3px}
+.tm-let{color:#9a5b00;font-weight:600}
+.tm-raster{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:900px){.tm-raster{grid-template-columns:1fr}}
+.tm-vraag{margin:0 0 12px}
+.tm-vkop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tm-vkop .knop{margin-left:auto}
+.tm-nr{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:#eef2f8}
+.tm-opties{margin:6px 0 0;padding-left:24px}.tm-opties li{margin:2px 0}.tm-opties li.goed{font-weight:700;color:#2E7D4F}
+.tm-ctrl{list-style:none;padding:0;margin:0}
+.tm-ctrl li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:9px;padding:7px 0;border-bottom:1px solid var(--lijn);font-size:14px}
+.tm-ctrl li:last-child{border-bottom:0}.tm-ctrl small{display:block;color:var(--zacht);margin-top:2px}
+.tm-bol{width:12px;height:12px;border-radius:50%;margin-top:4px}
+.tm-bol.groen{background:#2E7D4F}.tm-bol.oranje{background:#E0A100}.tm-bol.rood{background:#C62828}
+.tm-tabel{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.tm-tabel th,.tm-tabel td{border:1px solid #c9ced8;padding:5px 7px;text-align:left;vertical-align:top}
+.tm-tabel th{background:#f3f5f9}
+.tm-score th,.tm-score td{text-align:center;padding:3px}
+.tm-cel{width:30px;height:30px;border-radius:6px;border:1px solid #c9ced8;background:#fff;font-weight:700;cursor:pointer;padding:0}
+.tm-cel.g{background:#2E7D4F;color:#fff;border-color:#2E7D4F}.tm-cel.f{background:#fde8e8;color:#C62828;border-color:#e9a5a5}
+.tm-code{font:800 46px/1.1 var(--kop);letter-spacing:.18em;margin:8px 0 12px;color:var(--ink)}
+.tm-b{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #2E7D4F}
+.tm-b.beheerst{background:#2E7D4F}.tm-b.bijna{background:linear-gradient(90deg,#2E7D4F 50%,#fff 50%)}.tm-b.nogniet{border-color:#9a5b00;background:#fff}
+/* toetsschil: geen menu, geen kop, niets anders om op te klikken */
+body.tm-schil-aan header,body.tm-schil-aan nav,body.tm-schil-aan .topnav,body.tm-schil-aan #menu,body.tm-schil-aan #profiel,body.tm-schil-aan footer,body.tm-schil-aan .voettekst{display:none!important}
+.tm-schil{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.tm-schilbalk{display:flex;justify-content:space-between;margin:0 0 10px}
+.tm-dots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tm-dot{width:34px;height:34px;border-radius:50%;border:1px solid #c9ced8;background:#fff;font-weight:700;cursor:pointer;padding:0}
+.tm-dot.gemaakt{background:#dfe9f7;border-color:#9db6dc}.tm-dot.nu{outline:3px solid var(--knop);outline-offset:1px}
+.tm-invoer{display:flex;gap:8px;align-items:center;margin-top:12px}.tm-invoer .invoer{max-width:220px;font-size:22px}
+.tm-pauze{text-align:center;max-width:520px;margin:40px auto;padding:30px 20px}
+.optie.gekozen{border-color:var(--knop);outline:2px solid var(--knop);background:#eef4fc}
+/* printpakket */
+.tm-voorblad{border:1px solid #c9ced8;border-radius:8px;padding:8px 14px;margin:0 0 14px}
+.tm-voorblad ul{margin:2px 0;padding-left:20px}
+.tm-opgaven .wb-opg{padding:7px 0 12px}
+.tm-einde{margin:16px 0 0;font-style:italic}
+.tm-ab td:first-child{width:44px}
+.tm-lijn{display:inline-block;width:180px;border-bottom:1px solid #171c24;height:1.1em}
+.tm-rondje{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid #171c24;border-radius:50%;margin-right:10px;font-size:13px}
+.tm-sl th,.tm-sl td{text-align:center;padding:4px 2px;min-width:22px;height:22px}
+.werkblad.tm-g1{font-size:21px;line-height:1.55}.werkblad.tm-g2{font-size:19px;line-height:1.5}.werkblad.tm-g3{font-size:16px}.werkblad.tm-g4{font-size:15px}
+.werkblad.tm-groot{line-height:1.85;letter-spacing:.02em;word-spacing:.1em}.werkblad.tm-groot.tm-g3,.werkblad.tm-groot.tm-g4{font-size:19px}.werkblad.tm-groot.tm-g1,.werkblad.tm-groot.tm-g2{font-size:23px}
+@media print{
+  .werkblad.tm-g1{font-size:21px}.werkblad.tm-g2{font-size:19px}.werkblad.tm-g3{font-size:16px}.werkblad.tm-g4{font-size:15px}
+  .werkblad.tm-groot.tm-g3,.werkblad.tm-groot.tm-g4{font-size:19px}.werkblad.tm-groot.tm-g1,.werkblad.tm-groot.tm-g2{font-size:23px}
+  .tm-print .tm-blad{break-after:page}.tm-print .tm-blad:last-child{break-after:auto}
+  .tm-opgaven .wb-opg,.tm-tabel tr,.tm-voorblad{break-inside:avoid}
+  .tm-print .figuur svg{filter:grayscale(1)}
+  @page{@bottom-center{content:"Blad " counter(page) " van " counter(pages);font-size:9pt;color:#555}}
+}
+.tm-nav{display:flex;justify-content:space-between;gap:12px;margin-top:16px}.tm-nav .knop{width:auto;min-width:140px}
+
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
    Lettertypen en logo's staan in huisstijl/ (kopie van het huisstijlpakket). Schoolthema's (schoolthema.js) gaan hier boven. */
@@ -1084,7 +1148,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.2a97c2dcf3.js"></script>
+<script src="app.26c4e6af43.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

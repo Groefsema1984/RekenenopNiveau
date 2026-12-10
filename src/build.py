@@ -10,7 +10,7 @@ _echt=sorted(os.path.basename(f) for f in glob.glob(os.path.join(d,'niveaus','n*
 if sorted(_volg)!=_echt or len(set(_volg))!=len(_volg): raise SystemExit('niveaus/volgorde.json klopt niet met de bestanden in niveaus/: '+', '.join(sorted(set(_echt)^set(_volg)))+' (zet elk niveaubestand precies één keer in volgorde.json)')
 if _volg[-1]!='n99.js': raise SystemExit('n99.js (extra afleiders) moet als laatste in niveaus/volgorde.json staan')
 niveaus=[os.path.join(d,'niveaus',f) for f in _volg]
-app=['didactiek.js','hulpstand.js','opdracht.js','ui.js','gezin.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','fit.js','schatten.js','model.js','schema.js','misconcepties.js','aoede.js','taal.js','rekenmachine.js','kerndoelen.js','docent.js','rapport.js','werkblad.js','ouders.js','oudergrafiek.js','oefentoets.js','meting.js','dev.js','contact.js','voorpagina.js','terug.js','schil.js','opnvak.js']
+app=['didactiek.js','hulpstand.js','opdracht.js','ui.js','gezin.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','fit.js','schatten.js','model.js','schema.js','misconcepties.js','aoede.js','taal.js','rekenmachine.js','kerndoelen.js','docent.js','rapport.js','werkblad.js','toetskwaliteit.js','toetsmaken.js','ouders.js','oudergrafiek.js','oefentoets.js','meting.js','dev.js','contact.js','voorpagina.js','terug.js','schil.js','opnvak.js']
 js='\n'.join([r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in niveaus]+[r(f) for f in app])
 css=r('app-basis.css')+'\n'+r('app.css')+'\n'+r('huisstijl.css')
 shell=r('shell.html').replace('/*CSS*/',css)
