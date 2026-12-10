@@ -62,7 +62,7 @@ try {
   ok(v && v.kind === 'k0' && v.overhoring.gebied === 'nl' && v.overhoring.items.sort().join() === 'plaats:nl:eelde,prov:friesland,prov:groningen' && v.overhoring.naam === 'Topo blok 3' && v.overhoring.datum === '2027-01-20', 'opslaan: juiste plekken, naam en datum naar de server');
   ok((await page.textContent('.ovlijst')).includes('Topo blok 3') && (await page.textContent('.ovlijst')).includes('3 plekken'), 'na opslaan: overhoring in de lijst bij het kind');
   if (process.env.SCHERM2) await page.screenshot({ path: process.env.SCHERM2, fullPage: true });
-  await page.click('[data-ovwis="o0"]'); await page.waitForFunction(() => !document.querySelector('.ovlijst'));
+  await page.click('[data-ovwis="o0"]'); await page.waitForSelector('.ovlijst', { state: 'detached' });
   ok(st.verzoeken.some(x => x.actie === 'overhoring' && x.wis === 'o0'), 'weghalen: verzoek naar de server, lijst weer leeg');
 } catch (e) { fouten++; console.log('✗ ' + e.message); }
 await browser.close();
