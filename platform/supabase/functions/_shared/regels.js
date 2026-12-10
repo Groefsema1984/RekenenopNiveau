@@ -227,6 +227,19 @@ export function merge(a, b, pad = '') {
 export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); return m; }
 
 // velden die nooit in de database horen
+// Leerlingdossier: per vak een kleine samenvatting die de app zelf uitrekent (zie opnvak.js in elk vak).
+// n = niveau 1-12, p = procent op weg in dat niveau, d = procent per onderdeel (hooguit 8), h = klaar om te herhalen,
+// od = aantal oefendagen. Alleen getallen; al het andere valt weg. Klopt het niveau niet, dan bewaren we niets.
+export function schoonVak(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const heel = (x, min, max) => { const g = Math.round(Number(x)); return Number.isFinite(g) ? Math.min(max, Math.max(min, g)) : null; };
+  const n = heel(v.n, 0, 99); if (!n || n < 1 || n > 12) return null;
+  const o = { n, p: heel(v.p, 0, 100) ?? 0 };
+  if (Array.isArray(v.d)) o.d = v.d.slice(0, 8).map(x => heel(x, 0, 100) ?? 0);
+  const h = heel(v.h, 0, 9999); if (h !== null) o.h = h;
+  const od = heel(v.od, 0, 99999); if (od !== null) o.od = od;
+  return o;
+}
 export function schoonStaat(s) {
   const o = Object.assign({}, s);
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];

@@ -52,6 +52,7 @@ await page.route(SB + '/**', async r => {
       if (!k || Object.keys(d).some(x => !['bijnaam', 'groep', 'leessteun', 'rekensteun'].includes(x))) return json({ message: 'permission denied' }, 403); Object.assign(k, d); st.steunGezet = d; return json([]); }
   }
   if (u.pathname === '/rest/v1/voortgang') return json([{ kind_id: 'k0', app: 'rekenen', staat: { niv: 6, aantal: 120, week: { '2026-W48': 1800 } }, bijgewerkt: new Date().toISOString() },
+    { kind_id: 'k0', app: 'taal', staat: { niv: 4, aantal: 30, week: { '2026-W48': 600 } }, vak: { n: 4, p: 37, d: [40, 30, 40, 38], od: 9 }, bijgewerkt: new Date().toISOString() },
     ...(st.woordjesVoortgang ? [{ kind_id: 'k0', app: 'woordjes', staat: { lijsten: { l1: { naam: 'Kapitel 3' }, l2: { naam: 'oud', weg: true } }, week: { '2026-W48': { aantal: 3 }, '2026-W49': { aantal: 12, goed: 10 } }, proef: [{ eid: 'p1', cijfer: 7.5 }, { eid: 'p2', cijfer: 8.9 }] }, bijgewerkt: new Date().toISOString() }] : [])]);
   if (u.pathname === '/rest/v1/apparaten') return json(st.apparaten || []);
   return json({ message: 'niet nagebootst' }, 404);
@@ -163,6 +164,7 @@ try {
   ok(!(await page.$('#weekmail')), 'geen weekmail meer');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €63 per jaar voor 2 kinderen'), 'proef, pakket en gezinsprijs getoond');
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');
+  ok((await page.textContent('#kinderen')).includes('niveau 4, 37% op weg naar niveau 5 · 9 oefendagen · 10 min.'), 'leerlingdossier: niveau, procent op weg en oefendagen per vak');
   { // dyslexiemodus en dyscalculiemodus per kind
     const blok = await page.textContent('#kinderen details.steun');
     ok(blok.includes('Dyslexiemodus') && blok.includes('Dyscalculiemodus') && blok.includes('landelijke richtlijnen') && blok.includes('Een verklaring is niet nodig'), 'steun: vinkjes met wat er aangaat en de uitleg');

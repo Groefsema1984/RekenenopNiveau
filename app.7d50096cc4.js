@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '4281ff961a';
+const BOUW = '7d50096cc4';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -417,7 +417,7 @@ async function sync(){
     const uit=()=>S.pilot||S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
     // school (scholenplatform): een kleine samenvatting met alleen getallen voor het klassenoverzicht en het kwaliteitsdashboard
     const sam=S.pilot&&typeof samenvattingRij==='function'?{samenvatting:samenvattingRij()}:{};
-    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{},sam));
+    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{},sam,typeof opnDossierVak==='function'&&opnDossierVak()?{vak:opnDossierVak()}:{}));
     if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
     if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,pilot:S.pilot,pilotNr:S.pilotNr,pilotSchool:S.pilotSchool,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.pilot||bew.gezin) Object.assign(S,bew) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
@@ -7429,3 +7429,13 @@ const OPN_VAK = {
     uitslag() { const pr = (S.plaatsing && S.plaatsing.profiel) || {}; return { n: S.niv, delen: DOMEINEN.map(d => [d.naam, pr[d.id] || S.niv]) }; }
   }
 };
+
+// Leerlingdossier: dezelfde getallen gaan bij het opslaan mee naar de server (alleen getallen, geen naam), zodat het
+// startscherm, het ouderportaal en de leerkracht alle vakken samen kunnen laten zien. od = aantal oefendagen (5 min of meer).
+function opnDossierVak() {
+  try {
+    const v = OPN_VAK.voortgang(); if (!v || !v.n) return null;
+    const dag = (typeof S !== 'undefined' && S && S.dag) || {};
+    return { n: v.n, p: Math.round(v.p || 0), d: (v.d || []).map(x => Math.round(x || 0)), h: v.h || 0, od: Object.values(dag).filter(s => s >= 300).length };
+  } catch (e) { return null; }
+}

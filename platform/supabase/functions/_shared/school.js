@@ -13,7 +13,7 @@
 // de leervoortgang per app en de gebeurtenissen (fouten, toetsen, signalen). Geen e-mail, geen geboortedatum.
 // Alle tabellen zijn dicht voor de API (RLS zonder policies); alleen deze functie komt erbij.
 import { Fout, veilig, leesJson, ip, rem, remVol, noteer } from './handlers.js';
-import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, normaliseerKoppelcode, mergeStaat, schoonStaat } from './regels.js';
+import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonVak } from './regels.js';
 
 export const SCHOOL = {
   MAX_PER_KLAS: 40,          // leerlingen per klas (codes in één keer)
@@ -220,6 +220,9 @@ async function syncLeerling(deps, app, d) {
     } else if (!oud) {
       return { staat: null, vraagStaat: true, klasinst, verwerkt: [], sv: 1 };
     }
+    // leerlingdossier: de kleine samenvatting van dit vak (alleen getallen) voor het overzicht van alle vakken
+    const vak = schoonVak(d.vak);
+    if (vak) await q('update public.leerling_voortgang set vak = $3 where leerling_id = $1 and app = $2', [a.id, app, JSON.stringify(vak)]);
     const verwerkt = [];
     for (const e of events) {
       if (!e || typeof e !== 'object' || typeof e.eid !== 'string' || e.eid.length > 64) continue;
@@ -712,6 +715,7 @@ async function codeActie(ctx, d) {
     case 'analyse':      return analyse(ctx, d);
     case 'effect':       return effect(ctx, d);
     case 'itemanalyse':  return { sjablonen: [], min: 30 };   // kwaliteitscontrole per sjabloon: alleen op de eigen server van Op Niveau
+    case 'dossier':      return dossierKlas(ctx, d);
     case 'kwaliteit':    if (docent) break; return kwaliteit(ctx, s);
     case 'export':       if (docent) break; return exporteer(ctx, d);
     case 'klasinstelling': if (!docent) break; return klasinstelling(ctx, d);
@@ -721,6 +725,23 @@ async function codeActie(ctx, d) {
     case 'wis':          if (!docent) break; return wisLeerling(ctx, d);
   }
   throw new Fout(docent ? 'Dit kan niet met een docentcode.' : 'Met de kwaliteitscode kunt u alleen kijken, niet wijzigen.', 403);
+}
+// Leerlingdossier voor de leerkracht: per leerling(nummer) alle vakken naast elkaar, uit de kleine samenvatting per vak.
+// Docentcode: alleen de eigen groep. Kwaliteitscode: alle groepen van de school. Geen namen (die staan niet op de server).
+async function dossierKlas(ctx, d) {
+  const { klassen } = await zichtbareKlassen(ctx, null);
+  const gekozen = d.klas ? klassen.filter(k => k.naam === d.klas) : klassen;
+  const ids = gekozen.map(k => k.id);
+  const rijen = ids.length ? await ctx.q(`select l.id, l.nummer, l.klas_id, v.app, v.vak, v.bijgewerkt
+      from public.leerlingen l left join public.leerling_voortgang v on v.leerling_id = l.id and v.vak is not null
+      where l.klas_id = any($1::uuid[]) order by l.nummer`, [ids]) : [];
+  const klasNaam = Object.fromEntries(klassen.map(k => [k.id, k.naam]));
+  const per = new Map();
+  for (const r of rijen) {
+    if (!per.has(r.id)) per.set(r.id, { nummer: r.nummer, klas: klasNaam[r.klas_id], vakken: {} });
+    if (r.app && r.vak) per.get(r.id).vakken[r.app] = Object.assign({}, r.vak, { t: +new Date(r.bijgewerkt) });
+  }
+  return { klassen: klassen.map(k => k.naam), leerlingen: [...per.values()], sv: 1 };
 }
 // kaartjes: de codes zelf staan niet op de server (alleen de hash). De leerkracht ziet welke nummers in gebruik zijn.
 async function codesVanKlas(ctx, s) {

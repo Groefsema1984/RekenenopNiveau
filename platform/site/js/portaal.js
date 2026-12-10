@@ -52,7 +52,7 @@ async function laad() {
     const [st, kin, vg, ap] = await Promise.all([
       functie('ouder', { actie: 'status' }),
       sb.from('kinderen').select('*').order('aangemaakt'),   // * : ook leessteun/rekensteun (dyslexie- en dyscalculiemodus)
-      sb.from('voortgang').select('kind_id, app, staat, bijgewerkt'),
+      sb.from('voortgang').select('kind_id, app, staat, vak, bijgewerkt'),
       sb.from('apparaten').select('id, kind_id, omschrijving, aangemaakt, laatst_gezien, ingetrokken').is('ingetrokken', null).order('aangemaakt'),
     ]);
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
@@ -322,7 +322,7 @@ async function opzeggen(e) {
 }
 
 // ---------- kinderen ----------
-function samenvatting(s, app) {
+function samenvatting(s, app, vak) {
   if (!s) return 'nog niet geoefend';
   if (app === 'woordjes') {
     const lijsten = Object.values(s.lijsten || {}).filter(l => l && !l.weg), weken = Object.keys(s.week || {}).sort(), wk = weken.length ? s.week[weken.at(-1)] : null;
@@ -331,6 +331,9 @@ function samenvatting(s, app) {
       proef && proef.cijfer ? 'laatste proefoverhoring ' + String(proef.cijfer).replace('.', ',') : 'nog geen proefoverhoring'].join(' · ');
   }
   const weken = Object.keys(s.week || {}).sort(), dezeWeek = weken.length ? Math.round((s.week[weken.at(-1)] || 0) / 60) : 0;
+  // leerlingdossier: de app stuurt bij het opslaan een kleine samenvatting mee (niveau, procent op weg, oefendagen)
+  if (vak && vak.n) return ['niveau ' + vak.n + (vak.n < 12 ? ', ' + (vak.p || 0) + '% op weg naar niveau ' + (vak.n + 1) : ''),
+    vak.od ? vak.od + (vak.od === 1 ? ' oefendag' : ' oefendagen') : '', weken.length ? dezeWeek + ' min. in de laatste week' : ''].filter(Boolean).join(' · ');
   return [s.niv ? 'niveau ' + s.niv : 'instaptoets nog niet gedaan', (s.aantal || 0) + ' opgaven', dezeWeek + ' min. in de laatste week'].join(' · ');
 }
 function tekenKinderen() {
@@ -342,7 +345,7 @@ function tekenKinderen() {
     const getoond = Object.keys(APPNAAM).filter(a => (inAbo.length ? inAbo : ['rekenen', 'taal']).includes(a) || gekocht.includes(a) || voortgang.some(x => x.kind_id === k.id && x.app === a));
     const apps = getoond.map(a => {
       const v = voortgang.find(x => x.kind_id === k.id && x.app === a);
-      return `<p class="klein"><b>${APPNAAM[a]}:</b> ${esc(samenvatting(v && v.staat, a))}${v ? ' · laatst ' + datum(v.bijgewerkt) : ''}
+      return `<p class="klein"><b>${APPNAAM[a]}:</b> ${esc(samenvatting(v && v.staat, a, v && v.vak))}${v ? ' · laatst ' + datum(v.bijgewerkt) : ''}
         ${a === 'typen' && st.typenVanaf && !gekocht.includes(a) ? `<span class="zacht">Gaat open op ${datum(st.typenVanaf)}, na de bedenktijd.</span>` : ''}</p>`;
     }).join('');
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');

@@ -114,6 +114,18 @@ ok(r.ok && r.kwaliteitscode !== KCODE, 'nieuwe kwaliteitscode');
 ok((await roep({ actie: 'kwaliteit', kwaliteitscode: KCODE })).http === 403, 'oude kwaliteitscode werkt niet meer');
 ok((await roep({ actie: 'kwaliteit', kwaliteitscode: r.kwaliteitscode })).ok, 'nieuwe kwaliteitscode werkt');
 
+const KCODE2 = r.kwaliteitscode;
+// ---------- leerlingdossier: alle vakken per leerlingnummer ----------
+{
+  const a = await roep({ actie: 'activeer', code: G5.leerlingen[5].code });
+  await roep({ actie: 'sync2', id: a.id, code: a.code, staat: { niv: 6, upd: 1 }, vak: { n: 6, p: 55, d: [60, 50, 55, 55], od: 4, naam: 'Piet' } });
+  let x = await roep({ actie: 'dossier', docentcode: G5.docentcode });
+  const nr6 = (x.leerlingen || []).find(l => l.nummer === 6);
+  ok(x.ok && x.klassen.length === 1 && x.leerlingen.every(l => l.klas === 'Groep 5A') && nr6 && nr6.vakken.rekenen.n === 6 && nr6.vakken.rekenen.od === 4, 'dossier met docentcode: eigen groep, vakken per leerlingnummer');
+  ok(!JSON.stringify(x).includes('Piet') && !('naam' in nr6), 'dossier zonder namen');
+  x = await roep({ actie: 'dossier', kwaliteitscode: KCODE2 });
+  ok(x.ok && x.klassen.length === 2 && x.leerlingen.some(l => l.klas === 'Groep 6A'), 'dossier met kwaliteitscode: alle groepen');
+}
 // ---------- rem op raden ----------
 let laatste;
 for (let i = 0; i < 101; i++) laatste = await roep({ actie: 'overzicht', docentcode: 'KU-RAAD' + String(i).padStart(5, 'A') }, { ipadres: '10.9.9.9' });

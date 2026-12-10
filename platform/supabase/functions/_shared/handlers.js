@@ -12,7 +12,7 @@
 import {
   PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
-  mergeStaat, schoonStaat, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
+  mergeStaat, schoonStaat, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
 } from './regels.js';
 import { weekCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
@@ -732,6 +732,7 @@ export function appHandler(deps) {
     if (d.actie === 'koppel') return koppel(deps, req, app, d);
     if (d.actie === 'sync2') return sync(deps, app, d);
     if (d.actie === 'sjablonen') return sjablonen(deps, app, d);
+    if (d.actie === 'dossier') return dossierKind(deps, d);
     throw new Fout('Onbekende actie');
   });
 }
@@ -805,6 +806,9 @@ async function sync(deps, app, d) {
     } else if (!oud) {
       return { toegang: t, staat: null, vraagStaat: true, verwerkt: [], steun, sv: 1 };
     }
+    // leerlingdossier: de kleine samenvatting van dit vak (alleen getallen) apart bewaren voor het portaal en de app
+    const vak = schoonVak(d.vak);
+    if (vak) await q('update public.voortgang set vak = $3 where kind_id = $1 and app = $2', [apparaat.kind_id, app, JSON.stringify(vak)]);
     const verwerkt = [];
     for (const e of events) {
       if (!e || typeof e !== 'object' || typeof e.eid !== 'string' || e.eid.length > 64) continue;
@@ -814,6 +818,16 @@ async function sync(deps, app, d) {
     }
     return { toegang: t, staat: terug, verwerkt, steun, sv: 1 };
   });
+}
+
+// Leerlingdossier voor de app: van elk vak waarin dit kind oefent de kleine samenvatting (alleen getallen).
+// Zo ziet het startscherm alle vakken, ook op een nieuw apparaat. Werkt met het apparaattoken van één vak.
+async function dossierKind(deps, d) {
+  const q = deps.db.q;
+  const apparaat = (await q('select kind_id, ingetrokken from public.apparaten where token_hash = $1', [await sha256(String(d.code || ''))]))[0];
+  if (!apparaat || apparaat.kind_id !== d.id || apparaat.ingetrokken) throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401);
+  const rijen = await q('select app, vak, bijgewerkt from public.voortgang where kind_id = $1 and vak is not null', [apparaat.kind_id]);
+  return { vakken: Object.fromEntries(rijen.map(r => [r.app, Object.assign({}, r.vak, { t: +new Date(r.bijgewerkt) })])), sv: 1 };
 }
 
 // Welke opgaven de apps niet meer aanbieden (twijfelvragen) en welke vaker. Alleen voor gekoppelde apparaten;
