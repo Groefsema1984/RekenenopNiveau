@@ -520,6 +520,7 @@ const FILMS = [
   { zeg: 'Wie is ze? Dat is Lisa. En wat is hem? Dat is de fiets.', doe: "licht('l-0'); setTimeout(()=>licht('l-1'),2500); tekst('s','ze = Lisa      hem = de fiets',640,450,44)" },
   { zeg: 'Nu jij! Tom en Ali bouwen een hut. Zij werken de hele middag. Wie zijn zij?', doe: "bord(); lees('l','{Tom en Ali} bouwen een hut. {Zij} werken de hele middag.',640,220)", denk: true },
   { zeg: 'Tom en Ali! Zij wijst terug naar Tom en Ali.', doe: "onderstreep('l-1'); licht('l-0'); tekst('s','zij = Tom en Ali',640,450,44)" },
+  { zeg: 'Twijfel je? Lees de zin ervoor nog eens. Daar staat meestal waar het verwijswoord naar wijst.', doe: "" },
 ]},
 { id: 'b5-moeilijk-woord', vak: 'lezen', groep: 5, oefen: 'moeilijke woorden', titel: 'Een moeilijk woord snappen', stappen: [
   { zeg: 'Hoi! Vandaag leer je wat je doet bij een moeilijk woord.', doe: "titel('Een moeilijk woord','Groep 5')" },
@@ -552,6 +553,7 @@ const FILMS = [
   { zeg: 'Let op woorden als mooi, leuk, stom, vinden en denken. Die wijzen vaak op een mening.', doe: "onderstreep('b-0'); tekst('s','mooi   leuk   stom   ik vind   ik denk',640,500,40)" },
   { zeg: 'Nu jij! Voetbal is de leukste sport. Is dat een feit of een mening?', doe: "bord(); lees('a','Voetbal is de {leukste} sport.',640,250,900)", denk: true },
   { zeg: 'Een mening! Niet iedereen vindt voetbal de leukste sport.', doe: "onderstreep('a-0'); tekst('s','mening',640,440,56)" },
+  { zeg: 'Let op: ook als heel veel mensen iets vinden, blijft het een mening.', doe: "" },
 ]},
 { id: 'b8-tekstdoel', vak: 'lezen', groep: 8, oefen: 'het doel van een tekst', titel: 'Waarom is een tekst geschreven?', stappen: [
   { zeg: 'Hoi! Vandaag leer je waarom een tekst geschreven is: het doel van de schrijver.', doe: "titel('Het tekstdoel','Groep 8')" },
@@ -579,6 +581,7 @@ const FILMS = [
   { zeg: 'Hout is licht voor zijn grootte. IJzer is zwaar voor zijn grootte.', doe: "" },
   { zeg: 'Nu jij! Een kurk van een fles. Drijft hij of zinkt hij?', doe: "bord(); tekst('a','🍾 kurk',640,220,72)", denk: true },
   { zeg: 'Hij drijft! Kurk is heel licht voor zijn grootte.', doe: "tekst('s','kurk drijft',640,400,56)" },
+  { zeg: 'Denk eraan: iets wat zwaar is, kan toch drijven. Een groot schip van ijzer drijft ook.', doe: "tekst('t','🚢 groot schip drijft ook',640,520,44)" },
 ]},
 { id: 'n5-waterkringloop', vak: 'nt', groep: 5, oefen: 'de waterkringloop', titel: 'De kringloop van water', stappen: [
   { zeg: 'Hoi! Vandaag leer je hoe water rondgaat op aarde.', doe: "titel('De waterkringloop','Groep 5')" },
@@ -641,6 +644,14 @@ const FILMS = [
   { zeg: 'Nu jij! Een brief met een postzegel of een berichtje op je telefoon. Wat is van vroeger?', doe: "tekst('a','✉️      of      💬',640,460,64)", denk: true },
   { zeg: 'De brief met een postzegel! Vroeger schreven mensen veel meer brieven.', doe: "tekst('a','✉️ vroeger      💬 nu',640,460,56)" },
 ]},
+{ id: 'gs4-tijdlijn', vak: 'geschiedenis', groep: 4, oefen: 'tijdlijnen', titel: 'Een tijdlijn', stappen: [
+  { zeg: 'Hoi! Vandaag leer je wat een tijdlijn is.', doe: "titel('De tijdlijn','Groep 4')" },
+  { zeg: 'Op een tijdlijn zet je dingen op volgorde van tijd. Links is vroeger. Rechts is later.', doe: "bord(); tekst('a','vroeger  ←                    →  later',640,130,44)" },
+  { zeg: 'Kijk, de tijdlijn van Noor. Eerst werd ze geboren. Toen leerde ze lopen. Toen ging ze naar school.', doe: "keten('k',[['👶','geboren'],['🚶','lopen'],['🎒','naar school']],640,300)" },
+  { zeg: 'Wat het eerst gebeurde, staat links. Wat het laatst gebeurde, staat rechts.', doe: "licht('k-0'); setTimeout(()=>licht('k-2'),2200)" },
+  { zeg: 'Nu jij! Noor leert fietsen. Dat gebeurde na naar school gaan. Waar zet je dat op de tijdlijn?', doe: "tekst('s','🚲 fietsen',640,500,48)", denk: true },
+  { zeg: 'Helemaal rechts! Fietsen gebeurde als laatste.', doe: "weg('s'); keten('k',[['👶','geboren'],['🚶','lopen'],['🎒','naar school'],['🚲','fietsen']],640,300)" },
+]},
 { id: 'gs5-eeuwen', vak: 'geschiedenis', groep: 5, oefen: 'eeuwen en jaartallen', titel: 'In welke eeuw?', stappen: [
   { zeg: 'Hoi! Vandaag leer je bij een jaartal de eeuw vinden.', doe: "titel('In welke eeuw?','Groep 5')" },
   { zeg: 'Een eeuw is honderd jaar. Het jaar één tot en met honderd is de eerste eeuw.', doe: "bord(); tekst('s','1 eeuw = 100 jaar',640,110,56)" },
@@ -649,6 +660,7 @@ const FILMS = [
   { zeg: 'Waarom plus één? Omdat de eerste eeuw al begon bij het jaar één. Wij leven nu in de eenentwintigste eeuw.', doe: "" },
   { zeg: 'Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig?', doe: "bord(); tekst('a','1820',640,240,90)", denk: true },
   { zeg: 'De negentiende eeuw! Achttien plus één is negentien.', doe: "tekst('b','18 + 1 = 19   →   19e eeuw',640,420,52)" },
+  { zeg: 'Dacht je de achttiende eeuw? Dat is een veelgemaakte fout. Vergeet niet om er één bij op te tellen.', doe: "" },
 ]},
 { id: 'gs5-hunebedden', vak: 'geschiedenis', groep: 5, oefen: 'de prehistorie', titel: 'De eerste boeren en hunebedden', stappen: [
   { zeg: 'Hoi! Vandaag leer je over de eerste boeren en de hunebedden.', doe: "titel('Hunebedden','Groep 5')" },
@@ -822,7 +834,7 @@ const FILMS = [
   { zeg: 'Hoor je het? Bij hij, zij en het krijgt het Engelse werkwoord een s.', doe: "licht('b'); tekst('s','he / she / it → + s',640,430,52)" },
   { zeg: 'Nu jij! Mijn broer speelt tennis. Hoe schrijf je het werkwoord?', doe: "bord(); tekst('a','My brother ... tennis. (play)',640,250,56)", denk: true },
   { zeg: 'My brother plays tennis.', en: true, doe: "tekst('a','My brother plays tennis.',640,250,56)" },
-  { zeg: 'Mijn broer is een hij. Dus komt er een s bij.', doe: "" },
+  { zeg: 'Mijn broer is een hij. Dus komt er een s bij. Bij ik, jij, wij en zij meervoud komt er geen s bij.', doe: "" },
 ]},
 { id: 'e8-past-ed', vak: 'engels', groep: 8, oefen: 'de verleden tijd', titel: 'De Engelse verleden tijd', stappen: [
   { zeg: 'Hoi! Vandaag leer je de Engelse verleden tijd.', doe: "titel('Yesterday I played','Groep 8')" },
