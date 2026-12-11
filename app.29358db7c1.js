@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '953621e120';
+const BOUW = '29358db7c1';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6458,7 +6458,15 @@ const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPE
 function itemEvent(it,res,skip=false){
   if(!it||!S||['spiegel','herhaal','succes'].includes(it.bron)) return;   // gekozen op zwakte of sterkte: geen eerlijke meting
   const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
-  event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it)});
+  event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it),...itemExtra(it,res,skip)});
+}
+// Per losse vraag (sinds 11-12-2026): vraagcode, korte vraagtekst en bij een fout meerkeuze-antwoord de gekozen keuze.
+// Zo ziet de maandcontrole welke losse vraag of afleider niet werkt. Alleen tekst uit de app zelf: wat een kind intypt gaat nooit mee.
+function itemExtra(it,res,skip){
+  const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const x={vc:vraagCode(it)}, vt=kaal(it.vraag); if(vt) x.vt=vt.slice(0,120);
+  if(!skip&&res&&!res.goed&&Array.isArray(it.opties)&&it.opties.some(o=>kaal(o.t)===kaal(res.gegeven))) x.kz=kaal(res.gegeven).slice(0,80);
+  return x;
 }
 
 // ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
