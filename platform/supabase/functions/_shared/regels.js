@@ -76,6 +76,18 @@ export function cadeaucodeUit(hex) {
 }
 export function normaliseerCadeaucode(c) { const s = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.startsWith('OPN') && s.length === 15 ? s.slice(3) : s; }
 export function isCadeaucode(c) { const s = normaliseerCadeaucode(c); return s.length === 12 && [...s].every(x => ALFABET.includes(x)); }
+// Pabo op Niveau (Sander 11-12): losse licentie voor een student, eenmalig €39, 12 maanden vanaf het betalen,
+// op hoogstens 2 apparaten. Geen account: alleen een licentiecode. De student ziet af van de bedenktijd (start direct).
+export const PABO = { naam: 'Pabo op Niveau: 12 maanden oefenen voor de rekentoets', bedrag: '39.00', maanden: 12, apparaten: 2 };
+// licentiecode van 8 tekens (2 groepjes van 4) uit een hmac in hex
+export function pabocodeUit(hex) {
+  let s = '';
+  for (let i = 0; s.length < 8 && i + 2 <= hex.length; i += 2) { const v = parseInt(hex.slice(i, i + 2), 16); if (v < 248) s += ALFABET[v % 31]; }
+  if (s.length < 8) throw new Error('te weinig bytes voor een licentiecode');
+  return s.slice(0, 4) + '-' + s.slice(4, 8);
+}
+export function normaliseerPabocode(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+export function isPabocode(c) { const s = normaliseerPabocode(c); return s.length === 8 && [...s].every(x => ALFABET.includes(x)); }
 // Staffel: ALLEEN nog voor lopende abonnementen van vóór 9-12 (die houden hun prijs). Nieuwe keuzes: Compleet of één vak.
 // Staffel (Sander 4-12, Engels erbij 7-12): Rekenen, Taal, Topo en Engels in elke combinatie, per kind.
 // 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44, 4 apps €8,95 per maand. Per jaar zijn 4 apps vanzelf Compleet (€49).

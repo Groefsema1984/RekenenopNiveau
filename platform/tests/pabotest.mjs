@@ -1,0 +1,98 @@
+// Test van het Pabo op Niveau-licentie (Sander 11-12): €39, 12 maanden, max 2 apparaten, zonder account.
+// Echte database (PGlite) met de echte migraties en de echte serverlogica; Mollie nagebootst.
+import { maakDb } from './testdb.mjs';
+import { ouderHandler, webhookHandler } from '../supabase/functions/_shared/handlers.js';
+import { VOORWAARDEN_VERSIE, PABO, isPabocode, normaliseerPabocode } from '../supabase/functions/_shared/regels.js';
+
+let fouten = 0, goed = 0;
+const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
+const gelijk = (a, b, t) => ok(JSON.stringify(a) === JSON.stringify(b), t + ` (kreeg ${JSON.stringify(a)}, verwacht ${JSON.stringify(b)})`);
+const { q, db } = await maakDb();
+let NU = new Date('2026-12-15T12:00:00Z');
+const M = { betalingen: {}, n: 0, terug: [], gestopt: [] };
+const mollie = {
+  testmodus: true,
+  async maakBetaling(b) { const id = 'tr_pab' + String(++M.n).padStart(6, '0'); M.betalingen[id] = Object.assign({ id, status: 'open' }, b); return Object.assign({ _links: { checkout: { href: 'https://www.mollie.com/checkout/' + id } } }, M.betalingen[id]); },
+  async betaling(id) { if (!M.betalingen[id]) { const e = new Error('404'); e.status = 404; throw e; } return JSON.parse(JSON.stringify(M.betalingen[id])); },
+  async terugbetalen(id, bedrag) { M.terug.push([id, bedrag]); return {}; },
+  async stopAbonnement(klant, id) { M.gestopt.push(id); return null; },
+  async wijzigAbonnement() { return {}; },
+};
+const tokens = {};   // geen accounts nodig
+const deps = { db, mollie, nu: () => NU, async wie(t) { return tokens[t] || null; },
+  cfg: { site: 'https://op-niveau.nl', webhookUrl: 'https://x/functions/v1/mollie-webhook', origins: ['https://op-niveau.nl'], emailSleutel: 'test-sleutel-1234567890' } };
+const F = ouderHandler(deps), H = webhookHandler(deps);
+let ipTeller = 1;
+const ouder = async (t, body, ipAdres = '10.0.0.' + ipTeller) => { const r = await F(new Request('https://x/functions/v1/ouder', { method: 'POST', headers: Object.assign({ origin: 'https://op-niveau.nl', 'content-type': 'application/json', 'x-forwarded-for': ipAdres }, t ? { authorization: 'Bearer ' + t } : {}), body: JSON.stringify(body) })); return Object.assign({ http: r.status }, await r.json()); };
+const hook = id => H(new Request('https://x/functions/v1/mollie-webhook', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'id=' + id }));
+async function koopEnBetaal() {
+  const r = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE, afstand: true });
+  const p = Object.values(M.betalingen).at(-1);
+  Object.assign(M.betalingen[p.id], { status: 'paid', paidAt: NU.toISOString(), amountRefunded: { value: '0.00', currency: 'EUR' } });
+  await hook(p.id);
+  return Object.assign(await ouder(null, { actie: 'pabo_ophalen', geheim: r.geheim }), { geheim: r.geheim, mollie: p.id });
+}
+const controle = (code, apparaat, ipAdres) => ouder(null, { actie: 'pabo_controleren', code, apparaat }, ipAdres);
+const APP = n => 'apparaat-' + String(n).padStart(12, '0');
+
+// ---------- info en kopen zonder account ----------
+let r = await ouder(null, { actie: 'pabo_info' });
+gelijk([r.bedrag, r.maanden, r.apparaten, r.voorwaarden], ['39.00', 12, 2, VOORWAARDEN_VERSIE], 'pabo_info: €39, 12 maanden, 2 apparaten, voorwaardenversie');
+r = await ouder(null, { actie: 'pabo_kopen', afstand: true }); gelijk(r.http, 400, 'zonder akkoord voorwaarden: geweigerd');
+r = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE }); gelijk(r.http, 400, 'zonder afzien van bedenktijd: geweigerd');
+r = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE, afstand: true, bedrag: '0.01' });
+ok(r.betaalUrl && /^gz_/.test(r.geheim), 'kopen: betaallink en geheim');
+const p1 = Object.values(M.betalingen).at(-1), g1 = r.geheim;
+gelijk([p1.amount.value, p1.method, p1.sequenceType, p1.metadata.soort, p1.redirectUrl, p1.customerId], ['39.00', 'ideal', 'oneoff', 'pabo', 'https://op-niveau.nl/pabo/?betaling=terug', undefined], 'eenmalige iDEAL-betaling van €39 (bedrag uit verzoek genegeerd), terug naar /pabo/');
+let o = await ouder(null, { actie: 'pabo_ophalen', geheim: g1 });
+gelijk([o.status, o.code], ['open', undefined], 'nog niet betaald: geen code');
+gelijk((await ouder(null, { actie: 'pabo_ophalen', geheim: 'gz_' + 'x'.repeat(43) })).http, 404, 'onbekend geheim: 404');
+ok(!JSON.stringify(await q('select * from prive.pabo_licenties')).includes(g1), 'het geheim staat niet in de database');
+
+// ---------- betalen: code ----------
+Object.assign(M.betalingen[p1.id], { status: 'paid', paidAt: NU.toISOString() });
+o = await ouder(null, { actie: 'pabo_ophalen', geheim: g1 });   // zonder webhook: ophalen kijkt zelf bij Mollie
+ok(o.status === 'betaald' && isPabocode(o.code) && /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(o.code), 'betaald: licentiecode XXXX-XXXX');
+gelijk(o.tot && o.tot.slice(0, 10), '2027-12-15', 'geldig tot 15-12-2027 (12 maanden)');
+const code1 = o.code;
+await hook(p1.id); await hook(p1.id);
+gelijk((await q("select count(*)::int n from public.logboek where soort = 'pabo_betaald'"))[0].n, 1, 'webhook vaker: één keer verwerkt');
+ok(!JSON.stringify(await q('select * from prive.pabo_licenties')).includes(normaliseerPabocode(code1)), 'de code staat niet leesbaar in de database');
+gelijk((await ouder(null, { actie: 'pabo_ophalen', geheim: g1 })).code, code1, 'de koper kan de code later opnieuw ophalen');
+
+// ---------- controleren op apparaten ----------
+r = await controle(code1, APP(1)); gelijk([r.geldig, r.tot && r.tot.slice(0, 10)], [true, '2027-12-15'], 'eerste apparaat: geldig tot 15-12-2027');
+r = await controle(code1.toLowerCase().replace('-', ' '), APP(1)); gelijk(r.geldig, true, 'zelfde apparaat, kleine letters en spatie: geldig');
+r = await controle(code1, APP(2)); gelijk(r.geldig, true, 'tweede apparaat: geldig');
+r = await controle(code1, APP(3)); gelijk([r.geldig, r.reden], [false, 'apparaten'], 'derde apparaat: geweigerd (max 2)');
+r = await controle(code1, APP(2)); gelijk(r.geldig, true, 'tweede apparaat blijft werken');
+ok(!JSON.stringify(await q('select apparaten from prive.pabo_licenties')).includes(APP(1)), 'apparaat-id staat niet leesbaar in de database');
+r = await controle('AAAA-BBBB', APP(1), '10.0.9.1'); gelijk([r.geldig, r.reden], [false, 'onbekend'], 'verkeerde code: onbekend');
+r = await controle(code1, 'kort'); gelijk(r.http, 400, 'ongeldig apparaat-id: 400');
+// open (niet betaalde) licentie geeft geen toegang
+const r2 = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE, afstand: true });
+ok(!(await ouder(null, { actie: 'pabo_ophalen', geheim: r2.geheim })).code, 'open aankoop: geen code');
+// raden wordt afgeremd
+let geremd = false;
+for (let i = 0; i < 25 && !geremd; i++) { const x = await controle('ZZZZ-' + 'ABCDEFGHJKMNPQRSTUVWXYZ'.slice(i % 20, i % 20 + 4), APP(5), '10.0.8.8'); if (x.http === 429) geremd = true; }
+ok(geremd, 'veel foute codes vanaf één adres: afgeremd (429)');
+
+// ---------- verlopen en terugboeken ----------
+NU = new Date('2027-12-16T12:00:00Z');
+r = await controle(code1, APP(1), '10.0.7.1'); gelijk([r.geldig, r.reden], [false, 'verlopen'], 'na 12 maanden: verlopen');
+NU = new Date('2026-12-16T12:00:00Z');
+const k2 = await koopEnBetaal();
+ok((await controle(k2.code, APP(1), '10.0.7.2')).geldig, 'tweede licentie: geldig');
+Object.assign(M.betalingen[k2.mollie], { amountChargedBack: { value: '39.00', currency: 'EUR' } }); await hook(k2.mollie);
+r = await controle(k2.code, APP(1), '10.0.7.3'); gelijk([r.geldig, r.reden], [false, 'ingetrokken'], 'teruggeboekt: licentie ingetrokken');
+// mislukte betaling
+const r3 = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE, afstand: true });
+const p3 = Object.values(M.betalingen).at(-1); M.betalingen[p3.id].status = 'canceled'; await hook(p3.id);
+gelijk((await ouder(null, { actie: 'pabo_ophalen', geheim: r3.geheim })).status, 'mislukt', 'geannuleerde betaling: mislukt, geen code');
+// geen persoonsgegevens: alleen deze kolommen
+gelijk((await q("select column_name from information_schema.columns where table_schema = 'prive' and table_name = 'pabo_licenties' order by ordinal_position")).map(x => x.column_name),
+  ['id', 'koper_hash', 'code_hash', 'mollie_id', 'bedrag', 'status', 'aangemaakt', 'betaald_op', 'loopt_tot', 'apparaten'], 'tabel heeft geen naam, e-mail of andere persoonsgegevens');
+gelijk(PABO.bedrag, '39.00', 'prijs €39 (Sander 11-12)');
+
+console.log(`\nPabo-licentie: ${goed} goed, ${fouten} fout.`);
+process.exit(fouten ? 1 : 0);

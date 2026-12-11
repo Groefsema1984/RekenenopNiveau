@@ -14,6 +14,7 @@ import {
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
+  PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
 import { weekCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
@@ -133,6 +134,11 @@ export function ouderHandler(deps) {
     if (d.actie === 'cadeau_kopen') return cadeauKopen(deps, req, d, terugSite(req, deps.cfg));
     if (d.actie === 'cadeau_ophalen') return cadeauOphalen(deps, req, d);
     if (d.actie === 'cadeau_herroepen') return cadeauHerroepen(deps, req, d);
+    // Pabo op Niveau: een student koopt een licentie zonder account en controleert de code in de oefensite
+    if (d.actie === 'pabo_info') return { bedrag: PABO.bedrag, maanden: PABO.maanden, apparaten: PABO.apparaten, voorwaarden: VOORWAARDEN_VERSIE };
+    if (d.actie === 'pabo_kopen') return paboKopen(deps, req, d, terugSite(req, deps.cfg));
+    if (d.actie === 'pabo_ophalen') return paboOphalen(deps, req, d);
+    if (d.actie === 'pabo_controleren') return paboControleren(deps, req, d);
     const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     const wie = token ? await deps.wie(token) : null;
     if (!wie || !wie.id) throw new Fout('Log opnieuw in.', 401);
@@ -795,6 +801,95 @@ async function cadeauVerwerken(deps, p) {
     }
   });
 }
+// ---------- Pabo op Niveau: licentie voor een student (Sander 11-12) ----------
+// Zelfde opzet als het cadeau: geen account, een geheim in de browser van de koper, na het betalen een code.
+// De code leiden we af uit het nummer van de licentie met een geheime sleutel; leesbaar bewaren hoeft niet.
+async function pabocode(deps, id) { return pabocodeUit(await hmac(deps.cfg.emailSleutel, 'pabo:' + id)); }
+async function paboKopen(deps, req, d, site = deps.cfg.site) {
+  const q = deps.db.q;
+  if (d.akkoord !== VOORWAARDEN_VERSIE) throw new Fout('Ga eerst akkoord met de voorwaarden.');
+  if (d.afstand !== true) throw new Fout('Geef aan dat je direct wilt beginnen en daarom afziet van de bedenktijd.');
+  await rem(q, 'pabo:' + ip(req), 10, 60);
+  await rem(q, 'pabo:alle', 300, 60);
+  const geheim = nieuwToken(deps.rnd), gh = await sha256(geheim);
+  const rij = (await q('insert into prive.pabo_licenties(koper_hash, code_hash, bedrag) values ($1, $2, $3) returning id', [gh, 'tijdelijk-' + gh, PABO.bedrag]))[0];
+  await q('update prive.pabo_licenties set code_hash = $2 where id = $1', [rij.id, await sha256(normaliseerPabocode(await pabocode(deps, rij.id)))]);
+  const betaling = await deps.mollie.maakBetaling({
+    amount: { currency: 'EUR', value: PABO.bedrag },
+    description: PABO.naam,
+    method: 'ideal', sequenceType: 'oneoff',
+    redirectUrl: site + '/pabo/?betaling=terug',
+    webhookUrl: deps.cfg.webhookUrl,
+    locale: 'nl_NL',
+    metadata: { soort: 'pabo', pabo: rij.id },
+  });
+  await q('update prive.pabo_licenties set mollie_id = $2 where id = $1', [rij.id, betaling.id]);
+  const url = betaling._links && betaling._links.checkout && betaling._links.checkout.href;
+  if (!url || !/^https:\/\/[a-z0-9.-]+\//i.test(url)) throw new Error('Geen geldige betaallink van Mollie (status ' + betaling.status + ')');
+  return { betaalUrl: url, geheim };
+}
+async function paboMetGeheim(deps, req, d) {
+  const q = deps.db.q;
+  await remVol(q, 'pabogeheim:' + ip(req), 30, 60);
+  const g = String(d.geheim || '');
+  const l = /^gz_[A-Za-z0-9_-]{40,50}$/.test(g) ? (await q('select * from prive.pabo_licenties where koper_hash = $1', [await sha256(g)]))[0] : null;
+  if (!l) { await noteer(q, 'pabogeheim:' + ip(req)); throw new Fout('Deze aankoop kennen we niet.', 404); }
+  return l;
+}
+async function paboOphalen(deps, req, d) {
+  let l = await paboMetGeheim(deps, req, d);
+  if (l.status === 'open' && l.mollie_id) { try { await verwerkBetaling(deps, l.mollie_id); l = await paboMetGeheim(deps, req, d); } catch (e) { console.error(e); } }
+  const uit = { status: l.status, bedrag: Number(l.bedrag).toFixed(2), tot: l.loopt_tot ? new Date(l.loopt_tot).toISOString() : null };
+  if (l.status === 'betaald') uit.code = await pabocode(deps, l.id);
+  return uit;
+}
+// de oefensite vraagt: is deze code geldig op dit apparaat? Een nieuw apparaat telt mee tot het maximum.
+async function paboControleren(deps, req, d) {
+  const q = deps.db.q;
+  await remVol(q, 'pabocode:' + ip(req), 20, 60);
+  const app = String(d.apparaat || '');
+  if (!/^[A-Za-z0-9_-]{16,100}$/.test(app)) throw new Fout('Onbekend apparaat.');
+  const fout = async () => { await noteer(q, 'pabocode:' + ip(req)); return { geldig: false, reden: 'onbekend' }; };
+  if (!isPabocode(d.code)) return fout();
+  const ch = await sha256(normaliseerPabocode(d.code)), ah = await sha256('pabo-apparaat:' + app);
+  const uit = await deps.db.tx(async t => {
+    const l = (await t('select * from prive.pabo_licenties where code_hash = $1 for update', [ch]))[0];
+    if (!l || l.status === 'open' || l.status === 'mislukt') return null;
+    if (l.status !== 'betaald') return { geldig: false, reden: 'ingetrokken' };
+    const tot = new Date(l.loopt_tot).toISOString();
+    if (+new Date(l.loopt_tot) <= +deps.nu()) return { geldig: false, reden: 'verlopen', tot };
+    const lijst = l.apparaten || [];
+    if (!lijst.includes(ah)) {
+      if (lijst.length >= PABO.apparaten) return { geldig: false, reden: 'apparaten', tot };
+      await t('update prive.pabo_licenties set apparaten = array_append(apparaten, $2) where id = $1', [l.id, ah]);
+    }
+    return { geldig: true, tot };
+  });
+  return uit || fout();
+}
+async function paboVerwerken(deps, p) {
+  const m = p.metadata || {};
+  return deps.db.tx(async q => {
+    const l = (await q('select * from prive.pabo_licenties where mollie_id = $1 for update', [p.id]))[0];
+    if (!l || l.id !== m.pabo) return;                                                       // niet door ons gestart
+    if (!p.amount || p.amount.currency !== 'EUR' || p.amount.value !== Number(l.bedrag).toFixed(2)) { await log(q, null, 'bedrag_klopt_niet', { betaling: p.id }); return; }
+    const teruggeboekt = p.amountChargedBack && parseFloat(p.amountChargedBack.value) > 0;
+    const terugbetaald = p.amountRefunded && parseFloat(p.amountRefunded.value) >= parseFloat(l.bedrag);
+    if (teruggeboekt || terugbetaald) {
+      if (l.status === 'teruggeboekt') return;
+      await q("update prive.pabo_licenties set status = 'teruggeboekt' where id = $1", [l.id]);
+      await log(q, null, 'pabo_teruggeboekt', { pabo: l.id });
+      return;
+    }
+    if (p.status === 'paid' && l.status === 'open') {
+      const op = p.paidAt ? new Date(p.paidAt) : deps.nu();
+      await q("update prive.pabo_licenties set status = 'betaald', betaald_op = $2, loopt_tot = $3 where id = $1", [l.id, op.toISOString(), plusMaanden(op, PABO.maanden).toISOString()]);
+      await log(q, null, 'pabo_betaald', { pabo: l.id });
+    } else if (['failed', 'canceled', 'expired'].includes(p.status) && l.status === 'open') {
+      await q("update prive.pabo_licenties set status = 'mislukt' where id = $1", [l.id]);
+    }
+  });
+}
 async function cadeauInwisselen(deps, req, wie, d) {
   const q = deps.db.q, nu = deps.nu();
   if (d.akkoord !== VOORWAARDEN_VERSIE) throw new Fout('Ga eerst akkoord met de voorwaarden.');
@@ -1153,6 +1248,7 @@ export async function verwerkBetaling(deps, id) {
   const p = await deps.mollie.betaling(id);
   const nu = deps.nu();
   if (p.metadata && p.metadata.soort === 'cadeau') return cadeauVerwerken(deps, p);
+  if (p.metadata && p.metadata.soort === 'pabo') return paboVerwerken(deps, p);
   if (p.metadata && p.metadata.soort === 'aankoop') return aankoopVerwerken(deps, p);
   if (p.metadata && p.metadata.soort === 'bijbetaling') return bijbetalingVerwerken(deps, p);
   if (p.sequenceType === 'first' || (p.metadata && p.metadata.ouder && !p.subscriptionId)) return eersteBetaling(deps, p, nu);
