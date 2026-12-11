@@ -96,6 +96,9 @@ MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenr
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 25% naar 30%. Met hoeveel procent is het gestegen? Rond af op 1 decimaal.
 MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Kilometer, hectometer, decameter, meter, decimeter, centimeter, millimeter.
 MORFOLOGIK_RULE_NL_NL | my | He is my friend.
+MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | In negentienhonderddrieënvijftig was de watersnood. Daarna werden de Deltawerken gebouwd om Nederland te beschermen tegen de zee.
+MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Om Nederland te beschermen tegen de zee! Dat was na de watersnood van negentienhonderddrieënvijftig.
+MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Voorbeeld: in negentienhonderddrieënvijftig braken de dijken door een zware storm en heel hoog water. Dat is de oorzaak.
 MORFOLOGIK_RULE_NL_NL | ng | Hoi! Vandaag leer je woorden met ng en nk.
 MORFOLOGIK_RULE_NL_NL | ng | Luister: ring. Aan het eind hoor je geen k. Je schrijft ng.
 MORFOLOGIK_RULE_NL_NL | ng | Met ng! In slang hoor je aan het eind geen k.
@@ -134,6 +137,7 @@ MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddri
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk naar de eerste twee cijfers: zestien.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Tel er één bij op. Zestien plus één is zeventien. Het jaar zestienhonderdvijftig ligt in de zeventiende eeuw.
+MORFOLOGIK_RULE_NL_NL | zeventienhonderdnegenentachtig | In Frankrijk kwamen burgers in opstand tegen de koning: de Franse Revolutie. Die begon in zeventienhonderdnegenentachtig.
 MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 2,5 × C + 10, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
 MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 3 × C + 15, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
 MORFOLOGIK_RULE_NL_NL | π-toets | Omtrek = π × diameter (= 2 × π × straal). Oppervlakte = π × straal × straal. Gebruik π ≈ 3,14 of de π-toets.
