@@ -1534,6 +1534,78 @@
    "kd": [],
    "ref": "3F"
   },
+  "X5.fietstocht": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1F"
+  },
+  "X5.tegels": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "X5.skeelers": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "X5.legpuzzel": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "X5.trein": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "X5.pannenkoeken": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "X6.kamp": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "X6.kaartschaal": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "X6.zwemles": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1S"
+  },
+  "X6.stemmen": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "X6.cijfers": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "X6.moestuin": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
   "X3.zakgeld": {
    "kd": [
     "PO-10C"
