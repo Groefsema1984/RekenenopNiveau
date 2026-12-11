@@ -35,3 +35,5 @@ verify_jwt = false
 verify_jwt = false
 [functions.stem]
 verify_jwt = false
+[functions.klaslijst]
+verify_jwt = false

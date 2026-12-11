@@ -172,16 +172,14 @@ ok((await roep('taal', { actie: 'overzicht' }, { token: juf.t })).http === 403, 
 // ---------- schoolbeheer ----------
 r = await roep('engels', { actie: 'school', school: SCHOOL, klas: K7 }, { token: dir.t });
 ok(r.ok && r.klassen.length === 2 && r.docenten.length === 2 && r.leerlingen.length === 3 && r.leerlingen[0].apparaten === 1, 'schoolinfo: klassen, leerkrachten en leerlingen');
-r = await roep('engels', { actie: 'leerling_wijzigen', id: ID1, naam: 'Lisa' }, { token: dir.t });
-ok(r.ok, 'school mag zelf een naam toevoegen');
-ok((await roep('engels', { actie: 'overzicht' }, { token: juf.t })).leerlingen.find(l => l['Leerling-ID'] === ID1).Naam === 'Lisa', 'naam zichtbaar voor de leerkracht');
-ok((await roep('engels', { actie: 'leerling_wijzigen', id: ID1, naam: '<script>' }, { token: dir.t })).http === 400, 'naam met HTML geweigerd');
+ok((await roep('engels', { actie: 'leerling_wijzigen', id: ID1, naam: 'Lisa' }, { token: dir.t })).http === 400, 'geen naam van een leerling op de server');
+ok((await roep('engels', { actie: 'overzicht' }, { token: juf.t })).leerlingen.find(l => l['Leerling-ID'] === ID1).Naam === 'Nr 1', 'leerkracht ziet alleen het nummer');
 r = await roep('engels', { actie: 'leerling_nieuwe_code', id: ID1 }, { token: dir.t });
 ok(r.ok && r.code !== L1.code, 'nieuwe inlogcode');
 ok((await roep('engels', { actie: 'sync2', id: ID1, code: T1, events: [] })).http === 401, 'oude apparaten uitgelogd na nieuwe code');
 ok(!(await roep('engels', { actie: 'aanmelden', code: L1.code }, IP)).ok, 'oude code werkt niet meer');
 r = await roep('engels', { actie: 'aanmelden', code: r.code }, IP); T1 = r.code;
-ok(r.ok && r.staat.niv === 4 && r.naam === 'Lisa', 'met de nieuwe code: voortgang terug');
+ok(r.ok && r.staat.niv === 4 && r.naam === 'Nr 1', 'met de nieuwe code: voortgang terug');
 r = await roep('engels', { actie: 'leerling_wijzigen', id: ID1, klas: K8 }, { token: dir.t });
 ok(r.ok && r.nummer === 3, 'leerling naar een andere klas (nieuw schooljaar)');
 ok((await roep('engels', { actie: 'leerling', id: ID1 }, { token: juf.t })).http === 403, 'juf ziet de verplaatste leerling niet meer');

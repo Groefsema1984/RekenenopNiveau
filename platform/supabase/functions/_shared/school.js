@@ -65,7 +65,7 @@ const tekst = (x, max = 200) => String(x == null ? '' : x).replace(/[<>"&'`\\]/g
 const isUuid = x => typeof x === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
 const uuid = (x, wat = 'gegevens') => { if (!isUuid(x)) throw new Fout('Ongeldige ' + wat); return x.toLowerCase(); };
 const getal = x => { const n = Number(x); return isFinite(n) ? n : null; };
-const weergaveNaam = l => l.naam || ('Nr ' + l.nummer);
+const weergaveNaam = l => 'Nr ' + l.nummer;   // op de server staat geen naam, alleen een nummer binnen de klas
 
 async function logS(q, school, user, soort, details = {}) {
   await q('insert into public.school_logboek(school_id, user_id, soort, details) values ($1,$2,$3,$4)', [school, user, soort, JSON.stringify(details)]);
@@ -178,7 +178,7 @@ async function aanmelden(deps, req, app, d) {
   await rem(q, 'school-aanmelden:' + adres, SCHOOL.INLOG_PER_ADRES, 15);
   await rem(q, 'school-aanmelden:alle', SCHOOL.INLOG_ALLE, 15);
   if (code.length !== 10) throw new Fout('Een inlogcode heeft 10 tekens, bijvoorbeeld ABCDE-FGHJK.');
-  const l = (await q(`select l.id, l.nummer, l.naam, l.klas_id, k.naam klasnaam, k.groep, s.id school_id, s.naam schoolnaam, s.apps, s.eind, s.prefix
+  const l = (await q(`select l.id, l.nummer, l.klas_id, k.naam klasnaam, k.groep, s.id school_id, s.naam schoolnaam, s.apps, s.eind, s.prefix
                       from public.leerlingen l join public.klassen k on k.id = l.klas_id join public.scholen s on s.id = l.school_id
                       where l.code_hash = $1`, [await sha256(code)]))[0];
   if (!l) {
@@ -205,7 +205,7 @@ async function aanmelden(deps, req, app, d) {
 
 async function syncLeerling(deps, app, d) {
   const q = deps.db.q;
-  const a = (await q(`select a.token_hash, a.ingetrokken, l.id, l.klas_id, l.nummer, l.naam, k.groep, s.apps, s.eind
+  const a = (await q(`select a.token_hash, a.ingetrokken, l.id, l.klas_id, l.nummer, k.groep, s.apps, s.eind
                       from prive.leerling_apparaten a join public.leerlingen l on l.id = a.leerling_id
                       join public.klassen k on k.id = l.klas_id join public.scholen s on s.id = l.school_id
                       where a.token_hash = $1 and a.app = $2`, [await sha256(String(d.code || '')), app]))[0];
@@ -325,7 +325,7 @@ async function ik(ctx) {
 async function overzicht(ctx, d) {
   const { school, klassen } = await zichtbareKlassen(ctx, d.school ? uuid(d.school, 'school') : null);
   const ids = klassen.map(k => k.id);
-  const rijen = ids.length ? await ctx.q(`select l.id, l.nummer, l.naam, l.klas_id, v.samenvatting, v.bijgewerkt,
+  const rijen = ids.length ? await ctx.q(`select l.id, l.nummer, l.klas_id, v.samenvatting, v.bijgewerkt,
         (select max(coalesce(a.laatst_gezien, a.aangemaakt)) from prive.leerling_apparaten a where a.leerling_id = l.id and a.app = $2) gezien
       from public.leerlingen l left join public.leerling_voortgang v on v.leerling_id = l.id and v.app = $2
       where l.klas_id = any($1::uuid[]) order by l.nummer`, [ids, ctx.app]) : [];
@@ -356,7 +356,7 @@ async function overzicht(ctx, d) {
 }
 async function foutenVan(ctx, ids, alleen) {
   const k = alleen && alleen.length ? alleen : ids; if (!k.length) return [];
-  const r = await ctx.q(`select e.leerling_id, e.tijd, e.data, l.nummer, l.naam from public.leerling_events e join public.leerlingen l on l.id = e.leerling_id
+  const r = await ctx.q(`select e.leerling_id, e.tijd, e.data, l.nummer from public.leerling_events e join public.leerlingen l on l.id = e.leerling_id
       where l.klas_id = any($1::uuid[]) and e.app = $2 and e.soort = 'fout' order by e.tijd desc limit $3`, [k, ctx.app, SCHOOL.EVENTS_ANALYSE]);
   return r.map(x => ({ id: x.leerling_id, naam: weergaveNaam(x), tijd: +new Date(x.tijd), e: x.data || {} }));
 }
@@ -385,7 +385,7 @@ export function topMisc(fouten) {
 }
 
 async function leerlingVanDocent(ctx, id) {
-  const l = (await ctx.q('select id, school_id, klas_id, nummer, naam from public.leerlingen where id = $1', [uuid(id, 'leerling')]))[0];
+  const l = (await ctx.q('select id, school_id, klas_id, nummer from public.leerlingen where id = $1', [uuid(id, 'leerling')]))[0];
   if (!l) throw new Fout('Onbekende leerling', 404);
   const { klassen } = await zichtbareKlassen(ctx, l.school_id);
   const k = klassen.find(k => k.id === l.klas_id);
@@ -453,7 +453,7 @@ async function effect(ctx, d) {
   const { klassen } = await zichtbareKlassen(ctx, d.school ? uuid(d.school, 'school') : null);
   const ids = klassen.filter(k => !d.klas || k.naam === d.klas).map(k => k.id);
   const klasNaam = Object.fromEntries(klassen.map(k => [k.id, k.naam]));
-  const r = ids.length ? await ctx.q(`select e.leerling_id, e.tijd, e.data, l.nummer, l.naam, l.klas_id from public.leerling_events e join public.leerlingen l on l.id = e.leerling_id
+  const r = ids.length ? await ctx.q(`select e.leerling_id, e.tijd, e.data, l.nummer, l.klas_id from public.leerling_events e join public.leerlingen l on l.id = e.leerling_id
       where l.klas_id = any($1::uuid[]) and e.app = $2 and e.soort = 'toets' and e.data->>'soort' in ('Voormeting','Nameting') order by e.tijd`, [ids, ctx.app]) : [];
   const per = {};
   for (const x of r) {
@@ -483,7 +483,7 @@ async function schoolInfo(ctx, d) {
                                   where kd.user_id = d.user_id and k.school_id = d.school_id), '{}') klassen
                                 from public.school_docenten d join auth.users u on u.id = d.user_id where d.school_id = $1 order by u.email`, [s.id]);
   const uitn = await ctx.q('select email, rol, klassen, verloopt from prive.school_uitnodigingen where school_id = $1 and verloopt > now() order by email', [s.id]);
-  const leerlingen = d.klas ? await ctx.q(`select l.id, l.nummer, l.naam, l.aangemaakt,
+  const leerlingen = d.klas ? await ctx.q(`select l.id, l.nummer, l.aangemaakt,
         (select max(coalesce(a.laatst_gezien, a.aangemaakt)) from prive.leerling_apparaten a where a.leerling_id = l.id) gezien,
         (select count(*)::int from prive.leerling_apparaten a where a.leerling_id = l.id and a.ingetrokken is null) apparaten
       from public.leerlingen l where l.klas_id = $1 and l.school_id = $2 order by l.nummer`, [uuid(d.klas, 'klas'), s.id]) : undefined;
@@ -540,7 +540,7 @@ async function leerlingenMaken(ctx, d) {
   return { klas: { id: k.id, naam: k.naam }, leerlingen: codes };
 }
 async function leerlingVanBeheer(ctx, id) {
-  const l = (await ctx.q('select id, school_id, klas_id, nummer, naam from public.leerlingen where id = $1', [uuid(id, 'leerling')]))[0];
+  const l = (await ctx.q('select id, school_id, klas_id, nummer from public.leerlingen where id = $1', [uuid(id, 'leerling')]))[0];
   if (!l) throw new Fout('Onbekende leerling', 404);
   await schoolBeheerder(ctx, l.school_id);
   return l;
@@ -548,11 +548,7 @@ async function leerlingVanBeheer(ctx, id) {
 async function leerlingWijzigen(ctx, d) {
   const l = await leerlingVanBeheer(ctx, d.id);
   const upd = {};
-  if (d.naam !== undefined) {
-    const n = String(d.naam || '').trim().replace(/\s+/g, ' ');
-    if (n && (n.length > 30 || /[<>"&'`\\]/.test(n))) throw new Fout('Een naam heeft hooguit 30 tekens, zonder < > " & \' `.');
-    upd.naam = n || null;
-  }
+  if (d.naam !== undefined) throw new Fout('Op de server staat geen naam van een leerling, alleen een nummer. Houd de namenlijst op papier bij.');
   if (d.klas !== undefined) {
     const k = await klasVanSchool(ctx, d.klas);
     if (k.school_id !== l.school_id) throw new Fout('Die klas hoort bij een andere school.', 403);
@@ -639,7 +635,7 @@ async function exporteer(ctx, d) {
     klassen: await q('select id, naam, groep, aangemaakt from public.klassen where school_id = $1 order by naam', [s.id]),
     leerkrachten: await q('select u.email, d.rol, d.aangemaakt from public.school_docenten d join auth.users u on u.id = d.user_id where d.school_id = $1', [s.id]),
     codes: await q('select soort, klas_id, aangemaakt, gebruikt from prive.school_codes where school_id = $1', [s.id]),
-    leerlingen: await q('select id, klas_id, nummer, naam, aangemaakt from public.leerlingen where school_id = $1 order by klas_id, nummer', [s.id]),
+    leerlingen: await q('select id, klas_id, nummer, aangemaakt from public.leerlingen where school_id = $1 order by klas_id, nummer', [s.id]),
     voortgang: await q('select v.leerling_id, v.app, v.staat, v.bijgewerkt from public.leerling_voortgang v join public.leerlingen l on l.id = v.leerling_id where l.school_id = $1', [s.id]),
     gebeurtenissen: await q('select e.leerling_id, e.app, e.soort, e.tijd, e.data from public.leerling_events e join public.leerlingen l on l.id = e.leerling_id where l.school_id = $1 order by e.tijd', [s.id]),
     logboek: await q('select tijd, soort, details from public.school_logboek where school_id = $1 order by tijd', [s.id]),

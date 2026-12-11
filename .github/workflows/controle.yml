@@ -77,6 +77,7 @@ jobs:
           node platform/tests/schooltest.mjs
           node platform/tests/schoolcodetest.mjs
           node platform/tests/inrichttest.mjs
+          node platform/tests/klaslijsttest.mjs
           node platform/tests/geenpersoonsgegevens.mjs
           node platform/tests/weekmailtest.mjs
           node platform/tests/terugbetaaltest.mjs
