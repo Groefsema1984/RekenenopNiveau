@@ -124,14 +124,14 @@ function rKerndoelenHtml(k,ll,wk){
   return `<div class="kaart rkerndoelen"><h3>Kerndoelen en referentieniveau (groep ${grGroep(k)})</h3>
     <table class="rtabel"><thead><tr><th>Vak</th><th>Kerndoelen op dit niveau</th><th>Referentieniveau</th><th>Op of boven groepsniveau</th></tr></thead><tbody>${rij}</tbody></table>
     <p class="klein zacht rkduitleg">${RKD_VAKKEN.map(([id,naam])=>rKdVan(id,verw)?`${esc(naam)}: `+(rKdVan(id,verw).kd.map(c=>{ const t=KERNDOELEN[id].kerndoelen[c]; return t?`<b>${esc(c)}</b> ${esc(t)}`:'' }).filter(Boolean).join(' · ')):'').filter(Boolean).join('<br>')}</p>
-    <p class="klein zacht">Volgens de conceptkerndoelen 2025 (SLO) en de referentieniveaus. Begrijpend lezen valt onder de kerndoelen Nederlands; de koppeling per tekst volgt nog.</p></div>` }
+    <p class="klein zacht">"Op of boven groepsniveau": het deel van de leerlingen dat in Op Niveau op of boven het niveau van de groep oefent. Dat is geen behaald referentieniveau; dat meet de doorstroomtoets. Kerndoelen Nederlands en rekenen-wiskunde volgens het Besluit vernieuwde kerndoelen (Staatsblad 2026, 198). Begrijpend lezen valt onder de kerndoelen Nederlands; de koppeling per tekst volgt nog.</p></div>` }
 // Schoolleiding: per groep het referentieniveau en hoeveel leerlingen op of boven groepsniveau zitten.
 function rKdSchoolHtml(klassen,ll,wk){
   const vk=RKD_VAKKEN.filter(([id])=>ll.some(l=>rWaarde(l,wk,id)!=null)); if(!vk.length||typeof KERNDOELEN==='undefined') return '';
   const rij=k=>{ const v=grVerwacht(k), m=ll.filter(l=>l.klas===k); if(v==null) return '';
     return `<tr><td><b>${esc(k)}</b></td>${vk.map(([id])=>{ const kd=rKdVan(id,v), op=rOpNiv(m,wk,id); return `<td>${kd?esc(kd.ref[0]||''):'–'}</td><td>${op!=null?op+'%':'–'}</td>` }).join('')}</tr>` };
   return `<div class="kaart tabelwrap rkerndoelen"><h3>Referentieniveaus per groep</h3><table class="rtabel"><thead><tr><th rowspan="2">Groep</th>${vk.map(([,n])=>`<th colspan="2">${esc(n)}</th>`).join('')}</tr><tr>${vk.map(()=>'<th>Werkt aan</th><th>Op of boven groepsniveau</th>').join('')}</tr></thead><tbody>${klassen.map(rij).join('')}</tbody></table>
-    <p class="klein zacht">"Werkt aan": het referentieniveau dat bij de stof van deze groep hoort. Rekenen streeft in groep 8 naar 1S, Taal naar 2F. Bron: conceptkerndoelen 2025 (SLO) en de referentieniveaus.</p></div>` }
+    <p class="klein zacht">"Werkt aan": het referentieniveau dat bij de stof van deze groep hoort. Rekenen streeft in groep 8 naar 1S, Taal naar 2F. "Op of boven groepsniveau" is geen behaald referentieniveau; dat meet de doorstroomtoets. Bron: Besluit vernieuwde kerndoelen (Staatsblad 2026, 198) en de referentieniveaus.</p></div>` }
 // Kerndoelen bij een denkfout (alleen Rekenen): codes van de leerdoelen waar de denkfout bij voorkomt.
 function rKdDenkfout(t){ const m=typeof KERNDOELEN!=='undefined'&&KERNDOELEN.rekenen&&KERNDOELEN.rekenen.ld; if(!m||!t||!t.leerdoelen) return [];
   return [...new Set(t.leerdoelen.flatMap(x=>m[x]||[]))].sort((a,b)=>a.localeCompare(b,'nl',{numeric:true})) }
