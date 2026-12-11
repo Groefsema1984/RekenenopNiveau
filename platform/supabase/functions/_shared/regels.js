@@ -64,6 +64,18 @@ export const EXTRA = {
 export const AANKOPEN = {
   typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 },
 };
+// Cadeau (Sander 11-12): een jaar Compleet voor één kind, eenmalig betaald door iemand zonder account.
+// De code is zo lang in te wisselen als `geldigMaanden`; daarna loopt het cadeau `maanden` vanaf het inwisselen. Nooit automatisch verlengd.
+export const CADEAU = { naam: 'Cadeau: een jaar Compleet op Niveau', pakket: 'compleet', bedrag: '49.00', maanden: 12, geldigMaanden: 12, kinderen: 1, bedenktijdDagen: 14 };
+// cadeaucode van 12 tekens (3 groepjes van 4) uit een hmac in hex: dezelfde invoer geeft altijd dezelfde code
+export function cadeaucodeUit(hex) {
+  let s = '';
+  for (let i = 0; s.length < 12 && i + 2 <= hex.length; i += 2) { const v = parseInt(hex.slice(i, i + 2), 16); if (v < 248) s += ALFABET[v % 31]; }
+  if (s.length < 12) throw new Error('te weinig bytes voor een cadeaucode');
+  return 'OPN-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8, 12);
+}
+export function normaliseerCadeaucode(c) { const s = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.startsWith('OPN') && s.length === 15 ? s.slice(3) : s; }
+export function isCadeaucode(c) { const s = normaliseerCadeaucode(c); return s.length === 12 && [...s].every(x => ALFABET.includes(x)); }
 // Staffel: ALLEEN nog voor lopende abonnementen van vóór 9-12 (die houden hun prijs). Nieuwe keuzes: Compleet of één vak.
 // Staffel (Sander 4-12, Engels erbij 7-12): Rekenen, Taal, Topo en Engels in elke combinatie, per kind.
 // 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44, 4 apps €8,95 per maand. Per jaar zijn 4 apps vanzelf Compleet (€49).
@@ -149,7 +161,7 @@ export const MAX_DEMO_APPARATEN = 500;     // zoveel keer koppelen per democode 
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
 export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen'];
-export const VOORWAARDEN_VERSIE = '2026-12-09-compleet';   // Compleet of één vak (Sander 9-12)
+export const VOORWAARDEN_VERSIE = '2026-12-11-cadeau';   // cadeau-abonnement erbij (Sander 11-12); Compleet of één vak (9-12)
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;
