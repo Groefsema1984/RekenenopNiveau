@@ -61,6 +61,11 @@ try {
   await page.waitForFunction(() => document.body.dataset.scherm === 'docent');
   const tekst = await page.textContent('#app');
   ok(tekst.includes('Nr 1') && tekst.includes('Groep 5A') && !tekst.includes('Groep 6B'), 'leerkracht ziet de eigen groep, met nummers');
+  ok(!(await page.isVisible('text=worden alle gegevens van de school gewist')), 'leerkracht: geen wis-seintje zonder wisdatum binnen 30 dagen');
+  await q("update public.scholen set wissen_op = current_date + 20 where prefix = 'KU'");
+  await page.evaluate(() => docentVernieuw());
+  ok(await page.waitForSelector('text=worden alle gegevens van de school gewist', { timeout: 5000 }).then(() => true, () => false), 'leerkracht: seintje 20 dagen voor de wisdatum');
+  await q("update public.scholen set wissen_op = null where prefix = 'KU'");
   await page.waitForSelector('#dossierKaart table', { timeout: 5000 }).catch(() => {});
   const dos = await page.textContent('#dossierKaart').catch(() => '');
   ok(dos.includes('Alle vakken') && dos.includes('Rekenen') && dos.includes('Nr 1'), 'leerkracht ziet het leerlingdossier: alle vakken per leerlingnummer');

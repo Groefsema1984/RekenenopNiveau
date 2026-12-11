@@ -127,11 +127,24 @@ function klik(e) {
   else if (a === 'csvBestuur') downloadCsv('bestuur');
   else if (a === 'print') window.print();
   else if (a === 'uitloggen') uitloggen();
+  else if (a === 'naarDownloaden') kies('downloaden');
+}
+// Wisdatum: vanaf 30 dagen ervoor een seintje bovenaan, zodat de school eerst kan downloaden wat ze wil bewaren.
+const WIS_SEINTJE_DAGEN = 30;
+function wisDagen() {
+  const w = KW.data && KW.data.school && KW.data.school.wissen_op;
+  if (!w) return null;
+  return Math.ceil((new Date(w + 'T00:00:00') - new Date(KW.data.peildatum || Date.now())) / 864e5);
+}
+function wisSeintje() {
+  const n = wisDagen();
+  if (n === null || n > WIS_SEINTJE_DAGEN) return '';
+  return `<section class="kaart wisseintje geenprint" role="status"><b>Let op: op ${datum(KW.data.school.wissen_op + 'T12:00:00')} worden alle gegevens van ${esc(KW.data.school.naam)} gewist.</b> Zo staat het in de afspraken. Download vóór die datum wat u wilt bewaren. ${KW.tab === 'downloaden' ? '' : '<button class="knop klein" type="button" data-actie="naarDownloaden">Naar downloaden</button>'}</section>`;
 }
 function teken() {
   if (!KW.data) return;
   const f = { overzicht, groepen, leerlingen, denkfouten, effect, bestuur, downloaden }[KW.tab];
-  $('#inhoud').innerHTML = `<div class="printkop"><h1>${esc(KW.data.school ? KW.data.school.naam : KW.data.bestuur.naam)} · kwaliteitsdashboard rekenen</h1><p>${KW.data.schooljaar ? 'Schooljaar ' + esc(KW.data.schooljaar) + ', ' : ''}peildatum ${datum(KW.data.peildatum)}</p></div>` + f();
+  $('#inhoud').innerHTML = `<div class="printkop"><h1>${esc(KW.data.school ? KW.data.school.naam : KW.data.bestuur.naam)} · kwaliteitsdashboard rekenen</h1><p>${KW.data.schooljaar ? 'Schooljaar ' + esc(KW.data.schooljaar) + ', ' : ''}peildatum ${datum(KW.data.peildatum)}</p></div>` + wisSeintje() + f();
 }
 
 // ---------- tooltip: alles met data-tip krijgt bij aanwijzen een uitleg ----------
@@ -418,7 +431,7 @@ function bestuur() {
 // =====================================================================================
 function downloaden() {
   return `
-  <div class="paginakop"><div><h1>Downloaden en afdrukken</h1><p>Om te bewaren, voor de groepsbespreking of om naast uw leerlingvolgsysteem te leggen.</p></div></div>
+  <div class="paginakop"><div><h1>Downloaden en afdrukken</h1><p>Om te bewaren, voor de groepsbespreking of om naast uw leerlingvolgsysteem te leggen.${KW.data.school && KW.data.school.wissen_op ? ' Volgens de afspraken worden alle gegevens van de school op ' + datum(KW.data.school.wissen_op + 'T12:00:00') + ' gewist.' : ''}</p></div></div>
   <div class="raster2">
     ${KW.data.groepen ? `<section class="kaart"><h2>Groepen</h2><p class="klein">Per groep: leerlingen, activiteit, oefentijd, niveau, groei, beheersing per domein en effect.</p>
       <button class="knop" type="button" data-actie="csvGroepen">Download groepen (CSV)</button></section>

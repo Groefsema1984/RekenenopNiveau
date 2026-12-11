@@ -29,6 +29,14 @@ const fs = require('fs');
   await p.fill('textarea[data-bespreek="aanpak"]', 'Verlengde instructie breuken, nummers 3 en 7');
   await p.reload(); await p.click('#tabs [data-tab="groepen"]');
   mis((await p.inputValue('textarea[data-bespreek="aanpak"]')).includes('breuken'), 'groepsbespreking blijft niet bewaard op dit apparaat');
+  // wisdatum: pas binnen 30 dagen een seintje bovenaan, met knop naar downloaden
+  mis(!(await p.isVisible('.wisseintje')), 'seintje wissen zonder wisdatum');
+  await p.evaluate(() => { KW.data.school.wissen_op = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10); KW.data.peildatum = Date.now(); kies('overzicht'); });
+  mis(!(await p.isVisible('.wisseintje')), 'seintje wissen te vroeg (60 dagen vooraf)');
+  await p.evaluate(() => { KW.data.school.wissen_op = new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10); kies('overzicht'); });
+  mis(await p.isVisible('.wisseintje') && /worden alle gegevens van Voorbeeldschool A gewist/.test(await p.textContent('.wisseintje')), 'geen seintje 20 dagen voor de wisdatum');
+  await p.click('.wisseintje [data-actie="naarDownloaden"]');
+  mis(/Download vóór die datum/.test(await p.textContent('.wisseintje')) && /Downloaden/.test(await p.textContent('.paginakop h1')), 'knop naar downloaden werkt niet');
   await p.setViewportSize({ width: 390, height: 800 }); await p.click('#tabs [data-tab="overzicht"]');
   mis(await p.evaluate(() => document.documentElement.scrollWidth <= 400), 'pagina breder dan telefoon');
   mis(!fouten.length, 'fouten in de console: ' + fouten.join(' | '));
