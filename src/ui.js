@@ -42,7 +42,7 @@ function toegankelijk(root){
   $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
 // menu voor bezoekers die niet ingelogd zijn: hetzelfde als op op-niveau.nl
-const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-werkt-het" onclick="vpNaar('zo-werkt-het');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/#scholen">Voor scholen</a>`;
+const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-werkt-het" onclick="vpNaar('zo-werkt-het');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a>`;
 function menu(){
   const m=$('#menu'); if(!m) return;
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!SCHOOL?OPEN_MENU():'';
