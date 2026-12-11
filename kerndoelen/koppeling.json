@@ -1534,6 +1534,66 @@
    "kd": [],
    "ref": "3F"
   },
+  "X2.stickers": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X2.snoep": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X2.wielen": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.dubbelhelft": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.meter": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B02.picto": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G9.zinvol": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G9.uurkomma": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G10.significant": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G10.verf": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G11.valuta": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G12.plank": {
+   "kd": [],
+   "ref": "3F"
+  },
   "X5.fietstocht": {
    "kd": [
     "PO-12A"
