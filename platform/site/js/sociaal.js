@@ -35,6 +35,16 @@ function sociaalKnoppen() {
   return (a ? '<nav class="on-sociaal" aria-label="Op Niveau op sociale media">' + a + '</nav>' : '') + winkelKnoppen();
 }
 
+/* Kleine rij socials bovenin de banner (element met data-sociaal-kop). Niet in de app zelf. */
+function sociaalKop() {
+  var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  if (/OpNiveauApp/.test(ua)) return '';
+  return OP_NIVEAU_SOCIAAL.filter(function (s) { return s.url; }).map(function (s) {
+    return '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer" aria-label="Op Niveau op ' + s.naam + ' (opent in een nieuw tabblad)" title="' + s.naam + '">' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + s.pad + '"/></svg></a>';
+  }).join('');
+}
+
 /* Winkelknoppen (App Store, Google Play). Leeg als er nog geen adres is, of als we al in de app zitten
    (de winkels staan in de app geen verwijzing naar een winkel of de site toe). Op een Apple-apparaat de App Store eerst. */
 function winkelKnoppen() {
@@ -56,6 +66,8 @@ function winkelKnoppen() {
   function vul() {
     var winkels = winkelKnoppen(), el = document.querySelectorAll('[data-sociaal]'), i;
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].outerHTML = sociaalKnoppen();
+    el = document.querySelectorAll('[data-sociaal-kop]');
+    for (i = 0; i < el.length; i++) if (!el[i].firstChild) { el[i].innerHTML = sociaalKop(); el[i].classList.add('on-sociaal', 'on-sociaal-kop'); }
     el = document.querySelectorAll('[data-winkels]');
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].innerHTML = winkels;
     if (!winkels) return;
