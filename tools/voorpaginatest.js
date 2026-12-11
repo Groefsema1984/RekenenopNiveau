@@ -13,7 +13,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   const blokken=await p.evaluate(()=>[...document.querySelectorAll('.vp .vpey')].map(e=>e.textContent.trim().toLowerCase()));
   ok(JSON.stringify(blokken)===JSON.stringify(['het filmpje','wat oefent uw kind?','zo werkt het','zo ziet het eruit','voor wie en welke niveaus?','aan de slag','ook op niveau']),'vaste opbouw van de vakpagina: '+blokken.join(' · '));
   ok(await p.locator('#filmpje video source[src$=".mp4"]').count()===1,'filmpje staat direct op de pagina');
-  ok(await p.locator('.vpzuskaart').count()===3,'de drie andere apps (ook Typen) staan onder Ook Op Niveau');
+  ok(await p.locator('.vpzuskaart').count()===9,'de negen andere vakken (ook Typen) staan onder Ook Op Niveau');
   ok(await p.locator('#hId').count()===0&&await p.locator('#wNaam').count()===0,'voorpagina toont geen inlogvelden');
   ok(await p.locator('.vpladder li').count()===12,'twaalf niveaus in beeld');
   const imgs=await p.evaluate(async()=>{ const r=[]; for(const i of document.querySelectorAll('.vpschermen img')) r.push((await fetch(i.src,{method:'HEAD'})).ok); return r });
