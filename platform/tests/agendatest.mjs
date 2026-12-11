@@ -19,7 +19,8 @@ page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.
 page.on('console', m => { if (m.type() === 'error' && /Content Security Policy/.test(m.text())) { fouten++; console.log('✗ CSP: ' + m.text()); } });
 page.on('dialog', d => d.accept());
 await page.route('https://www.mollie.com/**', r => r.fulfill({ contentType: 'text/html', body: 'Mollie' }));
-await page.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{},toon:['rekenen','taal','topo','engels','lezen','compleet']};` }));
+let CADEAU = true;   // config.js cadeau: true zet cadeau en agenda aan
+await page.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{},cadeau:${CADEAU},toon:['rekenen','taal','topo','engels','lezen','compleet']};` }));
 await page.route(SB + '/**', async r => {
   const u = new URL(r.request().url()), body = r.request().postData();
   const json = (b, s = 200) => r.fulfill({ status: s, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(b) });
@@ -78,6 +79,11 @@ try {
   ok(b.inhoud.replace(/\r\n /g, '').includes('DTSTART;VALUE=DATE:' + lokaal(dag(198))) && b.inhoud.includes('verlengd'), 'jaar: afspraak 2 dagen vóór de verlenging');
   await laadMet({ pakket: 'rekenen', extra: [], plan: 'maand', status: 'actief', betaald_tot: dag(20).toISOString(), bedrag: '3.95' });
   ok(!(await page.$('#agendaKnop')) && (await page.textContent('#abonnement')).includes('Volgende afschrijving: €3,95'), 'maand: wel de volgende afschrijving, geen agendaknop');
+  // zonder cadeau: true in config.js (zo staat op-niveau.nl tot Sander akkoord geeft): geen knop, geen cadeauvak, oude tekst
+  CADEAU = false;
+  await laadMet({ pakket: 'compleet', extra: [], plan: 'jaar', status: 'actief', betaald_tot: dag(200).toISOString(), bedrag: '49.00' });
+  const t0 = await page.textContent('#abonnement');
+  ok(!(await page.$('#agendaKnop')) && !(await page.$('#cadeauVak')) && !t0.includes('Volgende afschrijving') && t0.includes('(€49 per jaar)'), 'zonder cadeau in config: geen agendaknop, geen cadeauvak, oude tekst');
 } catch (e) { fouten++; console.log('✗ ' + e.message); }
 await browser.close();
 console.log(`\nAgenda-herinnering: ${goed} goed, ${fouten} fout.`);

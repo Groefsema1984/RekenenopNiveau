@@ -27,6 +27,8 @@ const PER = { maand: 'per maand', jaar: 'per jaar' };
 let ST = null, KIND_BEWERK = null, extraTekstNu = null;
 // het adres bij het openen (prijzen.js kan het daarna aanpassen)
 const START = new URLSearchParams(location.search);
+// cadeau en agenda-herinnering staan pas aan als config.js cadeau: true heeft (Sander 11-12: nog niet op de site)
+const CADEAU_AAN = !!(window.OPNIVEAU || {}).cadeau, MET_CADEAU = CADEAU_AAN && START.has('cadeau');
 // de keuze van de prijzenpagina (pakket en termijn) onthouden we tot het aanmelden klaar is
 const KEUZE = (() => {
   const q = new URLSearchParams(location.search), k = {};
@@ -113,7 +115,7 @@ function tekenAbonnement() {
     if (ab.status === 'proef') h += `<p>Uw gratis proefweek loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${bedrag} ${per} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets.</p>`;
     if (ab.status === 'proef') h += agendaKnop('proef', ab.proef_eind, `${bedrag} ${per}`);
     if (ab.status === 'actief' && st.proefGeweigerd) h += `<p class="concept"><b>Uw bankrekening had al eens een gratis week.</b> Daarom is uw abonnement meteen gestart, zonder gratis week. Het eerste bedrag (${bedrag}) wordt binnen een paar dagen afgeschreven. Wilt u dat niet? Kies dan hieronder "Meteen stoppen en geld terug": u krijgt alles terug.</p>`;
-    if (ab.status === 'actief' && !st.proefGeweigerd) h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd.${w ? '' : ` <b>Volgende afschrijving: ${bedrag}</b> rond ${datum(ab.betaald_tot)}.`}</p>`;
+    if (ab.status === 'actief' && !st.proefGeweigerd) h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd${w ? '.' : CADEAU_AAN ? `. <b>Volgende afschrijving: ${bedrag}</b> rond ${datum(ab.betaald_tot)}.` : ` (${bedrag} ${per}).`}</p>`;
     if (ab.status === 'actief' && !st.proefGeweigerd && (w ? w.plan : ab.plan) === 'jaar') h += agendaKnop('jaar', ab.betaald_tot, w ? '' : `${bedrag} ${per}`);
     if (ab.status === 'achterstand') h += st.toegang.ok
       ? `<p><b>De laatste betaling is niet gelukt.</b> Uw kinderen kunnen nog oefenen tot en met ${datum(st.toegang.tot - 864e5)}. Betaal hieronder met iDEAL om door te gaan.</p>`
@@ -150,7 +152,7 @@ function tekenAbonnement() {
       <p><button class="knop" id="startKnop" ${geenKind ? 'disabled' : ''}>${proef ? `Start ${p.proef.dagen} dagen gratis` : 'Betaal met iDEAL'}</button></p>
       <p class="klein zacht">${proef ? 'U gaat naar iDEAL en betaalt eenmalig €0,01. Daarmee bevestigt u uw bankrekening en geeft u toestemming voor de automatische incasso na de proefweek.' : 'U betaalt via Mollie met iDEAL. Daarmee geeft u ook toestemming voor de automatische incasso van de volgende periodes.'}</p>`;
   }
-  if (!loopt || ab.status === 'proef' || st.cadeau) h += cadeauBlok();
+  if (CADEAU_AAN && (!loopt || ab.status === 'proef' || st.cadeau)) h += cadeauBlok();
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
   const ck = $('#cadeauKnop'); if (ck) ck.onclick = cadeauInwisselen;
@@ -172,7 +174,7 @@ function tekenAbonnement() {
 // het .ics-bestand wordt hier in de browser gemaakt en gaat nergens heen.
 const AGENDA_DAGEN = 2;
 function agendaKnop(soort, moment, bedragTekst) {
-  if (!moment || +new Date(moment) - AGENDA_DAGEN * 864e5 < Date.now()) return '';
+  if (!CADEAU_AAN || !moment || +new Date(moment) - AGENDA_DAGEN * 864e5 < Date.now()) return '';
   const g = { soort, moment, bedrag: bedragTekst };
   return `<p class="rij agenda"><button class="knop zacht klein" type="button" id="agendaKnop" data-agenda="${esc(JSON.stringify(g))}">Zet een herinnering in mijn agenda</button>
     <span class="klein zacht">${AGENDA_DAGEN} dagen vóór ${soort === 'proef' ? 'het einde van de gratis week' : 'de verlenging'}. U ziet dan nog op tijd wat er gebeurt.</span></p>`;
@@ -205,7 +207,7 @@ function agendaBewaar(g) {
 // ---------- cadeau inwisselen (ook voor wie al een account heeft) ----------
 function cadeauBlok() {
   const uitLink = (location.hash.match(/[#&]c=([A-Za-z0-9-]{12,20})/) || [])[1] || '';
-  return `<details class="wijzig" id="cadeauVak"${START.has('cadeau') ? ' open' : ''}><summary><b>Heeft u een cadeaucode?</b></summary>
+  return `<details class="wijzig" id="cadeauVak"${MET_CADEAU ? ' open' : ''}><summary><b>Heeft u een cadeaucode?</b></summary>
     <p class="klein">Met een cadeaucode krijgt één kind een jaar alle vakken van Compleet op Niveau. Er wordt niets afgeschreven.${ST.st.cadeau ? ' Een tweede code verlengt het cadeau met een jaar.' : ST.st.abonnement && ST.st.abonnement.status === 'proef' ? ' Uw gratis proefweek stopt dan; de incasso daarna gaat niet door.' : ''}</p>
     <label class="label" for="cadeauCode">Cadeaucode</label>
     <input type="text" id="cadeauCode" class="codeveld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OPN-XXXX-XXXX-XXXX" maxlength="30" value="${esc(uitLink.toUpperCase())}">
@@ -837,9 +839,9 @@ async function verwijder() {
   toon('#fAccount', !aanmelden); toon('#herstelBlok', !aanmelden); toon('#oudInlog', !aanmelden && START.has('oud'));   // oude e-mailinlog alleen via account.html?oud=1
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
   const hash = esc(location.hash || '');
-  $('#wissel').innerHTML = START.has('cadeau') ? (aanmelden ? `Heeft u al een account? <a href="account.html?cadeau=1${hash}">Log in</a> en wissel het cadeau daar in.` : `Nog geen account? <a href="account.html?aanmelden=1&amp;cadeau=1${hash}">Wissel uw cadeau in</a> (u krijgt dan een nieuw account).`)
+  $('#wissel').innerHTML = MET_CADEAU ? (aanmelden ? `Heeft u al een account? <a href="account.html?cadeau=1${hash}">Log in</a> en wissel het cadeau daar in.` : `Nog geen account? <a href="account.html?aanmelden=1&amp;cadeau=1${hash}">Wissel uw cadeau in</a> (u krijgt dan een nieuw account).`)
     : aanmelden ? `Heeft u al een account? <a href="account.html${START.get('kopen') === 'typen' ? '?kopen=typen&amp;inloggen=1' : ''}">Inloggen</a>` : START.get('kopen') === 'typen' ? 'Nog geen account? <a href="account.html?aanmelden=1&amp;kopen=typen">Koop alleen de typcursus</a> of <a href="account.html?aanmelden=1">meld u aan</a> (eerst 7 dagen gratis)' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
-  if (START.has('cadeau') && !aanmelden) $('#inlogUitleg').textContent = 'Log in met uw accountcode. Daarna wisselt u het cadeau in bij "Abonnement".';
+  if (MET_CADEAU && !aanmelden) $('#inlogUitleg').textContent = 'Log in met uw accountcode. Daarna wisselt u het cadeau in bij "Abonnement".';
   inlogFormulier(laad);
   $('#uitlog').onclick = uitloggen;
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);
@@ -883,7 +885,7 @@ async function verwijder() {
     if (binnen()) { melding('Gelukt, de typcursus staat klaar! Koppel nu bij "Kinderen" het apparaat van uw kind.', false, 9000); try { sessionStorage.removeItem('opniveau-kopen'); } catch (_) {} }
     else melding('We hebben uw betaling nog niet binnen. Vernieuw deze pagina over een paar minuten.', true);
   }
-  if (START.has('cadeau') && ST) { const c = $('#cadeauVak'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (MET_CADEAU && ST) { const c = $('#cadeauVak'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   if (START.get('kopen') === 'typen' && ST) { const t = $('#typcursus'); if (t && !t.hidden) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   const wacht = () => ST && ST.st.abonnement && ST.st.abonnement.status === 'wacht_op_betaling';
   if (wacht()) {
