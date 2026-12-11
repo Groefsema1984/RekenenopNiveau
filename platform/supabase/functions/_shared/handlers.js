@@ -261,8 +261,8 @@ async function beheerVrijAccount(deps, wie, d) {
   const id = await deps.maakGebruiker(await accountInlog(code));
   await q('insert into public.ouders(id, proef_gebruikt) values ($1, true) on conflict do nothing', [id]);
   await q('insert into prive.herstelcodes(hash, ouder_id) values ($1,$2)', [await sha256(normaliseerAccountcode(reserve)), id]);
-  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'combi', 'jaar', 'actief', $2, $3)",
-    [id, tot, schoonExtra(Object.keys(EXTRA), 'combi')]);
+  // pakket Compleet: daarin zitten alle vakken, ook vakken die later bijkomen (vroeger: combi + de extra's van dat moment)
+  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'compleet', 'jaar', 'actief', $2, '{}')", [id, tot]);
   await log(q, id, 'beheer_vrij_account', { door: wie.id, tot: +tot });
   return { accountcode: code, reservecode: reserve, tot: +tot };
 }
@@ -286,8 +286,7 @@ async function beheerDemocode(deps, wie, d) {
   const id = await deps.maakGebruiker(await accountInlog(nieuweAccountcode(deps.rnd)));   // niemand logt hiermee in: de accountcode wordt niet bewaard of getoond
   await q('insert into public.ouders(id, proef_gebruikt) values ($1, true) on conflict do nothing', [id]);
   // status opgezegd: de toegang stopt precies op de einddatum, zonder de gewone coulance van 7 dagen
-  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'combi', 'jaar', 'opgezegd', $2, $3)",
-    [id, tot, schoonExtra(Object.keys(EXTRA), 'combi')]);
+  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'compleet', 'jaar', 'opgezegd', $2, '{}')", [id, tot]);
   let code, hash;
   for (let i = 0; i < 5; i++) {
     code = nieuweKoppelcode(deps.rnd); hash = await sha256(normaliseerKoppelcode(code));
