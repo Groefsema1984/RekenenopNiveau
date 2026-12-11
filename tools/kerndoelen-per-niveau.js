@@ -17,8 +17,9 @@ function lds(repo){
   vm.runInContext(js+'\n;this.__L=LDS.map(l=>({id:l.id,niv:l.niv}));',ctx);
   return ctx.__L;
 }
+const controle=process.argv.includes('--controle');
 const uit={};
-for(const a of process.argv.slice(2)){
+for(const a of process.argv.slice(2).filter(a=>a!=='--controle')){
   const [vak,repo]=a.split('='), k=JSON.parse(fs.readFileSync(path.join(repo,'kerndoelen','koppeling.json'),'utf8'));
   const per={};
   for(const l of lds(repo)){ const m=k.leerdoelen[l.id]; if(!m||!l.niv) continue; const p=per[l.niv]=per[l.niv]||{kd:{},ref:{}};
@@ -29,5 +30,11 @@ for(const a of process.argv.slice(2)){
   uit[vak]={bron:k.bron,niv,ld,kerndoelen:Object.fromEntries(Object.entries(k.kerndoelen).filter(([c])=>Object.values(niv).some(x=>x.kd.includes(c))))};
 }
 const doel=path.join(__dirname,'..','src','kerndoelen.js');
+if(controle){ // CI: alleen de opgegeven vakken nakijken tegen het bestaande bestand
+  const ctx={}; vm.createContext(ctx); vm.runInContext(fs.readFileSync(doel,'utf8')+';this.K=KERNDOELEN;',ctx);
+  const fout=Object.keys(uit).filter(v=>JSON.stringify(ctx.K[v])!==JSON.stringify(uit[v]));
+  if(fout.length){ console.log('src/kerndoelen.js is verouderd voor: '+fout.join(', ')+'. Draai: node tools/kerndoelen-per-niveau.js rekenen=. taal=<map van TaalopNiveau>'); process.exit(1) }
+  console.log('src/kerndoelen.js klopt met kerndoelen/koppeling.json ('+Object.keys(uit).join(', ')+')'); process.exit(0);
+}
 fs.writeFileSync(doel,'// Gemaakt met tools/kerndoelen-per-niveau.js uit kerndoelen/koppeling.json van elk vak. Niet met de hand bewerken.\nconst KERNDOELEN='+JSON.stringify(uit)+';\n');
 for(const [v,x] of Object.entries(uit)) console.log(v, Object.entries(x.niv).map(([n,p])=>n+':'+p.kd.join('+')+'/'+p.ref.join('|')).join('  '));

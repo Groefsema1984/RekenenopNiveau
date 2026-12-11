@@ -291,8 +291,22 @@ async function beheerDemocodes(deps, wie) {
   const q = deps.db.q;
   await alleenBeheer(q, wie);
   const gewist = await demoOpruimen(deps);
-  const rijen = await q('select omschrijving, verloopt, gebruikt, aangemaakt from prive.democodes order by aangemaakt desc limit 200');
-  return { gewist, codes: rijen.map(r => ({ omschrijving: r.omschrijving, tot: +new Date(r.verloopt), gebruikt: r.gebruikt, aangemaakt: +new Date(r.aangemaakt) })) };
+  // per code ook wanneer er voor het laatst mee geoefend is en in welke vakken: alleen tijden en appnamen, geen leerlinggegevens
+  const rijen = await q(`select d.omschrijving, d.verloopt, d.gebruikt, d.aangemaakt,
+        (select max(coalesce(a.laatst_gezien, a.aangemaakt)) from public.apparaten a join public.kinderen k on k.id = a.kind_id where k.ouder_id = d.ouder_id) as laatst,
+        (select coalesce(array_agg(distinct a.omschrijving), '{}') from public.apparaten a join public.kinderen k on k.id = a.kind_id where k.ouder_id = d.ouder_id) as vakken
+      from prive.democodes d order by d.aangemaakt desc limit 200`);
+  const nu = deps.nu();
+  return { gewist, codes: rijen.map(r => ({ omschrijving: r.omschrijving, tot: +new Date(r.verloopt), gebruikt: r.gebruikt, aangemaakt: +new Date(r.aangemaakt),
+    laatst: r.laatst ? +new Date(r.laatst) : null, vakken: (r.vakken || []).map(v => String(v).replace(/ op Niveau$/, '')).sort(),
+    stap: demoStap(new Date(r.aangemaakt), r.gebruikt, nu) })) };
+}
+// opvolgen van een democode (startmail-doc): dag 7 een herinnering of een vraag na het rondkijken, dag 21 een afspraak voorstellen
+function demoStap(aangemaakt, gebruikt, nu) {
+  const dag = Math.max(0, Math.floor((nu - aangemaakt) / 86400000));
+  if (dag < 7) return { dag, tekst: `Opvolgen op dag 7 (over ${7 - dag} ${7 - dag === 1 ? 'dag' : 'dagen'})` };
+  if (dag < 21) return { dag, tekst: gebruikt ? 'Dag 7: vragen na het rondkijken' : 'Dag 7: herinnering, code nog niet gebruikt' };
+  return { dag, tekst: 'Dag 21: afspraak voorstellen' };
 }
 async function beheerCodes(deps, wie, d) {
   const q = deps.db.q;

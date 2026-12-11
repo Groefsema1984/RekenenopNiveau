@@ -97,8 +97,9 @@ async function codesVoorOuder(e) {
 // democodes: alleen omschrijving, einddatum en hoe vaak gekoppeld (de code zelf staat nergens)
 async function democodes() {
   try { const r = await functie('ouder', { actie: 'beheer_democodes' });
-    $('#democodes').innerHTML = r.codes.length ? '<tr><th>Omschrijving</th><th>Geldig tot en met</th><th>Keer gekoppeld</th></tr>' + r.codes.map(c =>
-      `<tr><td>${esc(c.omschrijving || '–')}</td><td>${new Date(c.tot).toLocaleDateString('nl-NL')}</td><td>${c.gebruikt}</td></tr>`).join('') : ''; }
+    const datum = t => new Date(t).toLocaleDateString('nl-NL');
+    $('#democodes').innerHTML = r.codes.length ? '<tr><th>Omschrijving</th><th>Geldig tot en met</th><th>Keer gekoppeld</th><th>Laatst geoefend</th><th>Vakken</th><th>Volgende stap</th></tr>' + r.codes.map(c =>
+      `<tr><td>${esc(c.omschrijving || '–')}</td><td>${datum(c.tot)}</td><td>${c.gebruikt}</td><td>${c.laatst ? datum(c.laatst) : 'nog niet'}</td><td>${esc((c.vakken || []).join(', ') || '–')}</td><td>${esc(c.stap ? c.stap.tekst : '')}</td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
 }
 (async function () {
