@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const FILMS = require('./films.js');
 const bron = process.argv[2] || '/tmp/films-uit', doel = process.argv[3] || '/home/user/filmkijker';
 const KIJKMAP = '/mnt/project-files/filmpjes/Uitlegfilmpjes';
-const VAK = { rekenen: 'Rekenen', taal: 'Taal', lezen: 'Begrijpend Lezen', nt: 'Natuur en Techniek', geschiedenis: 'Geschiedenis', burgerschap: 'Burgerschap', engels: 'Engels' };
+const VAK = { rekenen: 'Rekenen', taal: 'Taal', lezen: 'Begrijpend Lezen', nt: 'Natuur en Techniek', geschiedenis: 'Geschiedenis', burgerschap: 'Burgerschap', engels: 'Engels', verkeer: 'Verkeer', topo: 'Topo', typen: 'Typen' };
 const mp3 = s => path.join(__dirname, 'stem', crypto.createHash('sha1').update((s.en ? 'en:' : '') + s.zeg).digest('hex').slice(0, 16) + '.mp3');
 const lijst = [];
 for (const f of FILMS) {
