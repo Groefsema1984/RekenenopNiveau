@@ -16,7 +16,7 @@ import {
 } from './regels.js';
 import { weekCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
-import { statsSql, meldSql, sjabloonLijst } from './kwaliteit.js';
+import { statsSql, meldSql, vraagSql, sjabloonLijst } from './kwaliteit.js';
 
 // ---------------------------------------------------------------------------
 // HTTP-hulp
@@ -971,7 +971,7 @@ async function sjablonen(deps, app, d) {
   if (!apparaat || apparaat.kind_id !== d.id || apparaat.ingetrokken) throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401);
   const nu = +deps.nu(), c = SJ_CACHE.get(app);
   if (c && nu - c.t < 6 * 36e5) return c.lijst;
-  const lijst = { ...sjabloonLijst(await q(statsSql('$1'), [app]), await q(meldSql('$1'), [app])), sv: 1 };
+  const lijst = { ...sjabloonLijst(await q(statsSql('$1'), [app]), await q(meldSql('$1'), [app]), await q(vraagSql('$1'), [app])), sv: 1 };
   SJ_CACHE.set(app, { t: nu, lijst });
   return lijst;
 }
