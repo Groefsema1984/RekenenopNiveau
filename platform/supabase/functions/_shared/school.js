@@ -45,6 +45,11 @@ export function nieuweInlogcode(rnd = crypto.getRandomValues.bind(crypto)) {
 // maandag van de week waarin 'nu' valt, in Nederlandse tijd (jjjj-mm-dd)
 export function maandagNL(nu) { const d = new Date(vandaagNL(nu) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); }
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
+// 00:00 Nederlandse tijd op datum d (jjjj-mm-dd), als ms
+export function middernachtNL(d) {
+  const t = new Date(d + 'T00:00:00Z'), uur = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', hourCycle: 'h23' }).format(t);
+  return +t - uur * 36e5;
+}
 // ijkmomenten die de school zelf kiest; zonder keuze: begin, midden en eind van het schooljaar
 export function schoneIjkmomenten(lijst) {
   if (!Array.isArray(lijst)) return [];
@@ -344,7 +349,11 @@ async function overzicht(ctx, d) {
   const fouten = await foutenVan(ctx, ids, d.klas ? klassen.filter(k => k.naam === d.klas).map(k => k.id) : null);
   const dag = new Date(ctx.deps.nu()); dag.setHours(0, 0, 0, 0);
   return { school: { id: school.id, naam: school.naam, rol: school.rol }, klassen: klassen.map(k => k.naam), groepen: Object.fromEntries(klassen.map(k => [k.naam, k.groep])),
-    leerlingen, klasinst: inst, topfouten: topFouten(fouten), topmisc: topMisc(fouten), topmiscVandaag: topMisc(fouten.filter(f => f.tijd >= +dag)), sv: 1 };
+    leerlingen, klasinst: inst, topfouten: topFouten(fouten), topmisc: topMisc(fouten), topmiscVandaag: topMisc(fouten.filter(f => f.tijd >= +dag)),
+    // "Werkte het?": denkfouten van vorige week en van deze week, om het voorgestelde instructiegroepje te evalueren
+    topmiscWeken: (() => { const m = maandagNL(ctx.deps.nu()), deze = middernachtNL(m), vorige = deze - 7 * 864e5;
+      return { week: m, vorige: topMisc(fouten.filter(f => f.tijd >= vorige && f.tijd < deze)), deze: topMisc(fouten.filter(f => f.tijd >= deze)) }; })(),
+    sv: 1 };
 }
 async function foutenVan(ctx, ids, alleen) {
   const k = alleen && alleen.length ? alleen : ids; if (!k.length) return [];

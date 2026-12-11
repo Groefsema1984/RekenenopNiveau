@@ -37,7 +37,7 @@ function docentDemo(){
   // verzonnen denkfouten voor de demo: een paar leerlingen per groep per denkfout
   DOC.data_topmisc=MISCONCEPTIES.slice(0,5).map((m,i)=>{ const wie=L.filter(()=>rnd()<.12-.015*i).map(l=>({id:l['Leerling-ID'],naam:l.Naam,keer:1+Math.floor(rnd()*4)}));
     return {naam:m.naam,keer:wie.reduce((a,w)=>a+w.keer,0),zeker:Math.floor(wie.length/3),leerlingen:wie.length,wie,leerdoelen:LDS.filter(l=>l.niv>=3&&l.niv<=5&&l.dom===(i<2?'V':'G')).slice(i,i+2).map(l=>l.id)} }).filter(t=>t.wie.length);
-  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; DOC.data.topmisc=DOC.data_topmisc; delete DOC.data_topmisc; go('docent');
+  DOC.code='DEMO'; DOC.srv=''; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true,iep:true,beheerder:true,pilot:{prefix:SCHOOL||'KU',school:SCHOOL&&PILOTS[SCHOOL]?PILOTS[SCHOOL].school:'Demoschool',eind:''}}; DOC.data.topmisc=DOC.data_topmisc; delete DOC.data_topmisc; DOC.data.topmiscWeken={week:rNuWeek(),vorige:DOC.data.topmisc,deze:DOC.data.topmisc.map(t=>Object.assign({},t,{wie:t.wie.filter(()=>rnd()<.35)}))}; go('docent');
 }
 const PILOT_TEKENS_DEMO='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function demoCodes(){ return {codes:DOC.data.leerlingen.map(l=>({code:l.Herstelcode,groep:+l.Klas.split(' ')[1],nr:+l['Leerling-ID'].slice(-2),status:'in gebruik',id:l['Leerling-ID']})),pilot:DOC.data.pilot} }

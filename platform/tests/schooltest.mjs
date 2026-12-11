@@ -145,6 +145,8 @@ const rij = r.leerlingen.find(l => l['Leerling-ID'] === ID1);
 ok(rij.Naam === 'Nr 1' && rij['Huidig niveau'] === 4 && rij['Lezen %'] === 55 && rij.Signalen.length === 1 && /vastgelopen/.test(rij.Signalen[0].tekst), 'rij met samenvatting en signaal');
 ok(r.topfouten.length === 1 && r.topfouten[0].zeker === 1 && r.topmisc[0].naam === 'ww-vorm', 'hardnekkigste fouten en denkfouten');
 ok(!JSON.stringify(r).includes('G6|mc'), 'fouten uit een andere klas niet zichtbaar');
+ok(r.topmiscWeken && /^\d{4}-\d{2}-\d{2}$/.test(r.topmiscWeken.week) && Array.isArray(r.topmiscWeken.vorige) && Array.isArray(r.topmiscWeken.deze)
+  && r.topmiscWeken.vorige.length + r.topmiscWeken.deze.length >= 1 && !JSON.stringify(r.topmiscWeken).includes('G6|mc'), 'werkte het: denkfouten van vorige week en deze week, alleen eigen klas');
 r = await roep('engels', { actie: 'overzicht' }, { token: dir.t });
 ok(r.klassen.length === 2 && r.leerlingen.length === 5, 'schoolbeheerder ziet alle klassen');
 r = await roep('engels', { actie: 'leerling', id: ID1 }, { token: juf.t });
