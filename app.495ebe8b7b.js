@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '12421c2b5b';
+const BOUW = '495ebe8b7b';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1789,7 +1789,7 @@ L({id:'M02.klok',niv:2,dom:'M',sub:'tijd',naam:'Klokkijken: kwartieren',
 L({id:'M02.meten',niv:2,dom:'M',sub:'eenheden',naam:'Meten met de liniaal: centimeters',
   uitleg:'Leg het begin van het ding precies bij de 0 van de liniaal. Lees af waar het eindigt.',
   gen(r){ return {a:r.int(0,4),l:r.int(3,12),d:r.pick(['potlood','gum','sleutel','schelp','veer'])} },
-  vraag:v=>v.a?`${v.d==='potlood'?'Het':'De'} ${v.d} ligt van ${v.a} cm tot ${v.a+v.l} cm op de liniaal. Hoe lang is ${v.d==='potlood'?'het':'hij'}?`:`Hoe lang is ${v.d==='potlood'?'het':'de'} ${v.d}? ${v.d==='potlood'?'Het':'Hij'} ligt van 0 tot ${v.l} cm.`,
+  vraag:v=>v.a?`${v.d==='potlood'?'Het':'De'} ${v.d} begint niet bij de 0. Lees af op de liniaal. Hoe lang is ${v.d==='potlood'?'het':'hij'}?`:`Hoe lang is ${v.d==='potlood'?'het':'de'} ${v.d}? Lees af op de liniaal.`,
   fig:v=>FIG.lijn(0,16,1,[{x:v.a,label:'begin'},{x:v.a+v.l,label:'eind',k:'b'}],2),
   antw:v=>v.l, eenheid:'cm',
   stappen:v=>[st(`Eind ${v.a+v.l}, begin ${v.a}`),st(`${v.a+v.l} − ${v.a} = ${v.l}`,v.l)],
@@ -7276,8 +7276,8 @@ function voorleesTekst(){
   // Standaard voor alle vakken (onderwijskwaliteit/ronde/VOORLEZEN-STANDAARD.md): wat het kind ziet, één keer, in losse stukjes.
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true);
-  // geen plaatjes, invoer, verborgen tekst of eenheid naast het invulvak (die staat al in de vraag)
-  kloon.querySelectorAll('svg,input,select,.schat,.schema,#modelpaneel,.cijferpad,#padTerug,.l,.eh,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
+  // geen plaatjes, invoer, verborgen tekst, eenheid naast het invulvak (staat al in de vraag) of tekst die het kind zelf moet lezen (.zelflezen)
+  kloon.querySelectorAll('svg,input,select,.schat,.schema,#modelpaneel,.cijferpad,#padTerug,.l,.eh,.zelflezen,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(x=>x.replaceWith(' '));
   kloon.querySelectorAll('.nr').forEach(x=>{ x.textContent=' '+x.textContent.trim().replace(/[.)]?$/,'. ') });
   // losse stukjes met een pauze: keuzes, koppelvakjes, lijstjes, tabelcellen, knoppen, stappen
