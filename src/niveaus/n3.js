@@ -114,7 +114,7 @@ L({id:'M3.oppeenheden',niv:7,dom:'M',sub:'eenheden',naam:'Oppervlakte-eenheden o
 L({id:'M3.driehoek',niv:7,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een driehoek',dec:1,
   uitleg:'Een driehoek is de helft van een rechthoek. Oppervlakte = basis × hoogte : 2.',
   gen(r){ return {a:r.int(3,16),b:r.int(3,12),c:r.pick(['Een zeil van een zeilboot','Een vlag','Een stuk tuin','Een dakkapel'])} },
-  vraag:v=>`${v.c} heeft de vorm van een rechthoekige driehoek met zijden van ${v.a} m en ${v.b} m langs de rechte hoek. Hoe groot is de oppervlakte?`,
+  vraag:v=>`${v.c} heeft de vorm van een rechthoekige driehoek. De zijden langs de rechte hoek zijn ${v.a} m en ${v.b} m. Hoe groot is de oppervlakte?`,
   fig:v=>FIG.driehoek(v.a,v.b,v.a+' m',v.b+' m',''),
   antw:v=>v.a*v.b/2, eenheid:m2, eenheden:['m',m2,m3],
   stappen:v=>[st(`Rechthoek eromheen: ${v.a} × ${v.b} = ${v.a*v.b} m²`,v.a*v.b),st(`Driehoek is de helft: ${v.a*v.b} : 2 = ${nl(v.a*v.b/2)} m²`,v.a*v.b/2)],

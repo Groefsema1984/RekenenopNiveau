@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'c98749e9a2';
+const BOUW = '04c85deb68';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1793,7 +1793,7 @@ L({id:'M02.wisselgeld',niv:2,dom:'M',sub:'tijd',naam:'Betalen en wisselgeld',
 L({id:'B02.tabel',niv:2,dom:'B',sub:'tabellen',naam:'Een tabel aflezen',
   uitleg:'Zoek eerst de goede rij, dan de goede kolom. Waar ze elkaar raken, staat het antwoord.',
   gen(r){ const dagen=['ma','di','wo','do','vr']; const w=dagen.map(()=>r.int(3,25)); if(new Set(w).size<2) w[0]++; let i=r.int(0,4),j; do{ j=r.int(0,4) }while(j===i||w[i]===w[j]); return {dagen,w,i,j,t:r.pick(['dag','verschil'])} },
-  vraag:v=>v.t==='dag'?`De tabel laat zien hoeveel kinderen er elke dag zwemmen. Hoeveel kinderen zwemmen er op ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.i]]}?`:`Hoeveel kinderen zwemmen er op ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.i]]} meer of minder dan op ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.j]]}? Geef het verschil.`,
+  vraag:v=>v.t==='dag'?`De tabel laat zien hoeveel kinderen er elke dag zwemmen. Hoeveel kinderen zwemmen er op ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.i]]}?`:`Kijk naar ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.i]]} en ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.j]]}. Hoeveel kinderen is het verschil?`,
   fig:v=>vtabelHtml(['dag','kinderen'],v.dagen.map((d,i)=>[d,v.w[i]])),
   antw:v=>v.t==='dag'?v.w[v.i]:Math.abs(v.w[v.i]-v.w[v.j]),
   stappen:v=>v.t==='dag'?[st(`Kolom ${v.dagen[v.i]}`),st(`${v.w[v.i]} kinderen`,v.w[v.i])]:[st(`${v.dagen[v.i]}: ${v.w[v.i]}, ${v.dagen[v.j]}: ${v.w[v.j]}`),st(`Verschil: ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))],
@@ -1899,7 +1899,7 @@ L({id:'B03.staaf',niv:3,dom:'B',sub:'grafieken',naam:'Een staafgrafiek lezen',
 L({id:'B03.rooster',niv:3,dom:'B',sub:'tabellen',naam:'Een rooster of dienstregeling lezen',
   uitleg:'Zoek de goede regel en de goede kolom. Bij tijden reken je met 60 minuten in een uur.',
   gen(r){ const s=r.int(8,15)*60+r.pick([0,10,20,30]); const st0=[0,r.int(4,8)]; st0.push(st0[1]+r.int(5,9)); st0.push(st0[2]+r.int(4,8)); return {s,st:st0,i:r.int(1,3)} },
-  vraag:v=>`De bus vertrekt om ${tijdStr(v.s)} bij school. Kijk in de tabel. Hoeveel minuten doet de bus over de rit van school naar ${['school','de bieb','het zwembad','de speeltuin'][v.i]}?`,
+  vraag:v=>`De bus vertrekt om ${tijdStr(v.s)} bij school. Kijk in de tabel. Hoeveel minuten rijdt de bus naar ${['school','de bieb','het zwembad','de speeltuin'][v.i]}?`,
   fig:v=>vtabelHtml(['halte','tijd'],['school','de bieb','het zwembad','de speeltuin'].map((h,i)=>[h,tijdStr(v.s+v.st[i])])),
   antw:v=>v.st[v.i], eenheid:'min',
   stappen:v=>[st(`${tijdStr(v.s)} → ${tijdStr(v.s+v.st[v.i])}`),st(`${v.st[v.i]} minuten`,v.st[v.i])],
@@ -2271,7 +2271,7 @@ L({id:'G03.wisselgeld',niv:3,dom:'G',sub:'komma',naam:'Geld met een komma: wisse
 L({id:'V03.kaart',niv:3,dom:'V',sub:'schaal',naam:'Kaart lezen: 1 cm is …',
   uitleg:'Op een kaart is alles kleiner. Staat er "1 cm = 100 m", dan is elke centimeter op de kaart 100 meter in het echt.',
   gen(r){ const s=r.pick([10,50,100,200,500]); return {s,c:r.int(2,9),w:r.pick(['van school naar de speeltuin','van huis naar de bakker','over het pad in het park','van de camping naar het strand'])} },
-  vraag:v=>`Op een kaart is 1 cm in het echt ${v.s} meter. De weg ${v.w} is op de kaart ${v.c} cm. Hoeveel meter is dat in het echt?`,
+  vraag:v=>`Op een kaart is 1 cm in het echt ${v.s} meter. Je meet de weg ${v.w}. Op de kaart is die ${v.c} cm. Hoeveel meter is dat echt?`,
   antw:v=>v.c*v.s, eenheid:'m',
   stappen:v=>[st(`1 cm → ${v.s} m`,v.s),st(`${v.c} cm → ${v.c} × ${v.s} = ${v.c*v.s} m`,v.c*v.s)],
   tabel:v=>({kop:['cm op de kaart','meter in het echt'],rijen:[[1,v.s],[v.c,v.c*v.s]],leeg:[[1,1]]}),
@@ -2282,7 +2282,7 @@ L({id:'V03.kaart',niv:3,dom:'V',sub:'schaal',naam:'Kaart lezen: 1 cm is …',
 L({id:'M03.flessen',niv:3,dom:'M',sub:'inhoud',naam:'Liters: halve en kwart liters',
   uitleg:'In 1 liter gaan 2 halve liters, of 4 kwart liters. In 3 liter gaan dus 6 halve liters.',
   gen(r){ return {l:r.int(2,6),q:r.pick([2,4]),d:r.pick(['een pan soep','een emmer','een grote kan','een teiltje'])} },
-  vraag:v=>`Je vult ${v.d} van ${v.l} liter met flesjes van ${v.q===2?'een halve liter':'een kwart liter'}. Hoeveel flesjes heb je nodig?`,
+  vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} is ${v.l} liter. Je vult die met flesjes van ${v.q===2?'een halve liter':'een kwart liter'}. Hoeveel flesjes heb je nodig?`,
   antw:v=>v.l*v.q,
   stappen:v=>[st(`In 1 liter gaan ${v.q} flesjes`,v.q),st(`${v.l} × ${v.q} = ${v.l*v.q}`,v.l*v.q)],
   fouten:v=>[[v.l/v.q,'Je deelde. Het flesje is kleiner dan een liter, dus je hebt er juist meer nodig.'],[v.l+v.q,'Je telde op. Per liter heb je '+v.q+' flesjes nodig.'],[v.l*(v.q===2?4:2),v.q===2?'Een halve liter: daar gaan er 2 van in een liter, niet 4.':'Een kwart liter: daar gaan er 4 van in een liter, niet 2.']].filter(x=>Number.isFinite(x[0])),
@@ -3352,7 +3352,7 @@ L({id:'M3.oppeenheden',niv:7,dom:'M',sub:'eenheden',naam:'Oppervlakte-eenheden o
 L({id:'M3.driehoek',niv:7,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een driehoek',dec:1,
   uitleg:'Een driehoek is de helft van een rechthoek. Oppervlakte = basis × hoogte : 2.',
   gen(r){ return {a:r.int(3,16),b:r.int(3,12),c:r.pick(['Een zeil van een zeilboot','Een vlag','Een stuk tuin','Een dakkapel'])} },
-  vraag:v=>`${v.c} heeft de vorm van een rechthoekige driehoek met zijden van ${v.a} m en ${v.b} m langs de rechte hoek. Hoe groot is de oppervlakte?`,
+  vraag:v=>`${v.c} heeft de vorm van een rechthoekige driehoek. De zijden langs de rechte hoek zijn ${v.a} m en ${v.b} m. Hoe groot is de oppervlakte?`,
   fig:v=>FIG.driehoek(v.a,v.b,v.a+' m',v.b+' m',''),
   antw:v=>v.a*v.b/2, eenheid:m2, eenheden:['m',m2,m3],
   stappen:v=>[st(`Rechthoek eromheen: ${v.a} × ${v.b} = ${v.a*v.b} m²`,v.a*v.b),st(`Driehoek is de helft: ${v.a*v.b} : 2 = ${nl(v.a*v.b/2)} m²`,v.a*v.b/2)],
@@ -4191,7 +4191,7 @@ L({id:'M8.dichtheid',niv:12,dom:'M',sub:'inhoud',naam:'Dichtheid: massa uit volu
 L({id:'M8.zwembad',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van samengestelde ruimtes',rm:true,verwar:['M6.prisma'],
   uitleg:'Splits een ingewikkelde vorm in delen waarvan je de inhoud kunt berekenen, en tel ze op. Let op de eenheid: 1 m³ = 1000 liter.',
   gen(r){ let a,b; do{ a=r.pick([5,8,10,12]); b=r.pick([5,8,10,15]) }while(a===b); return {a,b,w:r.pick([4,5,6,8]),d1:r.pick([0.8,1,1.2]),d2:r.pick([1.8,2,2.5,3])} },
-  vraag:v=>`Een zwembad is ${v.w} m breed. Het ondiepe deel is ${v.a} m lang en ${nl(v.d1)} m diep, het diepe deel is ${v.b} m lang en ${nl(v.d2)} m diep (beide met een vlakke bodem). Hoeveel liter water gaat erin?`,
+  vraag:v=>`Een zwembad is ${v.w} m breed. Het ondiepe deel is ${v.a} m lang en ${nl(v.d1)} m diep. Het diepe deel is ${v.b} m lang en ${nl(v.d2)} m diep. Beide delen hebben een vlakke bodem. Hoeveel liter water gaat erin?`,
   antw:v=>rondaf(v.w*(v.a*v.d1+v.b*v.d2)*1000,0), eenheid:'liter',
   stappen:v=>[st(`Ondiep: ${v.a} × ${v.w} × ${nl(v.d1)} = ${nl(v.a*v.w*v.d1)} m³`,rondaf(v.a*v.w*v.d1,2)),st(`Diep: ${v.b} × ${v.w} × ${nl(v.d2)} = ${nl(v.b*v.w*v.d2)} m³`,rondaf(v.b*v.w*v.d2,2)),st(`Samen ${nl(v.w*(v.a*v.d1+v.b*v.d2))} m³ = ${nl(rondaf(v.w*(v.a*v.d1+v.b*v.d2)*1000,0))} liter`,rondaf(v.w*(v.a*v.d1+v.b*v.d2)*1000,0))],
   fouten:v=>[[rondaf(v.w*(v.a*v.d1+v.b*v.d2),2),'Dat zijn m³. 1 m³ = 1000 liter.'],[rondaf(v.w*(v.a+v.b)*v.d2*1000,0),'Niet het hele bad is diep.'],[rondaf(v.w*(v.a+v.b)*(v.d1+v.d2)/2*1000,0),'Je nam de gemiddelde diepte, maar de delen zijn niet even lang.']],
@@ -4391,6 +4391,245 @@ L({id:'X7.tweelijnen',niv:11,dom:'B',sub:'grafieken',naam:'Toetsopgave: twee gra
   fouten:v=>[[v.x0,'Bij '+v.x0+' bezoeken zijn ze even duur. Pas daarna is B goedkoper.'],[v.a2-v.a1,'Deel het verschil in vaste kosten nog door het verschil per bezoek.'],[v.x0-1,'Bij minder bezoeken is A juist goedkoper.']],
   anders:v=>`Maak een tabel voor 0, 5, 10, … bezoeken met de kosten van A en B. Waar wisselen ze van plek?`
 });
+
+// ---------- Verbeterronde 2 (11-12): contextopgaven aan de randen van de leerlijn ----------
+// Groep 5 en 6 (niveau 3-4): korte contextopgaven met een kaartje, hoogstens 12 woorden per zin. Opgaven met een
+// verhouding hebben een tabel, zodat het schema (schema.js) bij verhaalsommen ook in groep 5-6 verschijnt.
+// Havo/vwo (niveau 9-12): 3F-contexten met rente, snelheid, samengestelde grootheden, index en grafieken.
+// Laadt na n9.js (bron, bronTabel) en vóór n97.js. Nieuwe leerdoelen tellen voor bestaande accounts pas na oefenen.
+const NIEUW_RONDE2_LDS = LDS.length;
+const kaart96 = (titel,regels) => bron(titel,regels.map(x=>`<p>${x}</p>`).join(''));
+
+// ---------- Niveau 3 (groep 5) ----------
+L({id:'X3.zakgeld',niv:3,dom:'V',sub:'vtabel',naam:'Contextopgave: zakgeld sparen',ctx:true,verwar:['V03.recept'],
+  uitleg:'Elke week komt er hetzelfde bedrag bij. Doe het bedrag keer het aantal weken.',
+  gen(r){ return {e:r.pick([2,3,4,5]),w:r.pick([3,4,6,7,8,9])} },
+  vraag:v=>`${kaart96('🐷 Spaarpot',[`Je krijgt <b>${eur(v.e)}</b> zakgeld per week.`,'Je spaart alles op.'])}Hoeveel euro heb je na ${v.w} weken?`,
+  antw:v=>v.e*v.w, eenheid:'€',
+  tabel:v=>({kop:['weken','euro'],rijen:[[1,v.e],[v.w,v.e*v.w]],leeg:[[1,1]]}),
+  stappen:v=>[st(`1 week: ${eur(v.e)}`),st(`${v.w} weken: ${v.w} × ${v.e} = ${v.e*v.w}`,v.e*v.w)],
+  fouten:v=>[[v.e+v.w,'Je telde op. Elke week komt er '+v.e+' euro bij. Doe keer.'],[v.e*(v.w-1),'Tel nog eens hoeveel weken het zijn.'],[v.e*(v.w+1),'Je telde een week te veel.']],
+  anders:v=>`Tel in sprongen van ${v.e}: ${v.e}, ${2*v.e}, ${3*v.e} … Doe ${v.w} sprongen.`
+});
+L({id:'X3.bussen',niv:3,dom:'G',sub:'bewerkingen',naam:'Contextopgave: bussen voor het schoolreisje',ctx:true,
+  uitleg:'Deel het aantal kinderen door het aantal plekken in een bus. Blijft er iets over? Dan heb je nog een bus nodig.',
+  gen(r){ let k,p; do{ p=r.pick([20,25,30,40]); k=r.int(45,190) }while(k%p===0); return {k,p} },
+  vraag:v=>`${kaart96('🚌 Schoolreisje',[`Er gaan <b>${v.k} kinderen</b> mee.`,`In één bus passen <b>${v.p} kinderen</b>.`])}Hoeveel bussen zijn er nodig?`,
+  antw:v=>Math.ceil(v.k/v.p), eenheid:'bussen',
+  stappen:v=>[st(`${Math.floor(v.k/v.p)} bussen: ${Math.floor(v.k/v.p)} × ${v.p} = ${Math.floor(v.k/v.p)*v.p} kinderen`,Math.floor(v.k/v.p)*v.p,'kinderen'),st(`Er blijven ${v.k%v.p} kinderen over`,v.k%v.p,'kinderen'),st(`Die hebben ook een bus nodig: ${Math.ceil(v.k/v.p)} bussen`,Math.ceil(v.k/v.p))],
+  fouten:v=>[[Math.floor(v.k/v.p),`Dan blijven er ${v.k%v.p} kinderen thuis. Zij hebben ook een bus nodig.`],[v.k-v.p,'Je deed min. Kijk hoe vaak '+v.p+' in '+v.k+' past.'],[v.k%v.p,'Dat zijn de kinderen die overblijven, niet het aantal bussen.']],
+  anders:v=>`Tel in sprongen van ${v.p}: ${v.p}, ${2*v.p}, ${3*v.p} … Wanneer heb je ${v.k} of meer?`
+});
+L({id:'X3.wisselgeld',niv:3,dom:'M',sub:'tijd',naam:'Contextopgave: wisselgeld bij de snackbar',ctx:true,
+  uitleg:'Tel eerst op wat je koopt. Haal dat bedrag van je geld af.',
+  gen(r){ const a=r.pick([1.5,2,2.5,3]),b=r.pick([0.5,1,1.25,1.75]); return {a,b,g:a+b<=4.5?5:10} },
+  vraag:v=>`${bron('🍟 Snackbar',bronTabel(['Wat','Prijs'],[['patat',eur(v.a,true)],['drinken',eur(v.b,true)]]))}Je koopt patat en drinken. Je betaalt met ${eur(v.g)}. Hoeveel krijg je terug?`,
+  antw:v=>rondaf(v.g-v.a-v.b,2), eenheid:'€',
+  stappen:v=>[st(`Samen: ${eur(v.a,true)} + ${eur(v.b,true)} = ${eur(v.a+v.b,true)}`,v.a+v.b),st(`Terug: ${eur(v.g)} − ${eur(v.a+v.b,true)} = ${eur(v.g-v.a-v.b,true)}`,rondaf(v.g-v.a-v.b,2))],
+  fouten:v=>[[v.a+v.b,'Dat moet je betalen. De vraag is hoeveel je terugkrijgt.'],[rondaf(v.g-v.a,2),'Je vergat het drinken.'],[rondaf(v.g-v.b,2),'Je vergat de patat.']],
+  anders:v=>`Tel op vanaf ${eur(v.a+v.b,true)} tot ${eur(v.g)}. Hoeveel moet je erbij doen?`
+});
+L({id:'X3.film',niv:3,dom:'M',sub:'tijd',naam:'Contextopgave: hoe lang duurt de film?',ctx:true,
+  uitleg:'Een uur is 60 minuten. Een half uur is 30 minuten. Tel de hele uren en het halve uur bij elkaar.',
+  gen(r){ const b=r.pick([13,14,15,16])*60+r.pick([0,30]); return {b,d:r.pick([60,90,120,150])} },
+  vraag:v=>`${kaart96('🎬 Bioscoop',[`De film begint om <b>${tijdStr(v.b)}</b>.`,`De film is klaar om <b>${tijdStr(v.b+v.d)}</b>.`])}Hoeveel minuten duurt de film?`,
+  antw:v=>v.d, eenheid:'minuten',
+  stappen:v=>[st(`Van ${tijdStr(v.b)} tot ${tijdStr(v.b+v.d)} is ${nl(v.d/60)} uur`,v.d/60,'uur'),st(`${nl(v.d/60)} uur = ${v.d} minuten`,v.d)],
+  fouten:v=>[[v.d/60*100,'Een uur heeft 60 minuten, niet 100.'],[v.d/60,'Dat is in uren. De vraag is in minuten.'],[v.d+30,'Tel de halve uren nog eens.']],
+  anders:v=>`Tel in stappen van een half uur vanaf ${tijdStr(v.b)}. Elk stapje is 30 minuten.`
+});
+L({id:'X3.pizza',niv:3,dom:'G',sub:'breuken',naam:'Contextopgave: stukken pizza',ctx:true,
+  uitleg:'Verdeel de stukken in gelijke groepjes. Bij een kwart maak je 4 groepjes, bij de helft 2.',
+  gen(r){ const n=r.pick([8,12,16]),b=r.pick([[1,2,'de helft'],[1,4,'een kwart'],[3,4,'drie kwart']]); return {n,b} },
+  vraag:v=>`${kaart96('🍕 Pizza',[`De pizza is in <b>${v.n} stukken</b> gesneden.`,`Jij eet <b>${v.b[2]}</b> van de pizza.`])}Hoeveel stukken eet jij?`,
+  antw:v=>v.n/v.b[1]*v.b[0], eenheid:'stukken',
+  stappen:v=>[st(`${v.n} stukken in ${v.b[1]} groepjes: ${v.n} : ${v.b[1]} = ${v.n/v.b[1]}`,v.n/v.b[1],'stukken'),st(`${v.b[0]} groepje${v.b[0]>1?'s':''}: ${v.b[0]} × ${v.n/v.b[1]} = ${v.n/v.b[1]*v.b[0]}`,v.n/v.b[1]*v.b[0])],
+  fouten:v=>[[v.b[1],`Dat is het aantal groepjes. Hoeveel stukken zitten in ${v.b[0]===1?'één groepje':v.b[0]+' groepjes'}?`],[v.n-v.n/v.b[1]*v.b[0],'Dat zijn de stukken die overblijven.'],[v.n/2,'Dat is de helft. Kijk goed welk deel jij eet.']],
+  model:v=>({svg:FIG.balk(Array.from({length:v.b[1]},(_,i)=>({w:1,label:'',k:i<v.b[0]?'a':'zacht'})),v.n+' stukken'),tekst:`Verdeel de ${v.n} stukken in ${v.b[1]} gelijke groepjes.`}),
+  anders:v=>`Leg ${v.n} stukjes papier neer. Verdeel ze over ${v.b[1]} borden. Hoeveel liggen er op ${v.b[0]} ${v.b[0]===1?'bord':'borden'}?`
+});
+L({id:'X3.sporten',niv:3,dom:'B',sub:'tabellen',naam:'Contextopgave: welke sport kiest de klas?',ctx:true,
+  uitleg:'Zoek de twee sporten in de tabel. Haal het kleinste getal van het grootste af.',
+  gen(r){ const s=['voetbal','hockey','zwemmen','turnen']; let n,i,j; do{ n=s.map(()=>r.int(2,12)); i=r.int(0,3); j=r.int(0,3) }while(i===j||n[i]===n[j]); return {s,n,i,j} },
+  vraag:v=>`${bron('📋 Sport in groep 5',bronTabel(['Sport','Kinderen'],v.s.map((x,k)=>[x,v.n[k]])))}Hoeveel kinderen meer kiezen ${v.n[v.i]>v.n[v.j]?v.s[v.i]:v.s[v.j]} dan ${v.n[v.i]>v.n[v.j]?v.s[v.j]:v.s[v.i]}?`,
+  antw:v=>Math.abs(v.n[v.i]-v.n[v.j]), eenheid:'kinderen',
+  stappen:v=>[st(`${v.s[v.i]}: ${v.n[v.i]}, ${v.s[v.j]}: ${v.n[v.j]}`),st(`${Math.max(v.n[v.i],v.n[v.j])} − ${Math.min(v.n[v.i],v.n[v.j])} = ${Math.abs(v.n[v.i]-v.n[v.j])}`,Math.abs(v.n[v.i]-v.n[v.j]))],
+  fouten:v=>[[v.n[v.i]+v.n[v.j],'Je telde op. Hoeveel meer vind je met min.'],[Math.max(v.n[v.i],v.n[v.j]),'Dat is het aantal bij één sport. De vraag is hoeveel meer.'],[Math.abs(v.n[v.i]-v.n[v.j])+1,'Reken het verschil nog eens na.']],
+  anders:v=>`Tel verder vanaf ${Math.min(v.n[v.i],v.n[v.j])} tot ${Math.max(v.n[v.i],v.n[v.j])}. Hoeveel stappen zijn dat?`
+});
+
+// ---------- Niveau 4 (groep 6) ----------
+L({id:'X4.sap',niv:4,dom:'V',sub:'vtabel',naam:'Contextopgave: pakjes sap kopen',ctx:true,verwar:['V04.verhouding'],
+  uitleg:'Reken eerst uit wat één pakje kost. Doe dat daarna keer het aantal pakjes dat je wilt.',
+  gen(r){ const p=r.pick([0.4,0.5,0.6,0.75,0.8]),a=r.pick([2,3,4]); let b; do{ b=r.int(5,9) }while(b===a); return {p,a,b} },
+  vraag:v=>`${kaart96('🧃 Supermarkt',[`<b>${v.a} pakjes</b> sap kosten samen <b>${eur(v.a*v.p,true)}</b>.`])}Hoeveel kosten ${v.b} pakjes sap?`,
+  antw:v=>rondaf(v.b*v.p,2), eenheid:'€',
+  tabel:v=>({kop:['pakjes','euro'],rijen:[[v.a,rondaf(v.a*v.p,2)],[1,v.p],[v.b,rondaf(v.b*v.p,2)]],leeg:[[2,1]]}),
+  stappen:v=>[st(`1 pakje: ${eur(v.a*v.p,true)} : ${v.a} = ${eur(v.p,true)}`,v.p),st(`${v.b} pakjes: ${v.b} × ${eur(v.p,true)} = ${eur(v.b*v.p,true)}`,rondaf(v.b*v.p,2))],
+  fouten:v=>[[rondaf(v.a*v.p*v.b,2),`Je deed de prijs van ${v.a} pakjes keer ${v.b}. Reken eerst uit wat 1 pakje kost.`],[rondaf(v.a*v.p+(v.b-v.a),2),'Je telde het aantal extra pakjes bij de prijs op. Reken met de prijs per pakje.'],[v.p,'Dat is de prijs van 1 pakje.']],
+  anders:v=>`Maak een tabel: ${v.a} pakjes → ${eur(v.a*v.p,true)}. 1 pakje → ? ${v.b} pakjes → ?`
+});
+L({id:'X4.moestuin',niv:4,dom:'M',sub:'oppervlak',naam:'Contextopgave: de moestuin van de school',ctx:true,verwar:['M1.rechthoek'],
+  uitleg:'De oppervlakte van een rechthoek is lengte keer breedte. Je antwoord is in vierkante meter (m²).',
+  gen(r){ return {l:r.int(3,9),b:r.int(2,6),z:r.pick([2,3,4])} },
+  vraag:v=>`${kaart96('🥕 Moestuin',[`Het tuintje is <b>${v.l} m</b> lang en <b>${v.b} m</b> breed.`,`Op elke m² komen <b>${v.z} plantjes</b>.`])}Hoeveel plantjes passen er in het tuintje?`,
+  antw:v=>v.l*v.b*v.z, eenheid:'plantjes',
+  tabel:v=>({kop:['m²','plantjes'],rijen:[[1,v.z],[v.l*v.b,v.l*v.b*v.z]],leeg:[[1,1]]}),
+  stappen:v=>[st(`Oppervlakte: ${v.l} × ${v.b} = ${v.l*v.b} m²`,v.l*v.b,'m²'),st(`Plantjes: ${v.l*v.b} × ${v.z} = ${v.l*v.b*v.z}`,v.l*v.b*v.z)],
+  fouten:v=>[[v.l*v.b,'Dat zijn de vierkante meters. Op elke m² komen '+v.z+' plantjes.'],[2*(v.l+v.b)*v.z,'Je rekende met de rand (omtrek). Het hele tuintje wordt beplant.'],[(v.l+v.b)*v.z,'Lengte en breedte doe je keer elkaar, niet plus.']],
+  anders:v=>`Teken het tuintje op ruitjespapier: ${v.l} hokjes lang en ${v.b} breed. Elk hokje is 1 m².`
+});
+L({id:'X4.rondjes',niv:4,dom:'M',sub:'eenheden',naam:'Contextopgave: rondjes om het park',ctx:true,
+  uitleg:'Reken eerst alles uit in meters. 1000 meter is 1 kilometer.',
+  gen(r){ return {m:r.pick([250,500,750,1500]),n:r.int(2,6)} },
+  vraag:v=>`${kaart96('🏃 Sponsorloop',[`Eén rondje om het park is <b>${v.m} meter</b>.`,`Jij loopt <b>${v.n} rondjes</b>.`])}Hoeveel kilometer loop je?`,
+  antw:v=>v.m*v.n/1000, eenheid:'km', dec:2,
+  stappen:v=>[st(`${v.n} × ${v.m} m = ${v.m*v.n} m`,v.m*v.n,'m'),st(`${v.m*v.n} m = ${nl(v.m*v.n/1000)} km`,v.m*v.n/1000)],
+  fouten:v=>[[v.m*v.n,'Dat is in meters. Reken om naar kilometer.'],[v.m*v.n/100,'1 kilometer is 1000 meter, niet 100.'],[v.m/1000,'Dat is maar één rondje.']],
+  anders:v=>`Vier rondjes van 250 m is 1000 m = 1 km. Hoeveel meter loop jij? Hoeveel keer 1000 is dat?`
+});
+L({id:'X4.sparen',niv:4,dom:'G',sub:'bewerkingen',naam:'Contextopgave: sparen voor een spel',ctx:true,
+  uitleg:'Kijk hoeveel weken je nodig hebt. Is het na een week nog niet genoeg? Dan spaar je nog een week.',
+  gen(r){ let p,w; do{ p=r.pick([25,30,35,40,45,50,60]); w=r.pick([4,6,7,8]) }while(p%w===0); return {p,w,s:r.pick(['spel','skateboard','boek','bal'])} },
+  vraag:v=>`${kaart96('🎮 Sparen',[`Een ${v.s} kost <b>${eur(v.p)}</b>.`,`Je spaart <b>${eur(v.w)}</b> per week.`])}Na hoeveel weken heb je genoeg geld?`,
+  antw:v=>Math.ceil(v.p/v.w), eenheid:'weken',
+  stappen:v=>[st(`${Math.floor(v.p/v.w)} weken: ${Math.floor(v.p/v.w)} × ${v.w} = ${Math.floor(v.p/v.w)*v.w} euro, nog te weinig`,Math.floor(v.p/v.w)*v.w,'euro'),st(`${Math.ceil(v.p/v.w)} weken: ${Math.ceil(v.p/v.w)*v.w} euro, genoeg`,Math.ceil(v.p/v.w))],
+  fouten:v=>[[Math.floor(v.p/v.w),`Na ${Math.floor(v.p/v.w)} weken heb je ${eur(Math.floor(v.p/v.w)*v.w)}. Dat is nog te weinig.`],[v.p-v.w,'Je deed min. Kijk hoe vaak '+v.w+' in '+v.p+' past.'],[v.p*v.w,'Je deed keer. Kijk hoe vaak '+v.w+' in '+v.p+' past.']],
+  anders:v=>`Tel per week: ${v.w}, ${2*v.w}, ${3*v.w} … Wanneer heb je ${v.p} of meer?`
+});
+L({id:'X4.plattegrond',niv:4,dom:'V',sub:'schaal',naam:'Contextopgave: afstand op de plattegrond',ctx:true,verwar:['V03.kaart'],
+  uitleg:'Elke centimeter op de plattegrond is in het echt even ver. Doe het aantal centimeters keer de echte afstand van 1 cm.',
+  gen(r){ return {s:r.pick([20,25,50,100]),c:r.int(3,12),pl:r.pick(['de ingang naar de apen','het restaurant naar de leeuwen','de speeltuin naar de olifanten'])} },
+  vraag:v=>`${kaart96('🦁 Plattegrond van de dierentuin',[`1 cm op de plattegrond is <b>${v.s} m</b> in het echt.`,`Van ${v.pl} is <b>${v.c} cm</b>.`])}Hoeveel meter loop je in het echt?`,
+  antw:v=>v.s*v.c, eenheid:'m',
+  tabel:v=>({kop:['cm op de kaart','meter echt'],rijen:[[1,v.s],[v.c,v.s*v.c]],leeg:[[1,1]]}),
+  stappen:v=>[st(`1 cm is ${v.s} m`),st(`${v.c} cm is ${v.c} × ${v.s} = ${v.s*v.c} m`,v.s*v.c)],
+  fouten:v=>[[v.s+v.c,'Je telde op. Elke centimeter is '+v.s+' meter. Doe keer.'],[v.s*v.c*100,'Je antwoord moet in meters. Doe niet nog eens keer 100.'],[v.c,'Dat is de afstand op de plattegrond.']],
+  anders:v=>`Maak een tabel: 1 cm → ${v.s} m, 2 cm → ${2*v.s} m … Ga door tot ${v.c} cm.`
+});
+L({id:'X4.bieb',niv:4,dom:'B',sub:'grafieken',naam:'Contextopgave: boeken lenen in de bieb',ctx:true,
+  uitleg:'Zoek de staaf van de maand. Kijk naar de bovenkant van de staaf. Lees het getal af aan de kant.',
+  gen(r){ const m=['jan','feb','mrt','apr','mei']; const w=m.map(()=>r.int(2,9)*10); return {m,w,i:r.int(0,4)} },
+  vraag:v=>`${bron('📚 Geleende boeken door groep 6',FIG.staaf(v.m,v.w,{ymax:100,ys:10,yl:'boeken'}))}Hoeveel boeken leende de groep in ${['januari','februari','maart','april','mei'][v.i]}?`,
+  antw:v=>v.w[v.i], eenheid:'boeken',
+  stappen:v=>[st(`Staaf van ${['januari','februari','maart','april','mei'][v.i]} komt tot ${v.w[v.i]}`,v.w[v.i])],
+  fouten:v=>[[v.w[v.i]/10,'Elke lijn is 10 boeken, niet 1.'],[v.w[(v.i+1)%5]===v.w[v.i]?v.w[v.i]+10:v.w[(v.i+1)%5],'Dat is de staaf van een andere maand.'],[v.w[v.i]+10,'Kijk precies naar de bovenkant van de staaf.']],
+  anders:v=>`Leg je liniaal langs de bovenkant van de staaf. Welk getal staat aan de kant?`
+});
+
+// ---------- Niveau 9-12 (3F, havo/vwo) ----------
+L({id:'X9.spaarrente',niv:9,dom:'V',sub:'groei',naam:'Contextopgave: rente op je spaarrekening',rm:true,ctx:true,dec:2,
+  uitleg:'Bij rente per jaar groeit het bedrag elk jaar met hetzelfde percentage. De groeifactor is 1 + rente/100.',
+  gen(r){ return {b:r.pick([500,800,1200,2500]),p:r.pick([1.5,2,2.5,3]),j:r.pick([2,3,5])} },
+  vraag:v=>`${bron('🏦 Spaarrekening Jongeren',`<p>Rente: ${nl(v.p)}% per jaar, elk jaar bijgeschreven</p><p class="bronvoet">Gratis bankpas · Opnemen wanneer je wilt</p>`)}Je zet ${eur(v.b)} op deze rekening en neemt ${v.j} jaar niets op. Hoeveel staat er na ${v.j} jaar op? Rond af op centen.`,
+  antw:v=>rondaf(v.b*Math.pow(1+v.p/100,v.j),2), eenheid:'€',
+  stappen:v=>[st(`Groeifactor: 1 + ${nl(v.p)}/100 = ${nl(1+v.p/100)}`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}^${v.j} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
+  fouten:v=>[[rondaf(v.b*(1+v.p/100*v.j),2),'Dat is enkelvoudige rente. Vanaf jaar 2 krijg je ook rente over de rente.'],[rondaf(v.b*v.p/100*v.j,2),'Dat is alleen de rente. Tel het beginbedrag erbij.'],[rondaf(v.b*Math.pow(1+v.p/100,v.j-1),2),`Je rekende met ${v.j-1} jaar.`]],
+  anders:v=>`Reken jaar voor jaar: ${eur(v.b)} × ${nl(1+v.p/100)} = …, en dat weer × ${nl(1+v.p/100)}. Doe dat ${v.j} keer.`
+});
+L({id:'X9.fietssnelheid',niv:9,dom:'V',sub:'schaal',naam:'Contextopgave: gemiddelde snelheid van een fietstocht',rm:true,ctx:true,dec:1,verwar:['M4.snelheid'],
+  uitleg:'Snelheid in km per uur = afstand in km gedeeld door de tijd in uren. Reken de minuten eerst om naar uren.',
+  gen(r){ const t=r.pick([30,40,45,50,75,90]),s=r.pick([12,15,18,20,24]); return {t,s,a:rondaf(s*t/60,1)} },
+  vraag:v=>`${bron('🚴 Sportapp',bronTabel(['Afstand','Tijd','Hoogtemeters'],[[nl(v.a)+' km',v.t+' min','35 m']]))}Wat was je gemiddelde snelheid in km per uur? Rond af op 1 decimaal.`,
+  antw:v=>rondaf(v.a/(v.t/60),1), eenheid:'km/u',
+  stappen:v=>[st(`${v.t} min = ${v.t} : 60 = ${nl(rondaf(v.t/60,4))} uur`,rondaf(v.t/60,4),'uur'),st(`${nl(v.a)} : ${nl(rondaf(v.t/60,4))} ≈ ${nl(rondaf(v.a/(v.t/60),1))} km/u`,rondaf(v.a/(v.t/60),1))],
+  fouten:v=>[[rondaf(v.a/v.t,1),'Dat is km per minuut. Reken om naar km per uur.'],[rondaf(v.a/(v.t/100),1),'Een uur heeft 60 minuten, niet 100.'],[rondaf(v.t/v.a,1),'Andersom: afstand gedeeld door tijd.']],
+  anders:v=>`Hoeveel km fiets je in 1 minuut? ${nl(v.a)} : ${v.t}. Doe dat keer 60 voor een uur.`
+});
+L({id:'X9.leden',niv:9,dom:'V',sub:'pverandering',naam:'Contextopgave: groei van de sportclub',rm:true,ctx:true,dec:1,verwar:['V06.procentstijging'],
+  uitleg:'Procentuele verandering = (nieuw − oud) : oud × 100%.',
+  gen(r){ let o,n; do{ o=r.int(30,90)*10; n=o+r.int(-15,30)*10 }while(n===o||n<100); return {o,n,c:r.pick(['hockeyclub','voetbalclub','zwemvereniging','tennisclub'])} },
+  vraag:v=>`${bron('📰 Uit de lokale krant',`<p>De ${v.c} had vorig jaar ${v.o} leden. Dit jaar zijn het er ${v.n}.</p><p class="bronvoet">Contributie dit jaar: € 185 per jaar</p>`)}Met hoeveel procent is het aantal leden veranderd? Gebruik een min-teken bij een daling. Rond af op 1 decimaal.`,
+  antw:v=>rondaf((v.n-v.o)/v.o*100,1), eenheid:'%', negatief:true,
+  stappen:v=>[st(`Verschil: ${v.n} − ${v.o} = ${v.n-v.o}`,v.n-v.o,''),st(`${v.n-v.o} : ${v.o} × 100 ≈ ${nl(rondaf((v.n-v.o)/v.o*100,1))}%`,rondaf((v.n-v.o)/v.o*100,1))],
+  fouten:v=>[[rondaf((v.n-v.o)/v.n*100,1),'Deel door het oude aantal, niet door het nieuwe.'],[v.n-v.o,'Dat is het verschil in leden, nog geen procent.'],[rondaf(v.n/v.o*100,1),'Dat is het nieuwe aantal als percentage van het oude. Haal er 100 af.']],
+  anders:v=>`Oud = 100%. Hoeveel procent is ${v.n} van ${v.o}? Wat is het verschil met 100%?`
+});
+L({id:'X10.dichtheid',niv:10,dom:'V',sub:'schaal',naam:'Contextopgave: bevolkingsdichtheid',rm:true,ctx:true,verwar:['M4.snelheid'],
+  uitleg:'Bevolkingsdichtheid = aantal inwoners gedeeld door de oppervlakte in km². Het antwoord is in inwoners per km².',
+  gen(r){ return {g:r.pick(['Duinwijk','Bosveen']),i:r.int(120,980)*100,o:r.int(12,140)} },   // verzonnen gemeenten: geen feiten die verouderen
+  vraag:v=>`${bron('🗺️ '+v.g+' in cijfers',bronTabel(['Inwoners','Oppervlakte','Aantal scholen'],[[nl(v.i),v.o+' km²','ongeveer 15']]))}Bereken de bevolkingsdichtheid van ${v.g}. Rond af op hele inwoners per km².`,
+  antw:v=>Math.round(v.i/v.o), eenheid:'inwoners per km²',
+  stappen:v=>[st(`${nl(v.i)} : ${v.o} ≈ ${nl(Math.round(v.i/v.o))} inwoners per km²`,Math.round(v.i/v.o))],
+  fouten:v=>[[rondaf(v.o/v.i,4),'Andersom: inwoners gedeeld door oppervlakte.'],[v.i*v.o,'Je moet delen, niet keer doen.'],[Math.round(v.i/v.o/1000),'Reken niet om naar duizenden.']],
+  anders:v=>`Als alle inwoners eerlijk over de ${v.o} km² verdeeld worden: hoeveel wonen er dan op 1 km²?`
+});
+L({id:'X10.lening',niv:10,dom:'V',sub:'groei',naam:'Contextopgave: een lening met rente',rm:true,ctx:true,dec:2,
+  uitleg:'Bij een lening groeit je schuld als je niets terugbetaalt. De groeifactor per jaar is 1 + rente/100.',
+  gen(r){ return {b:r.pick([1000,1500,2000,3000]),p:r.pick([5,6,8,10]),j:r.pick([2,3,4])} },
+  vraag:v=>`${bron('💳 Lening voor een scooter',`<p>Lening: ${eur(v.b)} · Rente ${v.p}% per jaar</p><p class="bronvoet">Je betaalt pas terug na ${v.j} jaar · Afsluitkosten: geen</p>`)}Je betaalt in de tussentijd niets terug. Hoeveel moet je na ${v.j} jaar in totaal terugbetalen? Rond af op centen.`,
+  antw:v=>rondaf(v.b*Math.pow(1+v.p/100,v.j),2), eenheid:'€',
+  stappen:v=>[st(`Groeifactor ${nl(1+v.p/100)} per jaar`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}^${v.j} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
+  fouten:v=>[[rondaf(v.b*(1+v.p/100*v.j),2),'Je rekende elk jaar rente over alleen het beginbedrag. De rente komt ook over de rente.'],[rondaf(v.b*Math.pow(1+v.p/100,v.j)-v.b,2),'Dat is alleen de rente. De lening zelf moet je ook terugbetalen.'],[rondaf(v.b*(1+v.p/100),2),'Dat is na 1 jaar.']],
+  anders:v=>`Jaar 1: ${eur(v.b)} × ${nl(1+v.p/100)}. Jaar 2: dat bedrag weer × ${nl(1+v.p/100)}. Ga door tot jaar ${v.j}.`
+});
+L({id:'X10.contract',niv:10,dom:'B',sub:'formules',naam:'Contextopgave: welk energiecontract is goedkoper?',rm:true,ctx:true,
+  uitleg:'Schrijf voor elk contract een formule: kosten = vast bedrag + prijs per kWh × aantal kWh. Zet de formules gelijk.',
+  gen(r){ let a,b,p,q,x; do{ a=r.pick([5,6,8,10]); b=a+r.pick([4,6,8,10]); p=r.pick([0.3,0.32,0.34,0.36]); q=rondaf(p-r.pick([0.02,0.04,0.05]),2); x=(b-a)/(p-q) }while(Math.abs(x-Math.round(x))>1e-9); return {a,b,p,q,x:Math.round(x)} },
+  vraag:v=>`${bron('⚡ Twee contracten',bronTabel(['','Vast per maand','Per kWh'],[['Contract A',eur(v.a),eur(v.p,true)],['Contract B',eur(v.b),eur(v.q,true)]])+'<p class="bronvoet">Beide contracten: groene stroom, maandelijks opzegbaar</p>')}Bij hoeveel kWh per maand kosten beide contracten precies evenveel?`,
+  antw:v=>v.x, eenheid:'kWh',
+  stappen:v=>[st(`A: ${nl(v.a)} + ${nl(v.p)}x, B: ${nl(v.b)} + ${nl(v.q)}x`),st(`Verschil vast: ${v.b-v.a}, verschil per kWh: ${nl(rondaf(v.p-v.q,2))}`,rondaf(v.p-v.q,2),''),st(`x = ${v.b-v.a} : ${nl(rondaf(v.p-v.q,2))} = ${v.x}`,v.x)],
+  fouten:v=>[[rondaf((v.b-v.a)/(v.p+v.q),1),'Je moet het verschil in prijs per kWh nemen, niet de som.'],[rondaf((v.a+v.b)/(v.p-v.q),1),'Neem het verschil van de vaste bedragen, niet de som.'],[v.b-v.a,'Dat is het verschil in vaste kosten. Deel nog door het verschil per kWh.']],
+  anders:v=>`Contract B kost per maand ${eur(v.b-v.a)} meer vast, maar per kWh ${eur(rondaf(v.p-v.q,2),true)} minder. Na hoeveel kWh is dat voordeel ${eur(v.b-v.a)}?`
+});
+L({id:'X11.index',niv:11,dom:'V',sub:'pverandering',naam:'Contextopgave: prijsindex',rm:true,ctx:true,dec:2,
+  uitleg:'Een indexcijfer vergelijkt met een basisjaar (index 100). Nieuwe prijs = oude prijs × nieuwe index : oude index.',
+  gen(r){ const [w,p]=r.pick([['een brood',2.5],['een bioscoopkaartje',12],['een fietsband',18],['een paar sportschoenen',80]]); return {i1:r.pick([100,104,110]),i2:r.pick([118,124,128,133]),p,w} },
+  vraag:v=>`${bron('📈 Prijsindex (2020 = 100)',bronTabel(['Jaar','2020','2022','2026'],[['Index',100,v.i1,v.i2]]))}In 2022 kostte ${v.w} ${eur(v.p,true)}. De prijs stijgt mee met de index. Wat kost het in 2026? Rond af op centen.`,
+  antw:v=>rondaf(v.p*v.i2/v.i1,2), eenheid:'€',
+  stappen:v=>[st(`Factor: ${v.i2} : ${v.i1} = ${nl(rondaf(v.i2/v.i1,4))}`,rondaf(v.i2/v.i1,4),''),st(`${eur(v.p,true)} × ${nl(rondaf(v.i2/v.i1,4))} ≈ ${eur(v.p*v.i2/v.i1,true)}`,rondaf(v.p*v.i2/v.i1,2))],
+  fouten:v=>[[rondaf(v.p*v.i2/100,2),'Je rekende vanaf 2020. Het bedrag hoort bij 2022: deel door de index van 2022.'],[rondaf(v.p*(1+(v.i2-v.i1)/100),2),'Indexpunten zijn geen procenten. Reken met de verhouding van de indexcijfers.'],[rondaf(v.p+v.i2-v.i1,2),'Je telde de indexpunten op bij de prijs.']],
+  anders:v=>`Maak een verhoudingstabel: index ${v.i1} → ${eur(v.p,true)}, index ${v.i2} → ?`
+});
+L({id:'X11.pomp',niv:11,dom:'M',sub:'inhoud',naam:'Contextopgave: een zwembad vullen',rm:true,ctx:true,dec:1,verwar:['M8.zwembad'],
+  uitleg:'Reken de inhoud uit in m³. 1 m³ = 1000 liter. Deel daarna door wat de pomp per minuut geeft.',
+  gen(r){ return {l:r.pick([10,12,15,20]),b:r.pick([5,6,8]),d:r.pick([1.2,1.4,1.5]),p:r.pick([200,250,400,500])} },
+  vraag:v=>`${bron('🏊 Buitenbad',`<p>Bassin: ${v.l} m lang, ${v.b} m breed, overal ${nl(v.d)} m diep</p><p>Pomp: ${v.p} liter per minuut</p><p class="bronvoet">Watertemperatuur 24 °C · Open van mei tot september</p>`)}Het bad is leeg. Hoeveel uur duurt het om het helemaal te vullen? Rond af op 1 decimaal.`,
+  antw:v=>rondaf(v.l*v.b*v.d*1000/v.p/60,1), eenheid:'uur',
+  stappen:v=>[st(`Inhoud: ${v.l} × ${v.b} × ${nl(v.d)} = ${nl(v.l*v.b*v.d)} m³ = ${nl(v.l*v.b*v.d*1000)} liter`,v.l*v.b*v.d*1000,'liter'),st(`${nl(v.l*v.b*v.d*1000)} : ${v.p} = ${nl(rondaf(v.l*v.b*v.d*1000/v.p,1))} minuten`,rondaf(v.l*v.b*v.d*1000/v.p,1),'minuten'),st(`: 60 ≈ ${nl(rondaf(v.l*v.b*v.d*1000/v.p/60,1))} uur`,rondaf(v.l*v.b*v.d*1000/v.p/60,1))],
+  fouten:v=>[[rondaf(v.l*v.b*v.d*1000/v.p,1),'Dat is in minuten. Deel door 60 voor uren.'],[rondaf(v.l*v.b*v.d/v.p/60,4),'1 m³ is 1000 liter. Reken de inhoud eerst om naar liters.'],[rondaf(v.l*v.b*v.d*100/v.p/60,1),'1 m³ is 1000 liter, niet 100.']],
+  anders:v=>`Hoeveel liter pompt de pomp in een uur? ${v.p} × 60. Hoeveel van die uren passen in het bad?`
+});
+L({id:'X11.huizen',niv:11,dom:'B',sub:'statistiek',naam:'Contextopgave: mediaan en gemiddelde huizenprijs',rm:true,ctx:true,verwar:['B3.mediaan'],
+  uitleg:'De mediaan is het middelste getal als je alles op volgorde zet. Het gemiddelde is alles opgeteld, gedeeld door het aantal.',
+  gen(r){ const p=Array.from({length:6},()=>r.int(28,52)*10000); p.push(r.int(110,180)*10000); return {p:r.shuffle(p)} },
+  vraag:v=>`${bron('🏠 Verkochte huizen in een straat',bronTabel(['Huis','A','B','C','D','E','F','G'],[['Prijs (× € 1000)',...v.p.map(x=>x/1000)]]))}Hoeveel euro verschillen het gemiddelde en de mediaan? Rond af op hele euro’s.`,
+  antw:v=>{ const s=v.p.slice().sort((a,b)=>a-b); return Math.abs(Math.round(s[3]-s.reduce((a,b)=>a+b,0)/7)) }, eenheid:'€',
+  stappen:v=>{ const s=v.p.slice().sort((a,b)=>a-b),g=s.reduce((a,b)=>a+b,0)/7; return [st(`Op volgorde: middelste (4e) = ${eur(s[3])}`,s[3]),st(`Gemiddelde: ${eur(s.reduce((a,b)=>a+b,0))} : 7 ≈ ${eur(Math.round(g))}`,Math.round(g)),st(`Verschil ≈ ${eur(Math.abs(Math.round(s[3]-g)))}`,Math.abs(Math.round(s[3]-g)))] },
+  fouten:v=>{ const s=v.p.slice().sort((a,b)=>a-b),g=s.reduce((a,b)=>a+b,0)/7; return [[Math.abs(Math.round(v.p[3]-g)),'Zet de prijzen eerst op volgorde. De mediaan is het middelste getal daarvan.'],[Math.abs(Math.round(s[3]/1000-g/1000)),'De prijzen staan in duizenden euro’s. Je antwoord moet in euro’s.'],[Math.round(g),'Dat is het gemiddelde. De vraag is het verschil met de mediaan.']] },
+  anders:v=>`Eén huis is veel duurder dan de rest. Dat trekt het gemiddelde omhoog, maar de mediaan niet. Reken beide uit en trek ze van elkaar af.`
+});
+L({id:'X12.afschrijving',niv:12,dom:'V',sub:'groei',naam:'Contextopgave: waardedaling van een auto',rm:true,ctx:true,
+  uitleg:'Daalt iets elk jaar met hetzelfde percentage, dan is de groeifactor 1 − daling/100. Doe die factor tot de macht het aantal jaren.',
+  gen(r){ return {w:r.pick([18000,24000,30000,36000]),p:r.pick([12,15,18,20]),j:r.pick([3,4,5])} },
+  vraag:v=>`${bron('🚗 Waarde van een tweedehands auto',`<p>Nieuwprijs: ${eur(v.w)}</p><p>Waardedaling: ${v.p}% per jaar, ten opzichte van de waarde van het jaar ervoor</p><p class="bronvoet">Wegenbelasting: € 74 per maand</p>`)}Wat is de auto na ${v.j} jaar waard? Rond af op hele euro’s.`,
+  antw:v=>Math.round(v.w*Math.pow(1-v.p/100,v.j)), eenheid:'€',
+  stappen:v=>[st(`Groeifactor: 1 − ${v.p}/100 = ${nl(1-v.p/100)}`,1-v.p/100,''),st(`${eur(v.w)} × ${nl(1-v.p/100)}^${v.j} ≈ ${eur(Math.round(v.w*Math.pow(1-v.p/100,v.j)))}`,Math.round(v.w*Math.pow(1-v.p/100,v.j)))],
+  fouten:v=>[[Math.round(v.w*(1-v.p/100*v.j)),`Je haalde ${v.j} keer ${v.p}% van de nieuwprijs af. De daling gaat elk jaar over de waarde van het jaar ervoor.`],[Math.round(v.w*Math.pow(v.p/100,v.j)),`Het percentage dat overblijft is ${100-v.p}%, niet ${v.p}%.`],[Math.round(v.w*Math.pow(1-v.p/100,v.j-1)),`Je rekende met ${v.j-1} jaar.`]],
+  anders:v=>`Elk jaar blijft ${100-v.p}% over. Reken jaar voor jaar: × ${nl(1-v.p/100)}, ${v.j} keer.`
+});
+L({id:'X12.maquette',niv:12,dom:'M',sub:'oppervlak',naam:'Contextopgave: oppervlakte op een bouwtekening',rm:true,ctx:true,dec:2,verwar:['M4.plattegrond'],
+  uitleg:'Bij schaal 1 : n worden lengtes n keer zo groot. Oppervlaktes worden dan n × n keer zo groot.',
+  gen(r){ return {n:r.pick([50,100,200]),a:r.pick([12,18,24,30,45])} },
+  vraag:v=>`${bron('📐 Bouwtekening woonkamer',`<p>Schaal 1 : ${v.n}</p><p>Oppervlakte van de kamer op de tekening: ${v.a} cm²</p><p class="bronvoet">Plafondhoogte 2,6 m · Vloerverwarming</p>`)}Hoeveel m² is de woonkamer in het echt?`,
+  antw:v=>rondaf(v.a*v.n*v.n/10000,2), eenheid:'m²',
+  stappen:v=>[st(`Lengtes × ${v.n}, oppervlakte × ${v.n} × ${v.n} = ${nl(v.n*v.n)}`,v.n*v.n,''),st(`${v.a} × ${nl(v.n*v.n)} = ${nl(v.a*v.n*v.n)} cm²`,v.a*v.n*v.n,'cm²'),st(`${nl(v.a*v.n*v.n)} cm² = ${nl(rondaf(v.a*v.n*v.n/10000,2))} m² (1 m² = 10 000 cm²)`,rondaf(v.a*v.n*v.n/10000,2))],
+  fouten:v=>[[rondaf(v.a*v.n/10000,4),`Je deed alleen × ${v.n}. Voor oppervlakte is dat × ${v.n} × ${v.n}.`],[rondaf(v.a*v.n*v.n/100,2),'1 m² is 10 000 cm², niet 100 cm².'],[rondaf(v.a*v.n/100,2),`Oppervlakte wordt ${v.n} × ${v.n} keer zo groot, niet ${v.n} keer.`]],
+  anders:v=>`Stel de kamer is op de tekening een rechthoek van bijvoorbeeld 4 cm × ${nl(v.a/4)} cm. Hoe lang zijn die zijden echt in meters? Reken dan de oppervlakte uit.`
+});
+L({id:'X12.taxi',niv:12,dom:'B',sub:'formules',naam:'Contextopgave: taxitarief uit twee ritten',rm:true,ctx:true,dec:2,verwar:['B4.formuleterug'],
+  uitleg:'Bij een lineair verband is de prijs per km het hellingsgetal: verschil in prijs : verschil in km. Het starttarief vind je door terug te rekenen.',
+  gen(r){ const s=r.pick([3,3.5,4,4.5]),k=r.pick([1.8,2.2,2.5,2.9]); let a,b; do{ a=r.int(3,8); b=r.int(10,25) }while(b-a<4); return {s,k,a,b} },
+  vraag:v=>`${bron('🚕 Twee taxiritten',bronTabel(['Rit','Afstand','Prijs'],[['Rit 1',v.a+' km',eur(v.s+v.k*v.a,true)],['Rit 2',v.b+' km',eur(v.s+v.k*v.b,true)]])+'<p class="bronvoet">Prijs = starttarief + vast bedrag per km · Fooi niet inbegrepen</p>')}Hoeveel is het starttarief van deze taxi?`,
+  antw:v=>v.s, eenheid:'€',
+  stappen:v=>[st(`Per km: (${eur(v.s+v.k*v.b,true)} − ${eur(v.s+v.k*v.a,true)}) : (${v.b} − ${v.a}) = ${eur(v.k,true)}`,v.k),st(`Start: ${eur(v.s+v.k*v.a,true)} − ${v.a} × ${eur(v.k,true)} = ${eur(v.s,true)}`,v.s)],
+  fouten:v=>[[v.k,'Dat is de prijs per km. Het starttarief is wat je betaalt bij 0 km.'],[rondaf((v.s+v.k*v.a)/v.a,2),'Je deelde de prijs door de afstand. Daar zit het starttarief nog in.'],[rondaf(v.s+v.k*v.a-v.k,2),`Je haalde maar 1 km af. Rit 1 was ${v.a} km.`]],
+  anders:v=>`Rit 2 is ${v.b-v.a} km langer dan rit 1. Hoeveel duurder is hij? Dan weet je de prijs per km. Reken daarna rit 1 terug naar 0 km.`
+});
+
+// foute antwoorden: nooit gelijk aan het goede antwoord, geen dubbele; nieuw voor bestaande accounts pas na oefenen
+LDS.slice(NIEUW_RONDE2_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,11,6);
+  if(l.fouten&&l.antw){ const f=l.fouten; l.fouten=v=>{ const a=l.antw(v); return f(v).filter((x,i,al)=>isFinite(x[0])&&(x[0]>0||l.negatief)&&Math.abs(x[0]-a)>1e-9&&al.findIndex(y=>Math.abs(y[0]-x[0])<1e-9)===i) } } });
 
 // ---------- Doorgroei naar 1S en 2F: contextopgaven in eenvoudige taal (10-12) ----------
 // Voor leerlingen die rekenen wel kunnen, maar vastlopen op lange teksten (vmbo-2F-traject, eind groep 8 naar 1S).
@@ -6887,7 +7126,7 @@ function rmReken(s){
 function rmNaarAntw(){ const a=$('#antw'); if(a&&!a.disabled&&RM.uit&&RM.uit!=='Fout'){ a.value=RM.uit; $('#rekenmachine').hidden=true } }
 
 // Gemaakt met tools/kerndoelen-per-niveau.js uit kerndoelen/koppeling.json van elk vak. Niet met de hand bewerken.
-const KERNDOELEN={"rekenen":{"bron":"https://www.fisme.science.uu.nl/publicaties/literatuur/2025_definitieve-conceptkerndoelen-rekenen-wiskunde.pdf","niv":{"1":{"kd":["PO-10A","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"2":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"3":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"4":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"5":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["1F"]},"6":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["1S"]},"7":{"kd":["VO-10A","VO-10B","VO-11A","VO-12A","VO-13A"],"ref":["2F"]},"8":{"kd":["VO-10A","VO-10B","VO-11A","VO-12A","VO-13A"],"ref":["2F"]},"9":{"kd":[],"ref":["3F"]},"10":{"kd":[],"ref":["3F"]},"11":{"kd":[],"ref":["3F"]},"12":{"kd":[],"ref":["3F"]}},"ld":{"G1.afronden":["PO-10A"],"G1.nullen":["PO-10A"],"G1.cijferen":["PO-10A"],"G1.breukvan":["PO-10B"],"V1.vtabel":["PO-10C"],"V1.procent":["PO-10C"],"V1.verdelen":["PO-10C"],"M1.eenheden":["PO-11A"],"M1.tijd":["PO-11A"],"M1.rechthoek":["PO-11A"],"B1.tabel":["PO-12A"],"B1.staaf":["PO-12A"],"B1.patroon":["PO-13A"],"G2.verdelen":["PO-10A"],"M3.temperatuur":["VO-10A"],"B4.cirkeldiagram":["VO-11A","VO-12A"],"M4.prijsm2":["VO-10A","VO-13A"],"G01.tellen":["PO-10A"],"G01.plusmin":["PO-10A"],"G01.splitsen":["PO-10A"],"G01.buren":["PO-10A"],"V01.dubbel":["PO-10C"],"V01.eerlijk":["PO-10C"],"M01.klok":["PO-11A"],"M01.geld":["PO-11A"],"B01.patroon":["PO-13A"],"B01.turven":["PO-12A"],"G02.tafels":["PO-10A"],"G02.tot100":["PO-10A"],"G02.tot1000":["PO-10A"],"V02.keerverdelen":["PO-10C"],"V02.prijs":["PO-10C"],"M02.klok":["PO-11A"],"M02.meten":["PO-11A"],"M02.wisselgeld":["PO-11A"],"B02.tabel":["PO-12A"],"B02.patroon":["PO-13A"],"G03.cijferen":["PO-10A"],"G03.keer":["PO-10A"],"G03.rest":["PO-10A"],"G03.breuk":["PO-10B"],"V03.tabel":["PO-10C"],"V03.recept":["PO-10C"],"M03.omtrek":["PO-11A"],"M03.tijdsduur":["PO-11A"],"B03.staaf":["PO-12A"],"B03.rooster":["PO-12A"],"G04.groot":["PO-10A"],"G04.kommageld":["PO-10A"],"G04.breukvan":["PO-10B"],"V04.schaal":["PO-10C"],"V04.verhouding":["PO-10C"],"M04.eenheden":["PO-11A"],"M04.opp":["PO-11A"],"M04.liter":["PO-11A"],"B04.lijn":["PO-12A"],"B04.tabel":["PO-12A"],"V01.groepjes":["PO-10C"],"M01.lengte":["PO-11A"],"B01.picto":["PO-12A"],"V02.keerzoveel":["PO-10C"],"B02.staaf":["PO-12A"],"V03.perstuk":["PO-10C"],"M03.gewicht":["PO-11A"],"B03.reeks":["PO-13A"],"V04.korting":["PO-10C"],"B04.staaf":["PO-12A"],"G01.sprongen":["PO-10A"],"G01.groter":["PO-10A"],"G01.dubbel":["PO-10A"],"M01.vormen":["PO-14A"],"B01.kalender":["PO-12A"],"G02.halveren":["PO-10B"],"G02.verschil":["PO-10A"],"M02.vormen3d":["PO-14A"],"M02.kannen":["PO-11A"],"M02.hokjes":["PO-11A"],"B02.kalender":["PO-12A"],"G03.plaatswaarde":["PO-10A"],"G03.breukvergelijk":["PO-10B"],"G03.wisselgeld":["PO-10A"],"V03.kaart":["PO-10C"],"M03.flessen":["PO-11A"],"M03.symmetrie":["PO-14A"],"G04.negatief":["PO-10A"],"G04.deelsom":["PO-10A"],"M04.tijdsduur":["PO-11A"],"M04.hoeken":["PO-14A"],"B04.taxi":["PO-13A"],"B04.gemiddelde":["PO-12A"],"G05.kommavergelijk":["PO-10A"],"G05.negatief":["PO-10A"],"V05.schaal":["PO-10C"],"M05.aquarium":["PO-11A"],"M05.draaien":["PO-14A"],"B05.gemiddelde":["PO-12A"],"X5.traktatie":["PO-10A"],"G06.midden":["PO-10A"],"G06.rood":["PO-10A"],"V06.procentstijging":["PO-10C"],"M06.hoeken":["PO-14A"],"X6.zwemabonnement":["PO-10A"],"G07.ordenen":["VO-10A"],"V07.procentdaling":["VO-10A"],"V07.rente":["VO-12A"],"M07.reistijd":["VO-10A"],"V08.bouwtekening":["VO-10A"],"G08.deelvaneen":["VO-10A"],"M08.dikte":["VO-10A"],"M08.veelhoek":["VO-13A"],"X5.folder":["PO-10C"],"G05.keersom":["PO-10A"],"M05.omrekenen":["PO-11A"],"G06.kommaminus":["PO-10A"],"V06.procentvan":["PO-10C"],"G02.compenseren":["PO-10A"],"G03.splitskeer":["PO-10A"],"G03.aanvullen":["PO-10A"],"V05.anker":["PO-10C"],"G01.erbij10":["PO-10A"],"G01.eraf10":["PO-10A"],"G01.bus":["PO-10A"],"G01.vlek":["PO-10A"],"G01.huisje":["PO-10A"],"G01.dobbel":["PO-10A"],"G01.lijn20":["PO-10A"],"M01.zwaar":["PO-11A"],"G02.over10":["PO-10A"],"G02.onder10":["PO-10A"],"G02.blokjes":["PO-10A"],"G02.vlek100":["PO-10A"],"G02.honderdveld":["PO-10A"],"V02.groepjeskeer":["PO-10C"],"M02.digitaal":["PO-11A"],"G00.hoeveel":["PO-10A"],"G00.dobbel":["PO-10A"],"G00.meer":["PO-10A"],"G00.erna":["PO-10A"],"G00.vingers":["PO-10A"],"V00.eerlijk":["PO-10C"],"M00.hoogst":["PO-14A"],"M00.vormen":["PO-14A"],"B00.rij":["PO-13A"],"B00.plek":["PO-12A"],"G2.wisselgeld":["PO-10A"],"G2.kommakeer":["PO-10A"],"G2.breukkomma":["PO-10B"],"G2.delenrest":["PO-10A"],"V2.vtabel":["PO-10C"],"V2.procent":["PO-10C"],"V2.schaal":["PO-10C"],"M2.eenheden":["PO-11A"],"M2.lvorm":["PO-11A"],"M2.inhoud":["PO-11A"],"M2.uurloon":["PO-11A"],"B2.lijngrafiek":["PO-12A"],"B2.gemiddelde":["PO-12A"],"B2.woordformule":["PO-13A"],"B2.dienstregeling":["PO-12A"],"G3.volgorde":["VO-10A"],"G3.breukoptellen":["VO-10A"],"G3.kommadelen":["VO-10A"],"G3.negatief":["VO-10A"],"V3.korting":["VO-10A"],"V3.hoeveelprocent":["VO-10A"],"V3.schaal":["VO-10A"],"V3.snelheid":["VO-10A"],"V3.prijsvgl":["VO-10A"],"M3.oppeenheden":["VO-10A"],"M3.driehoek":["VO-10A","VO-13A"],"M3.liters":["VO-10A","VO-13A"],"M3.hoeken":["VO-13A"],"B3.formule":["VO-12A","VO-10B"],"B3.tweelijnen":["VO-11A","VO-12A"],"B3.mediaan":["VO-11A"],"B3.procenttabel":["VO-11A"],"G4.afronden":["VO-10A"],"G4.miljoen":["VO-10A"],"G4.negatief":["VO-10A"],"G4.kommakeerkomma":["VO-10A"],"V4.terugrekenen":["VO-10A"],"V4.btw":["VO-10A"],"V4.recept":["VO-10A"],"V4.procentverandering":["VO-10A"],"M4.snelheid":["VO-10A"],"M4.cirkel":["VO-10A","VO-13A"],"M4.inhoudmaten":["VO-10A","VO-13A"],"M4.plattegrond":["VO-10A","VO-13A"],"B4.formuleterug":["VO-12A","VO-10B"],"B4.afstandtijd":["VO-11A","VO-12A"],"B4.frequentie":["VO-11A"],"B4.grafiekverhaal":["VO-11A","VO-12A"],"X2.webshop":["PO-10A"],"X3.webshop":["VO-10A"],"X4.webshop":["VO-10A"],"X2.bus":["PO-11A"],"X4.reis":["VO-10A"],"X3.kamp":["VO-10A"],"X4.bundel":["VO-11A"],"X6.prijskaart":["PO-10C"],"X6.bijbaan":["PO-11A"],"X7.btw":["VO-10A"],"X7.voordeel":["VO-10A"],"X7.terras":["VO-10A","VO-13A"],"X7.wandelkaart":["VO-10A"],"X7.glazen":["VO-10A","VO-13A"],"X7.fietshuur":["VO-12A","VO-10B"],"X8.score":["VO-10A"],"X8.verbruik":["VO-10A"],"X8.rit":["VO-10A"],"X8.bekers":["VO-10A"],"X8.recept":["VO-10A"],"X8.aquarium":["VO-10A","VO-13A"],"X7.temperatuur":["VO-10A"],"X7.dienstregeling":["VO-10A"],"X7.schatten":["VO-10A"],"X7.afstanden":["VO-11A"],"X7.hek":["VO-10A","VO-13A"],"X8.stroom":["VO-10A"],"X8.grafiek":["VO-11A","VO-12A"],"X8.gemiddeld":["VO-11A"],"G03.kleurbreuk":["PO-10B"],"G04.kleurbreuk":["PO-10B"],"V05.kleurprocent":["PO-10C"],"G03.tiklijn":["PO-10A"],"G04.tiklijn":["PO-10A"],"G05.tiklijn":["PO-10B"],"G06.tiklijn":["PO-10A"],"G03.samen":["PO-10A"],"G04.samen":["PO-10A"],"G05.samen":["PO-10A"],"G06.samen":["PO-10A"],"G03.nietbij":["PO-10A"],"G04.nietbij":["PO-10A"],"G05.nietbij":["PO-10B"],"G06.nietbij":["PO-10B"],"G03.vergelijk":["PO-10A"],"G04.vergelijk":["PO-10A"],"G05.vergelijk":["PO-10A"],"G06.vergelijk":["PO-10B"],"G03.cijferplus":["PO-10A"],"G04.cijfermin":["PO-10A"],"G05.cijferkeer":["PO-10A"],"G05.staart":["PO-10A"],"G06.staart":["PO-10A"]},"kerndoelen":{"PO-10A":"Gehele en decimale getallen: rekenen, ordenen, getalrelaties en rekenvormen","PO-10B":"Breuken als getal, verhouding en deling, met decimalen en procenten","PO-10C":"Verhoudingen, procenten, schaal en samengestelde grootheden","PO-11A":"Meten en rekenen met grootheden en eenheden, omtrek, oppervlakte en inhoud","PO-12A":"Data in tabellen, gemiddelden en grafieken interpreteren en weergeven","PO-13A":"Patronen en verbanden herkennen, beschrijven en voortzetten","PO-14A":"Meetkundige figuren, plaatsbepaling, plattegronden, draaien en spiegelen","VO-10A":"Redeneren en rekenen met getallen en grootheden, ook machten en eenheden","VO-10B":"Vergelijkingen opstellen en oplossen","VO-11A":"Data interpreteren en analyseren: gemiddelde, modus, mediaan, spreiding","VO-12A":"Patronen en verbanden: formules, functies en standaardverbanden","VO-13A":"Redeneren over twee- en driedimensionale figuren, transformaties en hoeken"}},"taal":{"bron":"https://slo.nl/publish/pages/22236/definitieve-conceptkerndoelen-nederlands-toelichtingsdocument.pdf","niv":{"1":{"kd":["PO-3","PO-4","PO-12","PO-13","PO-18","PO-19"],"ref":["op weg naar 1F"]},"2":{"kd":["PO-3","PO-4","PO-5","PO-7","PO-9","PO-12","PO-13","PO-18","PO-19"],"ref":["op weg naar 1F"]},"3":{"kd":["PO-3","PO-4","PO-5","PO-7","PO-8","PO-12","PO-13","PO-18","PO-19"],"ref":["op weg naar 1F"]},"4":{"kd":["PO-2","PO-3","PO-4","PO-5","PO-7","PO-8","PO-9","PO-12","PO-13","PO-18","PO-19"],"ref":["op weg naar 1F"]},"5":{"kd":["PO-2","PO-3","PO-4","PO-5","PO-7","PO-8","PO-12","PO-13","PO-15","PO-18","PO-19"],"ref":["1F"]},"6":{"kd":["PO-2","PO-3","PO-4","PO-5","PO-7","PO-8","PO-9","PO-12","PO-13","PO-15","PO-18","PO-19"],"ref":["2F"]},"7":{"kd":["VO-2","VO-3","VO-4","VO-5","VO-7","VO-8","VO-12","VO-13","VO-15","VO-20","VO-21"],"ref":["2F"]},"8":{"kd":["VO-2","VO-3","VO-4","VO-5","VO-7","VO-8","VO-9","VO-12","VO-13","VO-15","VO-20","VO-21"],"ref":["2F"]},"9":{"kd":[],"ref":["2F → 3F"]},"10":{"kd":[],"ref":["3F"]},"11":{"kd":[],"ref":["3F"]},"12":{"kd":[],"ref":["4F"]}},"kerndoelen":{"PO-2":"Taal in de leergebieden","PO-3":"Luisteren en lezen met begrip","PO-4":"Luisteren en lezen met diep begrip","PO-5":"Doelgericht spreken en schrijven","PO-7":"Schrijven om te leren","PO-8":"Betrouwbaarheid van bronnen verkennen","PO-9":"Doelgericht gesprekken voeren","PO-12":"Relatie tussen vorm en betekenis van taal","PO-13":"Spelling, formulering en interpunctie","PO-15":"Taalvariatie en taalverandering","PO-18":"Inzicht in verhalende teksten","PO-19":"Inzicht in genrekenmerken van literatuur","VO-2":"Taal in de leergebieden","VO-3":"Luisteren en lezen met begrip","VO-4":"Luisteren en lezen met diep begrip","VO-5":"Doelgericht spreken en schrijven","VO-7":"Schrijven om te leren","VO-8":"Betrouwbaarheid van bronnen verkennen","VO-9":"Doelgericht gesprekken voeren","VO-12":"Relatie tussen vorm en betekenis van taal","VO-13":"Spelling, formulering en interpunctie","VO-15":"Taalvariatie en taalverandering","VO-20":"Inzicht in verhalende teksten","VO-21":"Inzicht in genrekenmerken van literatuur"}}};
+const KERNDOELEN={"rekenen":{"bron":"Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)","niv":{"1":{"kd":["PO-10A","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"2":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"3":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"4":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"5":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["1F"]},"6":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["1S"]},"7":{"kd":["VO-10A","VO-10B","VO-11A","VO-12A","VO-13A"],"ref":["2F"]},"8":{"kd":["VO-10A","VO-10B","VO-11A","VO-12A","VO-13A"],"ref":["2F"]},"9":{"kd":[],"ref":["3F"]},"10":{"kd":[],"ref":["3F"]},"11":{"kd":[],"ref":["3F"]},"12":{"kd":[],"ref":["3F"]}},"ld":{"G1.afronden":["PO-10A"],"G1.nullen":["PO-10A"],"G1.cijferen":["PO-10A"],"G1.breukvan":["PO-10B"],"V1.vtabel":["PO-10C"],"V1.procent":["PO-10C"],"V1.verdelen":["PO-10C"],"M1.eenheden":["PO-11A"],"M1.tijd":["PO-11A"],"M1.rechthoek":["PO-11A"],"B1.tabel":["PO-12A"],"B1.staaf":["PO-12A"],"B1.patroon":["PO-13A"],"G2.verdelen":["PO-10A"],"M3.temperatuur":["VO-10A"],"B4.cirkeldiagram":["VO-11A","VO-12A"],"M4.prijsm2":["VO-10A","VO-13A"],"G01.tellen":["PO-10A"],"G01.plusmin":["PO-10A"],"G01.splitsen":["PO-10A"],"G01.buren":["PO-10A"],"V01.dubbel":["PO-10C"],"V01.eerlijk":["PO-10C"],"M01.klok":["PO-11A"],"M01.geld":["PO-11A"],"B01.patroon":["PO-13A"],"B01.turven":["PO-12A"],"G02.tafels":["PO-10A"],"G02.tot100":["PO-10A"],"G02.tot1000":["PO-10A"],"V02.keerverdelen":["PO-10C"],"V02.prijs":["PO-10C"],"M02.klok":["PO-11A"],"M02.meten":["PO-11A"],"M02.wisselgeld":["PO-11A"],"B02.tabel":["PO-12A"],"B02.patroon":["PO-13A"],"G03.cijferen":["PO-10A"],"G03.keer":["PO-10A"],"G03.rest":["PO-10A"],"G03.breuk":["PO-10B"],"V03.tabel":["PO-10C"],"V03.recept":["PO-10C"],"M03.omtrek":["PO-11A"],"M03.tijdsduur":["PO-11A"],"B03.staaf":["PO-12A"],"B03.rooster":["PO-12A"],"G04.groot":["PO-10A"],"G04.kommageld":["PO-10A"],"G04.breukvan":["PO-10B"],"V04.schaal":["PO-10C"],"V04.verhouding":["PO-10C"],"M04.eenheden":["PO-11A"],"M04.opp":["PO-11A"],"M04.liter":["PO-11A"],"B04.lijn":["PO-12A"],"B04.tabel":["PO-12A"],"V01.groepjes":["PO-10C"],"M01.lengte":["PO-11A"],"B01.picto":["PO-12A"],"V02.keerzoveel":["PO-10C"],"B02.staaf":["PO-12A"],"V03.perstuk":["PO-10C"],"M03.gewicht":["PO-11A"],"B03.reeks":["PO-13A"],"V04.korting":["PO-10C"],"B04.staaf":["PO-12A"],"G01.sprongen":["PO-10A"],"G01.groter":["PO-10A"],"G01.dubbel":["PO-10A"],"M01.vormen":["PO-14A"],"B01.kalender":["PO-12A"],"G02.halveren":["PO-10B"],"G02.verschil":["PO-10A"],"M02.vormen3d":["PO-14A"],"M02.kannen":["PO-11A"],"M02.hokjes":["PO-11A"],"B02.kalender":["PO-12A"],"G03.plaatswaarde":["PO-10A"],"G03.breukvergelijk":["PO-10B"],"G03.wisselgeld":["PO-10A"],"V03.kaart":["PO-10C"],"M03.flessen":["PO-11A"],"M03.symmetrie":["PO-14A"],"G04.negatief":["PO-10A"],"G04.deelsom":["PO-10A"],"M04.tijdsduur":["PO-11A"],"M04.hoeken":["PO-14A"],"B04.taxi":["PO-13A"],"B04.gemiddelde":["PO-12A"],"G05.kommavergelijk":["PO-10A"],"G05.negatief":["PO-10A"],"V05.schaal":["PO-10C"],"M05.aquarium":["PO-11A"],"M05.draaien":["PO-14A"],"B05.gemiddelde":["PO-12A"],"X5.traktatie":["PO-10A"],"G06.midden":["PO-10A"],"G06.rood":["PO-10A"],"V06.procentstijging":["PO-10C"],"M06.hoeken":["PO-14A"],"X6.zwemabonnement":["PO-10A"],"G07.ordenen":["VO-10A"],"V07.procentdaling":["VO-10A"],"V07.rente":["VO-12A"],"M07.reistijd":["VO-10A"],"V08.bouwtekening":["VO-10A"],"G08.deelvaneen":["VO-10A"],"M08.dikte":["VO-10A"],"M08.veelhoek":["VO-13A"],"X5.folder":["PO-10C"],"G05.keersom":["PO-10A"],"M05.omrekenen":["PO-11A"],"G06.kommaminus":["PO-10A"],"V06.procentvan":["PO-10C"],"G02.compenseren":["PO-10A"],"G03.splitskeer":["PO-10A"],"G03.aanvullen":["PO-10A"],"V05.anker":["PO-10C"],"G01.erbij10":["PO-10A"],"G01.eraf10":["PO-10A"],"G01.bus":["PO-10A"],"G01.vlek":["PO-10A"],"G01.huisje":["PO-10A"],"G01.dobbel":["PO-10A"],"G01.lijn20":["PO-10A"],"M01.zwaar":["PO-11A"],"G02.over10":["PO-10A"],"G02.onder10":["PO-10A"],"G02.blokjes":["PO-10A"],"G02.vlek100":["PO-10A"],"G02.honderdveld":["PO-10A"],"V02.groepjeskeer":["PO-10C"],"M02.digitaal":["PO-11A"],"G00.hoeveel":["PO-10A"],"G00.dobbel":["PO-10A"],"G00.meer":["PO-10A"],"G00.erna":["PO-10A"],"G00.vingers":["PO-10A"],"V00.eerlijk":["PO-10C"],"M00.hoogst":["PO-14A"],"M00.vormen":["PO-14A"],"B00.rij":["PO-13A"],"B00.plek":["PO-12A"],"G2.wisselgeld":["PO-10A"],"G2.kommakeer":["PO-10A"],"G2.breukkomma":["PO-10B"],"G2.delenrest":["PO-10A"],"V2.vtabel":["PO-10C"],"V2.procent":["PO-10C"],"V2.schaal":["PO-10C"],"M2.eenheden":["PO-11A"],"M2.lvorm":["PO-11A"],"M2.inhoud":["PO-11A"],"M2.uurloon":["PO-11A"],"B2.lijngrafiek":["PO-12A"],"B2.gemiddelde":["PO-12A"],"B2.woordformule":["PO-13A"],"B2.dienstregeling":["PO-12A"],"G3.volgorde":["VO-10A"],"G3.breukoptellen":["VO-10A"],"G3.kommadelen":["VO-10A"],"G3.negatief":["VO-10A"],"V3.korting":["VO-10A"],"V3.hoeveelprocent":["VO-10A"],"V3.schaal":["VO-10A"],"V3.snelheid":["VO-10A"],"V3.prijsvgl":["VO-10A"],"M3.oppeenheden":["VO-10A"],"M3.driehoek":["VO-10A","VO-13A"],"M3.liters":["VO-10A","VO-13A"],"M3.hoeken":["VO-13A"],"B3.formule":["VO-12A","VO-10B"],"B3.tweelijnen":["VO-11A","VO-12A"],"B3.mediaan":["VO-11A"],"B3.procenttabel":["VO-11A"],"G4.afronden":["VO-10A"],"G4.miljoen":["VO-10A"],"G4.negatief":["VO-10A"],"G4.kommakeerkomma":["VO-10A"],"V4.terugrekenen":["VO-10A"],"V4.btw":["VO-10A"],"V4.recept":["VO-10A"],"V4.procentverandering":["VO-10A"],"M4.snelheid":["VO-10A"],"M4.cirkel":["VO-10A","VO-13A"],"M4.inhoudmaten":["VO-10A","VO-13A"],"M4.plattegrond":["VO-10A","VO-13A"],"B4.formuleterug":["VO-12A","VO-10B"],"B4.afstandtijd":["VO-11A","VO-12A"],"B4.frequentie":["VO-11A"],"B4.grafiekverhaal":["VO-11A","VO-12A"],"X2.webshop":["PO-10A"],"X3.webshop":["VO-10A"],"X4.webshop":["VO-10A"],"X2.bus":["PO-11A"],"X4.reis":["VO-10A"],"X3.kamp":["VO-10A"],"X4.bundel":["VO-11A"],"X3.zakgeld":["PO-10C"],"X3.bussen":["PO-10A"],"X3.wisselgeld":["PO-11A"],"X3.film":["PO-11A"],"X3.pizza":["PO-10B"],"X3.sporten":["PO-12A"],"X4.sap":["PO-10C"],"X4.moestuin":["PO-11A"],"X4.rondjes":["PO-11A"],"X4.sparen":["PO-10A"],"X4.plattegrond":["PO-10C"],"X4.bieb":["PO-12A"],"X6.prijskaart":["PO-10C"],"X6.bijbaan":["PO-11A"],"X7.btw":["VO-10A"],"X7.voordeel":["VO-10A"],"X7.terras":["VO-10A","VO-13A"],"X7.wandelkaart":["VO-10A"],"X7.glazen":["VO-10A","VO-13A"],"X7.fietshuur":["VO-12A","VO-10B"],"X8.score":["VO-10A"],"X8.verbruik":["VO-10A"],"X8.rit":["VO-10A"],"X8.bekers":["VO-10A"],"X8.recept":["VO-10A"],"X8.aquarium":["VO-10A","VO-13A"],"X7.temperatuur":["VO-10A"],"X7.dienstregeling":["VO-10A"],"X7.schatten":["VO-10A"],"X7.afstanden":["VO-11A"],"X7.hek":["VO-10A","VO-13A"],"X8.stroom":["VO-10A"],"X8.grafiek":["VO-11A","VO-12A"],"X8.gemiddeld":["VO-11A"],"G03.kleurbreuk":["PO-10B"],"G04.kleurbreuk":["PO-10B"],"V05.kleurprocent":["PO-10C"],"G03.tiklijn":["PO-10A"],"G04.tiklijn":["PO-10A"],"G05.tiklijn":["PO-10B"],"G06.tiklijn":["PO-10A"],"G03.samen":["PO-10A"],"G04.samen":["PO-10A"],"G05.samen":["PO-10A"],"G06.samen":["PO-10A"],"G03.nietbij":["PO-10A"],"G04.nietbij":["PO-10A"],"G05.nietbij":["PO-10B"],"G06.nietbij":["PO-10B"],"G03.vergelijk":["PO-10A"],"G04.vergelijk":["PO-10A"],"G05.vergelijk":["PO-10A"],"G06.vergelijk":["PO-10B"],"G03.cijferplus":["PO-10A"],"G04.cijfermin":["PO-10A"],"G05.cijferkeer":["PO-10A"],"G05.staart":["PO-10A"],"G06.staart":["PO-10A"]},"kerndoelen":{"PO-10A":"Gehele en decimale getallen: rekenen, ordenen, getalrelaties en rekenvormen","PO-10B":"Breuken als getal, verhouding en deling, met decimalen en procenten","PO-10C":"Verhoudingen, procenten, schaal en samengestelde grootheden","PO-11A":"Meten en rekenen met grootheden en eenheden, omtrek, oppervlakte en inhoud","PO-12A":"Data in tabellen, gemiddelden en grafieken interpreteren en weergeven","PO-13A":"Patronen en verbanden herkennen, beschrijven en voortzetten","PO-14A":"Meetkundige figuren, plaatsbepaling, plattegronden, draaien en spiegelen","VO-10A":"Redeneren en rekenen met getallen en grootheden, ook machten en eenheden","VO-10B":"Vergelijkingen opstellen en oplossen","VO-11A":"Data interpreteren en analyseren: gemiddelde, modus, mediaan, spreiding","VO-12A":"Patronen en verbanden: formules, functies en standaardverbanden","VO-13A":"Redeneren over twee- en driedimensionale figuren, transformaties en hoeken"}},"taal":{"bron":"Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)","niv":{"1":{"kd":["PO-2A","PO-2B","PO-6A","PO-6B","PO-9A","PO-9B"],"ref":["op weg naar 1F"]},"2":{"kd":["PO-2A","PO-2B","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-9A","PO-9B"],"ref":["op weg naar 1F"]},"3":{"kd":["PO-1B","PO-2A","PO-2B","PO-2C","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-9A","PO-9B"],"ref":["op weg naar 1F"]},"4":{"kd":["PO-1B","PO-2A","PO-2B","PO-2C","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-9A","PO-9B"],"ref":["op weg naar 1F"]},"5":{"kd":["PO-1B","PO-2A","PO-2B","PO-2C","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-7B","PO-9A","PO-9B"],"ref":["1F"]},"6":{"kd":["PO-1B","PO-2A","PO-2B","PO-2C","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-7B","PO-9A","PO-9B"],"ref":["2F"]},"7":{"kd":["VO-1B","VO-2A","VO-2B","VO-2C","VO-3A","VO-3C","VO-4A","VO-6A","VO-6B","VO-7B","VO-9A","VO-9B"],"ref":["2F"]},"8":{"kd":["VO-1B","VO-2A","VO-2B","VO-2C","VO-3A","VO-3C","VO-4A","VO-6A","VO-6B","VO-7B","VO-9A","VO-9B"],"ref":["2F"]},"9":{"kd":[],"ref":["2F → 3F"]},"10":{"kd":[],"ref":["3F"]},"11":{"kd":[],"ref":["3F"]},"12":{"kd":[],"ref":["4F"]}},"kerndoelen":{"PO-1B":"De school stimuleert de taalontwikkeling in alle leergebieden","VO-1B":"De school stimuleert de taalontwikkeling in alle leergebieden","PO-2A":"Begrip van zakelijke en literaire teksten","VO-2A":"Begrip van zakelijke en literaire teksten","PO-2B":"Evalueren van en reflecteren op zakelijke en literaire teksten","VO-2B":"Evalueren van en reflecteren op zakelijke en literaire teksten","PO-2C":"De betrouwbaarheid van verschillende bronnen verkennen","VO-2C":"De betrouwbaarheid van verschillende bronnen verkennen","PO-3A":"Spreken en schrijven afgestemd op doel, publiek en context","VO-3A":"Spreken en schrijven afgestemd op doel, publiek en context","PO-3C":"Schrijven om kennis op te bouwen","VO-3C":"Schrijven om kennis op te bouwen","PO-4A":"Gesprekken voeren afgestemd op doel en context","VO-4A":"Gesprekken voeren afgestemd op doel en context","PO-6A":"De relatie tussen vorm en betekenis van taal","VO-6A":"De relatie tussen vorm en betekenis van taal","PO-6B":"Regels en procedures voor spelling, formulering en interpunctie","VO-6B":"Regels en procedures voor spelling, formulering en interpunctie","PO-7B":"Taalvariatie en taalverandering in het Nederlandse taalgebied","VO-7B":"Taalvariatie en taalverandering in het Nederlandse taalgebied","PO-9A":"Inzicht in verhalende teksten","VO-9A":"Inzicht in verhalende teksten","PO-9B":"Inzicht in genrekenmerken van literatuur","VO-9B":"Inzicht in genrekenmerken van literatuur"}}};
 
 // ===== Docentendashboard: klassenoverzicht, leerlingdetail, hardnekkige fouten, klasinstellingen en export =====
 let DOC={code:'',data:null,klas:''};
