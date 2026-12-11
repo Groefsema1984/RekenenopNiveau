@@ -66,6 +66,23 @@ ok(s.ok && s.toegang.ok, 'oefenen met de democode wordt opgeslagen zolang de cod
 const l = await ouder('b2', { actie: 'beheer_democodes' });
 ok(l.ok && l.codes.length === 1 && l.codes[0].omschrijving === 'school A' && l.codes[0].gebruikt === 25 && !JSON.stringify(l).includes(r.democode), 'beheer ziet omschrijving en teller, niet de code');
 
+// opvolgen: laatst geoefend, vakken en de volgende stap (dag 7 / dag 21)
+const c0 = l.codes[0];
+ok(c0.laatst && Math.abs(c0.laatst - Date.now()) < 60000, 'beheer ziet wanneer er voor het laatst geoefend is');
+ok(c0.vakken.includes('Rekenen') && c0.vakken.includes('Begrijpend Lezen') && c0.vakken.length === 10, 'beheer ziet in welke vakken is gekeken: ' + c0.vakken.join(', '));
+ok(c0.stap.dag === 0 && c0.stap.tekst === 'Opvolgen op dag 7 (over 7 dagen)', 'stap op dag 0: ' + c0.stap.tekst);
+const leeg = await ouder('b2', { actie: 'beheer_democode', omschrijving: 'school B' });
+NU = plusDagen(new Date(), 8);
+const l8 = await ouder('b2', { actie: 'beheer_democodes' });
+const a8 = l8.codes.find(c => c.omschrijving === 'school A'), b8 = l8.codes.find(c => c.omschrijving === 'school B');
+ok(leeg.ok && a8.stap.tekst === 'Dag 7: vragen na het rondkijken', 'dag 8, code gebruikt: ' + a8.stap.tekst);
+ok(b8.stap.tekst === 'Dag 7: herinnering, code nog niet gebruikt' && b8.laatst === null && b8.vakken.length === 0, 'dag 8, code niet gebruikt: ' + b8.stap.tekst);
+NU = plusDagen(new Date(), 22);
+const l22 = await ouder('b2', { actie: 'beheer_democodes' });
+ok(l22.codes.every(c => c.stap.tekst === 'Dag 21: afspraak voorstellen'), 'dag 22: afspraak voorstellen');
+ok(!JSON.stringify(l22).includes(r.democode) && !JSON.stringify(l22).includes(leeg.democode), 'ook met opvolgen staat de code nergens in de lijst');
+NU = new Date();
+
 // foute codes tellen wel voor de rem
 let geremd = false;
 for (let i = 0; i < 12; i++) { const k = await app('rekenen', { actie: 'koppel', code: 'ZZZZ-ZZZZ' }, '10.7.7.7'); if (k.http === 429) { geremd = true; break; } }
@@ -78,7 +95,7 @@ ok(s2.ok && s2.toegang && s2.toegang.ok === false, 'na 30 dagen is de toegang di
 const k2 = await appF(new Request('https://x.supabase.co/functions/v1/app?app=rekenen', { method: 'POST', headers: { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain', 'x-forwarded-for': '10.3.3.3' }, body: JSON.stringify({ actie: 'koppel', code: r.democode }) }));
 ok(!(await k2.json()).ok, 'verlopen democode koppelt niet meer');
 const l2 = await ouder('b2', { actie: 'beheer_democodes' });
-ok(l2.ok && l2.gewist === 1 && l2.codes.length === 0, 'verlopen democode is gewist');
+ok(l2.ok && l2.gewist === 2 && l2.codes.length === 0, 'verlopen democodes zijn gewist');
 ok((await q('select count(*)::int n from public.kinderen'))[0].n === 0 && (await q('select count(*)::int n from public.voortgang'))[0].n === 0 && (await q('select count(*)::int n from auth.users where id not in ($1,$2)', [S, gewoon]))[0].n === 0, 'proefleerlingen, voortgang en demo-account zijn weg');
 
 console.log(`\ndemocodetest: ${goed} goed, ${fouten} fout`);
