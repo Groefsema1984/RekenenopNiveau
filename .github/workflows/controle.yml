@@ -98,5 +98,6 @@ jobs:
           node platform/tests/sitetest.mjs
           node platform/tests/portaaltest.mjs
           node platform/tests/cadeausitetest.mjs
+          node platform/tests/agendatest.mjs
           node platform/tests/overhoringportaaltest.mjs
           node platform/tests/schoolportaaltest.mjs

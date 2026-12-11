@@ -110,8 +110,10 @@ function tekenAbonnement() {
     h += `<p class="rij"><span class="status ${k}">${esc(t)}</span><span><b>${keuzeNaam({ pakket: pk, extra: ex })}</b>${w ? '' : ` · ${bedrag} ${per}`} voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>`;
     if (w) h += `<p class="concept">Vanaf <b>${datum(ab.betaald_tot)}</b>: ${esc(keuzeNaam(w))} · ${bedrag} ${PER[w.plan]}. Tot die datum blijft alles zoals het nu is.</p>`;
     if (ab.status === 'proef') h += `<p>Uw gratis proefweek loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${bedrag} ${per} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets.</p>`;
+    if (ab.status === 'proef') h += agendaKnop('proef', ab.proef_eind, `${bedrag} ${per}`);
     if (ab.status === 'actief' && st.proefGeweigerd) h += `<p class="concept"><b>Uw bankrekening had al eens een gratis week.</b> Daarom is uw abonnement meteen gestart, zonder gratis week. Het eerste bedrag (${bedrag}) wordt binnen een paar dagen afgeschreven. Wilt u dat niet? Kies dan hieronder "Meteen stoppen en geld terug": u krijgt alles terug.</p>`;
-    if (ab.status === 'actief' && !st.proefGeweigerd) h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd${w ? '' : ` (${bedrag} ${per})`}.</p>`;
+    if (ab.status === 'actief' && !st.proefGeweigerd) h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd.${w ? '' : ` <b>Volgende afschrijving: ${bedrag}</b> rond ${datum(ab.betaald_tot)}.`}</p>`;
+    if (ab.status === 'actief' && !st.proefGeweigerd && (w ? w.plan : ab.plan) === 'jaar') h += agendaKnop('jaar', ab.betaald_tot, w ? '' : `${bedrag} ${per}`);
     if (ab.status === 'achterstand') h += st.toegang.ok
       ? `<p><b>De laatste betaling is niet gelukt.</b> Uw kinderen kunnen nog oefenen tot en met ${datum(st.toegang.tot - 864e5)}. Betaal hieronder met iDEAL om door te gaan.</p>`
       : '<p><b>De laatste betaling is niet gelukt</b>, daarom is het oefenen gepauzeerd. De voortgang van uw kinderen is bewaard. Betaal hieronder met iDEAL en ze kunnen direct verder.</p>';
@@ -151,6 +153,7 @@ function tekenAbonnement() {
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
   const ck = $('#cadeauKnop'); if (ck) ck.onclick = cadeauInwisselen;
+  const ag = $('#agendaKnop'); if (ag) ag.onclick = () => agendaBewaar(JSON.parse(ag.dataset.agenda));
   for (const v of el.querySelectorAll('.wKeuze')) v.onchange = toonWijzigPrijs;
   if ($('#wijzigPrijs')) toonWijzigPrijs();
   const ao = $('#appsOpslaan'); if (ao) ao.onclick = appsOpslaan;
@@ -163,6 +166,41 @@ function tekenAbonnement() {
   const hr = $('#herroepen'); if (hr) hr.onclick = herroepen;
   const v = $('#vernieuw'); if (v) v.onclick = laad;
 }
+// ---------- herinnering in de agenda vóór een afschrijving ----------
+// Er is geen e-mailadres, dus wij kunnen niets sturen. De ouder zet zelf een afspraak in de eigen agenda:
+// het .ics-bestand wordt hier in de browser gemaakt en gaat nergens heen.
+const AGENDA_DAGEN = 2;
+function agendaKnop(soort, moment, bedragTekst) {
+  if (!moment || +new Date(moment) - AGENDA_DAGEN * 864e5 < Date.now()) return '';
+  const g = { soort, moment, bedrag: bedragTekst };
+  return `<p class="rij agenda"><button class="knop zacht klein" type="button" id="agendaKnop" data-agenda="${esc(JSON.stringify(g))}">Zet een herinnering in mijn agenda</button>
+    <span class="klein zacht">${AGENDA_DAGEN} dagen vóór ${soort === 'proef' ? 'het einde van de gratis week' : 'de verlenging'}. U ziet dan nog op tijd wat er gebeurt.</span></p>`;
+}
+const icsDatum = d => '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');   // de dag zoals de ouder hem ziet
+// regels langer dan 75 tekens vouwen (RFC 5545), anders lezen sommige agenda's ze niet goed
+const icsVouw = r => { const u = []; let s = r; while (s.length > 70) { u.push(s.slice(0, 70)); s = ' ' + s.slice(70); } return u.concat(s).join('\r\n'); };
+const icsTekst = s => String(s).replace(/\\/g, '\\\\').replace(/[;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+function agendaBestand({ soort, moment, bedrag }, nu = new Date()) {
+  const dag = new Date(+new Date(moment) - AGENDA_DAGEN * 864e5), volgende = new Date(+dag + 864e5);
+  const titel = soort === 'proef' ? 'Op Niveau: gratis week stopt over 2 dagen' : 'Op Niveau: jaarabonnement wordt over 2 dagen verlengd';
+  const tekst = (soort === 'proef'
+    ? `De gratis week loopt tot en met ${datum(moment)}. Daarna wordt ${bedrag || 'het bedrag van uw abonnement'} automatisch afgeschreven. Wilt u niet verder? Zeg dan vóór die datum op.`
+    : `Rond ${datum(moment)} wordt uw jaarabonnement verlengd${bedrag ? ` en ${bedrag} afgeschreven` : ''}. Wilt u niet verder? Zeg dan vóór die datum op.`)
+    + '\nInloggen met uw accountcode: https://op-niveau.nl/account.html';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Op Niveau//Herinnering//NL', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:opniveau-${soort}-${icsDatum(dag)}@op-niveau.nl`, `DTSTAMP:${nu.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${icsDatum(dag)}`, `DTEND;VALUE=DATE:${icsDatum(volgende)}`,
+    `SUMMARY:${icsTekst(titel)}`, `DESCRIPTION:${icsTekst(tekst)}`, 'URL:https://op-niveau.nl/account.html',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT9H', `DESCRIPTION:${icsTekst(titel)}`, 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].map(icsVouw).join('\r\n') + '\r\n';
+}
+function agendaBewaar(g) {
+  const url = URL.createObjectURL(new Blob([agendaBestand(g)], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'op-niveau-herinnering.ics';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  melding('Open het bestand om de herinnering in uw agenda te zetten.');
+}
+
 // ---------- cadeau inwisselen (ook voor wie al een account heeft) ----------
 function cadeauBlok() {
   const uitLink = (location.hash.match(/[#&]c=([A-Za-z0-9-]{12,20})/) || [])[1] || '';
