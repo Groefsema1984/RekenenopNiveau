@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'e341de3413';
+const BOUW = 'fa311a02e4';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -492,7 +492,7 @@ var OP_NIVEAU_SOCIAAL = [
 
 var OP_NIVEAU_WINKELS = {
   ios: '',       // https://apps.apple.com/nl/app/id6844096679 (in de EU zichtbaar na de controle van de handelaarsgegevens door Apple)
-  android: ''    // https://play.google.com/store/apps/details?id=nl.opniveau.app (na goedkeuring door Google)
+  android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app'
 };
 
 /* De knoppen als HTML, met de winkelknoppen erachter (als die er zijn). Elke link opent in een nieuw tabblad; de naam staat in aria-label en title. */
@@ -523,6 +523,8 @@ function winkelKnoppen() {
   var k = [];
   if (w.ios) k.push('<a class="on-winkel" href="' + w.ios + '" target="_blank" rel="noopener" aria-label="Download Op Niveau in de App Store (opent in een nieuw tabblad)"><small>Download in de</small><b>App Store</b></a>');
   if (w.android) k.push('<a class="on-winkel" href="' + w.android + '" target="_blank" rel="noopener" aria-label="Download Op Niveau in Google Play (opent in een nieuw tabblad)"><small>Ontdek het op</small><b>Google Play</b></a>');
+  // Staat alleen Google Play er al, dan houden we een plek vrij voor de App Store (geen link, alleen tekst).
+  if (w.android && !w.ios) k.unshift('<span class="on-winkel on-winkel-straks" aria-label="Binnenkort ook in de App Store"><small>Binnenkort in de</small><b>App Store</b></span>');
   if (k.length > 1 && /Android/.test(ua)) k.reverse();
   return k.length ? '<span class="on-winkels">' + k.join('') + '</span>' : '';
 }
@@ -537,6 +539,7 @@ function winkelKnoppen() {
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].outerHTML = sociaalKnoppen();
     el = document.querySelectorAll('[data-sociaal-kop]');
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) { el[i].innerHTML = sociaalKop(); el[i].classList.add('on-sociaal', 'on-sociaal-kop'); }
+    pasKop();
     el = document.querySelectorAll('[data-winkels]');
     for (i = 0; i < el.length; i++) if (!el[i].firstChild) el[i].innerHTML = winkels;
     if (!winkels) return;
@@ -544,6 +547,23 @@ function winkelKnoppen() {
     for (i = 0; i < el.length; i++) el[i].hidden = false;
     el = document.querySelectorAll('[data-zonder-winkels]');
     for (i = 0; i < el.length; i++) el[i].hidden = true;
+  }
+  /* Socials bovenin alleen als alles op één regel past: schuift de rechterkant naar een tweede regel
+     (breed lettertype, zoom, smal venster), dan verdwijnen ze daar en staan ze alleen onderaan. */
+  function pasKop() {
+    var el = document.querySelectorAll('[data-sociaal-kop]'), i, r, b;
+    for (i = 0; i < el.length; i++) {
+      el[i].style.display = '';
+      r = el[i].parentNode; b = r && r.parentNode;
+      if (!b || !el[i].offsetWidth) continue;
+      if (r.offsetTop > b.firstElementChild.offsetTop + 8 || b.scrollWidth > b.clientWidth + 1) el[i].style.display = 'none';
+    }
+  }
+  var wacht;
+  if (typeof window !== 'undefined') {
+    window.addEventListener('resize', function () { clearTimeout(wacht); wacht = setTimeout(pasKop, 100); });
+    window.addEventListener('load', pasKop);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pasKop);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vul); else vul();
 })();
