@@ -257,7 +257,7 @@ function aarde(id,x,y){ el(id,`<svg width="900" height="360" viewBox="0 0 900 36
 function aardeDraai(id,gr){ $(id+'-rond').style.transform=`rotate(${gr}deg)`; }
 
 // tijdbalk met tijdvakken (id-0, id-1, ...): [naam, breedte, kleur, jaartal-onder]
-function tijdbalk(id,stukken,x,y){ el(id,`<div style="display:flex;align-items:flex-start">${stukken.map((st,i)=>`<div style="display:flex;flex-direction:column;align-items:center"><div id="${id}-${i}" style="width:${st[1]}px;height:86px;background:${st[2]};border:3px solid #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 24px/1.15 Lexend;color:#0C1D48;padding:0 6px;box-sizing:border-box">${st[0]}</div><div style="font:600 22px Lexend;color:#5B6478;margin-top:8px;height:28px">${st[3]||''}</div></div>`).join('')}</div>`,x,y); }
+function tijdbalk(id,stukken,x,y){ el(id,`<div style="display:flex;align-items:flex-start">${stukken.map((st,i)=>`<div style="display:flex;flex-direction:column;align-items:center"><div id="${id}-${i}" style="width:${st[1]}px;height:104px;background:${st[2]};border:3px solid #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 18px/1.15 Lexend;color:#0C1D48;padding:0 6px;box-sizing:border-box">${st[0]}</div><div style="font:600 17px Lexend;color:#5B6478;margin-top:8px;height:28px;white-space:nowrap">${st[3]||''}</div></div>`).join('')}</div>`,x,y); }
 function tijdLicht(id,i){ const e=$(id+'-'+i); e.style.border='5px solid #0C1D48'; e.style.boxShadow='0 0 0 6px rgba(247,201,72,.7)'; }
 function einde(){ $('einde').style.display='flex'; }
 // afspelen: TIJDEN[i] = duur van zin i in seconden (uit de mp3), of een schatting

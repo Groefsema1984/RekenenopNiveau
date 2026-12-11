@@ -583,7 +583,7 @@ const FILMS = [
 { id: 'n5-waterkringloop', vak: 'nt', groep: 5, oefen: 'de waterkringloop', titel: 'De kringloop van water', stappen: [
   { zeg: 'Hoi! Vandaag leer je hoe water rondgaat op aarde.', doe: "titel('De waterkringloop','Groep 5')" },
   { zeg: 'De zon verwarmt het water in de zee. Een beetje water wordt waterdamp. Dat heet verdampen.', doe: "bord(); kring('k',[['🌊','zee'],['♨️','verdampen'],['☁️','wolken'],['🌧️','regen'],['🏞️','rivier']],640,330,175); kringStap('k',0); setTimeout(()=>kringStap('k',1),1500)" },
-  { zeg: 'Hoog in de lucht is het koud. De waterdamp wordt weer kleine druppeltjes. Zo ontstaan wolken.', doe: "kringStap('k',2)" },
+  { zeg: 'Hoog in de lucht is het koud. De waterdamp wordt weer kleine druppeltjes. Dat heet condenseren. Zo ontstaan wolken.', doe: "kringStap('k',2)" },
   { zeg: 'Worden de druppels te zwaar? Dan valt het water naar beneden als regen.', doe: "kringStap('k',3)" },
   { zeg: 'Het regenwater stroomt via rivieren weer naar de zee. En dan begint alles opnieuw.', doe: "kringStap('k',4); setTimeout(()=>{ $('k-b4').style.opacity=1 },1200)" },
   { zeg: 'Nu jij! Hoe heet het als water door de warmte van de zon waterdamp wordt?', doe: "", denk: true },
@@ -654,14 +654,14 @@ const FILMS = [
   { zeg: 'Hoi! Vandaag leer je over de eerste boeren en de hunebedden.', doe: "titel('Hunebedden','Groep 5')" },
   { zeg: 'Heel lang geleden waren mensen jagers en verzamelaars. Ze trokken rond en zochten eten.', doe: "bord(); keten('k',[['🏹','jagen'],['🫐','verzamelen'],['⛺','rondtrekken']],640,240)" },
   { zeg: 'Later gingen mensen op één plek wonen. Ze werden boeren. Ze hielden dieren en verbouwden graan.', doe: "keten('k',[['🏠','vaste plek'],['🐄','dieren'],['🌾','graan']],640,240)" },
-  { zeg: 'Zulke eerste boeren bouwden ongeveer vijfduizend jaar geleden de hunebedden. Ze gebruikten enorme stenen.', doe: "tijdbalk('t',[['prehistorie',150,'#E9D8A6','3000 v.Chr.'],['Romeinen',120,'#F4C7A1','0'],['middeleeuwen',220,'#BFD7EA','500'],['Gouden Eeuw',140,'#F7E08A','1600'],['fabrieken',140,'#C9C2E8','1800'],['oorlog',110,'#E8B4B4','1940'],['nu',100,'#BEE3C4','2000']],640,470); tijdLicht('t',0)" },
+  { zeg: 'Zulke eerste boeren bouwden ongeveer vijfduizend jaar geleden de hunebedden. Ze gebruikten enorme stenen.', doe: "tijdbalk('t',[['jagers en boeren',112,'#E9D8A6','tot 3000 v.Chr.'],['Grieken en Romeinen',112,'#F4C7A1','tot 500'],['monniken en ridders',112,'#BFD7EA','500'],['steden en staten',112,'#BFD7EA','1000'],['ontdekkers en her&shy;vormers',112,'#D5E8F0','1500'],['regenten en vorsten',112,'#F7E08A','1600'],['pruiken en revoluties',112,'#F2D3A0','1700'],['burgers en stoom&shy;machines',112,'#C9C2E8','1800'],['wereld&shy;oorlogen',112,'#E8B4B4','1900'],['televisie en computer',112,'#BEE3C4','1950']],640,470); tijdLicht('t',0)" },
   { zeg: 'Een hunebed was een graf. De meeste hunebedden in Nederland staan in Drenthe.', doe: "" },
   { zeg: 'Nu jij! Wie bouwden de hunebedden: de Romeinen of de eerste boeren?', doe: "weg('k')", denk: true },
   { zeg: 'De eerste boeren! Dat was lang voor de Romeinen.', doe: "tijdLicht('t',0)" },
 ]},
 { id: 'gs5-romeinen', vak: 'geschiedenis', groep: 5, oefen: 'de Romeinen', titel: 'De Romeinen in Nederland', stappen: [
   { zeg: 'Hoi! Vandaag leer je over de Romeinen in Nederland.', doe: "titel('De Romeinen','Groep 5')" },
-  { zeg: 'Ongeveer tweeduizend jaar geleden hadden de Romeinen een groot rijk. Hun hoofdstad was Rome.', doe: "bord(); tijdbalk('t',[['prehistorie',150,'#E9D8A6','3000 v.Chr.'],['Romeinen',120,'#F4C7A1','0'],['middeleeuwen',220,'#BFD7EA','500'],['Gouden Eeuw',140,'#F7E08A','1600'],['fabrieken',140,'#C9C2E8','1800'],['oorlog',110,'#E8B4B4','1940'],['nu',100,'#BEE3C4','2000']],640,470); tijdLicht('t',1)" },
+  { zeg: 'Ongeveer tweeduizend jaar geleden hadden de Romeinen een groot rijk. Hun hoofdstad was Rome.', doe: "bord(); tijdbalk('t',[['jagers en boeren',112,'#E9D8A6','tot 3000 v.Chr.'],['Grieken en Romeinen',112,'#F4C7A1','tot 500'],['monniken en ridders',112,'#BFD7EA','500'],['steden en staten',112,'#BFD7EA','1000'],['ontdekkers en her&shy;vormers',112,'#D5E8F0','1500'],['regenten en vorsten',112,'#F7E08A','1600'],['pruiken en revoluties',112,'#F2D3A0','1700'],['burgers en stoom&shy;machines',112,'#C9C2E8','1800'],['wereld&shy;oorlogen',112,'#E8B4B4','1900'],['televisie en computer',112,'#BEE3C4','1950']],640,470); tijdLicht('t',1)" },
   { zeg: 'De rivier de Rijn was de grens van hun rijk. Die grens heette de limes.', doe: "tekst('a','🏛️ Romeinse Rijk   |   Rijn = grens',640,140,48)" },
   { zeg: 'Langs de Rijn bouwden de Romeinen forten en wegen. Soldaten bewaakten daar de grens.', doe: "tekst('b','🛡️ forten     🛣️ wegen',640,280,48)" },
   { zeg: 'De Romeinen schreven veel op. Daarom weten we zoveel over hen.', doe: "" },
@@ -670,7 +670,7 @@ const FILMS = [
 ]},
 { id: 'gs6-middeleeuwen', vak: 'geschiedenis', groep: 6, oefen: 'de middeleeuwen', titel: 'De middeleeuwen', stappen: [
   { zeg: 'Hoi! Vandaag leer je over de middeleeuwen.', doe: "titel('De middeleeuwen','Groep 6')" },
-  { zeg: 'De middeleeuwen duurden ongeveer duizend jaar, van vijfhonderd tot vijftienhonderd.', doe: "bord(); tijdbalk('t',[['prehistorie',150,'#E9D8A6','3000 v.Chr.'],['Romeinen',120,'#F4C7A1','0'],['middeleeuwen',220,'#BFD7EA','500'],['Gouden Eeuw',140,'#F7E08A','1600'],['fabrieken',140,'#C9C2E8','1800'],['oorlog',110,'#E8B4B4','1940'],['nu',100,'#BEE3C4','2000']],640,470); tijdLicht('t',2)" },
+  { zeg: 'De middeleeuwen duurden ongeveer duizend jaar, van vijfhonderd tot vijftienhonderd.', doe: "bord(); tijdbalk('t',[['jagers en boeren',112,'#E9D8A6','tot 3000 v.Chr.'],['Grieken en Romeinen',112,'#F4C7A1','tot 500'],['monniken en ridders',112,'#BFD7EA','500'],['steden en staten',112,'#BFD7EA','1000'],['ontdekkers en her&shy;vormers',112,'#D5E8F0','1500'],['regenten en vorsten',112,'#F7E08A','1600'],['pruiken en revoluties',112,'#F2D3A0','1700'],['burgers en stoom&shy;machines',112,'#C9C2E8','1800'],['wereld&shy;oorlogen',112,'#E8B4B4','1900'],['televisie en computer',112,'#BEE3C4','1950']],640,470); tijdLicht('t',2); tijdLicht('t',3)" },
   { zeg: 'Er waren ridders en kastelen. Edelen hadden de macht over het land en de boeren.', doe: "keten('k',[['🏰','kasteel'],['🛡️','ridder'],['🧑‍🌾','boer']],640,220)" },
   { zeg: 'Later groeiden de steden. Daar woonden kooplieden en ambachtslieden. Ze kregen stadsrechten.', doe: "keten('k',[['🏘️','stad'],['⚖️','handel'],['🔨','ambacht']],640,220)" },
   { zeg: 'Nu jij! Hoe lang duurden de middeleeuwen ongeveer?', doe: "weg('k')", denk: true },
@@ -678,7 +678,7 @@ const FILMS = [
 ]},
 { id: 'gs6-gouden-eeuw', vak: 'geschiedenis', groep: 6, oefen: 'de Gouden Eeuw', titel: 'De Gouden Eeuw', stappen: [
   { zeg: 'Hoi! Vandaag leer je over de Gouden Eeuw.', doe: "titel('De Gouden Eeuw','Groep 6')" },
-  { zeg: 'De zeventiende eeuw noemen we de Gouden Eeuw. Nederland werd toen heel rijk door de handel.', doe: "bord(); tijdbalk('t',[['prehistorie',150,'#E9D8A6','3000 v.Chr.'],['Romeinen',120,'#F4C7A1','0'],['middeleeuwen',220,'#BFD7EA','500'],['Gouden Eeuw',140,'#F7E08A','1600'],['fabrieken',140,'#C9C2E8','1800'],['oorlog',110,'#E8B4B4','1940'],['nu',100,'#BEE3C4','2000']],640,470); tijdLicht('t',3)" },
+  { zeg: 'De zeventiende eeuw noemen we de Gouden Eeuw. Nederland werd toen heel rijk door de handel.', doe: "bord(); tijdbalk('t',[['jagers en boeren',112,'#E9D8A6','tot 3000 v.Chr.'],['Grieken en Romeinen',112,'#F4C7A1','tot 500'],['monniken en ridders',112,'#BFD7EA','500'],['steden en staten',112,'#BFD7EA','1000'],['ontdekkers en her&shy;vormers',112,'#D5E8F0','1500'],['regenten en vorsten',112,'#F7E08A','1600'],['pruiken en revoluties',112,'#F2D3A0','1700'],['burgers en stoom&shy;machines',112,'#C9C2E8','1800'],['wereld&shy;oorlogen',112,'#E8B4B4','1900'],['televisie en computer',112,'#BEE3C4','1950']],640,470); tijdLicht('t',5)" },
   { zeg: 'In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.', doe: "keten('k',[['⛵','schepen'],['🌏','Azië'],['🌶️','specerijen']],640,220)" },
   { zeg: 'Er waren ook schaduwkanten. Nederlanders handelden ook in mensen. Zij werden tot slaaf gemaakt.', doe: "" },
   { zeg: 'Nu jij! In welke eeuw was de Gouden Eeuw?', doe: "weg('k')", denk: true },
@@ -686,7 +686,7 @@ const FILMS = [
 ]},
 { id: 'gs7-fabrieken', vak: 'geschiedenis', groep: 7, oefen: 'de industriële revolutie', titel: 'De tijd van fabrieken', stappen: [
   { zeg: 'Hoi! Vandaag leer je over de tijd van fabrieken en machines.', doe: "titel('Fabrieken en machines','Groep 7')" },
-  { zeg: 'Eerst maakten mensen bijna alles met de hand. Toen kwam de stoommachine.', doe: "bord(); tijdbalk('t',[['prehistorie',150,'#E9D8A6','3000 v.Chr.'],['Romeinen',120,'#F4C7A1','0'],['middeleeuwen',220,'#BFD7EA','500'],['Gouden Eeuw',140,'#F7E08A','1600'],['fabrieken',140,'#C9C2E8','1800'],['oorlog',110,'#E8B4B4','1940'],['nu',100,'#BEE3C4','2000']],640,470); tijdLicht('t',4); keten('k',[['✋','met de hand'],['⚙️','stoommachine'],['🏭','fabriek']],640,220)" },
+  { zeg: 'Eerst maakten mensen bijna alles met de hand. Toen kwam de stoommachine.', doe: "bord(); tijdbalk('t',[['jagers en boeren',112,'#E9D8A6','tot 3000 v.Chr.'],['Grieken en Romeinen',112,'#F4C7A1','tot 500'],['monniken en ridders',112,'#BFD7EA','500'],['steden en staten',112,'#BFD7EA','1000'],['ontdekkers en her&shy;vormers',112,'#D5E8F0','1500'],['regenten en vorsten',112,'#F7E08A','1600'],['pruiken en revoluties',112,'#F2D3A0','1700'],['burgers en stoom&shy;machines',112,'#C9C2E8','1800'],['wereld&shy;oorlogen',112,'#E8B4B4','1900'],['televisie en computer',112,'#BEE3C4','1950']],640,470); tijdLicht('t',7); keten('k',[['✋','met de hand'],['⚙️','stoommachine'],['🏭','fabriek']],640,220)" },
   { zeg: 'Een stoommachine kon veel meer werk doen dan een mens. Er kwamen grote fabrieken en treinen.', doe: "" },
   { zeg: 'Ook kinderen werkten in fabrieken, lange dagen. In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.', doe: "tekst('s','1874: Kinderwetje van Van Houten',640,110,44)" },
   { zeg: 'Kinderen onder de twaalf jaar mochten daarna niet meer in fabrieken werken.', doe: "" },
@@ -695,7 +695,7 @@ const FILMS = [
 ]},
 { id: 'gs8-tweede-wereldoorlog', vak: 'geschiedenis', groep: 8, oefen: 'de Tweede Wereldoorlog', titel: 'De Tweede Wereldoorlog', stappen: [
   { zeg: 'Hoi! Vandaag leer je over de Tweede Wereldoorlog in Nederland.', doe: "titel('De Tweede Wereldoorlog','Groep 8')" },
-  { zeg: 'In negentienhonderdveertig viel Duitsland Nederland binnen. Vijf jaar lang was Nederland bezet.', doe: "bord(); tijdbalk('t',[['prehistorie',150,'#E9D8A6','3000 v.Chr.'],['Romeinen',120,'#F4C7A1','0'],['middeleeuwen',220,'#BFD7EA','500'],['Gouden Eeuw',140,'#F7E08A','1600'],['fabrieken',140,'#C9C2E8','1800'],['oorlog',110,'#E8B4B4','1940'],['nu',100,'#BEE3C4','2000']],640,470); tijdLicht('t',5); tekst('a','1940 – 1945: Nederland bezet',640,140,48)" },
+  { zeg: 'In negentienhonderdveertig viel Duitsland Nederland binnen. Vijf jaar lang was Nederland bezet.', doe: "bord(); tijdbalk('t',[['jagers en boeren',112,'#E9D8A6','tot 3000 v.Chr.'],['Grieken en Romeinen',112,'#F4C7A1','tot 500'],['monniken en ridders',112,'#BFD7EA','500'],['steden en staten',112,'#BFD7EA','1000'],['ontdekkers en her&shy;vormers',112,'#D5E8F0','1500'],['regenten en vorsten',112,'#F7E08A','1600'],['pruiken en revoluties',112,'#F2D3A0','1700'],['burgers en stoom&shy;machines',112,'#C9C2E8','1800'],['wereld&shy;oorlogen',112,'#E8B4B4','1900'],['televisie en computer',112,'#BEE3C4','1950']],640,470); tijdLicht('t',8); tekst('a','1940 – 1945: Nederland bezet',640,140,48)" },
   { zeg: 'Joodse mensen werden vervolgd. Veel van hen werden weggevoerd en vermoord.', doe: "" },
   { zeg: 'Sommige mensen doken onder. Anne Frank schreef in haar schuilplaats een dagboek. Dat wordt nu over de hele wereld gelezen.', doe: "tekst('b','📔 dagboek van Anne Frank',640,280,48)" },
   { zeg: 'Op vijf mei negentienhonderdvijfenveertig was Nederland weer vrij. Elk jaar vieren we dan Bevrijdingsdag.', doe: "tekst('b','5 mei: Bevrijdingsdag',640,280,48)" },
