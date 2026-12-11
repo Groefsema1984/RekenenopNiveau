@@ -701,6 +701,20 @@ async function koppelcode(deps, wie, d) {
 // Alleen plek-id's, een korte naam en een datum: geen namen van leerkrachten of scholen nodig.
 export const MAX_OVERHORINGEN = 40, MAX_OV_PLEKKEN = 400;
 const OV_GEBIEDEN = ['nl', 'eu', 'wereld'];
+// Controle van een overhoring (ook gebruikt voor de klaslijst met klascode): alleen plek-id's, een korte naam en een datum.
+export function schoonOverhoring(o, max) {
+  o = o && typeof o === 'object' ? o : {};
+  const naam = String(o.naam || '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Overhoring van school';
+  if (/[<>]/.test(naam)) throw new Fout('Gebruik geen tekens als < en > in de naam.');
+  const datum = String(o.datum || '');
+  if (datum && !/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(datum)) throw new Fout('Kies een geldige toetsdatum.');
+  if (!OV_GEBIEDEN.includes(o.gebied)) throw new Fout('Kies Nederland, Europa of de wereld.');
+  const items = Array.isArray(o.items) ? [...new Set(o.items.map(String))] : [];
+  if (!items.length) throw new Fout('Kies eerst de plekken die op het werkblad staan.');
+  if (items.length > max) throw new Fout(`Kies hooguit ${max} plekken.`);
+  if (!items.every(i => /^[a-z]+(:[A-Za-z0-9_.-]{1,60}){1,3}$/.test(i))) throw new Fout('Er zit een onbekende plek in de keuze.');
+  return { naam, datum, gebied: o.gebied, items };
+}
 async function overhoring(deps, wie, d) {
   const q = deps.db.q;
   const kind = (await q('select id from public.kinderen where id = $1 and ouder_id = $2', [String(d.kind || ''), wie.id]).catch(() => []))[0];
@@ -712,17 +726,8 @@ async function overhoring(deps, wie, d) {
     wis = String(d.wis || '');
     if (!/^[a-z0-9]{2,24}$/i.test(wis)) throw new Fout('Deze overhoring bestaat niet.', 404);
   } else {
-    const o = d.overhoring || {};
-    const naam = String(o.naam || '').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Overhoring van school';
-    if (/[<>]/.test(naam)) throw new Fout('Gebruik geen tekens als < en > in de naam.');
-    const datum = String(o.datum || '');
-    if (datum && !/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(datum)) throw new Fout('Kies een geldige toetsdatum.');
-    if (!OV_GEBIEDEN.includes(o.gebied)) throw new Fout('Kies Nederland, Europa of de wereld.');
-    const items = Array.isArray(o.items) ? [...new Set(o.items.map(String))] : [];
-    if (!items.length) throw new Fout('Kies eerst de plekken die op het werkblad staan.');
-    if (items.length > MAX_OV_PLEKKEN) throw new Fout(`Kies hooguit ${MAX_OV_PLEKKEN} plekken.`);
-    if (!items.every(i => /^[a-z]+(:[A-Za-z0-9_.-]{1,60}){1,3}$/.test(i))) throw new Fout('Er zit een onbekende plek in de keuze.');
-    nieuw = { id: 'o' + nu.toString(36) + Math.floor(Math.random() * 1296).toString(36), naam, datum, gebied: o.gebied, items, u: nu };
+    const { naam, datum, gebied, items } = schoonOverhoring(d.overhoring, MAX_OV_PLEKKEN);
+    nieuw = { id: 'o' + nu.toString(36) + Math.floor(Math.random() * 1296).toString(36), naam, datum, gebied, items, u: nu };
   }
   return deps.db.tx(async q => {
     const rij = (await q("select staat from public.voortgang where kind_id = $1 and app = 'topo' for update", [kind.id]))[0];
@@ -1153,5 +1158,52 @@ export function stemHandler(deps) {
     await deps.bewaarStem(pad, mp3);
     await q('insert into prive.stem (sleutel, taal, tekens) values ($1, $2, $3) on conflict (sleutel) do nothing', [sleutel, taal, t.length]);
     return { url: deps.stemUrl(pad) };
+  });
+}
+
+// ---------------------------------------------------------------------------
+// klaslijst: een leerkracht deelt de plekken van een overhoring met een klascode (Topo op Niveau)
+// ---------------------------------------------------------------------------
+// Zonder inloggen en zonder persoonsgegevens: alleen plek-id's, een titel en een datum. Op de server staat alleen de
+// hash van de code. De code heeft 6 tekens zonder 0/O en 1/I/L (31^6 ≈ 887 miljoen mogelijkheden); raden wordt
+// afgeremd per netwerk en in totaal, net als bij de schoolcodes.
+export const KLASLIJST = { DAGEN: 30, MAX_PLEKKEN: 200, MAKEN_PER_ADRES: 10, MAKEN_ALLE: 500, FOUT_PER_ADRES: 40, FOUT_ALLE: 600 };
+const KL_ALFABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export function nieuweKlascode(rnd = crypto.getRandomValues.bind(crypto)) {
+  const b = rnd(new Uint8Array(16)); let s = '';
+  for (let i = 0; s.length < 6; i++) { if (i >= b.length) return nieuweKlascode(rnd); if (b[i] < 248) s += KL_ALFABET[b[i] % 31]; }
+  return s;
+}
+export function normaliseerKlascode(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+export function klaslijstHandler(deps) {
+  return req => veilig(req, deps, async () => {
+    const d = await leesJson(req, 30_000);
+    const q = deps.db.q, adres = ip(req), nu = +deps.nu();
+    if (d.actie === 'lijst_maken') {
+      const l = schoonOverhoring(d.lijst, KLASLIJST.MAX_PLEKKEN);
+      await rem(q, 'klaslijst-maken:' + adres, KLASLIJST.MAKEN_PER_ADRES, 60);
+      await rem(q, 'klaslijst-maken:alle', KLASLIJST.MAKEN_ALLE, 60);
+      await q('delete from prive.klaslijsten where verloopt < $1', [new Date(nu).toISOString()]);
+      const verloopt = new Date(nu + KLASLIJST.DAGEN * 864e5);
+      for (let poging = 0; poging < 5; poging++) {
+        const code = nieuweKlascode(deps.rnd);
+        const r = await q(`insert into prive.klaslijsten(hash, titel, datum, gebied, items, verloopt) values ($1,$2,$3,$4,$5,$6)
+                           on conflict (hash) do nothing returning hash`, [await sha256(code), l.naam, l.datum, l.gebied, l.items, verloopt.toISOString()]);
+        if (r.length) return { code, verloopt: verloopt.toISOString() };
+      }
+      throw new Error('Geen vrije klascode gevonden');
+    }
+    if (d.actie === 'lijst_ophalen') {
+      await remVol(q, 'klaslijst-fout:' + adres, KLASLIJST.FOUT_PER_ADRES, 15);
+      await remVol(q, 'klaslijst-fout:alle', KLASLIJST.FOUT_ALLE, 15);
+      const code = normaliseerKlascode(d.code);
+      const rij = /^[A-Z2-9]{6}$/.test(code) ? (await q('select titel, datum, gebied, items, verloopt from prive.klaslijsten where hash = $1 and verloopt > $2', [await sha256(code), new Date(nu).toISOString()]))[0] : null;
+      if (!rij) {
+        await noteer(q, 'klaslijst-fout:' + adres); await noteer(q, 'klaslijst-fout:alle');
+        throw new Fout('Deze klascode klopt niet of is verlopen. Vraag je juf of meester om de code.', 404);
+      }
+      return { lijst: { code, naam: rij.titel, datum: rij.datum, gebied: rij.gebied, items: rij.items, verloopt: new Date(rij.verloopt).toISOString() } };
+    }
+    throw new Fout('Onbekende actie');
   });
 }
