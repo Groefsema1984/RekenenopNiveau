@@ -1,0 +1,19 @@
+# Elke ochtend een rooktest op de echte server (scholen, klascode, voorleesstem). Zonder geheimen en zonder
+# testgegevens: er wordt niets aangemaakt of gewijzigd. Mislukt hij, dan stuurt GitHub de eigenaar een melding.
+name: rooktest
+on:
+  schedule:
+    - cron: '40 5 * * *'   # 6:40/7:40 Nederlandse tijd, vóór schooltijd
+  workflow_dispatch:
+  pull_request:
+    paths: ['tools/rooktest-server.mjs', '.github/workflows/rooktest.yml']
+permissions:
+  contents: read
+jobs:
+  rooktest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/rooktest-server.mjs
