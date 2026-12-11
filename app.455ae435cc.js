@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'ac5c0d3eb5';
+const BOUW = '455ae435cc';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -834,7 +834,7 @@ function leeropdrachtHtml(it){
     const stp=ld.stappen&&ld.antw?`<ol class="stappen">${ld.stappen(ex.v).map(s=>`<li>${String(s[0]).replace(/\{\?\}/,s[1]!=null?antwTekst(ld,ex.v,s[1]):'')}</li>`).join('')}</ol>`:'';
     vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div>${ex.fig?`<div class="figuur">${ex.fig}</div>`:''}${stp}${goed?`<p><b>Het antwoord is ${goed}.</b></p>`:''}`;
   }catch(e){ vb='' }
-  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}</div><p class="eyebrow">Nu jij!</p>`;
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
 const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invulsom',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',tabel:'Verhoudingstabel',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',
   kleur:'Kleur in het model',tiklijn:'Tik op de getallenlijn',kies2:'Denkvraag: kies er twee',nietbij:'Denkvraag: wat hoort er niet bij?',vergelijk:'Denkvraag: zonder uitrekenen',cijfer:'Stap voor stap onder elkaar'};
@@ -5941,6 +5941,7 @@ home(){
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
       ${planningKaart()}
+      <div id="filmKaart">${typeof filmKaartHtml==='function'?filmKaartHtml():''}</div>
       <div class="kaart"><h3 class="kaartkop">Jouw rekentoets</h3>${toets}</div>
       <div class="kaart"><h3 class="kaartkop">Foutenbank</h3><p class="klein" style="margin:0 0 10px">${open?`${open} onderdelen staan nog open${zf?`, waarvan ${zf} "Zeker én fout"`:''}.`:'Je foutenbank is leeg. Netjes!'}</p><button class="knop zacht klein vol" onclick="go('fouten')">Bekijk foutenbank</button></div>
       <div class="kaart"><h3 class="kaartkop">Badges</h3><div class="badges">${BADGES.map(b=>`<span class="${S.badges.includes(b.id)?'':'nee'}" title="${esc(b.naam+': '+b.uit)}">${b.e}</span>`).join('')}</div></div>
@@ -6025,7 +6026,7 @@ function toonItem(it){ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActi
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;
-  const label = it.bron==='spiegel'?'Spiegelvraag · zelfde denkstap, andere getallen':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
+  const label = it.bron==='spiegel'?'Spiegelvraag · zelfde denkstap, andere getallen':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='film'?'Na het filmpje · probeer het zelf':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const rm = it.rm?`<button class="rmknop" onclick="toonRekenmachine()" title="Rekenmachine">🧮 Rekenmachine</button>`:`<span class="rmknop dicht" title="Rekenmachine niet toegestaan">🧮 Uit het hoofd of op kladpapier</span>`;
   const tk = tafelkaartKnop(it);
@@ -6138,7 +6139,7 @@ function toonFeedback(it,res){
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${it.vorm!=='sab'&&it.vorm!=='faded1'?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${zf}${ordegrootteTip(it,res)}${herhaalInfo(it,res)}</div>
-      <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+      <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1';
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel'){   // frustratie-noodrem: niet nog een keer dezelfde denkstap, eerst weer succes
@@ -6209,7 +6210,7 @@ function start(){
   if(!S||!S.naam) return go(location.hash==='#inloggen'||location.hash==='#school'?'inloggen':'welkom');
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
-  go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500);
+  go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500); setTimeout(()=>{ try{ filmsLaden() }catch(e){} },1200);
 }
 
 // Rustige modus (dyscalculie, dyslexie, prikkelgevoelig): meer ruimte, rustiger beeld, geen bewegingen, 50% extra tijd bij oefentoetsen.
@@ -8412,6 +8413,103 @@ eindeToets=function(){
    ${Object.keys(perRef).length?`<div style="text-align:left;margin:16px auto;max-width:420px"><span class="eyebrow">Per referentieniveau</span>${Object.entries(perRef).map(([r,x])=>`<div class="minirij"><span>${r}</span>${balk(x,'var(--knop)')}<b>${x}%</b></div>`).join('')}<p class="zacht klein">${perRef['1S']>=REF_GRENS?'Je beheerst 1F en zit op 1S-niveau.':perRef['1F']>=REF_GRENS?'Je beheerst 1F. Voor 1S valt nog wat te winnen.':'Oefen eerst verder op 1F-niveau.'} Dit is een indicatie: de echte doorstroomtoets maakt geen grens bekend, wij rekenen met ${REF_GRENS}% goed.</p></div>`:''}
    <p class="zacht">${SES.antw.length} opgaven in ${t.duurMin} minuten.</p>
    <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:''}<button class="knop zacht" onclick="go('oefentoets')">Naar oefentoetsen</button></div></div></div>`});
+};
+
+// ===== Uitlegfilmpjes =====
+// De filmpjes staan op op-niveau.nl/uitleg/films (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
+// koppeling.json per vak: film-id -> lijst leerdoel-id's. Lukt het laden niet (offline, nog niet live), dan is er
+// gewoon geen filmknop. Wat het kind bekeken heeft, blijft alleen op dit apparaat (localStorage, nooit naar de server).
+// Adaptief: na 2 fouten op hetzelfde leerdoel in één sessie een kaartje met één zin uitleg en "Bekijk de uitleg"
+// (nooit verplicht, hoogstens 1x per dag per leerdoel). Na het filmpje: een makkelijkere vraag van hetzelfde leerdoel.
+const FILM_BASIS='https://op-niveau.nl/uitleg/films/', FILM_VAK='rekenen', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
+let FILMS=null;   // null = nog niet geladen, false = niet beschikbaar, anders {lijst,perLd,perId}
+function filmsLaden(){
+  if(FILMS!==null||filmsLaden.bezig||typeof fetch!=='function') return; filmsLaden.bezig=true;
+  const haal=f=>fetch(FILM_BASIS+f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+  Promise.all([haal('films.json'),haal('koppeling.json')]).then(([lijst,kop])=>{
+    const k=(kop&&kop[FILM_VAK])||{}, perLd={}, perId={};
+    const eigen=(Array.isArray(lijst)?lijst:[]).filter(f=>f&&f.vak===FILM_VAK&&/^[a-z0-9-]+$/.test(f.id||'')&&f.titel);
+    eigen.forEach(f=>{ perId[f.id]=f; (Array.isArray(k[f.id])?k[f.id]:[]).forEach(ld=>{ if(LD[ld]) (perLd[ld]=perLd[ld]||[]).push(f) }) });
+    FILMS=eigen.length?{lijst:eigen,perLd,perId}:false;
+  }).catch(()=>{ FILMS=false }).finally(()=>{ filmsLaden.bezig=false; filmKaartVullen(); if(scherm==='films') go('films') });
+}
+const filmLocal=()=>{ try{ return JSON.parse(localStorage.getItem(FILM_SLEUTEL))||{} }catch(e){ return {} } };
+function filmLocalZet(f){ const d=filmLocal(); f(d); try{ localStorage.setItem(FILM_SLEUTEL,JSON.stringify(d)) }catch(e){} }
+const filmDag=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const filmUrl=(f,ext)=>FILM_BASIS+FILM_VAK+'/'+f.id+ext;
+const filmGroep=niv=>(niv||1)+2;   // niveau 1 = groep 3
+// bij meer films voor één leerdoel: de film waarvan de groep het dichtst bij het niveau van het leerdoel ligt
+function filmVoorLd(ld){
+  const l=FILMS&&FILMS.perLd[ld]; if(!l||!l.length||!LD[ld]) return null; const g=filmGroep(LD[ld].niv);
+  return l.slice().sort((a,b)=>Math.abs(a.groep-g)-Math.abs(b.groep-g)||a.groep-b.groep)[0];
+}
+// één zin uitleg: de eerste zin van de uitleg van het leerdoel, zonder opmaak
+function filmZin(ld){
+  const t=String((LD[ld]&&LD[ld].uitleg)||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  const m=t.match(/^.{10,160}?[.!?](\s|$)/); return m?m[0].trim():t.length<=160?t:'';
+}
+// kaartje in de feedback bij een fout antwoord (ui.js toonFeedback)
+function filmNaFout(it){
+  if(!it||!FILMS||typeof SES==='undefined'||!SES||it.bron==='voorbeeld') return '';
+  SES.ldFout=SES.ldFout||{}; const n=SES.ldFout[it.ld]=(SES.ldFout[it.ld]||0)+1;
+  if(n<FILM_FOUTEN) return ''; const f=filmVoorLd(it.ld); if(!f) return '';
+  const d=filmLocal(); if(d.a&&d.a[it.ld]===filmDag()) return '';
+  filmLocalZet(x=>{ x.a=Object.assign({},x.a,{[it.ld]:filmDag()}) });
+  const zin=filmZin(it.ld);
+  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p><button class="knop zacht klein" type="button" onclick="filmOpen('${f.id}','${it.ld}')">▶ Bekijk de uitleg</button></div>`;
+}
+// knop bij de leeropdracht van een nieuw leerdoel (vraag.js leeropdrachtHtml)
+function filmBijNieuw(ld){
+  const f=filmVoorLd(ld); if(!f) return '';
+  return `<p><button class="knop zacht klein" type="button" onclick="filmOpen('${f.id}')">▶ Bekijk ook het uitlegfilmpje</button></p>`;
+}
+function filmOpen(id,ld){
+  const f=FILMS&&FILMS.perId[id]; if(!f) return;
+  try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
+  filmSluit(); const terug=document.activeElement;
+  const probeer=ld&&LD[ld]&&scherm==='quiz'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen';
+  const laag=document.createElement('div'); laag.className='filmlaag'; laag.id='filmLaag';
+  laag.setAttribute('role','dialog'); laag.setAttribute('aria-modal','true'); laag.setAttribute('aria-label',f.titel);
+  laag.innerHTML=`<div class="filmvak"><h2>${esc(f.titel)}</h2>
+    <video controls playsinline preload="metadata" crossorigin="anonymous" poster="${filmUrl(f,'-poster.jpg')}"><source src="${filmUrl(f,'.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f,'.vtt')}" default></video>
+    <div class="knoppen">${probeer?`<button class="knop" type="button" onclick="filmProbeer('${ld}')">Probeer er nu zelf een →</button>`:''}<button class="knop zacht" type="button" onclick="filmSluit()">Sluiten</button></div></div>`;
+  laag.addEventListener('click',e=>{ if(e.target===laag) filmSluit() });
+  laag._terug=terug; document.body.appendChild(laag); document.body.classList.add('filmopen');
+  const v=laag.querySelector('video'); v.addEventListener('play',()=>filmLocalZet(x=>{ x.b=Object.assign({},x.b,{[id]:1}) }),{once:true});
+  try{ v.focus() }catch(e){}
+}
+function filmSluit(){
+  const l=document.getElementById('filmLaag'); if(!l) return;
+  try{ l.querySelector('video').pause() }catch(e){}
+  l.remove(); document.body.classList.remove('filmopen'); try{ l._terug&&l._terug.focus() }catch(e){}
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('filmLaag')) filmSluit() });
+// na het filmpje: een makkelijkere vraag van hetzelfde leerdoel (invulsom met de stappen, als het leerdoel die heeft)
+function filmProbeer(ld){
+  filmSluit(); let it; try{ it=maakItem(ld,{trede:2,bron:'film'}) }catch(e){ return }
+  Q={it,keuze:null,klaar:false}; go('quiz');
+}
+// kaart op het beginscherm (gevuld zodra de lijst geladen is)
+function filmKaartHtml(){
+  if(!FILMS) return '';
+  const g=filmGroep(S&&S.niv), n=FILMS.lijst.filter(f=>f.groep===g).length;
+  return `<div class="kaart"><h3 class="kaartkop">Uitlegfilmpjes</h3><p class="klein" style="margin:0 0 10px">${n?`${n} filmpjes bij jouw niveau.`:'Korte filmpjes die stap voor stap uitleggen hoe het werkt.'}</p><button class="knop zacht klein vol" onclick="go('films')">Bekijk de uitlegfilmpjes</button></div>`;
+}
+function filmKaartVullen(){ const el=document.getElementById('filmKaart'); if(el) el.innerHTML=filmKaartHtml() }
+// de uitlegbibliotheek: filmpjes van het eigen niveau bovenaan, de rest per groep om door te bladeren
+SCHERMEN.films=function(){
+  const kop=`<section class="foto paginakop" style="${foto('fouten')};border-radius:0;min-height:180px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Uitlegfilmpjes</span><h1>Kijk hoe het werkt</h1></div></section>`;
+  if(FILMS===null){ filmsLaden(); return kop+`<div class="wrap smal"><div class="kaart"><p>Even laden…</p></div></div>` }
+  if(!FILMS) return kop+`<div class="wrap smal"><div class="kaart"><p>De filmpjes zijn nu niet te laden. Probeer het later nog eens.</p><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
+  const b=filmLocal().b||{}, g=filmGroep(S&&S.niv);
+  const tegel=f=>`<button class="filmtegel" type="button" onclick="filmOpen('${f.id}')"><img src="${filmUrl(f,'-poster.jpg')}" alt="" loading="lazy"><span><b>${esc(f.titel)}</b>${b[f.id]?'<small>✓ bekeken</small>':''}</span></button>`;
+  const groepen=[...new Set(FILMS.lijst.map(f=>f.groep))].sort((x,y)=>Math.abs(x-g)-Math.abs(y-g)||x-y);
+  const naam=x=>x<=8?'groep '+x:'klas '+(x-8);
+  const blok=x=>{ const l=FILMS.lijst.filter(f=>f.groep===x); return `<div class="filmrij">${l.map(tegel).join('')}</div>` };
+  const eigen=groepen[0];
+  return kop+`<div class="wrap smal"><div class="kaart"><h3 class="kaartkop">${eigen===g?'Bij jouw niveau':'Het dichtst bij jouw niveau'} <span class="zacht">(${naam(eigen)})</span></h3>${blok(eigen)}</div>
+    ${groepen.slice(1).map(x=>`<details class="kaart"><summary class="kaartkop">${naam(x)}</summary>${blok(x)}</details>`).join('')}
+    <p><button class="knop zacht" onclick="go('home')">Terug</button></p></div>${VOET()}`;
 };
 
 // ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere getallen) met rapportage =====
