@@ -165,7 +165,8 @@ export function schoolHandler(deps) {
 // ---------------------------------------------------------------------------
 // Leerling
 // ---------------------------------------------------------------------------
-function schoolOpen(s, deps) { return !s.eind || String(s.eind instanceof Date ? s.eind.toISOString().slice(0, 10) : s.eind).slice(0, 10) >= vandaagNL(deps.nu()); }
+const dagVan = x => x ? String(x instanceof Date ? x.toISOString().slice(0, 10) : x).slice(0, 10) : '';
+function schoolOpen(s, deps) { return !s.eind || dagVan(s.eind) >= vandaagNL(deps.nu()); }
 async function instVan(q, klas, app) {
   return klasInst(((await q('select inst from public.klas_instellingen where klas_id = $1 and app = $2', [klas, app]))[0] || {}).inst);
 }
@@ -691,10 +692,12 @@ async function schoolWijzigen(ctx, d) {
 }
 async function schoolWissen(ctx, d) {
   await platformBeheer(ctx);
-  const s = (await ctx.q('select id, naam from public.scholen where id = $1', [uuid(d.school, 'school')]))[0];
+  const s = (await ctx.q('select id, naam, bestuur_id from public.scholen where id = $1', [uuid(d.school, 'school')]))[0];
   if (!s) throw new Fout('Onbekende school', 404);
   if (d.bevestig !== s.naam) throw new Fout('Typ de naam van de school om te bevestigen. Alles van deze school wordt gewist.');
   await ctx.q('delete from public.scholen where id = $1', [s.id]);
+  // was dit de laatste school van het bestuur, dan gaat het bestuur (met zijn bestuurscode) ook weg
+  if (s.bestuur_id) await ctx.q('delete from public.besturen b where b.id = $1 and not exists (select 1 from public.scholen where bestuur_id = b.id)', [s.bestuur_id]);
   await logS(ctx.q, s.id, ctx.wie.id, 'school_gewist', { naam: s.naam });
   return {};
 }
@@ -735,7 +738,7 @@ async function codeActie(ctx, d) {
   const docent = ctx.code.soort === 'docent';
   switch (d.actie) {
     case 'ik':           return { school: { id: s.id, naam: s.naam, prefix: s.prefix || '' }, rol: ctx.code.soort, apps: s.apps };
-    case 'overzicht':    return Object.assign(await overzicht(ctx, d), { pilot: { prefix: s.prefix || '', school: s.naam, eind: s.eind ? String(s.eind instanceof Date ? s.eind.toISOString().slice(0, 10) : s.eind).slice(0, 10) : '' }, rol: ctx.code.soort });
+    case 'overzicht':    return Object.assign(await overzicht(ctx, d), { pilot: { prefix: s.prefix || '', school: s.naam, eind: dagVan(s.eind), wissen_op: dagVan(s.wissen_op) }, rol: ctx.code.soort });
     case 'leerling':     return leerlingDetail(ctx, d);
     case 'analyse':      return analyse(ctx, d);
     case 'effect':       return effect(ctx, d);
@@ -933,6 +936,8 @@ async function kwaliteit(ctx, s) {
   const denkfouten = Object.values(per).sort((a, b) => b.aantal - a.aantal).slice(0, 8)
     .map(t => ({ naam: t.naam, aantal: t.aantal, groepen: Object.keys(t.groepen).sort((a, b) => t.groepen[b] - t.groepen[a]).slice(0, 4) }));
   delete k._ids; delete k._naam;
+  // wisdatum: het dashboard waarschuwt de schoolleiding op tijd, zodat ze eerst kan downloaden
+  Object.assign(k.school, { eind: dagVan(s.eind), wissen_op: dagVan(s.wissen_op) });
   await logS(ctx.q, s.id, null, 'kwaliteit_bekeken', { app: ctx.app });
   return Object.assign(k, { denkfouten, rol: 'kwaliteit', sv: 1 });
 }
