@@ -83,12 +83,29 @@ async function ijkOpslaan(){
 function rNummerVan(id){ const l=((DOC.data&&DOC.data.leerlingen)||[]).find(x=>x['Leerling-ID']===id); if(!l) return null;
   return l.Nummer!=null&&l.Nummer!==''?+l.Nummer:+String(l['Leerling-ID']).replace(/\D/g,'').slice(-2)||null }
 function rKlasVan(id){ const l=((DOC.data&&DOC.data.leerlingen)||[]).find(x=>x['Leerling-ID']===id); return l?l.Klas:null }
-function rGroepje(k){
+function rGroepje(k,bron){
   // denkfouten van de laatste weken (alleen Rekenen meet die nu), beperkt tot de leerlingen van deze groep
-  const m=((DOC.data&&DOC.data.topmisc)||[]).map(t=>Object.assign({},t,{wie:(t.wie||[]).filter(w=>rKlasVan(w.id)===k)})).filter(t=>t.wie.length>=2);
+  const m=(bron||(DOC.data&&DOC.data.topmisc)||[]).map(t=>Object.assign({},t,{wie:(t.wie||[]).filter(w=>rKlasVan(w.id)===k)})).filter(t=>t.wie.length>=2);
   if(!m.length) return null;
   const beste=m.find(t=>t.wie.length>=3&&t.wie.length<=6)||m[0];
-  return {naam:beste.naam,nummers:beste.wie.slice(0,6).map(w=>rNummerVan(w.id)).filter(n=>n!=null).sort((a,b)=>a-b),meer:Math.max(0,beste.wie.length-6),tip:typeof misTip==='function'?misTip(beste.naam):'',kd:rKdDenkfout(beste)} }
+  return {naam:beste.naam,ids:beste.wie.slice(0,6).map(w=>w.id),nummers:beste.wie.slice(0,6).map(w=>rNummerVan(w.id)).filter(n=>n!=null).sort((a,b)=>a-b),meer:Math.max(0,beste.wie.length-6),tip:typeof misTip==='function'?misTip(beste.naam):'',kd:rKdDenkfout(beste)} }
+// "Werkte het?": het groepje dat vorige week uit de denkfouten volgde, en hoeveel van die leerlingen de fout deze week nog maakten.
+// Alleen voor de lopende week (de server geeft de denkfouten van vorige week en deze week). Geen opslag nodig: het voorstel is
+// steeds opnieuw uit dezelfde gegevens af te leiden.
+function rWerkteHet(k,ll,wk){
+  const w=DOC.data&&DOC.data.topmiscWeken; if(!w||w.week!==wk) return null;
+  const gr=rGroepje(k,w.vorige); if(!gr||!gr.ids.length) return null;
+  const nu=(w.deze||[]).find(t=>t.naam===gr.naam), nog=new Set(nu?(nu.wie||[]).map(x=>x.id):[]);
+  const vorig=rPlus(wk,-1), oefende=id=>{ const nr=rNummerVan(id), l=ll.find(x=>x.nummer===nr&&x.klas===k); return l?rOefendagen(l,wk)-rOefendagen(l,vorig)>0:null };
+  const r=gr.ids.map(id=>({nr:rNummerVan(id),nog:nog.has(id),oef:oefende(id)})).filter(x=>x.nr!=null).sort((a,b)=>a.nr-b.nr);
+  return {naam:gr.naam,alle:r,nog:r.filter(x=>x.nog),stil:r.filter(x=>!x.nog&&x.oef===false)} }
+function rWerkteHetHtml(k,ll,wk){
+  const w=rWerkteHet(k,ll,wk); if(!w) return '';
+  const n=w.alle.length, m=w.nog.length;
+  return `<p class="rwerkte"><b>Werkte het?</b> Vorige week was het voorstel: leerlingnummers ${w.alle.map(x=>x.nr).join(', ')} · denkfout <b>${esc(w.naam)}</b>. `+
+    (m?`Deze week ${m===1?'maakte':'maakten'} ${m} van de ${n} deze fout nog (${w.nog.map(x=>x.nr).join(', ')}).`:`Deze week maakte geen van de ${n} deze fout meer.`)+
+    (w.stil.length?` Let op: ${w.stil.map(x=>x.nr).join(', ')} ${w.stil.length===1?'heeft':'hebben'} deze week niet geoefend, dus daar zegt het nog niets over.`:'')+
+    ` Of het aan de instructie lag, kunt u zelf het best beoordelen.</p>` }
 function rSterk(ll,van,tot){
   const g=ll.map(l=>({l,g:rWaarde(l,tot,'alg')!=null&&rWaarde(l,van,'alg')!=null?rWaarde(l,tot,'alg')-rWaarde(l,van,'alg'):null})).filter(x=>x.g!=null);
   if(!g.length) return []; const s=g.map(x=>x.g).sort((a,b)=>a-b), med=s[Math.floor(s.length/2)];
@@ -122,7 +139,7 @@ function rActieHtml(k,ll,van,tot){
   const gr=rGroepje(k), sterk=rSterk(ll,van,tot), verw=grVerwacht(k);
   const onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,tot,id); return w!=null&&w<verw }).length>=2);
   const zwak=!gr&&onder.length?onder.filter(l=>!sterk.includes(l)).slice(0,6):[];
-  return `<div class="kaart ractie"><h3>Actie voor deze week</h3>
+  return `<div class="kaart ractie"><h3>Actie voor deze week</h3>${rWerkteHetHtml(k,ll,tot)}
     ${gr?`<p><b>Instructiegroepje:</b> leerlingnummers ${gr.nummers.join(', ')}${gr.meer?` en nog ${gr.meer}`:''} · denkfout <b>${esc(gr.naam)}</b> (Rekenen${gr.kd&&gr.kd.length?', kerndoel '+gr.kd.join(', '):''}).</p>${gr.tip?`<p class="klein">Tip: ${esc(gr.tip)}</p>`:''}`
       :zwak.length?`<p><b>Extra instructie:</b> leerlingnummers ${zwak.map(l=>l.nummer).join(', ')}. Ze zitten in twee of meer vakken onder groepsniveau en groeien niet sneller dan de groep.</p>`
       :'<p>Geen groepje nodig: er is geen denkfout die bij meerdere leerlingen terugkomt.</p>'}

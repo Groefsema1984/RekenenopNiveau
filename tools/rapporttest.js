@@ -26,6 +26,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(!(await p.locator('.rapportblad').textContent()).includes('Groep 5 nr'),'weekrapport zonder namen');
   const actie=await p.locator('.rapportblad .ractie').textContent();
   ok(/Instructiegroepje: leerlingnummers \d/.test(actie)&&/denkfout/.test(actie),'weekrapport: actie voor deze week met instructiegroepje (nummers + denkfout)');
+  ok(/Werkte het\? Vorige week was het voorstel: leerlingnummers \d/.test(actie)&&/(maakten? \d+ van de \d+|geen van de \d+)/.test(actie),'weekrapport: werkte het (groepje van vorige week en hoeveel de fout nog maakten)');
+  ok(await p.evaluate(()=>{ const o=DOC.data.topmiscWeken; DOC.data.topmiscWeken=Object.assign({},o,{week:'2020-01-06'}); const h=rActieHtml(DOC.dossier.klassen[0],DOC.dossier.leerlingen.filter(l=>l.klas===DOC.dossier.klassen[0]),rPlus(rNuWeek(),-1),rNuWeek()); DOC.data.topmiscWeken=o; return !/Werkte het/.test(h) }),'werkte het alleen als de serverweek klopt');
   ok(await p.evaluate(()=>{ const ll=DOC.dossier.leerlingen.filter(l=>l.klas==='groep 5'), s=rSterk(ll,rPlus(rNuWeek(),-1),rNuWeek()); return s.length>0&&s.length<=6 }),'sterke groei: hooguit zes leerlingen met een plusje');
   ok(await p.evaluate(()=>{ const g=rGroepje('groep 5'); return !g||g.nummers.every(n=>DOC.dossier.leerlingen.some(l=>l.klas==='groep 5'&&l.nummer===n)) }),'instructiegroepje bevat alleen leerlingen van die groep');
   await p.evaluate(()=>{ DOC.klas=''; rapportOpen('week',rNuWeek()) });

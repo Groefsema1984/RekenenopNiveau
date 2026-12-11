@@ -9,7 +9,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { APPS } from '../supabase/functions/_shared/regels.js';
-import { ITEM, statsSql, meldSql, beoordeelSjabloon } from '../supabase/functions/_shared/kwaliteit.js';
+import { ITEM, statsSql, meldSql, vraagSql, keuzeSql, beoordeelSjabloon, verwarrendeAfleiders } from '../supabase/functions/_shared/kwaliteit.js';
 
 const NAAM = { rekenen: 'Rekenen', taal: 'Taal', engels: 'Engels', geschiedenis: 'Geschiedenis', burgerschap: 'Burgerschap', natuur: 'Natuur & Techniek', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', woordjes: 'Woordjes' };
 const REPO = { rekenen: 'rekentrainer', taal: 'taalopniveua', engels: 'engelsopniveau', geschiedenis: 'geschiedenisopniveau', burgerschap: 'burgerschapopniveau', natuur: 'natuurentechniekopniveau', topo: 'topoopniveau', verkeer: 'verkeeropniveau', typen: 'typenopniveau', woordjes: 'woordjesopniveau' };
@@ -18,17 +18,22 @@ const cel = s => String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\s+/g
 
 // data: { app: { stats: [...], meldingen: [...] } } → Markdown
 export function maakRapport(data, maand) {
-  const uit = [`# Maandrapport twijfelvragen ${maand}`, '',
+  const uit = [`# Maandrapport vraagkwaliteit ${maand}`, '',
     `Gemelde vragen staan automatisch uit zodra ${ITEM.MELD_KINDEREN} of meer kinderen dezelfde vraag melden. Opgavesjablonen staan uit als de cijfers slecht zijn (minstens ${ITEM.MIN} pogingen). Werkwijze: KWALITEIT.md, punt 5. Bij elke vraag: nakijken met de nakijklijst, dan vervangen door een betere, of als hij klopt vrijgeven (VRIJGEGEVEN in src/kwaliteit.js).`, ''];
   let totaal = 0;
   for (const app of Object.keys(data)) {
-    const { stats = [], meldingen = [] } = data[app];
+    const { stats = [], meldingen = [], vragen = [], keuzes = [] } = data[app];
     const oordelen = stats.map(r => ({ sj: r.sj, ...beoordeelSjabloon(r) }));
     const blok = oordelen.filter(o => o.status === 'blok');
     const twijfel = oordelen.filter(o => o.status === 'actief' && o.n >= ITEM.MIN && o.p < 40).sort((a, b) => a.p - b.p).slice(0, 10);
     const meld = meldingen.slice().sort((a, b) => b.kinderen - a.kinderen || b.n - a.n);
-    if (!blok.length && !twijfel.length && !meld.length) continue;
-    totaal += blok.length + meld.length;
+    // per losse vraag (vc): uitgezet door de cijfers, en heel makkelijk (meer dan 97% goed, ook bij zwakke leerlingen)
+    const vOordeel = vragen.map(r => ({ vc: r.vc, sj: r.sj, vt: r.vt, ...beoordeelSjabloon(r) }));
+    const vBlok = vOordeel.filter(o => o.status === 'blok');
+    const vMakkelijk = vOordeel.filter(o => o.status === 'actief' && o.n >= ITEM.MIN && o.p > 97).sort((a, b) => b.n - a.n).slice(0, 15);
+    const afleiders = verwarrendeAfleiders(keuzes, vragen).slice(0, 20);
+    if (!blok.length && !twijfel.length && !meld.length && !vBlok.length && !vMakkelijk.length && !afleiders.length) continue;
+    totaal += blok.length + meld.length + vBlok.length + afleiders.length;
     uit.push(`## ${NAAM[app] || app} (repo ${REPO[app] || '?'})`, '');
     if (meld.length) {
       uit.push(`### Gemelde vragen (${meld.length})`, '', '| Status | Kinderen | Meldingen | Redenen | Opgave | Vraag | Goed antwoord in de app | Opties | Code |', '|---|---|---|---|---|---|---|---|---|');
@@ -41,6 +46,21 @@ export function maakRapport(data, maand) {
     if (blok.length) {
       uit.push(`### Uitgezet door de cijfers (${blok.length})`, '', '| Opgave | Pogingen | Goed | Reden |', '|---|---|---|---|');
       for (const o of blok) uit.push(`| ${cel(o.sj)} | ${o.n + o.skip} | ${o.p}% | ${cel(o.reden)} |`);
+      uit.push('');
+    }
+    if (vBlok.length) {
+      uit.push(`### Losse vragen uitgezet door de cijfers (${vBlok.length})`, '', '| Vraag | Opgave | Pogingen | Goed | Reden | Code |', '|---|---|---|---|---|---|');
+      for (const o of vBlok) uit.push(`| ${cel(o.vt)} | ${cel(o.sj)} | ${o.n + o.skip} | ${o.p}% | ${cel(o.reden)} | ${cel(o.vc)} |`);
+      uit.push('');
+    }
+    if (afleiders.length) {
+      uit.push(`### Verwarrende afleiders (${afleiders.length}, nakijken)`, '', 'Eén foute keuze trekt een groot deel van de foute antwoorden, ook bij sterke leerlingen. Is die keuze ook goed te verdedigen, of staat de vraag onduidelijk?', '', '| Vraag | Gekozen foute keuze | Keer | Deel van de fouten | Waarvan sterke leerlingen | Code |', '|---|---|---|---|---|---|');
+      for (const a of afleiders) uit.push(`| ${cel(a.vt)} | ${cel(a.kz)} | ${a.n} | ${a.aandeel}% | ${a.sterk}% | ${cel(a.vc)} |`);
+      uit.push('');
+    }
+    if (vMakkelijk.length) {
+      uit.push('### Erg makkelijke vragen (meer dan 97% goed)', '', 'Leren weinig op dit niveau: overweeg een moeilijkere variant of verplaats ze naar een lager niveau.', '', '| Vraag | Opgave | Pogingen | Goed |', '|---|---|---|---|');
+      for (const o of vMakkelijk) uit.push(`| ${cel(o.vt)} | ${cel(o.sj)} | ${o.n} | ${o.p}% |`);
       uit.push('');
     }
     if (twijfel.length) {
@@ -66,9 +86,16 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const nu = new Date(), vorige = new Date(Date.UTC(nu.getUTCFullYear(), nu.getUTCMonth() - 1, 1));
   const maand = vorige.toISOString().slice(0, 7);
   const data = {};
-  for (const app of APPS) data[app] = { stats: await query(statsSql(`'${app}'`)), meldingen: await query(meldSql(`'${app}'`)) };
-  const { tekst, totaal } = maakRapport(data, maand);
-  const bestand = process.argv[2] || `kwaliteit/rapporten/${maand}.md`;
+  for (const app of APPS) data[app] = { stats: await query(statsSql(`'${app}'`)), meldingen: await query(meldSql(`'${app}'`)),
+    vragen: await query(vraagSql(`'${app}'`)), keuzes: await query(keuzeSql(`'${app}'`)) };
+  const label = process.env.MAAND || maand;
+  const { tekst, totaal } = maakRapport(data, label);
+  const bestand = process.argv[2] || `kwaliteit/rapporten/${label}.md`;
   mkdirSync(dirname(bestand), { recursive: true }); writeFileSync(bestand, tekst + '\n');
   console.log(`${bestand}: ${totaal} twijfelgevallen`);
+  // los rapport per vak (voor de vakthreads), ook als er niets te melden is
+  if (process.argv[3]) {
+    mkdirSync(process.argv[3], { recursive: true });
+    for (const app of APPS) writeFileSync(`${process.argv[3]}/${app}.md`, maakRapport({ [app]: data[app] }, `${label} · ${NAAM[app] || app}`).tekst + '\n');
+  }
 }
