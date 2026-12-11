@@ -1,4 +1,4 @@
-// Maakt kerndoelen/koppeling.json: per leerdoel de kerndoelen rekenen-wiskunde (SLO, definitieve conceptkerndoelen 2025)
+// Maakt kerndoelen/koppeling.json: per leerdoel de kerndoelen rekenen-wiskunde (Besluit vernieuwde kerndoelen, Stb. 2026, 198; codes gelijk aan de conceptkerndoelen 2025)
 // en het referentieniveau. Start eerst een webserver in de repo (python3 -m http.server 8765), draai dan: node tools/kerndoelen.js
 // Niveau 1-6 = basisschool (po), 7-8 = onderbouw vo, 9-12 = bovenbouw (daar gelden examenprogramma's, geen kerndoelen).
 const fs=require('fs');const {chromium}=require('playwright');
@@ -22,7 +22,7 @@ const VO={getalbegrip:['10A'],bewerkingen:['10A'],komma:['10A'],negatief:['10A']
 const REF={1:'op weg naar 1F',2:'op weg naar 1F',3:'op weg naar 1F',4:'op weg naar 1F',5:'1F',6:'1S',7:'2F',8:'2F',9:'3F',10:'3F',11:'3F',12:'3F'};
 (async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('http://127.0.0.1:8765/index.html');await p.waitForTimeout(1500);
  const lds=await p.evaluate(()=>LDS.map(l=>({id:l.id,sub:l.sub,niv:l.niv,oefen:!!l.oefen})));await b.close();
- const out={versie:'2026',vak:'rekenen-wiskunde',bron:'https://www.fisme.science.uu.nl/publicaties/literatuur/2025_definitieve-conceptkerndoelen-rekenen-wiskunde.pdf',
+ const out={versie:'2026',vak:'rekenen-wiskunde',bron:'Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)',
   toelichting:'Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen.',leerdoelen:{},kerndoelen:KD};
  const mis=[];for(const l of lds){const t=l.niv<=6?PO:l.niv<=8?VO:null;const pre=l.niv<=6?'PO-':'VO-';
   const kd=t?(t[l.sub]||(mis.push(l.id),[])).map(c=>pre+c):[];out.leerdoelen[l.id]={kd,ref:REF[l.niv]||''}}
