@@ -57,8 +57,40 @@ async function laad() {
     ]);
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
-    tekenStappen(); tekenAbonnement(); tekenTypcursus(); tekenKinderen(); tekenKoppelNu(); laadWeek();
+    tekenStappen(); tekenBeoordeling(); tekenAbonnement(); tekenTypcursus(); tekenKinderen(); tekenKoppelNu(); laadWeek();
   } catch (e) { melding(e.message, true); }
+}
+
+// ---------- beoordeling in de app-winkel (voor ouders, nooit in de app voor kinderen) ----------
+// Alleen als de Op Niveau-app in een winkel staat (OP_NIVEAU_WINKELS in sociaal.js), het eerste apparaat
+// minstens 14 dagen gekoppeld is en er de afgelopen 14 dagen geoefend is. Eén keer: na een klik verdwijnt de kaart
+// op dit apparaat (localStorage, geen gegevens naar de server). Iedereen ziet dezelfde vraag, ook wie minder tevreden is.
+const BEOORDELING_KEY = 'opn-beoordeling', DAG = 864e5;
+function beoordelingLink() {
+  const w = typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS : {}, ua = navigator.userAgent || '';
+  const ios = w.ios ? w.ios.replace(/[?#].*$/, '') + '?action=write-review' : '', and = w.android || '';
+  if (/Android/i.test(ua)) return and ? [['Google Play', and]] : [];
+  if (/iPhone|iPad|Macintosh/i.test(ua)) return ios ? [['de App Store', ios]] : [];
+  return [ios && ['de App Store', ios], and && ['Google Play', and]].filter(Boolean);
+}
+function tekenBeoordeling() {
+  const doos = $('#beoordeling'); if (!doos) return;
+  let klaar = false; try { klaar = !!localStorage.getItem(BEOORDELING_KEY); } catch (e) {}
+  const links = beoordelingLink(), nu = Date.now();
+  const eerste = Math.min(...ST.apparaten.map(a => Date.parse(a.aangemaakt) || nu), nu);
+  const recent = ST.voortgang.some(v => nu - (Date.parse(v.bijgewerkt) || 0) < 14 * DAG);
+  if (klaar || !links.length || nu - eerste < 14 * DAG || !recent) { toon(doos, false); return; }
+  doos.innerHTML = `<h2>Tevreden over Op Niveau?</h2>
+    <p>Uw kind oefent nu een paar weken met Op Niveau. Wilt u een korte beoordeling schrijven? Dat kost u een minuut en helpt andere ouders kiezen.</p>
+    <p class="rij">${links.map(([n, u]) => `<a class="knop" href="${esc(u)}" target="_blank" rel="noopener" data-beoordeel="1">Schrijf een beoordeling in ${n}</a>`).join('')}
+    <button class="knop zacht" type="button" data-beoordeel="0">Nee, bedankt</button></p>
+    <p class="klein zacht">Mist u iets of gaat er iets mis? Mail ons op <a href="mailto:info@op-niveau.nl">info@op-niveau.nl</a>, dan zoeken we het uit.</p>`;
+  toon(doos);
+  doos.onclick = e => {
+    const b = e.target.closest('[data-beoordeel]'); if (!b) return;
+    try { localStorage.setItem(BEOORDELING_KEY, b.dataset.beoordeel === '1' ? 'geschreven' : 'nee'); } catch (x) {}
+    setTimeout(() => toon(doos, false), b.tagName === 'A' ? 300 : 0);
+  };
 }
 
 // ---------- wat moet de ouder nog doen? ----------
