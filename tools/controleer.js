@@ -13,6 +13,13 @@ const tekst=s=>String(s).replace(/<[^>]+>/g,'');
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
   (ld.verwar||[]).forEach(id=>{ if(!LD[id]) meld(ld,'verwar naar onbekend leerdoel '+id) });
+  // leesnorm (KWALITEIT.md): de vraagzin onder een kaartje of tabel is hoogstens 10 woorden (groep 3-4), 12 (groep 5-6), 15 (groep 7-8), 20 (vo)
+  { const max=ld.niv<=2?10:ld.niv<=4?12:ld.niv<=6?15:20;
+    for(let s=1;s<=30;s++){ let it; try{ it=maakItem(ld.id,{seed:s*977+3,vorm:ld.opties?'mc':(ld.antw?'open':undefined),trede:3}) }catch(e){ break }
+      let h=String(it.vraag); const i=h.lastIndexOf('</div>'); if(h.includes('class="bron"')&&i>=0) h=h.slice(i+6);
+      h=h.replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<table[\s\S]*?<\/table>/g,' ').replace(/<[^>]+>/g,' ');
+      const lang=h.split(/[.?!:](?:\s|$)/).map(z=>z.trim()).filter(Boolean).find(z=>z.split(/\s+/).filter(w=>/[a-zà-ÿ]/i.test(w)).length>max);
+      if(lang){ meld(ld,'zin langer dan '+max+' woorden (leesnorm niveau '+ld.niv+'): '+lang); break } } }
   // eenvoudige taal (kort:true): de info staat in het kaartje, de vraag eronder heeft hoogstens 12 woorden per zin
   if(ld.kort){ if(!ld.ctx) meld(ld,'kort zonder ctx');
     const zinnen=it=>{ const h=String(it.vraag), i=h.lastIndexOf('</div>'); return tekst(i>=0?h.slice(i+6):h).split(/[.?!](?:\s|$)/).map(z=>z.trim()).filter(Boolean) };
