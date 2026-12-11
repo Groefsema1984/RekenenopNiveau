@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '495ebe8b7b';
+const BOUW = 'ac5c0d3eb5';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7538,6 +7538,22 @@ SCHERMEN.docent=function(){
 // Elk vak stuurt bij het opslaan een kleine samenvatting mee (alleen getallen). Hier staan die naast elkaar, zodat de
 // leerkracht in één tabel ziet hoe een leerling er in alle vakken voor staat. Geen namen: die staan niet op de server.
 const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap']];
+// vak-eigen kolommen (vak.x, alleen getallen): welke sleutels een vak stuurt en hoe ze heten. Ook in het ouderportaal (portaal.js).
+const DOSSIER_X={
+  lezen:[['lg','gelezen teksten']],
+  engels:[['lt','luistertoets %'],['kt','kijktoets %'],['gs','gesprekken'],['sc','schrijfopdrachten'],['ex','examenteksten'],['ld','leesdossier']],
+  natuur:[['lg','gelezen teksten'],['pj','proefjes gedaan']],
+  geschiedenis:[['niv','niveau in de app (1-12)']],
+  verkeer:[['niv','niveau in de app (1-6)'],['ex','proefexamens gehaald']]
+};
+function dossierXHtml(ll,vk){
+  const kol=[]; vk.forEach(([id,naam])=>(DOSSIER_X[id]||[]).forEach(([k,t])=>{ if(ll.some(l=>l.vakken[id]&&l.vakken[id].x&&l.vakken[id].x[k]!=null)) kol.push([id,k,naam,t]) }));
+  if(!kol.length) return '';
+  return `<h2 class="sectie">Meer per vak</h2><p class="zacht klein">Wat een leerling in een vak gedaan heeft naast het oefenen, zoals gelezen teksten en proefjes, en het niveau binnen de app zelf. Alleen getallen.</p>
+    <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${kol.map(([,,n,t])=>`<th>${esc(n)}<br><span class="zacht klein">${esc(t)}</span></th>`).join('')}</tr></thead><tbody>
+    ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${kol.map(([id,k])=>{ const x=l.vakken[id]&&l.vakken[id].x; return x&&x[k]!=null?`<td>${+x[k]}</td>`:'<td class="zacht">–</td>' }).join('')}</tr>`).join('')}
+    </tbody></table></div>`;
+}
 async function laadDossier(){
   if(!DOC.code||!DOC.data||DOC.data.lokaal||DOC.data.demo||!serverModus()) return;
   try{ DOC.dossier=await api('dossier',{docentcode:DOC.code,weken:rapportWeken()}); const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml() }catch(e){}
@@ -7552,7 +7568,7 @@ function dossierHtml(){
     <p class="zacht klein">Per leerling het niveau in elk vak van Op Niveau en hoe ver de leerling op weg is naar het volgende niveau. Een streepje: in dat vak nog niet geoefend.</p>
     <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen</th></tr></thead><tbody>
     ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l.vakken[id])).join('')}<td>${Math.max(0,...Object.values(l.vakken||{}).map(v=>v.od||0))||'–'}</td></tr>`).join('')}
-    </tbody></table></div></div>`;
+    </tbody></table></div>${dossierXHtml(ll,vk)}</div>`;
 }
 // ---------- groepsoverzicht: grafieken per groep voor Algemeen, Rekenen, Taal en Begrijpend lezen ----------
 // Waarde van een leerling in een vak = niveau + deel op weg naar het volgende niveau (niveau 4, 50% = 4,5).
