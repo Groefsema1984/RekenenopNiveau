@@ -158,7 +158,7 @@ function opnSlimBalk() {
 //   Alle apps op groefsema1984.github.io delen die opslag: één keer inloggen opent ze allemaal.
 // - Leerlinggegevens blijven op de server beveiligd: daar staat dezelfde code als scripteigenschap MASTER_CODE.
 // - Nieuwe code? node tools/masterhash.js "nieuwe code" en vervang GS_MASTER hieronder in elke app.
-const GS_MASTER = { zout:'cd0ea45b5a7fc373660cf7e7f7a0a674', rondes:310000, hash:'7edf4482ebf8427da9021ae98b87919051721583c9256b03bd2612738a856c68' };
+const GS_MASTER = { zout:'53f9cf2edac16f4de9305d71fdc2f092', rondes:310000, hash:'41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
 const GS_MASTER_KEY = 'gs-master';
 const gsMasterNorm = c => String(c||'').trim().toLowerCase();
 async function gsMasterCheck(code){
@@ -185,7 +185,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'fa311a02e4';
+const BOUW = 'fea32c2351';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1204,12 +1204,12 @@ const NOODREM_DAGEN = 2;
 // verdergaat met een succeservaring. Geen beheerst leerdoel? Dan een leerdoel van het niveau eronder. Anders null.
 function succesItem(ctx,nietLd){
   const niv=ctx.niv||S.niv, dom=LD[nietLd]?LD[nietLd].dom:ctx.dom;
-  const vrij=l=>l.id!==nietLd&&!(S.fb[l.id]&&!S.fb[l.id].opgelost);
+  const vrij=l=>l.id!==nietLd&&!(S.fb[l.id]&&!S.fb[l.id].opgelost)&&!l.oefen;
   const kan=l=>vrij(l)&&ldS(l.id).b>=DREMPEL&&ldS(l.id).tr===3;
   const lijsten=[LDS.filter(l=>l.niv<=niv&&l.dom===dom&&kan(l)), LDS.filter(l=>l.niv<=niv&&kan(l)), LDS.filter(l=>l.niv===niv-1&&l.dom===dom&&vrij(l))];
   const kand=lijsten.find(x=>x.length); if(!kand) return null;
   kand.sort((a,b)=>ldS(b.id).b-ldS(a.id).b);
-  const it=itemVoor(kand[Math.floor(Math.random()*Math.min(3,kand.length))].id); it.bron='succes'; return it;
+  const it=itemVoor(kand[Math.floor(Math.random()*Math.min(3,kand.length))].id); if(!it) return null; it.bron='succes'; return it;
 }
 const fbOpen = () => Object.entries(S.fb).filter(([k,f])=>!f.opgelost&&LD[k]);
 const fbDue = () => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=Date.now()));
@@ -1271,7 +1271,7 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
     if(typeof sjabloonFilter==='function'&&vs.length) vs=[...new Set(sjabloonFilter(ld,vs))];
     if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee'].concat(TIKVORMEN).includes(v));
-    zoek: for(const vorm of shuffle(vs)) for(let k=0;k<5;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen
+    zoek: for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen (5 was soms te weinig)
       try{ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break zoek } }catch(e){} } }
   if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
   return it }
@@ -7558,6 +7558,22 @@ SCHERMEN.docent=function(){
 // Elk vak stuurt bij het opslaan een kleine samenvatting mee (alleen getallen). Hier staan die naast elkaar, zodat de
 // leerkracht in één tabel ziet hoe een leerling er in alle vakken voor staat. Geen namen: die staan niet op de server.
 const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap']];
+// vak-eigen kolommen (vak.x, alleen getallen): welke sleutels een vak stuurt en hoe ze heten. Ook in het ouderportaal (portaal.js).
+const DOSSIER_X={
+  lezen:[['lg','gelezen teksten']],
+  engels:[['lt','luistertoets %'],['kt','kijktoets %'],['gs','gesprekken'],['sc','schrijfopdrachten'],['ex','examenteksten'],['ld','leesdossier']],
+  natuur:[['lg','gelezen teksten'],['pj','proefjes gedaan']],
+  geschiedenis:[['niv','niveau in de app (1-12)']],
+  verkeer:[['niv','niveau in de app (1-6)'],['ex','proefexamens gehaald']]
+};
+function dossierXHtml(ll,vk){
+  const kol=[]; vk.forEach(([id,naam])=>(DOSSIER_X[id]||[]).forEach(([k,t])=>{ if(ll.some(l=>l.vakken[id]&&l.vakken[id].x&&l.vakken[id].x[k]!=null)) kol.push([id,k,naam,t]) }));
+  if(!kol.length) return '';
+  return `<h2 class="sectie">Meer per vak</h2><p class="zacht klein">Wat een leerling in een vak gedaan heeft naast het oefenen, zoals gelezen teksten en proefjes, en het niveau binnen de app zelf. Alleen getallen.</p>
+    <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${kol.map(([,,n,t])=>`<th>${esc(n)}<br><span class="zacht klein">${esc(t)}</span></th>`).join('')}</tr></thead><tbody>
+    ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${kol.map(([id,k])=>{ const x=l.vakken[id]&&l.vakken[id].x; return x&&x[k]!=null?`<td>${+x[k]}</td>`:'<td class="zacht">–</td>' }).join('')}</tr>`).join('')}
+    </tbody></table></div>`;
+}
 async function laadDossier(){
   if(!DOC.code||!DOC.data||DOC.data.lokaal||DOC.data.demo||!serverModus()) return;
   try{ DOC.dossier=await api('dossier',{docentcode:DOC.code,weken:rapportWeken()}); const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml() }catch(e){}
@@ -7572,7 +7588,7 @@ function dossierHtml(){
     <p class="zacht klein">Per leerling het niveau in elk vak van Op Niveau en hoe ver de leerling op weg is naar het volgende niveau. Een streepje: in dat vak nog niet geoefend.</p>
     <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen</th></tr></thead><tbody>
     ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l.vakken[id])).join('')}<td>${Math.max(0,...Object.values(l.vakken||{}).map(v=>v.od||0))||'–'}</td></tr>`).join('')}
-    </tbody></table></div></div>`;
+    </tbody></table></div>${dossierXHtml(ll,vk)}</div>`;
 }
 // ---------- groepsoverzicht: grafieken per groep voor Algemeen, Rekenen, Taal en Begrijpend lezen ----------
 // Waarde van een leerling in een vak = niveau + deel op weg naar het volgende niveau (niveau 4, 50% = 4,5).

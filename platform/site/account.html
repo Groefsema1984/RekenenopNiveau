@@ -103,6 +103,23 @@
         <label class="vink"><input type="checkbox" id="tbAfstand"> <span>Ik wil dat de cursus direct na het betalen opengaat. Ik weet dat ik daarmee afzie van de bedenktijd van 14 dagen en het bedrag daarna niet terugkrijg.</span></label>
         <p class="rij"><button class="knop" type="button" id="typenKnop">Betaal €39 met iDEAL</button><a class="knop zacht" href="account.html?aanmelden=1">Liever een abonnement</a></p>
       </div>
+      <div id="stapCadeau" class="verborgen">
+        <h2>Cadeau inwisselen</h2>
+        <p>Met een cadeaucode krijgt uw kind een jaar lang alle vakken van <b>Compleet op Niveau</b>. U betaalt niets en er wordt nooit iets afgeschreven. Na het jaar stopt het vanzelf.</p>
+        <ul class="uitleg-inlog">
+          <li><b>Geen e-mailadres en geen wachtwoord.</b> U krijgt een accountcode. Daarmee logt u later weer in.</li>
+          <li><b>Het cadeau is voor één kind.</b> Het jaar begint vandaag.</li>
+          <li><b>Daarna koppelt u het apparaat van uw kind</b> (iPad, tablet, telefoon of laptop) met een QR-code of link.</li>
+        </ul>
+        <label class="label" for="cdCode">Cadeaucode</label>
+        <input type="text" id="cdCode" class="codeveld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OPN-XXXX-XXXX-XXXX" maxlength="30">
+        <div class="kindrij rij">
+          <label class="ruimte"><span class="label">Bijnaam van uw kind</span><input type="text" id="cdBijnaam" maxlength="20" autocomplete="off" placeholder="bijvoorbeeld Vos"></label>
+          <label><span class="label">Groep of klas</span><select id="cdGroep"></select></label></div>
+        <p class="zacht klein">Een bijnaam is genoeg, zoals Vos of Kapitein. Gebruik geen echte naam.</p>
+        <label class="vink"><input type="checkbox" id="cdAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html#cadeau" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
+        <p class="rij"><button class="knop" type="button" id="cdKnop">Cadeau inwisselen</button></p>
+      </div>
       <div id="stapBetalen" class="verborgen">
         <h2>Zo werkt uw account</h2>
         <ul class="uitleg-inlog">
@@ -217,8 +234,8 @@
 <script src="js/gedeeld.js"></script>
 <script src="js/tarieven.js?v=4"></script><script src="js/toon.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=25"></script>
-<script src="js/aanmelden.js?v=2"></script>
-<script src="js/prijzen.js?v=6"></script>
+<script src="js/portaal.js?v=29"></script>
+<script src="js/aanmelden.js?v=3"></script>
+<script src="js/prijzen.js?v=9"></script>
 </body>
 </html>

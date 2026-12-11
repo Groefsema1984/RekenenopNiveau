@@ -216,3 +216,17 @@ details.ov .ovlijst{list-style:none;margin:8px 0;padding:0}details.ov .ovlijst l
 .ovform .vinkjes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px;max-height:320px;overflow:auto;border:1px solid var(--lijn);border-radius:10px;padding:10px;margin:10px 0;background:var(--kaart,#fff)}
 .ovform .vinkjes label{display:flex;gap:8px;align-items:center;min-height:32px}.ovform .vinkjes input{width:20px;height:20px;accent-color:var(--knop,#F28C28)}
 .bespaar{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--groen) 18%,transparent);color:var(--ink)}
+/* cadeau (cadeau.html) */
+.cadeauaanbod .prijs{font:700 28px/1 var(--kop)}
+.cadeaukaart{background:linear-gradient(135deg,#0C1D48 0%,#16307A 100%);color:#fff;border-radius:20px;padding:28px;margin:16px 0;box-shadow:0 10px 30px -14px rgba(12,29,72,.6)}
+.cadeaukaart h2{color:#fff;margin:14px 0 6px}
+.cadeaukaart p{color:#E3E8F5}
+.cadeaukaart .label{color:#F7C948;margin-top:16px}
+.cadeaukaart .code{color:#fff;background:rgba(255,255,255,.1);border:2px dashed #F7C948;border-radius:12px;padding:12px 16px;text-align:center;font-size:clamp(17px,5.2vw,30px);letter-spacing:.04em;white-space:nowrap;padding-left:8px;padding-right:8px}
+.cadeaukaart .ckOnder{display:grid;grid-template-columns:1fr 130px;gap:16px;align-items:center;margin-top:14px}
+.cadeaukaart ol{color:#E3E8F5;padding-left:20px;margin:0}
+.cadeaukaart .zacht{color:#C9D2EA}
+.ckQr{background:#fff;border-radius:10px;padding:6px;width:130px;height:130px}
+.ckQr svg{width:100%;height:100%;display:block}
+@media (max-width:480px){.cadeaukaart{padding:20px}.cadeaukaart .ckOnder{grid-template-columns:1fr}.ckQr{margin:0 auto}}
+@media print{.cadeaukaart{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}

@@ -15,7 +15,7 @@ const euro = c => '€' + (c / 100).toFixed(2).replace('.', ',').replace(/,00$/,
 
 // ---------- alle bedragen die een ouder mag zien, berekend uit de server ----------
 const NIEUW = ['compleet', 'rekenen', 'taal', 'topo', 'engels', 'lezen'];   // de keuzes voor nieuwe klanten
-const toegestaan = new Set([euro(centen(R.PROEF.bedrag)), euro(centen(R.AANKOPEN.typen.bedrag))]);
+const toegestaan = new Set([euro(centen(R.PROEF.bedrag)), euro(centen(R.AANKOPEN.typen.bedrag)), euro(centen(R.CADEAU.bedrag))]);
 for (const pk of NIEUW) {
   const per = {};
   for (const plan of ['maand', 'jaar']) for (let n = 1; n <= R.MAX_KINDEREN; n++) {
@@ -49,7 +49,7 @@ const site = p => readFileSync(new URL('../site/' + p, import.meta.url), 'utf8')
 {
   const T = laadTarieven(site('js/tarieven.js'), ['TARIEVEN', 'gezinsprijs']);
   gelijk([T.TARIEVEN.pakketten, T.TARIEVEN.korting, T.TARIEVEN.proefDagen, T.TARIEVEN.staffel], [R.PRIJZEN, R.GEZINSKORTING, R.PROEF.dagen, R.STAFFEL], 'tarieven.js = regels.js');
-  for (const p of ['prijzen.html', 'voorwaarden.html', 'account.html', 'index.html']) if (existsSync(new URL('../site/' + p, import.meta.url))) controleerPagina(p, site(p), 'platform/site');
+  for (const p of ['prijzen.html', 'voorwaarden.html', 'account.html', 'index.html', 'cadeau.html']) if (existsSync(new URL('../site/' + p, import.meta.url))) controleerPagina(p, site(p), 'platform/site');
 }
 
 // ---------- 2. op-niveau.nl ----------
@@ -79,7 +79,7 @@ else {
     if (ST.gezinsprijs(k, plan, n).totaal !== centen(R.tarief(k, plan, n, []).bedrag)) { zelfde = false; console.log(`      ${k} ${plan} ${n} kind(eren): site ${ST.gezinsprijs(k, plan, n).totaal} server ${R.tarief(k, plan, n, []).bedrag}`); }
   ok(zelfde, 'rekenhulp op-niveau.nl rekent elke gezinsprijs hetzelfde als de server');
   } else ok(false, 'js/site-tarieven.js is te lezen');
-  for (const p of ['prijzen.html', 'voorwaarden.html', 'account.html', 'index.html']) { const h = await haal(p); if (h) controleerPagina(p, h, 'op-niveau.nl'); }
+  for (const p of ['prijzen.html', 'voorwaarden.html', 'account.html', 'index.html', 'cadeau.html']) { const h = await haal(p); if (h) controleerPagina(p, h, 'op-niveau.nl'); }
 }
 
 console.log(`\n${goed} goed, ${fout} fout`);

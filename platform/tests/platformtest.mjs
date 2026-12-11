@@ -687,7 +687,7 @@ ok(!(await ouder('tS1', { actie: 'beheer_vrij_account' })).ok && !(await ouder('
 r = await ouder('tS2', { actie: 'beheer_vrij_account' });
 { const u = (await q('select id from auth.users where email = $1', [(await accountInlog(r.accountcode)).email]))[0];
   const ab = u && (await q('select * from public.abonnementen where ouder_id = $1', [u.id]))[0];
-  ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok, 'gratis account: alle apps, zonder Mollie');
+  ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok && toegang(ab, new Date(), 'lezen').ok && toegang(ab, new Date(), 'natuur').ok && ab.pakket === 'compleet', 'gratis account: Compleet met alle apps (ook Begrijpend Lezen en N&T), zonder Mollie');
   ok(!(await ouder('tS2', { actie: 'beheer_vrij_account', tot: '2020-01-01' })).ok, 'gratis account: geen datum in het verleden');
   tokens.tVrij = { id: u.id, email: (await accountInlog(r.accountcode)).email };
   ok((await ouder('tVrij', { actie: 'status' })).gratis === true && !(await ouder('tB', { actie: 'status' })).gratis, 'status meldt een gratis account (en een betaald account niet)');
