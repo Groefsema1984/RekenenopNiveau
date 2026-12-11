@@ -127,7 +127,8 @@ const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend
 const DOSSIER_X={
   lezen:[['lg','gelezen teksten']],
   engels:[['lt','luistertoets %'],['kt','kijktoets %'],['gs','gesprekken'],['sc','schrijfopdrachten'],['ex','examenteksten'],['ld','leesdossier']],
-  natuur:[['lg','gelezen teksten'],['pj','proefjes gedaan']]
+  natuur:[['lg','gelezen teksten'],['pj','proefjes gedaan']],
+  verkeer:[['ex','proefexamens gehaald']]
 };
 function dossierXHtml(ll,vk){
   const kol=[]; vk.forEach(([id,naam])=>(DOSSIER_X[id]||[]).forEach(([k,t])=>{ if(ll.some(l=>l.vakken[id]&&l.vakken[id].x&&l.vakken[id].x[k]!=null)) kol.push([id,k,naam,t]) }));

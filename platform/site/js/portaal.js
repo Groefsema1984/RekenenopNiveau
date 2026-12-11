@@ -326,7 +326,8 @@ async function opzeggen(e) {
 const DOSSIER_X = {
   lezen: [['lg', 'gelezen tekst', 'gelezen teksten']],
   engels: [['gs', 'gesprek', 'gesprekken'], ['sc', 'schrijfopdracht', 'schrijfopdrachten'], ['ex', 'examentekst', 'examenteksten']],
-  natuur: [['lg', 'gelezen tekst', 'gelezen teksten'], ['pj', 'proefje gedaan', 'proefjes gedaan']]
+  natuur: [['lg', 'gelezen tekst', 'gelezen teksten'], ['pj', 'proefje gedaan', 'proefjes gedaan']],
+  verkeer: [['ex', 'proefexamen gehaald', 'proefexamens gehaald']]
 };
 const dossierX = (app, x) => (DOSSIER_X[app] || []).filter(([k]) => x && +x[k] > 0).map(([k, een, meer]) => +x[k] + ' ' + (+x[k] === 1 ? een : meer));
 function samenvatting(s, app, vak) {
