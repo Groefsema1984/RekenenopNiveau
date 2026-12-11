@@ -9,7 +9,7 @@ on:
     inputs:
       max:
         description: 'Hoeveel nieuwe tekens deze run hooguit'
-        default: '8000'
+        default: '6000'
 permissions:
   contents: write
 jobs:
@@ -19,14 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Inlezen
         env:
-          MAX: ${{ github.event.inputs.max || '8000' }}
+          MAX: ${{ github.event.inputs.max || '6000' }}
         run: |
           mkdir -p films/stem
           node -e '
           const fs=require("fs"),c=require("crypto");
           const z=JSON.parse(fs.readFileSync("films/zinnen.json","utf8"));
           // MAX: zoveel nieuwe tekens per run, zodat de apps genoeg over houden van de daglimiet van de stemserver
-          const MAX=+(process.env.MAX||8000); let gebruikt=0, vol=false;
+          const MAX=+(process.env.MAX||6000); let gebruikt=0, vol=false;
           (async()=>{ for(const z0 of z){ if(vol) break;
             const en=z0.startsWith("en:"), t=en?z0.slice(3):z0, taal=en?"en":"nl";
             const k=c.createHash("sha1").update(z0).digest("hex").slice(0,16), pad="films/stem/"+k+".mp3";
