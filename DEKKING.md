@@ -1,21 +1,21 @@
 # Dekking van het Referentiekader rekenen
 
-Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextopgave in rekentoetsstijl.
+Automatisch gemaakt met `node tools/dekking.js`. 362 leerdoelen. ★ = contextopgave in rekentoetsstijl.
 
 | Niveau | Referentie | Getallen | Verhoudingen | Meten en meetkunde | Verbanden |
 |---|---|---|---|---|---|
 | 1 | Groep 3 | 19 | 4 | 7 | 6 |
 | 2 | Groep 4 | 11 | 4 | 7 | 4 |
-| 3 | Groep 5 | 15 | 4 | 5 | 3 |
-| 4 | Groep 6 | 11 | 3 | 5 | 5 |
-| 5 | 1F | 14 | 7 | 6 | 4 |
-| 6 | 1S | 15 | 6 | 7 | 4 |
+| 3 | Groep 5 | 17 | 5 | 7 | 4 |
+| 4 | Groep 6 | 12 | 5 | 7 | 6 |
+| 5 | 1F | 15 | 9 | 8 | 5 |
+| 6 | 1S | 17 | 8 | 8 | 5 |
 | 7 | 1S → 2F | 7 | 12 | 10 | 6 |
 | 8 | 2F | 6 | 10 | 10 | 8 |
-| 9 | 2F → 3F | 5 | 5 | 7 | 4 |
-| 10 | 3F | 4 | 5 | 7 | 5 |
-| 11 | 3F | 4 | 5 | 4 | 6 |
-| 12 | 3F | 4 | 5 | 5 | 6 |
+| 9 | 2F → 3F | 5 | 8 | 7 | 4 |
+| 10 | 3F | 4 | 7 | 7 | 6 |
+| 11 | 3F | 4 | 6 | 5 | 7 |
+| 12 | 3F | 4 | 6 | 6 | 7 |
 
 ## Domeinen (Referentiekader)
 
@@ -127,6 +127,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Geld met een komma: wisselgeld _(Kommagetallen)_
 - Handig rekenen: keer met splitsen _(Bewerkingen)_
 - Handig rekenen: aanvullen bij aftrekken _(Bewerkingen)_
+- ★ Contextopgave: bussen voor het schoolreisje _(Bewerkingen)_
+- ★ Contextopgave: stukken pizza _(Breuken)_
 - Kleur een breuk van de strook _(Breuken)_
 - Getallen tot 1000 op de getallenlijn _(Getalbegrip)_
 - Denkvraag: welke twee zijn samen 100? _(Bewerkingen)_
@@ -140,6 +142,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Een recept voor meer kinderen _(Verhoudingstabel)_
 - Eerst de prijs van één _(Verhoudingstabel)_
 - Kaart lezen: 1 cm is … _(Schaal en snelheid)_
+- ★ Contextopgave: zakgeld sparen _(Verhoudingstabel)_
 
 **Meten en meetkunde**
 
@@ -148,12 +151,15 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Kilo en gram _(Eenheden omrekenen)_
 - Liters: halve en kwart liters _(Inhoud)_
 - Symmetrie: spiegelen _(Meetkunde)_
+- ★ Contextopgave: wisselgeld bij de snackbar _(Tijd en geld)_
+- ★ Contextopgave: hoe lang duurt de film? _(Tijd en geld)_
 
 **Verbanden**
 
 - Een staafgrafiek lezen _(Grafieken)_
 - Een rooster of dienstregeling lezen _(Tabellen)_
 - Getallenrijen voortzetten _(Formules)_
+- ★ Contextopgave: welke sport kiest de klas? _(Tabellen)_
 
 ## Niveau 4 · Groep 6 · Op weg naar 1F
 
@@ -164,6 +170,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Een breuk van een aantal _(Breuken)_
 - Onder nul: temperatuur _(Negatief en machten)_
 - Delen door splitsen _(Bewerkingen)_
+- ★ Contextopgave: sparen voor een spel _(Bewerkingen)_
 - Kleur een breuk: meer stukken dan de noemer _(Breuken)_
 - Kommagetallen op de getallenlijn _(Kommagetallen)_
 - Denkvraag: welke twee zijn samen 1000? _(Bewerkingen)_
@@ -176,6 +183,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Plattegrond: 1 cm is ... meter _(Schaal en snelheid)_
 - Verhoudingen: van 1 naar meer _(Verhoudingstabel)_
 - De helft of een kwart korting _(Procenten)_
+- ★ Contextopgave: pakjes sap kopen _(Verhoudingstabel)_
+- ★ Contextopgave: afstand op de plattegrond _(Schaal en snelheid)_
 
 **Meten en meetkunde**
 
@@ -184,6 +193,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Liters en bekers _(Inhoud)_
 - Hoe lang duurt het? Rekenen met de klok _(Tijd en geld)_
 - Hoeken: scherp, recht of stomp _(Meetkunde)_
+- ★ Contextopgave: de moestuin van de school _(Omtrek en oppervlakte)_
+- ★ Contextopgave: rondjes om het park _(Eenheden omrekenen)_
 
 **Verbanden**
 
@@ -192,6 +203,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Staafgrafiek met grote getallen _(Grafieken)_
 - Rekenregel: vast bedrag plus per stuk _(Formules)_
 - Het gemiddelde: eerlijk verdelen _(Statistiek)_
+- ★ Contextopgave: boeken lenen in de bieb _(Grafieken)_
 
 ## Niveau 5 · 1F · Basis op orde
 
@@ -205,6 +217,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Rekenen onder nul _(Negatief en machten)_
 - ★ Toetsopgave: genoeg kopen voor een traktatie _(Bewerkingen)_
 - Kaal rekenen: vermenigvuldigen _(Bewerkingen)_
+- ★ Contextopgave: elke avond puzzelen _(Bewerkingen)_
 - Breuken en kommagetallen op de getallenlijn _(Breuken)_
 - Denkvraag: welke twee kommagetallen zijn samen 1? _(Kommagetallen)_
 - Denkvraag: breuk, kommagetal of procent: welke hoort er niet bij? _(Breuken)_
@@ -220,6 +233,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Schaal 1 : 50.000 op de wandelkaart _(Schaal en snelheid)_
 - ★ Toetsopgave: aanbieding uit een folder _(Verhoudingstabel)_
 - Handig rekenen: procenten met een ankerbreuk _(Procenten)_
+- ★ Contextopgave: skeelers in de uitverkoop _(Procenten)_
+- ★ Contextopgave: pannenkoeken bakken _(Verhoudingstabel)_
 - Kleur een percentage van de strook _(Procenten)_
 
 **Meten en meetkunde**
@@ -230,6 +245,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Inhoud van een bak in liters _(Inhoud)_
 - Graden: draaien met de klok _(Meetkunde)_
 - Kaal rekenen: maten omrekenen _(Eenheden omrekenen)_
+- ★ Contextopgave: tegels voor het terras _(Omtrek en oppervlakte)_
+- ★ Contextopgave: hoe lang duurt de treinreis? _(Tijd en geld)_
 
 **Verbanden**
 
@@ -237,6 +254,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Staafdiagram aflezen _(Grafieken)_
 - Een regelmaat voortzetten _(Formules)_
 - Gemiddelde, en een getal erbij _(Statistiek)_
+- ★ Contextopgave: de fietsvierdaagse _(Tabellen)_
 
 ## Niveau 6 · 1S · Stevige basis
 
@@ -252,6 +270,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Breuk, kommagetal en procent _(Breuken)_
 - Delen met rest: wat betekent de rest? _(Bewerkingen)_
 - ★ Toetsopgave: bestellen in een webshop _(Bewerkingen)_
+- ★ Contextopgave: wat kost het schoolkamp per kind? _(Bewerkingen)_
+- ★ Contextopgave: wie heeft een zwemdiploma? _(Breuken)_
 - Grote getallen, honderdsten en negatieve getallen op de getallenlijn _(Getalbegrip)_
 - Denkvraag: welke twee kommagetallen zijn samen 10? _(Kommagetallen)_
 - Denkvraag: lastige breuken: welke hoort er niet bij? _(Breuken)_
@@ -265,6 +285,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Verhoudingstabel met gewicht en prijs _(Verhoudingstabel)_
 - Procent van een aantal _(Procenten)_
 - Schaal op een kaart _(Schaal en snelheid)_
+- ★ Contextopgave: afstand op de fietskaart _(Schaal en snelheid)_
+- ★ Contextopgave: de klas kiest een uitje _(Procenten)_
 - ★ Contextopgave: korting op het prijskaartje _(Procenten)_
 
 **Meten en meetkunde**
@@ -275,6 +297,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Inhoud van een balk in liters _(Inhoud)_
 - Rekenen met tijd en geld _(Tijd en geld)_
 - ★ Toetsopgave: welke bus moet je nemen? _(Tijd en geld)_
+- ★ Contextopgave: gaas rond de moestuin _(Omtrek en oppervlakte)_
 - ★ Contextopgave: loon voor je bijbaan _(Tijd en geld)_
 
 **Verbanden**
@@ -283,6 +306,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Gemiddelde berekenen _(Statistiek)_
 - Rekenen met een woordformule _(Formules)_
 - Dienstregeling lezen _(Tabellen)_
+- ★ Contextopgave: welk cijfer heb je nodig? _(Statistiek)_
 
 ## Niveau 7 · 1S → 2F · Op weg naar 2F
 
@@ -398,6 +422,9 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Mengverhoudingen _(Verhoudingstabel)_
 - Procent van procent: deel van een deel _(Procenten, rekenmachine)_
 - ★ Toetsopgave: kortingscode en btw _(Procentuele verandering, rekenmachine)_
+- ★ Contextopgave: rente op je spaarrekening _(Groei en rente, rekenmachine)_
+- ★ Contextopgave: gemiddelde snelheid van een fietstocht _(Schaal en snelheid, rekenmachine)_
+- ★ Contextopgave: groei van de sportclub _(Procentuele verandering, rekenmachine)_
 
 **Meten en meetkunde**
 
@@ -432,6 +459,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Wisselkoersen _(Verhoudingstabel, rekenmachine)_
 - Verdelen in een verhouding met drie delen _(Verhoudingstabel, rekenmachine)_
 - ★ Toetsopgave: hoeveel procent sneller? _(Procentuele verandering, rekenmachine)_
+- ★ Contextopgave: bevolkingsdichtheid _(Schaal en snelheid, rekenmachine)_
+- ★ Contextopgave: een lening met rente _(Groei en rente, rekenmachine)_
 
 **Meten en meetkunde**
 
@@ -450,6 +479,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Exponentiële groei in een tabel _(Tabellen, rekenmachine)_
 - Wanneer zijn twee abonnementen even duur? _(Formules, rekenmachine)_
 - Welk cijfer moet je halen? _(Statistiek, rekenmachine)_
+- ★ Contextopgave: welk energiecontract is goedkoper? _(Formules, rekenmachine)_
 
 ## Niveau 11 · 3F · 3F basis
 
@@ -467,6 +497,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Procent of procentpunt? _(Procentuele verandering, rekenmachine)_
 - Terugrekenen bij groei over jaren _(Groei en rente, rekenmachine)_
 - ★ Toetsopgave: contant of op afbetaling? _(Procenten, rekenmachine)_
+- ★ Contextopgave: prijsindex _(Procentuele verandering, rekenmachine)_
 
 **Meten en meetkunde**
 
@@ -474,6 +505,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Vergroten: wat gebeurt er met de inhoud? _(Inhoud)_
 - Inhoud van een piramide _(Inhoud, rekenmachine)_
 - Samengestelde figuren met cirkels _(Omtrek en oppervlakte, rekenmachine)_
+- ★ Contextopgave: een zwembad vullen _(Inhoud, rekenmachine)_
 
 **Verbanden**
 
@@ -483,6 +515,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Formule omvormen _(Formules)_
 - Gemiddelde toename per tijdseenheid _(Grafieken, rekenmachine)_
 - ★ Toetsopgave: twee grafieken vergelijken _(Grafieken)_
+- ★ Contextopgave: mediaan en gemiddelde huizenprijs _(Statistiek, rekenmachine)_
 
 ## Niveau 12 · 3F · 3F eindniveau
 
@@ -500,6 +533,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Halveringstijd _(Groei en rente, rekenmachine)_
 - Indexcijfers met een ander basisjaar _(Procenten, rekenmachine)_
 - Groei per maand en per jaar _(Groei en rente, rekenmachine)_
+- ★ Contextopgave: waardedaling van een auto _(Groei en rente, rekenmachine)_
 
 **Meten en meetkunde**
 
@@ -508,6 +542,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Dichtheid: massa uit volume _(Inhoud, rekenmachine)_
 - Inhoud van samengestelde ruimtes _(Inhoud, rekenmachine)_
 - Schaalmodellen: inhoud omrekenen _(Meetkunde, rekenmachine)_
+- ★ Contextopgave: oppervlakte op een bouwtekening _(Omtrek en oppervlakte, rekenmachine)_
 
 **Verbanden**
 
@@ -517,3 +552,4 @@ Automatisch gemaakt met `node tools/dekking.js`. 326 leerdoelen. ★ = contextop
 - Gemiddelde uit een tabel met klassen _(Statistiek, rekenmachine)_
 - Welke formule past bij de situatie? _(Formules)_
 - ★ Toetsopgave: terugverdientijd _(Formules, rekenmachine)_
+- ★ Contextopgave: taxitarief uit twee ritten _(Formules, rekenmachine)_
