@@ -1534,6 +1534,126 @@
    "kd": [],
    "ref": "3F"
   },
+  "X3.zakgeld": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.bussen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.wisselgeld": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.film": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.pizza": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.sporten": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.sap": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.moestuin": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.rondjes": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.sparen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.plattegrond": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.bieb": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X9.spaarrente": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X9.fietssnelheid": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X9.leden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X10.dichtheid": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X10.lening": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X10.contract": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X11.index": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X11.pomp": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X11.huizen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X12.afschrijving": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X12.maquette": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X12.taxi": {
+   "kd": [],
+   "ref": "3F"
+  },
   "X6.prijskaart": {
    "kd": [
     "PO-10C"
