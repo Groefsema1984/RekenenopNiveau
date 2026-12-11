@@ -135,7 +135,7 @@ export function ouderHandler(deps) {
     if (d.actie === 'cadeau_ophalen') return cadeauOphalen(deps, req, d);
     if (d.actie === 'cadeau_herroepen') return cadeauHerroepen(deps, req, d);
     // Pabo op Niveau: een student koopt een licentie zonder account en controleert de code in de oefensite
-    if (d.actie === 'pabo_info') return { bedrag: PABO.bedrag, maanden: PABO.maanden, apparaten: PABO.apparaten, voorwaarden: VOORWAARDEN_VERSIE };
+    if (d.actie === 'pabo_info') return { bedrag: PABO.bedrag, maanden: PABO.maanden, apparaten: PABO.apparaten, voorwaarden: PABO.voorwaarden };
     if (d.actie === 'pabo_kopen') return paboKopen(deps, req, d, terugSite(req, deps.cfg));
     if (d.actie === 'pabo_ophalen') return paboOphalen(deps, req, d);
     if (d.actie === 'pabo_controleren') return paboControleren(deps, req, d);
@@ -807,7 +807,7 @@ async function cadeauVerwerken(deps, p) {
 async function pabocode(deps, id) { return pabocodeUit(await hmac(deps.cfg.emailSleutel, 'pabo:' + id)); }
 async function paboKopen(deps, req, d, site = deps.cfg.site) {
   const q = deps.db.q;
-  if (d.akkoord !== VOORWAARDEN_VERSIE) throw new Fout('Ga eerst akkoord met de voorwaarden.');
+  if (d.akkoord !== PABO.voorwaarden) throw new Fout('Ga eerst akkoord met de voorwaarden.');
   if (d.afstand !== true) throw new Fout('Geef aan dat je direct wilt beginnen en daarom afziet van de bedenktijd.');
   await rem(q, 'pabo:' + ip(req), 10, 60);
   await rem(q, 'pabo:alle', 300, 60);

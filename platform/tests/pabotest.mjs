@@ -26,7 +26,7 @@ let ipTeller = 1;
 const ouder = async (t, body, ipAdres = '10.0.0.' + ipTeller) => { const r = await F(new Request('https://x/functions/v1/ouder', { method: 'POST', headers: Object.assign({ origin: 'https://op-niveau.nl', 'content-type': 'application/json', 'x-forwarded-for': ipAdres }, t ? { authorization: 'Bearer ' + t } : {}), body: JSON.stringify(body) })); return Object.assign({ http: r.status }, await r.json()); };
 const hook = id => H(new Request('https://x/functions/v1/mollie-webhook', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'id=' + id }));
 async function koopEnBetaal() {
-  const r = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE, afstand: true });
+  const r = await ouder(null, { actie: 'pabo_kopen', akkoord: PABO.voorwaarden, afstand: true });
   const p = Object.values(M.betalingen).at(-1);
   Object.assign(M.betalingen[p.id], { status: 'paid', paidAt: NU.toISOString(), amountRefunded: { value: '0.00', currency: 'EUR' } });
   await hook(p.id);
@@ -37,10 +37,11 @@ const APP = n => 'apparaat-' + String(n).padStart(12, '0');
 
 // ---------- info en kopen zonder account ----------
 let r = await ouder(null, { actie: 'pabo_info' });
-gelijk([r.bedrag, r.maanden, r.apparaten, r.voorwaarden], ['39.00', 12, 2, VOORWAARDEN_VERSIE], 'pabo_info: €39, 12 maanden, 2 apparaten, voorwaardenversie');
+gelijk([r.bedrag, r.maanden, r.apparaten, r.voorwaarden], ['39.00', 12, 2, '2026-12-12-pabo'], 'pabo_info: €39, 12 maanden, 2 apparaten, eigen voorwaardenversie');
 r = await ouder(null, { actie: 'pabo_kopen', afstand: true }); gelijk(r.http, 400, 'zonder akkoord voorwaarden: geweigerd');
-r = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE }); gelijk(r.http, 400, 'zonder afzien van bedenktijd: geweigerd');
-r = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE, afstand: true, bedrag: '0.01' });
+r = await ouder(null, { actie: 'pabo_kopen', akkoord: true, afstand: true }); gelijk(r.http, 400, 'akkoord: true is niet genoeg (versie nodig)');
+r = await ouder(null, { actie: 'pabo_kopen', akkoord: PABO.voorwaarden }); gelijk(r.http, 400, 'zonder afzien van bedenktijd: geweigerd');
+r = await ouder(null, { actie: 'pabo_kopen', akkoord: PABO.voorwaarden, afstand: true, bedrag: '0.01' });
 ok(r.betaalUrl && /^gz_/.test(r.geheim), 'kopen: betaallink en geheim');
 const p1 = Object.values(M.betalingen).at(-1), g1 = r.geheim;
 gelijk([p1.amount.value, p1.method, p1.sequenceType, p1.metadata.soort, p1.redirectUrl, p1.customerId], ['39.00', 'ideal', 'oneoff', 'pabo', 'https://op-niveau.nl/pabo/?betaling=terug', undefined], 'eenmalige iDEAL-betaling van €39 (bedrag uit verzoek genegeerd), terug naar /pabo/');
@@ -70,7 +71,7 @@ ok(!JSON.stringify(await q('select apparaten from prive.pabo_licenties')).includ
 r = await controle('AAAA-BBBB', APP(1), '10.0.9.1'); gelijk([r.geldig, r.reden], [false, 'onbekend'], 'verkeerde code: onbekend');
 r = await controle(code1, 'kort'); gelijk(r.http, 400, 'ongeldig apparaat-id: 400');
 // open (niet betaalde) licentie geeft geen toegang
-const r2 = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE, afstand: true });
+const r2 = await ouder(null, { actie: 'pabo_kopen', akkoord: PABO.voorwaarden, afstand: true });
 ok(!(await ouder(null, { actie: 'pabo_ophalen', geheim: r2.geheim })).code, 'open aankoop: geen code');
 // raden wordt afgeremd
 let geremd = false;
@@ -86,7 +87,7 @@ ok((await controle(k2.code, APP(1), '10.0.7.2')).geldig, 'tweede licentie: geldi
 Object.assign(M.betalingen[k2.mollie], { amountChargedBack: { value: '39.00', currency: 'EUR' } }); await hook(k2.mollie);
 r = await controle(k2.code, APP(1), '10.0.7.3'); gelijk([r.geldig, r.reden], [false, 'ingetrokken'], 'teruggeboekt: licentie ingetrokken');
 // mislukte betaling
-const r3 = await ouder(null, { actie: 'pabo_kopen', akkoord: VOORWAARDEN_VERSIE, afstand: true });
+const r3 = await ouder(null, { actie: 'pabo_kopen', akkoord: PABO.voorwaarden, afstand: true });
 const p3 = Object.values(M.betalingen).at(-1); M.betalingen[p3.id].status = 'canceled'; await hook(p3.id);
 gelijk((await ouder(null, { actie: 'pabo_ophalen', geheim: r3.geheim })).status, 'mislukt', 'geannuleerde betaling: mislukt, geen code');
 // geen persoonsgegevens: alleen deze kolommen

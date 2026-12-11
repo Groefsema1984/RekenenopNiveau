@@ -78,7 +78,8 @@ export function normaliseerCadeaucode(c) { const s = String(c || '').toUpperCase
 export function isCadeaucode(c) { const s = normaliseerCadeaucode(c); return s.length === 12 && [...s].every(x => ALFABET.includes(x)); }
 // Pabo op Niveau (Sander 11-12): losse licentie voor een student, eenmalig €39, 12 maanden vanaf het betalen,
 // op hoogstens 2 apparaten. Geen account: alleen een licentiecode. De student ziet af van de bedenktijd (start direct).
-export const PABO = { naam: 'Pabo op Niveau: 12 maanden oefenen voor de rekentoets', bedrag: '39.00', maanden: 12, apparaten: 2 };
+// eigen voorwaardenversie: artikel 13 'Pabo op Niveau' (op-niveau.nl/voorwaarden.html#pabo), los van de ouderversie
+export const PABO = { naam: 'Pabo op Niveau: 12 maanden oefenen voor de rekentoets', bedrag: '39.00', maanden: 12, apparaten: 2, voorwaarden: '2026-12-12-pabo' };
 // licentiecode van 8 tekens (2 groepjes van 4) uit een hmac in hex
 export function pabocodeUit(hex) {
   let s = '';
