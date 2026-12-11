@@ -67,6 +67,7 @@ r = await roep({ actie: 'overzicht', docentcode: G5.docentcode });
 ok(r.ok && r.klassen.length === 1 && r.klassen[0] === 'Groep 5A' && r.leerlingen.length === 6, 'docentcode groep 5A ziet alleen groep 5A');
 ok(r.leerlingen.every(l => /^Nr \d+$/.test(l.Naam)), 'leerkracht ziet nummers, geen namen');
 ok(r.pilot && r.pilot.prefix === 'KU', 'overzicht vertelt de schoolletters (voor kaartjes)');
+ok(r.pilot.eind === '2027-03-31' && r.pilot.wissen_op === '', 'overzicht vertelt einddatum en (lege) wisdatum');
 ok((await roep({ actie: 'leerling', docentcode: G5.docentcode, id: a6.id })).http === 403, 'docent ziet geen leerling uit een andere groep');
 ok((await roep({ actie: 'kwaliteit', docentcode: G5.docentcode })).http === 403, 'docentcode opent het kwaliteitsdashboard niet');
 r = await roep({ actie: 'klasinstelling', docentcode: G5.docentcode, klas: 'Groep 5A', max: 6 });
@@ -83,6 +84,7 @@ ok(r.ok && r.klassen.length === 2, 'kwaliteitscode ziet alle groepen');
 ok((await roep({ actie: 'klasinstelling', kwaliteitscode: KCODE, klas: 'Groep 5A', max: 3 })).http === 403, 'kwaliteitscode wijzigt niets');
 r = await roep({ actie: 'kwaliteit', kwaliteitscode: KCODE });
 ok(r.ok && r.school.naam === 'Kindcentrum Test' && r.groepen.length === 2 && r.leerlingen.length === 13, 'kwaliteitsdashboard: school, groepen en leerlingen');
+ok(r.school.eind === '2027-03-31' && r.school.wissen_op === '', 'kwaliteitsdashboard: einddatum en wisdatum (voor het seintje vooraf)');
 const g5 = r.groepen.find(g => g.naam === 'Groep 5A');
 ok(g5.n === 7 && g5.actief === 5 && g5.minWeek === 40, 'groep 5A: 7 leerlingen, 5 actief, 40 min per week');
 ok(g5.beheersing.G === 100 && g5.beheersing.B === 0, 'beheersing per domein (70% of meer)');
@@ -145,6 +147,17 @@ let laatste;
 for (let i = 0; i < 101; i++) laatste = await roep({ actie: 'overzicht', docentcode: 'KU-RAAD' + String(i).padStart(5, 'A') }, { ipadres: '10.9.9.9' });
 ok(laatste.http === 429, 'na 100 foute codes vanaf één adres: even wachten');
 ok((await roep({ actie: 'overzicht', docentcode: G6.docentcode }, { ipadres: '10.9.9.8' })).ok, 'ander adres kan gewoon inloggen');
+
+// ---------- wissen: het bestuur gaat mee als de laatste school weg is ----------
+await q("update public.scholen set wissen_op = current_date where naam = 'Kleine School'");
+await q('select prive.scholen_opruimen()');
+ok((await q('select count(*)::int n from public.besturen'))[0].n === 1, 'wisdatum: school gewist, bestuur blijft zolang er nog een school is');
+ok((await roep({ actie: 'bestuur', bestuurscode: BCODE })).bestuur.scholen.length === 1, 'bestuur ziet daarna alleen de overgebleven school');
+await q("update public.scholen set wissen_op = current_date where naam = 'Kindcentrum Test'");
+await q('select prive.scholen_opruimen()');
+ok((await q('select count(*)::int n from public.besturen'))[0].n === 0, 'wisdatum: laatste school gewist, bestuur ook weg');
+ok((await roep({ actie: 'bestuur', bestuurscode: BCODE })).http === 403, 'bestuurscode werkt daarna niet meer');
+ok((await q('select count(*)::int n from prive.school_codes'))[0].n === 0, 'alle codes weg');
 
 console.log(fouten ? `\n${fouten} fout(en), ${goed} goed` : `\nschoolcodetest: ${goed} controles goed`);
 process.exit(fouten ? 1 : 0);
