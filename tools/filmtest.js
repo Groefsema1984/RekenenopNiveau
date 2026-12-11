@@ -46,6 +46,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(v.open&&v.modal==='true','filmpje opent in een venster');
   ok(/op-niveau\.nl\/uitleg\/films\/rekenen\/g6-test\.mp4$/.test(v.src||'')&&/g6-test\.vtt$/.test(v.track||''),'film en ondertitels van op-niveau.nl');
   ok(v.probeer,'knop om daarna zelf een vraag te proberen');
+  ok(/default/.test(await p.evaluate(()=>document.querySelector('#filmLaag track').outerHTML)),'groep 5 en hoger: ondertitels standaard aan');
+  const ot=await p.evaluate(()=>{ const was=S.niv, ls=S.leessteun; S.niv=1; S.leessteun=false; const uit=!filmOndertitel(); S.leessteun=true; const aan=filmOndertitel(); S.niv=was; S.leessteun=ls; return {uit,aan} });
+  ok(ot.uit&&ot.aan,'groep 3-4: ondertitels standaard uit, in de dyslexiemodus wel aan');
   await p.evaluate(()=>document.querySelector('#filmLaag video').dispatchEvent(new Event('play')));
   await p.evaluate(()=>[...document.querySelectorAll('#filmLaag button')].find(b=>/Probeer/.test(b.textContent)).click()); await p.waitForTimeout(300);
   const na=await p.evaluate(()=>({dicht:!document.getElementById('filmLaag'),bron:Q.it.bron,trede:Q.it.trede,ld:Q.it.ld,label:document.getElementById('app').textContent,lokaal:JSON.parse(localStorage.getItem('opn-films-rekenen')||'{}'),staat:JSON.stringify(S)}));
@@ -53,6 +56,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(/Na het filmpje/.test(na.label),'label "Na het filmpje · probeer het zelf"');
   ok(na.lokaal.b&&na.lokaal.b['g6-test']===1,'bekeken staat alleen op dit apparaat');
   ok(!/g6-test|opn-films/.test(na.staat),'niets over filmpjes in de staat die naar de server gaat');
+  const beh=await p.evaluate(ld=>{ document.getElementById('filmLaag')&&filmSluit(); const bew=localStorage.getItem('opn-films-rekenen'); localStorage.removeItem('opn-films-rekenen'); SES.ldFout={}; const was=S.ld[ld]; S.ld[ld]=Object.assign({},ldS(ld),{hd:Date.now()+864e5});
+    const it=maakItem(ld,{trede:3,bron:'oefen'}); const k=filmNaFout(it)+filmNaFout(it); const it2=maakItem(ld,{trede:3,bron:'onderhoud'}); S.ld[ld]=was; SES.ldFout={}; const k2=filmNaFout(it2)+filmNaFout(it2); localStorage.setItem('opn-films-rekenen',bew); return !k&&!k2 },leerdoel);
+  ok(beh,'geen filmkaartje bij een leerdoel dat al eens beheerst was of bij een herhaalvraag (expertise-omkering)');
   // nieuw leerdoel: knop bij de leeropdracht
   const nieuw=await p.evaluate(ld=>{ const it=maakItem(ld,{trede:3,bron:'nieuw'}); it.leeropdracht=true; return leeropdrachtHtml(it) },leerdoel);
   ok(/Bekijk ook het uitlegfilmpje/.test(nieuw),'bij een nieuw leerdoel: filmpje naast de leeropdracht');
