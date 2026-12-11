@@ -1,6 +1,6 @@
 // Maandrapport twijfelvragen: zelfde SQL en regels als de server, op een echte (nagebootste) database
 import { maakDb } from './testdb.mjs';
-import { statsSql, meldSql } from '../supabase/functions/_shared/kwaliteit.js';
+import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst } from '../supabase/functions/_shared/kwaliteit.js';
 import { maakRapport } from '../kwaliteit/maandrapport.mjs';
 let goed = 0, fout = 0; const ok = (c, t) => { if (c) { goed++; console.log('✓ ' + t); } else { fout++; console.log('✗ ' + t); } };
 const { q } = await maakDb();
@@ -12,9 +12,22 @@ const ev = (k, eid, data) => q('insert into public.leer_events(kind_id, app, eid
 for (let i = 0; i < 35; i++) await ev(k1, 'i' + i, { t: 'item', sj: 'S5.leestekens|mc', goed: i < 2, sec: 30, sterk: true });
 await ev(k1, 'm1', { t: 'melding', vc: 'vq:abc', sj: 'S9.hoofdletters|mc', niv: 9, reden: 'antwoord', vraag: 'Welke zin is goed?', juist: 'In de middeleeuwen …', opties: 'a | b' });
 await ev(k2, 'm2', { t: 'melding', vc: 'vq:abc', sj: 'S9.hoofdletters|mc', niv: 9, reden: 'taal', vraag: 'Welke zin is goed?', juist: 'In de middeleeuwen …', opties: 'a | b' });
-const data = { taal: { stats: await q(statsSql("'taal'")), meldingen: await q(meldSql("'taal'")) }, rekenen: { stats: [], meldingen: [] } };
+// losse vragen (vc): één vraag die bijna iedereen fout heeft binnen een sjabloon dat verder goed gaat, één verwarrende
+// afleider (sterke leerlingen kiezen dezelfde foute keuze), één heel makkelijke vraag
+for (let i = 0; i < 40; i++) await ev(k1, 'a' + i, { t: 'item', sj: 'L5.hoofdzaak|mc', vc: 'vq:slecht', vt: 'Wat is de hoofdzaak van alinea 3?', goed: i < 3, sec: 20, sterk: i % 2 === 0, ...(i >= 3 ? { kz: i % 3 ? 'De bever bouwt een dam' : 'Bevers eten hout' } : {}) });
+for (let i = 0; i < 40; i++) await ev(k2, 'b' + i, { t: 'item', sj: 'L5.hoofdzaak|mc', vc: 'vq:verwar', vt: 'Wat bedoelt de schrijver met "lastig"?', goed: i < 24, sec: 20, sterk: i % 2 === 0, ...(i >= 24 ? { kz: 'moeilijk' } : {}) });
+for (let i = 0; i < 40; i++) await ev(k2, 'c' + i, { t: 'item', sj: 'L5.hoofdzaak|mc', vc: 'vq:makkelijk', vt: 'Welk woord is een dier?', goed: true, sec: 5, sterk: i % 2 === 0 });
+await ev(k2, 'x1', { t: 'item', sj: 'L5.hoofdzaak|mc', vc: "vq:x'; drop", vt: 'kwaad', goed: false, kz: 'x' });
+const vragen = await q(vraagSql("'taal'")), keuzes = await q(keuzeSql("'taal'"));
+ok(vragen.length === 3 && vragen.every(v => /^vq:[a-z]+$/.test(v.vc)), 'per vraag geteld; ongeldige vraagcode genegeerd');
+const lijst = sjabloonLijst(await q(statsSql("'taal'")), await q(meldSql("'taal'")), vragen);
+ok(lijst.blok.includes('vq:slecht') && !lijst.blok.includes('vq:verwar') && !lijst.blok.includes('vq:makkelijk') && !lijst.blok.includes('L5.hoofdzaak|mc'), 'losse slechte vraag uit, de rest van het leerdoel blijft aan');
+const data = { taal: { stats: await q(statsSql("'taal'")), meldingen: await q(meldSql("'taal'")), vragen, keuzes }, rekenen: { stats: [], meldingen: [] } };
 const { tekst, totaal } = maakRapport(data, '2026-12');
-ok(totaal === 2, 'twee twijfelgevallen: één gemelde vraag en één slecht sjabloon');
+ok(totaal === 5, 'vijf twijfelgevallen: gemelde vraag, slecht sjabloon, slechte losse vraag en twee verwarrende afleiders');
+ok(tekst.includes('Losse vragen uitgezet') && tekst.includes('Wat is de hoofdzaak van alinea 3?'), 'losse vraag met vraagtekst in het rapport');
+ok(tekst.includes('Verwarrende afleiders') && tekst.includes('| moeilijk | 16 | 100% |'), 'verwarrende afleider met gekozen keuze en aandeel');
+ok(tekst.includes('Erg makkelijke vragen') && tekst.includes('Welk woord is een dier?'), 'heel makkelijke vraag gesignaleerd');
 ok(tekst.includes('| **uit** | 2 | 2 |') && tekst.includes('taalfout 1×'), 'gemelde vraag met aantal kinderen en redenen');
 ok(tekst.includes('S5.leestekens\\|mc') && tekst.includes('bijna iedereen fout'), 'sjabloon met slechte cijfers in het rapport');
 ok(!tekst.includes('Mila') && !tekst.includes('Sem') && !tekst.includes(k1), 'geen namen of kind-id in het rapport');
