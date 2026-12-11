@@ -80,6 +80,28 @@
       } catch (err) { knop.disabled = false; knop.textContent = 'Betaal €39 met iDEAL'; melding(err.message, true, 9000); }
     };
   }
+  // een cadeau inwisselen (account.html?aanmelden=1&cadeau=1#c=CODE): account maken met één kind, geen betaling
+  if (new URLSearchParams(location.search).has('cadeau')) {
+    toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapCadeau');
+    $('#cdGroep').innerHTML = opties;
+    const uitLink = (location.hash.match(/[#&]c=([A-Za-z0-9-]{12,20})/) || [])[1];
+    if (uitLink) $('#cdCode').value = uitLink.toUpperCase();
+    $('#cdKnop').onclick = async e => {
+      const code = $('#cdCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^OPN(?=.{12}$)/, '');
+      if (code.length !== 12) return toonFout(veldFout($('#cdCode'), 'Vul de cadeaucode in, bijvoorbeeld OPN-ABCD-EFGH-JKLM.'));
+      const k = { bijnaam: $('#cdBijnaam').value.trim(), groep: $('#cdGroep').value };
+      if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) return toonFout(veldFout($('#cdBijnaam'), k.bijnaam ? 'Een bijnaam is hooguit 20 tekens, zonder tekens als < en >.' : 'Vul een bijnaam in, bijvoorbeeld Vos.'));
+      if (!GROEPEN.includes(k.groep)) return toonFout(veldFout($('#cdGroep'), 'Kies de groep of klas.'));
+      if (!$('#cdAkkoord').checked) return toonFout(veldFout($('#cdAkkoord'), 'Zet hier een vinkje om verder te gaan.'));
+      const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
+      try {
+        const st = await accountEnKinderen([k]);
+        await functie('ouder', { actie: 'cadeau_inwisselen', code, akkoord: st.voorwaarden });
+        // net als na iDEAL: eerst de accountcode laten bewaren, dan koppelen
+        location.href = 'account.html?betaling=terug';
+      } catch (err) { knop.disabled = false; knop.textContent = 'Cadeau inwisselen'; melding(err.message, true, 9000); }
+    };
+  }
   // stap 1 → 2
   $('#naarUitleg').onclick = () => {
     let l; try { l = kinderen(); } catch (e) { return toonFout(e); }

@@ -13,6 +13,7 @@ import {
   PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
+  CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
 } from './regels.js';
 import { weekCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
@@ -128,6 +129,10 @@ export function ouderHandler(deps) {
     // zonder inloggen: een nieuw account maken, of met de reservecode een nieuwe accountcode
     if (d.actie === 'account_maken') return accountMaken(deps, req);
     if (d.actie === 'herstel') return herstel(deps, req, d);
+    // cadeau kopen kan zonder account; de koper houdt een geheim in zijn browser om de code later weer op te halen
+    if (d.actie === 'cadeau_kopen') return cadeauKopen(deps, req, d, terugSite(req, deps.cfg));
+    if (d.actie === 'cadeau_ophalen') return cadeauOphalen(deps, req, d);
+    if (d.actie === 'cadeau_herroepen') return cadeauHerroepen(deps, req, d);
     const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     const wie = token ? await deps.wie(token) : null;
     if (!wie || !wie.id) throw new Fout('Log opnieuw in.', 401);
@@ -145,6 +150,7 @@ export function ouderHandler(deps) {
       case 'koppellinks': return koppellinks(deps, wie, d);
       case 'overhoring': return overhoring(deps, wie, d);
       case 'kopen':      return kopen(deps, wie, d, terugSite(req, deps.cfg));
+      case 'cadeau_inwisselen': return cadeauInwisselen(deps, req, wie, d);
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
       case 'export':     return exporteer(deps, wie);
@@ -165,6 +171,8 @@ async function status(deps, wie) {
   // vangnet: lukte het aanpassen van de gezinsprijs bij Mollie eerder niet, dan gebeurt het nu alsnog
   try { await gezinsprijsBijwerken(deps, wie.id); } catch (e) { console.error(e); }
   const ab = await abonnementVan(q, wie.id);
+  // een (ooit) ingewisseld cadeau is geen gratis account: het portaal toont dan het cadeau en na afloop de keuze voor een abonnement
+  const metCadeau = !!(ab && !ab.mollie_abonnement && (await q("select 1 from prive.cadeaus where ouder_id = $1 and status in ('ingewisseld', 'teruggeboekt') limit 1", [wie.id])).length);
   return {
     abonnement: ab && { pakket: ab.pakket, extra: schoonExtra(ab.extra, ab.pakket), plan: ab.plan, status: ab.status, proef_eind: ab.proef_eind, betaald_tot: ab.betaald_tot, opgezegd_op: ab.opgezegd_op,
                         wijziging: ab.wijziging && ['proef', 'actief'].includes(ab.status) ? volgendVan(ab) : null,
@@ -173,12 +181,15 @@ async function status(deps, wie) {
     toegang: toegang(ab, deps.nu()),
     proefMogelijk: !(await proefAlGehad(q, deps, wie.id, wie.email)),
     // gratis account (door beheer gemaakt, zonder Mollie): er wordt nooit iets afgeschreven, ook niet bij een kind erbij
-    gratis: !!(ab && !ab.mollie_abonnement && ab.status === 'actief'),
+    gratis: !!(ab && !ab.mollie_abonnement && ab.status === 'actief' && !metCadeau),
     // net aangemeld, maar de bankrekening had al een gratis week: het abonnement startte meteen (het portaal zegt dat)
     proefGeweigerd: !!(ab && ab.status === 'actief' && (await q("select 1 from public.logboek where ouder_id = $1 and soort = 'proef_al_gehad_rekening' and tijd > $2 and not exists (select 1 from public.betalingen b where b.ouder_id = $1 and b.soort = 'termijn' and b.status = 'paid')", [wie.id, plusDagen(deps.nu(), -14).toISOString()])).length),
     prijzen: { proef: PROEF, pakketten: PRIJZEN, extra: EXTRA, staffel: STAFFEL, korting: GEZINSKORTING, aankopen: AANKOPEN },
     aankopen: await aankopenVan(q, wie.id, deps.nu()),
     voorwaarden: VOORWAARDEN_VERSIE,
+    // ingewisseld cadeau: een jaar Compleet zonder incasso; daarna stopt het vanzelf
+    cadeau: metCadeau ? await cadeauVan(q, wie.id, deps.nu()) : null,
+    cadeauGeweest: metCadeau,
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
     // pakket Compleet: Typen gaat pas open na de bedenktijd
     typenVanaf: await (async () => { const t = ab && ab.pakket === 'compleet' ? await toegangOuder(q, deps, wie.id, 'typen') : null; return t && t.vanaf ? new Date(t.vanaf).toISOString() : null; })(),
@@ -250,8 +261,8 @@ async function beheerVrijAccount(deps, wie, d) {
   const id = await deps.maakGebruiker(await accountInlog(code));
   await q('insert into public.ouders(id, proef_gebruikt) values ($1, true) on conflict do nothing', [id]);
   await q('insert into prive.herstelcodes(hash, ouder_id) values ($1,$2)', [await sha256(normaliseerAccountcode(reserve)), id]);
-  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'combi', 'jaar', 'actief', $2, $3)",
-    [id, tot, schoonExtra(Object.keys(EXTRA), 'combi')]);
+  // pakket Compleet: daarin zitten alle vakken, ook vakken die later bijkomen (vroeger: combi + de extra's van dat moment)
+  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'compleet', 'jaar', 'actief', $2, '{}')", [id, tot]);
   await log(q, id, 'beheer_vrij_account', { door: wie.id, tot: +tot });
   return { accountcode: code, reservecode: reserve, tot: +tot };
 }
@@ -275,8 +286,7 @@ async function beheerDemocode(deps, wie, d) {
   const id = await deps.maakGebruiker(await accountInlog(nieuweAccountcode(deps.rnd)));   // niemand logt hiermee in: de accountcode wordt niet bewaard of getoond
   await q('insert into public.ouders(id, proef_gebruikt) values ($1, true) on conflict do nothing', [id]);
   // status opgezegd: de toegang stopt precies op de einddatum, zonder de gewone coulance van 7 dagen
-  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'combi', 'jaar', 'opgezegd', $2, $3)",
-    [id, tot, schoonExtra(Object.keys(EXTRA), 'combi')]);
+  await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'compleet', 'jaar', 'opgezegd', $2, '{}')", [id, tot]);
   let code, hash;
   for (let i = 0; i < 5; i++) {
     code = nieuweKoppelcode(deps.rnd); hash = await sha256(normaliseerKoppelcode(code));
@@ -402,6 +412,10 @@ async function kindToevoegen(deps, wie, d) {
   if (!GROEPEN.includes(groep)) throw new Fout('Kies de groep of klas.');
   await rem(q, 'kind:' + wie.id, 30, 60);
   if (await aantalKinderen(q, wie.id) >= MAX_KINDEREN) throw new Fout(`U kunt hooguit ${MAX_KINDEREN} kinderen toevoegen.`);
+  // een cadeau geldt voor één kind
+  { const ab = await abonnementVan(q, wie.id);
+    if (ab && !ab.mollie_abonnement && toegang(ab, deps.nu()).ok && (await cadeauVan(q, wie.id, deps.nu())) && await aantalKinderen(q, wie.id) >= CADEAU.kinderen)
+      throw new Fout('Het cadeau geldt voor één kind. Wilt u meer kinderen laten oefenen? Dat kan met een eigen abonnement zodra het cadeaujaar voorbij is, of mail ons via info@op-niveau.nl.', 409); }
   // dezelfde bijnaam twee keer is bijna altijd per ongeluk (twee keer op de knop gedrukt) en zou de prijs voor een extra kind laten tellen
   if ((await q('select 1 from public.kinderen where ouder_id = $1 and lower(bijnaam) = lower($2)', [wie.id, naam])).length) throw new Fout(`${naam} staat er al. Geef elk kind een eigen bijnaam.`, 409);
   const k = (await q('insert into public.kinderen(ouder_id, bijnaam, groep) values ($1,$2,$3) returning id, bijnaam, groep', [wie.id, naam, groep]))[0];
@@ -694,6 +708,125 @@ async function aankoopVerwerken(deps, p) {
     if (status === 'paid') await log(q, rij.ouder_id, 'gekocht', { product: rij.pakket, betaling: p.id });
     else if (teruggeboekt) await log(q, rij.ouder_id, 'aankoop_teruggeboekt', { product: rij.pakket, betaling: p.id });
   });
+}
+
+// ---------- cadeau: een jaar Compleet voor één kind (Sander 11-12) ----------
+// De koper heeft geen account. Hij krijgt een geheim (alleen in zijn browser) en, na het betalen, de cadeaucode.
+// De code leiden we af uit het nummer van het cadeau met een geheime sleutel: we hoeven hem nergens leesbaar te bewaren.
+async function cadeaucode(deps, id) { return cadeaucodeUit(await hmac(deps.cfg.emailSleutel, 'cadeau:' + id)); }
+async function cadeauVan(q, ouder, nu) {
+  const c = (await q("select loopt_tot from prive.cadeaus where ouder_id = $1 and status = 'ingewisseld' order by loopt_tot desc limit 1", [ouder]))[0];
+  return c && +new Date(c.loopt_tot) > +nu ? { tot: new Date(c.loopt_tot).toISOString(), kinderen: CADEAU.kinderen } : null;
+}
+async function cadeauKopen(deps, req, d, site = deps.cfg.site) {
+  const q = deps.db.q;
+  if (d.akkoord !== VOORWAARDEN_VERSIE) throw new Fout('Ga eerst akkoord met de voorwaarden.');
+  await rem(q, 'cadeau:' + ip(req), 10, 60);
+  await rem(q, 'cadeau:alle', 300, 60);
+  const geheim = nieuwToken(deps.rnd);
+  const rij = (await q('insert into prive.cadeaus(koper_hash, code_hash, bedrag) values ($1, $2, $3) returning id', [await sha256(geheim), 'tijdelijk-' + (await sha256(geheim)), CADEAU.bedrag]))[0];
+  await q('update prive.cadeaus set code_hash = $2 where id = $1', [rij.id, await sha256(normaliseerCadeaucode(await cadeaucode(deps, rij.id)))]);
+  const betaling = await deps.mollie.maakBetaling({
+    amount: { currency: 'EUR', value: CADEAU.bedrag },
+    description: CADEAU.naam,
+    method: 'ideal', sequenceType: 'oneoff',
+    redirectUrl: site + '/cadeau.html?betaling=terug',
+    webhookUrl: deps.cfg.webhookUrl,
+    locale: 'nl_NL',
+    metadata: { soort: 'cadeau', cadeau: rij.id },
+  });
+  await q('update prive.cadeaus set mollie_id = $2 where id = $1', [rij.id, betaling.id]);
+  const url = betaling._links && betaling._links.checkout && betaling._links.checkout.href;
+  if (!url || !/^https:\/\/[a-z0-9.-]+\//i.test(url)) throw new Error('Geen geldige betaallink van Mollie (status ' + betaling.status + ')');
+  return { betaalUrl: url, geheim };
+}
+async function cadeauMetGeheim(deps, req, d) {
+  const q = deps.db.q;
+  await remVol(q, 'cadeaugeheim:' + ip(req), 30, 60);
+  const g = String(d.geheim || '');
+  const c = /^gz_[A-Za-z0-9_-]{40,50}$/.test(g) ? (await q('select * from prive.cadeaus where koper_hash = $1', [await sha256(g)]))[0] : null;
+  if (!c) { await noteer(q, 'cadeaugeheim:' + ip(req)); throw new Fout('Dit cadeau kennen we niet.', 404); }
+  return c;
+}
+async function cadeauOphalen(deps, req, d) {
+  let c = await cadeauMetGeheim(deps, req, d);
+  // nog open: zelf bij Mollie kijken (als de webhook nog niet binnen is)
+  if (c.status === 'open' && c.mollie_id) { try { await verwerkBetaling(deps, c.mollie_id); c = await cadeauMetGeheim(deps, req, d); } catch (e) { console.error(e); } }
+  const uit = { status: c.status, bedrag: Number(c.bedrag).toFixed(2), geldigTot: c.geldig_tot ? new Date(c.geldig_tot).toISOString() : null, ingewisseld: c.status === 'ingewisseld' };
+  if (['betaald', 'ingewisseld'].includes(c.status)) uit.code = await cadeaucode(deps, c.id);
+  if (c.status === 'betaald' && c.betaald_op && +plusDagen(new Date(c.betaald_op), CADEAU.bedenktijdDagen) > +deps.nu()) uit.herroepenTot = plusDagen(new Date(c.betaald_op), CADEAU.bedenktijdDagen).toISOString();
+  return uit;
+}
+// de koper bedenkt zich binnen 14 dagen en de code is nog niet gebruikt: alles terug, de code vervalt
+async function cadeauHerroepen(deps, req, d) {
+  const q = deps.db.q, c = await cadeauMetGeheim(deps, req, d);
+  if (d.bevestig !== true) throw new Fout('Bevestig dat u het cadeau wilt terugdraaien.');
+  if (c.status !== 'betaald') throw new Fout(c.status === 'ingewisseld' ? 'Deze cadeaucode is al gebruikt. Terugdraaien kan dan niet meer.' : 'Dit cadeau kan niet (meer) worden teruggedraaid.', 409);
+  if (!c.betaald_op || +plusDagen(new Date(c.betaald_op), CADEAU.bedenktijdDagen) <= +deps.nu()) throw new Fout('De bedenktijd van 14 dagen is voorbij.', 409);
+  const gezet = await q("update prive.cadeaus set status = 'herroepen' where id = $1 and status = 'betaald' returning id", [c.id]);
+  if (!gezet.length) throw new Fout('Deze cadeaucode is net gebruikt. Terugdraaien kan niet meer.', 409);
+  try { await deps.mollie.terugbetalen(c.mollie_id, Number(c.bedrag).toFixed(2), 'Op Niveau: cadeau teruggedraaid', 'terug-' + c.mollie_id); }
+  catch (e) { await q("update prive.cadeaus set status = 'betaald' where id = $1 and status = 'herroepen'", [c.id]); throw e; }   // lukte niet: de code blijft geldig, opnieuw proberen kan
+  await log(q, null, 'cadeau_herroepen', { cadeau: c.id });
+  return { status: 'herroepen', terugbetaald: Number(c.bedrag).toFixed(2) };
+}
+async function cadeauVerwerken(deps, p) {
+  const m = p.metadata || {};
+  return deps.db.tx(async q => {
+    const c = (await q('select * from prive.cadeaus where mollie_id = $1 for update', [p.id]))[0];
+    if (!c || c.id !== m.cadeau) return;                                                     // niet door ons gestart
+    if (!p.amount || p.amount.currency !== 'EUR' || p.amount.value !== Number(c.bedrag).toFixed(2)) { await log(q, null, 'bedrag_klopt_niet', { betaling: p.id }); return; }
+    const teruggeboekt = p.amountChargedBack && parseFloat(p.amountChargedBack.value) > 0;
+    const terugbetaald = p.amountRefunded && parseFloat(p.amountRefunded.value) >= parseFloat(c.bedrag);
+    if (teruggeboekt || (terugbetaald && c.status !== 'herroepen')) {
+      if (c.status === 'teruggeboekt' || c.status === 'herroepen') return;
+      await q("update prive.cadeaus set status = 'teruggeboekt' where id = $1", [c.id]);
+      // al ingewisseld: het cadeaujaar stopt vandaag
+      if (c.status === 'ingewisseld' && c.ouder_id) await q("update public.abonnementen set status = 'beeindigd', betaald_tot = least(betaald_tot, $2), bijgewerkt = now() where ouder_id = $1 and mollie_abonnement is null", [c.ouder_id, deps.nu().toISOString()]);
+      await log(q, c.ouder_id, 'cadeau_teruggeboekt', { cadeau: c.id });
+      return;
+    }
+    if (p.status === 'paid' && c.status === 'open') {
+      const op = p.paidAt ? new Date(p.paidAt) : deps.nu();
+      await q("update prive.cadeaus set status = 'betaald', betaald_op = $2, geldig_tot = $3 where id = $1", [c.id, op.toISOString(), plusMaanden(op, CADEAU.geldigMaanden).toISOString()]);
+      await log(q, null, 'cadeau_betaald', { cadeau: c.id });
+    } else if (['failed', 'canceled', 'expired'].includes(p.status) && c.status === 'open') {
+      await q("update prive.cadeaus set status = 'mislukt' where id = $1", [c.id]);
+    }
+  });
+}
+async function cadeauInwisselen(deps, req, wie, d) {
+  const q = deps.db.q, nu = deps.nu();
+  if (d.akkoord !== VOORWAARDEN_VERSIE) throw new Fout('Ga eerst akkoord met de voorwaarden.');
+  await remVol(q, 'inwissel:' + ip(req), 10, 60);
+  await remVol(q, 'inwissel:' + wie.id, 10, 60);
+  const fout = async tekst => { await noteer(q, 'inwissel:' + ip(req)); await noteer(q, 'inwissel:' + wie.id); throw new Fout(tekst, 403); };
+  if (!isCadeaucode(d.code)) return fout('Deze cadeaucode klopt niet. Kijk of u hem goed heeft overgetypt.');
+  const c = (await q('select * from prive.cadeaus where code_hash = $1', [await sha256(normaliseerCadeaucode(d.code))]))[0];
+  if (!c || c.status === 'open' || c.status === 'mislukt') return fout('Deze cadeaucode klopt niet. Kijk of u hem goed heeft overgetypt.');
+  if (c.status === 'ingewisseld') throw new Fout(c.ouder_id === wie.id ? 'Deze cadeaucode is al ingewisseld in uw account.' : 'Deze cadeaucode is al gebruikt.', 409);
+  if (c.status !== 'betaald') throw new Fout('Deze cadeaucode is niet meer geldig.', 409);
+  if (c.geldig_tot && +new Date(c.geldig_tot) <= +nu) throw new Fout('Deze cadeaucode is verlopen.', 409);
+  if (await aantalKinderen(q, wie.id) > CADEAU.kinderen) throw new Fout('Het cadeau geldt voor één kind. Uw account heeft meer kinderen.', 409);
+  const ab = await abonnementVan(q, wie.id);
+  if (ab && ab.status !== 'proef' && ab.mollie_abonnement && toegang(ab, nu).ok)
+    throw new Fout('U heeft al een betaald abonnement. Een cadeau kan alleen in een nieuw account, of in een account zonder lopend abonnement. Mail ons via info@op-niveau.nl, dan zoeken we het samen uit.', 409);
+  if (ab && !ab.mollie_abonnement && toegang(ab, nu).ok && !(await cadeauVan(q, wie.id, nu))) throw new Fout('Uw account heeft al gratis toegang.', 409);
+  // in de gratis proefweek: de incasso die na de proef zou starten stoppen we
+  const klant = (await q('select mollie_klant from public.ouders where id = $1', [wie.id]))[0].mollie_klant;
+  if (ab && ab.mollie_abonnement && klant) { try { await deps.mollie.stopAbonnement(klant, ab.mollie_abonnement); } catch (e) { if (e.status !== 404 && e.status !== 422) throw e; } }
+  // nog een cadeaujaar: sluit aan op het vorige
+  const lopend = await cadeauVan(q, wie.id, nu), van = lopend ? new Date(lopend.tot) : nu, tot = plusMaanden(van, CADEAU.maanden);
+  await deps.db.tx(async q => {
+    const gezet = await q("update prive.cadeaus set status = 'ingewisseld', ouder_id = $2, ingewisseld_op = $3, loopt_tot = $4 where id = $1 and status = 'betaald' returning id", [c.id, wie.id, nu.toISOString(), tot.toISOString()]);
+    if (!gezet.length) throw new Fout('Deze cadeaucode is al gebruikt.', 409);
+    await q(`insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, $2, 'jaar', 'actief', $3, '{}')
+             on conflict (ouder_id) do update set pakket = excluded.pakket, plan = 'jaar', status = 'actief', betaald_tot = excluded.betaald_tot, extra = '{}',
+               mollie_abonnement = null, bedrag = null, proef_eind = null, opgezegd_op = null, wijziging = null, bijgewerkt = now()`, [wie.id, CADEAU.pakket, tot.toISOString()]);
+    await q('update public.ouders set proef_gebruikt = true, voorwaarden_versie = $2, voorwaarden_akkoord = now() where id = $1', [wie.id, VOORWAARDEN_VERSIE]);
+    await log(q, wie.id, 'cadeau_ingewisseld', { cadeau: c.id, tot: tot.toISOString(), stopte_proef: !!(ab && ab.mollie_abonnement) });
+  });
+  return { cadeau: { tot: tot.toISOString(), kinderen: CADEAU.kinderen } };
 }
 
 async function koppelcode(deps, wie, d) {
@@ -1019,6 +1152,7 @@ export function webhookHandler(deps) {
 export async function verwerkBetaling(deps, id) {
   const p = await deps.mollie.betaling(id);
   const nu = deps.nu();
+  if (p.metadata && p.metadata.soort === 'cadeau') return cadeauVerwerken(deps, p);
   if (p.metadata && p.metadata.soort === 'aankoop') return aankoopVerwerken(deps, p);
   if (p.metadata && p.metadata.soort === 'bijbetaling') return bijbetalingVerwerken(deps, p);
   if (p.sequenceType === 'first' || (p.metadata && p.metadata.ouder && !p.subscriptionId)) return eersteBetaling(deps, p, nu);
