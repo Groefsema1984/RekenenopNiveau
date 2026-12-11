@@ -7,10 +7,10 @@
   const kies = naam => f.querySelector(`input[name=${VELD[naam]}]:checked`).value;
   const extraVakken = [...f.querySelectorAll('input[name=kExtra]')];
   // Sander 9-12: nog maar twee keuzes. Compleet (alle vakken, ook die nog komen) staat bovenaan; of één vak los.
-  const TOON = (window.OPNIVEAU || {}).toon, NAAM = { rekenen: 'Rekenen', taal: 'Taal', topo: 'Topo', engels: 'Engels', lezen: 'Begrijpend Lezen', typen: 'Typen' };
+  const TOON = (window.OPNIVEAU || {}).toon, NAAM = { rekenen: 'Rekenen', taal: 'Taal', topo: 'Topo', engels: 'Engels', lezen: 'Begrijpend Lezen', natuur: 'Natuur & Techniek', typen: 'Typen' };
   const COMPLEET = Array.isArray(TOON) && TOON.includes('compleet');
   // de vakken die los kunnen (Typen los is de typcursus van €39, geen abonnement)
-  const VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'lezen'].filter(a => !Array.isArray(TOON) || TOON.includes(a));
+  const VAKKEN = ['rekenen', 'taal', 'topo', 'engels', 'lezen', 'natuur'].filter(a => !Array.isArray(TOON) || TOON.includes(a));
   const IN_COMPLEET = VAKKEN.map(a => NAAM[a]).concat('Typen');
   const lijstTekst = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' en ' + l.at(-1) : l.join('');
   // van welke app-site komt de ouder? Dat vak staat klaar bij "Eén vak" (Sander 4-12)
