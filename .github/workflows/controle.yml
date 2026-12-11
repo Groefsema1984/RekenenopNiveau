@@ -82,6 +82,7 @@ jobs:
           node platform/tests/wijzigtest.mjs
           node platform/tests/aankooptest.mjs
           node platform/tests/compleettest.mjs
+          node platform/tests/cadeautest.mjs
           node platform/tests/maandrapporttest.mjs
           node platform/tests/democodetest.mjs
       - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)
@@ -95,5 +96,6 @@ jobs:
           sleep 1
           node platform/tests/sitetest.mjs
           node platform/tests/portaaltest.mjs
+          node platform/tests/cadeausitetest.mjs
           node platform/tests/overhoringportaaltest.mjs
           node platform/tests/schoolportaaltest.mjs

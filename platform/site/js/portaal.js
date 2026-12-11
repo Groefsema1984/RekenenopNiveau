@@ -91,7 +91,13 @@ function tekenAbonnement() {
   const loopt = ab && ['proef', 'actief', 'achterstand'].includes(ab.status) && st.toegang.ok;
   let h = '<h2>Abonnement</h2>';
   // gratis account (door beheer gemaakt): geen bedragen, geen wijzigen of opzeggen
-  if (ab && st.gratis) {
+  if (ab && st.cadeau) {
+    h += `<p class="rij"><span class="status ok">Cadeau</span><span><b>Compleet op Niveau</b> voor 1 kind</span></p>
+      <p>Alle vakken staan open tot en met <b>${datum(new Date(st.cadeau.tot) - 864e5)}</b>. U betaalt niets en er wordt nooit iets afgeschreven. Daarna stopt het vanzelf; wilt u dan verder, dan kiest u hier zelf een abonnement.</p>
+      <p class="klein zacht">Het cadeau is voor één kind. Wilt u een kind erbij? Mail ons via info@op-niveau.nl.</p>`;
+  } else if (ab && st.cadeauGeweest && !st.toegang.ok) {
+    h += '<p class="rij"><span class="status uit">Voorbij</span><span><b>Het jaar met het cadeau is voorbij.</b></span></p><p>De voortgang van uw kind is bewaard. Kies hieronder een abonnement om verder te gaan.</p>';
+  } else if (ab && st.gratis) {
     const eind = ab.betaald_tot && new Date(ab.betaald_tot).getFullYear() < 2100 ? `Het account is geldig tot en met <b>${datum(ab.betaald_tot)}</b>.` : 'Er is geen einddatum.';
     h += `<p class="rij"><span class="status ok">Gratis</span><span><b>Gratis account</b> voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>
       <p>Alle apps staan open en u betaalt niets. ${eind} Een kind erbij kost ook niets. Er wordt nooit iets afgeschreven.</p>`;
@@ -141,8 +147,10 @@ function tekenAbonnement() {
       <p><button class="knop" id="startKnop" ${geenKind ? 'disabled' : ''}>${proef ? `Start ${p.proef.dagen} dagen gratis` : 'Betaal met iDEAL'}</button></p>
       <p class="klein zacht">${proef ? 'U gaat naar iDEAL en betaalt eenmalig €0,01. Daarmee bevestigt u uw bankrekening en geeft u toestemming voor de automatische incasso na de proefweek.' : 'U betaalt via Mollie met iDEAL. Daarmee geeft u ook toestemming voor de automatische incasso van de volgende periodes.'}</p>`;
   }
+  if (!loopt || ab.status === 'proef' || st.cadeau) h += cadeauBlok();
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
+  const ck = $('#cadeauKnop'); if (ck) ck.onclick = cadeauInwisselen;
   for (const v of el.querySelectorAll('.wKeuze')) v.onchange = toonWijzigPrijs;
   if ($('#wijzigPrijs')) toonWijzigPrijs();
   const ao = $('#appsOpslaan'); if (ao) ao.onclick = appsOpslaan;
@@ -154,6 +162,28 @@ function tekenAbonnement() {
   const o = $('#opzeggen'); if (o) o.onclick = opzeggen;
   const hr = $('#herroepen'); if (hr) hr.onclick = herroepen;
   const v = $('#vernieuw'); if (v) v.onclick = laad;
+}
+// ---------- cadeau inwisselen (ook voor wie al een account heeft) ----------
+function cadeauBlok() {
+  const uitLink = (location.hash.match(/[#&]c=([A-Za-z0-9-]{12,20})/) || [])[1] || '';
+  return `<details class="wijzig" id="cadeauVak"${START.has('cadeau') ? ' open' : ''}><summary><b>Heeft u een cadeaucode?</b></summary>
+    <p class="klein">Met een cadeaucode krijgt één kind een jaar alle vakken van Compleet op Niveau. Er wordt niets afgeschreven.${ST.st.cadeau ? ' Een tweede code verlengt het cadeau met een jaar.' : ST.st.abonnement && ST.st.abonnement.status === 'proef' ? ' Uw gratis proefweek stopt dan; de incasso daarna gaat niet door.' : ''}</p>
+    <label class="label" for="cadeauCode">Cadeaucode</label>
+    <input type="text" id="cadeauCode" class="codeveld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OPN-XXXX-XXXX-XXXX" maxlength="30" value="${esc(uitLink.toUpperCase())}">
+    <label class="vink"><input type="checkbox" id="cadeauAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html#cadeau" target="_blank">algemene voorwaarden</a>.</span></label>
+    <p><button class="knop klein" type="button" id="cadeauKnop">Cadeau inwisselen</button></p></details>`;
+}
+async function cadeauInwisselen(e) {
+  const code = $('#cadeauCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^OPN(?=.{12}$)/, '');
+  if (code.length !== 12) return melding('Vul de cadeaucode in, bijvoorbeeld OPN-ABCD-EFGH-JKLM.', true);
+  if (!$('#cadeauAkkoord').checked) return melding('Zet eerst het vinkje bij de voorwaarden.', true);
+  e.target.disabled = true;
+  try {
+    await functie('ouder', { actie: 'cadeau_inwisselen', code, akkoord: ST.st.voorwaarden });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    melding('Gelukt, het cadeau is ingewisseld! Alle vakken staan open.', false, 9000);
+    await laad();
+  } catch (err) { e.target.disabled = false; melding(err.message, true, 9000); }
 }
 async function start(e) {
   if (!$('#vAkkoord').checked || !$('#vDirect').checked) return melding('Zet eerst beide vinkjes.', true);
@@ -759,7 +789,10 @@ async function verwijder() {
   toon('#aanmeldUitleg', aanmelden); toon('#aanmeldVervolg', aanmelden); toon('#inlogUitleg', !aanmelden);
   toon('#fAccount', !aanmelden); toon('#herstelBlok', !aanmelden); toon('#oudInlog', !aanmelden && START.has('oud'));   // oude e-mailinlog alleen via account.html?oud=1
   if (KEUZE.pakket) $('#gekozen').textContent = `Uw keuze: ${PAKKET[KEUZE.pakket].naam}${(KEUZE.extra || []).filter(x => x !== KEUZE.pakket).map(x => ' + ' + EXTRA_INFO[x].kort).join('')}, ${PER[KEUZE.plan || 'maand']}. U kunt dit straks nog wijzigen.`;
-  $('#wissel').innerHTML = aanmelden ? `Heeft u al een account? <a href="account.html${START.get('kopen') === 'typen' ? '?kopen=typen&amp;inloggen=1' : ''}">Inloggen</a>` : START.get('kopen') === 'typen' ? 'Nog geen account? <a href="account.html?aanmelden=1&amp;kopen=typen">Koop alleen de typcursus</a> of <a href="account.html?aanmelden=1">meld u aan</a> (eerst 7 dagen gratis)' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
+  const hash = esc(location.hash || '');
+  $('#wissel').innerHTML = START.has('cadeau') ? (aanmelden ? `Heeft u al een account? <a href="account.html?cadeau=1${hash}">Log in</a> en wissel het cadeau daar in.` : `Nog geen account? <a href="account.html?aanmelden=1&amp;cadeau=1${hash}">Wissel uw cadeau in</a> (u krijgt dan een nieuw account).`)
+    : aanmelden ? `Heeft u al een account? <a href="account.html${START.get('kopen') === 'typen' ? '?kopen=typen&amp;inloggen=1' : ''}">Inloggen</a>` : START.get('kopen') === 'typen' ? 'Nog geen account? <a href="account.html?aanmelden=1&amp;kopen=typen">Koop alleen de typcursus</a> of <a href="account.html?aanmelden=1">meld u aan</a> (eerst 7 dagen gratis)' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
+  if (START.has('cadeau') && !aanmelden) $('#inlogUitleg').textContent = 'Log in met uw accountcode. Daarna wisselt u het cadeau in bij "Abonnement".';
   inlogFormulier(laad);
   $('#uitlog').onclick = uitloggen;
   $('#kindNieuwKnop').onclick = () => kindFormulier(null);
@@ -803,6 +836,7 @@ async function verwijder() {
     if (binnen()) { melding('Gelukt, de typcursus staat klaar! Koppel nu bij "Kinderen" het apparaat van uw kind.', false, 9000); try { sessionStorage.removeItem('opniveau-kopen'); } catch (_) {} }
     else melding('We hebben uw betaling nog niet binnen. Vernieuw deze pagina over een paar minuten.', true);
   }
+  if (START.has('cadeau') && ST) { const c = $('#cadeauVak'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   if (START.get('kopen') === 'typen' && ST) { const t = $('#typcursus'); if (t && !t.hidden) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   const wacht = () => ST && ST.st.abonnement && ST.st.abonnement.status === 'wacht_op_betaling';
   if (wacht()) {
