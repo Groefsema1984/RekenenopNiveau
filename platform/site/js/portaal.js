@@ -322,6 +322,13 @@ async function opzeggen(e) {
 }
 
 // ---------- kinderen ----------
+// vak-eigen getallen uit het leerlingdossier (vak.x): welke sleutels een vak stuurt en hoe ze heten. Ook in docent.js (Rekenen).
+const DOSSIER_X = {
+  lezen: [['lg', 'gelezen tekst', 'gelezen teksten']],
+  engels: [['gs', 'gesprek', 'gesprekken'], ['sc', 'schrijfopdracht', 'schrijfopdrachten'], ['ex', 'examentekst', 'examenteksten']],
+  natuur: [['lg', 'gelezen tekst', 'gelezen teksten'], ['pj', 'proefje gedaan', 'proefjes gedaan']]
+};
+const dossierX = (app, x) => (DOSSIER_X[app] || []).filter(([k]) => x && +x[k] > 0).map(([k, een, meer]) => +x[k] + ' ' + (+x[k] === 1 ? een : meer));
 function samenvatting(s, app, vak) {
   if (!s || (app === 'topo' && !s.upd)) return 'nog niet geoefend';   // Topo: alleen een overhoring uit het portaal is nog geen oefening
   if (app === 'woordjes') {
@@ -333,7 +340,7 @@ function samenvatting(s, app, vak) {
   const weken = Object.keys(s.week || {}).sort(), dezeWeek = weken.length ? Math.round((s.week[weken.at(-1)] || 0) / 60) : 0;
   // leerlingdossier: de app stuurt bij het opslaan een kleine samenvatting mee (niveau, procent op weg, oefendagen)
   if (vak && vak.n) return ['niveau ' + vak.n + (vak.n < 12 ? ', ' + (vak.p || 0) + '% op weg naar niveau ' + (vak.n + 1) : ''),
-    vak.od ? vak.od + (vak.od === 1 ? ' oefendag' : ' oefendagen') : '', weken.length ? dezeWeek + ' min. in de laatste week' : ''].filter(Boolean).join(' · ');
+    vak.od ? vak.od + (vak.od === 1 ? ' oefendag' : ' oefendagen') : '', ...dossierX(app, vak.x), weken.length ? dezeWeek + ' min. in de laatste week' : ''].filter(Boolean).join(' · ');
   return [s.niv ? 'niveau ' + s.niv : 'instaptoets nog niet gedaan', (s.aantal || 0) + ' opgaven', dezeWeek + ' min. in de laatste week'].join(' · ');
 }
 function tekenKinderen() {
