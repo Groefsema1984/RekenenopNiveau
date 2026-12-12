@@ -16,38 +16,33 @@
   const apps = Object.keys(NAAM).filter(a => LIVE.includes(a) && h.has(a) && eigen(h.get(a)));
   if (!apps.length) { document.getElementById('koppelen').classList.add('verborgen'); document.getElementById('kapot').classList.remove('verborgen'); return; }
   document.getElementById('hoi').textContent = naam ? `Hoi ${naam}!` : 'Hoi!';
-  // Alle vakken achter elkaar koppelen (in de app meteen, in de browser na één tik). Elk vak stuurt na het koppelen terug
-  // naar deze pagina (?terug=), dan gaat de volgende. Op-niveau.nl onthoudt welke vakken open zijn (opn-vakken), daarna naar het startscherm.
-  const keten = () => {
-    const VK = 'opn-vakken', SK = 'opn-koppel-keten';
-    let vakken = {}; try { vakken = JSON.parse(localStorage.getItem(VK) || '{}') || {}; } catch (e) {}
-    let gedaan = []; try { gedaan = JSON.parse(sessionStorage.getItem(SK) || '[]'); } catch (e) {}
-    const volgende = apps.find(a => !gedaan.includes(h.get(a)));
-    document.getElementById('tikUitleg').textContent = 'Even geduld, we zetten je vakken klaar…';
-    document.getElementById('appKnoppen').innerHTML = '';
-    document.getElementById('iosUitleg').textContent = '';
-    if (volgende) {
-      const link = h.get(volgende), u = new URL(link);
-      vakken[volgende] = u.origin + u.pathname;
-      gedaan.push(link);
-      try { localStorage.setItem(VK, JSON.stringify(vakken)); sessionStorage.setItem(SK, JSON.stringify(gedaan)); } catch (e) {}
-      u.searchParams.set('terug', location.origin + location.pathname + '?verder=1');
-      location.replace(u.toString());
-    } else {
-      try { sessionStorage.removeItem(SK); sessionStorage.removeItem('opn-koppel-hash'); } catch (e) {}
-      location.replace(inApp ? 'app/?winkel=1&gekoppeld=1' : 'app/?gekoppeld=1');
-    }
+  // Alles in één keer: deze pagina zet alle vakken met hun code klaar op dit apparaat (opn-vakken + opn-koppel-links)
+  // en gaat meteen naar het startscherm. Er wordt niet meer vak voor vak heen en weer gesprongen. Elk vak koppelt zichzelf
+  // stil op de achtergrond de eerste keer dat het kind het opent (het startscherm geeft de code dan mee). Al gekoppeld? Dan negeert het vak de code.
+  const klaarzetten = () => {
+    let vakken = {}, links = {};
+    try { vakken = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; } catch (e) {}
+    try { links = JSON.parse(localStorage.getItem('opn-koppel-links') || '{}') || {}; } catch (e) {}
+    const nu = Date.now();
+    apps.forEach(a => { const u = new URL(h.get(a)); vakken[a] = u.origin + u.pathname; links[a] = { c: u.searchParams.get('koppel'), t: nu }; });
+    try {
+      localStorage.setItem('opn-vakken', JSON.stringify(vakken));
+      localStorage.setItem('opn-koppel-links', JSON.stringify(links));
+      sessionStorage.removeItem('opn-koppel-keten'); sessionStorage.removeItem('opn-koppel-hash');
+    } catch (e) {}
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}   // codes uit het adres
+    location.replace(inApp ? 'app/?winkel=1&gekoppeld=1' : 'app/?gekoppeld=1');
   };
-  if (inApp || verder) { keten(); return; }
-  // In de browser: één knop. Daarna gaan alle vakken vanzelf achter elkaar.
-  try { sessionStorage.removeItem('opn-koppel-keten'); } catch (e) {}
-  document.getElementById('tikUitleg').textContent = apps.length > 1
-    ? 'Tik op de knop. Al je vakken worden dan in één keer op dit apparaat gekoppeld.'
-    : `Tik op de knop. ${NAAM[apps[0]]} wordt dan op dit apparaat gekoppeld.`;
-  document.getElementById('appKnoppen').innerHTML = `<p><button class="knop vol" type="button" id="koppelAlles">${apps.length > 1 ? 'Koppel al mijn vakken' : 'Koppel ' + esc(NAAM[apps[0]])}</button></p>`;
-  const iosK = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (/Macintosh/.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
-  document.getElementById('iosUitleg').textContent = 'Daarna kom je vanzelf op het startscherm met al je vakken.' + (iosK ? ' Open Op Niveau op deze iPad of iPhone daarna steeds in Safari, dan blijft alles gekoppeld.' : '');
-  document.getElementById('koppelAlles').onclick = keten;
+  document.getElementById('tikUitleg').textContent = 'Even geduld, we zetten al je vakken klaar…';
+  document.getElementById('appKnoppen').innerHTML = '';
+  document.getElementById('iosUitleg').textContent = '';
+  // In de browser op een iPhone, iPad of Android met de Op Niveau-app in de winkel: eerst kort de keuze "Open in de app" tonen
+  const uaK = navigator.userAgent || '', iosK = /iPad|iPhone|iPod/.test(uaK) || (/Macintosh/.test(uaK) && navigator.maxTouchPoints > 1);
+  const W0 = typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS : {}, winkel = iosK ? W0.ios : /Android/.test(uaK) ? W0.android : '';
+  if (inApp || verder || !winkel) { klaarzetten(); return; }
+  document.getElementById('tikUitleg').textContent = 'Tik op de knop. Al je vakken staan dan in één keer klaar op dit apparaat.';
+  document.getElementById('appKnoppen').innerHTML = '<p><button class="knop vol" type="button" id="koppelAlles">Zet al mijn vakken klaar</button></p>';
+  document.getElementById('koppelAlles').onclick = klaarzetten;
   // In de browser op een telefoon of tablet: knop om de koppellink in de Op Niveau-app te openen (als die er is).
   // Staat de app in de winkel (OP_NIVEAU_WINKELS in js/sociaal.js)? Dan bovenaan een grote knop, met de winkelknop eronder.
   const uaM = navigator.userAgent || '', iosM = /iPad|iPhone|iPod/.test(uaM) || (/Macintosh/.test(uaM) && navigator.maxTouchPoints > 1);
