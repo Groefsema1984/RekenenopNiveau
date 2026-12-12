@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '0f6d337bc3';
+const BOUW = 'ae67da99fa';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7561,14 +7561,15 @@ const DOSSIER_X={
   engels:[['lt','luistertoets %'],['kt','kijktoets %'],['gs','gesprekken'],['sc','schrijfopdrachten'],['ex','examenteksten'],['ld','leesdossier']],
   natuur:[['lg','gelezen teksten'],['pj','proefjes gedaan']],
   geschiedenis:[['niv','niveau in de app (1-12)']],
-  verkeer:[['niv','niveau in de app (1-6)'],['ex','proefexamens gehaald']]
+  verkeer:[['niv','niveau in de app (1-6)'],['ex','proefexamens gehaald']],
+  typen:[['apm','record (aanslagen per minuut)'],['dip','typdiploma',v=>['geen','A','B','C'][v]||'–'],['bt','blind getypt %']]
 };
 function dossierXHtml(ll,vk){
-  const kol=[]; vk.forEach(([id,naam])=>(DOSSIER_X[id]||[]).forEach(([k,t])=>{ if(ll.some(l=>l.vakken[id]&&l.vakken[id].x&&l.vakken[id].x[k]!=null)) kol.push([id,k,naam,t]) }));
+  const kol=[]; vk.forEach(([id,naam])=>(DOSSIER_X[id]||[]).forEach(([k,t,f])=>{ if(ll.some(l=>l.vakken[id]&&l.vakken[id].x&&l.vakken[id].x[k]!=null)) kol.push([id,k,naam,t,f]) }));
   if(!kol.length) return '';
   return `<h2 class="sectie">Meer per vak</h2><p class="zacht klein">Wat een leerling in een vak gedaan heeft naast het oefenen, zoals gelezen teksten en proefjes, en het niveau binnen de app zelf. Alleen getallen.</p>
     <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${kol.map(([,,n,t])=>`<th>${esc(n)}<br><span class="zacht klein">${esc(t)}</span></th>`).join('')}</tr></thead><tbody>
-    ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${kol.map(([id,k])=>{ const x=l.vakken[id]&&l.vakken[id].x; return x&&x[k]!=null?`<td>${+x[k]}</td>`:'<td class="zacht">–</td>' }).join('')}</tr>`).join('')}
+    ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${kol.map(([id,k,,,f])=>{ const x=l.vakken[id]&&l.vakken[id].x; return x&&x[k]!=null?`<td>${esc(f?f(+x[k]):+x[k])}</td>`:'<td class="zacht">–</td>' }).join('')}</tr>`).join('')}
     </tbody></table></div>`;
 }
 async function laadDossier(){
