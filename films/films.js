@@ -960,11 +960,36 @@ const FILMS = [
   { zeg: 'B, een flink stuk erachter! Daar ziet de chauffeur je in zijn spiegel, en zie jij wat de vrachtwagen doet.', doe: "licht('b'); weg('a')" },
   { zeg: 'Let op: een bus heeft ook een dode hoek. Houd daar ook ruimte.', doe: "tekst('t','🚌 ook een bus',1040,300,40)" },
 ]},
+{ id: 'ty5-thuisrij', vak: 'typen', groep: 5, oefen: 'de thuisrij', titel: 'Goed zitten en de thuisrij', stappen: [
+  { zeg: 'Hoi! Vandaag leer je hoe je begint met typen met tien vingers.', doe: "titel('Goed zitten en de thuisrij','Groep 5')" },
+  { zeg: 'Eerst ga je goed zitten. Je voeten staan plat op de grond.', doe: "bord(); tekst('a','🦶 voeten plat op de grond',640,170,46)" },
+  { zeg: 'Je rug zit recht tegen de leuning. En het scherm staat recht voor je.', doe: "tekst('b','🪑 rug tegen de leuning',640,290,46); setTimeout(()=>tekst('c','💻 scherm recht voor je',640,410,46),2200)" },
+  { zeg: 'Nu je vingers. Ze krijgen een vaste plek: de thuisrij.', doe: "bord(); toetsenbord('t',640,300); tekst('s','de thuisrij',640,560,40)" },
+  { zeg: 'Je linkerhand ligt op a, s, d en f.', doe: "toetsLicht('t','asdf')" },
+  { zeg: 'Je rechterhand ligt op j, k, l en de puntkomma.', doe: "toetsLicht('t','jkl;','#22B8A7')" },
+  { zeg: 'Je duimen rusten op de spatiebalk.', doe: "toetsLicht('t',' ','#d9d2f5')" },
+  { zeg: 'Voel je de streepjes op de f en de j? Daar horen je wijsvingers. Zo vind je de thuisrij zonder te kijken.', doe: "licht('t-k-f','t-k-j')" },
+  { zeg: 'Nu jij! Op welke twee toetsen voel je een streepje?', doe: "bord(); toetsenbord('t',640,300)", denk: true },
+  { zeg: 'Op de f en de j! Daar liggen je wijsvingers.', doe: "toetsLicht('t','fj'); licht('t-k-f','t-k-j')" },
+  { zeg: 'Een veelgemaakte fout is naar je handen kijken. Kijk naar het scherm. Je vingers leren de weg vanzelf.', doe: "bord(); tekst('f','👀 kijk naar het scherm, niet naar je handen',640,280,42)" },
+]},
+{ id: 'to5-provincies', vak: 'topo', groep: 5, oefen: 'de provincies', titel: 'De twaalf provincies', stappen: [
+  { zeg: 'Hoi! Vandaag leer je de provincies van Nederland vinden.', doe: "titel('De twaalf provincies','Groep 5')" },
+  { zeg: 'Nederland heeft twaalf provincies. Boven op de kaart is het noorden.', doe: "bord(); kaartNL('k',400,300,470); windroos('w',120,110)" },
+  { zeg: 'Begin bovenaan. Daar ligt Friesland. Rechts ernaast ligt Groningen, en daaronder Drenthe.', doe: "provLicht('k','friesland'); setTimeout(()=>provLicht('k','groningen','#22B8A7'),2600); setTimeout(()=>provLicht('k','drenthe','#d9d2f5'),4200); tekst('s','Friesland',900,170,40); tekst('s2','Groningen',900,250,40); tekst('s3','Drenthe',900,330,40)" },
+  { zeg: 'Flevoland is nieuw land. Het is gemaakt uit het water van het IJsselmeer.', doe: "provLicht('k','flevoland','#F28C28'); weg('s2'); weg('s3'); tekst('s','Flevoland: nieuw land',900,200,40)" },
+  { zeg: 'Aan de zee liggen Noord-Holland en Zuid-Holland.', doe: "provLicht('k','noord-holland','#F7C948'); provLicht('k','zuid-holland','#22B8A7'); tekst('s','Noord-Holland',900,170,40); tekst('s2','Zuid-Holland',900,250,40)" },
+  { zeg: 'Zeeland ligt linksonder, tussen veel water. Limburg is de smalle provincie helemaal onderaan.', doe: "provLicht('k','zeeland','#d9d2f5'); setTimeout(()=>provLicht('k','limburg','#F28C28'),3000); tekst('s','Zeeland',900,170,40); tekst('s2','Limburg',900,250,40)" },
+  { zeg: 'Dan blijven er nog vier over: Overijssel, Gelderland, Utrecht en Noord-Brabant.', doe: "['utrecht','gelderland','overijssel','noord-brabant'].forEach((p,i)=>setTimeout(()=>provLicht('k',p,['#F7C948','#22B8A7','#d9d2f5','#F28C28'][i]),i*900)); tekst('s','Overijssel · Gelderland',900,170,38); tekst('s2','Utrecht · Noord-Brabant',900,250,38)" },
+  { zeg: 'Nu jij! Welke provincie ligt linksonder, tussen veel water?', doe: "bord(); kaartNL('k',400,300,470); windroos('w',120,110); tekst('s','?',900,250,90)", denk: true },
+  { zeg: 'Zeeland! Je ziet er veel water en eilanden.', doe: "provLicht('k','zeeland','#F7C948'); tekst('s','Zeeland',900,250,60)" },
+  { zeg: 'Een veelgemaakte fout is Zeeland en Zuid-Holland verwisselen. Zuid-Holland ligt erboven, aan de zee.', doe: "provLicht('k','zuid-holland','#22B8A7'); tekst('s','Zuid-Holland ligt erboven',900,250,38)" },
+]},
 ];
 // "Nu jij!": daarna een vaste denkzin en een rustige balk (groep 3-4 zes seconden, groep 5-8 vijf)
 const DENKZIN = 'Denk even na. Meer tijd nodig? Zet het filmpje op pauze.';
 const SLOT = 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.';
 FILMS.forEach(f => { const t = f.groep <= 4 ? 6 : 5;
-  if (f.oefen) f.stappen.push({ zeg: SLOT, doe: '' }, { zeg: `Oefen ${f.oefen} in ${({ taal: 'Taal', lezen: 'Begrijpend Lezen', nt: 'Natuur en Techniek', geschiedenis: 'Geschiedenis', engels: 'Engels', burgerschap: 'Burgerschap', topo: 'Topo', verkeer: 'Verkeer' })[f.vak] || 'Rekenen'} op Niveau.`, doe: 'einde()' });
+  if (f.oefen) f.stappen.push({ zeg: SLOT, doe: '' }, { zeg: `Oefen ${f.oefen} in ${({ taal: 'Taal', lezen: 'Begrijpend Lezen', nt: 'Natuur en Techniek', geschiedenis: 'Geschiedenis', engels: 'Engels', burgerschap: 'Burgerschap', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen' })[f.vak] || 'Rekenen'} op Niveau.`, doe: 'einde()' });
   f.stappen = f.stappen.flatMap(s => s.denk ? [{ zeg: s.zeg, doe: s.doe }, { zeg: DENKZIN, doe: `denkbalk(${t})`, rust: t, stil: true }] : [s]); });
 if (typeof module !== 'undefined') module.exports = FILMS;

@@ -68,6 +68,7 @@ html.zonder #bord{top:104px}
 <div id="titelkaart"><span class="groep" id="tgroep"></span><h1 id="ttitel"></h1><img class="wm" src="woordmerk-rekenen-licht.svg" alt=""></div>
 <div id="einde"><img class="wm" src="woordmerk-rekenen-licht.svg" alt=""><p>Oefen het zelf in de app.</p></div>
 <script src="../films.js"></script>
+<script src="nl-kaart.js"></script>
 <script>if(!/ondertitel=1/.test(location.search)) document.documentElement.classList.add('zonder')</script>
 <script>
 const $=id=>document.getElementById(id), B=$('bord');
@@ -267,10 +268,22 @@ function dodeHoek(id){ ['-dh1','-dh2'].forEach(k=>$(id+k).setAttribute('opacity'
 // tijdbalk met tijdvakken (id-0, id-1, ...): [naam, breedte, kleur, jaartal-onder]
 function tijdbalk(id,stukken,x,y){ el(id,`<div style="display:flex;align-items:flex-start">${stukken.map((st,i)=>`<div style="display:flex;flex-direction:column;align-items:center"><div id="${id}-${i}" style="width:${st[1]}px;height:104px;background:${st[2]};border:3px solid #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 18px/1.15 Lexend;color:#0C1D48;padding:0 6px;box-sizing:border-box">${st[0]}</div><div style="font:600 17px Lexend;color:#5B6478;margin-top:8px;height:28px;white-space:nowrap">${st[3]||''}</div></div>`).join('')}</div>`,x,y); }
 function tijdLicht(id,i){ const e=$(id+'-'+i); e.style.border='5px solid #0C1D48'; e.style.boxShadow='0 0 0 6px rgba(247,201,72,.7)'; }
+
+// kaart van Nederland met provincies (data uit Topo op Niveau): id-<provincie>, id-p-<plaats>
+function kaartNL(id,x,y,h=500){ const K=NLKAART, [a,b,w,hh]=K.vb, bw=Math.round(h*w/hh);
+  el(id,`<svg width="${bw}" height="${h}" viewBox="${a} ${b} ${w} ${hh}"><path d="${K.water}" fill="#bcdcf2"/>${Object.entries(K.prov).map(([k,v])=>`<path id="${id}-${k}" d="${v.d}" fill="#fff8ea" stroke="#6b7280" stroke-width="2.5" style="transition:fill 1s"/>`).join('')}<g id="${id}-punten"></g></svg>`,x,y); }
+function provLicht(id,k,kleur='#F7C948'){ const e=$(id+'-'+k); if(e) e.setAttribute('fill',kleur); }
+function provUit(id,k){ const e=$(id+'-'+k); if(e) e.setAttribute('fill','#fff8ea'); }
+function plaatsNL(id,k,label){ const p=NLKAART.plaats[k]; if(!p) return; $(id+'-punten').insertAdjacentHTML('beforeend',`<circle cx="${p.x}" cy="${p.y}" r="9" fill="#0C1D48"/>${label?`<text x="${p.x+14}" y="${p.y+8}" font-family="Lexend" font-weight="700" font-size="26" fill="#0C1D48">${p.n}</text>`:''}`); }
+function windroos(id,x,y){ el(id,`<div style="font:700 30px Lexend;color:#0C1D48;text-align:center;line-height:1.1">N<br><span style="font-size:52px;color:#F28C28">⬆</span></div>`,x,y); }
+// toetsenbord: toetsen id-k-<letter> (puntkomma = id-k-pk)
+function toetsenbord(id,x,y){ const rijen=['qwertyuiop','asdfghjkl;','zxcvbnm,./'], kn=c=>c===';'?'pk':c===','?'km':c==='.'?'pt':c==='/'?'sl':c;
+  el(id,`<div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:#dfe3ea;padding:18px;border-radius:18px">${rijen.map((r,i)=>`<div style="display:flex;gap:10px;margin-left:${[0,28,64][i]}px">${r.split('').map(c=>`<div id="${id}-k-${kn(c)}" style="width:66px;height:66px;border-radius:10px;background:#fff;box-shadow:0 3px 0 #b8bfcc;display:flex;align-items:center;justify-content:center;font:700 30px Lexend;color:#0C1D48;position:relative;transition:background 1s">${c}${c==='f'||c==='j'?'<span style="position:absolute;bottom:10px;width:18px;height:3px;background:#0C1D48;border-radius:2px"></span>':''}</div>`).join('')}</div>`).join('')}<div style="display:flex;margin-left:190px"><div id="${id}-k-spatie" style="width:400px;height:58px;border-radius:10px;background:#fff;box-shadow:0 3px 0 #b8bfcc;transition:background 1s"></div></div></div>`,x,y); }
+function toetsLicht(id,tekens,kleur='#F7C948'){ tekens.split('').forEach(c=>{ const k=c===';'?'pk':c===' '?'spatie':c; const e=$(id+'-k-'+k); if(e) e.style.background=kleur; }); }
 function einde(){ $('einde').style.display='flex'; }
 // afspelen: TIJDEN[i] = duur van zin i in seconden (uit de mp3), of een schatting
 async function START(film, tijden){
-  const F=FILMS.find(f=>f.id===film); const vak=F.vak||'rekenen'; const wm=['rekenen','taal','engels','geschiedenis','topo'].includes(vak)?vak:'algemeen'; document.querySelectorAll('img.wm').forEach(i=>i.src=`woordmerk-${wm}-licht.svg`); window.LOG=[]; const t0=performance.now();
+  const F=FILMS.find(f=>f.id===film); const vak=F.vak||'rekenen'; const wm=['rekenen','taal','engels','geschiedenis','topo','typen'].includes(vak)?vak:'algemeen'; document.querySelectorAll('img.wm').forEach(i=>i.src=`woordmerk-${wm}-licht.svg`); window.LOG=[]; const t0=performance.now();
   for(let i=0;i<F.stappen.length;i++){ const s=F.stappen[i];
     LOG.push({i,t:(performance.now()-t0)/1000});
     window.DUUR=(tijden&&tijden[i]) || Math.max(1.6, s.zeg.split(' ').length*0.42);
