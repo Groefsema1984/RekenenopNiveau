@@ -93,6 +93,14 @@ try {
     await page.click(`#tabs [data-tab="${t}"]`);
     ok(!/undefined|NaN|\[object/.test(await page.textContent('#inhoud')), `onderdeel ${t} werkt met echte (nog lege) gegevens`);
   }
+  // noodknop: de schoolleiding vervangt zelf de kwaliteitscode (staat op Downloaden)
+  page.once('dialog', dlg => dlg.accept());
+  await page.click('[data-actie="codeVervang"]');
+  await page.waitForSelector('.nieuwecode', { timeout: 5000 }).catch(() => {});
+  const nieuw = (await page.textContent('.nieuwecode').catch(() => '')).trim();
+  ok(/^KU-/.test(nieuw) && nieuw !== inr.kwaliteitscode, 'schoolleiding maakt zelf een nieuwe kwaliteitscode en ziet hem één keer');
+  await page.click('#tabs [data-tab="overzicht"]');
+  ok(!/klopt niet/.test(await page.textContent('#inhoud')), 'dashboard blijft werken met de nieuwe code');
   await page.click('#uitlog');
   await page.waitForSelector('#code');
 
