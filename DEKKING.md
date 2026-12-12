@@ -1,6 +1,6 @@
 # Dekking van het Referentiekader rekenen
 
-Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextopgave in rekentoetsstijl.
+Automatisch gemaakt met `node tools/dekking.js`. 395 leerdoelen. ★ = contextopgave in rekentoetsstijl.
 
 | Niveau | Referentie | Getallen | Verhoudingen | Meten en meetkunde | Verbanden |
 |---|---|---|---|---|---|
@@ -12,10 +12,10 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 | 6 | 1S | 17 | 8 | 8 | 5 |
 | 7 | 1S → 2F | 7 | 12 | 10 | 6 |
 | 8 | 2F | 6 | 10 | 10 | 8 |
-| 9 | 2F → 3F | 7 | 8 | 7 | 4 |
-| 10 | 3F | 6 | 7 | 7 | 6 |
-| 11 | 3F | 5 | 6 | 5 | 7 |
-| 12 | 3F | 5 | 6 | 6 | 7 |
+| 9 | 2F → 3F | 7 | 8 | 9 | 6 |
+| 10 | 3F | 6 | 7 | 9 | 8 |
+| 11 | 3F | 7 | 8 | 7 | 8 |
+| 12 | 3F | 7 | 7 | 8 | 8 |
 
 ## Domeinen (Referentiekader)
 
@@ -443,6 +443,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Gemiddelde snelheid over een hele rit _(Tijd en geld, rekenmachine)_
 - Vergroten: wat gebeurt er met de oppervlakte? _(Meetkunde)_
 - ★ Toetsopgave: snelheid uit een uitslagenlijst _(Tijd en geld, rekenmachine)_
+- ★ Omtrek van een cirkel in een context _(Omtrek en oppervlakte, rekenmachine)_
+- ★ Contextopgave: laminaat met extra voor zaagverlies _(Omtrek en oppervlakte, rekenmachine)_
 
 **Verbanden**
 
@@ -450,6 +452,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Helling uit een grafiek: hoeveel per stap? _(Grafieken, rekenmachine)_
 - Gewogen gemiddelde _(Statistiek, rekenmachine)_
 - Percentages in een kruistabel _(Tabellen, rekenmachine)_
+- ★ Hoeveel graden in een cirkeldiagram? _(Grafieken, rekenmachine)_
+- De mediaan van een rij getallen _(Statistiek)_
 
 ## Niveau 10 · 3F · 3F in aanloop
 
@@ -481,6 +485,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Inhoudsmaten in grote stappen _(Eenheden omrekenen, rekenmachine)_
 - Oppervlakte op een kaart met schaal _(Omtrek en oppervlakte, rekenmachine)_
 - ★ Toetsopgave: energiekosten van apparaten _(Eenheden omrekenen, rekenmachine)_
+- ★ Oppervlakte van een cirkel in een context _(Omtrek en oppervlakte, rekenmachine)_
+- ★ Contextopgave: hoeveel liter in de vijver? _(Inhoud, rekenmachine)_
 
 **Verbanden**
 
@@ -489,6 +495,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Exponentiële groei in een tabel _(Tabellen, rekenmachine)_
 - Wanneer zijn twee abonnementen even duur? _(Formules, rekenmachine)_
 - Welk cijfer moet je halen? _(Statistiek, rekenmachine)_
+- Het gemiddelde verandert door één extra cijfer _(Statistiek, rekenmachine)_
+- ★ Lineaire groei doortrekken _(Formules, rekenmachine)_
 - ★ Contextopgave: welk energiecontract is goedkoper? _(Formules, rekenmachine)_
 
 ## Niveau 11 · 3F · 3F basis
@@ -499,6 +507,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Kilo, mega, giga: grote opslag en bestanden _(Getalbegrip, rekenmachine)_
 - Kleine getallen: negatieve exponenten _(Negatief en machten)_
 - Hoeveel keer zo groot? (machten van 10) _(Getalbegrip, rekenmachine)_
+- Haakjes en machten op de rekenmachine _(Bewerkingen, rekenmachine)_
+- Gemiddelde met negatieve getallen _(Negatief en machten, rekenmachine)_
 - ★ Contextopgave: geld wisselen _(Kommagetallen, rekenmachine)_
 
 **Verhoudingen**
@@ -508,6 +518,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Procent of procentpunt? _(Procentuele verandering, rekenmachine)_
 - Terugrekenen bij groei over jaren _(Groei en rente, rekenmachine)_
 - ★ Toetsopgave: contant of op afbetaling? _(Procenten, rekenmachine)_
+- ★ Contextopgave: limonade aanlengen _(Procenten, rekenmachine)_
+- ★ Contextopgave: welke fles is voordeliger per liter? _(Verhoudingstabel, rekenmachine)_
 - ★ Contextopgave: prijsindex _(Procentuele verandering, rekenmachine)_
 
 **Meten en meetkunde**
@@ -516,6 +528,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Vergroten: wat gebeurt er met de inhoud? _(Inhoud)_
 - Inhoud van een piramide _(Inhoud, rekenmachine)_
 - Samengestelde figuren met cirkels _(Omtrek en oppervlakte, rekenmachine)_
+- ★ Contextopgave: hoe vaak draait het wiel rond? _(Omtrek en oppervlakte, rekenmachine)_
+- ★ Contextopgave: hoe hoog reikt de ladder? _(Meetkunde, rekenmachine)_
 - ★ Contextopgave: een zwembad vullen _(Inhoud, rekenmachine)_
 
 **Verbanden**
@@ -526,6 +540,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Formule omvormen _(Formules)_
 - Gemiddelde toename per tijdseenheid _(Grafieken, rekenmachine)_
 - ★ Toetsopgave: twee grafieken vergelijken _(Grafieken)_
+- ★ Contextopgave: overlap tellen _(Tabellen)_
 - ★ Contextopgave: mediaan en gemiddelde huizenprijs _(Statistiek, rekenmachine)_
 
 ## Niveau 12 · 3F · 3F eindniveau
@@ -536,6 +551,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Rekenregels voor machten _(Negatief en machten)_
 - Rekenen met omgekeerden: samen werken _(Breuken, rekenmachine)_
 - Hoeveel procent zat de schatting ernaast? _(Getalbegrip, rekenmachine)_
+- Een repeterende breuk: welk cijfer staat waar? _(Getalbegrip)_
+- ★ Contextopgave: heel kleine maten _(Getalbegrip, rekenmachine)_
 - ★ Contextopgave: stukken zagen en de rest _(Bewerkingen, rekenmachine)_
 
 **Verhoudingen**
@@ -545,6 +562,7 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Halveringstijd _(Groei en rente, rekenmachine)_
 - Indexcijfers met een ander basisjaar _(Procenten, rekenmachine)_
 - Groei per maand en per jaar _(Groei en rente, rekenmachine)_
+- ★ Contextopgave: wanneer haalt de scooter de fietser in? _(Schaal en snelheid, rekenmachine)_
 - ★ Contextopgave: waardedaling van een auto _(Groei en rente, rekenmachine)_
 
 **Meten en meetkunde**
@@ -554,6 +572,8 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Dichtheid: massa uit volume _(Inhoud, rekenmachine)_
 - Inhoud van samengestelde ruimtes _(Inhoud, rekenmachine)_
 - Schaalmodellen: inhoud omrekenen _(Meetkunde, rekenmachine)_
+- ★ Inhoud van een bol _(Inhoud, rekenmachine)_
+- ★ Hellingspercentage van een weg _(Meetkunde, rekenmachine)_
 - ★ Contextopgave: oppervlakte op een bouwtekening _(Omtrek en oppervlakte, rekenmachine)_
 
 **Verbanden**
@@ -564,4 +584,5 @@ Automatisch gemaakt met `node tools/dekking.js`. 374 leerdoelen. ★ = contextop
 - Gemiddelde uit een tabel met klassen _(Statistiek, rekenmachine)_
 - Welke formule past bij de situatie? _(Formules)_
 - ★ Toetsopgave: terugverdientijd _(Formules, rekenmachine)_
+- ★ Contextopgave: van steekproef naar schatting _(Statistiek, rekenmachine)_
 - ★ Contextopgave: taxitarief uit twee ritten _(Formules, rekenmachine)_
