@@ -61,6 +61,7 @@ jobs:
           node tools/denkvormentest.js
           node tools/noodremtest.js
           node tools/filmtest.js
+          node tools/afleidertest.js
           node tools/itemtest.js
           node tools/rapporttest.js
           node tools/kerndoelen-per-niveau.js --controle rekenen=.

@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '0f6d337bc3';
+const BOUW = '60da6a2e05';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -779,6 +779,20 @@ function beeldStap(ld,bron){
 
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
+// Getal-afleiders in balans (platformadvies 12-12, V1). Zonder sturing kwam het goede antwoord vaak in het midden
+// (symmetrisch aanvullen: +1, -1, +2 ...) of juist altijd aan de rand (misconcepties aan één kant). Wie gokt op de vorm
+// ("kies het middelste") scoort dan te hoog (Attali & Bar-Hillel 2003). We kiezen per vraag bij toeval hoeveel foute keuzes
+// onder het goede antwoord liggen (0-3, dus de helft van de keren een uiterste, zoals bij toeval), houden misconcepties
+// voorop zolang dat past (in 95% van de vragen staat er minstens één) en vullen aan met getallen aan de kant die nog nodig is. Past het niet (geen getal onder 1), dan
+// zo dicht mogelijk bij het doel.
+function afleidersInBalans(misc,pool,a,r){
+  const doel=r.int(0,3), uit=[]; let onder=0, boven=0;
+  const past=x=>x[0]<a?onder<doel:boven<3-doel, neem=x=>{ uit.push(x); if(x[0]<a) onder++; else boven++ };
+  for(const x of misc){ if(uit.length>=3) break; if(past(x)) neem(x) }
+  for(const x of pool){ if(uit.length>=3) break; if(past(x)) neem(x) }
+  for(const x of misc.concat(pool)){ if(uit.length>=3) break; if(!uit.includes(x)) neem(x) }
+  return uit;
+}
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
   const trede=opt.trede||3;
@@ -814,11 +828,11 @@ function maakItem(ldId,opt={}){
       // te weinig misconcepties? vul aan met plausibele getallen (factor 10, of een stap ernaast)
       const a=it.antw, stap=Math.pow(10,Math.max(0,Math.floor(Math.log10(Math.abs(a)||1))-1))*(ld.dec===0?1:1);
       // op de basisschool (Niveau 1–6) bij een heel antwoord alleen hele getallen als opvulling: geen 0,2 knikkers in groep 3
-      const heel=Number.isInteger(a)&&ld.niv<=6;
+      const heel=Number.isInteger(a)&&(ld.niv<=6||f.every(x=>Number.isInteger(x[0])));   // ook later: hele denkfouten = hele opvulling (geen −0,2 bij een exponent)
       // groep 3-5 (niveau 1-3) met kleine getallen: geen factor 10 (160 hokjes, 90 knikkers valt meteen af), maar bijna-goed
       const jongKlein=ld.niv<=3&&Math.abs(a)<100;
-      for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,a+10,a-10,a+3*stap]:[a*10,a/10,a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap])){ if(uniek.length>=3) break; const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.some(u=>Math.abs(u[0]-xr)<1e-9)&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) uniek.push([xr,'']) }
-      it.opties=it.r.shuffle([{t:antwTekst(ld,v),goed:true}].concat(uniek.slice(0,3).map(x=>({t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
+      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,a+10,a-10,a+3*stap,a-3*stap]:[a*10,a/10,a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,'']) }
+      it.opties=it.r.shuffle([{t:antwTekst(ld,v),goed:true}].concat(afleidersInBalans(uniek,pool,a,it.r).map(x=>({t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
     }
   }
   if(vorm==='faded1'||vorm==='faded2'||vorm==='volgorde'){ it.stappen=ld.stappen(v) }
