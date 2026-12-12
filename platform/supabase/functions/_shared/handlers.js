@@ -976,7 +976,7 @@ export function appHandler(deps) {
     const app = new URL(req.url).searchParams.get('app');
     if (!APPS.includes(app)) throw new Fout('Onbekende app');
     const d = await leesJson(req, MAX_STAAT_BYTES + MAX_EVENTS * MAX_EVENT_BYTES);
-    if (d.actie === 'koppel') return koppel(deps, req, app, d);
+    if (d.actie === 'koppel') return d.token ? koppelMetSleutel(deps, req, app, d) : koppel(deps, req, app, d);
     if (d.actie === 'sync2') return sync(deps, app, d);
     if (d.actie === 'sjablonen') return sjablonen(deps, app, d);
     if (d.actie === 'dossier') return dossierKind(deps, d);
@@ -1022,6 +1022,23 @@ async function koppel(deps, req, app, d) {
   const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
   await log(q, null, 'gekoppeld', { app });
   return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), steun: steunVan(kind), sv: 1 };
+}
+
+// Koppelen in één keer (op-niveau.nl/koppel.html): de koppelpagina wisselt thuis alle codes in voor apparaatsleutels en bewaart
+// die op op-niveau.nl. Opent het kind later een vak, dan geeft het startscherm de sleutel mee en haalt het vak hiermee naam,
+// groep en voortgang op, net als bij een koppelcode. Een sleutel verloopt niet en werkt alleen voor de app waarvoor hij gemaakt is.
+async function koppelMetSleutel(deps, req, app, d) {
+  const q = deps.db.q;
+  await remVol(q, 'koppel:' + ip(req), 10, 15);
+  const a = (await q('select kind_id, ingetrokken, omschrijving from public.apparaten where token_hash = $1', [await sha256(String(d.token || ''))]))[0];
+  if (!a || a.kind_id !== String(d.id || '') || a.omschrijving !== APPNAAM_APPARAAT[app]) {
+    await noteer(q, 'koppel:' + ip(req));
+    throw new Fout('Dit apparaat is niet (meer) gekoppeld. Vraag je ouder om een nieuwe koppellink.', 401);
+  }
+  if (a.ingetrokken) throw new Fout('Dit apparaat is ontkoppeld door je ouder.', 401);
+  const kind = (await q('select id, bijnaam as naam, groep, leessteun, rekensteun from public.kinderen where id = $1', [a.kind_id]))[0];
+  const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
+  return { id: kind.id, code: String(d.token), naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), steun: steunVan(kind), sv: 1 };
 }
 
 // democode van een school: elk apparaat krijgt een eigen proefleerling "Demo" in het demo-account, in elk vak

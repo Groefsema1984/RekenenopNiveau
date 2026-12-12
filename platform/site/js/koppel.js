@@ -16,22 +16,53 @@
   const apps = Object.keys(NAAM).filter(a => LIVE.includes(a) && h.has(a) && eigen(h.get(a)));
   if (!apps.length) { document.getElementById('koppelen').classList.add('verborgen'); document.getElementById('kapot').classList.remove('verborgen'); return; }
   document.getElementById('hoi').textContent = naam ? `Hoi ${naam}!` : 'Hoi!';
-  // Alles in één keer: deze pagina zet alle vakken met hun code klaar op dit apparaat (opn-vakken + opn-koppel-links)
-  // en gaat meteen naar het startscherm. Er wordt niet meer vak voor vak heen en weer gesprongen. Elk vak koppelt zichzelf
-  // stil op de achtergrond de eerste keer dat het kind het opent (het startscherm geeft de code dan mee). Al gekoppeld? Dan negeert het vak de code.
-  const klaarzetten = () => {
-    let vakken = {}, links = {};
-    try { vakken = JSON.parse(localStorage.getItem('opn-vakken') || '{}') || {}; } catch (e) {}
-    try { links = JSON.parse(localStorage.getItem('opn-koppel-links') || '{}') || {}; } catch (e) {}
-    const nu = Date.now();
-    apps.forEach(a => { const u = new URL(h.get(a)); vakken[a] = u.origin + u.pathname; links[a] = { c: u.searchParams.get('koppel'), t: nu }; });
+  // Alles in één keer: deze pagina wisselt hier, thuis en in één keer, alle koppelcodes in voor apparaatsleutels en bewaart die op
+  // dit apparaat (opn-koppel-sleutels). Opent het kind later een vak, dan geeft het startscherm de sleutel mee en haalt het vak
+  // daarmee naam en voortgang op. Een sleutel verloopt niet en werkt vaker, dus onderweg (slecht bereik, later pas openen) gaat er niets mis.
+  // Lukt inwisselen niet (geen internet), dan blijft de code als reserve staan (opn-koppel-links, 7 dagen).
+  const SERVER = ((window.OPNIVEAU || {}).supabaseUrl || 'https://pgdnappzbdlukhtjpkhk.supabase.co').replace(/\/$/, '');
+  const lees = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
+  const wissel = async a => {
+    const code = new URL(h.get(a)).searchParams.get('koppel');
+    try {
+      const r = await fetch(SERVER + '/functions/v1/app?app=' + a, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ actie: 'koppel', code }) });
+      const j = await r.json();
+      if (j && j.ok && j.id && j.code) return { ok: true, i: String(j.id), t: String(j.code) };
+      return { ok: false, fout: (j && j.fout) || 'Koppelen lukte niet.', status: r.status };
+    } catch (e) { return { ok: false, net: true, fout: 'Geen verbinding.' }; }
+  };
+  const klaarzetten = async () => {
+    const vakken = lees('opn-vakken'), links = lees('opn-koppel-links'), sleutels = lees('opn-koppel-sleutels'), nu = Date.now();
+    document.getElementById('tikUitleg').textContent = 'Even geduld, we koppelen al je vakken…';
+    document.getElementById('appKnoppen').innerHTML = '';
+    const uit = await Promise.all(apps.map(wissel));
+    const mis = [];
+    apps.forEach((a, i) => {
+      const u = new URL(h.get(a)), r = uit[i];
+      vakken[a] = u.origin + u.pathname;
+      if (r.ok) { sleutels[a] = { i: r.i, t: r.t }; delete links[a]; }
+      else {
+        if (!sleutels[a]) links[a] = { c: u.searchParams.get('koppel'), t: nu };   // reserve: het vak koppelt zelf bij de eerste keer openen
+        if (!sleutels[a] && !r.net) mis.push(NAAM[a] + ': ' + r.fout);
+        if (r.net) mis.net = true;
+      }
+    });
     try {
       localStorage.setItem('opn-vakken', JSON.stringify(vakken));
       localStorage.setItem('opn-koppel-links', JSON.stringify(links));
+      localStorage.setItem('opn-koppel-sleutels', JSON.stringify(sleutels));
       sessionStorage.removeItem('opn-koppel-keten'); sessionStorage.removeItem('opn-koppel-hash');
     } catch (e) {}
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}   // codes uit het adres
-    location.replace(inApp ? 'app/?winkel=1&gekoppeld=1' : 'app/?gekoppeld=1');
+    const naarApp = () => { try { history.replaceState(null, '', location.pathname); } catch (e) {} location.replace(inApp ? 'app/?winkel=1&gekoppeld=1' : 'app/?gekoppeld=1'); };
+    if (!mis.length && !mis.net) { naarApp(); return; }
+    // iets lukte niet: laten zien wat, met een knop om het nog eens te proberen of toch door te gaan
+    document.getElementById('tikUitleg').textContent = mis.net
+      ? 'Niet alle vakken konden gekoppeld worden, omdat er even geen internet was. Probeer het nog eens als je internet hebt.'
+      : 'Niet alle vakken konden gekoppeld worden.';
+    document.getElementById('appKnoppen').innerHTML = (mis.length ? '<ul>' + mis.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '') +
+      '<p><button class="knop vol" type="button" id="koppelOpnieuw">Probeer opnieuw</button></p><p><button class="knop" type="button" id="koppelDoor">Naar mijn vakken</button></p>';
+    document.getElementById('koppelOpnieuw').onclick = klaarzetten;
+    document.getElementById('koppelDoor').onclick = naarApp;
   };
   document.getElementById('tikUitleg').textContent = 'Even geduld, we zetten al je vakken klaar…';
   document.getElementById('appKnoppen').innerHTML = '';

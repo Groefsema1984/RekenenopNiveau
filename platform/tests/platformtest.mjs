@@ -296,6 +296,10 @@ r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode
   ok(l.verloopt - Date.now() > 6.9 * 864e5, 'koppellink 7 dagen geldig');
   const x = await app('taal', { actie: 'koppel', code: l.kinderen[0].links[0].code }); ok(x.ok, 'koppellink werkt in de app');
   const y = await app('taal', { actie: 'koppel', code: l.kinderen[0].links[0].code }); ok(!y.ok, 'koppellink werkt maar één keer');
+  const h = await app('taal', { actie: 'koppel', id: x.id, token: x.code }); ok(h.ok && h.id === x.id && h.code === x.code && h.naam === x.naam, 'apparaatsleutel haalt koppeling opnieuw op (koppelen in één keer)');
+  const h2 = await app('taal', { actie: 'koppel', id: x.id, token: x.code }); ok(h2.ok, 'apparaatsleutel werkt vaker');
+  const h3 = await app('rekenen', { actie: 'koppel', id: x.id, token: x.code }); ok(!h3.ok && h3.http === 401, 'apparaatsleutel van Taal werkt niet in Rekenen');
+  const h4 = await app('taal', { actie: 'koppel', id: x.id, token: 'fout' + x.code }); ok(!h4.ok && h4.http === 401, 'verkeerde apparaatsleutel geweigerd');
   await q('delete from public.apparaten where kind_id = $1', [l.kinderen[0].id]); }
 // een rekenapparaat van een kind met alleen Taal (bijv. na overstap van pakket) krijgt geen toegang
 { const t = 'gz_testpakket'; await q('insert into public.apparaten(kind_id, token_hash) values ($1, $2)', [kB.id, await sha256(t)]);
