@@ -91,5 +91,5 @@ function kwDemoGegevens(peil) {
     peildatum: nu, schooljaar: '2026-2027', maanden: MAANDEN, vak: 'rekenen',
     kpi: { leerlingen: tot, actief: act, minWeek: school.minWeek, niveausOmhoog: Math.round(leerlingen.reduce((s, l) => s + l.groei, 0)),
       effect: { d: school.effect, n: alle.length, voor: Math.round(gv), na: Math.round(gv + winst) } },
-    groepen, leerlingen, denkfouten };
+    groepen, leerlingen, denkfouten, beheersing: school.beheersing };
 }

@@ -36,6 +36,8 @@ function labelNiveau(g) {
   if (v <= -.4) return '<span class="lab fout">Onder verwachting</span>';
   return '<span class="lab let">Rond verwachting</span>';
 }
+// Onder zoveel leerlingen met beide metingen schommelt de groeimaat sterk: dan een waarschuwing (ook in het docentdashboard).
+const WEINIG_PAREN = 15;
 function labelEffect(d) {
   if (d === null || d === undefined) return '<span class="zacht">–</span>';
   // bewust "groei" en niet "effect": zonder vergelijkingsgroep is dit geen bewijs dat de groei door de app komt
@@ -128,6 +130,7 @@ function klik(e) {
   else if (a === 'print') window.print();
   else if (a === 'uitloggen') uitloggen();
   else if (a === 'naarDownloaden') kies('downloaden');
+  else if (a === 'codeVervang') codeVervangen();
 }
 // Wisdatum: vanaf 30 dagen ervoor een seintje bovenaan, zodat de school eerst kan downloaden wat ze wil bewaren.
 const WIS_SEINTJE_DAGEN = 30;
@@ -170,7 +173,7 @@ function overzicht() {
     ${tegel('Leerlingen actief', `${nl(k.actief)} <small>van ${nl(k.leerlingen)}</small>`, 'oefenden de afgelopen vier weken')}
     ${tegel('Oefentijd per week', `${nl(k.minWeek)} <small>min</small>`, 'gemiddeld per actieve leerling')}
     ${tegel('Niveaus omhoog', nl(k.niveausOmhoog), 'samen, sinds het begin van het schooljaar')}
-    ${tegel('Groei voor- en nameting', plus(k.effect && k.effect.d, 2), k.effect && k.effect.d !== null ? `groeimaat (d), ${nl(k.effect.n)} leerlingen met beide metingen` : 'nog geen voor- en nameting van genoeg leerlingen')}
+    ${tegel('Groei start- en eindmeting', plus(k.effect && k.effect.d, 2), k.effect && k.effect.d !== null ? `groeimaat (d), ${nl(k.effect.n)} leerlingen met beide metingen` : 'nog geen start- en eindmeting van genoeg leerlingen')}
   </div>
   <div class="raster2">
     <section class="kaart">
@@ -273,6 +276,17 @@ function bespreekBewaar(e) {
   const g = t.dataset.groep, b = bespreekLees(g); b[t.dataset.bespreek] = t.value.slice(0, 600); b.tijd = Date.now();
   try { localStorage.setItem(bespreekSleutel(g), JSON.stringify(b)) } catch (x) {}
 }
+// "Opvallend": hooguit twee korte zinnen per groep, gemaakt uit de cijfers die er al staan (geen nieuwe gegevens).
+// Bedoeld als begin van de groepsbespreking, niet als oordeel.
+function opvallend(g, school) {
+  const z = [];
+  if (g.niveau !== null && g.verwacht !== null && g.niveau < g.verwacht - .5) z.push('Het gemiddelde niveau ligt onder wat bij dit leerjaar past.');
+  const achter = DOMS.map(dm => ({ dm, g: g.beheersing[dm.id], s: school[dm.id] })).filter(x => x.g !== null && x.s !== null && x.g <= x.s - 20).sort((a, b) => (a.g - a.s) - (b.g - b.s))[0];
+  if (achter) z.push(`${achter.dm.naam} blijft achter: ${achter.g}% beheerst, tegen ${achter.s}% in de hele school.`);
+  if (g.n >= MIN_GROEP && g.actief / g.n < .6) z.push(`Minder dan zes op de tien leerlingen oefenden de afgelopen vier weken (${g.actief} van ${g.n}).`);
+  if (g.signalen >= 3) z.push(`${g.signalen} leerlingen hebben een signaal, zoals vastlopen of snel klikken.`);
+  return z.slice(0, 2);
+}
 function groepenBasis() {
   const d = KW.data, g = d.groepen.find(x => x.naam === KW.groep) || d.groepen[0];
   if (!g) return '<section class="kaart"><p class="leeg">Er zijn nog geen groepen.</p></section>';
@@ -285,6 +299,7 @@ function groepenBasis() {
       <td><b>${esc(x.naam)}</b></td><td class="getal">${x.n}</td><td class="getal">${x.actief}</td><td class="getal">${x.minWeek}</td>
       <td class="getal">${nl(x.niveau, 1)}</td><td>${labelNiveau(x)}</td><td class="getal">${plus(x.groei, 2)}</td><td class="getal">${x.signalen}</td></tr>`).join('')}</tbody>
   </table></div></section>
+  ${(z => z.length ? `<section class="kaart opvallend"><h2>Opvallend in ${esc(g.naam)}</h2><ul class="klein">${z.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="klein zacht">Gemaakt uit de cijfers hieronder. Een begin voor de groepsbespreking, geen oordeel.</p></section>` : `<section class="kaart opvallend"><h2>Opvallend in ${esc(g.naam)}</h2><p class="klein">Niets dat er duidelijk uitspringt. Kijk voor de details hieronder.</p></section>`)(opvallend(g, d.beheersing || {}))}
   <div class="raster2">
     <section class="kaart">
       <h2>${esc(g.naam)}: gemiddeld niveau</h2>
@@ -348,7 +363,7 @@ function leerlingDetail(l) {
     <div class="raster2"><div>${verloopLijn(l.verloop, KW.data.groepen.find(g => g.naam === l.groep).verwacht, KW.data.maanden, 'Nummer ' + l.nr)}
       <div class="legenda"><span><i class="lijn"></i>Nummer ${l.nr}</span><span><i class="ref"></i>Verwacht voor leerjaar</span></div></div>
     <div>${domeinBalken(l.beheersing).replace(/% beheerst/g, '% goed')}
-      <p class="mt klein">Voormeting ${l.voor === null ? 'nog niet gemaakt' : l.voor + '%'} · nameting ${l.na === null ? 'nog niet gemaakt' : l.na + '%'} · ${l.toetsen === 1 ? '1 niveautoets' : l.toetsen + ' niveautoetsen'} gehaald · ${l.zekerFout}× zeker én fout</p>
+      <p class="mt klein">Startmeting ${l.voor === null ? 'nog niet gemaakt' : l.voor + '%'} · eindmeting ${l.na === null ? 'nog niet gemaakt' : l.na + '%'} · ${l.toetsen === 1 ? '1 niveautoets' : l.toetsen + ' niveautoetsen'} gehaald · ${l.zekerFout}× zeker én fout</p>
       ${l.signalen.length ? `<p class="klein"><b>Signalen:</b> ${l.signalen.map(esc).join(' · ')}</p>` : '<p class="klein zacht">Geen signalen.</p>'}
       <p class="klein zacht">Deze voortgang blijft bij het nummer, ook na een wisseling van groep of leerkracht.</p></div></div></section>`;
 }
@@ -368,44 +383,44 @@ function denkfouten() {
 }
 
 // =====================================================================================
-// Effect: voor- en nameting
+// Groei: start- en eindmeting
 // =====================================================================================
 function effect() {
   const d = KW.data, k = d.kpi.effect || { n: 0, d: null, voor: null, na: null };
   return `
-  <div class="paginakop"><div><h1>Groei tussen voor- en nameting</h1><p>Per groep: hoeveel beter leerlingen de nameting maakten dan de voormeting.</p></div></div>
+  <div class="paginakop"><div><h1>Groei tussen start- en eindmeting</h1><p>Per groep: hoeveel beter leerlingen de eindmeting maakten dan de startmeting.</p></div></div>
   <div class="tegels">
-    ${tegel('Voormeting school', pct(k.voor), 'gemiddeld goed')}
-    ${tegel('Nameting school', pct(k.na), 'gemiddeld goed')}
-    ${tegel('Groeimaat (d)', plus(k.d, 2), labelEffect(k.d))}
-    ${tegel('Leerlingen gemeten', nl(k.n), 'met een voor- én een nameting')}
+    ${tegel('Startmeting school', pct(k.voor), 'gemiddeld goed')}
+    ${tegel('Eindmeting school', pct(k.na), 'gemiddeld goed')}
+    ${tegel('Groeimaat (d)', plus(k.d, 2), labelEffect(k.d) + (k.d !== null && k.n < WEINIG_PAREN ? ' <span class="zacht">· nog weinig leerlingen</span>' : ''))}
+    ${tegel('Leerlingen gemeten', nl(k.n), 'met een start- én een eindmeting')}
   </div>
   <section class="kaart eerlijk"><h2>Wat dit wel en niet zegt</h2>
-    <p class="klein">Dit is de groei van uw leerlingen, nog niet het bewezen effect van Op Niveau. Er is geen vergelijkingsgroep. Leerlingen groeien ook door de gewone lessen, en bij de nameting kennen ze de soort opgaven al. Vergelijk de groei daarom met de verwachting per leerjaar (zie Overzicht en Groepen) en met de toetsen uit uw leerlingvolgsysteem. Wilt u het effect echt weten? Laat dan een groep later starten en vergelijk de groei van beide groepen.</p></section>
+    <p class="klein">Dit is de groei van uw leerlingen, nog niet het bewezen effect van Op Niveau. Er is geen vergelijkingsgroep. Leerlingen groeien ook door de gewone lessen, en bij de eindmeting kennen ze de soort opgaven al. Vergelijk de groei daarom met de verwachting per leerjaar (zie Overzicht en Groepen) en met de toetsen uit uw leerlingvolgsysteem. Wilt u het effect echt weten? Laat dan een groep later starten en vergelijk de groei van beide groepen.</p></section>
   <section class="kaart">
-    <h2>Voor- en nameting per groep</h2>
+    <h2>Start- en eindmeting per groep</h2>
     <p class="uitleg">Percentage goed op de meting van het eigen leerjaar. De lijn tussen de punten is de groei.</p>
-    <div class="legenda"><span><i class="voor"></i>Voormeting</span><span><i class="na"></i>Nameting</span></div>
+    <div class="legenda"><span><i class="voor"></i>Startmeting</span><span><i class="na"></i>Eindmeting</span></div>
     ${halter(d.groepen)}
   </section>
   <section class="kaart"><h3>Hoe lees ik de groeimaat?</h3>
-    <p class="klein">De groeimaat (Cohens d) zegt hoe groot de groei is, vergeleken met de verschillen tussen leerlingen. Vanaf 0,2 spreken we van kleine groei, vanaf 0,5 van duidelijke en vanaf 0,8 van grote groei. Bij minder dan ${MIN_GROEP} leerlingen met beide metingen tonen we geen groeimaat.</p>
+    <p class="klein">De groeimaat (Cohens d) zegt hoe groot de groei is, vergeleken met de verschillen tussen leerlingen. Vanaf 0,2 spreken we van kleine groei, vanaf 0,5 van duidelijke en vanaf 0,8 van grote groei. Bij minder dan ${MIN_GROEP} leerlingen met beide metingen tonen we geen groeimaat. Bij minder dan ${WEINIG_PAREN} leerlingen kan de groeimaat sterk schommelen: die groepen hebben een sterretje (*). Kijk dan vooral naar de leerlingen zelf.</p>
     <p class="klein zacht">De metingen zijn nog niet landelijk genormeerd. Gebruik ze om groepen en aanpakken binnen uw school te vergelijken, naast de toetsen uit uw leerlingvolgsysteem.</p></section>`;
 }
 function halter(groepen) {
   const lw = 90, rw = 120, pw = 760, rh = 34, top = 10, W = lw + pw + rw, H = top + groepen.length * rh + 24, sx = v => lw + v / 100 * pw;
-  let s = `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Voor- en nameting per groep">`;
+  let s = `<svg class="graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Start- en eindmeting per groep">`;
   for (let v = 0; v <= 100; v += 25) s += `<line class="rasterlijn" x1="${sx(v)}" x2="${sx(v)}" y1="${top - 4}" y2="${H - 20}"/><text x="${sx(v)}" y="${H - 4}" text-anchor="middle">${v}%</text>`;
   groepen.forEach((g, i) => {
     const y = top + i * rh + rh / 2, e = g.effect;
     s += `<text x="0" y="${y + 4}" class="ink">${esc(g.naam)}</text>`;
     if (!e || e.n < MIN_GROEP || e.voor === null) { s += `<text x="${lw}" y="${y + 4}">nog te weinig metingen</text>`; return }
-    s += `<g data-tip="<b>${esc(g.naam)}</b><br>Voormeting ${e.voor}%, nameting ${e.na}%<br>Groeimaat ${nl(e.d, 2)} (${e.n} leerlingen)" tabindex="0">
+    s += `<g data-tip="<b>${esc(g.naam)}</b><br>Startmeting ${e.voor}%, eindmeting ${e.na}%<br>Groeimaat ${nl(e.d, 2)} (${e.n} leerlingen)" tabindex="0">
       <rect class="raak" x="0" y="${y - rh / 2}" width="${W}" height="${rh}"/>
       <line x1="${sx(e.voor)}" x2="${sx(e.na)}" y1="${y}" y2="${y}" class="l-voor" stroke-width="2"/>
       <circle cx="${sx(e.voor)}" cy="${y}" r="5.5" class="f-voor" stroke="#fff" stroke-width="2"/>
       <circle cx="${sx(e.na)}" cy="${y}" r="5.5" class="f-na" stroke="#fff" stroke-width="2"/>
-      <text x="${lw + pw + 14}" y="${y + 4}" class="ink">d = ${nl(e.d, 2)}</text></g>`;
+      <text x="${lw + pw + 14}" y="${y + 4}" class="ink">d = ${nl(e.d, 2)}${e.n < WEINIG_PAREN ? ' *' : ''}</text></g>`;
   });
   return s + '</svg>';
 }
@@ -441,14 +456,27 @@ function downloaden() {
       <button class="knop" type="button" data-actie="csvBestuur">Download bestuursoverzicht (CSV)</button></section>` : ''}
     <section class="kaart"><h2>Afdrukken</h2><p class="klein">Druk het onderdeel af dat u open had, bijvoorbeeld voor het schoolplan of het gesprek met de inspectie. Kies eerst het onderdeel, dan afdrukken.</p>
       <button class="knop zacht" type="button" data-actie="print">Afdrukken of opslaan als pdf</button></section>
-  </div>`;
+  </div>
+  ${KW.data.rol === 'kwaliteit' && !KW.data.demo ? `<section class="kaart mt geenprint" id="codeKaart"><h2>Kwaliteitscode vervangen</h2>
+    <p class="klein">Denkt u dat iemand anders uw kwaliteitscode kent? Maak dan zelf een nieuwe. De oude werkt daarna direct niet meer, ook niet voor collega's. Geef de nieuwe code alleen aan wie het dashboard mag zien.</p>
+    <button class="knop zacht" type="button" data-actie="codeVervang">Nieuwe kwaliteitscode maken</button></section>` : ''}`;
+}
+async function codeVervangen() {
+  if (!confirm('Weet u het zeker? De oude kwaliteitscode werkt daarna niet meer, ook niet voor collega\'s.')) return;
+  try {
+    const j = await vraag({ actie: 'kwaliteitscode_vervangen', kwaliteitscode: KW.code, bevestig: 'VERVANG' });
+    KW.code = j.kwaliteitscode; try { sessionStorage.setItem(CODE_KEY, KW.code) } catch (e) {}
+    $('#codeKaart').classList.remove('geenprint');
+    $('#codeKaart').innerHTML = `<h2>Uw nieuwe kwaliteitscode</h2><p class="nieuwecode"><b>${esc(j.kwaliteitscode)}</b></p>
+      <p class="klein">Schrijf hem nu op of druk deze pagina af: we laten hem maar één keer zien. Op Niveau bewaart alleen een versleutelde vingerafdruk.</p>`;
+  } catch (e) { $('#codeKaart').insertAdjacentHTML('beforeend', `<p class="fouttekst klein">${esc(e.message)}</p>`) }
 }
 function downloadCsv(soort) {
   const d = KW.data, dn = DOMS.map(x => x.naam + ' %');
   let r;
-  if (soort === 'groepen') r = [['Groep', 'Leerlingen', 'Actief', 'Min. per week', 'Gem. niveau', 'Verwacht niveau', 'Groei (niveaus)'].concat(dn, ['Voormeting %', 'Nameting %', 'Groeimaat d (geen vergelijkingsgroep)'])]
+  if (soort === 'groepen') r = [['Groep', 'Leerlingen', 'Actief', 'Min. per week', 'Gem. niveau', 'Verwacht niveau', 'Groei (niveaus)'].concat(dn, ['Startmeting %', 'Eindmeting %', 'Groeimaat d (geen vergelijkingsgroep)'])]
     .concat(d.groepen.map(g => [g.naam, g.n, g.actief, g.minWeek, g.niveau, g.verwacht, g.groei].concat(DOMS.map(x => g.beheersing[x.id]), g.effect ? [g.effect.voor, g.effect.na, g.effect.d] : ['', '', ''])));
-  else if (soort === 'leerlingen') r = [['Groep', 'Nummer', 'Niveau start', 'Niveau nu', 'Groei', 'Min. per week'].concat(dn, ['Voormeting %', 'Nameting %', 'Signalen'])]
+  else if (soort === 'leerlingen') r = [['Groep', 'Nummer', 'Niveau start', 'Niveau nu', 'Groei', 'Min. per week'].concat(dn, ['Startmeting %', 'Eindmeting %', 'Signalen'])]
     .concat(d.leerlingen.map(l => [l.groep, l.nr, l.niveauStart, l.niveau, l.groei, l.minWeek].concat(DOMS.map(x => l.beheersing[x.id]), [l.voor, l.na ?? '', l.signalen.join('; ')])));
   else r = [['School', 'Leerlingen', 'Actief', 'Min. per week', 'Groei'].concat(dn, ['Groeimaat d (geen vergelijkingsgroep)'])]
     .concat(d.bestuur.scholen.map(s => [s.naam, s.leerlingen, s.actief, s.minWeek, s.groei].concat(DOMS.map(x => s.beheersing[x.id]), [s.effect])));
