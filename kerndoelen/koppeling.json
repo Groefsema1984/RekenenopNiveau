@@ -1534,6 +1534,90 @@
    "kd": [],
    "ref": "3F"
   },
+  "B9.cirkel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B9.mediaan": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M9.omtrekcirkel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M9.vloer": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B10.nieuwgemiddelde": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M10.oppcirkel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M10.vijver": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B10.ledengroei": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G11.haakjes": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G11.gemneg": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V11.mengsel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V11.literprijs": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M11.wiel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M11.ladder": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B11.venn": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G12.repeterend": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G12.haar": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V12.inhalen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M12.bol": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M12.helling": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B12.steekproef": {
+   "kd": [],
+   "ref": "3F"
+  },
   "X2.stickers": {
    "kd": [
     "PO-10A"

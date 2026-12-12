@@ -202,8 +202,8 @@ L({id:'G04.deelsom',niv:4,dom:'G',sub:'bewerkingen',naam:'Delen door splitsen',
   anders:v=>`Deel eerst ${v.s} (dat gaat makkelijk), dan de rest: ${v.n-v.s}.`
 });
 L({id:'M04.tijdsduur',niv:4,dom:'M',sub:'tijd',naam:'Hoe lang duurt het? Rekenen met de klok',
-  uitleg:'Een uur heeft 60 minuten, niet 100. Reken in stappen: van 18:45 naar 19:00 is 15 minuten, van 19:00 naar 20:00 is 60, van 20:00 naar 20:10 is 10.',
-  gen(r){ const u=r.int(9,18); let m,d; do{ m=r.pick([15,30,40,45,50]); d=r.pick([35,50,70,75,85,95,110]) }while(m+d<60); const e=u*60+m+d; return {u,m,d,eu:Math.floor(e/60),em:e%60,w:r.pick(['De film','Het voetbaltoernooi','De schoolvoorstelling','De zwemles'])} },
+  uitleg:'Een uur heeft 60 minuten, niet 100. Reken in stappen: van 10:35 naar 11:00 is 25 minuten, van 11:00 naar 13:00 is 120, van 13:00 naar 13:10 is 10. Samen 155 minuten.',
+  gen(r){ const u=r.int(9,17); let m,d; do{ m=r.pick([5,10,20,25,35,40,50,55]); d=r.int(19,44)*5 }while((m+d)%60===0||(m+d)%15===0); const e=u*60+m+d; return {u,m,d,eu:Math.floor(e/60),em:e%60,w:r.pick(['Het voetbaltoernooi','De schoolvoorstelling','De fietstocht','De sportdag'])} },
   vraag:v=>`${v.w} begint om ${v.u}:${String(v.m).padStart(2,'0')} en is om ${v.eu}:${String(v.em).padStart(2,'0')} afgelopen. Hoeveel minuten duurt het?`,
   antw:v=>v.d, eenheid:'minuten',
   stappen:v=>{ const tot=60-v.m, vol=(v.eu-v.u-1)*60; return [st(`${v.u}:${String(v.m).padStart(2,'0')} → ${v.u+1}:00 is ${tot} min`,tot),st(`${v.u+1}:00 → ${v.eu}:00 is ${vol} min`,vol),st(`${v.eu}:00 → ${v.eu}:${String(v.em).padStart(2,'0')} is ${v.em} min`,v.em),st(`${tot} + ${vol} + ${v.em} = ${v.d}`,v.d)] },
