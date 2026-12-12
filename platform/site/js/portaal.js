@@ -398,9 +398,10 @@ const DOSSIER_X = {
   lezen: [['lg', 'gelezen tekst', 'gelezen teksten']],
   engels: [['gs', 'gesprek', 'gesprekken'], ['sc', 'schrijfopdracht', 'schrijfopdrachten'], ['ex', 'examentekst', 'examenteksten']],
   natuur: [['lg', 'gelezen tekst', 'gelezen teksten'], ['pj', 'proefje gedaan', 'proefjes gedaan']],
-  verkeer: [['ex', 'proefexamen gehaald', 'proefexamens gehaald']]
+  verkeer: [['ex', 'proefexamen gehaald', 'proefexamens gehaald']],
+  typen: [['apm', '', '', v => 'record ' + v + ' aanslagen per minuut'], ['dip', '', '', v => 'typdiploma ' + (['', 'A', 'B', 'C'][v] || '')], ['bt', '', '', v => v + '% blind getypt']]
 };
-const dossierX = (app, x) => (DOSSIER_X[app] || []).filter(([k]) => x && +x[k] > 0).map(([k, een, meer]) => +x[k] + ' ' + (+x[k] === 1 ? een : meer));
+const dossierX = (app, x) => (DOSSIER_X[app] || []).filter(([k]) => x && +x[k] > 0).map(([k, een, meer, f]) => f ? f(+x[k]) : +x[k] + ' ' + (+x[k] === 1 ? een : meer));
 // Ouders en kinderen zien de groep of klas, niet ons interne niveaugetal (platformadvies 12-12, V3): niveau 1 = groep 3 ... niveau 6 = groep 8, niveau 7 = klas 1 ... niveau 12 = klas 6.
 const groepVan = n => (n = Math.max(1, Math.min(12, +n || 1))) <= 6 ? 'groep ' + (n + 2) : 'klas ' + (n - 6);
 function samenvatting(s, app, vak) {

@@ -166,6 +166,7 @@ try {
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');
   ok((await page.textContent('#kinderen')).includes('niveau van groep 6, 37% op weg naar groep 7 · 9 oefendagen · 10 min.'), 'leerlingdossier: niveau, procent op weg en oefendagen per vak');
   ok(await page.evaluate(() => JSON.stringify(dossierX('natuur', { niv: 5, lg: 7, pj: 1 })) === JSON.stringify(['7 gelezen teksten', '1 proefje gedaan']) && dossierX('rekenen', { lg: 3 }).length === 0), 'leerlingdossier: N&T gelezen teksten en proefjes, alleen bekende getallen');
+  ok(await page.evaluate(() => JSON.stringify(dossierX('typen', { apm: 142, dip: 2, bt: 0 })) === JSON.stringify(['record 142 aanslagen per minuut', 'typdiploma B'])), 'leerlingdossier: Typen record en typdiploma, 0% blind wordt niet getoond');
   { // dyslexiemodus en dyscalculiemodus per kind
     const blok = await page.textContent('#kinderen details.steun');
     ok(blok.includes('Dyslexiemodus') && blok.includes('Dyscalculiemodus') && blok.includes('landelijke richtlijnen') && blok.includes('Een verklaring is niet nodig'), 'steun: vinkjes met wat er aangaat en de uitleg');
