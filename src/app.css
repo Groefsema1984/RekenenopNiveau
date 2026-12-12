@@ -410,7 +410,7 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .vpnavlink{font-weight:700;color:var(--ink);text-decoration:none;font-size:15px}
 .vpnavlink:hover{color:var(--knop)}
 .vpinlogknop{text-decoration:none;min-width:110px}
-/* kop voor bezoekers zoals op-niveau.nl: logo, De apps, Zo werkt het, Prijzen, Voor scholen, rechts Inloggen + Aanmelden */
+/* kop voor bezoekers zoals op-niveau.nl: logo, De vakken, Zo werkt het, Prijzen, Voor scholen, rechts Inloggen + Aanmelden */
 .opmenu{display:flex;gap:2px;flex-wrap:wrap;margin-left:12px}
 .opmenu:empty{display:none}
 .topnav .rij2:has(.menu:empty){display:none}
