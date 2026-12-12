@@ -40,9 +40,20 @@
       try { if (navigator.share) await navigator.share({ title: 'Cadeau: een jaar Op Niveau', text: tekst }); else { await navigator.clipboard.writeText(tekst); melding('Code en link gekopieerd.'); } } catch (_) {}
     };
     $('#ckTerugKnop').onclick = async e => {
-      if (!confirm('Cadeau terugdraaien? U krijgt het hele bedrag terug en de code werkt daarna niet meer.')) return;
+      if (!confirm('Bevestig herroepen: u krijgt het hele bedrag terug en de cadeaucode werkt daarna niet meer.')) return;
       e.target.disabled = true;
-      try { await functieOpen('ouder', { actie: 'cadeau_herroepen', geheim, bevestig: true }); melding('Teruggedraaid. U krijgt het bedrag binnen een paar werkdagen terug.', false, 9000); toon('#kaartVak', false); toon('#kopen'); await lijst(); }
+      try {
+        const j = await functieOpen('ouder', { actie: 'cadeau_herroepen', geheim, bevestig: true });
+        melding('Herroepen gelukt. U krijgt het bedrag binnen een paar werkdagen terug.', false, 9000); toon('#kaartVak', false);
+        // ontvangstbewijs: wij hebben geen e-mailadres, dus de koper bewaart het zelf
+        const tijd = new Date().toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const b = $('#ckBewijs'), bedrag = String(j.terugbetaald || c.bedrag || '').replace('.', ',');
+        b.innerHTML = `<h3>Bevestiging van herroepen</h3><p>Op <b>${tijd}</b> heeft u het cadeau van Op Niveau herroepen. De cadeaucode werkt niet meer.</p><p>U krijgt <b>€ ${bedrag}</b> terug op de rekening waarmee u betaalde, meestal binnen een paar werkdagen.</p><p class="klein zacht">Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Bewaar deze bevestiging; wij sturen geen e-mail.</p><p class="geenprint"><button class="knop klein" type="button" id="ckBewijsPrint">Afdrukken of als pdf bewaren</button></p>`;
+        toon('#ckBewijs');
+        $('#ckBewijsPrint').onclick = () => { document.body.classList.add('cadeaubewijs'); window.print(); document.body.classList.remove('cadeaubewijs'); };
+        b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        await lijst();
+      }
       catch (err) { e.target.disabled = false; melding(err.message, true, 9000); }
     };
     $('#kaartVak').scrollIntoView({ behavior: 'smooth', block: 'start' });

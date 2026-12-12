@@ -230,3 +230,9 @@ details.ov .ovlijst{list-style:none;margin:8px 0;padding:0}details.ov .ovlijst l
 .ckQr svg{width:100%;height:100%;display:block}
 @media (max-width:480px){.cadeaukaart{padding:20px}.cadeaukaart .ckOnder{grid-template-columns:1fr}.ckQr{margin:0 auto}}
 @media print{.cadeaukaart{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* herroepen (EU-herroepingsfunctie): zichtbaar blok en ontvangstbewijs om af te drukken */
+.herroepvak h3{margin-top:0}
+.herroepbewijs{border-left:5px solid var(--ok,#2E7D32)}
+@media print{body.bewijsprint *{visibility:hidden}body.bewijsprint #herroepBewijs,body.bewijsprint #herroepBewijs *{visibility:visible}body.bewijsprint #herroepBewijs{position:absolute;left:0;top:0;width:100%;box-shadow:none}}
+@media print{body.cadeaubewijs *{visibility:hidden}body.cadeaubewijs #ckBewijs,body.cadeaubewijs #ckBewijs *{visibility:visible}body.cadeaubewijs #ckBewijs{position:absolute;left:0;top:0;width:100%}}

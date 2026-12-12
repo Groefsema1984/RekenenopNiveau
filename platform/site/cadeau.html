@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Cadeau · Op Niveau</title>
 <meta name="description" content="Geef een jaar Op Niveau cadeau: alle vakken voor één kind, een heel jaar. U betaalt één keer, er wordt niets automatisch verlengd.">
-<link rel="stylesheet" href="stijl.css?v=9">
+<link rel="stylesheet" href="stijl.css?v=10">
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0C1D48">
 <script src="js/winkel.js"></script>
@@ -63,11 +63,12 @@
       <p class="rij mt"><button class="knop" type="button" id="ckPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht" type="button" id="ckDeel">Link delen</button></p>
       <p class="klein zacht">Bewaar de code goed: iedereen met de code kan het cadeau gebruiken. We sturen niets per mail, want we vragen geen e-mailadres.</p>
       <p id="ckIngewisseld" class="concept verborgen">Deze code is al ingewisseld. Veel plezier met oefenen!</p>
-      <details id="ckTerug" class="verborgen"><summary>Spijt? Cadeau terugdraaien</summary>
-        <p class="klein">Kan tot en met <b id="ckTerugTot"></b>, zolang de code nog niet is gebruikt. U krijgt het hele bedrag terug op uw rekening en de code werkt daarna niet meer.</p>
-        <p><button class="knop gevaar klein" type="button" id="ckTerugKnop">Cadeau terugdraaien en geld terug</button></p></details>
+      <div id="ckTerug" class="concept herroepvak verborgen geenprint"><h3>Overeenkomst herroepen</h3>
+        <p class="klein">Spijt? U heeft bedenktijd tot en met <b id="ckTerugTot"></b>, zolang de code nog niet is gebruikt. U krijgt het hele bedrag terug op uw rekening en de code werkt daarna niet meer. U hoeft geen reden te geven.</p>
+        <p><button class="knop gevaar klein" type="button" id="ckTerugKnop">Overeenkomst herroepen</button></p></div>
     </div>
   </section>
+  <div id="ckBewijs" class="kaart herroepbewijs verborgen" aria-live="polite"></div>
 
   <section id="mijnCadeaus" class="kaart verborgen geenprint"><h2>Uw cadeaus in deze browser</h2><ul id="cadeauLijst"></ul></section>
 
@@ -83,6 +84,6 @@
 <script src="vendor/supabase-2.49.4.js"></script>
 <script src="js/gedeeld.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/cadeau.js?v=1"></script>
+<script src="js/cadeau.js?v=2"></script>
 </body>
 </html>
