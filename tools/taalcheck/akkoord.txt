@@ -4,6 +4,7 @@ AFKO_PUNT | nr | Groep 3 nr 3
 AN | an | Begint het woord met een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
 AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woordje an gebruikt.
 AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
+BETEKENT_HEEFT | is vindt | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 DE_LEESTEKEN | de: | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te, en wanneer de?
 DE_ONVERWACHT | de? | Nu jij! Gisteren ... ik naar school. Het werkwoord is fietsen. Schrijf je te of de?
@@ -16,6 +17,10 @@ EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij 
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+JOU_JOUW | jouw | Hoi! Vandaag leer je wanneer je jou schrijft, en wanneer jouw.
+JOU_JOUW | jouw | Jou of jouw
+JOU_JOUW | jouw | Nu jij! Ik heb een kaart voor ... gemaakt. Jou of jouw?
+JOU_JOUW | jouw | Twijfel je? Zet er mijn voor in de plaats. Kan dat? Dan schrijf je jouw. Is dit mijn fiets? Dat kan.
 KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
 KOMMA_MAAR | 39 maar | Je haalde 9 eraf. Maar je had 39 maar 1 groter gemaakt.
 KOMMA_MAAR | 49 maar | Je haalde 9 eraf. Maar je had 49 maar 1 groter gemaakt.
@@ -145,6 +150,7 @@ MORFOLOGIK_RULE_NL_NL | √oppervlakte | Bij een vierkant is zijde × zijde = op
 NL_CHECKCASE_ALGEMENE_VOORWAARDEN | Algemene voorwaarden | Privacyverklaring · Algemene voorwaarden
 NL_SIMPLE_REPLACE_CONFIG | config | Nog niet ingesteld (config.js).
 NL_SIMPLE_REPLACE_DT | dt | Let op bij een zin als: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
+NL_SIMPLE_REPLACE_HIJ_VIND | hij vind | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Hoi! Vandaag leer je wanneer je word schrijft, en wanneer wordt.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! ... jij morgen twaalf? Schrijf je word of wordt?
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,2 vermenigvuldigen.
@@ -159,19 +165,24 @@ NL_SIMPLE_REPLACE_NÍET | níet | Dat is het deel dat níet gekleurd is.
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE__U | 4u | Voor een schaatsbaan geldt K = 4u + 10 (K in euro, u in uur). Iemand betaalt € 26,-. Hoeveel uur was dat?
 NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u in uur). Iemand betaalt € 10,-. Hoeveel uur was dat?
+STAM_DING | zonder ding | Jou gebruik je zonder ding erachter. Ik zie jou. Dit cadeau is voor jou.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is stam plus t.
+T | t | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 T | t | Bij hij, zij, het en jij schrijf je stam plus t: hij werkt.
 T | t | Bij jij ook: jij wordt. Maar staat jij achter het werkwoord? Dan geen t: word jij ook groot?
 T | t | De hoeveelheid medicijn in je bloed is M = 200 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 6 uur? Rond af op 1 decimaal.
 T | t | De hoeveelheid medicijn in je bloed is M = 400 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 7 uur? Rond af op 1 decimaal.
+T | t | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 T | t | Eindigt het op een t of een d? Gebruik weer 't kofschip.
 T | t | Het aantal bacteriën is B = 50 × 1,2t, met t in uren. Hoeveel bacteriën zijn er na 4 uur? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 200 × 2t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 500 × 1,5t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 800 × 1,5t, met t in dagen. Hoeveel views zijn het na 6 dagen? Rond af op een heel getal.
 T | t | Hij fietst! De stam is fiets. Bij hij komt er een t bij.
+T | t | Hij vindt: d plus t
+T | t | Houdt! De stam is houd. Bij mijn moeder komt er een t bij: houdt.
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je twee t's.
 T | t | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord langer.
@@ -181,6 +192,7 @@ T | t | Stam en stam plus t
 T | t | Word! Jij staat achter het werkwoord. Dan komt er geen t bij.
 T | t | d of t aan het eind
 T | t | woorden met d of t
+T2 | 't | De stam is verbrand. De d staat niet in 't kofschip, dus komt er de achter. Verbrand plus de is verbrandde.
 T2 | 't | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dan schrijf je te: werkte.
 T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.
