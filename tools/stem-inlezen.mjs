@@ -27,6 +27,7 @@ const STEM = process.env.STEM_URL || 'https://pgdnappzbdlukhtjpkhk.supabase.co/f
 const VAKKEN = (process.env.STEM_VAKKEN ? JSON.parse(process.env.STEM_VAKKEN) : [
   { naam: 'Rekenen', url: 'https://rekenenopniveau.nl/' },
   { naam: 'Taal', url: 'https://taal-op-niveau.nl/' },
+  { naam: 'Natuur', url: 'https://natuurentechniekopniveau.nl/' },   // laag niveau eerst: de lijst wordt op niveau gesorteerd
 ]);
 const PER_NIV = [120, 50, 30];   // opgaven per leerdoel voor niveau 1-4, 5-8, 9-12; lage niveaus: kleine getallen, dus veel vaker dezelfde zin
 
