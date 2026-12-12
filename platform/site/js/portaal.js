@@ -24,7 +24,7 @@ const EXTRA_INFO = {
   lezen: { kort: 'Begrijpend Lezen', uitleg: 'Korte echte teksten per onderwerp, het bewijs zoeken in de tekst en slim herhalen, van groep 3 tot en met 6 vwo, met oefenexamens voor vmbo, havo en vwo', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
 };
 const PER = { maand: 'per maand', jaar: 'per jaar' };
-let ST = null, KIND_BEWERK = null, extraTekstNu = null;
+let ST = null, KIND_BEWERK = null, extraTekstNu = null, HERROEP_BEWIJS = null;
 // het adres bij het openen (prijzen.js kan het daarna aanpassen)
 const START = new URLSearchParams(location.search);
 // cadeau en agenda-herinnering staan pas aan als config.js cadeau: true heeft (Sander 11-12: nog niet op de site)
@@ -92,7 +92,7 @@ const kinderTekst = n => n === 1 ? '1 kind' : n + ' kinderen';
 function tekenAbonnement() {
   const { st } = ST, ab = st.abonnement, el = $('#abonnement'), p = st.prijzen, n = Math.max(1, ST.kinderen.length);
   const loopt = ab && ['proef', 'actief', 'achterstand'].includes(ab.status) && st.toegang.ok;
-  let h = '<h2>Abonnement</h2>';
+  let h = '<h2>Abonnement</h2>' + herroepBewijs();
   // gratis account (door beheer gemaakt): geen bedragen, geen wijzigen of opzeggen
   if (ab && st.cadeau) {
     h += `<p class="rij"><span class="status ok">Cadeau</span><span><b>Compleet op Niveau</b> voor 1 kind</span></p>
@@ -130,7 +130,8 @@ function tekenAbonnement() {
       ? 'U kunt altijd opzeggen. Het jaar wordt dan niet verlengd en uw kinderen houden toegang tot het einde van het betaalde jaar. Het eerste jaar wordt niet terugbetaald. Is het jaar al eens automatisch verlengd, dan loopt de toegang nog één maand door en krijgt u de rest van het jaar vanzelf terug.'
       : 'U houdt toegang tot het einde van de periode die u al betaald heeft. Daarna wordt er niets meer afgeschreven.'}</p><p><button class="knop zacht klein" id="opzeggen">Abonnement opzeggen</button></p></details>`;
     // bedenktijd: alleen zichtbaar tot 14 dagen na aanmelden
-    if (st.herroepenTot) h += `<details><summary>Meteen stoppen en geld terug (herroepen, kan tot en met ${datum(new Date(st.herroepenTot) - 864e5)})</summary>${ab.status === 'proef' ? '<p><b>Let op:</b> herroepen stopt vandaag al. Wilt u de gratis week afmaken? Kies dan hierboven <b>Opzeggen</b>.</p>' : ''}<p>U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan direct en wat u heeft betaald voor de tijd na vandaag krijgt u vanzelf terug op uw rekening (meestal binnen een paar werkdagen). Ook de € 0,01 van het aanmelden krijgt u terug.</p><p><button class="knop gevaar klein" id="herroepen">Herroepen en terugbetalen</button></p></details>`;
+    // bedenktijd (EU-herroepingsfunctie, sinds 19-6-2026): zichtbaar zolang de 14 dagen lopen, met een bevestigingsstap en een bewijs
+    if (st.herroepenTot) h += `<div class="concept herroepvak" id="herroepVak"><h3>Overeenkomst herroepen</h3><p>U heeft bedenktijd tot en met <b>${datum(new Date(st.herroepenTot) - 864e5)}</b>. Herroept u, dan stopt het abonnement direct en krijgt u terug wat u betaald heeft voor de tijd na vandaag, ook de € 0,01 van het aanmelden. Dat staat meestal binnen een paar werkdagen op uw rekening. U hoeft geen reden te geven.</p>${ab.status === 'proef' ? '<p><b>Let op:</b> herroepen stopt vandaag al. Wilt u de gratis week afmaken? Kies dan hierboven <b>Opzeggen</b>.</p>' : ''}<p><button class="knop gevaar klein" id="herroepen">Overeenkomst herroepen</button></p></div>`;
   }
   if (!loopt || ab.status === 'achterstand') {
     const proef = st.proefMogelijk, geenKind = !ST.kinderen.length;
@@ -156,6 +157,7 @@ function tekenAbonnement() {
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
   const ck = $('#cadeauKnop'); if (ck) ck.onclick = cadeauInwisselen;
+  const bp = $('#bewijsPrint'); if (bp) bp.onclick = () => { document.body.classList.add('bewijsprint'); window.print(); document.body.classList.remove('bewijsprint'); };
   const ag = $('#agendaKnop'); if (ag) ag.onclick = () => agendaBewaar(JSON.parse(ag.dataset.agenda));
   for (const v of el.querySelectorAll('.wKeuze')) v.onchange = toonWijzigPrijs;
   if ($('#wijzigPrijs')) toonWijzigPrijs();
@@ -374,13 +376,24 @@ function vraag(titel, tekst, ja, gevaar) {
     d.showModal();
   });
 }
+// ontvangstbewijs na herroepen: wij hebben geen e-mailadres, dus de ouder bewaart het zelf (afdrukken of als PDF opslaan)
+function herroepBewijs() {
+  const b = HERROEP_BEWIJS; if (!b) return '';
+  const tijd = b.op.toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return `<div class="kaart herroepbewijs" id="herroepBewijs"><h3>Bevestiging van herroepen</h3>
+    <p>Op <b>${esc(tijd)}</b> heeft u de overeenkomst met Op Niveau${b.pakket ? ` (${esc(b.pakket)})` : ''} herroepen. Het abonnement is gestopt en er wordt niets meer afgeschreven.</p>
+    <p>${b.terug !== '0.00' ? `U krijgt <b>€ ${esc(b.terug.replace('.', ','))}</b> terug op de rekening waarmee u betaalde, meestal binnen een paar werkdagen.` : 'Er hoeft niets terugbetaald te worden.'}</p>
+    <p class="klein zacht">Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Bewaar deze bevestiging; wij sturen geen e-mail, want wij kennen uw e-mailadres niet.</p>
+    <p class="geenprint"><button class="knop klein" type="button" id="bewijsPrint">Afdrukken of als pdf bewaren</button></p></div>`;
+}
 async function herroepen(e) {
   const ab = ST.st.abonnement || {};
-  if (!await vraag('Meteen stoppen en geld terug?', `<ul><li>Het abonnement stopt <b>vandaag</b>. Uw kinderen kunnen vanaf nu niet meer oefenen.</li><li>U krijgt terug wat u betaald heeft${ab.status === 'proef' ? ', ook de € 0,01 van het aanmelden' : ' voor de tijd na vandaag'}.</li><li>De voortgang van uw kinderen blijft bewaard.</li></ul>${ab.status === 'proef' ? `<p>Liever de gratis week afmaken (tot en met ${datum(ab.proef_eind)})? Kies dan <b>Nee, terug</b> en daarna <b>Opzeggen</b>.</p>` : ''}`, 'Ja, stop meteen', true)) return;
+  if (!await vraag('Overeenkomst herroepen?', `<ul><li>Het abonnement stopt <b>vandaag</b>. Uw kinderen kunnen vanaf nu niet meer oefenen.</li><li>U krijgt terug wat u betaald heeft${ab.status === 'proef' ? ', ook de € 0,01 van het aanmelden' : ' voor de tijd na vandaag'}.</li><li>De voortgang van uw kinderen blijft bewaard.</li></ul>${ab.status === 'proef' ? `<p>Liever de gratis week afmaken (tot en met ${datum(ab.proef_eind)})? Kies dan <b>Nee, terug</b> en daarna <b>Opzeggen</b>.</p>` : ''}`, 'Bevestig herroepen', true)) return;
   e.target.disabled = true;
   try {
     const j = await functie('ouder', { actie: 'herroepen', bevestig: true });
     melding(j.terugbetaald && j.terugbetaald !== '0.00' ? `Herroepen gelukt. U krijgt € ${j.terugbetaald.replace('.', ',')} terug op uw rekening.` : 'Herroepen gelukt. Er wordt niets meer afgeschreven.');
+    HERROEP_BEWIJS = { op: new Date(), terug: j.terugbetaald || '0.00', pakket: (PAKKET[ab.pakket] || {}).naam || '' };
     await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }

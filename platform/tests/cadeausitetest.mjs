@@ -29,6 +29,7 @@ await page.route(SB + '/**', async r => {
   if (u.pathname === '/functions/v1/ouder') {
     const d = JSON.parse(body); st.acties.push(d.actie);
     if (d.actie === 'cadeau_kopen') { st.koop = d; st.zonderInlog = !r.request().headers().authorization; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/cadeau', geheim: 'gz_' + 'a'.repeat(43) }); }
+    if (d.actie === 'cadeau_herroepen') return json({ ok: true, status: 'herroepen', terugbetaald: '49.00' });
     if (d.actie === 'cadeau_ophalen') return json(st.betaald ? { ok: true, status: 'betaald', bedrag: '49.00', code: CODE, geldigTot: '2027-12-11T05:00:00Z', ingewisseld: false, herroepenTot: '2026-12-25T05:00:00Z' } : { ok: true, status: 'open' });
     if (d.actie === 'account_maken') return json(Object.assign({ ok: true }, CODES));
     if (d.actie === 'kind_toevoegen') { st.kinderen.push({ id: 'k0', bijnaam: d.bijnaam, groep: d.groep, aangemaakt: new Date().toISOString() }); return json({ ok: true }); }
@@ -62,6 +63,11 @@ try {
   await page.waitForTimeout(600);
   await foto('2-cadeaukaart', '#kaartVak');
   await page.emulateMedia({ media: 'print' }); await foto('3-cadeaukaart-afdrukken'); await page.emulateMedia({ media: 'screen' });
+  // herroepen (EU-herroepingsfunctie): zichtbare knop, bevestigen, ontvangstbewijs
+  ok((await page.textContent('#ckTerugKnop')).includes('Overeenkomst herroepen'), 'herroepknop heet "Overeenkomst herroepen"');
+  await page.click('#ckTerugKnop'); await page.waitForSelector('#ckBewijs:not(.verborgen)');
+  const bw = await page.textContent('#ckBewijs');
+  ok(st.acties.includes('cadeau_herroepen') && bw.includes('Bevestiging van herroepen') && bw.includes('€ 49,00') && await page.isVisible('#ckBewijsPrint'), 'na herroepen: ontvangstbewijs met bedrag, om af te drukken');
   // 3. inwisselen via de link op de kaart: nieuw account met één kind
   await page.goto(`http://127.0.0.1:8766/account.html?aanmelden=1&cadeau=1#c=${CODE}`);
   ok(await page.isVisible('#stapCadeau') && await page.isHidden('#kiesStap') && (await page.inputValue('#cdCode')) === CODE, 'inwissellink: cadeaustap met de code al ingevuld');
