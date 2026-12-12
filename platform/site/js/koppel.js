@@ -10,7 +10,7 @@
   let hTekst = location.hash.slice(1);
   try { if (inApp && hTekst) sessionStorage.setItem('opn-koppel-hash', hTekst); if (inApp && !hTekst && /[?&]verder=1/.test(location.search)) hTekst = sessionStorage.getItem('opn-koppel-hash') || ''; } catch (e) {}
   const h = new URLSearchParams(hTekst), naam = (h.get('n') || '').slice(0, 20);
-  const LIVE = (window.OPNIVEAU || {}).vakken || ['rekenen', 'taal', 'topo', 'typen', 'lezen'];   // nog niet gelanceerde vakken niet tonen
+  const LIVE = (window.OPNIVEAU || {}).vakken || ['rekenen', 'taal', 'topo', 'typen', 'engels', 'lezen', 'natuur', 'burgerschap'];   // nog niet gelanceerde vakken niet tonen
   const apps = Object.keys(NAAM).filter(a => LIVE.includes(a) && h.has(a) && eigen(h.get(a)));
   if (!apps.length) { document.getElementById('koppelen').classList.add('verborgen'); document.getElementById('kapot').classList.remove('verborgen'); return; }
   document.getElementById('hoi').textContent = naam ? `Hoi ${naam}!` : 'Hoi!';
