@@ -16,7 +16,7 @@ const FILMS = [
   { zeg: 'Nu jij! Bovenin staat acht. Onderin staat vijf. Wat hoort op het lege plekje?', doe: "huisNieuw('h',8,5,'?')", denk: true },
   { zeg: 'Drie! Want vijf en drie is samen acht.', doe: "huisZet('h',5,3,true)" },
   { zeg: 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.', doe: "" },
-  { zeg: 'Oefen splitsen in Rekenen op Niveau.', doe: "einde()" },
+  { zeg: 'Oefen dit in de app Op Niveau.', doe: "einde()" },
 ]},
 { id: 'g3-erbij-eraf', groep: 3, titel: 'Erbij en eraf tot 10', stappen: [
   { zeg: 'Hoi! Vandaag leer je erbij en eraf.', doe: "titel('Erbij en eraf tot 10','Groep 3')" },
@@ -31,7 +31,7 @@ const FILMS = [
   { zeg: 'Nu jij! In de bus zitten zes kinderen. Er stappen er twee uit. Hoeveel blijven er over?', doe: "weg('s'); bus('b',6); tekst('s','6 − 2 = ?',640,490,60)", denk: true },
   { zeg: 'Vier! Zes min twee is vier.', doe: "busUit('b',2); tekst('s','6 − 2 = 4',640,490,60)" },
   { zeg: 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.', doe: "" },
-  { zeg: 'Oefen erbij en eraf in Rekenen op Niveau.', doe: "einde()" },
+  { zeg: 'Oefen dit in de app Op Niveau.', doe: "einde()" },
 ]},
 { id: 'g3-getallenlijn-20', groep: 3, titel: 'Tellen tot 20 op de getallenlijn', stappen: [
   { zeg: 'Hoi! Vandaag leer je de getallenlijn tot twintig.', doe: "titel('Tellen tot 20','Groep 3')" },
@@ -43,7 +43,7 @@ const FILMS = [
   { zeg: 'Nu jij! Begin bij tien. Ga vijf stapjes verder. Waar kom je uit?', doe: "wis('l'); pijlBij('l',10)", denk: true },
   { zeg: 'Vijftien! Tien en vijf is vijftien.', doe: "stapjes('l',10,15)" },
   { zeg: 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.', doe: "" },
-  { zeg: 'Oefen de getallenlijn in Rekenen op Niveau.', doe: "einde()" },
+  { zeg: 'Oefen dit in de app Op Niveau.', doe: "einde()" },
 ]},
 { id: 'g3-over-tien', groep: 3, titel: 'Over de tien', stappen: [
   { zeg: 'Hoi! Vandaag leer je sommen over de tien.', doe: "titel('Over de tien','Groep 3')" },
@@ -56,7 +56,7 @@ const FILMS = [
   { zeg: 'Nu jij! Zeven plus vier. Hoeveel moeten er eerst bij om bij tien te komen?', doe: "weg('t'); rek('r',7,0,640,370); tekst('s','7 + 4 = ?',640,140,66)", denk: true },
   { zeg: 'Drie! Zeven plus drie is tien. Dan nog één erbij. Dat is elf.', doe: "rekBij('r',3); setTimeout(()=>{rekBij('r',1); tekst('s','7 + 4 = 11',640,140,66)},2800)" },
   { zeg: 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.', doe: "" },
-  { zeg: 'Oefen sommen over de tien in Rekenen op Niveau.', doe: "einde()" },
+  { zeg: 'Oefen dit in de app Op Niveau.', doe: "einde()" },
 ]},
 { id: 'g4-tientallen', groep: 4, titel: 'Tientallen en eenheden', stappen: [
   { zeg: 'Hoi! Vandaag leer je getallen tot honderd.', doe: "titel('Tientallen en eenheden','Groep 4')" },
@@ -69,7 +69,7 @@ const FILMS = [
   { zeg: 'Nu jij! Vijf staven en twee losse blokjes. Welk getal is dat?', doe: "weg('s'); blokken('m',5,2,640,300)", denk: true },
   { zeg: 'Tweeënvijftig! Vijftig en twee.', doe: "tekst('s','50 + 2 = 52',640,500,60)" },
   { zeg: 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.', doe: "" },
-  { zeg: 'Oefen getallen tot honderd in Rekenen op Niveau.', doe: "einde()" },
+  { zeg: 'Oefen dit in de app Op Niveau.', doe: "einde()" },
 ]},
 { id: 'g4-plus-tot-100', groep: 4, titel: 'Plussommen tot 100', stappen: [
   { zeg: 'Hoi! Vandaag leer je plussommen tot honderd.', doe: "titel('Plussommen tot 100','Groep 4')" },
@@ -82,7 +82,7 @@ const FILMS = [
   { zeg: 'Nu jij! Zesenveertig plus dertig. Spring eerst de tientallen. Waar kom je uit?', doe: "weg('t'); bord(); tekst('s','46 + 30 = ?',640,90,60); lijn('l',40,80,640,380,1080); punt('l',46)", denk: true },
   { zeg: 'Zesenzeventig! Zesenveertig, zesenvijftig, zesenzestig, zesenzeventig.', doe: "sprong('l',46,56,'+10'); setTimeout(()=>sprong('l',56,66,'+10'),900); setTimeout(()=>sprong('l',66,76,'+10'),1800); setTimeout(()=>tekst('s','46 + 30 = 76',640,90,60),2600)" },
   { zeg: 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.', doe: "" },
-  { zeg: 'Oefen plussommen tot honderd in Rekenen op Niveau.', doe: "einde()" },
+  { zeg: 'Oefen dit in de app Op Niveau.', doe: "einde()" },
 ]},
 { id: 'g4-keer', groep: 4, titel: 'Keer is groepjes', stappen: [
   { zeg: 'Hoi! Vandaag leer je wat keer betekent.', doe: "titel('Keer is groepjes','Groep 4')" },
@@ -94,7 +94,7 @@ const FILMS = [
   { zeg: 'Nu jij! Twee bordjes met elk vijf koekjes. Hoeveel koekjes zijn dat samen?', doe: "weg('s'); bord(); groepjes('g',2,5,'🍪',640,280); tekst('s','2 × 5 = ?',640,500,64)", denk: true },
   { zeg: 'Tien! Twee keer vijf is tien.', doe: "telGroepjes('g',5); tekst('s','2 × 5 = 10',640,500,64)" },
   { zeg: 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.', doe: "" },
-  { zeg: 'Oefen de tafels in Rekenen op Niveau.', doe: "einde()" },
+  { zeg: 'Oefen dit in de app Op Niveau.', doe: "einde()" },
 ]},
 { id: 'g4-klok', groep: 4, titel: 'Klokkijken: hele en halve uren', stappen: [
   { zeg: 'Hoi! Vandaag leer je klokkijken.', doe: "titel('Klokkijken','Groep 4')" },
@@ -108,7 +108,7 @@ const FILMS = [
   { zeg: 'Nu jij! De lange wijzer staat onderaan. De korte wijzer staat tussen de zeven en de acht. Hoe laat is het?', doe: "weg('s'); klokZet('k',7,30)", denk: true },
   { zeg: 'Half acht!', doe: "tekst('s','half 8',640,505,52)" },
   { zeg: 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.', doe: "" },
-  { zeg: 'Oefen klokkijken in Rekenen op Niveau.', doe: "einde()" },
+  { zeg: 'Oefen dit in de app Op Niveau.', doe: "einde()" },
 ]},
 { id: 'g5-delen', groep: 5, oefen: 'delen', titel: 'Delen is eerlijk verdelen', stappen: [
   { zeg: 'Hoi! Vandaag leer je delen.', doe: "titel('Delen is eerlijk verdelen','Groep 5')" },
@@ -1144,6 +1144,6 @@ const FILMS = [
 const DENKZIN = 'Denk even na. Meer tijd nodig? Zet het filmpje op pauze.';
 const SLOT = 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.';
 FILMS.forEach(f => { const t = f.groep <= 4 ? 6 : 5;
-  if (f.oefen) f.stappen.push({ zeg: SLOT, doe: '' }, { zeg: `Oefen ${f.oefen} in ${({ taal: 'Taal', lezen: 'Begrijpend Lezen', nt: 'Natuur en Techniek', geschiedenis: 'Geschiedenis', engels: 'Engels', burgerschap: 'Burgerschap', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen' })[f.vak] || 'Rekenen'} op Niveau.`, doe: 'einde()' });
+  if (f.oefen) f.stappen.push({ zeg: SLOT, doe: '' }, { zeg: 'Oefen dit in de app Op Niveau.', doe: 'einde()' });
   f.stappen = f.stappen.flatMap(s => s.denk ? [{ zeg: s.zeg, doe: s.doe }, { zeg: DENKZIN, doe: `denkbalk(${t})`, rust: t, stil: true }] : [s]); });
 if (typeof module !== 'undefined') module.exports = FILMS;

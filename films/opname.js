@@ -36,7 +36,7 @@ const tijden = F.stappen.map(s => fs.existsSync(mp3(sl(s))) ? duur(mp3(sl(s))) :
   const tc = x => { const ms = Math.max(0, Math.round(x * 1000)); const h = n => String(n).padStart(2, '0');
     return `${h(Math.floor(ms / 3600000))}:${h(Math.floor(ms / 60000) % 60)}:${h(Math.floor(ms / 1000) % 60)}.${String(ms % 1000).padStart(3, '0')}`; };
   let vtt = 'WEBVTT\n\n';
-  F.stappen.forEach((s, i) => { if (i === 0) return; const a = log[i].t + 0.2, b = i + 1 < log.length ? log[i + 1].t : eind - start;
+  F.stappen.forEach((s, i) => { const a = log[i].t + 0.2, b = i + 1 < log.length ? log[i + 1].t : eind - start;
     vtt += `${i}\n${tc(a)} --> ${tc(b)}\n${s.zeg}\n\n`; });
   fs.writeFileSync(path.join(uit, id + '.vtt'), vtt);
   fs.rmSync(ruw);
