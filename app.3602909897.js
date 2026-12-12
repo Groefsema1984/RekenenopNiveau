@@ -194,7 +194,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '828fad64fd';
+const BOUW = '3602909897';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -871,7 +871,7 @@ function itemHtml(it){
     case 'faded1':
       h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${modelHtml(it)||vormModel(it)}</div>`+vraag+
         `<ol class="stappen">${it.stappen.map(s=>`<li>${s[0]}</li>`).join('')}</ol>`+contrastHtml(it)+
-        `<div class="checkvraag"><b>Checkvraag:</b> ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
+        `<div class="checkvraag"><b>Checkvraag</b> <span class="zacht klein">(mag, hoeft niet)</span>: ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
     case 'faded2':
       h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${s[0].replace(/\{\?\}|…|\.\.\./,'')}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
@@ -6039,7 +6039,8 @@ function quizHtml(){
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const rm = it.rm?`<button class="rmknop" onclick="toonRekenmachine()" title="Rekenmachine">🧮 Rekenmachine</button>`:`<span class="rmknop dicht" title="Rekenmachine niet toegestaan">🧮 Uit het hoofd of op kladpapier</span>`;
   const tk = tafelkaartKnop(it);
-  const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
+  const knoppen = it.vorm==='faded1' ? `<button class="knop" id="kVerder" onclick="voorbeeldVerder()">Ik snap het, verder →</button><button class="knop zacht" id="kCheck" onclick="indienen(null)">Controleer de checkvraag</button>`
+     : it.vorm==='v3' ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
      : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
   return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
    <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}${SES.soort==='oefen'?'<button class="rmknop" onclick="toonModel()" title="Strook of getallenlijn om het uit te denken">✏️ Model</button>':''}${rm}</div>
@@ -6117,6 +6118,17 @@ function indienen(zeker){
   onthoudBegin(it); verwerk(it,res);
   if(it.bron!=='spiegel'){ SES.res.push(res.goed); SES.recent.push(it.ld) }
   toonFeedback(it,res);
+}
+// Uitgewerkt voorbeeld (fase 1): de checkvraag is niet verplicht (platformadvies 12-12, V2). Een verplichte uitlegvraag bij
+// een uitgewerkt voorbeeld verkleint het effect bij rekenen (meta-analyse Barbieri e.a. 2023). Wie het voorbeeld snapt, gaat
+// meteen door naar de invulsom (fase 2). Geen beheersing erbij of eraf; x.vs telt hoe vaak het voorbeeld zonder checkvraag
+// werd afgerond (alleen een getal, om later te meten of dat uitmaakt voor fase 3).
+function voorbeeldVerder(){
+  if(!Q||Q.klaar||!Q.it||Q.it.vorm!=='faded1') return;
+  Q.klaar=true; const it=Q.it, x=Object.assign({},ldS(it.ld)); onthoudBegin(it);
+  x.tr=2; x.frij=0; x.vs=(x.vs||0)+1; x.l=x.u=Date.now(); S.ld[it.ld]=x; bewaar();
+  if(it.bron!=='spiegel'){ SES.res.push(true); SES.recent.push(it.ld) }
+  naVraag();
 }
 // ---------- hintladder ----------
 // Stap 1: een hint (de denkfout die bij het antwoord past, of de eerste stap van de uitwerking zonder uitkomst) en nog één
