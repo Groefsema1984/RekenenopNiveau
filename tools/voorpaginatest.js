@@ -24,7 +24,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(await p.locator('.vp a[href="https://op-niveau.nl/account.html"]').count()>=1&&!(await p.locator('.vp').innerText()).includes('Ouderportaal'),'knop Inloggen bij Aan de slag, nergens Ouderportaal');
   ok(await p.locator('.held a[href="https://op-niveau.nl/account.html?aanmelden=1"]').count()===1,'Probeer 7 dagen gratis gaat naar aanmelden op op-niveau.nl');
   const menu=await p.locator('.topnav .rij1 #opmenu').innerText();
-  ok(['De apps','Zo werkt het','Prijzen','Voor scholen'].every(x=>menu.includes(x))&&!menu.includes('Voor ouders'),'kop zoals op op-niveau.nl: De apps, Zo werkt het, Prijzen, Voor scholen');
+  ok(['De vakken','Zo werkt het','Prijzen','Voor scholen'].every(x=>menu.includes(x))&&!menu.includes('Voor ouders'),'kop zoals op op-niveau.nl: De vakken, Zo werkt het, Prijzen, Voor scholen');
   ok(await p.evaluate(()=>{ const r=e=>document.querySelector(e).getBoundingClientRect(); return Math.abs(r('#opmenu').top-r('.vpnavlink').top)<30 }),'menu staat op dezelfde regel als Inloggen');
   const voet=await p.locator('.voettekst').innerText();
   ok(/© 2026 Op Niveau/.test(voet)&&/Prijzen\s*Contact\s*Privacy\s*Voorwaarden/.test(voet),'voettekst zoals op-niveau.nl: © 2026 Op Niveau, Prijzen, Contact, Privacy, Voorwaarden');
