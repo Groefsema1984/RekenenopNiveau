@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '0f6d337bc3';
+const BOUW = 'a6a8d21bfd';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -8435,7 +8435,7 @@ eindeToets=function(){
 // De filmpjes staan op op-niveau.nl/uitleg/films (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
 // koppeling.json per vak: film-id -> lijst leerdoel-id's. Lukt het laden niet (offline, nog niet live), dan is er
 // gewoon geen filmknop. Wat het kind bekeken heeft, blijft alleen op dit apparaat (localStorage, nooit naar de server).
-// Adaptief: na 2 fouten op hetzelfde leerdoel in één sessie een kaartje met één zin uitleg en "Bekijk de uitleg"
+// Adaptief: na 2 fouten op een leerdoel dat nog nooit beheerst was, in één sessie een kaartje met één zin uitleg en "Bekijk de uitleg"
 // (nooit verplicht, hoogstens 1x per dag per leerdoel). Na het filmpje: een makkelijkere vraag van hetzelfde leerdoel.
 // testlink (raw.githack.com): films van een testtak van doorsturen-op-niveau, kies met ?filmref=<tak of commit>
 const FILM_TEST=location.hostname==='raw.githack.com'?(new URLSearchParams(location.search).get('filmref')||'claude/project-thread-n6mjf8').replace(/[^\w./-]/g,''):'';
@@ -8456,6 +8456,8 @@ function filmLocalZet(f){ const d=filmLocal(); f(d); try{ localStorage.setItem(F
 const filmDag=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const filmUrl=(f,ext)=>FILM_BASIS+FILM_VAK+'/'+f.id+ext;
 const filmGroep=niv=>(niv||1)+2;   // niveau 1 = groep 3
+// ondertitels: groep 3-4 standaard uit (beeld + stem, geen derde kanaal), vanaf groep 5 aan, en altijd aan in de dyslexiemodus
+const filmOndertitel=()=>filmGroep(typeof S!=='undefined'&&S?S.niv:1)>=5||(typeof leesSteun==='function'&&leesSteun());
 // bij meer films voor één leerdoel: de film waarvan de groep het dichtst bij het niveau van het leerdoel ligt
 function filmVoorLd(ld){
   const l=FILMS&&FILMS.perLd[ld]; if(!l||!l.length||!LD[ld]) return null; const g=filmGroep(LD[ld].niv);
@@ -8468,7 +8470,8 @@ function filmZin(ld){
 }
 // kaartje in de feedback bij een fout antwoord (ui.js toonFeedback)
 function filmNaFout(it){
-  if(!it||!FILMS||typeof SES==='undefined'||!SES||it.bron==='voorbeeld') return '';
+  if(!it||!FILMS||typeof SES==='undefined'||!SES||['voorbeeld','onderhoud','herhaal','succes','spiegel'].includes(it.bron)) return '';
+  if(typeof ldS==='function'&&ldS(it.ld).hd) return '';   // leerdoel was al eens beheerst: geen uitgewerkt voorbeeld meer (expertise-omkering, Kalyuga 2007); de motor stapt zelf terug
   SES.ldFout=SES.ldFout||{}; const n=SES.ldFout[it.ld]=(SES.ldFout[it.ld]||0)+1;
   if(n<FILM_FOUTEN) return ''; const f=filmVoorLd(it.ld); if(!f) return '';
   const d=filmLocal(); if(d.a&&d.a[it.ld]===filmDag()) return '';
@@ -8489,7 +8492,7 @@ function filmOpen(id,ld){
   const laag=document.createElement('div'); laag.className='filmlaag'; laag.id='filmLaag';
   laag.setAttribute('role','dialog'); laag.setAttribute('aria-modal','true'); laag.setAttribute('aria-label',f.titel);
   laag.innerHTML=`<div class="filmvak"><h2>${esc(f.titel)}</h2>
-    <video controls playsinline preload="metadata" crossorigin="anonymous" poster="${filmUrl(f,'-poster.jpg')}"><source src="${filmUrl(f,'.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f,'.vtt')}" default></video>
+    <video controls playsinline preload="metadata" crossorigin="anonymous" poster="${filmUrl(f,'-poster.jpg')}"><source src="${filmUrl(f,'.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f,'.vtt')}"${filmOndertitel()?' default':''}></video>
     <div class="knoppen">${probeer?`<button class="knop" type="button" onclick="filmProbeer('${ld}')">Probeer er nu zelf een →</button>`:''}<button class="knop zacht" type="button" onclick="filmSluit()">Sluiten</button></div></div>`;
   laag.addEventListener('click',e=>{ if(e.target===laag) filmSluit() });
   laag._terug=terug; document.body.appendChild(laag); document.body.classList.add('filmopen');
