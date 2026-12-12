@@ -25,6 +25,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(bladen.Data.getLastRow()===2&&!/Fleur/.test(JSON.stringify(bladen))&&bladen.Foutenlog.getLastRow()===2,'voortgang op de server, voornaam niet');
   ok(naar.every(u=>u===PURL),'alles gaat naar de server van de school');
   await p.evaluate(()=>{ S.naam='Fleur'; go('account') }); ok(/Inlogcode/.test(await p.locator('#app').innerText())&&!/Herstelcode/.test(await p.locator('#app').innerText()),'accountscherm toont de kaartcode');
+  // start- en eindmeting: één opgave per domein van één niveau hoger (plafond), groep 3-4 korter
+  const mt=await p.evaluate(()=>{ const r={}; for(const n of [1,4,12]){ const l=metingLeerdoelen(n,DOMEINEN,x=>x.antw||x.opties), nv=l.map(id=>LDS.find(x=>x.id===id).niv); r[n]={n:l.length,hoger:nv.filter(v=>v===n+1).length,ander:nv.filter(v=>v!==n&&v!==n+1).length} } return r });
+  ok(mt[4].n===20&&mt[4].hoger===4&&mt[4].ander===0,'meting niveau 4: 20 opgaven, 4 van niveau 5');
+  ok(mt[1].n===12&&mt[1].hoger===4,'meting groep 3 (niveau 1): korter, 12 opgaven waarvan 4 van niveau 2');
+  ok(mt[12].n===20&&mt[12].hoger===0,'meting hoogste niveau: geen hoger niveau');
+  ok(await p.evaluate(()=>metingNaam('Voormeting')==='Startmeting'&&metingNaam('Nameting')==='Eindmeting'),'in beeld heet het startmeting en eindmeting');
+  const ef=await p.evaluate(()=>{ window.DOC=window.DOC||{}; DOC.klas='groep 5'; DOC.effect={stat:{n:8,voor:50,winst:10,d:.6,beter:6},leerlingen:[]}; go('docentEffect'); return document.querySelector('#app').innerText });
+  ok(/duidelijke groei/.test(ef)&&/nog weinig leerlingen/.test(ef)&&/Wat dit wel en niet zegt/.test(ef)&&!/effect/i.test(ef),'docent: groei in plaats van effect, eerlijk bij weinig leerlingen');
   await p.evaluate(()=>go('pilotInfo')); ok(/Wat wordt er opgeslagen/.test(await p.locator('#app').innerText()),'uitleg voor ouders');
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/3-uitleg-ouders.png',fullPage:true});
   // ander apparaat

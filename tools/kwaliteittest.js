@@ -23,9 +23,12 @@ const fs = require('fs');
   }
   await p.click('#tabs [data-tab="effect"]');
   const eff = await p.textContent('#inhoud');
+  mis(/Startmeting school/.test(eff) && !/Voormeting|nameting/.test(eff), 'voor en na: één term (startmeting en eindmeting)');
   mis(/geen vergelijkingsgroep/.test(eff) && !/Middelgroot|middelgroot effect/.test(eff), 'voor en na: eerlijk over effect (geen vergelijkingsgroep, geen effectclaim)');
   await p.click('#tabs [data-tab="groepen"]');
   mis(await p.isVisible('text=Groepsbespreking'), 'groepsbespreking ontbreekt');
+  mis(await p.isVisible('.opvallend') && /Opvallend in/.test(await p.textContent('.opvallend h2')), 'kaart Opvallend per groep ontbreekt');
+  mis((await p.$$('.opvallend li')).length <= 2, 'Opvallend: hooguit twee zinnen');
   await p.fill('textarea[data-bespreek="aanpak"]', 'Verlengde instructie breuken, nummers 3 en 7');
   await p.reload(); await p.click('#tabs [data-tab="groepen"]');
   mis((await p.inputValue('textarea[data-bespreek="aanpak"]')).includes('breuken'), 'groepsbespreking blijft niet bewaard op dit apparaat');
