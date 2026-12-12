@@ -152,6 +152,13 @@ function opnSlimBalk() {
   }
 }
 
+// Groep uit de app: op-niveau.nl/app geeft ?groep= mee, alleen een getal 3-14 (3-8 = groep 3-8, 9-14 = klas 1-6).
+// Het vak kiest daarmee zelf de groep voor als die nog niet bekend is. Er wordt niets anders bewaard dan dit getal, alleen in deze sessie.
+globalThis.OPN_GROEP = (() => { try {
+  const q = new URLSearchParams(location.search).get('groep'), n = +(q || sessionStorage.getItem('opn-groep') || 0);
+  if (n >= 3 && n <= 14) { if (q) sessionStorage.setItem('opn-groep', String(n)); return n; }
+} catch (e) { } return 0; })();
+
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -194,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '3e48276c56';
+const BOUW = 'a6a8d21bfd';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -5813,7 +5820,7 @@ function melding(t,ms=3500){ const d=document.createElement('div'); d.className=
 const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b))}%;${k?`background:${k}`:''}"></i></div>`;
 
 // ---------- account ----------
-function klasSelect(id,gekozen=''){ const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
+function klasSelect(id,gekozen=''){ if(!gekozen&&globalThis.OPN_GROEP&&KLASSEN.includes('groep '+OPN_GROEP)) gekozen='groep '+OPN_GROEP; const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
   return `<select id="${id}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
 async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
@@ -7527,7 +7534,7 @@ SCHERMEN.docent=function(){
   const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>${SCHOOLTHEMAS[SCHOOL]&&SCHOOLTHEMAS[SCHOOL].voorbeeld?'':'Pilot '}${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. ${d.rol==='kwaliteit'?`<button class="knop klein" onclick="naarKwaliteit()">Kwaliteitsdashboard</button>`:`<button class="knop klein" onclick="docCodes()">Codekaartjes</button>`}</div>`:''
   const wd=d.pilot&&d.pilot.wissen_op&&!d.demo?Math.ceil((new Date(d.pilot.wissen_op+'T00:00:00')-Date.now())/864e5):null;
   const wis=wd!==null&&wd<=30?`<div class="kaart pilotbalk" role="status" style="margin:-8px 0 16px;border-left:4px solid #B4570F"><b>Let op: op ${esc(new Date(d.pilot.wissen_op+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long'}))} worden alle gegevens van de school gewist</b>, zoals afgesproken. Wilt u iets bewaren? Download het vóór die datum (per leerling of via de schoolleiding).</div>`:'';
-  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">IEP</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
+  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">IEP</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    ${pb}${wis}
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
@@ -8526,17 +8533,34 @@ SCHERMEN.films=function(){
     <p><button class="knop zacht" onclick="go('home')">Terug</button></p></div>${VOET()}`;
 };
 
-// ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere getallen) met rapportage =====
+// ===== Start- en eindmeting (intern: voormeting en nameting; zelfde opgavesoorten, andere getallen) met rapportage =====
 // De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,
 // met nieuwe getallen. Zo zijn de twee metingen vergelijkbaar. Geen feedback tijdens de meting, wel een tijdslimiet.
 const METING = {n:20, min:30, minDagen:28};
 const metingStaat = () => S.meting||{};
+// De sleutels blijven 'Voormeting' en 'Nameting' (zo staan ze in de opgeslagen gegevens en op de server);
+// in beeld heet het overal startmeting en eindmeting (één term, ook in de schoolpilot).
+const metingNaam = soort => soort==='Voormeting'?'Startmeting':soort==='Nameting'?'Eindmeting':soort;
+// Groep 3 en 4 (niveau 1-2) krijgen een kortere meting.
+const metingAantal = niv => niv<=2?12:METING.n;
+// Leerdoelen voor de startmeting; de eindmeting neemt precies dezelfde over. Plafond voorkomen: per domein komt één
+// opgave van één niveau hoger, zodat ook sterke leerlingen bij de eindmeting nog kunnen laten zien dat ze gegroeid zijn.
+function metingLeerdoelen(niv,doms,mag){
+  const k=Math.max(1,Math.round(metingAantal(niv)/doms.length)), lds=[];
+  doms.forEach(d=>{
+    const eigen=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&mag(x))), hoger=shuffle(LDS.filter(x=>x.niv===niv+1&&x.dom===d.id&&mag(x)));
+    const nh=hoger.length&&k>=3?1:0;
+    for(let i=0;i<k-nh&&eigen.length;i++) lds.push(eigen[i%eigen.length].id);
+    if(nh) lds.push(hoger[0].id);
+  });
+  return lds;
+}
 function startMeting(soort){
   const m=metingStaat(); let niv, lds;
-  if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
+  if(soort==='Voormeting'){ niv=S.niv; lds=metingLeerdoelen(niv,DOMEINEN,x=>x.antw||x.opties) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:metingNaam(soort)+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){
@@ -8547,37 +8571,40 @@ function metingKlaar(t){
 SCHERMEN.meting=function(){
   const m=metingStaat(), dagen=m.voor?Math.floor((Date.now()-m.voor.tijd)/864e5):0;
   const rij=(x,l)=>x?`<div class="minirij"><span>${l}</span>${balk(x.totaal,'var(--knop)')}<b>${x.totaal}%</b></div>`:'';
-  return `<div class="wrap smal"><div class="top"><h1>Voor- en nameting</h1></div>
-   <div class="kaart"><p style="margin-top:0">Met een voormeting en later een nameting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${METING.n} opgaven van dezelfde soort (met andere getallen) en duren maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
-    ${rij(m.voor,'Voormeting')}${rij(m.na,'Nameting')}
+  return `<div class="wrap smal"><div class="top"><h1>Start- en eindmeting</h1></div>
+   <div class="kaart"><p style="margin-top:0">Met een startmeting en later een eindmeting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${metingAantal(m.voor?m.voor.niv:S.niv)} opgaven van dezelfde soort (met andere getallen) en duren maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
+    ${rij(m.voor,'Startmeting')}${rij(m.na,'Eindmeting')}
     ${m.voor&&m.na?`<p><b>${m.na.totaal-m.voor.totaal>=0?'+':''}${m.na.totaal-m.voor.totaal} procentpunt</b> ${m.na.totaal>m.voor.totaal?'vooruit. Goed gedaan!':m.na.totaal===m.voor.totaal?'gelijk gebleven.':'achteruit. Bespreek dit met je docent.'}</p>`:''}
     <div class="voet" style="justify-content:flex-start">
-     ${S.pilot?(m.na?'':`<p class="zacht klein" style="margin:0 12px 0 0">De eindmeting komt vanzelf als je leerkracht hem openzet.</p>`):!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start voormeting (niveau ${S.niv})</button>`:
-       `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De voormeting is pas ${dagen} dagen geleden. Een nameting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start nameting (niveau ${m.voor.niv})</button>`}
+     ${S.pilot?(m.na?'':`<p class="zacht klein" style="margin:0 12px 0 0">De eindmeting komt vanzelf als je leerkracht hem openzet.</p>`):!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start startmeting (niveau ${S.niv})</button>`:
+       `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De startmeting is pas ${dagen} dagen geleden. Een eindmeting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start eindmeting (niveau ${m.voor.niv})</button>`}
      <button class="knop zacht" onclick="go('oefentoets')">Terug</button></div>
-    ${m.voor?`<p class="zacht klein">Voormeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
+    ${m.voor?`<p class="zacht klein">Startmeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
 };
 // link vanaf het oefentoetsscherm
 const _oefentoetsScherm=SCHERMEN.oefentoets;
-SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Effectmeting</span><h2 style="margin:6px 0">Voor- en nameting</h2><p>Meet waar je nu staat, en kijk na een paar weken oefenen hoeveel je vooruit bent gegaan.</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="go('meting')">Naar de voor- en nameting</button></div></div></div>`) };
+SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Groei meten</span><h2 style="margin:6px 0">Start- en eindmeting</h2><p>Meet waar je nu staat, en kijk na een paar weken oefenen hoeveel je vooruit bent gegaan.</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="go('meting')">Naar de start- en eindmeting</button></div></div></div>`) };
 
 // ----- docent: rapportage -----
 async function docEffect(){
   if(DOC.data&&DOC.data.lokaal){ melding('De rapportage werkt alleen met de server.'); return }
   try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
 }
+const METING_WEINIG = 15;   // onder zoveel leerlingen met beide metingen: voorzichtig met de groeimaat
 SCHERMEN.docentEffect=function(){
   const e=DOC.effect||{leerlingen:[]}, s=e.stat; const f=x=>x==null?"–":nl(Math.round(x*10)/10);
-  const oordeel=d=>d==null?'':d>=.8?'groot effect':d>=.5?'middelgroot effect':d>=.2?'klein effect':'geen aantoonbaar effect';
-  return `<div class="wrap"><div class="top"><h1>Effectmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
-   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met voor- én nameting</span><b>${s.n}</b></div><div><span>Gemiddeld bij voormeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Effectgrootte (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
-    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Effectgrootte d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b> (gemiddelde winst gedeeld door de spreiding van de voormeting; vanaf 0,2 klein, 0,5 middelgroot, 0,8 groot). Ter vergelijking: een jaar gewoon rekenonderwijs levert vaak al een effect van rond de 0,4 op, dus een groei is pas bijzonder als hij daar duidelijk boven ligt.`:''}</p>
-    <p class="zacht klein">Let op: zonder vergelijkingsgroep laat dit de groei zien, niet alleen het effect van de app. Ook het opnieuw maken van dezelfde soort opgaven geeft al wat winst. Voor een pilot: laat een andere klas dezelfde metingen maken zonder de app, of vergelijk met de groei van vorig jaar.</p>`:'<p class="zacht">Nog geen leerlingen met zowel een voor- als een nameting.</p>'}</div>
-   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Voormeting</th><th>Nameting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
+  const oordeel=d=>d==null?'':d>=.8?'grote groei':d>=.5?'duidelijke groei':d>=.2?'kleine groei':'nauwelijks groei';
+  // Kleine groepen: de groeimaat schommelt sterk, dus voorzichtig formuleren (zelfde grens als het kwaliteitsdashboard).
+  const weinig=s&&s.n<METING_WEINIG;
+  return `<div class="wrap"><div class="top"><h1>Groei: start- en eindmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
+   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met start- én eindmeting</span><b>${s.n}</b></div><div><span>Gemiddeld bij startmeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Groeimaat (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
+    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Groeimaat d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b>${weinig?' (nog weinig leerlingen: dit getal kan sterk schommelen, wees voorzichtig)':''}. De groeimaat is de gemiddelde winst gedeeld door de spreiding bij de startmeting; vanaf 0,2 klein, 0,5 duidelijk, 0,8 groot. Ter vergelijking: een jaar gewoon rekenonderwijs geeft vaak al een groei van rond de 0,4.`:''}</p>
+    <div class="kaart" style="margin-top:10px;border-left:4px solid #B4570F"><b>Wat dit wel en niet zegt</b><p class="klein" style="margin:6px 0 0">Dit is de groei tussen twee metingen. Er is geen vergelijkingsgroep, dus het is geen bewijs dat de app die groei veroorzaakt. Ook gewone lessen, ouder worden en het opnieuw maken van dezelfde soort opgaven geven groei. Wilt u meer weten, vergelijk dan met de groei van vorig jaar of met een groep die de app niet gebruikt.</p></div>`:'<p class="zacht">Nog geen leerlingen met zowel een start- als een eindmeting.</p>'}</div>
+   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Startmeting</th><th>Eindmeting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
 };
 function exportEffect(){
-  const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Voormeting %','Datum voor','Nameting %','Datum na','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
-  const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='effectmeting.csv'; a.click();
+  const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Startmeting %','Datum start','Eindmeting %','Datum eind','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
+  const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='groei-start-eindmeting.csv'; a.click();
 }
 // ===== Schoolpilot: meting voor en na, anoniem per groep (kwaliteitsdashboard, onderdeel Effect) =====
 // Na de instaptoets maakt elke pilotleerling één keer de startmeting (= voormeting), aan het begin van de VOLGENDE sessie:
@@ -8608,9 +8635,9 @@ SCHERMEN.pilotMeting=function(){
   const soort=pilotMetingNodig()||'Voormeting', start=soort==='Voormeting';
   return `<div class="wrap smal"><div class="top"><h1>${start?'Startmeting':'Eindmeting'}</h1></div>
    <div class="kaart"><p style="margin-top:0">${start
-     ?'Voordat je gaat oefenen, maak je één keer de startmeting. Zo kunnen we later zien hoeveel je groeit.'
+     ?'Laat zien wat je al kunt! Voordat je gaat oefenen, maak je één keer de startmeting. Het is geen toets en je krijgt geen cijfer. Zo kunnen we later zien hoeveel je groeit.'
      :'Je hebt een tijd geoefend. Maak nu de eindmeting. Dan zie je hoeveel je vooruit bent gegaan.'}</p>
-    <ul><li>${METING.n} opgaven, maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten.</li><li>Je krijgt geen uitleg tussendoor. Doe gewoon je best.</li><li>Weet je iets niet? Dat is niet erg. Kies dan wat je denkt.</li></ul>
+    <ul><li>${metingAantal(start?S.niv:(metingStaat().voor||{}).niv||S.niv)} opgaven. Je hebt genoeg tijd.</li><li>Je krijgt geen uitleg tussendoor. Doe gewoon je best.</li><li>Weet je iets niet? Dat is niet erg. Kies dan wat je denkt.</li></ul>
     <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startPilotMeting('${soort}')">Start de ${start?'startmeting':'eindmeting'}</button></div></div></div>`;
 };
 function startPilotMeting(soort){ startMeting(soort) }

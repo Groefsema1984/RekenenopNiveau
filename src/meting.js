@@ -1,14 +1,31 @@
-// ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere getallen) met rapportage =====
+// ===== Start- en eindmeting (intern: voormeting en nameting; zelfde opgavesoorten, andere getallen) met rapportage =====
 // De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,
 // met nieuwe getallen. Zo zijn de twee metingen vergelijkbaar. Geen feedback tijdens de meting, wel een tijdslimiet.
 const METING = {n:20, min:30, minDagen:28};
 const metingStaat = () => S.meting||{};
+// De sleutels blijven 'Voormeting' en 'Nameting' (zo staan ze in de opgeslagen gegevens en op de server);
+// in beeld heet het overal startmeting en eindmeting (één term, ook in de schoolpilot).
+const metingNaam = soort => soort==='Voormeting'?'Startmeting':soort==='Nameting'?'Eindmeting':soort;
+// Groep 3 en 4 (niveau 1-2) krijgen een kortere meting.
+const metingAantal = niv => niv<=2?12:METING.n;
+// Leerdoelen voor de startmeting; de eindmeting neemt precies dezelfde over. Plafond voorkomen: per domein komt één
+// opgave van één niveau hoger, zodat ook sterke leerlingen bij de eindmeting nog kunnen laten zien dat ze gegroeid zijn.
+function metingLeerdoelen(niv,doms,mag){
+  const k=Math.max(1,Math.round(metingAantal(niv)/doms.length)), lds=[];
+  doms.forEach(d=>{
+    const eigen=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&mag(x))), hoger=shuffle(LDS.filter(x=>x.niv===niv+1&&x.dom===d.id&&mag(x)));
+    const nh=hoger.length&&k>=3?1:0;
+    for(let i=0;i<k-nh&&eigen.length;i++) lds.push(eigen[i%eigen.length].id);
+    if(nh) lds.push(hoger[0].id);
+  });
+  return lds;
+}
 function startMeting(soort){
   const m=metingStaat(); let niv, lds;
-  if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
+  if(soort==='Voormeting'){ niv=S.niv; lds=metingLeerdoelen(niv,DOMEINEN,x=>x.antw||x.opties) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:metingNaam(soort)+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){
@@ -19,37 +36,40 @@ function metingKlaar(t){
 SCHERMEN.meting=function(){
   const m=metingStaat(), dagen=m.voor?Math.floor((Date.now()-m.voor.tijd)/864e5):0;
   const rij=(x,l)=>x?`<div class="minirij"><span>${l}</span>${balk(x.totaal,'var(--knop)')}<b>${x.totaal}%</b></div>`:'';
-  return `<div class="wrap smal"><div class="top"><h1>Voor- en nameting</h1></div>
-   <div class="kaart"><p style="margin-top:0">Met een voormeting en later een nameting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${METING.n} opgaven van dezelfde soort (met andere getallen) en duren maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
-    ${rij(m.voor,'Voormeting')}${rij(m.na,'Nameting')}
+  return `<div class="wrap smal"><div class="top"><h1>Start- en eindmeting</h1></div>
+   <div class="kaart"><p style="margin-top:0">Met een startmeting en later een eindmeting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${metingAantal(m.voor?m.voor.niv:S.niv)} opgaven van dezelfde soort (met andere getallen) en duren maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
+    ${rij(m.voor,'Startmeting')}${rij(m.na,'Eindmeting')}
     ${m.voor&&m.na?`<p><b>${m.na.totaal-m.voor.totaal>=0?'+':''}${m.na.totaal-m.voor.totaal} procentpunt</b> ${m.na.totaal>m.voor.totaal?'vooruit. Goed gedaan!':m.na.totaal===m.voor.totaal?'gelijk gebleven.':'achteruit. Bespreek dit met je docent.'}</p>`:''}
     <div class="voet" style="justify-content:flex-start">
-     ${S.pilot?(m.na?'':`<p class="zacht klein" style="margin:0 12px 0 0">De eindmeting komt vanzelf als je leerkracht hem openzet.</p>`):!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start voormeting (niveau ${S.niv})</button>`:
-       `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De voormeting is pas ${dagen} dagen geleden. Een nameting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start nameting (niveau ${m.voor.niv})</button>`}
+     ${S.pilot?(m.na?'':`<p class="zacht klein" style="margin:0 12px 0 0">De eindmeting komt vanzelf als je leerkracht hem openzet.</p>`):!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start startmeting (niveau ${S.niv})</button>`:
+       `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De startmeting is pas ${dagen} dagen geleden. Een eindmeting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start eindmeting (niveau ${m.voor.niv})</button>`}
      <button class="knop zacht" onclick="go('oefentoets')">Terug</button></div>
-    ${m.voor?`<p class="zacht klein">Voormeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
+    ${m.voor?`<p class="zacht klein">Startmeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
 };
 // link vanaf het oefentoetsscherm
 const _oefentoetsScherm=SCHERMEN.oefentoets;
-SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Effectmeting</span><h2 style="margin:6px 0">Voor- en nameting</h2><p>Meet waar je nu staat, en kijk na een paar weken oefenen hoeveel je vooruit bent gegaan.</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="go('meting')">Naar de voor- en nameting</button></div></div></div>`) };
+SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Groei meten</span><h2 style="margin:6px 0">Start- en eindmeting</h2><p>Meet waar je nu staat, en kijk na een paar weken oefenen hoeveel je vooruit bent gegaan.</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="go('meting')">Naar de start- en eindmeting</button></div></div></div>`) };
 
 // ----- docent: rapportage -----
 async function docEffect(){
   if(DOC.data&&DOC.data.lokaal){ melding('De rapportage werkt alleen met de server.'); return }
   try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
 }
+const METING_WEINIG = 15;   // onder zoveel leerlingen met beide metingen: voorzichtig met de groeimaat
 SCHERMEN.docentEffect=function(){
   const e=DOC.effect||{leerlingen:[]}, s=e.stat; const f=x=>x==null?"–":nl(Math.round(x*10)/10);
-  const oordeel=d=>d==null?'':d>=.8?'groot effect':d>=.5?'middelgroot effect':d>=.2?'klein effect':'geen aantoonbaar effect';
-  return `<div class="wrap"><div class="top"><h1>Effectmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
-   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met voor- én nameting</span><b>${s.n}</b></div><div><span>Gemiddeld bij voormeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Effectgrootte (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
-    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Effectgrootte d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b> (gemiddelde winst gedeeld door de spreiding van de voormeting; vanaf 0,2 klein, 0,5 middelgroot, 0,8 groot). Ter vergelijking: een jaar gewoon rekenonderwijs levert vaak al een effect van rond de 0,4 op, dus een groei is pas bijzonder als hij daar duidelijk boven ligt.`:''}</p>
-    <p class="zacht klein">Let op: zonder vergelijkingsgroep laat dit de groei zien, niet alleen het effect van de app. Ook het opnieuw maken van dezelfde soort opgaven geeft al wat winst. Voor een pilot: laat een andere klas dezelfde metingen maken zonder de app, of vergelijk met de groei van vorig jaar.</p>`:'<p class="zacht">Nog geen leerlingen met zowel een voor- als een nameting.</p>'}</div>
-   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Voormeting</th><th>Nameting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
+  const oordeel=d=>d==null?'':d>=.8?'grote groei':d>=.5?'duidelijke groei':d>=.2?'kleine groei':'nauwelijks groei';
+  // Kleine groepen: de groeimaat schommelt sterk, dus voorzichtig formuleren (zelfde grens als het kwaliteitsdashboard).
+  const weinig=s&&s.n<METING_WEINIG;
+  return `<div class="wrap"><div class="top"><h1>Groei: start- en eindmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
+   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met start- én eindmeting</span><b>${s.n}</b></div><div><span>Gemiddeld bij startmeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Groeimaat (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
+    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Groeimaat d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b>${weinig?' (nog weinig leerlingen: dit getal kan sterk schommelen, wees voorzichtig)':''}. De groeimaat is de gemiddelde winst gedeeld door de spreiding bij de startmeting; vanaf 0,2 klein, 0,5 duidelijk, 0,8 groot. Ter vergelijking: een jaar gewoon rekenonderwijs geeft vaak al een groei van rond de 0,4.`:''}</p>
+    <div class="kaart" style="margin-top:10px;border-left:4px solid #B4570F"><b>Wat dit wel en niet zegt</b><p class="klein" style="margin:6px 0 0">Dit is de groei tussen twee metingen. Er is geen vergelijkingsgroep, dus het is geen bewijs dat de app die groei veroorzaakt. Ook gewone lessen, ouder worden en het opnieuw maken van dezelfde soort opgaven geven groei. Wilt u meer weten, vergelijk dan met de groei van vorig jaar of met een groep die de app niet gebruikt.</p></div>`:'<p class="zacht">Nog geen leerlingen met zowel een start- als een eindmeting.</p>'}</div>
+   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Startmeting</th><th>Eindmeting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
 };
 function exportEffect(){
-  const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Voormeting %','Datum voor','Nameting %','Datum na','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
-  const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='effectmeting.csv'; a.click();
+  const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Startmeting %','Datum start','Eindmeting %','Datum eind','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
+  const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='groei-start-eindmeting.csv'; a.click();
 }
 // ===== Schoolpilot: meting voor en na, anoniem per groep (kwaliteitsdashboard, onderdeel Effect) =====
 // Na de instaptoets maakt elke pilotleerling één keer de startmeting (= voormeting), aan het begin van de VOLGENDE sessie:
@@ -80,9 +100,9 @@ SCHERMEN.pilotMeting=function(){
   const soort=pilotMetingNodig()||'Voormeting', start=soort==='Voormeting';
   return `<div class="wrap smal"><div class="top"><h1>${start?'Startmeting':'Eindmeting'}</h1></div>
    <div class="kaart"><p style="margin-top:0">${start
-     ?'Voordat je gaat oefenen, maak je één keer de startmeting. Zo kunnen we later zien hoeveel je groeit.'
+     ?'Laat zien wat je al kunt! Voordat je gaat oefenen, maak je één keer de startmeting. Het is geen toets en je krijgt geen cijfer. Zo kunnen we later zien hoeveel je groeit.'
      :'Je hebt een tijd geoefend. Maak nu de eindmeting. Dan zie je hoeveel je vooruit bent gegaan.'}</p>
-    <ul><li>${METING.n} opgaven, maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten.</li><li>Je krijgt geen uitleg tussendoor. Doe gewoon je best.</li><li>Weet je iets niet? Dat is niet erg. Kies dan wat je denkt.</li></ul>
+    <ul><li>${metingAantal(start?S.niv:(metingStaat().voor||{}).niv||S.niv)} opgaven. Je hebt genoeg tijd.</li><li>Je krijgt geen uitleg tussendoor. Doe gewoon je best.</li><li>Weet je iets niet? Dat is niet erg. Kies dan wat je denkt.</li></ul>
     <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startPilotMeting('${soort}')">Start de ${start?'startmeting':'eindmeting'}</button></div></div></div>`;
 };
 function startPilotMeting(soort){ startMeting(soort) }
