@@ -184,6 +184,7 @@ T | t | Hij fietst! De stam is fiets. Bij hij komt er een t bij.
 T | t | Hij vindt: d plus t
 T | t | Houdt! De stam is houd. Bij mijn moeder komt er een t bij: houdt.
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je twee t's.
+T | t | Je wijsvingers doen er twee: links de r en de t, rechts de u en de y.
 T | t | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord langer.
 T | t | Nu jij! Ik heb veel ... Het werkwoord is leren. Eindigt het op een t of een d?

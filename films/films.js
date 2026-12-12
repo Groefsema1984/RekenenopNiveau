@@ -973,6 +973,17 @@ const FILMS = [
   { zeg: 'Op de f en de j! Daar liggen je wijsvingers.', doe: "toetsLicht('t','fj'); licht('t-k-f','t-k-j')" },
   { zeg: 'Een veelgemaakte fout is naar je handen kijken. Kijk naar het scherm. Je vingers leren de weg vanzelf.', doe: "bord(); tekst('f','👀 kijk naar het scherm, niet naar je handen',640,280,42)" },
 ]},
+{ id: 'ty6-bovenrij', vak: 'typen', groep: 6, oefen: 'de bovenrij', titel: 'Naar de bovenrij', stappen: [
+  { zeg: 'Hoi! Vandaag leer je typen op de bovenrij, met de goede vinger.', doe: "titel('Naar de bovenrij','Groep 6')" },
+  { zeg: 'Je vingers liggen op de thuisrij. Links op a, s, d en f. Rechts op j, k, l en de puntkomma.', doe: "bord(); toetsenbord('t',640,300); toetsLicht('t','asdfjkl;','#c9c2ee')" },
+  { zeg: 'Voor de e reikt je linkermiddelvinger van de d schuin omhoog.', doe: "toetsLicht('t','de'); tekst('s','d  →  e',640,560,44)" },
+  { zeg: 'Voor de i doet je rechtermiddelvinger hetzelfde: van de k schuin omhoog.', doe: "toetsLicht('t','ki','#22B8A7'); weg('s'); tekst('s2','k  →  i',640,560,44)" },
+  { zeg: 'Je wijsvingers doen er twee: links de r en de t, rechts de u en de y.', doe: "toetsLicht('t','frt'); toetsLicht('t','juy','#22B8A7'); weg('s2'); tekst('s3','wijsvingers: r t  ·  y u',640,560,40)" },
+  { zeg: 'Na elke letter gaat je vinger meteen terug naar de thuisrij.', doe: "weg('s3'); tekst('s4','daarna terug naar de thuisrij',640,560,40); toetsLicht('t','asdfjkl;','#c9c2ee')" },
+  { zeg: 'Nu jij! Met welke vinger typ je de i?', doe: "bord(); toetsenbord('t',640,300); toetsLicht('t','i','#F7C948')", denk: true },
+  { zeg: 'Met je rechtermiddelvinger! Die ligt op de k en reikt naar de i.', doe: "toetsLicht('t','ki','#22B8A7'); tekst('s','rechtermiddelvinger: k  →  i',640,560,40)" },
+  { zeg: 'Een veelgemaakte fout is je hele hand verplaatsen. Alleen één vinger gaat omhoog. De andere vingers blijven op de thuisrij.', doe: "bord(); tekst('f','Eén vinger omhoog, de rest blijft liggen.',640,280,46)" },
+]},
 { id: 'to5-provincies', vak: 'topo', groep: 5, oefen: 'de provincies', titel: 'De twaalf provincies', stappen: [
   { zeg: 'Hoi! Vandaag leer je de provincies van Nederland vinden.', doe: "titel('De twaalf provincies','Groep 5')" },
   { zeg: 'Nederland heeft twaalf provincies. Boven op de kaart is het noorden.', doe: "bord(); kaartNL('k',400,300,470); windroos('w',120,110)" },
