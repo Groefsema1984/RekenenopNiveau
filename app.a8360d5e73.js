@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'da52ae5bb3';
+const BOUW = 'a8360d5e73';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6036,7 +6036,7 @@ function toegankelijk(root){
   $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
 // menu voor bezoekers die niet ingelogd zijn: hetzelfde als op op-niveau.nl
-const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-werkt-het" onclick="vpNaar('zo-werkt-het');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a>`;
+const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De vakken</a><a href="#zo-werkt-het" onclick="vpNaar('zo-werkt-het');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a>`;
 function menu(){
   const m=$('#menu'); if(!m) return;
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!SCHOOL?OPEN_MENU():'';
@@ -6513,10 +6513,18 @@ const GEZIN_KOPPEL = (()=>{ try{
   const m=GEZIN_IOS_SAFARI?null:document.cookie.match(/(?:^|;\s*)opn-koppel=([A-Z0-9-]{8,12})/);
   return m?GEZIN_SCHOON(m[1]):'';
 }catch(e){ return '' } })();
+// Koppelen in één keer: het startscherm op op-niveau.nl geeft de apparaatsleutel van dit vak mee in het #-deel (#opnk=id.sleutel).
+// Is dit apparaat nog niet gekoppeld, dan haalt het vak daarmee naam, groep en voortgang op. De sleutel verloopt niet.
+let GEZIN_SLEUTEL = (()=>{ try{
+  const m=/[#&]opnk=([0-9a-fA-F-]{8,40})\.([A-Za-z0-9_-]{16,100})/.exec(decodeURIComponent(location.hash||''));
+  if(!m) return null;
+  try{ history.replaceState(null,'',location.pathname+location.search) }catch(e){}
+  return {i:m[1],t:m[2]};
+}catch(e){ return null } })();
 function gezinKoekjeWeg(){ try{ document.cookie='opn-koppel=;max-age=0;path=/;SameSite=Lax;Secure' }catch(e){} }
 // opstart met een koppelcode (uit de link of het cookie): al gekoppeld → negeren; anders koppelen (op de iPad in Safari eerst naar het beginscherm)
 function gezinOpstart(){
-  if(!GEZIN_KOPPEL||!GEZIN.url) return false;
+  if(!(GEZIN_KOPPEL||GEZIN_SLEUTEL)||!GEZIN.url) return false;
   if(S&&S.gezin&&S.id&&!gezinIsOntkoppeld()){ gezinKoekjeWeg(); if(opnNaKoppelen()) return true; try{ if(location.search) history.replaceState(null,'',location.pathname) }catch(e){} return false }
   go('gezinKoppel');
   if(!gezinEerstBeginscherm()) setTimeout(()=>{ if(scherm==='gezinKoppel'&&$('#gzCode')) gezinStart() },60);
@@ -6541,11 +6549,11 @@ function gezinBeginschermUitleg(){
    ${GEZIN_KOPPEL?`<p class="klein zacht">Vraagt de app toch om een code? Typ dan <b style="letter-spacing:1px">${esc(GEZIN_KOPPEL)}</b>. De code werkt 7 dagen, één keer.</p>`:''}</div>`;
 }
 async function gezinStart(){
-  const code=$('#gzCode').value.trim();
-  if(code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
+  const sl=GEZIN_SLEUTEL, code=sl?'':$('#gzCode').value.trim();
+  if(!sl&&code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
   if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder. Doorgaan?')) return;
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
-  try{ const url=gezinUrl(), j=await api('koppel',{code},url);
+  try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
@@ -6553,14 +6561,14 @@ async function gezinStart(){
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
     if(opnNaKoppelen()) return;
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(j.naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
-  }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
+  }catch(e){ GEZIN_SLEUTEL=null; btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
 }
 Object.assign(SCHERMEN,{
 gezinKoppel(){
   return `<div class="wrap" style="max-width:600px"><div class="kaart">
    <span class="eyebrow" style="color:var(--knop)">Thuis met ouderaccount</span><h2 style="margin-top:6px">Koppel dit apparaat</h2>
    ${gezinEerstBeginscherm()?gezinBeginschermUitleg():''}
-   <p>${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':GEZIN_KOPPEL?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
+   <p>${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':(GEZIN_KOPPEL||GEZIN_SLEUTEL)?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
    <label class="label">Koppelcode</label><input type="text" id="gzCode" data-code="2" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH" maxlength="30" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase" onkeydown="if(event.key==='Enter')gezinStart()" value="${esc(GEZIN_KOPPEL)}">
    <div class="voet"><button class="knop vol${gezinEerstBeginscherm()?' zacht':''}" id="gzStart" onclick="gezinStart()">${gezinEerstBeginscherm()?'Toch hier in de browser koppelen':'Koppelen'}</button></div>
    <p class="klein zacht">Nog geen code? Je ouder maakt die op ${OPN_APP?'op-niveau.nl':`<a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">op-niveau.nl</a>`}. Een code werkt één keer en 7 dagen lang.</p></div>
@@ -7776,7 +7784,7 @@ SCHERMEN.docent=function(){
   const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>${SCHOOLTHEMAS[SCHOOL]&&SCHOOLTHEMAS[SCHOOL].voorbeeld?'':'Pilot '}${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. ${d.rol==='kwaliteit'?`<button class="knop klein" onclick="naarKwaliteit()">Kwaliteitsdashboard</button>`:`<button class="knop klein" onclick="docCodes()">Codekaartjes</button>`}</div>`:''
   const wd=d.pilot&&d.pilot.wissen_op&&!d.demo?Math.ceil((new Date(d.pilot.wissen_op+'T00:00:00')-Date.now())/864e5):null;
   const wis=wd!==null&&wd<=30?`<div class="kaart pilotbalk" role="status" style="margin:-8px 0 16px;border-left:4px solid #B4570F"><b>Let op: op ${esc(new Date(d.pilot.wissen_op+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long'}))} worden alle gegevens van de school gewist</b>, zoals afgesproken. Wilt u iets bewaren? Download het vóór die datum (per leerling of via de schoolleiding).</div>`:'';
-  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">IEP</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
+  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">Toetsresultaten</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    ${pb}${wis}
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
@@ -7784,7 +7792,7 @@ SCHERMEN.docent=function(){
    ${serverMeldingHtml()}
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
-   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>IEP</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Meten en meetkunde','Meten')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
+   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Toets (LVS)</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Meten en meetkunde','Meten')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
    ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td><td class="klein">${iepTekst(l.IEP)} ${iepVergelijk(+l['Huidig niveau'],l.IEP)}</td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="14" class="zacht">Nog geen leerlingen.</td></tr>'}
    </tbody></table></div>
    ${dossierHtml()}
@@ -8249,7 +8257,7 @@ function iepY(niv){ const t=iepNorm(niv); if(!t) return null; const k=t.replace(
 const iepNiv = niv => { const y=iepY(niv); return y==null?0:Math.max(1,Math.min(NIVEAUS.length,Math.ceil(y-1e-9))) };
 const iepTekst = r => r&&r.niveau?esc(r.niveau)+(r.score!==''&&r.score!=null?' · '+esc(r.score):''):'–';
 function iepVergelijk(app,r){ const n=r&&iepNiv(r.niveau); if(!n||!app) return ''; const d=app-n;
-  return d<=-1?`<span class="chip rood" title="Oefent in de app lager dan IEP aangeeft (IEP past bij Niveau ${n})">app lager</span>`:d>=2?`<span class="chip zacht" title="Oefent in de app hoger dan IEP aangeeft (IEP past bij Niveau ${n})">app hoger</span>`:'' }
+  return d<=-1?`<span class="chip rood" title="Oefent in de app lager dan de toets aangeeft (toets past bij Niveau ${n})">app lager</span>`:d>=2?`<span class="chip zacht" title="Oefent in de app hoger dan de toets aangeeft (toets past bij Niveau ${n})">app hoger</span>`:'' }
 const momentTijd = m => { const x=String(m||'').match(/^(\d{4})-(\d{2})$/); return x?new Date(+x[1],+x[2]-1,15).getTime():0 };
 const momentNaam = m => { const t=momentTijd(m); return t?new Date(t).toLocaleDateString('nl-NL',{month:'short',year:'numeric'}):esc(m) };
 function standaardMoment(){ const d=new Date(), j=d.getFullYear(), m=d.getMonth()+1; return m>=6?j+'-06':m>=1&&m<2?(j-1)+'-06':j+'-01' }
@@ -8259,20 +8267,20 @@ function docIep(klas){ const d=DOC.data; IEPS.klas=klas!==undefined?klas:(DOC.kl
 const iepLl = () => DOC.data.leerlingen.filter(l=>l.Klas===IEPS.klas).sort((a,b)=>String(a['Leerling-ID']).localeCompare(String(b['Leerling-ID'])));
 SCHERMEN.iepInvoer=function(){
   const d=DOC.data; if(!d) return SCHERMEN.docentLogin();
-  const kop=`<div class="top"><button class="terug" onclick="go('docent')">← Klassenoverzicht</button><h1>IEP-resultaten${IEPS.klas?' · '+esc(IEPS.klas):''}</h1></div>`;
+  const kop=`<div class="top"><button class="terug" onclick="go('docent')">← Klassenoverzicht</button><h1>Toetsresultaten${IEPS.klas?' · '+esc(IEPS.klas):''}</h1></div>`;
   const kies=`<div class="nivkeuze klassen">${d.klassen.map(k=>`<button class="${IEPS.klas===k?'aan':''}" onclick="docIep('${esc(k)}')">${esc(k)}</button>`).join('')}</div>`;
   if(!IEPS.klas) return `<div class="wrap">${kop}<p>Kies eerst een groep.</p>${kies}</div>`;
   const ll=iepLl(), oud=!d.demo&&!d.lokaal&&!d.iep;
   return `<div class="wrap">${kop}${kies}
-   <div class="kaart" style="margin:14px 0"><p style="margin-top:0">Neem de rekenresultaten van de IEP-toets over: het <b>niveau</b> (bijvoorbeeld 5a, 6b, 1F of "op weg naar 5b") en de <b>ontwikkelscore</b>. Je vindt ze in het IEP-groepsoverzicht. IEP heeft geen koppeling met andere programma's, daarom gaat het zo. Alleen het nummer van de leerling gaat naar de server, geen naam.</p>
-   <p class="klein zacht">De app gebruikt het IEP-niveau om te laten zien of een leerling in de app op het goede niveau oefent, om werkbladen aan te vullen en voor de voortgangsgrafiek.</p>
-   ${oud?'<p class="klein" style="color:var(--fout)">De server is nog niet bijgewerkt voor IEP. Plak de nieuwe server/Code.gs in Apps Script (Nieuwe versie).</p>':''}
+   <div class="kaart" style="margin:14px 0"><p style="margin-top:0">Neem de rekenresultaten van de toets uit uw leerlingvolgsysteem over: het <b>niveau</b> (bijvoorbeeld 5a, 6b, 1F of "op weg naar 5b") en de <b>ontwikkelscore</b>. Je vindt ze in het groepsoverzicht van die toets. Er is geen koppeling met andere programma's, daarom gaat het zo. Alleen het nummer van de leerling gaat naar de server, geen naam.</p>
+   <p class="klein zacht">De app gebruikt het toetsniveau om te laten zien of een leerling in de app op het goede niveau oefent, om werkbladen aan te vullen en voor de voortgangsgrafiek.</p>
+   ${oud?'<p class="klein" style="color:var(--fout)">De server is nog niet bijgewerkt voor toetsresultaten. Plak de nieuwe server/Code.gs in Apps Script (Nieuwe versie).</p>':''}
    <label class="label" for="iepMoment">Toetsmoment</label><input type="month" id="iepMoment" value="${esc(IEPS.moment)}" onchange="IEPS.moment=this.value" style="max-width:220px">
    <details style="margin-top:12px"><summary><b>Plakken uit Excel</b></summary><p class="klein zacht">Eén leerling per regel: nummer, niveau, ontwikkelscore. Bijvoorbeeld <code>3	5b	48</code>. Het nummer is het nummer van het codekaartje.</p><textarea id="iepPlak" rows="5" style="width:100%" placeholder="1	5a	41&#10;2	op weg naar 5b	45"></textarea><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="iepPlakken()">Overnemen in de tabel</button></div></details></div>
    <datalist id="iepLijst">${IEP_NIVEAUS.map(x=>`<option value="${x}">`).join('')}${IEP_NIVEAUS.slice(0,12).map(x=>`<option value="op weg naar ${x}">`).join('')}</datalist>
-   <div class="kaart tabelwrap"><table class="ieptabel"><thead><tr><th>Leerling</th><th>Niveau in de app</th><th>Laatste IEP</th><th>IEP-niveau</th><th>Ontwikkelscore</th></tr></thead><tbody>
+   <div class="kaart tabelwrap"><table class="ieptabel"><thead><tr><th>Leerling</th><th>Niveau in de app</th><th>Laatste toets</th><th>Toetsniveau</th><th>Ontwikkelscore</th></tr></thead><tbody>
    ${ll.map((l,i)=>{ const r=l.IEP&&l.IEP.moment===IEPS.moment?l.IEP:null; return `<tr><td><b>${esc(l.Naam)}</b><br><small class="zacht">${esc(l['Leerling-ID'])}</small></td><td>${l['Huidig niveau']||'–'}</td><td>${l.IEP?iepTekst(l.IEP)+' <small class="zacht">('+momentNaam(l.IEP.moment)+')</small>':'–'}</td>
-     <td><input id="iepN-${i}" list="iepLijst" value="${r?esc(r.niveau):''}" data-oud="${r?1:''}" style="width:150px" autocomplete="off" aria-label="IEP-niveau ${esc(l.Naam)}"></td><td><input id="iepS-${i}" type="number" min="0" max="150" value="${r&&r.score!==''?esc(r.score):''}" style="width:90px" aria-label="Ontwikkelscore ${esc(l.Naam)}"></td></tr>` }).join('')||'<tr><td colspan="5" class="zacht">Nog geen leerlingen in deze groep.</td></tr>'}
+     <td><input id="iepN-${i}" list="iepLijst" value="${r?esc(r.niveau):''}" data-oud="${r?1:''}" style="width:150px" autocomplete="off" aria-label="Toetsniveau ${esc(l.Naam)}"></td><td><input id="iepS-${i}" type="number" min="0" max="150" value="${r&&r.score!==''?esc(r.score):''}" style="width:90px" aria-label="Ontwikkelscore ${esc(l.Naam)}"></td></tr>` }).join('')||'<tr><td colspan="5" class="zacht">Nog geen leerlingen in deze groep.</td></tr>'}
    </tbody></table></div>
    <div class="voet" style="justify-content:flex-start"><button class="knop vol" id="iepOpslaan" onclick="iepOpslaan()">Opslaan</button><button class="knop zacht" onclick="go('docent')">Annuleren</button></div></div>`;
 };
@@ -8310,7 +8318,7 @@ function groeiPunten(){ const p=[];
   if(S.niv) p.push({t:Math.max(S.upd||0,...p.map(x=>x.t)),y:groeiNu(),s:'Nu: Niveau '+S.niv+', '+nivB(S.niv)+'% af'});
   return p.sort((a,b)=>a.t-b.t) }
 function voortgangSvg(app,iep){
-  const ip=(iep||[]).filter(r=>(r.onderdeel||'Rekenen')==='Rekenen'&&iepY(r.niveau)!=null&&momentTijd(r.moment)).map(r=>({t:momentTijd(r.moment),y:iepY(r.niveau),s:'IEP '+momentNaam(r.moment)+': '+r.niveau+(r.score!==''&&r.score!=null?' (ontwikkelscore '+r.score+')':'')}));
+  const ip=(iep||[]).filter(r=>(r.onderdeel||'Rekenen')==='Rekenen'&&iepY(r.niveau)!=null&&momentTijd(r.moment)).map(r=>({t:momentTijd(r.moment),y:iepY(r.niveau),s:'Toets '+momentNaam(r.moment)+': '+r.niveau+(r.score!==''&&r.score!=null?' (ontwikkelscore '+r.score+')':'')}));
   const alle=app.concat(ip); if(!alle.length) return '<p class="zacht klein">Nog geen gegevens: de grafiek verschijnt na de instaptoets.</p>';
   const W=680,H=270,L=118,R=14,T=12,B=34;
   let t0=Math.min(...alle.map(p=>p.t)), t1=Math.max(Date.now(),...alle.map(p=>p.t)); if(t1-t0<60*DAG) t0=t1-60*DAG;
@@ -8326,17 +8334,17 @@ function voortgangSvg(app,iep){
   const lijn=(p,k,vorm)=>p.length?`<polyline points="${p.map(q=>X(q.t).toFixed(1)+','+Y(q.y).toFixed(1)).join(' ')}" fill="none" stroke="${k}" stroke-width="2.5" stroke-linejoin="round"/>`+p.map(q=>{ const x=X(q.t).toFixed(1), y=Y(q.y).toFixed(1);
     return (vorm==='vierkant'?`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${k}">`:`<circle cx="${x}" cy="${y}" r="4.5" fill="${k}">`)+`<title>${esc(datumKort(q.t))}: ${esc(q.s)}</title>`+(vorm==='vierkant'?'</rect>':'</circle>') }).join(''):'';
   o+=lijn(app,'var(--acc)','rond')+lijn(ip,'var(--ink)','vierkant');
-  return `<svg class="vgrafiek" viewBox="0 0 ${W} ${H}" role="img" aria-label="Voortgangsgrafiek: niveau in de app${ip.length?' en IEP-resultaten':''} over de tijd">${o}</svg>
-   <div class="legenda"><span><i style="background:var(--acc)"></i>Rekenen op Niveau</span>${ip.length?'<span><i style="background:var(--ink)"></i>IEP rekenen (omgerekend)</span>':''}</div>`;
+  return `<svg class="vgrafiek" viewBox="0 0 ${W} ${H}" role="img" aria-label="Voortgangsgrafiek: niveau in de app${ip.length?' en toetsresultaten':''} over de tijd">${o}</svg>
+   <div class="legenda"><span><i style="background:var(--acc)"></i>Rekenen op Niveau</span>${ip.length?'<span><i style="background:var(--ink)"></i>Toets rekenen (omgerekend)</span>':''}</div>`;
 }
 function voortgangKaartHtml(j){
   const iep=(j.iep||[]).filter(r=>(r.onderdeel||'Rekenen')==='Rekenen'), laatst=iep[iep.length-1];
   return `<div class="kaart" style="margin:16px 0"><h3 class="kaartkop">Voortgangsgrafiek</h3>
-   <p class="klein zacht" style="margin:0 0 8px">Het niveau in de app over de tijd (een stap omhoog = een niveau verder). De IEP-resultaten staan erbij, omgerekend naar dezelfde schaal: 5a is halverwege groep 5, 5b eind groep 5 (= eind Niveau 3). Beweeg over een punt voor de details.</p>
+   <p class="klein zacht" style="margin:0 0 8px">Het niveau in de app over de tijd (een stap omhoog = een niveau verder). De toetsresultaten staan erbij, omgerekend naar dezelfde schaal: 5a is halverwege groep 5, 5b eind groep 5 (= eind Niveau 3). Beweeg over een punt voor de details.</p>
    ${voortgangSvg(groeiPunten(),iep)}
-   ${iep.length?`<div class="tabelwrap" style="margin-top:10px"><table><thead><tr><th>IEP rekenen</th>${iep.map(r=>`<th>${momentNaam(r.moment)}</th>`).join('')}</tr></thead><tbody><tr><td>Niveau</td>${iep.map(r=>`<td><b>${esc(r.niveau||'–')}</b></td>`).join('')}</tr><tr><td>Ontwikkelscore</td>${iep.map(r=>`<td>${r.score===''||r.score==null?'–':esc(r.score)}</td>`).join('')}</tr><tr><td>Past bij</td>${iep.map(r=>`<td>${iepNiv(r.niveau)?'Niveau '+iepNiv(r.niveau):'–'}</td>`).join('')}</tr></tbody></table></div>
-     ${laatst&&S.niv&&iepNiv(laatst.niveau)&&S.niv<iepNiv(laatst.niveau)?`<p class="klein" style="margin-bottom:0"><b>Let op:</b> deze leerling oefent in de app op Niveau ${S.niv}, maar het laatste IEP-resultaat (${esc(laatst.niveau)}) past bij Niveau ${iepNiv(laatst.niveau)}. Bekijk of de leerling te laag zit of in de app nog gaten dicht.</p>`:''}`
-    :'<p class="klein zacht" style="margin-bottom:0">Nog geen IEP-resultaten. Voer ze in via <b>IEP</b> in het klassenoverzicht.</p>'}</div>`;
+   ${iep.length?`<div class="tabelwrap" style="margin-top:10px"><table><thead><tr><th>Toets rekenen</th>${iep.map(r=>`<th>${momentNaam(r.moment)}</th>`).join('')}</tr></thead><tbody><tr><td>Niveau</td>${iep.map(r=>`<td><b>${esc(r.niveau||'–')}</b></td>`).join('')}</tr><tr><td>Ontwikkelscore</td>${iep.map(r=>`<td>${r.score===''||r.score==null?'–':esc(r.score)}</td>`).join('')}</tr><tr><td>Past bij</td>${iep.map(r=>`<td>${iepNiv(r.niveau)?'Niveau '+iepNiv(r.niveau):'–'}</td>`).join('')}</tr></tbody></table></div>
+     ${laatst&&S.niv&&iepNiv(laatst.niveau)&&S.niv<iepNiv(laatst.niveau)?`<p class="klein" style="margin-bottom:0"><b>Let op:</b> deze leerling oefent in de app op Niveau ${S.niv}, maar het laatste toetsresultaat (${esc(laatst.niveau)}) past bij Niveau ${iepNiv(laatst.niveau)}. Bekijk of de leerling te laag zit of in de app nog gaten dicht.</p>`:''}`
+    :'<p class="klein zacht" style="margin-bottom:0">Nog geen toetsresultaten. Voer ze in via <b>Toetsresultaten</b> in het klassenoverzicht.</p>'}</div>`;
 }
 
 // ---------- werkbladen ----------
@@ -8407,15 +8415,15 @@ SCHERMEN.werkbladen=function(){
   // de bladen zelf
   let bladen='', antw=[];
   if(WB.modus==='groep'&&!WB.enkel){ const b=wbBlad(WB.klas,`Oefenblad voor de groep (${lijst.length} leerlingen)`,wbGroepDoelen(lijst,WB.doelen)); bladen=b.html; antw.push({wie:WB.klas,doelen:wbGroepDoelen(lijst,WB.doelen),a:b.antw}) }
-  else lijst.forEach(x=>{ const doelen=wbDoelen(x,WB.doelen); const b=wbBlad(x.naam,x.klas+(x.niv?' · Niveau '+x.niv:'')+(x.iep&&x.iep.niveau?' · IEP '+x.iep.niveau:''),doelen); bladen+=b.html; antw.push({wie:x.naam,doelen,a:b.antw}) });
+  else lijst.forEach(x=>{ const doelen=wbDoelen(x,WB.doelen); const b=wbBlad(x.naam,x.klas+(x.niv?' · Niveau '+x.niv:'')+(x.iep&&x.iep.niveau?' · toets '+x.iep.niveau:''),doelen); bladen+=b.html; antw.push({wie:x.naam,doelen,a:b.antw}) });
   const antwBlad=WB.antw&&antw.length?`<section class="werkblad wb-antwoorden"><div class="wb-kop"><div><b>Rekenen op <span>Niveau</span></b><small>Antwoorden</small></div><div class="wb-wie"><b>Voor de leerkracht</b><br><small>${esc(WB.klas)} · ${new Date().toLocaleDateString('nl-NL')}</small></div></div>
     ${antw.map(x=>`<div class="wb-antw"><b>${esc(x.wie)}</b> <small class="zacht">${x.doelen.map(dl=>esc(LD[dl.id].naam)+' ('+(dl.soort==='groep'?dl.wie+' leerl.':WB_REDEN[dl.soort])+')').join(' · ')}</small><br>${x.a.map(esc).join(' &nbsp; ')}</div>`).join('')}</section>`:'';
   return `<div class="wrap geenprint">${kop}${kies}
    <div class="kaart" style="margin:14px 0"><p style="margin-top:0">${WB.enkel?'Een werkblad met de onderdelen waar deze leerling op vastloopt':'Werkbladen met de onderdelen waar leerlingen op vastlopen'}: eerst de fouten waarbij ze zeker waren van hun antwoord, dan andere open fouten, dan leerdoelen die nog niet goed gaan. Is dat te weinig, dan vult de app aan met leerdoelen van het niveau. Elke keer dat je dit scherm opent, krijg je nieuwe getallen.</p>
     ${WB.enkel?'':`<div class="nivkeuze" style="margin:6px 0 10px"><button class="${WB.modus==='leerling'?'aan':''}" onclick="WB.modus='leerling';go('werkbladen')">Eigen werkblad per leerling</button><button class="${WB.modus==='groep'?'aan':''}" onclick="WB.modus='groep';go('werkbladen')">Eén werkblad voor de groep</button></div>`}
-    <div class="wb-opties">${opt('doelen',[1,2,3,4,5],WB.doelen,'Onderdelen per blad')}${opt('per',[2,3,4,6,8],WB.per,'Opgaven per onderdeel')}${vink('voorbeeld','Met uitgewerkt voorbeeld')}${vink('antw','Antwoordblad erbij')}${heeftIep?vink('opIep','Aanvullen op IEP-niveau'):''}</div>
+    <div class="wb-opties">${opt('doelen',[1,2,3,4,5],WB.doelen,'Onderdelen per blad')}${opt('per',[2,3,4,6,8],WB.per,'Opgaven per onderdeel')}${vink('voorbeeld','Met uitgewerkt voorbeeld')}${vink('antw','Antwoordblad erbij')}${heeftIep?vink('opIep','Aanvullen op toetsniveau'):''}</div>
     <div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="window.print()" ${lijst.length?'':'disabled'}>Afdrukken (${WB.modus==='groep'&&!WB.enkel?1:lijst.length} werkblad${(WB.modus==='groep'&&!WB.enkel?1:lijst.length)===1?'':'en'}${WB.antw?' + antwoorden':''})</button><button class="knop zacht" onclick="go('werkbladen')">Nieuwe getallen</button></div></div>
-   ${WB.enkel?'':`<h2 class="sectie">Waar lopen ze vast?</h2><div class="kaart tabelwrap"><table><thead><tr><th><input type="checkbox" aria-label="Iedereen" ${lijst.length===WB.data.length?'checked':''} onchange="WB.kies=new Set(this.checked?WB.data.map(x=>x.id):[]);go('werkbladen')"></th><th>Leerling</th><th>Niveau</th><th>IEP</th><th>Onderdelen op het werkblad</th></tr></thead><tbody>
+   ${WB.enkel?'':`<h2 class="sectie">Waar lopen ze vast?</h2><div class="kaart tabelwrap"><table><thead><tr><th><input type="checkbox" aria-label="Iedereen" ${lijst.length===WB.data.length?'checked':''} onchange="WB.kies=new Set(this.checked?WB.data.map(x=>x.id):[]);go('werkbladen')"></th><th>Leerling</th><th>Niveau</th><th>Toets</th><th>Onderdelen op het werkblad</th></tr></thead><tbody>
     ${WB.data.map(x=>`<tr><td><input type="checkbox" ${WB.kies.has(x.id)?'checked':''} aria-label="${esc(x.naam)}" onchange="WB.kies[this.checked?'add':'delete']('${esc(x.id)}');go('werkbladen')"></td><td><b>${esc(x.naam)}</b></td><td>${x.niv||'–'}</td><td>${iepTekst(x.iep)} ${iepVergelijk(x.niv,x.iep)}</td><td class="klein">${wbDoelen(x,WB.doelen).map(dl=>`<span class="chip ${dl.soort==='zeker'?'rood':dl.soort==='niveau'?'zacht':''}" title="${esc(WB_REDEN[dl.soort])}">${esc(LD[dl.id].naam)}</span>`).join(' ')||'<span class="zacht">nog geen gegevens</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="zacht">Nog geen leerlingen in deze groep.</td></tr>'}
    </tbody></table></div><p class="klein zacht">Rood = zeker van het antwoord, maar fout (hardnekkige denkfout). Grijs = aanvulling op niveau.</p>`}
    <h2 class="sectie">Voorbeeld van de afdruk</h2></div>
