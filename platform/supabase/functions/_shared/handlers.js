@@ -920,7 +920,13 @@ async function koppellinks(deps, wie, d) {
       await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), k.id, app, verloopt.toISOString()]);
       links.push({ app, code, link: appAdres(deps, app) + '?koppel=' + code });
     }
-    uit.push({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links });
+    // één code voor alle vakken samen (in de app: Koppelen > Ik heb een koppelcode)
+    let alles = null;
+    if (open.length) {
+      alles = nieuweKoppelcode(deps.rnd);
+      await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,'alle',$3)", [await sha256(normaliseerKoppelcode(alles)), k.id, verloopt.toISOString()]);
+    }
+    uit.push({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links, code: alles });
   }
   return { kinderen: uit, verloopt: +verloopt };
 }
@@ -974,6 +980,7 @@ async function verwijder(deps, wie, d) {
 export function appHandler(deps) {
   return req => veilig(req, deps, async () => {
     const app = new URL(req.url).searchParams.get('app');
+    if (app === 'alle') { const d = await leesJson(req, 2000); if (d.actie === 'koppelalles') return koppelAlles(deps, req, d); throw new Fout('Onbekende actie'); }
     if (!APPS.includes(app)) throw new Fout('Onbekende app');
     const d = await leesJson(req, MAX_STAAT_BYTES + MAX_EVENTS * MAX_EVENT_BYTES);
     if (d.actie === 'koppel') return d.token ? koppelMetSleutel(deps, req, app, d) : koppel(deps, req, app, d);
@@ -1039,6 +1046,37 @@ async function koppelMetSleutel(deps, req, app, d) {
   const kind = (await q('select id, bijnaam as naam, groep, leessteun, rekensteun from public.kinderen where id = $1', [a.kind_id]))[0];
   const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
   return { id: kind.id, code: String(d.token), naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), steun: steunVan(kind), sv: 1 };
+}
+
+// Eén koppelcode voor alle vakken (startscherm op-niveau.nl/app): geeft per open vak een apparaatsleutel terug.
+// De code mag 5 keer gebruikt worden binnen 7 dagen (tweede apparaat, of verbinding viel weg).
+const KINDCODE_KEER = 5;
+async function koppelAlles(deps, req, d) {
+  const q = deps.db.q, code = normaliseerKoppelcode(d.code);
+  await remVol(q, 'koppel:' + ip(req), 10, 15);
+  await remVol(q, 'koppel:alle', 2000, 15);
+  const mis = async () => { await noteer(q, 'koppel:' + ip(req)); await noteer(q, 'koppel:alle'); };
+  if (code.length !== 8) { await mis(); throw new Fout('Deze koppelcode klopt niet.'); }
+  const r = await deps.db.tx(async q => {
+    const k = (await q(`update prive.koppelcodes set keer = keer + 1, gebruikt = now()
+                        where hash = $1 and app = 'alle' and verloopt > now() and keer < $2 returning kind_id`, [await sha256(code), KINDCODE_KEER]))[0];
+    if (!k) return null;
+    const ouder = (await q('select ouder_id from public.kinderen where id = $1', [k.kind_id]))[0];
+    const sleutels = {};
+    for (const app of APPS) {
+      if (!appAdres(deps, app) || !ouder || !(await toegangOuder(q, deps, ouder.ouder_id, app)).ok) continue;
+      if (await aantalApparaten(q, k.kind_id, app) >= MAX_APPARATEN) continue;
+      const token = nieuwToken(deps.rnd);
+      await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [k.kind_id, await sha256(token), APPNAAM_APPARAAT[app]]);
+      sleutels[app] = { i: k.kind_id, t: token };
+    }
+    return { kind: k.kind_id, sleutels };
+  });
+  if (!r) { await mis(); throw new Fout('Deze koppelcode klopt niet of is verlopen. Vraag je ouder om een nieuwe code in het ouderportaal.'); }
+  if (!Object.keys(r.sleutels).length) throw new Fout('Er staan nog geen vakken open, of er zijn al te veel apparaten gekoppeld. Vraag je ouder om te kijken in het ouderportaal.', 409);
+  const kind = (await q('select bijnaam as naam from public.kinderen where id = $1', [r.kind]))[0];
+  await log(q, null, 'gekoppeld_alles', { n: Object.keys(r.sleutels).length });
+  return { id: r.kind, naam: kind ? kind.naam : '', sleutels: r.sleutels };
 }
 
 // democode van een school: elk apparaat krijgt een eigen proefleerling "Demo" in het demo-account, in elk vak
