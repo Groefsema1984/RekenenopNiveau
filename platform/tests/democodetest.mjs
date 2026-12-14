@@ -119,11 +119,8 @@ const s2 = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staa
 ok(s2.ok && s2.toegang && s2.toegang.ok === false, 'na 30 dagen is de toegang dicht (geen coulance)');
 const k2 = await appF(new Request('https://x.supabase.co/functions/v1/app?app=rekenen', { method: 'POST', headers: { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain', 'x-forwarded-for': '10.3.3.3' }, body: JSON.stringify({ actie: 'koppel', code: r.democode }) }));
 ok(!(await k2.json()).ok, 'verlopen democode koppelt niet meer');
-<<<<<<< HEAD
 ok(!(await app('rekenen', { actie: 'demoklas', democode: r.democode }, '10.5.5.5')).ok, 'verlopen democode geeft geen demoklas meer');
-=======
 ok((await app('rekenen', { actie: 'democheck', code: r.democode }, '10.6.6.7')).geldig === false, 'democheck: verlopen code is niet geldig');
->>>>>>> origin/main
 const l2 = await ouder('b2', { actie: 'beheer_democodes' });
 ok(l2.ok && l2.gewist === 2 && l2.codes.length === 0, 'verlopen democodes zijn gewist');
 ok((await q('select count(*)::int n from public.kinderen'))[0].n === 0 && (await q('select count(*)::int n from public.voortgang'))[0].n === 0 && (await q('select count(*)::int n from auth.users where id not in ($1,$2)', [S, gewoon]))[0].n === 0, 'proefleerlingen, voortgang en demo-account zijn weg');

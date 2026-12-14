@@ -1088,11 +1088,8 @@ export function appHandler(deps) {
     if (d.actie === 'sync2') return sync(deps, app, d);
     if (d.actie === 'sjablonen') return sjablonen(deps, app, d);
     if (d.actie === 'dossier') return dossierKind(deps, d);
-<<<<<<< HEAD
     if (d.actie === 'demoklas') return demoKlas(deps, req, app, d);
-=======
     if (d.actie === 'democheck') return democheck(deps, req, d);
->>>>>>> origin/main
     throw new Fout('Onbekende actie');
   });
 }
