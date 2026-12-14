@@ -1483,7 +1483,10 @@ async function termijnBetaling(deps, p, nu) {
 // De app stuurt alleen de tekst van een zin en de taal: geen id, geen code, niets over het kind.
 // Elke zin wordt één keer opgenomen en als mp3 bewaard; daarna krijgt iedereen hetzelfde bestand.
 // Kostenrem: per dag hooguit STEM_TEKENS_PER_DAG nieuwe tekens (zo blijft het binnen het gratis deel van Google,
-// 1 miljoen tekens per maand). Is de rem vol, dan leest de app voor met de stem van het apparaat.
+// 1 miljoen tekens per maand). Is de rem vol, dan worden alleen nieuwe zinnen niet opgenomen; zinnen die al bestaan
+// blijven werken. De apps gebruiken nooit de stem van het apparaat (regel Sander, 12-12).
+// Stemteller (14-12): { actie: 'stand' } geeft alleen totalen terug; { actie: 'bekend', s: [sleutels] } zegt welke zinnen er al zijn (tekens en zinnen in de laatste 24 uur en 30 dagen),
+// voor de ochtendcheck. De tabel bevat geen tekst, geen IP en niets over het kind.
 export const STEM_TEKENS_PER_DAG = 30000;
 export const STEM_MAX_TEKENS = 300;
 export const STEMMEN = { nl: 'nl-NL-Chirp3-HD-Aoede', en: 'en-GB-Chirp3-HD-Aoede' };
@@ -1495,6 +1498,20 @@ export function stemHandler(deps) {
   const d2 = Object.assign({}, deps, { cfg: Object.assign({}, deps.cfg, { origins: (deps.cfg.origins || []).concat(STEM_TEST_ORIGINS) }) });
   return req => veilig(req, d2, async () => {
     const d = await leesJson(req, 4000);
+    if (d.actie === 'stand') {
+      await rem(deps.db.q, 'stemstand:' + ip(req), 60, 60);
+      const r = (await deps.db.q(`select coalesce(sum(tekens) filter (where gemaakt > now() - interval '1 day'), 0)::int as dag,
+        count(*) filter (where gemaakt > now() - interval '1 day')::int as dagzinnen,
+        coalesce(sum(tekens) filter (where gemaakt > now() - interval '30 days'), 0)::int as maand,
+        count(*)::int as zinnen from prive.stem`))[0];
+      return { dag: r.dag, dagzinnen: r.dagzinnen, grens: STEM_TEKENS_PER_DAG, over: Math.max(0, STEM_TEKENS_PER_DAG - r.dag), maand: r.maand, zinnen: r.zinnen };
+    }
+    if (d.actie === 'bekend') {   // stemdekking meten: welke van deze zinnen zijn al opgenomen? Neemt zelf niets op.
+      await rem(deps.db.q, 'stembekend:' + ip(req), 120, 60);
+      const s = Array.isArray(d.s) ? d.s.filter(x => typeof x === 'string' && /^[0-9a-f]{32}$/.test(x)).slice(0, 500) : [];
+      const r = s.length ? await deps.db.q('select sleutel from prive.stem where sleutel = any($1::text[])', [s]) : [];
+      return { bekend: r.map(x => x.sleutel) };
+    }
     const taal = d.taal === 'en' ? 'en' : d.taal === 'nl' ? 'nl' : '';
     const t = schoneZin(d.t);
     if (!taal || !t || t.length > STEM_MAX_TEKENS || !/[\p{L}\p{N}]/u.test(t)) throw new Fout('Deze tekst lees ik niet voor.');
@@ -1597,7 +1614,8 @@ export function tellerHandler(deps) {
   return req => veilig(req, deps, async () => {
     // alleen vanaf op-niveau.nl zelf (een browser stuurt altijd een origin mee bij deze aanvraag)
     if (!req.headers.get('origin')) throw new Fout('Niet toegestaan', 403);
-    const d = await leesJson(req, 1_000);
+    const d = await leesJson(req, 2_000);
+    if (d.actie === 'melding') return meldingAnoniem(deps, req, d);
     if (d.actie !== 'tel') throw new Fout('Onbekende actie');
     const pad = tellerPad(d.p), bron = tellerBron(d.b);
     if (!pad || !bron) throw new Fout('Ongeldige aanvraag');
@@ -1608,6 +1626,23 @@ export function tellerHandler(deps) {
     if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) await q(`delete from prive.bezoeken where dag < $1::date - $2::int`, [dag, TELLER.DAGEN_BEWAREN]);
     return {};
   });
+}
+// Meldknop zonder koppeling (Sander 14-12-2026): "Klopt deze vraag niet?" werkt voor elk kind en elke ouder, ook in de
+// demo en zonder account. Anoniem: geen account, geen IP-adres (alleen tijdelijk in de rem), geen tekstveld. De app stuurt
+// alleen de vraag zoals hij die toonde en een vaste reden. Deze meldingen zetten nooit vanzelf een vraag uit; ze komen in
+// het maandrapport (meldSql). Gekoppelde apps sturen hun melding zoals altijd mee met de gewone opslag.
+export const MELDING = { REDENEN: ['antwoord', 'meer', 'taal', 'onduidelijk', 'werkt', 'teken', 'uitleg', 'anders'], PER_ADRES: 30, ALLE: 1000, DAGEN_BEWAREN: 400 };
+const kortTekst = (t, n) => { const s = String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); return s || null; };
+async function meldingAnoniem(deps, req, d) {
+  const q = deps.db.q;
+  const app = String(d.app || ''), vc = String(d.vc || '').toLowerCase().replace(/[^0-9a-z._:-]/g, '_').slice(0, 43), reden = String(d.reden || '');
+  if (!/^[a-z-]{3,20}$/.test(app) || !/^[a-z]{2}:[0-9a-z._:-]{1,40}$/.test(vc) || !MELDING.REDENEN.includes(reden)) throw new Fout('Ongeldige melding');
+  await rem(q, 'melding:' + ip(req), MELDING.PER_ADRES, 60);
+  await rem(q, 'melding:alle', MELDING.ALLE, 60);
+  await q('insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties) values ($1,$2,$3,$4,$5,$6,$7,$8)',
+    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, kortTekst(d.vraag, 400), kortTekst(d.opties, 400)]);
+  if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) await q(`delete from prive.meldingen where tijd < now() - ($1::int * interval '1 day')`, [MELDING.DAGEN_BEWAREN]);
+  return {};
 }
 // beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
 export async function beheerStatistiek(deps, wie, d) {
