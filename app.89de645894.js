@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '18214f6a30';
+const BOUW = '89de645894';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6603,6 +6603,8 @@ async function gezinStart(){
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,demoAcc:!!j.demo,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
+    // demo voor scholen: de proefleerling zit in de groep die op het startscherm is gekozen (?groep=3..8), anders groep 6
+    if(j.demo&&globalThis.OPN_GROEP>=3&&globalThis.OPN_GROEP<=8) S.klas='groep '+globalThis.OPN_GROEP;
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
     if(j.steun) steunVanServer(j.steun);
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}

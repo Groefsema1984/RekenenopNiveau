@@ -1088,6 +1088,7 @@ export function appHandler(deps) {
     if (d.actie === 'sync2') return sync(deps, app, d);
     if (d.actie === 'sjablonen') return sjablonen(deps, app, d);
     if (d.actie === 'dossier') return dossierKind(deps, d);
+    if (d.actie === 'democheck') return democheck(deps, req, d);
     throw new Fout('Onbekende actie');
   });
 }
@@ -1184,6 +1185,17 @@ async function koppelAlles(deps, req, d) {
   const kind = (await q('select bijnaam as naam from public.kinderen where id = $1', [r.kind]))[0];
   await log(q, null, 'gekoppeld_alles', { n: Object.keys(r.sleutels).length });
   return { id: r.kind, naam: kind ? kind.naam : '', sleutels: r.sleutels };
+}
+
+// demopagina voor scholen: werkt deze democode nog? Alleen lezen, er wordt niets gekoppeld of geteld.
+// Zelfde rem als koppelen: een onbekende code telt als mislukte poging (geen codes raden).
+async function democheck(deps, req, d) {
+  const q = deps.db.q, code = normaliseerKoppelcode(d.code);
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
+  const r = code.length === 8 ? (await q('select verloopt, gebruikt from prive.democodes where code_hash = $1', [await sha256(code)]))[0] : null;
+  if (!r) { await noteer(q, 'koppel:' + ip(req)); return { geldig: false }; }
+  const tot = new Date(r.verloopt), geldig = tot > deps.nu() && r.gebruikt < MAX_DEMO_APPARATEN;
+  return { geldig, dagen: geldig ? Math.ceil((tot - deps.nu()) / 864e5) : 0 };
 }
 
 // democode van een school: elk apparaat krijgt een eigen proefleerling "Demo" in het demo-account, in elk vak

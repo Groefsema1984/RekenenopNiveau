@@ -44,6 +44,13 @@ ok(Math.abs(r.tot - +plusDagen(NU, DEMO_DAGEN)) < 5000, 'democode is 30 dagen ge
 const rij = (await q('select * from prive.democodes'))[0];
 ok(rij.code_hash === await sha256(normaliseerKoppelcode(r.democode)) && !JSON.stringify(rij).includes(r.democode.replace('-', '')), 'alleen de hash van de code staat in de database');
 
+// demopagina: code nakijken zonder te koppelen
+const c1 = await app('rekenen', { actie: 'democheck', code: r.democode.toLowerCase() }, '10.6.6.6');
+ok(c1.ok && c1.geldig === true && c1.dagen === DEMO_DAGEN, 'democheck: geldige code, 30 dagen');
+ok((await q('select gebruikt from prive.democodes'))[0].gebruikt === 0, 'democheck telt niet als koppeling');
+const c2 = await app('rekenen', { actie: 'democheck', code: 'ABCD-EFGH' }, '10.6.6.6');
+ok(c2.ok && c2.geldig === false, 'democheck: onbekende code is niet geldig');
+
 // koppelen in verschillende apps en op meerdere apparaten, vanaf één school-IP
 const vakken = ['rekenen', 'taal', 'topo', 'typen', 'engels', 'lezen', 'geschiedenis', 'natuur', 'verkeer', 'burgerschap'];
 const tokensApp = [];
@@ -102,6 +109,7 @@ const s2 = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staa
 ok(s2.ok && s2.toegang && s2.toegang.ok === false, 'na 30 dagen is de toegang dicht (geen coulance)');
 const k2 = await appF(new Request('https://x.supabase.co/functions/v1/app?app=rekenen', { method: 'POST', headers: { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain', 'x-forwarded-for': '10.3.3.3' }, body: JSON.stringify({ actie: 'koppel', code: r.democode }) }));
 ok(!(await k2.json()).ok, 'verlopen democode koppelt niet meer');
+ok((await app('rekenen', { actie: 'democheck', code: r.democode }, '10.6.6.7')).geldig === false, 'democheck: verlopen code is niet geldig');
 const l2 = await ouder('b2', { actie: 'beheer_democodes' });
 ok(l2.ok && l2.gewist === 2 && l2.codes.length === 0, 'verlopen democodes zijn gewist');
 ok((await q('select count(*)::int n from public.kinderen'))[0].n === 0 && (await q('select count(*)::int n from public.voortgang'))[0].n === 0 && (await q('select count(*)::int n from auth.users where id not in ($1,$2)', [S, gewoon]))[0].n === 0, 'proefleerlingen, voortgang en demo-account zijn weg');
