@@ -274,7 +274,7 @@ L({id:'G03.breuk',niv:3,dom:'G',sub:'breuken',naam:'Breuken: de helft, een kwart
 L({id:'V03.tabel',niv:3,dom:'V',sub:'vtabel',naam:'Verhoudingstabel: hoeveel voor zoveel?',
   uitleg:'In een verhoudingstabel doe je boven en onder hetzelfde. Keer 2 boven? Dan ook keer 2 onder.',
   gen(r){ const a=r.int(2,5),p=r.int(2,8),f=r.int(2,5); return {a,p,f,b:a*f,d:r.pick(['zakjes chips','pakjes drinken','vellen stickers','zakjes zaadjes'])} },
-  vraag:v=>`${v.a} ${v.d} kosten samen € ${v.a*v.p}. Hoeveel kosten ${v.b} ${v.d}?`,
+  vraag:v=>`${bron('Prijslijst',bronTabel(['aantal '+v.d,'prijs'],[[v.a,'€ '+v.a*v.p],[v.b,'?']]))}Wat moet er op de plek van het vraagteken?`,
   antw:v=>v.b*v.p, eenheid:'€',
   tabel:v=>({kop:['aantal','euro'],rijen:[[v.a,v.a*v.p],[v.b,v.b*v.p]],leeg:[[1,1]]}),
   stappen:v=>[st(`${v.a} → € ${v.a*v.p}`),st(`× ${v.f}: ${v.b} → ${v.f} × ${v.a*v.p}`),st(`= € ${v.b*v.p}`,v.b*v.p)],
