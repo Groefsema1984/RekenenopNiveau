@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '44a569fe84';
+const BOUW = '5e4e716a09';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -259,7 +259,7 @@ const SUBDOMEINEN = {
   B:[{id:'tabellen',naam:'Tabellen'},{id:'grafieken',naam:'Grafieken'},{id:'formules',naam:'Formules'},{id:'statistiek',naam:'Statistiek'}]
 };
 // Startniveau van de instaptoets: groep 3 = Niveau 1 … groep 8 = Niveau 6; vwo klas 1 = Niveau 7 … klas 6 = Niveau 12.
-// havo start één niveau lager, vmbo twee. Het doelniveau (eindniveau) hangt af van het schooltype.
+// havo start één niveau lager, vmbo twee. Het doelniveau (eindniveau) verschilt per schooltype.
 function startNiveau(klas){ const k=String(klas||''); const g=k.match(/^groep (\d)/); if(g) return +g[1]-2;
   const m=k.match(/^klas (\d) (\w+)/); if(m){ const t=SCHOOLTYPEN.find(x=>x.id===m[2])||SCHOOLTYPEN[2]; return Math.min(t.doel,t.start+ +m[1]) } return 5 }
 function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); return m?(SCHOOLTYPEN.find(x=>x.id===m[1])||{doel:12}).doel:12 }
@@ -2315,7 +2315,7 @@ L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week'
 
 // ================= NIVEAU 3 =================
 L({id:'G03.plaatswaarde',niv:3,dom:'G',sub:'getalbegrip',naam:'Wat is een cijfer waard?',
-  uitleg:'Hoeveel een cijfer waard is, hangt af van de plek. In 347 is de 3 driehonderd, de 4 veertig en de 7 zeven.',
+  uitleg:'Hoeveel een cijfer waard is, zie je aan de plek. In 347 is de 3 driehonderd, de 4 veertig en de 7 zeven.',
   gen(r){ let h,t,e; do{ h=r.int(1,9);t=r.int(1,9);e=r.int(1,9) }while(new Set([h,t,e]).size<3); const p=r.pick(['h','t']); return {h,t,e,p,n:100*h+10*t+e} },
   vraag:v=>`Hoeveel is de ${v.p==='h'?v.h:v.t} waard in het getal ${v.n}?`,
   fig:v=>FIG.blokjes(v.h,v.t,v.e),
@@ -3911,7 +3911,7 @@ L({id:'V6.verdelen3',niv:10,dom:'V',sub:'vtabel',naam:'Verdelen in een verhoudin
 L({id:'M6.pythagoras',niv:10,dom:'M',sub:'meetkunde',naam:'Stelling van Pythagoras',rm:true,dec:1,
   uitleg:'In een rechthoekige driehoek geldt: a² + b² = c², waarbij c de schuine zijde is (tegenover de rechte hoek). Schuine zijde zoeken: optellen en wortel. Rechthoekszijde zoeken: aftrekken en wortel.',
   gen(r){ const t=r.pick(['schuin','schuin','zijde']); const a=r.int(3,12); let b,c; if(t==='schuin'){ do{ b=r.int(4,16) }while(b===a) } else c=r.int(a+2,a+12);
-    return {t,a,b,c,ctx:r.pick(t==='schuin'?['Een rechthoekig grasveld is {a} m bij {b} m. Je steekt schuin over. Hoe lang is die route?','Een tv-scherm is {a} dm hoog en {b} dm breed. Hoe lang is de diagonaal?','Een skatehelling is {a} dm hoog en {b} dm lang (vlakke kant). Hoe lang is de schuine plank?']:['Een ladder van {c} m staat tegen een muur. De voet staat {a} m van de muur. Hoe hoog komt de ladder?','Een vlieger hangt aan een touw van {c} m. Je staat {a} m van het punt recht onder de vlieger. Hoe hoog hangt hij?'])} },
+    return {t,a,b,c,ctx:r.pick(t==='schuin'?['Een rechthoekig grasveld is {a} m bij {b} m. Je steekt schuin over. Hoe lang is die route?','Een tv-scherm is {a} dm hoog en {b} dm breed. Hoe lang is de diagonaal?','Een skatehelling is {a} dm hoog en {b} dm lang (vlakke kant). Hoe lang is de schuine plank?']:['Een ladder van {c} m staat tegen een muur. De voet staat {a} m van de muur. Hoe hoog komt de ladder?','Een vlieger zit aan een strak touw van {c} m. Je staat {a} m van het punt recht onder de vlieger. Hoe hoog vliegt hij?'])} },
   vraag:v=>v.ctx.replace('{a}',v.a).replace('{b}',v.b).replace('{c}',v.c)+' Rond af op 1 decimaal.',
   antw:v=>v.t==='schuin'?rondaf(Math.sqrt(v.a*v.a+v.b*v.b),1):rondaf(Math.sqrt(v.c*v.c-v.a*v.a),1), eenheid:v=>v.ctx.includes(' dm')?'dm':'m',
   stappen:v=>v.t==='schuin'?[st(`${v.a}² + ${v.b}² = ${v.a*v.a} + ${v.b*v.b} = ${v.a*v.a+v.b*v.b}`,v.a*v.a+v.b*v.b),st(`√${v.a*v.a+v.b*v.b} ≈ ${nl(rondaf(Math.sqrt(v.a*v.a+v.b*v.b),1))}`,rondaf(Math.sqrt(v.a*v.a+v.b*v.b),1))]:[st(`Schuine zijde is ${v.c}: ${v.c}² − ${v.a}² = ${v.c*v.c} − ${v.a*v.a} = ${v.c*v.c-v.a*v.a}`,v.c*v.c-v.a*v.a),st(`√${v.c*v.c-v.a*v.a} ≈ ${nl(rondaf(Math.sqrt(v.c*v.c-v.a*v.a),1))}`,rondaf(Math.sqrt(v.c*v.c-v.a*v.a),1))],
@@ -5725,7 +5725,7 @@ staartLD({id:'G06.staart',niv:6,naam:'Staartdeling door een getal van twee cijfe
 LDS.slice(NIEUW_G58_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,10,20) });
 
 // ===== Ronde 5 (14-12-2026): groep 3 minder meerkeuze =====
-// Acht leerdoelen van niveau 1 krijgen ook de vorm "tik op de getallenlijn". Jonge leerlingen tikken in hun eerste
+// Tien leerdoelen van niveau 1 krijgen ook de vorm "tik op de getallenlijn". Jonge leerlingen tikken in hun eerste
 // pogingen (invoerStap 'tik'); met een tikvorm erbij is dat niet meer altijd meerkeuze.
 const tik92 = (a,b,n,elke,doel,vraag,uitleg,fig='') => { const s=(b-a)/n, labels={}; for(let k=0;k<=n;k+=elke) labels[k]=nl(a+k*s);
   return {a,b,n,labels,doel,tol:0.45,dec:0,doelTekst:nl(doel),vraag,uitleg,fig} };
@@ -5737,7 +5737,9 @@ const fig92 = (id,v) => LD[id]&&LD[id].fig?LD[id].fig(v):'';
  ['G00.dobbel',v=>tik92(0,10,10,5,v.a,'Tel de ogen. Tik het aantal op de getallenlijn.',`Er zijn ${v.a} ogen. Tik bij ${v.a}.`,fig92('G00.dobbel',v))],
  ['G00.vingers',v=>tik92(0,12,12,5,v.n,'Tel de vingers. Tik het aantal op de getallenlijn.',`Er steken ${v.n} vingers omhoog. Tik bij ${v.n}.`,fig92('G00.vingers',v))],
  ['G01.dobbel',v=>tik92(0,15,15,5,v.a+v.b,'Tel de ogen samen. Tik het aantal op de getallenlijn.',`${v.a} + ${v.b} = ${v.a+v.b}. Tik bij ${v.a+v.b}.`,fig92('G01.dobbel',v))],
- ['G01.dubbel',v=>tik92(0,20,20,5,v.a+v.b,`Hoeveel is ${v.a} + ${v.b}? Tik het antwoord op de getallenlijn.`,`${v.a} + ${v.a} = ${2*v.a}${v.b>v.a?`, en 1 meer is ${v.a+v.b}`:''}. Tik bij ${v.a+v.b}.`)]
+ ['G01.dubbel',v=>tik92(0,20,20,5,v.a+v.b,`Hoeveel is ${v.a} + ${v.b}? Tik het antwoord op de getallenlijn.`,`${v.a} + ${v.a} = ${2*v.a}${v.b>v.a?`, en 1 meer is ${v.a+v.b}`:''}. Tik bij ${v.a+v.b}.`)],
+ ['G01.huisje',v=>tik92(0,12,12,5,v.t-v.a,'Welk getal hoort in het lege kamertje? Tik het op de getallenlijn.',`${v.a} en ${v.t-v.a} is samen ${v.t}. Tik bij ${v.t-v.a}.`,fig92('G01.huisje',v))],
+ ['G01.splitsen',v=>tik92(0,20,20,5,v.t-v.a,`In de doos passen ${v.t} ${v.m}. Er zitten er ${v.a} in. Hoeveel passen er nog bij? Tik het op de getallenlijn.`,`${v.t} − ${v.a} = ${v.t-v.a}. Tik bij ${v.t-v.a}.`,fig92('G01.splitsen',v))]
 ].forEach(([id,f])=>{ if(LD[id]) LD[id].tiklijn=f });
 
 // ===== Extra afleiders: echte denkfouten bij leerdoelen die te weinig misconcepties hadden =====

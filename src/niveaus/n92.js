@@ -1,5 +1,5 @@
 // ===== Ronde 5 (14-12-2026): groep 3 minder meerkeuze =====
-// Acht leerdoelen van niveau 1 krijgen ook de vorm "tik op de getallenlijn". Jonge leerlingen tikken in hun eerste
+// Tien leerdoelen van niveau 1 krijgen ook de vorm "tik op de getallenlijn". Jonge leerlingen tikken in hun eerste
 // pogingen (invoerStap 'tik'); met een tikvorm erbij is dat niet meer altijd meerkeuze.
 const tik92 = (a,b,n,elke,doel,vraag,uitleg,fig='') => { const s=(b-a)/n, labels={}; for(let k=0;k<=n;k+=elke) labels[k]=nl(a+k*s);
   return {a,b,n,labels,doel,tol:0.45,dec:0,doelTekst:nl(doel),vraag,uitleg,fig} };
@@ -11,5 +11,7 @@ const fig92 = (id,v) => LD[id]&&LD[id].fig?LD[id].fig(v):'';
  ['G00.dobbel',v=>tik92(0,10,10,5,v.a,'Tel de ogen. Tik het aantal op de getallenlijn.',`Er zijn ${v.a} ogen. Tik bij ${v.a}.`,fig92('G00.dobbel',v))],
  ['G00.vingers',v=>tik92(0,12,12,5,v.n,'Tel de vingers. Tik het aantal op de getallenlijn.',`Er steken ${v.n} vingers omhoog. Tik bij ${v.n}.`,fig92('G00.vingers',v))],
  ['G01.dobbel',v=>tik92(0,15,15,5,v.a+v.b,'Tel de ogen samen. Tik het aantal op de getallenlijn.',`${v.a} + ${v.b} = ${v.a+v.b}. Tik bij ${v.a+v.b}.`,fig92('G01.dobbel',v))],
- ['G01.dubbel',v=>tik92(0,20,20,5,v.a+v.b,`Hoeveel is ${v.a} + ${v.b}? Tik het antwoord op de getallenlijn.`,`${v.a} + ${v.a} = ${2*v.a}${v.b>v.a?`, en 1 meer is ${v.a+v.b}`:''}. Tik bij ${v.a+v.b}.`)]
+ ['G01.dubbel',v=>tik92(0,20,20,5,v.a+v.b,`Hoeveel is ${v.a} + ${v.b}? Tik het antwoord op de getallenlijn.`,`${v.a} + ${v.a} = ${2*v.a}${v.b>v.a?`, en 1 meer is ${v.a+v.b}`:''}. Tik bij ${v.a+v.b}.`)],
+ ['G01.huisje',v=>tik92(0,12,12,5,v.t-v.a,'Welk getal hoort in het lege kamertje? Tik het op de getallenlijn.',`${v.a} en ${v.t-v.a} is samen ${v.t}. Tik bij ${v.t-v.a}.`,fig92('G01.huisje',v))],
+ ['G01.splitsen',v=>tik92(0,20,20,5,v.t-v.a,`In de doos passen ${v.t} ${v.m}. Er zitten er ${v.a} in. Hoeveel passen er nog bij? Tik het op de getallenlijn.`,`${v.t} − ${v.a} = ${v.t-v.a}. Tik bij ${v.t-v.a}.`,fig92('G01.splitsen',v))]
 ].forEach(([id,f])=>{ if(LD[id]) LD[id].tiklijn=f });
