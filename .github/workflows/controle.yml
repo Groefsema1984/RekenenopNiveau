@@ -60,8 +60,13 @@ jobs:
           node tools/afwisseltest.js
           node tools/denkvormentest.js
           node tools/noodremtest.js
+<<<<<<< HEAD
           node tools/voorbeeldtest.js
+=======
+          node tools/tweelingtest.js 8765
+>>>>>>> af86b66b2342e0518a82d7f4edd8b19f9bb4b419
           node tools/filmtest.js
+          node tools/afleidertest.js
           node tools/itemtest.js
           node tools/rapporttest.js
           node tools/kerndoelen-per-niveau.js --controle rekenen=.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Koppelen · Op Niveau</title>
@@ -17,13 +17,14 @@
 <main class="wrap smal">
   <div class="kaart" id="koppelen">
     <h1 id="hoi">Hoi!</h1>
-    <p id="tikUitleg">Tik op een app. Hij wordt dan op dit apparaat gekoppeld.</p>
+    <p id="tikUitleg">Tik op de knop. Je vakken worden dan op dit apparaat gekoppeld.</p>
     <div id="appKnoppen"></div>
-    <p class="klein zacht" id="iosUitleg">Op een iPad of iPhone vraagt de app om hem op het beginscherm te zetten. Doe dat en open de app daarna vanaf het beginscherm: hij koppelt dan vanzelf. Heb je meer apps? Open deze link dan opnieuw en tik op de volgende app.</p>
+    <p class="klein zacht" id="iosUitleg"></p>
   </div>
   <div class="kaart verborgen" id="kapot"><h1>Deze link werkt niet</h1><p>Vraag je ouder of verzorger om in te loggen op op-niveau.nl en een nieuwe koppellink te maken.</p></div>
 </main>
 <script src="js/sociaal.js"></script>
-<script src="js/koppel.js?v=6"></script>
+<script src="config.js"></script>
+<script src="js/koppel.js?v=10"></script>
 </body>
 </html>
