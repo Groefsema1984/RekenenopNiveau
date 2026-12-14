@@ -299,6 +299,15 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
     await p3.goto('http://127.0.0.1:8766/account.html'); await p3.waitForSelector('#inlog:not(.verborgen)');
     ok(await p3.isHidden('#terugVanIdeal'), 'gewoon inloggen: geen iDEAL-uitleg');
     await p3.close(); }
+  // aangemeld vanuit de Facebook- of Instagram-browser: tip om eerst Safari of Chrome te openen
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 [FBAN/FBIOS;FBAV/450.0]' });
+    const p4 = await ctx.newPage();
+    await p4.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{}};` }));
+    await p4.route(SB + '/**', r => r.fulfill({ status: 401, contentType: 'application/json', body: '{}' }));
+    await p4.goto('http://127.0.0.1:8766/account.html?aanmelden=1'); await p4.waitForSelector('#inlog:not(.verborgen)');
+    ok(await p4.isVisible('#inAppBrowser') && (await p4.textContent('#inAppBrowser')).includes('Safari'), 'Facebook-browser: tip om Safari of Chrome te openen');
+    await ctx.close(); }
+  ok(await page.isHidden('#inAppBrowser'), 'gewone browser: geen tip');
   // ---------- de site zoals hij live staat (OPNIVEAU.toon): Compleet of één vak (Sander 9-12) ----------
   const p2 = await browser.newPage({ viewport: { width: 390, height: 900 } });
   p2.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina (toon): ' + e.message); });

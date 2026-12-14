@@ -4,6 +4,8 @@
 'use strict';
 (function () {
   const f = document.getElementById('kiezer'); if (!f || !new URLSearchParams(location.search).has('aanmelden')) return;
+  // ingebouwde browser van Facebook, Instagram of TikTok (via een advertentie): daar gaat terugkomen na iDEAL vaak mis
+  if (/FBAN|FBAV|Instagram|musical_ly|BytedanceWebview/i.test(navigator.userAgent || '')) toon('#inAppBrowser');
   const rijen = $('#kindRijen'), opties = '<option value="">Groep of klas…</option>' + GROEPEN.map(g => `<option>${g}</option>`).join('');
   const kies = naam => (f.querySelector(`input[name=${naam}]:checked`) || {}).value;
   // de bijnamen blijven staan als de ouder het aantal kinderen verandert
