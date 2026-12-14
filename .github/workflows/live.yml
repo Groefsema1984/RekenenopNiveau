@@ -1,0 +1,40 @@
+# Live zetten via GitHub Actions (proef 14-12, akkoord Sander: Rekenen stap 6).
+# Bij elke push naar main bouwt deze workflow index.html en app.<bouw>.js uit src/ en zet de hele site op GitHub Pages.
+# Daardoor hoeven de gebouwde bestanden later niet meer in de repo, en botsen PR's niet meer op app.*.js en index.html.
+# Werkt pas als in Settings > Pages bij "Source" "GitHub Actions" staat (in plaats van "Deploy from a branch").
+name: Live zetten
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  bouwen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: App bouwen uit src/
+        run: python3 src/build.py
+      - name: Controleren dat er precies één app-bestand is
+        run: |
+          test "$(ls app.*.js | wc -l)" = "1"
+          grep -q "$(ls app.*.js)" index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  live:
+    needs: bouwen
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.uitrol.outputs.page_url }}
+    steps:
+      - id: uitrol
+        uses: actions/deploy-pages@v4
