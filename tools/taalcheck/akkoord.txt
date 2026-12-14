@@ -1,7 +1,9 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
+AN | an | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
 AN | an | Begint het woord met een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
+AN | an | Een veelgemaakte fout is altijd a zeggen. Begint het woord met de klank van een klinker, zoals bij apple en egg? Dan wordt het an.
 AN | an | Een veelgemaakte fout is altijd a zeggen. Begint het woord met een klinker, zoals a, e, i, o of u? Dan wordt het an.
 AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woordje an gebruikt.
 AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
@@ -65,7 +67,10 @@ MORFOLOGIK_RULE_NL_NL | Zuivelweek | Zuivelweek: yoghurt 2e halve prijs · Geldi
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig?
 MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | Ook kinderen werkten in fabrieken, lange dagen. In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.
 MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
+MORFOLOGIK_RULE_NL_NL | an | an apple · an egg
 MORFOLOGIK_RULE_NL_NL | apple | An apple. An egg.
+MORFOLOGIK_RULE_NL_NL | apple | Een veelgemaakte fout is altijd a zeggen. Begint het woord met de klank van een klinker, zoals bij apple en egg? Dan wordt het an.
+MORFOLOGIK_RULE_NL_NL | apple | an apple · an egg
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
@@ -79,6 +84,8 @@ MORFOLOGIK_RULE_NL_NL | dyslexiemodus | dyslexiemodus en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | e-sportclub | Aantal leden van een e-sportclub: Jaar
 MORFOLOGIK_RULE_NL_NL | eenhedentrapje | Gebruik consequent het eenhedentrapje en laat leerlingen de eenheid bij elke tussenstap opschrijven.
 MORFOLOGIK_RULE_NL_NL | egg | An apple. An egg.
+MORFOLOGIK_RULE_NL_NL | egg | Een veelgemaakte fout is altijd a zeggen. Begint het woord met de klank van een klinker, zoals bij apple en egg? Dan wordt het an.
+MORFOLOGIK_RULE_NL_NL | egg | an apple · an egg
 MORFOLOGIK_RULE_NL_NL | eight | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | elephant | An elephant.
 MORFOLOGIK_RULE_NL_NL | erafsom | Bij een erafsom gaat er iets af. Streep weg wat eraf gaat. Tel wat er overblijft.
