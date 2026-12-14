@@ -236,6 +236,9 @@ export function gelijk(a, b) {                      // vergelijken in constante 
 
 // ---------- samenvoegen van de leerstaat (zelfde regels als de apps en server/Code.gs) ----------
 const MAX_VELDEN = new Set(['tijd', 'aantal', 'goed', 'max']);
+// Sterren en punten (Topo, Typen, Verkeer) gaan alleen omhoog. Een apparaat dat net gekoppeld is of lang niet aan stond,
+// mag ze bij samenvoegen niet terugzetten, ook al is zijn staat nieuwer.
+const BOVEN_MAX = new Set(['.sterren', '.pt']);
 export function merge(a, b, pad = '') {
   if (a === undefined || a === null) return b; if (b === undefined || b === null) return a;
   if (Array.isArray(a) && Array.isArray(b)) {
@@ -255,7 +258,7 @@ export function merge(a, b, pad = '') {
     if ('u' in a || 'u' in b) return (a.u || 0) > (b.u || 0) ? a : b;
     const o = {}; for (const k of Object.keys(a).concat(Object.keys(b))) if (!(k in o)) o[k] = merge(a[k], b[k], pad + '.' + k); return o;
   }
-  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || pad.startsWith('.week.') || pad.startsWith('.dag.')) return Math.max(a, b); }
+  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || BOVEN_MAX.has(pad) || pad.startsWith('.week.') || pad.startsWith('.dag.')) return Math.max(a, b); }
   return b;
 }
 export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); return m; }

@@ -1,0 +1,44 @@
+# Elke nacht de hele keten op de echte server: tijdelijke testschool (ZK) maken, inloggen met een kaartje, startmeting
+# opslaan, docentdashboard en kwaliteitsdashboard lezen, en alles weer wissen. De codes staan alleen in een tijdelijk
+# bestand op de runner. Mislukt hij, dan stuurt GitHub de eigenaar een melding. Zie platform/tools/ketentest.mjs.
+name: ketentest
+on:
+  schedule:
+    - cron: '50 4 * * *'   # 5:50/6:50 Nederlandse tijd, vóór de rooktest en vóór schooltijd
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: ketentest, cancel-in-progress: false }
+jobs:
+  keten:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    environment: productie
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: supabase/setup-cli@v1
+        with: { version: 3.6.0 }   # vast, zie ouderomgeving-live.yml
+      - name: Koppelen aan het project
+        working-directory: platform
+        run: supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+      - name: Testschool maken (alleen hashes in de database)
+        run: |
+          set -euo pipefail
+          umask 077
+          node platform/tools/ketentest.mjs maak "$RUNNER_TEMP/keten.sql" "$RUNNER_TEMP/keten.json" "$RUNNER_TEMP/opruim.sql"
+          cd platform
+          supabase db query --remote --yes -f "$RUNNER_TEMP/opruim.sql" > /dev/null
+          supabase db query --remote --yes -f "$RUNNER_TEMP/keten.sql" > /dev/null
+      - name: Keten testen
+        run: node platform/tools/ketentest.mjs test "$RUNNER_TEMP/keten.json"
+      - name: Testschool wissen
+        if: always()
+        working-directory: platform
+        run: |
+          [ -f "$RUNNER_TEMP/opruim.sql" ] && supabase db query --remote --yes -f "$RUNNER_TEMP/opruim.sql" > /dev/null || true
+          shred -u "$RUNNER_TEMP/keten.json" 2>/dev/null || true

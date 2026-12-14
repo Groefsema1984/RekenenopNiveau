@@ -6,7 +6,8 @@
 const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
 const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
 const OPN_SCHIL = OPN_APP || (() => { try {
-  if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
+  if (/[?&]schil=0/.test(location.search)) { ['opn-schil', 'opn-test', 'opn-terug', 'opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); return false; }   // ?schil=0: gewone site (bv. 'Meer over' na de instaptoets)
+  if (/[?&](schil|test)=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');   // ?test=1 (instaptoets) werkt ook zonder ?schil=1
   return sessionStorage.getItem('opn-schil') === '1';
 } catch (e) { return false; } })();
 const OPN_TERUG = (() => { try {
@@ -151,6 +152,13 @@ function opnSlimBalk() {
   }
 }
 
+// Groep uit de app: op-niveau.nl/app geeft ?groep= mee, alleen een getal 3-14 (3-8 = groep 3-8, 9-14 = klas 1-6).
+// Het vak kiest daarmee zelf de groep voor als die nog niet bekend is. Er wordt niets anders bewaard dan dit getal, alleen in deze sessie.
+globalThis.OPN_GROEP = (() => { try {
+  const q = new URLSearchParams(location.search).get('groep'), n = +(q || sessionStorage.getItem('opn-groep') || 0);
+  if (n >= 3 && n <= 14) { if (q) sessionStorage.setItem('opn-groep', String(n)); return n; }
+} catch (e) { } return 0; })();
+
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -181,11 +189,19 @@ async function gsMasterIn(code){
 }
 // vergrendelt dit apparaat weer (in alle apps tegelijk)
 function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} }
+// Makerstoegang vanaf het startscherm van de Op Niveau-app: het startscherm opent het vak met #gsm=<code>.
+// De code gaat meteen uit het adres. Is hij nieuw op dit apparaat, dan stopt de app even (de rest van dit script
+// draait niet, zodat het vak niet doorstuurt), wordt de code gecontroleerd tegen GS_MASTER en laadt de pagina opnieuw.
+if(/^#gsm=/.test(location.hash)){
+  const c=gsMasterNorm(decodeURIComponent(location.hash.slice(5)));
+  history.replaceState(null,'',location.pathname+location.search);
+  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
+}
 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'e44f52e8d0';
+const BOUW = 'e82e6b1965';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -763,6 +779,20 @@ function beeldStap(ld,bron){
 
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
+// Getal-afleiders in balans (platformadvies 12-12, V1). Zonder sturing kwam het goede antwoord vaak in het midden
+// (symmetrisch aanvullen: +1, -1, +2 ...) of juist altijd aan de rand (misconcepties aan één kant). Wie gokt op de vorm
+// ("kies het middelste") scoort dan te hoog (Attali & Bar-Hillel 2003). We kiezen per vraag bij toeval hoeveel foute keuzes
+// onder het goede antwoord liggen (0-3, dus de helft van de keren een uiterste, zoals bij toeval), houden misconcepties
+// voorop zolang dat past (in 95% van de vragen staat er minstens één) en vullen aan met getallen aan de kant die nog nodig is. Past het niet (geen getal onder 1), dan
+// zo dicht mogelijk bij het doel.
+function afleidersInBalans(misc,pool,a,r){
+  const doel=r.int(0,3), uit=[]; let onder=0, boven=0;
+  const past=x=>x[0]<a?onder<doel:boven<3-doel, neem=x=>{ uit.push(x); if(x[0]<a) onder++; else boven++ };
+  for(const x of misc){ if(uit.length>=3) break; if(past(x)) neem(x) }
+  for(const x of pool){ if(uit.length>=3) break; if(past(x)) neem(x) }
+  for(const x of misc.concat(pool)){ if(uit.length>=3) break; if(!uit.includes(x)) neem(x) }
+  return uit;
+}
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
   const trede=opt.trede||3;
@@ -798,11 +828,11 @@ function maakItem(ldId,opt={}){
       // te weinig misconcepties? vul aan met plausibele getallen (factor 10, of een stap ernaast)
       const a=it.antw, stap=Math.pow(10,Math.max(0,Math.floor(Math.log10(Math.abs(a)||1))-1))*(ld.dec===0?1:1);
       // op de basisschool (Niveau 1–6) bij een heel antwoord alleen hele getallen als opvulling: geen 0,2 knikkers in groep 3
-      const heel=Number.isInteger(a)&&ld.niv<=6;
+      const heel=Number.isInteger(a)&&(ld.niv<=6||f.every(x=>Number.isInteger(x[0])));   // ook later: hele denkfouten = hele opvulling (geen −0,2 bij een exponent)
       // groep 3-5 (niveau 1-3) met kleine getallen: geen factor 10 (160 hokjes, 90 knikkers valt meteen af), maar bijna-goed
       const jongKlein=ld.niv<=3&&Math.abs(a)<100;
-      for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,a+10,a-10,a+3*stap]:[a*10,a/10,a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap])){ if(uniek.length>=3) break; const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.some(u=>Math.abs(u[0]-xr)<1e-9)&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) uniek.push([xr,'']) }
-      it.opties=it.r.shuffle([{t:antwTekst(ld,v),goed:true}].concat(uniek.slice(0,3).map(x=>({t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
+      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,a+10,a-10,a+3*stap,a-3*stap]:[a*10,a/10,a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,'']) }
+      it.opties=it.r.shuffle([{t:antwTekst(ld,v),goed:true}].concat(afleidersInBalans(uniek,pool,a,it.r).map(x=>({t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
     }
   }
   if(vorm==='faded1'||vorm==='faded2'||vorm==='volgorde'){ it.stappen=ld.stappen(v) }
@@ -1309,6 +1339,34 @@ function taalladderBij(ld,it,res,x){
   if(!x.lg&&x.b>LADDER_MAX_KORT) x.b=LADDER_MAX_KORT;
 }
 { const _volgende=volgende; volgende=function(ctx){ return taalladder(_volgende(ctx)) } }
+
+// ===== Tweelingvragen (regel 12-12): dezelfde vraag in een andere vorm (open, meerkeuze) of met andere keuzes is hetzelfde item =====
+// Twee sleutels: (1) leerdoel + de gegenereerde opgave (it.v), los van vorm en extra tips; (2) leestekst + vraagtekst + goed antwoord,
+// voor dezelfde vraag in een ander leerdoel. Een spiegelvraag heeft een andere opgave en blijft een ander item.
+function tweelingSleutels(it){ if(!it) return [];
+  const schoon=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ').trim(), uit=[];
+  if(it.ld&&it.v!==undefined){ let v; try{ v=JSON.stringify(it.v) }catch(e){} if(v&&v!=='{}'&&v!=='null') uit.push(it.ld+'#'+v) }
+  const vr=schoon(it.vorm==='sab'?it.sab&&it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?it.tik&&it.tik.vraag:it.vorm==='volgorde'?it.vvraag:it.vraag);
+  const goed=(it.opties||[]).filter(o=>o.goed).map(o=>o.t)[0], antw=schoon(it.antw!=null&&it.antw!==''&&typeof it.antw!=='object'?it.antw:goed);
+  if(vr&&antw&&!['koppel','volgorde','tik','sab'].includes(it.vorm)) uit.push(schoon(it.tekst).slice(0,80)+'|'+vr+'|'+antw);   // bij koppel, volgorde, tik en sab zegt de opdrachtzin alleen niet genoeg
+  // zelfde vraagtekst en zelfde goede antwoord in hetzelfde leerdoel = zelfde vraag, welke vorm of keuzes er ook bij staan
+  const nrm=t=>(t!=null&&typeof t==='object'?JSON.stringify(t):String(t==null?'':t)).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+  const q=it.sab?nrm('sab '+(it.sab.intro||'')+' '+(it.sab.fw||'')):nrm(it.vraag||it.v), gd=nrm(it.antw!=null?it.antw:(it.opties||[]).filter(o=>o.goed).map(o=>o.t).join(' '));
+  if(it.ld&&q.length>=6&&gd) uit.push('q:'+it.ld+'|'+q+'|'+gd);
+  if(it.v&&it.v.kern) uit.push('kern|'+it.v.kern);   // vak kan zelf zeggen waar de vraag over gaat (bijv. begrip in twee richtingen)
+  return uit }
+// Is het item een tweeling van een vraag die net geweest is (gehad = lijst sleutels)? Dan opnieuw maken: zelfde leerdoel en vorm, andere opgave.
+function geenTweeling(it,gehad,n){ if(!it||it.bron==='spiegel'||!gehad||!gehad.length) return it;
+  const tw=x=>tweelingSleutels(x).some(k=>gehad.includes(k));
+  for(let i=0;i<(n||20)&&tw(it);i++){
+    try{ const x=maakItem(it.ld,{trede:it.trede,vorm:it.vorm,bron:it.bron}); if(it.leeropdracht) x.leeropdracht=it.leeropdracht; it=x }catch(e){ break } }
+  return it }
+// Een lijst (toets, oefentoets, meting) zonder tweelingen: een tweeling wordt een nieuw item van hetzelfde leerdoel en dezelfde vorm
+function zonderTweelingen(items,gehad){ const g=(gehad||[]).slice();
+  return items.map(it=>{ if(!it) return it; let x=it;
+    for(let i=0;i<40&&tweelingSleutels(x).some(k=>g.includes(k));i++){ try{ const n=maakItem(it.ld,{trede:it.trede||3,vorm:it.vorm,bron:it.bron}); if(n.vorm===it.vorm) x=n }catch(e){ break } }
+    for(let i=0;i<40&&tweelingSleutels(x).some(k=>g.includes(k));i++){ try{ x=maakItem(it.ld,{trede:it.trede||3,bron:it.bron}) }catch(e){ break } }
+    g.push(...tweelingSleutels(x)); return x }) }
 
 // ===== Voortgangsgrafieken (huisstijlkleuren): ringen, donuts en het onderdelenwiel =====
 function boog(cx,cy,r,a0,a1){ // a in graden, 0 = boven, met de klok mee
@@ -2333,8 +2391,8 @@ L({id:'G04.deelsom',niv:4,dom:'G',sub:'bewerkingen',naam:'Delen door splitsen',
   anders:v=>`Deel eerst ${v.s} (dat gaat makkelijk), dan de rest: ${v.n-v.s}.`
 });
 L({id:'M04.tijdsduur',niv:4,dom:'M',sub:'tijd',naam:'Hoe lang duurt het? Rekenen met de klok',
-  uitleg:'Een uur heeft 60 minuten, niet 100. Reken in stappen: van 18:45 naar 19:00 is 15 minuten, van 19:00 naar 20:00 is 60, van 20:00 naar 20:10 is 10.',
-  gen(r){ const u=r.int(9,18); let m,d; do{ m=r.pick([15,30,40,45,50]); d=r.pick([35,50,70,75,85,95,110]) }while(m+d<60); const e=u*60+m+d; return {u,m,d,eu:Math.floor(e/60),em:e%60,w:r.pick(['De film','Het voetbaltoernooi','De schoolvoorstelling','De zwemles'])} },
+  uitleg:'Een uur heeft 60 minuten, niet 100. Reken in stappen: van 10:35 naar 11:00 is 25 minuten, van 11:00 naar 13:00 is 120, van 13:00 naar 13:10 is 10. Samen 155 minuten.',
+  gen(r){ const u=r.int(9,17); let m,d; do{ m=r.pick([5,10,20,25,35,40,50,55]); d=r.int(19,44)*5 }while((m+d)%60===0||(m+d)%15===0); const e=u*60+m+d; return {u,m,d,eu:Math.floor(e/60),em:e%60,w:r.pick(['Het voetbaltoernooi','De schoolvoorstelling','De fietstocht','De sportdag'])} },
   vraag:v=>`${v.w} begint om ${v.u}:${String(v.m).padStart(2,'0')} en is om ${v.eu}:${String(v.em).padStart(2,'0')} afgelopen. Hoeveel minuten duurt het?`,
   antw:v=>v.d, eenheid:'minuten',
   stappen:v=>{ const tot=60-v.m, vol=(v.eu-v.u-1)*60; return [st(`${v.u}:${String(v.m).padStart(2,'0')} → ${v.u+1}:00 is ${tot} min`,tot),st(`${v.u+1}:00 → ${v.eu}:00 is ${vol} min`,vol),st(`${v.eu}:00 → ${v.eu}:${String(v.em).padStart(2,'0')} is ${v.em} min`,v.em),st(`${tot} + ${vol} + ${v.em} = ${v.d}`,v.d)] },
@@ -4408,6 +4466,215 @@ L({id:'X7.tweelijnen',niv:11,dom:'B',sub:'grafieken',naam:'Toetsopgave: twee gra
   anders:v=>`Maak een tabel voor 0, 5, 10, … bezoeken met de kosten van A en B. Waar wisselen ze van plek?`
 });
 
+// ---------- Verbeterronde 4 (12-12): 3F aanvullen naar ongeveer 30 leerdoelen per niveau ----------
+// Niveau 9-12 had 23-26 leerdoelen, groep 7-8 37-38. Aanvulling vooral in Meten en Verbanden, met contexten
+// en verzonnen gegevens die niet verouderen. Vraagzinnen hoogstens 20 woorden. Rekenmachine toegestaan.
+// Laadt na n9.js (bron, bronTabel) en vóór n94.js. Nieuwe leerdoelen tellen voor bestaande accounts pas na oefenen.
+const NIEUW_RONDE4_LDS = LDS.length;
+const kaart93 = (titel,regels) => bron(titel,regels.map(x=>`<p>${x}</p>`).join(''));
+const PI_TXT = 'Gebruik π ≈ 3,14 of de knop π op je rekenmachine.';
+
+// ---------- Niveau 9 ----------
+L({id:'B9.cirkel',niv:9,dom:'B',sub:'grafieken',naam:'Hoeveel graden in een cirkeldiagram?',ctx:true,rm:true,dec:1,
+  uitleg:'Een hele cirkel is 360 graden. Een percentage van de cirkel is hetzelfde percentage van 360.',
+  gen(r){ return {p:r.pick([5,15,20,35,40,45,55,65,72.5]),v:r.pick(['fiets','bus','lopend','auto'])} },
+  vraag:v=>`${kaart93('📊 Hoe kom je naar school?',[`<b>${nl(v.p)}%</b> van de leerlingen komt met de ${v.v==='lopend'?'voeten (lopend)':v.v}.`,'Je tekent dit in een cirkeldiagram.'])}Hoeveel graden is dat stuk van de cirkel?`,
+  antw:v=>rondaf(v.p/100*360,1), eenheid:'°',
+  stappen:v=>[st(`1% van 360° = 3,6°`,3.6,'°'),st(`${nl(v.p)} × 3,6 = ${nl(rondaf(v.p*3.6,1))}°`,rondaf(v.p*3.6,1))],
+  fouten:v=>[[v.p,'Dat is het percentage. Een cirkel heeft 360 graden, niet 100.'],[rondaf(v.p/100*180,1),'Een hele cirkel is 360 graden, niet 180.'],[rondaf(360-v.p*3.6,1),'Dat is de rest van de cirkel.']],
+  anders:v=>`25% is een kwart cirkel: 90°. Hoeveel graden is dan ${nl(v.p)}%?`
+});
+L({id:'B9.mediaan',niv:9,dom:'B',sub:'statistiek',naam:'De mediaan van een rij getallen',
+  uitleg:'Zet de getallen eerst op volgorde. De mediaan is het middelste getal. Bij een even aantal neem je het gemiddelde van de twee middelste.',
+  gen(r){ const n=r.pick([7,9,8]); let a; do{ a=Array.from({length:n},()=>r.int(2,40)) }while(new Set(a).size<n); return {a} },
+  vraag:v=>`${bron('⏱️ Huiswerk in minuten',bronTabel(['Dag'].concat(v.a.map((_,i)=>String(i+1))),[['Minuten'].concat(v.a)]))}Wat is de mediaan van deze getallen?`,
+  antw:v=>{ const s=[...v.a].sort((x,y)=>x-y),n=s.length; return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2 }, dec:1,
+  stappen:v=>{ const s=[...v.a].sort((x,y)=>x-y),n=s.length,m=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2; return [st(`Op volgorde: ${s.join(', ')}`),st(n%2?`Het middelste getal (nummer ${(n+1)/2}) is ${m}`:`De middelste twee zijn ${s[n/2-1]} en ${s[n/2]}, gemiddeld ${nl(m)}`,m)] },
+  fouten:v=>{ const n=v.a.length; return [[n%2?v.a[(n-1)/2]:(v.a[n/2-1]+v.a[n/2])/2,'Je nam het middelste getal zonder ze eerst op volgorde te zetten.'],[rondaf(v.a.reduce((x,y)=>x+y,0)/n,1),'Dat is het gemiddelde. De mediaan is het middelste getal.'],[Math.max(...v.a)-Math.min(...v.a),'Dat is de spreiding: grootste min kleinste.']] },
+  anders:v=>`Schrijf alle getallen van klein naar groot. Streep om en om de kleinste en de grootste weg tot er één (of twee) over blijven.`
+});
+L({id:'M9.omtrekcirkel',niv:9,dom:'M',sub:'oppervlak',naam:'Omtrek van een cirkel in een context',ctx:true,rm:true,dec:1,
+  uitleg:'De omtrek van een cirkel is π keer de middellijn (diameter). '+PI_TXT,
+  gen(r){ return {d:r.pick([2.5,3,4,4.5,6,7.5,8]),w:r.pick([['Rond zwembad','Het zwembad'],['Rond bloemperk','Het bloemperk'],['Ronde vijver','De vijver']])} },
+  vraag:v=>`${kaart93('⭕ '+v.w[0],[`${v.w[1]} heeft een middellijn van <b>${nl(v.d)} m</b>.`,'Er komt een rand omheen.'])}Hoeveel meter is de rand? Rond af op één decimaal.`,
+  antw:v=>rondaf(Math.PI*v.d,1), eenheid:'m',
+  stappen:v=>[st(`Omtrek = π × middellijn`),st(`π × ${nl(v.d)} = ${nl(rondaf(Math.PI*v.d,3))}`,rondaf(Math.PI*v.d,3)),st(`Afgerond: ${nl(rondaf(Math.PI*v.d,1))} m`,rondaf(Math.PI*v.d,1))],
+  fouten:v=>[[rondaf(Math.PI*v.d/2,1),'Je gebruikte de straal. De omtrek is π keer de hele middellijn.'],[rondaf(Math.PI*(v.d/2)**2,1),'Dat is de oppervlakte. De rand is de omtrek.'],[rondaf(2*Math.PI*v.d,1),'Je deed 2 × π × de middellijn. Dat is twee keer te veel.']],
+  anders:v=>`De omtrek is iets meer dan 3 keer de middellijn: ongeveer 3 × ${nl(v.d)} = ${nl(3*v.d)} m. Is je antwoord iets groter?`
+});
+L({id:'M9.vloer',niv:9,dom:'M',sub:'oppervlak',naam:'Contextopgave: laminaat met extra voor zaagverlies',ctx:true,rm:true,
+  uitleg:'Reken de oppervlakte uit. Doe er het percentage extra bij. Deel door wat er in één pak zit en rond naar boven af.',
+  gen(r){ let l,b,p,e; do{ l=r.pick([3.2,3.6,4.2,4.5,5.1]); b=r.pick([2.8,3,3.5,3.8]); p=r.pick([1.44,1.8,2.2]); e=r.pick([5,10]) }while(Math.abs(l*b*(1+e/100)/p-Math.round(l*b*(1+e/100)/p))<0.05); return {l,b,p,e} },
+  vraag:v=>`${kaart93('🪵 Nieuwe vloer',[`De kamer is <b>${nl(v.l)} m</b> bij <b>${nl(v.b)} m</b>.`,`Koop <b>${v.e}% extra</b> voor zaagverlies.`,`In één pak zit <b>${nl(v.p)} m²</b>.`])}Hoeveel pakken moet je kopen?`,
+  antw:v=>Math.ceil(rondaf(v.l*v.b*(1+v.e/100)/v.p,6)), eenheid:'pakken',
+  stappen:v=>{ const o=rondaf(v.l*v.b,2),m=rondaf(o*(1+v.e/100),3); return [st(`Oppervlakte: ${nl(v.l)} × ${nl(v.b)} = ${nl(o)} m²`,o,'m²'),st(`Met ${v.e}% extra: ${nl(o)} × ${nl(1+v.e/100)} = ${nl(m)} m²`,m,'m²'),st(`${nl(m)} : ${nl(v.p)} = ${nl(rondaf(m/v.p,2))}, naar boven: ${Math.ceil(rondaf(m/v.p,6))}`,Math.ceil(rondaf(m/v.p,6)))] },
+  fouten:v=>[[Math.ceil(rondaf(v.l*v.b/v.p,6)),`Je vergat de ${v.e}% extra.`],[Math.floor(v.l*v.b*(1+v.e/100)/v.p),'Dan kom je tekort. Rond naar boven af.'],[Math.ceil(rondaf(2*(v.l+v.b)*(1+v.e/100)/v.p,6)),'Je rekende met de omtrek. Een vloer gaat over de oppervlakte.'],[Math.ceil(rondaf(v.l*v.b*(1+v.e/100),6)),'Dat is het aantal m². De vraag is het aantal pakken.']],
+  anders:v=>`Met ${v.e}% extra doe je de oppervlakte keer ${nl(1+v.e/100)}.`
+});
+
+// ---------- Niveau 10 ----------
+L({id:'B10.nieuwgemiddelde',niv:10,dom:'B',sub:'statistiek',naam:'Het gemiddelde verandert door één extra cijfer',rm:true,dec:2,
+  uitleg:'Reken eerst het totaal uit: gemiddelde keer aantal. Tel het nieuwe getal erbij en deel door het nieuwe aantal.',
+  gen(r){ const n=r.pick([19,24,29,39]),g=r.pick([5.8,6.2,6.5,7.1]),x=r.pick([3,4,9,9.5,10]); return {n,g,x} },
+  vraag:v=>`${kaart93('📝 Toetsuitslag',[`<b>${v.n} leerlingen</b> haalden gemiddeld een <b>${nl(v.g)}</b>.`,`Een leerling maakt de toets later en haalt een <b>${nl(v.x)}</b>.`])}Wat is nu het gemiddelde van de hele klas? Rond af op twee decimalen.`,
+  antw:v=>rondaf((v.n*v.g+v.x)/(v.n+1),2),
+  stappen:v=>[st(`Totaal eerst: ${v.n} × ${nl(v.g)} = ${nl(rondaf(v.n*v.g,2))}`,rondaf(v.n*v.g,2)),st(`Plus ${nl(v.x)}: ${nl(rondaf(v.n*v.g+v.x,2))}`,rondaf(v.n*v.g+v.x,2)),st(`Gedeeld door ${v.n+1}: ${nl(rondaf((v.n*v.g+v.x)/(v.n+1),2))}`,rondaf((v.n*v.g+v.x)/(v.n+1),2))],
+  fouten:v=>[[rondaf((v.g+v.x)/2,2),'Je nam het gemiddelde van twee getallen. Het oude gemiddelde telt voor '+v.n+' leerlingen.'],[rondaf((v.n*v.g+v.x)/v.n,2),`Deel door ${v.n+1}: er is een leerling bij gekomen.`],[v.g,'Eén cijfer verandert het gemiddelde een beetje. Reken het uit.']],
+  anders:v=>`Kijk of je antwoord logisch is: een ${nl(v.x)} ${v.x>v.g?'trekt het gemiddelde iets omhoog':'trekt het gemiddelde iets omlaag'}, maar maar een klein beetje.`
+});
+L({id:'M10.oppcirkel',niv:10,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een cirkel in een context',ctx:true,rm:true,dec:2,
+  uitleg:'De oppervlakte van een cirkel is π × straal × straal. De straal is de helft van de middellijn. '+PI_TXT,
+  gen(r){ return {d:r.pick([0.8,1,1.2,1.4,1.6,1.8,2.4])} },
+  vraag:v=>`${kaart93('🍽️ Ronde tafel',[`Het tafelblad heeft een middellijn van <b>${nl(v.d)} m</b>.`])}Hoeveel m² is het tafelblad? Rond af op twee decimalen.`,
+  antw:v=>rondaf(Math.PI*(v.d/2)**2,2), eenheid:'m²',
+  stappen:v=>[st(`Straal = ${nl(v.d)} : 2 = ${nl(v.d/2)} m`,v.d/2,'m'),st(`π × ${nl(v.d/2)} × ${nl(v.d/2)} = ${nl(rondaf(Math.PI*(v.d/2)**2,4))}`,rondaf(Math.PI*(v.d/2)**2,4)),st(`Afgerond: ${nl(rondaf(Math.PI*(v.d/2)**2,2))} m²`,rondaf(Math.PI*(v.d/2)**2,2))],
+  fouten:v=>[[rondaf(Math.PI*v.d**2,2),'Je rekende met de middellijn. Gebruik de straal: de helft.'],[rondaf(Math.PI*v.d,2),'Dat is de omtrek. De vraag is de oppervlakte.'],[rondaf(Math.PI*v.d/2,2),'Je vergat de straal met zichzelf te vermenigvuldigen: π × straal × straal.'],[rondaf(3*(v.d/2)**2,2),'Gebruik π, niet 3.']],
+  anders:v=>`Een vierkant van ${nl(v.d)} bij ${nl(v.d)} m is ${nl(rondaf(v.d*v.d,2))} m². De cirkel past erin, dus hij is iets kleiner (ongeveer 0,79 keer zo groot).`
+});
+L({id:'M10.vijver',niv:10,dom:'M',sub:'inhoud',naam:'Contextopgave: hoeveel liter in de vijver?',ctx:true,rm:true,
+  uitleg:'Reken de inhoud uit in m³: lengte × breedte × diepte. 1 m³ is 1000 liter.',
+  gen(r){ return {l:r.pick([2.5,3,3.5,4]),b:r.pick([1.5,2,2.4]),d:r.pick([0.6,0.8,0.75,1.2])} },
+  vraag:v=>`${kaart93('🐟 Vijver',[`De vijver is een rechthoekige bak van <b>${nl(v.l)} m</b> bij <b>${nl(v.b)} m</b>.`,`Hij is <b>${nl(v.d*100)} cm</b> diep.`])}Hoeveel liter water past erin?`,
+  antw:v=>Math.round(v.l*v.b*v.d*1000), eenheid:'liter',
+  stappen:v=>[st(`Diepte: ${nl(v.d*100)} cm = ${nl(v.d)} m`,v.d,'m'),st(`${nl(v.l)} × ${nl(v.b)} × ${nl(v.d)} = ${nl(rondaf(v.l*v.b*v.d,3))} m³`,rondaf(v.l*v.b*v.d,3),'m³'),st(`× 1000 = ${Math.round(v.l*v.b*v.d*1000)} liter`,Math.round(v.l*v.b*v.d*1000))],
+  fouten:v=>[[rondaf(v.l*v.b*v.d,3),'Dat is in m³. 1 m³ is 1000 liter.'],[Math.round(v.l*v.b*v.d*100*1000),'Reken de diepte eerst om naar meters.'],[Math.round(v.l*v.b*v.d*100),'1 m³ is 1000 liter, niet 100.']],
+  anders:v=>`Een kubus van 1 m bij 1 m bij 1 m past 1000 pakken melk van 1 liter. Hoeveel van die kubussen passen in de vijver?`
+});
+L({id:'B10.ledengroei',niv:10,dom:'B',sub:'formules',naam:'Lineaire groei doortrekken',ctx:true,rm:true,
+  uitleg:'Kijk hoeveel er elk jaar bij komt. Dat is steeds hetzelfde. Tel het aantal jaren tot het gevraagde jaar en reken door.',
+  gen(r){ const s=r.int(180,420),d=r.pick([12,15,18,24,35]),j=r.int(2020,2022),k=r.int(6,10); return {s,d,j,k} },
+  vraag:v=>`${bron('⚽ Leden van de club',bronTabel(['Jaar',String(v.j),String(v.j+1),String(v.j+2),String(v.j+3)],[['Leden',v.s,v.s+v.d,v.s+2*v.d,v.s+3*v.d]]))}De groei blijft elk jaar gelijk. Hoeveel leden heeft de club in ${v.j+v.k}?`,
+  antw:v=>v.s+v.k*v.d, eenheid:'leden',
+  stappen:v=>[st(`Per jaar: ${v.s+v.d} − ${v.s} = ${v.d} leden erbij`,v.d),st(`Van ${v.j} tot ${v.j+v.k} is ${v.k} jaar`,v.k,'jaar'),st(`${v.s} + ${v.k} × ${v.d} = ${v.s+v.k*v.d}`,v.s+v.k*v.d)],
+  fouten:v=>[[v.s+(v.k-1)*v.d,'Tel de jaren nog eens: van '+v.j+' tot '+(v.j+v.k)+' is '+v.k+' jaar.'],[v.s+3*v.d+v.k*v.d,`Je begon bij ${v.j+3}, maar telde vanaf ${v.j}.`],[v.s*v.k,'Je deed keer. Er komt elk jaar hetzelfde aantal bij.']],
+  anders:v=>`Maak de formule: leden = ${v.s} + ${v.d} × aantal jaren na ${v.j}.`
+});
+
+// ---------- Niveau 11 ----------
+L({id:'G11.haakjes',niv:11,dom:'G',sub:'bewerkingen',naam:'Haakjes en machten op de rekenmachine',rm:true,dec:2,
+  uitleg:'Eerst wat tussen haakjes staat, dan machten, dan keer en delen, dan plus en min. Zet op de rekenmachine zelf haakjes.',
+  gen(r){ return {a:r.pick([2.5,3.4,4.5,6.2]),b:r.pick([1.8,2.7,3.1]),c:r.pick([3,4,5,8])} },
+  vraag:v=>`Bereken <b>(${nl(v.a)} + ${nl(v.b)})² : ${v.c}</b>. Rond af op twee decimalen.`,
+  antw:v=>rondaf((v.a+v.b)**2/v.c,2),
+  stappen:v=>[st(`Haakjes: ${nl(v.a)} + ${nl(v.b)} = ${nl(rondaf(v.a+v.b,2))}`,rondaf(v.a+v.b,2)),st(`Kwadraat: ${nl(rondaf(v.a+v.b,2))}² = ${nl(rondaf((v.a+v.b)**2,4))}`,rondaf((v.a+v.b)**2,4)),st(`Gedeeld door ${v.c}: ${nl(rondaf((v.a+v.b)**2/v.c,2))}`,rondaf((v.a+v.b)**2/v.c,2))],
+  fouten:v=>[[rondaf(v.a+v.b**2/v.c,2),'Zonder haakjes rekent de rekenmachine alleen het tweede getal in het kwadraat.'],[rondaf((v.a**2+v.b**2)/v.c,2),'Een kwadraat van een som is niet de som van de kwadraten.'],[rondaf((v.a+v.b)*2/v.c,2),'Kwadraat is keer zichzelf, niet keer 2.']],
+  anders:v=>`Schat: ${nl(v.a)} + ${nl(v.b)} is ongeveer ${Math.round(v.a+v.b)}. In het kwadraat is dat ${Math.round(v.a+v.b)**2}. Gedeeld door ${v.c}?`
+});
+L({id:'G11.gemneg',niv:11,dom:'G',sub:'negatief',naam:'Gemiddelde met negatieve getallen',negatief:true,rm:true,dec:2,
+  uitleg:'Tel alle getallen op, let op de mintekens. Deel door het aantal getallen.',
+  gen(r){ let t; do{ t=Array.from({length:5},()=>rondaf(r.int(-60,45)/10,1)) }while(t.filter(x=>x<0).length<2||t.filter(x=>x>0).length<2); return {t} },
+  vraag:v=>`${bron('🌡️ Temperatuur om 7 uur',bronTabel(['ma','di','wo','do','vr'],[v.t.map(x=>nl(x)+' °C')]))}Wat was de gemiddelde temperatuur om 7 uur? Rond af op twee decimalen.`,
+  antw:v=>rondaf(v.t.reduce((a,b)=>a+b,0)/5,2), eenheid:'°C',
+  stappen:v=>[st(`Samen: ${v.t.map(x=>nl(x)).join(' + ')} = ${nl(rondaf(v.t.reduce((a,b)=>a+b,0),1))}`,rondaf(v.t.reduce((a,b)=>a+b,0),1)),st(`Gedeeld door 5: ${nl(rondaf(v.t.reduce((a,b)=>a+b,0)/5,2))}`,rondaf(v.t.reduce((a,b)=>a+b,0)/5,2))],
+  fouten:v=>[[rondaf(v.t.reduce((a,b)=>a+Math.abs(b),0)/5,2),'Je telde de temperaturen onder nul op alsof ze boven nul waren.'],[rondaf(v.t.reduce((a,b)=>a+b,0),2),'Dat is het totaal. Deel nog door 5.'],[rondaf((Math.max(...v.t)+Math.min(...v.t))/2,2),'Dat is het midden tussen de hoogste en laagste. Gebruik alle vijf.']],
+  anders:v=>`Tel eerst alle temperaturen boven nul op, dan alle onder nul. Trek die twee van elkaar af en deel door 5.`
+});
+L({id:'V11.mengsel',niv:11,dom:'V',sub:'procent',naam:'Contextopgave: limonade aanlengen',ctx:true,rm:true,dec:2,
+  uitleg:'De hoeveelheid siroop blijft gelijk als je water toevoegt. Reken uit hoeveel siroop erin zit. Bereken dan de nieuwe totale hoeveelheid.',
+  gen(r){ let a,p,q; do{ a=r.pick([2,3,4,5]); p=r.pick([20,25,30]); q=r.pick([10,12,15]) }while(q>=p||Math.abs(a*p/q*100-Math.round(a*p/q*100))>1e-9); return {a,p,q} },
+  vraag:v=>`${kaart93('🥤 Limonade',[`In een kan zit <b>${v.a} liter</b> limonade met <b>${v.p}% siroop</b>.`,`Je wilt dat er nog maar <b>${v.q}% siroop</b> in zit.`])}Hoeveel liter water moet je erbij doen?`,
+  antw:v=>rondaf(v.a*v.p/v.q-v.a,2), eenheid:'liter',
+  stappen:v=>[st(`Siroop: ${v.p}% van ${v.a} liter = ${nl(v.a*v.p/100)} liter`,v.a*v.p/100,'liter'),st(`${nl(v.a*v.p/100)} liter moet ${v.q}% zijn, dus totaal ${nl(v.a*v.p/100)} : ${nl(v.q/100)} = ${nl(rondaf(v.a*v.p/v.q,2))} liter`,rondaf(v.a*v.p/v.q,2),'liter'),st(`Water erbij: ${nl(rondaf(v.a*v.p/v.q,2))} − ${v.a} = ${nl(rondaf(v.a*v.p/v.q-v.a,2))}`,rondaf(v.a*v.p/v.q-v.a,2))],
+  fouten:v=>[[rondaf(v.a*v.p/v.q,2),'Dat is de totale hoeveelheid. Er zat al '+v.a+' liter in.'],[rondaf(v.a*(v.p-v.q)/100,2),'Je rekende met het verschil in procenten. Kijk naar hoeveel siroop er is.'],[rondaf(v.a*v.p/100,2),'Dat is de siroop. De vraag is hoeveel water erbij moet.']],
+  anders:v=>`Probeer: als je 1 liter water toevoegt, hoeveel procent siroop zit er dan in? Te veel? Probeer meer water.`
+});
+L({id:'V11.literprijs',niv:11,dom:'V',sub:'vtabel',naam:'Contextopgave: welke fles is voordeliger per liter?',ctx:true,rm:true,dec:1,
+  uitleg:'Reken voor beide flessen de prijs per liter uit: prijs gedeeld door het aantal liter. Vergelijk dan.',
+  gen(r){ let a,b,c,d; do{ a=r.pick([1.5,1.25,0.75]); b=r.pick([1.29,1.49,1.69,1.89]); c=r.pick([2,3]); d=r.pick([1.99,2.39,2.79,3.49]) }while(Math.abs(b/a-d/c)<0.03); return {a,b,c,d} },
+  vraag:v=>`${bron('🧃 Sap in de supermarkt',bronTabel(['Fles','Inhoud','Prijs'],[['A',nl(v.a)+' liter',eur(v.b,true)],['B',nl(v.c)+' liter',eur(v.d,true)]]))}Hoeveel cent per liter is de voordeligste fles goedkoper? Rond af op één decimaal.`,
+  antw:v=>rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1), eenheid:'cent',
+  stappen:v=>[st(`A: ${eur(v.b,true)} : ${nl(v.a)} = ${nl(rondaf(v.b/v.a,4))} euro per liter`,rondaf(v.b/v.a,4)),st(`B: ${eur(v.d,true)} : ${nl(v.c)} = ${nl(rondaf(v.d/v.c,4))} euro per liter`,rondaf(v.d/v.c,4)),st(`Verschil: ${nl(rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1))} cent per liter`,rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1))],
+  fouten:v=>[[rondaf(Math.abs(v.b-v.d)*100,1),'Dat is het verschil in prijs per fles. De vraag is per liter.'],[rondaf(Math.abs(v.b*v.a-v.d*v.c)*100,1),'Je deed keer. Prijs per liter is prijs gedeeld door liters.'],[rondaf(Math.abs(v.b/v.a-v.d/v.c),1),'Dat is in euro. De vraag is in cent.']],
+  anders:v=>`Hoeveel zou ${nl(v.c)} liter van fles A kosten? Vergelijk dat met fles B.`
+});
+L({id:'M11.wiel',niv:11,dom:'M',sub:'oppervlak',naam:'Contextopgave: hoe vaak draait het wiel rond?',ctx:true,rm:true,
+  uitleg:'Bij één keer rond legt het wiel zijn omtrek af: π × middellijn. Deel de afstand door de omtrek. Let op dezelfde eenheid.',
+  gen(r){ return {d:r.pick([50,55,60,66,70,71]),k:r.pick([1,2,5])} },
+  vraag:v=>`${kaart93('🚲 Fietswiel',[`Het wiel heeft een middellijn van <b>${v.d} cm</b>.`,`Je fietst <b>${v.k} km</b>.`])}Hoeveel keer draait het wiel helemaal om? Rond af op een heel getal.`,
+  antw:v=>Math.round(v.k*100000/(Math.PI*v.d)), eenheid:'keer',
+  stappen:v=>[st(`Omtrek: π × ${v.d} = ${nl(rondaf(Math.PI*v.d,2))} cm`,rondaf(Math.PI*v.d,2),'cm'),st(`${v.k} km = ${duiz(String(v.k*100000))} cm`,v.k*100000,'cm'),st(`${duiz(String(v.k*100000))} : ${nl(rondaf(Math.PI*v.d,2))} ≈ ${Math.round(v.k*100000/(Math.PI*v.d))}`,Math.round(v.k*100000/(Math.PI*v.d)))],
+  fouten:v=>[[Math.round(v.k*100000/v.d),'Je deelde door de middellijn. Eén rondje is de omtrek.'],[Math.round(v.k*10000/(Math.PI*v.d)),'1 km is 100.000 cm, niet 10.000.'],[Math.round(v.k*100000/(Math.PI*v.d/2)),'Je gebruikte de straal in plaats van de middellijn.']],
+  anders:v=>`Eén rondje is ongeveer 3 × ${v.d} cm = ${3*v.d} cm. Hoeveel van die stukken passen in ${v.k} km?`
+});
+L({id:'M11.ladder',niv:11,dom:'M',sub:'meetkunde',naam:'Contextopgave: hoe hoog reikt de ladder?',ctx:true,rm:true,dec:2,verwar:['M6.pythagoras'],
+  uitleg:'De ladder, de muur en de grond vormen een rechthoekige driehoek. De ladder is de schuine zijde. Gebruik de stelling van Pythagoras.',
+  gen(r){ return {l:r.pick([4,4.5,5,6,7]),a:r.pick([1.2,1.4,1.5,1.8])} },
+  vraag:v=>`${kaart93('🪜 Ladder tegen de muur',[`De ladder is <b>${nl(v.l)} m</b> lang.`,`De voet staat <b>${nl(v.a)} m</b> van de muur.`])}Hoe hoog komt de ladder tegen de muur? Rond af op twee decimalen.`,
+  antw:v=>rondaf(Math.sqrt(v.l**2-v.a**2),2), eenheid:'m',
+  stappen:v=>[st(`${nl(v.l)}² − ${nl(v.a)}² = ${nl(rondaf(v.l**2,2))} − ${nl(rondaf(v.a**2,2))} = ${nl(rondaf(v.l**2-v.a**2,2))}`,rondaf(v.l**2-v.a**2,2)),st(`√${nl(rondaf(v.l**2-v.a**2,2))} = ${nl(rondaf(Math.sqrt(v.l**2-v.a**2),2))} m`,rondaf(Math.sqrt(v.l**2-v.a**2),2))],
+  fouten:v=>[[rondaf(Math.sqrt(v.l**2+v.a**2),2),'Je telde de kwadraten op. De ladder is de langste zijde, dus trek af.'],[rondaf(v.l-v.a,2),'Je haalde de lengtes van elkaar af. Gebruik de kwadraten.'],[rondaf(v.l**2-v.a**2,2),'Neem nog de wortel.']],
+  anders:v=>`De hoogte moet iets kleiner zijn dan ${nl(v.l)} m. Controleer: hoogte² + ${nl(v.a)}² moet ${nl(v.l)}² zijn.`
+});
+L({id:'B11.venn',niv:11,dom:'B',sub:'tabellen',naam:'Contextopgave: overlap tellen',ctx:true,
+  uitleg:'Wie beide heeft, telt bij allebei mee. Tel de twee groepen op en haal de overlap één keer af. De rest heeft geen van beide.',
+  gen(r){ let n,h,k,b; do{ n=r.int(24,32); h=r.int(8,16); k=r.int(6,14); b=r.int(2,6) }while(h+k-b>=n||b>=Math.min(h,k)); return {n,h,k,b} },
+  vraag:v=>`${kaart93('🐶 Huisdieren in de klas',[`In de klas zitten <b>${v.n} leerlingen</b>.`,`<b>${v.h}</b> hebben een hond en <b>${v.k}</b> hebben een kat.`,`<b>${v.b}</b> leerlingen hebben allebei.`])}Hoeveel leerlingen hebben geen hond en geen kat?`,
+  antw:v=>v.n-(v.h+v.k-v.b), eenheid:'leerlingen',
+  stappen:v=>[st(`Hond of kat: ${v.h} + ${v.k} − ${v.b} = ${v.h+v.k-v.b}`,v.h+v.k-v.b),st(`Geen van beide: ${v.n} − ${v.h+v.k-v.b} = ${v.n-(v.h+v.k-v.b)}`,v.n-(v.h+v.k-v.b))],
+  fouten:v=>[[v.n-v.h-v.k,`Je telde de ${v.b} met allebei twee keer mee.`],[v.n-v.h-v.k-v.b,'De leerlingen met allebei zitten al in beide groepen.'],[v.h+v.k-v.b,'Dat zijn de leerlingen met een hond of kat.']],
+  anders:v=>`Teken twee cirkels die overlappen. Zet ${v.b} in het midden. Hoeveel staan er alleen bij hond, alleen bij kat?`
+});
+
+// ---------- Niveau 12 ----------
+L({id:'G12.repeterend',niv:12,dom:'G',sub:'getalbegrip',naam:'Een repeterende breuk: welk cijfer staat waar?',
+  uitleg:'Bij een repeterende breuk komt een groepje cijfers steeds terug. Kijk hoe lang dat groepje is. Gebruik de rest bij delen door die lengte.',
+  gen(r){ const k=r.pick([[7,'142857'],[13,'076923'],[41,'02439'],[27,'037']]); return {k,p:r.int(15,60)} },
+  vraag:v=>`1/${v.k[0]} = 0,${v.k[1].repeat(3)}… Welk cijfer staat op plek <b>${v.p}</b> achter de komma?`,
+  antw:v=>+v.k[1][(v.p-1)%v.k[1].length],
+  stappen:v=>[st(`Het groepje "${v.k[1]}" heeft ${v.k[1].length} cijfers`,v.k[1].length),st(`${v.p} : ${v.k[1].length} = ${Math.floor(v.p/v.k[1].length)} rest ${v.p%v.k[1].length}`,v.p%v.k[1].length),st(`Plek ${(v.p-1)%v.k[1].length+1} in het groepje: ${v.k[1][(v.p-1)%v.k[1].length]}`,+v.k[1][(v.p-1)%v.k[1].length])],
+  fouten:v=>{ const L=v.k[1].length,i=(v.p-1)%L; return [[+v.k[1][(i+1)%L],'Je telde één plek te ver. Plek 1 is het eerste cijfer achter de komma.'],[+v.k[1][(i+L-1)%L],'Je telde één plek te weinig.'],[+v.k[1][v.p%10%L],'Je keek naar het laatste cijfer van '+v.p+'. Kijk naar de rest bij delen door '+L+'.'],...v.k[1].split('').map(c=>[+c,'Tel de plekken opnieuw. Gebruik de rest bij delen door '+L+'.'])] },
+  anders:v=>`Schrijf de plekken ${v.k[1].length}, ${2*v.k[1].length}, ${3*v.k[1].length} … op. Daar staat steeds het laatste cijfer van het groepje.`
+});
+L({id:'G12.haar',niv:12,dom:'G',sub:'getalbegrip',naam:'Contextopgave: heel kleine maten',ctx:true,rm:true,
+  uitleg:'Zet alles in dezelfde eenheid. 1 meter is 1000 millimeter. Deel de lengte door de dikte van één.',
+  gen(r){ return {d:r.pick([0.05,0.06,0.08,0.1]),w:r.pick(['haar','vel papier']),m:r.pick([1,2,5])} },
+  vraag:v=>`${kaart93('🔬 Heel dun',[`Een ${v.w} is <b>${nl(v.d)} mm</b> dik.`])}Hoeveel ${v.w==='haar'?'haren':'vellen'} leg je ${v.w==='haar'?'naast':'op'} elkaar voor een dikte van ${v.m} meter?`,
+  antw:v=>Math.round(v.m*1000/v.d), eenheid:v=>v.w==='haar'?'haren':'vellen',
+  stappen:v=>[st(`${v.m} m = ${duiz(String(v.m*1000))} mm`,v.m*1000,'mm'),st(`${duiz(String(v.m*1000))} : ${nl(v.d)} = ${duiz(String(Math.round(v.m*1000/v.d)))}`,Math.round(v.m*1000/v.d))],
+  fouten:v=>[[Math.round(v.m*100/v.d),'1 meter is 1000 mm, niet 100.'],[Math.round(v.m/v.d),'Zet de meters eerst om naar millimeters.'],[Math.round(v.m*1000*v.d),'Je deed keer. Deel de lengte door de dikte.']],
+  anders:v=>`Hoeveel ${v.w==='haar'?'haren':'vellen'} passen in 1 mm? Dat is 1 : ${nl(v.d)}. Hoeveel mm is ${v.m} meter?`
+});
+L({id:'V12.inhalen',niv:12,dom:'V',sub:'schaal',naam:'Contextopgave: wanneer haalt de scooter de fietser in?',ctx:true,rm:true,
+  uitleg:'Reken eerst de voorsprong in km uit. De scooter wint per uur het verschil in snelheid. Voorsprong gedeeld door dat verschil is de tijd.',
+  gen(r){ let f,s,m; do{ f=r.pick([15,16,18,20]); s=r.pick([25,30,36,40]); m=r.pick([10,15,20,30]) }while(Math.abs(f*m/(s-f)-Math.round(f*m/(s-f)))>1e-9); return {f,s,m} },
+  vraag:v=>`${kaart93('🛵 Achterop',[`Een fietser vertrekt en rijdt <b>${v.f} km/u</b>.`,`<b>${v.m} minuten</b> later vertrekt een scooter van dezelfde plek, <b>${v.s} km/u</b>.`])}Na hoeveel minuten rijden haalt de scooter de fietser in?`,
+  antw:v=>Math.round(v.f*v.m/(v.s-v.f)), eenheid:'minuten',
+  stappen:v=>[st(`Voorsprong: ${v.f} × ${nl(v.m/60)} uur = ${nl(rondaf(v.f*v.m/60,3))} km`,rondaf(v.f*v.m/60,3),'km'),st(`Inloop per uur: ${v.s} − ${v.f} = ${v.s-v.f} km`,v.s-v.f,'km'),st(`${nl(rondaf(v.f*v.m/60,3))} : ${v.s-v.f} = ${nl(rondaf(v.f*v.m/60/(v.s-v.f),3))} uur = ${Math.round(v.f*v.m/(v.s-v.f))} minuten`,Math.round(v.f*v.m/(v.s-v.f)))],
+  fouten:v=>[[Math.round(v.f*v.m/v.s),'Je deelde door de snelheid van de scooter. De scooter wint alleen het verschil.'],[Math.round(v.f*v.m/(v.s-v.f))+v.m,'Je telde de wachttijd van de scooter mee. De vraag is hoe lang de scooter rijdt.'],[v.s-v.f,'Dat is het verschil in snelheid.']],
+  anders:v=>`Maak een tabel per 10 minuten: hoe ver is de fietser, hoe ver is de scooter? Wanneer zijn ze gelijk?`
+});
+L({id:'M12.bol',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van een bol',ctx:true,rm:true,dec:1,
+  uitleg:'Inhoud van een bol = 4/3 × π × straal × straal × straal. Gebruik de straal in cm, dan krijg je cm³. 1000 cm³ = 1 liter.',
+  gen(r){ return {d:r.pick([20,22,24,30,40])} },
+  vraag:v=>`${kaart93('🏐 Bal',[`Een bal heeft een middellijn van <b>${v.d} cm</b>.`])}Hoeveel liter lucht zit erin? Rond af op één decimaal.`,
+  antw:v=>rondaf(4/3*Math.PI*(v.d/2)**3/1000,1), eenheid:'liter',
+  stappen:v=>[st(`Straal: ${v.d/2} cm`,v.d/2,'cm'),st(`4/3 × π × ${v.d/2}³ = ${nl(rondaf(4/3*Math.PI*(v.d/2)**3,0))} cm³`,rondaf(4/3*Math.PI*(v.d/2)**3,0),'cm³'),st(`: 1000 = ${nl(rondaf(4/3*Math.PI*(v.d/2)**3/1000,1))} liter`,rondaf(4/3*Math.PI*(v.d/2)**3/1000,1))],
+  fouten:v=>[[rondaf(4/3*Math.PI*v.d**3/1000,1),'Je rekende met de middellijn. Gebruik de straal.'],[rondaf(4/3*Math.PI*(v.d/2)**3/100,1),'1 liter is 1000 cm³, niet 100.'],[rondaf(Math.PI*(v.d/2)**3/1000,1),'Je vergat de 4/3 in de formule.']],
+  anders:v=>`Een kubus van ${v.d} cm is ${duiz(String(v.d**3))} cm³. Een bol die erin past is ongeveer de helft daarvan (0,52 keer).`
+});
+L({id:'M12.helling',niv:12,dom:'M',sub:'meetkunde',naam:'Hellingspercentage van een weg',ctx:true,rm:true,dec:1,
+  uitleg:'Hellingspercentage = hoogteverschil gedeeld door de horizontale afstand, keer 100.',
+  gen(r){ return {h:r.pick([24,30,36,45,54,60]),a:r.pick([400,500,600,800])} },
+  vraag:v=>`${kaart93('⛰️ Bergweg',[`Een weg stijgt <b>${v.h} meter</b>.`,`Dat gebeurt over <b>${v.a} meter</b> horizontale afstand.`])}Wat is het hellingspercentage? Rond af op één decimaal.`,
+  antw:v=>rondaf(v.h/v.a*100,1), eenheid:'%',
+  stappen:v=>[st(`${v.h} : ${v.a} = ${nl(rondaf(v.h/v.a,4))}`,rondaf(v.h/v.a,4)),st(`× 100 = ${nl(rondaf(v.h/v.a*100,1))}%`,rondaf(v.h/v.a*100,1))],
+  fouten:v=>[[rondaf(v.a/v.h,1),'Je deelde andersom. Hoogte gedeeld door afstand.'],[rondaf(v.h/v.a,3),'Doe nog keer 100 voor procent.'],[rondaf(v.h/(v.a+v.h)*100,1),'Deel door de horizontale afstand, niet door afstand plus hoogte.']],
+  anders:v=>`10% helling betekent 10 m omhoog per 100 m. Hoeveel meter omhoog is het hier per 100 m?`
+});
+L({id:'B12.steekproef',niv:12,dom:'B',sub:'statistiek',naam:'Contextopgave: van steekproef naar schatting',ctx:true,rm:true,
+  uitleg:'Reken uit welk deel van de steekproef iets kiest. Ga ervan uit dat dat deel in de hele groep hetzelfde is.',
+  gen(r){ const s=r.pick([200,250,400,500]); let k; do{ k=r.int(Math.round(s*0.12),Math.round(s*0.6)) }while((k*20)%s!==0); return {s,k,t:r.pick([8000,12000,15000,24000])} },
+  vraag:v=>`${kaart93('📋 Enquête',[`In een stad wonen <b>${duiz(String(v.t))} jongeren</b>. Onderzoekers vragen <b>${v.s} jongeren</b> wat ze willen.`,`<b>${v.k}</b> van hen willen een skatepark.`])}Hoeveel jongeren in de hele stad willen naar schatting een skatepark?`,
+  antw:v=>Math.round(v.k/v.s*v.t), eenheid:'jongeren',
+  stappen:v=>[st(`Deel: ${v.k} : ${v.s} = ${nl(v.k/v.s)} (${nl(rondaf(v.k/v.s*100,1))}%)`,v.k/v.s),st(`${nl(v.k/v.s)} × ${duiz(String(v.t))} = ${duiz(String(Math.round(v.k/v.s*v.t)))}`,Math.round(v.k/v.s*v.t))],
+  fouten:v=>[[v.k,'Dat is alleen de steekproef.'],[Math.round(v.t-v.k/v.s*v.t),'Dat zijn de jongeren die géén skatepark willen.'],[Math.round(v.k*v.t/1000),'Je deelde door 1000 in plaats van door de grootte van de steekproef.']],
+  anders:v=>`Hoeveel keer zo groot is de groep in de stad als de groep die je vroeg? Doe ${v.k} keer dat getal.`
+});
+
+// foute antwoorden: nooit gelijk aan het goede antwoord, geen dubbele; nieuw voor bestaande accounts pas na oefenen
+LDS.slice(NIEUW_RONDE4_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,12,7);
+  if(l.fouten&&l.antw){ const f=l.fouten; l.fouten=v=>{ const a=l.antw(v); return f(v).filter((x,i,al)=>isFinite(x[0])&&(x[0]>0||l.negatief)&&Math.abs(x[0]-a)>1e-9&&al.findIndex(y=>Math.abs(y[0]-x[0])<1e-9)===i) } } });
+
 // ---------- Verbeterronde 3 (11-12): groep 4 aanvullen en 3F Getallen ----------
 // Groep 4 (niveau 2) had de minste leerdoelen en geen verhaalsommen: twee korte verhaalsommen, een verhaalsom met
 // verhoudingstabel, dubbelen en halveren, meter en centimeter, en een plaatjesgrafiek. Vraagzinnen hoogstens 10 woorden.
@@ -5783,7 +6050,7 @@ function toegankelijk(root){
   $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
 // menu voor bezoekers die niet ingelogd zijn: hetzelfde als op op-niveau.nl
-const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De apps</a><a href="#zo-werkt-het" onclick="vpNaar('zo-werkt-het');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/#scholen">Voor scholen</a>`;
+const OPEN_MENU=()=>`<a href="https://op-niveau.nl/#apps">De vakken</a><a href="#zo-werkt-het" onclick="vpNaar('zo-werkt-het');return false">Zo werkt het</a><a href="https://op-niveau.nl/prijzen.html">Prijzen</a><a href="https://op-niveau.nl/scholen.html">Voor scholen</a>`;
 function menu(){
   const m=$('#menu'); if(!m) return;
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!SCHOOL?OPEN_MENU():'';
@@ -5804,7 +6071,7 @@ function melding(t,ms=3500){ const d=document.createElement('div'); d.className=
 const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b))}%;${k?`background:${k}`:''}"></i></div>`;
 
 // ---------- account ----------
-function klasSelect(id,gekozen=''){ const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
+function klasSelect(id,gekozen=''){ if(!gekozen&&globalThis.OPN_GROEP&&KLASSEN.includes('groep '+OPN_GROEP)) gekozen='groep '+OPN_GROEP; const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
   return `<select id="${id}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
 async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
@@ -6017,9 +6284,13 @@ function volgendeItem(){
   let it;
   if(SES.soort==='oefen'&&SES.wachtrij&&SES.wachtrij.length) it=SES.wachtrij.shift();
   else if(SES.soort==='oefen'){ if(SES.noodrem){ const ld=SES.noodrem; SES.noodrem=null; it=succesItem(SES.ctx,ld) }
-    if(!it) it=volgende(Object.assign({},SES.ctx,{recent:SES.recent})); if(!it) return eindeSessie() }
+    if(!it){ const gehad=[].concat(...(SES.tw||[]).slice(-15)), tw=x=>x&&tweelingSleutels(x).some(k=>gehad.includes(k));   // tweelingvragen: dezelfde vraag niet twee keer in een ronde
+      for(let p=0;p<6;p++){ it=geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent})),gehad); if(!tw(it)) break }
+      if(tw(it)&&SES.ctx.modus==='ld') it=null }   // één leerdoel en alle vragen al gehad: de ronde is klaar
+    if(!it) return eindeSessie() }
   else if(SES.soort==='instap') it=SES.blok[SES.bi];
   else it=SES.items[SES.i];
+  if(SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(it)); if(SES.tw.length>20) SES.tw.shift() }   // tweelingvragen: onthoud wat net geweest is
   toonItem(it);
 }
 function toonItem(it){ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
@@ -6256,10 +6527,21 @@ const GEZIN_KOPPEL = (()=>{ try{
   const m=GEZIN_IOS_SAFARI?null:document.cookie.match(/(?:^|;\s*)opn-koppel=([A-Z0-9-]{8,12})/);
   return m?GEZIN_SCHOON(m[1]):'';
 }catch(e){ return '' } })();
+// Koppelen in één keer: het startscherm op op-niveau.nl geeft de apparaatsleutel van dit vak mee in het #-deel (#opnk=id.sleutel).
+// Is dit apparaat nog niet gekoppeld, dan haalt het vak daarmee naam, groep en voortgang op. De sleutel verloopt niet.
+let GEZIN_SLEUTEL = (()=>{ try{
+  const m=/[#&]opnk=([0-9a-fA-F-]{8,40})\.([A-Za-z0-9_-]{16,100})/.exec(decodeURIComponent(location.hash||''));
+  if(!m) return null;
+  try{ history.replaceState(null,'',location.pathname+location.search) }catch(e){}
+  return {i:m[1],t:m[2]};
+}catch(e){ return null } })();
 function gezinKoekjeWeg(){ try{ document.cookie='opn-koppel=;max-age=0;path=/;SameSite=Lax;Secure' }catch(e){} }
 // opstart met een koppelcode (uit de link of het cookie): al gekoppeld → negeren; anders koppelen (op de iPad in Safari eerst naar het beginscherm)
 function gezinOpstart(){
-  if(!GEZIN_KOPPEL||!GEZIN.url) return false;
+  if(!(GEZIN_KOPPEL||GEZIN_SLEUTEL)||!GEZIN.url) return false;
+  // Demo voor scholen: "Opnieuw beginnen" op het startscherm geeft ?opnieuw=1 mee. Alleen bij een proefleerling van een democode
+  // (S.demoAcc, of de bijnaam Demo die de server daar altijd geeft) begint dit vak dan met een nieuwe proefleerling.
+  if(GEZIN_KOPPEL&&/[?&]opnieuw=1/.test(location.search)&&S&&S.gezin&&(S.demoAcc||S.naam==='Demo')){ try{ [KEY,KEY+'-reserve',OUTBOX,SYNC_KEY].forEach(k=>localStorage.removeItem(k)) }catch(e){} S=null }
   if(S&&S.gezin&&S.id&&!gezinIsOntkoppeld()){ gezinKoekjeWeg(); if(opnNaKoppelen()) return true; try{ if(location.search) history.replaceState(null,'',location.pathname) }catch(e){} return false }
   go('gezinKoppel');
   if(!gezinEerstBeginscherm()) setTimeout(()=>{ if(scherm==='gezinKoppel'&&$('#gzCode')) gezinStart() },60);
@@ -6276,7 +6558,7 @@ function gezinStand(t){ if(!S||!S.gezin||!t) return; const was=gezinToegang(); S
   if(was&&!gezinToegang()&&scherm!=='quiz') go('gezinGesloten'); else if(!was&&gezinToegang()&&scherm==='gezinGesloten') go(S.niv?'home':'instapIntro') }
 // iPad/iPhone in de browser: de app op het beginscherm heeft een eigen geheugen, los van Safari.
 // Daarom eerst op het beginscherm zetten en dan in die app koppelen, anders moet het twee keer.
-function gezinEerstBeginscherm(){ try{ const a=apparaat(); return (a==='ios'||a==='ios-ander')&&!alsApp() }catch(e){ return false } }
+function gezinEerstBeginscherm(){ if((typeof OPN_TERUG!=='undefined'&&OPN_TERUG)||(typeof OPN_SCHIL!=='undefined'&&OPN_SCHIL)) return false; try{ const a=apparaat(); return (a==='ios'||a==='ios-ander')&&!alsApp() }catch(e){ return false } }
 function gezinBeginschermUitleg(){
   return `<div class="kaart" id="gzIos" style="border:2px solid var(--knop)"><h3 style="margin-top:0">📲 Zet ${esc(INST_APP)} op je beginscherm</h3>
    <ol class="inststappen"><li>Tik op het deel-icoon ${INST_DEEL} en kies <b>Zet op beginscherm</b> ${INST_PLUS}, daarna <b>Voeg toe</b>.</li>
@@ -6284,26 +6566,26 @@ function gezinBeginschermUitleg(){
    ${GEZIN_KOPPEL?`<p class="klein zacht">Vraagt de app toch om een code? Typ dan <b style="letter-spacing:1px">${esc(GEZIN_KOPPEL)}</b>. De code werkt 7 dagen, één keer.</p>`:''}</div>`;
 }
 async function gezinStart(){
-  const code=$('#gzCode').value.trim();
-  if(code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
+  const sl=GEZIN_SLEUTEL, code=sl?'':$('#gzCode').value.trim();
+  if(!sl&&code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
   if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder. Doorgaan?')) return;
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
-  try{ const url=gezinUrl(), j=await api('koppel',{code},url);
+  try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
-    Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
+    Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,demoAcc:!!j.demo,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
     if(j.steun) steunVanServer(j.steun);
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
     if(opnNaKoppelen()) return;
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(j.naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
-  }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
+  }catch(e){ GEZIN_SLEUTEL=null; btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
 }
 Object.assign(SCHERMEN,{
 gezinKoppel(){
   return `<div class="wrap" style="max-width:600px"><div class="kaart">
    <span class="eyebrow" style="color:var(--knop)">Thuis met ouderaccount</span><h2 style="margin-top:6px">Koppel dit apparaat</h2>
    ${gezinEerstBeginscherm()?gezinBeginschermUitleg():''}
-   <p>${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':GEZIN_KOPPEL?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
+   <p>${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':(GEZIN_KOPPEL||GEZIN_SLEUTEL)?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
    <label class="label">Koppelcode</label><input type="text" id="gzCode" data-code="2" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH" maxlength="30" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase" onkeydown="if(event.key==='Enter')gezinStart()" value="${esc(GEZIN_KOPPEL)}">
    <div class="voet"><button class="knop vol${gezinEerstBeginscherm()?' zacht':''}" id="gzStart" onclick="gezinStart()">${gezinEerstBeginscherm()?'Toch hier in de browser koppelen':'Koppelen'}</button></div>
    <p class="klein zacht">Nog geen code? Je ouder maakt die op ${OPN_APP?'op-niveau.nl':`<a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">op-niveau.nl</a>`}. Een code werkt één keer en 7 dagen lang.</p></div>
@@ -6709,9 +6991,12 @@ function instapVraag(){
     if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>instapLds(SES.k,dd.id)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
     if(n) it=n }
   // nooit twee keer dezelfde vraag in één instaptoets
-  const sleutel=x=>[vraagTekstVan(x),x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join()].map(y=>String(y==null?'':y).replace(/<[^>]+>/g,'').trim()).join('|'), gehad=SES.vragen=SES.vragen||[];
-  for(let poging=0;gehad.includes(sleutel(it))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
-  gehad.push(sleutel(it)); vormen.push(it.vorm); it.instapK=SES.k;
+  const sleutel=x=>tweelingSleutels(x).concat([vraagTekstVan(x),x.antw].join('|')),   // vormonafhankelijk: open en meerkeuze van dezelfde vraag tellen als één
+   gehad=SES.vragen=SES.vragen||[];
+  for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
+  // klein leerdoel (bijv. groep 3 met maar een paar plaatjes): dan een ander leerdoel van dit domein, ook in een andere vorm (maar geen derde meerkeuze)
+  for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<40;poging++){ const x=l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,bron:'instap'}); const mc3=n.vorm==='mc'&&(SES.vormen||[]).slice(-2).length===2&&(SES.vormen||[]).slice(-2).every(v=>v==='mc'); if(['open','mc'].includes(n.vorm)&&!mc3&&!sleutel(n).some(k=>gehad.includes(k))) it=n }catch(e){} }
+  gehad.push(...sleutel(it)); vormen.push(it.vorm); it.instapK=SES.k;
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
@@ -6797,7 +7082,7 @@ function startToets(n){
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&!l.kort&&doms.includes(l.dom)));
   for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items[j]=it } }
   if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}) } }
-  SES={soort:'toets',titel:'Rekentoets Niveau '+n,niv:n,herk,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now()};
+  SES={soort:'toets',titel:'Rekentoets Niveau '+n,niv:n,herk,items:geenDrieMc(shuffle(zonderTweelingen(items)),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now()};
   volgendeItem();
 }
 // Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
@@ -6815,7 +7100,7 @@ function toetsVerlengen(){
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
   const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
     for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); extra.push(it) } });
-  SES.items=SES.items.slice(0,SES.i).concat(geenDrieMc(SES.items.slice(SES.i).concat(shuffle(extra)),'toets')); SES.n=SES.items.length;
+  SES.items=SES.items.slice(0,SES.i).concat(geenDrieMc(SES.items.slice(SES.i).concat(shuffle(zonderTweelingen(extra,SES.items.flatMap(tweelingSleutels)))),'toets')); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
   return true;
 }
@@ -7518,7 +7803,7 @@ SCHERMEN.docent=function(){
   const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>${SCHOOLTHEMAS[SCHOOL]&&SCHOOLTHEMAS[SCHOOL].voorbeeld?'':'Pilot '}${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. ${d.rol==='kwaliteit'?`<button class="knop klein" onclick="naarKwaliteit()">Kwaliteitsdashboard</button>`:`<button class="knop klein" onclick="docCodes()">Codekaartjes</button>`}</div>`:''
   const wd=d.pilot&&d.pilot.wissen_op&&!d.demo?Math.ceil((new Date(d.pilot.wissen_op+'T00:00:00')-Date.now())/864e5):null;
   const wis=wd!==null&&wd<=30?`<div class="kaart pilotbalk" role="status" style="margin:-8px 0 16px;border-left:4px solid #B4570F"><b>Let op: op ${esc(new Date(d.pilot.wissen_op+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long'}))} worden alle gegevens van de school gewist</b>, zoals afgesproken. Wilt u iets bewaren? Download het vóór die datum (per leerling of via de schoolleiding).</div>`:'';
-  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">IEP</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
+  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">Toetsresultaten</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    ${pb}${wis}
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
@@ -7526,7 +7811,7 @@ SCHERMEN.docent=function(){
    ${serverMeldingHtml()}
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
-   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>IEP</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Meten en meetkunde','Meten')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
+   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Toets (LVS)</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Meten en meetkunde','Meten')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
    ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td><td class="klein">${iepTekst(l.IEP)} ${iepVergelijk(+l['Huidig niveau'],l.IEP)}</td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="14" class="zacht">Nog geen leerlingen.</td></tr>'}
    </tbody></table></div>
    ${dossierHtml()}
@@ -7991,7 +8276,7 @@ function iepY(niv){ const t=iepNorm(niv); if(!t) return null; const k=t.replace(
 const iepNiv = niv => { const y=iepY(niv); return y==null?0:Math.max(1,Math.min(NIVEAUS.length,Math.ceil(y-1e-9))) };
 const iepTekst = r => r&&r.niveau?esc(r.niveau)+(r.score!==''&&r.score!=null?' · '+esc(r.score):''):'–';
 function iepVergelijk(app,r){ const n=r&&iepNiv(r.niveau); if(!n||!app) return ''; const d=app-n;
-  return d<=-1?`<span class="chip rood" title="Oefent in de app lager dan IEP aangeeft (IEP past bij Niveau ${n})">app lager</span>`:d>=2?`<span class="chip zacht" title="Oefent in de app hoger dan IEP aangeeft (IEP past bij Niveau ${n})">app hoger</span>`:'' }
+  return d<=-1?`<span class="chip rood" title="Oefent in de app lager dan de toets aangeeft (toets past bij Niveau ${n})">app lager</span>`:d>=2?`<span class="chip zacht" title="Oefent in de app hoger dan de toets aangeeft (toets past bij Niveau ${n})">app hoger</span>`:'' }
 const momentTijd = m => { const x=String(m||'').match(/^(\d{4})-(\d{2})$/); return x?new Date(+x[1],+x[2]-1,15).getTime():0 };
 const momentNaam = m => { const t=momentTijd(m); return t?new Date(t).toLocaleDateString('nl-NL',{month:'short',year:'numeric'}):esc(m) };
 function standaardMoment(){ const d=new Date(), j=d.getFullYear(), m=d.getMonth()+1; return m>=6?j+'-06':m>=1&&m<2?(j-1)+'-06':j+'-01' }
@@ -8001,20 +8286,20 @@ function docIep(klas){ const d=DOC.data; IEPS.klas=klas!==undefined?klas:(DOC.kl
 const iepLl = () => DOC.data.leerlingen.filter(l=>l.Klas===IEPS.klas).sort((a,b)=>String(a['Leerling-ID']).localeCompare(String(b['Leerling-ID'])));
 SCHERMEN.iepInvoer=function(){
   const d=DOC.data; if(!d) return SCHERMEN.docentLogin();
-  const kop=`<div class="top"><button class="terug" onclick="go('docent')">← Klassenoverzicht</button><h1>IEP-resultaten${IEPS.klas?' · '+esc(IEPS.klas):''}</h1></div>`;
+  const kop=`<div class="top"><button class="terug" onclick="go('docent')">← Klassenoverzicht</button><h1>Toetsresultaten${IEPS.klas?' · '+esc(IEPS.klas):''}</h1></div>`;
   const kies=`<div class="nivkeuze klassen">${d.klassen.map(k=>`<button class="${IEPS.klas===k?'aan':''}" onclick="docIep('${esc(k)}')">${esc(k)}</button>`).join('')}</div>`;
   if(!IEPS.klas) return `<div class="wrap">${kop}<p>Kies eerst een groep.</p>${kies}</div>`;
   const ll=iepLl(), oud=!d.demo&&!d.lokaal&&!d.iep;
   return `<div class="wrap">${kop}${kies}
-   <div class="kaart" style="margin:14px 0"><p style="margin-top:0">Neem de rekenresultaten van de IEP-toets over: het <b>niveau</b> (bijvoorbeeld 5a, 6b, 1F of "op weg naar 5b") en de <b>ontwikkelscore</b>. Je vindt ze in het IEP-groepsoverzicht. IEP heeft geen koppeling met andere programma's, daarom gaat het zo. Alleen het nummer van de leerling gaat naar de server, geen naam.</p>
-   <p class="klein zacht">De app gebruikt het IEP-niveau om te laten zien of een leerling in de app op het goede niveau oefent, om werkbladen aan te vullen en voor de voortgangsgrafiek.</p>
-   ${oud?'<p class="klein" style="color:var(--fout)">De server is nog niet bijgewerkt voor IEP. Plak de nieuwe server/Code.gs in Apps Script (Nieuwe versie).</p>':''}
+   <div class="kaart" style="margin:14px 0"><p style="margin-top:0">Neem de rekenresultaten van de toets uit uw leerlingvolgsysteem over: het <b>niveau</b> (bijvoorbeeld 5a, 6b, 1F of "op weg naar 5b") en de <b>ontwikkelscore</b>. Je vindt ze in het groepsoverzicht van die toets. Er is geen koppeling met andere programma's, daarom gaat het zo. Alleen het nummer van de leerling gaat naar de server, geen naam.</p>
+   <p class="klein zacht">De app gebruikt het toetsniveau om te laten zien of een leerling in de app op het goede niveau oefent, om werkbladen aan te vullen en voor de voortgangsgrafiek.</p>
+   ${oud?'<p class="klein" style="color:var(--fout)">De server is nog niet bijgewerkt voor toetsresultaten. Plak de nieuwe server/Code.gs in Apps Script (Nieuwe versie).</p>':''}
    <label class="label" for="iepMoment">Toetsmoment</label><input type="month" id="iepMoment" value="${esc(IEPS.moment)}" onchange="IEPS.moment=this.value" style="max-width:220px">
    <details style="margin-top:12px"><summary><b>Plakken uit Excel</b></summary><p class="klein zacht">Eén leerling per regel: nummer, niveau, ontwikkelscore. Bijvoorbeeld <code>3	5b	48</code>. Het nummer is het nummer van het codekaartje.</p><textarea id="iepPlak" rows="5" style="width:100%" placeholder="1	5a	41&#10;2	op weg naar 5b	45"></textarea><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="iepPlakken()">Overnemen in de tabel</button></div></details></div>
    <datalist id="iepLijst">${IEP_NIVEAUS.map(x=>`<option value="${x}">`).join('')}${IEP_NIVEAUS.slice(0,12).map(x=>`<option value="op weg naar ${x}">`).join('')}</datalist>
-   <div class="kaart tabelwrap"><table class="ieptabel"><thead><tr><th>Leerling</th><th>Niveau in de app</th><th>Laatste IEP</th><th>IEP-niveau</th><th>Ontwikkelscore</th></tr></thead><tbody>
+   <div class="kaart tabelwrap"><table class="ieptabel"><thead><tr><th>Leerling</th><th>Niveau in de app</th><th>Laatste toets</th><th>Toetsniveau</th><th>Ontwikkelscore</th></tr></thead><tbody>
    ${ll.map((l,i)=>{ const r=l.IEP&&l.IEP.moment===IEPS.moment?l.IEP:null; return `<tr><td><b>${esc(l.Naam)}</b><br><small class="zacht">${esc(l['Leerling-ID'])}</small></td><td>${l['Huidig niveau']||'–'}</td><td>${l.IEP?iepTekst(l.IEP)+' <small class="zacht">('+momentNaam(l.IEP.moment)+')</small>':'–'}</td>
-     <td><input id="iepN-${i}" list="iepLijst" value="${r?esc(r.niveau):''}" data-oud="${r?1:''}" style="width:150px" autocomplete="off" aria-label="IEP-niveau ${esc(l.Naam)}"></td><td><input id="iepS-${i}" type="number" min="0" max="150" value="${r&&r.score!==''?esc(r.score):''}" style="width:90px" aria-label="Ontwikkelscore ${esc(l.Naam)}"></td></tr>` }).join('')||'<tr><td colspan="5" class="zacht">Nog geen leerlingen in deze groep.</td></tr>'}
+     <td><input id="iepN-${i}" list="iepLijst" value="${r?esc(r.niveau):''}" data-oud="${r?1:''}" style="width:150px" autocomplete="off" aria-label="Toetsniveau ${esc(l.Naam)}"></td><td><input id="iepS-${i}" type="number" min="0" max="150" value="${r&&r.score!==''?esc(r.score):''}" style="width:90px" aria-label="Ontwikkelscore ${esc(l.Naam)}"></td></tr>` }).join('')||'<tr><td colspan="5" class="zacht">Nog geen leerlingen in deze groep.</td></tr>'}
    </tbody></table></div>
    <div class="voet" style="justify-content:flex-start"><button class="knop vol" id="iepOpslaan" onclick="iepOpslaan()">Opslaan</button><button class="knop zacht" onclick="go('docent')">Annuleren</button></div></div>`;
 };
@@ -8052,7 +8337,7 @@ function groeiPunten(){ const p=[];
   if(S.niv) p.push({t:Math.max(S.upd||0,...p.map(x=>x.t)),y:groeiNu(),s:'Nu: Niveau '+S.niv+', '+nivB(S.niv)+'% af'});
   return p.sort((a,b)=>a.t-b.t) }
 function voortgangSvg(app,iep){
-  const ip=(iep||[]).filter(r=>(r.onderdeel||'Rekenen')==='Rekenen'&&iepY(r.niveau)!=null&&momentTijd(r.moment)).map(r=>({t:momentTijd(r.moment),y:iepY(r.niveau),s:'IEP '+momentNaam(r.moment)+': '+r.niveau+(r.score!==''&&r.score!=null?' (ontwikkelscore '+r.score+')':'')}));
+  const ip=(iep||[]).filter(r=>(r.onderdeel||'Rekenen')==='Rekenen'&&iepY(r.niveau)!=null&&momentTijd(r.moment)).map(r=>({t:momentTijd(r.moment),y:iepY(r.niveau),s:'Toets '+momentNaam(r.moment)+': '+r.niveau+(r.score!==''&&r.score!=null?' (ontwikkelscore '+r.score+')':'')}));
   const alle=app.concat(ip); if(!alle.length) return '<p class="zacht klein">Nog geen gegevens: de grafiek verschijnt na de instaptoets.</p>';
   const W=680,H=270,L=118,R=14,T=12,B=34;
   let t0=Math.min(...alle.map(p=>p.t)), t1=Math.max(Date.now(),...alle.map(p=>p.t)); if(t1-t0<60*DAG) t0=t1-60*DAG;
@@ -8068,17 +8353,17 @@ function voortgangSvg(app,iep){
   const lijn=(p,k,vorm)=>p.length?`<polyline points="${p.map(q=>X(q.t).toFixed(1)+','+Y(q.y).toFixed(1)).join(' ')}" fill="none" stroke="${k}" stroke-width="2.5" stroke-linejoin="round"/>`+p.map(q=>{ const x=X(q.t).toFixed(1), y=Y(q.y).toFixed(1);
     return (vorm==='vierkant'?`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${k}">`:`<circle cx="${x}" cy="${y}" r="4.5" fill="${k}">`)+`<title>${esc(datumKort(q.t))}: ${esc(q.s)}</title>`+(vorm==='vierkant'?'</rect>':'</circle>') }).join(''):'';
   o+=lijn(app,'var(--acc)','rond')+lijn(ip,'var(--ink)','vierkant');
-  return `<svg class="vgrafiek" viewBox="0 0 ${W} ${H}" role="img" aria-label="Voortgangsgrafiek: niveau in de app${ip.length?' en IEP-resultaten':''} over de tijd">${o}</svg>
-   <div class="legenda"><span><i style="background:var(--acc)"></i>Rekenen op Niveau</span>${ip.length?'<span><i style="background:var(--ink)"></i>IEP rekenen (omgerekend)</span>':''}</div>`;
+  return `<svg class="vgrafiek" viewBox="0 0 ${W} ${H}" role="img" aria-label="Voortgangsgrafiek: niveau in de app${ip.length?' en toetsresultaten':''} over de tijd">${o}</svg>
+   <div class="legenda"><span><i style="background:var(--acc)"></i>Rekenen op Niveau</span>${ip.length?'<span><i style="background:var(--ink)"></i>Toets rekenen (omgerekend)</span>':''}</div>`;
 }
 function voortgangKaartHtml(j){
   const iep=(j.iep||[]).filter(r=>(r.onderdeel||'Rekenen')==='Rekenen'), laatst=iep[iep.length-1];
   return `<div class="kaart" style="margin:16px 0"><h3 class="kaartkop">Voortgangsgrafiek</h3>
-   <p class="klein zacht" style="margin:0 0 8px">Het niveau in de app over de tijd (een stap omhoog = een niveau verder). De IEP-resultaten staan erbij, omgerekend naar dezelfde schaal: 5a is halverwege groep 5, 5b eind groep 5 (= eind Niveau 3). Beweeg over een punt voor de details.</p>
+   <p class="klein zacht" style="margin:0 0 8px">Het niveau in de app over de tijd (een stap omhoog = een niveau verder). De toetsresultaten staan erbij, omgerekend naar dezelfde schaal: 5a is halverwege groep 5, 5b eind groep 5 (= eind Niveau 3). Beweeg over een punt voor de details.</p>
    ${voortgangSvg(groeiPunten(),iep)}
-   ${iep.length?`<div class="tabelwrap" style="margin-top:10px"><table><thead><tr><th>IEP rekenen</th>${iep.map(r=>`<th>${momentNaam(r.moment)}</th>`).join('')}</tr></thead><tbody><tr><td>Niveau</td>${iep.map(r=>`<td><b>${esc(r.niveau||'–')}</b></td>`).join('')}</tr><tr><td>Ontwikkelscore</td>${iep.map(r=>`<td>${r.score===''||r.score==null?'–':esc(r.score)}</td>`).join('')}</tr><tr><td>Past bij</td>${iep.map(r=>`<td>${iepNiv(r.niveau)?'Niveau '+iepNiv(r.niveau):'–'}</td>`).join('')}</tr></tbody></table></div>
-     ${laatst&&S.niv&&iepNiv(laatst.niveau)&&S.niv<iepNiv(laatst.niveau)?`<p class="klein" style="margin-bottom:0"><b>Let op:</b> deze leerling oefent in de app op Niveau ${S.niv}, maar het laatste IEP-resultaat (${esc(laatst.niveau)}) past bij Niveau ${iepNiv(laatst.niveau)}. Bekijk of de leerling te laag zit of in de app nog gaten dicht.</p>`:''}`
-    :'<p class="klein zacht" style="margin-bottom:0">Nog geen IEP-resultaten. Voer ze in via <b>IEP</b> in het klassenoverzicht.</p>'}</div>`;
+   ${iep.length?`<div class="tabelwrap" style="margin-top:10px"><table><thead><tr><th>Toets rekenen</th>${iep.map(r=>`<th>${momentNaam(r.moment)}</th>`).join('')}</tr></thead><tbody><tr><td>Niveau</td>${iep.map(r=>`<td><b>${esc(r.niveau||'–')}</b></td>`).join('')}</tr><tr><td>Ontwikkelscore</td>${iep.map(r=>`<td>${r.score===''||r.score==null?'–':esc(r.score)}</td>`).join('')}</tr><tr><td>Past bij</td>${iep.map(r=>`<td>${iepNiv(r.niveau)?'Niveau '+iepNiv(r.niveau):'–'}</td>`).join('')}</tr></tbody></table></div>
+     ${laatst&&S.niv&&iepNiv(laatst.niveau)&&S.niv<iepNiv(laatst.niveau)?`<p class="klein" style="margin-bottom:0"><b>Let op:</b> deze leerling oefent in de app op Niveau ${S.niv}, maar het laatste toetsresultaat (${esc(laatst.niveau)}) past bij Niveau ${iepNiv(laatst.niveau)}. Bekijk of de leerling te laag zit of in de app nog gaten dicht.</p>`:''}`
+    :'<p class="klein zacht" style="margin-bottom:0">Nog geen toetsresultaten. Voer ze in via <b>Toetsresultaten</b> in het klassenoverzicht.</p>'}</div>`;
 }
 
 // ---------- werkbladen ----------
@@ -8149,15 +8434,15 @@ SCHERMEN.werkbladen=function(){
   // de bladen zelf
   let bladen='', antw=[];
   if(WB.modus==='groep'&&!WB.enkel){ const b=wbBlad(WB.klas,`Oefenblad voor de groep (${lijst.length} leerlingen)`,wbGroepDoelen(lijst,WB.doelen)); bladen=b.html; antw.push({wie:WB.klas,doelen:wbGroepDoelen(lijst,WB.doelen),a:b.antw}) }
-  else lijst.forEach(x=>{ const doelen=wbDoelen(x,WB.doelen); const b=wbBlad(x.naam,x.klas+(x.niv?' · Niveau '+x.niv:'')+(x.iep&&x.iep.niveau?' · IEP '+x.iep.niveau:''),doelen); bladen+=b.html; antw.push({wie:x.naam,doelen,a:b.antw}) });
+  else lijst.forEach(x=>{ const doelen=wbDoelen(x,WB.doelen); const b=wbBlad(x.naam,x.klas+(x.niv?' · Niveau '+x.niv:'')+(x.iep&&x.iep.niveau?' · toets '+x.iep.niveau:''),doelen); bladen+=b.html; antw.push({wie:x.naam,doelen,a:b.antw}) });
   const antwBlad=WB.antw&&antw.length?`<section class="werkblad wb-antwoorden"><div class="wb-kop"><div><b>Rekenen op <span>Niveau</span></b><small>Antwoorden</small></div><div class="wb-wie"><b>Voor de leerkracht</b><br><small>${esc(WB.klas)} · ${new Date().toLocaleDateString('nl-NL')}</small></div></div>
     ${antw.map(x=>`<div class="wb-antw"><b>${esc(x.wie)}</b> <small class="zacht">${x.doelen.map(dl=>esc(LD[dl.id].naam)+' ('+(dl.soort==='groep'?dl.wie+' leerl.':WB_REDEN[dl.soort])+')').join(' · ')}</small><br>${x.a.map(esc).join(' &nbsp; ')}</div>`).join('')}</section>`:'';
   return `<div class="wrap geenprint">${kop}${kies}
    <div class="kaart" style="margin:14px 0"><p style="margin-top:0">${WB.enkel?'Een werkblad met de onderdelen waar deze leerling op vastloopt':'Werkbladen met de onderdelen waar leerlingen op vastlopen'}: eerst de fouten waarbij ze zeker waren van hun antwoord, dan andere open fouten, dan leerdoelen die nog niet goed gaan. Is dat te weinig, dan vult de app aan met leerdoelen van het niveau. Elke keer dat je dit scherm opent, krijg je nieuwe getallen.</p>
     ${WB.enkel?'':`<div class="nivkeuze" style="margin:6px 0 10px"><button class="${WB.modus==='leerling'?'aan':''}" onclick="WB.modus='leerling';go('werkbladen')">Eigen werkblad per leerling</button><button class="${WB.modus==='groep'?'aan':''}" onclick="WB.modus='groep';go('werkbladen')">Eén werkblad voor de groep</button></div>`}
-    <div class="wb-opties">${opt('doelen',[1,2,3,4,5],WB.doelen,'Onderdelen per blad')}${opt('per',[2,3,4,6,8],WB.per,'Opgaven per onderdeel')}${vink('voorbeeld','Met uitgewerkt voorbeeld')}${vink('antw','Antwoordblad erbij')}${heeftIep?vink('opIep','Aanvullen op IEP-niveau'):''}</div>
+    <div class="wb-opties">${opt('doelen',[1,2,3,4,5],WB.doelen,'Onderdelen per blad')}${opt('per',[2,3,4,6,8],WB.per,'Opgaven per onderdeel')}${vink('voorbeeld','Met uitgewerkt voorbeeld')}${vink('antw','Antwoordblad erbij')}${heeftIep?vink('opIep','Aanvullen op toetsniveau'):''}</div>
     <div class="voet" style="justify-content:flex-start"><button class="knop vol" onclick="window.print()" ${lijst.length?'':'disabled'}>Afdrukken (${WB.modus==='groep'&&!WB.enkel?1:lijst.length} werkblad${(WB.modus==='groep'&&!WB.enkel?1:lijst.length)===1?'':'en'}${WB.antw?' + antwoorden':''})</button><button class="knop zacht" onclick="go('werkbladen')">Nieuwe getallen</button></div></div>
-   ${WB.enkel?'':`<h2 class="sectie">Waar lopen ze vast?</h2><div class="kaart tabelwrap"><table><thead><tr><th><input type="checkbox" aria-label="Iedereen" ${lijst.length===WB.data.length?'checked':''} onchange="WB.kies=new Set(this.checked?WB.data.map(x=>x.id):[]);go('werkbladen')"></th><th>Leerling</th><th>Niveau</th><th>IEP</th><th>Onderdelen op het werkblad</th></tr></thead><tbody>
+   ${WB.enkel?'':`<h2 class="sectie">Waar lopen ze vast?</h2><div class="kaart tabelwrap"><table><thead><tr><th><input type="checkbox" aria-label="Iedereen" ${lijst.length===WB.data.length?'checked':''} onchange="WB.kies=new Set(this.checked?WB.data.map(x=>x.id):[]);go('werkbladen')"></th><th>Leerling</th><th>Niveau</th><th>Toets</th><th>Onderdelen op het werkblad</th></tr></thead><tbody>
     ${WB.data.map(x=>`<tr><td><input type="checkbox" ${WB.kies.has(x.id)?'checked':''} aria-label="${esc(x.naam)}" onchange="WB.kies[this.checked?'add':'delete']('${esc(x.id)}');go('werkbladen')"></td><td><b>${esc(x.naam)}</b></td><td>${x.niv||'–'}</td><td>${iepTekst(x.iep)} ${iepVergelijk(x.niv,x.iep)}</td><td class="klein">${wbDoelen(x,WB.doelen).map(dl=>`<span class="chip ${dl.soort==='zeker'?'rood':dl.soort==='niveau'?'zacht':''}" title="${esc(WB_REDEN[dl.soort])}">${esc(LD[dl.id].naam)}</span>`).join(' ')||'<span class="zacht">nog geen gegevens</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="zacht">Nog geen leerlingen in deze groep.</td></tr>'}
    </tbody></table></div><p class="klein zacht">Rood = zeker van het antwoord, maar fout (hardnekkige denkfout). Grijs = aanvulling op niveau.</p>`}
    <h2 class="sectie">Voorbeeld van de afdruk</h2></div>
@@ -8372,7 +8657,7 @@ function maakToetsVolgensWijzer(e,bron){
 }
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=e.verdeling?maakToetsVolgensWijzer(e,'toets'):maakToetsItems(e.niveaus,e.n,'toets',e.rm);
-  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items,antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:zonderTweelingen(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiële cesuur)
@@ -8514,17 +8799,34 @@ SCHERMEN.films=function(){
     <p><button class="knop zacht" onclick="go('home')">Terug</button></p></div>${VOET()}`;
 };
 
-// ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere getallen) met rapportage =====
+// ===== Start- en eindmeting (intern: voormeting en nameting; zelfde opgavesoorten, andere getallen) met rapportage =====
 // De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,
 // met nieuwe getallen. Zo zijn de twee metingen vergelijkbaar. Geen feedback tijdens de meting, wel een tijdslimiet.
 const METING = {n:20, min:30, minDagen:28};
 const metingStaat = () => S.meting||{};
+// De sleutels blijven 'Voormeting' en 'Nameting' (zo staan ze in de opgeslagen gegevens en op de server);
+// in beeld heet het overal startmeting en eindmeting (één term, ook in de schoolpilot).
+const metingNaam = soort => soort==='Voormeting'?'Startmeting':soort==='Nameting'?'Eindmeting':soort;
+// Groep 3 en 4 (niveau 1-2) krijgen een kortere meting.
+const metingAantal = niv => niv<=2?12:METING.n;
+// Leerdoelen voor de startmeting; de eindmeting neemt precies dezelfde over. Plafond voorkomen: per domein komt één
+// opgave van één niveau hoger, zodat ook sterke leerlingen bij de eindmeting nog kunnen laten zien dat ze gegroeid zijn.
+function metingLeerdoelen(niv,doms,mag){
+  const k=Math.max(1,Math.round(metingAantal(niv)/doms.length)), lds=[];
+  doms.forEach(d=>{
+    const eigen=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&mag(x))), hoger=shuffle(LDS.filter(x=>x.niv===niv+1&&x.dom===d.id&&mag(x)));
+    const nh=hoger.length&&k>=3?1:0;
+    for(let i=0;i<k-nh&&eigen.length;i++) lds.push(eigen[i%eigen.length].id);
+    if(nh) lds.push(hoger[0].id);
+  });
+  return lds;
+}
 function startMeting(soort){
   const m=metingStaat(); let niv, lds;
-  if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
+  if(soort==='Voormeting'){ niv=S.niv; lds=metingLeerdoelen(niv,DOMEINEN,x=>x.antw||x.opties) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:metingNaam(soort)+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(zonderTweelingen(items)),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){
@@ -8535,37 +8837,40 @@ function metingKlaar(t){
 SCHERMEN.meting=function(){
   const m=metingStaat(), dagen=m.voor?Math.floor((Date.now()-m.voor.tijd)/864e5):0;
   const rij=(x,l)=>x?`<div class="minirij"><span>${l}</span>${balk(x.totaal,'var(--knop)')}<b>${x.totaal}%</b></div>`:'';
-  return `<div class="wrap smal"><div class="top"><h1>Voor- en nameting</h1></div>
-   <div class="kaart"><p style="margin-top:0">Met een voormeting en later een nameting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${METING.n} opgaven van dezelfde soort (met andere getallen) en duren maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
-    ${rij(m.voor,'Voormeting')}${rij(m.na,'Nameting')}
+  return `<div class="wrap smal"><div class="top"><h1>Start- en eindmeting</h1></div>
+   <div class="kaart"><p style="margin-top:0">Met een startmeting en later een eindmeting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${metingAantal(m.voor?m.voor.niv:S.niv)} opgaven van dezelfde soort (met andere getallen) en duren maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
+    ${rij(m.voor,'Startmeting')}${rij(m.na,'Eindmeting')}
     ${m.voor&&m.na?`<p><b>${m.na.totaal-m.voor.totaal>=0?'+':''}${m.na.totaal-m.voor.totaal} procentpunt</b> ${m.na.totaal>m.voor.totaal?'vooruit. Goed gedaan!':m.na.totaal===m.voor.totaal?'gelijk gebleven.':'achteruit. Bespreek dit met je docent.'}</p>`:''}
     <div class="voet" style="justify-content:flex-start">
-     ${S.pilot?(m.na?'':`<p class="zacht klein" style="margin:0 12px 0 0">De eindmeting komt vanzelf als je leerkracht hem openzet.</p>`):!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start voormeting (niveau ${S.niv})</button>`:
-       `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De voormeting is pas ${dagen} dagen geleden. Een nameting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start nameting (niveau ${m.voor.niv})</button>`}
+     ${S.pilot?(m.na?'':`<p class="zacht klein" style="margin:0 12px 0 0">De eindmeting komt vanzelf als je leerkracht hem openzet.</p>`):!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start startmeting (niveau ${S.niv})</button>`:
+       `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De startmeting is pas ${dagen} dagen geleden. Een eindmeting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start eindmeting (niveau ${m.voor.niv})</button>`}
      <button class="knop zacht" onclick="go('oefentoets')">Terug</button></div>
-    ${m.voor?`<p class="zacht klein">Voormeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
+    ${m.voor?`<p class="zacht klein">Startmeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
 };
 // link vanaf het oefentoetsscherm
 const _oefentoetsScherm=SCHERMEN.oefentoets;
-SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Effectmeting</span><h2 style="margin:6px 0">Voor- en nameting</h2><p>Meet waar je nu staat, en kijk na een paar weken oefenen hoeveel je vooruit bent gegaan.</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="go('meting')">Naar de voor- en nameting</button></div></div></div>`) };
+SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Groei meten</span><h2 style="margin:6px 0">Start- en eindmeting</h2><p>Meet waar je nu staat, en kijk na een paar weken oefenen hoeveel je vooruit bent gegaan.</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="go('meting')">Naar de start- en eindmeting</button></div></div></div>`) };
 
 // ----- docent: rapportage -----
 async function docEffect(){
   if(DOC.data&&DOC.data.lokaal){ melding('De rapportage werkt alleen met de server.'); return }
   try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
 }
+const METING_WEINIG = 15;   // onder zoveel leerlingen met beide metingen: voorzichtig met de groeimaat
 SCHERMEN.docentEffect=function(){
   const e=DOC.effect||{leerlingen:[]}, s=e.stat; const f=x=>x==null?"–":nl(Math.round(x*10)/10);
-  const oordeel=d=>d==null?'':d>=.8?'groot effect':d>=.5?'middelgroot effect':d>=.2?'klein effect':'geen aantoonbaar effect';
-  return `<div class="wrap"><div class="top"><h1>Effectmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
-   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met voor- én nameting</span><b>${s.n}</b></div><div><span>Gemiddeld bij voormeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Effectgrootte (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
-    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Effectgrootte d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b> (gemiddelde winst gedeeld door de spreiding van de voormeting; vanaf 0,2 klein, 0,5 middelgroot, 0,8 groot). Ter vergelijking: een jaar gewoon rekenonderwijs levert vaak al een effect van rond de 0,4 op, dus een groei is pas bijzonder als hij daar duidelijk boven ligt.`:''}</p>
-    <p class="zacht klein">Let op: zonder vergelijkingsgroep laat dit de groei zien, niet alleen het effect van de app. Ook het opnieuw maken van dezelfde soort opgaven geeft al wat winst. Voor een pilot: laat een andere klas dezelfde metingen maken zonder de app, of vergelijk met de groei van vorig jaar.</p>`:'<p class="zacht">Nog geen leerlingen met zowel een voor- als een nameting.</p>'}</div>
-   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Voormeting</th><th>Nameting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
+  const oordeel=d=>d==null?'':d>=.8?'grote groei':d>=.5?'duidelijke groei':d>=.2?'kleine groei':'nauwelijks groei';
+  // Kleine groepen: de groeimaat schommelt sterk, dus voorzichtig formuleren (zelfde grens als het kwaliteitsdashboard).
+  const weinig=s&&s.n<METING_WEINIG;
+  return `<div class="wrap"><div class="top"><h1>Groei: start- en eindmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
+   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met start- én eindmeting</span><b>${s.n}</b></div><div><span>Gemiddeld bij startmeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Groeimaat (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
+    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Groeimaat d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b>${weinig?' (nog weinig leerlingen: dit getal kan sterk schommelen, wees voorzichtig)':''}. De groeimaat is de gemiddelde winst gedeeld door de spreiding bij de startmeting; vanaf 0,2 klein, 0,5 duidelijk, 0,8 groot. Ter vergelijking: een jaar gewoon rekenonderwijs geeft vaak al een groei van rond de 0,4.`:''}</p>
+    <div class="kaart" style="margin-top:10px;border-left:4px solid #B4570F"><b>Wat dit wel en niet zegt</b><p class="klein" style="margin:6px 0 0">Dit is de groei tussen twee metingen. Er is geen vergelijkingsgroep, dus het is geen bewijs dat de app die groei veroorzaakt. Ook gewone lessen, ouder worden en het opnieuw maken van dezelfde soort opgaven geven groei. Wilt u meer weten, vergelijk dan met de groei van vorig jaar of met een groep die de app niet gebruikt.</p></div>`:'<p class="zacht">Nog geen leerlingen met zowel een start- als een eindmeting.</p>'}</div>
+   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Startmeting</th><th>Eindmeting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
 };
 function exportEffect(){
-  const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Voormeting %','Datum voor','Nameting %','Datum na','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
-  const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='effectmeting.csv'; a.click();
+  const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Startmeting %','Datum start','Eindmeting %','Datum eind','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
+  const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='groei-start-eindmeting.csv'; a.click();
 }
 // ===== Schoolpilot: meting voor en na, anoniem per groep (kwaliteitsdashboard, onderdeel Effect) =====
 // Na de instaptoets maakt elke pilotleerling één keer de startmeting (= voormeting), aan het begin van de VOLGENDE sessie:
@@ -8596,9 +8901,9 @@ SCHERMEN.pilotMeting=function(){
   const soort=pilotMetingNodig()||'Voormeting', start=soort==='Voormeting';
   return `<div class="wrap smal"><div class="top"><h1>${start?'Startmeting':'Eindmeting'}</h1></div>
    <div class="kaart"><p style="margin-top:0">${start
-     ?'Voordat je gaat oefenen, maak je één keer de startmeting. Zo kunnen we later zien hoeveel je groeit.'
+     ?'Laat zien wat je al kunt! Voordat je gaat oefenen, maak je één keer de startmeting. Het is geen toets en je krijgt geen cijfer. Zo kunnen we later zien hoeveel je groeit.'
      :'Je hebt een tijd geoefend. Maak nu de eindmeting. Dan zie je hoeveel je vooruit bent gegaan.'}</p>
-    <ul><li>${METING.n} opgaven, maximaal ${Math.round(METING.min*(extraTijd()?1.5:1))} minuten.</li><li>Je krijgt geen uitleg tussendoor. Doe gewoon je best.</li><li>Weet je iets niet? Dat is niet erg. Kies dan wat je denkt.</li></ul>
+    <ul><li>${metingAantal(start?S.niv:(metingStaat().voor||{}).niv||S.niv)} opgaven. Je hebt genoeg tijd.</li><li>Je krijgt geen uitleg tussendoor. Doe gewoon je best.</li><li>Weet je iets niet? Dat is niet erg. Kies dan wat je denkt.</li></ul>
     <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startPilotMeting('${soort}')">Start de ${start?'startmeting':'eindmeting'}</button></div></div></div>`;
 };
 function startPilotMeting(soort){ startMeting(soort) }
@@ -8770,11 +9075,17 @@ const VP = {
   ],
   niveaus: 'Twaalf niveaus, van de eerste sommen in groep 3 tot het eindniveau van 6 vwo. Uw kind begint op het niveau dat past, niet op het niveau van de klas.'
 };
-// De vier vakken, in dezelfde volgorde en met dezelfde tekst als op op-niveau.nl
+// Alle tien vakken, in dezelfde volgorde en met dezelfde tekst als op op-niveau.nl
 const VP_VAKKEN = [
   ['rekenen', 'Rekenen op Niveau', 'Groep 3 tot en met 6 vwo', 'Getallen, verhoudingen, meten en meetkunde, verbanden.', 'https://rekenenopniveau.nl/'],
   ['taal', 'Taal op Niveau', 'Groep 3 tot en met 6 vwo', 'Lezen, woordenschat, spelling en grammatica, met voorleesknop.', 'https://taal-op-niveau.nl/'],
   ['topo', 'Topo op Niveau', 'Groep 4 tot en met de brugklas', 'Nederland, Europa en de wereld op een echte kaart.', 'https://topoopniveau.nl/'],
+  ['engels', 'Engels op Niveau', 'Groep 3 tot en met 6 vwo', 'Woorden, grammatica, lezen en luisteren, met een Britse voorleesstem.', 'https://engelsopniveau.nl/'],
+  ['lezen', 'Begrijpend Lezen op Niveau', 'Groep 3 tot en met 6 vwo', 'Teksten begrijpen met vaste leesstrategieën, stap voor stap.', 'https://op-niveau.nl/begrijpend-lezen/uitleg/'],
+  ['natuur', 'Natuur & Techniek op Niveau', 'Groep 3 tot en met klas 3', 'Planten, dieren, het lichaam, techniek en proefjes om zelf te doen.', 'https://natuurentechniekopniveau.nl/'],
+  ['burgerschap', 'Burgerschap op Niveau', 'Groep 3 tot en met 6 vwo', 'Samenleven, democratie, rechten en mediawijsheid.', 'https://burgerschapopniveau.nl/'],
+  ['geschiedenis', 'Geschiedenis op Niveau', 'Groep 5 tot en met klas 3', 'De tien tijdvakken en de canon, met tijdlijnen en bronnen.', 'https://geschiedenisopniveau.nl/'],
+  ['verkeer', 'Verkeer op Niveau', 'Groep 3 tot en met klas 4', 'Borden, voorrang en veilig fietsen, tot verkeersexamen en brommertheorie.', 'https://verkeeropniveau.nl/'],
   ['typen', 'Typen op Niveau', 'Groep 5 tot volwassen', 'Blind typen met tien vingers, tot het typdiploma.', 'https://typenopniveau.nl/']
 ];
 // Vier vaste kaarten "Zo werkt het" (koppen en iconen zijn in elk vak gelijk)

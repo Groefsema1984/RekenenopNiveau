@@ -747,6 +747,7 @@ async function codeActie(ctx, d) {
     case 'kwaliteit':    if (docent) break; return kwaliteit(ctx, s);
     case 'ijkmomenten':  if (docent) break; return zetIjkmomenten(ctx, s, d);
     case 'export':       if (docent) break; return exporteer(ctx, d);
+    case 'kwaliteitscode_vervangen': if (docent) break; return kwaliteitscodeVervangen(ctx, s, d);
     case 'klasinstelling': if (!docent) break; return klasinstelling(ctx, d);
     case 'codes':        if (!docent) break; return codesVanKlas(ctx, s);
     case 'extracode':    if (!docent) break; return extraLeerling(ctx, s);
@@ -754,6 +755,14 @@ async function codeActie(ctx, d) {
     case 'wis':          if (!docent) break; return wisLeerling(ctx, d);
   }
   throw new Fout(docent ? 'Dit kan niet met een docentcode.' : 'Met de kwaliteitscode kunt u alleen kijken, niet wijzigen.', 403);
+}
+// Noodknop voor de schoolleiding: is de kwaliteitscode uitgelekt, dan maakt de directie zelf een nieuwe.
+// De oude werkt direct niet meer. De nieuwe staat alleen in dit antwoord (in de database alleen de hash).
+async function kwaliteitscodeVervangen(ctx, s, d) {
+  if (d.bevestig !== 'VERVANG') throw new Fout('Bevestig dat u de kwaliteitscode wilt vervangen.');
+  const code = await ctx.deps.db.tx(async q => { await q("delete from prive.school_codes where school_id = $1 and soort = 'kwaliteit'", [s.id]); return nieuweSchoolcode(q, ctx.deps.rnd, s.id, 'kwaliteit', null, s.prefix); });
+  await logS(ctx.q, s.id, null, 'kwaliteitscode_vernieuwd', { door: 'schoolleiding' });
+  return { kwaliteitscode: code };
 }
 // Leerlingdossier voor de leerkracht: per leerling(nummer) alle vakken naast elkaar, uit de kleine samenvatting per vak.
 // Docentcode: alleen de eigen groep. Kwaliteitscode: alle groepen van de school. Geen namen (die staan niet op de server).
