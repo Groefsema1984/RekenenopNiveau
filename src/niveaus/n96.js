@@ -36,14 +36,14 @@ L({id:'X3.wisselgeld',niv:3,dom:'M',sub:'tijd',naam:'Contextopgave: wisselgeld b
   anders:v=>`Tel op vanaf ${eur(v.a+v.b,true)} tot ${eur(v.g)}. Hoeveel moet je erbij doen?`
 });
 L({id:'X3.film',niv:3,dom:'M',sub:'tijd',naam:'Contextopgave: welke film duurt langer?',ctx:true,
-  uitleg:'Reken eerst uit hoe lang elke film duurt. Een uur is 60 minuten, een half uur 30. Haal daarna de korte film van de lange af.',
-  gen(r){ const [fa,fb]=r.shuffle(['De Draak','Ruimtereis','Het Bos','Piratenschip']).slice(0,2); let da,db; do{ da=r.pick([90,120,150]); db=r.pick([60,90,120]) }while(da<=db);
+  uitleg:'Reken eerst uit hoe lang elke film duurt. Een uur is 60 minuten, een half uur 30, een kwartier 15. Haal daarna de korte film van de lange af.',
+  gen(r){ const [fa,fb]=r.shuffle(['De Draak','Ruimtereis','Het Bos','Piratenschip']).slice(0,2); let da,db; do{ da=r.pick([90,105,120,135,150]); db=r.pick([60,75,90,105]) }while(da<=db||da-db===90);
     const ba=r.pick([13,14])*60+r.pick([0,30]), bb=r.pick([15,16])*60+r.pick([0,30]); return {fa,fb,da,db,ba,bb,eerst:r.ja()} },
   vraag:v=>{ const rij=[[v.fa,tijdStr(v.ba),tijdStr(v.ba+v.da)],[v.fb,tijdStr(v.bb),tijdStr(v.bb+v.db)]]; return `${bron('🎬 Bioscoop',bronTabel(['Film','Begint','Klaar'],v.eerst?rij:rij.reverse()))}Hoeveel minuten duurt ${v.fa} langer dan ${v.fb}?` },
   antw:v=>v.da-v.db, eenheid:'minuten',
   stappen:v=>[st(`${v.fa}: van ${tijdStr(v.ba)} tot ${tijdStr(v.ba+v.da)} is ${v.da} minuten`,v.da),st(`${v.fb}: van ${tijdStr(v.bb)} tot ${tijdStr(v.bb+v.db)} is ${v.db} minuten`,v.db),st(`${v.da} − ${v.db} = ${v.da-v.db}`,v.da-v.db)],
   fouten:v=>[[v.da,`Zo lang duurt ${v.fa} in totaal. De vraag is hoeveel langer.`],[v.da+v.db,'Je telde de films bij elkaar op. Haal de korte van de lange af.'],[(v.da-v.db)/60*100,'Een uur heeft 60 minuten, niet 100.'],[v.db,`Zo lang duurt ${v.fb}. De vraag is het verschil.`]],
-  anders:v=>`Tel bij elke film in stappen van een half uur. Vergelijk dan de twee tijden.`
+  anders:v=>`Tel bij elke film in stappen van een kwartier. Vergelijk dan de twee tijden.`
 });
 L({id:'X3.pizza',niv:3,dom:'G',sub:'breuken',naam:'Contextopgave: stukken pizza',ctx:true,
   uitleg:'Verdeel de stukken in gelijke groepjes. Bij een kwart maak je 4 groepjes, bij de helft 2.',

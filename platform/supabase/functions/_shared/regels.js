@@ -65,8 +65,8 @@ export const AANKOPEN = {
   typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 },
 };
 // Cadeau (Sander 11-12): een jaar Compleet voor één kind, eenmalig betaald door iemand zonder account.
-// De code is zo lang in te wisselen als `geldigMaanden`; daarna loopt het cadeau `maanden` vanaf het inwisselen. Nooit automatisch verlengd.
-export const CADEAU = { naam: 'Cadeau: een jaar Compleet op Niveau', pakket: 'compleet', bedrag: '49.00', maanden: 12, geldigMaanden: 12, kinderen: 1, bedenktijdDagen: 14 };
+// De code is zo lang in te wisselen als `geldigMaanden` (wettelijk minimaal 2 jaar voor cadeaubonnen, art. 6:236 BW); daarna loopt het cadeau `maanden` vanaf het inwisselen. Nooit automatisch verlengd.
+export const CADEAU = { naam: 'Cadeau: een jaar Compleet op Niveau', pakket: 'compleet', bedrag: '49.00', maanden: 12, geldigMaanden: 24, kinderen: 1, bedenktijdDagen: 14 };
 // cadeaucode van 12 tekens (3 groepjes van 4) uit een hmac in hex: dezelfde invoer geeft altijd dezelfde code
 export function cadeaucodeUit(hex) {
   let s = '';

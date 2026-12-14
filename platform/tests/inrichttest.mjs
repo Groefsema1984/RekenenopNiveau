@@ -2,6 +2,7 @@
 import { maakDb } from './testdb.mjs';
 import { schoolHandler } from '../supabase/functions/_shared/school.js';
 import { maakInrichting } from '../tools/school-inrichten.mjs';
+import { maakGroepen } from '../tools/groep-toevoegen.mjs';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -31,5 +32,22 @@ ok(dubbel, 'tweede keer inrichten met dezelfde schoolletters stopt');
 ok((await q('select count(*)::int n from public.leerlingen'))[0].n === 90, 'en verandert dan niets');
 let fout = false; try { await maakInrichting({ ...opties, groepen: 'Kleuters' }); } catch { fout = true; }
 ok(fout, 'groep zonder groepsnummer wordt geweigerd');
+// groep toevoegen aan een bestaande school (plusgroep)
+const plus = await maakGroepen({ prefix: 'tu', groepen: 'Plusgroep 1S groep 7-8', aantal: 20 });
+ok(!/[A-Z]{2}-[A-Z0-9]{5}-[A-Z0-9]{5}/.test(plus.sql), 'groep toevoegen: SQL zonder codes');
+await pg.exec(plus.sql);
+ok((await q('select count(*)::int n from public.leerlingen'))[0].n === 110, 'groep toevoegen: 20 kaartjes erbij');
+ok((await q("select groep from public.klassen where naam = 'Plusgroep 1S groep 7-8'"))[0].groep === 'groep 7', 'groep toevoegen: leerjaar uit de naam');
+r = await roep({ actie: 'activeer', code: plus.codes.groepen[0].leerlingen[2].code });
+ok(r.ok && r.nr === 3, 'groep toevoegen: kaartje nr 3 logt in');
+r = await roep({ actie: 'overzicht', docentcode: plus.codes.groepen[0].docentcode });
+ok(r.ok && r.klassen.length === 1 && r.klassen[0] === 'Plusgroep 1S groep 7-8', 'groep toevoegen: eigen docentcode ziet alleen de plusgroep');
+r = await roep({ actie: 'overzicht', kwaliteitscode: codes.kwaliteitscode });
+ok(r.ok && r.klassen.length === 4, 'groep toevoegen: kwaliteitscode ziet de plusgroep ook');
+dubbel = false; try { await pg.exec((await maakGroepen({ prefix: 'tu', groepen: 'Plusgroep 1S groep 7-8', aantal: 20 })).sql); } catch { dubbel = true; await pg.exec('rollback'); }
+ok(dubbel, 'groep toevoegen: dezelfde groep twee keer stopt');
+let geen = false; try { await pg.exec((await maakGroepen({ prefix: 'zz', groepen: 'Groep 5', aantal: 5 })).sql); } catch { geen = true; await pg.exec('rollback'); }
+ok(geen, 'groep toevoegen: onbekende school stopt');
+ok((await q('select count(*)::int n from public.leerlingen'))[0].n === 110, 'groep toevoegen: na een fout niets veranderd');
 console.log(`\ninrichttest: ${goed} goed${fouten ? ', ' + fouten + ' fout' : ''}`);
 process.exit(fouten ? 1 : 0);
