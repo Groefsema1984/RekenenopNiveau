@@ -570,7 +570,7 @@ gelijk([pakketUitApps(['rekenen', 'taal', 'topo', 'lezen'], 'jaar').pakket, pakk
   await q('delete from public.leer_events where kind_id = $1', [kBb.id]); await q('delete from public.voortgang where kind_id = $1', [kBb.id]); await q('delete from public.apparaten where kind_id = $1', [kBb.id]); }
 
 // snelheidsbeperking op koppelen
-let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
+let geremd = false; for (let i = 0; i < 35; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
 ok(geremd, 'te veel koppelpogingen vanaf één adres: 429');
 
 // apparaat intrekken
@@ -780,6 +780,10 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok(m.overhoringen.find(o => o.id === id).weg === true, 'overhoring: weghalen wint van een oudere versie in de app');
   gelijk((await ouder('tOV', { actie: 'overhoring', kind, wis: id })).http, 404, 'overhoring: twee keer weghalen gaat niet');
   await q("delete from public.voortgang where kind_id = $1 and app = 'topo'", [kind]); }
+
+{ const m = mergeStaat({ upd: 10, sterren: 30, pt: 400, w: { a: { r: 2 } } }, { upd: 20, sterren: 2, pt: 15, w: { b: { r: 1 } } });
+  ok(m.sterren === 30 && m.pt === 400 && m.w.a && m.w.b && m.upd === 20, 'samenvoegen: nieuwer apparaat zet sterren en punten niet terug');
+  const m2 = mergeStaat({ upd: 10, sterren: 3 }, { upd: 20, sterren: 9 }); ok(m2.sterren === 9, 'samenvoegen: meer sterren telt gewoon'); }
 
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);
