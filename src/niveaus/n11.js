@@ -92,7 +92,7 @@ L({id:'V01.eerlijk',niv:1,dom:'V',sub:'vtabel',naam:'Eerlijk verdelen',
   vraag:v=>`Er zijn ${v.tot} ${v.m}. ${v.g} kinderen verdelen ze eerlijk. Hoeveel ${v.m} krijgt elk kind?`,
   fig:v=>FIG.stapel(v.tot,v.i),
   antw:v=>v.n,
-  stappen:v=>[st(`${v.tot} verdelen over ${v.g} kinderen`),st(`${v.g} × ${v.n} = ${v.tot}, dus ieder ${v.n}`,v.n)],
+  stappen:v=>[st(`${v.tot} verdelen over ${v.g} kinderen`),st(`${Array(v.g).fill(v.n).join(' + ')} = ${v.tot}, dus ieder ${v.n}`,v.n)],
   fouten:v=>[[v.tot-v.g,'Je trok het aantal kinderen eraf. Je moet verdelen.'],[v.g,'Dat is het aantal kinderen.'],[v.n+1,'Dan heb je niet genoeg voor iedereen. Tel nog eens.']],
   anders:v=>`Teken ${v.g} rondjes voor de kinderen. Zet om de beurt een streepje in elk rondje tot je ${v.tot} streepjes hebt.`
 });

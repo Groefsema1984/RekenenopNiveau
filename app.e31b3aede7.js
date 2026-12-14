@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '0cad9224b2';
+const BOUW = 'e31b3aede7';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1804,7 +1804,7 @@ L({id:'V01.eerlijk',niv:1,dom:'V',sub:'vtabel',naam:'Eerlijk verdelen',
   vraag:v=>`Er zijn ${v.tot} ${v.m}. ${v.g} kinderen verdelen ze eerlijk. Hoeveel ${v.m} krijgt elk kind?`,
   fig:v=>FIG.stapel(v.tot,v.i),
   antw:v=>v.n,
-  stappen:v=>[st(`${v.tot} verdelen over ${v.g} kinderen`),st(`${v.g} × ${v.n} = ${v.tot}, dus ieder ${v.n}`,v.n)],
+  stappen:v=>[st(`${v.tot} verdelen over ${v.g} kinderen`),st(`${Array(v.g).fill(v.n).join(' + ')} = ${v.tot}, dus ieder ${v.n}`,v.n)],
   fouten:v=>[[v.tot-v.g,'Je trok het aantal kinderen eraf. Je moet verdelen.'],[v.g,'Dat is het aantal kinderen.'],[v.n+1,'Dan heb je niet genoeg voor iedereen. Tel nog eens.']],
   anders:v=>`Teken ${v.g} rondjes voor de kinderen. Zet om de beurt een streepje in elk rondje tot je ${v.tot} streepjes hebt.`
 });
@@ -3000,7 +3000,7 @@ L({id:'G01.lijn20',niv:1,dom:'G',sub:'getalbegrip',naam:'De getallenlijn tot 20'
 });
 L({id:'M01.zwaar',niv:1,dom:'M',sub:'eenheden',naam:'Wegen: wat is zwaarder?',
   uitleg:'Op een weegschaal zakt de zware kant naar beneden. De lichte kant gaat omhoog.',
-  gen(r){ const ZWAAR=[['🍉','de meloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🪶','de veer'],['🎈','de ballon']];
+  gen(r){ const ZWAAR=[['🍉','de watermeloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🪶','de veer'],['🎈','de ballon']];
     const z=r.pick(ZWAAR), l=r.pick(LICHT), zl=r.ja(); return {l:zl?z:l,r:zl?l:z,zl,vraagZwaar:r.ja()} },
   vraag:v=>`Kijk naar de weegschaal. Wat is ${v.vraagZwaar?'zwaarder':'lichter'}?`,
   fig:v=>FIG.weegschaal(v.l[0],v.r[0],v.zl),
@@ -4944,7 +4944,7 @@ L({id:'X6.kamp',niv:6,dom:'G',sub:'bewerkingen',naam:'Contextopgave: wat kost he
   gen(r){ const k=r.int(24,32),p=r.int(38,72); return {k,p,t:k*p} },
   vraag:v=>`${kaart95('🏕️ Schoolkamp',[`Het kamp kost in totaal <b>${eur(v.t)}</b>.`,`Er gaan <b>${v.k} kinderen</b> mee.`,'Iedereen betaalt hetzelfde.'])}Hoeveel euro betaalt één kind?`,
   antw:v=>v.p, eenheid:'€',
-  stappen:v=>[st(`Schatten: ${eur(v.t)} : ${v.k} is ongeveer ${eur(Math.round(v.t/v.k/10)*10)}`,Math.round(v.t/v.k/10)*10,'€'),st(`Precies: ${v.k} × ${v.p} = ${v.t}, dus ${eur(v.t)} : ${v.k} = ${eur(v.p)}`,v.p)],
+  stappen:v=>[st(`Schatten: ${eur(v.t)} : ${v.k} is ongeveer ${eur(Math.round(v.t/v.k/10)*10)}`),st(`Precies: ${v.k} × ${v.p} = ${v.t}, dus ${eur(v.t)} : ${v.k} = ${eur(v.p)}`,v.p)],
   fouten:v=>[[v.t-v.k,'Je deed min. Het bedrag moet verdeeld worden.'],[v.p+1,`Controleer: ${v.k} × ${v.p+1} = ${v.k*(v.p+1)}. Dat is te veel.`],[v.p-1,`Controleer: ${v.k} × ${v.p-1} = ${v.k*(v.p-1)}. Dat is te weinig.`]],
   anders:v=>`Probeer: wat is ${v.k} × 50? Is dat te veel of te weinig? Pas je gok aan.`
 });
