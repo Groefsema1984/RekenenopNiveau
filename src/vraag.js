@@ -332,10 +332,14 @@ const antwTekstVrij=(x,e)=> e==='€'?eur(x):nl(x)+(e?(e==='%'?'%':' '+e):'');
 // Haal het getal na het laatste = of ≈ weg; staat er geen =, dan het laatste voorkomen van het getal.
 function leegStapTekst(s){
   const t=String(s[0]).replace(/\{\?\}|…|\.\.\./,''); if(typeof s[1]!=='number') return t;
-  const w=nl(s[1]).replace(/[.]/g,'\\.'), re=new RegExp('(^|[^\\d,.])('+w+'|'+w.replace(/\\\./g,'')+')(?![\\d]|,\\d)(?![\\s\\S]*(^|[^\\d,.])('+w+')(?![\\d]|,\\d))');
+  const x=s[1], kand=[...new Set([eur(x,true).slice(2),eur(x).slice(2),nl(x),x<1&&x>0?nl(rondaf(x*100,2))+' cent':null].filter(Boolean))].sort((a,b)=>b.length-a.length);
+  const w='('+kand.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')';
+  const re=new RegExp('(^|[^\\d,.])'+w+'(?![\\d]|,\\d)(?![\\s\\S]*(^|[^\\d,.])'+w+'(?![\\d]|,\\d))');
+  const leeg=u=>u.replace(re,'$1…');
   const i=Math.max(t.lastIndexOf('='),t.lastIndexOf('≈'));
-  if(i>=0){ const staart=t.slice(i+1); return (t.slice(0,i+1)+(re.test(staart)?staart.replace(re,'$1…'):' …')).replace('…,-','…') }
-  return re.test(t)?t.replace(re,'$1…').replace('…,-','…'):t;
+  if(i>=0){ const staart=t.slice(i+1); if(re.test(staart)) return t.slice(0,i+1)+leeg(staart);
+    if(!re.test(t)) return t.slice(0,i+1)+' …' }   // getal staat vóór het = (bijv. 6 × 2 = 12 met 2 in te vullen): dat getal weghalen
+  return re.test(t)?leeg(t):t;
 }
 function uitwerkingHtml(it){
   const ld=LD[it.ld]; if(it.vorm==='sab') return `<ol class="stappen klein">${(it.sab.goed||[]).map(s=>`<li>${s}</li>`).join('')}</ol>`;
