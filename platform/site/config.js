@@ -4,9 +4,11 @@ window.OPNIVEAU = {
   supabaseUrl: 'https://pgdnappzbdlukhtjpkhk.supabase.co',   // project Op Niveau (EU, Ierland)
   supabaseAnonKey: 'sb_publishable_YJh51gvIeYXdC2mkO5r-sA_Py5yhB4I',   // openbare publishable key
   // Programma's die de site laat zien (aanmelden, prijzen, portaal). Nog niet gelanceerde apps staan er niet in.
-  toon: ['rekenen', 'taal', 'topo', 'engels', 'lezen', 'natuur', 'burgerschap', 'compleet'],
+  toon: ['rekenen', 'taal', 'topo', 'engels', 'lezen', 'natuur', 'burgerschap', 'geschiedenis', 'verkeer', 'compleet'],
   // Vakken die gelanceerd zijn: alleen deze staan in het portaal en in de koppellink.
-  vakken: ['rekenen', 'taal', 'topo', 'typen', 'engels', 'lezen', 'natuur', 'burgerschap'],
+  vakken: ['rekenen', 'taal', 'topo', 'typen', 'engels', 'lezen', 'natuur', 'burgerschap', 'geschiedenis', 'verkeer'],
+  // cadeau-abonnement + agenda-herinnering in het portaal (op op-niveau.nl pas aan na akkoord Sander)
+  cadeau: true,
   apps: {
     rekenen: 'https://rekenenopniveau.nl/',
     taal: 'https://taal-op-niveau.nl/',

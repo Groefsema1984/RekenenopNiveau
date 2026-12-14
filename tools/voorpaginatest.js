@@ -13,7 +13,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   const blokken=await p.evaluate(()=>[...document.querySelectorAll('.vp .vpey')].map(e=>e.textContent.trim().toLowerCase()));
   ok(JSON.stringify(blokken)===JSON.stringify(['het filmpje','wat oefent uw kind?','zo werkt het','zo ziet het eruit','voor wie en welke niveaus?','aan de slag','ook op niveau']),'vaste opbouw van de vakpagina: '+blokken.join(' · '));
   ok(await p.locator('#filmpje video source[src$=".mp4"]').count()===1,'filmpje staat direct op de pagina');
-  ok(await p.locator('.vpzuskaart').count()===3,'de drie andere apps (ook Typen) staan onder Ook Op Niveau');
+  ok(await p.locator('.vpzuskaart').count()===9,'de negen andere vakken (ook Typen) staan onder Ook Op Niveau');
   ok(await p.locator('#hId').count()===0&&await p.locator('#wNaam').count()===0,'voorpagina toont geen inlogvelden');
   ok(await p.locator('.vpladder li').count()===12,'twaalf niveaus in beeld');
   const imgs=await p.evaluate(async()=>{ const r=[]; for(const i of document.querySelectorAll('.vpschermen img')) r.push((await fetch(i.src,{method:'HEAD'})).ok); return r });
@@ -24,7 +24,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(await p.locator('.vp a[href="https://op-niveau.nl/account.html"]').count()>=1&&!(await p.locator('.vp').innerText()).includes('Ouderportaal'),'knop Inloggen bij Aan de slag, nergens Ouderportaal');
   ok(await p.locator('.held a[href="https://op-niveau.nl/account.html?aanmelden=1"]').count()===1,'Probeer 7 dagen gratis gaat naar aanmelden op op-niveau.nl');
   const menu=await p.locator('.topnav .rij1 #opmenu').innerText();
-  ok(['De apps','Zo werkt het','Prijzen','Voor scholen'].every(x=>menu.includes(x))&&!menu.includes('Voor ouders'),'kop zoals op op-niveau.nl: De apps, Zo werkt het, Prijzen, Voor scholen');
+  ok(['De vakken','Zo werkt het','Prijzen','Voor scholen'].every(x=>menu.includes(x))&&!menu.includes('Voor ouders'),'kop zoals op op-niveau.nl: De vakken, Zo werkt het, Prijzen, Voor scholen');
   ok(await p.evaluate(()=>{ const r=e=>document.querySelector(e).getBoundingClientRect(); return Math.abs(r('#opmenu').top-r('.vpnavlink').top)<30 }),'menu staat op dezelfde regel als Inloggen');
   const voet=await p.locator('.voettekst').innerText();
   ok(/© 2026 Op Niveau/.test(voet)&&/Prijzen\s*Contact\s*Privacy\s*Voorwaarden/.test(voet),'voettekst zoals op-niveau.nl: © 2026 Op Niveau, Prijzen, Contact, Privacy, Voorwaarden');

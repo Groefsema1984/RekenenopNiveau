@@ -142,6 +142,9 @@ input[type=password],input[type=text]{font:inherit;font-size:18px;letter-spacing
 #uitlog{margin-left:6px}
 .kop .knop.zacht{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .kaart.eerlijk{border-left:4px solid #B4570F}
+.nieuwecode{font-family:monospace;font-size:22px;letter-spacing:.06em;margin:8px 0}
+.kaart.opvallend{border-left:4px solid #22B8A7;margin-bottom:16px}
+.kaart.opvallend ul{margin:6px 0 4px;padding-left:20px}
 .kaart.wisseintje{border-left:4px solid #B4570F;background:#FFF4E0;margin-bottom:16px}
 .kaart.wisseintje .knop{margin-left:8px}
 .bespreking h3{font-size:16px;margin:12px 0 4px}

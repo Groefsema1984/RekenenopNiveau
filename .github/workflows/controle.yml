@@ -60,7 +60,9 @@ jobs:
           node tools/afwisseltest.js
           node tools/denkvormentest.js
           node tools/noodremtest.js
+          node tools/tweelingtest.js 8765
           node tools/filmtest.js
+          node tools/afleidertest.js
           node tools/itemtest.js
           node tools/rapporttest.js
           node tools/kerndoelen-per-niveau.js --controle rekenen=.
@@ -83,6 +85,7 @@ jobs:
           node platform/tests/schoolcodetest.mjs
           node platform/tests/inrichttest.mjs
           node platform/tests/klaslijsttest.mjs
+          node platform/tests/ketentesttest.mjs
           node platform/tests/geenpersoonsgegevens.mjs
           node platform/tests/weekmailtest.mjs
           node platform/tests/terugbetaaltest.mjs

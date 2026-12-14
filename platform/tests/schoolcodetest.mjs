@@ -148,6 +148,16 @@ for (let i = 0; i < 101; i++) laatste = await roep({ actie: 'overzicht', docentc
 ok(laatste.http === 429, 'na 100 foute codes vanaf één adres: even wachten');
 ok((await roep({ actie: 'overzicht', docentcode: G6.docentcode }, { ipadres: '10.9.9.8' })).ok, 'ander adres kan gewoon inloggen');
 
+// ---------- schoolleiding vervangt zelf de kwaliteitscode (noodknop) ----------
+{ const nu = (await roep({ actie: 'codes_vernieuwen', school: SCHOOL }, { token: 'sander' })).kwaliteitscode;
+  ok((await roep({ actie: 'kwaliteitscode_vervangen', kwaliteitscode: nu })).http === 400, 'vervangen vraagt een bevestiging');
+  ok((await roep({ actie: 'kwaliteitscode_vervangen', docentcode: G5.docentcode, bevestig: 'VERVANG' })).http === 403, 'docentcode kan de kwaliteitscode niet vervangen');
+  const v = await roep({ actie: 'kwaliteitscode_vervangen', kwaliteitscode: nu, bevestig: 'VERVANG' });
+  ok(v.ok && /^KU-/.test(v.kwaliteitscode) && v.kwaliteitscode !== nu, 'schoolleiding krijgt een nieuwe kwaliteitscode');
+  ok((await roep({ actie: 'kwaliteit', kwaliteitscode: nu })).http === 403, 'oude kwaliteitscode werkt direct niet meer');
+  ok((await roep({ actie: 'kwaliteit', kwaliteitscode: v.kwaliteitscode })).ok, 'nieuwe kwaliteitscode werkt');
+  ok((await q("select count(*)::int n from prive.school_codes where soort = 'kwaliteit' and school_id = (select id from public.scholen where prefix = 'KU')"))[0].n === 1, 'er is steeds maar één kwaliteitscode'); }
+
 // ---------- wissen: het bestuur gaat mee als de laatste school weg is ----------
 await q("update public.scholen set wissen_op = current_date where naam = 'Kleine School'");
 await q('select prive.scholen_opruimen()');
