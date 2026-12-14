@@ -42,6 +42,7 @@ export const meldSql = p => `
     count(*) filter (where reden = 'onduidelijk')::int as r_onduidelijk,
     count(*) filter (where reden = 'taal')::int as r_taal,
     count(*) filter (where reden = 'werkt')::int as r_werkt,
+    count(*) filter (where reden in ('teken', 'uitleg', 'anders'))::int as r_anders,
     min(tijd) as eerste, max(tijd) as laatste
   from (
     select data->>'vc' as vc, data->>'sj' as sj, data->>'ld' as ld, data->>'niv' as niv, data->>'vraag' as vraag,

@@ -1608,7 +1608,7 @@ export function tellerHandler(deps) {
 // demo en zonder account. Anoniem: geen account, geen IP-adres (alleen tijdelijk in de rem), geen tekstveld. De app stuurt
 // alleen de vraag zoals hij die toonde en een vaste reden. Deze meldingen zetten nooit vanzelf een vraag uit; ze komen in
 // het maandrapport (meldSql). Gekoppelde apps sturen hun melding zoals altijd mee met de gewone opslag.
-export const MELDING = { REDENEN: ['antwoord', 'meer', 'taal', 'onduidelijk', 'werkt'], PER_ADRES: 30, ALLE: 1000, DAGEN_BEWAREN: 400 };
+export const MELDING = { REDENEN: ['antwoord', 'meer', 'taal', 'onduidelijk', 'werkt', 'teken', 'uitleg', 'anders'], PER_ADRES: 30, ALLE: 1000, DAGEN_BEWAREN: 400 };
 const kortTekst = (t, n) => { const s = String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); return s || null; };
 async function meldingAnoniem(deps, req, d) {
   const q = deps.db.q;

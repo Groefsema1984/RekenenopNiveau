@@ -8,7 +8,7 @@ create table if not exists prive.meldingen (
   sj     text check (length(sj) <= 120),
   ld     text check (length(ld) <= 60),
   niv    text check (length(niv) <= 10),
-  reden  text not null check (reden in ('antwoord', 'meer', 'taal', 'onduidelijk', 'werkt')),
+  reden  text not null check (reden in ('antwoord', 'meer', 'taal', 'onduidelijk', 'werkt', 'teken', 'uitleg', 'anders')),
   vraag  text check (length(vraag) <= 400),
   opties text check (length(opties) <= 400),
   tijd   timestamptz not null default now()
