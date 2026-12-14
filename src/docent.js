@@ -4,7 +4,8 @@
 function leerjaarTekst(niv,groep){
   const n=Math.floor(+niv); if(!(n>=1)) return '';
   const wat=n<=6?'niveau groep '+(n+2)+(n===5?' (richting 1F)':n===6?' (richting 1S)':''):n<=8?'vo-niveau (richting 2F)':'havo/vwo-niveau (richting 3F)';
-  const m=String(groep||'').match(/groep\s*([3-8])/i); let rel='';
+  // alleen bij een gewone groep ("groep 6", "groep 6B") vergelijken met het leerjaar; een plusgroep of gemengde groep ("Plusgroep 1S groep 7-8") niet
+  const m=String(groep||'').trim().match(/^groep\s*([3-8])[a-z]?$/i); let rel='';
   if(m){ const v=n-(+m[1]-2); rel=v>=1?'boven het leerjaar':v<=-1?'onder het leerjaar':'op het leerjaar'; }
   return 'Oefent op '+wat+(rel?' · '+rel:'');
 }
