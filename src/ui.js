@@ -467,6 +467,7 @@ function start(){
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
+  try{ const dk=new URLSearchParams(location.search).get('demoklas'); if(dk) return docentDemoKlas(dk); }catch(e){}
   if(gezinOpstart()) return;
   if(location.hash==='#installeren') return go('installeren');
   if(location.hash==='#school') window.VP_SCHOOLINLOG=true;

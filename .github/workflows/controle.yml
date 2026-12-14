@@ -68,6 +68,7 @@ jobs:
           node tools/kerndoelen-per-niveau.js --controle rekenen=.
           node tools/steuntest.js
           node tools/pilotapptest.js
+          node tools/demoklastest.js
           node tools/thematest.js
           node tools/kwaliteittest.js
           node tools/installtest.js

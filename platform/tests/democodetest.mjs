@@ -62,6 +62,16 @@ const t0 = tokensApp[0];
 const s = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staat: { niv: 3, upd: Date.now() } });
 ok(s.ok && s.toegang.ok, 'oefenen met de democode wordt opgeslagen zolang de code geldig is');
 
+// demoklas: met de democode ziet de schoolleider de proefleerlingen terug, genummerd en zonder namen
+{
+  const dk = await app('rekenen', { actie: 'demoklas', democode: r.democode });
+  ok(dk.ok && dk.klas === 'Demoklas' && dk.leerlingen.length === 1 && dk.leerlingen[0].nr === 1 && dk.leerlingen[0].staat.niv === 3, 'demoklas toont de proefleerling die oefende, met nummer');
+  ok(!/"naam"|"id"|token|code_hash|ouder/.test(JSON.stringify(dk.leerlingen)), 'demoklas geeft geen namen, tokens of accountgegevens');
+  const dt = await app('taal', { actie: 'demoklas', democode: r.democode });
+  ok(dt.ok && dt.leerlingen.length === 0, 'demoklas per vak: in Taal nog niets geoefend');
+  const fout = await app('rekenen', { actie: 'demoklas', democode: 'ABCD-EFGH' }, '10.6.6.6');
+  ok(!fout.ok && fout.http === 404, 'onbekende democode geeft geen demoklas'); }
+
 // lijst in beheer: geen codes, wel omschrijving en teller
 const l = await ouder('b2', { actie: 'beheer_democodes' });
 ok(l.ok && l.codes.length === 1 && l.codes[0].omschrijving === 'school A' && l.codes[0].gebruikt === 25 && !JSON.stringify(l).includes(r.democode), 'beheer ziet omschrijving en teller, niet de code');
@@ -102,6 +112,7 @@ const s2 = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staa
 ok(s2.ok && s2.toegang && s2.toegang.ok === false, 'na 30 dagen is de toegang dicht (geen coulance)');
 const k2 = await appF(new Request('https://x.supabase.co/functions/v1/app?app=rekenen', { method: 'POST', headers: { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain', 'x-forwarded-for': '10.3.3.3' }, body: JSON.stringify({ actie: 'koppel', code: r.democode }) }));
 ok(!(await k2.json()).ok, 'verlopen democode koppelt niet meer');
+ok(!(await app('rekenen', { actie: 'demoklas', democode: r.democode }, '10.5.5.5')).ok, 'verlopen democode geeft geen demoklas meer');
 const l2 = await ouder('b2', { actie: 'beheer_democodes' });
 ok(l2.ok && l2.gewist === 2 && l2.codes.length === 0, 'verlopen democodes zijn gewist');
 ok((await q('select count(*)::int n from public.kinderen'))[0].n === 0 && (await q('select count(*)::int n from public.voortgang'))[0].n === 0 && (await q('select count(*)::int n from auth.users where id not in ($1,$2)', [S, gewoon]))[0].n === 0, 'proefleerlingen, voortgang en demo-account zijn weg');
