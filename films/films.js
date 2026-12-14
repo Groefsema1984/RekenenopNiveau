@@ -1151,10 +1151,63 @@ const FILMS = [
   { zeg: 'Een veelgemaakte fout is de of het een voorzetsel noemen. De en het zijn lidwoorden.', doe: "bord(); tekst('f','de, het, een = lidwoord',640,200,52); tekst('g','op, in, onder = voorzetsel',640,320,52)" },
 ]},
 ];
+// Veelgemaakte fout per film (groep 6 en hoger), dubbelcheck-ronde 14-12
+const FOUTZIN = {
+'g6-breuken': ['Een veelgemaakte fout is teller en noemer omdraaien. De noemer staat onder en zegt in hoeveel stukken het geheel is verdeeld.', 'noemer = aantal stukken'],
+'g6-kommagetallen': ['Een veelgemaakte fout is denken dat nul komma tien meer is dan nul komma negen. Nul komma negen is negen tienden. Dat is meer.', '0,9 is meer dan 0,10'],
+'g6-cijferen-plus': ['Een veelgemaakte fout is het cijfer vergeten dat je onthoudt. Schrijf het klein boven de volgende kolom.', 'schrijf de 1 klein boven de kolom'],
+'g6-keer-splitsen': ['Een veelgemaakte fout is alleen het eerste deel keer doen. Doe beide delen keer, en tel ze daarna op.', '6 × 20 én 6 × 4'],
+'g7-procenten': ['Een veelgemaakte fout is denken dat tien procent altijd tien is. Tien procent van tweehonderd is twintig.', '10% van 200 = 20'],
+'g7-breuken-vergelijken': ['Een veelgemaakte fout is denken dat een grotere noemer een groter stuk is. Hoe groter de noemer, hoe kleiner de stukken.', 'grotere noemer = kleinere stukken'],
+'g7-delen-happen': ['Een veelgemaakte fout is vergeten om de happen op te tellen. Tien plus vier is het antwoord: veertien.', '10 + 4 = 14'],
+'g7-metriek': ['Een veelgemaakte fout is de verkeerde kant op rekenen. Ga je naar een kleinere maat, dan wordt het getal groter.', 'kleinere maat = groter getal'],
+'g8-verhoudingstabel': ['Een veelgemaakte fout is boven en onder iets anders doen. Wat je boven doet, doe je onder ook.', 'boven ÷ 2, dan onder ook ÷ 2'],
+'g8-procent-van': ['Een veelgemaakte fout is het procent als euro nemen. Twintig procent van vijftig euro is geen twintig euro, maar tien.', '20% is niet 20 euro'],
+'g8-komma-schuiven': ['Een veelgemaakte fout is alleen een nul erachter zetten. Twee komma vier keer tien is geen twee komma veertig, maar vierentwintig.', '2,4 × 10 = 24'],
+'t6-persoonsvorm': ['Een veelgemaakte fout is het eerste woord van de zin kiezen. Zet de zin in een andere tijd. Het woord dat verandert, is de persoonsvorm.', 'andere tijd: welk woord verandert?'],
+'t7-kofschip': ['Een veelgemaakte fout is naar het hele werkwoord kijken. Kijk alleen naar de laatste letter van de stam.', 'kijk naar de stam: fiets'],
+'t7-voltooid-deelwoord': ['Een veelgemaakte fout is schrijven wat je hoort. Aan het eind van geleerd hoor je een t, maar je schrijft een d.', 'je hoort een t, je schrijft: geleerd'],
+'t8-aanhalingstekens': ['Een veelgemaakte fout is de hoofdletter vergeten. Wat iemand zegt, begint altijd met een hoofdletter.', 'Mama roept: "Kom eten!"'],
+'g6-staafgrafiek': ['Een veelgemaakte fout is de hokjes tellen. Lees het getal langs de kant en kijk hoeveel één streepje is.', 'kijk hoeveel één streepje is'],
+'g6-schatten': ['Een veelgemaakte fout is toch precies uitrekenen. Bij schatten rond je eerst af en reken je met ronde getallen.', 'eerst afronden, dan rekenen'],
+'g7-negatieve-getallen': ['Een veelgemaakte fout is de verkeerde kant op tellen. Warmer is omhoog op de thermometer. Kouder is omlaag.', 'warmer = omhoog, kouder = omlaag'],
+'g7-gemiddelde': ['Een veelgemaakte fout is delen door het verkeerde getal. Je deelt door het aantal kinderen.', 'deel door het aantal: 4'],
+'g8-schaal': ['Een veelgemaakte fout is de nullen verkeerd tellen. Honderdduizend centimeter is duizend meter. Dat is één kilometer.', '100.000 cm = 1 km'],
+'g8-inhoud': ['Een veelgemaakte fout is denken dat anderhalve liter honderdvijftig milliliter is. Een liter is duizend milliliter, dus het is vijftienhonderd.', '1,5 liter = 1500 ml'],
+'b6-signaalwoorden': ['Een veelgemaakte fout is over het signaalwoord heen lezen. Stop bij woorden als maar, want en daarom. Ze vertellen hoe de zinnen bij elkaar horen.', 'maar · want · daarom'],
+'b6-hoofdgedachte': ['Een veelgemaakte fout is een leuk detail kiezen. De hoofdgedachte gaat over de hele tekst, niet over één zin.', 'de hele tekst, niet één zin'],
+'b8-tekstdoel': ['Een veelgemaakte fout is denken dat een tekst met feiten altijd informeert. Wil de schrijver dat jij iets doet of vindt? Dan is het doel overtuigen.', 'wil de schrijver dat je iets doet? overtuigen'],
+'n6-voedselketen': ['Een veelgemaakte fout is de pijl verkeerd lezen. De pijl wijst naar wie eet. Van het blad naar de rups: de rups eet het blad.', 'de pijl wijst naar wie eet'],
+'n7-dag-nacht': ['Een veelgemaakte fout is denken dat de zon om de aarde draait. De aarde draait om haar eigen as. Daardoor wordt het dag en nacht.', 'de aarde draait, niet de zon'],
+'n7-hart': ['Een veelgemaakte fout is denken dat het bloed maar één keer rondgaat. Het bloed komt steeds terug bij je hart en wordt weer rondgepompt.', 'het bloed gaat steeds rond'],
+'n8-geleiders': ['Een veelgemaakte fout is denken dat alles wat hard is, stroom doorlaat. Hout, plastic en glas zijn hard, maar het zijn isolatoren.', 'hard is nog geen geleider'],
+'gs6-middeleeuwen': ['Een veelgemaakte fout is denken dat er in de middeleeuwen niets veranderde. In duizend jaar veranderde er veel, bijvoorbeeld door de groei van de steden.', 'duizend jaar: er veranderde veel'],
+'gs6-gouden-eeuw': ['Een veelgemaakte fout is de zestiende eeuw zeggen, omdat het jaartal met zestien begint. Jaren die met zestien beginnen, horen bij de zeventiende eeuw.', '1600-1700 = zeventiende eeuw'],
+'gs7-fabrieken': ['Een veelgemaakte fout is denken dat iedereen het meteen beter kreeg. Veel mensen, ook kinderen, werkten lange dagen in de fabriek.', 'ook kinderen werkten in fabrieken'],
+'gs8-tweede-wereldoorlog': ['Een veelgemaakte fout is vier en vijf mei verwisselen. Op vier mei herdenken we. Op vijf mei vieren we de vrijheid.', '4 mei herdenken · 5 mei vieren'],
+'bs6-democratie': ['Een veelgemaakte fout is denken dat de grootste groep alles mag. In een democratie luister je ook naar de kleinere groep.', 'ook de kleinere groep telt mee'],
+'bs6-tweede-kamer': ['Een veelgemaakte fout is denken dat de minister-president alles alleen beslist. De Tweede Kamer controleert de regering.', 'de Kamer controleert de regering'],
+'bs7-grondwet': ['Een veelgemaakte fout is denken dat artikel één alleen voor volwassenen geldt. Het geldt voor iedereen in Nederland, ook voor kinderen.', 'artikel 1 geldt voor iedereen'],
+'bs7-kinderrechten': ['Een veelgemaakte fout is denken dat een kinderrecht iets is wat je graag wilt hebben. Een nieuwe telefoon is geen kinderrecht. Onderwijs wel.', 'onderwijs wel, een telefoon niet'],
+'bs8-nepnieuws': ['Een veelgemaakte fout is iets geloven omdat veel mensen het delen. Vaak gedeeld betekent nog niet dat het waar is.', 'vaak gedeeld is nog niet waar'],
+'bs8-verkiezingen': ['Een veelgemaakte fout is denken dat je op de minister-president stemt. Je stemt op een persoon van een partij, voor de Tweede Kamer.', 'je stemt voor de Tweede Kamer'],
+'e6-a-an': ['Een veelgemaakte fout is altijd a zeggen. Begint het woord met een klinker, zoals a, e, i, o of u? Dan wordt het an.', 'a, e, i, o, u: an'],
+'e6-to-be': ['Een veelgemaakte fout is bij hij het woord van jij gebruiken. Bij hij en zij hoort is.', 'he is · she is · you are'],
+'e7-he-plays': ['Een veelgemaakte fout is de s vergeten bij hij en zij. Bij één ander persoon komt er een s achter het werkwoord.', 'he plays · she plays'],
+'e8-vragen-do': ['Een veelgemaakte fout is de vraag beginnen met het werkwoord, zoals in het Nederlands. In het Engels begin je met het hulpwoordje.', 'Do you play …?'],
+'gs6-steden-staten': ['Een veelgemaakte fout is denken dat elke plaats met een muur een stad was. Een plaats werd pas een stad als ze stadsrechten kreeg.', 'stad = stadsrechten'],
+'gs6-ontdekkers-hervormers': ['Een veelgemaakte fout is denken dat de ontdekkers lege landen vonden. Daar woonden al mensen.', 'daar woonden al mensen'],
+'gs7-pruiken-revoluties': ['Een veelgemaakte fout is denken dat de Franse Revolutie in Nederland was. Ze begon in Frankrijk, maar had ook gevolgen voor Nederland.', 'Frankrijk, met gevolgen voor Nederland'],
+'gs8-televisie-computer': ['Een veelgemaakte fout is denken dat de Deltawerken voor de oorlog zijn gebouwd. Ze kwamen na de watersnood van negentienhonderddrieënvijftig.', 'Deltawerken: na 1953'],
+};
 // "Nu jij!": daarna een vaste denkzin en een rustige balk (groep 3-4 zes seconden, groep 5-8 vijf)
 const DENKZIN = 'Denk even na. Meer tijd nodig? Zet het filmpje op pauze.';
 const SLOT = 'Had jij het ook goed? Knap! Nog niet? Kijk het filmpje dan nog een keer.';
 FILMS.forEach(f => { const t = f.groep <= 4 ? 6 : 5;
+  const fz = FOUTZIN[f.id];
+  if (fz) { const st = { zeg: fz[0], doe: `bord(); tekst('fz',${JSON.stringify(fz[1])},640,280,46)` };
+    const i = f.stappen.findIndex(s => s.zeg === SLOT || /^Oefen dit/.test(s.zeg));
+    if (i < 0) f.stappen.push(st); else f.stappen.splice(i, 0, st); }
   if (f.oefen) f.stappen.push({ zeg: SLOT, doe: '' }, { zeg: 'Oefen dit in de app Op Niveau.', doe: 'einde()' });
   f.stappen = f.stappen.flatMap(s => s.denk ? [{ zeg: s.zeg, doe: s.doe }, { zeg: DENKZIN, doe: `denkbalk(${t})`, rust: t, stil: true }] : [s]); });
 if (typeof module !== 'undefined') module.exports = FILMS;

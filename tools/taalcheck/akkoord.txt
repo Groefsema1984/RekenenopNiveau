@@ -2,6 +2,7 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
 AN | an | Begint het woord met een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
+AN | an | Een veelgemaakte fout is altijd a zeggen. Begint het woord met een klinker, zoals a, e, i, o of u? Dan wordt het an.
 AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woordje an gebruikt.
 AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
 BETEKENT_HEEFT | is vindt | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
@@ -101,6 +102,7 @@ MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenr
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 25% naar 30%. Met hoeveel procent is het gestegen? Rond af op 1 decimaal.
 MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Kilometer, hectometer, decameter, meter, decimeter, centimeter, millimeter.
 MORFOLOGIK_RULE_NL_NL | my | He is my friend.
+MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Een veelgemaakte fout is denken dat de Deltawerken voor de oorlog zijn gebouwd. Ze kwamen na de watersnood van negentienhonderddrieënvijftig.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | In negentienhonderddrieënvijftig was de watersnood. Daarna werden de Deltawerken gebouwd om Nederland te beschermen tegen de zee.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Om Nederland te beschermen tegen de zee! Dat was na de watersnood van negentienhonderddrieënvijftig.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Voorbeeld: in negentienhonderddrieënvijftig braken de dijken door een zware storm en heel hoog water. Dat is de oorzaak.
@@ -121,6 +123,7 @@ MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door 
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+MORFOLOGIK_RULE_NL_NL | plays | he plays · she plays
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%).
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%). Oefen met een strook waarop het geheel staat.
@@ -136,6 +139,8 @@ MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Samen is dat tweehonderddrie
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d
 MORFOLOGIK_RULE_NL_NL | you | Do you like pizza?
+MORFOLOGIK_RULE_NL_NL | you | Do you play …?
+MORFOLOGIK_RULE_NL_NL | you | he is · she is · you are
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig.
@@ -175,6 +180,7 @@ T | t | Bij jij ook: jij wordt. Maar staat jij achter het werkwoord? Dan geen t:
 T | t | De hoeveelheid medicijn in je bloed is M = 200 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 6 uur? Rond af op 1 decimaal.
 T | t | De hoeveelheid medicijn in je bloed is M = 400 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 7 uur? Rond af op 1 decimaal.
 T | t | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
+T | t | Een veelgemaakte fout is schrijven wat je hoort. Aan het eind van geleerd hoor je een t, maar je schrijft een d.
 T | t | Eindigt het op een t of een d? Gebruik weer 't kofschip.
 T | t | Het aantal bacteriën is B = 50 × 1,2t, met t in uren. Hoeveel bacteriën zijn er na 4 uur? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 200 × 2t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
@@ -192,6 +198,7 @@ T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). La
 T | t | Stam en stam plus t
 T | t | Word! Jij staat achter het werkwoord. Dan komt er geen t bij.
 T | t | d of t aan het eind
+T | t | je hoort een t, je schrijft: geleerd
 T | t | woorden met d of t
 T2 | 't | De stam is verbrand. De d staat niet in 't kofschip, dus komt er de achter. Verbrand plus de is verbrandde.
 T2 | 't | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
