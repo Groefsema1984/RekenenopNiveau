@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '046209c2bc';
+const BOUW = '18214f6a30';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -892,7 +892,7 @@ function itemHtml(it){
     case 'faded1':
       h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${modelHtml(it)||vormModel(it)}</div>`+vraag+
         `<ol class="stappen">${it.stappen.map(s=>`<li>${s[0]}</li>`).join('')}</ol>`+contrastHtml(it)+
-        `<div class="checkvraag"><b>Checkvraag:</b> ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
+        `<div class="checkvraag"><b>Checkvraag</b> <span class="zacht klein">(mag, hoeft niet)</span>: ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
     case 'faded2':
       h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${s[0].replace(/\{\?\}|…|\.\.\./,'')}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
@@ -6282,7 +6282,7 @@ account(){
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
    <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
-   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetTafelkaart(!S.tafelkaart)">${S.tafelkaart?'Tafelkaart uitzetten':'Tafelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${steunKaart()}${installLink()}</div>`;
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetTafelkaart(!S.tafelkaart)">${S.tafelkaart?'Tafelkaart uitzetten':'Tafelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${steunKaart()}${installLink()}</div>`;
 },
 quiz(){ return quizHtml() },
 uitslag(p){ return p.html },
@@ -6320,7 +6320,8 @@ function quizHtml(){
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const rm = it.rm?`<button class="rmknop" onclick="toonRekenmachine()" title="Rekenmachine">🧮 Rekenmachine</button>`:`<span class="rmknop dicht" title="Rekenmachine niet toegestaan">🧮 Uit het hoofd of op kladpapier</span>`;
   const tk = tafelkaartKnop(it);
-  const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
+  const knoppen = it.vorm==='faded1' ? `<button class="knop" id="kVerder" onclick="voorbeeldVerder()">Ik snap het, verder →</button><button class="knop zacht" id="kCheck" onclick="indienen(null)">Controleer de checkvraag</button>`
+     : it.vorm==='v3' ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
      : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
   return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
    <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}${SES.soort==='oefen'?'<button class="rmknop" onclick="toonModel()" title="Strook of getallenlijn om het uit te denken">✏️ Model</button>':''}${rm}</div>
@@ -6398,6 +6399,17 @@ function indienen(zeker){
   onthoudBegin(it); verwerk(it,res);
   if(it.bron!=='spiegel'){ SES.res.push(res.goed); SES.recent.push(it.ld) }
   toonFeedback(it,res);
+}
+// Uitgewerkt voorbeeld (fase 1): de checkvraag is niet verplicht (platformadvies 12-12, V2). Een verplichte uitlegvraag bij
+// een uitgewerkt voorbeeld verkleint het effect bij rekenen (meta-analyse Barbieri e.a. 2023). Wie het voorbeeld snapt, gaat
+// meteen door naar de invulsom (fase 2). Geen beheersing erbij of eraf; x.vs telt hoe vaak het voorbeeld zonder checkvraag
+// werd afgerond (alleen een getal, om later te meten of dat uitmaakt voor fase 3).
+function voorbeeldVerder(){
+  if(!Q||Q.klaar||!Q.it||Q.it.vorm!=='faded1') return;
+  Q.klaar=true; const it=Q.it, x=Object.assign({},ldS(it.ld)); onthoudBegin(it);
+  x.tr=2; x.frij=0; x.vs=(x.vs||0)+1; x.l=x.u=Date.now(); S.ld[it.ld]=x; bewaar();
+  if(it.bron!=='spiegel'){ SES.res.push(true); SES.recent.push(it.ld) }
+  naVraag();
 }
 // ---------- hintladder ----------
 // Stap 1: een hint (de denkfout die bij het antwoord past, of de eerste stap van de uitwerking zonder uitkomst) en nog één
@@ -6491,7 +6503,6 @@ function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] b
 function start(){
   laad();
   try{ const g=sessionStorage.getItem('proef-groep'); if(DEV&&g&&!sessionStorage.getItem('proef-klaar')){ sessionStorage.setItem('proef-klaar','1'); S=devStaat(1); S.klas='groep '+g; bewaar(false); return go('dev') } }catch(e){}
-  if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
   if(gezinOpstart()) return;
@@ -8181,17 +8192,20 @@ function rSterk(ll,van,tot){
 // ---------- kerndoelen en referentieniveau (KERNDOELEN uit src/kerndoelen.js) ----------
 const RKD_VAKKEN=[['rekenen','Rekenen'],['taal','Taal']];
 function rKdVan(vak,niv){ const k=typeof KERNDOELEN!=='undefined'&&KERNDOELEN[vak]; return k&&niv?k.niv[Math.max(1,Math.min(12,Math.round(niv)))]||null:null }
-function rKdCodes(codes){ return codes.map(c=>`<span class="rkd">${esc(c)}</span>`).join(' ') }
+// Kerndoelcode met leergebied ervoor (RW-PO-10A, NL-PO-3B). Codes met een eigen leergebied (BU-, DG-, MM-) blijven zo; koppeling.json blijft ongewijzigd.
+const RKD_PREFIX={rekenen:'RW',taal:'NL',nederlands:'NL','begrijpend-lezen':'NL',lezen:'NL',natuur:'NT','natuur en techniek':'NT',engels:'EN'};
+function rKdCode(vak,c){ c=String(c); if(/^(BU|DG|MM|NL|RW|NT|EN)-/.test(c)) return c; const p=RKD_PREFIX[vak]; return p?p+'-'+c:c }
+function rKdCodes(codes,vak){ return codes.map(c=>`<span class="rkd">${esc(rKdCode(vak,c))}</span>`).join(' ') }
 // Per vak: kerndoelen en referentieniveau op groepsniveau, en hoeveel leerlingen op of boven dat niveau zitten.
 function rKerndoelenHtml(k,ll,wk){
   const verw=grVerwacht(k); if(verw==null) return '';
   const rij=RKD_VAKKEN.map(([id,naam])=>{ const kd=rKdVan(id,verw); if(!kd||!ll.some(l=>rWaarde(l,wk,id)!=null)) return '';
     const op=rOpNiv(ll,wk,id);
-    return `<tr><td><b>${esc(naam)}</b></td><td>${kd.kd.length?rKdCodes(kd.kd):'<span class="zacht">examenprogramma</span>'}</td><td>${esc(kd.ref[0]||'')}</td><td>${op!=null?op+'%':'–'}</td></tr>` }).join('');
+    return `<tr><td><b>${esc(naam)}</b></td><td>${kd.kd.length?rKdCodes(kd.kd,id):'<span class="zacht">examenprogramma</span>'}</td><td>${esc(kd.ref[0]||'')}</td><td>${op!=null?op+'%':'–'}</td></tr>` }).join('');
   if(!rij) return '';
   return `<div class="kaart rkerndoelen"><h3>Kerndoelen en referentieniveau (groep ${grGroep(k)})</h3>
     <table class="rtabel"><thead><tr><th>Vak</th><th>Kerndoelen op dit niveau</th><th>Referentieniveau</th><th>Op of boven groepsniveau</th></tr></thead><tbody>${rij}</tbody></table>
-    <p class="klein zacht rkduitleg">${RKD_VAKKEN.map(([id,naam])=>rKdVan(id,verw)?`${esc(naam)}: `+(rKdVan(id,verw).kd.map(c=>{ const t=KERNDOELEN[id].kerndoelen[c]; return t?`<b>${esc(c)}</b> ${esc(t)}`:'' }).filter(Boolean).join(' · ')):'').filter(Boolean).join('<br>')}</p>
+    <p class="klein zacht rkduitleg">${RKD_VAKKEN.map(([id,naam])=>rKdVan(id,verw)?`${esc(naam)}: `+(rKdVan(id,verw).kd.map(c=>{ const t=KERNDOELEN[id].kerndoelen[c]; return t?`<b>${esc(rKdCode(id,c))}</b> ${esc(t)}`:'' }).filter(Boolean).join(' · ')):'').filter(Boolean).join('<br>')}</p>
     <p class="klein zacht">"Op of boven groepsniveau": het deel van de leerlingen dat in Op Niveau op of boven het niveau van de groep oefent. Dat is geen behaald referentieniveau; dat meet de doorstroomtoets. Kerndoelen Nederlands en rekenen-wiskunde volgens het Besluit vernieuwde kerndoelen (Staatsblad 2026, 198). Begrijpend lezen valt onder de kerndoelen Nederlands; de koppeling per tekst volgt nog.</p></div>` }
 // Schoolleiding: per groep het referentieniveau en hoeveel leerlingen op of boven groepsniveau zitten.
 function rKdSchoolHtml(klassen,ll,wk){
@@ -8208,7 +8222,7 @@ function rActieHtml(k,ll,van,tot){
   const onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,tot,id); return w!=null&&w<verw }).length>=2);
   const zwak=!gr&&onder.length?onder.filter(l=>!sterk.includes(l)).slice(0,6):[];
   return `<div class="kaart ractie"><h3>Actie voor deze week</h3>${rWerkteHetHtml(k,ll,tot)}
-    ${gr?`<p><b>Instructiegroepje:</b> leerlingnummers ${gr.nummers.join(', ')}${gr.meer?` en nog ${gr.meer}`:''} · denkfout <b>${esc(gr.naam)}</b> (Rekenen${gr.kd&&gr.kd.length?', kerndoel '+gr.kd.join(', '):''}).</p>${gr.tip?`<p class="klein">Tip: ${esc(gr.tip)}</p>`:''}`
+    ${gr?`<p><b>Instructiegroepje:</b> leerlingnummers ${gr.nummers.join(', ')}${gr.meer?` en nog ${gr.meer}`:''} · denkfout <b>${esc(gr.naam)}</b> (Rekenen${gr.kd&&gr.kd.length?', kerndoel '+gr.kd.map(c=>rKdCode('rekenen',c)).join(', '):''}).</p>${gr.tip?`<p class="klein">Tip: ${esc(gr.tip)}</p>`:''}`
       :zwak.length?`<p><b>Extra instructie:</b> leerlingnummers ${zwak.map(l=>l.nummer).join(', ')}. Ze zitten in twee of meer vakken onder groepsniveau en groeien niet sneller dan de groep.</p>`
       :'<p>Geen groepje nodig: er is geen denkfout die bij meerdere leerlingen terugkomt.</p>'}
     ${sterk.length?`<p><b>Sterke groei</b> <span class="rplus">+</span> leerlingnummers ${sterk.map(l=>l.nummer+(onder.includes(l)?' (nog onder groepsniveau, maar haalt in)':'')).join(', ')}. Geef deze leerlingen een compliment.</p>`:''}
