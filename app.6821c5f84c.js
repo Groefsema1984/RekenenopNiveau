@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'e31b3aede7';
+const BOUW = '6821c5f84c';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7721,7 +7721,7 @@ function voorleesTekst(){
   // meerkeuze: eerst zeggen dat er keuzes komen, anders klinkt een keuze als het antwoord (Sander 14-12, weegschaal: "Ze zijn even zwaar")
   kloon.querySelectorAll('.opties:not(.tegels)').forEach(d=>{ if(d.querySelectorAll('.optie').length>1) d.prepend(' Kies een antwoord. ') });
   // losse stukjes met een pauze: keuzes, koppelvakjes, lijstjes, tabelcellen, knoppen, stappen
-  kloon.querySelectorAll('.optie,.kp,.sabstap,li,td,th,button:not(.term)').forEach(o=>{ const t=o.textContent.replace(/\s+/g,' ').trim(); o.textContent=t?' '+(/[=+−×:]\s*\?$/.test(t)?t+' ':t.replace(/[.?!:]?$/,'. ')):' ' });
+  kloon.querySelectorAll('.optie,.kp,.sabstap,li,td,th,button:not(.term)').forEach(o=>{ const t=o.textContent.replace(/\s+/g,' ').trim(); o.textContent=t?' '+(/[=+−×:]\s*\?$/.test(t)?t+' ':t.replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. ')):' ' });
   kloon.querySelectorAll('.eyebrow,.bronkop').forEach(e=>e.append('. '));
   // na de vraag een pauze, anders plakt de som aan de eerste stap ("52 keer 32 52 keer 30")
   kloon.querySelectorAll('.vraag').forEach(e=>{ if(!/[.?!:]\s*$/.test(e.textContent)) e.append('. ') }); kloon.querySelectorAll('.bronkop>span').forEach(e=>e.prepend('. '));
