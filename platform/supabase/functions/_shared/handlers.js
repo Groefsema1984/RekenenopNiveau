@@ -1000,10 +1000,12 @@ const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau',
 async function aantalApparaten(q, kind, app) {
   return (await q('select count(*)::int n from public.apparaten where kind_id = $1 and omschrijving = $2 and ingetrokken is null', [kind, APPNAAM_APPARAAT[app]]))[0].n;
 }
+// hooguit zoveel MISLUKTE koppelpogingen per internetadres per kwartier; een koppellink probeert alle vakken (11) tegelijk
+const KOPPEL_REM = 30;
 async function koppel(deps, req, app, d) {
   const q = deps.db.q, code = normaliseerKoppelcode(d.code);
   // alleen mislukte pogingen tellen: zo kan een heel team achter één school-IP met een democode koppelen
-  await remVol(q, 'koppel:' + ip(req), 10, 15);
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
   await remVol(q, 'koppel:alle', 2000, 15);
   const mis = async () => { await noteer(q, 'koppel:' + ip(req)); await noteer(q, 'koppel:alle'); };
   if (code.length !== 8) { await mis(); throw new Fout('Deze koppelcode klopt niet.'); }
@@ -1019,6 +1021,10 @@ async function koppel(deps, req, app, d) {
   if (!r) {
     const demo = await demoKoppel(deps, app, hash, token);
     if (demo) return demo;
+    // een echte code die al gebruikt of verlopen is, is geen raadpoging: niet meetellen voor de rem.
+    // Anders blokkeert één oude koppellink (alle vakken tegelijk) meteen elk vak voor een kwartier.
+    const bekend = (await q('select gebruikt, verloopt > now() as geldig from prive.koppelcodes where hash = $1 and app = $2', [hash, app]))[0];
+    if (bekend) throw new Fout(bekend.gebruikt ? `Deze koppelcode is al gebruikt. Maak in het ouderportaal een nieuwe koppellink.` : `Deze koppelcode is verlopen. Maak in het ouderportaal een nieuwe koppellink.`);
     await mis();
     // een geldige code voor een andere app: zeg dat, want elke app heeft een eigen code
     const ander = (await q('select app from prive.koppelcodes where hash = $1 and app <> $2 and gebruikt is null and verloopt > now()', [hash, app]))[0];
@@ -1036,7 +1042,7 @@ async function koppel(deps, req, app, d) {
 // groep en voortgang op, net als bij een koppelcode. Een sleutel verloopt niet en werkt alleen voor de app waarvoor hij gemaakt is.
 async function koppelMetSleutel(deps, req, app, d) {
   const q = deps.db.q;
-  await remVol(q, 'koppel:' + ip(req), 10, 15);
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
   const a = (await q('select kind_id, ingetrokken, omschrijving from public.apparaten where token_hash = $1', [await sha256(String(d.token || ''))]))[0];
   if (!a || a.kind_id !== String(d.id || '') || a.omschrijving !== APPNAAM_APPARAAT[app]) {
     await noteer(q, 'koppel:' + ip(req));
@@ -1053,7 +1059,7 @@ async function koppelMetSleutel(deps, req, app, d) {
 const KINDCODE_KEER = 5;
 async function koppelAlles(deps, req, d) {
   const q = deps.db.q, code = normaliseerKoppelcode(d.code);
-  await remVol(q, 'koppel:' + ip(req), 10, 15);
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
   await remVol(q, 'koppel:alle', 2000, 15);
   const mis = async () => { await noteer(q, 'koppel:' + ip(req)); await noteer(q, 'koppel:alle'); };
   if (code.length !== 8) { await mis(); throw new Fout('Deze koppelcode klopt niet.'); }
