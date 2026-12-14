@@ -84,6 +84,9 @@ for(const ld of LDS){
   }
   if(ld.fouten){ let weinig=0; for(let s=1;s<=200;s++){ const it=maakItem(ld.id,{seed:s*31+5,vorm:'mc'}); if(it.opties.length<3) weinig++ } if(weinig) meld(ld,'mc met < 3 opties in '+weinig+'/200'); }
 }
+// .map(nl) geeft de plek in de lijst mee als aantal decimalen: het eerste getal wordt dan afgerond (8,5 werd 9, melding Sander 14-12)
+for(const f of ['src',path.join('src','niveaus')].flatMap(m=>fs.readdirSync(path.join(__dirname,'..',m)).filter(x=>x.endsWith('.js')).map(x=>path.join(__dirname,'..',m,x))))
+  if(/\.(map|flatMap)\(nl\)/.test(fs.readFileSync(f,'utf8'))){ console.log('✗',path.basename(f),'gebruikt .map(nl): schrijf .map(x=>nl(x))'); fouten++ }
 // dekking: elk niveau elk domein minstens 3 leerdoelen
 const tel={}; LDS.forEach(l=>{ const k=l.niv+'.'+l.dom; tel[k]=(tel[k]||0)+1 });
 for(let n=1;n<=NIVEAUS.length;n++) for(const d of ['G','V','M','B']){ if((tel[n+'.'+d]||0)<3) console.log('… nog niet compleet: Niveau '+n+' '+d+' ('+(tel[n+'.'+d]||0)+' leerdoelen)') }

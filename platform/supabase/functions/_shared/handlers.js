@@ -14,6 +14,7 @@ import {
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, schoonStaat, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
+  PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
 import { weekCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
@@ -133,6 +134,11 @@ export function ouderHandler(deps) {
     if (d.actie === 'cadeau_kopen') return cadeauKopen(deps, req, d, terugSite(req, deps.cfg));
     if (d.actie === 'cadeau_ophalen') return cadeauOphalen(deps, req, d);
     if (d.actie === 'cadeau_herroepen') return cadeauHerroepen(deps, req, d);
+    // Pabo op Niveau: een student koopt een licentie zonder account en controleert de code in de oefensite
+    if (d.actie === 'pabo_info') return { bedrag: PABO.bedrag, maanden: PABO.maanden, apparaten: PABO.apparaten, voorwaarden: PABO.voorwaarden };
+    if (d.actie === 'pabo_kopen') return paboKopen(deps, req, d, terugSite(req, deps.cfg));
+    if (d.actie === 'pabo_ophalen') return paboOphalen(deps, req, d);
+    if (d.actie === 'pabo_controleren') return paboControleren(deps, req, d);
     const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     const wie = token ? await deps.wie(token) : null;
     if (!wie || !wie.id) throw new Fout('Log opnieuw in.', 401);
@@ -160,6 +166,7 @@ export function ouderHandler(deps) {
       case 'beheer_vrij_account': return beheerVrijAccount(deps, wie, d);
       case 'beheer_democode':     return beheerDemocode(deps, wie, d);
       case 'beheer_democodes':    return beheerDemocodes(deps, wie);
+      case 'beheer_statistiek':   return beheerStatistiek(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -191,6 +198,8 @@ async function status(deps, wie) {
     cadeau: metCadeau ? await cadeauVan(q, wie.id, deps.nu()) : null,
     cadeauGeweest: metCadeau,
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
+    // ontvangstbewijs van een herroeping: blijft zichtbaar zolang het account bestaat
+    herroepen: await (async () => { const r = (await q("select tijd, details from public.logboek where ouder_id = $1 and soort = 'herroepen' order by tijd desc limit 1", [wie.id]))[0]; return r ? { op: new Date(r.tijd).toISOString(), terugbetaald: String((r.details && r.details.terug) || '0.00') } : null; })(),
     // pakket Compleet: Typen gaat pas open na de bedenktijd
     typenVanaf: await (async () => { const t = ab && ab.pakket === 'compleet' ? await toegangOuder(q, deps, wie.id, 'typen') : null; return t && t.vanaf ? new Date(t.vanaf).toISOString() : null; })(),
     // oud account met een e-mailadres: het portaal vraagt de ouder eerst een accountcode te maken
@@ -749,12 +758,15 @@ async function cadeauMetGeheim(deps, req, d) {
   return c;
 }
 async function cadeauOphalen(deps, req, d) {
+  const q = deps.db.q;
   let c = await cadeauMetGeheim(deps, req, d);
   // nog open: zelf bij Mollie kijken (als de webhook nog niet binnen is)
   if (c.status === 'open' && c.mollie_id) { try { await verwerkBetaling(deps, c.mollie_id); c = await cadeauMetGeheim(deps, req, d); } catch (e) { console.error(e); } }
   const uit = { status: c.status, bedrag: Number(c.bedrag).toFixed(2), geldigTot: c.geldig_tot ? new Date(c.geldig_tot).toISOString() : null, ingewisseld: c.status === 'ingewisseld' };
   if (['betaald', 'ingewisseld'].includes(c.status)) uit.code = await cadeaucode(deps, c.id);
   if (c.status === 'betaald' && c.betaald_op && +plusDagen(new Date(c.betaald_op), CADEAU.bedenktijdDagen) > +deps.nu()) uit.herroepenTot = plusDagen(new Date(c.betaald_op), CADEAU.bedenktijdDagen).toISOString();
+  // teruggedraaid: het ontvangstbewijs blijft op te vragen met dezelfde link
+  if (c.status === 'herroepen') { const r = (await q("select tijd from public.logboek where soort = 'cadeau_herroepen' and details->>'cadeau' = $1 order by tijd desc limit 1", [String(c.id)]))[0]; uit.herroepen = { op: r ? new Date(r.tijd).toISOString() : null, terugbetaald: uit.bedrag }; }
   return uit;
 }
 // de koper bedenkt zich binnen 14 dagen en de code is nog niet gebruikt: alles terug, de code vervalt
@@ -792,6 +804,95 @@ async function cadeauVerwerken(deps, p) {
       await log(q, null, 'cadeau_betaald', { cadeau: c.id });
     } else if (['failed', 'canceled', 'expired'].includes(p.status) && c.status === 'open') {
       await q("update prive.cadeaus set status = 'mislukt' where id = $1", [c.id]);
+    }
+  });
+}
+// ---------- Pabo op Niveau: licentie voor een student (Sander 11-12) ----------
+// Zelfde opzet als het cadeau: geen account, een geheim in de browser van de koper, na het betalen een code.
+// De code leiden we af uit het nummer van de licentie met een geheime sleutel; leesbaar bewaren hoeft niet.
+async function pabocode(deps, id) { return pabocodeUit(await hmac(deps.cfg.emailSleutel, 'pabo:' + id)); }
+async function paboKopen(deps, req, d, site = deps.cfg.site) {
+  const q = deps.db.q;
+  if (d.akkoord !== PABO.voorwaarden) throw new Fout('Ga eerst akkoord met de voorwaarden.');
+  if (d.afstand !== true) throw new Fout('Geef aan dat je direct wilt beginnen en daarom afziet van de bedenktijd.');
+  await rem(q, 'pabo:' + ip(req), 10, 60);
+  await rem(q, 'pabo:alle', 300, 60);
+  const geheim = nieuwToken(deps.rnd), gh = await sha256(geheim);
+  const rij = (await q('insert into prive.pabo_licenties(koper_hash, code_hash, bedrag) values ($1, $2, $3) returning id', [gh, 'tijdelijk-' + gh, PABO.bedrag]))[0];
+  await q('update prive.pabo_licenties set code_hash = $2 where id = $1', [rij.id, await sha256(normaliseerPabocode(await pabocode(deps, rij.id)))]);
+  const betaling = await deps.mollie.maakBetaling({
+    amount: { currency: 'EUR', value: PABO.bedrag },
+    description: PABO.naam,
+    method: 'ideal', sequenceType: 'oneoff',
+    redirectUrl: site + '/pabo/?betaling=terug',
+    webhookUrl: deps.cfg.webhookUrl,
+    locale: 'nl_NL',
+    metadata: { soort: 'pabo', pabo: rij.id },
+  });
+  await q('update prive.pabo_licenties set mollie_id = $2 where id = $1', [rij.id, betaling.id]);
+  const url = betaling._links && betaling._links.checkout && betaling._links.checkout.href;
+  if (!url || !/^https:\/\/[a-z0-9.-]+\//i.test(url)) throw new Error('Geen geldige betaallink van Mollie (status ' + betaling.status + ')');
+  return { betaalUrl: url, geheim };
+}
+async function paboMetGeheim(deps, req, d) {
+  const q = deps.db.q;
+  await remVol(q, 'pabogeheim:' + ip(req), 30, 60);
+  const g = String(d.geheim || '');
+  const l = /^gz_[A-Za-z0-9_-]{40,50}$/.test(g) ? (await q('select * from prive.pabo_licenties where koper_hash = $1', [await sha256(g)]))[0] : null;
+  if (!l) { await noteer(q, 'pabogeheim:' + ip(req)); throw new Fout('Deze aankoop kennen we niet.', 404); }
+  return l;
+}
+async function paboOphalen(deps, req, d) {
+  let l = await paboMetGeheim(deps, req, d);
+  if (l.status === 'open' && l.mollie_id) { try { await verwerkBetaling(deps, l.mollie_id); l = await paboMetGeheim(deps, req, d); } catch (e) { console.error(e); } }
+  const uit = { status: l.status, bedrag: Number(l.bedrag).toFixed(2), tot: l.loopt_tot ? new Date(l.loopt_tot).toISOString() : null };
+  if (l.status === 'betaald') uit.code = await pabocode(deps, l.id);
+  return uit;
+}
+// de oefensite vraagt: is deze code geldig op dit apparaat? Een nieuw apparaat telt mee tot het maximum.
+async function paboControleren(deps, req, d) {
+  const q = deps.db.q;
+  await remVol(q, 'pabocode:' + ip(req), 20, 60);
+  const app = String(d.apparaat || '');
+  if (!/^[A-Za-z0-9_-]{16,100}$/.test(app)) throw new Fout('Onbekend apparaat.');
+  const fout = async () => { await noteer(q, 'pabocode:' + ip(req)); return { geldig: false, reden: 'onbekend' }; };
+  if (!isPabocode(d.code)) return fout();
+  const ch = await sha256(normaliseerPabocode(d.code)), ah = await sha256('pabo-apparaat:' + app);
+  const uit = await deps.db.tx(async t => {
+    const l = (await t('select * from prive.pabo_licenties where code_hash = $1 for update', [ch]))[0];
+    if (!l || l.status === 'open' || l.status === 'mislukt') return null;
+    if (l.status !== 'betaald') return { geldig: false, reden: 'ingetrokken' };
+    const tot = new Date(l.loopt_tot).toISOString();
+    if (+new Date(l.loopt_tot) <= +deps.nu()) return { geldig: false, reden: 'verlopen', tot };
+    const lijst = l.apparaten || [];
+    if (!lijst.includes(ah)) {
+      if (lijst.length >= PABO.apparaten) return { geldig: false, reden: 'apparaten', tot };
+      await t('update prive.pabo_licenties set apparaten = array_append(apparaten, $2) where id = $1', [l.id, ah]);
+    }
+    return { geldig: true, tot };
+  });
+  return uit || fout();
+}
+async function paboVerwerken(deps, p) {
+  const m = p.metadata || {};
+  return deps.db.tx(async q => {
+    const l = (await q('select * from prive.pabo_licenties where mollie_id = $1 for update', [p.id]))[0];
+    if (!l || l.id !== m.pabo) return;                                                       // niet door ons gestart
+    if (!p.amount || p.amount.currency !== 'EUR' || p.amount.value !== Number(l.bedrag).toFixed(2)) { await log(q, null, 'bedrag_klopt_niet', { betaling: p.id }); return; }
+    const teruggeboekt = p.amountChargedBack && parseFloat(p.amountChargedBack.value) > 0;
+    const terugbetaald = p.amountRefunded && parseFloat(p.amountRefunded.value) >= parseFloat(l.bedrag);
+    if (teruggeboekt || terugbetaald) {
+      if (l.status === 'teruggeboekt') return;
+      await q("update prive.pabo_licenties set status = 'teruggeboekt' where id = $1", [l.id]);
+      await log(q, null, 'pabo_teruggeboekt', { pabo: l.id });
+      return;
+    }
+    if (p.status === 'paid' && l.status === 'open') {
+      const op = p.paidAt ? new Date(p.paidAt) : deps.nu();
+      await q("update prive.pabo_licenties set status = 'betaald', betaald_op = $2, loopt_tot = $3 where id = $1", [l.id, op.toISOString(), plusMaanden(op, PABO.maanden).toISOString()]);
+      await log(q, null, 'pabo_betaald', { pabo: l.id });
+    } else if (['failed', 'canceled', 'expired'].includes(p.status) && l.status === 'open') {
+      await q("update prive.pabo_licenties set status = 'mislukt' where id = $1", [l.id]);
     }
   });
 }
@@ -987,6 +1088,8 @@ export function appHandler(deps) {
     if (d.actie === 'sync2') return sync(deps, app, d);
     if (d.actie === 'sjablonen') return sjablonen(deps, app, d);
     if (d.actie === 'dossier') return dossierKind(deps, d);
+    if (d.actie === 'demoklas') return demoKlas(deps, req, app, d);
+    if (d.actie === 'democheck') return democheck(deps, req, d);
     throw new Fout('Onbekende actie');
   });
 }
@@ -1085,6 +1188,17 @@ async function koppelAlles(deps, req, d) {
   return { id: r.kind, naam: kind ? kind.naam : '', sleutels: r.sleutels };
 }
 
+// demopagina voor scholen: werkt deze democode nog? Alleen lezen, er wordt niets gekoppeld of geteld.
+// Zelfde rem als koppelen: een onbekende code telt als mislukte poging (geen codes raden).
+async function democheck(deps, req, d) {
+  const q = deps.db.q, code = normaliseerKoppelcode(d.code);
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
+  const r = code.length === 8 ? (await q('select verloopt, gebruikt from prive.democodes where code_hash = $1', [await sha256(code)]))[0] : null;
+  if (!r) { await noteer(q, 'koppel:' + ip(req)); return { geldig: false }; }
+  const tot = new Date(r.verloopt), geldig = tot > deps.nu() && r.gebruikt < MAX_DEMO_APPARATEN;
+  return { geldig, dagen: geldig ? Math.ceil((tot - deps.nu()) / 864e5) : 0 };
+}
+
 // democode van een school: elk apparaat krijgt een eigen proefleerling "Demo" in het demo-account, in elk vak
 async function demoKoppel(deps, app, hash, token) {
   return deps.db.tx(async q => {
@@ -1096,6 +1210,26 @@ async function demoKoppel(deps, app, hash, token) {
     await log(q, null, 'gekoppeld_demo', { app });
     return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: null, toegang: await toegangOuder(q, deps, dc.ouder_id, app), steun: steunVan(kind), demo: true, sv: 1 };
   });
+}
+
+// Demoklas (promotiepakket ronde 2, Sander 14-12): een schoolleider met een democode ziet de proefleerlingen van die
+// code terug in het docentdashboard. Alleen de oefenstand van de kinderen "Demo" in het demo-account, genummerd, geen
+// namen of apparaten. Een verlopen of onbekende code geeft niets; mislukte pogingen tellen voor dezelfde rem als koppelen.
+const DEMO_KLAS_MAX = 40;
+// Alleen getallen naar de demoklas: id, naam en sleutels van het apparaat gaan er af.
+function zonderHerkenning(staat) {
+  const s = (staat && typeof staat === 'object') ? { ...staat } : {};
+  for (const k of ['id', 'naam', 'token', 'sleutel', 'code', 'ouder', 'ouder_id', 'kind_id']) delete s[k];
+  return s;
+}
+async function demoKlas(deps, req, app, d) {
+  const q = deps.db.q, code = normaliseerKoppelcode(d.democode);
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
+  const dc = code.length === 8 ? (await q('select ouder_id, verloopt from prive.democodes where code_hash = $1 and verloopt > $2', [await sha256(code), deps.nu().toISOString()]))[0] : null;
+  if (!dc) { await noteer(q, 'koppel:' + ip(req)); throw new Fout('Deze democode klopt niet of is verlopen.', 404); }
+  const rijen = await q(`select v.staat from public.kinderen k join public.voortgang v on v.kind_id = k.id and v.app = $2
+                         where k.ouder_id = $1 and k.bijnaam = 'Demo' order by k.aangemaakt desc limit ${DEMO_KLAS_MAX}`, [dc.ouder_id, app]);
+  return { klas: 'Demoklas', tot: +new Date(dc.verloopt), leerlingen: rijen.reverse().map((r, i) => ({ nr: i + 1, staat: zonderHerkenning(r.staat) })) };
 }
 
 // Dyslexie- en dyscalculiemodus: twee neutrale schakelaars die de ouder in het portaal zet (geen reden, geen verklaring).
@@ -1214,6 +1348,7 @@ export async function verwerkBetaling(deps, id) {
   const p = await deps.mollie.betaling(id);
   const nu = deps.nu();
   if (p.metadata && p.metadata.soort === 'cadeau') return cadeauVerwerken(deps, p);
+  if (p.metadata && p.metadata.soort === 'pabo') return paboVerwerken(deps, p);
   if (p.metadata && p.metadata.soort === 'aankoop') return aankoopVerwerken(deps, p);
   if (p.metadata && p.metadata.soort === 'bijbetaling') return bijbetalingVerwerken(deps, p);
   if (p.sequenceType === 'first' || (p.metadata && p.metadata.ouder && !p.subscriptionId)) return eersteBetaling(deps, p, nu);
@@ -1415,4 +1550,73 @@ export function klaslijstHandler(deps) {
     }
     throw new Fout('Onbekende actie');
   });
+}
+
+// ---------------------------------------------------------------------------
+// Bezoekersteller op-niveau.nl (Sander 14-12): per dag een teller per pagina en bron, verder niets.
+// Geen cookie, geen IP-adres, geen browsergegevens. De bron is een kanaal uit ?van= of alleen de domeinnaam van de vorige site.
+// ---------------------------------------------------------------------------
+export const TELLER = { KANALEN: ['insta', 'instagram', 'tiktok', 'fb', 'facebook', 'linkedin', 'youtube', 'whatsapp', 'mail', 'google', 'kerst', 'nieuwjaar', 'school', 'flyer', 'app'], MAX_PER_RIJ: 1_000_000, DAGEN_BEWAREN: 400, DAGEN_OVERZICHT: 90 };
+export function tellerPad(p) {
+  let s = String(p || '/').split(/[?#]/)[0].toLowerCase().replace(/\/index\.html$/, '/');
+  if (!s.startsWith('/')) s = '/' + s;
+  return /^\/[a-z0-9/._-]{0,80}$/.test(s) ? s : null;
+}
+export function tellerBron(b) {
+  const s = String(b || '').toLowerCase().trim();
+  if (!s || s === 'direct') return 'direct';
+  const van = /^van:([a-z]{2,12})$/.exec(s);
+  if (van) return TELLER.KANALEN.includes(van[1]) ? 'van:' + (van[1] === 'instagram' ? 'insta' : van[1] === 'facebook' ? 'fb' : van[1]) : 'van:anders';
+  const site = /^site:([a-z0-9.-]{3,80})$/.exec(s);
+  if (!site) return null;
+  const host = site[1].replace(/^www\./, '').replace(/^m\./, '');
+  // doorklikken binnen op-niveau.nl telt niet als bron; de vaksites (rekenenopniveau.nl enz.) wel
+  if (/(^|\.)op-niveau\.nl$/.test(host)) return 'direct';
+  // zoekmachines en socials samennemen onder één naam
+  if (/(^|\.)google\./.test(host)) return 'site:google';
+  if (/(^|\.)bing\.com$/.test(host)) return 'site:bing';
+  if (/(^|\.)duckduckgo\.com$/.test(host)) return 'site:duckduckgo';
+  if (/(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(host)) return 'site:facebook';
+  if (/(^|\.)instagram\.com$/.test(host)) return 'site:instagram';
+  if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host)) return 'site:linkedin';
+  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'site:youtube';
+  if (/(^|\.)tiktok\.com$/.test(host)) return 'site:tiktok';
+  // alleen de geregistreerde domeinnaam (bv. voorbeeld.nl), nooit subdomeinen: daar kan een code of naam in staan
+  const delen = host.split('.').filter(Boolean);
+  if (delen.length < 2) return null;
+  const n = delen.length > 2 && /^(co|com|org|net|ac|gov|edu)$/.test(delen[delen.length - 2]) && delen[delen.length - 1].length === 2 ? 3 : 2;
+  return 'site:' + delen.slice(-n).join('.');
+}
+export function tellerHandler(deps) {
+  return req => veilig(req, deps, async () => {
+    // alleen vanaf op-niveau.nl zelf (een browser stuurt altijd een origin mee bij deze aanvraag)
+    if (!req.headers.get('origin')) throw new Fout('Niet toegestaan', 403);
+    const d = await leesJson(req, 1_000);
+    if (d.actie !== 'tel') throw new Fout('Onbekende actie');
+    const pad = tellerPad(d.p), bron = tellerBron(d.b);
+    if (!pad || !bron) throw new Fout('Ongeldige aanvraag');
+    const q = deps.db.q, dag = deps.nu().toISOString().slice(0, 10);
+    await q(`insert into prive.bezoeken(dag, pad, bron, aantal) values ($1,$2,$3,1)
+             on conflict (dag, pad, bron) do update set aantal = least(prive.bezoeken.aantal + 1, $4)`, [dag, pad, bron, TELLER.MAX_PER_RIJ]);
+    // af en toe oude dagen opruimen (alleen tellers, maar toch niet langer bewaren dan nodig)
+    if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) await q(`delete from prive.bezoeken where dag < $1::date - $2::int`, [dag, TELLER.DAGEN_BEWAREN]);
+    return {};
+  });
+}
+// beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
+export async function beheerStatistiek(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const dagen = Math.min(TELLER.DAGEN_OVERZICHT, Math.max(1, parseInt(d.dagen, 10) || 30));
+  const tot = deps.nu().toISOString().slice(0, 10);
+  const waar = `dag > $1::date - $2::int`;
+  const [perDag, perPad, perBron] = await Promise.all([
+    q(`select dag::text as dag, sum(aantal)::int as n from prive.bezoeken where ${waar} group by dag order by dag`, [tot, dagen]),
+    q(`select pad, sum(aantal)::int as n from prive.bezoeken where ${waar} group by pad order by n desc limit 30`, [tot, dagen]),
+    // een site die in de hele bewaartermijn minder dan 3 keer voorkomt, tonen we als overig (een privésite valt dan niet op)
+    q(`with zeldzaam as (select bron from prive.bezoeken where bron like 'site:%' group by bron having sum(aantal) < 3)
+       select case when bron in (select bron from zeldzaam) then 'site:overig' else bron end as bron, sum(aantal)::int as n
+       from prive.bezoeken where ${waar} group by 1 order by n desc limit 30`, [tot, dagen]),
+  ]);
+  return { dagen, totaal: perDag.reduce((s, r) => s + r.n, 0), perDag, perPad, perBron };
 }

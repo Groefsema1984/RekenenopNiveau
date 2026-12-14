@@ -80,6 +80,8 @@ async function logInMetCode(code) {
   if (!isAccountcode(code)) throw new Error('Een accountcode heeft 16 tekens, zoals ABCD-EFGH-JKMN-PQRS.');
   const { error } = await sb.auth.signInWithPassword(await accountInlog(code));
   if (error) throw new Error(error.status === 429 ? 'Te veel pogingen. Wacht een kwartier en probeer het opnieuw.' : 'Deze accountcode klopt niet.');
+  // alleen de laatste 4 tekens, voor het bewijs van herroepen (de hele code is de inlog en komt nergens op papier)
+  try { sessionStorage.setItem('opn-acc4', normaliseerCode(code).slice(-4)); } catch (_) {}
 }
 // de twee codes tonen om te bewaren; verder() gaat door nadat de ouder heeft aangevinkt dat ze bewaard zijn
 function toonCodes({ accountcode, reservecode }, verder) {
