@@ -31,17 +31,29 @@ export const statsSql = p => `
   where app = ${p} and data->>'t' = 'item' and data ? 'sj' and tijd > now() - interval '${ITEM.DAGEN} days'
   group by 1`;
 
+// Meldingen komen uit twee bronnen: van gekoppelde apps (leer_events, per kind) en anoniem via de meldknop zonder
+// koppeling (prive.meldingen, sinds 14-12-2026, zonder kind). Alleen meldingen van verschillende gekoppelde kinderen
+// zetten een vraag automatisch uit (kinderen); anonieme meldingen tellen mee in n en anoniem, voor de maandcontrole.
 export const meldSql = p => `
-  select data->>'vc' as vc, max(data->>'sj') as sj, max(data->>'ld') as ld, max(data->>'niv') as niv,
-    max(data->>'vraag') as vraag, max(data->>'opties') as opties, max(data->>'juist') as juist,
-    count(distinct kind_id)::int as kinderen, count(*)::int as n,
-    count(*) filter (where data->>'reden' = 'antwoord')::int as r_antwoord,
-    count(*) filter (where data->>'reden' = 'meer')::int as r_meer,
-    count(*) filter (where data->>'reden' = 'onduidelijk')::int as r_onduidelijk,
-    count(*) filter (where data->>'reden' = 'taal')::int as r_taal,
+  select vc, max(sj) as sj, max(ld) as ld, max(niv) as niv, max(vraag) as vraag, max(opties) as opties, max(juist) as juist,
+    count(distinct kind_id)::int as kinderen, count(*)::int as n, count(*) filter (where kind_id is null)::int as anoniem,
+    count(*) filter (where reden = 'antwoord')::int as r_antwoord,
+    count(*) filter (where reden = 'meer')::int as r_meer,
+    count(*) filter (where reden = 'onduidelijk')::int as r_onduidelijk,
+    count(*) filter (where reden = 'taal')::int as r_taal,
+    count(*) filter (where reden = 'werkt')::int as r_werkt,
+    count(*) filter (where reden in ('teken', 'uitleg', 'anders'))::int as r_anders,
     min(tijd) as eerste, max(tijd) as laatste
-  from public.leer_events
-  where app = ${p} and data->>'t' = 'melding' and data->>'vc' ~ '^vq:[0-9a-z]{1,13}$' and tijd > now() - interval '${ITEM.DAGEN} days'
+  from (
+    select data->>'vc' as vc, data->>'sj' as sj, data->>'ld' as ld, data->>'niv' as niv, data->>'vraag' as vraag,
+      data->>'opties' as opties, data->>'juist' as juist, data->>'reden' as reden, kind_id, tijd
+    from public.leer_events
+    where app = ${p} and data->>'t' = 'melding' and data->>'vc' ~ '^[a-z]{2}:[0-9a-z._:-]{1,40}$' and tijd > now() - interval '${ITEM.DAGEN} days'
+    union all
+    select vc, sj, ld, niv, vraag, opties, null, reden, null::uuid, tijd
+    from prive.meldingen
+    where app = ${p} and tijd > now() - interval '${ITEM.DAGEN} days'
+  ) m
   group by 1`;
 
 // Per losse vraag (vc = vraagcode 'vq:…', sinds 11-12-2026): zelfde cijfers als per sjabloon, plus de vraagtekst (vt).

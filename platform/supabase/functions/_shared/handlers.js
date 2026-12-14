@@ -1614,7 +1614,8 @@ export function tellerHandler(deps) {
   return req => veilig(req, deps, async () => {
     // alleen vanaf op-niveau.nl zelf (een browser stuurt altijd een origin mee bij deze aanvraag)
     if (!req.headers.get('origin')) throw new Fout('Niet toegestaan', 403);
-    const d = await leesJson(req, 1_000);
+    const d = await leesJson(req, 2_000);
+    if (d.actie === 'melding') return meldingAnoniem(deps, req, d);
     if (d.actie !== 'tel') throw new Fout('Onbekende actie');
     const pad = tellerPad(d.p), bron = tellerBron(d.b);
     if (!pad || !bron) throw new Fout('Ongeldige aanvraag');
@@ -1625,6 +1626,23 @@ export function tellerHandler(deps) {
     if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) await q(`delete from prive.bezoeken where dag < $1::date - $2::int`, [dag, TELLER.DAGEN_BEWAREN]);
     return {};
   });
+}
+// Meldknop zonder koppeling (Sander 14-12-2026): "Klopt deze vraag niet?" werkt voor elk kind en elke ouder, ook in de
+// demo en zonder account. Anoniem: geen account, geen IP-adres (alleen tijdelijk in de rem), geen tekstveld. De app stuurt
+// alleen de vraag zoals hij die toonde en een vaste reden. Deze meldingen zetten nooit vanzelf een vraag uit; ze komen in
+// het maandrapport (meldSql). Gekoppelde apps sturen hun melding zoals altijd mee met de gewone opslag.
+export const MELDING = { REDENEN: ['antwoord', 'meer', 'taal', 'onduidelijk', 'werkt', 'teken', 'uitleg', 'anders'], PER_ADRES: 30, ALLE: 1000, DAGEN_BEWAREN: 400 };
+const kortTekst = (t, n) => { const s = String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); return s || null; };
+async function meldingAnoniem(deps, req, d) {
+  const q = deps.db.q;
+  const app = String(d.app || ''), vc = String(d.vc || '').toLowerCase().replace(/[^0-9a-z._:-]/g, '_').slice(0, 43), reden = String(d.reden || '');
+  if (!/^[a-z-]{3,20}$/.test(app) || !/^[a-z]{2}:[0-9a-z._:-]{1,40}$/.test(vc) || !MELDING.REDENEN.includes(reden)) throw new Fout('Ongeldige melding');
+  await rem(q, 'melding:' + ip(req), MELDING.PER_ADRES, 60);
+  await rem(q, 'melding:alle', MELDING.ALLE, 60);
+  await q('insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties) values ($1,$2,$3,$4,$5,$6,$7,$8)',
+    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, kortTekst(d.vraag, 400), kortTekst(d.opties, 400)]);
+  if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) await q(`delete from prive.meldingen where tijd < now() - ($1::int * interval '1 day')`, [MELDING.DAGEN_BEWAREN]);
+  return {};
 }
 // beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
 export async function beheerStatistiek(deps, wie, d) {

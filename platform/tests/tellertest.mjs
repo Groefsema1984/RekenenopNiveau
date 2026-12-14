@@ -20,6 +20,20 @@ const ouder = async (token, body) => {
   return Object.assign({ http: r.status }, await r.json());
 };
 
+// meldknop zonder koppeling (14-12-2026): anoniem, vaste redenen, geen tekstveld
+{ const m = await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', sj: 'V4.x|mc', ld: 'V4.x', niv: 4, reden: 'antwoord', vraag: '<b>7 x 8</b> =', opties: '54 | 56', naam: 'Piet', ip: '1.2.3.4' });
+  ok(m.ok, 'melding: anoniem opgeslagen');
+  const rij = (await q('select * from prive.meldingen'))[0];
+  ok(rij && Object.keys(rij).sort().join() === 'app,id,ld,niv,opties,reden,sj,tijd,vc,vraag' && rij.vraag === '7 x 8 =', 'melding: alleen vraag, reden en tijd; geen naam, IP of account; html eruit');
+  ok((await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', reden: 'iets anders' })).http === 400 && (await tel({ actie: 'melding', app: 'rekenen', vc: 'x', reden: 'taal' })).http === 400, 'melding: alleen vaste redenen en een geldige vraagcode');
+  ok((await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', reden: 'taal' }, null)).http === 403, 'melding: alleen vanaf de eigen sites');
+  const { meldSql } = await import('../supabase/functions/_shared/kwaliteit.js');
+  const ms = await q(meldSql("'rekenen'"));
+  ok(ms.length === 1 && ms[0].n === 1 && ms[0].anoniem === 1 && ms[0].kinderen === 0 && ms[0].r_antwoord === 1, 'melding: telt mee in het maandrapport, maar zet de vraag niet vanzelf uit');
+  ok((await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:2V1-b-A1(30)', reden: 'werkt' })).ok && (await q("select vc from prive.meldingen where app = 'verkeer'"))[0].vc === 'vk:2v1-b-a1_30_', 'melding: vraagcode van Verkeer (hoofdletters, haakjes) netjes opgeslagen');
+  let vol = 0; for (let i = 0; i < 31; i++) if ((await tel({ actie: 'melding', app: 'taal', vc: 'vq:x' + i, reden: 'taal' })).http === 429) vol++;
+  ok(vol >= 1, 'melding: rem per netwerk'); }
+
 // regels voor pagina en bron
 ok(tellerPad('/') === '/' && tellerPad('/index.html') === '/' && tellerPad('/demo/index.html?vak=taal#x') === '/demo/', 'pad: zonder index.html, ?- en #-deel');
 ok(tellerPad('/<script>') === null && tellerPad('/' + 'a'.repeat(90)) === null, 'pad: vreemde of te lange paden geweigerd');
