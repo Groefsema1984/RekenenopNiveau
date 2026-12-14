@@ -4,7 +4,7 @@ const c2e = c => rondaf(c/100,2);   // centen → euro
 L({id:'G2.wisselgeld',niv:6,dom:'G',sub:'komma',naam:'Rekenen met geld: optellen en wisselgeld',verwar:['G2.kommakeer'],
   uitleg:'Zet bij geld de komma\'s onder elkaar, of reken in centen. € 4,35 is 435 cent. Wisselgeld = betaald − totaal.',
   gen(r){ const e=r.shuffle(CTX.eten).slice(0,2); const a=r.int(150,690), b=r.int(120,480); const tot=a+b; const bet=tot<1000?1000:2000; return {e,a,b,bet} },
-  vraag:v=>`Je koopt een ${v.e[0][0]} van ${eur(c2e(v.a))} en een ${v.e[1][0]} van ${eur(c2e(v.b))}. Je betaalt met een briefje van ${eur(v.bet/100)}. Hoeveel wisselgeld krijg je?`,
+  vraag:v=>`Je koopt een ${v.e[0][0]} van ${eur(c2e(v.a))}. Je koopt ook een ${v.e[1][0]} van ${eur(c2e(v.b))}. Je betaalt met ${eur(v.bet/100)}. Hoeveel wisselgeld krijg je?`,
   antw:v=>c2e(v.bet-v.a-v.b), eenheid:'€',
   stappen:v=>[st(`Totaal: ${eur(c2e(v.a))} + ${eur(c2e(v.b))} = ${eur(c2e(v.a+v.b))}`,c2e(v.a+v.b)),st(`Wisselgeld: ${eur(v.bet/100)} − ${eur(c2e(v.a+v.b))} = ${eur(c2e(v.bet-v.a-v.b))}`,c2e(v.bet-v.a-v.b))],
   fouten:v=>[[c2e(v.a+v.b),'Dat is wat je moet betalen. De vraag is hoeveel je terugkrijgt.'],[c2e(v.bet-v.a),'Je bent het tweede product vergeten.'],[c2e(v.bet-v.a-v.b+100),'Let op bij het lenen: tel na met optellen vanaf het totaal.']],

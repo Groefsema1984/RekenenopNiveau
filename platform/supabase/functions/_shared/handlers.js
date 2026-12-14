@@ -1183,9 +1183,10 @@ async function koppelAlles(deps, req, d) {
   });
   if (!r) { await mis(); throw new Fout('Deze koppelcode klopt niet of is verlopen. Vraag je ouder om een nieuwe code in het ouderportaal.'); }
   if (!Object.keys(r.sleutels).length) throw new Fout('Er staan nog geen vakken open, of er zijn al te veel apparaten gekoppeld. Vraag je ouder om te kijken in het ouderportaal.', 409);
-  const kind = (await q('select bijnaam as naam from public.kinderen where id = $1', [r.kind]))[0];
+  const kind = (await q('select bijnaam as naam, groep from public.kinderen where id = $1', [r.kind]))[0];
   await log(q, null, 'gekoppeld_alles', { n: Object.keys(r.sleutels).length });
-  return { id: r.kind, naam: kind ? kind.naam : '', sleutels: r.sleutels };
+  // de groep die de ouder koos: het startscherm vult hem dan zelf in (het kind hoeft hem niet opnieuw te kiezen)
+  return { id: r.kind, naam: kind ? kind.naam : '', groep: kind && kind.groep ? kind.groep : '', sleutels: r.sleutels };
 }
 
 // demopagina voor scholen: werkt deze democode nog? Alleen lezen, er wordt niets gekoppeld of geteld.
@@ -1220,6 +1221,11 @@ const DEMO_KLAS_MAX = 40;
 function zonderHerkenning(staat) {
   const s = (staat && typeof staat === 'object') ? { ...staat } : {};
   for (const k of ['id', 'naam', 'token', 'sleutel', 'code', 'ouder', 'ouder_id', 'kind_id']) delete s[k];
+  // getypte antwoorden in de foutenbank (gegeven) gaan er ook af: de demoklas toont alleen getallen
+  if (s.fb && typeof s.fb === 'object') s.fb = Object.fromEntries(Object.entries(s.fb).map(([k, f]) => {
+    if (!f || typeof f !== 'object') return [k, f];
+    const { gegeven, ...rest } = f; return [k, rest];
+  }));
   return s;
 }
 async function demoKlas(deps, req, app, d) {

@@ -180,7 +180,7 @@ L({id:'M12.bol',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van een bol',ctx:true,r
   gen(r){ const c=r.pick([['🏐 Bal','Een volleybal',[20,21,22]],['🏀 Basketbal','Een basketbal',[23,24,25]],['🌍 Globe','Een globe',[30,32,40]],['🤸 Skippybal','Een skippybal',[45,55,65]]]); return {c,d:r.pick(c[2])} },
   vraag:v=>`${kaart93(v.c[0],[`${v.c[1]} heeft een middellijn van <b>${v.d} cm</b>.`])}Hoeveel liter is de inhoud? Rond af op één decimaal.`,
   antw:v=>rondaf(4/3*Math.PI*(v.d/2)**3/1000,1), eenheid:'liter',
-  stappen:v=>[st(`Straal: ${v.d/2} cm`,v.d/2,'cm'),st(`4/3 × π × ${v.d/2}³ = ${nl(rondaf(4/3*Math.PI*(v.d/2)**3,0))} cm³`,rondaf(4/3*Math.PI*(v.d/2)**3,0),'cm³'),st(`: 1000 = ${nl(rondaf(4/3*Math.PI*(v.d/2)**3/1000,1))} liter`,rondaf(4/3*Math.PI*(v.d/2)**3/1000,1))],
+  stappen:v=>[st(`Straal: ${nl(v.d/2)} cm`,v.d/2,'cm'),st(`4/3 × π × ${nl(v.d/2)}³ = ${nl(rondaf(4/3*Math.PI*(v.d/2)**3,0))} cm³`,rondaf(4/3*Math.PI*(v.d/2)**3,0),'cm³'),st(`: 1000 = ${nl(rondaf(4/3*Math.PI*(v.d/2)**3/1000,1))} liter`,rondaf(4/3*Math.PI*(v.d/2)**3/1000,1))],
   fouten:v=>[[rondaf(4/3*Math.PI*v.d**3/1000,1),'Je rekende met de middellijn. Gebruik de straal.'],[rondaf(4/3*Math.PI*(v.d/2)**3/100,1),'1 liter is 1000 cm³, niet 100.'],[rondaf(Math.PI*(v.d/2)**3/1000,1),'Je vergat de 4/3 in de formule.']],
   anders:v=>`Een kubus van ${v.d} cm is ${duiz(String(v.d**3))} cm³. Een bol die erin past is ongeveer de helft daarvan (0,52 keer).`
 });

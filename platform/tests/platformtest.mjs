@@ -305,6 +305,7 @@ r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode
   const kc = l.kinderen[0].code; ok(/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(kc || ''), 'koppellinks: één koppelcode per kind voor alle vakken');
   const a1 = await app('alle', { actie: 'koppelalles', code: kc.toLowerCase() });
   ok(a1.ok && a1.id === l.kinderen[0].id && Object.keys(a1.sleutels).join() === 'taal', 'koppelcode alle vakken: sleutel voor elk open vak (alleen Taal)');
+  ok(typeof a1.groep === 'string' && a1.groep.length > 0, 'koppelcode alle vakken geeft de groep van de ouder mee');
   const a2 = await app('taal', { actie: 'koppel', id: a1.sleutels.taal.i, token: a1.sleutels.taal.t }); ok(a2.ok && a2.id === a1.id, 'sleutel uit koppelcode alle vakken werkt in het vak');
   for (let i = 0; i < 4; i++) await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.' + i);
   const a3 = await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.9'); ok(!a3.ok, 'koppelcode alle vakken werkt hooguit 5 keer');
