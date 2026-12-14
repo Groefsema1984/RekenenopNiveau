@@ -3,7 +3,7 @@
 // aan elkaar geplakte woorden of verborgen tekst in de voorleestekst. Start eerst een webserver op poort 8765, dan: node tools/voorleestest.js
 const {chromium}=require('playwright');(async()=>{const N=+(process.argv[3]||4);const b=await chromium.launch();const p=await b.newPage();
 await p.route(/supabase|google|unsplash|texttospeech/,r=>r.abort());await p.goto(process.argv[2]||'http://127.0.0.1:8765/index.html');await p.waitForTimeout(1500);
-const r=await p.evaluate((N)=>{const uit={n:0,emoji:[],dubbel:[],verklapt:[],geplakt:[],verborgen:[],fout:0};const VERV=new Set('puntje euro procent keer gedeeld door min op kwadraat kubiek ongeveer plus is gelijk aan komma graden en tot'.split(' '));const vormen=[null,'mc','open','koppel','volgorde','schema'];
+const r=await p.evaluate((N)=>{const uit={n:0,emoji:[],dubbel:[],verklapt:[],geplakt:[],verborgen:[],fout:0};const VERV=new Set('puntje euro procent keer gedeeld door min op kwadraat kubiek ongeveer plus is gelijk aan komma graden en tot halve kwart driekwart'.split(' ').concat(typeof NOEMER_WOORD!=='undefined'?Object.values(NOEMER_WOORD):[]));const vormen=[null,'mc','open','koppel','volgorde','schema'];
  const norm=s=>String(s??'').toLowerCase().replace(/<[^>]+>/g,' ').replace(/[²³]/g,' ').replace(/[^\p{L}\p{N} ]+/gu,' ').replace(/\s+/g,' ').trim();
  for(const ld of LDS){for(let i=0;i<N;i++){let it;try{it=maakItem(ld.id,{seed:31+i*7919,trede:3,vorm:vormen[i%vormen.length]})}catch(e){continue}
   if(!it)continue;let t='',zicht='';try{let d=document.getElementById('qbody');if(d)d.remove();
@@ -17,8 +17,13 @@ const r=await p.evaluate((N)=>{const uit={n:0,emoji:[],dubbel:[],verklapt:[],gep
   if(gp.length)uit.geplakt.push(ld.id+' ['+gp.slice(0,3).join(',')+']: '+kort(t));
   const rest=ex.filter(w=>!gp.includes(w));if(rest.length>=4)uit.verborgen.push(ld.id+' ['+rest.slice(0,5).join(',')+']: '+kort(t));
   const a=norm(Array.isArray(it.antw)?it.antw[0]:it.antw);if(a.length>=2&&!it.opties&&norm(t).includes(a)&&!norm(zicht).includes(a))uit.verklapt.push(ld.id+' [antw '+a+']: '+kort(t));
- }}return uit},N);
+ }}
+ // breuken: "7 achtste", niet "78" (thread 16, 14-12)
+ const bt=h=>{let d=document.getElementById('qbody');if(d)d.remove();document.body.insertAdjacentHTML('beforeend','<div id="qbody">'+h+'</div>');const t=voorleesTekst().replace(/\s+/g,' ').trim();document.getElementById('qbody').remove();return t};
+ uit.breuk=[[`Hoeveel is ${breuk(7,8)}?`,/7 achtste/],[`Neem ${breuk(1,2)} pizza.`,/1 half/],[`2 ${breuk(3,4)} liter`,/2 en 3 vierde/],[`${breuk(5,37)}`,/5 gedeeld door 37/],['Nog 2½ uur.',/2 en een half/]].filter(([h,re])=>!re.test(bt(h))).map(([h])=>h+' -> '+bt(h));
+ return uit},N);
 const u=(a)=>[...new Set(a.map(x=>x.split(':')[0]))];
 console.log(`voorleescheck: ${r.n} vragen | plaatje voorgelezen: ${r.emoji.length} (${u(r.emoji).length} LD) | woord dubbel: ${r.dubbel.length} (${u(r.dubbel).length} LD) | antwoord verklapt: ${r.verklapt.length} (${u(r.verklapt).length} LD) | woorden aan elkaar geplakt: ${r.geplakt.length} (${u(r.geplakt).length} LD) | verborgen tekst voorgelezen: ${r.verborgen.length} (${u(r.verborgen).length} LD) | fout bij tekenen: ${r.fout}`);
 for(const [k,a] of [['PLAATJE',r.emoji],['DUBBEL',r.dubbel],['VERKLAPT',r.verklapt],['GEPLAKT',r.geplakt],['VERBORGEN',r.verborgen]]){const gez=new Set();for(const x of a){const id=x.split(' ')[0].replace(':','');if(gez.has(id))continue;gez.add(id);if(gez.size>6)break;console.log('  '+k+' '+x)}}
-await b.close();const tot=r.emoji.length+r.dubbel.length+r.verklapt.length+r.geplakt.length+r.verborgen.length+r.fout;if(tot){console.log('✗ voorleestest: '+tot+' meldingen');process.exit(1)}console.log('✓ voorleestest: alles goed')})();
+for(const x of r.breuk)console.log('  BREUK '+x);
+await b.close();const tot=r.breuk.length+r.emoji.length+r.dubbel.length+r.verklapt.length+r.geplakt.length+r.verborgen.length+r.fout;if(tot){console.log('✗ voorleestest: '+tot+' meldingen');process.exit(1)}console.log('✓ voorleestest: alles goed')})();
