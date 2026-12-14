@@ -1,6 +1,8 @@
 // Stem Aoede 's nachts rustig inlezen (Sander 10-12: "kan je niet alles rustig laten inlezen?").
-// Maakt in een browser van elke live vaksite (Rekenen, Taal) veel opgaven per leerdoel, neemt de tekst die de
-// voorleesknop zou voorlezen en vraagt elke zin op bij de stemfunctie van Op Niveau. Bestaande zinnen kosten niets;
+// Maakt in een browser van elke live vaksite met de gedeelde motor (Rekenen, Taal, N&T, Geschiedenis, Burgerschap, Engels)
+// veel opgaven per leerdoel, neemt de tekst die de voorleesknop zou voorlezen en vraagt elke zin op bij de stemfunctie van
+// Op Niveau. Vakken met een eigen motor (Verkeer, Topo, Typen, Begrijpend Lezen) leveren hun zinnen als stem-zinnen.json:
+// {vak, taal, zinnen:[{z, niv, n, taal?, groep?}]}; ontbreekt dat bestand, dan slaat het script dat vak over. Bestaande zinnen kosten niets;
 // nieuwe zinnen gaan van de gewone daglimiet af (STEM_TEKENS_PER_DAG), dus het blijft binnen het gratis deel van Google.
 // Volgorde: groep 3 alle vakken, groep 4 alle vakken, Taal en Begrijpend Lezen, Engels, de rest (zie FASE_VAK). Stopt bij MAX_TEKENS nieuwe tekens
 // per nacht, of eerder als de server "vol" zegt. Er gaat alleen opgavetekst naar de server, niets over kinderen.
@@ -20,13 +22,24 @@ const QUIZ_BRON = (process.env.QUIZ_BRON || ['claude/project-thread-alvmdi', 'cl
 const DROOG = process.argv.includes('--droog');
 // zinnen die er al zijn, bewaard tussen de nachten (actions/cache), zodat we ze niet elke nacht opnieuw vragen
 const BEKEND_PAD = arg('--bekend', '.stem-bekend.json');
-const sleutel = z => createHash('sha1').update('nl|' + z).digest('hex').slice(0, 16);
+const sleutel = (z, taal = 'nl') => createHash('sha1').update(taal + '|' + z).digest('hex').slice(0, 16);
 let BEKEND = new Set(); try { BEKEND = new Set(JSON.parse(fs.readFileSync(BEKEND_PAD, 'utf8'))); } catch (e) { }
 const bewaar = () => { try { fs.writeFileSync(BEKEND_PAD, JSON.stringify([...BEKEND])); } catch (e) { } };
 const STEM = process.env.STEM_URL || 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem';
+// groep: niveau -> groep (3-8; 9 = klas 1). Motorvakken: niveau 1 = groep 3, niveau 2 = groep 4 (opnSchaal).
+const MOTOR_GROEP = n => n + 2;
 const VAKKEN = (process.env.STEM_VAKKEN ? JSON.parse(process.env.STEM_VAKKEN) : [
   { naam: 'Rekenen', url: 'https://rekenenopniveau.nl/' },
   { naam: 'Taal', url: 'https://taal-op-niveau.nl/' },
+  { naam: 'Natuur en Techniek', url: 'https://natuurentechniekopniveau.nl/' },
+  { naam: 'Geschiedenis', url: 'https://geschiedenisopniveau.nl/' },
+  { naam: 'Burgerschap', url: 'https://burgerschapopniveau.nl/' },
+  { naam: 'Engels', url: 'https://engelsopniveau.nl/' },
+  // eigen motor: lijst uit de app zelf (tools/stem-zinnen.js in die repo)
+  { naam: 'Verkeer', lijst: 'https://verkeeropniveau.nl/stem-zinnen.json', groepen: [0, 3, 5, 7, 8, 9, 11] },   // niveau 1 = groep 3 en 4
+  { naam: 'Topo', lijst: 'https://topoopniveau.nl/stem-zinnen.json' },
+  { naam: 'Typen', lijst: 'https://typenopniveau.nl/stem-zinnen.json' },
+  { naam: 'Begrijpend Lezen', lijst: 'https://op-niveau.nl/begrijpend-lezen/stem-zinnen.json' },
 ]);
 const PER_NIV = [120, 50, 30];   // opgaven per leerdoel voor niveau 1-4, 5-8, 9-12; lage niveaus: kleine getallen, dus veel vaker dezelfde zin
 
@@ -34,6 +47,7 @@ async function zinnenVan(browser, vak) {
   const p = await browser.newPage();
   await p.route(u => !u.href.startsWith(new URL(vak.url).origin), r => r.abort());   // niets naar buiten, alleen de site zelf
   await p.goto(vak.url + 'index.html', { waitUntil: 'load' }); await p.waitForTimeout(1500);
+  await p.evaluate(() => { try { if (typeof opnamesLaden === 'function') return opnamesLaden(); } catch (e) { } }).catch(() => { });   // Engels: lijst vaste opnames
   const lijst = await p.evaluate(([a, b, c]) => {
     const PER = n => (n <= 4 ? a : n <= 8 ? b : c);
     const tel = new Map();
@@ -45,17 +59,30 @@ async function zinnenVan(browser, vak) {
           const it = maakItem(ld.id, { seed: 1000 + i * 7919, trede: 3, vorm });
           host.innerHTML = (typeof leeropdrachtHtml === 'function' ? leeropdrachtHtml(it) : '') + itemHtml(it);
           try { Q = { it }; } catch (e) { }
-          aoedeZinnen(voorleesTekst()).forEach(z => {
+          // Engels: stukken met hun taal (nl/en); andere vakken: alles Nederlands
+          const stukken = typeof voorleesStukken === 'function' ? voorleesStukken() : [{ taal: 'nl', t: voorleesTekst() }];
+          const knip = typeof aoedeZinnen === 'function' ? aoedeZinnen : zinnen;
+          for (const st of stukken) knip(st.t).forEach(z => {
             z = z.replace(/\s+/g, ' ').trim(); if (!z || z.length > 300 || !/[A-Za-zÀ-ÿ0-9]/.test(z)) return;
-            const o = tel.get(z); if (o) { o.n++; o.niv = Math.min(o.niv, niv); } else tel.set(z, { n: 1, niv });
+            if (typeof heeftOpname === 'function' && heeftOpname(z, st.taal)) return;   // Engels: vaste opname, geen server nodig
+            const k = st.taal + '|' + z, o = tel.get(k); if (o) { o.n++; o.niv = Math.min(o.niv, niv); } else tel.set(k, { n: 1, niv, z, taal: st.taal });
           });
         } catch (e) { }
       }
     }
-    return [...tel].map(([z, o]) => ({ z, niv: o.niv, n: o.n }));
+    return [...tel.values()].map(o => ({ z: o.z, taal: o.taal, niv: o.niv, n: o.n }));
   }, PER_NIV);
   await p.close();
-  return lijst.map(x => ({ ...x, vak: vak.naam, origin: new URL(vak.url).origin }));
+  return lijst.map(x => ({ ...x, groep: MOTOR_GROEP(x.niv), vak: vak.naam, origin: new URL(vak.url).origin }));
+}
+
+// Vakken met een eigen motor: stem-zinnen.json van de live site.
+async function lijstVan(vak) {
+  let j; try { const r = await fetch(vak.lijst); if (!r.ok) throw new Error('http ' + r.status); j = await r.json(); }
+  catch (e) { console.log(`${vak.naam}: geen stem-zinnen.json (${e.message}), overgeslagen`); return []; }
+  const g = n => (vak.groepen ? vak.groepen[n] : MOTOR_GROEP(n)) || 12;
+  return (j.zinnen || []).filter(x => x && x.z && x.z.length <= 300)
+    .map(x => ({ z: x.z, taal: x.taal || j.taal || 'nl', niv: x.niv || 12, n: x.n || 1, groep: x.groep || g(x.niv || 12), vak: vak.naam, origin: new URL(vak.lijst).origin }));
 }
 
 // Precies de zinnen die de knop "Lees voor" in app/kerst.js voorleest (voorleesVraag en de uitleg na het antwoord).
@@ -80,26 +107,28 @@ async function quizZinnen() {
 }
 
 async function vraag(x) {
-  const r = await fetch(STEM, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', Origin: x.origin }, body: JSON.stringify({ t: x.z, taal: 'nl' }) });
+  const r = await fetch(STEM, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', Origin: x.origin }, body: JSON.stringify({ t: x.z, taal: x.taal || 'nl' }) });
   let j = null; try { j = await r.json(); } catch (e) { }
   return j || { fout: 'http ' + r.status };
 }
 
 const browser = await chromium.launch();
 let alle = [];
-for (const v of VAKKEN) { const l = await zinnenVan(browser, v); console.log(`${v.naam}: ${l.length} zinnen, ${l.reduce((n, x) => n + x.z.length, 0)} tekens`); alle = alle.concat(l); }
+for (const v of VAKKEN) { const l = v.lijst ? await lijstVan(v) : await zinnenVan(browser, v); console.log(`${v.naam}: ${l.length} zinnen, ${l.reduce((n, x) => n + x.z.length, 0)} tekens`); alle = alle.concat(l); }
 await browser.close();
 // Volgorde (Sander 14-12 20:12): eerst groep 3 van ALLE vakken, dan groep 4 van alle vakken, dan de rest van Taal en
 // Begrijpend Lezen, dan Engels, daarna langzaam de rest. Binnen een fase: laagste niveau eerst, vaak gebruikte zinnen eerst.
 // Niveau 1 = groep 3, niveau 2 = groep 4.
 const FASE_VAK = { Taal: 2, 'Begrijpend Lezen': 2, Engels: 3 };
-const fase = x => (x.niv <= 1 ? 0 : x.niv === 2 ? 1 : (FASE_VAK[x.vak] ?? 4));
+const fase = x => (x.groep <= 3 ? 0 : x.groep === 4 ? 1 : (FASE_VAK[x.vak] ?? 4));
 alle.forEach(x => { x.ronde = fase(x); });
-alle.sort((a, b) => a.ronde - b.ronde || a.niv - b.niv || a.vak.localeCompare(b.vak) || b.n - a.n || a.z.length - b.z.length);
-const totaal = alle.length; alle = alle.filter(x => !BEKEND.has(sleutel(x.z)));
+alle.sort((a, b) => a.ronde - b.ronde || a.groep - b.groep || a.vak.localeCompare(b.vak) || b.n - a.n || a.z.length - b.z.length);
+{ const per = {}; for (const x of alle) per[x.vak] = (per[x.vak] || 0) + x.z.length; console.log('Tekens per vak:', Object.entries(per).map(([v, t]) => `${v} ${t}`).join(', '));
+  const pf = [0, 0, 0, 0, 0]; for (const x of alle) pf[x.ronde] += x.z.length; console.log('Tekens per fase (groep 3, groep 4, Taal/BL, Engels, rest):', pf.join(', ')); }
+const totaal = alle.length; alle = alle.filter(x => !BEKEND.has(sleutel(x.z, x.taal)));
 console.log(`Samen ${totaal} zinnen, waarvan ${totaal - alle.length} al eerder gedaan. Grens deze nacht: ${MAX_TEKENS} nieuwe tekens.`);
-{ let t = 0; const per = {}; for (const x of alle) { if (t + x.z.length > MAX_TEKENS) break; t += x.z.length; per[x.niv] = (per[x.niv] || 0) + 1; }
-  console.log('Deze nacht per niveau (zinnen):', Object.entries(per).map(([n, k]) => `${n}: ${k}`).join(', ')); }
+{ let t = 0; const per = {}; for (const x of alle) { if (t + x.z.length > MAX_TEKENS) break; t += x.z.length; per['groep ' + x.groep] = (per['groep ' + x.groep] || 0) + 1; }
+  console.log('Deze nacht per groep (zinnen):', Object.entries(per).map(([n, k]) => `${n}: ${k}`).join(', ')); }
 if (DROOG) process.exit(0);
 
 const t0 = Date.now();
@@ -110,7 +139,7 @@ async function lees(lijst, grens, wat) {
     if (tekens + x.z.length > grens) { console.log(`${wat}: grens voor deze nacht bereikt.`); break; }
     const t1 = Date.now(); const j = await vraag(x);
     if (j.fout === 'vol') { console.log('Daglimiet van de server bereikt, morgen verder.'); vol = true; break; }
-    if (j.url) BEKEND.add(sleutel(x.z));
+    if (j.url) BEKEND.add(sleutel(x.z, x.taal));
     if (!j.url) { mis++; if (mis > 25) { console.log('Te veel fouten, gestopt:', j.fout); break; } continue; }
     // Voorzichtig tellen: elke zin die we nog niet kenden telt mee voor de grens, ook als de server hem al had
     // (bijvoorbeeld omdat een kind hem overdag liet voorlezen). Zo blijft er overdag altijd genoeg over voor de kinderen.
