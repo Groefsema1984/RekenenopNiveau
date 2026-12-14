@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       prefix: { description: 'Schoolletters van de school (bv. KU)', required: true }
-      groepen: { description: 'Nieuwe groepen, met komma (naam moet een groepsnummer 3-8 bevatten)', required: true, default: 'Plusgroep 1S groep 7-8' }
+      groepen: { description: 'Nieuwe groepen, met komma (naam moet een groepsnummer 3-8 bevatten)', required: true, default: 'Plusgroep 1S groep 8' }
       aantal: { description: 'Kaartjes per groep', required: true, default: '30' }
       bevestig: { description: 'Typ GROEP', required: true }
 permissions:

@@ -350,12 +350,22 @@ function leerlingen() {
   <p class="privacy"><span><b>Zonder naam.</b> Op de server staat van een leerling alleen een nummer in de groep. Welk kind bij welk nummer hoort, staat op de naamlijst van de leerkracht. Zo zijn deze gegevens voor een buitenstaander niets waard.</span></p>
   ${gek ? leerlingDetail(gek) : ''}
   <section class="kaart mt"><div class="tabel"><table>
-    <thead><tr><th class="getal">Nr</th><th class="getal">Start</th><th class="getal">Nu</th><th class="getal">Groei</th><th class="getal">Min. per week</th>${DOMS.map(x => `<th>${x.id === 'M' ? 'Meten' : x.naam}</th>`).join('')}<th>Laatst geoefend</th><th>Signalen</th></tr></thead>
+    <thead><tr><th class="getal">Nr</th><th class="getal">Start</th><th class="getal">Nu</th><th>Ten opzichte van het leerjaar</th><th class="getal">Groei</th><th class="getal">Min. per week</th>${DOMS.map(x => `<th>${x.id === 'M' ? 'Meten' : x.naam}</th>`).join('')}<th>Laatst geoefend</th><th>Signalen</th></tr></thead>
     <tbody>${lln.map(l => `<tr class="klik${String(l.nr) === KW.leerling ? ' gekozen' : ''}" tabindex="0" data-actie="leerling" data-waarde="${l.nr}">
-      <td class="getal"><b>${l.nr}</b></td><td class="getal">${nl(l.niveauStart, 1)}</td><td class="getal">${nl(l.niveau, 1)}</td><td class="getal">${plus(l.groei, 1)}</td><td class="getal">${l.minWeek}</td>
+      <td class="getal"><b>${l.nr}</b></td><td class="getal">${nl(l.niveauStart, 1)}</td><td class="getal">${nl(l.niveau, 1)}</td><td class="klein">${leerjaarTekst(l.niveau, l.groep)}</td><td class="getal">${plus(l.groei, 1)}</td><td class="getal">${l.minWeek}</td>
       ${DOMS.map(x => `<td class="klein"><span class="mini"><i data-w="${breedte(l.beheersing[x.id])}"></i></span>${pct(l.beheersing[x.id])}</td>`).join('')}
       <td class="klein">${laatst(l.laatst)}</td><td class="klein">${l.signalen.length ? `<span class="lab let" tabindex="0" data-tip="${l.signalen.map(esc).join('<br>')}">${l.signalen.length === 1 ? '1 signaal' : l.signalen.length + ' signalen'}</span>` : ''}</td></tr>`).join('')}</tbody>
   </table></div></section>`;
+}
+// Niveau ten opzichte van het leerjaar (rekenexpert 14-12): niveau = groep - 2; 5 richting 1F, 6 richting 1S,
+// 7-8 vo-niveau (richting 2F), 9-12 havo/vwo (richting 3F). Boven of onder pas bij een heel niveau verschil.
+// Nooit "heeft 1S gehaald" of "loopt achter": de app oefent, het is geen referentietoets.
+function leerjaarTekst(niv, groep) {
+  const n=Math.floor(+niv); if(!(n>=1)) return '';
+  const wat=n<=6?'niveau groep '+(n+2)+(n===5?' (richting 1F)':n===6?' (richting 1S)':''):n<=8?'vo-niveau (richting 2F)':'havo/vwo-niveau (richting 3F)';
+  const m=String(groep||'').match(/groep\s*([3-8])/i); let rel='';
+  if(m){ const v=n-(+m[1]-2); rel=v>=1?'boven het leerjaar':v<=-1?'onder het leerjaar':'op het leerjaar'; }
+  return 'Oefent op '+wat+(rel?' · '+rel:'');
 }
 function laatst(t) { if (!t) return 'nog niet'; const n = dagenGeleden(t); return n <= 0 ? 'vandaag' : n === 1 ? 'gisteren' : n + ' dagen geleden' }
 function leerlingDetail(l) {

@@ -13,6 +13,7 @@ const fs = require('fs');
     mis(await p.$$eval('#inhoud', e => !/undefined|NaN|\[object/.test(e[0].innerText)), 'rare waarde op ' + t);
   }
   await p.click('#tabs [data-tab="leerlingen"]'); await p.click('tr.klik >> nth=1');
+  { const t = await p.locator('main').innerText(); mis(/Oefent op niveau groep \d/.test(t) && /het leerjaar/.test(t) && !/1S gehaald|loopt achter/.test(t), 'leerlingen: niveau ten opzichte van het leerjaar ontbreekt of claimt te veel'); }
   mis(await p.isVisible('text=nummer 2'), 'leerlingdetail opent niet');
   await p.click('#tabs [data-tab="downloaden"]');
   for (const k of ['csvGroepen', 'csvLeerlingen', 'csvBestuur']) {
