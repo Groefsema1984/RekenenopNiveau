@@ -66,12 +66,14 @@ function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
 // voorlezen: met de stem Aoede (Google, via de server van Op Niveau, zie aoede.js), anders met de Nederlandse stem van het apparaat.
 // Alleen de opgavetekst gaat naar de server, nooit gegevens van de leerling. Elke zin wordt maar één keer opgenomen.
 let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorage.getItem('ron-stem-actief')==='1' }catch(e){ return false } })()};
-// "7 achtste", "1 half", "3 halve", "2 derde"; een noemer zonder vast woord: "5 gedeeld door 37"
-const NOEMER_WOORD={2:'half',3:'derde',4:'vierde',5:'vijfde',6:'zesde',7:'zevende',8:'achtste',9:'negende',10:'tiende',11:'elfde',12:'twaalfde',13:'dertiende',14:'veertiende',15:'vijftiende',16:'zestiende',17:'zeventiende',18:'achttiende',19:'negentiende',20:'twintigste',24:'vierentwintigste',25:'vijfentwintigste',30:'dertigste',40:'veertigste',50:'vijftigste',60:'zestigste',100:'honderdste',1000:'duizendste'};
+// noemer als rangtelwoord: 8 -> achtste, 3 -> derde, 2 -> half/halven
 function breukWoorden(t,n){
-  t=String(t==null?'':t).trim(); n=String(n==null?'':n).trim(); const w=NOEMER_WOORD[+n];
-  if(!t||!n) return t+' '+n; if(!w) return t+' gedeeld door '+n;
-  return t+' '+(+n===2&&t!=='1'?'halve':w);
+  const T=['','één','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien'];
+  const TT={20:'twintig',30:'dertig',40:'veertig',50:'vijftig',60:'zestig',70:'zeventig',80:'tachtig',90:'negentig',100:'honderd',1000:'duizend'};
+  const N=+n; if(!/^\d+$/.test(n)||!/^\d+$/.test(t)) return t+' gedeeld door '+n;
+  if(N===2) return t==='1'?'een half':t+' halven';
+  let w; if(N<2) return t+' gedeeld door '+n; if(N===3) w='derde'; else if(N===8) w='achtste'; else if(N<20) w=T[N]+'de'; else if(TT[N]) w=TT[N]+'ste'; else if(N<100){ const e=T[N%10].replace('één','een'); w=e+(/e$/.test(e)?'ën':'en')+TT[N-N%10]+'ste' } else return t+' gedeeld door '+n;
+  return (t==='1'?'een':t)+' '+w;
 }
 function voorleesTekst(){
   // Standaard voor alle vakken (onderwijskwaliteit/ronde/VOORLEZEN-STANDAARD.md): wat het kind ziet, één keer, in losse stukjes.
@@ -80,10 +82,10 @@ function voorleesTekst(){
   // geen plaatjes, invoer, verborgen tekst, eenheid naast het invulvak (staat al in de vraag) of tekst die het kind zelf moet lezen (.zelflezen)
   kloon.querySelectorAll('svg,input,select,.schat,.schema,#modelpaneel,.cijferpad,#padTerug,.l,.eh,.zelflezen,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(x=>x.replaceWith(' '));
-  // breuken (teller boven, noemer onder) uitspreken als "7 achtste", niet als "78" (vondst thread 16, 14-12)
+  // breuken (teller boven, noemer onder) uitspreken als "7 achtste", niet als "78" (kijkboek/thread 16, 14-12); na een heel getal: "2 en 3 vierde"
   kloon.querySelectorAll('.breuk').forEach(b=>{ const t=(b.querySelector('sup')||{}).textContent, n=(b.querySelector('sub')||{}).textContent;
     const voor=b.previousSibling&&/\d\s*$/.test(b.previousSibling.textContent||'');
-    b.replaceWith(' '+(voor?'en ':'')+breukWoorden(t,n)+' ') });
+    if(t==null||n==null) return; b.replaceWith(' '+(voor?'en ':'')+breukWoorden(t.trim(),n.trim())+' ') });
   kloon.querySelectorAll('.nr').forEach(x=>{ x.textContent=' '+x.textContent.trim().replace(/[.)]?$/,'. ') });
   // meerkeuze: eerst zeggen dat er keuzes komen, anders klinkt een keuze als het antwoord (Sander 14-12, weegschaal: "Ze zijn even zwaar")
   kloon.querySelectorAll('.opties:not(.tegels)').forEach(d=>{ if(d.querySelectorAll('.optie').length>1) d.prepend(' Kies een antwoord. ') });

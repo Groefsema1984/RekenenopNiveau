@@ -32,7 +32,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(mt[12].n===20&&mt[12].hoger===0,'meting hoogste niveau: geen hoger niveau');
   ok(await p.evaluate(()=>metingNaam('Voormeting')==='Startmeting'&&metingNaam('Nameting')==='Eindmeting'),'in beeld heet het startmeting en eindmeting');
   const ef=await p.evaluate(()=>{ window.DOC=window.DOC||{}; DOC.klas='groep 5'; DOC.effect={stat:{n:8,voor:50,winst:10,d:.6,beter:6},leerlingen:[]}; go('docentEffect'); return document.querySelector('#app').innerText });
-  ok(/duidelijke groei/.test(ef)&&/nog weinig leerlingen/.test(ef)&&/Wat dit wel en niet zegt/.test(ef)&&!/effect/i.test(ef),'docent: groei in plaats van effect, eerlijk bij weinig leerlingen');
+  ok(/6 van 8/.test(ef)&&/geen groeimaat voor de groep/.test(ef)&&!/Groeimaat d =/.test(ef)&&/Wat dit wel en niet zegt/.test(ef)&&!/effect/i.test(ef),'docent: kleine groep krijgt groei per leerling, geen groeimaat');
+  const ef2=await p.evaluate(()=>{ DOC.effect={stat:{n:24,voor:50,winst:10,d:.6,beter:19},leerlingen:[]}; go('docentEffect'); return document.querySelector('#app').innerText });
+  ok(/duidelijke groei/.test(ef2)&&/Groeimaat d = 0,6/.test(ef2)&&!/effect/i.test(ef2),'docent: grote groep krijgt de groeimaat');
   await p.evaluate(()=>go('pilotInfo')); ok(/Wat wordt er opgeslagen/.test(await p.locator('#app').innerText()),'uitleg voor ouders');
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/3-uitleg-ouders.png',fullPage:true});
   // ander apparaat
