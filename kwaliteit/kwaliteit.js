@@ -392,7 +392,7 @@ function effect() {
   <div class="tegels">
     ${tegel('Startmeting school', pct(k.voor), 'gemiddeld goed')}
     ${tegel('Eindmeting school', pct(k.na), 'gemiddeld goed')}
-    ${tegel('Groeimaat (d)', plus(k.d, 2), labelEffect(k.d) + (k.d !== null && k.n < WEINIG_PAREN ? ' <span class="zacht">· nog weinig leerlingen</span>' : ''))}
+    ${k.d !== null && k.n < WEINIG_PAREN ? tegel('Groeimaat (d)', '–', `pas vanaf ${WEINIG_PAREN} leerlingen met beide metingen`) : tegel('Groeimaat (d)', plus(k.d, 2), labelEffect(k.d))}
     ${tegel('Leerlingen gemeten', nl(k.n), 'met een start- én een eindmeting')}
   </div>
   <section class="kaart eerlijk"><h2>Wat dit wel en niet zegt</h2>
