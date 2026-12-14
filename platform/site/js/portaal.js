@@ -45,7 +45,12 @@ async function laad() {
   const { data } = await sb.auth.getSession();
   // "Typcursus kopen" zonder account: meteen naar het kopen van alleen de typcursus (wie al een account heeft, logt daar in)
   if (!data.session && START.get('kopen') === 'typen' && !START.has('aanmelden') && !START.has('inloggen')) { location.replace('account.html?aanmelden=1&kopen=typen'); return; }
-  if (!data.session) { toon('#inlog'); toon('#portaal', false); toon('#uitlog', false); return; }
+  if (!data.session) {
+    toon('#inlog'); toon('#portaal', false); toon('#uitlog', false);
+    // terug van iDEAL in een andere browser (bijvoorbeeld via de bank-app): hier is de ouder nog niet ingelogd
+    if (START.get('betaling') === 'terug') toon('#terugVanIdeal');
+    return;
+  }
   toon('#inlog', false); toon('#portaal', !window.CODES_OPEN); toon('#uitlog');
   const oud = !/@ouder\.op-niveau\.nl$/.test(data.session.user.email || '');
   $('#wieBen').textContent = 'U bent ingelogd met uw accountcode.';
@@ -902,6 +907,8 @@ async function verwijder() {
   await laad();
   // net aangemeld en terug van iDEAL: eerst de accountcode laten bewaren (die staat alleen in deze browser), dan koppelen
   let nieuw = null; try { nieuw = JSON.parse(localStorage.getItem('opniveau-nieuw') || 'null'); } catch (_) {}
+  // al vóór iDEAL bewaard (aanmelden.js): niet nog eens tonen
+  if (nieuw && nieuw.getoond && ST) { try { localStorage.removeItem('opniveau-nieuw'); } catch (_) {} nieuw = null; }
   if (nieuw && ST && START.get('betaling') === 'terug') {
     window.CODES_OPEN = true; toon('#portaal', false);
     toonCodes(nieuw, async () => { window.CODES_OPEN = false; try { localStorage.removeItem('opniveau-nieuw'); } catch (_) {} toon('#portaal'); const k = $('#koppelNu'); if (k && !k.classList.contains('verborgen')) k.scrollIntoView({ behavior: 'smooth', block: 'start' }); });

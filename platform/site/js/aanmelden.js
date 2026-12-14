@@ -1,6 +1,6 @@
 // Aanmelden in drie stappen (account.html?aanmelden=1):
-// 1. apps, per maand of per jaar en per kind een bijnaam en groep  2. uitleg (geen e-mailadres) en €0,01 met iDEAL
-// 3. terug van iDEAL: accountcode downloaden en per kind één koppellink delen (portaal.js). © 2026 Op Niveau
+// 1. apps, per maand of per jaar en per kind een bijnaam en groep  2. uitleg (geen e-mailadres), codes bewaren en €0,01 met iDEAL
+// 3. terug van iDEAL: per kind één koppellink delen (portaal.js). © 2026 Op Niveau
 'use strict';
 (function () {
   const f = document.getElementById('kiezer'); if (!f || !new URLSearchParams(location.search).has('aanmelden')) return;
@@ -60,6 +60,21 @@
     for (const k of l) if (!er.includes(k.bijnaam.toLowerCase())) await functie('ouder', Object.assign({ actie: 'kind_toevoegen' }, k));
     return functie('ouder', { actie: 'status' });
   }
+  // Eerst de codes laten bewaren, dan pas naar iDEAL. Na het betalen komt de ouder soms in een andere browser terug
+  // (bank-app → Safari, of aangemeld in de Facebook-browser); daar staan de codes niet, maar de ouder heeft ze dan al.
+  function eerstCodes() {
+    let nieuw = null; try { nieuw = JSON.parse(localStorage.getItem('opniveau-nieuw') || 'null'); } catch (_) {}
+    if (!nieuw || nieuw.getoond) return Promise.resolve();
+    return new Promise(klaar => {
+      $('#cKop').textContent = 'Bewaar eerst uw codes';
+      toon('#cVoorBetalen'); $('#cVerder').textContent = 'Verder naar iDEAL';
+      toon('#inlog', false); window.CODES_OPEN = true;
+      toonCodes(nieuw, async () => {
+        window.CODES_OPEN = false; nieuw.getoond = true; try { localStorage.setItem('opniveau-nieuw', JSON.stringify(nieuw)); } catch (_) {}
+        toon('#inlog'); klaar();
+      });
+    });
+  }
   // alleen de typcursus (€39 eenmalig): geen abonnement
   if (new URLSearchParams(location.search).get('kopen') === 'typen') {
     toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapTypen');
@@ -73,6 +88,7 @@
       const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
       try {
         const st = await accountEnKinderen([k]);
+        await eerstCodes();
         const j = await functie('ouder', { actie: 'kopen', product: 'typen', akkoord: st.voorwaarden, afstand: true });
         if (!/^https:\/\/[a-z0-9.-]+\//i.test(j.betaalUrl)) throw new Error('Onverwachte betaallink');
         try { sessionStorage.setItem('opniveau-kopen', 'typen'); } catch (_) {}
@@ -119,6 +135,7 @@
     const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
     try {
       const st = await accountEnKinderen(l);
+      await eerstCodes();
       const pakket = kies('kPakket'), plan = kies('kPlan');
       const extra = [...f.querySelectorAll('input[name=kExtra]')].filter(v => v.checked && v.value !== pakket).map(v => v.value).sort();
       const j = await functie('ouder', { actie: 'start', pakket, plan, extra, akkoord: st.voorwaarden, directStarten: true });

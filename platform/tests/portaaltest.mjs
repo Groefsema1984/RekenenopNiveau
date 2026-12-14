@@ -117,7 +117,13 @@ try {
   await page.click('#betaalKnop'); await page.waitForSelector('.veldmelding:has-text("vinkje")');
   ok(!(st.acties || []).includes('account_maken'), 'zonder vinkjes geen account en geen betaling');
   await page.check('#bAkkoord'); await page.check('#bDirect');
-  await Promise.all([page.waitForURL(/mollie\.com/), page.click('#betaalKnop')]);
+  // eerst de codes bewaren, dan pas naar iDEAL (na het betalen kan de ouder in een andere browser terugkomen)
+  await page.click('#betaalKnop'); await page.waitForSelector('#codesKaart:not(.verborgen)');
+  ok((await page.textContent('#cKop')).includes('Bewaar eerst') && (await page.textContent('#codesKaart')).includes('andere browser') && (await page.textContent('#cAccount')) === CODES.accountcode && !st.start && await page.isHidden('#inlog'), 'vóór iDEAL: eerst de codes bewaren, nog geen betaling gestart');
+  await foto('codes-1-voor-ideal', '#codesKaart');
+  ok(await page.isDisabled('#cVerder') && (await page.textContent('#cVerder')).includes('iDEAL') && (await page.textContent('#cBestand')).includes('Download'), 'downloadknop; pas naar iDEAL als de codes bewaard zijn');
+  await page.check('#cBewaard');
+  await Promise.all([page.waitForURL(/mollie\.com/), page.click('#cVerder')]);
   ok(st.zonderInlog && st.inlog && st.inlog.password === 'ABCDEFGHJKMNPQRS' && !/@voorbeeld/.test(st.inlog.email), 'account gemaakt en ingelogd met de accountcode (geen e-mailadres)');
   ok(st.kinderen.length === 2 && st.kinderen[0].bijnaam === 'Mila' && st.kinderen[1].groep === 'groep 3' && !st.rechtstreeks, 'kinderen toegevoegd via de server');
   ok(st.start && JSON.stringify(st.start.extra) === '["woordjes"]' && st.start.plan === 'jaar' && st.start.pakket === 'taal' && st.start.akkoord === '2026-12-01b' && st.start.directStarten === true && !('bedrag' in st.start), 'start: pakket, plan, extra en akkoord (geen bedrag)');
@@ -125,11 +131,8 @@ try {
   st.abonnement = { pakket: 'combi', plan: 'jaar', status: 'proef', bedrag: '63.00', proef_eind: new Date(Date.now() + 7 * 864e5).toISOString(), betaald_tot: new Date(Date.now() + 7 * 864e5).toISOString() };
   st.toegang = { ok: true, status: 'proef' }; st.proefMogelijk = false;
   await page.goto('http://127.0.0.1:8766/account.html?betaling=terug');
-  await page.waitForSelector('#codesKaart:not(.verborgen)');
-  ok((await page.textContent('#cAccount')) === CODES.accountcode && (await page.textContent('#cReserve')) === CODES.reservecode && await page.isHidden('#portaal'), 'terug van iDEAL: eerst de codes');
-  ok((await page.textContent('#cBestand')).includes('Download') && await page.isDisabled('#cVerder'), 'downloadknop; pas verder als de codes bewaard zijn');
-  await page.check('#cBewaard'); await page.click('#cVerder');
   await page.waitForSelector('#koppelNu:not(.verborgen) .koppelblok');
+  ok(await page.isHidden('#codesKaart'), 'terug van iDEAL: codes niet nog een keer, meteen koppelen');
   ok(await page.evaluate(() => !localStorage.getItem('opniveau-nieuw')), 'codes daarna niet meer in de browser');
   const blokken = await page.$$eval('#koppelLijst [data-deel]', b => b.map(x => x.dataset.deel));
   ok(blokken.length === 2 && blokken[0].includes('koppel.html#n=Mila') && blokken[0].includes('rekenen=') && blokken[0].includes('taal='), 'per kind één koppellink met alle apps');
@@ -285,6 +288,17 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(abTekst.includes('Gratis account') && abTekst.includes('geen einddatum') && !abTekst.includes('€') && !abTekst.includes('opzeggen'), 'gratis account: geen bedragen, wijzigen of opzeggen');
   await page.click('#kindNieuwKnop');
   ok(await page.isHidden('#kPrijs'), 'gratis account: kind toevoegen zonder prijsmelding');
+  // ---------- terug van iDEAL in een andere browser (bank-app → Safari): nog niet ingelogd, uitleg om in te loggen ----------
+  { const p3 = await browser.newPage({ viewport: { width: 390, height: 900 }, deviceScaleFactor: FOTO ? 2 : 1 });
+    p3.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina (andere browser): ' + e.message); });
+    await p3.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{}};` }));
+    await p3.route(SB + '/**', r => r.fulfill({ status: 401, contentType: 'application/json', body: '{}' }));
+    await p3.goto('http://127.0.0.1:8766/account.html?betaling=terug'); await p3.waitForSelector('#inlog:not(.verborgen)');
+    ok(await p3.isVisible('#terugVanIdeal') && (await p3.textContent('#terugVanIdeal')).includes('accountcode') && await p3.isVisible('#acode'), 'andere browser na iDEAL: uitleg "log in met de accountcode" boven het inlogveld');
+    if (FOTO) await p3.locator('#inlog').screenshot({ path: `${FOTO}/codes-2-andere-browser.png` });
+    await p3.goto('http://127.0.0.1:8766/account.html'); await p3.waitForSelector('#inlog:not(.verborgen)');
+    ok(await p3.isHidden('#terugVanIdeal'), 'gewoon inloggen: geen iDEAL-uitleg');
+    await p3.close(); }
   // ---------- de site zoals hij live staat (OPNIVEAU.toon): Compleet of één vak (Sander 9-12) ----------
   const p2 = await browser.newPage({ viewport: { width: 390, height: 900 } });
   p2.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina (toon): ' + e.message); });
