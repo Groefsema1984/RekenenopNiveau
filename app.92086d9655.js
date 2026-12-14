@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'd2633713e7';
+const BOUW = '92086d9655';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6505,6 +6505,7 @@ function start(){
   try{ const g=sessionStorage.getItem('proef-groep'); if(DEV&&g&&!sessionStorage.getItem('proef-klaar')){ sessionStorage.setItem('proef-klaar','1'); S=devStaat(1); S.klas='groep '+g; bewaar(false); return go('dev') } }catch(e){}
   hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
+  if(location.hash==='#docent-voorbeeld') return docentDemo();   // schooldemo (op-niveau.nl/scholen/demo): meteen het voorbeeld met verzonnen leerlingen, zonder code
   try{ const dk=new URLSearchParams(location.search).get('demoklas'); if(dk) return docentDemoKlas(dk); }catch(e){}
   if(gezinOpstart()) return;
   if(location.hash==='#installeren') return go('installeren');
