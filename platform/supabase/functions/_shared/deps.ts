@@ -2,6 +2,7 @@
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 import postgres from 'npm:postgres@3.4.5';
 import { mollieClient } from './mollie.js';
+import { PG_OPTIES } from './pgopties.js';
 import Anthropic from 'npm:@anthropic-ai/sdk@1.16.0';
 import { SCHEMA, vraag } from './lezen.js';
 
@@ -13,11 +14,7 @@ function env(naam: string): string {
 
 let sql: ReturnType<typeof postgres> | null = null;
 function db() {
-  // Let op: postgres.js zet een jsonb-parameter standaard nog eens door JSON.stringify. De code geeft al JSON-tekst mee
-  // (JSON.stringify), dus dan kwam er een jsonb-TEKST in de database in plaats van een object (voortgang kwam niet terug,
-  // portaal zag geen niveau). Tekst laten we daarom zoals hij is; alleen objecten maken we hier JSON.
-  sql ??= postgres(env('SUPABASE_DB_URL'), { prepare: false, max: 3, idle_timeout: 20,
-    types: { json: { to: 114, from: [114, 3802], serialize: (x: unknown) => typeof x === 'string' ? x : JSON.stringify(x), parse: (x: string) => JSON.parse(x) } } });
+  sql ??= postgres(env('SUPABASE_DB_URL'), PG_OPTIES as never);   // zie pgopties.js (jsonb niet dubbel als tekst)
   type Rijen = Promise<Record<string, any>[]>;
   type Q = (tekst: string, params?: unknown[]) => Rijen;
   const q: Q = (tekst, params = []) => sql!.unsafe(tekst, params as never[]) as unknown as Rijen;
