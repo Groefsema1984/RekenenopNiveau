@@ -160,6 +160,7 @@ export function ouderHandler(deps) {
       case 'beheer_vrij_account': return beheerVrijAccount(deps, wie, d);
       case 'beheer_democode':     return beheerDemocode(deps, wie, d);
       case 'beheer_democodes':    return beheerDemocodes(deps, wie);
+      case 'beheer_statistiek':   return beheerStatistiek(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -1409,4 +1410,66 @@ export function klaslijstHandler(deps) {
     }
     throw new Fout('Onbekende actie');
   });
+}
+
+// ---------------------------------------------------------------------------
+// Bezoekersteller op-niveau.nl (Sander 14-12): per dag een teller per pagina en bron, verder niets.
+// Geen cookie, geen IP-adres, geen browsergegevens. De bron is een kanaal uit ?van= of alleen de domeinnaam van de vorige site.
+// ---------------------------------------------------------------------------
+export const TELLER = { KANALEN: ['insta', 'instagram', 'tiktok', 'fb', 'facebook', 'linkedin', 'youtube', 'whatsapp', 'mail', 'google', 'kerst', 'nieuwjaar', 'school', 'flyer', 'app'], MAX_PER_RIJ: 1_000_000, DAGEN_BEWAREN: 400, DAGEN_OVERZICHT: 90 };
+export function tellerPad(p) {
+  let s = String(p || '/').split(/[?#]/)[0].toLowerCase().replace(/\/index\.html$/, '/');
+  if (!s.startsWith('/')) s = '/' + s;
+  return /^\/[a-z0-9/._-]{0,80}$/.test(s) ? s : null;
+}
+export function tellerBron(b) {
+  const s = String(b || '').toLowerCase().trim();
+  if (!s || s === 'direct') return 'direct';
+  const van = /^van:([a-z]{2,12})$/.exec(s);
+  if (van) return TELLER.KANALEN.includes(van[1]) ? 'van:' + (van[1] === 'instagram' ? 'insta' : van[1] === 'facebook' ? 'fb' : van[1]) : 'van:anders';
+  const site = /^site:([a-z0-9.-]{3,80})$/.exec(s);
+  if (!site) return null;
+  const host = site[1].replace(/^www\./, '').replace(/^m\./, '');
+  // doorklikken binnen op-niveau.nl telt niet als bron; de vaksites (rekenenopniveau.nl enz.) wel
+  if (/(^|\.)op-niveau\.nl$/.test(host)) return 'direct';
+  // zoekmachines en socials samennemen onder één naam
+  if (/(^|\.)google\./.test(host)) return 'site:google';
+  if (/(^|\.)bing\.com$/.test(host)) return 'site:bing';
+  if (/(^|\.)duckduckgo\.com$/.test(host)) return 'site:duckduckgo';
+  if (/(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(host)) return 'site:facebook';
+  if (/(^|\.)instagram\.com$/.test(host)) return 'site:instagram';
+  if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host)) return 'site:linkedin';
+  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'site:youtube';
+  if (/(^|\.)tiktok\.com$/.test(host)) return 'site:tiktok';
+  return 'site:' + host;
+}
+export function tellerHandler(deps) {
+  return req => veilig(req, deps, async () => {
+    // alleen vanaf op-niveau.nl zelf (een browser stuurt altijd een origin mee bij deze aanvraag)
+    if (!req.headers.get('origin')) throw new Fout('Niet toegestaan', 403);
+    const d = await leesJson(req, 1_000);
+    if (d.actie !== 'tel') throw new Fout('Onbekende actie');
+    const pad = tellerPad(d.p), bron = tellerBron(d.b);
+    if (!pad || !bron) throw new Fout('Ongeldige aanvraag');
+    const q = deps.db.q, dag = deps.nu().toISOString().slice(0, 10);
+    await q(`insert into prive.bezoeken(dag, pad, bron, aantal) values ($1,$2,$3,1)
+             on conflict (dag, pad, bron) do update set aantal = least(prive.bezoeken.aantal + 1, $4)`, [dag, pad, bron, TELLER.MAX_PER_RIJ]);
+    // af en toe oude dagen opruimen (alleen tellers, maar toch niet langer bewaren dan nodig)
+    if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) await q(`delete from prive.bezoeken where dag < $1::date - $2::int`, [dag, TELLER.DAGEN_BEWAREN]);
+    return {};
+  });
+}
+// beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
+export async function beheerStatistiek(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const dagen = Math.min(TELLER.DAGEN_OVERZICHT, Math.max(1, parseInt(d.dagen, 10) || 30));
+  const tot = deps.nu().toISOString().slice(0, 10);
+  const waar = `dag > $1::date - $2::int`;
+  const [perDag, perPad, perBron] = await Promise.all([
+    q(`select dag::text as dag, sum(aantal)::int as n from prive.bezoeken where ${waar} group by dag order by dag`, [tot, dagen]),
+    q(`select pad, sum(aantal)::int as n from prive.bezoeken where ${waar} group by pad order by n desc limit 30`, [tot, dagen]),
+    q(`select bron, sum(aantal)::int as n from prive.bezoeken where ${waar} group by bron order by n desc limit 30`, [tot, dagen]),
+  ]);
+  return { dagen, totaal: perDag.reduce((s, r) => s + r.n, 0), perDag, perPad, perBron };
 }

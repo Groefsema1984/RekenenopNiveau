@@ -18,7 +18,7 @@ async function stap() {
     }
     return toon('#mfa');
   }
-  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes();
+  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); statistiek();
 }
 // scholen (functie school; de server eist ook hier tweestapsverificatie)
 const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
@@ -102,6 +102,17 @@ async function democodes() {
       `<tr><td>${esc(c.omschrijving || '–')}</td><td>${datum(c.tot)}</td><td>${c.gebruikt}</td><td>${c.laatst ? datum(c.laatst) : 'nog niet'}</td><td>${esc((c.vakken || []).join(', ') || '–')}</td><td>${esc(c.stap ? c.stap.tekst : '')}</td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
 }
+// bezoekers op op-niveau.nl: alleen tellers per dag, pagina en bron
+const BRONNAAM = b => b === 'direct' ? 'Direct of onbekend' : b.startsWith('van:') ? 'Link uit ' + b.slice(4) : b.slice(5);
+async function statistiek() {
+  try { const r = await functie('ouder', { actie: 'beheer_statistiek', dagen: +$('#statDagen').value });
+    const dag = t => new Date(t + 'T12:00:00Z').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
+    $('#statTotaal').textContent = `${r.totaal} keer een pagina geopend in de laatste ${r.dagen} dagen.`;
+    $('#statDag').innerHTML = r.perDag.length ? '<tr><th>Dag</th><th>Pagina\'s geopend</th></tr>' + r.perDag.slice().reverse().map(x => `<tr><td>${dag(x.dag)}</td><td>${x.n}</td></tr>`).join('') : '';
+    $('#statBron').innerHTML = r.perBron.length ? '<tr><th>Kwam vandaan</th><th>Aantal</th></tr>' + r.perBron.map(x => `<tr><td>${esc(BRONNAAM(x.bron))}</td><td>${x.n}</td></tr>`).join('') : '';
+    $('#statPad').innerHTML = r.perPad.length ? '<tr><th>Pagina</th><th>Aantal</th></tr>' + r.perPad.map(x => `<tr><td>${esc(x.pad)}</td><td>${x.n}</td></tr>`).join('') : ''; }
+  catch (x) { /* nog niet ingelogd of geen beheer */ }
+}
 (async function () {
   if (!LIVE) return toon('#nietLive');
   $('#fCodes').addEventListener('submit', codesVoorOuder);
@@ -115,6 +126,7 @@ async function democodes() {
       const uit = $('#vUit'); uit.textContent = 'Accountcode: ' + r.accountcode + '  ·  reservecode: ' + r.reservecode + '  ·  geldig tot: ' + (new Date(r.tot).getUTCFullYear() >= 2099 ? 'geen einddatum' : new Date(r.tot).toLocaleDateString('nl-NL')); uit.classList.remove('verborgen'); }
     catch (x) { melding(x.message, true, 8000); }
   });
+  $('#fStat').addEventListener('submit', e => { e.preventDefault(); statistiek(); });
   $('#fDemo').addEventListener('submit', async e => {
     e.preventDefault();
     try { const r = await functie('ouder', { actie: 'beheer_democode', omschrijving: $('#dOmschrijving').value.trim() });
