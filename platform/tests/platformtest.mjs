@@ -749,6 +749,8 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   await q("insert into prive.stem (sleutel, taal, tekens) values ('vol', 'nl', $1)", [STEM_TEKENS_PER_DAG]);
   const v = await stem({ t: 'Een nieuwe zin.', taal: 'nl' }); ok(v.http === 429 && v.fout === 'vol' && OPN.length === 2, 'stem: kostenrem per dag vol, dan geen nieuwe opnames');
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' })).ok, 'stem: bestaande zinnen blijven werken als de rem vol is');
+  const st = await stem({ actie: 'stand' });
+  ok(st.ok && st.dag === STEM_TEKENS_PER_DAG + 40 && st.dagzinnen === 3 && st.over === 0 && st.grens === STEM_TEKENS_PER_DAG && st.zinnen === 3 && Object.keys(st).filter(k => k !== 'http').sort().join() === 'dag,dagzinnen,grens,maand,ok,over,zinnen', 'stem: stemteller geeft alleen totalen (geen tekst, geen adressen)');
   await q("delete from prive.stem where sleutel = 'vol'"); }
 
 // ---------- Topo: overhoring van school klaarzetten in het portaal ----------

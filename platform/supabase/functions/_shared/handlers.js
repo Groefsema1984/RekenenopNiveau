@@ -1477,7 +1477,10 @@ async function termijnBetaling(deps, p, nu) {
 // De app stuurt alleen de tekst van een zin en de taal: geen id, geen code, niets over het kind.
 // Elke zin wordt één keer opgenomen en als mp3 bewaard; daarna krijgt iedereen hetzelfde bestand.
 // Kostenrem: per dag hooguit STEM_TEKENS_PER_DAG nieuwe tekens (zo blijft het binnen het gratis deel van Google,
-// 1 miljoen tekens per maand). Is de rem vol, dan leest de app voor met de stem van het apparaat.
+// 1 miljoen tekens per maand). Is de rem vol, dan worden alleen nieuwe zinnen niet opgenomen; zinnen die al bestaan
+// blijven werken. De apps gebruiken nooit de stem van het apparaat (regel Sander, 12-12).
+// Stemteller (14-12): { actie: 'stand' } geeft alleen totalen terug (tekens en zinnen in de laatste 24 uur en 30 dagen),
+// voor de ochtendcheck. De tabel bevat geen tekst, geen IP en niets over het kind.
 export const STEM_TEKENS_PER_DAG = 30000;
 export const STEM_MAX_TEKENS = 300;
 export const STEMMEN = { nl: 'nl-NL-Chirp3-HD-Aoede', en: 'en-GB-Chirp3-HD-Aoede' };
@@ -1489,6 +1492,14 @@ export function stemHandler(deps) {
   const d2 = Object.assign({}, deps, { cfg: Object.assign({}, deps.cfg, { origins: (deps.cfg.origins || []).concat(STEM_TEST_ORIGINS) }) });
   return req => veilig(req, d2, async () => {
     const d = await leesJson(req, 4000);
+    if (d.actie === 'stand') {
+      await rem(deps.db.q, 'stemstand:' + ip(req), 60, 60);
+      const r = (await deps.db.q(`select coalesce(sum(tekens) filter (where gemaakt > now() - interval '1 day'), 0)::int as dag,
+        count(*) filter (where gemaakt > now() - interval '1 day')::int as dagzinnen,
+        coalesce(sum(tekens) filter (where gemaakt > now() - interval '30 days'), 0)::int as maand,
+        count(*)::int as zinnen from prive.stem`))[0];
+      return { dag: r.dag, dagzinnen: r.dagzinnen, grens: STEM_TEKENS_PER_DAG, over: Math.max(0, STEM_TEKENS_PER_DAG - r.dag), maand: r.maand, zinnen: r.zinnen };
+    }
     const taal = d.taal === 'en' ? 'en' : d.taal === 'nl' ? 'nl' : '';
     const t = schoneZin(d.t);
     if (!taal || !t || t.length > STEM_MAX_TEKENS || !/[\p{L}\p{N}]/u.test(t)) throw new Fout('Deze tekst lees ik niet voor.');
