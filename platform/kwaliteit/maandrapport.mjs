@@ -13,7 +13,7 @@ import { ITEM, statsSql, meldSql, vraagSql, keuzeSql, beoordeelSjabloon, verwarr
 
 const NAAM = { rekenen: 'Rekenen', taal: 'Taal', engels: 'Engels', geschiedenis: 'Geschiedenis', burgerschap: 'Burgerschap', natuur: 'Natuur & Techniek', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', woordjes: 'Woordjes' };
 const REPO = { rekenen: 'rekentrainer', taal: 'taalopniveua', engels: 'engelsopniveau', geschiedenis: 'geschiedenisopniveau', burgerschap: 'burgerschapopniveau', natuur: 'natuurentechniekopniveau', topo: 'topoopniveau', verkeer: 'verkeeropniveau', typen: 'typenopniveau', woordjes: 'woordjesopniveau' };
-const REDEN = { r_antwoord: 'goede antwoord klopt niet', r_meer: 'meer goede antwoorden', r_onduidelijk: 'vraag onduidelijk', r_taal: 'taalfout' };
+const REDEN = { r_antwoord: 'goede antwoord klopt niet', r_meer: 'meer goede antwoorden', r_onduidelijk: 'vraag onduidelijk', r_taal: 'taalfout', r_werkt: 'vraag werkt niet' };
 const cel = s => String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
 // data: { app: { stats: [...], meldingen: [...] } } → Markdown
@@ -39,7 +39,7 @@ export function maakRapport(data, maand) {
       uit.push(`### Gemelde vragen (${meld.length})`, '', '| Status | Kinderen | Meldingen | Redenen | Opgave | Vraag | Goed antwoord in de app | Opties | Code |', '|---|---|---|---|---|---|---|---|---|');
       for (const m of meld) {
         const r = Object.keys(REDEN).filter(k => +m[k] > 0).map(k => `${REDEN[k]} ${m[k]}×`).join(', ');
-        uit.push(`| ${m.kinderen >= ITEM.MELD_KINDEREN ? '**uit**' : 'aan'} | ${m.kinderen} | ${m.n} | ${cel(r)} | ${cel(m.sj)} (niveau ${cel(m.niv)}) | ${cel(m.vraag)} | ${cel(m.juist)} | ${cel(m.opties)} | ${cel(m.vc)} |`);
+        uit.push(`| ${m.kinderen >= ITEM.MELD_KINDEREN ? '**uit**' : 'aan'} | ${m.kinderen} | ${m.n}${+m.anoniem ? ` (${m.anoniem} zonder koppeling)` : ''} | ${cel(r)} | ${cel(m.sj)} (niveau ${cel(m.niv)}) | ${cel(m.vraag)} | ${cel(m.juist)} | ${cel(m.opties)} | ${cel(m.vc)} |`);
       }
       uit.push('');
     }
