@@ -65,8 +65,8 @@ export const AANKOPEN = {
   typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 },
 };
 // Cadeau (Sander 11-12): een jaar Compleet voor één kind, eenmalig betaald door iemand zonder account.
-// De code is zo lang in te wisselen als `geldigMaanden`; daarna loopt het cadeau `maanden` vanaf het inwisselen. Nooit automatisch verlengd.
-export const CADEAU = { naam: 'Cadeau: een jaar Compleet op Niveau', pakket: 'compleet', bedrag: '49.00', maanden: 12, geldigMaanden: 12, kinderen: 1, bedenktijdDagen: 14 };
+// De code is zo lang in te wisselen als `geldigMaanden` (wettelijk minimaal 2 jaar voor cadeaubonnen, art. 6:236 BW); daarna loopt het cadeau `maanden` vanaf het inwisselen. Nooit automatisch verlengd.
+export const CADEAU = { naam: 'Cadeau: een jaar Compleet op Niveau', pakket: 'compleet', bedrag: '49.00', maanden: 12, geldigMaanden: 24, kinderen: 1, bedenktijdDagen: 14 };
 // cadeaucode van 12 tekens (3 groepjes van 4) uit een hmac in hex: dezelfde invoer geeft altijd dezelfde code
 export function cadeaucodeUit(hex) {
   let s = '';
@@ -76,6 +76,19 @@ export function cadeaucodeUit(hex) {
 }
 export function normaliseerCadeaucode(c) { const s = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.startsWith('OPN') && s.length === 15 ? s.slice(3) : s; }
 export function isCadeaucode(c) { const s = normaliseerCadeaucode(c); return s.length === 12 && [...s].every(x => ALFABET.includes(x)); }
+// Pabo op Niveau (Sander 11-12): losse licentie voor een student, eenmalig €39, 12 maanden vanaf het betalen,
+// op hoogstens 2 apparaten. Geen account: alleen een licentiecode. De student ziet af van de bedenktijd (start direct).
+// eigen voorwaardenversie: artikel 13 'Pabo op Niveau' (op-niveau.nl/voorwaarden.html#pabo), los van de ouderversie
+export const PABO = { naam: 'Pabo op Niveau: 12 maanden oefenen voor de rekentoets', bedrag: '39.00', maanden: 12, apparaten: 2, voorwaarden: '2026-12-12-pabo' };
+// licentiecode van 8 tekens (2 groepjes van 4) uit een hmac in hex
+export function pabocodeUit(hex) {
+  let s = '';
+  for (let i = 0; s.length < 8 && i + 2 <= hex.length; i += 2) { const v = parseInt(hex.slice(i, i + 2), 16); if (v < 248) s += ALFABET[v % 31]; }
+  if (s.length < 8) throw new Error('te weinig bytes voor een licentiecode');
+  return s.slice(0, 4) + '-' + s.slice(4, 8);
+}
+export function normaliseerPabocode(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+export function isPabocode(c) { const s = normaliseerPabocode(c); return s.length === 8 && [...s].every(x => ALFABET.includes(x)); }
 // Staffel: ALLEEN nog voor lopende abonnementen van vóór 9-12 (die houden hun prijs). Nieuwe keuzes: Compleet of één vak.
 // Staffel (Sander 4-12, Engels erbij 7-12): Rekenen, Taal, Topo en Engels in elke combinatie, per kind.
 // 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44, 4 apps €8,95 per maand. Per jaar zijn 4 apps vanzelf Compleet (€49).
@@ -223,6 +236,9 @@ export function gelijk(a, b) {                      // vergelijken in constante 
 
 // ---------- samenvoegen van de leerstaat (zelfde regels als de apps en server/Code.gs) ----------
 const MAX_VELDEN = new Set(['tijd', 'aantal', 'goed', 'max']);
+// Sterren en punten (Topo, Typen, Verkeer) gaan alleen omhoog. Een apparaat dat net gekoppeld is of lang niet aan stond,
+// mag ze bij samenvoegen niet terugzetten, ook al is zijn staat nieuwer.
+const BOVEN_MAX = new Set(['.sterren', '.pt']);
 export function merge(a, b, pad = '') {
   if (a === undefined || a === null) return b; if (b === undefined || b === null) return a;
   if (Array.isArray(a) && Array.isArray(b)) {
@@ -242,7 +258,7 @@ export function merge(a, b, pad = '') {
     if ('u' in a || 'u' in b) return (a.u || 0) > (b.u || 0) ? a : b;
     const o = {}; for (const k of Object.keys(a).concat(Object.keys(b))) if (!(k in o)) o[k] = merge(a[k], b[k], pad + '.' + k); return o;
   }
-  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || pad.startsWith('.week.') || pad.startsWith('.dag.')) return Math.max(a, b); }
+  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || BOVEN_MAX.has(pad) || pad.startsWith('.week.') || pad.startsWith('.dag.')) return Math.max(a, b); }
   return b;
 }
 export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); return m; }

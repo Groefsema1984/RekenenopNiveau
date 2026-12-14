@@ -21,6 +21,8 @@ MORFOLOGIK_RULE_NL_NL | Bussommen | Bussommen: wie stapt er in en uit?
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
+MORFOLOGIK_RULE_NL_NL | Eikepage | Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Wij sturen geen e-mail, want wij kennen uw e-mailadres niet. Deze bevestiging staat hie
+MORFOLOGIK_RULE_NL_NL | Eikepage | Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Wij sturen geen e-mail. Deze bevestiging is alleen in deze browser terug te vinden. Bew
 MORFOLOGIK_RULE_NL_NL | Erafsommen | Erafsommen tot 10 met plaatjes
 MORFOLOGIK_RULE_NL_NL | Erbijsommen | Erbijsommen tot 10 met plaatjes
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
@@ -31,6 +33,7 @@ MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Betalingen, terugbetalingen en incasso's beheert u in het Mollie-dashboard. Elke keer dat dit overzicht wordt geopend, komt dat in het logboek.
 MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | Mollie-kenmerk | Abonnement en betalingen (bedrag, datum, Mollie-kenmerk)
+MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app al op dit apparaat?
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat?
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat? Tik dan hier. Alle vakken koppelen in één keer.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.

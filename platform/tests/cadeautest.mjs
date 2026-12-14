@@ -57,7 +57,7 @@ ok(!JSON.stringify(await q('select * from prive.cadeaus')).includes(g1), 'het ge
 Object.assign(M.betalingen[p1.id], { status: 'paid', paidAt: NU.toISOString() });
 o = await ouder(null, { actie: 'cadeau_ophalen', geheim: g1 });   // zonder webhook: ophalen kijkt zelf bij Mollie
 ok(o.status === 'betaald' && isCadeaucode(o.code) && /^OPN-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(o.code), 'betaald: cadeaucode OPN-XXXX-XXXX-XXXX');
-gelijk([o.geldigTot.slice(0, 10), o.herroepenTot.slice(0, 10)], ['2027-12-15', '2026-12-29'], 'code 12 maanden in te wisselen, 14 dagen bedenktijd');
+gelijk([o.geldigTot.slice(0, 10), o.herroepenTot.slice(0, 10)], ['2028-12-15', '2026-12-29'], 'code 24 maanden in te wisselen (wettelijk minimum cadeaubon), 14 dagen bedenktijd');
 await hook(p1.id); await hook(p1.id);
 gelijk((await q("select count(*)::int n from public.logboek where soort = 'cadeau_betaald'"))[0].n, 1, 'webhook vaker: één keer verwerkt');
 const code1 = o.code;
@@ -91,6 +91,7 @@ gelijk([r.status, r.terugbetaald, M.terug.at(-1)], ['herroepen', '49.00', [c2.mo
 r = await ouder('cas', { actie: 'cadeau_inwisselen', code: c2.code, akkoord: VOORWAARDEN_VERSIE }); gelijk(r.http, 409, 'teruggedraaide code is niet meer geldig');
 Object.assign(M.betalingen[c2.mollie], { amountRefunded: { value: '49.00', currency: 'EUR' } }); await hook(c2.mollie);
 gelijk((await q('select status from prive.cadeaus where mollie_id = $1', [c2.mollie]))[0].status, 'herroepen', 'webhook na de terugbetaling: blijft herroepen');
+{ const o2 = await ouder(null, { actie: 'cadeau_ophalen', geheim: c2.geheim }); gelijk([o2.status, !!(o2.herroepen && o2.herroepen.op), o2.herroepen && o2.herroepen.terugbetaald, o2.code], ['herroepen', true, '49.00', undefined], 'koper ziet later nog het ontvangstbewijs, zonder code'); }
 
 // ---------- na 14 dagen geen terugdraaien ----------
 const c3 = await koopEnBetaal();
@@ -115,8 +116,8 @@ gelijk([s.toegang.ok, s.cadeau], [false, null], 'teruggeboekt na inwisselen: toe
 
 // ---------- verlopen code ----------
 const c4 = await koopEnBetaal();
-NU = new Date('2028-01-01T12:00:00Z');
-r = await ouder('cas', { actie: 'cadeau_inwisselen', code: c4.code, akkoord: VOORWAARDEN_VERSIE }); gelijk(r.http, 409, 'na 12 maanden: code verlopen');
+NU = new Date('2029-01-01T12:00:00Z');
+r = await ouder('cas', { actie: 'cadeau_inwisselen', code: c4.code, akkoord: VOORWAARDEN_VERSIE }); gelijk(r.http, 409, 'na 24 maanden: code verlopen');
 
 // ---------- na het cadeaujaar stopt het vanzelf ----------
 s = await ouder('bram', { actie: 'status' });
