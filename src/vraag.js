@@ -157,7 +157,7 @@ function itemHtml(it){
         `<div class="checkvraag"><b>Checkvraag</b> <span class="zacht klein">(mag, hoeft niet)</span>: ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
     case 'faded2':
-      h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${s[0].replace(/\{\?\}|…|\.\.\./,'')}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
+      h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
       break;
     case 'sab':
       h=`<div class="vraag">${it.sab.intro||it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}<p class="zacht">Eén stap bevat een denkfout. Tik op de foute stap en verbeter hem.</p>`+
@@ -296,7 +296,7 @@ function nakijk(){
     case 'koppel': {
       goed=it.paren.every((p,i)=>Q.paar[i]===i); gegeven=JSON.stringify(Q.paar);
       $$('.kp.links').forEach(b=>{ const i=+b.dataset.i; b.classList.add(Q.paar[i]===i?'goed':'fout') });
-      if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
+      if(!goed){ fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · '); const w=it.paren.filter((p,i)=>Q.paar[i]!==i&&p[2]).map(p=>p[2]); if(w.length) fb+='<br>'+w.join(' ') }
       break; }
     case 'kleur': { const k=it.kleur, n=(Q.aan||[]).length; goed=n===k.doel; gegeven=`${n} van de ${k.n} stukken`; juistX=`${k.doel} van de ${k.n} stukken`;
       $('#kleurstrook').classList.add(goed?'goed':'fout'); if(!goed) fb=`Je kleurde ${n} van de ${k.n} stukken. ${k.uitleg}`; else fb=k.uitleg;
@@ -328,6 +328,15 @@ function nakijk(){
 const antwTekstVrij=(x,e)=> e==='€'?eur(x):nl(x)+(e?(e==='%'?'%':' '+e):'');
 
 // uitwerking van een opgave (stappen) en andere uitleg
+// Invulsom: in de lege stap mag de uitkomst niet al staan (ronde 7: bij 2 van de 3 invulsommen stond hij er wel).
+// Haal het getal na het laatste = of ≈ weg; staat er geen =, dan het laatste voorkomen van het getal.
+function leegStapTekst(s){
+  const t=String(s[0]).replace(/\{\?\}|…|\.\.\./,''); if(typeof s[1]!=='number') return t;
+  const w=nl(s[1]).replace(/[.]/g,'\\.'), re=new RegExp('(^|[^\\d,.])('+w+'|'+w.replace(/\\\./g,'')+')(?![\\d]|,\\d)(?![\\s\\S]*(^|[^\\d,.])('+w+')(?![\\d]|,\\d))');
+  const i=Math.max(t.lastIndexOf('='),t.lastIndexOf('≈'));
+  if(i>=0){ const staart=t.slice(i+1); return (t.slice(0,i+1)+(re.test(staart)?staart.replace(re,'$1…'):' …')).replace('…,-','…') }
+  return re.test(t)?t.replace(re,'$1…').replace('…,-','…'):t;
+}
 function uitwerkingHtml(it){
   const ld=LD[it.ld]; if(it.vorm==='sab') return `<ol class="stappen klein">${(it.sab.goed||[]).map(s=>`<li>${s}</li>`).join('')}</ol>`;
   if(!ld.stappen) return '';
