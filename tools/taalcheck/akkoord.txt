@@ -47,6 +47,7 @@ MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
 MORFOLOGIK_RULE_NL_NL | Sendinblue | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
 MORFOLOGIK_RULE_NL_NL | Supabase | Supabase (database en inloggen), servers in Dublin, Ierland (EU). Verwerkersovereenkomst afgesloten.
 MORFOLOGIK_RULE_NL_NL | Tel- | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
@@ -56,6 +57,7 @@ MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek beteken
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
+MORFOLOGIK_RULE_NL_NL | busrooster | Vanaf groep 5 rekent uw kind ook met echte situaties: een prijslijst, een busrooster of een folder. Zo leert uw kind de rekensom in een verhaal te vinden, net a
 MORFOLOGIK_RULE_NL_NL | cst | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
@@ -77,6 +79,7 @@ MORFOLOGIK_RULE_NL_NL | gⁿ | Wil je weten wanneer een bedrag een doel haalt, p
 MORFOLOGIK_RULE_NL_NL | honingraat-tegel | Een honingraat-tegel heeft de vorm van een regelmatige zeshoek. Hoe groot is één hoek binnenin?
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
+MORFOLOGIK_RULE_NL_NL | invulsom | Begint uw kind aan een nieuw onderdeel, dan ziet het eerst hoe het werkt: een korte uitleg en een sommetje dat helemaal is uitgerekend. Daarna volgt een invulso
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | klaselk | 🍎 Lievelingsfruit van de klaselk 🙂 is één kind
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
@@ -87,6 +90,7 @@ MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door 
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+MORFOLOGIK_RULE_NL_NL | ouderoverzicht | In het ouderoverzicht ziet u hoeveel minuten uw kind heeft geoefend, wat goed gaat en wat nog aandacht nodig heeft. Rekenen op Niveau werkt zonder de naam of he
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%).
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%). Oefen met een strook waarop het geheel staat.
