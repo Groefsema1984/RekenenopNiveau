@@ -82,8 +82,10 @@ function voorleesTekst(){
   // geen plaatjes, invoer, verborgen tekst, eenheid naast het invulvak (staat al in de vraag) of tekst die het kind zelf moet lezen (.zelflezen)
   kloon.querySelectorAll('svg,input,select,.schat,.schema,#modelpaneel,.cijferpad,#padTerug,.l,.eh,.zelflezen,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(x=>x.replaceWith(' '));
-  // breuken: <sup>7</sup><sub>8</sub> is "7 achtste", niet "78" (kijkboek 14-12)
-  kloon.querySelectorAll('.breuk').forEach(b=>{ const t=(b.querySelector('sup')||{}).textContent, n=(b.querySelector('sub')||{}).textContent; if(t!=null&&n!=null) b.textContent=' '+breukWoorden(t.trim(),n.trim())+' ' });
+  // breuken (teller boven, noemer onder) uitspreken als "7 achtste", niet als "78" (kijkboek/thread 16, 14-12); na een heel getal: "2 en 3 vierde"
+  kloon.querySelectorAll('.breuk').forEach(b=>{ const t=(b.querySelector('sup')||{}).textContent, n=(b.querySelector('sub')||{}).textContent;
+    const voor=b.previousSibling&&/\d\s*$/.test(b.previousSibling.textContent||'');
+    if(t==null||n==null) return; b.replaceWith(' '+(voor?'en ':'')+breukWoorden(t.trim(),n.trim())+' ') });
   kloon.querySelectorAll('.nr').forEach(x=>{ x.textContent=' '+x.textContent.trim().replace(/[.)]?$/,'. ') });
   // meerkeuze: eerst zeggen dat er keuzes komen, anders klinkt een keuze als het antwoord (Sander 14-12, weegschaal: "Ze zijn even zwaar")
   kloon.querySelectorAll('.opties:not(.tegels)').forEach(d=>{ if(d.querySelectorAll('.optie').length>1) d.prepend(' Kies een antwoord. ') });
@@ -91,7 +93,7 @@ function voorleesTekst(){
   kloon.querySelectorAll('.optie,.kp,.sabstap,li,td,th,button').forEach(o=>{ const t=o.textContent.replace(/\s+/g,' ').trim(); o.textContent=t?' '+t.replace(/[.?!:]?$/,'. '):' ' });
   kloon.querySelectorAll('.eyebrow').forEach(e=>e.append('. ')); kloon.querySelectorAll('.bronkop>span').forEach(e=>e.prepend('. '));
   kloon.querySelectorAll('p,div,h2,h3,tr,caption').forEach(e=>e.append(' '));
-  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/\s+([.,?!])/g,'$1').replace(/([.?!])(\s*[.?!])+/g,'$1').replace(/\s+/g,' ').trim()
+  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/(\d)\s*([½¼¾⅓⅔⅛])/g,'$1 en $2').replace(/½/g,' een half ').replace(/¼/g,' een kwart ').replace(/¾/g,' driekwart ').replace(/⅓/g,' een derde ').replace(/⅔/g,' twee derde ').replace(/⅛/g,' een achtste ').replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/\s+([.,?!])/g,'$1').replace(/([.?!])(\s*[.?!])+/g,'$1').replace(/\s+/g,' ').trim()
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
