@@ -6,7 +6,7 @@
 // nieuwe zinnen gaan van de gewone daglimiet af (STEM_TEKENS_PER_DAG), dus het blijft binnen het gratis deel van Google.
 // Volgorde: groep 3 alle vakken, groep 4 alle vakken, Taal en Begrijpend Lezen, Engels, de rest (zie FASE_VAK). Stopt bij MAX_TEKENS nieuwe tekens
 // per nacht, of eerder als de server "vol" zegt. Er gaat alleen opgavetekst naar de server, niets over kinderen.
-//   node tools/stem-inlezen.mjs [--max 15000] [--droog]
+//   node tools/stem-inlezen.mjs [--max 25000] [--droog] [--dump zinnen.json]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -41,6 +41,11 @@ const VAKKEN = (process.env.STEM_VAKKEN ? JSON.parse(process.env.STEM_VAKKEN) : 
   { naam: 'Typen', lijst: 'https://typenopniveau.nl/stem-zinnen.json' },
   // Begrijpend Lezen: alles heeft al een vaste opname (tools/bl-stem in doorsturen-op-niveau, thread 6), dus niet hier.
 ]);
+// Alleen vakken die thread 16 na de dubbele check en de nameting definitief groen meldt (Sander 14-12): STEM_GROEN is een
+// komma-lijst met vaknamen (repository-variabele of invoer 'vakken'). Leeg of 'geen' = niets inlezen. 'alle' = alles.
+const GROEN = String(process.env.STEM_GROEN ?? 'alle').split(',').map(s => s.trim()).filter(Boolean);
+if (!GROEN.length || GROEN.includes('geen')) { console.log('Geen vak definitief groen (STEM_GROEN leeg): niets ingelezen.'); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Geen vak definitief groen: niets ingelezen.\n'); process.exit(0); }
+if (!GROEN.includes('alle')) { const voor = VAKKEN.map(v => v.naam); VAKKEN.splice(0, VAKKEN.length, ...VAKKEN.filter(v => GROEN.includes(v.naam))); console.log('Groen en dus in te lezen:', VAKKEN.map(v => v.naam).join(', ') || '(geen)', '| overgeslagen:', voor.filter(n => !GROEN.includes(n)).join(', ')); }
 const PER_NIV = [120, 50, 30];   // opgaven per leerdoel voor niveau 1-4, 5-8, 9-12; lage niveaus: kleine getallen, dus veel vaker dezelfde zin
 
 async function zinnenVan(browser, vak) {
@@ -125,6 +130,8 @@ alle.forEach(x => { x.ronde = fase(x); });
 alle.sort((a, b) => a.ronde - b.ronde || a.groep - b.groep || a.vak.localeCompare(b.vak) || b.n - a.n || a.z.length - b.z.length);
 { const per = {}; for (const x of alle) per[x.vak] = (per[x.vak] || 0) + x.z.length; console.log('Tekens per vak:', Object.entries(per).map(([v, t]) => `${v} ${t}`).join(', '));
   const pf = [0, 0, 0, 0, 0]; for (const x of alle) pf[x.ronde] += x.z.length; console.log('Tekens per fase (groep 3, groep 4, Taal/BL, Engels, rest):', pf.join(', ')); }
+if (arg('--dump')) { fs.writeFileSync(arg('--dump'), JSON.stringify(alle.map(({ z, taal, vak, niv, groep, n }) => ({ z, taal, vak, niv, groep, n })))); console.log('Alle zinnen geschreven naar ' + arg('--dump')); }   // voor de voorleescheck
+if (arg('--dump')) { fs.writeFileSync(arg('--dump'), JSON.stringify(alle.map(({ z, taal, vak, niv, groep, n }) => ({ z, taal, vak, niv, groep, n })))); console.log('Alle zinnen geschreven naar ' + arg('--dump')); }   // voor de voorleescheck
 const totaal = alle.length; alle = alle.filter(x => !BEKEND.has(sleutel(x.z, x.taal)));
 console.log(`Samen ${totaal} zinnen, waarvan ${totaal - alle.length} al eerder gedaan. Grens deze nacht: ${MAX_TEKENS} nieuwe tekens.`);
 { let t = 0; const per = {}; for (const x of alle) { if (t + x.z.length > MAX_TEKENS) break; t += x.z.length; per['groep ' + x.groep] = (per['groep ' + x.groep] || 0) + 1; }
