@@ -116,3 +116,8 @@ jobs:
           node platform/tests/agendatest.mjs
           node platform/tests/overhoringportaaltest.mjs
           node platform/tests/schoolportaaltest.mjs
+      - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
+        run: |
+          python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/lanceercheck.js 8799 /
