@@ -91,6 +91,7 @@ gelijk([r.status, r.terugbetaald, M.terug.at(-1)], ['herroepen', '49.00', [c2.mo
 r = await ouder('cas', { actie: 'cadeau_inwisselen', code: c2.code, akkoord: VOORWAARDEN_VERSIE }); gelijk(r.http, 409, 'teruggedraaide code is niet meer geldig');
 Object.assign(M.betalingen[c2.mollie], { amountRefunded: { value: '49.00', currency: 'EUR' } }); await hook(c2.mollie);
 gelijk((await q('select status from prive.cadeaus where mollie_id = $1', [c2.mollie]))[0].status, 'herroepen', 'webhook na de terugbetaling: blijft herroepen');
+{ const o2 = await ouder(null, { actie: 'cadeau_ophalen', geheim: c2.geheim }); gelijk([o2.status, !!(o2.herroepen && o2.herroepen.op), o2.herroepen && o2.herroepen.terugbetaald, o2.code], ['herroepen', true, '49.00', undefined], 'koper ziet later nog het ontvangstbewijs, zonder code'); }
 
 // ---------- na 14 dagen geen terugdraaien ----------
 const c3 = await koopEnBetaal();
