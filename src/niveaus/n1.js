@@ -69,7 +69,7 @@ L({id:'V1.procent',niv:5,dom:'V',sub:'procent',naam:'Makkelijke procenten: 50%, 
   gen(r){ const p=r.pick([10,25,50]); const [d,pr]=prodPrijs(r); let x=pr; if(p===25&&x%4) x=x-x%4+4; return {p,d,x,vraagNaar:r.pick(['korting','nieuw'])} },
   vraag:v=>v.vraagNaar==='korting'?`Een ${v.d} kost ${eur(v.x)}. In de sale krijg je ${v.p}% korting. Hoeveel euro korting krijg je?`:`Een ${v.d} kost ${eur(v.x)}. In de sale krijg je ${v.p}% korting. Wat betaal je nog?`,
   antw:v=>v.vraagNaar==='korting'?v.x*v.p/100:v.x-v.x*v.p/100, eenheid:'€',
-  stappen:v=>{ const del=100/v.p, k=v.x/del; const s=[st(`${v.p}% = 1/${del} deel, dus ${v.x} : ${del} = € ${nl(k)}`,k)]; if(v.vraagNaar==='nieuw') s.push(st(`Nieuwe prijs: ${v.x} − ${nl(k)} = € ${nl(v.x-k)}`,v.x-k)); return s },
+  stappen:v=>{ const del=100/v.p, k=v.x/del; const s=[st(`${v.p}% = 1/${del} deel, dus ${v.x} : ${del} = ${eur(k)}`,k)]; if(v.vraagNaar==='nieuw') s.push(st(`Nieuwe prijs: ${v.x} − ${nl(k)} = ${eur(v.x-k)}`,v.x-k)); return s },
   fouten:v=>{ const k=v.x*v.p/100; return [[v.p,'Procent is geen bedrag in euro. Reken uit hoeveel '+v.p+'% van de prijs is.'],[v.vraagNaar==='korting'?v.x-k:k,v.vraagNaar==='korting'?'Dat is de nieuwe prijs. De vraag is hoeveel korting je krijgt.':'Dat is de korting. De vraag is wat je nog betaalt.'],[v.x-v.p,'Je trok '+v.p+' euro af. Procent is een deel van de prijs.']] },
   anders:v=>({tekst:`Teken de prijs als een balk van 100%. ${v.p}% is ${({10:'een tiende',25:'een kwart',50:'de helft'})[v.p]} van de balk.`,svg:FIG.balk([{w:v.p,label:`${v.p}% = ${eur(v.x*v.p/100)}`,k:'a'},{w:100-v.p,label:`${100-v.p}%`,k:'zacht'}],`100% = ${eur(v.x)}`)})
 });

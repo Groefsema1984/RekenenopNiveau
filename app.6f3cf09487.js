@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'e3c53d7bac';
+const BOUW = '6f3cf09487';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -895,7 +895,7 @@ function itemHtml(it){
         `<div class="checkvraag"><b>Checkvraag</b> <span class="zacht klein">(mag, hoeft niet)</span>: ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
     case 'faded2':
-      h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${s[0].replace(/\{\?\}|…|\.\.\./,'')}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
+      h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
       break;
     case 'sab':
       h=`<div class="vraag">${it.sab.intro||it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}<p class="zacht">Eén stap bevat een denkfout. Tik op de foute stap en verbeter hem.</p>`+
@@ -1034,7 +1034,7 @@ function nakijk(){
     case 'koppel': {
       goed=it.paren.every((p,i)=>Q.paar[i]===i); gegeven=JSON.stringify(Q.paar);
       $$('.kp.links').forEach(b=>{ const i=+b.dataset.i; b.classList.add(Q.paar[i]===i?'goed':'fout') });
-      if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
+      if(!goed){ fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · '); const w=it.paren.filter((p,i)=>Q.paar[i]!==i&&p[2]).map(p=>p[2]); if(w.length) fb+='<br>'+w.join(' ') }
       break; }
     case 'kleur': { const k=it.kleur, n=(Q.aan||[]).length; goed=n===k.doel; gegeven=`${n} van de ${k.n} stukken`; juistX=`${k.doel} van de ${k.n} stukken`;
       $('#kleurstrook').classList.add(goed?'goed':'fout'); if(!goed) fb=`Je kleurde ${n} van de ${k.n} stukken. ${k.uitleg}`; else fb=k.uitleg;
@@ -1066,6 +1066,15 @@ function nakijk(){
 const antwTekstVrij=(x,e)=> e==='€'?eur(x):nl(x)+(e?(e==='%'?'%':' '+e):'');
 
 // uitwerking van een opgave (stappen) en andere uitleg
+// Invulsom: in de lege stap mag de uitkomst niet al staan (ronde 7: bij 2 van de 3 invulsommen stond hij er wel).
+// Haal het getal na het laatste = of ≈ weg; staat er geen =, dan het laatste voorkomen van het getal.
+function leegStapTekst(s){
+  const t=String(s[0]).replace(/\{\?\}|…|\.\.\./,''); if(typeof s[1]!=='number') return t;
+  const w=nl(s[1]).replace(/[.]/g,'\\.'), re=new RegExp('(^|[^\\d,.])('+w+'|'+w.replace(/\\\./g,'')+')(?![\\d]|,\\d)(?![\\s\\S]*(^|[^\\d,.])('+w+')(?![\\d]|,\\d))');
+  const i=Math.max(t.lastIndexOf('='),t.lastIndexOf('≈'));
+  if(i>=0){ const staart=t.slice(i+1); return (t.slice(0,i+1)+(re.test(staart)?staart.replace(re,'$1…'):' …')).replace('…,-','…') }
+  return re.test(t)?t.replace(re,'$1…').replace('…,-','…'):t;
+}
 function uitwerkingHtml(it){
   const ld=LD[it.ld]; if(it.vorm==='sab') return `<ol class="stappen klein">${(it.sab.goed||[]).map(s=>`<li>${s}</li>`).join('')}</ol>`;
   if(!ld.stappen) return '';
@@ -1499,7 +1508,7 @@ L({id:'V1.procent',niv:5,dom:'V',sub:'procent',naam:'Makkelijke procenten: 50%, 
   gen(r){ const p=r.pick([10,25,50]); const [d,pr]=prodPrijs(r); let x=pr; if(p===25&&x%4) x=x-x%4+4; return {p,d,x,vraagNaar:r.pick(['korting','nieuw'])} },
   vraag:v=>v.vraagNaar==='korting'?`Een ${v.d} kost ${eur(v.x)}. In de sale krijg je ${v.p}% korting. Hoeveel euro korting krijg je?`:`Een ${v.d} kost ${eur(v.x)}. In de sale krijg je ${v.p}% korting. Wat betaal je nog?`,
   antw:v=>v.vraagNaar==='korting'?v.x*v.p/100:v.x-v.x*v.p/100, eenheid:'€',
-  stappen:v=>{ const del=100/v.p, k=v.x/del; const s=[st(`${v.p}% = 1/${del} deel, dus ${v.x} : ${del} = € ${nl(k)}`,k)]; if(v.vraagNaar==='nieuw') s.push(st(`Nieuwe prijs: ${v.x} − ${nl(k)} = € ${nl(v.x-k)}`,v.x-k)); return s },
+  stappen:v=>{ const del=100/v.p, k=v.x/del; const s=[st(`${v.p}% = 1/${del} deel, dus ${v.x} : ${del} = ${eur(k)}`,k)]; if(v.vraagNaar==='nieuw') s.push(st(`Nieuwe prijs: ${v.x} − ${nl(k)} = ${eur(v.x-k)}`,v.x-k)); return s },
   fouten:v=>{ const k=v.x*v.p/100; return [[v.p,'Procent is geen bedrag in euro. Reken uit hoeveel '+v.p+'% van de prijs is.'],[v.vraagNaar==='korting'?v.x-k:k,v.vraagNaar==='korting'?'Dat is de nieuwe prijs. De vraag is hoeveel korting je krijgt.':'Dat is de korting. De vraag is wat je nog betaalt.'],[v.x-v.p,'Je trok '+v.p+' euro af. Procent is een deel van de prijs.']] },
   anders:v=>({tekst:`Teken de prijs als een balk van 100%. ${v.p}% is ${({10:'een tiende',25:'een kwart',50:'de helft'})[v.p]} van de balk.`,svg:FIG.balk([{w:v.p,label:`${v.p}% = ${eur(v.x*v.p/100)}`,k:'a'},{w:100-v.p,label:`${100-v.p}%`,k:'zacht'}],`100% = ${eur(v.x)}`)})
 });
@@ -1996,9 +2005,9 @@ L({id:'G04.kommageld',niv:4,dom:'G',sub:'komma',naam:'Kommagetallen met geld',
   gen(r){ const a=r.int(105,895),b=r.int(55,495); return {a,b,op:r.ja()?'+':'−',c:r.pick(['een ijsje en een flesje water','een stripboek en een pen','een broodje en een appel'])} },
   vraag:v=>v.op==='+'?`Je koopt ${v.c}: € ${nl(v.a/100,2).replace(/,(\d)$/,',$10')} en € ${nl(v.b/100,2).replace(/,(\d)$/,',$10')}. Hoeveel betaal je samen?`:`Je hebt € ${nl((v.a+v.b)/100,2).replace(/,(\d)$/,',$10')}. Je geeft € ${nl(v.b/100,2).replace(/,(\d)$/,',$10')} uit. Hoeveel houd je over?`,
   antw:v=>v.op==='+'?(v.a+v.b)/100:v.a/100, eenheid:'€',
-  stappen:v=>v.op==='+'?[st(`${v.a} cent + ${v.b} cent = ${v.a+v.b} cent`,v.a+v.b),st(`= € ${nl((v.a+v.b)/100,2)}`,(v.a+v.b)/100)]:[st(`${v.a+v.b} cent − ${v.b} cent = ${v.a} cent`,v.a),st(`= € ${nl(v.a/100,2)}`,v.a/100)],
+  stappen:v=>v.op==='+'?[st(`${v.a} cent + ${v.b} cent = ${v.a+v.b} cent`,v.a+v.b),st(`= ${eur((v.a+v.b)/100,true)}`,(v.a+v.b)/100)]:[st(`${v.a+v.b} cent − ${v.b} cent = ${v.a} cent`,v.a),st(`= ${eur(v.a/100,true)}`,v.a/100)],
   fouten:v=>v.op==='+'?[[(v.a+v.b)/10,'De komma staat verkeerd. Schat: past het bedrag?'],[Math.floor(v.a/100)+Math.floor(v.b/100)+((v.a%100+v.b%100)%100)/100,'100 cent is 1 euro: vergeet die euro niet.']]:[[(v.a+2*v.b)/100,'Je telde op. Uitgeven is aftrekken.']],
-  anders:v=>`Reken in centen: € ${nl(v.a/100,2)} = ${v.a} cent. Reken uit en zet daarna de komma terug.`
+  anders:v=>`Reken in centen: ${eur(v.a/100,true)} = ${v.a} cent. Reken uit en zet daarna de komma terug.`
 });
 L({id:'G04.breukvan',niv:4,dom:'G',sub:'breuken',naam:'Een breuk van een aantal',
   uitleg:'1/4 van 20: verdeel 20 in 4 gelijke groepjes. Eén groepje is 5. Bij 3/4 neem je 3 groepjes: 15.',
@@ -2402,7 +2411,7 @@ L({id:'M04.tijdsduur',niv:4,dom:'M',sub:'tijd',naam:'Hoe lang duurt het? Rekenen
 });
 L({id:'M04.hoeken',niv:4,dom:'M',sub:'meetkunde',naam:'Hoeken: scherp, recht of stomp',
   uitleg:'Een rechte hoek is precies een hoek van een blad papier (90°). Kleiner is een scherpe hoek, groter een stompe hoek.',
-  gen(r){ const g=r.pick([30,40,50,60,90,90,110,120,135,150]); return {g} },
+  gen(r){ const g=r.pick([20,30,40,45,50,60,70,80,90,90,90,100,110,120,135,150,160]); return {g} },
   vraag:v=>`Wat voor hoek is dit?`,
   fig:v=>FIG.hoek(v.g),
   opties:v=>{ const s=v.g<90?'scherpe hoek':v.g===90?'rechte hoek':'stompe hoek'; return [[s,true]].concat(['scherpe hoek','rechte hoek','stompe hoek'].filter(x=>x!==s).map(x=>[x,false,x==='rechte hoek'?'Leg de hoek van een blad papier erop. Past hij precies? Dan is hij recht. Hier niet.':x==='scherpe hoek'?'Een scherpe hoek is kleiner dan de hoek van een blad papier. Deze is groter.':'Een stompe hoek is groter dan de hoek van een blad papier. Deze is kleiner.'])) },
@@ -3657,7 +3666,16 @@ const mini=d=>`<svg viewBox="0 0 120 100" class="mini"><path d="M10 5 V95 H115" 
 L({id:'B4.grafiekverhaal',niv:8,dom:'B',sub:'grafieken',naam:'Grafiek bij een verhaal kiezen',
   uitleg:'Kijk naar de vorm: stijgt de grafiek, daalt hij, of loopt hij horizontaal? Gaat het steeds sneller (steiler) of steeds langzamer (vlakker)?',
   gen(r){ return {} },
-  koppel:(v,r)=>{ const v4=r.shuffle([['De temperatuur van een kop thee die afkoelt',VORMEN.langzamer],['Je spaargeld als je elke week hetzelfde bedrag erbij doet',VORMEN.stijgt],['Het aantal views van een filmpje dat viraal gaat',VORMEN.sneller],['Een kaars die gelijkmatig opbrandt (lengte)',VORMEN.daalt],['Afstand bij fietsen naar school met een rood stoplicht onderweg',VORMEN.stoppen],['De hoogte van een bal die je omhoog gooit',VORMEN.bergop]]).slice(0,4); return {vraag:'Koppel elk verhaal aan de grafiek die erbij past. (Horizontaal: de tijd.)',paren:v4.map(x=>[x[0],mini(x[1])])} },
+  // [verhaal, vorm, waarom] (ronde 7: meer verhalen per vorm, en per verhaal de reden)
+  koppel:(v,r)=>{ const S={
+      stijgt:[['Je spaargeld als je elke week hetzelfde bedrag erbij doet','Er komt elke week evenveel bij: een rechte lijn omhoog.'],['Een emmer die je vult met een kraan die steeds even hard loopt','Elke seconde komt er evenveel water bij: recht omhoog.'],['De afstand die een trein aflegt met steeds dezelfde snelheid','Zelfde snelheid: elke minuut evenveel kilometer erbij.']],
+      daalt:[['Een kaars die gelijkmatig opbrandt (lengte)','De kaars wordt elk uur evenveel korter: een rechte lijn omlaag.'],['Het water in een bad dat leegloopt, steeds even snel','Er gaat elke minuut evenveel uit: recht omlaag.'],['Het tegoed op een ov-kaart als je elke dag dezelfde rit maakt','Elke dag gaat er hetzelfde bedrag af: recht omlaag.']],
+      sneller:[['Het aantal views van een filmpje dat viraal gaat','Steeds meer mensen delen het, dus het gaat steeds sneller: de lijn wordt steiler.'],['Een sneeuwbal die van een berg rolt en steeds groter wordt','Hoe groter hij is, hoe sneller hij groeit: steeds steiler.']],
+      langzamer:[['De temperatuur van een kop thee die afkoelt','Eerst koelt de thee snel af, daarna steeds langzamer: de lijn wordt vlakker.'],['De temperatuur van soep in een pan die je van het vuur haalt','Eerst koelt de soep snel af, daarna steeds langzamer: steeds vlakker.']],
+      stoppen:[['Afstand bij fietsen naar school met een rood stoplicht onderweg','Bij het stoplicht sta je stil: de afstand blijft even gelijk, dus de lijn is even horizontaal.'],['Een wandeling met halverwege een pauze op een bankje','Tijdens de pauze kom je niet verder: even een horizontaal stuk.']],
+      bergop:[['De hoogte van een bal die je omhoog gooit','De bal gaat eerst omhoog en valt dan weer naar beneden.'],['De hoogte van een karretje in een achtbaan over één heuvel','Eerst omhoog naar de top, daarna weer omlaag.']]};
+    const vormen=r.shuffle(Object.keys(S)).slice(0,4), v4=vormen.map(k=>{ const [t,w]=r.pick(S[k]); return [t,mini(VORMEN[k]),w] });
+    return {vraag:'Koppel elk verhaal aan de grafiek die erbij past. (Horizontaal: de tijd.)',paren:v4} },
   anders:v=>`Lees elk verhaal en vraag jezelf af: wordt het meer of minder? Gaat het steeds sneller (de lijn wordt steiler) of steeds langzamer (de lijn wordt vlakker)? Staat het even stil (horizontaal)?`
 });
 
@@ -3804,7 +3822,7 @@ L({id:'B5.helling',niv:9,dom:'B',sub:'grafieken',naam:'Helling uit een grafiek: 
 L({id:'B5.gewogen',niv:9,dom:'B',sub:'statistiek',naam:'Gewogen gemiddelde',rm:true,dec:1,verwar:['B4.frequentie'],
   uitleg:'Bij een gewogen gemiddelde telt het ene cijfer zwaarder dan het andere. Vermenigvuldig elk cijfer met zijn weging, tel op, en deel door de som van de wegingen.',
   gen(r){ let c,w,s,t; do{ c=[r.int(40,90)/10,r.int(40,90)/10,r.int(40,90)/10]; w=[r.pick([1,2]),r.pick([1,2,3]),r.pick([2,3,4])]; s=c.reduce((a,x,i)=>a+x*w[i],0); t=w.reduce((a,b)=>a+b,0) }while(Math.abs(s/t*10-Math.round(s/t*10))>1e-9); return {c,w,s,t,vak:r.pick(CTX.vak)} },
-  vraag:v=>`Voor ${v.vak} heb je deze cijfers:<div class="vtabel">${vtabelHtml(['Toets','Cijfer','Weging'],v.c.map((x,i)=>['Toets '+(i+1),nl(x),v.w[i]+'×']))}</div>Wat is je gemiddelde (op 1 decimaal)?`,
+  vraag:v=>`Voor ${v.vak} heb je deze cijfers:<div class="vtabel">${vtabelHtml(['Toets','Cijfer','Weging'],v.c.map((x,i)=>[(i+1)+'e',nl(x),v.w[i]+'×']))}</div>Wat is je gemiddelde (op 1 decimaal)?`,
   antw:v=>rondaf(v.s/v.t,1),
   stappen:v=>[st(`Cijfer × weging: ${v.c.map((x,i)=>`${nl(x)}×${v.w[i]}`).join(' + ')} = ${nl(v.s)}`,rondaf(v.s,2)),st(`Som van de wegingen: ${v.w.join(' + ')} = ${v.t}`,v.t),st(`${nl(v.s)} : ${v.t} = ${nl(v.s/v.t)}`,rondaf(v.s/v.t,1))],
   fouten:v=>[[rondaf((v.c[0]+v.c[1]+v.c[2])/3,1),'Dat is het gewone gemiddelde. De toetsen tellen niet even zwaar.'],[rondaf(v.s/3,1),'Deel door de som van de wegingen, niet door het aantal toetsen.'],[rondaf(v.s,1),'Deel nog door de som van de wegingen.']],
@@ -4966,14 +4984,14 @@ L({id:'X3.wisselgeld',niv:3,dom:'M',sub:'tijd',naam:'Contextopgave: wisselgeld b
   anders:v=>`Tel op vanaf ${eur(v.a+v.b,true)} tot ${eur(v.g)}. Hoeveel moet je erbij doen?`
 });
 L({id:'X3.film',niv:3,dom:'M',sub:'tijd',naam:'Contextopgave: welke film duurt langer?',ctx:true,
-  uitleg:'Reken eerst uit hoe lang elke film duurt. Een uur is 60 minuten, een half uur 30. Haal daarna de korte film van de lange af.',
-  gen(r){ const [fa,fb]=r.shuffle(['De Draak','Ruimtereis','Het Bos','Piratenschip']).slice(0,2); let da,db; do{ da=r.pick([90,120,150]); db=r.pick([60,90,120]) }while(da<=db);
+  uitleg:'Reken eerst uit hoe lang elke film duurt. Een uur is 60 minuten, een half uur 30, een kwartier 15. Haal daarna de korte film van de lange af.',
+  gen(r){ const [fa,fb]=r.shuffle(['De Draak','Ruimtereis','Het Bos','Piratenschip']).slice(0,2); let da,db; do{ da=r.pick([90,105,120,135,150]); db=r.pick([60,75,90,105]) }while(da<=db||da-db===90);
     const ba=r.pick([13,14])*60+r.pick([0,30]), bb=r.pick([15,16])*60+r.pick([0,30]); return {fa,fb,da,db,ba,bb,eerst:r.ja()} },
   vraag:v=>{ const rij=[[v.fa,tijdStr(v.ba),tijdStr(v.ba+v.da)],[v.fb,tijdStr(v.bb),tijdStr(v.bb+v.db)]]; return `${bron('🎬 Bioscoop',bronTabel(['Film','Begint','Klaar'],v.eerst?rij:rij.reverse()))}Hoeveel minuten duurt ${v.fa} langer dan ${v.fb}?` },
   antw:v=>v.da-v.db, eenheid:'minuten',
   stappen:v=>[st(`${v.fa}: van ${tijdStr(v.ba)} tot ${tijdStr(v.ba+v.da)} is ${v.da} minuten`,v.da),st(`${v.fb}: van ${tijdStr(v.bb)} tot ${tijdStr(v.bb+v.db)} is ${v.db} minuten`,v.db),st(`${v.da} − ${v.db} = ${v.da-v.db}`,v.da-v.db)],
   fouten:v=>[[v.da,`Zo lang duurt ${v.fa} in totaal. De vraag is hoeveel langer.`],[v.da+v.db,'Je telde de films bij elkaar op. Haal de korte van de lange af.'],[(v.da-v.db)/60*100,'Een uur heeft 60 minuten, niet 100.'],[v.db,`Zo lang duurt ${v.fb}. De vraag is het verschil.`]],
-  anders:v=>`Tel bij elke film in stappen van een half uur. Vergelijk dan de twee tijden.`
+  anders:v=>`Tel bij elke film in stappen van een kwartier. Vergelijk dan de twee tijden.`
 });
 L({id:'X3.pizza',niv:3,dom:'G',sub:'breuken',naam:'Contextopgave: stukken pizza',ctx:true,
   uitleg:'Verdeel de stukken in gelijke groepjes. Bij een kwart maak je 4 groepjes, bij de helft 2.',
