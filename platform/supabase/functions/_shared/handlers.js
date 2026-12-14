@@ -1612,7 +1612,7 @@ export const MELDING = { REDENEN: ['antwoord', 'meer', 'taal', 'onduidelijk', 'w
 const kortTekst = (t, n) => { const s = String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); return s || null; };
 async function meldingAnoniem(deps, req, d) {
   const q = deps.db.q;
-  const app = String(d.app || ''), vc = String(d.vc || '').toLowerCase(), reden = String(d.reden || '');
+  const app = String(d.app || ''), vc = String(d.vc || '').toLowerCase().replace(/[^0-9a-z._:-]/g, '_').slice(0, 43), reden = String(d.reden || '');
   if (!/^[a-z-]{3,20}$/.test(app) || !/^[a-z]{2}:[0-9a-z._:-]{1,40}$/.test(vc) || !MELDING.REDENEN.includes(reden)) throw new Fout('Ongeldige melding');
   await rem(q, 'melding:' + ip(req), MELDING.PER_ADRES, 60);
   await rem(q, 'melding:alle', MELDING.ALLE, 60);
