@@ -2,7 +2,7 @@
 // Maakt in een browser van elke live vaksite (Rekenen, Taal) veel opgaven per leerdoel, neemt de tekst die de
 // voorleesknop zou voorlezen en vraagt elke zin op bij de stemfunctie van Op Niveau. Bestaande zinnen kosten niets;
 // nieuwe zinnen gaan van de gewone daglimiet af (STEM_TEKENS_PER_DAG), dus het blijft binnen het gratis deel van Google.
-// Volgorde: laagste niveau eerst (groep 3, 4, ...), zinnen die vaak voorkomen eerst. Stopt bij MAX_TEKENS nieuwe tekens
+// Volgorde: groep 3 alle vakken, groep 4 alle vakken, Taal en Begrijpend Lezen, Engels, de rest (zie FASE_VAK). Stopt bij MAX_TEKENS nieuwe tekens
 // per nacht, of eerder als de server "vol" zegt. Er gaat alleen opgavetekst naar de server, niets over kinderen.
 //   node tools/stem-inlezen.mjs [--max 15000] [--droog]
 import { chromium } from 'playwright';
@@ -89,13 +89,13 @@ const browser = await chromium.launch();
 let alle = [];
 for (const v of VAKKEN) { const l = await zinnenVan(browser, v); console.log(`${v.naam}: ${l.length} zinnen, ${l.reduce((n, x) => n + x.z.length, 0)} tekens`); alle = alle.concat(l); }
 await browser.close();
-// Volgorde (14-12, na de schooldemo met computerstem in groep 6): in rondes. Elke ronde neemt per vak en per niveau de
-// RONDE zinnen die het vaakst voorkomen, laagste niveau eerst. Zo heeft elke groep snel zijn meest gebruikte zinnen,
-// in plaats van eerst heel groep 3 en pas weken later groep 6.
-const RONDE = +arg('--ronde', 40);
-alle.sort((a, b) => a.vak.localeCompare(b.vak) || a.niv - b.niv || b.n - a.n || a.z.length - b.z.length);
-{ let sleutelGroep = '', r = 0; for (const x of alle) { const g = x.vak + '|' + x.niv; r = g === sleutelGroep ? r + 1 : 0; sleutelGroep = g; x.ronde = Math.floor(r / RONDE); } }
-alle.sort((a, b) => a.ronde - b.ronde || a.niv - b.niv || a.vak.localeCompare(b.vak) || b.n - a.n);
+// Volgorde (Sander 14-12 20:12): eerst groep 3 van ALLE vakken, dan groep 4 van alle vakken, dan de rest van Taal en
+// Begrijpend Lezen, dan Engels, daarna langzaam de rest. Binnen een fase: laagste niveau eerst, vaak gebruikte zinnen eerst.
+// Niveau 1 = groep 3, niveau 2 = groep 4.
+const FASE_VAK = { Taal: 2, 'Begrijpend Lezen': 2, Engels: 3 };
+const fase = x => (x.niv <= 1 ? 0 : x.niv === 2 ? 1 : (FASE_VAK[x.vak] ?? 4));
+alle.forEach(x => { x.ronde = fase(x); });
+alle.sort((a, b) => a.ronde - b.ronde || a.niv - b.niv || a.vak.localeCompare(b.vak) || b.n - a.n || a.z.length - b.z.length);
 const totaal = alle.length; alle = alle.filter(x => !BEKEND.has(sleutel(x.z)));
 console.log(`Samen ${totaal} zinnen, waarvan ${totaal - alle.length} al eerder gedaan. Grens deze nacht: ${MAX_TEKENS} nieuwe tekens.`);
 { let t = 0; const per = {}; for (const x of alle) { if (t + x.z.length > MAX_TEKENS) break; t += x.z.length; per[x.niv] = (per[x.niv] || 0) + 1; }
