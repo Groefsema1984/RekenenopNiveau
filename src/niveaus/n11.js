@@ -69,7 +69,7 @@ L({id:'G01.splitsen',niv:1,dom:'G',sub:'getalbegrip',naam:'Splitsen en aanvullen
 });
 L({id:'G01.buren',niv:1,dom:'G',sub:'getalbegrip',naam:'Getallen tot 100: buren en tientallen',
   uitleg:'Elk getal heeft een buurman ervoor (1 minder) en erna (1 meer). Bij tientallen tel je met sprongen van 10.',
-  gen(r){ return {x:r.int(11,98),t:r.pick(['na','voor','plus10','min10'])} },
+  gen(r){ const t=r.pick(['na','voor','plus10','min10']); return {x:t==='plus10'?r.int(11,89):t==='min10'?r.int(20,98):r.int(11,98),t} }, // groep 3: blijf onder de 100
   vraag:v=>v.t==='na'?`Welk getal komt direct na ${v.x}?`:v.t==='voor'?`Welk getal komt direct vóór ${v.x}?`:v.t==='plus10'?`Je springt 10 verder dan ${v.x}. Waar kom je uit?`:`Je springt 10 terug vanaf ${v.x}. Waar kom je uit?`,
   antw:v=>v.t==='na'?v.x+1:v.t==='voor'?v.x-1:v.t==='plus10'?v.x+10:v.x-10,
   stappen:v=>[st(v.t==='na'||v.t==='voor'?`Eén ${v.t==='na'?'meer':'minder'} dan ${v.x}`:`De tientallen ${v.t==='plus10'?'gaan 1 omhoog':'gaan 1 omlaag'}, de eenheden blijven ${v.x%10}`),st(`${v.t==='na'?v.x+1:v.t==='voor'?v.x-1:v.t==='plus10'?v.x+10:v.x-10}`,v.t==='na'?v.x+1:v.t==='voor'?v.x-1:v.t==='plus10'?v.x+10:v.x-10)],
@@ -93,7 +93,7 @@ L({id:'V01.eerlijk',niv:1,dom:'V',sub:'vtabel',naam:'Eerlijk verdelen',
   fig:v=>FIG.stapel(v.tot,v.i),
   antw:v=>v.n,
   stappen:v=>[st(`${v.tot} verdelen over ${v.g} kinderen`),st(`${v.g} × ${v.n} = ${v.tot}, dus ieder ${v.n}`,v.n)],
-  fouten:v=>[[v.tot-v.g,'Je trok het aantal kinderen eraf. Je moet verdelen.'],[v.g,'Dat is het aantal kinderen.'],[v.n+1,'Dan heb je te weinig. Tel nog eens.']],
+  fouten:v=>[[v.tot-v.g,'Je trok het aantal kinderen eraf. Je moet verdelen.'],[v.g,'Dat is het aantal kinderen.'],[v.n+1,'Dan heb je niet genoeg voor iedereen. Tel nog eens.']],
   anders:v=>`Teken ${v.g} rondjes voor de kinderen. Zet om de beurt een streepje in elk rondje tot je ${v.tot} streepjes hebt.`
 });
 L({id:'M01.klok',niv:1,dom:'M',sub:'tijd',naam:'Klokkijken: hele en halve uren',
@@ -152,7 +152,7 @@ L({id:'G02.tot100',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus en min tot 100',
   vraag:v=>v.op==='+'?[`Je las al ${v.a} bladzijden van je boek. Vandaag lees je er ${v.b}. Hoeveel bladzijden heb je dan gelezen?`,`Je hebt ${v.a} punten bij een spel. Je krijgt er ${v.b} bij. Hoeveel punten heb je nu?`,`Je zwemt ${v.a} meter. Daarna zwem je nog ${v.b} meter. Hoeveel meter zwem je samen?`,`Je hebt ${v.a} plaatjes in je album. Je krijgt er ${v.b} bij. Hoeveel plaatjes heb je nu?`][v.c]:[`Je boek heeft ${v.a} bladzijden. Je hebt er ${v.b} gelezen. Hoeveel bladzijden moet je nog lezen?`,`Je hebt ${v.a} punten bij een spel. Je verliest er ${v.b}. Hoeveel punten heb je nog?`,`Je moet ${v.a} meter zwemmen. Je hebt al ${v.b} meter gezwommen. Hoeveel meter moet je nog?`,`Je hebt ${v.a} plaatjes. Je geeft er ${v.b} weg. Hoeveel plaatjes heb je nog?`][v.c],
   antw:v=>v.op==='+'?v.a+v.b:v.a-v.b,
   stappen:v=>{ const t=Math.floor(v.b/10)*10,e=v.b%10,z=v.op==='+'?v.a+t:v.a-t,w=v.op==='+'?v.a+v.b:v.a-v.b; return e?[st(`${v.a} ${v.op} ${t} = ${z}`,z),st(`${z} ${v.op} ${e} = ${w}`,w)]:[st(`${v.a} ${v.op} ${t} = ${z}`,z)] }, // geen stap "+ 0"
-  fouten:v=>[[v.op==='+'?v.a+v.b-10:v.a-v.b+10,'Let op bij het overschrijden van een tiental.'],[v.op==='+'?v.a-v.b:v.a+v.b,v.op==='+'?'Er komen er bij: plus.':'Er gaan er af: min.']],
+  fouten:v=>[[v.op==='+'?v.a+v.b-10:v.a-v.b+10,'Je zit er 10 naast. Kijk goed naar de tientallen.'],[v.op==='+'?v.a-v.b:v.a+v.b,v.op==='+'?'Er komen er bij: plus.':'Er gaan er af: min.']],
   anders:v=>({tekst:`Spring op de lege getallenlijn: eerst ${Math.floor(v.b/10)*10}, dan ${v.b%10}.`,svg:FIG.lijn(Math.floor(Math.min(v.a,v.op==='+'?v.a:v.a-v.b)/10)*10,Math.ceil(Math.max(v.a,v.op==='+'?v.a+v.b:v.a)/10)*10,10,[{x:v.a,label:String(v.a)},{x:v.op==='+'?v.a+v.b:v.a-v.b,label:'?',k:'b'}])})
 });
 L({id:'G02.tot1000',niv:2,dom:'G',sub:'getalbegrip',naam:'Getallen tot 1000: honderdtallen, tientallen, eenheden',
@@ -241,7 +241,8 @@ L({id:'G03.cijferen',niv:3,dom:'G',sub:'bewerkingen',naam:'Optellen en aftrekken
   vraag:v=>`Reken uit: ${v.a} ${v.op} ${v.b}`,
   antw:v=>v.op==='+'?v.a+v.b:v.a-v.b,
   stappen:v=>{ const w=v.op==='+'?v.a+v.b:v.a-v.b; return [st(`Eenheden: ${v.a%10} ${v.op} ${v.b%10}`),st(`Tientallen en honderdtallen daarna`),st(`${v.a} ${v.op} ${v.b} = ${w}`,w)] },
-  fouten:v=>v.op==='+'?[[v.a+v.b-10,'Je vergat een 1 te onthouden.'],[v.a+v.b-100,'Je vergat een 1 te onthouden bij de honderdtallen.']]:[[Math.abs(v.a-v.b)+10,'Bij lenen wordt de kolom ernaast 1 minder.'],[kolomfout(v.a,v.b),'Je trok per kolom klein van groot af. Je moet lenen.']],
+  fouten:v=>{ const oE=v.a%10+v.b%10>=10, oT=Math.floor(v.a/10)%10+Math.floor(v.b/10)%10+(oE?1:0)>=10, lE=v.a%10<v.b%10; /* uitleg alleen over onthouden of lenen als dat in deze som ook echt gebeurt */
+    return v.op==='+'?[[v.a+v.b-10,oE?'Je vergat een 1 te onthouden.':'Je zit er 10 naast. Tel de tientallen nog eens.'],[v.a+v.b-100,oT?'Je vergat een 1 te onthouden bij de honderdtallen.':'Je zit er 100 naast. Tel de honderdtallen nog eens.']]:[[Math.abs(v.a-v.b)+10,lE?'Bij lenen wordt de kolom ernaast 1 minder.':'Je zit er 10 naast. Reken de tientallen nog eens.'],[kolomfout(v.a,v.b),'Je trok per kolom klein van groot af. Je moet lenen.']] },
   anders:v=>`Je kunt ook rijgen: ${v.a} ${v.op} ${Math.floor(v.b/100)*100} = ${v.op==='+'?v.a+Math.floor(v.b/100)*100:v.a-Math.floor(v.b/100)*100}, dan de tientallen, dan de eenheden.`
 });
 L({id:'G03.keer',niv:3,dom:'G',sub:'bewerkingen',naam:'Keer met grotere getallen',
@@ -392,7 +393,7 @@ L({id:'M04.eenheden',niv:4,dom:'M',sub:'eenheden',naam:'Meter, centimeter, kilo 
 L({id:'M04.opp',niv:4,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een rechthoek in m²',
   uitleg:'Oppervlakte = lengte × breedte. Een vierkant van 1 meter bij 1 meter is 1 m².',
   gen(r){ return {l:r.int(3,12),b:r.int(2,8),d:r.pick(['de slaapkamer','het grasveld van de speeltuin','de moestuin','het podium'])} },
-  vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} is ${v.l} meter lang. Het is ${v.b} meter breed. Hoeveel m² is dat?`,
+  vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} is ${v.l} meter lang. De breedte is ${v.b} meter. Hoeveel m² is dat?`,
   fig:v=>FIG.hokjes(v.l,v.b),
   antw:v=>v.l*v.b, eenheid:m2,
   stappen:v=>[st(`${v.l} × ${v.b}`),st(`= ${v.l*v.b} m²`,v.l*v.b)],
@@ -425,7 +426,7 @@ L({id:'B04.tabel',niv:4,dom:'B',sub:'tabellen',naam:'Rekenen met gegevens uit ee
   fig:v=>vtabelHtml(['uitje','prijs per kind (€)'],v.s.map(x=>[x[0],x[1]])),
   antw:v=>v.s[v.i][1]*v.n, eenheid:'€',
   stappen:v=>[st(`${v.s[v.i][0]}: € ${v.s[v.i][1]} per kind`,v.s[v.i][1]),st(`${v.n} × ${v.s[v.i][1]} = ${v.s[v.i][1]*v.n}`,v.s[v.i][1]*v.n)],
-  fouten:v=>[[v.s[v.i][1]+v.n,'Je telde op. Voor elk kind betaal je een kaartje: keer.'],[v.s[(v.i+1)%4][1]*v.n,'Je keek in de verkeerde rij.']],
+  fouten:v=>[[v.s[v.i][1]+v.n,'Je telde op. Voor elk kind betaal je een kaartje: keer.'],[v.s[(v.i+1)%4][1]*v.n,'Je keek bij het verkeerde uitje.']],
   anders:v=>`Zoek de rij van de ${v.s[v.i][0]}. Daar staat de prijs voor 1 kind. Jullie zijn met ${v.n}.`
 });
 
@@ -454,7 +455,7 @@ L({id:'M01.lengte',niv:1,dom:'M',sub:'eenheden',naam:'Lengtes vergelijken met bl
   fig:v=>FIG.lengtes([[v.d[0],v.a],[v.d[1],v.b]]),
   antw:v=>v.a-v.b,
   stappen:v=>[st(`${v.a} blokjes en ${v.b} blokjes`),st(`${v.a} − ${v.b} = ${v.a-v.b}`,v.a-v.b)],
-  fouten:v=>[[v.a+v.b,'Je telde alle blokjes. Je zoekt hoeveel er meer zijn.'],[v.a,`Dat is de hele ${v.d[0]}.`]],
+  fouten:v=>[[v.a+v.b,'Je telde alle blokjes. Je zoekt hoeveel er meer zijn.'],[v.a,`Zo lang is ${v.d[0]==='potlood'?'het':'de'} ${v.d[0]}. Je zoekt het verschil.`]],
   anders:v=>`Leg je vinger onder de blokjes. Welke blokjes van de ${v.d[0]} hebben geen buurman eronder? Tel die.`
 });
 L({id:'B01.picto',niv:1,dom:'B',sub:'grafieken',naam:'Een beeldgrafiek lezen',
