@@ -63,6 +63,7 @@ jobs:
           node tools/tweelingtest.js 8765
           node tools/filmtest.js
           node tools/afleidertest.js
+          node tools/lengtetest.js
           node tools/itemtest.js
           node tools/rapporttest.js
           node tools/kerndoelen-per-niveau.js --controle rekenen=.
@@ -85,6 +86,7 @@ jobs:
           node platform/tests/schoolcodetest.mjs
           node platform/tests/inrichttest.mjs
           node platform/tests/klaslijsttest.mjs
+          node platform/tests/tellertest.mjs
           node platform/tests/ketentesttest.mjs
           node platform/tests/geenpersoonsgegevens.mjs
           node platform/tests/weekmailtest.mjs
@@ -93,6 +95,7 @@ jobs:
           node platform/tests/aankooptest.mjs
           node platform/tests/compleettest.mjs
           node platform/tests/cadeautest.mjs
+          node platform/tests/pabotest.mjs
           node platform/tests/maandrapporttest.mjs
           node platform/tests/democodetest.mjs
       - name: Ouderomgeving in de rekenapp (koppelen, opslaan, abonnement verlopen)
