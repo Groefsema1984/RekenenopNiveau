@@ -751,6 +751,10 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' })).ok, 'stem: bestaande zinnen blijven werken als de rem vol is');
   const st = await stem({ actie: 'stand' });
   ok(st.ok && st.dag === STEM_TEKENS_PER_DAG + 40 && st.dagzinnen === 3 && st.over === 0 && st.grens === STEM_TEKENS_PER_DAG && st.zinnen === 3 && Object.keys(st).filter(k => k !== 'http').sort().join() === 'dag,dagzinnen,grens,maand,ok,over,zinnen', 'stem: stemteller geeft alleen totalen (geen tekst, geen adressen)');
+  { const { stemSleutel } = await import('../supabase/functions/_shared/handlers.js');
+    const k1 = await stemSleutel('nl', 'Hoeveel is 7 keer 8?'), k2 = await stemSleutel('nl', 'Nog nooit gehoord.');
+    const bk = await stem({ actie: 'bekend', s: [k1, k2, 'geen-sleutel'] });
+    ok(bk.ok && bk.bekend.length === 1 && bk.bekend[0] === k1 && OPN.length === 2, 'stem: dekking meten zegt welke zinnen er al zijn en neemt zelf niets op'); }
   await q("delete from prive.stem where sleutel = 'vol'"); }
 
 // ---------- Topo: overhoring van school klaarzetten in het portaal ----------

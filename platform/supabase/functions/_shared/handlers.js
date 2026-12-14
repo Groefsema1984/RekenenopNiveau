@@ -1479,7 +1479,7 @@ async function termijnBetaling(deps, p, nu) {
 // Kostenrem: per dag hooguit STEM_TEKENS_PER_DAG nieuwe tekens (zo blijft het binnen het gratis deel van Google,
 // 1 miljoen tekens per maand). Is de rem vol, dan worden alleen nieuwe zinnen niet opgenomen; zinnen die al bestaan
 // blijven werken. De apps gebruiken nooit de stem van het apparaat (regel Sander, 12-12).
-// Stemteller (14-12): { actie: 'stand' } geeft alleen totalen terug (tekens en zinnen in de laatste 24 uur en 30 dagen),
+// Stemteller (14-12): { actie: 'stand' } geeft alleen totalen terug; { actie: 'bekend', s: [sleutels] } zegt welke zinnen er al zijn (tekens en zinnen in de laatste 24 uur en 30 dagen),
 // voor de ochtendcheck. De tabel bevat geen tekst, geen IP en niets over het kind.
 export const STEM_TEKENS_PER_DAG = 30000;
 export const STEM_MAX_TEKENS = 300;
@@ -1499,6 +1499,12 @@ export function stemHandler(deps) {
         coalesce(sum(tekens) filter (where gemaakt > now() - interval '30 days'), 0)::int as maand,
         count(*)::int as zinnen from prive.stem`))[0];
       return { dag: r.dag, dagzinnen: r.dagzinnen, grens: STEM_TEKENS_PER_DAG, over: Math.max(0, STEM_TEKENS_PER_DAG - r.dag), maand: r.maand, zinnen: r.zinnen };
+    }
+    if (d.actie === 'bekend') {   // stemdekking meten: welke van deze zinnen zijn al opgenomen? Neemt zelf niets op.
+      await rem(deps.db.q, 'stembekend:' + ip(req), 120, 60);
+      const s = Array.isArray(d.s) ? d.s.filter(x => typeof x === 'string' && /^[0-9a-f]{32}$/.test(x)).slice(0, 500) : [];
+      const r = s.length ? await deps.db.q('select sleutel from prive.stem where sleutel = any($1::text[])', [s]) : [];
+      return { bekend: r.map(x => x.sleutel) };
     }
     const taal = d.taal === 'en' ? 'en' : d.taal === 'nl' ? 'nl' : '';
     const t = schoneZin(d.t);
