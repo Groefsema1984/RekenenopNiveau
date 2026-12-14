@@ -10,12 +10,11 @@ function aoedeOntgrendel() {   // iPhone/iPad: geluid mag pas na een tik; tijden
 function aoedeUrl(t, taal) {
   t = String(t).replace(/\s+/g, ' ').trim(); const k = taal + '|' + t;
   if (AOEDE.urls.has(k)) return AOEDE.urls.get(k);
-  // ook als de dagrem vol is blijven we vragen: zinnen die al zijn opgenomen geeft de server dan nog steeds (Sander 14-12)
-  if (AOEDE.uit || !t || t.length > 300 || !/[A-Za-zÀ-ÿ0-9]/.test(t) || typeof fetch !== 'function') return Promise.resolve(null);
+  if (AOEDE.uit || AOEDE.vol || !t || t.length > 300 || !/[A-Za-zÀ-ÿ0-9]/.test(t) || typeof fetch !== 'function') return Promise.resolve(null);
   const p = new Promise(ok => {
     const stop = typeof AbortController === 'function' ? new AbortController() : null; const tijd = setTimeout(() => { try { stop && stop.abort(); } catch (e) { } AOEDE.urls.delete(k); ok(null); }, 12000);
     fetch(AOEDE.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t, taal }), signal: stop ? stop.signal : undefined })
-      .then(r => r.json()).then(j => { clearTimeout(tijd); if (j && j.ok && j.url) return ok(j.url); if (j && j.fout === 'vol') { AOEDE.vol = true; AOEDE.urls.set(k, Promise.resolve(null)); return ok(null); } AOEDE.urls.delete(k); ok(null); })
+      .then(r => r.json()).then(j => { clearTimeout(tijd); if (j && j.ok && j.url) return ok(j.url); if (j && j.fout === 'vol') AOEDE.vol = true; AOEDE.urls.delete(k); ok(null); })
       .catch(() => { clearTimeout(tijd); AOEDE.urls.delete(k); ok(null); });
   });
   AOEDE.urls.set(k, p); return p;
