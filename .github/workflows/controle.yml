@@ -66,6 +66,8 @@ jobs:
           node tools/afleidertest.js
           node tools/lengtetest.js
           node tools/verbodencheck.js
+          node tools/leesnormtest.js
+          node tools/invulsomtest.js
           node tools/itemtest.js
           node tools/rapporttest.js
           node tools/kerndoelen-per-niveau.js --controle rekenen=.

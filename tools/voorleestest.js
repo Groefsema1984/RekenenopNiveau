@@ -12,7 +12,8 @@ const r=await p.evaluate((N)=>{const uit={n:0,emoji:[],dubbel:[],verklapt:[],gep
   uit.n++;const kort=x=>x.length>110?x.slice(0,110)+'…':x;
   if(/\p{Extended_Pictographic}/u.test(t))uit.emoji.push(ld.id+': '+kort(t));
   const m=t.match(/\b(\p{L}{2,})\b[\s.,!?:;]+\1\b(?!\s*\d)/iu);if(m&&!/^(ja|nee|heel|ha|hoi|tik|klop|rij|bye|puntje|je|het|de|van|you|hij|zij|ze|we|wij|een|in|is|en|the|a|to|water|lekker)$/i.test(m[1]))uit.dubbel.push(ld.id+' ['+m[1]+']: '+kort(t));
-  const V=new Set(norm(zicht).split(' ')),T=norm(t.replace(/\p{Extended_Pictographic}/gu,' ')).split(' ').filter(Boolean);const ex=T.filter(w=>!V.has(w)&&!VERV.has(w)&&!/^\d+$/.test(w));
+  const V=new Set(norm(zicht).split(' ')),T=norm(t.replace(/\p{Extended_Pictographic}/gu,' ')).split(' ').filter(Boolean);// woorden die het voorlezen zelf toevoegt: 'Kies een antwoord.' en breuken als '3 vijfde'
+  const BREUK=/^(half|halven|derde|achtste|(vier|vijf|zes|zeven|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien)de|\p{L}*(tig|honderd|duizend)ste)$/u;const ex=T.filter(w=>!V.has(w)&&!VERV.has(w)&&!/^\d+$/.test(w)&&!['kies','een','antwoord'].includes(w)&&!BREUK.test(w));
   const gp=ex.filter(w=>{for(let k=2;k<w.length-1;k++)if(V.has(w.slice(0,k))&&V.has(w.slice(k)))return true;return false});
   if(gp.length)uit.geplakt.push(ld.id+' ['+gp.slice(0,3).join(',')+']: '+kort(t));
   const rest=ex.filter(w=>!gp.includes(w));if(rest.length>=4)uit.verborgen.push(ld.id+' ['+rest.slice(0,5).join(',')+']: '+kort(t));
