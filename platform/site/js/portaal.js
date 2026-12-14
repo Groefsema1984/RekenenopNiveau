@@ -645,6 +645,7 @@ function koppelBlok(k) {
   let qr = ''; try { const c = qrcode(0, 'M'); c.addData(url); c.make(); qr = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
   return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
     <p class="klein m0 mt"><b>Scan met de camera van het apparaat van ${esc(k.bijnaam)}:</b></p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
+    ${k.code ? `<p class="klein m0">Of typ in de app bij <b>Koppelen</b> deze code: <b class="koppelcode">${esc(k.code)}</b> <span class="zacht">(geldt voor alle vakken, 7 dagen)</span></p>` : ''}
     <p class="klein m0">Of stuur de link:</p><p class="rij"><button class="knop klein" data-deel="${esc(url)}" data-naam="${esc(k.bijnaam)}">Deel koppellink</button><button class="knop zacht klein" data-kopieer="${esc(url)}">Kopieer link</button></p>
     <p class="klein zacht m0">Open de link alleen op het apparaat van ${esc(k.bijnaam)}, niet op uw eigen telefoon. Anders wordt uw telefoon gekoppeld.</p></div></div>`;
 }

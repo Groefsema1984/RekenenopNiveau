@@ -31,6 +31,7 @@ MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Betalingen, terugbetalingen en incasso's beheert u in het Mollie-dashboard. Elke keer dat dit overzicht wordt geopend, komt dat in het logboek.
 MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | Mollie-kenmerk | Abonnement en betalingen (bedrag, datum, Mollie-kenmerk)
+MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app al op dit apparaat?
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat?
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat? Tik dan hier. Alle vakken koppelen in één keer.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.

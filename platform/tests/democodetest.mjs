@@ -83,10 +83,18 @@ ok(l22.codes.every(c => c.stap.tekst === 'Dag 21: afspraak voorstellen'), 'dag 2
 ok(!JSON.stringify(l22).includes(r.democode) && !JSON.stringify(l22).includes(leeg.democode), 'ook met opvolgen staat de code nergens in de lijst');
 NU = new Date();
 
+// een oude koppellink (codes al gebruikt) is geen raadpoging: 11 vakken x 3 keer openen geeft geen rem, wel een duidelijke melding
+{ const kid = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Papa', 'groep 6') returning id", [gewoon]))[0].id;
+  await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt, gebruikt) values ($1, $2, 'rekenen', now() + interval '7 days', now())", [await sha256('KLMNPQRS'), kid]);
+  let rem = 0, melding = '';
+  for (let i = 0; i < 33; i++) { const k = await app('rekenen', { actie: 'koppel', code: 'KLMN-PQRS' }, '10.8.8.8'); if (k.http === 429) rem++; else melding = k.fout || ''; }
+  ok(rem === 0 && /al gebruikt/.test(melding), 'gebruikte koppelcode: geen rem, wel "al gebruikt" (' + melding + ')');
+  await q("delete from prive.koppelcodes where kind_id = $1", [kid]); await q('delete from public.kinderen where id = $1', [kid]); }
+
 // foute codes tellen wel voor de rem
 let geremd = false;
-for (let i = 0; i < 12; i++) { const k = await app('rekenen', { actie: 'koppel', code: 'ZZZZ-ZZZZ' }, '10.7.7.7'); if (k.http === 429) { geremd = true; break; } }
-ok(geremd, 'na 10 foute codes van één IP: even wachten');
+for (let i = 0; i < 35; i++) { const k = await app('rekenen', { actie: 'koppel', code: 'ZZZZ-ZZZZ' }, '10.7.7.7'); if (k.http === 429) { geremd = true; break; } }
+ok(geremd, 'na 30 foute codes van één IP: even wachten');
 
 // na 30 dagen: code werkt niet meer, toegang dicht, en bij de volgende beheeractie wordt alles gewist
 NU = plusDagen(new Date(), DEMO_DAGEN + 1);

@@ -44,7 +44,7 @@ ctx.pilotAfsluiten(); ok(bladen.IEP.getLastRow()<=1,'pilot afsluiten wist ook IE
   ok(await p.evaluate(()=>iepNiv('5b')===3&&iepNiv('5a')===3&&iepNiv('6a')===4&&iepNiv('1F')===5&&iepNiv('op weg naar 5b')===3&&iepNiv('8b')===6&&iepNiv('xx')===0&&iepNorm('5A')==='5a'&&iepNorm('op  weg naar 1f')==='op weg naar 1F'),'IEP-niveaus omrekenen naar de app');
   // demo voor de directie
   await p.evaluate(()=>go('docentLogin')); await p.fill('#dCode','demo'); await p.click('text=Inloggen'); await p.waitForTimeout(400);
-  const ov=await p.locator('#app').innerText(); ok(/IEP/.test(ov)&&/\b[3-8][ab]\b/.test(ov),'klassenoverzicht toont IEP-kolom');
+  const ov=await p.locator('#app').innerText(); ok(/toets \(lvs\)/i.test(ov)&&/\b[3-8][ab]\b/.test(ov),'klassenoverzicht toont toetskolom');
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/1-klassenoverzicht.png'});
   await p.click('text=Groep 5 nr 03'); await p.waitForTimeout(400);
   ok(await p.locator('svg.vgrafiek polyline').count()===2&&await p.locator('svg.vgrafiek rect[width="10"]').count()>=2,'leerlingdetail: voortgangsgrafiek met app-lijn en IEP-punten');
@@ -61,7 +61,7 @@ ctx.pilotAfsluiten(); ok(bladen.IEP.getLastRow()<=1,'pilot afsluiten wist ook IE
   ok(await p.locator('.wb-print .werkblad').count()===2,'één werkblad voor de groep + antwoorden');
   if(process.env.PDF){ await p.emulateMedia({media:'print'}); await p.pdf({path:process.env.PDF+'/werkblad-groep.pdf',format:'A4',printBackground:true}); await p.emulateMedia({media:'screen'}) }
   // IEP invoeren en plakken (demo)
-  await p.evaluate(()=>go('docent')); await p.click('button:has-text("IEP")'); await p.waitForTimeout(300);
+  await p.evaluate(()=>go('docent')); await p.click('button:has-text("Toetsresultaten")'); await p.waitForTimeout(300);
   await p.click('.nivkeuze.klassen button:has-text("groep 6")'); await p.waitForTimeout(200);
   await p.click('text=Plakken uit Excel'); await p.fill('#iepPlak','1\t6b\t62\nnr 2;op weg naar 6a;55\nonzin'); await p.click('text=Overnemen in de tabel');
   ok(await p.inputValue('#iepN-0')==='6b'&&await p.inputValue('#iepS-0')==='62'&&await p.inputValue('#iepN-1')==='op weg naar 6a','plakken uit Excel vult de tabel');
@@ -74,7 +74,7 @@ ctx.pilotAfsluiten(); ok(bladen.IEP.getLastRow()<=1,'pilot afsluiten wist ook IE
   s2.post({actie:'sync2',id:ll[0].id,code:ll[0].code,staat:{ver:2,upd:Date.now(),niv:3,max:3,ld:{[ld[1]]:{b:20,n:5,u:1}},fb:{[ld[0]]:{keer:2,zf:true}},plaatsing:{niv:3,tijd:Date.now()-50*864e5},gr:{'2026-W40':{y:2.3,u:Date.now()-40*864e5}},toetsen:[]},events:[]});
   const PURL='https://script.google.com/macros/s/PILOT/exec'; await cx.route(/script\.google\.com/,async rt=>{ const j=s2.post(JSON.parse(rt.request().postData())); await rt.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   await p.evaluate(u=>{ PILOTS.KU.url=u; DOC.data=null; go('docentLogin') },PURL); await p.fill('#dCode',e5); await p.click('text=Inloggen'); await p.waitForTimeout(600);
-  await p.click('button:has-text("IEP")'); await p.waitForTimeout(300); await p.fill('#iepN-0','5a'); await p.fill('#iepS-0','44'); await p.fill('#iepMoment','2026-06'); await p.click('#iepOpslaan'); await p.waitForTimeout(600);
+  await p.click('button:has-text("Toetsresultaten")'); await p.waitForTimeout(300); await p.fill('#iepN-0','5a'); await p.fill('#iepS-0','44'); await p.fill('#iepMoment','2026-06'); await p.click('#iepOpslaan'); await p.waitForTimeout(600);
   ok(s2.bladen.IEP&&s2.bladen.IEP.getLastRow()===2&&s2.bladen.IEP.rijen[1][3]==='5a','IEP opgeslagen op de server van de school');
   ok(/5a · 44/.test(await p.locator('#app').innerText()),'klassenoverzicht toont het nieuwe IEP-resultaat');
   await p.click('text=Werkbladen'); await p.waitForTimeout(600);
