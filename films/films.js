@@ -649,7 +649,7 @@ const FILMS = [
   { zeg: 'Op een tijdlijn zet je dingen op volgorde van tijd. Links is vroeger. Rechts is later.', doe: "bord(); tekst('a','vroeger  ←                    →  later',640,130,44)" },
   { zeg: 'Kijk, de tijdlijn van Noor. Eerst werd ze geboren. Toen leerde ze lopen. Toen ging ze naar school.', doe: "keten('k',[['👶','geboren'],['🚶','lopen'],['🎒','naar school']],640,300)" },
   { zeg: 'Wat het eerst gebeurde, staat links. Wat het laatst gebeurde, staat rechts.', doe: "licht('k-0'); setTimeout(()=>licht('k-2'),2200)" },
-  { zeg: 'Nu jij! Noor leert fietsen. Dat gebeurde na naar school gaan. Waar zet je dat op de tijdlijn?', doe: "tekst('s','🚲 fietsen',640,500,48)", denk: true },
+  { zeg: 'Nu jij! Noor leert fietsen. Dat gebeurde nadat ze naar school ging. Waar zet je dat op de tijdlijn?', doe: "tekst('s','🚲 fietsen',640,500,48)", denk: true },
   { zeg: 'Helemaal rechts! Fietsen gebeurde als laatste.', doe: "weg('s'); keten('k',[['👶','geboren'],['🚶','lopen'],['🎒','naar school'],['🚲','fietsen']],640,300)" },
 ]},
 { id: 'gs5-eeuwen', vak: 'geschiedenis', groep: 5, oefen: 'eeuwen en jaartallen', titel: 'In welke eeuw?', stappen: [
