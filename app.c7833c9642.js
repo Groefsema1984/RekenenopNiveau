@@ -201,7 +201,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'da0deacb5f';
+const BOUW = 'c7833c9642';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -2480,9 +2480,9 @@ L({id:'M05.draaien',niv:5,dom:'M',sub:'meetkunde',naam:'Graden: draaien met de k
 L({id:'B05.gemiddelde',niv:5,dom:'B',sub:'statistiek',naam:'Gemiddelde, en een getal erbij',
   uitleg:'Gemiddelde = totaal : aantal. Wil je weten wat er nog nodig is voor een bepaald gemiddelde? Reken eerst uit welk totaal daarbij hoort.',
   gen(r){ let w,g; do{ w=Array.from({length:4},()=>r.pick([5,5.5,6,6.5,7,7.5,8,8.5,9])); g=r.pick([6.5,7,7.5]) }while(g*5-w.reduce((a,b)=>a+b,0)<4||g*5-w.reduce((a,b)=>a+b,0)>10); return {w,g,k:kind(r)} },
-  vraag:v=>`${v.k} heeft voor vier toetsen de cijfers ${v.w.map(nl).slice(0,3).join('; ')} en ${nl(v.w[3])}. ${v.k} wil na de vijfde toets gemiddeld een ${nl(v.g)} staan. Welk cijfer is daarvoor nodig?`,
+  vraag:v=>`${v.k} heeft voor vier toetsen de cijfers ${v.w.map(x=>nl(x)).slice(0,3).join('; ')} en ${nl(v.w[3])}. ${v.k} wil na de vijfde toets gemiddeld een ${nl(v.g)} staan. Welk cijfer is daarvoor nodig?`,
   antw:v=>rondaf(v.g*5-v.w.reduce((a,b)=>a+b,0),2), dec:1,
-  stappen:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return [st(`Nodig totaal: 5 × ${nl(v.g)} = ${nl(v.g*5)}`,v.g*5),st(`Nu: ${v.w.map(nl).join(' + ')} = ${nl(s)}`,s),st(`${nl(v.g*5)} − ${nl(s)} = ${nl(v.g*5-s)}`,rondaf(v.g*5-s,2))] },
+  stappen:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return [st(`Nodig totaal: 5 × ${nl(v.g)} = ${nl(v.g*5)}`,v.g*5),st(`Nu: ${v.w.map(x=>nl(x)).join(' + ')} = ${nl(s)}`,s),st(`${nl(v.g*5)} − ${nl(s)} = ${nl(v.g*5-s)}`,rondaf(v.g*5-s,2))] },
   fouten:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return zonderGelijk(rondaf(v.g*5-s,2),[[v.g,'Een '+nl(v.g)+' halen is alleen genoeg als je nu al precies '+nl(v.g)+' gemiddeld staat.'],[rondaf(2*v.g-s/4,2),'Je rekende alsof de nieuwe toets net zoveel telt als de vier oude samen.'],[rondaf(s/4,2),'Dat is je gemiddelde nu. De vraag is welk cijfer je nog nodig hebt.']]) },
   anders:v=>`Bij een gemiddelde van ${nl(v.g)} over 5 toetsen hoort samen ${nl(v.g*5)} punten. Hoeveel heb je al, en hoeveel mist er nog?`
 });
@@ -3984,9 +3984,9 @@ L({id:'B6.snijpunt',niv:10,dom:'B',sub:'formules',naam:'Wanneer zijn twee abonne
 L({id:'B6.gemhalen',niv:10,dom:'B',sub:'statistiek',naam:'Welk cijfer moet je halen?',rm:true,dec:1,verwar:['B5.gewogen'],
   uitleg:'Gemiddelde × aantal = totaal. Reken uit welk totaal je nodig hebt, trek af wat je al hebt: dat moet je nog halen.',
   gen(r){ let c,k,G,s,x; do{ k=r.int(2,4); c=Array.from({length:k},()=>r.int(40,85)/10); G=r.pick([5.5,6,6.5,7,7.5]); s=rondaf(c.reduce((a,b)=>a+b,0),1); x=rondaf(G*(k+1)-s,1) }while(x<5.5||x>9.5); return {c,k,G,s,x,vak:r.pick(CTX.vak)} }, // haalbaar cijfer, geen 1,7
-  vraag:v=>`Voor ${v.vak} heb je ${v.k} cijfers: ${v.c.map(nl).slice(0,-1).join('; ')} en ${nl(v.c[v.k-1])}. Er komt nog één toets bij, die even zwaar telt. Welk cijfer moet je halen om precies een ${nl(v.G)} gemiddeld te staan?`,
+  vraag:v=>`Voor ${v.vak} heb je ${v.k} cijfers: ${v.c.map(x=>nl(x)).slice(0,-1).join('; ')} en ${nl(v.c[v.k-1])}. Er komt nog één toets bij, die even zwaar telt. Welk cijfer moet je halen om precies een ${nl(v.G)} gemiddeld te staan?`,
   antw:v=>v.x,
-  stappen:v=>[st(`Nodig totaal: ${nl(v.G)} × ${v.k+1} = ${nl(v.G*(v.k+1))}`,rondaf(v.G*(v.k+1),1)),st(`Je hebt al: ${v.c.map(nl).join(' + ')} = ${nl(v.s)}`,v.s),st(`Nog nodig: ${nl(v.G*(v.k+1))} − ${nl(v.s)} = ${nl(v.x)}`,v.x)],
+  stappen:v=>[st(`Nodig totaal: ${nl(v.G)} × ${v.k+1} = ${nl(v.G*(v.k+1))}`,rondaf(v.G*(v.k+1),1)),st(`Je hebt al: ${v.c.map(x=>nl(x)).join(' + ')} = ${nl(v.s)}`,v.s),st(`Nog nodig: ${nl(v.G*(v.k+1))} − ${nl(v.s)} = ${nl(v.x)}`,v.x)],
   fouten:v=>[[v.G,'Dan kom je alleen op een '+nl(v.G)+' als je nu al precies '+nl(v.G)+' staat.'],[rondaf(2*v.G-v.s/v.k,1),'Je rekende alsof je huidige gemiddelde en het nieuwe cijfer even zwaar tellen. Je huidige gemiddelde telt '+v.k+' keer.'],[rondaf(v.G*v.k-v.s,1),'Na de nieuwe toets zijn er '+(v.k+1)+' cijfers, niet '+v.k+'.']].filter(x=>x[0]>0),
   anders:v=>`Stel je het gemiddelde voor als een "eerlijke verdeling" van punten. Voor ${v.k+1} cijfers van gemiddeld ${nl(v.G)} heb je ${nl(v.G*(v.k+1))} punten nodig. Hoeveel punten heb je al, en hoeveel mis je nog?`
 });
