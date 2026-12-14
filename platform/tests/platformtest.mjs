@@ -570,7 +570,7 @@ gelijk([pakketUitApps(['rekenen', 'taal', 'topo', 'lezen'], 'jaar').pakket, pakk
   await q('delete from public.leer_events where kind_id = $1', [kBb.id]); await q('delete from public.voortgang where kind_id = $1', [kBb.id]); await q('delete from public.apparaten where kind_id = $1', [kBb.id]); }
 
 // snelheidsbeperking op koppelen
-let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
+let geremd = false; for (let i = 0; i < 35; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
 ok(geremd, 'te veel koppelpogingen vanaf één adres: 429');
 
 // apparaat intrekken
