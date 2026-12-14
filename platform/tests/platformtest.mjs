@@ -781,5 +781,9 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   gelijk((await ouder('tOV', { actie: 'overhoring', kind, wis: id })).http, 404, 'overhoring: twee keer weghalen gaat niet');
   await q("delete from public.voortgang where kind_id = $1 and app = 'topo'", [kind]); }
 
+{ const m = mergeStaat({ upd: 10, sterren: 30, pt: 400, w: { a: { r: 2 } } }, { upd: 20, sterren: 2, pt: 15, w: { b: { r: 1 } } });
+  ok(m.sterren === 30 && m.pt === 400 && m.w.a && m.w.b && m.upd === 20, 'samenvoegen: nieuwer apparaat zet sterren en punten niet terug');
+  const m2 = mergeStaat({ upd: 10, sterren: 3 }, { upd: 20, sterren: 9 }); ok(m2.sterren === 9, 'samenvoegen: meer sterren telt gewoon'); }
+
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);
