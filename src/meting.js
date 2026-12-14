@@ -25,7 +25,7 @@ function startMeting(soort){
   if(soort==='Voormeting'){ niv=S.niv; lds=metingLeerdoelen(niv,DOMEINEN,x=>x.antw||x.opties) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
   const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:metingNaam(soort)+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:metingNaam(soort)+' · niveau '+niv,niv,herk:null,items:geenDrieMc(shuffle(zonderTweelingen(items)),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){
