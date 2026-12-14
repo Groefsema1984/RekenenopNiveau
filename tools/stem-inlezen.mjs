@@ -1,7 +1,7 @@
 // Stem Aoede 's nachts rustig inlezen (Sander 10-12: "kan je niet alles rustig laten inlezen?").
 // Maakt in een browser van elke live vaksite met de gedeelde motor (Rekenen, Taal, N&T, Geschiedenis, Burgerschap, Engels)
 // veel opgaven per leerdoel, neemt de tekst die de voorleesknop zou voorlezen en vraagt elke zin op bij de stemfunctie van
-// Op Niveau. Vakken met een eigen motor (Verkeer, Topo, Typen, Begrijpend Lezen) leveren hun zinnen als stem-zinnen.json:
+// Op Niveau. Vakken met een eigen motor (Verkeer, Topo, Typen) leveren hun zinnen als stem-zinnen.json:
 // {vak, taal, zinnen:[{z, niv, n, taal?, groep?}]}; ontbreekt dat bestand, dan slaat het script dat vak over. Bestaande zinnen kosten niets;
 // nieuwe zinnen gaan van de gewone daglimiet af (STEM_TEKENS_PER_DAG), dus het blijft binnen het gratis deel van Google.
 // Volgorde: groep 3 alle vakken, groep 4 alle vakken, Taal en Begrijpend Lezen, Engels, de rest (zie FASE_VAK). Stopt bij MAX_TEKENS nieuwe tekens
@@ -39,7 +39,7 @@ const VAKKEN = (process.env.STEM_VAKKEN ? JSON.parse(process.env.STEM_VAKKEN) : 
   { naam: 'Verkeer', lijst: 'https://verkeeropniveau.nl/stem-zinnen.json', groepen: [0, 3, 5, 7, 8, 9, 11] },   // niveau 1 = groep 3 en 4
   { naam: 'Topo', lijst: 'https://topoopniveau.nl/stem-zinnen.json' },
   { naam: 'Typen', lijst: 'https://typenopniveau.nl/stem-zinnen.json' },
-  { naam: 'Begrijpend Lezen', lijst: 'https://op-niveau.nl/begrijpend-lezen/stem-zinnen.json' },
+  // Begrijpend Lezen: alles heeft al een vaste opname (tools/bl-stem in doorsturen-op-niveau, thread 6), dus niet hier.
 ]);
 const PER_NIV = [120, 50, 30];   // opgaven per leerdoel voor niveau 1-4, 5-8, 9-12; lage niveaus: kleine getallen, dus veel vaker dezelfde zin
 
