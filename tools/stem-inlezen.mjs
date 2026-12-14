@@ -89,9 +89,17 @@ const browser = await chromium.launch();
 let alle = [];
 for (const v of VAKKEN) { const l = await zinnenVan(browser, v); console.log(`${v.naam}: ${l.length} zinnen, ${l.reduce((n, x) => n + x.z.length, 0)} tekens`); alle = alle.concat(l); }
 await browser.close();
-alle.sort((a, b) => a.niv - b.niv || b.n - a.n || a.z.length - b.z.length);
+// Volgorde (14-12, na de schooldemo met computerstem in groep 6): in rondes. Elke ronde neemt per vak en per niveau de
+// RONDE zinnen die het vaakst voorkomen, laagste niveau eerst. Zo heeft elke groep snel zijn meest gebruikte zinnen,
+// in plaats van eerst heel groep 3 en pas weken later groep 6.
+const RONDE = +arg('--ronde', 40);
+alle.sort((a, b) => a.vak.localeCompare(b.vak) || a.niv - b.niv || b.n - a.n || a.z.length - b.z.length);
+{ let sleutelGroep = '', r = 0; for (const x of alle) { const g = x.vak + '|' + x.niv; r = g === sleutelGroep ? r + 1 : 0; sleutelGroep = g; x.ronde = Math.floor(r / RONDE); } }
+alle.sort((a, b) => a.ronde - b.ronde || a.niv - b.niv || a.vak.localeCompare(b.vak) || b.n - a.n);
 const totaal = alle.length; alle = alle.filter(x => !BEKEND.has(sleutel(x.z)));
 console.log(`Samen ${totaal} zinnen, waarvan ${totaal - alle.length} al eerder gedaan. Grens deze nacht: ${MAX_TEKENS} nieuwe tekens.`);
+{ let t = 0; const per = {}; for (const x of alle) { if (t + x.z.length > MAX_TEKENS) break; t += x.z.length; per[x.niv] = (per[x.niv] || 0) + 1; }
+  console.log('Deze nacht per niveau (zinnen):', Object.entries(per).map(([n, k]) => `${n}: ${k}`).join(', ')); }
 if (DROOG) process.exit(0);
 
 const t0 = Date.now();
