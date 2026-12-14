@@ -236,3 +236,4 @@ details.ov .ovlijst{list-style:none;margin:8px 0;padding:0}details.ov .ovlijst l
 .herroepbewijs{border-left:5px solid var(--ok,#2E7D32)}
 @media print{body.bewijsprint *{visibility:hidden}body.bewijsprint #herroepBewijs,body.bewijsprint #herroepBewijs *{visibility:visible}body.bewijsprint #herroepBewijs{position:absolute;left:0;top:0;width:100%;box-shadow:none}}
 @media print{body.cadeaubewijs *{visibility:hidden}body.cadeaubewijs #ckBewijs,body.cadeaubewijs #ckBewijs *{visibility:visible}body.cadeaubewijs #ckBewijs{position:absolute;left:0;top:0;width:100%}}
+.herroepbewijs summary{cursor:pointer;font-weight:700}

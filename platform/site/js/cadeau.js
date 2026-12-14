@@ -45,18 +45,27 @@
       try {
         const j = await functieOpen('ouder', { actie: 'cadeau_herroepen', geheim, bevestig: true });
         melding('Herroepen gelukt. U krijgt het bedrag binnen een paar werkdagen terug.', false, 9000); toon('#kaartVak', false);
-        // ontvangstbewijs: wij hebben geen e-mailadres, dus de koper bewaart het zelf
-        const tijd = new Date().toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        const b = $('#ckBewijs'), bedrag = String(j.terugbetaald || c.bedrag || '').replace('.', ',');
-        b.innerHTML = `<h3>Bevestiging van herroepen</h3><p>Op <b>${tijd}</b> heeft u het cadeau van Op Niveau herroepen. De cadeaucode werkt niet meer.</p><p>U krijgt <b>€ ${bedrag}</b> terug op de rekening waarmee u betaalde, meestal binnen een paar werkdagen.</p><p class="klein zacht">Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Bewaar deze bevestiging; wij sturen geen e-mail.</p><p class="geenprint"><button class="knop klein" type="button" id="ckBewijsPrint">Afdrukken of als pdf bewaren</button></p>`;
-        toon('#ckBewijs');
-        $('#ckBewijsPrint').onclick = () => { document.body.classList.add('cadeaubewijs'); window.print(); document.body.classList.remove('cadeaubewijs'); };
+        const b = toonBewijs({ op: new Date().toISOString(), terugbetaald: j.terugbetaald || c.bedrag });
         b.scrollIntoView({ behavior: 'smooth', block: 'start' });
         await lijst();
       }
       catch (err) { e.target.disabled = false; melding(err.message, true, 9000); }
     };
     $('#kaartVak').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // ontvangstbewijs: wij hebben geen e-mailadres, dus de koper bewaart het zelf; later opnieuw te openen onder "Uw cadeaus in deze browser"
+  function toonBewijs(h) {
+    const tijd = h.op ? new Date(h.op).toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    const b = $('#ckBewijs'), bedrag = esc(String(h.terugbetaald || '').replace('.', ','));
+    b.innerHTML = `<div id="ckBewijsInhoud"><h3>Bevestiging van herroepen</h3><p>${tijd ? `Op <b>${esc(tijd)}</b> heeft u` : 'U heeft'} het cadeau van Op Niveau herroepen. De cadeaucode werkt niet meer.</p><p>U krijgt <b>€ ${bedrag}</b> terug op de rekening waarmee u betaalde, meestal binnen een paar werkdagen.</p><p class="klein zacht">Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Wij sturen geen e-mail. Deze bevestiging is alleen in deze browser terug te vinden. Bewaar haar daarom als bestand of druk haar af.</p></div><p class="geenprint"><button class="knop klein" type="button" id="ckBewijsBestand">Bewaar als bestand</button> <button class="knop klein zacht" type="button" id="ckBewijsPrint">Afdrukken</button></p>`;
+    toon('#ckBewijs');
+    $('#ckBewijsPrint').onclick = () => { document.body.classList.add('cadeaubewijs'); window.print(); document.body.classList.remove('cadeaubewijs'); };
+    $('#ckBewijsBestand').onclick = () => {
+      const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Bevestiging van herroepen - Op Niveau</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:40em;margin:2em auto;padding:0 1em;color:#1b2a4a}</style></head><body>${$('#ckBewijsInhoud').innerHTML}</body></html>`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = 'op-niveau-cadeau-herroepen.html';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    };
+    return b;
   }
   async function haal(geheim) { return functieOpen('ouder', { actie: 'cadeau_ophalen', geheim }); }
 
@@ -77,10 +86,12 @@
   // eerder gekochte cadeaus in deze browser
   async function lijst() {
     const l = lees(), uit = [];
-    for (const x of l.slice().reverse()) { try { const c = await haal(x.g); if (c.code) uit.push({ c, g: x.g }); } catch (_) {} }
+    for (const x of l.slice().reverse()) { try { const c = await haal(x.g); if (c.code || c.herroepen) uit.push({ c, g: x.g }); } catch (_) {} }
     toon('#mijnCadeaus', uit.length > 0);
-    $('#cadeauLijst').innerHTML = uit.map((x, i) => `<li><button class="knop zacht klein" type="button" data-i="${i}">Kaart openen</button> <span class="klein">${esc(x.c.code)} · ${x.c.ingewisseld ? 'ingewisseld' : 'nog niet gebruikt'}</span></li>`).join('');
-    for (const b of document.querySelectorAll('#cadeauLijst button')) b.onclick = () => toonKaart(uit[+b.dataset.i].c, uit[+b.dataset.i].g);
+    $('#cadeauLijst').innerHTML = uit.map((x, i) => x.c.herroepen
+      ? `<li><button class="knop zacht klein" type="button" data-i="${i}">Bevestiging openen</button> <span class="klein">herroepen</span></li>`
+      : `<li><button class="knop zacht klein" type="button" data-i="${i}">Kaart openen</button> <span class="klein">${esc(x.c.code)} · ${x.c.ingewisseld ? 'ingewisseld' : 'nog niet gebruikt'}</span></li>`).join('');
+    for (const b of document.querySelectorAll('#cadeauLijst button')) b.onclick = () => { const x = uit[+b.dataset.i]; if (x.c.herroepen) { toon('#kaartVak', false); toonBewijs(x.c.herroepen).scrollIntoView({ behavior: 'smooth', block: 'start' }); } else { toon('#ckBewijs', false); toonKaart(x.c, x.g); } };
   }
   if (new URLSearchParams(location.search).get('betaling') === 'terug') terugVanBetalen().then(lijst); else lijst();
 })();

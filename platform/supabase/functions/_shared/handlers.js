@@ -197,6 +197,8 @@ async function status(deps, wie) {
     cadeau: metCadeau ? await cadeauVan(q, wie.id, deps.nu()) : null,
     cadeauGeweest: metCadeau,
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
+    // ontvangstbewijs van een herroeping: blijft zichtbaar zolang het account bestaat
+    herroepen: await (async () => { const r = (await q("select tijd, details from public.logboek where ouder_id = $1 and soort = 'herroepen' order by tijd desc limit 1", [wie.id]))[0]; return r ? { op: new Date(r.tijd).toISOString(), terugbetaald: String((r.details && r.details.terug) || '0.00') } : null; })(),
     // pakket Compleet: Typen gaat pas open na de bedenktijd
     typenVanaf: await (async () => { const t = ab && ab.pakket === 'compleet' ? await toegangOuder(q, deps, wie.id, 'typen') : null; return t && t.vanaf ? new Date(t.vanaf).toISOString() : null; })(),
     // oud account met een e-mailadres: het portaal vraagt de ouder eerst een accountcode te maken
@@ -755,12 +757,15 @@ async function cadeauMetGeheim(deps, req, d) {
   return c;
 }
 async function cadeauOphalen(deps, req, d) {
+  const q = deps.db.q;
   let c = await cadeauMetGeheim(deps, req, d);
   // nog open: zelf bij Mollie kijken (als de webhook nog niet binnen is)
   if (c.status === 'open' && c.mollie_id) { try { await verwerkBetaling(deps, c.mollie_id); c = await cadeauMetGeheim(deps, req, d); } catch (e) { console.error(e); } }
   const uit = { status: c.status, bedrag: Number(c.bedrag).toFixed(2), geldigTot: c.geldig_tot ? new Date(c.geldig_tot).toISOString() : null, ingewisseld: c.status === 'ingewisseld' };
   if (['betaald', 'ingewisseld'].includes(c.status)) uit.code = await cadeaucode(deps, c.id);
   if (c.status === 'betaald' && c.betaald_op && +plusDagen(new Date(c.betaald_op), CADEAU.bedenktijdDagen) > +deps.nu()) uit.herroepenTot = plusDagen(new Date(c.betaald_op), CADEAU.bedenktijdDagen).toISOString();
+  // teruggedraaid: het ontvangstbewijs blijft op te vragen met dezelfde link
+  if (c.status === 'herroepen') { const r = (await q("select tijd from public.logboek where soort = 'cadeau_herroepen' and details->>'cadeau' = $1 order by tijd desc limit 1", [String(c.id)]))[0]; uit.herroepen = { op: r ? new Date(r.tijd).toISOString() : null, terugbetaald: uit.bedrag }; }
   return uit;
 }
 // de koper bedenkt zich binnen 14 dagen en de code is nog niet gebruikt: alles terug, de code vervalt

@@ -157,7 +157,8 @@ function tekenAbonnement() {
   el.innerHTML = h;
   const k = $('#startKnop'); if (k) k.onclick = start;
   const ck = $('#cadeauKnop'); if (ck) ck.onclick = cadeauInwisselen;
-  const bp = $('#bewijsPrint'); if (bp) bp.onclick = () => { document.body.classList.add('bewijsprint'); window.print(); document.body.classList.remove('bewijsprint'); };
+  const bb = $('#bewijsBestand'); if (bb) bb.onclick = bewaarBewijs;
+  const bp = $('#bewijsPrint'); if (bp) bp.onclick = () => { const d = $('details#herroepBewijs'); if (d) d.open = true; document.body.classList.add('bewijsprint'); window.print(); document.body.classList.remove('bewijsprint'); };
   const ag = $('#agendaKnop'); if (ag) ag.onclick = () => agendaBewaar(JSON.parse(ag.dataset.agenda));
   for (const v of el.querySelectorAll('.wKeuze')) v.onchange = toonWijzigPrijs;
   if ($('#wijzigPrijs')) toonWijzigPrijs();
@@ -378,14 +379,30 @@ function vraag(titel, tekst, ja, gevaar) {
 }
 // ontvangstbewijs na herroepen: wij hebben geen e-mailadres, dus de ouder bewaart het zelf (afdrukken of als PDF opslaan)
 function herroepBewijs() {
-  const b = HERROEP_BEWIJS; if (!b) return '';
+  // net herroepen (deze sessie) of eerder: de server bewaart tijd en bedrag zolang het account bestaat
+  const h = ST && ST.st && ST.st.herroepen, ab = (ST && ST.st && ST.st.abonnement) || {};
+  const b = HERROEP_BEWIJS || (h && h.op ? { op: new Date(h.op), terug: h.terugbetaald || '0.00', pakket: (PAKKET[ab.pakket] || {}).naam || '' } : null);
+  if (!b) return '';
   let acc = ''; try { acc = sessionStorage.getItem('opn-acc4') || ''; } catch (_) {}
   const tijd = b.op.toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  return `<div class="kaart herroepbewijs" id="herroepBewijs"><h3>Bevestiging van herroepen</h3>
+  const inhoud = `<h3>Bevestiging van herroepen</h3>
     <p>Op <b>${esc(tijd)}</b> heeft u de overeenkomst met Op Niveau${b.pakket ? ` (${esc(b.pakket)})` : ''} herroepen${/^[A-Z0-9]{4}$/.test(acc) ? `, account …${esc(acc)}` : ''}. Het abonnement is gestopt en er wordt niets meer afgeschreven.</p>
     <p>${b.terug !== '0.00' ? `U krijgt <b>€ ${esc(b.terug.replace('.', ','))}</b> terug op de rekening waarmee u betaalde, meestal binnen een paar werkdagen.` : 'Er hoeft niets terugbetaald te worden.'}</p>
-    <p class="klein zacht">Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Bewaar deze bevestiging; wij sturen geen e-mail, want wij kennen uw e-mailadres niet.</p>
-    <p class="geenprint"><button class="knop klein" type="button" id="bewijsPrint">Afdrukken of als pdf bewaren</button></p></div>`;
+    <p class="klein zacht">Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Wij sturen geen e-mail, want wij kennen uw e-mailadres niet. Deze bevestiging staat hier zolang uw account bestaat. Wist u het account, dan verdwijnt ze ook. Bewaar haar daarom als bestand of druk haar af.</p>`;
+  const knoppen = `<p class="geenprint"><button class="knop klein" type="button" id="bewijsBestand">Bewaar als bestand</button> <button class="knop klein zacht" type="button" id="bewijsPrint">Afdrukken</button></p>`;
+  // later weer een abonnement gestart: de oude bevestiging staat ingeklapt bovenaan
+  if (!HERROEP_BEWIJS && ab.status && ab.status !== 'beeindigd') return `<details class="kaart herroepbewijs" id="herroepBewijs"><summary>Bevestiging van eerder herroepen</summary><div id="herroepInhoud">${inhoud}</div>${knoppen}</details>`;
+  return `<div class="kaart herroepbewijs" id="herroepBewijs"><div id="herroepInhoud">${inhoud}</div>${knoppen}</div>`;
+}
+// het bewijs als los html-bestand (opent in elke browser, ook zonder internet)
+function bewaarBewijs() {
+  const el = $('#herroepInhoud'); if (!el) return;
+  const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Bevestiging van herroepen - Op Niveau</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:40em;margin:2em auto;padding:0 1em;color:#1b2a4a}</style></head><body>${el.innerHTML}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = 'op-niveau-herroepen.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 async function herroepen(e) {
   const ab = ST.st.abonnement || {};
