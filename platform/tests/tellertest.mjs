@@ -54,13 +54,15 @@ ok(!(await ouder('b1', { actie: 'beheer_statistiek' })).ok, 'overzicht: niet zon
 ok(!(await ouder('o', { actie: 'beheer_statistiek' })).ok, 'overzicht: niet voor een gewone ouder');
 NU = new Date('2026-12-15T09:00:00Z');
 await tel({ actie: 'tel', p: '/', b: 'van:tiktok' });
+await tel({ actie: 'tel', p: '/over.html', b: 'site:mijnprivesite.nl' });
 const s = await ouder('b2', { actie: 'beheer_statistiek', dagen: 30 });
-ok(s.ok && s.totaal === 6, 'overzicht: totaal 6 bezoeken');
-ok(s.perDag.length === 2 && s.perDag[0].n === 5 && s.perDag[1].n === 1, 'overzicht: per dag');
+ok(s.ok && s.totaal === 7, 'overzicht: totaal 7 bezoeken');
+ok(s.perBron.some(b => b.bron === 'site:overig' && b.n === 1) && !s.perBron.some(b => b.bron === 'site:mijnprivesite.nl'), 'overzicht: site met minder dan 3 bezoeken telt als overig');
+ok(s.perDag.length === 2 && s.perDag[0].n === 5 && s.perDag[1].n === 2, 'overzicht: per dag');
 ok(s.perPad[0].pad === '/' && s.perPad[0].n === 5, 'overzicht: meest bezochte pagina eerst');
 ok(s.perBron[0].bron === 'site:google' && s.perBron[0].n === 3, 'overzicht: grootste bron eerst');
 const s2 = await ouder('b2', { actie: 'beheer_statistiek', dagen: 1 });
-ok(s2.totaal === 1, 'overzicht: periode van 1 dag telt alleen vandaag');
+ok(s2.totaal === 2, 'overzicht: periode van 1 dag telt alleen vandaag');
 ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TELLER.DAGEN_OVERZICHT, 'overzicht: hooguit 90 dagen');
 
 console.log(`\ntellertest: ${goed} goed, ${fouten} fout`);

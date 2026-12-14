@@ -103,7 +103,7 @@ async function democodes() {
   catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
 }
 // bezoekers op op-niveau.nl: alleen tellers per dag, pagina en bron
-const BRONNAAM = b => b === 'direct' ? 'Direct of onbekend' : b.startsWith('van:') ? 'Link uit ' + b.slice(4) : b.slice(5);
+const BRONNAAM = b => b === 'direct' ? 'Direct of onbekend' : b === 'site:overig' ? 'Overige sites (minder dan 3 bezoeken)' : b.startsWith('van:') ? 'Link uit ' + b.slice(4) : b.slice(5);
 async function statistiek() {
   try { const r = await functie('ouder', { actie: 'beheer_statistiek', dagen: +$('#statDagen').value });
     const dag = t => new Date(t + 'T12:00:00Z').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });

@@ -1473,7 +1473,10 @@ export async function beheerStatistiek(deps, wie, d) {
   const [perDag, perPad, perBron] = await Promise.all([
     q(`select dag::text as dag, sum(aantal)::int as n from prive.bezoeken where ${waar} group by dag order by dag`, [tot, dagen]),
     q(`select pad, sum(aantal)::int as n from prive.bezoeken where ${waar} group by pad order by n desc limit 30`, [tot, dagen]),
-    q(`select bron, sum(aantal)::int as n from prive.bezoeken where ${waar} group by bron order by n desc limit 30`, [tot, dagen]),
+    // een site die in de hele bewaartermijn minder dan 3 keer voorkomt, tonen we als overig (een privésite valt dan niet op)
+    q(`with zeldzaam as (select bron from prive.bezoeken where bron like 'site:%' group by bron having sum(aantal) < 3)
+       select case when bron in (select bron from zeldzaam) then 'site:overig' else bron end as bron, sum(aantal)::int as n
+       from prive.bezoeken where ${waar} group by 1 order by n desc limit 30`, [tot, dagen]),
   ]);
   return { dagen, totaal: perDag.reduce((s, r) => s + r.n, 0), perDag, perPad, perBron };
 }
