@@ -10,7 +10,7 @@ const PI_TXT = 'Gebruik π ≈ 3,14 of de knop π op je rekenmachine.';
 L({id:'B9.cirkel',niv:9,dom:'B',sub:'grafieken',naam:'Hoeveel graden in een cirkeldiagram?',ctx:true,rm:true,dec:1,
   uitleg:'Een hele cirkel is 360 graden. Een percentage van de cirkel is hetzelfde percentage van 360.',
   gen(r){ return {p:r.pick([5,15,20,35,40,45,55,65,72.5]),v:r.pick(['fiets','bus','lopend','auto'])} },
-  vraag:v=>`${kaart93('📊 Hoe kom je naar school?',[`<b>${nl(v.p)}%</b> van de leerlingen komt met de ${v.v==='lopend'?'voeten (lopend)':v.v}.`,'Je tekent dit in een cirkeldiagram.'])}Hoeveel graden is dat stuk van de cirkel?`,
+  vraag:v=>`${kaart93('📊 Hoe kom je naar school?',[`<b>${nl(v.p)}%</b> van de leerlingen komt ${v.v==='lopend'?'lopend':'met de '+v.v}.`,'Je tekent dit in een cirkeldiagram.'])}Hoeveel graden is dat stuk van de cirkel?`,
   antw:v=>rondaf(v.p/100*360,1), eenheid:'°',
   stappen:v=>[st(`1% van 360° = 3,6°`,3.6,'°'),st(`${nl(v.p)} × 3,6 = ${nl(rondaf(v.p*3.6,1))}°`,rondaf(v.p*3.6,1))],
   fouten:v=>[[v.p,'Dat is het percentage. Een cirkel heeft 360 graden, niet 100.'],[rondaf(v.p/100*180,1),'Een hele cirkel is 360 graden, niet 180.'],[rondaf(360-v.p*3.6,1),'Dat is de rest van de cirkel.']],

@@ -271,7 +271,7 @@ L({id:'V05.schaal',niv:5,dom:'V',sub:'schaal',naam:'Schaal 1 : 50.000 op de wand
 });
 L({id:'M05.aquarium',niv:5,dom:'M',sub:'inhoud',naam:'Inhoud van een bak in liters',
   uitleg:'Inhoud = lengte × breedte × hoogte. Reken in dm: 1 dm³ = 1 liter. Dus 50 cm × 30 cm × 40 cm = 5 × 3 × 4 dm = 60 liter.',
-  gen(r){ return {l:r.pick([40,50,60,80,100]),b:r.pick([20,30,40]),h:r.pick([20,30,40,50]),d:r.pick(['Een aquarium','Een plantenbak','Een zandbak voor binnen','Een opbergbak'])} },
+  gen(r){ return {l:r.pick([40,50,60,80,100]),b:r.pick([20,30,40]),h:r.pick([20,30,40,50]),d:r.pick(['Een aquarium','Een plantenbak','Een drinkbak','Een opbergbak'])} },
   vraag:v=>`${v.d} is ${v.l} cm lang, ${v.b} cm breed en ${v.h} cm hoog. Hoeveel liter past erin?`,
   antw:v=>v.l*v.b*v.h/1000, eenheid:'liter',
   stappen:v=>[st(`In dm: ${v.l/10} × ${v.b/10} × ${v.h/10}`),st(`= ${v.l*v.b*v.h/1000} dm³`,v.l*v.b*v.h/1000),st(`1 dm³ = 1 liter, dus ${v.l*v.b*v.h/1000} liter`,v.l*v.b*v.h/1000)],

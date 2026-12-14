@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '10838e3e79';
+const BOUW = 'b887968293';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1603,7 +1603,7 @@ const MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustu
 L({id:'B1.tabel',niv:5,dom:'B',sub:'tabellen',naam:'Informatie uit een tabel halen',
   uitleg:'Lees eerst de kop van de tabel: wat staat er in de rijen en de kolommen? Zoek dan de getallen die je nodig hebt.',
   gen(r){ const st0=r.int(0,6); const m=MAANDEN.slice(st0,st0+5); const w=m.map(()=>r.int(3,15)*5); const n=r.naam(); const wat=r.pick(['verschil','totaal']); let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[j]===w[i]); return {m,w,n,wat,i,j} },
-  vraag:v=>`${v.n} houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class="vtabel">${vtabelHtml(['Maand','Gespaard (€)'],v.m.map((x,k)=>[x,v.w[k]]))}</div>${v.wat==='verschil'?`Hoeveel euro spaarde ${v.n} in ${v.m[v.i]} meer of minder dan in ${v.m[v.j]}? (Geef het verschil.)`:`Hoeveel euro spaarde ${v.n} in deze vijf maanden samen?`}`,
+  vraag:v=>`${v.n} houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class="vtabel">${vtabelHtml(['Maand','Gespaard (€)'],v.m.map((x,k)=>[x,v.w[k]]))}</div>${v.wat==='verschil'?`Hoeveel euro is het verschil tussen ${v.m[v.i]} en ${v.m[v.j]}?`:`Hoeveel euro spaarde ${v.n} in deze vijf maanden samen?`}`,
   antw:v=>v.wat==='verschil'?Math.abs(v.w[v.i]-v.w[v.j]):v.w.reduce((a,b)=>a+b,0), eenheid:'€',
   stappen:v=>v.wat==='verschil'?[st(`${v.m[v.i]}: € ${v.w[v.i]}`,v.w[v.i]),st(`${v.m[v.j]}: € ${v.w[v.j]}`,v.w[v.j]),st(`Verschil: ${Math.max(v.w[v.i],v.w[v.j])} − ${Math.min(v.w[v.i],v.w[v.j])} = ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))]:[st(`${v.w.join(' + ')}`),st(`= ${v.w.reduce((a,b)=>a+b,0)}`,v.w.reduce((a,b)=>a+b,0))],
   fouten:v=>v.wat==='verschil'?[[v.w[v.i]+v.w[v.j],'Je telde op. Het verschil krijg je door af te trekken.'],[v.w[v.i],'Dat is alleen het bedrag van '+v.m[v.i]+'.']]:[[v.w.reduce((a,b)=>a+b,0)-v.w[4],'Je bent een maand vergeten.'],[v.w.reduce((a,b)=>a+b,0)-v.w[0],'Je bent een maand vergeten.']],
@@ -1613,7 +1613,7 @@ const SPORTEN=['voetbal','hockey','turnen','tennis','dansen','zwemmen','basketba
 L({id:'B1.staaf',niv:5,dom:'B',sub:'grafieken',naam:'Staafdiagram aflezen',
   uitleg:'Bij een staafdiagram lees je de hoogte van de staaf af op de verticale as. Kijk goed hoeveel één hokje waard is.',
   gen(r){ const s=r.shuffle(SPORTEN).slice(0,5); const stap=r.pick([2,5]); const w=s.map(()=>r.int(1,8)*stap); let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[i]===w[j]); return {s,w,stap,i,j,wat:r.pick(['meer','totaal'])} },
-  vraag:v=>v.wat==='meer'?`In het diagram zie je welke sport de leerlingen van een school het leukst vinden. Hoeveel leerlingen kiezen ${v.s[v.i]} meer of minder dan ${v.s[v.j]}? Geef het verschil.`:`In het diagram zie je welke sport leerlingen het leukst vinden. Hoeveel leerlingen kiezen ${v.s[v.i]} of ${v.s[v.j]} samen?`,
+  vraag:v=>v.wat==='meer'?`In het diagram zie je welke sport de leerlingen van een school het leukst vinden. Hoeveel leerlingen is het verschil tussen ${v.s[v.i]} en ${v.s[v.j]}?`:`In het diagram zie je welke sport leerlingen het leukst vinden. Hoeveel leerlingen kiezen ${v.s[v.i]} en ${v.s[v.j]} samen?`,
   fig:v=>FIG.staaf(v.s,v.w,{ymax:Math.max(...v.w)+v.stap*2-Math.max(...v.w)%v.stap,ys:v.stap,yl:'aantal leerlingen'}),
   antw:v=>v.wat==='meer'?Math.abs(v.w[v.i]-v.w[v.j]):v.w[v.i]+v.w[v.j],
   stappen:v=>[st(`${v.s[v.i]}: ${v.w[v.i]} leerlingen`,v.w[v.i]),st(`${v.s[v.j]}: ${v.w[v.j]} leerlingen`,v.w[v.j]),st(v.wat==='meer'?`Verschil: ${Math.abs(v.w[v.i]-v.w[v.j])}`:`Samen: ${v.w[v.i]+v.w[v.j]}`,v.wat==='meer'?Math.abs(v.w[v.i]-v.w[v.j]):v.w[v.i]+v.w[v.j])],
@@ -1951,7 +1951,7 @@ L({id:'G03.cijferen',niv:3,dom:'G',sub:'bewerkingen',naam:'Optellen en aftrekken
 L({id:'G03.keer',niv:3,dom:'G',sub:'bewerkingen',naam:'Keer met grotere getallen',
   uitleg:'Splits het grote getal: 6 × 23 = 6 × 20 + 6 × 3 = 120 + 18 = 138.',
   gen(r){ let b; do{ b=r.int(12,49) }while(b%10===0); return {a:r.int(3,9),b,c:r.pick([['rijen van','stoelen in de aula'],['dozen met elk','potloden'],['weken met elk','minuten zwemles'],['bussen met elk','kinderen']])} },
-  vraag:v=>`Er zijn ${v.a} ${v.c[0]} ${v.b} ${v.c[1].split(' ')[0]}. Hoeveel ${v.c[1].split(' ')[0]} zijn dat samen?`,
+  vraag:v=>`Er zijn ${v.a} ${v.c[0]} ${v.b} ${v.c[1]}. Hoeveel ${v.c[1].split(' ')[0]} zijn dat samen?`,
   antw:v=>v.a*v.b,
   stappen:v=>[st(`${v.a} × ${Math.floor(v.b/10)*10} = ${v.a*Math.floor(v.b/10)*10}`,v.a*Math.floor(v.b/10)*10),st(`${v.a} × ${v.b%10} = ${v.a*(v.b%10)}`,v.a*(v.b%10)),st(`Samen ${v.a*v.b}`,v.a*v.b)],
   fouten:v=>[[v.a*Math.floor(v.b/10)*10+v.b%10,'Je vergat de eenheden ook keer '+v.a+' te doen.'],[v.a+v.b,'Je telde op. Het is '+v.a+' keer '+v.b+'.']],
@@ -1998,7 +1998,7 @@ L({id:'V03.recept',niv:3,dom:'V',sub:'vtabel',naam:'Een recept voor meer kindere
 L({id:'M03.omtrek',niv:3,dom:'M',sub:'oppervlak',naam:'Omtrek en oppervlakte in hokjes',
   uitleg:'Omtrek: hoe lang is de rand eromheen? Oppervlakte: hoeveel hokjes passen erin?',
   gen(r){ return {b:r.int(2,8),h:r.int(2,6),t:r.pick(['omtrek','opp']),d:r.pick(['moestuintje','zandbak','vloerkleed','zwembadje'])} },
-  vraag:v=>{ const L=v.d==='zandbak'?'De':'Het'; return v.t==='omtrek'?`${L} ${v.d} is ${v.b} hokjes lang en ${v.h} hokjes breed. Elk hokje is 1 meter. Hoeveel meter hek moet er rondom?`:`${L} ${v.d} is ${v.b} hokjes lang en ${v.h} hokjes breed. Hoeveel hokjes is dat?` },
+  vraag:v=>{ const L=v.d==='zandbak'?'De':'Het'; return v.t==='omtrek'?`${L} ${v.d} is ${v.b} hokjes lang en ${v.h} hokjes breed. Elk hokje is 1 meter. Hoeveel meter hek moet er rondom?`:`${L} ${v.d} is ${v.b} hokjes lang en ${v.h} hokjes breed. Hoeveel hokjes is ${L.toLowerCase()} ${v.d} groot?` },
   fig:v=>FIG.hokjes(v.b,v.h),
   antw:v=>v.t==='omtrek'?2*(v.b+v.h):v.b*v.h, eenheid:v=>v.t==='omtrek'?'m':'hokjes',
   stappen:v=>v.t==='omtrek'?[st(`${v.b} + ${v.h} + ${v.b} + ${v.h}`),st(`= ${2*(v.b+v.h)}`,2*(v.b+v.h))]:[st(`${v.h} rijen van ${v.b}`),st(`${v.h} × ${v.b} = ${v.b*v.h}`,v.b*v.h)],
@@ -2017,7 +2017,7 @@ L({id:'M03.tijdsduur',niv:3,dom:'M',sub:'tijd',naam:'Hoe lang duurt het?',
 L({id:'B03.staaf',niv:3,dom:'B',sub:'grafieken',naam:'Een staafgrafiek lezen',
   uitleg:'Kijk eerst hoeveel één streepje op de as waard is. Lees dan af tot waar de staaf komt.',
   gen(r){ const d=r.shuffle(['hond','kat','konijn','vis','cavia']).slice(0,4); const w=d.map(()=>r.int(1,10)); if(new Set(w).size<2) w[0]=w[0]%10+1; let i=r.int(0,3),j; do{j=r.int(0,3)}while(j===i||w[j]===w[i]); return {d,w,i,j,t:r.pick(['een','verschil'])} },
-  vraag:v=>v.t==='een'?`De kinderen van een klas vertellen welk huisdier ze hebben. Hoeveel kinderen hebben een ${v.d[v.i]}?`:`Hoeveel kinderen hebben een ${v.d[v.i]} meer of minder dan een ${v.d[v.j]}? Geef het verschil.`,
+  vraag:v=>v.t==='een'?`De kinderen van een klas vertellen welk huisdier ze hebben. Hoeveel kinderen hebben een ${v.d[v.i]}?`:`Hoeveel kinderen is het verschil tussen ${v.d[v.i]} en ${v.d[v.j]}?`,
   fig:v=>FIG.staaf(v.d,v.w,{ymax:12,ys:2,yl:'aantal kinderen'}),
   antw:v=>v.t==='een'?v.w[v.i]:Math.abs(v.w[v.i]-v.w[v.j]),
   stappen:v=>v.t==='een'?[st(`De staaf van ${v.d[v.i]} komt tot ${v.w[v.i]}`,v.w[v.i])]:[st(`${v.d[v.i]}: ${v.w[v.i]}, ${v.d[v.j]}: ${v.w[v.j]}`),st(`Verschil ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))],
@@ -2514,7 +2514,7 @@ L({id:'V05.schaal',niv:5,dom:'V',sub:'schaal',naam:'Schaal 1 : 50.000 op de wand
 });
 L({id:'M05.aquarium',niv:5,dom:'M',sub:'inhoud',naam:'Inhoud van een bak in liters',
   uitleg:'Inhoud = lengte × breedte × hoogte. Reken in dm: 1 dm³ = 1 liter. Dus 50 cm × 30 cm × 40 cm = 5 × 3 × 4 dm = 60 liter.',
-  gen(r){ return {l:r.pick([40,50,60,80,100]),b:r.pick([20,30,40]),h:r.pick([20,30,40,50]),d:r.pick(['Een aquarium','Een plantenbak','Een zandbak voor binnen','Een opbergbak'])} },
+  gen(r){ return {l:r.pick([40,50,60,80,100]),b:r.pick([20,30,40]),h:r.pick([20,30,40,50]),d:r.pick(['Een aquarium','Een plantenbak','Een drinkbak','Een opbergbak'])} },
   vraag:v=>`${v.d} is ${v.l} cm lang, ${v.b} cm breed en ${v.h} cm hoog. Hoeveel liter past erin?`,
   antw:v=>v.l*v.b*v.h/1000, eenheid:'liter',
   stappen:v=>[st(`In dm: ${v.l/10} × ${v.b/10} × ${v.h/10}`),st(`= ${v.l*v.b*v.h/1000} dm³`,v.l*v.b*v.h/1000),st(`1 dm³ = 1 liter, dus ${v.l*v.b*v.h/1000} liter`,v.l*v.b*v.h/1000)],
@@ -3585,7 +3585,7 @@ L({id:'G4.kommakeerkomma',niv:8,dom:'G',sub:'komma',naam:'Kommagetal keer kommag
   gen(r){ return {kg:r.int(11,39)/10,p:r.int(12,49)/10,w:r.pick(['appels','mandarijnen','druiven','tomaten','kersen'])} },
   vraag:v=>`Op de markt kosten ${v.w} ${eur(v.p)} per kilo. Je koopt ${nl(v.kg)} kg. Wat betaal je?`,
   antw:v=>rondaf(v.kg*v.p,2), eenheid:'€',
-  stappen:v=>[st(`Zonder komma's: ${Math.round(v.kg*10)} × ${Math.round(v.p*10)} = ${Math.round(v.kg*10)*Math.round(v.p*10)}`,Math.round(v.kg*10)*Math.round(v.p*10)),st(`Twee cijfers achter de komma: ${nl(rondaf(v.kg*v.p,2))}`,rondaf(v.kg*v.p,2)),st(`Schatting: ${Math.round(v.kg)} × ${Math.round(v.p)} ≈ ${Math.round(v.kg)*Math.round(v.p)}, dat past.`)],
+  stappen:v=>[st(`Zonder komma's: ${Math.round(v.kg*10)} × ${Math.round(v.p*10)} = ${Math.round(v.kg*10)*Math.round(v.p*10)}`,Math.round(v.kg*10)*Math.round(v.p*10)),st(`Twee cijfers achter de komma: ${eur(rondaf(v.kg*v.p,2),true).slice(2)}`,rondaf(v.kg*v.p,2)),st(`Schatting: ${Math.round(v.kg)} × ${Math.round(v.p)} ≈ ${Math.round(v.kg)*Math.round(v.p)}, dat past.`)],
   fouten:v=>[[rondaf(v.kg*v.p*10,2),'De komma staat verkeerd. Schat eerst ongeveer.'],[rondaf(v.kg*v.p/10,2),'De komma staat verkeerd. Schat eerst ongeveer.'],[rondaf(Math.floor(v.kg)*v.p+(v.kg%1),2),'Je moet de hele kilo\'s én het stuk achter de komma met de prijs vermenigvuldigen.']],
   anders:v=>`Splits: ${Math.floor(v.kg)} kg kost ${Math.floor(v.kg)} × ${eur(v.p)} = ${eur(Math.floor(v.kg)*v.p)}. En ${nl(rondaf(v.kg%1,1))} kg kost ${nl(rondaf(v.kg%1,1))} × ${eur(v.p)} = ${eur(rondaf((v.kg%1)*v.p,2))}. Samen ${eur(rondaf(v.kg*v.p,2))}.`
 });
@@ -4028,7 +4028,7 @@ L({id:'B6.tweepunten',niv:10,dom:'B',sub:'formules',naam:'Formule uit twee gegev
 L({id:'B6.exptabel',niv:10,dom:'B',sub:'tabellen',naam:'Exponentiële groei in een tabel',rm:true,verwar:['B5.tabelformule'],
   uitleg:'Bij lineaire groei komt er steeds hetzelfde getal bij. Bij exponentiële groei wordt het steeds met hetzelfde getal vermenigvuldigd: de groeifactor = waarde : vorige waarde.',
   gen(r){ return {b:r.pick([100,200,400,500,1000]),g:r.pick([1.1,1.2,1.5,2,0.8,0.5,0.9]),type:r.pick(['factor','verder']),n:r.int(5,7),c:r.pick([['Week','Aantal'],['Uur','Aantal bacteriën'],['Jaar','Waarde (€)'],['Dag','Views']])} },
-  vraag:v=>`De waarden in de tabel groeien exponentieel.<div class="vtabel">${vtabelHtml(v.c,[0,1,2,3].map(t=>[t,nl(rondaf(v.b*v.g**t,2))]))}</div>${v.type==='factor'?'Wat is de groeifactor?':`Welke waarde hoort bij ${v.c[0].toLowerCase()} ${v.n}? Rond af op 2 decimalen.`}`,
+  vraag:v=>`De waarden in de tabel groeien exponentieel.<div class="vtabel">${vtabelHtml(v.c,[0,1,2,3].map(t=>[t,nl(rondaf(v.b*v.g**t,2))]))}</div>${v.type==='factor'?'Wat is de groeifactor?':`Welke waarde hoort bij ${v.c[0].toLowerCase()} ${v.n}?${Number.isInteger(rondaf(v.b*v.g**v.n,6))?'':' Rond af op 2 decimalen.'}`}`,
   antw:v=>v.type==='factor'?v.g:rondaf(v.b*v.g**v.n,2),
   stappen:v=>v.type==='factor'?[st(`${nl(rondaf(v.b*v.g,2))} : ${nl(v.b)} = ${nl(v.g)}`,v.g),st(`Controle: ${nl(rondaf(v.b*v.g*v.g,2))} : ${nl(rondaf(v.b*v.g,2))} = ${nl(v.g)}`,v.g)]:[st(`Groeifactor: ${nl(rondaf(v.b*v.g,2))} : ${nl(v.b)} = ${nl(v.g)}`,v.g),st(`Bij ${v.n}: ${nl(v.b)} × ${nl(v.g)}${SUP(v.n)} = ${nl(rondaf(v.b*v.g**v.n,2))}`,rondaf(v.b*v.g**v.n,2))],
   fouten:v=>{ const y=t=>rondaf(v.b*v.g**t,2); return v.type==='factor'?[[Math.abs(rondaf(y(1)-y(0),2)),'Dat is het verschil. Bij exponentiële groei deel je twee opeenvolgende waarden.'],[Math.abs(rondaf(v.g-1,2)),'Dat is de verandering als kommagetal. De groeifactor is nieuw : oud.']]:[[rondaf(y(3)+(v.n-3)*(y(3)-y(2)),2),'Je deed alsof er steeds hetzelfde bijkomt. Bij exponentiële groei vermenigvuldig je steeds.'],[rondaf(v.b*v.g*v.n,2),'Je moet '+v.n+' keer met '+nl(v.g)+' vermenigvuldigen, niet één keer met '+v.n+'.'],[y(v.n-1),'Tel de stappen vanaf 0.']].filter(x=>x[0]>=0) },
@@ -4541,7 +4541,7 @@ const PI_TXT = 'Gebruik π ≈ 3,14 of de knop π op je rekenmachine.';
 L({id:'B9.cirkel',niv:9,dom:'B',sub:'grafieken',naam:'Hoeveel graden in een cirkeldiagram?',ctx:true,rm:true,dec:1,
   uitleg:'Een hele cirkel is 360 graden. Een percentage van de cirkel is hetzelfde percentage van 360.',
   gen(r){ return {p:r.pick([5,15,20,35,40,45,55,65,72.5]),v:r.pick(['fiets','bus','lopend','auto'])} },
-  vraag:v=>`${kaart93('📊 Hoe kom je naar school?',[`<b>${nl(v.p)}%</b> van de leerlingen komt met de ${v.v==='lopend'?'voeten (lopend)':v.v}.`,'Je tekent dit in een cirkeldiagram.'])}Hoeveel graden is dat stuk van de cirkel?`,
+  vraag:v=>`${kaart93('📊 Hoe kom je naar school?',[`<b>${nl(v.p)}%</b> van de leerlingen komt ${v.v==='lopend'?'lopend':'met de '+v.v}.`,'Je tekent dit in een cirkeldiagram.'])}Hoeveel graden is dat stuk van de cirkel?`,
   antw:v=>rondaf(v.p/100*360,1), eenheid:'°',
   stappen:v=>[st(`1% van 360° = 3,6°`,3.6,'°'),st(`${nl(v.p)} × 3,6 = ${nl(rondaf(v.p*3.6,1))}°`,rondaf(v.p*3.6,1))],
   fouten:v=>[[v.p,'Dat is het percentage. Een cirkel heeft 360 graden, niet 100.'],[rondaf(v.p/100*180,1),'Een hele cirkel is 360 graden, niet 180.'],[rondaf(360-v.p*3.6,1),'Dat is de rest van de cirkel.']],
@@ -4787,8 +4787,8 @@ L({id:'G02.dubbelhelft',niv:2,dom:'G',sub:'bewerkingen',naam:'Dubbel en helft to
 });
 L({id:'M02.meter',niv:2,dom:'M',sub:'eenheden',naam:'Meter en centimeter',
   uitleg:'1 meter is 100 centimeter. Tel de centimeters erbij.',
-  gen(r){ return {m:r.int(1,2),c:r.int(5,95)} },
-  vraag:v=>`${kaart94('📏 Meten',[`Je bent <b>${v.m} meter en ${v.c} centimeter</b> lang.`])}Hoeveel centimeter is dat?`,
+  gen(r){ const m=r.int(1,2); return {m,c:m===1?r.int(10,45):r.int(5,95)} }, // een kind van 2 meter bestaat niet: dan het bord in de klas
+  vraag:v=>`${kaart94('📏 Meten',[v.m===1?`Je bent <b>${v.m} meter en ${v.c} centimeter</b> lang.`:`Het bord in de klas is <b>${v.m} meter en ${v.c} centimeter</b> lang.`])}Hoeveel centimeter is dat?`,
   antw:v=>100*v.m+v.c, eenheid:'cm',
   stappen:v=>[st(`${v.m} meter = ${100*v.m} centimeter`,100*v.m,'cm'),st(`${100*v.m} + ${v.c} = ${100*v.m+v.c}`,100*v.m+v.c)],
   fouten:v=>[[v.m+v.c,'1 meter is 100 centimeter, niet 1.'],[10*v.m+v.c,'1 meter is 100 centimeter, niet 10.'],[100*v.m,'Je vergat de losse centimeters.']],
@@ -4799,7 +4799,7 @@ L({id:'B02.picto',niv:2,dom:'B',sub:'tabellen',naam:'Grafiek met plaatjes: hoeve
   gen(r){ const f=['appel','peer','banaan','druif']; let w,i,j; do{ w=f.map(()=>r.int(1,8)); i=r.int(0,3); j=r.int(0,3) }while(i===j||w[i]-w[j]<2); return {f,w,i,j} },
   vraag:v=>`${bron('🍎 Lievelingsfruit van de klas',FIG.picto(v.f.map((x,k)=>[x,v.w[k]]),'🙂'),'elk 🙂 is één kind')}Hoeveel kinderen meer kiezen ${v.f[v.i]} dan ${v.f[v.j]}?`,
   antw:v=>v.w[v.i]-v.w[v.j], eenheid:'kinderen',
-  stappen:v=>[st(`${v.f[v.i]}: ${v.w[v.i]} kinderen`,v.w[v.i]),st(`${v.f[v.j]}: ${v.w[v.j]} kinderen`,v.w[v.j]),st(`${v.w[v.i]} − ${v.w[v.j]} = ${v.w[v.i]-v.w[v.j]}`,v.w[v.i]-v.w[v.j])],
+  stappen:v=>[st(`${v.f[v.i]}: ${v.w[v.i]} ${v.w[v.i]===1?'kind':'kinderen'}`,v.w[v.i]),st(`${v.f[v.j]}: ${v.w[v.j]} ${v.w[v.j]===1?'kind':'kinderen'}`,v.w[v.j]),st(`${v.w[v.i]} − ${v.w[v.j]} = ${v.w[v.i]-v.w[v.j]}`,v.w[v.i]-v.w[v.j])],
   fouten:v=>[[v.w[v.i]+v.w[v.j],'Je telde ze bij elkaar. De vraag is hoeveel meer.'],[v.w[v.i],'Dat zijn alleen de kinderen bij '+v.f[v.i]+'.'],[v.w[v.j],'Dat zijn alleen de kinderen bij '+v.f[v.j]+'.']],
   anders:v=>`Leg de rijen naast elkaar. Hoeveel gezichtjes heeft ${v.f[v.i]} extra?`
 });
@@ -5052,7 +5052,7 @@ L({id:'X3.pizza',niv:3,dom:'G',sub:'breuken',naam:'Contextopgave: stukken pizza'
 L({id:'X3.sporten',niv:3,dom:'B',sub:'tabellen',naam:'Contextopgave: welke sport kiest de klas?',ctx:true,
   uitleg:'Zoek de twee sporten in de tabel. Haal het kleinste getal van het grootste af.',
   gen(r){ const s=['voetbal','hockey','zwemmen','turnen']; let n,i,j; do{ n=s.map(()=>r.int(2,12)); i=r.int(0,3); j=r.int(0,3) }while(i===j||n[i]===n[j]); return {s,n,i,j} },
-  vraag:v=>`${bron('📋 Sport in groep 5',bronTabel(['Sport','Kinderen'],v.s.map((x,k)=>[x,v.n[k]])))}Hoeveel kinderen meer kiezen ${v.n[v.i]>v.n[v.j]?v.s[v.i]:v.s[v.j]} dan ${v.n[v.i]>v.n[v.j]?v.s[v.j]:v.s[v.i]}?`,
+  vraag:v=>`${bron('📋 Sport in onze klas',bronTabel(['Sport','Kinderen'],v.s.map((x,k)=>[x,v.n[k]])))}Hoeveel kinderen meer kiezen ${v.n[v.i]>v.n[v.j]?v.s[v.i]:v.s[v.j]} dan ${v.n[v.i]>v.n[v.j]?v.s[v.j]:v.s[v.i]}?`,
   antw:v=>Math.abs(v.n[v.i]-v.n[v.j]), eenheid:'kinderen',
   stappen:v=>[st(`${v.s[v.i]}: ${v.n[v.i]}, ${v.s[v.j]}: ${v.n[v.j]}`),st(`${Math.max(v.n[v.i],v.n[v.j])} − ${Math.min(v.n[v.i],v.n[v.j])} = ${Math.abs(v.n[v.i]-v.n[v.j])}`,Math.abs(v.n[v.i]-v.n[v.j]))],
   fouten:v=>[[v.n[v.i]+v.n[v.j],'Je telde op. Hoeveel meer vind je met min.'],[Math.max(v.n[v.i],v.n[v.j]),'Dat is het aantal bij één sport. De vraag is hoeveel meer.'],[Math.abs(v.n[v.i]-v.n[v.j])+1,'Reken het verschil nog eens na.']],
@@ -5092,7 +5092,7 @@ L({id:'X4.rondjes',niv:4,dom:'M',sub:'eenheden',naam:'Contextopgave: rondjes om 
 L({id:'X4.sparen',niv:4,dom:'G',sub:'bewerkingen',naam:'Contextopgave: sparen voor een spel',ctx:true,
   uitleg:'Kijk hoeveel weken je nodig hebt. Is het na een week nog niet genoeg? Dan spaar je nog een week.',
   gen(r){ let p,w; do{ p=r.pick([25,30,35,40,45,50,60]); w=r.pick([4,6,7,8]) }while(p%w===0); return {p,w,s:r.pick(['spel','skateboard','boek','bal'])} },
-  vraag:v=>`${kaart96('🎮 Sparen',[`Een ${v.s} kost <b>${eur(v.p)}</b>.`,`Je spaart <b>${eur(v.w)}</b> per week.`])}Na hoeveel weken heb je genoeg geld?`,
+  vraag:v=>`${kaart96('💰 Sparen',[`Een ${v.s} kost <b>${eur(v.p)}</b>.`,`Je spaart <b>${eur(v.w)}</b> per week.`])}Na hoeveel weken heb je genoeg geld?`,
   antw:v=>Math.ceil(v.p/v.w), eenheid:'weken',
   stappen:v=>[st(`${Math.floor(v.p/v.w)} weken: ${Math.floor(v.p/v.w)} × ${v.w} = ${Math.floor(v.p/v.w)*v.w} euro, nog te weinig`,Math.floor(v.p/v.w)*v.w,'euro'),st(`${Math.ceil(v.p/v.w)} weken: ${Math.ceil(v.p/v.w)*v.w} euro, genoeg`,Math.ceil(v.p/v.w))],
   fouten:v=>[[Math.floor(v.p/v.w),`Na ${Math.floor(v.p/v.w)} weken heb je ${eur(Math.floor(v.p/v.w)*v.w)}. Dat is nog te weinig.`],[v.p-v.w,'Je deed min. Kijk hoe vaak '+v.w+' in '+v.p+' past.'],[v.p*v.w,'Je deed keer. Kijk hoe vaak '+v.w+' in '+v.p+' past.']],
@@ -5111,7 +5111,7 @@ L({id:'X4.plattegrond',niv:4,dom:'V',sub:'schaal',naam:'Contextopgave: afstand o
 L({id:'X4.bieb',niv:4,dom:'B',sub:'grafieken',naam:'Contextopgave: boeken lenen in de bieb',ctx:true,
   uitleg:'Zoek de staaf van de maand. Kijk naar de bovenkant van de staaf. Lees het getal af aan de kant.',
   gen(r){ const m=['jan','feb','mrt','apr','mei']; const w=m.map(()=>r.int(2,9)*10); return {m,w,i:r.int(0,4)} },
-  vraag:v=>`${bron('📚 Geleende boeken door groep 6',FIG.staaf(v.m,v.w,{ymax:100,ys:10,yl:'boeken'}))}Hoeveel boeken leende de groep in ${['januari','februari','maart','april','mei'][v.i]}?`,
+  vraag:v=>`${bron('📚 Geleende boeken door onze klas',FIG.staaf(v.m,v.w,{ymax:100,ys:10,yl:'boeken'}))}Hoeveel boeken leende de klas in ${['januari','februari','maart','april','mei'][v.i]}?`,
   antw:v=>v.w[v.i], eenheid:'boeken',
   stappen:v=>[st(`Staaf van ${['januari','februari','maart','april','mei'][v.i]} komt tot ${v.w[v.i]}`,v.w[v.i])],
   fouten:v=>[[v.w[v.i]/10,'Elke lijn is 10 boeken, niet 1.'],[v.w[(v.i+1)%5]===v.w[v.i]?v.w[v.i]+10:v.w[(v.i+1)%5],'Dat is de staaf van een andere maand.'],[v.w[v.i]+10,'Kijk precies naar de bovenkant van de staaf.']],
@@ -5432,7 +5432,7 @@ L({id:'X8.stroom',niv:8,dom:'M',sub:'eenheden',naam:'Contextopgave: stroom van e
 L({id:'X8.grafiek',niv:8,dom:'B',sub:'grafieken',naam:'Contextopgave: staafgrafiek lezen',ctx:true,kort:true,
   uitleg:'Lees bij elke staaf af hoe hoog hij komt. Gebruik de lijnen van de grafiek.',
   gen(r){ const m=['jan','feb','mrt','apr','mei','jun']; const w=m.map(()=>r.int(2,14)*10); let i,j; do{ i=r.int(0,5); j=r.int(0,5) }while(i===j||w[i]===w[j]); return {m,w,i,j} },
-  vraag:v=>`${bron('📊 Bezoekers van de skatebaan per maand',FIG.staaf(v.m,v.w,{ymax:150,ys:10,yl:'bezoekers'}))}Hoeveel bezoekers waren er in ${MAAND_LANG[v.i]} meer of minder dan in ${MAAND_LANG[v.j]}? Geef het verschil.`,
+  vraag:v=>`${bron('📊 Bezoekers van de skatebaan per maand',FIG.staaf(v.m,v.w,{ymax:150,ys:10,yl:'bezoekers'}))}Hoeveel bezoekers is het verschil tussen ${MAAND_LANG[v.i]} en ${MAAND_LANG[v.j]}?`,
   antw:v=>Math.abs(v.w[v.i]-v.w[v.j]), eenheid:'bezoekers',
   stappen:v=>[st(`${MAAND_LANG[v.i]}: ${v.w[v.i]}`,v.w[v.i],'bezoekers'),st(`${MAAND_LANG[v.j]}: ${v.w[v.j]}`,v.w[v.j],'bezoekers'),st(`Verschil: ${Math.max(v.w[v.i],v.w[v.j])} − ${Math.min(v.w[v.i],v.w[v.j])} = ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))],
   fouten:v=>[[v.w[v.i]+v.w[v.j],'Je telde op. Het verschil vind je met min.'],[Math.abs(v.w[v.i]-v.w[v.j])/10,'Elke lijn is 10 bezoekers, niet 1.'],[v.w[v.i],'Dat is alleen de eerste maand.']],
@@ -5552,7 +5552,7 @@ function tikLijnLD(def,maak){
     vraag:v=>`Welk getal hoort bij de pijl?`,
     fig:v=>FIG.lijn(v.a,v.b,(v.b-v.a)/v.n,[{x:v.doel,label:'▼'}],v.elke),
     antw:v=>v.doel,
-    stappen:v=>[st(`Van ${nl(v.a)} tot ${nl(v.a+v.elke*(v.b-v.a)/v.n)} zijn ${v.elke} stukken, dus één streepje is ${nl((v.b-v.a)/v.n)}`,rondaf((v.b-v.a)/v.n,6)),st(`De pijl staat bij ${v.doelTekst}`,v.doel)],
+    stappen:v=>[st(`Van ${nl(v.a)} tot ${nl(v.a+v.elke*(v.b-v.a)/v.n)} zijn ${v.elke} stukken, dus één streepje is ${nl((v.b-v.a)/v.n)}`,rondaf((v.b-v.a)/v.n,6)),st(`De pijl staat bij ${v.doelTekst}${v.doelTekst!==nl(v.doel)?' = '+nl(v.doel):''}`,v.doel)],
     fouten:v=>{ const s=(v.b-v.a)/v.n; return [[rondaf(v.doel+s,6),'Tel de streepjes nog eens vanaf het begin. Je zit er één streepje naast.'],[rondaf(v.doel-s,6),'Tel de streepjes nog eens vanaf het begin. Je zit er één streepje naast.'],[rondaf(v.a+(v.doel-v.a)/s,6),`Je telde de streepjes, maar elk streepje is ${nl(s)}, niet 1.`]] },
     anders:v=>`Kijk eerst hoeveel één streepje is: ${nl((v.b-v.a)/v.n)}. ${v.doelTekst} ligt ${v.uitlegPlek}.`,
     tiklijn:v=>{ const s=(v.b-v.a)/v.n, labels={}; for(let k=0;k<=v.n;k+=v.elke) labels[k]=nl(rondaf(v.a+k*s,6));

@@ -65,7 +65,7 @@ function tikLijnLD(def,maak){
     vraag:v=>`Welk getal hoort bij de pijl?`,
     fig:v=>FIG.lijn(v.a,v.b,(v.b-v.a)/v.n,[{x:v.doel,label:'▼'}],v.elke),
     antw:v=>v.doel,
-    stappen:v=>[st(`Van ${nl(v.a)} tot ${nl(v.a+v.elke*(v.b-v.a)/v.n)} zijn ${v.elke} stukken, dus één streepje is ${nl((v.b-v.a)/v.n)}`,rondaf((v.b-v.a)/v.n,6)),st(`De pijl staat bij ${v.doelTekst}`,v.doel)],
+    stappen:v=>[st(`Van ${nl(v.a)} tot ${nl(v.a+v.elke*(v.b-v.a)/v.n)} zijn ${v.elke} stukken, dus één streepje is ${nl((v.b-v.a)/v.n)}`,rondaf((v.b-v.a)/v.n,6)),st(`De pijl staat bij ${v.doelTekst}${v.doelTekst!==nl(v.doel)?' = '+nl(v.doel):''}`,v.doel)],
     fouten:v=>{ const s=(v.b-v.a)/v.n; return [[rondaf(v.doel+s,6),'Tel de streepjes nog eens vanaf het begin. Je zit er één streepje naast.'],[rondaf(v.doel-s,6),'Tel de streepjes nog eens vanaf het begin. Je zit er één streepje naast.'],[rondaf(v.a+(v.doel-v.a)/s,6),`Je telde de streepjes, maar elk streepje is ${nl(s)}, niet 1.`]] },
     anders:v=>`Kijk eerst hoeveel één streepje is: ${nl((v.b-v.a)/v.n)}. ${v.doelTekst} ligt ${v.uitlegPlek}.`,
     tiklijn:v=>{ const s=(v.b-v.a)/v.n, labels={}; for(let k=0;k<=v.n;k+=v.elke) labels[k]=nl(rondaf(v.a+k*s,6));
