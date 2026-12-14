@@ -478,6 +478,7 @@ function start(){
   try{ const g=sessionStorage.getItem('proef-groep'); if(DEV&&g&&!sessionStorage.getItem('proef-klaar')){ sessionStorage.setItem('proef-klaar','1'); S=devStaat(1); S.klas='groep '+g; bewaar(false); return go('dev') } }catch(e){}
   hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
+  try{ const dk=new URLSearchParams(location.search).get('demoklas'); if(dk) return docentDemoKlas(dk); }catch(e){}
   if(gezinOpstart()) return;
   if(location.hash==='#installeren') return go('installeren');
   if(location.hash==='#school') window.VP_SCHOOLINLOG=true;

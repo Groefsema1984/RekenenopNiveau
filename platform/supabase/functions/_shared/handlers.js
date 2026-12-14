@@ -1088,6 +1088,7 @@ export function appHandler(deps) {
     if (d.actie === 'sync2') return sync(deps, app, d);
     if (d.actie === 'sjablonen') return sjablonen(deps, app, d);
     if (d.actie === 'dossier') return dossierKind(deps, d);
+    if (d.actie === 'demoklas') return demoKlas(deps, req, app, d);
     if (d.actie === 'democheck') return democheck(deps, req, d);
     throw new Fout('Onbekende actie');
   });
@@ -1209,6 +1210,26 @@ async function demoKoppel(deps, app, hash, token) {
     await log(q, null, 'gekoppeld_demo', { app });
     return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: null, toegang: await toegangOuder(q, deps, dc.ouder_id, app), steun: steunVan(kind), demo: true, sv: 1 };
   });
+}
+
+// Demoklas (promotiepakket ronde 2, Sander 14-12): een schoolleider met een democode ziet de proefleerlingen van die
+// code terug in het docentdashboard. Alleen de oefenstand van de kinderen "Demo" in het demo-account, genummerd, geen
+// namen of apparaten. Een verlopen of onbekende code geeft niets; mislukte pogingen tellen voor dezelfde rem als koppelen.
+const DEMO_KLAS_MAX = 40;
+// Alleen getallen naar de demoklas: id, naam en sleutels van het apparaat gaan er af.
+function zonderHerkenning(staat) {
+  const s = (staat && typeof staat === 'object') ? { ...staat } : {};
+  for (const k of ['id', 'naam', 'token', 'sleutel', 'code', 'ouder', 'ouder_id', 'kind_id']) delete s[k];
+  return s;
+}
+async function demoKlas(deps, req, app, d) {
+  const q = deps.db.q, code = normaliseerKoppelcode(d.democode);
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
+  const dc = code.length === 8 ? (await q('select ouder_id, verloopt from prive.democodes where code_hash = $1 and verloopt > $2', [await sha256(code), deps.nu().toISOString()]))[0] : null;
+  if (!dc) { await noteer(q, 'koppel:' + ip(req)); throw new Fout('Deze democode klopt niet of is verlopen.', 404); }
+  const rijen = await q(`select v.staat from public.kinderen k join public.voortgang v on v.kind_id = k.id and v.app = $2
+                         where k.ouder_id = $1 and k.bijnaam = 'Demo' order by k.aangemaakt desc limit ${DEMO_KLAS_MAX}`, [dc.ouder_id, app]);
+  return { klas: 'Demoklas', tot: +new Date(dc.verloopt), leerlingen: rijen.reverse().map((r, i) => ({ nr: i + 1, staat: zonderHerkenning(r.staat) })) };
 }
 
 // Dyslexie- en dyscalculiemodus: twee neutrale schakelaars die de ouder in het portaal zet (geen reden, geen verklaring).
