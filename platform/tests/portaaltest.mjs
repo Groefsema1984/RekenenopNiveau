@@ -162,7 +162,7 @@ try {
   await page.click('#vraagJa'); await page.waitForSelector('#herroepBewijs');
   await foto('3-ontvangstbewijs', '#herroepBewijs');
   const bw = await page.textContent('#herroepBewijs');
-  ok((st.acties || []).includes('herroepen') && bw.includes('Bevestiging van herroepen') && bw.includes('€ 0,01') && /\d{1,2}:\d{2}/.test(bw) && await page.isVisible('#bewijsPrint'), 'na herroepen: ontvangstbewijs met tijd en bedrag, om af te drukken');
+  ok((st.acties || []).includes('herroepen') && bw.includes('Bevestiging van herroepen') && bw.includes('€ 0,01') && /account …[A-Z2-9]{4}\b/.test(bw) && !bw.includes(CODES.accountcode) && /\d{1,2}:\d{2}/.test(bw) && await page.isVisible('#bewijsPrint'), 'na herroepen: ontvangstbewijs met tijd en bedrag, om af te drukken');
   st.abonnement.status = 'proef'; st.toegang = { ok: true };
   delete st.herroepenTot;
   // gegevens: leesbaar overzicht in plaats van een ruw bestand

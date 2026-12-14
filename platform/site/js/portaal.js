@@ -379,9 +379,10 @@ function vraag(titel, tekst, ja, gevaar) {
 // ontvangstbewijs na herroepen: wij hebben geen e-mailadres, dus de ouder bewaart het zelf (afdrukken of als PDF opslaan)
 function herroepBewijs() {
   const b = HERROEP_BEWIJS; if (!b) return '';
+  let acc = ''; try { acc = sessionStorage.getItem('opn-acc4') || ''; } catch (_) {}
   const tijd = b.op.toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   return `<div class="kaart herroepbewijs" id="herroepBewijs"><h3>Bevestiging van herroepen</h3>
-    <p>Op <b>${esc(tijd)}</b> heeft u de overeenkomst met Op Niveau${b.pakket ? ` (${esc(b.pakket)})` : ''} herroepen. Het abonnement is gestopt en er wordt niets meer afgeschreven.</p>
+    <p>Op <b>${esc(tijd)}</b> heeft u de overeenkomst met Op Niveau${b.pakket ? ` (${esc(b.pakket)})` : ''} herroepen${/^[A-Z0-9]{4}$/.test(acc) ? `, account …${esc(acc)}` : ''}. Het abonnement is gestopt en er wordt niets meer afgeschreven.</p>
     <p>${b.terug !== '0.00' ? `U krijgt <b>€ ${esc(b.terug.replace('.', ','))}</b> terug op de rekening waarmee u betaalde, meestal binnen een paar werkdagen.` : 'Er hoeft niets terugbetaald te worden.'}</p>
     <p class="klein zacht">Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Bewaar deze bevestiging; wij sturen geen e-mail, want wij kennen uw e-mailadres niet.</p>
     <p class="geenprint"><button class="knop klein" type="button" id="bewijsPrint">Afdrukken of als pdf bewaren</button></p></div>`;
