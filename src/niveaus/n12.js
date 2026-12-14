@@ -213,7 +213,7 @@ L({id:'M04.tijdsduur',niv:4,dom:'M',sub:'tijd',naam:'Hoe lang duurt het? Rekenen
 });
 L({id:'M04.hoeken',niv:4,dom:'M',sub:'meetkunde',naam:'Hoeken: scherp, recht of stomp',
   uitleg:'Een rechte hoek is precies een hoek van een blad papier (90°). Kleiner is een scherpe hoek, groter een stompe hoek.',
-  gen(r){ const g=r.pick([30,40,50,60,90,90,110,120,135,150]); return {g} },
+  gen(r){ const g=r.pick([20,30,40,45,50,60,70,80,90,90,90,100,110,120,135,150,160]); return {g} },
   vraag:v=>`Wat voor hoek is dit?`,
   fig:v=>FIG.hoek(v.g),
   opties:v=>{ const s=v.g<90?'scherpe hoek':v.g===90?'rechte hoek':'stompe hoek'; return [[s,true]].concat(['scherpe hoek','rechte hoek','stompe hoek'].filter(x=>x!==s).map(x=>[x,false,x==='rechte hoek'?'Leg de hoek van een blad papier erop. Past hij precies? Dan is hij recht. Hier niet.':x==='scherpe hoek'?'Een scherpe hoek is kleiner dan de hoek van een blad papier. Deze is groter.':'Een stompe hoek is groter dan de hoek van een blad papier. Deze is kleiner.'])) },
