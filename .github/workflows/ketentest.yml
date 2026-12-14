@@ -5,9 +5,11 @@ name: ketentest
 on:
   schedule:
     - cron: '50 4 * * *'   # 5:50/6:50 Nederlandse tijd, vóór de rooktest en vóór schooltijd
+    - cron: '13 2 * * *'   # extra vroeg tijdstip: de planning van GitHub liep in december tot 15 uur uit
   workflow_dispatch:
 permissions:
   contents: read
+  issues: write   # alleen voor de melding bij een fout
 concurrency: { group: ketentest, cancel-in-progress: false }
 jobs:
   keten:
@@ -42,3 +44,10 @@ jobs:
         run: |
           [ -f "$RUNNER_TEMP/opruim.sql" ] && supabase db query --remote --yes -f "$RUNNER_TEMP/opruim.sql" > /dev/null || true
           shred -u "$RUNNER_TEMP/keten.json" 2>/dev/null || true
+      - name: Melding bij een fout (issue, zodat het vóór schooltijd opvalt)
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/issues -f title="Ketentest mislukt op $(date -u +%F)" \
+            -f body="De ketentest op de echte server is mislukt. Logboek: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null
