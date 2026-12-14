@@ -27,6 +27,7 @@ ok(tellerBron('') === 'direct' && tellerBron('site:op-niveau.nl') === 'direct', 
 ok(tellerBron('van:instagram') === 'van:insta' && tellerBron('van:tiktok') === 'van:tiktok' && tellerBron('van:geheim') === 'van:anders', 'bron: kanalen uit ?van=, onbekend = anders');
 ok(tellerBron('site:www.google.nl') === 'site:google' && tellerBron('site:l.facebook.com') === 'site:facebook' && tellerBron('site:m.youtube.com') === 'site:youtube', 'bron: zoekmachines en socials samengenomen');
 ok(tellerBron('site:rekenenopniveau.nl') === 'site:rekenenopniveau.nl', 'bron: vaksite blijft zichtbaar');
+ok(tellerBron('site:abc123.mail.voorbeeld.nl') === 'site:voorbeeld.nl' && tellerBron('site:news.bbc.co.uk') === 'site:bbc.co.uk', 'bron: alleen de domeinnaam, geen subdomein');
 ok(tellerBron('site:https://x.nl/pad') === null && tellerBron('ip:1.2.3.4') === null, 'bron: alleen een domeinnaam, geen adres met pad');
 
 // tellen

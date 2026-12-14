@@ -1441,7 +1441,11 @@ export function tellerBron(b) {
   if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host)) return 'site:linkedin';
   if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'site:youtube';
   if (/(^|\.)tiktok\.com$/.test(host)) return 'site:tiktok';
-  return 'site:' + host;
+  // alleen de geregistreerde domeinnaam (bv. voorbeeld.nl), nooit subdomeinen: daar kan een code of naam in staan
+  const delen = host.split('.').filter(Boolean);
+  if (delen.length < 2) return null;
+  const n = delen.length > 2 && /^(co|com|org|net|ac|gov|edu)$/.test(delen[delen.length - 2]) && delen[delen.length - 1].length === 2 ? 3 : 2;
+  return 'site:' + delen.slice(-n).join('.');
 }
 export function tellerHandler(deps) {
   return req => veilig(req, deps, async () => {
