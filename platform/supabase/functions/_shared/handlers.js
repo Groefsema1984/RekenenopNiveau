@@ -1220,6 +1220,11 @@ const DEMO_KLAS_MAX = 40;
 function zonderHerkenning(staat) {
   const s = (staat && typeof staat === 'object') ? { ...staat } : {};
   for (const k of ['id', 'naam', 'token', 'sleutel', 'code', 'ouder', 'ouder_id', 'kind_id']) delete s[k];
+  // getypte antwoorden in de foutenbank (gegeven) gaan er ook af: de demoklas toont alleen getallen
+  if (s.fb && typeof s.fb === 'object') s.fb = Object.fromEntries(Object.entries(s.fb).map(([k, f]) => {
+    if (!f || typeof f !== 'object') return [k, f];
+    const { gegeven, ...rest } = f; return [k, rest];
+  }));
   return s;
 }
 async function demoKlas(deps, req, app, d) {

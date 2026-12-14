@@ -66,7 +66,7 @@ ok((await q('select count(distinct kind_id)::int n from public.apparaten'))[0].n
 
 // oefenen: sync werkt met het apparaattoken
 const t0 = tokensApp[0];
-const s = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staat: { niv: 3, upd: Date.now() } });
+const s = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staat: { niv: 3, upd: Date.now(), fb: { 'G01-a': { ld: 'G01', gegeven: 'mijn eigen tekst', keer: 2 } } } });
 ok(s.ok && s.toegang.ok, 'oefenen met de democode wordt opgeslagen zolang de code geldig is');
 
 // demoklas: met de democode ziet de schoolleider de proefleerlingen terug, genummerd en zonder namen
@@ -74,6 +74,7 @@ ok(s.ok && s.toegang.ok, 'oefenen met de democode wordt opgeslagen zolang de cod
   const dk = await app('rekenen', { actie: 'demoklas', democode: r.democode });
   ok(dk.ok && dk.klas === 'Demoklas' && dk.leerlingen.length === 1 && dk.leerlingen[0].nr === 1 && dk.leerlingen[0].staat.niv === 3, 'demoklas toont de proefleerling die oefende, met nummer');
   ok(!/"naam"|"id"|token|code_hash|ouder/.test(JSON.stringify(dk.leerlingen)), 'demoklas geeft geen namen, tokens of accountgegevens');
+  ok(dk.leerlingen[0].staat.fb && dk.leerlingen[0].staat.fb['G01-a'].keer === 2 && !/mijn eigen tekst/.test(JSON.stringify(dk)), 'demoklas laat getypte antwoorden weg, de telling blijft');
   const dt = await app('taal', { actie: 'demoklas', democode: r.democode });
   ok(dt.ok && dt.leerlingen.length === 0, 'demoklas per vak: in Taal nog niets geoefend');
   const fout = await app('rekenen', { actie: 'demoklas', democode: 'ABCD-EFGH' }, '10.6.6.6');
