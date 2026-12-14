@@ -36,13 +36,13 @@ L({id:'X3.wisselgeld',niv:3,dom:'M',sub:'tijd',naam:'Contextopgave: wisselgeld b
   anders:v=>`Tel op vanaf ${eur(v.a+v.b,true)} tot ${eur(v.g)}. Hoeveel moet je erbij doen?`
 });
 L({id:'X3.film',niv:3,dom:'M',sub:'tijd',naam:'Contextopgave: hoe lang duurt de film?',ctx:true,
-  uitleg:'Een uur is 60 minuten. Een half uur is 30 minuten. Tel de hele uren en het halve uur bij elkaar.',
-  gen(r){ const b=r.pick([13,14,15,16])*60+r.pick([0,30]); return {b,d:r.pick([60,90,120,150])} },
+  uitleg:'Een kwartier is 15 minuten. Tel hoeveel kwartieren de film duurt. Doe dat aantal keer 15.',
+  gen(r){ const b=r.pick([13,14,15,16])*60+r.pick([15,45]); return {b,d:r.pick([45,75,105,135])} },
   vraag:v=>`${kaart96('🎬 Bioscoop',[`De film begint om <b>${tijdStr(v.b)}</b>.`,`De film is klaar om <b>${tijdStr(v.b+v.d)}</b>.`])}Hoeveel minuten duurt de film?`,
   antw:v=>v.d, eenheid:'minuten',
-  stappen:v=>[st(`Van ${tijdStr(v.b)} tot ${tijdStr(v.b+v.d)} is ${nl(v.d/60)} uur`,v.d/60,'uur'),st(`${nl(v.d/60)} uur = ${v.d} minuten`,v.d)],
-  fouten:v=>[[v.d/60*100,'Een uur heeft 60 minuten, niet 100.'],[v.d/60,'Dat is in uren. De vraag is in minuten.'],[v.d+30,'Tel de halve uren nog eens.']],
-  anders:v=>`Tel in stappen van een half uur vanaf ${tijdStr(v.b)}. Elk stapje is 30 minuten.`
+  stappen:v=>[st(`Van ${tijdStr(v.b)} tot ${tijdStr(v.b+v.d)} zijn ${v.d/15} kwartieren`,v.d/15,'kwartieren'),st(`${v.d/15} × 15 = ${v.d} minuten`,v.d)],
+  fouten:v=>[[v.d+15,'Tel de kwartieren nog eens. Je telde er één te veel.'],[v.d/15,'Dat is het aantal kwartieren. De vraag is in minuten.'],[Math.floor(v.d/60)*100+v.d%60,'Een uur heeft 60 minuten, niet 100.'],[v.d-15,'Tel de kwartieren nog eens. Je telde er één te weinig.']],
+  anders:v=>`Tel in stappen van een kwartier vanaf ${tijdStr(v.b)}. Elk stapje is 15 minuten.`
 });
 L({id:'X3.pizza',niv:3,dom:'G',sub:'breuken',naam:'Contextopgave: stukken pizza',ctx:true,
   uitleg:'Verdeel de stukken in gelijke groepjes. Bij een kwart maak je 4 groepjes, bij de helft 2.',
