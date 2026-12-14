@@ -9,10 +9,12 @@ const SB = 'https://test.supabase.co';
 const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: '', aud: 'authenticated', role: 'authenticated' };
 const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456-789A' };
 const st = { kinderen: [], abonnement: null, toegang: { ok: false }, proefMogelijk: true, verzoeken: [] };
-const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, gratis: !!st.gratis, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '3.95', jaar: '29.00' }, taal: { maand: '3.95', jaar: '29.00' }, combi: { maand: '5.95', jaar: '39.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '3.95', jaar: '29.00' }, geschiedenis: { maand: '3.95', jaar: '29.00' }, topo: { maand: '3.95', jaar: '29.00' }, typen: { maand: '3.95', jaar: '29.00' }, natuur: { maand: '3.95', jaar: '29.00' }, burgerschap: { maand: '3.95', jaar: '29.00' }, compleet: { maand: '7.95', jaar: '49.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '3.95', jaar: '29.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '3.95', jaar: '29.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '3.95', jaar: '29.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '3.95', jaar: '29.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '3.95', jaar: '29.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '3.95', jaar: '29.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], herroepenTot: st.herroepenTot, voorwaarden: '2026-12-01b' });
+const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, gratis: !!st.gratis, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '3.95', jaar: '29.00' }, taal: { maand: '3.95', jaar: '29.00' }, combi: { maand: '5.95', jaar: '39.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '3.95', jaar: '29.00' }, geschiedenis: { maand: '3.95', jaar: '29.00' }, topo: { maand: '3.95', jaar: '29.00' }, typen: { maand: '3.95', jaar: '29.00' }, natuur: { maand: '3.95', jaar: '29.00' }, burgerschap: { maand: '3.95', jaar: '29.00' }, compleet: { maand: '7.95', jaar: '49.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '3.95', jaar: '29.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '3.95', jaar: '29.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '3.95', jaar: '29.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '3.95', jaar: '29.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '3.95', jaar: '29.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '3.95', jaar: '29.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], herroepenTot: st.herroepenTot, herroepen: st.herroepen || null, voorwaarden: '2026-12-01b' });
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+const FOTO = process.env.FOTO;   // map voor screenshots (optioneel)
+const page = await browser.newPage({ viewport: { width: 390, height: 900 }, deviceScaleFactor: FOTO ? 2 : 1 });
+const foto = async (naam, sel) => { if (FOTO) await page.locator(sel).screenshot({ path: `${FOTO}/${naam}.png` }); };
 page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
 page.on('dialog', d => d.accept());
 await page.route('https://www.mollie.com/**', r => r.fulfill({ contentType: 'text/html', body: 'Mollie' }));
@@ -42,6 +44,7 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'extra') { st.extraVerzoek = d; st.abonnement.extra = d.aan ? [...new Set((st.abonnement.extra || []).concat(d.module))].sort() : (st.abonnement.extra || []).filter(x => x !== d.module); return json({ ok: true, abonnement: { extra: st.abonnement.extra }, prijs: '1.00' }); }
     if (d.actie === 'apps') { st.appsVerzoek = d; const r = d.apps.includes('rekenen'), t = d.apps.includes('taal'); st.abonnement.pakket = r && t && d.apps.includes('topo') ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : d.apps[0]; st.abonnement.extra = st.abonnement.pakket === 'compleet' ? [] : d.apps.filter(a => !['rekenen', 'taal'].includes(a) || (st.abonnement.pakket !== 'combi' && a !== st.abonnement.pakket)).filter(a => a !== st.abonnement.pakket).sort(); return json({ ok: true, abonnement: { wijziging: null, betaald_tot: st.abonnement.betaald_tot }, prijs: '1.00' }); }
     if (d.actie === 'termijn') { st.termijnVerzoek = d; st.abonnement.plan = d.plan; return json({ ok: true, abonnement: { plan: d.plan, wijziging: null, betaald_tot: st.abonnement.betaald_tot }, prijs: d.plan === 'jaar' ? '63.00' : '7.20' }); }
+    if (d.actie === 'herroepen') { st.herroepen = { op: new Date().toISOString(), terugbetaald: '0.01' }; st.abonnement.status = 'beeindigd'; st.toegang = { ok: false }; delete st.herroepenTot; return json({ ok: true, terugbetaald: '0.01' }); }
     if (d.actie === 'opzeggen') { st.abonnement.status = 'opgezegd'; return json({ ok: true }); }
     return json({ ok: false, fout: 'onbekend' }, 400);
   }
@@ -149,11 +152,29 @@ try {
   st.apparaten = []; delete st.abonnement.extra; await page.reload(); await page.waitForSelector('#kinderen .kaart');
   // proefweek: opzeggen (week afmaken) groot bovenaan, herroepen kleiner eronder met uitleg
   st.herroepenTot = new Date(Date.now() + 14 * 864e5).toISOString(); await page.reload(); await page.waitForSelector('.stopkeuze #opzeggen');
-  ok((await page.textContent('.stopkeuze')).includes('daarna niets betalen') && (await page.textContent('#abonnement')).includes('Meteen stoppen en geld terug'), 'proefweek: Opzeggen bovenaan, herroepen apart');
-  await page.click('summary:has-text("Meteen stoppen en geld terug")'); await page.click('#herroepen'); await page.waitForSelector('dialog.vraag');
+  ok((await page.textContent('.stopkeuze')).includes('daarna niets betalen') && (await page.textContent('#abonnement')).includes('Overeenkomst herroepen'), 'proefweek: Opzeggen bovenaan, herroepen apart');
+  ok(await page.isVisible('#herroepVak #herroepen') && (await page.textContent('#herroepVak')).includes('bedenktijd tot en met'), 'herroepknop zichtbaar zonder uitklappen, met einddatum bedenktijd (EU-herroepingsfunctie)');
+  await foto('1-herroepknop', '#herroepVak'); await page.click('#herroepen'); await page.waitForSelector('dialog.vraag');
   ok((await page.textContent('dialog.vraag')).includes('stopt vandaag') && (await page.textContent('dialog.vraag')).includes('gratis week afmaken'), 'herroepen: bevestiging zegt dat het vandaag stopt en wijst op opzeggen');
   await page.click('#vraagNee'); ok(!(st.acties || []).includes('herroepen') && !(await page.$('dialog.vraag')), 'herroepen: "Nee, terug" doet niets');
+  await page.click('#herroepen'); await page.waitForSelector('dialog.vraag'); await foto('2-bevestigen', 'dialog.vraag');
+  ok(await page.isVisible('#vraagJa') && (await page.textContent('#vraagJa')).includes('Bevestig herroepen'), 'bevestigingsstap: knop "Bevestig herroepen"');
+  await page.click('#vraagJa'); await page.waitForSelector('#herroepBewijs');
+  await foto('3-ontvangstbewijs', '#herroepBewijs');
+  const bw = await page.textContent('#herroepBewijs');
+  ok((st.acties || []).includes('herroepen') && bw.includes('Bevestiging van herroepen') && bw.includes('€ 0,01') && /account …[A-Z2-9]{4}\b/.test(bw) && !bw.includes(CODES.accountcode) && /\d{1,2}:\d{2}/.test(bw) && await page.isVisible('#bewijsPrint'), 'na herroepen: ontvangstbewijs met tijd en bedrag, om af te drukken');
+  // later terugkomen: het bewijs komt van de server en blijft staan; als bestand te bewaren
+  await page.reload(); await page.waitForSelector('#herroepBewijs');
+  const bw2 = await page.textContent('#herroepBewijs');
+  ok(bw2.includes('€ 0,01') && bw2.includes('zolang uw account bestaat') && bw2.includes('verdwijnt'), 'na herladen: ontvangstbewijs staat er nog, met de zin over account wissen');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#bewijsBestand')]);
+  ok(dl.suggestedFilename() === 'op-niveau-herroepen.html', 'Bewaar als bestand: html-bestand met het bewijs');
+  st.abonnement.status = 'proef'; st.toegang = { ok: true };
   delete st.herroepenTot;
+  // nieuw abonnement na een herroeping: het oude bewijs staat ingeklapt
+  await page.reload(); await page.waitForSelector('details#herroepBewijs');
+  ok(!(await page.$eval('details#herroepBewijs', d => d.open)), 'nieuw abonnement: oud bewijs ingeklapt');
+  delete st.herroepen; await page.reload(); await page.waitForSelector('#abonnement h2');
   // gegevens: leesbaar overzicht in plaats van een ruw bestand
   await page.click('summary:has-text("bekijk welke gegevens")'); await page.click('#export'); await page.waitForSelector('#gegevensOverzicht');
   ok((await page.textContent('#gegevensOverzicht')).includes('Mila') && (await page.textContent('#gegevensOverzicht')).includes('niet bewaard') && await page.isVisible('#gegevensPrint'), 'gegevens: leesbaar overzicht met pdf-knop');

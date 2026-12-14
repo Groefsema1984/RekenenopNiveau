@@ -49,6 +49,7 @@ ok(+new Date((await ab(A.id)).betaald_tot) <= +NU, 'toegang direct dicht');
 ok(M.gestopt.includes('sub_' + A.t), 'incasso bij Mollie gestopt');
 gelijk(M.terug.length, 1, 'alleen de €0,01-controle terug');
 ok(!(await ouder(A.t, { actie: 'status' })).herroepenTot, 'na herroepen geen knop meer');
+{ const h = (await ouder(A.t, { actie: 'status' })).herroepen; gelijk([!!(h && h.op), h && h.terugbetaald], [true, '0.01'], 'na herroepen: ontvangstbewijs blijft in de status (tijd en bedrag)'); }
 
 // ---------- 2. herroepen op dag 10, maand betaald op dag 7: rest naar rato terug ----------
 const B = await nieuweOuder({ aangemeld: new Date(+NU - 10 * DAG), tot: new Date(+NU + 27 * DAG), betalingen: [{ bedrag: '5.95', op: new Date(+NU - 3 * DAG) }] });
@@ -67,6 +68,7 @@ gelijk(M.terug.filter(t => t.betaling === 'tr_laat12345').length, 1, 'webhook tw
 // ---------- 3. na 14 dagen: geen herroepen meer ----------
 const C = await nieuweOuder({ aangemeld: new Date(+NU - 15 * DAG), tot: new Date(+NU + 20 * DAG), betalingen: [{ bedrag: '5.95', op: new Date(+NU - 8 * DAG) }] });
 ok(!(await ouder(C.t, { actie: 'status' })).herroepenTot, 'dag 15: knop weg');
+ok(!(await ouder(C.t, { actie: 'status' })).herroepen, 'niet herroepen: geen ontvangstbewijs');
 r = await ouder(C.t, { actie: 'herroepen', bevestig: true });
 gelijk([r.http, (await ab(C.id)).status], [409, 'actief'], 'dag 15: herroepen geweigerd, abonnement loopt door');
 
