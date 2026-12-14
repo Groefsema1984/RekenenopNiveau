@@ -99,7 +99,8 @@ L({id:'M1.tijd',niv:5,dom:'M',sub:'tijd',naam:'Tijdsduur berekenen',
   gen(r){ const s=r.int(8,19)*60+r.pick([15,20,25,35,40,45,50]); const d=r.int(50,170); return {s,e:s+d,d,...(([c,c2])=>({c,c2}))(r.pick([['De film begint om','is afgelopen om'],['De training begint om','is klaar om'],['De bus vertrekt om','komt aan om'],['Het concert begint om','eindigt om'],['De wedstrijd begint om','is afgelopen om']]))} }, // begin- en eindzin horen bij elkaar
   vraag:v=>`${v.c} ${tijdStr(v.s)} en ${v.c2} ${tijdStr(v.e)}. Hoeveel minuten duurt het?`,
   antw:v=>v.d, eenheid:'min',
-  stappen:v=>{ const h1=Math.ceil(v.s/60)*60, a=h1-v.s, b=Math.floor(v.e/60)*60-h1, c=v.e-Math.floor(v.e/60)*60; return [st(`Van ${tijdStr(v.s)} naar ${tijdStr(h1)}: ${a} minuten`,a),st(`Van ${tijdStr(h1)} naar ${tijdStr(Math.floor(v.e/60)*60)}: ${b} minuten`,b),st(`Van ${tijdStr(Math.floor(v.e/60)*60)} naar ${tijdStr(v.e)}: ${c} minuten`,c),st(`Samen: ${a} + ${b} + ${c} = ${v.d} minuten`,v.d)] },
+  stappen:v=>{ const h1=Math.ceil(v.s/60)*60, a=h1-v.s, b=Math.floor(v.e/60)*60-h1, c=v.e-Math.floor(v.e/60)*60; const h2=Math.floor(v.e/60)*60, delen=[[v.s,h1,a],[h1,h2,b],[h2,v.e,c]].filter(x=>x[2]>0); // geen stap van 0 minuten (bijv. eindtijd op het hele uur)
+    return [...delen.map(([x,y,m])=>st(`Van ${tijdStr(x)} naar ${tijdStr(y)}: ${m} minuten`,m)),st(`Samen: ${delen.map(x=>x[2]).join(' + ')} = ${v.d} minuten`,v.d)] },
   fouten:v=>{ const dec=(Math.floor(v.e/60)*100+v.e%60)-(Math.floor(v.s/60)*100+v.s%60); return [[dec,'Je rekende alsof een uur 100 minuten heeft. Een uur heeft 60 minuten.'],[v.d-60,'Tel de hele uren goed: elk heel uur is 60 minuten.'],[v.d+60,'Tel de hele uren goed: elk heel uur is 60 minuten.']] },
   anders:v=>({tekst:'Spring op de tijdlijn naar het volgende hele uur, dan per uur, dan het laatste stukje.',svg:FIG.lijn(Math.floor(v.s/60)*60,Math.ceil(v.e/60)*60,15,[{x:v.s,label:tijdStr(v.s)},{x:v.e,label:tijdStr(v.e)}],100)}),
   volgorde:true

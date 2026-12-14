@@ -194,7 +194,7 @@ L({id:'G04.negatief',niv:4,dom:'G',sub:'negatief',naam:'Onder nul: temperatuur',
 });
 L({id:'G04.deelsom',niv:4,dom:'G',sub:'bewerkingen',naam:'Delen door splitsen',
   uitleg:'Grote deelsommen splits je in handige stukken. 96 : 4 = 80 : 4 + 16 : 4 = 20 + 4 = 24.',
-  gen(r){ let d,q; do{ d=r.int(3,8); q=r.int(12,29) }while(d*q>200); const n=d*q, s=d*10*Math.floor(q/10); return {d,q,n,s,k:kind(r),m:r.pick(['stickers','kaartjes','knikkers','punaises'])} },
+  gen(r){ let d,q; do{ d=r.int(3,8); q=r.int(12,29) }while(d*q>200||q===20); /* bij 20 wordt de splitsing "+ 0" */ const n=d*q, s=d*10*Math.floor(q/10); return {d,q,n,s,k:kind(r),m:r.pick(['stickers','kaartjes','knikkers','punaises'])} },
   vraag:v=>`${v.k} verdeelt ${v.n} ${v.m} eerlijk over ${v.d} vriendjes. Hoeveel ${v.m} krijgt ieder?`,
   antw:v=>v.q,
   stappen:v=>[st(`${v.n} = ${v.s} + ${v.n-v.s}`),st(`${v.s} : ${v.d} = ${v.s/v.d}`,v.s/v.d),st(`${v.n-v.s} : ${v.d} = ${(v.n-v.s)/v.d}`,(v.n-v.s)/v.d),st(`${v.s/v.d} + ${(v.n-v.s)/v.d} = ${v.q}`,v.q)],

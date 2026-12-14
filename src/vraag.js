@@ -101,9 +101,16 @@ function maakItem(ldId,opt={}){
   if(vorm==='faded1'){ const w=ld.waarom?(typeof ld.waarom==='function'?ld.waarom(v):ld.waarom):foutAnalyseVraag(ld,v,it.r);
     it.check={vraag:w.vraag,opties:it.r.shuffle(w.opties.map((t,i)=>({t,goed:i===0})))} }
   if(vorm==='faded2'){ // één lege tussenstap: bij voorkeur niet de laatste
-    const kand=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='number');
+    // de waarde van de lege stap mag in geen latere stap staan (anders verklapt het scherm en de stem het antwoord)
+    const lekt=i=>it.stappen.slice(i+1).some(t=>waardeIn(it.stappen[i][1],t[0]));
+    const alle=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='number');
+    const elders=i=>it.stappen.some((t,j)=>j!==i&&waardeIn(it.stappen[i][1],t[0])); // ook niet al in een eerdere stap (dan is invullen alleen overschrijven)
+    const eerder=i=>it.stappen.slice(0,i).some(t=>waardeIn(it.stappen[i][1],t[0]));
+    // voorkeur: waarde staat nergens anders; dan: niet al in een eerdere stap (latere stappen worden verborgen); dan: niet in een latere stap
+    const kand=[alle.filter(i=>!elders(i)),alle.filter(i=>!eerder(i)),alle.filter(i=>!lekt(i)),alle].find(k=>k.length);
     const midden=kand.filter(i=>i<it.stappen.length-1);
     it.leeg = (midden.length&&it.r.f()<.7)?it.r.pick(midden):kand[kand.length-1];
+    it.verbergNa = lekt(it.leeg); // lukt het niet: stappen na de lege stap pas na het nakijken tonen
   }
   if(vorm==='volgorde'){ it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab') it.sab=ld.sab(v);
@@ -157,7 +164,7 @@ function itemHtml(it){
         `<div class="checkvraag"><b>Checkvraag</b> <span class="zacht klein">(mag, hoeft niet)</span>: ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
     case 'faded2':
-      h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
+      h=vraag+`<ol class="stappen">${it.stappen.filter((s,i)=>!(it.verbergNa&&i>it.leeg)).map((s,i)=>i===it.leeg?`<li class="leegstap">${leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
       break;
     case 'sab':
       h=`<div class="vraag">${it.sab.intro||it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}<p class="zacht">Eén stap bevat een denkfout. Tik op de foute stap en verbeter hem.</p>`+
@@ -330,6 +337,12 @@ const antwTekstVrij=(x,e)=> e==='€'?eur(x):nl(x)+(e?(e==='%'?'%':' '+e):'');
 // uitwerking van een opgave (stappen) en andere uitleg
 // Invulsom: in de lege stap mag de uitkomst niet al staan (ronde 7: bij 2 van de 3 invulsommen stond hij er wel).
 // Haal het getal na het laatste = of ≈ weg; staat er geen =, dan het laatste voorkomen van het getal.
+function waardeIn(x,tekst){ // staat getal x (als 7, 7,00, € 7 of 70 cent) los in de tekst?
+  if(typeof x!=='number') return false;
+  const kand=[...new Set([eur(x,true).slice(2),eur(x).slice(2),nl(x),x<1&&x>0?nl(rondaf(x*100,2))+' cent':null].filter(Boolean))];
+  const w='('+kand.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')';
+  return new RegExp('(^|[^\\d,.])'+w+'(?![\\d]|,\\d)').test(String(tekst).replace(/<[^>]*>/g,' '));
+}
 function leegStapTekst(s){
   const t=String(s[0]).replace(/\{\?\}|…|\.\.\./,''); if(typeof s[1]!=='number') return t;
   const x=s[1], kand=[...new Set([eur(x,true).slice(2),eur(x).slice(2),nl(x),x<1&&x>0?nl(rondaf(x*100,2))+' cent':null].filter(Boolean))].sort((a,b)=>b.length-a.length);

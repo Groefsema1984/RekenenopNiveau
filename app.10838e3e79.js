@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '02821cd0f7';
+const BOUW = '10838e3e79';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -866,9 +866,16 @@ function maakItem(ldId,opt={}){
   if(vorm==='faded1'){ const w=ld.waarom?(typeof ld.waarom==='function'?ld.waarom(v):ld.waarom):foutAnalyseVraag(ld,v,it.r);
     it.check={vraag:w.vraag,opties:it.r.shuffle(w.opties.map((t,i)=>({t,goed:i===0})))} }
   if(vorm==='faded2'){ // één lege tussenstap: bij voorkeur niet de laatste
-    const kand=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='number');
+    // de waarde van de lege stap mag in geen latere stap staan (anders verklapt het scherm en de stem het antwoord)
+    const lekt=i=>it.stappen.slice(i+1).some(t=>waardeIn(it.stappen[i][1],t[0]));
+    const alle=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='number');
+    const elders=i=>it.stappen.some((t,j)=>j!==i&&waardeIn(it.stappen[i][1],t[0])); // ook niet al in een eerdere stap (dan is invullen alleen overschrijven)
+    const eerder=i=>it.stappen.slice(0,i).some(t=>waardeIn(it.stappen[i][1],t[0]));
+    // voorkeur: waarde staat nergens anders; dan: niet al in een eerdere stap (latere stappen worden verborgen); dan: niet in een latere stap
+    const kand=[alle.filter(i=>!elders(i)),alle.filter(i=>!eerder(i)),alle.filter(i=>!lekt(i)),alle].find(k=>k.length);
     const midden=kand.filter(i=>i<it.stappen.length-1);
     it.leeg = (midden.length&&it.r.f()<.7)?it.r.pick(midden):kand[kand.length-1];
+    it.verbergNa = lekt(it.leeg); // lukt het niet: stappen na de lege stap pas na het nakijken tonen
   }
   if(vorm==='volgorde'){ it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab') it.sab=ld.sab(v);
@@ -922,7 +929,7 @@ function itemHtml(it){
         `<div class="checkvraag"><b>Checkvraag</b> <span class="zacht klein">(mag, hoeft niet)</span>: ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
     case 'faded2':
-      h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
+      h=vraag+`<ol class="stappen">${it.stappen.filter((s,i)=>!(it.verbergNa&&i>it.leeg)).map((s,i)=>i===it.leeg?`<li class="leegstap">${leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
       break;
     case 'sab':
       h=`<div class="vraag">${it.sab.intro||it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}<p class="zacht">Eén stap bevat een denkfout. Tik op de foute stap en verbeter hem.</p>`+
@@ -1095,6 +1102,12 @@ const antwTekstVrij=(x,e)=> e==='€'?eur(x):nl(x)+(e?(e==='%'?'%':' '+e):'');
 // uitwerking van een opgave (stappen) en andere uitleg
 // Invulsom: in de lege stap mag de uitkomst niet al staan (ronde 7: bij 2 van de 3 invulsommen stond hij er wel).
 // Haal het getal na het laatste = of ≈ weg; staat er geen =, dan het laatste voorkomen van het getal.
+function waardeIn(x,tekst){ // staat getal x (als 7, 7,00, € 7 of 70 cent) los in de tekst?
+  if(typeof x!=='number') return false;
+  const kand=[...new Set([eur(x,true).slice(2),eur(x).slice(2),nl(x),x<1&&x>0?nl(rondaf(x*100,2))+' cent':null].filter(Boolean))];
+  const w='('+kand.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')';
+  return new RegExp('(^|[^\\d,.])'+w+'(?![\\d]|,\\d)').test(String(tekst).replace(/<[^>]*>/g,' '));
+}
 function leegStapTekst(s){
   const t=String(s[0]).replace(/\{\?\}|…|\.\.\./,''); if(typeof s[1]!=='number') return t;
   const x=s[1], kand=[...new Set([eur(x,true).slice(2),eur(x).slice(2),nl(x),x<1&&x>0?nl(rondaf(x*100,2))+' cent':null].filter(Boolean))].sort((a,b)=>b.length-a.length);
@@ -1569,7 +1582,8 @@ L({id:'M1.tijd',niv:5,dom:'M',sub:'tijd',naam:'Tijdsduur berekenen',
   gen(r){ const s=r.int(8,19)*60+r.pick([15,20,25,35,40,45,50]); const d=r.int(50,170); return {s,e:s+d,d,...(([c,c2])=>({c,c2}))(r.pick([['De film begint om','is afgelopen om'],['De training begint om','is klaar om'],['De bus vertrekt om','komt aan om'],['Het concert begint om','eindigt om'],['De wedstrijd begint om','is afgelopen om']]))} }, // begin- en eindzin horen bij elkaar
   vraag:v=>`${v.c} ${tijdStr(v.s)} en ${v.c2} ${tijdStr(v.e)}. Hoeveel minuten duurt het?`,
   antw:v=>v.d, eenheid:'min',
-  stappen:v=>{ const h1=Math.ceil(v.s/60)*60, a=h1-v.s, b=Math.floor(v.e/60)*60-h1, c=v.e-Math.floor(v.e/60)*60; return [st(`Van ${tijdStr(v.s)} naar ${tijdStr(h1)}: ${a} minuten`,a),st(`Van ${tijdStr(h1)} naar ${tijdStr(Math.floor(v.e/60)*60)}: ${b} minuten`,b),st(`Van ${tijdStr(Math.floor(v.e/60)*60)} naar ${tijdStr(v.e)}: ${c} minuten`,c),st(`Samen: ${a} + ${b} + ${c} = ${v.d} minuten`,v.d)] },
+  stappen:v=>{ const h1=Math.ceil(v.s/60)*60, a=h1-v.s, b=Math.floor(v.e/60)*60-h1, c=v.e-Math.floor(v.e/60)*60; const h2=Math.floor(v.e/60)*60, delen=[[v.s,h1,a],[h1,h2,b],[h2,v.e,c]].filter(x=>x[2]>0); // geen stap van 0 minuten (bijv. eindtijd op het hele uur)
+    return [...delen.map(([x,y,m])=>st(`Van ${tijdStr(x)} naar ${tijdStr(y)}: ${m} minuten`,m)),st(`Samen: ${delen.map(x=>x[2]).join(' + ')} = ${v.d} minuten`,v.d)] },
   fouten:v=>{ const dec=(Math.floor(v.e/60)*100+v.e%60)-(Math.floor(v.s/60)*100+v.s%60); return [[dec,'Je rekende alsof een uur 100 minuten heeft. Een uur heeft 60 minuten.'],[v.d-60,'Tel de hele uren goed: elk heel uur is 60 minuten.'],[v.d+60,'Tel de hele uren goed: elk heel uur is 60 minuten.']] },
   anders:v=>({tekst:'Spring op de tijdlijn naar het volgende hele uur, dan per uur, dan het laatste stukje.',svg:FIG.lijn(Math.floor(v.s/60)*60,Math.ceil(v.e/60)*60,15,[{x:v.s,label:tijdStr(v.s)},{x:v.e,label:tijdStr(v.e)}],100)}),
   volgorde:true
@@ -1841,7 +1855,7 @@ L({id:'G02.tot100',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus en min tot 100',
   gen(r){ const op=r.ja()?'+':'−'; let a,b; if(op==='+'){ a=r.int(15,75); b=r.int(12,99-a) } else { a=r.int(40,99); b=r.int(12,a-10) } return {op,a,b,c:r.int(0,3)} },
   vraag:v=>v.op==='+'?[`Je las al ${v.a} bladzijden van je boek. Vandaag lees je er ${v.b}. Hoeveel bladzijden heb je dan gelezen?`,`Je hebt ${v.a} punten bij een spel. Je krijgt er ${v.b} bij. Hoeveel punten heb je nu?`,`Je zwemt ${v.a} meter. Daarna zwem je nog ${v.b} meter. Hoeveel meter zwem je samen?`,`Je hebt ${v.a} plaatjes in je album. Je krijgt er ${v.b} bij. Hoeveel plaatjes heb je nu?`][v.c]:[`Je boek heeft ${v.a} bladzijden. Je hebt er ${v.b} gelezen. Hoeveel bladzijden moet je nog lezen?`,`Je hebt ${v.a} punten bij een spel. Je verliest er ${v.b}. Hoeveel punten heb je nog?`,`Je moet ${v.a} meter zwemmen. Je hebt al ${v.b} meter gezwommen. Hoeveel meter moet je nog?`,`Je hebt ${v.a} plaatjes. Je geeft er ${v.b} weg. Hoeveel plaatjes heb je nog?`][v.c],
   antw:v=>v.op==='+'?v.a+v.b:v.a-v.b,
-  stappen:v=>{ const t=Math.floor(v.b/10)*10,e=v.b%10,z=v.op==='+'?v.a+t:v.a-t,w=v.op==='+'?v.a+v.b:v.a-v.b; return [st(`${v.a} ${v.op} ${t} = ${z}`,z),st(`${z} ${v.op} ${e} = ${w}`,w)] },
+  stappen:v=>{ const t=Math.floor(v.b/10)*10,e=v.b%10,z=v.op==='+'?v.a+t:v.a-t,w=v.op==='+'?v.a+v.b:v.a-v.b; return e?[st(`${v.a} ${v.op} ${t} = ${z}`,z),st(`${z} ${v.op} ${e} = ${w}`,w)]:[st(`${v.a} ${v.op} ${t} = ${z}`,z)] }, // geen stap "+ 0"
   fouten:v=>[[v.op==='+'?v.a+v.b-10:v.a-v.b+10,'Let op bij het overschrijden van een tiental.'],[v.op==='+'?v.a-v.b:v.a+v.b,v.op==='+'?'Er komen er bij: plus.':'Er gaan er af: min.']],
   anders:v=>({tekst:`Spring op de lege getallenlijn: eerst ${Math.floor(v.b/10)*10}, dan ${v.b%10}.`,svg:FIG.lijn(Math.floor(Math.min(v.a,v.op==='+'?v.a:v.a-v.b)/10)*10,Math.ceil(Math.max(v.a,v.op==='+'?v.a+v.b:v.a)/10)*10,10,[{x:v.a,label:String(v.a)},{x:v.op==='+'?v.a+v.b:v.a-v.b,label:'?',k:'b'}])})
 });
@@ -2423,7 +2437,7 @@ L({id:'G04.negatief',niv:4,dom:'G',sub:'negatief',naam:'Onder nul: temperatuur',
 });
 L({id:'G04.deelsom',niv:4,dom:'G',sub:'bewerkingen',naam:'Delen door splitsen',
   uitleg:'Grote deelsommen splits je in handige stukken. 96 : 4 = 80 : 4 + 16 : 4 = 20 + 4 = 24.',
-  gen(r){ let d,q; do{ d=r.int(3,8); q=r.int(12,29) }while(d*q>200); const n=d*q, s=d*10*Math.floor(q/10); return {d,q,n,s,k:kind(r),m:r.pick(['stickers','kaartjes','knikkers','punaises'])} },
+  gen(r){ let d,q; do{ d=r.int(3,8); q=r.int(12,29) }while(d*q>200||q===20); /* bij 20 wordt de splitsing "+ 0" */ const n=d*q, s=d*10*Math.floor(q/10); return {d,q,n,s,k:kind(r),m:r.pick(['stickers','kaartjes','knikkers','punaises'])} },
   vraag:v=>`${v.k} verdeelt ${v.n} ${v.m} eerlijk over ${v.d} vriendjes. Hoeveel ${v.m} krijgt ieder?`,
   antw:v=>v.q,
   stappen:v=>[st(`${v.n} = ${v.s} + ${v.n-v.s}`),st(`${v.s} : ${v.d} = ${v.s/v.d}`,v.s/v.d),st(`${v.n-v.s} : ${v.d} = ${(v.n-v.s)/v.d}`,(v.n-v.s)/v.d),st(`${v.s/v.d} + ${(v.n-v.s)/v.d} = ${v.q}`,v.q)],
@@ -3504,8 +3518,8 @@ L({id:'B3.formule',niv:7,dom:'B',sub:'formules',naam:'Formule met letters invull
 });
 L({id:'B3.tweelijnen',niv:7,dom:'B',sub:'grafieken',naam:'Twee lijnen vergelijken: wanneer even duur?',verwar:['B3.formule'],
   uitleg:'Twee abonnementen zijn even duur waar de lijnen elkaar snijden. Je kunt ook een tabel maken en kijken wanneer de bedragen gelijk zijn.',
-  gen(r){ let a1,b1,a2,b2,x; do{ a1=r.int(0,4)*5; b1=r.int(4,10); b2=r.int(1,b1-2); x=r.int(2,8); a2=a1+(b1-b2)*x }while(a2>60); return {a1,b1,a2,b2,x,c:r.pick(['sportschool','bowlingbaan','klimhal','escaperoom-pas'])} },
-  vraag:v=>`Een ${v.c} heeft twee tarieven. Tarief A: ${eur(v.a1)} inschrijving + ${eur(v.b1)} per bezoek. Tarief B: ${eur(v.a2)} inschrijving + ${eur(v.b2)} per bezoek. Bij hoeveel bezoeken kosten ze evenveel?`,
+  gen(r){ let a1,b1,a2,b2,x; do{ a1=r.int(0,4)*5; b1=r.int(4,10); b2=r.int(1,b1-2); x=r.int(2,8); a2=a1+(b1-b2)*x }while(a2>60); return {a1,b1,a2,b2,x,c:r.pick(['sportschool','bowlingbaan','klimhal','escaperoom'])} },
+  vraag:v=>`Een ${v.c} heeft twee tarieven. Tarief A: ${v.a1?eur(v.a1)+' inschrijving + ':'geen inschrijving, '}${eur(v.b1)} per bezoek. Tarief B: ${eur(v.a2)} inschrijving + ${eur(v.b2)} per bezoek. Bij hoeveel bezoeken kosten ze evenveel?`,
   fig:v=>FIG.grafiek([{punten:[[0,v.a1],[10,v.a1+10*v.b1]],naam:'Tarief A'},{punten:[[0,v.a2],[10,v.a2+10*v.b2]],naam:'Tarief B'}],{xmax:10,xs:1,ymax:Math.ceil(Math.max(v.a1+10*v.b1,v.a2+10*v.b2)/20)*20,ys:20,xl:'aantal bezoeken',yl:'kosten (€)'}),
   antw:v=>v.x,
   stappen:v=>[st(`Verschil inschrijving: ${v.a2} − ${v.a1} = ${v.a2-v.a1}`,v.a2-v.a1),st(`Per bezoek scheelt het ${v.b1} − ${v.b2} = ${v.b1-v.b2}`,v.b1-v.b2),st(`${v.a2-v.a1} : ${v.b1-v.b2} = ${v.x} bezoeken`,v.x)],
@@ -4024,7 +4038,7 @@ L({id:'B6.exptabel',niv:10,dom:'B',sub:'tabellen',naam:'Exponentiële groei in e
 L({id:'B6.snijpunt',niv:10,dom:'B',sub:'formules',naam:'Wanneer zijn twee abonnementen even duur?',rm:true,verwar:['B3.tweelijnen'],
   uitleg:'Het ene abonnement heeft een hoog vast bedrag en een lage prijs per keer, het andere andersom. Het verschil in vast bedrag wordt elke keer kleiner met het verschil per keer. Deel het ene verschil door het andere.',
   gen(r){ const x0=r.int(5,30),p2=r.pick([0,1,2,2.5,3]),d=r.pick([1,1.5,2,2.5,4,5]),a1=r.pick([0,5,10,15]); const c=r.pick([['een sportschool','bezoeken','per bezoek'],['een fietsverhuur','dagen','per dag'],['een streamingdienst met huurfilms','films','per film']]); return {x0,p1:p2+d,p2,a1,a2:a1+x0*d,c} },
-  vraag:v=>`Bij ${v.c[0]} kies je uit twee abonnementen. A: ${eur(v.a1)} vast plus ${eur(v.p1,true)} ${v.c[2]}. B: ${eur(v.a2)} vast plus ${eur(v.p2,true)} ${v.c[2]}. Bij hoeveel ${v.c[1]} zijn A en B even duur?`,
+  vraag:v=>`Bij ${v.c[0]} kies je uit twee abonnementen. A: ${v.a1?eur(v.a1)+' vast plus ':'geen vast bedrag, alleen '}${eur(v.p1,true)} ${v.c[2]}. B: ${eur(v.a2)} vast${v.p2?' plus '+eur(v.p2,true)+' '+v.c[2]:', verder niets '+v.c[2]}. Bij hoeveel ${v.c[1]} zijn A en B even duur?`,
   antw:v=>v.x0, eenheid:v=>v.c[1],
   stappen:v=>[st(`Verschil vast bedrag: ${nl(v.a2)} − ${nl(v.a1)} = ${nl(v.a2-v.a1)}`,v.a2-v.a1),st(`Verschil ${v.c[2]}: ${nl(v.p1)} − ${nl(v.p2)} = ${nl(v.p1-v.p2)}`,rondaf(v.p1-v.p2,2)),st(`${nl(v.a2-v.a1)} : ${nl(v.p1-v.p2)} = ${v.x0}`,v.x0)],
   fouten:v=>[[v.a2-v.a1,'Dat is het verschil in vast bedrag. Deel nog door het verschil per keer.'],[rondaf((v.a2-v.a1)/(v.p1+v.p2),2),'Deel door het verschil per keer, niet door de som.'],[rondaf(v.a2/v.p1,2),'Je moet de verschillen gebruiken, niet één abonnement.']],
@@ -4499,7 +4513,7 @@ L({id:'X7.afbetalen',niv:11,dom:'V',sub:'procent',naam:'Toetsopgave: contant of 
   gen(r){ const P=r.pick([599,699,799,899,1049]),A=r.pick([0,49,99]),n=r.pick([12,18,24]),T=r.pick([25,29,35,39,45,49]); return (A+n*T>P*1.03&&A+n*T<P*1.6)?{P,A,n,T,d:r.pick(['smartphone','laptop','e-bike','gameconsole'])}:{P:699,A:49,n:24,T:29,d:'smartphone'} },
   vraag:v=>`${bron('🏷️ '+v.d.charAt(0).toUpperCase()+v.d.slice(1)+' – deze maand in de aanbieding',`<p><b>Contant: ${eur(v.P)}</b></p><p>Of op afbetaling: ${v.A?eur(v.A)+' aanbetaling en ':''}${v.n} × ${eur(v.T)} per maand</p><p class="bronvoet">Inclusief 2 jaar garantie · Gratis bezorging · Kleur: zwart of zilver · Geld lenen kost geld</p>`)}Hoeveel procent betaal je bij afbetaling meer dan contant? Rond af op 1 decimaal.`,
   antw:v=>rondaf((v.A+v.n*v.T-v.P)/v.P*100,1), eenheid:'%',
-  stappen:v=>[st(`Afbetaling totaal: ${v.A} + ${v.n} × ${v.T} = ${v.A+v.n*v.T}`,v.A+v.n*v.T),st(`Extra: ${v.A+v.n*v.T} − ${v.P} = ${v.A+v.n*v.T-v.P}`,v.A+v.n*v.T-v.P),st(`${v.A+v.n*v.T-v.P} : ${v.P} × 100 ≈ ${nl(rondaf((v.A+v.n*v.T-v.P)/v.P*100,1))}%`,rondaf((v.A+v.n*v.T-v.P)/v.P*100,1))],
+  stappen:v=>[st(`Afbetaling totaal: ${v.A?v.A+' + ':''}${v.n} × ${v.T} = ${v.A+v.n*v.T}`,v.A+v.n*v.T),st(`Extra: ${v.A+v.n*v.T} − ${v.P} = ${v.A+v.n*v.T-v.P}`,v.A+v.n*v.T-v.P),st(`${v.A+v.n*v.T-v.P} : ${v.P} × 100 ≈ ${nl(rondaf((v.A+v.n*v.T-v.P)/v.P*100,1))}%`,rondaf((v.A+v.n*v.T-v.P)/v.P*100,1))],
   fouten:v=>[[rondaf((v.A+v.n*v.T-v.P)/(v.A+v.n*v.T)*100,1),'Deel door de contante prijs (het oude bedrag), niet door het totaal bij afbetaling.'],...(v.A?[[rondaf((v.n*v.T-v.P)/v.P*100,1),'Je vergat de aanbetaling.']]:[]),[v.A+v.n*v.T-v.P,'Dat is het extra bedrag in euro, geen percentage.']].filter(x=>x[0]>0),
   anders:v=>`Bereken eerst wat je in totaal kwijt bent bij afbetaling. Hoeveel euro is dat meer dan ${eur(v.P)}? Welk deel van ${eur(v.P)} is dat?`
 });
@@ -4766,7 +4780,8 @@ L({id:'G02.dubbelhelft',niv:2,dom:'G',sub:'bewerkingen',naam:'Dubbel en helft to
   gen(r){ const d=r.int(0,1)===0; return {d,n:d?r.int(13,49):2*r.int(11,49)} },
   vraag:v=>v.d?`Wat is het dubbele van <b>${v.n}</b>?`:`Wat is de helft van <b>${v.n}</b>?`,
   antw:v=>v.d?2*v.n:v.n/2,
-  stappen:v=>{ const t=v.n-v.n%10,e=v.n%10; return v.d?[st(`Dubbel ${t} = ${2*t}`,2*t),st(`Dubbel ${e} = ${2*e}`,2*e),st(`${2*t} + ${2*e} = ${2*v.n}`,2*v.n)]:(t/10%2===0?[st(`Helft van ${t} = ${t/2}`,t/2),st(`Helft van ${e} = ${e/2}`,e/2),st(`${t/2} + ${e/2} = ${v.n/2}`,v.n/2)]:[st(`Helft van ${t-10} = ${(t-10)/2}`,(t-10)/2),st(`Helft van ${10+e} = ${(10+e)/2}`,(10+e)/2),st(`${(t-10)/2} + ${(10+e)/2} = ${v.n/2}`,v.n/2)]) },
+  stappen:v=>{ const t=v.n-v.n%10,e=v.n%10; if(!e) return [st(v.d?`Dubbel ${t} = ${2*t}`:`Helft van ${t} = ${t/2}`,v.d?2*t:t/2)]; // rond tiental: één stap, geen "dubbel 0"
+    return v.d?[st(`Dubbel ${t} = ${2*t}`,2*t),st(`Dubbel ${e} = ${2*e}`,2*e),st(`${2*t} + ${2*e} = ${2*v.n}`,2*v.n)]:(t/10%2===0?[st(`Helft van ${t} = ${t/2}`,t/2),st(`Helft van ${e} = ${e/2}`,e/2),st(`${t/2} + ${e/2} = ${v.n/2}`,v.n/2)]:[st(`Helft van ${t-10} = ${(t-10)/2}`,(t-10)/2),st(`Helft van ${10+e} = ${(10+e)/2}`,(10+e)/2),st(`${(t-10)/2} + ${(10+e)/2} = ${v.n/2}`,v.n/2)]) },
   fouten:v=>v.d?[[v.n+2,'Dubbel is niet plus 2. Het is twee keer het getal.'],[2*v.n-10,'Kijk nog eens naar de losse. Kwamen die over de tien?'],[v.n*10,'Dat is keer 10. Dubbel is keer 2.']]:[[v.n-2,'De helft is niet min 2. Verdeel in twee gelijke delen.'],[v.n/2+5,'Controleer: doe je antwoord dubbel. Kom je op '+v.n+'?'],[2*v.n,'Dat is het dubbele. De vraag is de helft.']],
   anders:v=>v.d?`Splits ${v.n} in ${v.n-v.n%10} en ${v.n%10}. Doe ze allebei dubbel.`:`Verdeel ${v.n} knikkers over twee kinderen. Hoeveel krijgt ieder?`
 });
@@ -7690,7 +7705,7 @@ function voorleesTekst(){
   kloon.querySelectorAll('.optie,.kp,.sabstap,li,td,th,button').forEach(o=>{ const t=o.textContent.replace(/\s+/g,' ').trim(); o.textContent=t?' '+t.replace(/[.?!:]?$/,'. '):' ' });
   kloon.querySelectorAll('.eyebrow').forEach(e=>e.append('. ')); kloon.querySelectorAll('.bronkop>span').forEach(e=>e.prepend('. '));
   kloon.querySelectorAll('p,div,h2,h3,tr,caption').forEach(e=>e.append(' '));
-  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/(\d)\s*([½¼¾⅓⅔⅛])/g,'$1 en $2').replace(/½/g,' een half ').replace(/¼/g,' een kwart ').replace(/¾/g,' driekwart ').replace(/⅓/g,' een derde ').replace(/⅔/g,' twee derde ').replace(/⅛/g,' een achtste ').replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/\s+([.,?!])/g,'$1').replace(/([.?!])(\s*[.?!])+/g,'$1').replace(/\s+/g,' ').trim()
+  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/(\d)\s*([½¼¾⅓⅔⅛])/g,'$1 en $2').replace(/½/g,' een half ').replace(/¼/g,' een kwart ').replace(/¾/g,' driekwart ').replace(/⅓/g,' een derde ').replace(/⅔/g,' twee derde ').replace(/⅛/g,' een achtste ').replace(/[★☆]{3,}/g,m=>' '+[...m].filter(c=>c==='★').length+' van de '+[...m].length+' sterren ').replace(/𝍸|(?<=[\s.])\|{1,5}(?=[\s.,]|$)/gu,' ').replace(/\bt\/m\b/g,'tot en met').replace(/\bkm\/u\b/g,'kilometer per uur').replace(/\bm\/s\b/g,'meter per seconde').replace(/\bMbit\/s\b/g,'megabit per seconde').replace(/\bkB\/s\b/g,'kilobyte per seconde').replace(/(?<![\p{L}\d])(mm|cm|dm|m|km)²/gu,(m,e)=>' vierkante '+({mm:'millimeter',cm:'centimeter',dm:'decimeter',m:'meter',km:'kilometer'})[e]+' ').replace(/(?<![\p{L}\d])(mm|cm|dm|m)³/gu,(m,e)=>' kubieke '+({mm:'millimeter',cm:'centimeter',dm:'decimeter',m:'meter'})[e]+' ').replace(/(\d)(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,d,mi,e)=>{ const n=[...e].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''); return !mi&&n==='2'?d+' kwadraat ':d+' tot de macht '+(mi?'min ':'')+n+' ' }).replace(/(?<![\d\/.,])(\d{1,3})\s?\/\s?(\d{1,3})(?![\d\/]|,\d)/g,(m,t,n)=>' '+breukWoorden(t,n)+' ').replace(/(\d)\s*–\s*<?\s*(\d)/g,'$1 tot $2').replace(/\s–\s/g,', ').replace(/–/g,' ').replace(/(\p{L})\s?\/\s?(?=\p{L})/gu,'$1 per ').replace(/→/g,' naar ').replace(/≈/g,' is ongeveer ').replace(/√\s?/g,' de wortel van ').replace(/·/g,', ').replace(/\s?=\s?/g,' is ').replace(/\s?\+\s?/g,' plus ').replace(/\s≤\s/g,' kleiner dan of gelijk aan ').replace(/\s≥\s/g,' groter dan of gelijk aan ').replace(/\s<\s/g,' kleiner dan ').replace(/\s>\s/g,' groter dan ').replace(/°C/g,' graden Celsius').replace(/°/g,' graden').replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/³/g,' tot de derde').replace(/\s+([.,?!])/g,'$1').replace(/([.?!])(\s*[.?!])+/g,'$1').replace(/\s+/g,' ').trim()
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
