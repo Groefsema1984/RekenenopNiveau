@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = 'fc664a8a68';
+const BOUW = '6618951f8f';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -4442,10 +4442,10 @@ L({id:'X5.webshop',niv:9,dom:'V',sub:'pverandering',naam:'Toetsopgave: kortingsc
 // ---------- Reizen: N2 en N4 ----------
 L({id:'X2.bus',niv:6,dom:'M',sub:'tijd',naam:'Toetsopgave: welke bus moet je nemen?',ctx:true,
   uitleg:'Reken terug vanaf de tijd dat je er moet zijn. Tel alle stukken op: lopen, de rit en weer lopen.',
-  gen(r){ const s=r.pick([7*60+32,7*60+37,7*60+42]),q=15; const ritten=[0,1,2,3].map(i=>s+i*q); const rit=r.pick([14,18,22,25]),loop=r.pick([4,6,8]); const begin=8*60+30; const ok=ritten.filter(t=>t+rit+loop<=begin); return {ritten,rit,loop,begin,laatste:ok[ok.length-1],lijn:r.pick([5,12,73,105])} },
-  vraag:v=>`${bron('🚌 Lijn '+v.lijn+' · richting Centrum',bronTabel(['Halte','Vertrek'],[['Dorpsplein',v.ritten.map(tijdStr).join(' · ')]])+`<p class="bronvoet">Reistijd Dorpsplein → halte School: ${v.rit} minuten · wifi aan boord · Ritprijs € 1,20</p>`)}Van halte School loop je nog ${v.loop} minuten naar school. De les begint om ${tijdStr(v.begin)}. Welke bus is de laatste waarmee je op tijd bent?`,
-  opties:v=>v.ritten.slice().reverse().map(t=>[tijdStr(t),t===v.laatste,t>v.laatste?`Met deze bus ben je pas om ${tijdStr(t+v.rit+v.loop)} op school.`:'Die is op tijd, maar er is een latere bus die ook op tijd is.']),
-  stappen:v=>[st(`Op school uiterlijk ${tijdStr(v.begin)}`),st(`Terugrekenen: ${v.rit} + ${v.loop} = ${v.rit+v.loop} minuten onderweg`,v.rit+v.loop),st(`Bus van ${tijdStr(v.laatste)}: aankomst school ${tijdStr(v.laatste+v.rit+v.loop)}`)],
+  gen(r){ const s=r.pick([7*60+32,7*60+37,7*60+42]),q=15; const ritten=[0,1,2,3].map(i=>s+i*q); const rit=r.pick([14,18,22,25]),loop=r.pick([4,6,8]); const begin=8*60+30; const ok=ritten.filter(t=>t+rit+loop<begin); return {ritten,rit,loop,begin,laatste:ok[ok.length-1],lijn:r.pick([5,12,73,105])} },
+  vraag:v=>`${bron('🚌 Lijn '+v.lijn+' · richting Centrum',bronTabel(['Halte','Vertrek'],[['Dorpsplein',v.ritten.map(tijdStr).join(' · ')]])+`<p class="bronvoet">Reistijd Dorpsplein → halte School: ${v.rit} minuten · wifi aan boord · Ritprijs € 1,20</p>`)}Van halte School loop je nog ${v.loop} minuten naar school. Je moet vóór ${tijdStr(v.begin)} op school zijn. Welke bus is de laatste waarmee dat lukt?`,
+  opties:v=>v.ritten.slice().reverse().map(t=>[tijdStr(t),t===v.laatste,t>v.laatste?`Met deze bus ben je pas om ${tijdStr(t+v.rit+v.loop)} op school. Dat is niet vóór ${tijdStr(v.begin)}.`:'Die is op tijd, maar er is een latere bus die ook op tijd is.']),
+  stappen:v=>[st(`Op school vóór ${tijdStr(v.begin)}`),st(`Terugrekenen: ${v.rit} + ${v.loop} = ${v.rit+v.loop} minuten onderweg`,v.rit+v.loop),st(`Bus van ${tijdStr(v.laatste)}: aankomst school ${tijdStr(v.laatste+v.rit+v.loop)}`)],
   anders:v=>`Probeer elke bus: vertrektijd + ${v.rit} + ${v.loop} minuten. Welke is het laatst, maar nog vóór ${tijdStr(v.begin)}?`
 });
 L({id:'X4.reis',niv:8,dom:'M',sub:'tijd',naam:'Toetsopgave: reis met overstap',ctx:true,verwar:['M4.snelheid'],
@@ -4947,7 +4947,7 @@ L({id:'X6.kamp',niv:6,dom:'G',sub:'bewerkingen',naam:'Contextopgave: wat kost he
   gen(r){ const k=r.int(24,32),p=r.int(38,72); return {k,p,t:k*p} },
   vraag:v=>`${kaart95('🏕️ Schoolkamp',[`Het kamp kost in totaal <b>${eur(v.t)}</b>.`,`Er gaan <b>${v.k} kinderen</b> mee.`,'Iedereen betaalt hetzelfde.'])}Hoeveel euro betaalt één kind?`,
   antw:v=>v.p, eenheid:'€',
-  stappen:v=>[st(`Schatten: ${eur(v.t)} : ${v.k} is ongeveer ${eur(Math.round(v.t/v.k/10)*10)}`),st(`Precies: ${v.k} × ${v.p} = ${v.t}, dus ${eur(v.t)} : ${v.k} = ${eur(v.p)}`,v.p)],
+  stappen:v=>[st(`Schatten: ${eur(v.t)} : ${v.k} is ongeveer ${eur(Math.round(v.t/v.k/10)*10)}`),st(`Precies: ${eur(v.t)} : ${v.k} = ${eur(v.p)}`,v.p),st(`Controle: ${v.k} × ${v.p} = ${v.t}`)],
   fouten:v=>[[v.t-v.k,'Je deed min. Het bedrag moet verdeeld worden.'],[v.p+1,`Controleer: ${v.k} × ${v.p+1} = ${v.k*(v.p+1)}. Dat is te veel.`],[v.p-1,`Controleer: ${v.k} × ${v.p-1} = ${v.k*(v.p-1)}. Dat is te weinig.`]],
   anders:v=>`Probeer: wat is ${v.k} × 50? Is dat te veel of te weinig? Pas je gok aan.`
 });
@@ -7726,6 +7726,7 @@ function voorleesTekst(){
   // losse stukjes met een pauze: keuzes, koppelvakjes, lijstjes, tabelcellen, knoppen, stappen
   kloon.querySelectorAll('.optie,.kp,.sabstap,li,td,th,button:not(.term)').forEach(o=>{ const t=o.textContent.replace(/\s+/g,' ').trim(); o.textContent=t?' '+(/[=+−×:]\s*\?$/.test(t)?t+' ':t.replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. ')):' ' });
   kloon.querySelectorAll('.eyebrow,.bronkop').forEach(e=>e.append('. '));
+  kloon.querySelectorAll('.bronvoet').forEach(e=>{ if(!/[.?!:]\s*$/.test(e.textContent)) e.append('. ') });
   // na de vraag een pauze, anders plakt de som aan de eerste stap ("52 keer 32 52 keer 30")
   kloon.querySelectorAll('.vraag').forEach(e=>{ if(!/[.?!:]\s*$/.test(e.textContent)) e.append('. ') }); kloon.querySelectorAll('.bronkop>span').forEach(e=>e.prepend('. '));
   kloon.querySelectorAll('p,div,h2,h3,tr,caption').forEach(e=>e.append(' '));
