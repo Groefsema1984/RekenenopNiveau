@@ -222,6 +222,16 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(st.appsVerzoek.apps.join() === 'taal' && !(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'naar één vak: alleen Taal');
   await page.click('summary:has-text("Ander pakket")');
   ok(await page.isDisabled('#appsOpslaan') && await page.isChecked('.wKeuze[value=taal]'), 'alleen Taal aangevinkt, niets veranderd');
+  // afschrijving onderweg (Sander 15-12): wijzigen staat dicht, maar naar Compleet kan wel
+  { const bewaar = JSON.parse(JSON.stringify(st.abonnement));
+    st.abonnement = Object.assign({}, bewaar, { pakket: 'taal', extra: [], plan: 'maand', status: 'actief', bedrag: '3.95', betaald_tot: new Date().toISOString(), wijziging: null });
+    await page.reload(); await page.waitForSelector('#abonnement .rij');
+    const tk = await page.textContent('#abonnement');
+    ok(tk.includes('is onderweg') && tk.includes('Naar Compleet kan wel meteen') && !(await page.$('#appsOpslaan')) && !(await page.$('#termijnKnop')), 'onderweg: alleen de knop naar Compleet, geen andere wijzigingen');
+    await Promise.all([naStatus(), page.click('#naarCompleet')]); await page.waitForSelector('#abonnement .rij b:has-text("Compleet")');
+    ok(['rekenen', 'taal', 'topo'].every(a => st.appsVerzoek.apps.includes(a)), 'onderweg naar Compleet: alle vakken naar de server');
+    ok(!(await page.$('#naarCompleet')), 'al Compleet: geen knop meer');
+    st.abonnement = bewaar; await page.reload(); await page.waitForSelector('#abonnement .rij'); }
   // overstappen naar maand
 
   await page.click('summary:has-text("Overstappen naar maandbetaling")'); await page.click('#termijnKnop');

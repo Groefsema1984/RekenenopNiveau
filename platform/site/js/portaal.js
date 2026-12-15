@@ -168,6 +168,7 @@ function tekenAbonnement() {
   for (const v of el.querySelectorAll('.wKeuze')) v.onchange = toonWijzigPrijs;
   if ($('#wijzigPrijs')) toonWijzigPrijs();
   const ao = $('#appsOpslaan'); if (ao) ao.onclick = appsOpslaan;
+  const nc = $('#naarCompleet'); if (nc) nc.onclick = naarCompleet;
   const tk = $('#termijnKnop'); if (tk) tk.onclick = termijnWisselen;
   // Compleet kan alleen per jaar
   const planVoor = pk => { const m = el.querySelector('input[name=plan][value=maand]'), j = el.querySelector('input[name=plan][value=jaar]'); if (!m || !j) return; m.disabled = !!(PAKKET[pk] && PAKKET[pk].alleenJaar); if (m.disabled) j.checked = true; };
@@ -297,8 +298,19 @@ function wijzigBlok(ab, pk, ex, n, p) {
   const proef = ab.status === 'proef', wanneer = datum(ab.betaald_tot);
   // vlak voor (of tijdens) een afschrijving kan de server even niets wijzigen: zeg dat meteen, in plaats van pas na "opslaan"
   const af = Math.max(+new Date(ab.betaald_tot || Date.now()), Date.now());
-  if (!proef && (!ab.betaald_tot || new Date(ab.betaald_tot) - Date.now() < 2 * 864e5)) return `<h3>Abonnement wijzigen</h3>
-    <p class="concept"><b>Op dit moment kunt u even niets wijzigen.</b> De afschrijving van ${datum(af)} is onderweg. Zodra die binnen is (meestal binnen een week, rond ${datum(af + 7 * 864e5)}), kunt u hier weer apps erbij of eraf zetten en overstappen tussen per maand en per jaar. Opzeggen of herroepen kan wel altijd.</p>`;
+  if (!proef && (!ab.betaald_tot || new Date(ab.betaald_tot) - Date.now() < 2 * 864e5)) {
+    // naar Compleet kan wel (Sander 15-12); minder, of wisselen tussen per maand en per jaar, pas als de afschrijving binnen is
+    const al = pk === 'compleet' || (ab.wijziging && ab.wijziging.pakket === 'compleet');
+    const plan = ab.plan === 'jaar' ? 'jaar' : 'maand', c = p.pakketten && p.pakketten.compleet && p.pakketten.compleet[plan] ? gezinsprijs('compleet', plan, n, p).totaal : 0;
+    const verschil = plan === 'jaar' && c ? Math.max(0, c - gezinsprijs(pk, 'jaar', n, p, ex).totaal) : 0;
+    WZ = { ab, n, p, proef, huidig: { pakket: pk, extra: ex }, volgend: { pakket: pk, extra: ex, plan: ab.plan } };
+    return `<h3>Abonnement wijzigen</h3>
+    <p class="concept"><b>De afschrijving van ${datum(af)} is onderweg.</b> Een vak eraf zetten of overstappen tussen per maand en per jaar kan weer zodra die binnen is (meestal binnen een week, rond ${datum(af + 7 * 864e5)}). Opzeggen of herroepen kan altijd.</p>
+    ${al || !c ? '' : `<p class="klein">Naar <b>Compleet</b> kan wel meteen: uw kind kan dan direct alle vakken gebruiken. ${plan === 'jaar'
+      ? `Het verschil voor het nieuwe jaar (${euroC(verschil)}) wordt eenmalig via de automatische incasso afgeschreven.`
+      : `De afschrijving die nu onderweg is, heeft nog het oude bedrag. Daarna betaalt u ${euroC(c)} per maand.`}</p>
+    <p><button class="knop klein" id="naarCompleet">Overstappen naar Compleet</button></p>`}`;
+  }
   const volgend = ab.wijziging && PAKKET[ab.wijziging.pakket] ? ab.wijziging : { pakket: pk, extra: ex, plan: ab.plan };
   WZ = { ab, n, p, proef, huidig: { pakket: pk, extra: ex }, volgend };
   // Compleet of één vak (Sander 9-12); een oud pakket (bijv. Rekenen + Taal) staat erbij tot de ouder iets anders kiest
@@ -358,6 +370,15 @@ async function appsOpslaan(e) {
     melding('Opgeslagen.' + (j.bijbetaling ? ` Voor de rest van dit jaar wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : '') + (later ? ` Wat eraf gaat, kunt u gebruiken tot ${datum(j.abonnement.betaald_tot)}.` : '') + ' Koppel de nieuwe app bovenaan bij "Koppel de iPad of laptop van uw kind".', false, 9000);
     await laad();
     const kn = $('#koppelNu'); if (kn && !kn.classList.contains('verborgen')) kn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) { e.target.disabled = false; melding(err.message, true); }
+}
+async function naarCompleet(e) {
+  if (!confirm('Overstappen naar Compleet?')) return;
+  e.target.disabled = true;
+  try {
+    const j = await functie('ouder', { actie: 'apps', apps: keuzeApps({ pakket: 'compleet', extra: [] }) });
+    melding('Opgeslagen. Uw kind kan nu alle vakken gebruiken.' + (j.bijbetaling ? ` Er wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : ''));
+    await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
 async function termijnWisselen(e) {
