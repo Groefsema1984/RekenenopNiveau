@@ -21,7 +21,8 @@
 
   <!-- inloggen met een accountcode (geen e-mailadres, geen wachtwoord); aanmelden maakt een nieuwe accountcode -->
     <div id="codesKaart" class="kaart verborgen codeskaart" aria-live="polite">
-      <h2>Gelukt! Bewaar nu uw codes</h2>
+      <h2 id="cKop">Gelukt! Bewaar nu uw codes</h2>
+      <p id="cVoorBetalen" class="verborgen"><b>Daarna betaalt u €0,01 met iDEAL.</b> Komt u na het betalen in een andere browser of app terecht? Log daar dan in met de accountcode.</p>
       <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af, bewaar hem als pdf of maak er een foto van.</p>
       <p class="label">Accountcode <span class="zacht klein">(om in te loggen)</span></p><div class="code" id="cAccount"></div>
       <p class="label">Reservecode <span class="zacht klein">(als u de accountcode kwijt bent)</span></p><div class="code" id="cReserve"></div>
@@ -32,6 +33,8 @@
     </div>
   <section id="inlog" class="kaart verborgen">
     <h1 id="inlogKop">Inloggen</h1>
+    <p id="inAppBrowser" class="concept verborgen"><b>Tip:</b> open deze pagina eerst in Safari of Chrome. Tik daarvoor op de drie puntjes en kies "Openen in browser". Dan gaat het betalen met iDEAL goed.</p>
+    <p id="terugVanIdeal" class="concept verborgen"><b>Terug van iDEAL?</b> Log hieronder in met de accountcode die u vóór het betalen heeft bewaard.</p>
     <div id="aanmeldUitleg" class="verborgen">
       <div id="kiesStap">
       <p class="zacht">Eerst 7 dagen gratis. Kies hieronder wat u wilt; u ziet meteen wat het kost.</p>
@@ -234,8 +237,8 @@
 <script src="js/gedeeld.js?v=2"></script>
 <script src="js/tarieven.js?v=4"></script><script src="js/toon.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=33"></script>
-<script src="js/aanmelden.js?v=3"></script>
+<script src="js/portaal.js?v=34"></script>
+<script src="js/aanmelden.js?v=4"></script>
 <script src="js/prijzen.js?v=9"></script>
 </body>
 </html>
