@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '6618951f8f';
+const BOUW = '7cd74febd7';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -9248,7 +9248,7 @@ const VP = {
   basis: 'https://op-niveau.nl/',
   doelgroep: 'groep 3 tot en met 6 vwo',
   kop: 'Rekenen oefenen op precies het goede niveau',
-  intro: 'Rekenen op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is: uitdagend, maar nooit te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
+  intro: 'Rekenen op Niveau groeit met uw kind mee, van groep 3 tot en met 6 vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is: uitdagend, maar niet te moeilijk. Met uitleg bij elke fout en slim herhalen, zodat uw kind blijvend onthoudt wat het leert.',
   usp: ['Groeit mee', 'Leren van fouten', 'Blijvend onthouden', 'Klaar voor de rekentoets'],
   film: { src: 'demo/uitleg-v4.mp4', poster: 'demo/poster-v5.jpg', tekst: 'Zo werkt Rekenen op Niveau, in drie minuten (zonder geluid, met uitleg in beeld).' },
   onderdelen: [
@@ -9259,7 +9259,7 @@ const VP = {
   ],
   werkt: [
     'Een korte instaptoets bepaalt waar uw kind begint. Gaat het goed, dan worden de opgaven moeilijker; gaat het mis, dan makkelijker. Een niveau is pas gehaald na een niveautoets.',
-    'Bij een fout krijgt uw kind eerst een hint die past bij de denkfout, bijvoorbeeld bij breuken. Daarna volgt uitleg stap voor stap en meteen een vergelijkbare opgave.',
+    'Bij een fout krijgt uw kind eerst een hint, vaak bij de denkfout die erachter zit, bijvoorbeeld bij breuken. Daarna volgt uitleg stap voor stap en meteen een vergelijkbare opgave.',
     'Wat uw kind beheerst, komt terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Fouten gaan naar de foutenbank en komen later opnieuw.',
     'Per onderdeel ziet uw kind hoe ver het is. Voor groep 7 en 8 zijn er oefentoetsen voor de doorstroomtoets, in het voortgezet onderwijs voor 1F, 2F en 3F.'
   ],

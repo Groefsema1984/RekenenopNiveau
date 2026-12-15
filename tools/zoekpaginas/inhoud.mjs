@@ -12,8 +12,8 @@ export const SITE = {
   knoppen: (p, onder) => `<a class="knop oranje" href="${B}account.html?aanmelden=1">Probeer 7 dagen gratis</a><a class="knop demo" href="${B}demo/?vak=rekenen">Probeer een paar vragen</a>${onder ? '' : '<a class="knop rand" href="../#filmpje">Bekijk het filmpje</a>'}`,
   helptKop: 'Zo helpt Rekenen op Niveau',
   helpt: [
-    ['Op het eigen niveau', 'Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is: uitdagend, maar nooit te moeilijk.'],
-    ['Leren van fouten', 'Bij een fout krijgt uw kind eerst een hint die past bij de denkfout. Daarna volgt uitleg stap voor stap en meteen een vergelijkbare opgave.'],
+    ['Op het eigen niveau', 'Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het precies wat nog lastig is: uitdagend, maar niet te moeilijk.'],
+    ['Leren van fouten', 'Bij een fout krijgt uw kind eerst een hint, vaak bij de denkfout die erachter zit. Daarna volgt uitleg stap voor stap en meteen een vergelijkbare opgave.'],
     ['Blijvend onthouden', 'Wat uw kind beheerst, komt terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden. Zo zakt het niet weg.'],
     ['U kijkt mee', 'U ziet hoeveel uw kind oefent, wat goed gaat en wat nog moeite kost, met een tip voor thuis.']
   ],
@@ -91,7 +91,7 @@ export const PAGINAS = [
           ['"Gewoon boven en onder optellen"', '1/2 + 1/4 is niet 2/6. Eerst maak je de stukken even groot: 2/4 + 1/4 = 3/4.'],
           ['"Een breuk is geen getal"', 'Een breuk is een getal op de getallenlijn, net als 0,75 of 75%. Wie dat ziet, kan ook breuken vergelijken.']
         ],
-        na: 'Maakt uw kind in de app zo\'n fout, dan krijgt het eerst een hint die precies bij die denkfout past. Pas daarna volgt de volledige uitleg, en meteen een vergelijkbare opgave.'
+        na: 'Maakt uw kind in de app zo\'n fout, dan krijgt het eerst een hint die bij die denkfout past. Pas daarna volgt de volledige uitleg, en meteen een vergelijkbare opgave.'
       }
     ],
     voorbeeldNa: 2,
@@ -195,7 +195,7 @@ export const PAGINAS = [
     vragen: [
       ['Hoe weet ik op welk niveau mijn kind zit?', 'Rekenen op Niveau begint met een korte instaptoets. Gaat een opgave goed, dan wordt de volgende moeilijker; gaat het mis, dan makkelijker. Zo ziet u per onderdeel waar uw kind staat.'],
       ['Is thuis oefenen niet te veel naast school?', 'Tien minuten per dag is genoeg. De app laat vooral oefenen wat nog lastig is, dus uw kind besteedt die tijd aan wat het echt nodig heeft.'],
-      ['Wat als mijn kind een fout maakt?', 'Dan krijgt het eerst een hint die bij de denkfout past, en daarna uitleg stap voor stap. Meteen daarna volgt een vergelijkbare opgave, zodat uw kind ziet dat het nu wel lukt.'],
+      ['Wat als mijn kind een fout maakt?', 'Dan krijgt het eerst een hint, vaak bij de denkfout die erachter zit, en daarna uitleg stap voor stap. Meteen daarna volgt een vergelijkbare opgave, zodat uw kind ziet dat het nu wel lukt.'],
       ['Werkt het ook na de basisschool?', 'Ja. Rekenen op Niveau loopt van groep 3 tot en met 6 vwo, in twaalf niveaus. Uw kind kan dus gewoon doorgaan op de middelbare school.']
     ]
   },
