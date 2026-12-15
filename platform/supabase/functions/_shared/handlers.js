@@ -1094,7 +1094,7 @@ async function verwijder(deps, wie, d) {
 export function appHandler(deps) {
   return req => veilig(req, deps, async () => {
     const app = new URL(req.url).searchParams.get('app');
-    if (app === 'alle') { const d = await leesJson(req, 2000); if (d.actie === 'koppelalles') return koppelAlles(deps, req, d); throw new Fout('Onbekende actie'); }
+    if (app === 'alle') { const d = await leesJson(req, 2000); if (d.actie === 'koppelalles') return koppelAlles(deps, req, d); if (d.actie === 'vakkenbij') return vakkenBij(deps, req, d); throw new Fout('Onbekende actie'); }
     if (!APPS.includes(app)) throw new Fout('Onbekende app');
     const d = await leesJson(req, MAX_STAAT_BYTES + MAX_EVENTS * MAX_EVENT_BYTES);
     if (d.actie === 'koppel') return d.token ? koppelMetSleutel(deps, req, app, d) : koppel(deps, req, app, d);
@@ -1200,6 +1200,32 @@ async function koppelAlles(deps, req, d) {
   await log(q, null, 'gekoppeld_alles', { n: Object.keys(r.sleutels).length });
   // de groep die de ouder koos: het startscherm vult hem dan zelf in (het kind hoeft hem niet opnieuw te kiezen)
   return { id: r.kind, naam: kind ? kind.naam : '', groep: kind && kind.groep ? kind.groep : '', sleutels: r.sleutels };
+}
+
+// Een gekoppeld apparaat vraagt bij het openen of er vakken bij zijn gekomen (bijv. de ouder stapte over naar Compleet, Sander 15-12).
+// Het stuurt één sleutel die het al heeft ({i, t}) en welke vakken het al heeft; het krijgt een sleutel voor elk vak dat nu open is en nog ontbrak.
+// Hooguit 20 keer per uur per kind, zodat een app die steeds opnieuw vraagt niet alle apparaatplekken opmaakt.
+async function vakkenBij(deps, req, d) {
+  const q = deps.db.q;
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
+  const s = d.sleutel || {}, heeft = Array.isArray(d.heeft) ? d.heeft.filter(a => APPS.includes(a)) : [];
+  const a = (await q('select kind_id, ingetrokken from public.apparaten where token_hash = $1', [await sha256(String(s.t || ''))]))[0];
+  if (!a || a.ingetrokken || a.kind_id !== String(s.i || '')) { await noteer(q, 'koppel:' + ip(req)); throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401); }
+  const ouder = (await q('select ouder_id from public.kinderen where id = $1', [a.kind_id]))[0];
+  if (!ouder) throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401);
+  const open = [];
+  for (const app of APPS) if (!heeft.includes(app) && appAdres(deps, app) && (await toegangOuder(q, deps, ouder.ouder_id, app)).ok) open.push(app);
+  if (!open.length) return { sleutels: {} };
+  await rem(q, 'vakkenbij:' + a.kind_id, 20, 60);
+  const sleutels = {};
+  for (const app of open) {
+    if (await aantalApparaten(q, a.kind_id, app) >= MAX_APPARATEN) continue;
+    const token = nieuwToken(deps.rnd);
+    await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [a.kind_id, await sha256(token), APPNAAM_APPARAAT[app]]);
+    sleutels[app] = { i: a.kind_id, t: token };
+  }
+  if (Object.keys(sleutels).length) await log(q, null, 'vakken_bij', { n: Object.keys(sleutels).length });
+  return { sleutels };
 }
 
 // demopagina voor scholen: werkt deze democode nog? Alleen lezen, er wordt niets gekoppeld of geteld.
