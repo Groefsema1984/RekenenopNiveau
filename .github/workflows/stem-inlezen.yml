@@ -12,6 +12,9 @@ on:
       max:
         description: 'Maximaal aantal nieuwe tekens'
         default: '25000'
+      vakken:
+        description: 'Groene vakken (komma-lijst, alle of geen); leeg = repository-variabele STEM_GROEN'
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -38,6 +41,8 @@ jobs:
           key: stem-bekend-${{ github.run_id }}
           restore-keys: stem-bekend-
       - name: Inlezen
+        env:
+          STEM_GROEN: ${{ github.event.inputs.vakken || vars.STEM_GROEN || 'geen' }}
         run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '25000' }}" --max-quiz 3000
       - name: Bekende zinnen bewaren
         if: always()
