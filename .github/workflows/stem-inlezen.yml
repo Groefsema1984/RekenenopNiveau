@@ -12,6 +12,12 @@ on:
       max:
         description: 'Maximaal aantal nieuwe tekens'
         default: '25000'
+      parallel:
+        description: 'Zinnen tegelijk (1 = gratis tempo; hoger alleen bij versneld inlezen)'
+        default: '1'
+      pauze:
+        description: 'Pauze na een nieuwe zin in ms (6500 = gratis tempo)'
+        default: '6500'
       vakken:
         description: 'Groene vakken (komma-lijst, alle of geen); leeg = repository-variabele STEM_GROEN'
         default: ''
@@ -23,7 +29,7 @@ concurrency:
 jobs:
   inlezen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,7 +49,7 @@ jobs:
       - name: Inlezen
         env:
           STEM_GROEN: ${{ github.event.inputs.vakken || vars.STEM_GROEN || 'geen' }}
-        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '25000' }}" --max-quiz 3000
+        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '25000' }}" --max-quiz 3000 --parallel "${{ github.event.inputs.parallel || '1' }}" --pauze "${{ github.event.inputs.pauze || '6500' }}"
       - name: Bekende zinnen bewaren
         if: always()
         uses: actions/cache/save@v4

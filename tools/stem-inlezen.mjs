@@ -139,23 +139,27 @@ console.log(`Samen ${totaal} zinnen, waarvan ${totaal - alle.length} al eerder g
 if (DROOG) process.exit(0);
 
 const t0 = Date.now();
+// --pauze: wachttijd na een nieuwe opname (gratis: 6500 ms, zo blijft het onder 600 nieuwe zinnen per uur per netwerk).
+// --parallel: aantal zinnen tegelijk (versneld inlezen, alleen als de server-grenzen tijdelijk hoger staan).
+const PAUZE = +arg('--pauze', 6500), PARALLEL = Math.max(1, +arg('--parallel', 1));
 async function lees(lijst, grens, wat) {
-  let nieuw = 0, bekend = 0, tekens = 0, mis = 0, vol = false;
-  for (let i = 0; i < lijst.length; i++) {
-    const x = lijst[i];
-    if (tekens + x.z.length > grens) { console.log(`${wat}: grens voor deze nacht bereikt.`); break; }
-    const t1 = Date.now(); const j = await vraag(x);
-    if (j.fout === 'vol') { console.log('Daglimiet van de server bereikt, morgen verder.'); vol = true; break; }
-    if (j.url) BEKEND.add(sleutel(x.z, x.taal));
-    if (!j.url) { mis++; if (mis > 25) { console.log('Te veel fouten, gestopt:', j.fout); break; } continue; }
-    // Voorzichtig tellen: elke zin die we nog niet kenden telt mee voor de grens, ook als de server hem al had
-    // (bijvoorbeeld omdat een kind hem overdag liet voorlezen). Zo blijft er overdag altijd genoeg over voor de kinderen.
-    tekens += x.z.length;
-    // een zin die al bestond komt binnen een paar honderd ms terug; een nieuwe opname duurt langer: dan even wachten
-    if (Date.now() - t1 > 900) { nieuw++; await new Promise(r => setTimeout(r, 6500)); }   // max ~550 nieuwe per uur per netwerk
-    else bekend++;
-    if (i % 500 === 0) { bewaar(); console.log(`… ${wat} ${i}/${lijst.length} (niveau ${x.niv}), nieuw ${nieuw}, al aanwezig ${bekend}`); }
+  let nieuw = 0, bekend = 0, tekens = 0, mis = 0, vol = false, stop = false, volgende = 0, gedaan = 0;
+  async function werker() {
+    while (!stop && volgende < lijst.length) {
+      const i = volgende++, x = lijst[i];
+      if (tekens + x.z.length > grens) { if (!stop) console.log(`${wat}: grens voor deze run bereikt.`); stop = true; break; }
+      tekens += x.z.length;   // vooraf tellen, zodat parallelle werkers samen niet over de grens gaan
+      const t1 = Date.now(); const j = await vraag(x);
+      if (j.fout === 'vol') { if (!vol) console.log('Daglimiet van de server bereikt, morgen verder.'); vol = true; stop = true; tekens -= x.z.length; break; }
+      if (!j.url) { tekens -= x.z.length; mis++; if (mis > 25) { console.log('Te veel fouten, gestopt:', j.fout); stop = true; } continue; }
+      BEKEND.add(sleutel(x.z, x.taal));
+      // een zin die al bestond komt binnen een paar honderd ms terug; een nieuwe opname duurt langer: dan even wachten
+      if (Date.now() - t1 > 900) { nieuw++; if (PAUZE > 0) await new Promise(r => setTimeout(r, PAUZE)); }
+      else bekend++;
+      if (++gedaan % 500 === 0) { bewaar(); console.log(`… ${wat} ${gedaan}/${lijst.length} (groep ${x.groep}), nieuw ${nieuw}, al aanwezig ${bekend}, ${tekens} tekens`); }
+    }
   }
+  await Promise.all(Array.from({ length: PARALLEL }, werker));
   bewaar();
   return { nieuw, bekend, tekens, mis, vol, nogTe: Math.max(0, lijst.length - nieuw - bekend) };
 }

@@ -1488,6 +1488,11 @@ async function termijnBetaling(deps, p, nu) {
 // Stemteller (14-12): { actie: 'stand' } geeft alleen totalen terug; { actie: 'bekend', s: [sleutels] } zegt welke zinnen er al zijn (tekens en zinnen in de laatste 24 uur en 30 dagen),
 // voor de ochtendcheck. De tabel bevat geen tekst, geen IP en niets over het kind.
 export const STEM_TEKENS_PER_DAG = 30000;
+export const STEM_ZINNEN_PER_UUR = 600;
+// Versneld inlezen (Sander 15-12): beide grenzen zijn tijdelijk op te hogen met de secrets STEM_TEKENS_PER_DAG en
+// STEM_ZINNEN_PER_UUR (Supabase, Edge Functions). Zonder secret gelden de gratis waarden hierboven.
+const stemGrens = cfg => +(cfg && cfg.stemPerDag) > 0 ? +cfg.stemPerDag : STEM_TEKENS_PER_DAG;
+const stemPerUur = cfg => +(cfg && cfg.stemPerUur) > 0 ? +cfg.stemPerUur : STEM_ZINNEN_PER_UUR;
 export const STEM_MAX_TEKENS = 300;
 export const STEMMEN = { nl: 'nl-NL-Chirp3-HD-Aoede', en: 'en-GB-Chirp3-HD-Aoede' };
 export function schoneZin(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); }
@@ -1504,7 +1509,7 @@ export function stemHandler(deps) {
         count(*) filter (where gemaakt > now() - interval '1 day')::int as dagzinnen,
         coalesce(sum(tekens) filter (where gemaakt > now() - interval '30 days'), 0)::int as maand,
         count(*)::int as zinnen from prive.stem`))[0];
-      return { dag: r.dag, dagzinnen: r.dagzinnen, grens: STEM_TEKENS_PER_DAG, over: Math.max(0, STEM_TEKENS_PER_DAG - r.dag), maand: r.maand, zinnen: r.zinnen };
+      return { dag: r.dag, dagzinnen: r.dagzinnen, grens: stemGrens(deps.cfg), over: Math.max(0, stemGrens(deps.cfg) - r.dag), maand: r.maand, zinnen: r.zinnen };
     }
     if (d.actie === 'bekend') {   // stemdekking meten: welke van deze zinnen zijn al opgenomen? Neemt zelf niets op.
       await rem(deps.db.q, 'stembekend:' + ip(req), 120, 60);
@@ -1518,9 +1523,9 @@ export function stemHandler(deps) {
     const q = deps.db.q;
     const sleutel = await stemSleutel(taal, t), pad = taal + '/' + sleutel + '.mp3';
     if ((await q('select 1 from prive.stem where sleutel = $1', [sleutel])).length) return { url: deps.stemUrl(pad) };
-    await rem(q, 'stem:' + ip(req), 600, 60);   // nieuwe zinnen per apparaat/netwerk per uur
+    await rem(q, 'stem:' + ip(req), stemPerUur(deps.cfg), 60);   // nieuwe zinnen per apparaat/netwerk per uur
     const r = await q("select coalesce(sum(tekens), 0)::int as n from prive.stem where gemaakt > now() - interval '1 day'");
-    if (r[0].n + t.length > STEM_TEKENS_PER_DAG) throw new Fout('vol', 429);
+    if (r[0].n + t.length > stemGrens(deps.cfg)) throw new Fout('vol', 429);
     const mp3 = await deps.spreek({ t, taal, stem: STEMMEN[taal] });   // gewoon tempo; de app speelt rustiger af voor jonge kinderen
     await deps.bewaarStem(pad, mp3);
     await q('insert into prive.stem (sleutel, taal, tekens) values ($1, $2, $3) on conflict (sleutel) do nothing', [sleutel, taal, t.length]);

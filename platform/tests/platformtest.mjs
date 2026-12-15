@@ -752,6 +752,10 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' })).ok, 'stem: bestaande zinnen blijven werken als de rem vol is');
   const st = await stem({ actie: 'stand' });
   ok(st.ok && st.dag === STEM_TEKENS_PER_DAG + 40 && st.dagzinnen === 3 && st.over === 0 && st.grens === STEM_TEKENS_PER_DAG && st.zinnen === 3 && Object.keys(st).filter(k => k !== 'http').sort().join() === 'dag,dagzinnen,grens,maand,ok,over,zinnen', 'stem: stemteller geeft alleen totalen (geen tekst, geen adressen)');
+  { const stemHoog = stemHandler(Object.assign({}, deps, { cfg: Object.assign({}, deps.cfg, { stemPerDag: STEM_TEKENS_PER_DAG * 10 }) }));
+    const r = await stemHoog(new Request('https://x.supabase.co/functions/v1/stem', { method: 'POST', headers: { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain', 'x-forwarded-for': '10.0.3.7' }, body: JSON.stringify({ t: 'Versneld ingelezen zin.', taal: 'nl' }) }));
+    const j = await r.json(); ok(r.status === 200 && j.url && OPN.length === 3, 'stem: tijdelijk hogere daggrens (secret STEM_TEKENS_PER_DAG) laat nieuwe zinnen door');
+    await q('delete from prive.stem where tekens = $1', ['Versneld ingelezen zin.'.length]); OPN.pop(); }
   { const { stemSleutel } = await import('../supabase/functions/_shared/handlers.js');
     const k1 = await stemSleutel('nl', 'Hoeveel is 7 keer 8?'), k2 = await stemSleutel('nl', 'Nog nooit gehoord.');
     const bk = await stem({ actie: 'bekend', s: [k1, k2, 'geen-sleutel'] });
