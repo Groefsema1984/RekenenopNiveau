@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '7cd74febd7';
+const BOUW = 'dd233fca8a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -2997,7 +2997,7 @@ L({id:'G01.lijn20',niv:1,dom:'G',sub:'getalbegrip',naam:'De getallenlijn tot 20'
   vraag:v=>`Bij welk getal staat de stip?`,
   fig:v=>FIG.lijn(0,20,1,[{x:v.x,label:'?'}],5),
   antw:v=>v.x,
-  stappen:v=>{ const b=v.x<5?0:v.x<10?5:v.x<15?10:15; return [st(`Het dichtstbijzijnde getal links is ${b}`,b),st(`Tel ${v.x-b} streepje${v.x-b===1?'':'s'} verder: ${v.x}`,v.x)] },
+  stappen:v=>{ const b=v.x<5?0:v.x<10?5:v.x<15?10:15; return [st(`Kijk links. Het dichtst bij staat ${b}`,b),st(`Tel ${v.x-b} streepje${v.x-b===1?'':'s'} verder: ${v.x}`,v.x)] },
   fouten:v=>zonderGelijk(v.x,[[v.x+1,'Je telde het streepje waar je begon ook mee.'],[v.x-1,'Eén streepje te weinig. Tel elk streepje na het getal.'],[20-v.x,'Je telde vanaf de rechterkant. De getallen beginnen links bij 0.']]),
   anders:v=>`Zet je vinger op 0 en tel de streepjes: 1, 2, 3, … tot je bij de stip bent.`
 });
@@ -3081,7 +3081,7 @@ L({id:'M02.digitaal',niv:2,dom:'M',sub:'tijd',naam:'Digitale klok: hele en halve
   gen(r){ return {u:r.int(1,11),m:r.pick([0,30])} },
   vraag:v=>`Hoe laat is het?`,
   fig:v=>FIG.digitaal(v.u,v.m),
-  opties:v=>{ const g=uurTekst(v.u,v.m); return uniekOpties(g,[[v.m===30?'half '+v.u:uurTekst(v.u+1,0),v.m===30?'Half betekent: een half uur vóór het volgende uur. 7:30 is half 8.':'Er staat :00. Dat is precies '+v.u+' uur.'],[uurTekst(v.u,v.m===30?0:30),v.m===30?':30 is niet heel. Het is half.':':00 is niet half. Het is een heel uur.'],[v.m===30?'30 over '+v.u:'half '+v.u,v.m===30?'We zeggen half '+(v.u%12+1)+', niet 30 over '+v.u+'.':'Half '+v.u+' staat op de klok als '+(v.u-1||12)+':30.']]) },
+  opties:v=>{ const g=uurTekst(v.u,v.m); return uniekOpties(g,[[v.m===30?'half '+v.u:uurTekst(v.u+1,0),v.m===30?'Half betekent: een half uur vóór het volgende uur. 7:30 is half 8.':'Er staat :00. Dat is precies '+v.u+' uur.'],[uurTekst(v.u,v.m===30?0:30),v.m===30?':30 is niet heel. Het is half.':':00 is niet half. Het is een heel uur.'],[v.m===30?uurTekst(v.u+1,0):'half '+v.u,v.m===30?'Het is nog geen '+uurTekst(v.u+1,0)+'. :30 is een half uur vóór '+uurTekst(v.u+1,0)+'.':'Half '+v.u+' staat op de klok als '+(v.u-1||12)+':30.']]) },
   anders:v=>({tekst:'Zo ziet dezelfde tijd eruit op een klok met wijzers.',svg:FIG.klok(v.u,v.m)})
 });
 
