@@ -367,7 +367,7 @@ async function appsOpslaan(e) {
   try {
     const j = await functie('ouder', { actie: 'apps', apps: keuzeApps(k) });
     const later = j.abonnement && j.abonnement.wijziging;
-    melding('Opgeslagen.' + (j.bijbetaling ? ` Voor de rest van dit jaar wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : '') + (later ? ` Wat eraf gaat, kunt u gebruiken tot ${datum(j.abonnement.betaald_tot)}.` : '') + ' Koppel de nieuwe app bovenaan bij "Koppel de iPad of laptop van uw kind".', false, 9000);
+    melding('Opgeslagen.' + (j.bijbetaling ? ` Voor de rest van dit jaar wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : '') + (later ? ` Wat eraf gaat, kunt u gebruiken tot ${datum(j.abonnement.betaald_tot)}.` : '') + (keuzeApps(k).some(a => !keuzeApps(WZ.huidig).includes(a)) ? ' Op een apparaat dat al gekoppeld is, komen de nieuwe vakken er vanzelf bij als uw kind de app opnieuw opent.' : ''), false, 9000);
     await laad();
     const kn = $('#koppelNu'); if (kn && !kn.classList.contains('verborgen')) kn.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
@@ -377,7 +377,7 @@ async function naarCompleet(e) {
   e.target.disabled = true;
   try {
     const j = await functie('ouder', { actie: 'apps', apps: keuzeApps({ pakket: 'compleet', extra: [] }) });
-    melding('Opgeslagen. Uw kind kan nu alle vakken gebruiken.' + (j.bijbetaling ? ` Er wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : ''));
+    melding('Opgeslagen. Uw kind kan nu alle vakken gebruiken. Op een apparaat dat al gekoppeld is, komen de nieuwe vakken er vanzelf bij als uw kind de app opnieuw opent.' + (j.bijbetaling ? ` Er wordt eenmalig € ${j.bijbetaling.replace('.', ',')} afgeschreven.` : ''));
     await laad();
   } catch (err) { e.target.disabled = false; melding(err.message, true); }
 }
@@ -769,6 +769,7 @@ async function tekenKoppelNu() {
   // nog niets gekoppeld, of een app (bijvoorbeeld net erbij genomen) zonder gekoppeld apparaat
   const nodig = kinderen.length && apps.length && (!apparaten.length || apps.some(a => !apparaten.some(x => x.omschrijving === APPNAAM[a])));
   toon('#koppelNu', !!nodig); if (!nodig) return;
+  toon('#koppelAl', apparaten.length > 0);   // al een apparaat gekoppeld: de nieuwe vakken komen er vanzelf bij (vakkenbij)
   const sleutel = apps.join() + '|' + kinderen.map(k => k.id).join();
   let l = null; try { l = JSON.parse(sessionStorage.getItem(KOPPEL_KEY) || 'null'); } catch (_) {}
   if (!l || l.tot < Date.now() || l.sleutel !== sleutel) {
