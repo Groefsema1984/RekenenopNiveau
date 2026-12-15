@@ -143,7 +143,7 @@ const t0 = Date.now();
 // --parallel: aantal zinnen tegelijk (versneld inlezen, alleen als de server-grenzen tijdelijk hoger staan).
 const PAUZE = +arg('--pauze', 6500), PARALLEL = Math.max(1, +arg('--parallel', 1));
 async function lees(lijst, grens, wat) {
-  let nieuw = 0, bekend = 0, tekens = 0, mis = 0, vol = false, stop = false, volgende = 0, gedaan = 0;
+  let nieuw = 0, bekend = 0, tekens = 0, mis = 0, opRij = 0, vol = false, stop = false, volgende = 0, gedaan = 0;
   async function werker() {
     while (!stop && volgende < lijst.length) {
       const i = volgende++, x = lijst[i];
@@ -151,7 +151,9 @@ async function lees(lijst, grens, wat) {
       tekens += x.z.length;   // vooraf tellen, zodat parallelle werkers samen niet over de grens gaan
       const t1 = Date.now(); const j = await vraag(x);
       if (j.fout === 'vol') { if (!vol) console.log('Daglimiet van de server bereikt, morgen verder.'); vol = true; stop = true; tekens -= x.z.length; break; }
-      if (!j.url) { tekens -= x.z.length; mis++; if (mis > 25) { console.log('Te veel fouten, gestopt:', j.fout); stop = true; } continue; }
+      // een fout (drukte bij Google, kort serverprobleem): even wachten en door; pas na 25 fouten op rij stoppen
+      if (!j.url) { tekens -= x.z.length; mis++; opRij++; if (opRij > 25) { console.log('Te veel fouten op rij, gestopt:', j.fout); stop = true; } else await new Promise(r => setTimeout(r, Math.min(opRij, 10) * 30000)); continue; }
+      opRij = 0;
       BEKEND.add(sleutel(x.z, x.taal));
       // een zin die al bestond komt binnen een paar honderd ms terug; een nieuwe opname duurt langer: dan even wachten
       if (Date.now() - t1 > 900) { nieuw++; if (PAUZE > 0) await new Promise(r => setTimeout(r, PAUZE)); }
