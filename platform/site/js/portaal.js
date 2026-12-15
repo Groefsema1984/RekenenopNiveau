@@ -705,6 +705,7 @@ const APPARAAT_STAPPEN = {
     'Een laptop kan meestal geen QR-code scannen. Stuur daarom de koppellink naar de laptop, bijvoorbeeld per e-mail of via WhatsApp Web. Gebruik daarvoor hieronder de knop <b>Deel koppellink</b> of <b>Kopieer link</b>.',
     'Klik op de laptop op de link. De app opent in de browser en koppelt meteen.',
     'Handig voor de volgende keer: klik in Chrome of Edge rechts in de adresbalk op het icoon om te installeren en kies <b>Installeren</b>. Of maak een bladwijzer. Op een Chromebook staat de app daarna tussen uw apps.',
+    'Op een Mac: open <b>op-niveau.nl/app</b> in Chrome of Edge en kies <b>Installeren</b>. Werkt u liever in Safari? Open dan de koppellink in Safari en zet een bladwijzer op op-niveau.nl/app. Gebruik niet <b>Voeg toe aan Dock</b>, want dan raakt de koppeling kwijt.',
     'Meer dan één app? Ga terug en klik op de volgende app.']],
 };
 function apparaatGekozen() { try { const a = localStorage.getItem(APPARAAT_KEY); return APPARAAT_STAPPEN[a] ? a : ''; } catch (e) { return ''; } }
