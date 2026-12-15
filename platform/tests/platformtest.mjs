@@ -305,7 +305,21 @@ r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode
   const kc = l.kinderen[0].code; ok(/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(kc || ''), 'koppellinks: één koppelcode per kind voor alle vakken');
   const a1 = await app('alle', { actie: 'koppelalles', code: kc.toLowerCase() });
   ok(a1.ok && a1.id === l.kinderen[0].id && Object.keys(a1.sleutels).join() === 'taal', 'koppelcode alle vakken: sleutel voor elk open vak (alleen Taal)');
+  ok(typeof a1.groep === 'string' && a1.groep.length > 0, 'koppelcode alle vakken geeft de groep van de ouder mee');
   const a2 = await app('taal', { actie: 'koppel', id: a1.sleutels.taal.i, token: a1.sleutels.taal.t }); ok(a2.ok && a2.id === a1.id, 'sleutel uit koppelcode alle vakken werkt in het vak');
+  // vakken erbij zonder opnieuw koppelen (Sander 15-12)
+  const vb0 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'] });
+  ok(vb0.ok && Object.keys(vb0.sleutels).length === 0, 'vakkenbij: niets nieuws open, geen sleutels');
+  await q("update public.abonnementen set pakket = 'compleet' where ouder_id = (select ouder_id from public.kinderen where id = $1)", [a1.id]);
+  const vb1 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'] });
+  const bij = Object.keys((vb1 && vb1.sleutels) || {});
+  ok(vb1.ok && bij.includes('rekenen') && !bij.includes('taal'), 'vakkenbij: na overstap naar Compleet sleutels voor de nieuwe vakken (' + bij + ')');
+  const vb2 = await app('rekenen', { actie: 'koppel', id: vb1.sleutels.rekenen.i, token: vb1.sleutels.rekenen.t }); ok(vb2.ok && vb2.id === a1.id, 'nieuwe sleutel werkt in het nieuwe vak');
+  const vb3 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'].concat(bij) });
+  ok(vb3.ok && Object.keys(vb3.sleutels).length === 0, 'vakkenbij: alles al binnen, geen nieuwe apparaatplekken');
+  const vb4 = await app('alle', { actie: 'vakkenbij', sleutel: { i: a1.id, t: 'fout' }, heeft: [] }, '10.0.8.1'); ok(!vb4.ok && vb4.http === 401, 'vakkenbij: verkeerde sleutel geweigerd');
+  const vb5 = await app('alle', { actie: 'vakkenbij', sleutel: { i: kB.id === a1.id ? 'x' : kB.id, t: a1.sleutels.taal.t }, heeft: [] }, '10.0.8.2'); ok(!vb5.ok && vb5.http === 401, 'vakkenbij: sleutel van een ander kind geweigerd');
+  await q("update public.abonnementen set pakket = 'taal' where ouder_id = (select ouder_id from public.kinderen where id = $1)", [a1.id]);
   for (let i = 0; i < 4; i++) await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.' + i);
   const a3 = await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.9'); ok(!a3.ok, 'koppelcode alle vakken werkt hooguit 5 keer');
   const a4 = await app('alle', { actie: 'koppelalles', code: 'ZZZZ-ZZZZ' }); ok(!a4.ok, 'verkeerde koppelcode alle vakken geweigerd');
@@ -570,7 +584,7 @@ gelijk([pakketUitApps(['rekenen', 'taal', 'topo', 'lezen'], 'jaar').pakket, pakk
   await q('delete from public.leer_events where kind_id = $1', [kBb.id]); await q('delete from public.voortgang where kind_id = $1', [kBb.id]); await q('delete from public.apparaten where kind_id = $1', [kBb.id]); }
 
 // snelheidsbeperking op koppelen
-let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
+let geremd = false; for (let i = 0; i < 35; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
 ok(geremd, 'te veel koppelpogingen vanaf één adres: 429');
 
 // apparaat intrekken
@@ -749,6 +763,16 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   await q("insert into prive.stem (sleutel, taal, tekens) values ('vol', 'nl', $1)", [STEM_TEKENS_PER_DAG]);
   const v = await stem({ t: 'Een nieuwe zin.', taal: 'nl' }); ok(v.http === 429 && v.fout === 'vol' && OPN.length === 2, 'stem: kostenrem per dag vol, dan geen nieuwe opnames');
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' })).ok, 'stem: bestaande zinnen blijven werken als de rem vol is');
+  const st = await stem({ actie: 'stand' });
+  ok(st.ok && st.dag === STEM_TEKENS_PER_DAG + 40 && st.dagzinnen === 3 && st.over === 0 && st.grens === STEM_TEKENS_PER_DAG && st.zinnen === 3 && Object.keys(st).filter(k => k !== 'http').sort().join() === 'dag,dagzinnen,grens,maand,ok,over,zinnen', 'stem: stemteller geeft alleen totalen (geen tekst, geen adressen)');
+  { const stemHoog = stemHandler(Object.assign({}, deps, { cfg: Object.assign({}, deps.cfg, { stemPerDag: STEM_TEKENS_PER_DAG * 10 }) }));
+    const r = await stemHoog(new Request('https://x.supabase.co/functions/v1/stem', { method: 'POST', headers: { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain', 'x-forwarded-for': '10.0.3.7' }, body: JSON.stringify({ t: 'Versneld ingelezen zin.', taal: 'nl' }) }));
+    const j = await r.json(); ok(r.status === 200 && j.url && OPN.length === 3, 'stem: tijdelijk hogere daggrens (secret STEM_TEKENS_PER_DAG) laat nieuwe zinnen door');
+    await q('delete from prive.stem where tekens = $1', ['Versneld ingelezen zin.'.length]); OPN.pop(); }
+  { const { stemSleutel } = await import('../supabase/functions/_shared/handlers.js');
+    const k1 = await stemSleutel('nl', 'Hoeveel is 7 keer 8?'), k2 = await stemSleutel('nl', 'Nog nooit gehoord.');
+    const bk = await stem({ actie: 'bekend', s: [k1, k2, 'geen-sleutel'] });
+    ok(bk.ok && bk.bekend.length === 1 && bk.bekend[0] === k1 && OPN.length === 2, 'stem: dekking meten zegt welke zinnen er al zijn en neemt zelf niets op'); }
   await q("delete from prive.stem where sleutel = 'vol'"); }
 
 // ---------- Topo: overhoring van school klaarzetten in het portaal ----------

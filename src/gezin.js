@@ -84,6 +84,8 @@ async function gezinStart(){
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,demoAcc:!!j.demo,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
+    // demo voor scholen: de proefleerling zit in de groep die op het startscherm is gekozen (?groep=3..8), anders groep 6
+    if(j.demo&&globalThis.OPN_GROEP>=3&&globalThis.OPN_GROEP<=8) S.klas='groep '+globalThis.OPN_GROEP;
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
     if(j.steun) steunVanServer(j.steun);
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}

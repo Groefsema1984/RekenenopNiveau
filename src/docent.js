@@ -1,3 +1,14 @@
+// Niveau ten opzichte van het leerjaar (rekenexpert 14-12): niveau = groep - 2; 5 richting 1F, 6 richting 1S,
+// 7-8 vo-niveau (richting 2F), 9-12 havo/vwo (richting 3F). Boven of onder pas bij een heel niveau verschil.
+// Nooit "heeft 1S gehaald" of "loopt achter": de app oefent, het is geen referentietoets.
+function leerjaarTekst(niv,groep){
+  const n=Math.floor(+niv); if(!(n>=1)) return '';
+  const wat=n<=6?'niveau groep '+(n+2)+(n===5?' (richting 1F)':n===6?' (richting 1S)':''):n<=8?'vo-niveau (richting 2F)':'havo/vwo-niveau (richting 3F)';
+  // alleen bij een gewone groep ("groep 6", "groep 6B") vergelijken met het leerjaar; een plusgroep of gemengde groep ("Plusgroep 1S groep 7-8") niet
+  const m=String(groep||'').trim().match(/^groep\s*([3-8])[a-z]?$/i); let rel='';
+  if(m){ const v=n-(+m[1]-2); rel=v>=1?'boven het leerjaar':v<=-1?'onder het leerjaar':'op het leerjaar'; }
+  return 'Oefent op '+wat+(rel?' · '+rel:'');
+}
 // ===== Docentendashboard: klassenoverzicht, leerlingdetail, hardnekkige fouten, klasinstellingen en export =====
 let DOC={code:'',data:null,klas:''};
 function metStaat(st,f){ const oud=S; S=Object.assign(nieuweStaat(),st); try{ return f() } finally { S=oud } }
@@ -77,6 +88,25 @@ async function masterIn(code,auto){
 // kleine samenvatting van deze leerling, alleen getallen (scholenplatform: klassenoverzicht en kwaliteitsdashboard)
 // directie of intern begeleider (kwaliteitscode): door naar het kwaliteitsdashboard; de code gaat mee voor dit tabblad
 function naarKwaliteit(){ try{ sessionStorage.setItem('opn-kwaliteitscode',DOC.code) }catch(e){} location.href='/kwaliteit/' }
+// ---------- demoklas: een schoolleider ziet de proefleerlingen van de eigen democode terug ----------
+// Link: rekenenopniveau.nl/?demoklas=CODE. De server geeft per proefleerling alleen een nummer en de oefenstand (geen namen).
+// De rijen rekenen we hier uit met dezelfde samenvatting die een pilotleerling naar school stuurt.
+async function docentDemoKlas(code){
+  DOC.demoklasCode=GEZIN_SCHOON(code); try{ history.replaceState(null,'',location.pathname) }catch(e){}
+  try{
+    const j=await api('demoklas',{democode:DOC.demoklasCode},gezinUrl()); serverVersie=0;
+    const oud=S; const L=[]; DOC.demoStaten={};
+    (j.leerlingen||[]).forEach(r=>{ try{
+      S=Object.assign({ld:{},fb:{},week:{},diplomas:{},tijd:0,aantal:0},r.staat||{});
+      DOC.demoStaten['DEMO-'+r.nr]=S;
+      L.push(Object.assign({'Leerling-ID':'DEMO-'+r.nr,'Naam':'Proefleerling '+r.nr,'Klas':'Demoklas','Laatst gezien':S.upd||''},samenvattingRij()));
+    }catch(e){} });
+    S=oud;
+    DOC.code=''; DOC.srv=''; DOC.klas=''; DOC.dossier=null;
+    DOC.data={klassen:['Demoklas'],leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demoklas:true,demoTot:j.tot||0};
+    go('docent');
+  }catch(e){ go('docentLogin'); melding(esc(e.message)) }
+}
 function samenvattingRij(){
   const w=[0,1,2,3].reduce((s,i)=>s+((S.week||{})[weekId(new Date(Date.now()-i*7*864e5))]||0),0);
   return {'Huidig niveau':S.niv||'','Startniveau':S.plaatsing?S.plaatsing.niv:'','Hoogst ontgrendeld':S.max||'','Oefentijd totaal (min)':Math.round((S.tijd||0)/60),
@@ -90,7 +120,7 @@ function docentLokaal(){
     'Getallen %':domB(S.niv,'G'),'Verhoudingen %':domB(S.niv,'V'),'Meten en meetkunde %':domB(S.niv,'M'),'Verbanden %':domB(S.niv,'B'),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas).length};
   DOC.data={klassen:KLASSEN,leerlingen:[r],topfouten:[],klasinst:{},lokaal:true}; DOC.dossier=null; go('docent');
 }
-async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent'); laadDossier() }catch(e){ melding(esc(e.message)) } }
+async function docentVernieuw(){ if(DOC.data&&DOC.data.demoklas) return docentDemoKlas(DOC.demoklasCode); if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent'); laadDossier() }catch(e){ melding(esc(e.message)) } }
 
 const KOLOM=['Getallen %','Verhoudingen %','Meten en meetkunde %','Verbanden %'];
 SCHERMEN.docent=function(){
@@ -102,8 +132,8 @@ SCHERMEN.docent=function(){
   const pb=d.pilot?`<div class="kaart pilotbalk" style="margin:-4px 0 16px"><b>${SCHOOLTHEMAS[SCHOOL]&&SCHOOLTHEMAS[SCHOOL].voorbeeld?'':'Pilot '}${esc(d.pilot.school||'')}</b>${d.pilot.eind?' · tot en met '+esc(d.pilot.eind):''}${d.demo?' · <b>demo met verzonnen leerlingen</b>':''} · Namen staan niet in de app, alleen nummers. ${d.rol==='kwaliteit'?`<button class="knop klein" onclick="naarKwaliteit()">Kwaliteitsdashboard</button>`:`<button class="knop klein" onclick="docCodes()">Codekaartjes</button>`}</div>`:''
   const wd=d.pilot&&d.pilot.wissen_op&&!d.demo?Math.ceil((new Date(d.pilot.wissen_op+'T00:00:00')-Date.now())/864e5):null;
   const wis=wd!==null&&wd<=30?`<div class="kaart pilotbalk" role="status" style="margin:-8px 0 16px;border-left:4px solid #B4570F"><b>Let op: op ${esc(new Date(d.pilot.wissen_op+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long'}))} worden alle gegevens van de school gewist</b>, zoals afgesproken. Wilt u iets bewaren? Download het vóór die datum (per leerling of via de schoolleiding).</div>`:'';
-  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">Toetsresultaten</button>'}<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
-   ${pb}${wis}
+  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop klein" onclick="docWerkbladen()">Werkbladen</button>${d.lokaal&&!d.demo?'':'<button class="knop zacht klein" onclick="docIep()">Toetsresultaten</button>'}${d.demoklas?'':'<button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button>'}<button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
+   ${pb}${wis}${d.demoklas?`<div class="kaart pilotbalk" role="status" style="margin:-4px 0 16px"><b>Demoklas</b> Dit zijn de proefleerlingen die met uw democode hebben geoefend, genummerd op volgorde. ${d.leerlingen.length?'':'Er heeft nog niemand geoefend. Open een vak met de democode, maak een paar opgaven en tik op Vernieuwen.'} Namen staan nooit op de server.</div>`:''}
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
    ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Rekentoets mag automatisch open</label>${d.pilot?`<label style="margin-left:16px"><input type="checkbox" ${inst.nameting?'checked':''} onchange="klasInstZet('${esc(DOC.klas)}','nameting',this.checked)"> Eindmeting open</label>`:''}${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
@@ -111,7 +141,7 @@ SCHERMEN.docent=function(){
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
    <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Toets (LVS)</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Meten en meetkunde','Meten')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
-   ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td><td class="klein">${iepTekst(l.IEP)} ${iepVergelijk(+l['Huidig niveau'],l.IEP)}</td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="14" class="zacht">Nog geen leerlingen.</td></tr>'}
+   ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b>${l['Huidig niveau']?`<br><span class="zacht klein">${leerjaarTekst(l['Huidig niveau'],l.Klas)}</span>`:''}</td><td class="klein">${iepTekst(l.IEP)} ${iepVergelijk(+l['Huidig niveau'],l.IEP)}</td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="14" class="zacht">Nog geen leerlingen.</td></tr>'}
    </tbody></table></div>
    ${dossierHtml()}
    ${d.topmisc&&d.topmisc.length?`<h2 class="sectie">Denkfouten${DOC.klas?' in '+esc(DOC.klas):''}</h2><p class="zacht klein">Fouten gegroepeerd per misconceptie, over alle leerdoelen heen. Begin bij de bovenste: die komt bij de meeste leerlingen voor.</p><div class="kaart tabelwrap"><table><thead><tr><th>Denkfout</th><th>Leerlingen</th><th>Keer</th><th>Waarvan zeker</th><th>Komt voor bij</th><th>Tip voor een mini-instructie</th></tr></thead><tbody>${d.topmisc.map(t=>`<tr><td><b>${esc(t.naam)}</b></td><td>${t.leerlingen}</td><td>${t.keer}</td><td>${t.zeker}</td><td class="klein">${t.leerdoelen.map(x=>esc(LD[x]?LD[x].naam:x)).join('<br>')}</td><td class="klein">${esc(misTip(t.naam))}</td></tr>`).join('')}</tbody></table></div>`:''}
@@ -236,6 +266,8 @@ async function klasInst(klas,vrij){ try{ const j=await api('klasinstelling',{doc
 async function docentLeerling(id){
   let j;
   if(DOC.data.demo){ const l=DOC.data.leerlingen.find(x=>x['Leerling-ID']===id); if(l){ DOC.detail={leerling:{id,naam:l.Naam,klas:l.Klas,code:l.Herstelcode},staat:demoStaat(l),fouten:[],toetsen:[],iep:demoIep(l)}; return go('docentLeerling') } }
+  if(DOC.data.demoklas){ const st=DOC.demoStaten[id], l=DOC.data.leerlingen.find(x=>x['Leerling-ID']===id); if(!st||!l) return;
+    DOC.detail={leerling:{id,naam:l.Naam,klas:l.Klas,code:''},staat:st,fouten:[],iep:[],toetsen:(st.toetsen||[]).map(t=>({'Datum/tijd':t.tijd,'Niveau':t.niveau,'Poging':t.poging,'Totaal %':t.totaal,'Geslaagd':t.geslaagd?'ja':'nee','Terug naar domeinen':(t.terug||[]).map(d=>DOM[d].naam).join(', ')}))}; return go('docentLeerling') }
   if(DOC.data.lokaal) j={leerling:{id:S.id,naam:S.naam,klas:S.klas,code:S.code},staat:S,fouten:[],iep:[],toetsen:S.toetsen.map(t=>({'Datum/tijd':t.tijd,'Niveau':t.niveau,'Poging':t.poging,'Totaal %':t.totaal,'Geslaagd':t.geslaagd?'ja':'nee','Terug naar domeinen':(t.terug||[]).map(d=>DOM[d].naam).join(', ')}))};
   else try{ j=await api('leerling',{docentcode:DOC.code,id}) }catch(e){ melding(esc(e.message)); return }
   DOC.detail=j; go('docentLeerling');
@@ -245,7 +277,7 @@ SCHERMEN.docentLeerling=function(){
   return metStaat(st,()=>{
     const n=S.niv||1; const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(b[1].keer-a[1].keer));
     return `<div class="wrap"><div class="top"><button class="terug" onclick="go('docent')">← Klassenoverzicht</button><h1>${esc(j.leerling.naam)}</h1><span class="chip">${esc(j.leerling.klas)}</span><span class="chip">Niveau ${S.niv||'–'}</span><button class="knop klein" onclick="docWerkbladLeerling()">Werkblad</button><button class="knop zacht klein" onclick="exportLeerling()">JSON</button>${DOC.data&&DOC.data.pilot&&!DOC.data.demo?`<button class="knop zacht klein" onclick="docVervang('${esc(j.leerling.id)}')">Nieuwe code (kaartje kwijt)</button><button class="knop zacht klein" style="color:var(--fout)" onclick="docWis('${esc(j.leerling.id)}')">Gegevens wissen</button>`:''}</div>
-    <p class="zacht">ID ${esc(j.leerling.id)} · herstelcode ${esc(j.leerling.code)} · ${S.aantal||0} opgaven · ${Math.round((S.tijd||0)/60)} minuten · instaptoets: ${S.plaatsing?`Niveau ${S.plaatsing.niv} (${datumKort(S.plaatsing.tijd)})${S.plaatsing.profiel?' · per domein: '+DOMEINEN.map(d=>d.kort+' '+S.plaatsing.profiel[d.id]).join(', '):''}`:'nog niet gemaakt'}</p>
+    <p class="zacht">ID ${esc(j.leerling.id)}${j.leerling.code?' · herstelcode '+esc(j.leerling.code):''} · ${S.aantal||0} opgaven · ${Math.round((S.tijd||0)/60)} minuten · instaptoets: ${S.plaatsing?`Niveau ${S.plaatsing.niv} (${datumKort(S.plaatsing.tijd)})${S.plaatsing.profiel?' · per domein: '+DOMEINEN.map(d=>d.kort+' '+S.plaatsing.profiel[d.id]).join(', '):''}`:'nog niet gemaakt'}</p>
     ${docentExtraHtml()}
     ${voortgangKaartHtml(j)}
     <div class="gotdash docent"><aside class="kaart totaal"><h3 class="kaartkop">Niveau ${n}</h3>${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),nivB(n)+'%')}

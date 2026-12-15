@@ -66,26 +66,54 @@ function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
 // voorlezen: met de stem Aoede (Google, via de server van Op Niveau, zie aoede.js), anders met de Nederlandse stem van het apparaat.
 // Alleen de opgavetekst gaat naar de server, nooit gegevens van de leerling. Elke zin wordt maar één keer opgenomen.
 let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorage.getItem('ron-stem-actief')==='1' }catch(e){ return false } })()};
+// noemer als rangtelwoord: 8 -> achtste, 3 -> derde, 2 -> half/halven
+function breukWoorden(t,n){
+  const T=['','één','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien'];
+  const TT={20:'twintig',30:'dertig',40:'veertig',50:'vijftig',60:'zestig',70:'zeventig',80:'tachtig',90:'negentig',100:'honderd',1000:'duizend'};
+  const N=+n; if(!/^\d+$/.test(n)||!/^\d+$/.test(t)) return t+' gedeeld door '+n;
+  if(N===2) return t==='1'?'een half':t+' halven';
+  let w; if(N<2) return t+' gedeeld door '+n; if(N===3) w='derde'; else if(N===8) w='achtste'; else if(N<20) w=T[N]+'de'; else if(TT[N]) w=TT[N]+'ste'; else if(N<100){ const e=T[N%10].replace('één','een'); w=e+(/e$/.test(e)?'ën':'en')+TT[N-N%10]+'ste' } else return t+' gedeeld door '+n;
+  return (t==='1'?'een':t)+' '+w;
+}
 function voorleesTekst(){
   // Standaard voor alle vakken (onderwijskwaliteit/ronde/VOORLEZEN-STANDAARD.md): wat het kind ziet, één keer, in losse stukjes.
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true);
   // geen plaatjes, invoer, verborgen tekst, eenheid naast het invulvak (staat al in de vraag) of tekst die het kind zelf moet lezen (.zelflezen)
-  kloon.querySelectorAll('svg,input,select,.schat,.schema,#modelpaneel,.cijferpad,#padTerug,.l,.eh,.zelflezen,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
+  // lege invulstap: op de plek van het vakje "hoeveel" zeggen, anders hoort het kind "12 plus is 20" (blinde controle 16, 14-12)
+  kloon.querySelectorAll('.leegstap').forEach(li=>{ const tn=[...li.childNodes].filter(n=>n.nodeType===3); const m=tn.find(n=>n.nodeValue.includes('…'));
+    if(m) m.nodeValue=m.nodeValue.replace(/€\s?…/,' hoeveel euro ').replace('…',' hoeveel '); else { const t=tn[tn.length-1]; if(t) t.nodeValue=t.nodeValue.replace(/\s*$/,' hoeveel ') } });
+  // rekenteken tussen twee plaatjes (blokjes + blokjes) niet los voorlezen
+  kloon.querySelectorAll('.figuur b').forEach(b=>{ if(/^[+−=×:]$/.test(b.textContent.trim())) b.remove() });
+  // afgekorte dagen in een tabel voluit
+  const DAG={ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag',za:'zaterdag',zo:'zondag'};
+  kloon.querySelectorAll('td,th').forEach(c=>{ const k=c.textContent.trim().toLowerCase().replace(/\.$/,''); if(DAG[k]) c.textContent=DAG[k] });
+  kloon.querySelectorAll('svg,.tlijn,.strookschaal,.minknop,input,select,.schat,.schema,#modelpaneel,.cijferpad,#padTerug,.l,.eh,.zelflezen,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(x=>x.replaceWith(' '));
+  // breuken (teller boven, noemer onder) uitspreken als "7 achtste", niet als "78" (kijkboek/thread 16, 14-12); na een heel getal: "2 en 3 vierde"
+  kloon.querySelectorAll('.breuk').forEach(b=>{ const t=(b.querySelector('sup')||{}).textContent, n=(b.querySelector('sub')||{}).textContent;
+    const voor=b.previousSibling&&/\d\s*$/.test(b.previousSibling.textContent||'');
+    if(t==null||n==null) return; b.replaceWith(' '+(voor?'en ':'')+breukWoorden(t.trim(),n.trim())+' ') });
+  // machten in <sup> (na de breuken): 10<sup>?</sup> wordt "10 tot de macht hoeveel", 0,9<sup>t</sup> "0,9 tot de macht t"
+  kloon.querySelectorAll('sup').forEach(x=>{ const e=x.textContent.trim(); x.replaceWith(e==='2'?' kwadraat ':' tot de macht '+(/^[?…]$/.test(e)?'hoeveel':e.replace(/^[−-]/,'min '))+' ') });
   kloon.querySelectorAll('.nr').forEach(x=>{ x.textContent=' '+x.textContent.trim().replace(/[.)]?$/,'. ') });
+  // meerkeuze: eerst zeggen dat er keuzes komen, anders klinkt een keuze als het antwoord (Sander 14-12, weegschaal: "Ze zijn even zwaar")
+  kloon.querySelectorAll('.opties:not(.tegels)').forEach(d=>{ if(d.querySelectorAll('.optie').length>1) d.prepend(' Kies een antwoord. ') });
   // losse stukjes met een pauze: keuzes, koppelvakjes, lijstjes, tabelcellen, knoppen, stappen
-  kloon.querySelectorAll('.optie,.kp,.sabstap,li,td,th,button').forEach(o=>{ const t=o.textContent.replace(/\s+/g,' ').trim(); o.textContent=t?' '+t.replace(/[.?!:]?$/,'. '):' ' });
-  kloon.querySelectorAll('.eyebrow').forEach(e=>e.append('. ')); kloon.querySelectorAll('.bronkop>span').forEach(e=>e.prepend('. '));
+  kloon.querySelectorAll('.optie,.kp,.sabstap,li,td,th,button:not(.term)').forEach(o=>{ const t=o.textContent.replace(/\s+/g,' ').trim(); o.textContent=t?' '+(/[=+−×:]\s*\?$/.test(t)?t+' ':t.replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. ')):' ' });
+  kloon.querySelectorAll('.eyebrow,.bronkop').forEach(e=>e.append('. '));
+  kloon.querySelectorAll('.bronvoet').forEach(e=>{ if(!/[.?!:]\s*$/.test(e.textContent)) e.append('. ') });
+  // na de vraag een pauze, anders plakt de som aan de eerste stap ("52 keer 32 52 keer 30")
+  kloon.querySelectorAll('.vraag').forEach(e=>{ if(!/[.?!:]\s*$/.test(e.textContent)) e.append('. ') }); kloon.querySelectorAll('.bronkop>span').forEach(e=>e.prepend('. '));
   kloon.querySelectorAll('p,div,h2,h3,tr,caption').forEach(e=>e.append(' '));
-  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/×/g,' keer ').replace(/ : /g,' gedeeld door ').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/\s+([.,?!])/g,'$1').replace(/([.?!])(\s*[.?!])+/g,'$1').replace(/\s+/g,' ').trim()
+  return kloon.textContent.replace(/[★☆]{3,5}/g,m=>' '+[...m].filter(c=>c==='★').length+' van de '+[...m].length+' sterren ').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/(\d)\s*([½¼¾⅓⅔⅛])/g,'$1 en $2').replace(/½/g,' een half ').replace(/¼/g,' een kwart ').replace(/¾/g,' driekwart ').replace(/⅓/g,' een derde ').replace(/⅔/g,' twee derde ').replace(/⅛/g,' een achtste ').replace(/(?<!\p{L}\s*)\?(?=\s*[=+−×:<>])/gu,' hoeveel ').replace(/([=+−×:]\s*)\?/g,'$1 hoeveel? ').replace(/€\s?…/g,' hoeveel euro ').replace(/=\s*…/g,'= hoeveel ').replace(/…/g,' ').replace(/€\s?(−?\d{1,3}(?:\.\d{3})+|−?\d+)(?:,(-|\d{1,2}))?/g,(m,e,c)=>{ const ct=c&&c!=='-'?Number(c.padEnd(2,'0')):0; return e==='0'&&ct?' '+ct+' cent ':' '+e+' euro'+(ct?' '+ct:'')+' ' }).replace(/𝍸|(?<=[\s.])\|{1,5}(?=[\s.,]|$)/gu,' ').replace(/\bt\/m\b/g,'tot en met').replace(/\bkm\/u\b/g,'kilometer per uur').replace(/\bm\/s\b/g,'meter per seconde').replace(/\bMbit\/s\b/g,'megabit per seconde').replace(/\bkB\/s\b/g,'kilobyte per seconde').replace(/(?<![\p{L}\d])(mm|cm|dm|m|km)²/gu,(m,e)=>' vierkante '+({mm:'millimeter',cm:'centimeter',dm:'decimeter',m:'meter',km:'kilometer'})[e]+' ').replace(/(?<![\p{L}\d])(mm|cm|dm|m)³/gu,(m,e)=>' kubieke '+({mm:'millimeter',cm:'centimeter',dm:'decimeter',m:'meter'})[e]+' ').replace(/(\d|\))(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,d,mi,e)=>{ const n=[...e].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''); return !mi&&n==='2'?d+' kwadraat ':d+' tot de macht '+(mi?'min ':'')+n+' ' }).replace(/(?<![\d\/.,])(\d{1,3})\s?\/\s?(\d{1,3})(?![\d\/]|,\d)/g,(m,t,n)=>' '+breukWoorden(t,n)+' ').replace(/een half\s+deel/g,'een tweede deel').replace(/(\d)\s*–\s*<?\s*(\d)/g,'$1 tot $2').replace(/\s–\s/g,', ').replace(/–/g,' ').replace(/(\p{L})\s?\/\s?(?=\p{L})/gu,'$1 per ').replace(/→/g,' naar ').replace(/≈/g,' is ongeveer ').replace(/√\s?/g,' de wortel van ').replace(/·/g,', ').replace(/\s?=\s?/g,' is ').replace(/\s?\+\s?/g,' plus ').replace(/\s≤\s/g,' kleiner dan of gelijk aan ').replace(/\s≥\s/g,' groter dan of gelijk aan ').replace(/\s<\s/g,' kleiner dan ').replace(/\s>\s/g,' groter dan ').replace(/°C/g,' graden Celsius').replace(/°/g,' graden').replace(/×/g,' keer ').replace(/(verhouding\s+)(\d+(?:\s*:\s*\d+)+)/g,(m,a,b)=>a+b.replace(/\s*:\s*/g,' staat tot ')).replace(/\s+:\s+(?=[\d(−-]|hoeveel)/g,' gedeeld door ').replace(/\s+:(?=\s+\p{L})/gu,':').replace(/\sof\s:\)/g,' of gedeeld door)').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/³/g,' tot de derde').replace(/\s+([.,?!])/g,'$1').replace(/([.?!])(\s*[.?!])+/g,'$1').replace(/\s+/g,' ').trim()
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
   const t=voorleesTekst(); if(!t) return;
-  // stem Aoede (aoede.js); zinnen die niet lukken leest het apparaat voor
+  // stem Aoede (aoede.js); nooit de computerstem (vaste regel Sander 12-12)
   aoedeLees([{taal:'nl',t}],{tempo:leesTempo(),aoedeTempo:roosTempo(),stem:()=>_stem||besteStem()});
 }
 const STEM_SLEUTEL='ron-stem';

@@ -104,6 +104,7 @@ const FIG = {
 // verhoudingstabel als html-tabel; cellen met null worden een invulvak (data-i volgnummer)
 function vtabelHtml(kop,rijen,invul=false){
   let i=0;
-  const cel=v=>v===null?(invul?`<td><input type="text" inputmode="decimal" class="tvak" data-i="${i++}" autocomplete="off"></td>`:'<td class="leeg">…</td>'):`<td>${typeof v==='number'?nl(v):esc(v)}</td>`;
-  return `<table class="vtab"><tbody>${kop.map((k,r)=>`<tr><th>${esc(k)}</th>${rijen.map(c=>cel(c[r])).join('')}</tr>`).join('')}</tbody></table>`;
+  // in een rij met euro's: geld met twee cijfers achter de komma (7,70 en niet 7,7)
+  const cel=(v,geld)=>v===null?(invul?`<td><input type="text" inputmode="decimal" class="tvak" data-i="${i++}" autocomplete="off"></td>`:'<td class="leeg">…</td>'):`<td>${typeof v==='number'?(geld&&!Number.isInteger(v)?nl(v,2).replace(/,(\d)$/,',$10'):nl(v)):esc(v)}</td>`;
+  return `<table class="vtab"><tbody>${kop.map((k,r)=>`<tr><th>${esc(k)}</th>${rijen.map(c=>cel(c[r],/€|euro/i.test(k))).join('')}</tr>`).join('')}</tbody></table>`;
 }

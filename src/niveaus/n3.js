@@ -152,8 +152,8 @@ L({id:'B3.formule',niv:7,dom:'B',sub:'formules',naam:'Formule met letters invull
 });
 L({id:'B3.tweelijnen',niv:7,dom:'B',sub:'grafieken',naam:'Twee lijnen vergelijken: wanneer even duur?',verwar:['B3.formule'],
   uitleg:'Twee abonnementen zijn even duur waar de lijnen elkaar snijden. Je kunt ook een tabel maken en kijken wanneer de bedragen gelijk zijn.',
-  gen(r){ let a1,b1,a2,b2,x; do{ a1=r.int(0,4)*5; b1=r.int(4,10); b2=r.int(1,b1-2); x=r.int(2,8); a2=a1+(b1-b2)*x }while(a2>60); return {a1,b1,a2,b2,x,c:r.pick(['sportschool','bowlingbaan','klimhal','escaperoom-pas'])} },
-  vraag:v=>`Een ${v.c} heeft twee tarieven. Tarief A: ${eur(v.a1)} inschrijving + ${eur(v.b1)} per bezoek. Tarief B: ${eur(v.a2)} inschrijving + ${eur(v.b2)} per bezoek. Bij hoeveel bezoeken kosten ze evenveel?`,
+  gen(r){ let a1,b1,a2,b2,x; do{ a1=r.int(0,4)*5; b1=r.int(4,10); b2=r.int(1,b1-2); x=r.int(2,8); a2=a1+(b1-b2)*x }while(a2>60); return {a1,b1,a2,b2,x,c:r.pick(['sportschool','bowlingbaan','klimhal','escaperoom'])} },
+  vraag:v=>`Een ${v.c} heeft twee tarieven. Tarief A: ${v.a1?eur(v.a1)+' inschrijving + ':'geen inschrijving, '}${eur(v.b1)} per bezoek. Tarief B: ${eur(v.a2)} inschrijving + ${eur(v.b2)} per bezoek. Bij hoeveel bezoeken kosten ze evenveel?`,
   fig:v=>FIG.grafiek([{punten:[[0,v.a1],[10,v.a1+10*v.b1]],naam:'Tarief A'},{punten:[[0,v.a2],[10,v.a2+10*v.b2]],naam:'Tarief B'}],{xmax:10,xs:1,ymax:Math.ceil(Math.max(v.a1+10*v.b1,v.a2+10*v.b2)/20)*20,ys:20,xl:'aantal bezoeken',yl:'kosten (€)'}),
   antw:v=>v.x,
   stappen:v=>[st(`Verschil inschrijving: ${v.a2} − ${v.a1} = ${v.a2-v.a1}`,v.a2-v.a1),st(`Per bezoek scheelt het ${v.b1} − ${v.b2} = ${v.b1-v.b2}`,v.b1-v.b2),st(`${v.a2-v.a1} : ${v.b1-v.b2} = ${v.x} bezoeken`,v.x)],

@@ -141,7 +141,7 @@ L({id:'B5.helling',niv:9,dom:'B',sub:'grafieken',naam:'Helling uit een grafiek: 
 L({id:'B5.gewogen',niv:9,dom:'B',sub:'statistiek',naam:'Gewogen gemiddelde',rm:true,dec:1,verwar:['B4.frequentie'],
   uitleg:'Bij een gewogen gemiddelde telt het ene cijfer zwaarder dan het andere. Vermenigvuldig elk cijfer met zijn weging, tel op, en deel door de som van de wegingen.',
   gen(r){ let c,w,s,t; do{ c=[r.int(40,90)/10,r.int(40,90)/10,r.int(40,90)/10]; w=[r.pick([1,2]),r.pick([1,2,3]),r.pick([2,3,4])]; s=c.reduce((a,x,i)=>a+x*w[i],0); t=w.reduce((a,b)=>a+b,0) }while(Math.abs(s/t*10-Math.round(s/t*10))>1e-9); return {c,w,s,t,vak:r.pick(CTX.vak)} },
-  vraag:v=>`Voor ${v.vak} heb je deze cijfers:<div class="vtabel">${vtabelHtml(['Toets','Cijfer','Weging'],v.c.map((x,i)=>['Toets '+(i+1),nl(x),v.w[i]+'×']))}</div>Wat is je gemiddelde (op 1 decimaal)?`,
+  vraag:v=>`Voor ${v.vak} heb je deze cijfers:<div class="vtabel">${vtabelHtml(['Toets','Cijfer','Weging'],v.c.map((x,i)=>[(i+1)+'e',nl(x),v.w[i]+'×']))}</div>Wat is je gemiddelde (op 1 decimaal)?`,
   antw:v=>rondaf(v.s/v.t,1),
   stappen:v=>[st(`Cijfer × weging: ${v.c.map((x,i)=>`${nl(x)}×${v.w[i]}`).join(' + ')} = ${nl(v.s)}`,rondaf(v.s,2)),st(`Som van de wegingen: ${v.w.join(' + ')} = ${v.t}`,v.t),st(`${nl(v.s)} : ${v.t} = ${nl(v.s/v.t)}`,rondaf(v.s/v.t,1))],
   fouten:v=>[[rondaf((v.c[0]+v.c[1]+v.c[2])/3,1),'Dat is het gewone gemiddelde. De toetsen tellen niet even zwaar.'],[rondaf(v.s/3,1),'Deel door de som van de wegingen, niet door het aantal toetsen.'],[rondaf(v.s,1),'Deel nog door de som van de wegingen.']],

@@ -1,16 +1,26 @@
-# Stem Aoede 's nachts rustig inlezen (Sander 10-12). Elke nacht om 1:15 (Nederlandse wintertijd) neemt
-# tools/stem-inlezen.mjs maximaal 15.000 tekens aan nieuwe zinnen op, laagste niveaus eerst. Dat gaat van de gewone
+# Stem Aoede 's nachts rustig inlezen (Sander 10-12, 14-12: tot het gratis maximum). Elke nacht om 3:30 (Nederlandse
+# wintertijd, na de herstelrondes van de vakken) neemt tools/stem-inlezen.mjs maximaal 25.000 tekens aan nieuwe zinnen op,
+# in Sanders volgorde: groep 3 alle vakken, groep 4, Taal, Engels, de rest. Dat gaat van de gewone
 # daglimiet van de stemfunctie af (30.000 per dag), dus overdag blijft er genoeg over en het blijft binnen het gratis deel
 # van Google. Wat al gedaan is, onthoudt de cache .stem-bekend.json tussen de nachten.
 name: Stem inlezen
 on:
   schedule:
-    - cron: '15 0 * * *'
+    - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
       max:
         description: 'Maximaal aantal nieuwe tekens'
-        default: '15000'
+        default: '25000'
+      parallel:
+        description: 'Zinnen tegelijk (1 = gratis tempo; hoger alleen bij versneld inlezen)'
+        default: '1'
+      pauze:
+        description: 'Pauze na een nieuwe zin in ms (6500 = gratis tempo)'
+        default: '6500'
+      vakken:
+        description: 'Groene vakken (komma-lijst, alle of geen); leeg = repository-variabele STEM_GROEN'
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -19,7 +29,7 @@ concurrency:
 jobs:
   inlezen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,7 +47,9 @@ jobs:
           key: stem-bekend-${{ github.run_id }}
           restore-keys: stem-bekend-
       - name: Inlezen
-        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '15000' }}"
+        env:
+          STEM_GROEN: ${{ github.event.inputs.vakken || vars.STEM_GROEN || 'geen' }}
+        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '25000' }}" --max-quiz 3000 --parallel "${{ github.event.inputs.parallel || '1' }}" --pauze "${{ github.event.inputs.pauze || '6500' }}"
       - name: Bekende zinnen bewaren
         if: always()
         uses: actions/cache/save@v4

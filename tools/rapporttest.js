@@ -21,7 +21,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.locator('.rapportblad').count()===1 && /Weekrapport groep 5/.test(await p.locator('.rapportblad h1').textContent()),'weekrapport van één groep');
   ok(await p.locator('.rapportblad > .tabelwrap .rtabel tbody tr').count()===26,'weekrapport: rij per leerlingnummer');
   const kd=await p.evaluate(()=>{ const e=document.querySelector('.rkerndoelen'); return e?e.innerText:'' });
-  ok(/Kerndoelen en referentieniveau/.test(kd)&&/PO-10A/.test(kd)&&/Rekenen/.test(kd)&&/Taal/.test(kd),'weekrapport: kerndoelen per vak (Rekenen en Taal)');
+  ok(/Kerndoelen en referentieniveau/.test(kd)&&/RW-PO-10A/.test(kd)&&/NL-PO-/.test(kd)&&/Rekenen/.test(kd)&&/Taal/.test(kd),'weekrapport: kerndoelen per vak (Rekenen en Taal)');
   ok(/op weg naar 1F|1F|1S|2F/.test(kd),'weekrapport: referentieniveau staat erbij');
   ok(!(await p.locator('.rapportblad').textContent()).includes('Groep 5 nr'),'weekrapport zonder namen');
   const actie=await p.locator('.rapportblad .ractie').textContent();

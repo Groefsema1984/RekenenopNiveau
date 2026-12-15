@@ -69,7 +69,7 @@ L({id:'X6.kamp',niv:6,dom:'G',sub:'bewerkingen',naam:'Contextopgave: wat kost he
   gen(r){ const k=r.int(24,32),p=r.int(38,72); return {k,p,t:k*p} },
   vraag:v=>`${kaart95('🏕️ Schoolkamp',[`Het kamp kost in totaal <b>${eur(v.t)}</b>.`,`Er gaan <b>${v.k} kinderen</b> mee.`,'Iedereen betaalt hetzelfde.'])}Hoeveel euro betaalt één kind?`,
   antw:v=>v.p, eenheid:'€',
-  stappen:v=>[st(`Schatten: ${eur(v.t)} : ${v.k} is ongeveer ${eur(Math.round(v.t/v.k/10)*10)}`,Math.round(v.t/v.k/10)*10,'€'),st(`Precies: ${v.k} × ${v.p} = ${v.t}, dus ${eur(v.t)} : ${v.k} = ${eur(v.p)}`,v.p)],
+  stappen:v=>[st(`Schatten: ${eur(v.t)} : ${v.k} is ongeveer ${eur(Math.round(v.t/v.k/10)*10)}`),st(`Precies: ${eur(v.t)} : ${v.k} = ${eur(v.p)}`,v.p),st(`Controle: ${v.k} × ${v.p} = ${v.t}`)],
   fouten:v=>[[v.t-v.k,'Je deed min. Het bedrag moet verdeeld worden.'],[v.p+1,`Controleer: ${v.k} × ${v.p+1} = ${v.k*(v.p+1)}. Dat is te veel.`],[v.p-1,`Controleer: ${v.k} × ${v.p-1} = ${v.k*(v.p-1)}. Dat is te weinig.`]],
   anders:v=>`Probeer: wat is ${v.k} × 50? Is dat te veel of te weinig? Pas je gok aan.`
 });

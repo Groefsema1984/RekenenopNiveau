@@ -54,7 +54,7 @@ FIG.honderdveld=(doel,hint)=>{ const s=30; let o='';
 // digitale klok
 FIG.digitaal=(u,m)=>FIG.wrap(`<rect x="6" y="6" width="188" height="78" rx="12" fill="#1f2430"/>`+`<text x="100" y="60" text-anchor="middle" font-size="40" font-family="monospace" style="fill:#7CFC9A">${String(u).padStart(2,'0')}:${String(m).padStart(2,'0')}</text>`,200,90,'style="max-width:220px"');
 
-const DINGEN=[['appel','appels','🍎'],['peer','peren','🍐'],['bal','ballen','⚽'],['ster','sterren','⭐'],['eendje','eendjes','🐥'],['vis','vissen','🐟']];
+const DINGEN=[['appel','appels','🍎'],['peer','peren','🍐'],['bal','ballen','⚽'],['ster','sterren','⭐'],['kuiken','kuikens','🐥'],['vis','vissen','🐟']];
 
 // ================= NIVEAU 1 (groep 3) =================
 L({id:'G01.erbij10',niv:1,dom:'G',sub:'bewerkingen',naam:'Erbijsommen tot 10 met plaatjes',verwar:['G01.eraf10'],
@@ -83,11 +83,11 @@ L({id:'G01.bus',niv:1,dom:'G',sub:'bewerkingen',naam:'Bussommen: wie stapt er in
   uitleg:'Kijk eerst hoeveel kinderen er al in de bus zitten. Stappen er kinderen in? Dan komen er kinderen bij. Stappen er kinderen uit? Dan gaan er kinderen af.',
   gen(r){ const in_=r.ja(.55); const a=r.int(2,8); const b=in_?r.int(1,Math.min(6,12-a)):r.int(1,a-1); return {a,b,in_} },
   beeld:v=>FIG.bus(v.a,v.in_?v.b:-v.b),
-  beeldVraag:v=>v.in_?`Er stappen kinderen in de bus. Hoeveel kinderen zitten er nu in de bus?`:`Er stappen kinderen uit de bus. Hoeveel kinderen zitten er nu nog in de bus?`,
+  beeldVraag:v=>v.in_?`Er stappen kinderen in de bus. Hoeveel kinderen zitten er nu in de bus?`:`Er stappen kinderen uit de bus. Hoeveel kinderen zitten nog in de bus?`,
   vraag:v=>v.in_?`In de bus zitten ${v.a} kinderen. Er stappen ${v.b} ${v.b===1?'kind':'kinderen'} in. Hoeveel kinderen zitten er nu in de bus?`:`In de bus zitten ${v.a} kinderen. Er ${v.b===1?'stapt 1 kind':'stappen '+v.b+' kinderen'} uit. Hoeveel kinderen zitten er nu in de bus?`,
   antw:v=>v.in_?v.a+v.b:v.a-v.b,
   stappen:v=>[st(`In de bus: ${v.a}`,v.a),st(v.in_?`Er komen ${v.b} bij: ${v.a} + ${v.b} = ${v.a+v.b}`:`Er gaan ${v.b} af: ${v.a} − ${v.b} = ${v.a-v.b}`,v.in_?v.a+v.b:v.a-v.b)],
-  fouten:v=>{ const g=v.in_?v.a+v.b:v.a-v.b; return zonderGelijk(g,[[v.in_?v.a-v.b:v.a+v.b,v.in_?'Instappen betekent: er komen kinderen bij.':'Uitstappen betekent: er gaan kinderen af.'],[v.a,'Dat zaten er al in. Wat gebeurt er bij de halte?'],[v.b,v.in_?'Dat zijn alleen de kinderen die instappen. Tel ook de kinderen in de bus.':'Dat zijn de kinderen die uitstappen. Hoeveel zitten er nog in?'],[g+1,'Bijna. Tel nog eens precies.']]) },
+  fouten:v=>{ const g=v.in_?v.a+v.b:v.a-v.b; return zonderGelijk(g,[[v.in_?v.a-v.b:v.a+v.b,v.in_?'Instappen betekent: er komen kinderen bij.':'Uitstappen betekent: er gaan kinderen af.'],[v.a,'Zoveel zaten er al in. Wat gebeurt er bij de halte?'],[v.b,v.in_?'Dat zijn alleen de kinderen die instappen. Tel ook de kinderen in de bus.':'Dat zijn de kinderen die uitstappen. Hoeveel zitten er nog in?'],[g+1,'Bijna. Tel nog eens precies.']]) },
   anders:v=>`Speel het na met blokjes: zet er ${v.a} neer. ${v.in_?'Leg er '+v.b+' bij.':'Haal er '+v.b+' weg.'} Hoeveel blokjes staan er nu?`
 });
 L({id:'G01.vlek',niv:1,dom:'G',sub:'getalbegrip',naam:'Vleksommen: wat zit onder de vlek?',verwar:['G01.splitsen'],
@@ -127,13 +127,13 @@ L({id:'G01.lijn20',niv:1,dom:'G',sub:'getalbegrip',naam:'De getallenlijn tot 20'
   vraag:v=>`Bij welk getal staat de stip?`,
   fig:v=>FIG.lijn(0,20,1,[{x:v.x,label:'?'}],5),
   antw:v=>v.x,
-  stappen:v=>{ const b=v.x<5?0:v.x<10?5:v.x<15?10:15; return [st(`Het dichtstbijzijnde getal links is ${b}`,b),st(`Tel ${v.x-b} streepje${v.x-b===1?'':'s'} verder: ${v.x}`,v.x)] },
+  stappen:v=>{ const b=v.x<5?0:v.x<10?5:v.x<15?10:15; return [st(`Kijk links. Het dichtst bij staat ${b}`,b),st(`Tel ${v.x-b} streepje${v.x-b===1?'':'s'} verder: ${v.x}`,v.x)] },
   fouten:v=>zonderGelijk(v.x,[[v.x+1,'Je telde het streepje waar je begon ook mee.'],[v.x-1,'Eén streepje te weinig. Tel elk streepje na het getal.'],[20-v.x,'Je telde vanaf de rechterkant. De getallen beginnen links bij 0.']]),
   anders:v=>`Zet je vinger op 0 en tel de streepjes: 1, 2, 3, … tot je bij de stip bent.`
 });
 L({id:'M01.zwaar',niv:1,dom:'M',sub:'eenheden',naam:'Wegen: wat is zwaarder?',
   uitleg:'Op een weegschaal zakt de zware kant naar beneden. De lichte kant gaat omhoog.',
-  gen(r){ const ZWAAR=[['🍉','de meloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🪶','de veer'],['🎈','de ballon']];
+  gen(r){ const ZWAAR=[['🍉','de watermeloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🪶','de veer'],['🎈','de ballon']];
     const z=r.pick(ZWAAR), l=r.pick(LICHT), zl=r.ja(); return {l:zl?z:l,r:zl?l:z,zl,vraagZwaar:r.ja()} },
   vraag:v=>`Kijk naar de weegschaal. Wat is ${v.vraagZwaar?'zwaarder':'lichter'}?`,
   fig:v=>FIG.weegschaal(v.l[0],v.r[0],v.zl),
@@ -151,7 +151,7 @@ L({id:'G02.over10',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus over de 10: eerst 
   vraag:v=>`${v.a} + ${v.b} = ?`,
   antw:v=>v.a+v.b,
   stappen:v=>[st(`Splits ${v.b} in ${10-v.a} en ${v.b-(10-v.a)}`),st(`${v.a} + ${10-v.a} = 10`,10),st(`10 + ${v.b-(10-v.a)} = ${v.a+v.b}`,v.a+v.b)],
-  fouten:v=>zonderGelijk(v.a+v.b,[[v.a+v.b-10,'Je vergat de 10. Eerst 10 vol, dan komt de rest erbij.'],[v.a+v.b+1,'Eén te veel. Splits '+v.b+' in '+(10-v.a)+' en '+(v.b-(10-v.a))+'.'],[v.a+v.b-1,'Eén te weinig. Splits '+v.b+' in '+(10-v.a)+' en '+(v.b-(10-v.a))+'.']]),
+  fouten:v=>zonderGelijk(v.a+v.b,[[v.a+v.b-10,'Je vergat de 10. Eerst 10 vol, dan komt de rest erbij.'],[v.a+v.b+1,'Eén te veel. Eerst 10, dan tel je de rest erbij.'],[v.a+v.b-1,'Eén te weinig. Eerst 10, dan tel je de rest erbij.']]),
   anders:v=>({tekst:`Spring eerst naar 10, dan verder.`,svg:FIG.lijn(0,20,1,[{x:v.a,label:String(v.a)},{x:10,label:'10',k:'b'}],5)})
 });
 L({id:'G02.onder10',niv:2,dom:'G',sub:'bewerkingen',naam:'Min onder de 10: eerst terug naar 10',verwar:['G02.over10'],
@@ -211,7 +211,7 @@ L({id:'M02.digitaal',niv:2,dom:'M',sub:'tijd',naam:'Digitale klok: hele en halve
   gen(r){ return {u:r.int(1,11),m:r.pick([0,30])} },
   vraag:v=>`Hoe laat is het?`,
   fig:v=>FIG.digitaal(v.u,v.m),
-  opties:v=>{ const g=uurTekst(v.u,v.m); return uniekOpties(g,[[v.m===30?'half '+v.u:uurTekst(v.u+1,0),v.m===30?'Half betekent: een half uur vóór het volgende uur. 7:30 is half 8.':'Er staat :00. Dat is precies '+v.u+' uur.'],[uurTekst(v.u,v.m===30?0:30),v.m===30?':30 is niet heel. Het is half.':':00 is niet half. Het is een heel uur.'],[v.m===30?'30 over '+v.u:'half '+v.u,v.m===30?'We zeggen half '+(v.u%12+1)+', niet 30 over '+v.u+'.':'Half '+v.u+' staat op de klok als '+(v.u-1||12)+':30.']]) },
+  opties:v=>{ const g=uurTekst(v.u,v.m); return uniekOpties(g,[[v.m===30?'half '+v.u:uurTekst(v.u+1,0),v.m===30?'Half betekent: een half uur vóór het volgende uur. 7:30 is half 8.':'Er staat :00. Dat is precies '+v.u+' uur.'],[uurTekst(v.u,v.m===30?0:30),v.m===30?':30 is niet heel. Het is half.':':00 is niet half. Het is een heel uur.'],[v.m===30?uurTekst(v.u+1,0):'half '+v.u,v.m===30?'Het is nog geen '+uurTekst(v.u+1,0)+'. :30 is een half uur vóór '+uurTekst(v.u+1,0)+'.':'Half '+v.u+' staat op de klok als '+(v.u-1||12)+':30.']]) },
   anders:v=>({tekst:'Zo ziet dezelfde tijd eruit op een klok met wijzers.',svg:FIG.klok(v.u,v.m)})
 });
 
@@ -220,6 +220,6 @@ LDS.slice(NIEUW_BEELD_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,9) });
 
 // Bestaande leerdoelen van groep 3 en 4 krijgen ook de opbouw van plaatje naar som.
 LD['G01.plusmin'].beeld=v=>v.op==='+'?(v.a<=10&&v.b<=10?FIG.samen(v.a,v.b,v.i):''):FIG.rij(v.a,v.i,v.b);   // te veel plaatjes past niet: dan alleen de som
-LD['G01.plusmin'].beeldVraag=v=>v.op==='+'?`${v.k} heeft ${v.a} ${v.m} en krijgt er ${v.b} bij. Hoeveel ${v.m} zijn het samen?`:`${v.k} had ${v.a} ${v.m}. De doorgestreepte ${v.m} geeft ${v.k} weg. Hoeveel ${v.m} zijn er over?`;
+LD['G01.plusmin'].beeldVraag=v=>v.op==='+'?`${v.k} heeft ${v.a} ${v.m}. ${v.k} krijgt er ${v.b} bij. Hoeveel ${v.m} zijn het samen?`:`${v.k} had ${v.a} ${v.m}. De doorgestreepte ${v.m} geeft ${v.k} weg. Hoeveel ${v.m} zijn er over?`;
 LD['G01.dubbel'].beeld=v=>FIG.samen(v.a,v.b,'🔵');
 LD['G01.dubbel'].beeldVraag=v=>`Hoeveel knikkers zijn het samen?`;

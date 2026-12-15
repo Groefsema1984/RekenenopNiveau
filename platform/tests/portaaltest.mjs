@@ -9,10 +9,12 @@ const SB = 'https://test.supabase.co';
 const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: '', aud: 'authenticated', role: 'authenticated' };
 const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456-789A' };
 const st = { kinderen: [], abonnement: null, toegang: { ok: false }, proefMogelijk: true, verzoeken: [] };
-const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, gratis: !!st.gratis, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '3.95', jaar: '29.00' }, taal: { maand: '3.95', jaar: '29.00' }, combi: { maand: '5.95', jaar: '39.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '3.95', jaar: '29.00' }, geschiedenis: { maand: '3.95', jaar: '29.00' }, topo: { maand: '3.95', jaar: '29.00' }, typen: { maand: '3.95', jaar: '29.00' }, natuur: { maand: '3.95', jaar: '29.00' }, burgerschap: { maand: '3.95', jaar: '29.00' }, compleet: { maand: '7.95', jaar: '49.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '3.95', jaar: '29.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '3.95', jaar: '29.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '3.95', jaar: '29.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '3.95', jaar: '29.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '3.95', jaar: '29.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '3.95', jaar: '29.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], herroepenTot: st.herroepenTot, voorwaarden: '2026-12-01b' });
+const status = () => ({ ok: true, abonnement: st.abonnement, toegang: st.toegang, proefMogelijk: st.proefMogelijk, gratis: !!st.gratis, kinderen: st.kinderen.length, prijzen: { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { rekenen: { maand: '3.95', jaar: '29.00' }, taal: { maand: '3.95', jaar: '29.00' }, combi: { maand: '5.95', jaar: '39.00' }, woordjes: { maand: '1.50', jaar: '12.00' }, engels: { maand: '3.95', jaar: '29.00' }, geschiedenis: { maand: '3.95', jaar: '29.00' }, topo: { maand: '3.95', jaar: '29.00' }, typen: { maand: '3.95', jaar: '29.00' }, natuur: { maand: '3.95', jaar: '29.00' }, burgerschap: { maand: '3.95', jaar: '29.00' }, compleet: { maand: '7.95', jaar: '49.00' } }, extra: { woordjes: { naam: 'Woordjes op Niveau', app: 'woordjes', maand: '1.50', jaar: '12.00' }, engels: { naam: 'Engels op Niveau', app: 'engels', maand: '3.95', jaar: '29.00' }, geschiedenis: { naam: 'Geschiedenis op Niveau', app: 'geschiedenis', maand: '3.95', jaar: '29.00' }, topo: { naam: 'Topo op Niveau', app: 'topo', maand: '3.95', jaar: '29.00' }, typen: { naam: 'Typen op Niveau', app: 'typen', maand: '3.95', jaar: '29.00' }, natuur: { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '3.95', jaar: '29.00' }, burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '3.95', jaar: '29.00' } }, korting: [0, 0.2, 0.3, 0.4], aankopen: { typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 } } }, aankopen: st.aankopen || [], herroepenTot: st.herroepenTot, herroepen: st.herroepen || null, voorwaarden: '2026-12-01b' });
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+const FOTO = process.env.FOTO;   // map voor screenshots (optioneel)
+const page = await browser.newPage({ viewport: { width: 390, height: 900 }, deviceScaleFactor: FOTO ? 2 : 1 });
+const foto = async (naam, sel) => { if (FOTO) await page.locator(sel).screenshot({ path: `${FOTO}/${naam}.png` }); };
 page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
 page.on('dialog', d => d.accept());
 await page.route('https://www.mollie.com/**', r => r.fulfill({ contentType: 'text/html', body: 'Mollie' }));
@@ -36,12 +38,13 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'export') return json({ ok: true, export: { gemaakt: new Date().toISOString(), account: { aangemaakt: '2026-12-04', voorwaarden_akkoord: '2026-12-04', proef_gebruikt: true, mollie_klant: 'cst_test' }, abonnement: st.abonnement, betalingen: [{ bedrag: '0.01', status: 'paid', aangemaakt: '2026-12-04', betaald_op: '2026-12-04' }], kinderen: st.kinderen.map(k => ({ ...k, voortgang: [{ app: 'rekenen', bijgewerkt: '2026-12-04' }], apparaten: [], aantal_antwoorden: 12 })) } });
     if (d.actie === 'kopen') { st.koop = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/koop' }); }
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/test' }); }
-    if (d.actie === 'koppellinks') { st.links = (st.links || 0) + 1; return json({ ok: true, verloopt: Date.now() + 6048e5, kinderen: st.kinderen.filter(k => !d.kind || k.id === d.kind).map(k => ({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links: [{ app: 'rekenen', code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl?koppel=ABCD-EFGH' }, { app: 'taal', code: 'JKMN-PQRS', link: 'https://taal-op-niveau.nl?koppel=JKMN-PQRS' }] })) }); }
+    if (d.actie === 'koppellinks') { st.links = (st.links || 0) + 1; return json({ ok: true, verloopt: Date.now() + 6048e5, kinderen: st.kinderen.filter(k => !d.kind || k.id === d.kind).map(k => ({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links: [{ app: 'rekenen', code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl?koppel=ABCD-EFGH' }, { app: 'taal', code: 'JKMN-PQRS', link: 'https://taal-op-niveau.nl?koppel=JKMN-PQRS' }], code: 'ALLE-VAKN' })) }); }
     if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: st.koppelVerloopt || Date.now() + 9e5 });
     if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, bijnaam: d.bijnaam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
     if (d.actie === 'extra') { st.extraVerzoek = d; st.abonnement.extra = d.aan ? [...new Set((st.abonnement.extra || []).concat(d.module))].sort() : (st.abonnement.extra || []).filter(x => x !== d.module); return json({ ok: true, abonnement: { extra: st.abonnement.extra }, prijs: '1.00' }); }
     if (d.actie === 'apps') { st.appsVerzoek = d; const r = d.apps.includes('rekenen'), t = d.apps.includes('taal'); st.abonnement.pakket = r && t && d.apps.includes('topo') ? 'compleet' : r && t ? 'combi' : r ? 'rekenen' : t ? 'taal' : d.apps[0]; st.abonnement.extra = st.abonnement.pakket === 'compleet' ? [] : d.apps.filter(a => !['rekenen', 'taal'].includes(a) || (st.abonnement.pakket !== 'combi' && a !== st.abonnement.pakket)).filter(a => a !== st.abonnement.pakket).sort(); return json({ ok: true, abonnement: { wijziging: null, betaald_tot: st.abonnement.betaald_tot }, prijs: '1.00' }); }
     if (d.actie === 'termijn') { st.termijnVerzoek = d; st.abonnement.plan = d.plan; return json({ ok: true, abonnement: { plan: d.plan, wijziging: null, betaald_tot: st.abonnement.betaald_tot }, prijs: d.plan === 'jaar' ? '63.00' : '7.20' }); }
+    if (d.actie === 'herroepen') { st.herroepen = { op: new Date().toISOString(), terugbetaald: '0.01' }; st.abonnement.status = 'beeindigd'; st.toegang = { ok: false }; delete st.herroepenTot; return json({ ok: true, terugbetaald: '0.01' }); }
     if (d.actie === 'opzeggen') { st.abonnement.status = 'opgezegd'; return json({ ok: true }); }
     return json({ ok: false, fout: 'onbekend' }, 400);
   }
@@ -114,28 +117,43 @@ try {
   await page.click('#betaalKnop'); await page.waitForSelector('.veldmelding:has-text("vinkje")');
   ok(!(st.acties || []).includes('account_maken'), 'zonder vinkjes geen account en geen betaling');
   await page.check('#bAkkoord'); await page.check('#bDirect');
-  await Promise.all([page.waitForURL(/mollie\.com/), page.click('#betaalKnop')]);
+  // eerst de codes bewaren, dan pas naar iDEAL (na het betalen kan de ouder in een andere browser terugkomen)
+  await page.click('#betaalKnop'); await page.waitForSelector('#codesKaart:not(.verborgen)');
+  ok((await page.textContent('#cKop')).includes('Bewaar eerst') && (await page.textContent('#codesKaart')).includes('andere browser') && (await page.textContent('#cAccount')) === CODES.accountcode && !st.start && await page.isHidden('#inlog'), 'vóór iDEAL: eerst de codes bewaren, nog geen betaling gestart');
+  await foto('codes-1-voor-ideal', '#codesKaart');
+  ok(await page.isDisabled('#cVerder') && (await page.textContent('#cVerder')).includes('iDEAL') && (await page.textContent('#cBestand')).includes('Download'), 'downloadknop; pas naar iDEAL als de codes bewaard zijn');
+  await page.check('#cBewaard');
+  await Promise.all([page.waitForURL(/mollie\.com/), page.click('#cVerder')]);
   ok(st.zonderInlog && st.inlog && st.inlog.password === 'ABCDEFGHJKMNPQRS' && !/@voorbeeld/.test(st.inlog.email), 'account gemaakt en ingelogd met de accountcode (geen e-mailadres)');
   ok(st.kinderen.length === 2 && st.kinderen[0].bijnaam === 'Mila' && st.kinderen[1].groep === 'groep 3' && !st.rechtstreeks, 'kinderen toegevoegd via de server');
   ok(st.start && JSON.stringify(st.start.extra) === '["woordjes"]' && st.start.plan === 'jaar' && st.start.pakket === 'taal' && st.start.akkoord === '2026-12-01b' && st.start.directStarten === true && !('bedrag' in st.start), 'start: pakket, plan, extra en akkoord (geen bedrag)');
+  // iDEAL nog niet gedaan: geen voorbeeldvakken bij het kind (leek alsof Rekenen en Taal al gekozen waren)
+  await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#kinderen .kaart');
+  const zonderAbo = await page.$$eval('#kinderen > .kaart', l => l.map(x => x.textContent));
+  const tim = zonderAbo.find(t => t.includes('Tim')) || '';
+  ok(tim.includes('Nog geen vakken open') && !tim.includes('Rekenen op Niveau:') && !tim.includes('Taal op Niveau:') && zonderAbo.some(t => t.includes('Mila') && t.includes('Rekenen op Niveau:')), 'zonder abonnement: geen voorbeeldvakken (wel vakken waarin al geoefend is)');
+  await foto('kind-zonder-abonnement', '#kinderen > .kaart:has-text("Tim")');
   // stap 3: terug van Mollie: eerst de codes, dan per kind een koppellink
   st.abonnement = { pakket: 'combi', plan: 'jaar', status: 'proef', bedrag: '63.00', proef_eind: new Date(Date.now() + 7 * 864e5).toISOString(), betaald_tot: new Date(Date.now() + 7 * 864e5).toISOString() };
   st.toegang = { ok: true, status: 'proef' }; st.proefMogelijk = false;
   await page.goto('http://127.0.0.1:8766/account.html?betaling=terug');
-  await page.waitForSelector('#codesKaart:not(.verborgen)');
-  ok((await page.textContent('#cAccount')) === CODES.accountcode && (await page.textContent('#cReserve')) === CODES.reservecode && await page.isHidden('#portaal'), 'terug van iDEAL: eerst de codes');
-  ok((await page.textContent('#cBestand')).includes('Download') && await page.isDisabled('#cVerder'), 'downloadknop; pas verder als de codes bewaard zijn');
-  await page.check('#cBewaard'); await page.click('#cVerder');
   await page.waitForSelector('#koppelNu:not(.verborgen) .koppelblok');
+  ok(await page.isHidden('#codesKaart'), 'terug van iDEAL: codes niet nog een keer, meteen koppelen');
   ok(await page.evaluate(() => !localStorage.getItem('opniveau-nieuw')), 'codes daarna niet meer in de browser');
-  const blokken = await page.$$eval('#koppelLijst [data-deel]', b => b.map(x => x.dataset.deel));
-  ok(blokken.length === 2 && blokken[0].includes('koppel.html#n=Mila') && blokken[0].includes('rekenen=') && blokken[0].includes('taal='), 'per kind één koppellink met alle apps');
+  const lijst = await page.textContent('#koppelLijst');
+  ok((await page.$$('#koppelLijst [data-deel], #koppelLijst [data-kopieer]')).length === 0 && (await page.$$('#koppelLijst .koppelcode')).length === 2 && lijst.includes('ALLE-VAKN') && lijst.includes('Laptop of computer'), 'per kind QR-code of koppelcode, geen link om te delen');
   ok((await page.$$('#koppelLijst .qr svg')).length === 2, 'per kind een QR-code');
   ok((await page.textContent('#koppelLijst')).includes('Op welk apparaat') && !(await page.textContent('#koppelLijst')).includes('camera van de iPad'), 'koppelen: eerst het apparaat kiezen, QR-tekst niet alleen voor de iPad');
   await page.click('#koppelLijst label:has(input.apparaatKies[value=android])');
   ok((await page.textContent('#koppelLijst .apparaatStappen')).includes('Toevoegen aan startscherm'), 'Android gekozen: stappen voor het startscherm');
   await page.click('#koppelLijst label:has(input.apparaatKies[value=ios])');
   ok((await page.textContent('#koppelLijst .apparaatStappen')).includes('Zet op beginscherm') && await page.evaluate(() => localStorage.getItem('opniveau-apparaat')) === 'ios', 'iPad gekozen: stappen voor het beginscherm, keuze onthouden');
+  ok(!(await page.textContent('#koppelLijst .apparaatStappen')).includes('Meer dan één app'), 'iPad: geen verouderde stap per app (één QR koppelt alle vakken)');
+  await page.click('#koppelLijst label:has(input.apparaatKies[value=dit])');
+  const dit = await page.textContent('#koppelLijst .apparaatStappen');
+  ok(dit.includes('op-niveau.nl/app') && dit.includes('Ik heb een koppelcode') && dit.includes('Zet op beginscherm') && (await page.textContent('#koppelLijst')).includes('Kies dan hierboven Dit apparaat'), 'Dit apparaat: beginscherm en dan koppelcode typen');
+  await foto('koppelen-dit-apparaat', '#koppelNu');
+  await page.click('#koppelLijst label:has(input.apparaatKies[value=ios])');
   await page.click('[data-link="k0"]'); await page.waitForSelector('.koppelHier[data-kind="k0"] .koppelblok');
   ok(true, 'bij het kind: knop "Koppel iPad of laptop" maakt een nieuwe link');
   // alles gekoppeld: geen koppelkaart meer; een app erbij (Topo): koppelkaart weer, met nieuwe links
@@ -149,11 +167,29 @@ try {
   st.apparaten = []; delete st.abonnement.extra; await page.reload(); await page.waitForSelector('#kinderen .kaart');
   // proefweek: opzeggen (week afmaken) groot bovenaan, herroepen kleiner eronder met uitleg
   st.herroepenTot = new Date(Date.now() + 14 * 864e5).toISOString(); await page.reload(); await page.waitForSelector('.stopkeuze #opzeggen');
-  ok((await page.textContent('.stopkeuze')).includes('daarna niets betalen') && (await page.textContent('#abonnement')).includes('Meteen stoppen en geld terug'), 'proefweek: Opzeggen bovenaan, herroepen apart');
-  await page.click('summary:has-text("Meteen stoppen en geld terug")'); await page.click('#herroepen'); await page.waitForSelector('dialog.vraag');
+  ok((await page.textContent('.stopkeuze')).includes('daarna niets betalen') && (await page.textContent('#abonnement')).includes('Overeenkomst herroepen'), 'proefweek: Opzeggen bovenaan, herroepen apart');
+  ok(await page.isVisible('#herroepVak #herroepen') && (await page.textContent('#herroepVak')).includes('bedenktijd tot en met'), 'herroepknop zichtbaar zonder uitklappen, met einddatum bedenktijd (EU-herroepingsfunctie)');
+  await foto('1-herroepknop', '#herroepVak'); await page.click('#herroepen'); await page.waitForSelector('dialog.vraag');
   ok((await page.textContent('dialog.vraag')).includes('stopt vandaag') && (await page.textContent('dialog.vraag')).includes('gratis week afmaken'), 'herroepen: bevestiging zegt dat het vandaag stopt en wijst op opzeggen');
   await page.click('#vraagNee'); ok(!(st.acties || []).includes('herroepen') && !(await page.$('dialog.vraag')), 'herroepen: "Nee, terug" doet niets');
+  await page.click('#herroepen'); await page.waitForSelector('dialog.vraag'); await foto('2-bevestigen', 'dialog.vraag');
+  ok(await page.isVisible('#vraagJa') && (await page.textContent('#vraagJa')).includes('Bevestig herroepen'), 'bevestigingsstap: knop "Bevestig herroepen"');
+  await page.click('#vraagJa'); await page.waitForSelector('#herroepBewijs');
+  await foto('3-ontvangstbewijs', '#herroepBewijs');
+  const bw = await page.textContent('#herroepBewijs');
+  ok((st.acties || []).includes('herroepen') && bw.includes('Bevestiging van herroepen') && bw.includes('€ 0,01') && /account …[A-Z2-9]{4}\b/.test(bw) && !bw.includes(CODES.accountcode) && /\d{1,2}:\d{2}/.test(bw) && await page.isVisible('#bewijsPrint'), 'na herroepen: ontvangstbewijs met tijd en bedrag, om af te drukken');
+  // later terugkomen: het bewijs komt van de server en blijft staan; als bestand te bewaren
+  await page.reload(); await page.waitForSelector('#herroepBewijs');
+  const bw2 = await page.textContent('#herroepBewijs');
+  ok(bw2.includes('€ 0,01') && bw2.includes('zolang uw account bestaat') && bw2.includes('verdwijnt'), 'na herladen: ontvangstbewijs staat er nog, met de zin over account wissen');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#bewijsBestand')]);
+  ok(dl.suggestedFilename() === 'op-niveau-herroepen.html', 'Bewaar als bestand: html-bestand met het bewijs');
+  st.abonnement.status = 'proef'; st.toegang = { ok: true };
   delete st.herroepenTot;
+  // nieuw abonnement na een herroeping: het oude bewijs staat ingeklapt
+  await page.reload(); await page.waitForSelector('details#herroepBewijs');
+  ok(!(await page.$eval('details#herroepBewijs', d => d.open)), 'nieuw abonnement: oud bewijs ingeklapt');
+  delete st.herroepen; await page.reload(); await page.waitForSelector('#abonnement h2');
   // gegevens: leesbaar overzicht in plaats van een ruw bestand
   await page.click('summary:has-text("bekijk welke gegevens")'); await page.click('#export'); await page.waitForSelector('#gegevensOverzicht');
   ok((await page.textContent('#gegevensOverzicht')).includes('Mila') && (await page.textContent('#gegevensOverzicht')).includes('niet bewaard') && await page.isVisible('#gegevensPrint'), 'gegevens: leesbaar overzicht met pdf-knop');
@@ -198,6 +234,16 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(st.appsVerzoek.apps.join() === 'taal' && !(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'naar één vak: alleen Taal');
   await page.click('summary:has-text("Ander pakket")');
   ok(await page.isDisabled('#appsOpslaan') && await page.isChecked('.wKeuze[value=taal]'), 'alleen Taal aangevinkt, niets veranderd');
+  // afschrijving onderweg (Sander 15-12): wijzigen staat dicht, maar naar Compleet kan wel
+  { const bewaar = JSON.parse(JSON.stringify(st.abonnement));
+    st.abonnement = Object.assign({}, bewaar, { pakket: 'taal', extra: [], plan: 'maand', status: 'actief', bedrag: '3.95', betaald_tot: new Date().toISOString(), wijziging: null });
+    await page.reload(); await page.waitForSelector('#abonnement .rij');
+    const tk = await page.textContent('#abonnement');
+    ok(tk.includes('is onderweg') && tk.includes('Naar Compleet kan wel meteen') && !(await page.$('#appsOpslaan')) && !(await page.$('#termijnKnop')), 'onderweg: alleen de knop naar Compleet, geen andere wijzigingen');
+    await Promise.all([naStatus(), page.click('#naarCompleet')]); await page.waitForSelector('#abonnement .rij b:has-text("Compleet")');
+    ok(['rekenen', 'taal', 'topo'].every(a => st.appsVerzoek.apps.includes(a)), 'onderweg naar Compleet: alle vakken naar de server');
+    ok(!(await page.$('#naarCompleet')), 'al Compleet: geen knop meer');
+    st.abonnement = bewaar; await page.reload(); await page.waitForSelector('#abonnement .rij'); }
   // overstappen naar maand
 
   await page.click('summary:has-text("Overstappen naar maandbetaling")'); await page.click('#termijnKnop');
@@ -264,6 +310,26 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(abTekst.includes('Gratis account') && abTekst.includes('geen einddatum') && !abTekst.includes('€') && !abTekst.includes('opzeggen'), 'gratis account: geen bedragen, wijzigen of opzeggen');
   await page.click('#kindNieuwKnop');
   ok(await page.isHidden('#kPrijs'), 'gratis account: kind toevoegen zonder prijsmelding');
+  // ---------- terug van iDEAL in een andere browser (bank-app → Safari): nog niet ingelogd, uitleg om in te loggen ----------
+  { const p3 = await browser.newPage({ viewport: { width: 390, height: 900 }, deviceScaleFactor: FOTO ? 2 : 1 });
+    p3.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina (andere browser): ' + e.message); });
+    await p3.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{}};` }));
+    await p3.route(SB + '/**', r => r.fulfill({ status: 401, contentType: 'application/json', body: '{}' }));
+    await p3.goto('http://127.0.0.1:8766/account.html?betaling=terug'); await p3.waitForSelector('#inlog:not(.verborgen)');
+    ok(await p3.isVisible('#terugVanIdeal') && (await p3.textContent('#terugVanIdeal')).includes('accountcode') && await p3.isVisible('#acode'), 'andere browser na iDEAL: uitleg "log in met de accountcode" boven het inlogveld');
+    if (FOTO) await p3.locator('#inlog').screenshot({ path: `${FOTO}/codes-2-andere-browser.png` });
+    await p3.goto('http://127.0.0.1:8766/account.html'); await p3.waitForSelector('#inlog:not(.verborgen)');
+    ok(await p3.isHidden('#terugVanIdeal'), 'gewoon inloggen: geen iDEAL-uitleg');
+    await p3.close(); }
+  // aangemeld vanuit de Facebook- of Instagram-browser: tip om eerst Safari of Chrome te openen
+  { const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 [FBAN/FBIOS;FBAV/450.0]' });
+    const p4 = await ctx.newPage();
+    await p4.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{}};` }));
+    await p4.route(SB + '/**', r => r.fulfill({ status: 401, contentType: 'application/json', body: '{}' }));
+    await p4.goto('http://127.0.0.1:8766/account.html?aanmelden=1'); await p4.waitForSelector('#inlog:not(.verborgen)');
+    ok(await p4.isVisible('#inAppBrowser') && (await p4.textContent('#inAppBrowser')).includes('Safari'), 'Facebook-browser: tip om Safari of Chrome te openen');
+    await ctx.close(); }
+  ok(await page.isHidden('#inAppBrowser'), 'gewone browser: geen tip');
   // ---------- de site zoals hij live staat (OPNIVEAU.toon): Compleet of één vak (Sander 9-12) ----------
   const p2 = await browser.newPage({ viewport: { width: 390, height: 900 } });
   p2.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina (toon): ' + e.message); });

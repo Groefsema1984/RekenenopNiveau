@@ -44,6 +44,13 @@ ok(Math.abs(r.tot - +plusDagen(NU, DEMO_DAGEN)) < 5000, 'democode is 30 dagen ge
 const rij = (await q('select * from prive.democodes'))[0];
 ok(rij.code_hash === await sha256(normaliseerKoppelcode(r.democode)) && !JSON.stringify(rij).includes(r.democode.replace('-', '')), 'alleen de hash van de code staat in de database');
 
+// demopagina: code nakijken zonder te koppelen
+const c1 = await app('rekenen', { actie: 'democheck', code: r.democode.toLowerCase() }, '10.6.6.6');
+ok(c1.ok && c1.geldig === true && c1.dagen === DEMO_DAGEN, 'democheck: geldige code, 30 dagen');
+ok((await q('select gebruikt from prive.democodes'))[0].gebruikt === 0, 'democheck telt niet als koppeling');
+const c2 = await app('rekenen', { actie: 'democheck', code: 'ABCD-EFGH' }, '10.6.6.6');
+ok(c2.ok && c2.geldig === false, 'democheck: onbekende code is niet geldig');
+
 // koppelen in verschillende apps en op meerdere apparaten, vanaf één school-IP
 const vakken = ['rekenen', 'taal', 'topo', 'typen', 'engels', 'lezen', 'geschiedenis', 'natuur', 'verkeer', 'burgerschap'];
 const tokensApp = [];
@@ -59,8 +66,19 @@ ok((await q('select count(distinct kind_id)::int n from public.apparaten'))[0].n
 
 // oefenen: sync werkt met het apparaattoken
 const t0 = tokensApp[0];
-const s = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staat: { niv: 3, upd: Date.now() } });
+const s = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staat: { niv: 3, upd: Date.now(), fb: { 'G01-a': { ld: 'G01', gegeven: 'mijn eigen tekst', keer: 2 } } } });
 ok(s.ok && s.toegang.ok, 'oefenen met de democode wordt opgeslagen zolang de code geldig is');
+
+// demoklas: met de democode ziet de schoolleider de proefleerlingen terug, genummerd en zonder namen
+{
+  const dk = await app('rekenen', { actie: 'demoklas', democode: r.democode });
+  ok(dk.ok && dk.klas === 'Demoklas' && dk.leerlingen.length === 1 && dk.leerlingen[0].nr === 1 && dk.leerlingen[0].staat.niv === 3, 'demoklas toont de proefleerling die oefende, met nummer');
+  ok(!/"naam"|"id"|token|code_hash|ouder/.test(JSON.stringify(dk.leerlingen)), 'demoklas geeft geen namen, tokens of accountgegevens');
+  ok(dk.leerlingen[0].staat.fb && dk.leerlingen[0].staat.fb['G01-a'].keer === 2 && !/mijn eigen tekst/.test(JSON.stringify(dk)), 'demoklas laat getypte antwoorden weg, de telling blijft');
+  const dt = await app('taal', { actie: 'demoklas', democode: r.democode });
+  ok(dt.ok && dt.leerlingen.length === 0, 'demoklas per vak: in Taal nog niets geoefend');
+  const fout = await app('rekenen', { actie: 'demoklas', democode: 'ABCD-EFGH' }, '10.6.6.6');
+  ok(!fout.ok && fout.http === 404, 'onbekende democode geeft geen demoklas'); }
 
 // lijst in beheer: geen codes, wel omschrijving en teller
 const l = await ouder('b2', { actie: 'beheer_democodes' });
@@ -83,10 +101,18 @@ ok(l22.codes.every(c => c.stap.tekst === 'Dag 21: afspraak voorstellen'), 'dag 2
 ok(!JSON.stringify(l22).includes(r.democode) && !JSON.stringify(l22).includes(leeg.democode), 'ook met opvolgen staat de code nergens in de lijst');
 NU = new Date();
 
+// een oude koppellink (codes al gebruikt) is geen raadpoging: 11 vakken x 3 keer openen geeft geen rem, wel een duidelijke melding
+{ const kid = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Papa', 'groep 6') returning id", [gewoon]))[0].id;
+  await q("insert into prive.koppelcodes(hash, kind_id, app, verloopt, gebruikt) values ($1, $2, 'rekenen', now() + interval '7 days', now())", [await sha256('KLMNPQRS'), kid]);
+  let rem = 0, melding = '';
+  for (let i = 0; i < 33; i++) { const k = await app('rekenen', { actie: 'koppel', code: 'KLMN-PQRS' }, '10.8.8.8'); if (k.http === 429) rem++; else melding = k.fout || ''; }
+  ok(rem === 0 && /al gebruikt/.test(melding), 'gebruikte koppelcode: geen rem, wel "al gebruikt" (' + melding + ')');
+  await q("delete from prive.koppelcodes where kind_id = $1", [kid]); await q('delete from public.kinderen where id = $1', [kid]); }
+
 // foute codes tellen wel voor de rem
 let geremd = false;
-for (let i = 0; i < 12; i++) { const k = await app('rekenen', { actie: 'koppel', code: 'ZZZZ-ZZZZ' }, '10.7.7.7'); if (k.http === 429) { geremd = true; break; } }
-ok(geremd, 'na 10 foute codes van één IP: even wachten');
+for (let i = 0; i < 35; i++) { const k = await app('rekenen', { actie: 'koppel', code: 'ZZZZ-ZZZZ' }, '10.7.7.7'); if (k.http === 429) { geremd = true; break; } }
+ok(geremd, 'na 30 foute codes van één IP: even wachten');
 
 // na 30 dagen: code werkt niet meer, toegang dicht, en bij de volgende beheeractie wordt alles gewist
 NU = plusDagen(new Date(), DEMO_DAGEN + 1);
@@ -94,6 +120,8 @@ const s2 = await app('rekenen', { actie: 'sync2', id: t0.id, code: t0.code, staa
 ok(s2.ok && s2.toegang && s2.toegang.ok === false, 'na 30 dagen is de toegang dicht (geen coulance)');
 const k2 = await appF(new Request('https://x.supabase.co/functions/v1/app?app=rekenen', { method: 'POST', headers: { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain', 'x-forwarded-for': '10.3.3.3' }, body: JSON.stringify({ actie: 'koppel', code: r.democode }) }));
 ok(!(await k2.json()).ok, 'verlopen democode koppelt niet meer');
+ok(!(await app('rekenen', { actie: 'demoklas', democode: r.democode }, '10.5.5.5')).ok, 'verlopen democode geeft geen demoklas meer');
+ok((await app('rekenen', { actie: 'democheck', code: r.democode }, '10.6.6.7')).geldig === false, 'democheck: verlopen code is niet geldig');
 const l2 = await ouder('b2', { actie: 'beheer_democodes' });
 ok(l2.ok && l2.gewist === 2 && l2.codes.length === 0, 'verlopen democodes zijn gewist');
 ok((await q('select count(*)::int n from public.kinderen'))[0].n === 0 && (await q('select count(*)::int n from public.voortgang'))[0].n === 0 && (await q('select count(*)::int n from auth.users where id not in ($1,$2)', [S, gewoon]))[0].n === 0, 'proefleerlingen, voortgang en demo-account zijn weg');

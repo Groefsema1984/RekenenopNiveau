@@ -33,7 +33,7 @@ L({id:'G4.kommakeerkomma',niv:8,dom:'G',sub:'komma',naam:'Kommagetal keer kommag
   gen(r){ return {kg:r.int(11,39)/10,p:r.int(12,49)/10,w:r.pick(['appels','mandarijnen','druiven','tomaten','kersen'])} },
   vraag:v=>`Op de markt kosten ${v.w} ${eur(v.p)} per kilo. Je koopt ${nl(v.kg)} kg. Wat betaal je?`,
   antw:v=>rondaf(v.kg*v.p,2), eenheid:'€',
-  stappen:v=>[st(`Zonder komma's: ${Math.round(v.kg*10)} × ${Math.round(v.p*10)} = ${Math.round(v.kg*10)*Math.round(v.p*10)}`,Math.round(v.kg*10)*Math.round(v.p*10)),st(`Twee cijfers achter de komma: ${nl(rondaf(v.kg*v.p,2))}`,rondaf(v.kg*v.p,2)),st(`Schatting: ${Math.round(v.kg)} × ${Math.round(v.p)} ≈ ${Math.round(v.kg)*Math.round(v.p)}, dat past.`)],
+  stappen:v=>[st(`Zonder komma's: ${Math.round(v.kg*10)} × ${Math.round(v.p*10)} = ${Math.round(v.kg*10)*Math.round(v.p*10)}`,Math.round(v.kg*10)*Math.round(v.p*10)),st(`Twee cijfers achter de komma: ${eur(rondaf(v.kg*v.p,2),true).slice(2)}`,rondaf(v.kg*v.p,2)),st(`Schatting: ${Math.round(v.kg)} × ${Math.round(v.p)} ≈ ${Math.round(v.kg)*Math.round(v.p)}, dat past.`)],
   fouten:v=>[[rondaf(v.kg*v.p*10,2),'De komma staat verkeerd. Schat eerst ongeveer.'],[rondaf(v.kg*v.p/10,2),'De komma staat verkeerd. Schat eerst ongeveer.'],[rondaf(Math.floor(v.kg)*v.p+(v.kg%1),2),'Je moet de hele kilo\'s én het stuk achter de komma met de prijs vermenigvuldigen.']],
   anders:v=>`Splits: ${Math.floor(v.kg)} kg kost ${Math.floor(v.kg)} × ${eur(v.p)} = ${eur(Math.floor(v.kg)*v.p)}. En ${nl(rondaf(v.kg%1,1))} kg kost ${nl(rondaf(v.kg%1,1))} × ${eur(v.p)} = ${eur(rondaf((v.kg%1)*v.p,2))}. Samen ${eur(rondaf(v.kg*v.p,2))}.`
 });
@@ -159,6 +159,15 @@ const mini=d=>`<svg viewBox="0 0 120 100" class="mini"><path d="M10 5 V95 H115" 
 L({id:'B4.grafiekverhaal',niv:8,dom:'B',sub:'grafieken',naam:'Grafiek bij een verhaal kiezen',
   uitleg:'Kijk naar de vorm: stijgt de grafiek, daalt hij, of loopt hij horizontaal? Gaat het steeds sneller (steiler) of steeds langzamer (vlakker)?',
   gen(r){ return {} },
-  koppel:(v,r)=>{ const v4=r.shuffle([['De temperatuur van een kop thee die afkoelt',VORMEN.langzamer],['Je spaargeld als je elke week hetzelfde bedrag erbij doet',VORMEN.stijgt],['Het aantal views van een filmpje dat viraal gaat',VORMEN.sneller],['Een kaars die gelijkmatig opbrandt (lengte)',VORMEN.daalt],['Afstand bij fietsen naar school met een rood stoplicht onderweg',VORMEN.stoppen],['De hoogte van een bal die je omhoog gooit',VORMEN.bergop]]).slice(0,4); return {vraag:'Koppel elk verhaal aan de grafiek die erbij past. (Horizontaal: de tijd.)',paren:v4.map(x=>[x[0],mini(x[1])])} },
+  // [verhaal, vorm, waarom] (ronde 7: meer verhalen per vorm, en per verhaal de reden)
+  koppel:(v,r)=>{ const S={
+      stijgt:[['Je spaargeld als je elke week hetzelfde bedrag erbij doet','Er komt elke week evenveel bij: een rechte lijn omhoog.'],['Een emmer die je vult met een kraan die steeds even hard loopt','Elke seconde komt er evenveel water bij: recht omhoog.'],['De afstand die een trein aflegt met steeds dezelfde snelheid','Zelfde snelheid: elke minuut evenveel kilometer erbij.']],
+      daalt:[['Een kaars die gelijkmatig opbrandt (lengte)','De kaars wordt elk uur evenveel korter: een rechte lijn omlaag.'],['Het water in een bad dat leegloopt, steeds even snel','Er gaat elke minuut evenveel uit: recht omlaag.'],['Het tegoed op een ov-kaart als je elke dag dezelfde rit maakt','Elke dag gaat er hetzelfde bedrag af: recht omlaag.']],
+      sneller:[['Het aantal views van een filmpje dat viraal gaat','Steeds meer mensen delen het, dus het gaat steeds sneller: de lijn wordt steiler.'],['Een sneeuwbal die van een berg rolt en steeds groter wordt','Hoe groter hij is, hoe sneller hij groeit: steeds steiler.']],
+      langzamer:[['De temperatuur van een kop thee die afkoelt','Eerst koelt de thee snel af, daarna steeds langzamer: de lijn wordt vlakker.'],['De temperatuur van soep in een pan die je van het vuur haalt','Eerst koelt de soep snel af, daarna steeds langzamer: steeds vlakker.']],
+      stoppen:[['Afstand bij fietsen naar school met een rood stoplicht onderweg','Bij het stoplicht sta je stil: de afstand blijft even gelijk, dus de lijn is even horizontaal.'],['Een wandeling met halverwege een pauze op een bankje','Tijdens de pauze kom je niet verder: even een horizontaal stuk.']],
+      bergop:[['De hoogte van een bal die je omhoog gooit','De bal gaat eerst omhoog en valt dan weer naar beneden.'],['De hoogte van een karretje in een achtbaan over één heuvel','Eerst omhoog naar de top, daarna weer omlaag.']]};
+    const vormen=r.shuffle(Object.keys(S)).slice(0,4), v4=vormen.map(k=>{ const [t,w]=r.pick(S[k]); return [t,mini(VORMEN[k]),w] });
+    return {vraag:'Koppel elk verhaal aan de grafiek die erbij past. (Horizontaal: de tijd.)',paren:v4} },
   anders:v=>`Lees elk verhaal en vraag jezelf af: wordt het meer of minder? Gaat het steeds sneller (de lijn wordt steiler) of steeds langzamer (de lijn wordt vlakker)? Staat het even stil (horizontaal)?`
 });
