@@ -307,6 +307,19 @@ r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode
   ok(a1.ok && a1.id === l.kinderen[0].id && Object.keys(a1.sleutels).join() === 'taal', 'koppelcode alle vakken: sleutel voor elk open vak (alleen Taal)');
   ok(typeof a1.groep === 'string' && a1.groep.length > 0, 'koppelcode alle vakken geeft de groep van de ouder mee');
   const a2 = await app('taal', { actie: 'koppel', id: a1.sleutels.taal.i, token: a1.sleutels.taal.t }); ok(a2.ok && a2.id === a1.id, 'sleutel uit koppelcode alle vakken werkt in het vak');
+  // vakken erbij zonder opnieuw koppelen (Sander 15-12)
+  const vb0 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'] });
+  ok(vb0.ok && Object.keys(vb0.sleutels).length === 0, 'vakkenbij: niets nieuws open, geen sleutels');
+  await q("update public.abonnementen set pakket = 'compleet' where ouder_id = (select ouder_id from public.kinderen where id = $1)", [a1.id]);
+  const vb1 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'] });
+  const bij = Object.keys((vb1 && vb1.sleutels) || {});
+  ok(vb1.ok && bij.includes('rekenen') && !bij.includes('taal'), 'vakkenbij: na overstap naar Compleet sleutels voor de nieuwe vakken (' + bij + ')');
+  const vb2 = await app('rekenen', { actie: 'koppel', id: vb1.sleutels.rekenen.i, token: vb1.sleutels.rekenen.t }); ok(vb2.ok && vb2.id === a1.id, 'nieuwe sleutel werkt in het nieuwe vak');
+  const vb3 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'].concat(bij) });
+  ok(vb3.ok && Object.keys(vb3.sleutels).length === 0, 'vakkenbij: alles al binnen, geen nieuwe apparaatplekken');
+  const vb4 = await app('alle', { actie: 'vakkenbij', sleutel: { i: a1.id, t: 'fout' }, heeft: [] }, '10.0.8.1'); ok(!vb4.ok && vb4.http === 401, 'vakkenbij: verkeerde sleutel geweigerd');
+  const vb5 = await app('alle', { actie: 'vakkenbij', sleutel: { i: kB.id === a1.id ? 'x' : kB.id, t: a1.sleutels.taal.t }, heeft: [] }, '10.0.8.2'); ok(!vb5.ok && vb5.http === 401, 'vakkenbij: sleutel van een ander kind geweigerd');
+  await q("update public.abonnementen set pakket = 'taal' where ouder_id = (select ouder_id from public.kinderen where id = $1)", [a1.id]);
   for (let i = 0; i < 4; i++) await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.' + i);
   const a3 = await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.9'); ok(!a3.ok, 'koppelcode alle vakken werkt hooguit 5 keer');
   const a4 = await app('alle', { actie: 'koppelalles', code: 'ZZZZ-ZZZZ' }); ok(!a4.ok, 'verkeerde koppelcode alle vakken geweigerd');
