@@ -479,12 +479,13 @@ function tekenKinderen() {
   el.innerHTML = kinderen.map(k => {
     // apps van het abonnement, plus apps waarin het kind al eerder oefende
     const inAbo = appsVan(st.abonnement), gekocht = (st.aankopen || []).map(x => x.app);
-    const getoond = Object.keys(APPNAAM).filter(a => (inAbo.length ? inAbo : ['rekenen', 'taal']).includes(a) || gekocht.includes(a) || voortgang.some(x => x.kind_id === k.id && x.app === a));
+    // zonder abonnement geen voorbeeldvakken tonen: dat leek alsof er al iets gekozen was
+    const getoond = Object.keys(APPNAAM).filter(a => inAbo.includes(a) || gekocht.includes(a) || voortgang.some(x => x.kind_id === k.id && x.app === a));
     const apps = getoond.map(a => {
       const v = voortgang.find(x => x.kind_id === k.id && x.app === a);
       return `<p class="klein"><b>${APPNAAM[a]}:</b> ${esc(samenvatting(v && v.staat, a, v && v.vak))}${v ? ' · laatst ' + datum(v.bijgewerkt) : ''}
         ${a === 'typen' && st.typenVanaf && !gekocht.includes(a) ? `<span class="zacht">Gaat open op ${datum(st.typenVanaf)}, na de bedenktijd.</span>` : ''}</p>`;
-    }).join('');
+    }).join('') || '<p class="klein zacht">Nog geen vakken open. Kies bij <b>Abonnement</b> een pakket.</p>';
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
       ${st.toegang.ok || gekocht.length ? `<button class="knop klein" data-link="${esc(k.id)}">Koppel een apparaat</button>` : ''}<button class="knop zacht klein" data-bewerk="${esc(k.id)}">Wijzigen</button><button class="knop zacht klein" data-wis="${esc(k.id)}">Verwijderen</button></div>
@@ -702,7 +703,7 @@ function koppelBlok(k) {
   return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
     <p class="klein m0 mt"><b>Tablet of telefoon:</b> scan deze QR-code met de camera van het apparaat van ${esc(k.bijnaam)}.</p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
     ${k.code ? `<p class="klein m0"><b>Laptop of computer:</b> ga naar op-niveau.nl/app, klik rechtsboven op <b>Koppelen</b> en typ deze code: <b class="koppelcode">${esc(k.code)}</b> <span class="zacht">(geldt voor alle vakken, 7 dagen)</span></p>` : ''}
-    <p class="klein zacht m0">Scan de QR-code niet met uw eigen telefoon. Anders wordt uw telefoon gekoppeld.</p></div></div>`;
+    <p class="klein zacht m0">Scan de QR-code niet met uw eigen telefoon. Anders wordt uw telefoon gekoppeld. Oefent uw kind op dit apparaat? Kies dan hierboven <b>Dit apparaat</b>.</p></div></div>`;
 }
 // welk apparaat gebruikt het kind? Per apparaat de stappen om te koppelen en de app op het beginscherm te zetten
 const APPARAAT_KEY = 'opniveau-apparaat';
@@ -713,18 +714,21 @@ const APPARAAT_STAPPEN = {
     'Pak de iPad of iPhone van uw kind. Open de <b>Camera</b> en richt die op de QR-code hieronder. Tik op de gele link die verschijnt.',
     `De app opent in Safari. Tik op het knopje met de streepjes ${MENU_IOS} links naast het webadres en kies <b>Deel</b>. Ziet u meteen het icoon om te delen (een vierkantje met een pijl omhoog)? Tik daar dan op.`,
     'Scrol omlaag en kies <b>Zet op beginscherm</b>. Tik daarna op <b>Voeg toe</b>.',
-    'Open de app met het nieuwe icoon op het beginscherm. De app koppelt dan vanzelf. Uw kind hoeft niets te typen.',
-    'Meer dan één app? Ga terug naar Safari, tik op de volgende app en doe stap 2 tot en met 4 opnieuw.']],
+    'Open de app met het nieuwe icoon op het beginscherm. De app koppelt dan vanzelf alle vakken. Uw kind hoeft niets te typen.']],
   android: ['Android', [
     'Pak de tablet of telefoon van uw kind. Open de <b>Camera</b> (of Google Lens) en richt die op de QR-code hieronder. Tik op de link die verschijnt.',
-    'De app opent in Chrome en koppelt meteen.',
-    'Zet de app op het startscherm: tik rechtsboven op het menu <b>⋮</b> en kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>. Tik daarna op <b>Installeren</b> of <b>Toevoegen</b>.',
-    'Meer dan één app? Ga terug, tik op de volgende app en doe stap 3 opnieuw.']],
+    'De app opent in Chrome en koppelt meteen alle vakken.',
+    'Zet de app op het startscherm: tik rechtsboven op het menu <b>⋮</b> en kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>. Tik daarna op <b>Installeren</b> of <b>Toevoegen</b>.']],
   laptop: ['Laptop of Chromebook', [
     'Ga op de laptop of computer van uw kind naar <b>op-niveau.nl/app</b>.',
     'Klik rechtsboven op <b>Koppelen</b> en kies <b>Ik heb een koppelcode</b>.',
     'Typ de koppelcode die hieronder bij uw kind staat en klik op <b>Koppel</b>. Alle vakken staan dan open.',
     'Handig voor de volgende keer: klik in Chrome of Edge rechts in de adresbalk op het icoon om te installeren en kies <b>Installeren</b>. Of maak een bladwijzer. Op een Mac in Safari: gebruik een bladwijzer en niet <b>Voeg toe aan Dock</b>, want dan raakt de koppeling kwijt.']],
+  dit: ['Dit apparaat', [
+    'Oefent uw kind op het apparaat waarop u nu dit portaal ziet? Schrijf dan de koppelcode over die hieronder bij uw kind staat.',
+    'Open een nieuw tabblad en ga naar <b>op-niveau.nl/app</b>.',
+    `Zet de app op het beginscherm. Op een iPad of iPhone: tik op het knopje met de streepjes ${MENU_IOS}, kies <b>Deel</b> en dan <b>Zet op beginscherm</b>. Op Android: tik op <b>⋮</b> en kies <b>Toevoegen aan startscherm</b>. Op een computer is een bladwijzer genoeg.`,
+    'Open de app met het nieuwe icoon. Tik rechtsboven op <b>Koppelen</b>, kies <b>Ik heb een koppelcode</b>, typ de code en tik op <b>Koppel</b>. Alle vakken staan dan open.']],
 };
 function apparaatGekozen() { try { const a = localStorage.getItem(APPARAAT_KEY); return APPARAAT_STAPPEN[a] ? a : ''; } catch (e) { return ''; } }
 // Staat de Op Niveau-app in de winkel (adres in OP_NIVEAU_WINKELS, js/sociaal.js)? Dan eerst de app, het beginscherm als tweede keuze.
