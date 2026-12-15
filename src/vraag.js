@@ -114,7 +114,10 @@ function maakItem(ldId,opt={}){
     const kand=[alle.filter(i=>!elders(i)),alle.filter(i=>!eerder(i)),alle.filter(i=>!lekt(i)),alle].find(k=>k.length);
     const midden=kand.filter(i=>i<it.stappen.length-1);
     it.leeg = (midden.length&&it.r.f()<.7)?it.r.pick(midden):kand[kand.length-1];
-    it.verbergNa = lekt(it.leeg); // lukt het niet: stappen na de lege stap pas na het nakijken tonen
+    // ook verbergen als een latere stap het eindantwoord van de vraag toont (verklapper op scherm en in de stem)
+    const eind=it.stappen.length?it.stappen[it.stappen.length-1][1]:null;
+    const eindLekt=it.leeg<it.stappen.length-1&&typeof eind==='number'&&eind!==it.stappen[it.leeg][1]&&it.stappen.slice(it.leeg+1).some(t=>waardeIn(eind,t[0]));
+    it.verbergNa = lekt(it.leeg)||eindLekt; // stappen na de lege stap pas na het nakijken tonen
   }
   if(vorm==='volgorde'){ it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab'){ it.sab=ld.sab(v); if(typeof it.sab.juist==='number') it.antw=it.sab.juist } // sab kan eigen getallen hebben (enkelLenen): foutenlijst en toets tonen dan het goede antwoord
