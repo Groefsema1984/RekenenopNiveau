@@ -15,13 +15,13 @@ on:
         description: 'Typ LIVE om door te gaan'
         required: true
       stem_per_dag:
-        description: 'Tijdelijke stemgrens in tekens per 24 uur (0 = gewone gratis grens van 30000)'
+        description: 'Stemgrens in tekens per 24 uur (leeg = laten zoals hij staat, 0 = gewone gratis grens van 30000)'
         required: false
-        default: '0'
+        default: ''
       stem_per_uur:
-        description: 'Tijdelijke grens nieuwe zinnen per uur per adres (0 = gewone grens van 600)'
+        description: 'Grens nieuwe zinnen per uur per adres (leeg = laten zoals hij staat, 0 = gewone grens van 600)'
         required: false
-        default: '0'
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -79,14 +79,16 @@ jobs:
           APP_BURGERSCHAP_URL: ${{ vars.APP_BURGERSCHAP_URL || 'https://burgerschapopniveau.nl' }}
           APP_LEZEN_URL: ${{ vars.APP_LEZEN_URL || 'https://op-niveau.nl/begrijpend-lezen/' }}
           TOEGESTANE_ORIGINS: ${{ vars.TOEGESTANE_ORIGINS || 'https://taalenrekenenopniveau.nl,https://www.taalenrekenenopniveau.nl,https://rekenenopniveau.nl,https://www.rekenenopniveau.nl,https://taal-op-niveau.nl,https://www.taal-op-niveau.nl,https://engelsopniveau.nl,https://www.engelsopniveau.nl,https://geschiedenisopniveau.nl,https://www.geschiedenisopniveau.nl,https://topoopniveau.nl,https://www.topoopniveau.nl,https://typenopniveau.nl,https://www.typenopniveau.nl,https://verkeeropniveau.nl,https://www.verkeeropniveau.nl,https://burgerschapopniveau.nl,https://www.burgerschapopniveau.nl,https://natuurentechniekopniveau.nl,https://www.natuurentechniekopniveau.nl,https://woordjesopniveau.nl,https://www.woordjesopniveau.nl,https://op-niveau.nl,https://www.op-niveau.nl,https://groefsema1984.github.io' }}
-          STEM_TEKENS_PER_DAG: ${{ github.event.inputs.stem_per_dag || '0' }}
-          STEM_ZINNEN_PER_UUR: ${{ github.event.inputs.stem_per_uur || '0' }}
+          STEM_TEKENS_PER_DAG: ${{ github.event.inputs.stem_per_dag }}
+          STEM_ZINNEN_PER_UUR: ${{ github.event.inputs.stem_per_uur }}
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           paren=("EMAIL_HASH_SLEUTEL=$EMAIL_HASH_SLEUTEL" "SITE_URL=$SITE_URL" "APP_REKENEN_URL=$APP_REKENEN_URL" "APP_TAAL_URL=$APP_TAAL_URL" "APP_WOORDJES_URL=$APP_WOORDJES_URL" "APP_ENGELS_URL=$APP_ENGELS_URL" "APP_GESCHIEDENIS_URL=$APP_GESCHIEDENIS_URL" "APP_TOPO_URL=$APP_TOPO_URL" "APP_VERKEER_URL=$APP_VERKEER_URL" "APP_TYPEN_URL=$APP_TYPEN_URL" "APP_NATUUR_URL=$APP_NATUUR_URL" "APP_BURGERSCHAP_URL=$APP_BURGERSCHAP_URL" "APP_LEZEN_URL=$APP_LEZEN_URL" "WOORDJES_MODEL=$WOORDJES_MODEL" "TOEGESTANE_ORIGINS=$TOEGESTANE_ORIGINS")
-          # stemgrens: 0 = de gewone gratis grens uit de code (30000 tekens per 24 uur, 600 zinnen per uur); alleen tijdelijk ophogen voor versneld inlezen
+          # stemgrens: leeg = laten staan, 0 = de gewone gratis grens uit de code (30000 tekens per 24 uur, 600 zinnen per uur); alleen tijdelijk ophogen voor versneld inlezen
           case "$STEM_TEKENS_PER_DAG$STEM_ZINNEN_PER_UUR" in *[!0-9]*) echo "::error::stemgrens moet een getal zijn"; exit 1;; esac
-          paren+=("STEM_TEKENS_PER_DAG=$STEM_TEKENS_PER_DAG" "STEM_ZINNEN_PER_UUR=$STEM_ZINNEN_PER_UUR")
+          # leeg = niet aanraken: een gewone uitrol zet een tijdelijk hogere grens dus niet per ongeluk terug
+          if [ -n "$STEM_TEKENS_PER_DAG" ]; then paren+=("STEM_TEKENS_PER_DAG=$STEM_TEKENS_PER_DAG"); fi
+          if [ -n "$STEM_ZINNEN_PER_UUR" ]; then paren+=("STEM_ZINNEN_PER_UUR=$STEM_ZINNEN_PER_UUR"); fi
           # zonder Mollie-sleutel kan de rest al klaarstaan; betalen werkt pas als de sleutel er is
           if [ -n "$MOLLIE_API_KEY" ]; then paren+=("MOLLIE_API_KEY=$MOLLIE_API_KEY"); else echo "::warning::MOLLIE_API_KEY ontbreekt nog: betalen werkt pas na het invullen en opnieuw uitrollen"; fi
           # zonder Anthropic-sleutel werkt Woordjes op Niveau gewoon, alleen leest de app foto's dan in de browser (minder nauwkeurig)
