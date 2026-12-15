@@ -6,7 +6,7 @@
 // nieuwe zinnen gaan van de gewone daglimiet af (STEM_TEKENS_PER_DAG), dus het blijft binnen het gratis deel van Google.
 // Volgorde: groep 3 alle vakken, groep 4 alle vakken, Taal en Begrijpend Lezen, Engels, de rest (zie FASE_VAK). Stopt bij MAX_TEKENS nieuwe tekens
 // per nacht, of eerder als de server "vol" zegt. Er gaat alleen opgavetekst naar de server, niets over kinderen.
-//   node tools/stem-inlezen.mjs [--max 15000] [--droog]
+//   node tools/stem-inlezen.mjs [--max 25000] [--droog] [--dump zinnen.json]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -41,6 +41,11 @@ const VAKKEN = (process.env.STEM_VAKKEN ? JSON.parse(process.env.STEM_VAKKEN) : 
   { naam: 'Typen', lijst: 'https://typenopniveau.nl/stem-zinnen.json' },
   // Begrijpend Lezen: alles heeft al een vaste opname (tools/bl-stem in doorsturen-op-niveau, thread 6), dus niet hier.
 ]);
+// Alleen vakken die thread 16 na de dubbele check en de nameting definitief groen meldt (Sander 14-12): STEM_GROEN is een
+// komma-lijst met vaknamen (repository-variabele of invoer 'vakken'). Leeg of 'geen' = niets inlezen. 'alle' = alles.
+const GROEN = String(process.env.STEM_GROEN ?? 'alle').split(',').map(s => s.trim()).filter(Boolean);
+if (!GROEN.length || GROEN.includes('geen')) { console.log('Geen vak definitief groen (STEM_GROEN leeg): niets ingelezen.'); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, 'Geen vak definitief groen: niets ingelezen.\n'); process.exit(0); }
+if (!GROEN.includes('alle')) { const voor = VAKKEN.map(v => v.naam); VAKKEN.splice(0, VAKKEN.length, ...VAKKEN.filter(v => GROEN.includes(v.naam))); console.log('Groen en dus in te lezen:', VAKKEN.map(v => v.naam).join(', ') || '(geen)', '| overgeslagen:', voor.filter(n => !GROEN.includes(n)).join(', ')); }
 const PER_NIV = [120, 50, 30];   // opgaven per leerdoel voor niveau 1-4, 5-8, 9-12; lage niveaus: kleine getallen, dus veel vaker dezelfde zin
 
 async function zinnenVan(browser, vak) {
@@ -125,6 +130,8 @@ alle.forEach(x => { x.ronde = fase(x); });
 alle.sort((a, b) => a.ronde - b.ronde || a.groep - b.groep || a.vak.localeCompare(b.vak) || b.n - a.n || a.z.length - b.z.length);
 { const per = {}; for (const x of alle) per[x.vak] = (per[x.vak] || 0) + x.z.length; console.log('Tekens per vak:', Object.entries(per).map(([v, t]) => `${v} ${t}`).join(', '));
   const pf = [0, 0, 0, 0, 0]; for (const x of alle) pf[x.ronde] += x.z.length; console.log('Tekens per fase (groep 3, groep 4, Taal/BL, Engels, rest):', pf.join(', ')); }
+if (arg('--dump')) { fs.writeFileSync(arg('--dump'), JSON.stringify(alle.map(({ z, taal, vak, niv, groep, n }) => ({ z, taal, vak, niv, groep, n })))); console.log('Alle zinnen geschreven naar ' + arg('--dump')); }   // voor de voorleescheck
+if (arg('--dump')) { fs.writeFileSync(arg('--dump'), JSON.stringify(alle.map(({ z, taal, vak, niv, groep, n }) => ({ z, taal, vak, niv, groep, n })))); console.log('Alle zinnen geschreven naar ' + arg('--dump')); }   // voor de voorleescheck
 const totaal = alle.length; alle = alle.filter(x => !BEKEND.has(sleutel(x.z, x.taal)));
 console.log(`Samen ${totaal} zinnen, waarvan ${totaal - alle.length} al eerder gedaan. Grens deze nacht: ${MAX_TEKENS} nieuwe tekens.`);
 { let t = 0; const per = {}; for (const x of alle) { if (t + x.z.length > MAX_TEKENS) break; t += x.z.length; per['groep ' + x.groep] = (per['groep ' + x.groep] || 0) + 1; }
@@ -132,23 +139,27 @@ console.log(`Samen ${totaal} zinnen, waarvan ${totaal - alle.length} al eerder g
 if (DROOG) process.exit(0);
 
 const t0 = Date.now();
+// --pauze: wachttijd na een nieuwe opname (gratis: 6500 ms, zo blijft het onder 600 nieuwe zinnen per uur per netwerk).
+// --parallel: aantal zinnen tegelijk (versneld inlezen, alleen als de server-grenzen tijdelijk hoger staan).
+const PAUZE = +arg('--pauze', 6500), PARALLEL = Math.max(1, +arg('--parallel', 1));
 async function lees(lijst, grens, wat) {
-  let nieuw = 0, bekend = 0, tekens = 0, mis = 0, vol = false;
-  for (let i = 0; i < lijst.length; i++) {
-    const x = lijst[i];
-    if (tekens + x.z.length > grens) { console.log(`${wat}: grens voor deze nacht bereikt.`); break; }
-    const t1 = Date.now(); const j = await vraag(x);
-    if (j.fout === 'vol') { console.log('Daglimiet van de server bereikt, morgen verder.'); vol = true; break; }
-    if (j.url) BEKEND.add(sleutel(x.z, x.taal));
-    if (!j.url) { mis++; if (mis > 25) { console.log('Te veel fouten, gestopt:', j.fout); break; } continue; }
-    // Voorzichtig tellen: elke zin die we nog niet kenden telt mee voor de grens, ook als de server hem al had
-    // (bijvoorbeeld omdat een kind hem overdag liet voorlezen). Zo blijft er overdag altijd genoeg over voor de kinderen.
-    tekens += x.z.length;
-    // een zin die al bestond komt binnen een paar honderd ms terug; een nieuwe opname duurt langer: dan even wachten
-    if (Date.now() - t1 > 900) { nieuw++; await new Promise(r => setTimeout(r, 6500)); }   // max ~550 nieuwe per uur per netwerk
-    else bekend++;
-    if (i % 500 === 0) { bewaar(); console.log(`… ${wat} ${i}/${lijst.length} (niveau ${x.niv}), nieuw ${nieuw}, al aanwezig ${bekend}`); }
+  let nieuw = 0, bekend = 0, tekens = 0, mis = 0, vol = false, stop = false, volgende = 0, gedaan = 0;
+  async function werker() {
+    while (!stop && volgende < lijst.length) {
+      const i = volgende++, x = lijst[i];
+      if (tekens + x.z.length > grens) { if (!stop) console.log(`${wat}: grens voor deze run bereikt.`); stop = true; break; }
+      tekens += x.z.length;   // vooraf tellen, zodat parallelle werkers samen niet over de grens gaan
+      const t1 = Date.now(); const j = await vraag(x);
+      if (j.fout === 'vol') { if (!vol) console.log('Daglimiet van de server bereikt, morgen verder.'); vol = true; stop = true; tekens -= x.z.length; break; }
+      if (!j.url) { tekens -= x.z.length; mis++; if (mis > 25) { console.log('Te veel fouten, gestopt:', j.fout); stop = true; } continue; }
+      BEKEND.add(sleutel(x.z, x.taal));
+      // een zin die al bestond komt binnen een paar honderd ms terug; een nieuwe opname duurt langer: dan even wachten
+      if (Date.now() - t1 > 900) { nieuw++; if (PAUZE > 0) await new Promise(r => setTimeout(r, PAUZE)); }
+      else bekend++;
+      if (++gedaan % 500 === 0) { bewaar(); console.log(`… ${wat} ${gedaan}/${lijst.length} (groep ${x.groep}), nieuw ${nieuw}, al aanwezig ${bekend}, ${tekens} tekens`); }
+    }
   }
+  await Promise.all(Array.from({ length: PARALLEL }, werker));
   bewaar();
   return { nieuw, bekend, tekens, mis, vol, nogTe: Math.max(0, lijst.length - nieuw - bekend) };
 }

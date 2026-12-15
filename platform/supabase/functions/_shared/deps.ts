@@ -121,6 +121,8 @@ export function maakDeps() {
       webhookUrl: supabaseUrl + '/functions/v1/mollie-webhook',
       appRekenen: env('APP_REKENEN_URL'),
       appTaal: env('APP_TAAL_URL'),
+      stemPerDag: +(Deno.env.get('STEM_TEKENS_PER_DAG') || 0),   // 0 = gratis grens uit handlers.js
+      stemPerUur: +(Deno.env.get('STEM_ZINNEN_PER_UUR') || 0),
       appWoordjes: Deno.env.get('APP_WOORDJES_URL') || 'https://groefsema1984.github.io/WoordjesopNiveau/',
       appEngels: Deno.env.get('APP_ENGELS_URL') || 'https://engelsopniveau.nl',
       appGeschiedenis: Deno.env.get('APP_GESCHIEDENIS_URL') || 'https://geschiedenisopniveau.nl',
