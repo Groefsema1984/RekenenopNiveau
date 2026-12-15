@@ -115,6 +115,15 @@ export function maakDeps() {
       });
       if (!r.ok) throw new Error('Postmark ' + r.status);
     },
+    // gewone mail (stroom 'outbound'), bijv. een aanvraag voor een kennismaking naar info@op-niveau.nl
+    async stuurBericht({ naar, onderwerp, tekst, antwoordAan }: { naar: string; onderwerp: string; tekst: string; antwoordAan?: string }) {
+      const r = await fetch('https://api.postmarkapp.com/email', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Postmark-Server-Token': env('POSTMARK_TOKEN') },
+        body: JSON.stringify({ From: 'Op Niveau <info@op-niveau.nl>', ReplyTo: antwoordAan || 'info@op-niveau.nl', To: naar, Subject: onderwerp, TextBody: tekst, MessageStream: 'outbound', TrackOpens: false, TrackLinks: 'None' }),
+      });
+      if (!r.ok) throw new Error('Postmark ' + r.status);
+    },
     cfg: {
       site,
       functiesUrl: supabaseUrl + '/functions/v1',

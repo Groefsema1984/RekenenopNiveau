@@ -131,6 +131,8 @@ export function ouderHandler(deps) {
     if (d.actie === 'account_maken') return accountMaken(deps, req);
     if (d.actie === 'herstel') return herstel(deps, req, d);
     // cadeau kopen kan zonder account; de koper houdt een geheim in zijn browser om de code later weer op te halen
+    // scholen: aanvraag voor een kennismaking, gaat als mail naar info@op-niveau.nl en wordt nergens bewaard
+    if (d.actie === 'kennismaking') return kennismaking(deps, req, d);
     if (d.actie === 'cadeau_kopen') return cadeauKopen(deps, req, d, terugSite(req, deps.cfg));
     if (d.actie === 'cadeau_ophalen') return cadeauOphalen(deps, req, d);
     if (d.actie === 'cadeau_herroepen') return cadeauHerroepen(deps, req, d);
@@ -781,6 +783,31 @@ async function cadeauOphalen(deps, req, d) {
   // teruggedraaid: het ontvangstbewijs blijft op te vragen met dezelfde link
   if (c.status === 'herroepen') { const r = (await q("select tijd from public.logboek where soort = 'cadeau_herroepen' and details->>'cadeau' = $1 order by tijd desc limit 1", [String(c.id)]))[0]; uit.herroepen = { op: r ? new Date(r.tijd).toISOString() : null, terugbetaald: uit.bedrag }; }
   return uit;
+}
+// Kennismaking voor scholen (Sander 15-12-2026): formulier op op-niveau.nl/scholen.html.
+// De aanvraag gaat alleen als mail naar info@op-niveau.nl; er wordt niets van bewaard.
+export const KENNIS = { naar: 'info@op-niveau.nl', velden: { school: [2, 120], naam: [2, 80], functie: [0, 80], email: [5, 120], telefoon: [0, 30], moment: [0, 120], bericht: [0, 1500] } };
+export function kennisVelden(d) {
+  const uit = {};
+  for (const [k, [min, max]] of Object.entries(KENNIS.velden)) {
+    const v = String(d[k] == null ? '' : d[k]).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim();
+    if (v.length < min || v.length > max) throw new Fout(min && !v ? 'Vul alle verplichte velden in.' : 'Een veld is te lang of te kort.');
+    uit[k] = k === 'bericht' ? v : v.replace(/\s+/g, ' ');
+  }
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(uit.email)) throw new Fout('Vul een geldig e-mailadres in.');
+  if (uit.telefoon && !/^[0-9+()\- ]{6,30}$/.test(uit.telefoon)) throw new Fout('Vul een geldig telefoonnummer in, of laat het leeg.');
+  return uit;
+}
+async function kennismaking(deps, req, d) {
+  if (d.website) return { verstuurd: true };   // onzichtbaar veld ingevuld: een robot, stil negeren
+  const v = kennisVelden(d), q = deps.db.q;
+  await rem(q, 'kennis:' + ip(req), 3, 60);
+  await rem(q, 'kennis:alle', 40, 60 * 24);
+  const regels = ['Nieuwe aanvraag voor een kennismaking via op-niveau.nl/scholen.html', '',
+    'School: ' + v.school, 'Naam: ' + v.naam, 'Functie: ' + (v.functie || '-'), 'E-mail: ' + v.email, 'Telefoon: ' + (v.telefoon || '-'),
+    'Voorkeur moment: ' + (v.moment || '-'), '', 'Bericht:', v.bericht || '-', '', 'Beantwoorden kan direct: het antwoordadres is dat van de school. Deze aanvraag is nergens bewaard.'];
+  await deps.stuurBericht({ naar: KENNIS.naar, onderwerp: 'Kennismaking: ' + v.school, tekst: regels.join('\n'), antwoordAan: v.email });
+  return { verstuurd: true };
 }
 // de koper bedenkt zich binnen 14 dagen en de code is nog niet gebruikt: alles terug, de code vervalt
 async function cadeauHerroepen(deps, req, d) {
