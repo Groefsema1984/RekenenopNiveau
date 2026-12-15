@@ -127,6 +127,12 @@ try {
   ok(st.zonderInlog && st.inlog && st.inlog.password === 'ABCDEFGHJKMNPQRS' && !/@voorbeeld/.test(st.inlog.email), 'account gemaakt en ingelogd met de accountcode (geen e-mailadres)');
   ok(st.kinderen.length === 2 && st.kinderen[0].bijnaam === 'Mila' && st.kinderen[1].groep === 'groep 3' && !st.rechtstreeks, 'kinderen toegevoegd via de server');
   ok(st.start && JSON.stringify(st.start.extra) === '["woordjes"]' && st.start.plan === 'jaar' && st.start.pakket === 'taal' && st.start.akkoord === '2026-12-01b' && st.start.directStarten === true && !('bedrag' in st.start), 'start: pakket, plan, extra en akkoord (geen bedrag)');
+  // iDEAL nog niet gedaan: geen voorbeeldvakken bij het kind (leek alsof Rekenen en Taal al gekozen waren)
+  await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#kinderen .kaart');
+  const zonderAbo = await page.$$eval('#kinderen > .kaart', l => l.map(x => x.textContent));
+  const tim = zonderAbo.find(t => t.includes('Tim')) || '';
+  ok(tim.includes('Nog geen vakken open') && !tim.includes('Rekenen op Niveau:') && !tim.includes('Taal op Niveau:') && zonderAbo.some(t => t.includes('Mila') && t.includes('Rekenen op Niveau:')), 'zonder abonnement: geen voorbeeldvakken (wel vakken waarin al geoefend is)');
+  await foto('kind-zonder-abonnement', '#kinderen > .kaart:has-text("Tim")');
   // stap 3: terug van Mollie: eerst de codes, dan per kind een koppellink
   st.abonnement = { pakket: 'combi', plan: 'jaar', status: 'proef', bedrag: '63.00', proef_eind: new Date(Date.now() + 7 * 864e5).toISOString(), betaald_tot: new Date(Date.now() + 7 * 864e5).toISOString() };
   st.toegang = { ok: true, status: 'proef' }; st.proefMogelijk = false;
@@ -142,6 +148,12 @@ try {
   ok((await page.textContent('#koppelLijst .apparaatStappen')).includes('Toevoegen aan startscherm'), 'Android gekozen: stappen voor het startscherm');
   await page.click('#koppelLijst label:has(input.apparaatKies[value=ios])');
   ok((await page.textContent('#koppelLijst .apparaatStappen')).includes('Zet op beginscherm') && await page.evaluate(() => localStorage.getItem('opniveau-apparaat')) === 'ios', 'iPad gekozen: stappen voor het beginscherm, keuze onthouden');
+  ok(!(await page.textContent('#koppelLijst .apparaatStappen')).includes('Meer dan één app'), 'iPad: geen verouderde stap per app (één QR koppelt alle vakken)');
+  await page.click('#koppelLijst label:has(input.apparaatKies[value=dit])');
+  const dit = await page.textContent('#koppelLijst .apparaatStappen');
+  ok(dit.includes('op-niveau.nl/app') && dit.includes('Ik heb een koppelcode') && dit.includes('Zet op beginscherm') && (await page.textContent('#koppelLijst')).includes('Kies dan hierboven Dit apparaat'), 'Dit apparaat: beginscherm en dan koppelcode typen');
+  await foto('koppelen-dit-apparaat', '#koppelNu');
+  await page.click('#koppelLijst label:has(input.apparaatKies[value=ios])');
   await page.click('[data-link="k0"]'); await page.waitForSelector('.koppelHier[data-kind="k0"] .koppelblok');
   ok(true, 'bij het kind: knop "Koppel iPad of laptop" maakt een nieuwe link');
   // alles gekoppeld: geen koppelkaart meer; een app erbij (Topo): koppelkaart weer, met nieuwe links
