@@ -87,6 +87,7 @@ jobs:
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs
+          (cd platform/tests/pgjs && npm ci --no-audit --no-fund && node pgjstest.mjs)
           node platform/tests/schooltest.mjs
           node platform/tests/schoolcodetest.mjs
           node platform/tests/inrichttest.mjs

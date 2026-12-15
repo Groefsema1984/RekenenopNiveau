@@ -1,0 +1,11 @@
+{
+  "name": "pgjs-servertest",
+  "private": true,
+  "description": "Servertest via postgres.js, zoals de echte server met de database praat",
+  "type": "module",
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-socket": "0.3.3",
+    "postgres": "3.4.5"
+  }
+}
