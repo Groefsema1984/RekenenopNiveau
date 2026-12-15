@@ -515,7 +515,9 @@ async function herroepen(deps, wie, d) {
 //   per jaar wordt de rest van het lopende jaar meteen via de incasso bijbetaald (naar rato).
 // * Een app eraf: blijft tot de volgende afschrijving te gebruiken; daarna is het bedrag lager. Geen terugbetaling.
 // * Van maand naar jaar of van jaar naar maand: gaat in bij de volgende afschrijving.
-// Rond de afschrijving zelf (de incasso is dan al onderweg) kan er even niets gewijzigd worden.
+// Rond de afschrijving zelf (de incasso is dan al onderweg) kan er even niets minder of anders: alleen een app erbij
+// (of naar Compleet) kan dan wel (Sander 15-12). Die gaat meteen open; het nieuwe bedrag geldt vanaf de afschrijving daarna,
+// per jaar wordt het verschil voor de nieuwe periode meteen bijbetaald.
 const WIJZIG_MARGE_MS = 2 * 864e5;
 const huidigVan = ab => ({ pakket: ab.pakket || 'combi', extra: schoonExtra(ab.extra, ab.pakket || 'combi'), plan: ab.plan });
 // hoe de volgende periode eruitziet (de wijziging die bij de volgende afschrijving ingaat, anders zoals nu)
@@ -526,16 +528,20 @@ function volgendVan(ab) {
 }
 const zelfdeKeuze = (a, b) => a.pakket === b.pakket && a.plan === b.plan && a.extra.join(',') === b.extra.join(',');
 const appsVanKeuze = k => PAKKETTEN[k.pakket].apps.concat(schoonExtra(k.extra, k.pakket).map(x => EXTRA[x].app));
-async function wijzigbaar(q, deps, ouder) {
+const dagNL = d => new Date(d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
+const afschrijvingOnderweg = (ab, deps) => !ab.betaald_tot || +new Date(ab.betaald_tot) - +deps.nu() < WIJZIG_MARGE_MS;
+async function wijzigbaar(q, deps, ouder, erbijMag = false) {
   const ab = await abonnementVan(q, ouder);
   if (ab && ab.status === 'achterstand') throw new Fout('De laatste betaling is niet gelukt. Betaal eerst opnieuw met iDEAL; daarna kunt u uw abonnement wijzigen.', 409);
   if (!ab || !ab.mollie_abonnement || !['proef', 'actief'].includes(ab.status)) throw new Fout('Dit kan alleen bij een lopend abonnement. Start eerst een abonnement.', 409);
-  if (!ab.betaald_tot || +new Date(ab.betaald_tot) - +deps.nu() < WIJZIG_MARGE_MS) {
-    const dag = d => new Date(d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' });
-    const af = new Date(Math.max(+new Date(ab.betaald_tot || deps.nu()), +deps.nu()));
-    throw new Fout(`Er is niets gewijzigd. De afschrijving van ${dag(af)} is al onderweg. Zodra die binnen is (meestal binnen een week, rond ${dag(plusDagen(af, 7))}), kunt u weer wijzigen. Opzeggen of herroepen kan wel altijd.`, 409);
-  }
+  if (afschrijvingOnderweg(ab, deps) && !erbijMag) throw new Fout(onderwegTekst(ab, deps, false), 409);
   return ab;
+}
+function onderwegTekst(ab, deps, erbij) {
+  const af = new Date(Math.max(+new Date(ab.betaald_tot || deps.nu()), +deps.nu()));
+  return erbij
+    ? `Er is niets gewijzigd. De afschrijving van ${dagNL(af)} is al onderweg. Een vak erbij of Compleet kan nu wel; een vak eraf pas als de afschrijving binnen is (meestal binnen een week, rond ${dagNL(plusDagen(af, 7))}).`
+    : `Er is niets gewijzigd. De afschrijving van ${dagNL(af)} is al onderweg. Zodra die binnen is (meestal binnen een week, rond ${dagNL(plusDagen(af, 7))}), kunt u weer wijzigen. Een vak erbij of Compleet kan wel meteen. Opzeggen of herroepen kan altijd.`;
 }
 const wijzigAntwoord = async (q, ouder, prijs) => {
   const ab = await abonnementVan(q, ouder);
@@ -547,7 +553,7 @@ async function appsWijzigen(deps, wie, d) {
   const q = deps.db.q;
   if (!pakketUitApps(d.apps)) throw new Fout('Kies minstens één app.');
   await rem(q, 'wijzig:' + wie.id, 20, 60);
-  const ab = await wijzigbaar(q, deps, wie.id);
+  const ab = await wijzigbaar(q, deps, wie.id, true);
   return appsNaar(deps, q, ab, pakketUitApps(d.apps, volgendVan(ab).plan));
 }
 // Oude knop "Topo erbij / Topo stoppen": één app aan of uit bij wat er volgende periode is
@@ -555,7 +561,7 @@ async function extraWijzigen(deps, wie, d) {
   const q = deps.db.q, module = String(d.module || ''), aan = d.aan === true;
   if (!Object.prototype.hasOwnProperty.call(EXTRA, module)) throw new Fout('Onbekende module.');
   await rem(q, 'wijzig:' + wie.id, 20, 60);
-  const ab = await wijzigbaar(q, deps, wie.id), v = volgendVan(ab), apps = appsVanKeuze(v);
+  const ab = await wijzigbaar(q, deps, wie.id, true), v = volgendVan(ab), apps = appsVanKeuze(v);
   if (aan && apps.includes(EXTRA[module].app) && PAKKETTEN[v.pakket].apps.includes(EXTRA[module].app)) throw new Fout('Deze module zit al in uw pakket.');
   const nieuw = aan ? apps.concat(EXTRA[module].app) : apps.filter(a => a !== EXTRA[module].app);
   const keuze = pakketUitApps(nieuw, v.plan);
@@ -566,14 +572,21 @@ async function appsNaar(deps, q, ab, keuze) {
   const ouder = ab.ouder_id, huidig = huidigVan(ab), volgend = volgendVan(ab);
   const nieuwVolgend = { pakket: keuze.pakket, extra: schoonExtra(keuze.extra, keuze.pakket), plan: volgend.plan };
   if (zelfdeKeuze(nieuwVolgend, volgend)) return wijzigAntwoord(q, ouder, ab.bedrag == null ? null : Number(ab.bedrag).toFixed(2));
+  // afschrijving onderweg: alleen erbij (alles wat er nu is en straks komt, blijft)
+  const onderweg = afschrijvingOnderweg(ab, deps);
+  if (onderweg) {
+    const nieuweApps = appsVanKeuze(nieuwVolgend);
+    if (![...appsVanKeuze(huidig), ...appsVanKeuze(volgend)].every(a => nieuweApps.includes(a))) throw new Fout(onderwegTekst(ab, deps, true), 409);
+  }
   // wat er nu te gebruiken is: in de proefweek precies de keuze; daarna wat er al was plus wat erbij komt (wat eraf gaat, blijft tot de volgende afschrijving)
   const nu = ab.status === 'proef' ? Object.assign({}, nieuwVolgend, { plan: huidig.plan })
     : Object.assign(pakketUitApps([...new Set(appsVanKeuze(huidig).concat(appsVanKeuze(nieuwVolgend)))], huidig.plan), { plan: huidig.plan });
   nu.extra = schoonExtra(nu.extra, nu.pakket);
   // per jaar al betaald: de rest van het jaar voor de app(s) erbij meteen bijbetalen via de incasso
   let bij = null;
-  if (ab.status === 'actief' && huidig.plan === 'jaar' && appsVanKeuze(nu).length > appsVanKeuze(huidig).length) {
-    const n = await aantalKinderen(q, ouder), eind = new Date(ab.betaald_tot), begin = plusMaanden(eind, -12);
+  if ((ab.status === 'actief' || onderweg) && huidig.plan === 'jaar' && appsVanKeuze(nu).length > appsVanKeuze(huidig).length) {
+    // onderweg: de incasso betaalt het komende jaar nog tegen het oude bedrag, dus dat hele jaar bijbetalen
+    const n = await aantalKinderen(q, ouder), eind = onderweg ? plusMaanden(new Date(ab.betaald_tot || deps.nu()), 12) : new Date(ab.betaald_tot), begin = plusMaanden(eind, -12);
     const deel = Math.max(0, Math.min(1, (+eind - +deps.nu()) / (+eind - +begin)));
     const cent = Math.round((centen(tarief(nu.pakket, 'jaar', n, nu.extra).bedrag) - centen(tarief(huidig.pakket, 'jaar', n, huidig.extra).bedrag)) * deel);
     if (cent >= 50) bij = await bijbetalen(deps, q, ab, cent, nu, { pakket: huidig.pakket, extra: huidig.extra, wijziging: ab.wijziging || null });
@@ -1439,7 +1452,8 @@ async function termijnBetaling(deps, p, nu) {
     // een wijziging (andere termijn of een app eraf) gaat in met deze afschrijving
     const v = volgendVan(ab), plan = tarief(v.pakket, v.plan);
     // het bedrag hangt af van het aantal kinderen (gezinskorting); het moet een van de bedragen van dit pakket zijn
-    const kan = mogelijkeBedragen(plan.pakket, v.plan).concat(mogelijkeBedragen(ab.pakket || 'combi', ab.plan));
+    // een vak erbij terwijl deze incasso al onderweg was: dan heeft hij nog het bedrag van het kleinere pakket
+    const kan = Object.keys(PAKKETTEN).flatMap(k => mogelijkeBedragen(k, v.plan).concat(mogelijkeBedragen(k, ab.plan)));
     if (!p.amount || p.amount.currency !== 'EUR' || !kan.includes(p.amount.value)) { await log(q, ab.ouder_id, 'bedrag_klopt_niet', { betaling: p.id }); return; }
     const bestaand = (await q('select * from public.betalingen where mollie_id = $1', [p.id]))[0];
     if (!bestaand) await q("insert into public.betalingen(mollie_id, ouder_id, soort, plan, bedrag, status, betaald_op) values ($1,$2,'termijn',$3,$4,$5,$6)", [p.id, ab.ouder_id, v.plan, p.amount.value, p.status, p.paidAt || null]);

@@ -38,7 +38,7 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'export') return json({ ok: true, export: { gemaakt: new Date().toISOString(), account: { aangemaakt: '2026-12-04', voorwaarden_akkoord: '2026-12-04', proef_gebruikt: true, mollie_klant: 'cst_test' }, abonnement: st.abonnement, betalingen: [{ bedrag: '0.01', status: 'paid', aangemaakt: '2026-12-04', betaald_op: '2026-12-04' }], kinderen: st.kinderen.map(k => ({ ...k, voortgang: [{ app: 'rekenen', bijgewerkt: '2026-12-04' }], apparaten: [], aantal_antwoorden: 12 })) } });
     if (d.actie === 'kopen') { st.koop = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/koop' }); }
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/test' }); }
-    if (d.actie === 'koppellinks') { st.links = (st.links || 0) + 1; return json({ ok: true, verloopt: Date.now() + 6048e5, kinderen: st.kinderen.filter(k => !d.kind || k.id === d.kind).map(k => ({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links: [{ app: 'rekenen', code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl?koppel=ABCD-EFGH' }, { app: 'taal', code: 'JKMN-PQRS', link: 'https://taal-op-niveau.nl?koppel=JKMN-PQRS' }] })) }); }
+    if (d.actie === 'koppellinks') { st.links = (st.links || 0) + 1; return json({ ok: true, verloopt: Date.now() + 6048e5, kinderen: st.kinderen.filter(k => !d.kind || k.id === d.kind).map(k => ({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, links: [{ app: 'rekenen', code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl?koppel=ABCD-EFGH' }, { app: 'taal', code: 'JKMN-PQRS', link: 'https://taal-op-niveau.nl?koppel=JKMN-PQRS' }], code: 'ALLE-VAKN' })) }); }
     if (d.actie === 'koppelcode') return json({ ok: true, code: 'ABCD-EFGH', link: 'https://rekenenopniveau.nl/?koppel=ABCD-EFGH', verloopt: st.koppelVerloopt || Date.now() + 9e5 });
     if (d.actie === 'kind_toevoegen') { const k = { id: 'k' + st.kinderen.length, bijnaam: d.bijnaam, groep: d.groep, aangemaakt: new Date().toISOString() }; st.kinderen.push(k); return json({ ok: true, kind: k }); }
     if (d.actie === 'extra') { st.extraVerzoek = d; st.abonnement.extra = d.aan ? [...new Set((st.abonnement.extra || []).concat(d.module))].sort() : (st.abonnement.extra || []).filter(x => x !== d.module); return json({ ok: true, abonnement: { extra: st.abonnement.extra }, prijs: '1.00' }); }
@@ -134,8 +134,8 @@ try {
   await page.waitForSelector('#koppelNu:not(.verborgen) .koppelblok');
   ok(await page.isHidden('#codesKaart'), 'terug van iDEAL: codes niet nog een keer, meteen koppelen');
   ok(await page.evaluate(() => !localStorage.getItem('opniveau-nieuw')), 'codes daarna niet meer in de browser');
-  const blokken = await page.$$eval('#koppelLijst [data-deel]', b => b.map(x => x.dataset.deel));
-  ok(blokken.length === 2 && blokken[0].includes('koppel.html#n=Mila') && blokken[0].includes('rekenen=') && blokken[0].includes('taal='), 'per kind één koppellink met alle apps');
+  const lijst = await page.textContent('#koppelLijst');
+  ok((await page.$$('#koppelLijst [data-deel], #koppelLijst [data-kopieer]')).length === 0 && (await page.$$('#koppelLijst .koppelcode')).length === 2 && lijst.includes('ALLE-VAKN') && lijst.includes('Laptop of computer'), 'per kind QR-code of koppelcode, geen link om te delen');
   ok((await page.$$('#koppelLijst .qr svg')).length === 2, 'per kind een QR-code');
   ok((await page.textContent('#koppelLijst')).includes('Op welk apparaat') && !(await page.textContent('#koppelLijst')).includes('camera van de iPad'), 'koppelen: eerst het apparaat kiezen, QR-tekst niet alleen voor de iPad');
   await page.click('#koppelLijst label:has(input.apparaatKies[value=android])');
@@ -222,6 +222,16 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(st.appsVerzoek.apps.join() === 'taal' && !(await page.$('[data-koppel="k0"][data-app="woordjes"]')), 'naar één vak: alleen Taal');
   await page.click('summary:has-text("Ander pakket")');
   ok(await page.isDisabled('#appsOpslaan') && await page.isChecked('.wKeuze[value=taal]'), 'alleen Taal aangevinkt, niets veranderd');
+  // afschrijving onderweg (Sander 15-12): wijzigen staat dicht, maar naar Compleet kan wel
+  { const bewaar = JSON.parse(JSON.stringify(st.abonnement));
+    st.abonnement = Object.assign({}, bewaar, { pakket: 'taal', extra: [], plan: 'maand', status: 'actief', bedrag: '3.95', betaald_tot: new Date().toISOString(), wijziging: null });
+    await page.reload(); await page.waitForSelector('#abonnement .rij');
+    const tk = await page.textContent('#abonnement');
+    ok(tk.includes('is onderweg') && tk.includes('Naar Compleet kan wel meteen') && !(await page.$('#appsOpslaan')) && !(await page.$('#termijnKnop')), 'onderweg: alleen de knop naar Compleet, geen andere wijzigingen');
+    await Promise.all([naStatus(), page.click('#naarCompleet')]); await page.waitForSelector('#abonnement .rij b:has-text("Compleet")');
+    ok(['rekenen', 'taal', 'topo'].every(a => st.appsVerzoek.apps.includes(a)), 'onderweg naar Compleet: alle vakken naar de server');
+    ok(!(await page.$('#naarCompleet')), 'al Compleet: geen knop meer');
+    st.abonnement = bewaar; await page.reload(); await page.waitForSelector('#abonnement .rij'); }
   // overstappen naar maand
 
   await page.click('summary:has-text("Overstappen naar maandbetaling")'); await page.click('#termijnKnop');
