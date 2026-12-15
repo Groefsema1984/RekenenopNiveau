@@ -47,7 +47,7 @@ L({id:'X6.zwemabonnement',niv:6,dom:'G',sub:'bewerkingen',naam:'Toetsopgave: wan
   gen(r){ let p,a; do{ p=r.pick([3.5,4,4.5,5,5.5,6.25]); a=r.pick([45,59,75,89,99,120]) }while(Math.abs(a/p-Math.round(a/p))<1e-9); return {p,a,w:r.pick(['zwembad','klimhal','ijsbaan'])} },
   vraag:v=>`${bron('🎟️ Prijzen '+v.w,`<p>Los kaartje: <b>${eur(v.p)}</b></p><p>Seizoensabonnement (onbeperkt): <b>${eur(v.a)}</b></p><p class="bronvoet">Kinderen tot 4 jaar gratis · Groepskorting op aanvraag</p>`)}Vanaf hoeveel keer gaan is het abonnement goedkoper dan losse kaartjes?`,
   antw:v=>Math.floor(v.a/v.p)+1,
-  stappen:v=>[st(`${eur(v.a)} : ${eur(v.p)} = ${nl(rondaf(v.a/v.p,2))}`,rondaf(v.a/v.p,2)),st(`${Math.floor(v.a/v.p)} keer kost ${eur(Math.floor(v.a/v.p)*v.p)}: nog goedkoper dan het abonnement`,Math.floor(v.a/v.p)),st(`Vanaf ${Math.floor(v.a/v.p)+1} keer is het abonnement goedkoper`,Math.floor(v.a/v.p)+1)],
+  stappen:v=>[st(`${eur(v.a)} : ${eur(v.p)} = ${nl(rondaf(v.a/v.p,2))}`,rondaf(v.a/v.p,2)),st(`${Math.floor(v.a/v.p)} losse kaartjes kosten ${eur(Math.floor(v.a/v.p)*v.p)}: dat is nog goedkoper dan het abonnement`,Math.floor(v.a/v.p)),st(`Vanaf ${Math.floor(v.a/v.p)+1} keer is het abonnement goedkoper`,Math.floor(v.a/v.p)+1)],
   fouten:v=>[[Math.floor(v.a/v.p),'Bij '+Math.floor(v.a/v.p)+' keer zijn losse kaartjes nog goedkoper ('+eur(Math.floor(v.a/v.p)*v.p)+').'],[rondaf(v.a/v.p,1),'Je kunt geen deel van een keer gaan. Rond af op een heel aantal keer.'],[Math.round(v.a-v.p),'Je trok de prijzen van elkaar af. Je moet delen.']],
   anders:v=>`Maak een tabel: 1 keer ${eur(v.p)}, 10 keer ${eur(10*v.p)}, … Wanneer kom je boven ${eur(v.a)}?`
 });

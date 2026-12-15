@@ -32,7 +32,7 @@ L({id:'X2.wielen',niv:2,dom:'V',sub:'vtabel',naam:'Verhaalsom: hoeveel wielen?',
   antw:v=>v.n*v.d[2],
   tabel:v=>({kop:[v.d[0],v.d[1]==='stoel'?'poten':'wielen'],rijen:[[1,v.d[2]],[v.n,v.n*v.d[2]]],leeg:[[1,1]]}),
   stappen:v=>[st(`1 ${v.d[1]}: ${v.d[2]}`),st(`${v.n} × ${v.d[2]} = ${v.n*v.d[2]}`,v.n*v.d[2])],
-  fouten:v=>[[v.n+v.d[2],'Je deed plus. Elke '+v.d[1]+' heeft er '+v.d[2]+'. Doe keer.'],[(v.n-1)*v.d[2],'Tel nog eens hoeveel het er zijn.'],[(v.n+1)*v.d[2],'Je telde er één te veel.']],
+  fouten:v=>[[v.n+v.d[2],'Je deed plus. Elke '+v.d[1]+' heeft er '+v.d[2]+'. Doe keer.'],[(v.n-1)*v.d[2],'Tel nog eens hoeveel het er zijn.'],[(v.n+1)*v.d[2],'Je rekende met één '+v.d[1]+' te veel.']],
   anders:v=>`Tel in sprongen van ${v.d[2]}: ${v.d[2]}, ${2*v.d[2]}, ${3*v.d[2]} … Doe ${v.n} sprongen.`
 });
 L({id:'G02.dubbelhelft',niv:2,dom:'G',sub:'bewerkingen',naam:'Dubbel en helft tot 100',
@@ -40,14 +40,15 @@ L({id:'G02.dubbelhelft',niv:2,dom:'G',sub:'bewerkingen',naam:'Dubbel en helft to
   gen(r){ const d=r.int(0,1)===0; return {d,n:d?r.int(13,49):2*r.int(11,49)} },
   vraag:v=>v.d?`Wat is het dubbele van <b>${v.n}</b>?`:`Wat is de helft van <b>${v.n}</b>?`,
   antw:v=>v.d?2*v.n:v.n/2,
-  stappen:v=>{ const t=v.n-v.n%10,e=v.n%10; return v.d?[st(`Dubbel ${t} = ${2*t}`,2*t),st(`Dubbel ${e} = ${2*e}`,2*e),st(`${2*t} + ${2*e} = ${2*v.n}`,2*v.n)]:(t/10%2===0?[st(`Helft van ${t} = ${t/2}`,t/2),st(`Helft van ${e} = ${e/2}`,e/2),st(`${t/2} + ${e/2} = ${v.n/2}`,v.n/2)]:[st(`Helft van ${t-10} = ${(t-10)/2}`,(t-10)/2),st(`Helft van ${10+e} = ${(10+e)/2}`,(10+e)/2),st(`${(t-10)/2} + ${(10+e)/2} = ${v.n/2}`,v.n/2)]) },
+  stappen:v=>{ const t=v.n-v.n%10,e=v.n%10; if(!e) return [st(v.d?`Dubbel ${t} = ${2*t}`:`Helft van ${t} = ${t/2}`,v.d?2*t:t/2)]; // rond tiental: één stap, geen "dubbel 0"
+    return v.d?[st(`Dubbel ${t} = ${2*t}`,2*t),st(`Dubbel ${e} = ${2*e}`,2*e),st(`${2*t} + ${2*e} = ${2*v.n}`,2*v.n)]:(t/10%2===0?[st(`Helft van ${t} = ${t/2}`,t/2),st(`Helft van ${e} = ${e/2}`,e/2),st(`${t/2} + ${e/2} = ${v.n/2}`,v.n/2)]:[st(`Helft van ${t-10} = ${(t-10)/2}`,(t-10)/2),st(`Helft van ${10+e} = ${(10+e)/2}`,(10+e)/2),st(`${(t-10)/2} + ${(10+e)/2} = ${v.n/2}`,v.n/2)]) },
   fouten:v=>v.d?[[v.n+2,'Dubbel is niet plus 2. Het is twee keer het getal.'],[2*v.n-10,'Kijk nog eens naar de losse. Kwamen die over de tien?'],[v.n*10,'Dat is keer 10. Dubbel is keer 2.']]:[[v.n-2,'De helft is niet min 2. Verdeel in twee gelijke delen.'],[v.n/2+5,'Controleer: doe je antwoord dubbel. Kom je op '+v.n+'?'],[2*v.n,'Dat is het dubbele. De vraag is de helft.']],
   anders:v=>v.d?`Splits ${v.n} in ${v.n-v.n%10} en ${v.n%10}. Doe ze allebei dubbel.`:`Verdeel ${v.n} knikkers over twee kinderen. Hoeveel krijgt ieder?`
 });
 L({id:'M02.meter',niv:2,dom:'M',sub:'eenheden',naam:'Meter en centimeter',
   uitleg:'1 meter is 100 centimeter. Tel de centimeters erbij.',
-  gen(r){ return {m:r.int(1,2),c:r.int(5,95)} },
-  vraag:v=>`${kaart94('📏 Meten',[`Je bent <b>${v.m} meter en ${v.c} centimeter</b> lang.`])}Hoeveel centimeter is dat?`,
+  gen(r){ const m=r.int(1,2); return {m,c:m===1?r.int(10,45):r.int(5,95)} }, // een kind van 2 meter bestaat niet: dan het bord in de klas
+  vraag:v=>`${kaart94('📏 Meten',[v.m===1?`Je bent <b>${v.m} meter en ${v.c} centimeter</b> lang.`:`Het bord in de klas is <b>${v.m} meter en ${v.c} centimeter</b> lang.`])}Hoeveel centimeter is dat?`,
   antw:v=>100*v.m+v.c, eenheid:'cm',
   stappen:v=>[st(`${v.m} meter = ${100*v.m} centimeter`,100*v.m,'cm'),st(`${100*v.m} + ${v.c} = ${100*v.m+v.c}`,100*v.m+v.c)],
   fouten:v=>[[v.m+v.c,'1 meter is 100 centimeter, niet 1.'],[10*v.m+v.c,'1 meter is 100 centimeter, niet 10.'],[100*v.m,'Je vergat de losse centimeters.']],
@@ -56,9 +57,9 @@ L({id:'M02.meter',niv:2,dom:'M',sub:'eenheden',naam:'Meter en centimeter',
 L({id:'B02.picto',niv:2,dom:'B',sub:'tabellen',naam:'Grafiek met plaatjes: hoeveel meer?',
   uitleg:'Tel de plaatjes in elke rij. Haal het kleinste getal van het grootste af.',
   gen(r){ const f=['appel','peer','banaan','druif']; let w,i,j; do{ w=f.map(()=>r.int(1,8)); i=r.int(0,3); j=r.int(0,3) }while(i===j||w[i]-w[j]<2); return {f,w,i,j} },
-  vraag:v=>`${bron('🍎 Lievelingsfruit van de klas',FIG.picto(v.f.map((x,k)=>[x,v.w[k]]),'🙂'),'elk 🙂 is één kind')}Hoeveel kinderen meer kiezen ${v.f[v.i]} dan ${v.f[v.j]}?`,
+  vraag:v=>`${bron('🍎 Lievelingsfruit van de klas',FIG.picto(v.f.map((x,k)=>[x,v.w[k]]),'🙂'),'Elk gezichtje is één kind.')}Hoeveel kinderen meer kiezen ${v.f[v.i]} dan ${v.f[v.j]}?`,
   antw:v=>v.w[v.i]-v.w[v.j], eenheid:'kinderen',
-  stappen:v=>[st(`${v.f[v.i]}: ${v.w[v.i]} kinderen`,v.w[v.i]),st(`${v.f[v.j]}: ${v.w[v.j]} kinderen`,v.w[v.j]),st(`${v.w[v.i]} − ${v.w[v.j]} = ${v.w[v.i]-v.w[v.j]}`,v.w[v.i]-v.w[v.j])],
+  stappen:v=>[st(`${v.f[v.i]}: ${v.w[v.i]} ${v.w[v.i]===1?'kind':'kinderen'}`,v.w[v.i]),st(`${v.f[v.j]}: ${v.w[v.j]} ${v.w[v.j]===1?'kind':'kinderen'}`,v.w[v.j]),st(`${v.w[v.i]} − ${v.w[v.j]} = ${v.w[v.i]-v.w[v.j]}`,v.w[v.i]-v.w[v.j])],
   fouten:v=>[[v.w[v.i]+v.w[v.j],'Je telde ze bij elkaar. De vraag is hoeveel meer.'],[v.w[v.i],'Dat zijn alleen de kinderen bij '+v.f[v.i]+'.'],[v.w[v.j],'Dat zijn alleen de kinderen bij '+v.f[v.j]+'.']],
   anders:v=>`Leg de rijen naast elkaar. Hoeveel gezichtjes heeft ${v.f[v.i]} extra?`
 });

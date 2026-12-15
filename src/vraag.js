@@ -101,12 +101,26 @@ function maakItem(ldId,opt={}){
   if(vorm==='faded1'){ const w=ld.waarom?(typeof ld.waarom==='function'?ld.waarom(v):ld.waarom):foutAnalyseVraag(ld,v,it.r);
     it.check={vraag:w.vraag,opties:it.r.shuffle(w.opties.map((t,i)=>({t,goed:i===0})))} }
   if(vorm==='faded2'){ // één lege tussenstap: bij voorkeur niet de laatste
-    const kand=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='number');
+    // de waarde van de lege stap mag in geen latere stap staan (anders verklapt het scherm en de stem het antwoord)
+    const lekt=i=>it.stappen.slice(i+1).some(t=>waardeIn(it.stappen[i][1],t[0]));
+    // alleen een stap waarin het getal echt leeg gemaakt kan worden (niet "Onder: niets" of "past 8 keer … 8 × 25")
+    const goedLeeg=i=>{ const s=it.stappen[i]; const t=leegStapTekst(s); return t.includes('…')&&!waardeIn(s[1],t) };
+    const num=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='number');
+    const alle=num.filter(goedLeeg).length?num.filter(goedLeeg):num;
+    const vraagT=String(it.vraag||'');
+    const elders=i=>waardeIn(it.stappen[i][1],vraagT)||it.stappen.some((t,j)=>j!==i&&waardeIn(it.stappen[i][1],t[0])); // ook niet al in een eerdere stap (dan is invullen alleen overschrijven)
+    const eerder=i=>it.stappen.slice(0,i).some(t=>waardeIn(it.stappen[i][1],t[0]));
+    // voorkeur: waarde staat nergens anders; dan: niet al in een eerdere stap (latere stappen worden verborgen); dan: niet in een latere stap
+    const kand=[alle.filter(i=>!elders(i)),alle.filter(i=>!eerder(i)),alle.filter(i=>!lekt(i)),alle].find(k=>k.length);
     const midden=kand.filter(i=>i<it.stappen.length-1);
     it.leeg = (midden.length&&it.r.f()<.7)?it.r.pick(midden):kand[kand.length-1];
+    // ook verbergen als een latere stap het eindantwoord van de vraag toont (verklapper op scherm en in de stem)
+    const eind=it.stappen.length?it.stappen[it.stappen.length-1][1]:null;
+    const eindLekt=it.leeg<it.stappen.length-1&&typeof eind==='number'&&eind!==it.stappen[it.leeg][1]&&it.stappen.slice(it.leeg+1).some(t=>waardeIn(eind,t[0]));
+    it.verbergNa = lekt(it.leeg)||eindLekt; // stappen na de lege stap pas na het nakijken tonen
   }
   if(vorm==='volgorde'){ it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
-  if(vorm==='sab') it.sab=ld.sab(v);
+  if(vorm==='sab'){ it.sab=ld.sab(v); if(typeof it.sab.juist==='number') it.antw=it.sab.juist } // sab kan eigen getallen hebben (enkelLenen): foutenlijst en toets tonen dan het goede antwoord
   if(vorm==='tabel'){ it.tab=ld.tabel(v); it.tab.leeg=it.tab.leeg.slice().sort((a,b)=>a[1]-b[1]||a[0]-b[0]) }
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
@@ -135,18 +149,21 @@ function contrastHtml(it){
   try{ const ld=LD[it.ld]; if(!ld.fouten||it.antw==null) return ''; const f=ld.fouten(it.v).find(x=>x&&isFinite(x[0])&&!zelfde(x[0],it.antw,1e-9)&&x[1]); if(!f) return '';
     return `<div class="contrast"><span class="eyebrow">Zo gaat het vaak mis</span><p>Iemand anders komt uit op <b>${antwTekst(ld,it.v,f[0])}</b>. ${f[1]}</p></div>` }catch(e){ return '' }
 }
-function invoerVak(id,e,extra=''){
+function invoerVak(id,e,extra='',neg=false){
   const pre=e==='€'?'<span class="eh">€</span>':''; const post=e&&e!=='€'?`<span class="eh">${esc(e)}</span>`:'';
-  return `<div class="reken">${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}</div>`;
+  // negatieve getallen: het cijfertoetsenbord van de iPad heeft geen minteken, dus een eigen knop (blinde controle 16, 14-12)
+  const min=neg?`<button type="button" class="minknop" onclick="minTik('${id}')" aria-label="Minteken ervoor of weg">−</button>`:'';
+  return `<div class="reken">${min}${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}</div>`;
 }
+function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function itemHtml(it){
-  const ld=LD[it.ld]; let h='';
+  const ld=LD[it.ld]; let h=''; const neg=ld.sub==='negatief'||!!ld.negatief;
   const vraag=`<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}`;
   switch(it.vorm){
     case 'open':
       h=vraag;
       if(it.eenheden) h+=`<div class="reken"><input type="text" id="antw" inputmode="decimal" autocomplete="off"><select id="eenh" style="max-width:130px"><option value="">eenheid</option>${it.eenheden.map(e=>`<option>${esc(e)}</option>`).join('')}</select></div>`;
-      else h+=invoerVak('antw',it.eenheid);
+      else h+=invoerVak('antw',it.eenheid,'',neg);
       break;
     case 'mc':
       h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
@@ -157,12 +174,12 @@ function itemHtml(it){
         `<div class="checkvraag"><b>Checkvraag</b> <span class="zacht klein">(mag, hoeft niet)</span>: ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
     case 'faded2':
-      h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'')}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
+      h=vraag+`<ol class="stappen">${it.stappen.filter((s,i)=>!(it.verbergNa&&i>it.leeg)).map((s,i)=>i===it.leeg?`<li class="leegstap">${s[2]?leegStapTekst(s).replace(new RegExp('…\\s*'+String(s[2]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','u'),'…'):leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'','',neg)}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
       break;
     case 'sab':
       h=`<div class="vraag">${it.sab.intro||it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}<p class="zacht">Eén stap bevat een denkfout. Tik op de foute stap en verbeter hem.</p>`+
         `<div class="sabstappen">${it.sab.stappen.map((s,i)=>`<button class="sabstap" data-i="${i}" onclick="kiesSab(${i})"><span class="nr">${i+1}</span><span>${s}</span></button>`).join('')}</div>`+
-        `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Wat is het juiste antwoord?')}</label>${invoerVak('antw',it.sab.eenheid??it.eenheid)}</div>`;
+        `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Wat is het juiste antwoord?')}</label>${invoerVak('antw',it.sab.eenheid??it.eenheid,'',neg)}</div>`;
       break;
     case 'tabel':
       h=vraag+`<div class="tabelwrap">${vtabelHtml(it.tab.kop,it.tab.rijen.map((c,ci)=>c.map((x,ri)=>it.tab.leeg.some(l=>l[0]===ci&&l[1]===ri)?null:x)),true)}</div><p class="zacht klein">Vul de lege vakjes in.</p>`;
@@ -330,6 +347,12 @@ const antwTekstVrij=(x,e)=> e==='€'?eur(x):nl(x)+(e?(e==='%'?'%':' '+e):'');
 // uitwerking van een opgave (stappen) en andere uitleg
 // Invulsom: in de lege stap mag de uitkomst niet al staan (ronde 7: bij 2 van de 3 invulsommen stond hij er wel).
 // Haal het getal na het laatste = of ≈ weg; staat er geen =, dan het laatste voorkomen van het getal.
+function waardeIn(x,tekst){ // staat getal x (als 7, 7,00, € 7 of 70 cent) los in de tekst?
+  if(typeof x!=='number') return false;
+  const kand=[...new Set([eur(x,true).slice(2),eur(x).slice(2),nl(x),x<1&&x>0?nl(rondaf(x*100,2))+' cent':null].filter(Boolean))];
+  const w='('+kand.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')';
+  return new RegExp('(^|[^\\d,.])'+w+'(?![\\d]|,\\d)').test(String(tekst).replace(/<[^>]*>/g,' '));
+}
 function leegStapTekst(s){
   const t=String(s[0]).replace(/\{\?\}|…|\.\.\./,''); if(typeof s[1]!=='number') return t;
   const x=s[1], kand=[...new Set([eur(x,true).slice(2),eur(x).slice(2),nl(x),x<1&&x>0?nl(rondaf(x*100,2))+' cent':null].filter(Boolean))].sort((a,b)=>b.length-a.length);

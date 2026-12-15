@@ -54,7 +54,7 @@ FIG.honderdveld=(doel,hint)=>{ const s=30; let o='';
 // digitale klok
 FIG.digitaal=(u,m)=>FIG.wrap(`<rect x="6" y="6" width="188" height="78" rx="12" fill="#1f2430"/>`+`<text x="100" y="60" text-anchor="middle" font-size="40" font-family="monospace" style="fill:#7CFC9A">${String(u).padStart(2,'0')}:${String(m).padStart(2,'0')}</text>`,200,90,'style="max-width:220px"');
 
-const DINGEN=[['appel','appels','🍎'],['peer','peren','🍐'],['bal','ballen','⚽'],['ster','sterren','⭐'],['eendje','eendjes','🐥'],['vis','vissen','🐟']];
+const DINGEN=[['appel','appels','🍎'],['peer','peren','🍐'],['bal','ballen','⚽'],['ster','sterren','⭐'],['kuiken','kuikens','🐥'],['vis','vissen','🐟']];
 
 // ================= NIVEAU 1 (groep 3) =================
 L({id:'G01.erbij10',niv:1,dom:'G',sub:'bewerkingen',naam:'Erbijsommen tot 10 met plaatjes',verwar:['G01.eraf10'],
@@ -87,7 +87,7 @@ L({id:'G01.bus',niv:1,dom:'G',sub:'bewerkingen',naam:'Bussommen: wie stapt er in
   vraag:v=>v.in_?`In de bus zitten ${v.a} kinderen. Er stappen ${v.b} ${v.b===1?'kind':'kinderen'} in. Hoeveel kinderen zitten er nu in de bus?`:`In de bus zitten ${v.a} kinderen. Er ${v.b===1?'stapt 1 kind':'stappen '+v.b+' kinderen'} uit. Hoeveel kinderen zitten er nu in de bus?`,
   antw:v=>v.in_?v.a+v.b:v.a-v.b,
   stappen:v=>[st(`In de bus: ${v.a}`,v.a),st(v.in_?`Er komen ${v.b} bij: ${v.a} + ${v.b} = ${v.a+v.b}`:`Er gaan ${v.b} af: ${v.a} − ${v.b} = ${v.a-v.b}`,v.in_?v.a+v.b:v.a-v.b)],
-  fouten:v=>{ const g=v.in_?v.a+v.b:v.a-v.b; return zonderGelijk(g,[[v.in_?v.a-v.b:v.a+v.b,v.in_?'Instappen betekent: er komen kinderen bij.':'Uitstappen betekent: er gaan kinderen af.'],[v.a,'Dat zaten er al in. Wat gebeurt er bij de halte?'],[v.b,v.in_?'Dat zijn alleen de kinderen die instappen. Tel ook de kinderen in de bus.':'Dat zijn de kinderen die uitstappen. Hoeveel zitten er nog in?'],[g+1,'Bijna. Tel nog eens precies.']]) },
+  fouten:v=>{ const g=v.in_?v.a+v.b:v.a-v.b; return zonderGelijk(g,[[v.in_?v.a-v.b:v.a+v.b,v.in_?'Instappen betekent: er komen kinderen bij.':'Uitstappen betekent: er gaan kinderen af.'],[v.a,'Zoveel zaten er al in. Wat gebeurt er bij de halte?'],[v.b,v.in_?'Dat zijn alleen de kinderen die instappen. Tel ook de kinderen in de bus.':'Dat zijn de kinderen die uitstappen. Hoeveel zitten er nog in?'],[g+1,'Bijna. Tel nog eens precies.']]) },
   anders:v=>`Speel het na met blokjes: zet er ${v.a} neer. ${v.in_?'Leg er '+v.b+' bij.':'Haal er '+v.b+' weg.'} Hoeveel blokjes staan er nu?`
 });
 L({id:'G01.vlek',niv:1,dom:'G',sub:'getalbegrip',naam:'Vleksommen: wat zit onder de vlek?',verwar:['G01.splitsen'],
@@ -133,7 +133,7 @@ L({id:'G01.lijn20',niv:1,dom:'G',sub:'getalbegrip',naam:'De getallenlijn tot 20'
 });
 L({id:'M01.zwaar',niv:1,dom:'M',sub:'eenheden',naam:'Wegen: wat is zwaarder?',
   uitleg:'Op een weegschaal zakt de zware kant naar beneden. De lichte kant gaat omhoog.',
-  gen(r){ const ZWAAR=[['🍉','de meloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🪶','de veer'],['🎈','de ballon']];
+  gen(r){ const ZWAAR=[['🍉','de watermeloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🪶','de veer'],['🎈','de ballon']];
     const z=r.pick(ZWAAR), l=r.pick(LICHT), zl=r.ja(); return {l:zl?z:l,r:zl?l:z,zl,vraagZwaar:r.ja()} },
   vraag:v=>`Kijk naar de weegschaal. Wat is ${v.vraagZwaar?'zwaarder':'lichter'}?`,
   fig:v=>FIG.weegschaal(v.l[0],v.r[0],v.zl),
@@ -151,7 +151,7 @@ L({id:'G02.over10',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus over de 10: eerst 
   vraag:v=>`${v.a} + ${v.b} = ?`,
   antw:v=>v.a+v.b,
   stappen:v=>[st(`Splits ${v.b} in ${10-v.a} en ${v.b-(10-v.a)}`),st(`${v.a} + ${10-v.a} = 10`,10),st(`10 + ${v.b-(10-v.a)} = ${v.a+v.b}`,v.a+v.b)],
-  fouten:v=>zonderGelijk(v.a+v.b,[[v.a+v.b-10,'Je vergat de 10. Eerst 10 vol, dan komt de rest erbij.'],[v.a+v.b+1,'Eén te veel. Splits '+v.b+' in '+(10-v.a)+' en '+(v.b-(10-v.a))+'.'],[v.a+v.b-1,'Eén te weinig. Splits '+v.b+' in '+(10-v.a)+' en '+(v.b-(10-v.a))+'.']]),
+  fouten:v=>zonderGelijk(v.a+v.b,[[v.a+v.b-10,'Je vergat de 10. Eerst 10 vol, dan komt de rest erbij.'],[v.a+v.b+1,'Eén te veel. Eerst 10, dan tel je de rest erbij.'],[v.a+v.b-1,'Eén te weinig. Eerst 10, dan tel je de rest erbij.']]),
   anders:v=>({tekst:`Spring eerst naar 10, dan verder.`,svg:FIG.lijn(0,20,1,[{x:v.a,label:String(v.a)},{x:10,label:'10',k:'b'}],5)})
 });
 L({id:'G02.onder10',niv:2,dom:'G',sub:'bewerkingen',naam:'Min onder de 10: eerst terug naar 10',verwar:['G02.over10'],
