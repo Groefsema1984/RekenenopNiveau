@@ -51,7 +51,7 @@ jobs:
           restore-keys: stem-bekend-
       - name: Inlezen
         env:
-          STEM_GROEN: ${{ github.event.inputs.vakken || vars.STEM_GROEN || 'geen' }}
+          STEM_GROEN: ${{ github.event.inputs.vakken || vars.STEM_GROEN || 'alle' }}
         run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '25000' }}" --max-quiz "${{ github.event.inputs.max_quiz || '3000' }}" --parallel "${{ github.event.inputs.parallel || '1' }}" --pauze "${{ github.event.inputs.pauze || '6500' }}"
       - name: Bekende zinnen bewaren
         if: always()
