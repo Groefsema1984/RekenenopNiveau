@@ -55,7 +55,7 @@ L({id:'G00.erna',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Welk getal kom
 });
 L({id:'G00.vingers',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Vingers: vijf en nog wat',verwar:['G00.dobbel'],
   uitleg:'Een hele hand is vijf. Je hoeft die vingers niet te tellen. Tel daarna de andere vingers erbij: vijf, zes, zeven.',
-  gen(r){ return {n:r.int(5,10)} },
+  gen(r){ return {n:r.pick([5,6,7,8,10])} }, // geen 9: het plaatje voor 4 vingers (🖖) toont er 5
   vraag:v=>`Hoeveel vingers steken er omhoog?`,
   fig:v=>{ const H={1:'☝️',2:'✌️',3:'🤟',4:'🖖',5:'🖐️'}; return FIG.wrap(`<text x="10" y="60" font-size="56">🖐️</text>${v.n>5?`<text x="90" y="60" font-size="56">${H[v.n-5]}</text>`:''}`,180,76,'style="max-width:200px"') },
   antw:v=>v.n,
@@ -70,7 +70,7 @@ L({id:'V00.eerlijk',niv:1,begin:true,dom:'V',sub:'vtabel',naam:'Eerlijk delen me
   fig:v=>FIG.stapel(v.n,v.i),
   antw:v=>v.n/2,
   stappen:v=>[st('Om de beurt één geven'),st(`${v.n} eerlijk delen met twee: ieder ${v.n/2}`,v.n/2)],
-  fouten:v=>[[v.n,'Dat zijn ze allemaal. Ze moeten ze samen delen.'],[v.n/2+1,'Dan krijgt de ander er minder. Eerlijk is evenveel.'],[Math.max(1,v.n/2-1),'Dan blijven er over. Geef ze allemaal weg.']].filter(x=>x[0]!==v.n/2),
+  fouten:v=>[[v.n,'Dat zijn ze allemaal. Ze moeten ze samen delen.'],[v.n/2+1,'Dan krijgt de ander er minder. Eerlijk is evenveel.'],[Math.max(1,v.n/2-1),'Dan blijven er nog over. Geef ze allemaal weg.']].filter(x=>x[0]!==v.n/2),
   anders:v=>`Pak ${v.n} blokjes. Leg ze om de beurt neer: één links, één rechts. Hoeveel liggen er links?`
 });
 L({id:'M00.hoogst',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Welke toren is het hoogst of het laagst?',

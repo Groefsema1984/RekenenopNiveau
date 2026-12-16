@@ -46,8 +46,8 @@ async function laad() {
     const k = INFO.klassen.find(x => x.id === KLAS);
     if (!k) { KLAS = null; return laad(); }
     $('#klasKop').textContent = k.naam + ' (' + k.groep + ')';
-    $('#leerlingen').innerHTML = '<tr><th>Nr</th><th>Naam (mag leeg)</th><th>Laatst gezien</th><th>Apparaten</th><th></th></tr>' + (INFO.leerlingen || []).map(l =>
-      `<tr><td>${l.nummer}</td><td><input type="text" maxlength="30" value="${esc(l.naam || '')}" data-naam="${esc(l.id)}" aria-label="Naam leerling ${l.nummer}"></td><td>${l.gezien ? datum(l.gezien) : '–'}</td><td>${l.apparaten}</td>
+    $('#leerlingen').innerHTML = '<tr><th>Nr</th><th>Laatst gezien</th><th>Apparaten</th><th></th></tr>' + (INFO.leerlingen || []).map(l =>
+      `<tr><td>${l.nummer}</td><td>${l.gezien ? datum(l.gezien) : '–'}</td><td>${l.apparaten}</td>
        <td class="rij"><button class="knop klein zacht" data-code="${esc(l.id)}">Nieuwe code</button><select data-naar="${esc(l.id)}" aria-label="Naar andere klas"><option value="">Naar klas…</option>${INFO.klassen.filter(x => x.id !== KLAS).map(x => `<option value="${esc(x.id)}">${esc(x.naam)}</option>`).join('')}</select><button class="knop klein zacht" data-lwis="${esc(l.id)}">Verwijderen</button></td></tr>`).join('');
   }
 }
@@ -99,8 +99,7 @@ function toonKaartjes(klasNaam, lijst) {
   });
   document.addEventListener('change', e => {
     const d = e.target.dataset;
-    if (d.naam) doe(() => school('leerling_wijzigen', { id: d.naam, naam: e.target.value }), 'Naam opgeslagen.');
-    else if (d.naar && e.target.value) doe(() => school('leerling_wijzigen', { id: d.naar, klas: e.target.value }), 'Leerling verplaatst.');
+    if (d.naar && e.target.value) doe(() => school('leerling_wijzigen', { id: d.naar, klas: e.target.value }), 'Leerling verplaatst.');
   });
   stap();
 })();

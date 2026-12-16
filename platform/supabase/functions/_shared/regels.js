@@ -64,6 +64,31 @@ export const EXTRA = {
 export const AANKOPEN = {
   typen: { naam: 'Typcursus Typen op Niveau', app: 'typen', bedrag: '39.00', maanden: 24 },
 };
+// Cadeau (Sander 11-12): een jaar Compleet voor één kind, eenmalig betaald door iemand zonder account.
+// De code is zo lang in te wisselen als `geldigMaanden` (wettelijk minimaal 2 jaar voor cadeaubonnen, art. 6:236 BW); daarna loopt het cadeau `maanden` vanaf het inwisselen. Nooit automatisch verlengd.
+export const CADEAU = { naam: 'Cadeau: een jaar Compleet op Niveau', pakket: 'compleet', bedrag: '49.00', maanden: 12, geldigMaanden: 24, kinderen: 1, bedenktijdDagen: 14 };
+// cadeaucode van 12 tekens (3 groepjes van 4) uit een hmac in hex: dezelfde invoer geeft altijd dezelfde code
+export function cadeaucodeUit(hex) {
+  let s = '';
+  for (let i = 0; s.length < 12 && i + 2 <= hex.length; i += 2) { const v = parseInt(hex.slice(i, i + 2), 16); if (v < 248) s += ALFABET[v % 31]; }
+  if (s.length < 12) throw new Error('te weinig bytes voor een cadeaucode');
+  return 'OPN-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8, 12);
+}
+export function normaliseerCadeaucode(c) { const s = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.startsWith('OPN') && s.length === 15 ? s.slice(3) : s; }
+export function isCadeaucode(c) { const s = normaliseerCadeaucode(c); return s.length === 12 && [...s].every(x => ALFABET.includes(x)); }
+// Pabo op Niveau (Sander 11-12): losse licentie voor een student, eenmalig €39, 12 maanden vanaf het betalen,
+// op hoogstens 2 apparaten. Geen account: alleen een licentiecode. De student ziet af van de bedenktijd (start direct).
+// eigen voorwaardenversie: artikel 13 'Pabo op Niveau' (op-niveau.nl/voorwaarden.html#pabo), los van de ouderversie
+export const PABO = { naam: 'Pabo op Niveau: 12 maanden oefenen voor de rekentoets', bedrag: '39.00', maanden: 12, apparaten: 2, voorwaarden: '2026-12-12-pabo' };
+// licentiecode van 8 tekens (2 groepjes van 4) uit een hmac in hex
+export function pabocodeUit(hex) {
+  let s = '';
+  for (let i = 0; s.length < 8 && i + 2 <= hex.length; i += 2) { const v = parseInt(hex.slice(i, i + 2), 16); if (v < 248) s += ALFABET[v % 31]; }
+  if (s.length < 8) throw new Error('te weinig bytes voor een licentiecode');
+  return s.slice(0, 4) + '-' + s.slice(4, 8);
+}
+export function normaliseerPabocode(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+export function isPabocode(c) { const s = normaliseerPabocode(c); return s.length === 8 && [...s].every(x => ALFABET.includes(x)); }
 // Staffel: ALLEEN nog voor lopende abonnementen van vóór 9-12 (die houden hun prijs). Nieuwe keuzes: Compleet of één vak.
 // Staffel (Sander 4-12, Engels erbij 7-12): Rekenen, Taal, Topo en Engels in elke combinatie, per kind.
 // 1 app €3,95/€29, 2 apps €5,95/€39, 3 apps €7,45/€44, 4 apps €8,95 per maand. Per jaar zijn 4 apps vanzelf Compleet (€49).
@@ -144,10 +169,12 @@ export function mogelijkeBedragen(pakket, plan) {
   for (const s of sets) GEZINSKORTING.forEach((_, i) => { const t = tarief(pakket, plan, i + 1, s); if (t) uit.add(t.bedrag); });
   return [...uit];
 }
+export const DEMO_DAGEN = 30;              // democode voor scholen (promotiepakket): zo lang werkt hij
+export const MAX_DEMO_APPARATEN = 500;     // zoveel keer koppelen per democode (een heel team op meerdere apparaten)
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
 export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen'];
-export const VOORWAARDEN_VERSIE = '2026-12-09-compleet';   // Compleet of één vak (Sander 9-12)
+export const VOORWAARDEN_VERSIE = '2026-12-11-cadeau';   // cadeau-abonnement erbij (Sander 11-12); Compleet of één vak (9-12)
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
 export const MAX_EVENT_BYTES = 8_000;
@@ -209,6 +236,9 @@ export function gelijk(a, b) {                      // vergelijken in constante 
 
 // ---------- samenvoegen van de leerstaat (zelfde regels als de apps en server/Code.gs) ----------
 const MAX_VELDEN = new Set(['tijd', 'aantal', 'goed', 'max']);
+// Sterren en punten (Topo, Typen, Verkeer) gaan alleen omhoog. Een apparaat dat net gekoppeld is of lang niet aan stond,
+// mag ze bij samenvoegen niet terugzetten, ook al is zijn staat nieuwer.
+const BOVEN_MAX = new Set(['.sterren', '.pt']);
 export function merge(a, b, pad = '') {
   if (a === undefined || a === null) return b; if (b === undefined || b === null) return a;
   if (Array.isArray(a) && Array.isArray(b)) {
@@ -228,7 +258,7 @@ export function merge(a, b, pad = '') {
     if ('u' in a || 'u' in b) return (a.u || 0) > (b.u || 0) ? a : b;
     const o = {}; for (const k of Object.keys(a).concat(Object.keys(b))) if (!(k in o)) o[k] = merge(a[k], b[k], pad + '.' + k); return o;
   }
-  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || pad.startsWith('.week.') || pad.startsWith('.dag.')) return Math.max(a, b); }
+  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || BOVEN_MAX.has(pad) || pad.startsWith('.week.') || pad.startsWith('.dag.')) return Math.max(a, b); }
   return b;
 }
 export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); return m; }
@@ -245,6 +275,12 @@ export function schoonVak(v) {
   if (Array.isArray(v.d)) o.d = v.d.slice(0, 8).map(x => heel(x, 0, 100) ?? 0);
   const h = heel(v.h, 0, 9999); if (h !== null) o.h = h;
   const od = heel(v.od, 0, 99999); if (od !== null) o.od = od;
+  // x: vak-eigen kolommen (bijv. Engels: lt, kt, gs, gsg), alleen platte gehele getallen 0-999, hooguit 12 sleutels
+  if (v.x && typeof v.x === 'object' && !Array.isArray(v.x)) {
+    const x = {};
+    for (const [k, w] of Object.entries(v.x).slice(0, 12)) { if (!/^[a-z]{1,4}$/.test(k)) continue; const g = heel(w, 0, 999); if (g !== null) x[k] = g; }
+    if (Object.keys(x).length) o.x = x;
+  }
   return o;
 }
 export function schoonStaat(s) {

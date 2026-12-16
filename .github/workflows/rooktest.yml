@@ -1,0 +1,28 @@
+# Elke ochtend een rooktest op de echte server (scholen, klascode, voorleesstem). Zonder geheimen en zonder
+# testgegevens: er wordt niets aangemaakt of gewijzigd. Mislukt hij, dan stuurt GitHub de eigenaar een melding.
+name: rooktest
+on:
+  schedule:
+    - cron: '40 5 * * *'   # 6:40/7:40 Nederlandse tijd, vóór schooltijd
+    - cron: '23 2 * * *'   # extra vroeg tijdstip: de planning van GitHub liep in december tot 15 uur uit
+  workflow_dispatch:
+  pull_request:
+    paths: ['tools/rooktest-server.mjs', '.github/workflows/rooktest.yml']
+permissions:
+  contents: read
+  issues: write   # alleen voor de melding bij een fout
+jobs:
+  rooktest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/rooktest-server.mjs
+      - name: Melding bij een fout (issue, zodat het vóór schooltijd opvalt)
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/issues -f title="Rooktest mislukt op $(date -u +%F)" \
+            -f body="De rooktest op de echte server is mislukt. Logboek: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >/dev/null

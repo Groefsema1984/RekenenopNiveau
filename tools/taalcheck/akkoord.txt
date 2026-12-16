@@ -22,6 +22,8 @@ MORFOLOGIK_RULE_NL_NL | Cronbachs | De betrouwbaarheid (Cronbachs alfa) en de kw
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Eikepage | Aan: Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl
 MORFOLOGIK_RULE_NL_NL | Eikepage | Eikepage 14, 1906 DT Limmen
+MORFOLOGIK_RULE_NL_NL | Eikepage | Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Wij sturen geen e-mail, want wij kennen uw e-mailadres niet. Deze bevestiging staat hie
+MORFOLOGIK_RULE_NL_NL | Eikepage | Op Niveau, Eikepage 14, 1906 DT Limmen, info@op-niveau.nl, KvK 42237456. Wij sturen geen e-mail. Deze bevestiging is alleen in deze browser terug te vinden. Bew
 MORFOLOGIK_RULE_NL_NL | Erafsommen | Erafsommen tot 10 met plaatjes
 MORFOLOGIK_RULE_NL_NL | Erbijsommen | Erbijsommen tot 10 met plaatjes
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
@@ -32,18 +34,21 @@ MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Betalingen, terugbetalingen en incasso's beheert u in het Mollie-dashboard. Elke keer dat dit overzicht wordt geopend, komt dat in het logboek.
 MORFOLOGIK_RULE_NL_NL | Mollie-dashboard | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | Mollie-kenmerk | Abonnement en betalingen (bedrag, datum, Mollie-kenmerk)
+MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app al op dit apparaat?
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat?
 MORFOLOGIK_RULE_NL_NL | Niveau-app | Heb je de Op Niveau-app op dit apparaat? Tik dan hier. Alle vakken koppelen in één keer.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Rekenfit | Rekenfit · 2 minutenKale sommen, vlot en foutloos 3›
 MORFOLOGIK_RULE_NL_NL | Rekenfit | Tip: doe Rekenfit elke les als warming-up. Snel én foutloos rekenen geeft je hoofd ruimte voor de lastige stappen.
+MORFOLOGIK_RULE_NL_NL | Rekenmachine-uitkomst | Rekenmachine-uitkomst zinvol afronden
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
 MORFOLOGIK_RULE_NL_NL | Sendinblue | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
 MORFOLOGIK_RULE_NL_NL | Supabase | Supabase (database en inloggen), servers in Dublin, Ierland (EU). Verwerkersovereenkomst afgesloten.
 MORFOLOGIK_RULE_NL_NL | Tel- | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | Topo-overhoring | Topo-overhoring oefenen
 MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
@@ -53,6 +58,7 @@ MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek beteken
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
+MORFOLOGIK_RULE_NL_NL | busrooster | Vanaf groep 5 rekent uw kind ook met echte situaties: een prijslijst, een busrooster of een folder. Zo leert uw kind de rekensom in een verhaal te vinden, net a
 MORFOLOGIK_RULE_NL_NL | cst | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
@@ -74,7 +80,9 @@ MORFOLOGIK_RULE_NL_NL | gⁿ | Wil je weten wanneer een bedrag een doel haalt, p
 MORFOLOGIK_RULE_NL_NL | honingraat-tegel | Een honingraat-tegel heeft de vorm van een regelmatige zeshoek. Hoe groot is één hoek binnenin?
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
+MORFOLOGIK_RULE_NL_NL | invulsom | Begint uw kind aan een nieuw onderdeel, dan ziet het eerst hoe het werkt: een korte uitleg en een sommetje dat helemaal is uitgerekend. Daarna volgt een invulso
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | klaselk | 🍎 Lievelingsfruit van de klaselk 🙂 is één kind
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 25% naar 30%. Een nieuwssite schrijft over een "stijging van 5%". Noor controleert het.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 20% naar 30%. Met hoeveel procentpunt is het gestegen?
@@ -84,6 +92,7 @@ MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door 
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+MORFOLOGIK_RULE_NL_NL | ouderoverzicht | In het ouderoverzicht ziet u hoeveel minuten uw kind heeft geoefend, wat goed gaat en wat nog aandacht nodig heeft. Rekenen op Niveau werkt zonder de naam of he
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%).
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%). Oefen met een strook waarop het geheel staat.
@@ -95,6 +104,7 @@ MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt
 MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Vier vragen voor het overleg met de leerkracht, bijvoorbeeld bij het tussengesprek na 6 weken. Zo wordt een cijfer een afspraak.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d
+MORFOLOGIK_RULE_NL_NL | vo-niveau | vo-niveau (richting 2F)
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 2,5 × C + 10, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
@@ -125,6 +135,7 @@ T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). La
 U | U | Meteen stoppen en geld terug (herroepen, kan tot en met 3) 3 U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan dir
 VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
+VEEL_DAGEN | 435 minuten | Stel: je komt bij deze opgave op 435 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 605 seconden | Stel: je komt bij deze opgave op 605 seconden. Welke denkfout heb je dan gemaakt?
 XXX_DING | OUDE prijs | De nieuwe prijs is een percentage van de OUDE prijs. Bij 20% korting is de nieuwe prijs 80%. Reken via 1% terug naar 100%.

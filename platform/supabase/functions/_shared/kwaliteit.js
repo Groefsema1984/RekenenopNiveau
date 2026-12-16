@@ -31,18 +31,65 @@ export const statsSql = p => `
   where app = ${p} and data->>'t' = 'item' and data ? 'sj' and tijd > now() - interval '${ITEM.DAGEN} days'
   group by 1`;
 
+// Meldingen komen uit twee bronnen: van gekoppelde apps (leer_events, per kind) en anoniem via de meldknop zonder
+// koppeling (prive.meldingen, sinds 14-12-2026, zonder kind). Alleen meldingen van verschillende gekoppelde kinderen
+// zetten een vraag automatisch uit (kinderen); anonieme meldingen tellen mee in n en anoniem, voor de maandcontrole.
 export const meldSql = p => `
-  select data->>'vc' as vc, max(data->>'sj') as sj, max(data->>'ld') as ld, max(data->>'niv') as niv,
-    max(data->>'vraag') as vraag, max(data->>'opties') as opties, max(data->>'juist') as juist,
-    count(distinct kind_id)::int as kinderen, count(*)::int as n,
-    count(*) filter (where data->>'reden' = 'antwoord')::int as r_antwoord,
-    count(*) filter (where data->>'reden' = 'meer')::int as r_meer,
-    count(*) filter (where data->>'reden' = 'onduidelijk')::int as r_onduidelijk,
-    count(*) filter (where data->>'reden' = 'taal')::int as r_taal,
+  select vc, max(sj) as sj, max(ld) as ld, max(niv) as niv, max(vraag) as vraag, max(opties) as opties, max(juist) as juist,
+    count(distinct kind_id)::int as kinderen, count(*)::int as n, count(*) filter (where kind_id is null)::int as anoniem,
+    count(*) filter (where reden = 'antwoord')::int as r_antwoord,
+    count(*) filter (where reden = 'meer')::int as r_meer,
+    count(*) filter (where reden = 'onduidelijk')::int as r_onduidelijk,
+    count(*) filter (where reden = 'taal')::int as r_taal,
+    count(*) filter (where reden = 'werkt')::int as r_werkt,
+    count(*) filter (where reden in ('teken', 'uitleg', 'anders'))::int as r_anders,
     min(tijd) as eerste, max(tijd) as laatste
-  from public.leer_events
-  where app = ${p} and data->>'t' = 'melding' and data->>'vc' ~ '^vq:[0-9a-z]{1,13}$' and tijd > now() - interval '${ITEM.DAGEN} days'
+  from (
+    select data->>'vc' as vc, data->>'sj' as sj, data->>'ld' as ld, data->>'niv' as niv, data->>'vraag' as vraag,
+      data->>'opties' as opties, data->>'juist' as juist, data->>'reden' as reden, kind_id, tijd
+    from public.leer_events
+    where app = ${p} and data->>'t' = 'melding' and data->>'vc' ~ '^[a-z]{2}:[0-9a-z._:-]{1,40}$' and tijd > now() - interval '${ITEM.DAGEN} days'
+    union all
+    select vc, sj, ld, niv, vraag, opties, null, reden, null::uuid, tijd
+    from prive.meldingen
+    where app = ${p} and tijd > now() - interval '${ITEM.DAGEN} days'
+  ) m
   group by 1`;
+
+// Per losse vraag (vc = vraagcode 'vq:…', sinds 11-12-2026): zelfde cijfers als per sjabloon, plus de vraagtekst (vt).
+// Zo valt één verwarrende vraag niet meer weg in het gemiddelde van zijn leerdoel.
+export const vraagSql = p => `
+  select data->>'vc' as vc, max(data->>'sj') as sj, max(data->>'vt') as vt,
+    count(*) filter (where data->>'goed' in ('true','false'))::int as n,
+    count(*) filter (where data->>'goed' = 'true')::int as g,
+    count(*) filter (where data->>'skip' = 'true')::int as skip,
+    coalesce(sum(least((data->>'sec')::numeric, 1800)) filter (where data->>'goed' in ('true','false') and (data->>'sec') ~ '^[0-9.]+$'), 0)::float as sec,
+    count(*) filter (where data->>'sterk' = 'true' and data->>'goed' in ('true','false'))::int as sn,
+    count(*) filter (where data->>'sterk' = 'true' and data->>'goed' = 'true')::int as sg,
+    count(*) filter (where data->>'sterk' = 'false' and data->>'goed' in ('true','false'))::int as zn,
+    count(*) filter (where data->>'sterk' = 'false' and data->>'goed' = 'true')::int as zg
+  from public.leer_events
+  where app = ${p} and data->>'t' = 'item' and data->>'vc' ~ '^vq:[0-9a-z]{1,13}$' and tijd > now() - interval '${ITEM.DAGEN} days'
+  group by 1`;
+
+// Welke foute keuze (kz) kinderen kiezen, per vraag. Alleen meerkeuze; open antwoorden worden niet meegestuurd.
+export const keuzeSql = p => `
+  select data->>'vc' as vc, left(data->>'kz', 80) as kz, count(*)::int as n,
+    count(*) filter (where data->>'sterk' = 'true')::int as sn
+  from public.leer_events
+  where app = ${p} and data->>'t' = 'item' and data->>'goed' = 'false' and data ? 'kz' and data->>'vc' ~ '^vq:[0-9a-z]{1,13}$'
+    and tijd > now() - interval '${ITEM.DAGEN} days'
+  group by 1, 2`;
+
+// Verwarrende afleider: één foute keuze trekt minstens 40% van de foute antwoorden én sterke leerlingen kiezen hem
+// (minstens een derde van die keuzes). Alleen voor het rapport: zo'n vraag wordt nagekeken, niet automatisch uitgezet.
+export function verwarrendeAfleiders(keuzes, vragen) {
+  const fout = {}; for (const k of keuzes) fout[k.vc] = (fout[k.vc] || 0) + k.n;
+  const tekst = Object.fromEntries((vragen || []).map(v => [v.vc, v]));
+  return keuzes.filter(k => fout[k.vc] >= 10 && k.n / fout[k.vc] >= 0.4 && k.sn / k.n >= 1 / 3)
+    .map(k => ({ vc: k.vc, kz: k.kz, n: k.n, aandeel: Math.round(100 * k.n / fout[k.vc]), sterk: Math.round(100 * k.sn / k.n), vt: (tekst[k.vc] || {}).vt || '', sj: (tekst[k.vc] || {}).sj || '' }))
+    .sort((a, b) => b.n - a.n);
+}
 
 // oordeel over één opgavesjabloon (rij uit statsSql): blok, sterk, verdacht-maar-te-weinig of actief
 export function beoordeelSjabloon(x) {
@@ -62,9 +109,10 @@ export function beoordeelSjabloon(x) {
 }
 
 // de lijst voor de apps: welke sjablonen en vragen niet meer aanbieden, welke vaker
-export function sjabloonLijst(stats, meldingen) {
+export function sjabloonLijst(stats, meldingen, vragen = []) {
   const blok = [], sterk = [];
   for (const r of stats) { const o = beoordeelSjabloon(r); if (o.status === 'blok') blok.push(r.sj); else if (o.status === 'sterk') sterk.push(r.sj); }
+  for (const r of vragen) if (beoordeelSjabloon(r).status === 'blok') blok.push(r.vc);   // losse vraag met slechte cijfers: de app slaat hem over (vraagUit)
   for (const m of meldingen) if (m.kinderen >= ITEM.MELD_KINDEREN) blok.push(m.vc);
   return { blok, sterk };
 }

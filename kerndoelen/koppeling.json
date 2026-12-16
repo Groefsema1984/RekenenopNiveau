@@ -1,7 +1,7 @@
 {
  "versie": "2026",
  "vak": "rekenen-wiskunde",
- "bron": "https://www.fisme.science.uu.nl/publicaties/literatuur/2025_definitieve-conceptkerndoelen-rekenen-wiskunde.pdf",
+ "bron": "Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)",
  "toelichting": "Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen.",
  "leerdoelen": {
   "G1.afronden": {
@@ -1531,6 +1531,342 @@
    "ref": "3F"
   },
   "X7.tweelijnen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B9.cirkel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B9.mediaan": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M9.omtrekcirkel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M9.vloer": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B10.nieuwgemiddelde": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M10.oppcirkel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M10.vijver": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B10.ledengroei": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G11.haakjes": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G11.gemneg": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V11.mengsel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V11.literprijs": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M11.wiel": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M11.ladder": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B11.venn": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G12.repeterend": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G12.haar": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "V12.inhalen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M12.bol": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "M12.helling": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "B12.steekproef": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X2.stickers": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X2.snoep": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X2.wielen": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G02.dubbelhelft": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M02.meter": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B02.picto": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G9.zinvol": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G9.uurkomma": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G10.significant": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G10.verf": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G11.valuta": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "G12.plank": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X5.fietstocht": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1F"
+  },
+  "X5.tegels": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "X5.skeelers": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "X5.legpuzzel": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "X5.trein": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "X5.pannenkoeken": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1F"
+  },
+  "X6.kamp": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "X6.kaartschaal": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "X6.zwemles": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1S"
+  },
+  "X6.stemmen": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "1S"
+  },
+  "X6.cijfers": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "X6.moestuin": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
+  "X3.zakgeld": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.bussen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.wisselgeld": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.film": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.pizza": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X3.sporten": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.sap": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.moestuin": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.rondjes": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.sparen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.plattegrond": {
+   "kd": [
+    "PO-10C"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X4.bieb": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "X9.spaarrente": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X9.fietssnelheid": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X9.leden": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X10.dichtheid": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X10.lening": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X10.contract": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X11.index": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X11.pomp": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X11.huizen": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X12.afschrijving": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X12.maquette": {
+   "kd": [],
+   "ref": "3F"
+  },
+  "X12.taxi": {
    "kd": [],
    "ref": "3F"
   },

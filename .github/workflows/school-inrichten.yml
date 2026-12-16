@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: supabase/setup-cli@v1
-        with: { version: latest }
+        with: { version: 3.6.0 }   # vast, zie ouderomgeving-live.yml
       - name: Koppelen aan het project
         working-directory: platform
         run: supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"

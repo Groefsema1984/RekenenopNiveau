@@ -98,7 +98,7 @@ L({id:'M8.dichtheid',niv:12,dom:'M',sub:'inhoud',naam:'Dichtheid: massa uit volu
 L({id:'M8.zwembad',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van samengestelde ruimtes',rm:true,verwar:['M6.prisma'],
   uitleg:'Splits een ingewikkelde vorm in delen waarvan je de inhoud kunt berekenen, en tel ze op. Let op de eenheid: 1 m³ = 1000 liter.',
   gen(r){ let a,b; do{ a=r.pick([5,8,10,12]); b=r.pick([5,8,10,15]) }while(a===b); return {a,b,w:r.pick([4,5,6,8]),d1:r.pick([0.8,1,1.2]),d2:r.pick([1.8,2,2.5,3])} },
-  vraag:v=>`Een zwembad is ${v.w} m breed. Het ondiepe deel is ${v.a} m lang en ${nl(v.d1)} m diep, het diepe deel is ${v.b} m lang en ${nl(v.d2)} m diep (beide met een vlakke bodem). Hoeveel liter water gaat erin?`,
+  vraag:v=>`Een zwembad is ${v.w} m breed. Het ondiepe deel is ${v.a} m lang en ${nl(v.d1)} m diep. Het diepe deel is ${v.b} m lang en ${nl(v.d2)} m diep. Beide delen hebben een vlakke bodem. Hoeveel liter water gaat erin?`,
   antw:v=>rondaf(v.w*(v.a*v.d1+v.b*v.d2)*1000,0), eenheid:'liter',
   stappen:v=>[st(`Ondiep: ${v.a} × ${v.w} × ${nl(v.d1)} = ${nl(v.a*v.w*v.d1)} m³`,rondaf(v.a*v.w*v.d1,2)),st(`Diep: ${v.b} × ${v.w} × ${nl(v.d2)} = ${nl(v.b*v.w*v.d2)} m³`,rondaf(v.b*v.w*v.d2,2)),st(`Samen ${nl(v.w*(v.a*v.d1+v.b*v.d2))} m³ = ${nl(rondaf(v.w*(v.a*v.d1+v.b*v.d2)*1000,0))} liter`,rondaf(v.w*(v.a*v.d1+v.b*v.d2)*1000,0))],
   fouten:v=>[[rondaf(v.w*(v.a*v.d1+v.b*v.d2),2),'Dat zijn m³. 1 m³ = 1000 liter.'],[rondaf(v.w*(v.a+v.b)*v.d2*1000,0),'Niet het hele bad is diep.'],[rondaf(v.w*(v.a+v.b)*(v.d1+v.d2)/2*1000,0),'Je nam de gemiddelde diepte, maar de delen zijn niet even lang.']],

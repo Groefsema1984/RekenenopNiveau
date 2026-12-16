@@ -83,12 +83,29 @@ async function ijkOpslaan(){
 function rNummerVan(id){ const l=((DOC.data&&DOC.data.leerlingen)||[]).find(x=>x['Leerling-ID']===id); if(!l) return null;
   return l.Nummer!=null&&l.Nummer!==''?+l.Nummer:+String(l['Leerling-ID']).replace(/\D/g,'').slice(-2)||null }
 function rKlasVan(id){ const l=((DOC.data&&DOC.data.leerlingen)||[]).find(x=>x['Leerling-ID']===id); return l?l.Klas:null }
-function rGroepje(k){
+function rGroepje(k,bron){
   // denkfouten van de laatste weken (alleen Rekenen meet die nu), beperkt tot de leerlingen van deze groep
-  const m=((DOC.data&&DOC.data.topmisc)||[]).map(t=>Object.assign({},t,{wie:(t.wie||[]).filter(w=>rKlasVan(w.id)===k)})).filter(t=>t.wie.length>=2);
+  const m=(bron||(DOC.data&&DOC.data.topmisc)||[]).map(t=>Object.assign({},t,{wie:(t.wie||[]).filter(w=>rKlasVan(w.id)===k)})).filter(t=>t.wie.length>=2);
   if(!m.length) return null;
   const beste=m.find(t=>t.wie.length>=3&&t.wie.length<=6)||m[0];
-  return {naam:beste.naam,nummers:beste.wie.slice(0,6).map(w=>rNummerVan(w.id)).filter(n=>n!=null).sort((a,b)=>a-b),meer:Math.max(0,beste.wie.length-6),tip:typeof misTip==='function'?misTip(beste.naam):'',kd:rKdDenkfout(beste)} }
+  return {naam:beste.naam,ids:beste.wie.slice(0,6).map(w=>w.id),nummers:beste.wie.slice(0,6).map(w=>rNummerVan(w.id)).filter(n=>n!=null).sort((a,b)=>a-b),meer:Math.max(0,beste.wie.length-6),tip:typeof misTip==='function'?misTip(beste.naam):'',kd:rKdDenkfout(beste)} }
+// "Werkte het?": het groepje dat vorige week uit de denkfouten volgde, en hoeveel van die leerlingen de fout deze week nog maakten.
+// Alleen voor de lopende week (de server geeft de denkfouten van vorige week en deze week). Geen opslag nodig: het voorstel is
+// steeds opnieuw uit dezelfde gegevens af te leiden.
+function rWerkteHet(k,ll,wk){
+  const w=DOC.data&&DOC.data.topmiscWeken; if(!w||w.week!==wk) return null;
+  const gr=rGroepje(k,w.vorige); if(!gr||!gr.ids.length) return null;
+  const nu=(w.deze||[]).find(t=>t.naam===gr.naam), nog=new Set(nu?(nu.wie||[]).map(x=>x.id):[]);
+  const vorig=rPlus(wk,-1), oefende=id=>{ const nr=rNummerVan(id), l=ll.find(x=>x.nummer===nr&&x.klas===k); return l?rOefendagen(l,wk)-rOefendagen(l,vorig)>0:null };
+  const r=gr.ids.map(id=>({nr:rNummerVan(id),nog:nog.has(id),oef:oefende(id)})).filter(x=>x.nr!=null).sort((a,b)=>a.nr-b.nr);
+  return {naam:gr.naam,alle:r,nog:r.filter(x=>x.nog),stil:r.filter(x=>!x.nog&&x.oef===false)} }
+function rWerkteHetHtml(k,ll,wk){
+  const w=rWerkteHet(k,ll,wk); if(!w) return '';
+  const n=w.alle.length, m=w.nog.length;
+  return `<p class="rwerkte"><b>Werkte het?</b> Vorige week was het voorstel: leerlingnummers ${w.alle.map(x=>x.nr).join(', ')} · denkfout <b>${esc(w.naam)}</b>. `+
+    (m?`Deze week ${m===1?'maakte':'maakten'} ${m} van de ${n} deze fout nog (${w.nog.map(x=>x.nr).join(', ')}).`:`Deze week maakte geen van de ${n} deze fout meer.`)+
+    (w.stil.length?` Let op: ${w.stil.map(x=>x.nr).join(', ')} ${w.stil.length===1?'heeft':'hebben'} deze week niet geoefend, dus daar zegt het nog niets over.`:'')+
+    ` Of het aan de instructie lag, kunt u zelf het best beoordelen.</p>` }
 function rSterk(ll,van,tot){
   const g=ll.map(l=>({l,g:rWaarde(l,tot,'alg')!=null&&rWaarde(l,van,'alg')!=null?rWaarde(l,tot,'alg')-rWaarde(l,van,'alg'):null})).filter(x=>x.g!=null);
   if(!g.length) return []; const s=g.map(x=>x.g).sort((a,b)=>a-b), med=s[Math.floor(s.length/2)];
@@ -96,25 +113,28 @@ function rSterk(ll,van,tot){
 // ---------- kerndoelen en referentieniveau (KERNDOELEN uit src/kerndoelen.js) ----------
 const RKD_VAKKEN=[['rekenen','Rekenen'],['taal','Taal']];
 function rKdVan(vak,niv){ const k=typeof KERNDOELEN!=='undefined'&&KERNDOELEN[vak]; return k&&niv?k.niv[Math.max(1,Math.min(12,Math.round(niv)))]||null:null }
-function rKdCodes(codes){ return codes.map(c=>`<span class="rkd">${esc(c)}</span>`).join(' ') }
+// Kerndoelcode met leergebied ervoor (RW-PO-10A, NL-PO-3B). Codes met een eigen leergebied (BU-, DG-, MM-) blijven zo; koppeling.json blijft ongewijzigd.
+const RKD_PREFIX={rekenen:'RW',taal:'NL',nederlands:'NL','begrijpend-lezen':'NL',lezen:'NL',natuur:'NT','natuur en techniek':'NT',engels:'EN'};
+function rKdCode(vak,c){ c=String(c); if(/^(BU|DG|MM|NL|RW|NT|EN)-/.test(c)) return c; const p=RKD_PREFIX[vak]; return p?p+'-'+c:c }
+function rKdCodes(codes,vak){ return codes.map(c=>`<span class="rkd">${esc(rKdCode(vak,c))}</span>`).join(' ') }
 // Per vak: kerndoelen en referentieniveau op groepsniveau, en hoeveel leerlingen op of boven dat niveau zitten.
 function rKerndoelenHtml(k,ll,wk){
   const verw=grVerwacht(k); if(verw==null) return '';
   const rij=RKD_VAKKEN.map(([id,naam])=>{ const kd=rKdVan(id,verw); if(!kd||!ll.some(l=>rWaarde(l,wk,id)!=null)) return '';
     const op=rOpNiv(ll,wk,id);
-    return `<tr><td><b>${esc(naam)}</b></td><td>${kd.kd.length?rKdCodes(kd.kd):'<span class="zacht">examenprogramma</span>'}</td><td>${esc(kd.ref[0]||'')}</td><td>${op!=null?op+'%':'–'}</td></tr>` }).join('');
+    return `<tr><td><b>${esc(naam)}</b></td><td>${kd.kd.length?rKdCodes(kd.kd,id):'<span class="zacht">examenprogramma</span>'}</td><td>${esc(kd.ref[0]||'')}</td><td>${op!=null?op+'%':'–'}</td></tr>` }).join('');
   if(!rij) return '';
   return `<div class="kaart rkerndoelen"><h3>Kerndoelen en referentieniveau (groep ${grGroep(k)})</h3>
     <table class="rtabel"><thead><tr><th>Vak</th><th>Kerndoelen op dit niveau</th><th>Referentieniveau</th><th>Op of boven groepsniveau</th></tr></thead><tbody>${rij}</tbody></table>
-    <p class="klein zacht rkduitleg">${RKD_VAKKEN.map(([id,naam])=>rKdVan(id,verw)?`${esc(naam)}: `+(rKdVan(id,verw).kd.map(c=>{ const t=KERNDOELEN[id].kerndoelen[c]; return t?`<b>${esc(c)}</b> ${esc(t)}`:'' }).filter(Boolean).join(' · ')):'').filter(Boolean).join('<br>')}</p>
-    <p class="klein zacht">Volgens de conceptkerndoelen 2025 (SLO) en de referentieniveaus. Begrijpend lezen valt onder de kerndoelen Nederlands; de koppeling per tekst volgt nog.</p></div>` }
+    <p class="klein zacht rkduitleg">${RKD_VAKKEN.map(([id,naam])=>rKdVan(id,verw)?`${esc(naam)}: `+(rKdVan(id,verw).kd.map(c=>{ const t=KERNDOELEN[id].kerndoelen[c]; return t?`<b>${esc(rKdCode(id,c))}</b> ${esc(t)}`:'' }).filter(Boolean).join(' · ')):'').filter(Boolean).join('<br>')}</p>
+    <p class="klein zacht">"Op of boven groepsniveau": het deel van de leerlingen dat in Op Niveau op of boven het niveau van de groep oefent. Dat is geen behaald referentieniveau; dat meet de doorstroomtoets. Kerndoelen Nederlands en rekenen-wiskunde volgens het Besluit vernieuwde kerndoelen (Staatsblad 2026, 198). Begrijpend lezen valt onder de kerndoelen Nederlands; de koppeling per tekst volgt nog.</p></div>` }
 // Schoolleiding: per groep het referentieniveau en hoeveel leerlingen op of boven groepsniveau zitten.
 function rKdSchoolHtml(klassen,ll,wk){
   const vk=RKD_VAKKEN.filter(([id])=>ll.some(l=>rWaarde(l,wk,id)!=null)); if(!vk.length||typeof KERNDOELEN==='undefined') return '';
   const rij=k=>{ const v=grVerwacht(k), m=ll.filter(l=>l.klas===k); if(v==null) return '';
     return `<tr><td><b>${esc(k)}</b></td>${vk.map(([id])=>{ const kd=rKdVan(id,v), op=rOpNiv(m,wk,id); return `<td>${kd?esc(kd.ref[0]||''):'–'}</td><td>${op!=null?op+'%':'–'}</td>` }).join('')}</tr>` };
   return `<div class="kaart tabelwrap rkerndoelen"><h3>Referentieniveaus per groep</h3><table class="rtabel"><thead><tr><th rowspan="2">Groep</th>${vk.map(([,n])=>`<th colspan="2">${esc(n)}</th>`).join('')}</tr><tr>${vk.map(()=>'<th>Werkt aan</th><th>Op of boven groepsniveau</th>').join('')}</tr></thead><tbody>${klassen.map(rij).join('')}</tbody></table>
-    <p class="klein zacht">"Werkt aan": het referentieniveau dat bij de stof van deze groep hoort. Rekenen streeft in groep 8 naar 1S, Taal naar 2F. Bron: conceptkerndoelen 2025 (SLO) en de referentieniveaus.</p></div>` }
+    <p class="klein zacht">"Werkt aan": het referentieniveau dat bij de stof van deze groep hoort. Rekenen streeft in groep 8 naar 1S, Taal naar 2F. "Op of boven groepsniveau" is geen behaald referentieniveau; dat meet de doorstroomtoets. Bron: Besluit vernieuwde kerndoelen (Staatsblad 2026, 198) en de referentieniveaus.</p></div>` }
 // Kerndoelen bij een denkfout (alleen Rekenen): codes van de leerdoelen waar de denkfout bij voorkomt.
 function rKdDenkfout(t){ const m=typeof KERNDOELEN!=='undefined'&&KERNDOELEN.rekenen&&KERNDOELEN.rekenen.ld; if(!m||!t||!t.leerdoelen) return [];
   return [...new Set(t.leerdoelen.flatMap(x=>m[x]||[]))].sort((a,b)=>a.localeCompare(b,'nl',{numeric:true})) }
@@ -122,8 +142,8 @@ function rActieHtml(k,ll,van,tot){
   const gr=rGroepje(k), sterk=rSterk(ll,van,tot), verw=grVerwacht(k);
   const onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,tot,id); return w!=null&&w<verw }).length>=2);
   const zwak=!gr&&onder.length?onder.filter(l=>!sterk.includes(l)).slice(0,6):[];
-  return `<div class="kaart ractie"><h3>Actie voor deze week</h3>
-    ${gr?`<p><b>Instructiegroepje:</b> leerlingnummers ${gr.nummers.join(', ')}${gr.meer?` en nog ${gr.meer}`:''} · denkfout <b>${esc(gr.naam)}</b> (Rekenen${gr.kd&&gr.kd.length?', kerndoel '+gr.kd.join(', '):''}).</p>${gr.tip?`<p class="klein">Tip: ${esc(gr.tip)}</p>`:''}`
+  return `<div class="kaart ractie"><h3>Actie voor deze week</h3>${rWerkteHetHtml(k,ll,tot)}
+    ${gr?`<p><b>Instructiegroepje:</b> leerlingnummers ${gr.nummers.join(', ')}${gr.meer?` en nog ${gr.meer}`:''} · denkfout <b>${esc(gr.naam)}</b> (Rekenen${gr.kd&&gr.kd.length?', kerndoel '+gr.kd.map(c=>rKdCode('rekenen',c)).join(', '):''}).</p>${gr.tip?`<p class="klein">Tip: ${esc(gr.tip)}</p>`:''}`
       :zwak.length?`<p><b>Extra instructie:</b> leerlingnummers ${zwak.map(l=>l.nummer).join(', ')}. Ze zitten in twee of meer vakken onder groepsniveau en groeien niet sneller dan de groep.</p>`
       :'<p>Geen groepje nodig: er is geen denkfout die bij meerdere leerlingen terugkomt.</p>'}
     ${sterk.length?`<p><b>Sterke groei</b> <span class="rplus">+</span> leerlingnummers ${sterk.map(l=>l.nummer+(onder.includes(l)?' (nog onder groepsniveau, maar haalt in)':'')).join(', ')}. Geef deze leerlingen een compliment.</p>`:''}

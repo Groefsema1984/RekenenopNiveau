@@ -21,8 +21,9 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
-          MAAND=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)
-          node platform/kwaliteit/maandrapport.mjs "/tmp/rapport-$MAAND.md"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MAAND=$(date -u +%Y-%m-%d); else MAAND=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m); fi
+          export MAAND
+          node platform/kwaliteit/maandrapport.mjs "/tmp/rapport-$MAAND.md" "/tmp/vakken-$MAAND"
           echo "MAAND=$MAAND" >> "$GITHUB_ENV"
           cat "/tmp/rapport-$MAAND.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Rapport bewaren op de branch kwaliteit-rapporten
@@ -30,5 +31,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch origin kwaliteit-rapporten 2>/dev/null; then git checkout -B kwaliteit-rapporten FETCH_HEAD; else git checkout --orphan kwaliteit-rapporten && git rm -rqf .; fi
-          mkdir -p rapporten && cp "/tmp/rapport-$MAAND.md" "rapporten/$MAAND.md"
-          git add rapporten && git commit -m "Maandrapport twijfelvragen $MAAND" && git push origin kwaliteit-rapporten || echo "Geen wijziging"
+          mkdir -p rapporten/vakken/$MAAND && cp "/tmp/rapport-$MAAND.md" "rapporten/$MAAND.md" && cp /tmp/vakken-$MAAND/*.md rapporten/vakken/$MAAND/
+          git add rapporten && git commit -m "Maandrapport vraagkwaliteit $MAAND" && git push origin kwaliteit-rapporten || echo "Geen wijziging"

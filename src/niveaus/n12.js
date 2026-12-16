@@ -34,7 +34,7 @@ L({id:'G01.groter',niv:1,dom:'G',sub:'getalbegrip',naam:'Welk getal is het groot
   uitleg:'Kijk eerst naar het tiental. Een getal met een tiental (zoals 13) is groter dan een getal zonder tiental (zoals 9).',
   gen(r){ let t; do{ t=r.shuffle([11,12,13,14,15,16,17,18,19,20]).slice(0,2) }while(Math.abs(t[0]-t[1])<2); return {e:r.int(7,9),t,d:r.int(2,6)} },
   vraag:v=>`Welk getal is het grootst?`,
-  opties:v=>{ const g=Math.max(...v.t), k=Math.min(...v.t); return uniekOpties(String(g),[[String(v.e),`${v.e} is een groot cijfer, maar ${g} heeft een tiental. Dat is meer.`],[String(k),`${k} is kleiner dan ${g}. Kijk naar het tweede cijfer.`],[String(v.d),`${v.d} is juist een klein getal.`]]) },
+  opties:v=>{ const g=Math.max(...v.t), k=Math.min(...v.t); return uniekOpties(String(g),[[String(v.e),`${v.e} is een groot cijfer, maar ${g} heeft een tiental. Dat is meer.`],[String(k),`${k} is kleiner dan ${g}. Kijk eerst naar de tientallen.`],[String(v.d),`${v.d} is juist een klein getal.`]]) },
   anders:v=>({tekst:'Zoek de getallen op de getallenlijn. Hoe verder naar rechts, hoe groter.',svg:FIG.lijn(0,20,1,[{x:v.e,label:String(v.e)},{x:v.t[0],label:String(v.t[0])},{x:v.t[1],label:String(v.t[1])}],5)})
 });
 L({id:'G01.dubbel',niv:1,dom:'G',sub:'bewerkingen',naam:'Dubbelen en bijna-dubbelen',verwar:['G01.plusmin'],
@@ -120,13 +120,13 @@ L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week'
   vraag:v=>`Het is vandaag ${v.d} ${v.m}. ${v.k} heeft over ${v.w===1?'een week':'twee weken'} ${v.f}. Welke datum is dat?`,
   antw:v=>v.d+7*v.w, toon:(x,v)=>x+' '+v.m,
   stappen:v=>[st(`${v.w===1?'Een week':'Twee weken'} = ${7*v.w} dagen`,7*v.w),st(`${v.d} + ${7*v.w} = ${v.d+7*v.w}`,v.d+7*v.w)],
-  fouten:v=>[[v.d+v.w,'Je telde '+v.w+' dag. Een week heeft 7 dagen.'],[v.d+5*v.w,'Je telde alleen de schooldagen. Een week heeft 7 dagen.'],[v.d+7*v.w+1,'Je telde vandaag mee. Begin te tellen bij morgen.']],
+  fouten:v=>[[v.d+v.w,'Je telde '+v.w+' '+(v.w===1?'dag':'dagen')+'. Een week heeft 7 dagen.'],[v.d+5*v.w,'Je telde alleen de schooldagen. Een week heeft 7 dagen.'],[v.d+7*v.w+1,'Je telde vandaag mee. Begin te tellen bij morgen.']],
   anders:v=>`Op een kalender staat dezelfde dag van de week recht onder elkaar. Eén rij lager is 7 dagen later.`
 });
 
 // ================= NIVEAU 3 =================
 L({id:'G03.plaatswaarde',niv:3,dom:'G',sub:'getalbegrip',naam:'Wat is een cijfer waard?',
-  uitleg:'Hoeveel een cijfer waard is, hangt af van de plek. In 347 is de 3 driehonderd, de 4 veertig en de 7 zeven.',
+  uitleg:'Hoeveel een cijfer waard is, zie je aan de plek. In 347 is de 3 driehonderd, de 4 veertig en de 7 zeven.',
   gen(r){ let h,t,e; do{ h=r.int(1,9);t=r.int(1,9);e=r.int(1,9) }while(new Set([h,t,e]).size<3); const p=r.pick(['h','t']); return {h,t,e,p,n:100*h+10*t+e} },
   vraag:v=>`Hoeveel is de ${v.p==='h'?v.h:v.t} waard in het getal ${v.n}?`,
   fig:v=>FIG.blokjes(v.h,v.t,v.e),
@@ -146,7 +146,7 @@ L({id:'G03.breukvergelijk',niv:3,dom:'G',sub:'breuken',naam:'Welk stuk is groter
 L({id:'G03.wisselgeld',niv:3,dom:'G',sub:'komma',naam:'Geld met een komma: wisselgeld',
   uitleg:'€ 2,50 is 2 euro en 50 cent. Bij terugrekenen: van € 2,50 naar € 3 is 50 cent, en dan nog naar € 5.',
   gen(r){ const a=r.pick([5,10]); const e=r.int(1,a===5?3:7), c=r.pick([25,50,75]); return {a,b:e+c/100,e,c,d:r.pick(['een boek','een ijsje en een drankje','een cadeautje','een kaartje voor het zwembad'])} },
-  vraag:v=>`Je betaalt ${v.d} van ${eur(v.b)} met een briefje van € ${v.a}. Hoeveel geld krijg je terug?`,
+  vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} kost ${eur(v.b)}. Je betaalt met een briefje van € ${v.a}. Hoeveel geld krijg je terug?`,
   antw:v=>rondaf(v.a-v.b,2), eenheid:'€',
   stappen:v=>[st(`Van ${eur(v.b)} naar € ${v.e+1} is ${100-v.c} cent`,rondaf(1-v.c/100,2)),st(`Van € ${v.e+1} naar € ${v.a} is € ${v.a-v.e-1}`,v.a-v.e-1),st(`Samen ${eur(v.a-v.b)}`,rondaf(v.a-v.b,2))],
   fouten:v=>[[rondaf(v.a-v.e+v.c/100,2),'Je haalde de euro’s eraf, maar telde de centen erbij. De centen moeten er ook af.'],[v.a-v.e,'Je vergat de centen.'],[rondaf(v.a-v.e-1+v.c/100,2),'Je verwisselde de centen. Van '+v.c+' cent naar een hele euro is '+(100-v.c)+' cent.']],
@@ -156,7 +156,7 @@ L({id:'G03.wisselgeld',niv:3,dom:'G',sub:'komma',naam:'Geld met een komma: wisse
 L({id:'V03.kaart',niv:3,dom:'V',sub:'schaal',naam:'Kaart lezen: 1 cm is …',
   uitleg:'Op een kaart is alles kleiner. Staat er "1 cm = 100 m", dan is elke centimeter op de kaart 100 meter in het echt.',
   gen(r){ const s=r.pick([10,50,100,200,500]); return {s,c:r.int(2,9),w:r.pick(['van school naar de speeltuin','van huis naar de bakker','over het pad in het park','van de camping naar het strand'])} },
-  vraag:v=>`Op een kaart is 1 cm in het echt ${v.s} meter. De weg ${v.w} is op de kaart ${v.c} cm. Hoeveel meter is dat in het echt?`,
+  vraag:v=>`Op een kaart is 1 cm in het echt ${v.s} meter. Je meet de weg ${v.w}. Op de kaart is die ${v.c} cm. Hoeveel meter is dat echt?`,
   antw:v=>v.c*v.s, eenheid:'m',
   stappen:v=>[st(`1 cm → ${v.s} m`,v.s),st(`${v.c} cm → ${v.c} × ${v.s} = ${v.c*v.s} m`,v.c*v.s)],
   tabel:v=>({kop:['cm op de kaart','meter in het echt'],rijen:[[1,v.s],[v.c,v.c*v.s]],leeg:[[1,1]]}),
@@ -167,7 +167,7 @@ L({id:'V03.kaart',niv:3,dom:'V',sub:'schaal',naam:'Kaart lezen: 1 cm is …',
 L({id:'M03.flessen',niv:3,dom:'M',sub:'inhoud',naam:'Liters: halve en kwart liters',
   uitleg:'In 1 liter gaan 2 halve liters, of 4 kwart liters. In 3 liter gaan dus 6 halve liters.',
   gen(r){ return {l:r.int(2,6),q:r.pick([2,4]),d:r.pick(['een pan soep','een emmer','een grote kan','een teiltje'])} },
-  vraag:v=>`Je vult ${v.d} van ${v.l} liter met flesjes van ${v.q===2?'een halve liter':'een kwart liter'}. Hoeveel flesjes heb je nodig?`,
+  vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} is ${v.l} liter. Je vult ${/je$/.test(v.d)?'het':'die'} met flesjes van ${v.q===2?'een halve liter':'een kwart liter'}. Hoeveel flesjes heb je nodig?`,
   antw:v=>v.l*v.q,
   stappen:v=>[st(`In 1 liter gaan ${v.q} flesjes`,v.q),st(`${v.l} × ${v.q} = ${v.l*v.q}`,v.l*v.q)],
   fouten:v=>[[v.l/v.q,'Je deelde. Het flesje is kleiner dan een liter, dus je hebt er juist meer nodig.'],[v.l+v.q,'Je telde op. Per liter heb je '+v.q+' flesjes nodig.'],[v.l*(v.q===2?4:2),v.q===2?'Een halve liter: daar gaan er 2 van in een liter, niet 4.':'Een kwart liter: daar gaan er 4 van in een liter, niet 2.']].filter(x=>Number.isFinite(x[0])),
@@ -194,7 +194,7 @@ L({id:'G04.negatief',niv:4,dom:'G',sub:'negatief',naam:'Onder nul: temperatuur',
 });
 L({id:'G04.deelsom',niv:4,dom:'G',sub:'bewerkingen',naam:'Delen door splitsen',
   uitleg:'Grote deelsommen splits je in handige stukken. 96 : 4 = 80 : 4 + 16 : 4 = 20 + 4 = 24.',
-  gen(r){ let d,q; do{ d=r.int(3,8); q=r.int(12,29) }while(d*q>200); const n=d*q, s=d*10*Math.floor(q/10); return {d,q,n,s,k:kind(r),m:r.pick(['stickers','kaartjes','knikkers','punaises'])} },
+  gen(r){ let d,q; do{ d=r.int(3,8); q=r.int(12,29) }while(d*q>200||q===20); /* bij 20 wordt de splitsing "+ 0" */ const n=d*q, s=d*10*Math.floor(q/10); return {d,q,n,s,k:kind(r),m:r.pick(['stickers','kaartjes','knikkers','punaises'])} },
   vraag:v=>`${v.k} verdeelt ${v.n} ${v.m} eerlijk over ${v.d} vriendjes. Hoeveel ${v.m} krijgt ieder?`,
   antw:v=>v.q,
   stappen:v=>[st(`${v.n} = ${v.s} + ${v.n-v.s}`),st(`${v.s} : ${v.d} = ${v.s/v.d}`,v.s/v.d),st(`${v.n-v.s} : ${v.d} = ${(v.n-v.s)/v.d}`,(v.n-v.s)/v.d),st(`${v.s/v.d} + ${(v.n-v.s)/v.d} = ${v.q}`,v.q)],
@@ -202,8 +202,8 @@ L({id:'G04.deelsom',niv:4,dom:'G',sub:'bewerkingen',naam:'Delen door splitsen',
   anders:v=>`Deel eerst ${v.s} (dat gaat makkelijk), dan de rest: ${v.n-v.s}.`
 });
 L({id:'M04.tijdsduur',niv:4,dom:'M',sub:'tijd',naam:'Hoe lang duurt het? Rekenen met de klok',
-  uitleg:'Een uur heeft 60 minuten, niet 100. Reken in stappen: van 18:45 naar 19:00 is 15 minuten, van 19:00 naar 20:00 is 60, van 20:00 naar 20:10 is 10.',
-  gen(r){ const u=r.int(9,18); let m,d; do{ m=r.pick([15,30,40,45,50]); d=r.pick([35,50,70,75,85,95,110]) }while(m+d<60); const e=u*60+m+d; return {u,m,d,eu:Math.floor(e/60),em:e%60,w:r.pick(['De film','Het voetbaltoernooi','De schoolvoorstelling','De zwemles'])} },
+  uitleg:'Een uur heeft 60 minuten, niet 100. Reken in stappen: van 10:35 naar 11:00 is 25 minuten, van 11:00 naar 13:00 is 120, van 13:00 naar 13:10 is 10. Samen 155 minuten.',
+  gen(r){ const u=r.int(9,17); let m,d; do{ m=r.pick([5,10,20,25,35,40,50,55]); d=r.int(19,44)*5 }while((m+d)%60===0||(m+d)%15===0||d%60===0); const e=u*60+m+d; return {u,m,d,eu:Math.floor(e/60),em:e%60,w:r.pick(['Het voetbaltoernooi','De schoolvoorstelling','De fietstocht','De sportdag'])} },
   vraag:v=>`${v.w} begint om ${v.u}:${String(v.m).padStart(2,'0')} en is om ${v.eu}:${String(v.em).padStart(2,'0')} afgelopen. Hoeveel minuten duurt het?`,
   antw:v=>v.d, eenheid:'minuten',
   stappen:v=>{ const tot=60-v.m, vol=(v.eu-v.u-1)*60; return [st(`${v.u}:${String(v.m).padStart(2,'0')} → ${v.u+1}:00 is ${tot} min`,tot),st(`${v.u+1}:00 → ${v.eu}:00 is ${vol} min`,vol),st(`${v.eu}:00 → ${v.eu}:${String(v.em).padStart(2,'0')} is ${v.em} min`,v.em),st(`${tot} + ${vol} + ${v.em} = ${v.d}`,v.d)] },
@@ -213,7 +213,7 @@ L({id:'M04.tijdsduur',niv:4,dom:'M',sub:'tijd',naam:'Hoe lang duurt het? Rekenen
 });
 L({id:'M04.hoeken',niv:4,dom:'M',sub:'meetkunde',naam:'Hoeken: scherp, recht of stomp',
   uitleg:'Een rechte hoek is precies een hoek van een blad papier (90°). Kleiner is een scherpe hoek, groter een stompe hoek.',
-  gen(r){ const g=r.pick([30,40,50,60,90,90,110,120,135,150]); return {g} },
+  gen(r){ const g=r.pick([20,30,40,45,50,60,70,80,90,90,90,100,110,120,135,150,160]); return {g} },
   vraag:v=>`Wat voor hoek is dit?`,
   fig:v=>FIG.hoek(v.g),
   opties:v=>{ const s=v.g<90?'scherpe hoek':v.g===90?'rechte hoek':'stompe hoek'; return [[s,true]].concat(['scherpe hoek','rechte hoek','stompe hoek'].filter(x=>x!==s).map(x=>[x,false,x==='rechte hoek'?'Leg de hoek van een blad papier erop. Past hij precies? Dan is hij recht. Hier niet.':x==='scherpe hoek'?'Een scherpe hoek is kleiner dan de hoek van een blad papier. Deze is groter.':'Een stompe hoek is groter dan de hoek van een blad papier. Deze is kleiner.'])) },
@@ -222,7 +222,7 @@ L({id:'M04.hoeken',niv:4,dom:'M',sub:'meetkunde',naam:'Hoeken: scherp, recht of 
 L({id:'B04.taxi',niv:4,dom:'B',sub:'formules',naam:'Rekenregel: vast bedrag plus per stuk',
   uitleg:'Bij veel prijzen betaal je een vast bedrag en dan nog per kilometer of per uur. Reken eerst het deel per stuk uit en tel dan het vaste bedrag erbij.',
   gen(r){ const [w,eh,vast,per]=r.pick([['Een taxirit','km',[3,4,5],[2,3]],['Een fiets huren','uur',[5,6,10],[2,3,4]],['Een feestje in de speeltuin','kind',[10,15,20],[4,5,6]]]); return {w,eh,v:r.pick(vast),p:r.pick(per),n:r.int(3,9)} },
-  vraag:v=>`${v.w} kost € ${v.v} vast en dan nog € ${v.p} per ${v.eh}. Wat kost het voor ${v.n} ${v.eh==='kind'?'kinderen':v.eh}?`,
+  vraag:v=>`${v.w} kost € ${v.v} vast. Daarbij betaal je € ${v.p} per ${v.eh}. Wat kost het voor ${v.n} ${v.eh==='kind'?'kinderen':v.eh}?`,
   antw:v=>v.v+v.p*v.n, eenheid:'€',
   stappen:v=>[st(`${v.n} × € ${v.p} = € ${v.n*v.p}`,v.n*v.p),st(`€ ${v.n*v.p} + € ${v.v} = € ${v.v+v.p*v.n}`,v.v+v.p*v.n)],
   fouten:v=>zonderGelijk(v.v+v.p*v.n,[[(v.v+v.p)*v.n,'Je deed het vaste bedrag ook '+v.n+' keer. Dat betaal je maar één keer.'],[v.p*v.n,'Je vergat het vaste bedrag van € '+v.v+'.'],[v.v*v.n+v.p,'Je verwisselde het vaste bedrag en het bedrag per '+v.eh+'.']]),
@@ -271,7 +271,7 @@ L({id:'V05.schaal',niv:5,dom:'V',sub:'schaal',naam:'Schaal 1 : 50.000 op de wand
 });
 L({id:'M05.aquarium',niv:5,dom:'M',sub:'inhoud',naam:'Inhoud van een bak in liters',
   uitleg:'Inhoud = lengte × breedte × hoogte. Reken in dm: 1 dm³ = 1 liter. Dus 50 cm × 30 cm × 40 cm = 5 × 3 × 4 dm = 60 liter.',
-  gen(r){ return {l:r.pick([40,50,60,80,100]),b:r.pick([20,30,40]),h:r.pick([20,30,40,50]),d:r.pick(['Een aquarium','Een plantenbak','Een zandbak voor binnen','Een opbergbak'])} },
+  gen(r){ return {l:r.pick([40,50,60,80,100]),b:r.pick([20,30,40]),h:r.pick([20,30,40,50]),d:r.pick(['Een aquarium','Een plantenbak','Een drinkbak','Een opbergbak'])} },
   vraag:v=>`${v.d} is ${v.l} cm lang, ${v.b} cm breed en ${v.h} cm hoog. Hoeveel liter past erin?`,
   antw:v=>v.l*v.b*v.h/1000, eenheid:'liter',
   stappen:v=>[st(`In dm: ${v.l/10} × ${v.b/10} × ${v.h/10}`),st(`= ${v.l*v.b*v.h/1000} dm³`,v.l*v.b*v.h/1000),st(`1 dm³ = 1 liter, dus ${v.l*v.b*v.h/1000} liter`,v.l*v.b*v.h/1000)],
@@ -285,15 +285,15 @@ L({id:'M05.draaien',niv:5,dom:'M',sub:'meetkunde',naam:'Graden: draaien met de k
   fig:v=>v.t==='grote wijzer'?FIG.klok(0,v.k*5):'',
   antw:v=>v.k*30, eenheid:'graden',
   stappen:v=>[st(`360 : 12 = 30 graden per stap`,30),st(`${v.k} × 30 = ${v.k*30}`,v.k*30)],
-  fouten:v=>zonderGelijk(v.k*30,[[v.k*5,'Dat zijn de minuten. Gevraagd is het aantal graden: 30 per stap.'],[v.k*60,'Je nam 60 per stap. Een rondje is 360°, dat zijn 12 stappen van 30°.'],[v.k*36,'Je deelde 360 door 10. Er zijn 12 stappen.']]),
+  fouten:v=>zonderGelijk(v.k*30,[[v.k*5,'Je nam 5 per stap, zoals de minuten op een klok. Bij 12 paardjes is één stap 30 graden.'],[v.k*60,'Je nam 60 per stap. Een rondje is 360°, dat zijn 12 stappen van 30°.'],[v.k*36,'Je deelde 360 door 10. Er zijn 12 stappen.']]),
   anders:v=>`Een kwartslag (van 12 naar 3) is 90°. Dat is 3 stappen, dus één stap is 30°.`
 });
 L({id:'B05.gemiddelde',niv:5,dom:'B',sub:'statistiek',naam:'Gemiddelde, en een getal erbij',
   uitleg:'Gemiddelde = totaal : aantal. Wil je weten wat er nog nodig is voor een bepaald gemiddelde? Reken eerst uit welk totaal daarbij hoort.',
   gen(r){ let w,g; do{ w=Array.from({length:4},()=>r.pick([5,5.5,6,6.5,7,7.5,8,8.5,9])); g=r.pick([6.5,7,7.5]) }while(g*5-w.reduce((a,b)=>a+b,0)<4||g*5-w.reduce((a,b)=>a+b,0)>10); return {w,g,k:kind(r)} },
-  vraag:v=>`${v.k} heeft voor vier toetsen de cijfers ${v.w.map(nl).slice(0,3).join('; ')} en ${nl(v.w[3])}. ${v.k} wil na de vijfde toets gemiddeld een ${nl(v.g)} staan. Welk cijfer is daarvoor nodig?`,
+  vraag:v=>`${v.k} heeft voor vier toetsen de cijfers ${v.w.map(x=>nl(x)).slice(0,3).join('; ')} en ${nl(v.w[3])}. ${v.k} wil na de vijfde toets gemiddeld een ${nl(v.g)} staan. Welk cijfer is daarvoor nodig?`,
   antw:v=>rondaf(v.g*5-v.w.reduce((a,b)=>a+b,0),2), dec:1,
-  stappen:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return [st(`Nodig totaal: 5 × ${nl(v.g)} = ${nl(v.g*5)}`,v.g*5),st(`Nu: ${v.w.map(nl).join(' + ')} = ${nl(s)}`,s),st(`${nl(v.g*5)} − ${nl(s)} = ${nl(v.g*5-s)}`,rondaf(v.g*5-s,2))] },
+  stappen:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return [st(`Nodig totaal: 5 × ${nl(v.g)} = ${nl(v.g*5)}`,v.g*5),st(`Nu: ${v.w.map(x=>nl(x)).join(' + ')} = ${nl(s)}`,s),st(`${nl(v.g*5)} − ${nl(s)} = ${nl(v.g*5-s)}`,rondaf(v.g*5-s,2))] },
   fouten:v=>{ const s=v.w.reduce((a,b)=>a+b,0); return zonderGelijk(rondaf(v.g*5-s,2),[[v.g,'Een '+nl(v.g)+' halen is alleen genoeg als je nu al precies '+nl(v.g)+' gemiddeld staat.'],[rondaf(2*v.g-s/4,2),'Je rekende alsof de nieuwe toets net zoveel telt als de vier oude samen.'],[rondaf(s/4,2),'Dat is je gemiddelde nu. De vraag is welk cijfer je nog nodig hebt.']]) },
   anders:v=>`Bij een gemiddelde van ${nl(v.g)} over 5 toetsen hoort samen ${nl(v.g*5)} punten. Hoeveel heb je al, en hoeveel mist er nog?`
 });

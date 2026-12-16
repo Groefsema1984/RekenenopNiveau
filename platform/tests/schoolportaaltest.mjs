@@ -57,9 +57,7 @@ try {
   ok((await page.$$('#leerlingen tr')).length === 4, 'leerlingenlijst toont 3 leerlingen');
   const r = await (await handler(new Request(SB + '/functions/v1/school?app=engels', { method: 'POST', headers: { 'x-forwarded-for': '10.0.0.9' }, body: JSON.stringify({ actie: 'aanmelden', code: codes[1] }) }))).json();
   ok(r.ok && r.naam === 'Nr 2', 'code van het kaartje werkt in de app');
-  await page.fill('[data-naam]', 'Sam'); await page.press('[data-naam]', 'Tab');
-  await page.locator('.melding', { hasText: 'Naam opgeslagen' }).first().waitFor();   // waitForFunction gebruikt eval: verboden door de CSP
-  ok((await q("select count(*)::int n from public.leerlingen where naam = 'Sam'"))[0].n === 1, 'naam toegevoegd door de school');
+  ok(!(await page.$('[data-naam]')) && (await page.textContent('#klasKaart')).includes('nooit een naam'), 'geen naamveld: alleen nummers op de server');
   await page.fill('#dEmail', 'juf@testje.nl'); await page.check('input[name=dKlas]'); await page.click('#fDocent button[type=submit]');
   await page.waitForSelector('text=juf@testje.nl');
   ok((await page.textContent('#docenten')).includes('uitgenodigd'), 'leerkracht uitgenodigd voor de klas');

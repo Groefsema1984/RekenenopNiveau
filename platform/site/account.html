@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Ouderportaal · Taal en Rekenen op Niveau</title>
-<link rel="stylesheet" href="stijl.css?v=7">
+<link rel="stylesheet" href="stijl.css?v=11">
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0C1D48">
 <script src="js/winkel.js"></script>
@@ -21,7 +21,8 @@
 
   <!-- inloggen met een accountcode (geen e-mailadres, geen wachtwoord); aanmelden maakt een nieuwe accountcode -->
     <div id="codesKaart" class="kaart verborgen codeskaart" aria-live="polite">
-      <h2>Gelukt! Bewaar nu uw codes</h2>
+      <h2 id="cKop">Gelukt! Bewaar nu uw codes</h2>
+      <p id="cVoorBetalen" class="verborgen"><b>Daarna betaalt u €0,01 met iDEAL.</b> Komt u na het betalen in een andere browser of app terecht? Log daar dan in met de accountcode.</p>
       <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af, bewaar hem als pdf of maak er een foto van.</p>
       <p class="label">Accountcode <span class="zacht klein">(om in te loggen)</span></p><div class="code" id="cAccount"></div>
       <p class="label">Reservecode <span class="zacht klein">(als u de accountcode kwijt bent)</span></p><div class="code" id="cReserve"></div>
@@ -32,6 +33,8 @@
     </div>
   <section id="inlog" class="kaart verborgen">
     <h1 id="inlogKop">Inloggen</h1>
+    <p id="inAppBrowser" class="concept verborgen"><b>Tip:</b> open deze pagina eerst in Safari of Chrome. Tik daarvoor op de drie puntjes en kies "Openen in browser". Dan gaat het betalen met iDEAL goed.</p>
+    <p id="terugVanIdeal" class="concept verborgen"><b>Terug van iDEAL?</b> Log hieronder in met de accountcode die u vóór het betalen heeft bewaard.</p>
     <div id="aanmeldUitleg" class="verborgen">
       <div id="kiesStap">
       <p class="zacht">Eerst 7 dagen gratis. Kies hieronder wat u wilt; u ziet meteen wat het kost.</p>
@@ -49,7 +52,7 @@
           <label class="pakket app-c" data-toon="compleet"><input type="radio" name="kPakket" value="compleet"><span><b>Compleet</b><span class="prijs" data-prijs="compleet"></span><span class="zacht klein">Alle vakken, ook Typen. Nieuwe vakken komen er vanzelf bij.</span></span></label>
           <label class="pakket app-nt" data-toon="natuur"><input type="radio" name="kPakket" value="natuur"><span><b>Alleen Natuur &amp; Techniek</b><span class="prijs" data-prijs="natuur"></span><span class="zacht klein">Natuur &amp; Techniek op Niveau (groep 3 tot klas 3)</span></span></label>
           <label class="pakket app-b" data-toon="burgerschap"><input type="radio" name="kPakket" value="burgerschap"><span><b>Alleen Burgerschap</b><span class="prijs" data-prijs="burgerschap"></span><span class="zacht klein">Burgerschap op Niveau (groep 5 tot maatschappijleer)</span></span></label>
-          <label class="pakket app-l" data-toon="lezen"><input type="radio" name="kPakket" value="lezen"><span><b>Alleen Begrijpend Lezen</b><span class="prijs" data-prijs="lezen"></span><span class="zacht klein">Begrijpend Lezen op Niveau (groep 3 tot groep 8)</span></span></label>
+          <label class="pakket app-l" data-toon="lezen"><input type="radio" name="kPakket" value="lezen"><span><b>Alleen Begrijpend Lezen</b><span class="prijs" data-prijs="lezen"></span><span class="zacht klein">Begrijpend Lezen op Niveau (groep 3 tot en met 6 vwo)</span></span></label>
         </div>
         <label class="vink mt1" id="kExtraRij" data-toon="woordjes"><input type="checkbox" name="kExtra" value="woordjes"> <span><b>Woordjes op Niveau erbij</b> <span class="zacht klein" id="kExtraPrijs" data-extraprijs></span><br><span class="zacht klein">Woordjes Engels, Duits, Frans en Spaans leren voor de middelbare school.</span></span></label>
         <label class="vink mt1" id="kExtraRijEngels" data-toon="engels"><input type="checkbox" name="kExtra" value="engels"> <span><b>Engels op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Engels luisteren, lezen, grammatica en spreken op het eigen niveau, van groep 3 tot het eindexamen.</span></span></label>
@@ -58,7 +61,7 @@
         <label class="vink mt1" id="kExtraRijTypen" data-toon="typen"><input type="checkbox" name="kExtra" value="typen"> <span><b>Typen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot volwassen.</span></span></label>
         <label class="vink mt1" id="kExtraRijNatuur" data-toon="natuur"><input type="checkbox" name="kExtra" value="natuur"> <span><b>Natuur &amp; Techniek op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Lichaam, dieren en planten, stoffen, energie, aarde en techniek, met proefjes</span></span></label>
         <label class="vink mt1" id="kExtraRijBurgerschap" data-toon="burgerschap"><input type="checkbox" name="kExtra" value="burgerschap"> <span><b>Burgerschap op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Democratie, rechtsstaat, grondrechten, samenleven, geld en mediawijsheid, van groep 5 tot maatschappijleer.</span></span></label>
-        <label class="vink mt1" id="kExtraRijLezen" data-toon="lezen"><input type="checkbox" name="kExtra" value="lezen"> <span><b>Begrijpend Lezen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Korte echte teksten per onderwerp, het bewijs zoeken in de tekst en slim herhalen, van groep 3 tot groep 8.</span></span></label>
+        <label class="vink mt1" id="kExtraRijLezen" data-toon="lezen"><input type="checkbox" name="kExtra" value="lezen"> <span><b>Begrijpend Lezen op Niveau erbij</b> <span class="zacht klein" data-extraprijs></span><br><span class="zacht klein">Korte echte teksten per onderwerp, het bewijs zoeken in de tekst en slim herhalen, van groep 3 tot en met 6 vwo, met oefenexamens voor vmbo, havo en vwo.</span></span></label>
         <h2 class="stapkop mt2"><b>2</b> Per maand of per jaar</h2>
         <div class="schakel" role="radiogroup" aria-label="Betalen">
           <label><input type="radio" name="kPlan" value="maand" checked><span>Per maand</span></label>
@@ -102,6 +105,23 @@
         <label class="vink"><input type="checkbox" id="tbAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
         <label class="vink"><input type="checkbox" id="tbAfstand"> <span>Ik wil dat de cursus direct na het betalen opengaat. Ik weet dat ik daarmee afzie van de bedenktijd van 14 dagen en het bedrag daarna niet terugkrijg.</span></label>
         <p class="rij"><button class="knop" type="button" id="typenKnop">Betaal €39 met iDEAL</button><a class="knop zacht" href="account.html?aanmelden=1">Liever een abonnement</a></p>
+      </div>
+      <div id="stapCadeau" class="verborgen">
+        <h2>Cadeau inwisselen</h2>
+        <p>Met een cadeaucode krijgt uw kind een jaar lang alle vakken van <b>Compleet op Niveau</b>. U betaalt niets en er wordt nooit iets afgeschreven. Na het jaar stopt het vanzelf.</p>
+        <ul class="uitleg-inlog">
+          <li><b>Geen e-mailadres en geen wachtwoord.</b> U krijgt een accountcode. Daarmee logt u later weer in.</li>
+          <li><b>Het cadeau is voor één kind.</b> Het jaar begint vandaag.</li>
+          <li><b>Daarna koppelt u het apparaat van uw kind</b> (iPad, tablet, telefoon of laptop) met een QR-code of link.</li>
+        </ul>
+        <label class="label" for="cdCode">Cadeaucode</label>
+        <input type="text" id="cdCode" class="codeveld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OPN-XXXX-XXXX-XXXX" maxlength="30">
+        <div class="kindrij rij">
+          <label class="ruimte"><span class="label">Bijnaam van uw kind</span><input type="text" id="cdBijnaam" maxlength="20" autocomplete="off" placeholder="bijvoorbeeld Vos"></label>
+          <label><span class="label">Groep of klas</span><select id="cdGroep"></select></label></div>
+        <p class="zacht klein">Een bijnaam is genoeg, zoals Vos of Kapitein. Gebruik geen echte naam.</p>
+        <label class="vink"><input type="checkbox" id="cdAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html#cadeau" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
+        <p class="rij"><button class="knop" type="button" id="cdKnop">Cadeau inwisselen</button></p>
       </div>
       <div id="stapBetalen" class="verborgen">
         <h2>Zo werkt uw account</h2>
@@ -157,7 +177,8 @@
     <div class="kaart verborgen" id="stappen"><h2>Zo gaat u verder</h2><ol class="stapper" id="stapLijst"></ol></div>
 
     <div class="kaart verborgen" id="koppelNu"><h2>Koppel het apparaat van uw kind</h2>
-      <p>Elk apparaat met een camera kan de QR-code scannen: een iPad, een tablet of een telefoon. Op een laptop stuurt u de link. Kies hieronder het apparaat, dan ziet u de stappen.</p>
+      <p>Elk apparaat met een camera kan de QR-code scannen: een iPad, een tablet of een telefoon. Op een laptop of computer typt u de koppelcode. Kies hieronder het apparaat, dan ziet u de stappen.</p>
+      <p class="concept verborgen" id="koppelAl"><b>Is het apparaat van uw kind al gekoppeld?</b> Dan hoeft u niets te doen. De nieuwe vakken komen er vanzelf bij als uw kind de app opnieuw opent. Koppelen hieronder is alleen nodig voor een nieuw apparaat.</p>
       <div id="koppelLijst"></div>
       <p class="klein zacht">Eenmaal gekoppeld blijft het apparaat gekoppeld. Later een nieuw apparaat? Klik bij uw kind op "Koppel een apparaat".</p></div>
 
@@ -182,10 +203,9 @@
       <h2>Koppelcode voor <span id="kpNaam"></span></h2>
       <p>Open <b id="kpApp"></b> op de iPad of laptop van uw kind. Kies onderaan de voorpagina <b>"Typ hem hier in"</b> (bij "Heb je een koppelcode gekregen?") en vul deze code in:</p>
       <div class="code" id="kpCode"></div>
-      <p class="klein zacht">Of open deze link op het apparaat van uw kind: <a id="kpLink" href="#" rel="noopener"></a></p>
-      <p class="klein"><b>Op een iPad of iPhone:</b> zet de app eerst op het beginscherm (Safari, deel-icoon, <b>Zet op beginscherm</b>) en typ de code daarna in de app op het beginscherm. De app op het beginscherm heeft een eigen geheugen, los van Safari; zo hoeft u maar één keer te koppelen. Opent u de link op de iPad, dan legt de app dit ook uit.</p>
+      <p class="klein"><b>Op een iPad of iPhone:</b> zet de app eerst op het beginscherm (Safari, deel-icoon, <b>Zet op beginscherm</b>) en typ de code daarna in de app op het beginscherm. De app op het beginscherm heeft een eigen geheugen, los van Safari; zo hoeft u maar één keer te koppelen.</p>
       <p class="klein zacht" id="kpGeldig" aria-live="polite">De code werkt één keer en is 7 dagen geldig.</p>
-      <p class="rij"><button class="knop zacht klein" id="kpNieuw">Andere code maken</button><button class="knop zacht klein" id="kpKopieer">Link kopiëren</button><button class="knop zacht klein" id="kpSluit">Sluiten</button></p>
+      <p class="rij"><button class="knop zacht klein" id="kpNieuw">Andere code maken</button><button class="knop zacht klein" id="kpSluit">Sluiten</button></p>
     </div>
 
     <div class="kaart">
@@ -214,11 +234,11 @@
 <script src="js/sociaal.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase-2.49.4.js"></script>
-<script src="js/gedeeld.js"></script>
+<script src="js/gedeeld.js?v=2"></script>
 <script src="js/tarieven.js?v=4"></script><script src="js/toon.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=24"></script>
-<script src="js/aanmelden.js?v=2"></script>
-<script src="js/prijzen.js?v=6"></script>
+<script src="js/portaal.js?v=38"></script>
+<script src="js/aanmelden.js?v=4"></script>
+<script src="js/prijzen.js?v=9"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { ouderHandler, webhookHandler } from '../supabase/functions/_shared/handlers.js';
 import { pakketUitApps, datumNL } from '../supabase/functions/_shared/regels.js';
+const plusMaand = d => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + 1); return x; };
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -123,6 +124,28 @@ const G = await nieuweOuder({ tot: new Date(+NU + 10 * DAG) });
 await ouder(G.t, { actie: 'termijn', plan: 'jaar' });
 await ouder(G.t, { actie: 'opzeggen' });
 gelijk([(await ab(G.id)).status, (await ab(G.id)).wijziging], ['opgezegd', null], 'opzeggen: overstap vervalt');
+
+// ---------- afschrijving onderweg (Sander 15-12): een vak erbij of Compleet kan wel, eraf niet ----------
+{
+  const ALLE = ['rekenen', 'taal', 'topo', 'engels', 'lezen', 'typen', 'geschiedenis', 'natuur', 'verkeer', 'burgerschap', 'woordjes'];
+  const O = await nieuweOuder({ pakket: 'taal', plan: 'maand', bedrag: '3.95', tot: new Date(+NU) });   // geen proefweek: eerste incasso onderweg
+  let r = await ouder(O.t, { actie: 'termijn', plan: 'jaar' }); gelijk(r.http, 409, 'onderweg: maand/jaar wisselen nog niet');
+  ok(/Compleet kan wel meteen/.test(r.fout), 'melding zegt dat erbij of Compleet wel kan: ' + r.fout);
+  r = await ouder(O.t, { actie: 'apps', apps: ALLE });
+  const o1 = await ab(O.id);
+  gelijk([r.http, o1.pakket, o1.wijziging, sub(O.t).amount.value], [200, 'compleet', null, '7.95'], 'onderweg: Taal → Compleet gaat meteen in, volgende termijnen €7,95');
+  r = await ouder(O.t, { actie: 'apps', apps: ['taal'] }); gelijk(r.http, 409, 'onderweg: terug naar één vak nog niet');
+  ok(/vak eraf pas als/.test(r.fout), 'melding: eraf pas na de afschrijving: ' + r.fout);
+  await termijn(O, 'tr_onderweg01', '3.95');   // de incasso die al onderweg was, nog met het oude bedrag
+  const o2 = await ab(O.id);
+  gelijk([o2.status, o2.pakket], ['actief', 'compleet'], 'oude incasso (€3,95) komt binnen: geaccepteerd, Compleet blijft');
+  ok(Math.abs(+new Date(o2.betaald_tot) - +plusMaand(NU)) < 2 * DAG, 'betaald tot een maand later (' + o2.betaald_tot + ')');
+
+  const J = await nieuweOuder({ pakket: 'taal', plan: 'jaar', bedrag: '29.00', tot: new Date(+NU + DAG) });
+  r = await ouder(J.t, { actie: 'apps', apps: ALLE });
+  const bij = Object.values(M.betalingen).filter(b => b.metadata && b.metadata.ouder === J.id && b.metadata.soort === 'bijbetaling');
+  gelijk([r.http, (await ab(J.id)).pakket, r.bijbetaling, bij.length && bij[0].amount.value], [200, 'compleet', '20.00', '20.00'], 'onderweg per jaar: Compleet meteen, verschil voor het hele nieuwe jaar (€49 - €29) bijbetaald');
+}
 
 console.log(`\nWijzigen: ${goed} goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);

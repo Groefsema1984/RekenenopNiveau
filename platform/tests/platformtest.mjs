@@ -296,6 +296,33 @@ r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode
   ok(l.verloopt - Date.now() > 6.9 * 864e5, 'koppellink 7 dagen geldig');
   const x = await app('taal', { actie: 'koppel', code: l.kinderen[0].links[0].code }); ok(x.ok, 'koppellink werkt in de app');
   const y = await app('taal', { actie: 'koppel', code: l.kinderen[0].links[0].code }); ok(!y.ok, 'koppellink werkt maar één keer');
+  const h = await app('taal', { actie: 'koppel', id: x.id, token: x.code }); ok(h.ok && h.id === x.id && h.code === x.code && h.naam === x.naam, 'apparaatsleutel haalt koppeling opnieuw op (koppelen in één keer)');
+  const h2 = await app('taal', { actie: 'koppel', id: x.id, token: x.code }); ok(h2.ok, 'apparaatsleutel werkt vaker');
+  const h3 = await app('rekenen', { actie: 'koppel', id: x.id, token: x.code }); ok(!h3.ok && h3.http === 401, 'apparaatsleutel van Taal werkt niet in Rekenen');
+  const h4 = await app('taal', { actie: 'koppel', id: x.id, token: 'fout' + x.code }); ok(!h4.ok && h4.http === 401, 'verkeerde apparaatsleutel geweigerd');
+  await q('delete from public.apparaten where kind_id = $1', [l.kinderen[0].id]);
+  // één code voor alle vakken
+  const kc = l.kinderen[0].code; ok(/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(kc || ''), 'koppellinks: één koppelcode per kind voor alle vakken');
+  const a1 = await app('alle', { actie: 'koppelalles', code: kc.toLowerCase() });
+  ok(a1.ok && a1.id === l.kinderen[0].id && Object.keys(a1.sleutels).join() === 'taal', 'koppelcode alle vakken: sleutel voor elk open vak (alleen Taal)');
+  ok(typeof a1.groep === 'string' && a1.groep.length > 0, 'koppelcode alle vakken geeft de groep van de ouder mee');
+  const a2 = await app('taal', { actie: 'koppel', id: a1.sleutels.taal.i, token: a1.sleutels.taal.t }); ok(a2.ok && a2.id === a1.id, 'sleutel uit koppelcode alle vakken werkt in het vak');
+  // vakken erbij zonder opnieuw koppelen (Sander 15-12)
+  const vb0 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'] });
+  ok(vb0.ok && Object.keys(vb0.sleutels).length === 0, 'vakkenbij: niets nieuws open, geen sleutels');
+  await q("update public.abonnementen set pakket = 'compleet' where ouder_id = (select ouder_id from public.kinderen where id = $1)", [a1.id]);
+  const vb1 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'] });
+  const bij = Object.keys((vb1 && vb1.sleutels) || {});
+  ok(vb1.ok && bij.includes('rekenen') && !bij.includes('taal'), 'vakkenbij: na overstap naar Compleet sleutels voor de nieuwe vakken (' + bij + ')');
+  const vb2 = await app('rekenen', { actie: 'koppel', id: vb1.sleutels.rekenen.i, token: vb1.sleutels.rekenen.t }); ok(vb2.ok && vb2.id === a1.id, 'nieuwe sleutel werkt in het nieuwe vak');
+  const vb3 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'].concat(bij) });
+  ok(vb3.ok && Object.keys(vb3.sleutels).length === 0, 'vakkenbij: alles al binnen, geen nieuwe apparaatplekken');
+  const vb4 = await app('alle', { actie: 'vakkenbij', sleutel: { i: a1.id, t: 'fout' }, heeft: [] }, '10.0.8.1'); ok(!vb4.ok && vb4.http === 401, 'vakkenbij: verkeerde sleutel geweigerd');
+  const vb5 = await app('alle', { actie: 'vakkenbij', sleutel: { i: kB.id === a1.id ? 'x' : kB.id, t: a1.sleutels.taal.t }, heeft: [] }, '10.0.8.2'); ok(!vb5.ok && vb5.http === 401, 'vakkenbij: sleutel van een ander kind geweigerd');
+  await q("update public.abonnementen set pakket = 'taal' where ouder_id = (select ouder_id from public.kinderen where id = $1)", [a1.id]);
+  for (let i = 0; i < 4; i++) await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.' + i);
+  const a3 = await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.9'); ok(!a3.ok, 'koppelcode alle vakken werkt hooguit 5 keer');
+  const a4 = await app('alle', { actie: 'koppelalles', code: 'ZZZZ-ZZZZ' }); ok(!a4.ok, 'verkeerde koppelcode alle vakken geweigerd');
   await q('delete from public.apparaten where kind_id = $1', [l.kinderen[0].id]); }
 // een rekenapparaat van een kind met alleen Taal (bijv. na overstap van pakket) krijgt geen toegang
 { const t = 'gz_testpakket'; await q('insert into public.apparaten(kind_id, token_hash) values ($1, $2)', [kB.id, await sha256(t)]);
@@ -358,9 +385,10 @@ ok(r.staat && r.staat.ld.a.b === 50, 'apparaat met oudere staat krijgt de sameng
 gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 2, 'dubbel event niet opnieuw opgeslagen');
 
 // leerlingdossier: elk vak stuurt een kleine samenvatting met alleen getallen mee; de app kan alle vakken opvragen
-r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p: 42.4, d: [50, 40, '30', 999], h: 3, od: 12, naam: 'Mila', x: { y: 1 } } });
+r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p: 42.4, d: [50, 40, '30', 999], h: 3, od: 12, naam: 'Mila', x: { lt: 1500, gs: '4', naam: 'Mila', Gs: 3, tekst: 'hoi', l: { a: 1 } } } });
 ok(r.ok, 'sync2 met vak-samenvatting');
-{ const vk = (await q("select vak from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].vak; gelijk(['n', 'p', 'd', 'h', 'od'].map(k => vk[k]).concat(Object.keys(vk).length), [5, 42, [50, 40, 30, 100], 3, 12, 5], 'vak-samenvatting: alleen getallen, naam en rest vallen weg'); }
+{ const vk = (await q("select vak from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].vak; gelijk(['n', 'p', 'd', 'h', 'od'].map(k => vk[k]).concat(Object.keys(vk).length), [5, 42, [50, 40, 30, 100], 3, 12, 6], 'vak-samenvatting: alleen getallen, naam en rest vallen weg');
+  gelijk(vk.x, { gs: 4, lt: 999 }, 'vak-eigen kolommen x: alleen korte sleutels met gehele getallen 0-999'); }
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 15, p: 10 } });
 gelijk((await q("select vak->>'n' n from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].n, '5', 'onmogelijk niveau: oude samenvatting blijft');
 r = await app('rekenen', { actie: 'dossier', id: kA.id, code: tok });
@@ -556,7 +584,7 @@ gelijk([pakketUitApps(['rekenen', 'taal', 'topo', 'lezen'], 'jaar').pakket, pakk
   await q('delete from public.leer_events where kind_id = $1', [kBb.id]); await q('delete from public.voortgang where kind_id = $1', [kBb.id]); await q('delete from public.apparaten where kind_id = $1', [kBb.id]); }
 
 // snelheidsbeperking op koppelen
-let geremd = false; for (let i = 0; i < 12; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
+let geremd = false; for (let i = 0; i < 35; i++) { const x = await app('rekenen', { actie: 'koppel', code: 'AAAA-AAAA' }, '10.9.9.9'); if (x.http === 429) geremd = true; }
 ok(geremd, 'te veel koppelpogingen vanaf één adres: 429');
 
 // apparaat intrekken
@@ -686,7 +714,7 @@ ok(!(await ouder('tS1', { actie: 'beheer_vrij_account' })).ok && !(await ouder('
 r = await ouder('tS2', { actie: 'beheer_vrij_account' });
 { const u = (await q('select id from auth.users where email = $1', [(await accountInlog(r.accountcode)).email]))[0];
   const ab = u && (await q('select * from public.abonnementen where ouder_id = $1', [u.id]))[0];
-  ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok, 'gratis account: alle apps, zonder Mollie');
+  ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok && toegang(ab, new Date(), 'lezen').ok && toegang(ab, new Date(), 'natuur').ok && ab.pakket === 'compleet', 'gratis account: Compleet met alle apps (ook Begrijpend Lezen en N&T), zonder Mollie');
   ok(!(await ouder('tS2', { actie: 'beheer_vrij_account', tot: '2020-01-01' })).ok, 'gratis account: geen datum in het verleden');
   tokens.tVrij = { id: u.id, email: (await accountInlog(r.accountcode)).email };
   ok((await ouder('tVrij', { actie: 'status' })).gratis === true && !(await ouder('tB', { actie: 'status' })).gratis, 'status meldt een gratis account (en een betaald account niet)');
@@ -735,6 +763,16 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   await q("insert into prive.stem (sleutel, taal, tekens) values ('vol', 'nl', $1)", [STEM_TEKENS_PER_DAG]);
   const v = await stem({ t: 'Een nieuwe zin.', taal: 'nl' }); ok(v.http === 429 && v.fout === 'vol' && OPN.length === 2, 'stem: kostenrem per dag vol, dan geen nieuwe opnames');
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' })).ok, 'stem: bestaande zinnen blijven werken als de rem vol is');
+  const st = await stem({ actie: 'stand' });
+  ok(st.ok && st.dag === STEM_TEKENS_PER_DAG + 40 && st.dagzinnen === 3 && st.over === 0 && st.grens === STEM_TEKENS_PER_DAG && st.zinnen === 3 && Object.keys(st).filter(k => k !== 'http').sort().join() === 'dag,dagzinnen,grens,maand,ok,over,zinnen', 'stem: stemteller geeft alleen totalen (geen tekst, geen adressen)');
+  { const stemHoog = stemHandler(Object.assign({}, deps, { cfg: Object.assign({}, deps.cfg, { stemPerDag: STEM_TEKENS_PER_DAG * 10 }) }));
+    const r = await stemHoog(new Request('https://x.supabase.co/functions/v1/stem', { method: 'POST', headers: { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain', 'x-forwarded-for': '10.0.3.7' }, body: JSON.stringify({ t: 'Versneld ingelezen zin.', taal: 'nl' }) }));
+    const j = await r.json(); ok(r.status === 200 && j.url && OPN.length === 3, 'stem: tijdelijk hogere daggrens (secret STEM_TEKENS_PER_DAG) laat nieuwe zinnen door');
+    await q('delete from prive.stem where tekens = $1', ['Versneld ingelezen zin.'.length]); OPN.pop(); }
+  { const { stemSleutel } = await import('../supabase/functions/_shared/handlers.js');
+    const k1 = await stemSleutel('nl', 'Hoeveel is 7 keer 8?'), k2 = await stemSleutel('nl', 'Nog nooit gehoord.');
+    const bk = await stem({ actie: 'bekend', s: [k1, k2, 'geen-sleutel'] });
+    ok(bk.ok && bk.bekend.length === 1 && bk.bekend[0] === k1 && OPN.length === 2, 'stem: dekking meten zegt welke zinnen er al zijn en neemt zelf niets op'); }
   await q("delete from prive.stem where sleutel = 'vol'"); }
 
 // ---------- Topo: overhoring van school klaarzetten in het portaal ----------
@@ -766,6 +804,10 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok(m.overhoringen.find(o => o.id === id).weg === true, 'overhoring: weghalen wint van een oudere versie in de app');
   gelijk((await ouder('tOV', { actie: 'overhoring', kind, wis: id })).http, 404, 'overhoring: twee keer weghalen gaat niet');
   await q("delete from public.voortgang where kind_id = $1 and app = 'topo'", [kind]); }
+
+{ const m = mergeStaat({ upd: 10, sterren: 30, pt: 400, w: { a: { r: 2 } } }, { upd: 20, sterren: 2, pt: 15, w: { b: { r: 1 } } });
+  ok(m.sterren === 30 && m.pt === 400 && m.w.a && m.w.b && m.upd === 20, 'samenvoegen: nieuwer apparaat zet sterren en punten niet terug');
+  const m2 = mergeStaat({ upd: 10, sterren: 3 }, { upd: 20, sterren: 9 }); ok(m2.sterren === 9, 'samenvoegen: meer sterren telt gewoon'); }
 
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);

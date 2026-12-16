@@ -13,6 +13,13 @@ const tekst=s=>String(s).replace(/<[^>]+>/g,'');
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
   (ld.verwar||[]).forEach(id=>{ if(!LD[id]) meld(ld,'verwar naar onbekend leerdoel '+id) });
+  // leesnorm (KWALITEIT.md): de vraagzin onder een kaartje of tabel is hoogstens 10 woorden (groep 3-4), 12 (groep 5-6), 15 (groep 7-8), 20 (vo)
+  { const max=ld.niv<=2?10:ld.niv<=4?12:ld.niv<=6?15:20;
+    for(let s=1;s<=30;s++){ let it; try{ it=maakItem(ld.id,{seed:s*977+3,vorm:ld.opties?'mc':(ld.antw?'open':undefined),trede:3}) }catch(e){ break }
+      let h=String(it.vraag); const i=h.lastIndexOf('</div>'); if(h.includes('class="bron"')&&i>=0) h=h.slice(i+6);
+      h=h.replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<table[\s\S]*?<\/table>/g,' ').replace(/<[^>]+>/g,' ');
+      const lang=h.split(/[.?!:](?:\s|$)/).map(z=>z.trim()).filter(Boolean).find(z=>z.split(/\s+/).filter(w=>/[a-zà-ÿ]/i.test(w)).length>max);
+      if(lang){ meld(ld,'zin langer dan '+max+' woorden (leesnorm niveau '+ld.niv+'): '+lang); break } } }
   // eenvoudige taal (kort:true): de info staat in het kaartje, de vraag eronder heeft hoogstens 12 woorden per zin
   if(ld.kort){ if(!ld.ctx) meld(ld,'kort zonder ctx');
     const zinnen=it=>{ const h=String(it.vraag), i=h.lastIndexOf('</div>'); return tekst(i>=0?h.slice(i+6):h).split(/[.?!](?:\s|$)/).map(z=>z.trim()).filter(Boolean) };
@@ -77,6 +84,9 @@ for(const ld of LDS){
   }
   if(ld.fouten){ let weinig=0; for(let s=1;s<=200;s++){ const it=maakItem(ld.id,{seed:s*31+5,vorm:'mc'}); if(it.opties.length<3) weinig++ } if(weinig) meld(ld,'mc met < 3 opties in '+weinig+'/200'); }
 }
+// .map(nl) geeft de plek in de lijst mee als aantal decimalen: het eerste getal wordt dan afgerond (8,5 werd 9, melding Sander 14-12)
+for(const f of ['src',path.join('src','niveaus')].flatMap(m=>fs.readdirSync(path.join(__dirname,'..',m)).filter(x=>x.endsWith('.js')).map(x=>path.join(__dirname,'..',m,x))))
+  if(/\.(map|flatMap)\(nl\)/.test(fs.readFileSync(f,'utf8'))){ console.log('✗',path.basename(f),'gebruikt .map(nl): schrijf .map(x=>nl(x))'); fouten++ }
 // dekking: elk niveau elk domein minstens 3 leerdoelen
 const tel={}; LDS.forEach(l=>{ const k=l.niv+'.'+l.dom; tel[k]=(tel[k]||0)+1 });
 for(let n=1;n<=NIVEAUS.length;n++) for(const d of ['G','V','M','B']){ if((tel[n+'.'+d]||0)<3) console.log('… nog niet compleet: Niveau '+n+' '+d+' ('+(tel[n+'.'+d]||0)+' leerdoelen)') }

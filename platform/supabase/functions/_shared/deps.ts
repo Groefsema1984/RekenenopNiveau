@@ -2,6 +2,7 @@
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 import postgres from 'npm:postgres@3.4.5';
 import { mollieClient } from './mollie.js';
+import { PG_OPTIES } from './pgopties.js';
 import Anthropic from 'npm:@anthropic-ai/sdk@1.16.0';
 import { SCHEMA, vraag } from './lezen.js';
 
@@ -13,7 +14,7 @@ function env(naam: string): string {
 
 let sql: ReturnType<typeof postgres> | null = null;
 function db() {
-  sql ??= postgres(env('SUPABASE_DB_URL'), { prepare: false, max: 3, idle_timeout: 20 });
+  sql ??= postgres(env('SUPABASE_DB_URL'), PG_OPTIES as never);   // zie pgopties.js (jsonb niet dubbel als tekst)
   type Rijen = Promise<Record<string, any>[]>;
   type Q = (tekst: string, params?: unknown[]) => Rijen;
   const q: Q = (tekst, params = []) => sql!.unsafe(tekst, params as never[]) as unknown as Rijen;
@@ -111,12 +112,23 @@ export function maakDeps() {
       });
       if (!r.ok) throw new Error('Postmark ' + r.status);
     },
+    // gewone mail (stroom 'outbound'), bijv. een aanvraag voor een kennismaking naar info@op-niveau.nl
+    async stuurBericht({ naar, onderwerp, tekst, antwoordAan }: { naar: string; onderwerp: string; tekst: string; antwoordAan?: string }) {
+      const r = await fetch('https://api.postmarkapp.com/email', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Postmark-Server-Token': env('POSTMARK_TOKEN') },
+        body: JSON.stringify({ From: 'Op Niveau <info@op-niveau.nl>', ReplyTo: antwoordAan || 'info@op-niveau.nl', To: naar, Subject: onderwerp, TextBody: tekst, MessageStream: 'outbound', TrackOpens: false, TrackLinks: 'None' }),
+      });
+      if (!r.ok) throw new Error('Postmark ' + r.status);
+    },
     cfg: {
       site,
       functiesUrl: supabaseUrl + '/functions/v1',
       webhookUrl: supabaseUrl + '/functions/v1/mollie-webhook',
       appRekenen: env('APP_REKENEN_URL'),
       appTaal: env('APP_TAAL_URL'),
+      stemPerDag: +(Deno.env.get('STEM_TEKENS_PER_DAG') || 0),   // 0 = gratis grens uit handlers.js
+      stemPerUur: +(Deno.env.get('STEM_ZINNEN_PER_UUR') || 0),
       appWoordjes: Deno.env.get('APP_WOORDJES_URL') || 'https://groefsema1984.github.io/WoordjesopNiveau/',
       appEngels: Deno.env.get('APP_ENGELS_URL') || 'https://engelsopniveau.nl',
       appGeschiedenis: Deno.env.get('APP_GESCHIEDENIS_URL') || 'https://geschiedenisopniveau.nl',
