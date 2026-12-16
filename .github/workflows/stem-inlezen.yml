@@ -18,6 +18,9 @@ on:
       pauze:
         description: 'Pauze na een nieuwe zin in ms (6500 = gratis tempo)'
         default: '6500'
+      max_quiz:
+        description: 'Maximaal aantal nieuwe tekens voor de kerst- en nieuwjaarsquiz'
+        default: '3000'
       vakken:
         description: 'Groene vakken (komma-lijst, alle of geen); leeg = repository-variabele STEM_GROEN'
         default: ''
@@ -49,7 +52,7 @@ jobs:
       - name: Inlezen
         env:
           STEM_GROEN: ${{ github.event.inputs.vakken || vars.STEM_GROEN || 'geen' }}
-        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '25000' }}" --max-quiz 3000 --parallel "${{ github.event.inputs.parallel || '1' }}" --pauze "${{ github.event.inputs.pauze || '6500' }}"
+        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '25000' }}" --max-quiz "${{ github.event.inputs.max_quiz || '3000' }}" --parallel "${{ github.event.inputs.parallel || '1' }}" --pauze "${{ github.event.inputs.pauze || '6500' }}"
       - name: Bekende zinnen bewaren
         if: always()
         uses: actions/cache/save@v4
