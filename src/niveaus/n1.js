@@ -33,7 +33,7 @@ L({id:'G1.cijferen',niv:5,dom:'G',sub:'bewerkingen',naam:'Aftrekken met lenen',v
   fouten:v=>[[kolomfout(v.a,v.c),'Je hebt per kolom het kleinste van het grootste afgetrokken. Bij aftrekken moet je dan lenen.'],[v.a+v.c,'Je hebt opgeteld. Na het kopen heb je minder over.'],[v.a-v.c+10,'Bij lenen ben je vergeten dat de tientallen 1 minder worden.']],
   anders:v=>({tekst:`Spring op de getallenlijn terug: eerst ${Math.floor(v.c/10)*10} terug, daarna nog ${v.c%10}.`,svg:FIG.lijn(Math.floor((v.a-v.c)/10)*10,Math.ceil(v.a/10)*10,10,[{x:v.a,label:String(v.a)},{x:v.a-Math.floor(v.c/10)*10,label:String(v.a-Math.floor(v.c/10)*10),k:'b'},{x:v.a-v.c,label:String(v.a-v.c)}])}),
   sab:v=>{ v=enkelLenen(v); const t=Math.floor(v.c/10)*10,e=v.c%10,kf=kolomfout(v.a,v.c); return {intro:`${v.n} heeft € ${v.a} en koopt iets van € ${v.c}. Ravi rekent onder elkaar uit wat er overblijft.`,
-    stappen:[`Eenheden: ${v.a%10} − ${e} kan niet, dus ${e} − ${v.a%10} = ${e-v.a%10}.`,`Tientallen: ${Math.floor(v.a/10)%10} en ${Math.floor(v.c/10)%10} → verschil ${Math.abs(Math.floor(v.a/10)%10-Math.floor(v.c/10)%10)}.`,`Honderdtallen: ${Math.floor(v.a/100)} blijft ${Math.floor(v.a/100)}.`,`Antwoord: € ${kf}.`],
+    stappen:[`Eenheden: ${v.a%10} − ${e} kan niet, dus ${e} − ${v.a%10} = ${e-v.a%10}.`,`Daarna rekent hij de tientallen en de honderdtallen uit.`,`Antwoord: € ${kf}.`],
     fout:0,juist:v.a-v.c,eenheid:'€',vraag:'Hoeveel houdt ' + v.n + ' echt over?',uitleg:`Ravi draait de som om bij de eenheden. Je mag niet ${e} − ${v.a%10} doen: je moet lenen.`,
     goed:[`${v.a} − ${t} = ${v.a-t}`,`${v.a-t} − ${e} = ${v.a-v.c}`]} }
 });
@@ -92,7 +92,7 @@ L({id:'M1.eenheden',niv:5,dom:'M',sub:'eenheden',naam:'Lengte, gewicht en inhoud
   stappen:v=>[st(`1 ${v.e[0]} = ${nl(v.e[2])} ${v.e[1]}`,v.e[2]),st(v.naarKlein?`Naar een kleinere eenheid: keer ${nl(v.e[2])}`:`Naar een grotere eenheid: delen door ${nl(v.e[2])}`),st(v.naarKlein?`${v.x} × ${nl(v.e[2])} = ${nl(v.x*v.e[2])}`:`${nl(v.x)} : ${nl(v.e[2])} = ${nl(v.x/v.e[2])}`,v.naarKlein?v.x*v.e[2]:v.x/v.e[2])],
   fouten:v=>v.naarKlein?[[v.x*v.e[2]/10,'Kijk nog eens hoeveel '+v.e[1]+' er in 1 '+v.e[0]+' gaan.'],[v.x*v.e[2]*10,'Kijk nog eens hoeveel '+v.e[1]+' er in 1 '+v.e[0]+' gaan.'],[v.x/v.e[2],'Je deelde, maar naar een kleinere eenheid wordt het getal groter.']]:[[v.x*v.e[2],'Naar een grotere eenheid wordt het getal kleiner: delen.'],[v.x/v.e[2]*10,'Kijk nog eens hoeveel '+v.e[1]+' er in 1 '+v.e[0]+' gaan.'],[v.x/v.e[2]/10,'Kijk nog eens hoeveel '+v.e[1]+' er in 1 '+v.e[0]+' gaan.']],
   anders:v=>`Denk aan iets wat je kent: een liniaal van 30 cm is 300 mm. Een klein eenheidje past er vaak in een groot eenheidje. Daarom wordt het getal groter als je naar de kleine eenheid gaat.`,
-  koppel:(v,r)=>({vraag:'Koppel de maten die even groot zijn.',paren:r.shuffle([['1 km','1000 m'],['1 m','100 cm'],['1 cm','10 mm'],['1 kg','1000 g'],['1 l','1000 ml'],['½ km','500 m'],['1 dm','10 cm']]).slice(0,4)})
+  koppel:(v,r)=>({vraag:'Koppel de maten die even groot zijn.',paren:r.shuffle([['1 km','1000 m'],['1 m','100 cm'],['1 cm','10 mm'],['1 kg','1000 g'],['1 l','1000 ml'],['0,5 km','500 m'],['1 dm','10 cm']]).slice(0,4)})
 });
 L({id:'M1.tijd',niv:5,dom:'M',sub:'tijd',naam:'Tijdsduur berekenen',
   uitleg:'Een uur heeft 60 minuten, niet 100. Reken een tijdsduur uit door in stappen naar hele uren te springen.',

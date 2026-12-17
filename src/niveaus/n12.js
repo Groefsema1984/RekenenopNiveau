@@ -31,7 +31,7 @@ L({id:'G01.sprongen',niv:1,dom:'G',sub:'getalbegrip',naam:'Sprongen: tel verder 
   anders:v=>`Zeg de rij hardop: ${v.rij.join(', ')}. Elke keer komt er ${v.s} bij.`
 });
 L({id:'G01.groter',niv:1,dom:'G',sub:'getalbegrip',naam:'Welk getal is het grootst?',
-  uitleg:'Kijk eerst naar het tiental. Een getal met een tiental (zoals 13) is groter dan een getal zonder tiental (zoals 9).',
+  uitleg:'Kijk eerst naar het tiental. 13 heeft een tiental. 9 heeft geen tiental. Dus 13 is groter.',
   gen(r){ let t; do{ t=r.shuffle([11,12,13,14,15,16,17,18,19,20]).slice(0,2) }while(Math.abs(t[0]-t[1])<2); return {e:r.int(7,9),t,d:r.int(2,6)} },
   vraag:v=>`Welk getal is het grootst?`,
   opties:v=>{ const g=Math.max(...v.t), k=Math.min(...v.t); return uniekOpties(String(g),[[String(v.e),`${v.e} is een groot cijfer, maar ${g} heeft een tiental. Dat is meer.`],[String(k),`${k} is kleiner dan ${g}. Kijk eerst naar de tientallen.`],[String(v.d),`${v.d} is juist een klein getal.`]]) },
@@ -70,12 +70,12 @@ L({id:'G02.halveren',niv:2,dom:'G',sub:'breuken',naam:'De helft van …',
   gen(r){ const h=r.int(3,20); const [e,m,i]=r.pick(SNOEP); return {h,n:2*h,m,i,k:kind(r)} },
   vraag:v=>`${v.k} heeft ${v.n} ${v.m}. De helft geeft ${v.k} aan een vriendje. Hoeveel ${v.m} krijgt het vriendje?`,
   antw:v=>v.h,
-  stappen:v=>[st(`Helft = verdelen in 2`),st(`${v.h} + ${v.h} = ${v.n}, dus de helft is ${v.h}`,v.h)],
+  stappen:v=>[st(`Helft = verdelen in 2`),st(`De helft van ${v.n} is ${v.h}`,v.h),st(`Controle: ${v.h} + ${v.h} = ${v.n}`)],
   fouten:v=>[[v.n*2,'Je nam het dubbele. De helft is juist minder.'],[v.n-2,'Je haalde er 2 af. De helft is in 2 gelijke stukken verdelen.'],[v.h+1,'Bijna. Controleer: is '+(v.h+1)+' + '+(v.h+1)+' gelijk aan '+v.n+'?']],
   anders:v=>({tekst:`Verdeel ze om de beurt: één voor jou, één voor je vriendje. Of zoek het dubbel: welk getal + hetzelfde getal is ${v.n}?`,svg:FIG.strook(1,2)})
 });
 L({id:'G02.verschil',niv:2,dom:'G',sub:'bewerkingen',naam:'Hoeveel scheelt het?',
-  uitleg:'Het verschil is hoeveel er nog bij moet. Van 8 naar 13 is 5. Je kunt optellen vanaf het kleine getal, of het kleine van het grote afhalen.',
+  uitleg:'Het verschil is hoeveel er nog bij moet. Van 8 naar 13 is 5. Tel door vanaf het kleine getal. Of haal het kleine getal eraf.',
   gen(r){ const a=r.int(4,12),d=r.int(3,9); const [n1,n2]=[kind(r),kind(r)]; return {a,b:a+d,d,n1,n2:n2===n1?'haar broer':n2,c:r.pick(['jaar','knikkers','stickers'])} },
   vraag:v=>v.c==='jaar'?`${v.n1} is ${v.a} jaar. ${v.n2[0].toUpperCase()+v.n2.slice(1)} is ${v.b} jaar. Hoeveel jaar scheelt dat?`:`${v.n1} heeft ${v.a} ${v.c}. ${v.n2[0].toUpperCase()+v.n2.slice(1)} heeft er ${v.b}. Hoeveel ${v.c} heeft ${v.n2} meer?`,
   antw:v=>v.d,
@@ -120,7 +120,7 @@ L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week'
   vraag:v=>`Het is vandaag ${v.d} ${v.m}. ${v.k} heeft over ${v.w===1?'een week':'twee weken'} ${v.f}. Welke datum is dat?`,
   antw:v=>v.d+7*v.w, toon:(x,v)=>x+' '+v.m,
   stappen:v=>[st(`${v.w===1?'Een week':'Twee weken'} = ${7*v.w} dagen`,7*v.w),st(`${v.d} + ${7*v.w} = ${v.d+7*v.w}`,v.d+7*v.w)],
-  fouten:v=>[[v.d+v.w,'Je telde '+v.w+' '+(v.w===1?'dag':'dagen')+'. Een week heeft 7 dagen.'],[v.d+5*v.w,'Je telde alleen de schooldagen. Een week heeft 7 dagen.'],[v.d+7*v.w+1,'Je telde vandaag mee. Begin te tellen bij morgen.']],
+  fouten:v=>[[v.d+v.w,'Je telde '+v.w+' '+(v.w===1?'dag':'dagen')+'. Een week heeft 7 dagen.'],[v.d+5*v.w,'Je telde alleen de schooldagen. Een week heeft 7 dagen.'],[v.d+7*v.w-1,'Je telde vandaag mee. Begin te tellen bij morgen.']],
   anders:v=>`Op een kalender staat dezelfde dag van de week recht onder elkaar. Eén rij lager is 7 dagen later.`
 });
 
@@ -148,7 +148,7 @@ L({id:'G03.wisselgeld',niv:3,dom:'G',sub:'komma',naam:'Geld met een komma: wisse
   gen(r){ const a=r.pick([5,10]); const e=r.int(1,a===5?3:7), c=r.pick([25,50,75]); return {a,b:e+c/100,e,c,d:r.pick(['een boek','een ijsje en een drankje','een cadeautje','een kaartje voor het zwembad'])} },
   vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} kost ${eur(v.b)}. Je betaalt met een briefje van € ${v.a}. Hoeveel geld krijg je terug?`,
   antw:v=>rondaf(v.a-v.b,2), eenheid:'€',
-  stappen:v=>[st(`Van ${eur(v.b)} naar € ${v.e+1} is ${100-v.c} cent`,rondaf(1-v.c/100,2)),st(`Van € ${v.e+1} naar € ${v.a} is € ${v.a-v.e-1}`,v.a-v.e-1),st(`Samen ${eur(v.a-v.b)}`,rondaf(v.a-v.b,2))],
+  stappen:v=>[st(`Van ${eur(v.b)} naar € ${v.e+1} is ${100-v.c} cent`,100-v.c,'cent'),st(`Van € ${v.e+1} naar € ${v.a} is € ${v.a-v.e-1}`,v.a-v.e-1),st(`Samen ${eur(v.a-v.b)}`,rondaf(v.a-v.b,2))],
   fouten:v=>[[rondaf(v.a-v.e+v.c/100,2),'Je haalde de euro’s eraf, maar telde de centen erbij. De centen moeten er ook af.'],[v.a-v.e,'Je vergat de centen.'],[rondaf(v.a-v.e-1+v.c/100,2),'Je verwisselde de centen. Van '+v.c+' cent naar een hele euro is '+(100-v.c)+' cent.']],
   anders:v=>({tekst:`Tel op vanaf de prijs, zoals in een winkel: ${eur(v.b)}, dan naar € ${v.e+1}, dan naar € ${v.a}.`,svg:FIG.munten([v.a])}),
   sab:v=>({intro:`${v.d[0].toUpperCase()+v.d.slice(1)} kost ${eur(v.b)}. Je betaalt met € ${v.a}. Saar rekent het wisselgeld uit.`,stappen:[`Ik haal eerst de euro’s eraf: ${v.a} − ${v.e} = ${v.a-v.e}.`,`De ${v.c} cent tel ik erbij: ${eur(v.a-v.e+v.c/100)}.`,`Ik krijg ${eur(v.a-v.e+v.c/100)} terug.`],fout:1,juist:rondaf(v.a-v.b,2),check:rondaf(v.a-v.e+v.c/100,2),eenheid:'€',vraag:'Hoeveel krijg je echt terug?',uitleg:'De centen horen bij de prijs, dus die moeten er ook af. Tel liever op vanaf de prijs.',goed:[`${eur(v.b)} + ${eur(1-v.c/100)} = € ${v.e+1}`,`€ ${v.e+1} + € ${v.a-v.e-1} = € ${v.a}`,`Terug: ${eur(v.a-v.b)}`]})

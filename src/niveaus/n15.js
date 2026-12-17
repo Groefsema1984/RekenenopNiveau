@@ -127,7 +127,7 @@ L({id:'G01.lijn20',niv:1,dom:'G',sub:'getalbegrip',naam:'De getallenlijn tot 20'
   vraag:v=>`Bij welk getal staat de stip?`,
   fig:v=>FIG.lijn(0,20,1,[{x:v.x,label:'?'}],5),
   antw:v=>v.x,
-  stappen:v=>{ const b=v.x<5?0:v.x<10?5:v.x<15?10:15; return [st(`Kijk links. Het dichtst bij staat ${b}`,b),st(`Tel ${v.x-b} streepje${v.x-b===1?'':'s'} verder: ${v.x}`,v.x)] },
+  stappen:v=>{ const b=v.x<5?0:v.x<10?5:v.x<15?10:15; return [st(`Links van de stip staat het getal ${b}`,b),st(`Tel ${v.x-b} streepje${v.x-b===1?'':'s'} verder: ${v.x}`,v.x)] },
   fouten:v=>zonderGelijk(v.x,[[v.x+1,'Je telde het streepje waar je begon ook mee.'],[v.x-1,'Eén streepje te weinig. Tel elk streepje na het getal.'],[20-v.x,'Je telde vanaf de rechterkant. De getallen beginnen links bij 0.']]),
   anders:v=>`Zet je vinger op 0 en tel de streepjes: 1, 2, 3, … tot je bij de stip bent.`
 });
@@ -192,7 +192,7 @@ L({id:'G02.honderdveld',niv:2,dom:'G',sub:'getalbegrip',naam:'Het honderdveld',
   fig:v=>FIG.honderdveld(v.d,[v.buur,10,20,30,40,50,60,70,80,90,100]),
   antw:v=>v.d,
   stappen:v=>{ const z=v.d-v.buur; return [st(`Je ziet ${v.buur}.`),st(z===1?`Eén naar rechts: ${v.buur} + 1 = ${v.d}`:z===-1?`Eén naar links: ${v.buur} − 1 = ${v.d}`:z===10?`Eén naar beneden: ${v.buur} + 10 = ${v.d}`:`Eén naar boven: ${v.buur} − 10 = ${v.d}`,v.d)] },
-  fouten:v=>{ const z=v.d-v.buur; return zonderGelijk(v.d,[[Math.abs(z)===10?v.buur+Math.sign(z):v.buur+10*Math.sign(z),Math.abs(z)===10?'Naar boven of beneden is 10, niet 1.':'Naar links of rechts is 1, niet 10.'],[v.buur-z,'Je ging de andere kant op.'],[v.d+1,'Kijk welk vakje gekleurd is.']]) },
+  fouten:v=>{ const z=v.d-v.buur; return zonderGelijk(v.d,[[Math.abs(z)===10?v.buur+Math.sign(z):v.buur+10*Math.sign(z),{'1':'Eén vakje naar rechts is 1 meer, niet 10.','-1':'Eén vakje naar links is 1 minder, niet 10.','10':'Eén vakje naar beneden is 10 meer, niet 1.','-10':'Eén vakje naar boven is 10 minder, niet 1.'}[z]],[v.buur-z,'Je ging de andere kant op.'],[v.d+1,'Kijk welk vakje gekleurd is.']]) },
   anders:v=>`Zoek eerst de rij: alle getallen in een rij beginnen met hetzelfde tiental. Tel dan in de rij.`
 });
 L({id:'V02.groepjeskeer',niv:2,dom:'V',sub:'vtabel',naam:'Keersommen met groepjes',verwar:['G02.tafels'],

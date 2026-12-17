@@ -12,6 +12,8 @@ const r=await p.evaluate(()=>{let n=0;const fout=[];const zonder=h=>String(h||''
   // ook geen latere stap die op het scherm staat mag de waarde tonen (dubbelcheck 16, 14-12: 728 van 4380)
   const d=document.createElement('div'); d.innerHTML=itemHtml(it); const li=[...d.querySelectorAll('ol.stappen li')]; const na=li.slice(it.leeg+1).map(e=>e.textContent).join(' ');
   if(na&&re.test(' '+na)) fout.push(ld.id+': later op het scherm staat '+nl(x)+' ("'+na.trim().slice(0,80)+'")');
+  if(na&&!(na&&re.test(' '+na))&&cijfersIn(x,na)) fout.push(ld.id+': later op het scherm staan dezelfde cijfers als '+nl(x)+' ("'+na.trim().slice(0,80)+'")'); // checkronde 17-12: 4136 in € 41,36, 11 in 10¹¹
+  const eind=it.stappen[it.stappen.length-1][1]; if(na&&it.leeg<it.stappen.length-1&&typeof eind==='number'&&eind!==x&&(waardeIn(eind,na)||cijfersIn(eind,na))) fout.push(ld.id+': later op het scherm staat het eindantwoord '+nl(eind));
   if((re.test(t)&&!re.test(vraag)&&!re.test(eerder)&&!re.test(t.replace(/….*$/,'')))) fout.push(ld.id+': "'+t.trim()+'" (in te vullen: '+nl(st[1])+')') }}
  return {n,fout}});
 await b.close(); [...new Set(r.fout)].slice(0,40).forEach(x=>console.log('✗',x));

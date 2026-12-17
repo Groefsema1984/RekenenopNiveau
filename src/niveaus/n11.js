@@ -92,16 +92,16 @@ L({id:'V01.eerlijk',niv:1,dom:'V',sub:'vtabel',naam:'Eerlijk verdelen',
   vraag:v=>`Er zijn ${v.tot} ${v.m}. ${v.g} kinderen verdelen ze eerlijk. Hoeveel ${v.m} krijgt elk kind?`,
   fig:v=>FIG.stapel(v.tot,v.i),
   antw:v=>v.n,
-  stappen:v=>[st(`${v.tot} verdelen over ${v.g} kinderen`),st(`${Array(v.g).fill(v.n).join(' + ')} = ${v.tot}, dus ieder ${v.n}`,v.n)],
+  stappen:v=>[st(`${v.tot} verdelen over ${v.g} kinderen`),st(`Ieder krijgt ${v.n}`,v.n),st(`Controle: ${Array(v.g).fill(v.n).join(' + ')} = ${v.tot}`)],
   fouten:v=>[[v.tot-v.g,'Je trok het aantal kinderen eraf. Je moet verdelen.'],[v.g,'Dat is het aantal kinderen.'],[v.n+1,'Dan heb je niet genoeg voor iedereen. Tel nog eens.']],
   anders:v=>`Teken ${v.g} rondjes voor de kinderen. Zet om de beurt een streepje in elk rondje tot je ${v.tot} streepjes hebt.`
 });
 L({id:'M01.klok',niv:1,dom:'M',sub:'tijd',naam:'Klokkijken: hele en halve uren',
-  uitleg:'De kleine wijzer wijst het uur aan. Staat de grote wijzer op de 12, dan is het een heel uur. Op de 6 is het half: half 4 is een half uur vóór 4 uur.',
+  uitleg:'De kleine wijzer wijst het uur aan. Grote wijzer op de 12: een heel uur. Grote wijzer op de 6: half. Half 4 is vóór 4 uur.',
   gen(r){ const u=r.int(1,12),m=r.pick([0,30]); return {u,m} },
   vraag:v=>`Hoe laat is het op de klok?`,
   fig:v=>FIG.klok(v.u,v.m),
-  opties:v=>{ const goed=uurTekst(v.u,v.m); const f=[v.m===30?[uurTekst(v.u,0),'Bij half kijk je naar het volgende uur: half 4 is vóór 4 uur.']:[uurTekst(v.u-1,30),'Staat de grote wijzer op 12, dan is het een heel uur.'],[v.m===30?'half '+(((v.u-1)%12+12)%12+1):uurTekst(v.u+1,0),'Kijk goed naar de kleine wijzer.'],[uurTekst(v.u+6,v.m),'Je verwisselde de wijzers. De kleine wijzer geeft het uur.']];
+  opties:v=>{ const goed=uurTekst(v.u,v.m); const f=[v.m===30?[uurTekst(v.u,0),`Bij half kijk je naar het volgende uur. ${uurTekst(v.u,30).replace(/^./,c=>c.toUpperCase())} is vóór ${uurTekst(v.u+1,0)}.`]:[uurTekst(v.u-1,30),'Grote wijzer op de 12? Dan is het een heel uur.'],[v.m===30?'half '+(((v.u-1)%12+12)%12+1):uurTekst(v.u+1,0),'Kijk goed naar de kleine wijzer.'],[uurTekst(v.u+6,v.m),'Je verwisselde de wijzers. De kleine wijzer geeft het uur.']];
     const u=[]; f.forEach(x=>{ if(x[0]!==goed&&!u.some(y=>y[0]===x[0])) u.push(x) }); return [[goed,true]].concat(u.slice(0,3).map(x=>[x[0],false,x[1]])) },
   anders:v=>`Kijk eerst naar de grote (oranje) wijzer: ${v.m===0?'die staat op 12, dus het is een heel uur':'die staat op 6, dus het is half'}. Kijk dan naar de kleine wijzer.`
 });
@@ -124,11 +124,16 @@ L({id:'B01.patroon',niv:1,dom:'B',sub:'formules',naam:'Rijtjes en patronen',
   fouten:v=>[[v.a+v.op*3*v.s+v.op,'Je deed er 1 bij. Kijk hoe groot de sprong steeds is.'],[v.a+v.op*5*v.s,'Je sloeg er één over.'],[v.a+v.op*3*v.s-v.op*v.s,'Verkeerde kant op.']],
   anders:v=>`Zet boogjes tussen de getallen en schrijf de sprong erboven: ${v.op>0?'+':'−'}${v.s}. Maak nog één boogje.`
 });
+// turven als plaatje: het teken 𝍸 ontbreekt op veel tablets en Chromebooks (checkronde 17-12)
+const turfSvg = n => { const g=Math.floor(n/5), r=n%5, w=g*30+r*7+4; let s='';
+  for(let i=0;i<g;i++){ const x=4+i*30; for(let k=0;k<4;k++) s+=`<line x1="${x+k*6}" y1="3" x2="${x+k*6}" y2="23"/>`; s+=`<line x1="${x-3}" y1="20" x2="${x+21}" y2="6"/>` }
+  for(let k=0;k<r;k++){ const x=4+g*30+k*7; s+=`<line x1="${x}" y1="3" x2="${x}" y2="23"/>` }
+  return `<svg class="turf" width="${w}" height="26" viewBox="0 0 ${w} 26" aria-hidden="true" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${s}</svg>` };
 L({id:'B01.turven',niv:1,dom:'B',sub:'tabellen',naam:'Turven en een tabel lezen',
   uitleg:'Bij turven zet je voor elk ding een streepje. Vier streepjes en een streep erdoor is 5.',
   gen(r){ const d=r.shuffle(DIEREN).slice(0,3).map(x=>[x[1],r.int(2,12)]); return {d,i:r.int(0,2),t:r.pick(['hoeveel','samen'])} },
   vraag:v=>v.t==='hoeveel'?`In de kinderboerderij tellen de kinderen de dieren. Hoeveel ${v.d[v.i][0]} zijn er?`:`Hoeveel dieren zijn er samen?`,
-  fig:v=>`<table class="vtab"><tbody>${v.d.map(x=>`<tr><th>${esc(x[0])}</th><td style="text-align:left;letter-spacing:2px;font-weight:700">${'𝍸 '.repeat(Math.floor(x[1]/5))}${'|'.repeat(x[1]%5)}</td></tr>`).join('')}</tbody></table>`,
+  fig:v=>`<table class="vtab"><tbody>${v.d.map(x=>`<tr><th>${esc(x[0])}</th><td style="text-align:left;letter-spacing:2px;font-weight:700">${turfSvg(x[1])}</td></tr>`).join('')}</tbody></table>`,
   antw:v=>v.t==='hoeveel'?v.d[v.i][1]:v.d.reduce((a,x)=>a+x[1],0),
   stappen:v=>v.t==='hoeveel'?[st(`Bossen van 5: ${Math.floor(v.d[v.i][1]/5)}, losse streepjes: ${v.d[v.i][1]%5}`),st(`${v.d[v.i][1]}`,v.d[v.i][1])]:[st(v.d.map(x=>x[1]).join(' + ')),st(`= ${v.d.reduce((a,x)=>a+x[1],0)}`,v.d.reduce((a,x)=>a+x[1],0))],
   fouten:v=>[[v.t==='hoeveel'?Math.floor(v.d[v.i][1]/5)+v.d[v.i][1]%5:v.d[v.i][1],v.t==='hoeveel'?'Een bosje met een streep erdoor is 5, niet 1.':'Je moet alle dieren optellen.']],
@@ -338,7 +343,7 @@ L({id:'G04.groot',niv:4,dom:'G',sub:'getalbegrip',naam:'Grote getallen tot 100.0
   gen(r){ const x=r.int(1200,99000); return {x,op:r.pick([100,1000]),c:r.pick(['bezoekers in de dierentuin','stappen in een week','kijkers van een filmpje','toeschouwers in het stadion'])} },
   vraag:v=>`Er waren ${nl(v.x,0)} ${v.c}. Rond af op ${v.op===100?'honderdtallen':'duizendtallen'}.`,
   antw:v=>Math.round(v.x/v.op)*v.op,
-  stappen:v=>[st(`Kijk naar het cijfer achter de ${v.op===100?'honderdtallen':'duizendtallen'}`),st(`${nl(Math.round(v.x/v.op)*v.op,0)}`,Math.round(v.x/v.op)*v.op)],
+  stappen:v=>{ const c=Math.floor(v.x/(v.op/10))%10; return [st(`Het cijfer achter de ${v.op===100?'honderdtallen':'duizendtallen'} is ${c}. ${c>=5?'Dat is 5 of meer, dus naar boven':'Dat is minder dan 5, dus naar beneden'}.`),st(`Afgerond: ${nl(Math.round(v.x/v.op)*v.op,0)}`,Math.round(v.x/v.op)*v.op)] },
   fouten:v=>[[Math.floor(v.x/v.op)*v.op===Math.round(v.x/v.op)*v.op?Math.ceil(v.x/v.op)*v.op:Math.floor(v.x/v.op)*v.op,'Bij 5 of meer rond je naar boven af, anders naar beneden.'],[Math.round(v.x/(v.op===100?1000:100))*(v.op===100?1000:100),'Kijk goed op welke plek je moet afronden.']],
   anders:v=>({tekst:'Op welk rond getal ligt hij het dichtst?',svg:FIG.lijn(Math.floor(v.x/v.op)*v.op,Math.ceil(v.x/v.op)*v.op+(v.x%v.op===0?v.op:0),v.op/10,[{x:v.x,label:nl(v.x,0)}],5)})
 });
@@ -444,7 +449,7 @@ L({id:'V01.groepjes',niv:1,dom:'V',sub:'vtabel',naam:'Groepjes van evenveel',
   vraag:v=>`Er zijn ${v.g} ${v.zak}. In elk ${v.zak.slice(0,-1)} zitten ${v.n} ${v.m}. Hoeveel ${v.m} zijn het samen?`,
   fig:v=>FIG.groepjes(v.g,v.n,v.i),
   antw:v=>v.g*v.n,
-  stappen:v=>[st(`Spring steeds ${v.n} verder: ${Array.from({length:v.g},(_,k)=>(k+1)*v.n).join(', ')}`),st(`Samen ${v.g*v.n}`,v.g*v.n)],
+  stappen:v=>[st(`Spring steeds ${v.n} verder: ${Array.from({length:v.g},(_,k)=>(k+1)*v.n).join(', ')}`,v.g*v.n),st(`Samen ${v.g*v.n}`)],
   fouten:v=>[[v.g+v.n,`Je telde ${v.g} en ${v.n} bij elkaar. Tel alle ${v.m}.`],[(v.g-1)*v.n,'Je bent één groepje vergeten.']],
   anders:v=>`Wijs elk groepje aan en zeg hardop: ${Array.from({length:v.g},(_,k)=>(k+1)*v.n).join(', ')}.`
 });

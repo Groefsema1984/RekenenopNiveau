@@ -5,7 +5,7 @@
 const NIEUW_STRATEGIE_LDS=LDS.length;
 
 L({id:'G02.compenseren',niv:2,dom:'G',sub:'bewerkingen',naam:'Handig rekenen: compenseren',verwar:['G02.tot100'],
-  uitleg:'Maak van een lastig getal een mooi tiental en verbeter daarna. 38 + 47: maak van 38 een 40. Je deed er 2 bij, dus haal je er straks 2 af: 40 + 47 − 2.',
+  uitleg:'Maak van een lastig getal een mooi tiental. 38 + 47: maak van 38 een 40. Je deed er 2 bij. Haal er straks 2 af: 40 + 47 − 2.',
   gen(r){ const k=r.pick([1,2]); const a=r.int(2,6)*10-k; let b; do{ b=r.int(21,49) }while(b%10===0); return {a,b,k,t:a+k} },
   vraag:v=>`Welke som geeft hetzelfde antwoord als <b>${v.a} + ${v.b}</b>?`,
   opties:v=>uniekOpties(`${v.t} + ${v.b} − ${v.k}`,[
