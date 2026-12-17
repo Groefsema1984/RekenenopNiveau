@@ -96,7 +96,7 @@ const ONTSMET={'<':'‹','>':'›','"':'”',"'":'’','`':'ˋ','&':'＆','\\':'
 const ontsmet = x => typeof x==='string'?x.replace(/[<>"'`&\\]/g,c=>ONTSMET[c]):Array.isArray(x)?x.map(ontsmet)
   :x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[ontsmet(k),ontsmet(v)])):x;
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rondaf = (x,d=2)=>{ const f=Math.pow(10,d); const y=Number((x*f).toPrecision(15)); return Math.sign(y)*Math.round(Math.abs(y))/f||0 }; // toPrecision: 38,325 is in de computer 38,32499… en moet 38,33 worden (checkronde 17-12)
+const rondaf = (x,d=2)=>{ const f=Math.pow(10,d); const y=Number((x*f).toPrecision(15)); const z=Math.sign(y)*Math.round(Math.abs(y))/f; return z===0?0:z }; // toPrecision: 38,325 is in de computer 38,32499… en moet 38,33 worden (checkronde 17-12)
 const duiz = s => s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 // getal in Nederlandse notatie: max d decimalen, geen overbodige nullen; duizendtallen met punt (vanaf 10.000)
 function nl(x,d=4){

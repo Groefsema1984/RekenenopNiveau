@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '0194e5bf84';
+const BOUW = '24e40e5b68';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -323,7 +323,7 @@ const ONTSMET={'<':'‹','>':'›','"':'”',"'":'’','`':'ˋ','&':'＆','\\':'
 const ontsmet = x => typeof x==='string'?x.replace(/[<>"'`&\\]/g,c=>ONTSMET[c]):Array.isArray(x)?x.map(ontsmet)
   :x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[ontsmet(k),ontsmet(v)])):x;
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rondaf = (x,d=2)=>{ const f=Math.pow(10,d); const y=Number((x*f).toPrecision(15)); return Math.sign(y)*Math.round(Math.abs(y))/f||0 }; // toPrecision: 38,325 is in de computer 38,32499… en moet 38,33 worden (checkronde 17-12)
+const rondaf = (x,d=2)=>{ const f=Math.pow(10,d); const y=Number((x*f).toPrecision(15)); const z=Math.sign(y)*Math.round(Math.abs(y))/f; return z===0?0:z }; // toPrecision: 38,325 is in de computer 38,32499… en moet 38,33 worden (checkronde 17-12)
 const duiz = s => s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 // getal in Nederlandse notatie: max d decimalen, geen overbodige nullen; duizendtallen met punt (vanaf 10.000)
 function nl(x,d=4){
@@ -859,7 +859,7 @@ function maakItem(ldId,opt={}){
       const heel=Number.isInteger(a)&&(ld.niv<=6||f.every(x=>Number.isInteger(x[0])));   // ook later: hele denkfouten = hele opvulling (geen −0,2 bij een exponent)
       // groep 3-5 (niveau 1-3) met kleine getallen: geen factor 10 (160 hokjes, 90 knikkers valt meteen af), maar bijna-goed
       const jongKlein=ld.niv<=3&&Math.abs(a)<100;
-      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,...(a>=10?[a+10,a-10]:[]),a+3*stap,a-3*stap]:[a*10,a/10,a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,'']) }
+      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,...(a>=10?[a+10,a-10]:[]),a+3*stap,a-3*stap]:[...(ld.sub==='breuken'?[]:[a*10,a/10]),a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,'']) }
       it.opties=it.r.shuffle([{t:antwTekst(ld,v),goed:true}].concat(afleidersInBalans(uniek,pool,a,it.r).map(x=>({t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
     }
   }
@@ -943,7 +943,7 @@ function itemHtml(it){
         `<div class="checkvraag"><b>Checkvraag</b> <span class="zacht klein">(mag, hoeft niet)</span>: ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
       break;
     case 'faded2':
-      h=vraag+`<ol class="stappen">${it.stappen.filter((s,i)=>!(it.verbergNa&&i>it.leeg)).map((s,i)=>i===it.leeg?`<li class="leegstap">${s[2]?leegStapTekst(s).replace(new RegExp('…\\s*'+String(s[2]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','u'),'…'):leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'','',neg,breukIn(s[1]))}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
+      h=vraag+`<ol class="stappen">${it.stappen.filter((s,i)=>!(it.verbergNa&&i>it.leeg)).map((s,i)=>i===it.leeg?`<li class="leegstap">${s[2]?leegStapTekst(s).replace(new RegExp('…\\s*'+String(s[2]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','u'),'…'):leegStapTekst(s)}<div style="margin-top:8px">${invoerVak('antw',s[2]||'','',neg&&s[1]<0,breukIn(s[1]))}</div></li>`:`<li>${s[0]}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
       break;
     case 'sab':
       h=`<div class="vraag">${it.sab.intro||it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}<p class="zacht">Eén stap bevat een denkfout. Tik op de foute stap en verbeter hem.</p>`+
@@ -1058,7 +1058,7 @@ function nakijk(){
       $$('.optie').forEach((b,i)=>{ const oo=(it.vorm==='mc'?it.opties:it.check.opties)[i]; if(oo.goed) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') });
       break; }
     case 'faded2': {
-      const s=it.stappen[it.leeg]; const x=parseGetal($('#antw').value); gegeven=$('#antw').value; goed=zelfde(x,s[1],tol);
+      const s=it.stappen[it.leeg]; const x=parseGetal($('#antw').value); gegeven=$('#antw').value; const laatste=it.leeg===it.stappen.length-1||zelfde(s[1],it.antw); goed=zelfde(x,s[1],laatste?tol:Math.min(tol,Math.max(1e-6,Math.abs(s[1])*.001)));
       if(!goed) fb=`In deze stap hoort <b>${nl(s[1])}</b>.`;
       break; }
     case 'sab': {
@@ -1536,7 +1536,7 @@ L({id:'G1.cijferen',niv:5,dom:'G',sub:'bewerkingen',naam:'Aftrekken met lenen',v
   fouten:v=>[[kolomfout(v.a,v.c),'Je hebt per kolom het kleinste van het grootste afgetrokken. Bij aftrekken moet je dan lenen.'],[v.a+v.c,'Je hebt opgeteld. Na het kopen heb je minder over.'],[v.a-v.c+10,'Bij lenen ben je vergeten dat de tientallen 1 minder worden.']],
   anders:v=>({tekst:`Spring op de getallenlijn terug: eerst ${Math.floor(v.c/10)*10} terug, daarna nog ${v.c%10}.`,svg:FIG.lijn(Math.floor((v.a-v.c)/10)*10,Math.ceil(v.a/10)*10,10,[{x:v.a,label:String(v.a)},{x:v.a-Math.floor(v.c/10)*10,label:String(v.a-Math.floor(v.c/10)*10),k:'b'},{x:v.a-v.c,label:String(v.a-v.c)}])}),
   sab:v=>{ v=enkelLenen(v); const t=Math.floor(v.c/10)*10,e=v.c%10,kf=kolomfout(v.a,v.c); return {intro:`${v.n} heeft € ${v.a} en koopt iets van € ${v.c}. Ravi rekent onder elkaar uit wat er overblijft.`,
-    stappen:[`Eenheden: ${v.a%10} − ${e} kan niet, dus ${e} − ${v.a%10} = ${e-v.a%10}.`,`Tientallen: ${Math.max(Math.floor(v.a/10)%10,Math.floor(v.c/10)%10)} − ${Math.min(Math.floor(v.a/10)%10,Math.floor(v.c/10)%10)} = ${Math.abs(Math.floor(v.a/10)%10-Math.floor(v.c/10)%10)}.`,`Honderdtallen: ${Math.floor(v.a/100)} blijft ${Math.floor(v.a/100)}.`,`Antwoord: € ${kf}.`],
+    stappen:[`Eenheden: ${v.a%10} − ${e} kan niet, dus ${e} − ${v.a%10} = ${e-v.a%10}.`,`Daarna rekent hij de tientallen en de honderdtallen uit.`,`Antwoord: € ${kf}.`],
     fout:0,juist:v.a-v.c,eenheid:'€',vraag:'Hoeveel houdt ' + v.n + ' echt over?',uitleg:`Ravi draait de som om bij de eenheden. Je mag niet ${e} − ${v.a%10} doen: je moet lenen.`,
     goed:[`${v.a} − ${t} = ${v.a-t}`,`${v.a-t} − ${e} = ${v.a-v.c}`]} }
 });
@@ -1825,7 +1825,7 @@ L({id:'M01.klok',niv:1,dom:'M',sub:'tijd',naam:'Klokkijken: hele en halve uren',
   gen(r){ const u=r.int(1,12),m=r.pick([0,30]); return {u,m} },
   vraag:v=>`Hoe laat is het op de klok?`,
   fig:v=>FIG.klok(v.u,v.m),
-  opties:v=>{ const goed=uurTekst(v.u,v.m); const f=[v.m===30?[uurTekst(v.u,0),`Bij half kijk je naar het volgende uur: ${uurTekst(v.u,30)} is een half uur vóór ${uurTekst(v.u+1,0)}.`]:[uurTekst(v.u-1,30),'Staat de grote wijzer op 12, dan is het een heel uur.'],[v.m===30?'half '+(((v.u-1)%12+12)%12+1):uurTekst(v.u+1,0),'Kijk goed naar de kleine wijzer.'],[uurTekst(v.u+6,v.m),'Je verwisselde de wijzers. De kleine wijzer geeft het uur.']];
+  opties:v=>{ const goed=uurTekst(v.u,v.m); const f=[v.m===30?[uurTekst(v.u,0),`Bij half kijk je naar het volgende uur. ${uurTekst(v.u,30).replace(/^./,c=>c.toUpperCase())} is vóór ${uurTekst(v.u+1,0)}.`]:[uurTekst(v.u-1,30),'Grote wijzer op de 12? Dan is het een heel uur.'],[v.m===30?'half '+(((v.u-1)%12+12)%12+1):uurTekst(v.u+1,0),'Kijk goed naar de kleine wijzer.'],[uurTekst(v.u+6,v.m),'Je verwisselde de wijzers. De kleine wijzer geeft het uur.']];
     const u=[]; f.forEach(x=>{ if(x[0]!==goed&&!u.some(y=>y[0]===x[0])) u.push(x) }); return [[goed,true]].concat(u.slice(0,3).map(x=>[x[0],false,x[1]])) },
   anders:v=>`Kijk eerst naar de grote (oranje) wijzer: ${v.m===0?'die staat op 12, dus het is een heel uur':'die staat op 6, dus het is half'}. Kijk dan naar de kleine wijzer.`
 });
@@ -3415,7 +3415,7 @@ L({id:'G3.breukoptellen',niv:7,dom:'G',sub:'breuken',naam:'Breuken optellen en a
   vraag:v=>v.op==='+'?`Je eet ${breuk(v.a,v.b)} van een ${v.ctx} en je vriend eet ${breuk(v.c,v.d)}. Welk deel hebben jullie samen gegeten? Geef je antwoord als breuk, bijvoorbeeld 5/6.`:`Er is nog ${breuk(v.a,v.b)} van een ${v.ctx} over. Jij eet ${breuk(v.c,v.d)} van de hele ${v.ctx} op. Welk deel van de hele ${v.ctx} is er nu nog over? Geef je antwoord als breuk.`,
   antw:v=>rondaf(v.op==='+'?v.a/v.b+v.c/v.d:v.a/v.b-v.c/v.d,9),
   stappen:v=>{ const n=v.b*v.d/ggd(v.b,v.d), x=v.a*n/v.b, y=v.c*n/v.d, z=v.op==='+'?x+y:x-y; return [st(`Gelijke noemer: ${n}`,n),st(`${breuk(v.a,v.b)} = ${breuk(x,n)} en ${breuk(v.c,v.d)} = ${breuk(y,n)}`),st(`${x} ${v.op==='+'?'+':'−'} ${y} = ${z}, dus ${breuk(z,n)}${ggd(z,n)>1?' = '+fr(z/n):''}`,z/n)] },
-  fouten:v=>[v.op==='+'?[(v.a+v.c)/(v.b+v.d),'Je telde de noemers ook op. De noemer zegt hoe groot de stukjes zijn; die verander je niet door op te tellen.']:[v.a/v.b*v.c/v.d,`Je nam ${v.c}/${v.d} van ${v.a}/${v.b}. Maar je eet ${v.c}/${v.d} van de hele ${v.ctx}: dat trek je eraf.`],[v.op==='+'?(v.a+v.c)/(v.b*v.d):Math.abs(v.a-v.c)/(v.b*v.d),'Je maakte de noemer gelijk, maar vergat de tellers mee te veranderen.'],[(v.op==='+'?v.a+v.c:Math.abs(v.a-v.c))/Math.max(v.b,v.d),'Je nam de grootste noemer, maar veranderde de teller van de andere breuk niet mee.']],
+  fouten:v=>[v.op==='+'?[(v.a+v.c)/(v.b+v.d),'Je telde de noemers ook op. De noemer zegt hoe groot de stukjes zijn; die verander je niet door op te tellen.']:[v.a/v.b*v.c/v.d,`Je nam ${v.c}/${v.d} van ${v.a}/${v.b}. Maar je eet ${v.c}/${v.d} van de hele ${v.ctx}: dat trek je eraf.`],...(v.op==='+'||v.a!==v.c?[[v.op==='+'?(v.a+v.c)/(v.b*v.d):Math.abs(v.a-v.c)/(v.b*v.d),'Je maakte de noemer gelijk, maar vergat de tellers mee te veranderen.']]:[]),v.op==='+'?[Math.abs(v.a/v.b-v.c/v.d),'Je trok af. Samen eten betekent optellen.']:[v.a/v.b+v.c/v.d,'Je telde op. Wat je opeet, gaat eraf.'],[(v.op==='+'?v.a+v.c:Math.abs(v.a-v.c))/Math.max(v.b,v.d),'Je nam de grootste noemer, maar veranderde de teller van de andere breuk niet mee.']],
   anders:v=>({tekst:`Verdeel alles in stukjes van dezelfde grootte. Dan kun je de stukjes gewoon tellen.`,svg:FIG.strook(Math.round((v.op==='+'?v.a/v.b+v.c/v.d:v.a/v.b-v.c/v.d)*(v.b*v.d/ggd(v.b,v.d))),v.b*v.d/ggd(v.b,v.d),`in stukjes van 1/${v.b*v.d/ggd(v.b,v.d)}`)}),
   waarom:{vraag:'Waarom moet je de breuken eerst gelijknamig maken?',opties:['Je kunt alleen stukjes optellen die even groot zijn.','Omdat de grootste noemer altijd wint.','Omdat je anders een kommagetal krijgt.']}
 });
@@ -3938,7 +3938,7 @@ L({id:'G6.breukrekenen',niv:10,dom:'G',sub:'breuken',naam:'Breuken vermenigvuldi
   gen(r){ const B=[[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[5,6],[3,8]]; let p,q; do{ p=r.pick(B);q=r.pick(B) }while(p===q); return {t1:p[0],n1:p[1],t2:q[0],n2:q[1],op:r.pick(['×',':'])} },
   vraag:v=>`Reken uit en schrijf als breuk: <b>${breuk(v.t1,v.n1)} ${v.op} ${breuk(v.t2,v.n2)}</b>`,
   antw:v=>v.op==='×'?(v.t1*v.t2)/(v.n1*v.n2):(v.t1*v.n2)/(v.n1*v.t2),
-  stappen:v=>v.op==='×'?[st(`Tellers: ${v.t1} × ${v.t2} = ${v.t1*v.t2}`,v.t1*v.t2),st(`Noemers: ${v.n1} × ${v.n2} = ${v.n1*v.n2}`,v.n1*v.n2),st(`${v.t1*v.t2}/${v.n1*v.n2} = ${fr((v.t1*v.t2)/(v.n1*v.n2))}`,(v.t1*v.t2)/(v.n1*v.n2))]:[st(`Omgekeerde van ${v.t2}/${v.n2} is ${v.n2}/${v.t2}`),...(ggd(v.t1*v.n2,v.n1*v.t2)>1?[st(`${v.t1}/${v.n1} × ${v.n2}/${v.t2} = ${v.t1*v.n2}/${v.n1*v.t2}`),st(`${v.t1*v.n2}/${v.n1*v.t2} = ${fr((v.t1*v.n2)/(v.n1*v.t2))}`,(v.t1*v.n2)/(v.n1*v.t2))]:[st(`${v.t1}/${v.n1} × ${v.n2}/${v.t2} = ${v.t1*v.n2}/${v.n1*v.t2}`,(v.t1*v.n2)/(v.n1*v.t2))])],
+  stappen:v=>v.op==='×'?[st(`Tellers: ${v.t1} × ${v.t2} = ${v.t1*v.t2}`,v.t1*v.t2),st(`Noemers: ${v.n1} × ${v.n2} = ${v.n1*v.n2}`,v.n1*v.n2),...(ggd(v.t1*v.t2,v.n1*v.n2)>1?[st(`${v.t1*v.t2}/${v.n1*v.n2} = ${fr((v.t1*v.t2)/(v.n1*v.n2))}`,(v.t1*v.t2)/(v.n1*v.n2))]:[st(`${v.t1}/${v.n1} × ${v.t2}/${v.n2} = ${fr((v.t1*v.t2)/(v.n1*v.n2))}`,(v.t1*v.t2)/(v.n1*v.n2))])]:[st(`Omgekeerde van ${v.t2}/${v.n2} is ${v.n2}/${v.t2}`),...(ggd(v.t1*v.n2,v.n1*v.t2)>1?[st(`${v.t1}/${v.n1} × ${v.n2}/${v.t2} = ${v.t1*v.n2}/${v.n1*v.t2}`),st(`${v.t1*v.n2}/${v.n1*v.t2} = ${fr((v.t1*v.n2)/(v.n1*v.t2))}`,(v.t1*v.n2)/(v.n1*v.t2))]:[st(`${v.t1}/${v.n1} × ${v.n2}/${v.t2} = ${v.t1*v.n2}/${v.n1*v.t2}`,(v.t1*v.n2)/(v.n1*v.t2))])],
   fouten:v=>v.op==='×'?[[(v.t1+v.t2)/(v.n1+v.n2),'Bij vermenigvuldigen tel je tellers en noemers niet op.'],[(v.t1*v.t2)/v.n1,'Vermenigvuldig ook de noemers.'],[(v.t1*v.n2)/(v.n1*v.t2),'Je deelde. Hier moet je vermenigvuldigen.']]:[[(v.t1*v.t2)/(v.n1*v.n2),'Je vermenigvuldigde. Delen = vermenigvuldigen met het omgekeerde.'],[(v.n1*v.t2)/(v.t1*v.n2),'Je draaide de verkeerde breuk om. Alleen de tweede breuk draai je om.']],
   anders:v=>v.op==='×'?`"${fr(v.t1/v.n1)} × ${fr(v.t2/v.n2)}" betekent ${fr(v.t1/v.n1)} deel van ${fr(v.t2/v.n2)}. Neem eerst ${fr(v.t2/v.n2)} van een pizza en daarvan weer ${fr(v.t1/v.n1)}: dat stuk is kleiner dan allebei.`:`"${fr(v.t1/v.n1)} : ${fr(v.t2/v.n2)}" betekent: hoe vaak past ${fr(v.t2/v.n2)} in ${fr(v.t1/v.n1)}? Maak eerst dezelfde noemer, dan kun je de tellers delen.`
 });
@@ -4814,7 +4814,7 @@ L({id:'G02.dubbelhelft',niv:2,dom:'G',sub:'bewerkingen',naam:'Dubbel en helft to
 L({id:'M02.meter',niv:2,dom:'M',sub:'eenheden',naam:'Meter en centimeter',
   uitleg:'1 meter is 100 centimeter. Tel de centimeters erbij.',
   gen(r){ const m=r.int(1,2); return {m,c:m===1?r.int(10,45):r.int(5,95)} }, // een kind van 2 meter bestaat niet: dan het bord in de klas
-  vraag:v=>`${kaart94('📏 Meten',[v.m===1?`Je bent <b>${v.m} meter en ${v.c} centimeter</b>.`:`Het bord is <b>${v.m} meter en ${v.c} centimeter</b>.`])}Hoeveel centimeter is dat?`,
+  vraag:v=>`${kaart94('📏 Meten',[v.m===1?`Jij bent <b>${v.m} meter en ${v.c} centimeter</b> lang.`:`Het bord is <b>${v.m} meter en ${v.c} centimeter</b> lang.`])}Hoeveel centimeter is dat?`,
   antw:v=>100*v.m+v.c, eenheid:'cm',
   stappen:v=>[st(`${v.m} meter = ${100*v.m} centimeter`,100*v.m,'cm'),st(`${100*v.m} + ${v.c} = ${100*v.m+v.c}`,100*v.m+v.c)],
   fouten:v=>[[v.m+v.c,'1 meter is 100 centimeter, niet 1.'],[10*v.m+v.c,'1 meter is 100 centimeter, niet 10.'],[100*v.m,'Je vergat de losse centimeters.']],
@@ -5150,7 +5150,7 @@ L({id:'X9.spaarrente',niv:9,dom:'V',sub:'groei',naam:'Contextopgave: rente op je
   gen(r){ return {b:r.pick([500,800,1200,2500]),p:r.pick([1.5,2,2.5,3]),j:r.pick([2,3,5])} },
   vraag:v=>`${bron('🏦 Spaarrekening Jongeren',`<p>Rente: ${nl(v.p)}% per jaar, elk jaar bijgeschreven</p><p class="bronvoet">Gratis bankpas · Opnemen wanneer je wilt</p>`)}Je zet ${eur(v.b)} op deze rekening en neemt ${v.j} jaar niets op. Hoeveel staat er na ${v.j} jaar op? Rond af op centen.`,
   antw:v=>rondaf(v.b*Math.pow(1+v.p/100,v.j),2), eenheid:'€',
-  stappen:v=>[st(`Groeifactor: 1 + ${nl(v.p)}/100 = ${nl(1+v.p/100)}`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}^${v.j} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
+  stappen:v=>[st(`Groeifactor: 1 + ${nl(v.p)}/100 = ${nl(1+v.p/100)}`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}${SUP(v.j)} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
   fouten:v=>[[rondaf(v.b*(1+v.p/100*v.j),2),'Dat is enkelvoudige rente. Vanaf jaar 2 krijg je ook rente over de rente.'],[rondaf(v.b*v.p/100*v.j,2),'Dat is alleen de rente. Tel het beginbedrag erbij.'],[rondaf(v.b*Math.pow(1+v.p/100,v.j-1),2),`Je rekende met ${v.j-1} jaar.`]],
   anders:v=>`Reken jaar voor jaar: ${eur(v.b)} × ${nl(1+v.p/100)} = …, en dat weer × ${nl(1+v.p/100)}. Doe dat ${v.j} keer.`
 });
@@ -5186,7 +5186,7 @@ L({id:'X10.lening',niv:10,dom:'V',sub:'groei',naam:'Contextopgave: een lening me
   gen(r){ return {b:r.pick([1000,1500,2000,3000]),p:r.pick([5,6,8,10]),j:r.pick([2,3,4])} },
   vraag:v=>`${bron('💳 Lening voor een scooter',`<p>Lening: ${eur(v.b)} · Rente ${v.p}% per jaar</p><p class="bronvoet">Je betaalt pas terug na ${v.j} jaar · Afsluitkosten: geen</p>`)}Je betaalt in de tussentijd niets terug. Hoeveel moet je na ${v.j} jaar in totaal terugbetalen? Rond af op centen.`,
   antw:v=>rondaf(v.b*Math.pow(1+v.p/100,v.j),2), eenheid:'€',
-  stappen:v=>[st(`Groeifactor ${nl(1+v.p/100)} per jaar`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}^${v.j} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
+  stappen:v=>[st(`Groeifactor ${nl(1+v.p/100)} per jaar`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}${SUP(v.j)} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
   fouten:v=>[[rondaf(v.b*(1+v.p/100*v.j),2),'Je rekende elk jaar rente over alleen het beginbedrag. De rente komt ook over de rente.'],[rondaf(v.b*Math.pow(1+v.p/100,v.j)-v.b,2),'Dat is alleen de rente. De lening zelf moet je ook terugbetalen.'],[rondaf(v.b*(1+v.p/100),2),'Dat is na 1 jaar.']],
   anders:v=>`Jaar 1: ${eur(v.b)} × ${nl(1+v.p/100)}. Jaar 2: dat bedrag weer × ${nl(1+v.p/100)}. Ga door tot jaar ${v.j}.`
 });
@@ -5231,7 +5231,7 @@ L({id:'X12.afschrijving',niv:12,dom:'V',sub:'groei',naam:'Contextopgave: waarded
   gen(r){ return {w:r.pick([18000,24000,30000,36000]),p:r.pick([12,15,18,20]),j:r.pick([3,4,5])} },
   vraag:v=>`${bron('🚗 Waarde van een tweedehands auto',`<p>Nieuwprijs: ${eur(v.w)}</p><p>Waardedaling: ${v.p}% per jaar, ten opzichte van de waarde van het jaar ervoor</p><p class="bronvoet">Wegenbelasting: € 74 per maand</p>`)}Wat is de auto na ${v.j} jaar waard? Rond af op hele euro’s.`,
   antw:v=>Math.round(v.w*Math.pow(1-v.p/100,v.j)), eenheid:'€',
-  stappen:v=>[st(`Groeifactor: 1 − ${v.p}/100 = ${nl(1-v.p/100)}`,1-v.p/100,''),st(`${eur(v.w)} × ${nl(1-v.p/100)}^${v.j} ≈ ${eur(Math.round(v.w*Math.pow(1-v.p/100,v.j)))}`,Math.round(v.w*Math.pow(1-v.p/100,v.j)))],
+  stappen:v=>[st(`Groeifactor: 1 − ${v.p}/100 = ${nl(1-v.p/100)}`,1-v.p/100,''),st(`${eur(v.w)} × ${nl(1-v.p/100)}${SUP(v.j)} ≈ ${eur(Math.round(v.w*Math.pow(1-v.p/100,v.j)))}`,Math.round(v.w*Math.pow(1-v.p/100,v.j)))],
   fouten:v=>[[Math.round(v.w*(1-v.p/100*v.j)),`Je haalde ${v.j} keer ${v.p}% van de nieuwprijs af. De daling gaat elk jaar over de waarde van het jaar ervoor.`],[Math.round(v.w*Math.pow(v.p/100,v.j)),`Het percentage dat overblijft is ${100-v.p}%, niet ${v.p}%.`],[Math.round(v.w*Math.pow(1-v.p/100,v.j-1)),`Je rekende met ${v.j-1} jaar.`]],
   anders:v=>`Elk jaar blijft ${100-v.p}% over. Reken jaar voor jaar: × ${nl(1-v.p/100)}, ${v.j} keer.`
 });

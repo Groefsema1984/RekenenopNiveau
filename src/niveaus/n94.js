@@ -48,7 +48,7 @@ L({id:'G02.dubbelhelft',niv:2,dom:'G',sub:'bewerkingen',naam:'Dubbel en helft to
 L({id:'M02.meter',niv:2,dom:'M',sub:'eenheden',naam:'Meter en centimeter',
   uitleg:'1 meter is 100 centimeter. Tel de centimeters erbij.',
   gen(r){ const m=r.int(1,2); return {m,c:m===1?r.int(10,45):r.int(5,95)} }, // een kind van 2 meter bestaat niet: dan het bord in de klas
-  vraag:v=>`${kaart94('📏 Meten',[v.m===1?`Je bent <b>${v.m} meter en ${v.c} centimeter</b>.`:`Het bord is <b>${v.m} meter en ${v.c} centimeter</b>.`])}Hoeveel centimeter is dat?`,
+  vraag:v=>`${kaart94('📏 Meten',[v.m===1?`Jij bent <b>${v.m} meter en ${v.c} centimeter</b> lang.`:`Het bord is <b>${v.m} meter en ${v.c} centimeter</b> lang.`])}Hoeveel centimeter is dat?`,
   antw:v=>100*v.m+v.c, eenheid:'cm',
   stappen:v=>[st(`${v.m} meter = ${100*v.m} centimeter`,100*v.m,'cm'),st(`${100*v.m} + ${v.c} = ${100*v.m+v.c}`,100*v.m+v.c)],
   fouten:v=>[[v.m+v.c,'1 meter is 100 centimeter, niet 1.'],[10*v.m+v.c,'1 meter is 100 centimeter, niet 10.'],[100*v.m,'Je vergat de losse centimeters.']],

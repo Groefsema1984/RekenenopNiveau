@@ -130,7 +130,7 @@ L({id:'X9.spaarrente',niv:9,dom:'V',sub:'groei',naam:'Contextopgave: rente op je
   gen(r){ return {b:r.pick([500,800,1200,2500]),p:r.pick([1.5,2,2.5,3]),j:r.pick([2,3,5])} },
   vraag:v=>`${bron('🏦 Spaarrekening Jongeren',`<p>Rente: ${nl(v.p)}% per jaar, elk jaar bijgeschreven</p><p class="bronvoet">Gratis bankpas · Opnemen wanneer je wilt</p>`)}Je zet ${eur(v.b)} op deze rekening en neemt ${v.j} jaar niets op. Hoeveel staat er na ${v.j} jaar op? Rond af op centen.`,
   antw:v=>rondaf(v.b*Math.pow(1+v.p/100,v.j),2), eenheid:'€',
-  stappen:v=>[st(`Groeifactor: 1 + ${nl(v.p)}/100 = ${nl(1+v.p/100)}`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}^${v.j} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
+  stappen:v=>[st(`Groeifactor: 1 + ${nl(v.p)}/100 = ${nl(1+v.p/100)}`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}${SUP(v.j)} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
   fouten:v=>[[rondaf(v.b*(1+v.p/100*v.j),2),'Dat is enkelvoudige rente. Vanaf jaar 2 krijg je ook rente over de rente.'],[rondaf(v.b*v.p/100*v.j,2),'Dat is alleen de rente. Tel het beginbedrag erbij.'],[rondaf(v.b*Math.pow(1+v.p/100,v.j-1),2),`Je rekende met ${v.j-1} jaar.`]],
   anders:v=>`Reken jaar voor jaar: ${eur(v.b)} × ${nl(1+v.p/100)} = …, en dat weer × ${nl(1+v.p/100)}. Doe dat ${v.j} keer.`
 });
@@ -166,7 +166,7 @@ L({id:'X10.lening',niv:10,dom:'V',sub:'groei',naam:'Contextopgave: een lening me
   gen(r){ return {b:r.pick([1000,1500,2000,3000]),p:r.pick([5,6,8,10]),j:r.pick([2,3,4])} },
   vraag:v=>`${bron('💳 Lening voor een scooter',`<p>Lening: ${eur(v.b)} · Rente ${v.p}% per jaar</p><p class="bronvoet">Je betaalt pas terug na ${v.j} jaar · Afsluitkosten: geen</p>`)}Je betaalt in de tussentijd niets terug. Hoeveel moet je na ${v.j} jaar in totaal terugbetalen? Rond af op centen.`,
   antw:v=>rondaf(v.b*Math.pow(1+v.p/100,v.j),2), eenheid:'€',
-  stappen:v=>[st(`Groeifactor ${nl(1+v.p/100)} per jaar`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}^${v.j} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
+  stappen:v=>[st(`Groeifactor ${nl(1+v.p/100)} per jaar`,1+v.p/100,''),st(`${eur(v.b)} × ${nl(1+v.p/100)}${SUP(v.j)} ≈ ${eur(v.b*Math.pow(1+v.p/100,v.j),true)}`,rondaf(v.b*Math.pow(1+v.p/100,v.j),2))],
   fouten:v=>[[rondaf(v.b*(1+v.p/100*v.j),2),'Je rekende elk jaar rente over alleen het beginbedrag. De rente komt ook over de rente.'],[rondaf(v.b*Math.pow(1+v.p/100,v.j)-v.b,2),'Dat is alleen de rente. De lening zelf moet je ook terugbetalen.'],[rondaf(v.b*(1+v.p/100),2),'Dat is na 1 jaar.']],
   anders:v=>`Jaar 1: ${eur(v.b)} × ${nl(1+v.p/100)}. Jaar 2: dat bedrag weer × ${nl(1+v.p/100)}. Ga door tot jaar ${v.j}.`
 });
@@ -211,7 +211,7 @@ L({id:'X12.afschrijving',niv:12,dom:'V',sub:'groei',naam:'Contextopgave: waarded
   gen(r){ return {w:r.pick([18000,24000,30000,36000]),p:r.pick([12,15,18,20]),j:r.pick([3,4,5])} },
   vraag:v=>`${bron('🚗 Waarde van een tweedehands auto',`<p>Nieuwprijs: ${eur(v.w)}</p><p>Waardedaling: ${v.p}% per jaar, ten opzichte van de waarde van het jaar ervoor</p><p class="bronvoet">Wegenbelasting: € 74 per maand</p>`)}Wat is de auto na ${v.j} jaar waard? Rond af op hele euro’s.`,
   antw:v=>Math.round(v.w*Math.pow(1-v.p/100,v.j)), eenheid:'€',
-  stappen:v=>[st(`Groeifactor: 1 − ${v.p}/100 = ${nl(1-v.p/100)}`,1-v.p/100,''),st(`${eur(v.w)} × ${nl(1-v.p/100)}^${v.j} ≈ ${eur(Math.round(v.w*Math.pow(1-v.p/100,v.j)))}`,Math.round(v.w*Math.pow(1-v.p/100,v.j)))],
+  stappen:v=>[st(`Groeifactor: 1 − ${v.p}/100 = ${nl(1-v.p/100)}`,1-v.p/100,''),st(`${eur(v.w)} × ${nl(1-v.p/100)}${SUP(v.j)} ≈ ${eur(Math.round(v.w*Math.pow(1-v.p/100,v.j)))}`,Math.round(v.w*Math.pow(1-v.p/100,v.j)))],
   fouten:v=>[[Math.round(v.w*(1-v.p/100*v.j)),`Je haalde ${v.j} keer ${v.p}% van de nieuwprijs af. De daling gaat elk jaar over de waarde van het jaar ervoor.`],[Math.round(v.w*Math.pow(v.p/100,v.j)),`Het percentage dat overblijft is ${100-v.p}%, niet ${v.p}%.`],[Math.round(v.w*Math.pow(1-v.p/100,v.j-1)),`Je rekende met ${v.j-1} jaar.`]],
   anders:v=>`Elk jaar blijft ${100-v.p}% over. Reken jaar voor jaar: × ${nl(1-v.p/100)}, ${v.j} keer.`
 });
