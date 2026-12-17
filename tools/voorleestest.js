@@ -3,7 +3,7 @@
 // aan elkaar geplakte woorden of verborgen tekst in de voorleestekst. Start eerst een webserver op poort 8765, dan: node tools/voorleestest.js
 const {chromium}=require('playwright');(async()=>{const N=+(process.argv[3]||4);const b=await chromium.launch();const p=await b.newPage();
 await p.route(/supabase|google|unsplash|texttospeech/,r=>r.abort());await p.goto(process.argv[2]||'http://127.0.0.1:8765/index.html');await p.waitForTimeout(1500);
-const r=await p.evaluate((N)=>{const uit={n:0,teken:[],emoji:[],dubbel:[],verklapt:[],geplakt:[],verborgen:[],fout:0};const VERV=new Set('puntje euro procent keer gedeeld door min op kwadraat kubiek ongeveer plus is gelijk aan komma graden en tot een half halven kwart driekwart derde vierde vijfde zesde zevende achtste negende tiende elfde twaalfde twintigste honderdste duizendste'.split(' '));const vormen=[null,'mc','open','koppel','volgorde','schema'];
+const r=await p.evaluate((N)=>{const uit={n:0,teken:[],emoji:[],dubbel:[],verklapt:[],geplakt:[],verborgen:[],fout:0};const VERV=new Set('puntje euro cent procent keer gedeeld door min op kwadraat kubiek ongeveer plus is gelijk aan komma graden en tot een half halven kwart driekwart derde vierde vijfde zesde zevende achtste negende tiende elfde twaalfde twintigste honderdste duizendste'.split(' '));const vormen=[null,'mc','open','koppel','volgorde','schema'];
  const norm=s=>String(s??'').toLowerCase().replace(/<[^>]+>/g,' ').replace(/[²³]/g,' ').replace(/[^\p{L}\p{N} ]+/gu,' ').replace(/\s+/g,' ').trim();
  for(const ld of LDS){for(let i=0;i<N;i++){let it;try{it=maakItem(ld.id,{seed:31+i*7919,trede:3,vorm:vormen[i%vormen.length]})}catch(e){continue}
   if(!it)continue;let t='',zicht='';try{let d=document.getElementById('qbody');if(d)d.remove();
