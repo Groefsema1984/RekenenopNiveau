@@ -15,7 +15,7 @@ function vtabModelRijen(ld,v){ const t=ld.tabel(v); const leeg=(ci,ri)=>t.leeg.s
 const vtabModel = ld => v => ({svg:vtabelHtml(ld.tabel(v).kop,vtabModelRijen(ld,v)),tekst:'Wat je boven doet, doe je ook onder.'});
 ['V03.tabel','V03.recept','V03.kaart','V04.schaal','V04.verhouding','V1.vtabel','V2.vtabel','V2.procent','V06.procentstijging'].forEach(id=>{ if(LD[id]&&LD[id].tabel) LD[id].model=vtabModel(LD[id]) });
 // strook in n gelijke stukken, t stukken gekleurd, het geheel erboven
-const breukModel = (t,n,geheel) => ({svg:FIG.balk(Array.from({length:n},(_,i)=>({w:1,label:'',k:i<t?'a':'zacht'})),geheel),tekst:`Verdeel ${geheel} in ${n} gelijke stukken. Hoeveel is 1 stuk?`});
+const breukModel = (t,n,geheel) => ({svg:FIG.balk(Array.from({length:n},(_,i)=>({w:1,label:'',k:i<t?'a':'zacht'})),geheel),tekst:`Verdeel ${geheel} in ${n} gelijke stukken. Kijk eerst hoe groot 1 stuk is.`});
 // dubbele getallenlijn: boven procent, onder het getal; ? is wat je zoekt
 const procentModel = (p,geheel,onder) => ({svg:FIG.dubbel(['procent',onder],[[p,null],[100,geheel]]),tekst:'De hele lijn is 100%. Zoek eerst een handig stuk, zoals 10% of 50%.'});
 // G1.breukvan en G04.breukvan: de strook was altijd te zien; nu alleen als model in het begin, daarna de kale vraag
@@ -37,7 +37,7 @@ function kleurBreukLD(id,niv,naam,paren,maal){
     vraag:v=>`Een strook heeft ${v.n} gelijke stukken. Hoeveel stukken kleur je voor ${breuk(v.t,v.b)} van de strook?`,
     fig:v=>FIG.strook(0,v.n),
     antw:v=>v.doel,
-    stappen:v=>[st(`${v.n} stukken : ${v.b} = ${v.m} ${v.m===1?'stuk':'stukken'} voor ${breuk(1,v.b)}`,v.m),st(`${breuk(v.t,v.b)} is ${v.t} × ${v.m} = ${v.doel} stukken`,v.doel)],
+    stappen:v=>[st(`${v.n} stukken : ${v.b} = ${v.m} ${v.m===1?'stuk':'stukken'} per deel`,v.m>1?v.m:undefined),st(`${breuk(v.t,v.b)} is ${v.t} × ${v.m} = ${v.doel} stukken`,v.doel)],
     fouten:v=>[[v.t,v.m>1?`Je nam de teller (${v.t}). Maar de strook heeft ${v.n} stukken, niet ${v.b}. Bij ${breuk(1,v.b)} horen ${v.m} stukken.`:'Kijk nog eens naar de teller.'],[v.n-v.doel,'Dat is het deel dat wit blijft.'],[v.b,'Dat is de noemer. Die zegt in hoeveel delen je verdeelt, niet hoeveel je kleurt.']],
     anders:v=>({tekst:`Zet een streep na elke ${v.m} ${v.m===1?'stuk':'stukken'}. Dan heb je ${v.b} gelijke delen. Kleur er ${v.t}.`,svg:FIG.balk(Array.from({length:v.b},(_,i)=>({w:1,label:`${v.m}`,k:i<v.t?'a':'zacht'})),`${v.n} stukken`)}),
     kleur:v=>({n:v.n,doel:v.doel,vraag:`Kleur <b>${breuk(v.t,v.b)}</b> van de strook.`,uitleg:`De strook heeft ${v.n} stukken. ${breuk(1,v.b)} is ${v.m} ${v.m===1?'stuk':'stukken'}, dus ${breuk(v.t,v.b)} is ${v.doel} stukken.`})
@@ -176,7 +176,7 @@ nietBijLD({id:'G06.nietbij',niv:6,sub:'breuken',naam:'Denkvraag: lastige breuken
 function vergelijkLD(def,maak){
   L(Object.assign({dom:'G',sub:'bewerkingen',
     gen(r){ const g=maak(r); const om=r.ja(.5); const [L1,R1,wl,wr]=om?[g.r,g.l,g.wr,g.wl]:[g.l,g.r,g.wl,g.wr]; return {links:L1,rechts:R1,wl,wr,reden:g.reden} },
-    vraag:v=>`Welke is groter? Reken het niet uit, maar kijk slim.<br>Links: <b>${v.links}</b> · Rechts: <b>${v.rechts}</b>`,
+    vraag:v=>`Welke is groter? Reken het niet uit, maar kijk slim.<br>Links: <b>${v.links}</b>.<br>Rechts: <b>${v.rechts}</b>.`,
     opties:v=>{ const j=vglJuist(v); return VGL_KEUZES.map((t,i)=>[t,i===j,i===j?'':v.reden]) },
     anders:v=>v.reden,
     vergelijk:v=>({links:v.links,rechts:v.rechts,juist:vglJuist(v),vraag:'Welke is groter? Reken het <b>niet</b> uit, maar kijk slim.',reden:v.reden})

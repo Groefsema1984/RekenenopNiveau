@@ -112,7 +112,7 @@ L({id:'M2.inhoud',niv:6,dom:'M',sub:'inhoud',naam:'Inhoud van een balk in liters
 L({id:'M2.uurloon',niv:6,dom:'M',sub:'tijd',naam:'Rekenen met tijd en geld',
   uitleg:'Een kwartier is 0,25 uur, een half uur 0,5 uur en drie kwartier 0,75 uur. 2 uur en 15 minuten is dus 2,25 uur, niet 2,15.',
   gen(r){ const p=r.pick([450,500,550,600,650,700,750,800]); const u=r.int(1,5),m=r.pick([15,30,45]); return {p,u,m,c:r.pick(['met oppassen','met je bijbaantje in de supermarkt','met het uitlaten van honden','met bijles geven'])} },
-  vraag:v=>`Je verdient ${eur(c2e(v.p))} per uur ${v.c}. Je werkt ${v.u} uur en ${v.m} minuten. Hoeveel verdien je?`,
+  vraag:v=>`Je verdient ${eur(c2e(v.p))} per uur ${v.c}. Je werkt ${v.u} uur en ${v.m} minuten. Hoeveel verdien je?${Math.abs(v.p*(v.u+v.m/60)%1)>1e-9?' Rond af op centen.':''}`,
   antw:v=>c2e(v.p*(v.u+v.m/60)), eenheid:'€',
   stappen:v=>[st(`${v.m} minuten = ${nl(v.m/60)} uur`,v.m/60),st(`${v.u} uur en ${v.m} minuten = ${nl(v.u+v.m/60)} uur`,v.u+v.m/60),st(`${nl(v.u+v.m/60)} × ${eur(c2e(v.p))} = ${eur(c2e(v.p*(v.u+v.m/60)))}`,c2e(v.p*(v.u+v.m/60)))],
   fouten:v=>[[c2e(v.p*(v.u+v.m/100)),`${v.u} uur en ${v.m} minuten is niet ${v.u},${v.m} uur. Een uur heeft 60 minuten.`],[c2e(v.p*v.u),'Je vergat de minuten.'],[c2e(v.p*(v.u+1)),'Je rekende een heel uur extra.']],

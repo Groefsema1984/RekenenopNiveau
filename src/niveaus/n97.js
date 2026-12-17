@@ -86,9 +86,9 @@ L({id:'X7.fietshuur',niv:7,dom:'B',sub:'formules',naam:'Contextopgave: fiets hur
 L({id:'X8.score',niv:8,dom:'V',sub:'procent',naam:'Contextopgave: hoeveel procent goed?',rm:true,ctx:true,kort:true,dec:1,verwar:['V2.procent'],
   uitleg:'Deel het aantal goed door het totaal. Doe daarna keer 100.',
   gen(r){ const t=r.pick([20,25,40,50,80]); return {t,g:r.int(Math.ceil(t*0.5),t-1),vak:r.pick(['wiskunde','aardrijkskunde','biologie','Engels'])} },
-  vraag:v=>`${bron('📝 Uitslag toets '+v.vak,bronTabel(['Vragen','Goed'],[[v.t,v.g]]))}Hoeveel procent van de vragen had je goed?`,
+  vraag:v=>`${bron('📝 Uitslag toets '+v.vak,bronTabel(['Vragen','Goed'],[[v.t,v.g]]))}Hoeveel procent van de vragen had je goed?${rondaf(v.g/v.t*100,1)!==v.g/v.t*100?' Rond af op 1 decimaal.':''}`,
   antw:v=>rondaf(v.g/v.t*100,1), eenheid:'%',
-  stappen:v=>[st(`${v.g} : ${v.t} = ${nl(rondaf(v.g/v.t,4))}`,rondaf(v.g/v.t,4),''),st(`${nl(rondaf(v.g/v.t,4))} × 100 = ${nl(rondaf(v.g/v.t*100,1))}%`,rondaf(v.g/v.t*100,1))],
+  stappen:v=>[st(`${v.g} : ${v.t} = ${nl(rondaf(v.g/v.t,4))}`,rondaf(v.g/v.t,4),''),...(rondaf(v.g/v.t*100,1)!==v.g/v.t*100?[st(`${nl(rondaf(v.g/v.t,4))} × 100 = ${nl(v.g/v.t*100,2)}%`,v.g/v.t*100),st(`Afgerond op 1 decimaal: ${nl(rondaf(v.g/v.t*100,1))}%`,rondaf(v.g/v.t*100,1))]:[st(`${nl(rondaf(v.g/v.t,4))} × 100 = ${nl(rondaf(v.g/v.t*100,1))}%`,rondaf(v.g/v.t*100,1))])],
   fouten:v=>[[rondaf((v.t-v.g)/v.t*100,1),'Dat is het percentage fout.'],[v.g,'Dat is het aantal goed, nog geen procent.'],[rondaf(v.t/v.g*100,1),'Andersom: deel het aantal goed door het totaal.']],
   anders:v=>`Maak een tabel. ${v.t} vragen = 100%. Hoeveel procent is 1 vraag? En ${v.g} vragen?`
 });
@@ -163,7 +163,7 @@ L({id:'X7.schatten',niv:7,dom:'G',sub:'bewerkingen',naam:'Contextopgave: boodsch
   vraag:v=>`${bron('🧺 Boodschappen voor de klassenavond',bronTabel(['Wat','Prijs'],[['chips',eur(v.p[0],true)],['drinken',eur(v.p[1],true)],['fruit',eur(v.p[2],true)],['koekjes',eur(v.p[3],true)]]))}Rond elke prijs af op hele euro’s. Hoeveel is het samen ongeveer?`,
   antw:v=>v.p.reduce((s,x)=>s+Math.round(x),0), eenheid:'€',
   stappen:v=>[st(`Afgerond: ${v.p.map(x=>Math.round(x)).join(' + ')}`),st(`${v.p.map(x=>Math.round(x)).join(' + ')} = ${v.p.reduce((s,x)=>s+Math.round(x),0)}`,v.p.reduce((s,x)=>s+Math.round(x),0))],
-  fouten:v=>[[v.p.reduce((s,x)=>s+Math.floor(x),0),'Je liet de centen weg. Bij € 3,95 rond je af naar € 4.'],[rondaf(v.p.reduce((s,x)=>s+x,0),2),'Dat is precies uitgerekend. De vraag is: rond eerst af en tel dan op.'],[v.p.reduce((s,x)=>s+Math.ceil(x),0),'Je rondde alles naar boven af. Bij € 2,10 rond je af naar € 2.']],
+  fouten:v=>[[v.p.reduce((s,x)=>s+Math.floor(x),0),(x=>x?`Je liet de centen weg. ${eur(x,true)} rond je af naar € ${Math.round(x)}.`:'Je liet de centen weg. Rond af op hele euro’s.')(v.p.find(x=>x%1>=.5))],[rondaf(v.p.reduce((s,x)=>s+x,0),2),'Dat is precies uitgerekend. De vraag is: rond eerst af en tel dan op.'],[v.p.reduce((s,x)=>s+Math.ceil(x),0),(x=>x?`Je rondde alles naar boven af. ${eur(x,true)} rond je af naar € ${Math.round(x)}.`:'Je rondde alles naar boven af.')(v.p.find(x=>x%1<.5))]],
   anders:v=>`Is ${eur(v.p[0],true)} dichter bij ${Math.floor(v.p[0])} of bij ${Math.ceil(v.p[0])} euro? Doe dat bij elke prijs.`
 });
 const AFSTAND=[['Alkmaar','Heiloo',6],['Alkmaar','Castricum',11],['Alkmaar','Bergen',6],['Heiloo','Castricum',6],['Heiloo','Bergen',9],['Castricum','Bergen',14]];
