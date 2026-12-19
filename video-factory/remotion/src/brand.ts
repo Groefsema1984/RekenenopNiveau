@@ -3,6 +3,7 @@
 
 export const kleur = {
   navy: '#0C1D48',
+  leisteen: '#131C2E',
   oranje: '#F28C28',
   geel: '#F7C948',
   turkoois: '#22B8A7',

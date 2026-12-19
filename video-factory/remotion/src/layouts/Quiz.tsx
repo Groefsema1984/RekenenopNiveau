@@ -27,6 +27,11 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
         fontSize: 36, color: '#fff', background: v.k, borderRadius: 999, padding: '10px 30px', opacity: inF(f, 2) }}>Nu jij!</div>
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 80, width: VLAK.b - 300, fontFamily: font.kop, fontWeight: 800,
         fontSize: 70, lineHeight: 1.15, color: kleur.ink, opacity: inF(f, 6), transform: `translateY(${schuif(f, 6)}px)` }}>{s.vraag}</div>
+      {/* denkbalk: loopt leeg terwijl de vraag in beeld blijft */}
+      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 300, width: VLAK.b - 300, height: 12, borderRadius: 6,
+        background: kleur.ring, overflow: 'hidden', opacity: f >= denkVan && !onthuld ? inF(f, denkVan, 8) : 0 }}>
+        <div style={{ width: `${rest * 100}%`, height: '100%', background: kleur.goed, borderRadius: 6 }} />
+      </div>
       {/* denkring */}
       <div style={{ position: 'absolute', right: VLAK.x, top: VLAK.y + 40, width: 200, textAlign: 'center',
         opacity: f >= denkVan && !onthuld ? inF(f, denkVan, 8) : 0 }}>
@@ -39,7 +44,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
         <div style={{ fontFamily: font.tekst, fontSize: 24, color: kleur.zacht, marginTop: 6 }}>Meer tijd? Zet op pauze.</div>
       </div>
       {opties.length ? (
-        <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 330, width: VLAK.b, display: 'grid',
+        <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 350, width: VLAK.b, display: 'grid',
           gridTemplateColumns: opties.length > 2 ? '1fr 1fr' : '1fr 1fr', gap: 28 }}>
           {opties.map((o, i) => {
             const t = s.spreekStart + 10 + i * 6;

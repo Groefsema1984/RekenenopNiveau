@@ -111,6 +111,7 @@ class Scene(Streng):
     antwoord: Optional[str] = Field(None, max_length=60)
     antwoord_stem: Optional[str] = Field(None, max_length=300)
     component: Optional[Component] = None
+    sfeer: Literal['licht', 'donker'] = Field('licht', description="'donker' alleen voor ernstige onderwerpen (bijv. slavernij, oorlog)")
     beeld_prompt: Optional[str] = Field(None, max_length=900, description='alleen voor de maker; build negeert dit')
 
     @model_validator(mode='after')

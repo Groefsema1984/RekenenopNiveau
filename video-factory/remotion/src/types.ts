@@ -25,6 +25,7 @@ export type Scene = {
   opties?: string[];
   antwoord?: string;
   component?: Component;
+  sfeer?: 'licht' | 'donker';
   // door build_video.py ingevuld
   beeld?: string | null;
   audio: string;

@@ -93,7 +93,8 @@ REGELS
 10. Totaal 8 tot 12 scènes. Layouts: titel, uitleg, stappen, vergelijk, quiz, samenvatting.
 {'11. Gebruik GEEN plaatjes en geen beeld_prompt. Geef scènes waar dat helpt een component; andere uitlegscènes worden een rustige tekstkaart.' if auto else '11. Plaatjes: kies hooguit 4 scènes'} {'' if auto else '(layout uitleg of stappen) waar een illustratie echt helpt: mensen, plekken, voorwerpen, situaties. Geef daar een beeld_prompt in het Nederlands: wat er precies te zien is. Bij rekenen, taal, tijd en kaarten gebruik je liever een component (geanimeerd, geen plaatje nodig). Een scène met component krijgt geen beeld_prompt.'}
 12. Componenten voor dit vak: {comp}.
-13. Houd je aan de maximale lengtes in het schema (kop 40 tekens, tekst 110, punten 60, vraag 90, optie 40).
+13. Gaat een scène over iets ernstigs (slavernij, oorlog, geweld, armoede), zet daar "sfeer": "donker". Alle andere scènes laat je zonder sfeer.
+14. Houd je aan de maximale lengtes in het schema (kop 40 tekens, tekst 110, punten 60, vraag 90, optie 40).
 
 UITVOER
 Geef ALLEEN geldige JSON in één codeblok, volgens dit JSON-schema (Pydantic):
