@@ -1,0 +1,49 @@
+// Props die build_video.py klaarzet (public/lessons/<slug>/props.json). Alle tijden zijn in beelden (30 per seconde).
+import type { Vak } from './brand';
+
+export type Component =
+  | { type: 'tijdbalk'; actief: number; label?: string }
+  | { type: 'getallenlijn'; van: number; tot: number; stap: number; markeer?: number[]; sprong?: [number, number] }
+  | { type: 'breuk'; teller: number; noemer: number; vorm?: 'cirkel' | 'strook' }
+  | { type: 'woorden'; zin: string; markeer?: { woord: string; soort: 'pv' | 'onderwerp' | 'signaal' | 'accent'; label?: string }[] }
+  | { type: 'kaart'; gebied: 'wereld' | 'europa' | 'nederland'; route?: [number, number][]; punten?: { naam: string; lon: number; lat: number }[] }
+  | { type: 'getal'; waarde: number; voor?: string; na?: string; label?: string }
+  | { type: 'keten'; stappen: string[] };
+
+export type Kant = { kop: string; tekst: string; soort: 'fout' | 'goed' | 'neutraal' };
+
+export type Scene = {
+  id: number;
+  layout: 'titel' | 'uitleg' | 'stappen' | 'vergelijk' | 'quiz' | 'samenvatting' | 'outro';
+  stem: string;
+  kop?: string;
+  tekst?: string;
+  punten?: string[];
+  links?: Kant;
+  rechts?: Kant;
+  vraag?: string;
+  opties?: string[];
+  antwoord?: string;
+  component?: Component;
+  // door build_video.py ingevuld
+  beeld?: string | null;
+  audio: string;
+  audioFrames: number;
+  start: number;
+  duur: number;
+  spreekStart: number; // beeld in de scène waarop de stem begint
+  denkStart?: number; // quiz: begin denktijd
+  denkFrames?: number;
+  antwoordStart?: number; // quiz: beeld waarop het antwoord verschijnt
+  antwoordAudio?: string;
+};
+
+export type LesProps = {
+  slug: string;
+  vak: Vak;
+  groep: number;
+  titel: string;
+  sfx: boolean;
+  totaal: number;
+  scenes: Scene[];
+};

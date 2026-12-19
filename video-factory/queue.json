@@ -1,0 +1,370 @@
+{
+ "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
+ "films": {
+  "g3-splitsen": {
+   "status": "todo"
+  },
+  "g3-erbij-eraf": {
+   "status": "todo"
+  },
+  "g3-getallenlijn-20": {
+   "status": "todo"
+  },
+  "g3-over-tien": {
+   "status": "todo"
+  },
+  "g4-tientallen": {
+   "status": "todo"
+  },
+  "g4-plus-tot-100": {
+   "status": "todo"
+  },
+  "g4-keer": {
+   "status": "todo"
+  },
+  "g4-klok": {
+   "status": "todo"
+  },
+  "g5-delen": {
+   "status": "todo"
+  },
+  "g5-tot-1000": {
+   "status": "todo"
+  },
+  "g5-kwartier": {
+   "status": "todo"
+  },
+  "g5-plus-tot-1000": {
+   "status": "todo"
+  },
+  "g6-breuken": {
+   "status": "todo"
+  },
+  "g6-kommagetallen": {
+   "status": "todo"
+  },
+  "g6-cijferen-plus": {
+   "status": "todo"
+  },
+  "g6-keer-splitsen": {
+   "status": "todo"
+  },
+  "g7-procenten": {
+   "status": "todo"
+  },
+  "g7-breuken-vergelijken": {
+   "status": "todo"
+  },
+  "g7-delen-happen": {
+   "status": "todo"
+  },
+  "g7-metriek": {
+   "status": "todo"
+  },
+  "g8-verhoudingstabel": {
+   "status": "todo"
+  },
+  "g8-procent-van": {
+   "status": "todo"
+  },
+  "g8-komma-schuiven": {
+   "status": "todo"
+  },
+  "g8-omtrek-oppervlakte": {
+   "status": "todo"
+  },
+  "t3-hakken-plakken": {
+   "status": "todo"
+  },
+  "t3-lang-kort": {
+   "status": "todo"
+  },
+  "t3-twee-letters": {
+   "status": "todo"
+  },
+  "t3-zin": {
+   "status": "todo"
+  },
+  "t4-d-of-t": {
+   "status": "todo"
+  },
+  "t4-ei-ij": {
+   "status": "todo"
+  },
+  "t4-ng-nk": {
+   "status": "todo"
+  },
+  "t4-meervoud": {
+   "status": "todo"
+  },
+  "t5-ramen": {
+   "status": "todo"
+  },
+  "t5-katten": {
+   "status": "todo"
+  },
+  "t6-persoonsvorm": {
+   "status": "todo"
+  },
+  "t6-tegenwoordige-tijd": {
+   "status": "todo"
+  },
+  "t7-kofschip": {
+   "status": "todo"
+  },
+  "t7-voltooid-deelwoord": {
+   "status": "todo"
+  },
+  "t8-wordt": {
+   "status": "todo"
+  },
+  "t8-aanhalingstekens": {
+   "status": "todo"
+  },
+  "g3-geld": {
+   "status": "todo"
+  },
+  "g4-tafel-van-5": {
+   "status": "todo"
+  },
+  "g5-afronden": {
+   "status": "todo"
+  },
+  "g5-meter-centimeter": {
+   "status": "todo"
+  },
+  "g6-staafgrafiek": {
+   "status": "todo"
+  },
+  "g6-schatten": {
+   "status": "todo"
+  },
+  "g7-negatieve-getallen": {
+   "status": "todo"
+  },
+  "g7-gemiddelde": {
+   "status": "todo"
+  },
+  "g8-schaal": {
+   "status": "todo"
+  },
+  "g8-inhoud": {
+   "status": "todo"
+  },
+  "b3-titel-plaatje": {
+   "status": "todo"
+  },
+  "b4-wie-wat-waar": {
+   "status": "todo"
+  },
+  "b5-verwijswoorden": {
+   "status": "todo"
+  },
+  "b5-moeilijk-woord": {
+   "status": "todo"
+  },
+  "b6-signaalwoorden": {
+   "status": "todo"
+  },
+  "b6-hoofdgedachte": {
+   "status": "todo"
+  },
+  "b7-feit-mening": {
+   "status": "todo"
+  },
+  "b8-tekstdoel": {
+   "status": "todo"
+  },
+  "n3-plant": {
+   "status": "todo"
+  },
+  "n4-drijven-zinken": {
+   "status": "todo"
+  },
+  "n5-waterkringloop": {
+   "status": "todo"
+  },
+  "n5-stroomkring": {
+   "status": "todo"
+  },
+  "n6-voedselketen": {
+   "status": "todo"
+  },
+  "n7-dag-nacht": {
+   "status": "todo"
+  },
+  "n7-hart": {
+   "status": "todo"
+  },
+  "n8-geleiders": {
+   "status": "todo"
+  },
+  "gs3-vroeger-nu": {
+   "status": "todo"
+  },
+  "gs4-tijdlijn": {
+   "status": "todo"
+  },
+  "gs5-eeuwen": {
+   "status": "todo"
+  },
+  "gs5-hunebedden": {
+   "status": "todo"
+  },
+  "gs5-romeinen": {
+   "status": "todo"
+  },
+  "gs6-middeleeuwen": {
+   "status": "todo"
+  },
+  "gs6-gouden-eeuw": {
+   "status": "rendered",
+   "bijgewerkt": "2026-12-19T19:56",
+   "notitie": "scène 3: plaatje ontbreekt (03.png), nu met tekstkaart; scène 6: plaatje ontbreekt (06.png), nu met tekstkaart; proefversie zonder stem: opnieuw bouwen zonder --zonder-stem"
+  },
+  "gs7-fabrieken": {
+   "status": "todo"
+  },
+  "gs8-tweede-wereldoorlog": {
+   "status": "todo"
+  },
+  "bs3-afspraken": {
+   "status": "todo"
+  },
+  "bs5-gemeente": {
+   "status": "todo"
+  },
+  "bs6-democratie": {
+   "status": "todo"
+  },
+  "bs6-tweede-kamer": {
+   "status": "todo"
+  },
+  "bs7-grondwet": {
+   "status": "todo"
+  },
+  "bs7-kinderrechten": {
+   "status": "todo"
+  },
+  "bs8-nepnieuws": {
+   "status": "todo"
+  },
+  "bs8-verkiezingen": {
+   "status": "todo"
+  },
+  "e3-groeten": {
+   "status": "todo"
+  },
+  "e4-tellen": {
+   "status": "todo"
+  },
+  "e5-kleuren": {
+   "status": "todo"
+  },
+  "e6-a-an": {
+   "status": "todo"
+  },
+  "e6-to-be": {
+   "status": "todo"
+  },
+  "e7-he-plays": {
+   "status": "todo"
+  },
+  "e8-past-ed": {
+   "status": "todo"
+  },
+  "e8-vragen-do": {
+   "status": "todo"
+  },
+  "gs5-tien-tijdvakken": {
+   "status": "todo"
+  },
+  "gs5-monniken-ridders": {
+   "status": "todo"
+  },
+  "gs6-steden-staten": {
+   "status": "todo"
+  },
+  "gs6-ontdekkers-hervormers": {
+   "status": "todo"
+  },
+  "gs7-pruiken-revoluties": {
+   "status": "todo"
+  },
+  "gs8-televisie-computer": {
+   "status": "todo"
+  },
+  "gs6-bronnen": {
+   "status": "todo"
+  },
+  "gs7-oorzaak-gevolg": {
+   "status": "todo"
+  },
+  "v3-oversteken": {
+   "status": "todo"
+  },
+  "v5-rechts-gaat-voor": {
+   "status": "todo"
+  },
+  "v7-dode-hoek": {
+   "status": "todo"
+  },
+  "ty5-thuisrij": {
+   "status": "todo"
+  },
+  "ty6-bovenrij": {
+   "status": "todo"
+  },
+  "to5-provincies": {
+   "status": "todo"
+  },
+  "g7-komma-vergelijken": {
+   "status": "todo"
+  },
+  "g7-procent-anker": {
+   "status": "todo"
+  },
+  "g8-procent-duurder": {
+   "status": "todo"
+  },
+  "g8-hoeken": {
+   "status": "todo"
+  },
+  "k1-reistijd": {
+   "status": "todo"
+  },
+  "k2-deel-van-deel": {
+   "status": "todo"
+  },
+  "t7-onderwerp": {
+   "status": "todo"
+  },
+  "t7-gezegde": {
+   "status": "todo"
+  },
+  "t7-jou-jouw": {
+   "status": "todo"
+  },
+  "t7-dubbelop": {
+   "status": "todo"
+  },
+  "t7-hij-vindt": {
+   "status": "todo"
+  },
+  "t8-lijdend-voorwerp": {
+   "status": "todo"
+  },
+  "t8-verbrande": {
+   "status": "todo"
+  },
+  "t8-want-omdat": {
+   "status": "todo"
+  },
+  "t8-alinea": {
+   "status": "todo"
+  },
+  "t8-voorzetsels": {
+   "status": "todo"
+  }
+ }
+}

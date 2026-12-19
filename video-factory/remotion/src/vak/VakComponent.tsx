@@ -1,0 +1,26 @@
+import React from 'react';
+import type { LesProps, Scene, Component } from '../types';
+import { Tijdbalk } from './Tijdbalk';
+import { Getallenlijn } from './Getallenlijn';
+import { Breuk } from './Breuk';
+import { Woorden } from './Woorden';
+import { Landkaart } from './Landkaart';
+import { Getal } from './Getal';
+import { Keten } from './Keten';
+
+export type VakProps<T> = { c: T; s: Scene; les: LesProps; b: number; h: number };
+
+// Kiest de geanimeerde vakcomponent voor een scène zonder plaatje
+export const VakComponent: React.FC<VakProps<Component>> = (p) => {
+  const c = p.c;
+  switch (c.type) {
+    case 'tijdbalk': return <Tijdbalk {...p} c={c} />;
+    case 'getallenlijn': return <Getallenlijn {...p} c={c} />;
+    case 'breuk': return <Breuk {...p} c={c} />;
+    case 'woorden': return <Woorden {...p} c={c} />;
+    case 'kaart': return <Landkaart {...p} c={c} />;
+    case 'getal': return <Getal {...p} c={c} />;
+    case 'keten': return <Keten {...p} c={c} />;
+    default: return null;
+  }
+};

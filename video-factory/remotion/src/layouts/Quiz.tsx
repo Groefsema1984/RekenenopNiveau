@@ -1,0 +1,69 @@
+import React from 'react';
+import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { font, kleur, maat, vakken } from '../brand';
+import { inF, schuif, uitF, veer } from '../anim';
+import type { LayoutProps } from '../Les';
+import { Kaart, Vink, VLAK } from '../ui';
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+const norm = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+// Quiz: vraag groot in beeld, rustige denkring, daarna het antwoord in groen
+export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
+  const f = useCurrentFrame();
+  const v = vakken[les.vak];
+  const opties = s.opties || [];
+  const ant = s.antwoordStart ?? s.duur;
+  const onthuld = f >= ant;
+  const denkVan = s.denkStart ?? ant;
+  const denkTot = denkVan + (s.denkFrames ?? 0);
+  const rest = interpolate(f, [denkVan, denkTot], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const sec = Math.max(0, Math.ceil(((denkTot - f) / maat.fps)));
+  const goedIdx = opties.findIndex((o) => s.antwoord && norm(o) === norm(s.antwoord));
+  const r = 70, omtrek = 2 * Math.PI * r;
+  return (
+    <AbsoluteFill style={{ opacity: uitF(f, s.duur) }}>
+      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 6, display: 'inline-block', fontFamily: font.kop, fontWeight: 800,
+        fontSize: 36, color: '#fff', background: v.k, borderRadius: 999, padding: '10px 30px', opacity: inF(f, 2) }}>Nu jij!</div>
+      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 80, width: VLAK.b - 300, fontFamily: font.kop, fontWeight: 800,
+        fontSize: 70, lineHeight: 1.15, color: kleur.ink, opacity: inF(f, 6), transform: `translateY(${schuif(f, 6)}px)` }}>{s.vraag}</div>
+      {/* denkring */}
+      <div style={{ position: 'absolute', right: VLAK.x, top: VLAK.y + 40, width: 200, textAlign: 'center',
+        opacity: f >= denkVan && !onthuld ? inF(f, denkVan, 8) : 0 }}>
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r={r} fill="#fff" stroke={kleur.ring} strokeWidth="14" />
+          <circle cx="90" cy="90" r={r} fill="none" stroke={v.banner} strokeWidth="14" strokeLinecap="round"
+            strokeDasharray={omtrek} strokeDashoffset={omtrek * (1 - rest)} transform="rotate(-90 90 90)" />
+          <text x="90" y="106" textAnchor="middle" fontFamily="Montserrat" fontWeight="800" fontSize="52" fill={kleur.ink}>{sec}</text>
+        </svg>
+        <div style={{ fontFamily: font.tekst, fontSize: 24, color: kleur.zacht, marginTop: 6 }}>Meer tijd? Zet op pauze.</div>
+      </div>
+      {opties.length ? (
+        <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 330, width: VLAK.b, display: 'grid',
+          gridTemplateColumns: opties.length > 2 ? '1fr 1fr' : '1fr 1fr', gap: 28 }}>
+          {opties.map((o, i) => {
+            const t = s.spreekStart + 10 + i * 6;
+            const goed = onthuld && i === goedIdx;
+            const dim = onthuld && i !== goedIdx;
+            return (
+              <Kaart key={i} style={{ display: 'flex', alignItems: 'center', gap: 28, padding: '26px 34px',
+                borderColor: goed ? kleur.goed : kleur.lijn, borderWidth: goed ? 5 : 2, background: goed ? kleur.goedBg : kleur.kaart,
+                opacity: inF(f, t) * (dim ? 0.45 : 1), transform: `translateY(${schuif(f, t, 24)}px) scale(${goed ? 1 + 0.03 * veer(f, ant) : 1})` }}>
+                <div style={{ flex: 'none', width: 64, height: 64, borderRadius: 14, background: goed ? kleur.goed : kleur.bg, color: goed ? '#fff' : kleur.zacht,
+                  fontFamily: font.kop, fontWeight: 800, fontSize: 32, display: 'grid', placeItems: 'center' }}>{LETTERS[i]}</div>
+                <div style={{ fontFamily: font.tekst, fontSize: 44, color: kleur.ink }}>{o}</div>
+              </Kaart>
+            );
+          })}
+        </div>
+      ) : null}
+      {/* antwoord */}
+      <Kaart style={{ position: 'absolute', left: VLAK.x, right: VLAK.x, bottom: 110, padding: '30px 44px', display: 'flex', alignItems: 'center', gap: 30,
+        background: kleur.goedBg, borderColor: kleur.goed, borderWidth: 4,
+        opacity: onthuld ? inF(f, ant, 10) : 0, transform: `translateY(${onthuld ? schuif(f, ant, 30) : 30}px)` }}>
+        <Vink maat={72} voortgang={inF(f, ant + 4, 12)} />
+        <div style={{ fontFamily: font.kop, fontWeight: 800, fontSize: 54, color: kleur.goed }}>{s.antwoord}</div>
+      </Kaart>
+    </AbsoluteFill>
+  );
+};

@@ -1,0 +1,161 @@
+"""Schema van lesson.json (Pydantic). Wordt gebruikt door build_video.py en prep_prompt.py."""
+from __future__ import annotations
+
+import re
+from typing import Annotated, Literal, Optional, Union
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+Vak = Literal['rekenen', 'taal', 'lezen', 'engels', 'topo', 'geschiedenis', 'natuur', 'burgerschap', 'verkeer', 'typen']
+Layout = Literal['titel', 'uitleg', 'stappen', 'vergelijk', 'quiz', 'samenvatting']
+
+# Vaste regels Op Niveau: nooit "hangen" (altijd "onthouden"), geen emoji. Prijzen van Op Niveau staan in de prompt (euro's in rekensommen mogen wel).
+VERBODEN = [
+    (re.compile(r'hang|hing', re.I), 'gebruik "onthouden", nooit "hangen"'),
+    (re.compile(r'[\U0001F300-\U0001FAFF\u2600-\u27BF]'), 'geen emoji'),
+]
+
+
+class Streng(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+
+class Tijdbalk(Streng):
+    type: Literal['tijdbalk']
+    actief: int = Field(ge=1, le=10, description='tijdvak 1-10')
+    label: Optional[str] = Field(None, max_length=40)
+
+
+class Getallenlijn(Streng):
+    type: Literal['getallenlijn']
+    van: float
+    tot: float
+    stap: float = Field(gt=0)
+    markeer: list[float] = []
+    sprong: Optional[tuple[float, float]] = None
+
+    @model_validator(mode='after')
+    def _bereik(self):
+        if self.tot <= self.van:
+            raise ValueError('tot moet groter zijn dan van')
+        if (self.tot - self.van) / self.stap > 60:
+            raise ValueError('te veel streepjes (max 60)')
+        return self
+
+
+class Breuk(Streng):
+    type: Literal['breuk']
+    teller: int = Field(ge=0, le=24)
+    noemer: int = Field(ge=1, le=24)
+    vorm: Literal['cirkel', 'strook'] = 'cirkel'
+
+
+class Markering(Streng):
+    woord: str
+    soort: Literal['pv', 'onderwerp', 'signaal', 'accent']
+    label: Optional[str] = Field(None, max_length=24)
+
+
+class Woorden(Streng):
+    type: Literal['woorden']
+    zin: str = Field(max_length=90)
+    markeer: list[Markering] = []
+
+
+class Punt(Streng):
+    naam: str = Field(max_length=28)
+    lon: float = Field(ge=-180, le=180)
+    lat: float = Field(ge=-90, le=90)
+
+
+class Kaart(Streng):
+    type: Literal['kaart']
+    gebied: Literal['wereld', 'europa', 'nederland']
+    route: list[tuple[float, float]] = []
+    punten: list[Punt] = []
+
+
+class Getal(Streng):
+    type: Literal['getal']
+    waarde: float
+    voor: Optional[str] = Field(None, max_length=6)
+    na: Optional[str] = Field(None, max_length=10)
+    label: Optional[str] = Field(None, max_length=50)
+
+
+class Keten(Streng):
+    type: Literal['keten']
+    stappen: list[Annotated[str, Field(max_length=32)]] = Field(min_length=2, max_length=4)
+
+
+Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten], Field(discriminator='type')]
+
+
+class Kant(Streng):
+    kop: str = Field(max_length=24)
+    tekst: str = Field(max_length=90)
+    soort: Literal['fout', 'goed', 'neutraal'] = 'neutraal'
+
+
+class Scene(Streng):
+    id: int = Field(ge=1, le=20)
+    layout: Layout
+    stem: str = Field(min_length=3, max_length=600, description='wat Aoede zegt; getallen en jaartallen voluit in woorden')
+    kop: Optional[str] = Field(None, max_length=40)
+    tekst: Optional[str] = Field(None, max_length=110)
+    punten: Optional[list[Annotated[str, Field(max_length=60)]]] = Field(None, max_length=4)
+    links: Optional[Kant] = None
+    rechts: Optional[Kant] = None
+    vraag: Optional[str] = Field(None, max_length=90)
+    opties: Optional[list[Annotated[str, Field(max_length=40)]]] = Field(None, min_length=2, max_length=4)
+    antwoord: Optional[str] = Field(None, max_length=60)
+    antwoord_stem: Optional[str] = Field(None, max_length=300)
+    component: Optional[Component] = None
+    beeld_prompt: Optional[str] = Field(None, max_length=900, description='alleen voor de maker; build negeert dit')
+
+    @model_validator(mode='after')
+    def _per_layout(self):
+        L = self.layout
+        if L == 'quiz':
+            for veld in ('vraag', 'antwoord', 'antwoord_stem'):
+                if not getattr(self, veld):
+                    raise ValueError(f'scène {self.id}: quiz mist "{veld}"')
+            if self.opties and self.antwoord not in self.opties:
+                raise ValueError(f'scène {self.id}: antwoord staat niet letterlijk tussen de opties')
+        if L in ('stappen', 'samenvatting') and not self.punten:
+            raise ValueError(f'scène {self.id}: {L} heeft "punten" nodig')
+        if L == 'vergelijk' and not (self.links and self.rechts):
+            raise ValueError(f'scène {self.id}: vergelijk heeft "links" en "rechts" nodig')
+        if L == 'uitleg' and not (self.kop or self.tekst):
+            raise ValueError(f'scène {self.id}: uitleg heeft "kop" of "tekst" nodig')
+        return self
+
+
+class Les(Streng):
+    slug: str = Field(pattern=r'^[a-z0-9]+(-[a-z0-9]+)*$')
+    vak: Vak
+    groep: int = Field(ge=1, le=17)
+    titel: str = Field(max_length=40)
+    leerdoel: Optional[str] = Field(None, max_length=200)
+    scenes: list[Scene] = Field(min_length=3, max_length=16)
+
+    @model_validator(mode='after')
+    def _geheel(self):
+        ids = [s.id for s in self.scenes]
+        if ids != list(range(1, len(ids) + 1)):
+            raise ValueError('scène-id\'s moeten 1, 2, 3 ... zijn, op volgorde')
+        if self.scenes[0].layout != 'titel':
+            raise ValueError('scène 1 moet layout "titel" hebben')
+        if sum(s.layout == 'quiz' for s in self.scenes) < 1:
+            raise ValueError('er moet minstens één quizscène zijn')
+        if any(s.layout == 'titel' for s in self.scenes[1:]):
+            raise ValueError('alleen scène 1 is een titel')
+        for s in self.scenes:
+            for veld, waarde in s.model_dump(exclude={'beeld_prompt'}).items():
+                tekst = str(waarde)
+                for patroon, uitleg in VERBODEN:
+                    if waarde and patroon.search(tekst):
+                        raise ValueError(f'scène {s.id}, veld {veld}: {uitleg}')
+            if re.search(r'oefen dit in de app', s.stem, re.I):
+                raise ValueError(f'scène {s.id}: de slotzin "Oefen dit in de app Op Niveau." komt er vanzelf bij; laat hem weg')
+        return self
