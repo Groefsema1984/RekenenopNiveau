@@ -35,7 +35,7 @@ def vraag(tekst: str) -> str:
         raise bv.Fout('GEMINI_API_KEY ontbreekt')
     body = {'contents': [{'role': 'user', 'parts': [{'text': tekst}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.4}}
-    for poging in range(4):
+    for poging in range(6):
         req = urllib.request.Request(URL.format(m=MODEL), method='POST', data=json.dumps(body).encode('utf-8'),
                                      headers={'Content-Type': 'application/json', 'x-goog-api-key': sleutel})
         try:
@@ -44,8 +44,9 @@ def vraag(tekst: str) -> str:
             return ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
         except urllib.error.HTTPError as e:
             info = e.read().decode('utf-8', 'replace')[:300]
-            if e.code == 429:  # gratis niveau: even wachten
-                time.sleep(40 * (poging + 1))
+            if e.code in (429, 500, 502, 503, 504):  # gratis niveau of drukte bij Google: even wachten
+                print(f'  Gemini {e.code}, poging {poging + 1}: even wachten', flush=True)
+                time.sleep(min(30 * (poging + 1), 120))
                 continue
             raise bv.Fout(f'Gemini HTTP {e.code}: {info}')
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:

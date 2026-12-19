@@ -19,12 +19,20 @@ concurrency: video-nacht
 jobs:
   bouw:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 340
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      AANTAL: ${{ github.event.inputs.aantal || '10' }}
+      AANTAL_HAND: ${{ github.event.inputs.aantal }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # altijd de nieuwste wachtrij, ook als er een run in de rij stond
+      - name: Aantal bepalen
+        # met de hand: het ingevulde aantal; anders "aantal=N" uit nacht.txt (standaard 10)
+        run: |
+          n="$AANTAL_HAND"; [ -n "$n" ] || n=$(grep -o 'aantal=[0-9]*' video-factory/nacht.txt | head -1 | cut -d= -f2)
+          case "$n" in ''|*[!0-9]*) n=10;; esac
+          echo "AANTAL=$n" >> "$GITHUB_ENV"; echo "aantal deze run: $n"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -38,10 +46,14 @@ jobs:
           cd video-factory/remotion && npm ci --no-audit --no-fund
       - name: Lessen schrijven (Gemini, gratis niveau)
         if: env.GEMINI_API_KEY != ''
+        timeout-minutes: 110
         run: python3 video-factory/schrijf_les.py --batch "$AANTAL" || true
       - name: Video's bouwen
-        run: python3 video-factory/build_video.py --batch "$AANTAL" --concurrency 2 || true
+        if: ${{ !cancelled() }}
+        timeout-minutes: 210
+        run: python3 video-factory/build_video.py --batch "$AANTAL" --concurrency 4 || true
       - name: Video's bewaren
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: video-nacht-${{ github.run_number }}
@@ -53,6 +65,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
       - name: Wachtrij en lessen terugzetten
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add video-factory/inbox video-factory/queue.json
