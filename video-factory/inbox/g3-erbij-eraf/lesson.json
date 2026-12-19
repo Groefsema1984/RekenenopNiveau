@@ -1,0 +1,140 @@
+{
+ "slug": "g3-erbij-eraf",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Erbij en eraf tot 10",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je erbij en eraf. We gaan rekenen tot tien.",
+   "kop": "Erbij en eraf tot 10",
+   "tekst": "Leren plussen en minnen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In de bus zitten vijf kinderen. Bij de halte stappen er twee kinderen in. Dat is erbij.",
+   "kop": "Erbij is plus",
+   "tekst": "Er stappen kinderen in de bus.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 10.0,
+    "stap": 1.0,
+    "markeer": [
+     5.0,
+     7.0
+    ],
+    "sprong": [
+     5.0,
+     7.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Vijf plus twee. Vijf kinderen en twee erbij. Nu zitten er zeven kinderen in de bus.",
+   "kop": "Vijf plus twee",
+   "punten": [
+    "5 kinderen in de bus",
+    "2 kinderen stappen in",
+    "5 + 2 = 7 kinderen"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Bij de volgende halte stappen er drie kinderen uit. Dat is eraf.",
+   "kop": "Eraf is min",
+   "tekst": "Er stappen kinderen uit de bus.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 10.0,
+    "stap": 1.0,
+    "markeer": [
+     7.0,
+     4.0
+    ],
+    "sprong": [
+     7.0,
+     4.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Zeven min drie. Er blijven vier kinderen over.",
+   "kop": "Zeven min drie",
+   "punten": [
+    "7 kinderen in de bus",
+    "3 kinderen stappen uit",
+    "7 - 3 = 4 kinderen"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Plus betekent erbij. Min betekent eraf. Dat moet je goed onthouden.",
+   "kop": "Plus en min",
+   "tekst": "Plus is erbij, min is eraf.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Plus = erbij",
+     "Min = eraf"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let op! Als er mensen uitstappen, worden het er minder. Gebruik dan min, niet plus.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Uitstappen is plus doen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Uitstappen is min doen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! In de bus zitten zes kinderen. Er stappen er twee uit. Hoeveel blijven er over? Denk even na.",
+   "vraag": "In de bus zitten 6 kinderen. Er stappen 2 uit. Hoeveel blijven er over?",
+   "opties": [
+    "4 kinderen",
+    "8 kinderen"
+   ],
+   "antwoord": "4 kinderen",
+   "antwoord_stem": "Vier! Zes min twee is vier.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Je weet nu dat plus erbij is en min eraf is.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Erbij is plus (+)",
+    "Eraf is min (-)",
+    "Reken stap voor stap"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
