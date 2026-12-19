@@ -1,0 +1,56 @@
+# Uitlegvideo's 's nachts automatisch omzetten naar de nieuwe huisstijl (video-factory).
+# Gratis: lessen schrijven met het gratis niveau van Gemini (alleen als het geheim GEMINI_API_KEY bestaat),
+# stem Aoede via de stemserver van Op Niveau, render met Remotion. Niets gaat live: de video's komen
+# als download (artifact) bij deze run, en de wachtrij staat in video-factory/queue.json.
+name: Video nacht
+on:
+  workflow_dispatch:
+    inputs:
+      aantal:
+        description: 'Hoeveel video''s deze nacht'
+        default: '10'
+permissions:
+  contents: write
+concurrency: video-nacht
+jobs:
+  bouw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      AANTAL: ${{ github.event.inputs.aantal || '10' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Benodigdheden
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q 'pydantic>=2.8,<3'
+          cd video-factory/remotion && npm ci --no-audit --no-fund
+      - name: Lessen schrijven (Gemini, gratis niveau)
+        if: env.GEMINI_API_KEY != ''
+        run: python3 video-factory/schrijf_les.py --batch "$AANTAL" || true
+      - name: Video's bouwen
+        run: python3 video-factory/build_video.py --batch "$AANTAL" --concurrency 2 || true
+      - name: Video's bewaren
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-nacht-${{ github.run_number }}
+          path: |
+            video-factory/preview/*.mp4
+            video-factory/preview/*.vtt
+            video-factory/preview/*-rapport.json
+            video-factory/preview/*_qa/
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Wachtrij en lessen terugzetten
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video-factory/inbox video-factory/queue.json
+          git commit -q -m "Video nacht: lessen en wachtrij bijgewerkt" || { echo "niets nieuw"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

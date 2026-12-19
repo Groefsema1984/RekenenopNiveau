@@ -50,7 +50,7 @@ def schema_compact() -> str:
     return json.dumps(s, ensure_ascii=False, separators=(',', ':'))
 
 
-def prompt(slug: str) -> str:
+def prompt(slug: str, auto: bool = False) -> str:
     f = film(slug)
     vak = f.get('vak', 'rekenen')
     vak = 'natuur' if vak == 'nt' else vak
@@ -91,7 +91,7 @@ REGELS
 8. Neem een veelgemaakte fout op als scène met layout "vergelijk" (links soort "fout", rechts soort "goed"), als die er bij deze les is.
 9. Eindig met layout "samenvatting" met 3 korte punten.
 10. Totaal 8 tot 12 scènes. Layouts: titel, uitleg, stappen, vergelijk, quiz, samenvatting.
-11. Plaatjes: kies hooguit 4 scènes (layout uitleg of stappen) waar een illustratie echt helpt: mensen, plekken, voorwerpen, situaties. Geef daar een "beeld_prompt" in het Nederlands: wat er precies te zien is. Bij rekenen, taal, tijd en kaarten gebruik je liever een "component" (geanimeerd, geen plaatje nodig). Een scène met component krijgt geen beeld_prompt.
+{'11. Gebruik GEEN plaatjes en geen beeld_prompt. Geef scènes waar dat helpt een component; andere uitlegscènes worden een rustige tekstkaart.' if auto else '11. Plaatjes: kies hooguit 4 scènes'} {'' if auto else '(layout uitleg of stappen) waar een illustratie echt helpt: mensen, plekken, voorwerpen, situaties. Geef daar een beeld_prompt in het Nederlands: wat er precies te zien is. Bij rekenen, taal, tijd en kaarten gebruik je liever een component (geanimeerd, geen plaatje nodig). Een scène met component krijgt geen beeld_prompt.'}
 12. Componenten voor dit vak: {comp}.
 13. Houd je aan de maximale lengtes in het schema (kop 40 tekens, tekst 110, punten 60, vraag 90, optie 40).
 
@@ -99,10 +99,11 @@ UITVOER
 Geef ALLEEN geldige JSON in één codeblok, volgens dit JSON-schema (Pydantic):
 {schema_compact()}
 
+""" + ('' if auto else f"""
 Daarna (na de JSON): maak de plaatjes één voor één, voor elke scène met een beeld_prompt, in deze stijl:
 {STIJL.format(vakkleur=VAKKLEUR.get(vak, '#0C1D48'))}
 Bewaar elk plaatje als <scène-id met twee cijfers>.png, bijvoorbeeld 03.png voor scène 3.
-"""
+""")
 
 
 def stijl_prompt() -> str:
