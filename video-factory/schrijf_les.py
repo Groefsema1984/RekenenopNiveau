@@ -25,8 +25,40 @@ from les_model import Les  # noqa: E402
 from prep_prompt import prompt  # noqa: E402
 import build_video as bv  # noqa: E402
 
-MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash')
+MODEL_VOORKEUR = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash')
 URL = 'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent'
+LIJST = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200'
+UIT: set[str] = set()   # modellen waarvan de gratis daglimiet op is
+_MODELLEN: list[str] = []
+
+
+def _get(url: str, sleutel: str) -> dict:
+    req = urllib.request.Request(url, headers={'x-goog-api-key': sleutel})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+
+def modellen(sleutel: str) -> list[str]:
+    """Voorkeursmodel eerst, daarna andere Flash-modellen die tekst kunnen schrijven (elk model heeft een eigen gratis daglimiet)."""
+    if _MODELLEN:
+        return _MODELLEN
+    namen: list[str] = []
+    try:
+        for m in _get(LIJST, sleutel).get('models', []):
+            n = m.get('name', '').removeprefix('models/')
+            if 'generateContent' in m.get('supportedGenerationMethods', []) and 'flash' in n \
+                    and not any(x in n for x in ('image', 'tts', 'audio', 'live', 'embedding', 'thinking', 'exp')):
+                namen.append(n)
+    except Exception as e:  # lijst niet op te halen: alleen het voorkeursmodel
+        print(f'  modellenlijst niet op te halen: {e}', flush=True)
+    def rang(n: str):
+        lite = 'lite' in n
+        versie = re.findall(r'(\d+(?:\.\d+)?)', n)
+        return (lite, -float(versie[0]) if versie else 0, 'preview' in n, n)
+    namen = sorted(set(namen), key=rang)
+    _MODELLEN[:] = [MODEL_VOORKEUR] + [n for n in namen if n != MODEL_VOORKEUR]
+    print('  modellen: ' + ', '.join(_MODELLEN[:8]), flush=True)
+    return _MODELLEN
 
 
 def vraag(tekst: str) -> str:
@@ -35,24 +67,38 @@ def vraag(tekst: str) -> str:
         raise bv.Fout('GEMINI_API_KEY ontbreekt')
     body = {'contents': [{'role': 'user', 'parts': [{'text': tekst}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.4}}
-    for poging in range(6):
-        req = urllib.request.Request(URL.format(m=MODEL), method='POST', data=json.dumps(body).encode('utf-8'),
-                                     headers={'Content-Type': 'application/json', 'x-goog-api-key': sleutel})
-        try:
-            with urllib.request.urlopen(req, timeout=180) as r:
-                j = json.loads(r.read().decode('utf-8'))
-            return ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
-        except urllib.error.HTTPError as e:
-            info = e.read().decode('utf-8', 'replace')[:300]
-            if e.code in (429, 500, 502, 503, 504):  # gratis niveau of drukte bij Google: even wachten
-                print(f'  Gemini {e.code}, poging {poging + 1}: even wachten', flush=True)
-                time.sleep(min(30 * (poging + 1), 120))
-                continue
-            raise bv.Fout(f'Gemini HTTP {e.code}: {info}')
-        except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
-            time.sleep(10)
-            laatste = str(e)
-    raise bv.Fout('Gemini gaf geen antwoord (gratis limiet?)')
+    for model in modellen(sleutel):
+        if model in UIT:
+            continue
+        for poging in range(5):
+            req = urllib.request.Request(URL.format(m=model), method='POST', data=json.dumps(body).encode('utf-8'),
+                                         headers={'Content-Type': 'application/json', 'x-goog-api-key': sleutel})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    j = json.loads(r.read().decode('utf-8'))
+                return ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
+            except urllib.error.HTTPError as e:
+                info = e.read().decode('utf-8', 'replace')
+                if e.code == 429 and ('PerDay' in info or 'per day' in info.lower()):
+                    print(f'  {model}: gratis daglimiet op, volgend model', flush=True)
+                    UIT.add(model)
+                    break
+                if e.code in (429, 500, 502, 503, 504):  # per-minuutlimiet of drukte bij Google: even wachten
+                    print(f'  {model} {e.code}, poging {poging + 1}: even wachten', flush=True)
+                    if poging == 0 and e.code == 429:
+                        print('  ' + re.sub(r'\s+', ' ', info)[:400], flush=True)
+                    time.sleep(min(30 * (poging + 1), 90))
+                    continue
+                if e.code in (400, 403, 404):  # model niet beschikbaar voor deze sleutel
+                    print(f'  {model} {e.code}: overslaan', flush=True)
+                    UIT.add(model)
+                    break
+                raise bv.Fout(f'Gemini HTTP {e.code}: {info[:300]}')
+            except (urllib.error.URLError, TimeoutError, KeyError, IndexError):
+                time.sleep(10)
+        else:
+            UIT.add(model)  # 5x mislukt: dit model voor nu overslaan
+    raise bv.Fout('alle gratis Gemini-modellen zitten aan hun limiet')
 
 
 def schrijf(slug: str) -> str:
@@ -96,6 +142,9 @@ def main() -> int:
             except bv.Fout as e:
                 fouten += 1
                 print(f'FOUT {slug}: {e}', flush=True)
+                if 'alle gratis' in str(e):
+                    print('stop: gratis limiet van vandaag is op, de rest volgt de volgende run', flush=True)
+                    break
             time.sleep(8)  # rustig voor het gratis niveau
         return 1 if fouten and fouten == len(open_) else 0
     try:
