@@ -32,6 +32,11 @@ jobs:
         run: |
           n="$AANTAL_HAND"; [ -n "$n" ] || n=$(grep -o 'aantal=[0-9]*' video-factory/nacht.txt | head -1 | cut -d= -f2)
           case "$n" in ''|*[!0-9]*) n=10;; esac
+          # tijdelijk meer per nacht: video-factory/extra.txt = "<aantal> <tot en met YYYY-MM-DD>" (afspraak Sander 19-12: 50 t/m 21-12)
+          if [ -z "$AANTAL_HAND" ] && [ -f video-factory/extra.txt ]; then
+            read -r xa xt < video-factory/extra.txt
+            if [ "$(TZ=Europe/Vienna date +%F)" \< "$xt" ] || [ "$(TZ=Europe/Vienna date +%F)" = "$xt" ]; then n="$xa"; fi
+          fi
           echo "AANTAL=$n" >> "$GITHUB_ENV"; echo "aantal deze run: $n"
       - uses: actions/setup-node@v4
         with:
