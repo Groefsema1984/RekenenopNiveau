@@ -3,7 +3,11 @@
 # stem Aoede via de stemserver van Op Niveau, render met Remotion. Niets gaat live: de video's komen
 # als download (artifact) bij deze run, en de wachtrij staat in video-factory/queue.json.
 name: Video nacht
+# Start: elke nacht wordt video-factory/nacht.txt bijgewerkt (geplande taak), of met de hand via workflow_dispatch.
 on:
+  push:
+    branches: ['claude/**']
+    paths: ['video-factory/nacht.txt']
   workflow_dispatch:
     inputs:
       aantal:
