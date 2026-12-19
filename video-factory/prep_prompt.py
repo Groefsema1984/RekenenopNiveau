@@ -63,7 +63,7 @@ def prompt(slug: str, auto: bool = False) -> str:
     oud_txt = '\n'.join(f'- {z}' for z in oud)
     comp = {
         'geschiedenis': 'tijdbalk (actief 1-10: 1 jagers en boeren, 2 Grieken en Romeinen, 3 monniken en ridders, 4 steden en staten, 5 ontdekkers en hervormers, 6 regenten en vorsten, 7 pruiken en revoluties, 8 burgers en stoommachines, 9 wereldoorlogen, 10 televisie en computer), getal (jaartal dat optelt), keten (oorzaak en gevolg), kaart',
-        'rekenen': 'getallenlijn (van, tot, stap, markeer, sprong), breuk (teller, noemer, cirkel of strook), getal, keten (rekenstappen)',
+        'rekenen': 'groepjes (telbare rondjes, groepen bijv. [4,3], weg = aantal eraf; voor groep 3-4), splitshuis (dak, links, rechts; "?" = leeg vakje), getallenlijn (van, tot, stap, markeer, sprong), breuk (teller, noemer, cirkel of strook), getal, keten (rekenstappen)',
         'taal': 'woorden (zin met markeer: pv, onderwerp, signaal, accent), keten (stappen van een spelregel)',
         'lezen': 'woorden (signaalwoorden of verwijswoorden markeren), keten (tekstopbouw)',
         'topo': 'kaart (gebied wereld, europa of nederland; punten met lon/lat; route)',
@@ -93,8 +93,10 @@ REGELS
 10. Totaal 8 tot 12 scènes. Layouts: titel, uitleg, stappen, vergelijk, quiz, samenvatting.
 {'11. Gebruik GEEN plaatjes en geen beeld_prompt. Geef scènes waar dat helpt een component; andere uitlegscènes worden een rustige tekstkaart.' if auto else '11. Plaatjes: kies hooguit 4 scènes'} {'' if auto else '(layout uitleg of stappen) waar een illustratie echt helpt: mensen, plekken, voorwerpen, situaties. Geef daar een beeld_prompt in het Nederlands: wat er precies te zien is. Bij rekenen, taal, tijd en kaarten gebruik je liever een component (geanimeerd, geen plaatje nodig). Een scène met component krijgt geen beeld_prompt.'}
 12. Componenten voor dit vak: {comp}.
-13. Gaat een scène over iets ernstigs (slavernij, oorlog, geweld, armoede), zet daar "sfeer": "donker". Alle andere scènes laat je zonder sfeer.
-14. Houd je aan de maximale lengtes in het schema (kop 40 tekens, tekst 110, punten 60, vraag 90, optie 40).
+13. Zeg in "stem" alleen "kijk" of "hier zie je" als die scène een component heeft die dat ook echt laat zien. Bij rekenen in groep 3 tot en met 5 krijgt elke uitleg- en stappenscène een component.
+14. Verklap het antwoord van de quiz nergens vóór de quiz (ook niet in een component of de scène ervoor). De quizvraag gaat over een ander voorbeeld dan de uitleg.
+15. Gaat een scène over iets ernstigs (slavernij, oorlog, geweld, armoede), zet daar "sfeer": "donker". Alle andere scènes laat je zonder sfeer.
+16. Houd je aan de maximale lengtes in het schema (kop 40 tekens, tekst 110, punten 60, vraag 90, optie 40).
 
 UITVOER
 Geef ALLEEN geldige JSON in één codeblok, volgens dit JSON-schema (Pydantic):

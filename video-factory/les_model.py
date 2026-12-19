@@ -88,7 +88,29 @@ class Keten(Streng):
     stappen: list[Annotated[str, Field(max_length=32)]] = Field(min_length=2, max_length=4)
 
 
-Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten], Field(discriminator='type')]
+class Groepjes(Streng):
+    type: Literal['groepjes']
+    groepen: list[int] = Field(min_length=1, max_length=4, description='aantallen rondjes per groepje, samen hooguit 20')
+    weg: Optional[int] = Field(None, ge=1, le=20, description='aantal rondjes dat eraf gaat (doorgestreept)')
+    label: Optional[str] = Field(None, max_length=30)
+
+    @model_validator(mode='after')
+    def _max(self):
+        if sum(self.groepen) > 20 or min(self.groepen) < 0:
+            raise ValueError('groepjes: samen hooguit 20 rondjes')
+        if self.weg and self.weg > sum(self.groepen):
+            raise ValueError('groepjes: weg is groter dan het aantal rondjes')
+        return self
+
+
+class Splitshuis(Streng):
+    type: Literal['splitshuis']
+    dak: str = Field(max_length=4)
+    links: str = Field(max_length=4)
+    rechts: str = Field(max_length=4)
+
+
+Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis], Field(discriminator='type')]
 
 
 class Kant(Streng):

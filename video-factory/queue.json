@@ -2,34 +2,34 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "g3-splitsen": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-19T22:33",
-   "notitie": ""
+   "status": "todo",
+   "bijgewerkt": "2026-12-19T23:14",
+   "notitie": "19-12 opnieuw: nieuwe prompt (groepjes/splitshuis, quiz niet verklappen)"
   },
   "g3-erbij-eraf": {
-   "status": "qa_ok",
+   "status": "todo",
    "bijgewerkt": "2026-12-19T22:35",
-   "notitie": ""
+   "notitie": "19-12 opnieuw: nieuwe prompt (groepjes/splitshuis, quiz niet verklappen)"
   },
   "g3-getallenlijn-20": {
-   "status": "qa_ok",
+   "status": "todo",
    "bijgewerkt": "2026-12-19T22:37",
-   "notitie": ""
+   "notitie": "19-12 opnieuw: nieuwe prompt (groepjes/splitshuis, quiz niet verklappen)"
   },
   "g3-over-tien": {
-   "status": "qa_ok",
+   "status": "todo",
    "bijgewerkt": "2026-12-19T22:39",
-   "notitie": ""
+   "notitie": "19-12 opnieuw: nieuwe prompt (groepjes/splitshuis, quiz niet verklappen)"
   },
   "g4-tientallen": {
-   "status": "qa_ok",
+   "status": "todo",
    "bijgewerkt": "2026-12-19T22:41",
-   "notitie": ""
+   "notitie": "19-12 opnieuw: nieuwe prompt (groepjes/splitshuis, quiz niet verklappen)"
   },
   "g4-plus-tot-100": {
-   "status": "qa_ok",
+   "status": "todo",
    "bijgewerkt": "2026-12-19T22:43",
-   "notitie": ""
+   "notitie": "19-12 opnieuw: nieuwe prompt (groepjes/splitshuis, quiz niet verklappen)"
   },
   "g4-keer": {
    "status": "todo"

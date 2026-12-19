@@ -7,6 +7,8 @@ import { Woorden } from './Woorden';
 import { Landkaart } from './Landkaart';
 import { Getal } from './Getal';
 import { Keten } from './Keten';
+import { Groepjes } from './Groepjes';
+import { Splitshuis } from './Splitshuis';
 
 export type VakProps<T> = { c: T; s: Scene; les: LesProps; b: number; h: number };
 
@@ -21,6 +23,8 @@ export const VakComponent: React.FC<VakProps<Component>> = (p) => {
     case 'kaart': return <Landkaart {...p} c={c} />;
     case 'getal': return <Getal {...p} c={c} />;
     case 'keten': return <Keten {...p} c={c} />;
+    case 'groepjes': return <Groepjes {...p} c={c} />;
+    case 'splitshuis': return <Splitshuis {...p} c={c} />;
     default: return null;
   }
 };

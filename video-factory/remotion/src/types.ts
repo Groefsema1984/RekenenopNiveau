@@ -2,6 +2,8 @@
 import type { Vak } from './brand';
 
 export type Component =
+  | { type: 'groepjes'; groepen: number[]; weg?: number; label?: string }
+  | { type: 'splitshuis'; dak: string; links: string; rechts: string }
   | { type: 'tijdbalk'; actief: number; label?: string }
   | { type: 'getallenlijn'; van: number; tot: number; stap: number; markeer?: number[]; sprong?: [number, number] }
   | { type: 'breuk'; teller: number; noemer: number; vorm?: 'cirkel' | 'strook' }
