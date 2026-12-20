@@ -1,0 +1,4 @@
+- [Middel] scène 3, stem: "Een munt van twee euro is net zoveel waard als twee munten van één euro." -> 15 woorden (norm 8). Ook boven 8: scène 2 (11), 4 (14), 5 (10), 6 (13), 7 (14). Opknippen.
+- [Klein] scène 2, beeld/stem: "Kijk, hier zie je twee munten." -> Component toont het getal 2 (euro), geen twee munten; beeld en stem passen niet.
+- [Klein] scène 7, punten: "Je kunt bedragen samenstellen tot 5 euro" -> "samenstellen" is moeilijk voor groep 3: "Je kunt betalen tot 5 euro".
+- [Klein] lesson.json: "leerdoel ontbreekt" -> Leerdoel invullen.

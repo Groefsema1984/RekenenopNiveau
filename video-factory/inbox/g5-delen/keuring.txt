@@ -1,0 +1,2 @@
+- [Middel] scène 5, stem: "Vijf, vier en drie is samen wel twaalf, maar het is niet eerlijk verdeeld." -> 14 woorden (norm groep 5: 12). Ook scène 1 (14) en scène 2 (13).
+- [Klein] scène 6, punten: "Bedenk de keersom: .. x 5 = 20" -> Twee puntjes en letter x; schrijf "... × 5 = 20".

@@ -1,0 +1,2 @@
+- [Middel] scène 6 (vlak vóór quiz scène 7): "Twintig procent van vijftig euro is geen twintig euro, maar tien." -> Quiz verklapt: de vergelijk-scène noemt precies de quizsom en het antwoord. Ander quizbedrag kiezen (bijv. 20 procent van 80 euro).
+- [Middel] queue.json: "lengte 71 s valt buiten 80-125 s voor groep 8" -> Te kort.

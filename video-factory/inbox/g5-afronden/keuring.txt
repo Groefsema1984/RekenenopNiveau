@@ -1,0 +1,3 @@
+- [Middel] queue.json: "lengte 70 s valt buiten 80-125 s voor groep 5" -> Te kort; een tweede voorbeeld toevoegen (bijv. 52 en 85).
+- [Middel] scène 6, stem: "Soms twijfel je over de kant op afronden." -> Grammaticaal onjuist. "Soms twijfel je naar welke kant je afrondt."
+- [Klein] scène 7, vraag: "Welk tiental is achtenzestig afgerond?" -> Liever "Rond 68 af op een tiental. Wat krijg je?" en getallen in cijfers op beeld.

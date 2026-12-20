@@ -1,0 +1,3 @@
+- [Middel] queue.json: "lengte 67 s valt buiten 80-125 s voor groep 8" -> Te kort; gedeeld door 10 en 100 krijgt geen voorbeeld (alleen regel in scène 5). Voorbeeld toevoegen, bijv. 35 : 100 = 0,35.
+- [Klein] scène 2 en 4, component getal: "waarde 3.5 met voor "3,5" / waarde 35 met voor "3,5" en na "35"" -> Getal kan dubbel in beeld staan ("3,5 35 35"); render nakijken.
+- [Klein] scène 4/6/7, tekst op beeld: "3,5 x 10 = 35" -> Keerteken × gebruiken.

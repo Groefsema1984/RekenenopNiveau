@@ -110,7 +110,16 @@ class Splitshuis(Streng):
     rechts: str = Field(max_length=4)
 
 
-Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis], Field(discriminator='type')]
+class Klok(Streng):
+    type: Literal['klok']
+    uur: int = Field(ge=1, le=12)
+    minuut: int = Field(ge=0, le=59)
+    van_uur: Optional[int] = Field(None, ge=1, le=12)
+    van_minuut: Optional[int] = Field(None, ge=0, le=59)
+    digitaal: Optional[bool] = None
+
+
+Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):

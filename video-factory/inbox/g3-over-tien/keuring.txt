@@ -1,0 +1,3 @@
+- [Middel] scène 7, stem: "Bij zeven plus vier: hoeveel moeten er eerst bij om bij tien te komen?" -> 14 woorden (norm 8). "Reken zeven plus vier. Hoeveel moet er eerst bij tot tien?"
+- [Middel] scène 6, stem: "Reken eerst naar tien en doe dan de rest erbij." -> 10 woorden (norm 8). "Reken eerst naar tien. Doe dan de rest erbij."
+- [Klein] scène 6, vergelijk links: "Op vingers tellen duurt lang en geeft fouten." -> Afwijzend over vingers tellen past slecht bij groep 3; liever "Via de tien gaat sneller."

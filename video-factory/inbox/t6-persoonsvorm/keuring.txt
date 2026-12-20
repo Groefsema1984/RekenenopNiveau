@@ -1,0 +1,4 @@
+- [Middel] scène 7, punten: "Bij een vraag zin staat hij vooraan." -> Spelfout: "vraagzin" schrijf je aaneen (Woordenlijst). "Bij een vraagzin staat hij vooraan."
+- [Middel] scène 2, stem: "De persoonsvorm is het werkwoord dat verandert als je de zin in een andere tijd zet." -> 16 woorden (norm groep 6: 12). Opknippen.
+- [Klein] scène 6, antwoord_stem: "Dat is goed!" -> Past niet bij wie fout koos; begin met "Fietsen!".
+- [Klein] scène 1, tekst op beeld (still): "Leer alles over het vinden van de persoonsvorm in de zin." -> In de video valt "zin." alleen op de tweede regel; korter: "Zo vind je de persoonsvorm."

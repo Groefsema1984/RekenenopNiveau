@@ -1,0 +1,3 @@
+- [Middel] scène 6, stem: "De twee delen onderin zijn samen precies het dak." -> 9 woorden (norm groep 3: 8). Splits: "Samen zijn ze precies het dak."
+- [Klein] scène 5, stem / beeld: "Of zes en één." -> Splitshuis toont alleen 5 en 2; zes en één staat niet in beeld. Weglaten of tweede huisje tonen.
+- [Klein] scène 8, punten: "Onderin staan de twee delen samen." -> "samen" is hier onduidelijk; "Onderin staan de twee delen."

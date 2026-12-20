@@ -1,0 +1,5 @@
+- [Blokkerend] scène 8, stem: "Je weet nu dat drie uur kwart over is en negen uur kwart voor." -> Feitelijk fout: "drie uur" is een tijdstip, geen kwart over. Voorstel: "De lange wijzer op de drie is kwart over. Op de negen is het kwart voor."
+- [Middel] scène 1 en 6, stem: "Onthoud goed: bij kwart voor kijk je naar het volgende uur, waar de korte wijzer naar op weg is." -> 19 woorden (norm 12); scène 1 ook 19 woorden, scène 8 14. Opknippen.
+- [Middel] scène 2-7, beeld: "component breuk/keten, geen klok" -> Klokkijken zonder wijzerklok in beeld. Klok toevoegen.
+- [Klein] scène 1, stem: "als de grote wijzer op de drie of de negen staat" -> Rest van de les zegt "lange wijzer"; één term gebruiken.
+- [Klein] lesson.json: "leerdoel ontbreekt" -> Leerdoel invullen.

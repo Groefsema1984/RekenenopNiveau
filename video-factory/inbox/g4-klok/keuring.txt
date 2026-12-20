@@ -1,0 +1,3 @@
+- [Middel] scène 3-7, beeld: "component getal/keten/breuk, geen klok" -> In de hele les is geen wijzerklok te zien; voor klokkijken is een klok met wijzers nodig. Klokcomponent of plaatje toevoegen.
+- [Middel] scène 5, stem: "De korte wijzer staat tussen de drie en de vier." -> 10 woorden (norm 8). Ook boven 8: scène 1 (9), 6 (9), 8 (9).
+- [Klein] scène 7, antwoord_stem: "Goed gedaan! De korte wijzer is onderweg naar acht." -> "Goed gedaan!" vóór het antwoord klopt niet voor wie fout koos; begin met "Half acht!".

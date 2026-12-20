@@ -1,0 +1,4 @@
+- [Middel] scène 4 en 5, vergelijk: "Kort: bos / pet staan in het rode 'fout'-vak" -> Korte klanken zijn niet fout. Soort "neutraal" gebruiken voor beide kanten.
+- [Klein] scène 5, tekst/stem: "pet en peet" -> "peet" is voor groep 3 een onbekend woord; liever "bom en boom" of "zak en zaak".
+- [Klein] scène 6, punten: "Een lange klank schrijf je met twee letters." -> Klopt niet altijd (ma-ken); voor groep 3 aanvaardbaar, maar "in een kort woord" toevoegen.
+- [Klein] scène 7, antwoord_stem: "Dat is juist!" -> Past niet bij wie fout koos; begin met "Een lange klank!".

@@ -1,0 +1,3 @@
+- [Middel] queue.json: "lengte 78 s valt buiten 80-125 s voor groep 7" -> Te kort.
+- [Klein] scène 3, stem: "Cas geeft er twee aan Anna." -> Cas en Anna zijn niet geïntroduceerd; zeg wie er acht en wie er vier heeft.
+- [Klein] alle scènes, beeld: "geen component of plaatje" -> Alleen tekstkaarten; groepjes-component voor het eerlijk verdelen toevoegen.

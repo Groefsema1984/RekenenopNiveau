@@ -1,0 +1,3 @@
+- [Middel] scène 6-9, volgorde: "quiz (6), daarna nieuw voorbeeld 210 : 15 (7-8) en vergelijk (9)" -> Didactische volgorde: de quiz hoort na alle uitleg en voorbeelden. Quiz naar het eind (vóór samenvatting) verplaatsen.
+- [Klein] scène 7, stem: "Nog een voorbeeld uit de video." -> Het kind kijkt de video zelf; "Nog een voorbeeld." volstaat.
+- [Klein] scène 3-8, tekst op beeld: "156 - 120 (10 x 12)" -> Minteken − en keerteken × gebruiken.

@@ -23,6 +23,7 @@ VF = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(VF))
 from les_model import Les  # noqa: E402
 from prep_prompt import prompt  # noqa: E402
+import prep_prompt as pp  # noqa: E402
 import build_video as bv  # noqa: E402
 
 MODEL_VOORKEUR = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash')
@@ -101,12 +102,37 @@ def vraag(tekst: str) -> str:
     raise bv.Fout('alle gratis Gemini-modellen zitten aan hun limiet')
 
 
+def controleer(les: Les, groep: int) -> None:
+    """Automatische keuring vóór het bouwen (advies thread 16, 20-12): leesnorm, quiz vlak voor de samenvatting, niet verklappen."""
+    norm = pp.norm_woorden(groep)
+    fouten = []
+    for sc in les.scenes:
+        for tekst in (sc.stem, sc.antwoord_stem or ''):
+            for zin in re.split(r'(?<=[.!?])\s+', tekst):
+                n = len(re.findall(r"[\w'’-]+", zin))
+                if n > norm:
+                    fouten.append(f'scène {sc.id}: zin van {n} woorden (max {norm}): "{zin}"')
+    lay = [s.layout for s in les.scenes]
+    if 'quiz' in lay and 'samenvatting' in lay and lay.index('samenvatting') - lay.index('quiz') != 1:
+        fouten.append('de quiz moet direct vóór de samenvatting staan')
+    if 'quiz' in lay:
+        q = les.scenes[lay.index('quiz')]
+        ant = (q.antwoord or '').strip().lower()
+        if len(ant) >= 3:
+            for sc in les.scenes[:lay.index('quiz')]:
+                if ant in ' '.join(x for x in (sc.stem, sc.kop, sc.tekst) if x).lower():
+                    fouten.append(f'scène {sc.id} verklapt het quizantwoord "{q.antwoord}"; kies een ander voorbeeld voor de quiz')
+                    break
+    if fouten:
+        raise ValueError('Automatische keuring:\n' + '\n'.join(fouten[:15]))
+
+
 def schrijf(slug: str) -> str:
     basis = prompt(slug, auto=True)
     m = re.search(r'ongeveer (\d+) tot (\d+) tekens', basis)
     min_tekens = int(int(m.group(1)) * 0.92) if m else 0
     tekst, fout = basis, ''
-    for ronde in range(3):
+    for ronde in range(4):
         ruw = vraag(tekst)
         ruw = re.sub(r'^```(?:json)?\s*|\s*```$', '', ruw.strip())
         try:
@@ -117,6 +143,7 @@ def schrijf(slug: str) -> str:
                 les = Les.model_validate({**json.loads(les.model_dump_json()),
                                           'scenes': [{**s.model_dump(), 'beeld_prompt': None} for s in les.scenes]})
             totaal = sum(len(x.stem) + len(x.antwoord_stem or '') for x in les.scenes)
+            controleer(les, pp.film(slug)['groep'])
             if totaal < min_tekens:
                 raise ValueError(f'te kort: samen {totaal} tekens in "stem", minimaal {min_tekens}. Voeg uitleg of een extra voorbeeld toe.')
             d = VF / 'inbox' / slug
@@ -127,7 +154,7 @@ def schrijf(slug: str) -> str:
         except Exception as e:  # terug naar Gemini met de fout
             fout = str(e)[:1500]
             tekst = basis + f'\n\nJe vorige antwoord klopte niet met het schema of de regels:\n{fout}\nGeef de verbeterde JSON, en alleen de JSON.'
-    raise bv.Fout(f'lesson.json bleef ongeldig na 3 rondes: {fout[:300]}')
+    raise bv.Fout(f'lesson.json bleef ongeldig na 4 rondes: {fout[:300]}')
 
 
 def main() -> int:

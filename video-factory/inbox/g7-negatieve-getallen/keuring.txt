@@ -1,0 +1,3 @@
+- [Middel] queue.json: "lengte 70 s valt buiten 80-125 s voor groep 7" -> Te kort.
+- [Middel] scène 7 punten (en scène 3 punten): "Kouder is omlaag op de getallenlijn / Ga vijf stappen omlaag" -> Tegenstrijdig met scène 3 ("Kouder betekent naar links op de getallenlijn") en met de liggende getallenlijn in beeld. Voorstel: "Kouder is naar links op de getallenlijn" of een staande thermometer tonen.
+- [Klein] scène 4, tekst op beeld: "2 - 5 = -3" -> Minteken − gebruiken; ook "Warmer tellen naar beneden" (scène 5) helderder formuleren.

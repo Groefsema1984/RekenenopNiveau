@@ -37,12 +37,24 @@ STIJL = """Vlakke, rustige illustratie in de huisstijl van Op Niveau (educatieve
 - Als je style_reference.png hebt: houd precies die tekenstijl aan."""
 
 
+def norm_woorden(groep: int) -> int:
+    """Leesnorm KWALITEITSNORMEN-NIEUW.md: max woorden per zin."""
+    return 8 if groep <= 4 else 12 if groep <= 6 else 15
+
+
 def film(slug: str) -> dict:
     js = f"const F=require('./films/films.js');process.stdout.write(JSON.stringify(F.find(f=>f.id==={json.dumps(slug)})||null))"
     f = json.loads(subprocess.run(['node', '-e', js], cwd=REPO, check=True, capture_output=True, text=True).stdout)
     if not f:
         sys.exit(f'Onbekende film: {slug} (zie films/films.js)')
     return f
+
+
+def keuring_tekst(slug: str) -> str:
+    k = VF / 'inbox' / slug / 'keuring.txt'
+    if not k.exists():
+        return ''
+    return ('EEN KEURMEESTER KEURDE DE VORIGE VERSIE AF. Los ALLE punten hieronder op:\n' + k.read_text('utf-8').strip() + '\n\n')
 
 
 def schema_compact() -> str:
@@ -58,12 +70,13 @@ def prompt(slug: str, auto: bool = False) -> str:
     jong = groep <= 4
     sec = (60, 80) if jong else (90, 110)
     # Aoede spreekt ~13,7 tekens per seconde; pauzes, denktijd en slot nemen ~20 seconden
-    tekens = (550, 800) if jong else (1000, 1250)
+    tekens = (550, 800) if jong else (1100, 1350)
+    norm = norm_woorden(groep)
     oud = [s['zeg'] for s in f['stappen'] if not s.get('stil') and not s['zeg'].startswith(BOILER)]
     oud_txt = '\n'.join(f'- {z}' for z in oud)
     comp = {
         'geschiedenis': 'tijdbalk (actief 1-10: 1 jagers en boeren, 2 Grieken en Romeinen, 3 monniken en ridders, 4 steden en staten, 5 ontdekkers en hervormers, 6 regenten en vorsten, 7 pruiken en revoluties, 8 burgers en stoommachines, 9 wereldoorlogen, 10 televisie en computer), getal (jaartal dat optelt), keten (oorzaak en gevolg), kaart',
-        'rekenen': 'groepjes (telbare rondjes, groepen bijv. [4,3], weg = aantal eraf; voor groep 3-4), splitshuis (dak, links, rechts; "?" = leeg vakje), getallenlijn (van, tot, stap, markeer, sprong), breuk (teller, noemer, cirkel of strook), getal, keten (rekenstappen)',
+        'rekenen': 'groepjes (telbare rondjes, groepen bijv. [4,3], weg = aantal eraf; voor groep 3-4), splitshuis (dak, links, rechts; "?" = leeg vakje), klok (wijzerklok: uur 1-12, minuut; van_uur/van_minuut laat de wijzers draaien; digitaal true toont ook 3:15; ELKE klokles gebruikt deze klok), getallenlijn (van, tot, stap, markeer, sprong), breuk (teller, noemer, cirkel of strook), getal, keten (rekenstappen)',
         'taal': 'woorden (zin met markeer: pv, onderwerp, signaal, accent), keten (stappen van een spelregel)',
         'lezen': 'woorden (signaalwoorden of verwijswoorden markeren), keten (tekstopbouw)',
         'topo': 'kaart (gebied wereld, europa of nederland; punten met lon/lat; route)',
@@ -82,14 +95,14 @@ TEKST VAN DE OUDE VIDEO (dit moet er in elk geval weer in, de feiten mag je niet
 
 REGELS
 1. Lengte: {sec[0]} tot {sec[1]} seconden gesproken, dus samen ongeveer {tekens[0]} tot {tekens[1]} tekens in alle "stem"-velden.
-2. Schrijf in de je-vorm, met korte zinnen op het leesniveau van groep {groep} ({'max 12 woorden per zin' if jong else 'max 18 woorden per zin'}). Rustig en vriendelijk, niet kinderachtig.
+2. Schrijf in de je-vorm, met korte zinnen op het leesniveau van groep {groep} (STRENG: max {norm} woorden per zin in "stem" en "antwoord_stem"; getallen tellen als woorden; maak liever twee zinnen). Rustig en vriendelijk, niet kinderachtig.
 3. Feiten moeten kloppen. Gebruik alleen gewone lesstof (canon, kerndoelen) en de feiten uit de oude video. Twijfel je, laat het weg.
 4. Nooit prijzen van Op Niveau of abonnementen. Nooit het woord "hangen" of "blijven hangen": zeg "onthouden". Geen emoji.
 5. In "stem" schrijf je getallen en jaartallen voluit in woorden (zestienhonderdtwee). In beeld (kop, tekst, punten, opties) gebruik je cijfers (1602).{' Engelse woorden in "stem" zet je zo: {en:apple}.' if vak == 'engels' else ''}
 6. Scène 1 is layout "titel" en begint met "Hoi! Vandaag leer je ...". Eindig NIET met "Oefen dit in de app Op Niveau." (die zin komt er vanzelf bij).
 7. Precies één scène met layout "quiz": een vraag in beeld, 2 tot 4 opties, één goed antwoord dat letterlijk gelijk is aan een van de opties. De "stem" van de quiz eindigt met "Denk even na." en "antwoord_stem" legt het antwoord kort uit.
 8. Neem een veelgemaakte fout op als scène met layout "vergelijk" (links soort "fout", rechts soort "goed"), als die er bij deze les is.
-9. Eindig met layout "samenvatting" met 3 korte punten.
+9. Eindig met layout "samenvatting" met 3 korte punten. De quiz staat direct vóór de samenvatting.
 10. Totaal 8 tot 12 scènes. Layouts: titel, uitleg, stappen, vergelijk, quiz, samenvatting.
 {'11. Gebruik GEEN plaatjes en geen beeld_prompt. Geef scènes waar dat helpt een component; andere uitlegscènes worden een rustige tekstkaart.' if auto else '11. Plaatjes: kies hooguit 4 scènes'} {'' if auto else '(layout uitleg of stappen) waar een illustratie echt helpt: mensen, plekken, voorwerpen, situaties. Geef daar een beeld_prompt in het Nederlands: wat er precies te zien is. Bij rekenen, taal, tijd en kaarten gebruik je liever een component (geanimeerd, geen plaatje nodig). Een scène met component krijgt geen beeld_prompt.'}
 12. Componenten voor dit vak: {comp}.
@@ -97,8 +110,11 @@ REGELS
 14. Verklap het antwoord van de quiz nergens vóór de quiz (ook niet in een component of de scène ervoor). De quizvraag gaat over een ander voorbeeld dan de uitleg.
 15. Gaat een scène over iets ernstigs (slavernij, oorlog, geweld, armoede), zet daar "sfeer": "donker". Alle andere scènes laat je zonder sfeer.
 16. Houd je aan de maximale lengtes in het schema (kop 40 tekens, tekst 110, punten 60, vraag 90, optie 40).
+17. Gaat de quiz over iets wat je moet zien (klok, grafiek, breuk, getallenlijn, groepjes), geef de quizscène dat component, zonder het antwoord erin. Noem in de stem nooit iets wat niet in beeld staat.
+18. In een "vergelijk"-scène staat links (soort "fout") alleen iets wat echt fout is, en rechts (soort "goed") de juiste vorm. Kies quizopties zo dat er precies één goed is: geen twee spellingen of vormen die allebei mogen.
+19. Spelling volgens het Groene Boekje: samenstellingen aan elkaar (vraagzin, klinkerklank). Breuken in beeld als 1/4, in stem als "een vierde". Klokken: de lange wijzer staat "op de drie", zeg niet "drie uur" als je een wijzerstand bedoelt.
 
-UITVOER
+{keuring_tekst(slug)}UITVOER
 Geef ALLEEN geldige JSON in één codeblok, volgens dit JSON-schema (Pydantic):
 {schema_compact()}
 

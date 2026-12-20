@@ -1,0 +1,4 @@
+- [Blokkerend] scène 4, stem: "In cijfers schrijf je dat als één vierde." -> Feitelijk fout: in cijfers is het 1/4. Voorstel: "Je schrijft dat als één vierde: een één boven de streep en een vier eronder."
+- [Middel] scène 5, stem: "Als we nu drie stukken van de strook kleuren, hebben we een groter deel." -> 14 woorden (norm groep 6: 12); ook scène 2 (14) en scène 9 (13).
+- [Klein] scène 4, stem: "Eén zo een stukje noemen we een kwart." -> "Zo'n stukje noemen we een kwart."
+- [Klein] scène 6-8, beeld: "geen component bij noemer/teller" -> Toon de breuk 3/4 met streep, zodat "onder de streep" en "boven de streep" te zien zijn.

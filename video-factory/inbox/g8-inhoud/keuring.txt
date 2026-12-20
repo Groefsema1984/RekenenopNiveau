@@ -1,0 +1,3 @@
+- [Middel] scène 5 (vlak vóór quiz scène 6): "1,5 liter = 1500 milliliter" -> Quiz verklapt: vergelijk-scène geeft precies het quizantwoord. Ander quizgetal kiezen (bijv. tweeënhalve liter).
+- [Middel] queue.json: "lengte 71 s valt buiten 80-125 s voor groep 8" -> Te kort.
+- [Middel] scène 7, stem: "Eén liter is duizend milliliter, een halve liter is vijfhonderd milliliter en een liter is één kubieke decimeter." -> 18 woorden (norm 15). Opknippen.

@@ -1,0 +1,2 @@
+- [Middel] scène 5, stem: "Het tweede getal zegt hoeveel er in elk groepje zitten." -> 10 woorden (norm 8). Ook scène 6 (10): "Drie keer vier betekent echt drie groepjes van vier koekjes."
+- [Klein] scène 3/6, tekst op beeld: "3 groepjes van 4 schrijf je als 3 x 4." -> Gebruik het keerteken × in plaats van de letter x.

@@ -1,0 +1,5 @@
+- [Blokkerend] scène 6, quiz + scène 5: "opties appelen / appels; sleutel appels; "twee appelen" als fout" -> Volgens de Woordenlijst zijn "appels" en "appelen" allebei goed: twee goede antwoorden. Ander quizwoord kiezen (bijv. "tafel").
+- [Blokkerend] scène 2 kop + scène 7 punten + scène 2 stem: "Meervoud met er / Veel woorden krijgen er in het meervoud. / Je zet er vaak een erachter." -> Feitelijk fout: het meervoud krijgt -en, niet "er"; "een erachter" leest de stem als lidwoord. Voorstel: "Meervoud met -en" / "Je zet er vaak -en achter."
+- [Middel] scène 6, stem: "Twee ...?" -> Lege plek moet klinken als "puntje puntje puntje". Schrijf in de stem: "Twee puntje puntje puntje?"
+- [Middel] scène 5, stem: "Appel eindigt op el, dus daar komt een s achter." -> 10 woorden (norm 8); ook scène 3 (9), 4 (9), 6 antwoord (10).
+- [Klein] scène 3, stem: "Zoals één lepel, en twee lepels." -> Komma weg: "Eén lepel, twee lepels."

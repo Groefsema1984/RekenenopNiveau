@@ -1,0 +1,3 @@
+- [Middel] scène 7, vraag (tekst op beeld): "Schrijf je één o of twee in boten?" -> Quiz verklapt: het woord "boten" staat goed gespeld in de vraag. Schrijf "b..ten" of "Hoe schrijf je het meervoud van boot?" met opties "boten / booten".
+- [Middel] queue.json: "lengte 75 s valt buiten 80-125 s voor groep 5" -> Te kort.
+- [Middel] scène 7, antwoord_stem: "Boten schrijf je met één o, omdat bo eindigt op een klinker en dan is één o genoeg." -> 18 woorden (norm groep 5: 12); ook scène 2 (13) en 5 (13).

@@ -1,0 +1,1 @@
+- [Middel] scène 6, vergelijk links (fout): "Naar links telt het getal juist terug." -> Dit klopt, maar staat in het rode 'fout'-vak: verwarrend. Bijv. kop "Vooruit? Niet naar links" / tekst "Wie vooruit telt, gaat niet naar links."

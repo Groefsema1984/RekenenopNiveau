@@ -1,0 +1,7 @@
+- [Blokkerend] scène 7, quiz-sleutel + scène 6 'Goed': "Juf roept: We gaan naar buiten. / Mama zegt: Het eten is klaar." -> Volgens de les zelf (en Taaladvies) horen er aanhalingstekens bij: Juf roept: 'We gaan naar buiten.' Geen enkele optie is dus helemaal goed, terwijl antwoord_stem wel aanhalingstekens noemt. Aanhalingstekens toevoegen in alle voorbeeldzinnen, opties en sleutel.
+- [Blokkerend] scène 5, tekst op beeld: "Ik heb honger, zegt Sam." -> Zonder aanhalingstekens, terwijl de stem zegt "een komma voor het laatste aanhalingsteken". Juist: 'Ik heb honger,' zegt Sam.
+- [Middel] scène 7, stem tegenover vraag: "Welke leestekens en letters moeten erbij? / Welke zin is helemaal correct geschreven?" -> Gesproken vraag en vraag op beeld zijn verschillend. Eén vraag gebruiken.
+- [Middel] queue.json: "lengte 78 s valt buiten 80-125 s voor groep 8" -> Te kort.
+- [Middel] scène 4, stem: "Hier zie je de regels op een rij om de zin stap voor stap juist op te schrijven." -> 18 woorden (norm groep 8: 15).
+- [Klein] scène 2, tekst op beeld: "Na het werkwoord van zeggen komt altijd een dubbele punt." -> Niet altijd (bijv. als "zegt" achteraan staat, scène 5). "altijd" schrappen of "Staat zegt vooraan, dan ..."
+- [Klein] scène 4, component keten: "Zegger" -> Geen gangbaar woord; "Wie zegt het?"

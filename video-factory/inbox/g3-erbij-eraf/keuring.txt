@@ -1,0 +1,2 @@
+- [Middel] scène 4, stem: "Bij de volgende halte stappen er drie kinderen uit." -> 9 woorden (norm 8). "Bij de volgende halte gaan er drie uit."
+- [Klein] scène 4/5, tekst op beeld: "7 - 3 = 4" -> Gebruik het minteken (−) i.p.v. een streepje (-).

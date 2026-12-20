@@ -2,173 +2,148 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "g3-splitsen": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:04",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g3-erbij-eraf": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:05",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g3-getallenlijn-20": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:07",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g3-over-tien": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:09",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g4-tientallen": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:11",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g4-plus-tot-100": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:12",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g4-keer": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:14",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g4-klok": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:16",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g5-delen": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:18",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g5-tot-1000": {
    "status": "qa_ok",
    "bijgewerkt": "2026-12-20T04:46"
   },
   "g5-kwartier": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:23",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g5-plus-tot-1000": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:25",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-breuken": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:28",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-kommagetallen": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:30",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-cijferen-plus": {
    "status": "qa_ok",
    "bijgewerkt": "2026-12-20T04:46"
   },
   "g6-keer-splitsen": {
-   "status": "qa_ok",
+   "status": "approved",
    "bijgewerkt": "2026-12-20T00:35",
-   "notitie": ""
+   "notitie": "keuring 16 groen 20-12"
   },
   "g7-procenten": {
-   "status": "qa_ok",
+   "status": "approved",
    "bijgewerkt": "2026-12-20T00:38",
-   "notitie": ""
+   "notitie": "keuring 16 groen 20-12"
   },
   "g7-breuken-vergelijken": {
-   "status": "qa_ok",
+   "status": "approved",
    "bijgewerkt": "2026-12-20T00:40",
-   "notitie": ""
+   "notitie": "keuring 16 groen 20-12"
   },
   "g7-delen-happen": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:43",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g7-metriek": {
    "status": "qa_ok",
    "bijgewerkt": "2026-12-20T04:46"
   },
   "g8-verhoudingstabel": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T00:46",
-   "notitie": "lengte 78 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g8-procent-van": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T00:47",
-   "notitie": "lengte 71 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g8-komma-schuiven": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T00:49",
-   "notitie": "lengte 67 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g8-omtrek-oppervlakte": {
-   "status": "qa_ok",
+   "status": "approved",
    "bijgewerkt": "2026-12-20T00:50",
-   "notitie": ""
+   "notitie": "keuring 16 groen 20-12"
   },
   "t3-hakken-plakken": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:52",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t3-lang-kort": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:53",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t3-twee-letters": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:54",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t3-zin": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:56",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t4-d-of-t": {
    "status": "qa_ok",
    "bijgewerkt": "2026-12-20T04:46"
   },
   "t4-ei-ij": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:59",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t4-ng-nk": {
    "status": "qa_ok",
    "bijgewerkt": "2026-12-20T04:46"
   },
   "t4-meervoud": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T01:02",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t5-ramen": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:03",
-   "notitie": "lengte 75 s valt buiten 80-125 s voor groep 5"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t5-katten": {
    "status": "todo",
    "notitie": "tekst met de hand verbeterd na taalcheck; opnieuw bouwen"
   },
   "t6-persoonsvorm": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T01:07",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t6-tegenwoordige-tijd": {
    "status": "todo",
@@ -187,14 +162,12 @@
    "notitie": "tekst met de hand verbeterd na taalcheck; opnieuw bouwen"
   },
   "t8-aanhalingstekens": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:14",
-   "notitie": "lengte 78 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g3-geld": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T01:16",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g4-tafel-van-5": {
    "status": "qa_ok",
@@ -202,44 +175,36 @@
    "notitie": ""
   },
   "g5-afronden": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:17",
-   "notitie": "lengte 70 s valt buiten 80-125 s voor groep 5"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g5-meter-centimeter": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T01:19",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-staafgrafiek": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:21",
-   "notitie": "lengte 72 s valt buiten 80-125 s voor groep 6"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-schatten": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:22",
-   "notitie": "lengte 69 s valt buiten 80-125 s voor groep 6"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g7-negatieve-getallen": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:24",
-   "notitie": "lengte 70 s valt buiten 80-125 s voor groep 7"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g7-gemiddelde": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:25",
-   "notitie": "lengte 78 s valt buiten 80-125 s voor groep 7"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g8-schaal": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T01:27",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g8-inhoud": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:29",
-   "notitie": "lengte 71 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "b3-titel-plaatje": {
    "status": "qa_ok",

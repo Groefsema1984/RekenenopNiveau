@@ -1,0 +1,5 @@
+- [Blokkerend] scène 7, quiz (stem + vraag): "Hoeveel kinderen zitten er in totaal in deze klas? / ... als er tien fietsers en zes lopers zijn? / sleutel Zestien" -> Tegenstrijdig met de les (14 fietsers, 8 lopers, plus auto). Gesproken vraag gaat over "deze klas", dus 16 is fout. Ook toetst de vraag geen grafieklezen. Nieuwe quiz die naar een getoonde grafiek vraagt.
+- [Middel] scène 2-7, beeld: "geen component en geen plaatje" -> Er is geen staafgrafiek in beeld, terwijl de stem zegt "Hoe hoger de staaf". Grafiek toevoegen.
+- [Middel] queue.json: "lengte 72 s valt buiten 80-125 s voor groep 6" -> Te kort.
+- [Middel] scène 2, stem: "De klas telde hoeveel kinderen met de fiets, lopend of met de auto naar school komen." -> 16 woorden (norm 12).
+- [Klein] scène 6 en 8, tekst op beeld: "Blinde hokjes tellen / Vergelijk eenvoudig staven." -> Onduidelijke formulering; "Alleen hokjes tellen" / "Vergelijk de staven."

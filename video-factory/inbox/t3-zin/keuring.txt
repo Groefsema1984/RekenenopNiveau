@@ -1,0 +1,4 @@
+- [Middel] scène 7, quiz: "De kat slaapt. / Wat mist er aan het begin en het eind van de zin?" -> Quizzin staat niet in beeld en is precies het voorbeeld uit scène 6 (verklapt); de stem leest een correcte zin voor. Het goede antwoord is ook opvallend het langst. Nieuwe zin tonen, bijv. "mijn fiets is rood".
+- [Middel] scène 2, component en tekst: "ik zie een hond. / Samen vormen deze woorden een duidelijke zin." -> Voorbeeld van een goede zin mist de hoofdletter. "Ik zie een hond." tonen.
+- [Middel] scène 7, antwoord_stem: "Een zin begint met een hoofdletter en eindigt met een punt." -> 11 woorden (norm 8); ook scène 4 (9) en scène 8 (10).
+- [Klein] scène 7, opties: "Niks meer" -> Spreektaal; "Er mist niets".
