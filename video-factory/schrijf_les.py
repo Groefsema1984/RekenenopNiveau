@@ -145,7 +145,37 @@ def herstel(ruw: str) -> str:
             sc.pop('component')
         if sc.get('beeld_prompt'):
             sc['beeld_prompt'] = None
+        for k in ('stem', 'antwoord_stem'):
+            if isinstance(sc.get(k), str):
+                sc[k] = re.sub(r'(?<!puntje )\b(puntje puntje)\b(?! puntje)', lambda m: m.group(1) + ' puntje', sc[k], flags=re.I)
     return json.dumps(j, ensure_ascii=False)
+
+
+KEUR = '''Je bent een strenge, onafhankelijke onderwijskeurmeester (didacticus + vakexpert basisonderwijs).
+Keur deze uitlegvideo (lesson.json) voor groep {groep}, vak {vak}, volgens de kwaliteitsnormen hieronder.
+Controleer vooral:
+1. Feiten en regels: klopt elke bewering voor ALLE gevallen (geen te ruime regel zoals "alleen metalen geleiden" of "stam = hele werkwoord min en")? Kloppen alle getallen en berekeningen?
+2. Quiz: precies één goed antwoord; vraag en opties passen bij elkaar; afleiders zijn echte denkfouten en bestaan niet als goed antwoord; het antwoord wordt nergens vóór de quiz al genoemd.
+3. "vergelijk": links staat echt iets fouts, rechts het goede; geen bestaand goed woord als fout.
+4. Uitleg volledig en begrijpelijk voor groep {groep}; stem en beeld zeggen hetzelfde (een getal in stem = hetzelfde getal in beeld).
+5. Spelling en taal (Groene Boekje), "puntje puntje puntje" voor een open plek.
+NORMEN:
+{normen}
+
+LESSON.JSON:
+{les}
+
+Antwoord ALLEEN met JSON: {{"groen": true of false, "punten": ["concreet probleem + hoe het beter moet", ...]}}. Groen alleen als er geen enkel inhoudelijk probleem is.'''
+
+
+def keur(les: Les, groep: int) -> list[str]:
+    """Tweede, aparte Gemini-vraag als keurmeester (gratis niveau). Geeft de punten terug; leeg = groen."""
+    ruw = vraag(KEUR.format(groep=groep, vak=les.vak, normen=pp.NORMEN, les=les.model_dump_json(exclude_none=True)))
+    try:
+        j = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', ruw.strip()))
+    except json.JSONDecodeError:
+        return []  # onleesbaar oordeel: niet blokkeren, de keuring door 16 volgt toch
+    return [] if j.get('groen') else [str(x) for x in j.get('punten', [])][:12] or ['keurmeester gaf geen groen']
 
 
 def schrijf(slug: str) -> str:
@@ -170,6 +200,9 @@ def schrijf(slug: str) -> str:
             if totaal < min_tekens:
                 raise ValueError(f'te kort: samen {totaal} tekens in alle "stem"-velden, minimaal {min_tekens}. '
                                  f'Voeg een of twee scènes toe met een extra voorbeeld of uitleg (korte zinnen).')
+            punten = keur(les, groep)
+            if punten:
+                raise ValueError('De keurmeester keurde af:\n' + '\n'.join('- ' + p for p in punten))
             (d / 'lesson.json').write_text(json.dumps(json.loads(les.model_dump_json(exclude_none=True)), ensure_ascii=False, indent=1) + '\n', 'utf-8')
             poging.unlink(missing_ok=True)
             return f'les {slug}: {len(les.scenes)} scènes, {totaal} tekens stem (ronde {ronde + 1})'

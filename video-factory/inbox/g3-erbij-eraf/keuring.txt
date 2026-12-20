@@ -1,2 +1,4 @@
-- [Middel] scène 4, stem: "Bij de volgende halte stappen er drie kinderen uit." -> 9 woorden (norm 8). "Bij de volgende halte gaan er drie uit."
-- [Klein] scène 4/5, tekst op beeld: "7 - 3 = 4" -> Gebruik het minteken (−) i.p.v. een streepje (-).
+- [Middel] hele film: "duur 72,6 s" -> Onder de norm van 80 s. Voeg bijvoorbeeld een tweede eraf-voorbeeld met plaatje toe.
+- [Middel] scène 9, beeld: "…Hoeveel blijven er over? (derde regel)" -> De voortgangsbalk loopt door de derde regel van de vraag heen. Maak de vraag korter, of zet de balk lager.
+- [Klein] scène 3, beeld: "label "7" boven 5 + 2" -> De som verklapt het antwoord voordat de stem het zegt. Toon de 7 pas in scène 4.
+- [Klein] scène 10, beeld: "Je telt tot tien" -> Dat was niet het leerdoel. Schrijf: "Sommen tot tien".

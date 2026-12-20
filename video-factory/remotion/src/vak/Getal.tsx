@@ -11,8 +11,10 @@ export const Getal: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const f = useCurrentFrame();
   const v = vakken[les.vak];
   const van = Math.abs(c.waarde) >= 1000 ? Math.round(c.waarde * 0.9) : 0;
-  const n = Math.round(interpolate(f, [s.spreekStart, s.spreekStart + 40], [van, c.waarde],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) }));
+  const dec = (String(c.waarde).split('.')[1] || '').length;  // decimalen behouden, Nederlandse komma
+  const ruw = interpolate(f, [s.spreekStart, s.spreekStart + 40], [van, c.waarde],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  const n = ruw.toFixed(dec).replace('.', ',');
   return (
     <div style={{ width: b, height: h, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: v.bg }}>
       <div style={{ fontFamily: font.kop, fontWeight: 900, fontSize: 210, color: v.k, lineHeight: 1, opacity: inF(f, 2) }}>

@@ -78,9 +78,16 @@ class Kaart(Streng):
 class Getal(Streng):
     type: Literal['getal']
     waarde: float
-    voor: Optional[str] = Field(None, max_length=6)
-    na: Optional[str] = Field(None, max_length=10)
+    voor: Optional[str] = Field(None, max_length=6, description="tekst vóór het getal, bijv. '€'; geen cijfers")
+    na: Optional[str] = Field(None, max_length=10, description="eenheid achter het getal, bijv. '%' of 'cm'; geen cijfers")
     label: Optional[str] = Field(None, max_length=50)
+
+    @model_validator(mode='after')
+    def _geen_cijfers(self):
+        for veld in (self.voor, self.na):
+            if veld and re.search(r'\d', veld):
+                raise ValueError('getal: "voor" en "na" zijn alleen een teken of eenheid, zonder cijfers. Eén getal per component.')
+        return self
 
 
 class Keten(Streng):

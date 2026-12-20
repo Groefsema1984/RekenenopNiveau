@@ -1,0 +1,4 @@
+- [Blokkerend] scène 6, beeld: "Alleen metalen zoals koper, ijzer en zilver geleiden." -> Feitelijk fout: grafiet (een potloodstift) en zout water geleiden ook, en dat is een bekend proefje in groep 8. Schrijf: "Metalen zoals koper, ijzer en zilver geleiden goed."
+- [Middel] scène 6, beeld: "Hard en isolator (rood, Fout)" -> Er staat een juiste uitspraak in het rode foutvak. Zet het misverstand in het foutvak ("Alle harde stoffen geleiden") en het goede in het groene vak.
+- [Klein] scène 6, kop: "Hard is niet altijd stroom" -> Dit is krom. Schrijf: "Hard is niet altijd een geleider".
+- [Klein] scène 4, beeld: "(geen kring)" -> Scène 2 toont de kring wel. Toon die hier ook, met "Hout" en "Lampje uit".

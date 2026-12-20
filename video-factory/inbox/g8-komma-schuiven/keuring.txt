@@ -1,3 +1,5 @@
-- [Middel] queue.json: "lengte 67 s valt buiten 80-125 s voor groep 8" -> Te kort; gedeeld door 10 en 100 krijgt geen voorbeeld (alleen regel in scène 5). Voorbeeld toevoegen, bijv. 35 : 100 = 0,35.
-- [Klein] scène 2 en 4, component getal: "waarde 3.5 met voor "3,5" / waarde 35 met voor "3,5" en na "35"" -> Getal kan dubbel in beeld staan ("3,5 35 35"); render nakijken.
-- [Klein] scène 4/6/7, tekst op beeld: "3,5 x 10 = 35" -> Keerteken × gebruiken.
+- [Blokkerend] scène 2, 4, 5, beeld (getal-component): "toont 435 / 2240 / 350,35" -> De getallen in beeld zijn fout. De tekst ernaast zegt 35, 240 en 0,35, maar het oude en het nieuwe getal staan over elkaar. Dit is een fout in de renderer (component getal): toon alleen het eindgetal of schuif echt.
+- [Blokkerend] scène 5, stem: "Dat wordt nul komma nul vijfendertig." -> Dit is 0,035, maar in beeld staat 0,35. Schrijf: "nul komma vijfendertig" (of "nul komma drie vijf").
+- [Middel] scène 2-5 vs 7-8: "cijfers schuiven naar rechts / de komma schuift één plek naar links" -> De film gebruikt twee uitlegmodellen door elkaar, en de titel zegt "komma verplaatsen". Kies één model, bij voorkeur "cijfers schuiven" zoals in scène 2-5. Gebruik dat ook in het antwoord, de titel en de samenvatting.
+- [Klein] scène 4, stem: "Nu jij! … Hoeveel is dat? Tweehonderdveertig!" -> Er is een "Nu jij" zonder pauze midden in de uitleg. Laat "Nu jij" weg.
+- [Klein] scène 1, stem: "keer tien en gedeeld door tien" -> De titel zegt 10 en 100. Schrijf: "keer en gedeeld door tien en honderd".

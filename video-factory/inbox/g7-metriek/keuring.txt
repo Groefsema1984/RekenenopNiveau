@@ -1,0 +1,3 @@
+- [Middel] titel + samenvatting: "Het metriek stelsel" -> Dit is een taalfout. Schrijf: "Het metrieke stelsel" (het stelsel, dus bijvoeglijk naamwoord met -e).
+- [Middel] scène 2-4, beeld: "Dit is de maatjestrap. / Elke trede naar beneden…" -> Er staat geen trap in beeld, alleen een rij woorden. Teken de trap met km…mm en een pijl ×10 per trede.
+- [Middel] hele film: "duur 74,3 s" -> Onder de norm van 80 s. Voeg een voorbeeld omhoog toe (bijvoorbeeld 300 cm = 3 m).

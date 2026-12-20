@@ -1,0 +1,5 @@
+- [Blokkerend] scène 2, 3, 8: "De stam vind je zo: haal en eraf." -> De regel klopt niet voor veel werkwoorden: lopen geeft "lop", leven "lev", zitten "zitt". In de methodes is de stam de ik-vorm. Schrijf: "De stam is de ik-vorm: ik werk."
+- [Klein] scène 2, beeld: "werken (markering 'werk' niet zichtbaar)" -> De stam wordt niet gemarkeerd, omdat het woord heel blijft. Toon "werk|en" met de stam gekleurd.
+- [Klein] scène 7, quiz: "opties "hij fietst / hij fiets / hij fietsen"" -> Hij staat al in de zin. Gebruik als opties alleen: fietst / fiets / fietsen.
+- [Klein] scène 7, stem: "Hij ... naar school." -> Lees de lege plek voor als "puntje puntje puntje" (punt 7).
+- [Klein] scène 8: "(samenvatting)" -> De jij-regel ontbreekt. Voeg toe: "Jij achter het werkwoord: geen t".

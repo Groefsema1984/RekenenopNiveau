@@ -6,9 +6,8 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g3-erbij-eraf": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-20T06:39"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "g3-getallenlijn-20": {
    "status": "todo",
@@ -82,8 +81,8 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g7-metriek": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:46"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "g8-verhoudingstabel": {
    "status": "todo",
@@ -94,9 +93,8 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g8-komma-schuiven": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-20T06:42"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "g8-omtrek-oppervlakte": {
    "status": "approved",
@@ -140,33 +138,28 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t5-katten": {
-   "status": "rendered",
-   "notitie": "lengte 76 s valt buiten 80-125 s voor groep 5",
-   "bijgewerkt": "2026-12-20T06:43"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "t6-persoonsvorm": {
    "status": "todo",
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t6-tegenwoordige-tijd": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-20T06:45"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "t7-kofschip": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-20T06:46"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "t7-voltooid-deelwoord": {
-   "status": "rendered",
-   "notitie": "lengte 80 s valt buiten 80-125 s voor groep 7",
-   "bijgewerkt": "2026-12-20T06:47"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "t8-wordt": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-20T06:48"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "t8-aanhalingstekens": {
    "status": "todo",
@@ -277,9 +270,8 @@
    "notitie": "lengte 72 s valt buiten 80-125 s voor groep 7"
   },
   "n8-geleiders": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-20T06:50"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "gs3-vroeger-nu": {
    "status": "todo",
@@ -372,18 +364,16 @@
    "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e7-he-plays": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T06:57",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "e8-past-ed": {
    "status": "todo",
    "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e8-vragen-do": {
-   "status": "rendered",
-   "notitie": "lengte 76 s valt buiten 80-125 s voor groep 8",
-   "bijgewerkt": "2026-12-20T06:51"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "gs5-tien-tijdvakken": {
    "status": "todo"

@@ -1,0 +1,5 @@
+- [Middel] hele film: "duur 76,4 s" -> Onder de norm van 80-125 s. Voeg een tweede voorbeeld met does toe ("Does he play football?").
+- [Middel] scène 7, quiz: "Met welk woordje begin je de vraag? / opties: hele zinnen" -> De vraag en de keuzes passen niet bij elkaar. Vraag: "Welke vraag is goed?"
+- [Middel] scène 6, stem: "In het Engels begin je altijd met het hulpwoordje." -> Altijd klopt niet: "Are you…?", "Can you…?", "Where do you…?". Schrijf: "Bij een gewoon werkwoord begin je met do of does."
+- [Klein] scène 4, beeld: "Het hoofdwerkwoord blijft heel" -> Dit is vaag. Schrijf: "Het werkwoord krijgt geen s: Does she like…"
+- [Klein] scène 7, antwoord_stem: "Juist!" -> Het kind kan het ook fout hebben gedaan. Schrijf: "Het goede antwoord is: Do you play football?"

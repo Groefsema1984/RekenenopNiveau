@@ -1,0 +1,3 @@
+- [Blokkerend] scène 4, beeld: "Elke enkele persoon krijgt een s achter het werkwoord." -> Klopt niet: I en you zijn ook één persoon en krijgen geen s, en scène 7 zegt dat ook. Schrijf: "Bij he, she en it krijgt het werkwoord een s."
+- [Klein] scène 3, beeld: "Kijk goed naar de ending van het werkwoord." -> Er staat een Engels woord in de Nederlandse uitleg. Schrijf: "Kijk goed naar het eind van het werkwoord."
+- [Klein] scène 9, beeld: "Vergeet de s niet bij één andere persoon." -> Dit is vaag. Schrijf: "Vergeet de s niet bij he, she en it."

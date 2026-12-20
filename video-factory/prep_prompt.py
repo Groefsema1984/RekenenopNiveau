@@ -115,6 +115,7 @@ REGELS
 16. Houd je aan de maximale lengtes in het schema (kop 40 tekens, tekst 110, punten 60, vraag 90, optie 40).
 17. Gaat de quiz over iets wat je moet zien (klok, grafiek, breuk, getallenlijn, groepjes), geef de quizscène dat component, zonder het antwoord erin. Noem in de stem nooit iets wat niet in beeld staat.
 18. In een "vergelijk"-scène staat links (soort "fout") alleen iets wat echt fout is, en rechts (soort "goed") de juiste vorm. Kies quizopties zo dat er precies één goed is: geen twee spellingen of vormen die allebei mogen.
+20. Een open plek in een zin (... in beeld) zeg je in "stem" als "puntje puntje puntje". Een regel moet voor ALLE gevallen kloppen; noem anders de uitzondering. Getallen in "stem" en in beeld zijn hetzelfde getal.
 19. Spelling volgens het Groene Boekje: samenstellingen aan elkaar (vraagzin, klinkerklank). Breuken in beeld als 1/4, in stem als "een vierde". Klokken: de lange wijzer staat "op de drie", zeg niet "drie uur" als je een wijzerstand bedoelt.
 
 KWALITEITSNORMEN VAN OP NIVEAU (dezelfde normen als voor alle vragen in de apps; de film wordt hierop gekeurd)
