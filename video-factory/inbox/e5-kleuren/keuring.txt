@@ -1,0 +1,4 @@
+- [Automatisch] scène 3: zin van 14 woorden (max 12): "Zo zeg je dat in het Engels: {en:red}, {en:blue} en {en:yellow}."
+- [Automatisch] scène 5: zin van 17 woorden (max 12): "In het Engels zeg je voor groen, zwart en wit: {en:green}, {en:black} en {en:white}."
+- [Automatisch] scène 6: zin van 19 woorden (max 12): "Ze lijken een beetje op elkaar qua klank in het Nederlands, maar in het Engels zijn ze heel anders."
+- [Automatisch] scène 3 verklapt het quizantwoord "yellow"; kies een ander voorbeeld voor de quiz

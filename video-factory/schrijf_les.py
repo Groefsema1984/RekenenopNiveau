@@ -118,7 +118,7 @@ def controleer(les: Les, groep: int) -> None:
     if 'quiz' in lay:
         q = les.scenes[lay.index('quiz')]
         ant = (q.antwoord or '').strip().lower()
-        if len(ant) >= 3:
+        if len(ant) >= 3 and ant not in les.titel.lower():  # het onderwerp zelf (word/wordt) mag wel eerder vallen
             for sc in les.scenes[:lay.index('quiz')]:
                 if ant in ' '.join(x for x in (sc.stem, sc.kop, sc.tekst) if x).lower():
                     fouten.append(f'scène {sc.id} verklapt het quizantwoord "{q.antwoord}"; kies een ander voorbeeld voor de quiz')

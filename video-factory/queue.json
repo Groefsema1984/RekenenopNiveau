@@ -270,9 +270,8 @@
    "notitie": "lengte 72 s valt buiten 80-125 s voor groep 7"
   },
   "n8-geleiders": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:42",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "tekst met de hand verbeterd 20-12; opnieuw bouwen"
   },
   "gs3-vroeger-nu": {
    "status": "todo",
@@ -345,31 +344,35 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "e3-groeten": {
-   "status": "todo"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e4-tellen": {
-   "status": "todo"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e5-kleuren": {
-   "status": "todo"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e6-a-an": {
    "status": "todo",
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "e6-to-be": {
-   "status": "todo"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e7-he-plays": {
    "status": "todo"
   },
   "e8-past-ed": {
-   "status": "todo"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e8-vragen-do": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T05:15",
-   "notitie": "lengte 76 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "tekst met de hand verbeterd 20-12; opnieuw bouwen"
   },
   "gs5-tien-tijdvakken": {
    "status": "todo"

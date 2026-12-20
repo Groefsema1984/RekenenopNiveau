@@ -38,7 +38,7 @@
   {
    "id": 3,
    "layout": "stappen",
-   "stem": "Om dit te begrijpen, hak je het woord in klankgroepen: kat en ten.",
+   "stem": "Hak het woord in klankgroepen: kat en ten.",
    "kop": "In klankgroepen",
    "tekst": "Volg de stappen om het woord correct te schrijven.",
    "punten": [
@@ -57,7 +57,7 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.",
+   "stem": "In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.",
    "kop": "De korte klank",
    "tekst": "In kat hoor je een korte a.",
    "sfeer": "licht"

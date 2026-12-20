@@ -36,7 +36,7 @@ const TEKSTEN_LES = [
   "hij fietst",
   "hij fiets",
   "hij fietsen",
-  "Dit heb je geleerd in deze les. Je weet nu hoe je de stam vindt en wanneer je een t extra schrijft.",
+  "Dit heb je geleerd in deze les. Je weet nu hoe je de stam vindt. En je weet wanneer er een t bij komt.",
   "Dit heb je geleerd",
   "De stam vind je door en eraf te halen",
   "Bij ik schrijf je alleen de stam",

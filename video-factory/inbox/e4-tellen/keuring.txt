@@ -1,0 +1,3 @@
+- [Automatisch] scène 2: zin van 11 woorden (max 8): "Luister goed en tel mee vanaf een tot en met drie."
+- [Automatisch] scène 7: zin van 9 woorden (max 8): "Je ziet drie appels, dus dat is {en:three}."
+- [Automatisch] scène 6 verklapt het quizantwoord "three"; kies een ander voorbeeld voor de quiz

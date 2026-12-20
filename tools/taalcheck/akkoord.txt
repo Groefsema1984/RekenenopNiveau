@@ -69,7 +69,9 @@ MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbi
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Yellow | Red. Blue. Yellow.
 MORFOLOGIK_RULE_NL_NL | Zuivelweek | Zuivelweek: yoghurt 2e halve prijs · Geldig t/m zondag · Op = op
+MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Dacht je de achttiende eeuw bij het jaar achttienhonderdtwintig? Dat is een veelgemaakte fout. Vergeet niet om er één bij op te tellen.
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig?
+MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig? Denk even na.
 MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | Ook kinderen werkten in fabrieken, lange dagen. In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.
 MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
 MORFOLOGIK_RULE_NL_NL | an | an apple · an egg
@@ -79,6 +81,7 @@ MORFOLOGIK_RULE_NL_NL | apple | an apple · an egg
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
+MORFOLOGIK_RULE_NL_NL | brother | My brother play tennis.
 MORFOLOGIK_RULE_NL_NL | cst | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
@@ -93,6 +96,7 @@ MORFOLOGIK_RULE_NL_NL | egg | Een veelgemaakte fout is altijd a zeggen. Begint h
 MORFOLOGIK_RULE_NL_NL | egg | an apple · an egg
 MORFOLOGIK_RULE_NL_NL | eight | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | elephant | An elephant.
+MORFOLOGIK_RULE_NL_NL | ending | Kijk goed naar de ending van het werkwoord.
 MORFOLOGIK_RULE_NL_NL | erafsom | Bij een erafsom gaat er iets af. Streep weg wat eraf gaat. Tel wat er overblijft.
 MORFOLOGIK_RULE_NL_NL | erbijsom | Bij een erbijsom komt er iets bij. Tel eerst de eerste groep. Tel dan verder met de tweede groep.
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 0,- inschrijving + € 6,- per bezoek. Tarief B: € 20,- inschrijving + € 1,- per bezoek. Bij hoeveel bezoeken 
@@ -109,7 +113,10 @@ MORFOLOGIK_RULE_NL_NL | honingraat-tegel | Een honingraat-tegel heeft de vorm va
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | it | De regel voor he, she en it
+MORFOLOGIK_RULE_NL_NL | it | Gebruik does bij he, she en it
 MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
+MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 25% naar 30%. Een nieuwssite schrijft over een "stijging van 5%". Noor controleert het.
@@ -159,12 +166,18 @@ MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%).
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%). Oefen met een strook waarop het geheel staat.
 MORFOLOGIK_RULE_NL_NL | reduce | (prefers-reduced-motion: reduce)
+MORFOLOGIK_RULE_NL_NL | rondstromende | Het rondstromende bloed is erg belangrijk. Het brengt zuurstof en voedingsstoffen naar alle delen van je lichaam.
 MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Lars rekent de prijs zonder btw uit.
 MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Wat is de prijs zonder btw?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | seven | Six, seven, eight, nine, ten.
+MORFOLOGIK_RULE_NL_NL | she | De regel voor he, she en it
+MORFOLOGIK_RULE_NL_NL | she | Gebruik does bij he, she en it
 MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.
 MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | swims | Het juiste antwoord is swims. Mijn zusje is een zij, dus krijgt het werkwoord een s.
+MORFOLOGIK_RULE_NL_NL | the | My sister ... in the pool.
+MORFOLOGIK_RULE_NL_NL | they | Gebruik do bij I, you, we en they
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Kijk. Twee plakken, vier staven en drie losse blokjes. Twee honderdtallen is tweehonderd. Vier tientallen is veertig. Drie eenheden is drie. Samen is dat tweeho
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Samen is dat tweehonderddrieënveertig.
@@ -172,6 +185,8 @@ MORFOLOGIK_RULE_NL_NL | two | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d
 MORFOLOGIK_RULE_NL_NL | you | Do you like pizza?
 MORFOLOGIK_RULE_NL_NL | you | Do you play …?
+MORFOLOGIK_RULE_NL_NL | you | Gebruik do bij I, you, we en they
+MORFOLOGIK_RULE_NL_NL | you | Like you pizza?
 MORFOLOGIK_RULE_NL_NL | you | he is · she is · you are
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
@@ -189,6 +204,7 @@ MORFOLOGIK_RULE_NL_NL | √oppervlakte | Bij een vierkant is zijde × zijde = op
 NL_CHECKCASE_ALGEMENE_VOORWAARDEN | Algemene voorwaarden | Privacyverklaring · Algemene voorwaarden
 NL_SIMPLE_REPLACE_CONFIG | config | Nog niet ingesteld (config.js).
 NL_SIMPLE_REPLACE_DT | dt | Let op bij een zin als: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
+NL_SIMPLE_REPLACE_EEN_DE | een de | Hoi! Vandaag leer je wat een voedselketen is. In de natuur eet de een de ander op om te overleven.
 NL_SIMPLE_REPLACE_HIJ_VIND | hij vind | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Hoi! Vandaag leer je wanneer je word schrijft, en wanneer wordt.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
@@ -222,6 +238,7 @@ T | t | Dan schrijf je geen t
 T | t | De hoeveelheid medicijn in je bloed is M = 200 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 6 uur? Rond af op 1 decimaal.
 T | t | De hoeveelheid medicijn in je bloed is M = 400 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 7 uur? Rond af op 1 decimaal.
 T | t | Dit heb je geleerd in deze les. Je weet nu hoe je de stam vindt en wanneer je een t extra schrijft.
+T | t | Dit heb je geleerd in deze les. Je weet nu hoe je de stam vindt. En je weet wanneer er een t bij komt.
 T | t | Een hoed. Schrijf je hoed met een d of met een t? Denk even na.
 T | t | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 T | t | Een veelgemaakte fout is schrijven wat je hoort. Aan het eind van geleerd hoor je een t, maar je schrijft een d.
@@ -244,6 +261,7 @@ T | t | Hoor je een d of t
 T | t | Hoor je een d of t in het lange woord
 T | t | Houdt! De stam is houd. Bij mijn moeder komt er een t bij: houdt.
 T | t | Ik word schrijf je zonder t
+T | t | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je twee t's.
 T | t | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 T | t | Je wijsvingers doen er twee: links de r en de t, rechts de u en de y.

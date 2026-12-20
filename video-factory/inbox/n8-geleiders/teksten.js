@@ -21,7 +21,7 @@ const TEKSTEN_LES = [
   "Hout, plastic en glas zijn hard, maar isoleren juist.",
   "Alleen metalen zoals koper, ijzer en zilver geleiden.",
   "Nu jij. Een lepel van metaal of een liniaal van plastic. Bij welke gaat het lampje branden? Denk even na.",
-  "Bij wel an het lampje branden?",
+  "Bij welk voorwerp gaat het lampje branden?",
   "Lepel van metaal",
   "Bij de lepel van metaal brandt het lampje wel, omdat metaal een geleider is.",
   "Lepel van metaal",

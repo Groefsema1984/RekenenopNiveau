@@ -73,7 +73,7 @@
    "id": 7,
    "layout": "quiz",
    "stem": "Nu jij. Een lepel van metaal of een liniaal van plastic. Bij welke gaat het lampje branden? Denk even na.",
-   "vraag": "Bij wel an het lampje branden?",
+   "vraag": "Bij welk voorwerp gaat het lampje branden?",
    "opties": [
     "Lepel van metaal",
     "Liniaal van plastic"

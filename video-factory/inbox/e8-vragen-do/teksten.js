@@ -5,7 +5,7 @@ const TEKSTEN_LES = [
   "Vragen maken",
   "Leer hoe je een vraag bouwt in het Engels.",
   "In het Nederlands zet je het werkwoord vooraan. Bijvoorbeeld: Vind je pizza lekker? In het Engels doe je dat anders.",
-  "Nederlands vs Engels",
+  "Nederlands en Engels",
   "In het Nederlands zet je het werkwoord vooraan.",
   "In het Engels begin je met een hulpwoordje. Luister maar goed naar dit voorbeeld.",
   "Het hulpwoord",

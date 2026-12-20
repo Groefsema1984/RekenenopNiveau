@@ -16,7 +16,7 @@ const TEKSTEN_LES = [
   "Elke enkele persoon krijgt een s achter het werkwoord.",
   "Zo kies je de juiste vorm in een zin. Volg deze stappen.",
   "Stappenplan werkwoorden",
-  "Kzoek het onderwerp in de zin.",
+  "Zoek het onderwerp in de zin.",
   "Kijk of het gaat om hij, zij of het.",
   "Voeg wel of geen s toe aan het werkwoord.",
   "Een veelgemaakte fout is de s vergeten bij hij en zij. Kijk maar naar dit voorbeeld.",
