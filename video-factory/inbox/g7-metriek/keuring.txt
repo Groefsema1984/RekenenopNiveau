@@ -1,3 +1,4 @@
-- [Middel] titel + samenvatting: "Het metriek stelsel" -> Dit is een taalfout. Schrijf: "Het metrieke stelsel" (het stelsel, dus bijvoeglijk naamwoord met -e).
-- [Middel] scène 2-4, beeld: "Dit is de maatjestrap. / Elke trede naar beneden…" -> Er staat geen trap in beeld, alleen een rij woorden. Teken de trap met km…mm en een pijl ×10 per trede.
-- [Middel] hele film: "duur 74,3 s" -> Onder de norm van 80 s. Voeg een voorbeeld omhoog toe (bijvoorbeeld 300 cm = 3 m).
+- [Middel] scène 2-4, stem vs beeld: "Van boven naar beneden zie je… / Elke trede naar beneden" -> In beeld staat nog steeds geen trap, alleen de rij "km - hm - dam - m - dm - cm - mm" op één regel. Teken een trap, of zeg "van links naar rechts" en "elke stap naar rechts".
+- [Middel] scène 6 + 8: "2 km = 2000 m / Hoeveel meter is vier kilometer?" -> De quiz is hetzelfde soort som als het voorbeeld net ervoor (km → m), dus het antwoord is bijna verklapt. Vraag iets anders, bijvoorbeeld "Hoeveel centimeter is 5 meter?" of "2500 m = … km".
+- [Klein] scène 8, opties: "40000 meter" -> Schrijf getallen van vijf cijfers met een punt: 40.000 meter (en eventueel 4.000).
+- [Klein] scène 7, stem: "Mensen denken soms dat vier meter gelijk is aan vier centimeter." -> Dit is een zwak misverstand. De echte fout is ÷ in plaats van × (4 m = 0,04 cm). Mag zo.

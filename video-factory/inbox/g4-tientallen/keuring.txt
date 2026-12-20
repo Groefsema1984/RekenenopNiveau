@@ -1,2 +1,2 @@
-- [Middel] scène 6, stem: "Maar je schrijft eerst de drie en dan pas de vier." -> 11 woorden (norm groep 4: 8). Ook boven 8: scène 7 antwoord (9), scène 8 (9).
-- [Klein] scène 2, stem: "Zo een staaf noem je een tiental." -> "Zo'n staaf" (spreektaal "zo een" klinkt stijf).
+- [Middel] scène 2 + 4, stem vs beeld: "Dit is een staaf. / Kijk naar deze staven en blokjes." -> In beeld staan een rij van 10 bolletjes (scène 2) en alleen tekstvakjes (scène 4). Er zijn geen staven. Teken 3 staven en 4 blokjes, of pas de stem aan.
+- [Klein] scène 1: "(geen ondertitel)" -> Mag zo.

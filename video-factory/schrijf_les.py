@@ -145,6 +145,8 @@ def herstel(ruw: str) -> str:
             sc.pop('component')
         if sc.get('beeld_prompt'):
             sc['beeld_prompt'] = None
+        if isinstance(sc.get('vraag'), str):  # "Denk even na." hoort in de stem, niet in beeld
+            sc['vraag'] = re.sub(r'\s*Denk even na\.?\s*$', '', sc['vraag']).strip()
         for k in ('stem', 'antwoord_stem'):
             if isinstance(sc.get(k), str):
                 sc[k] = re.sub(r'(?<!puntje )\b(puntje puntje)\b(?! puntje)', lambda m: m.group(1) + ' puntje', sc[k], flags=re.I)
@@ -159,6 +161,8 @@ Controleer vooral:
 3. "vergelijk": links staat echt iets fouts, rechts het goede; geen bestaand goed woord als fout.
 4. Uitleg volledig en begrijpelijk voor groep {groep}; stem en beeld zeggen hetzelfde (een getal in stem = hetzelfde getal in beeld).
 5. Spelling en taal (Groene Boekje), "puntje puntje puntje" voor een open plek.
+6. Beeld: noemt de stem iets wat je moet zien (een trap, staven, appels, een klok, een kaart), dan moet de component van die scène dat ook echt laten zien. Anders afkeuren.
+7. De quizvraag gebruikt een ander voorbeeld dan de uitleg (niet bijna dezelfde som).
 NORMEN:
 {normen}
 

@@ -2,28 +2,26 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "g3-splitsen": {
-   "status": "taal",
-   "notitie": "1 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"",
-   "bijgewerkt": "2026-12-20T10:09"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 3 niet groen (middel): Gemini verbetert poging.json"
   },
   "g3-erbij-eraf": {
    "status": "todo",
    "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "g3-getallenlijn-20": {
-   "status": "taal",
-   "notitie": "5 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"Vooruittellen\"; MORFOLOGIK_RULE_NL_NL \"Vooruittellen\"; MORFOLOGIK_RULE_NL_NL \"Vooruittellen\"; MORFOLOGIK_RULE_NL_NL \"Vooruittellen\"",
+   "status": "approved",
+   "notitie": "keuring 16 ronde 3 groen 20-12",
    "bijgewerkt": "2026-12-20T10:09"
   },
   "g3-over-tien": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "approved",
+   "notitie": "keuring 16 ronde 3 groen 20-12",
    "bijgewerkt": "2026-12-20T10:03"
   },
   "g4-tientallen": {
-   "status": "rendered",
-   "notitie": "lengte 92 s valt buiten 55-90 s voor groep 4",
-   "bijgewerkt": "2026-12-20T10:05"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 3 niet groen (middel): Gemini verbetert poging.json"
   },
   "g4-plus-tot-100": {
    "status": "todo",
@@ -81,14 +79,13 @@
    "notitie": "keuring 16 groen 20-12"
   },
   "g7-delen-happen": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "approved",
+   "notitie": "keuring 16 ronde 3 groen 20-12",
    "bijgewerkt": "2026-12-20T10:07"
   },
   "g7-metriek": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-20T10:08"
+   "status": "todo",
+   "notitie": "keuring 16 ronde 3 niet groen (middel): Gemini verbetert poging.json"
   },
   "g8-verhoudingstabel": {
    "status": "todo",
