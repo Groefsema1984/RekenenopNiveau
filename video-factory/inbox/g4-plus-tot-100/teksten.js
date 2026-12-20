@@ -21,7 +21,7 @@ const TEKSTEN_LES = [
   "Spring nog 5 erbij",
   "Kijk goed naar de tientallen en eenheden.",
   "Let op",
-  "Haal tientallen en eenheden niet door de war.",
+  "Haal tientallen en eenheden niet door elkaar.",
   "De twee betekent twee eenheden: twee.",
   "De twee betekent twee tientallen: twintig.",
   "Nu jij! Zesenveertig plus dertig. Spring telkens tien verder.",

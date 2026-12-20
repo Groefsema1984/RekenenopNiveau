@@ -127,33 +127,58 @@ def controleer(les: Les, groep: int) -> None:
         raise ValueError('Automatische keuring:\n' + '\n'.join(fouten[:15]))
 
 
+def herstel(ruw: str) -> str:
+    """Kleine, veilige reparaties vóór de validatie: komma's te veel, stappen zonder punten, te veel rondjes."""
+    ruw = re.sub(r'^```(?:json)?\s*|\s*```$', '', ruw.strip())
+    ruw = re.sub(r',(\s*[}\]])', r'\1', ruw)
+    try:
+        j = json.loads(ruw)
+    except json.JSONDecodeError:
+        return ruw
+    for sc in j.get('scenes', []) if isinstance(j, dict) else []:
+        if not isinstance(sc, dict):
+            continue
+        if sc.get('layout') == 'stappen' and not sc.get('punten'):
+            sc['layout'] = 'uitleg'
+        c = sc.get('component')
+        if isinstance(c, dict) and c.get('type') == 'groepjes' and sum(x for x in c.get('groepen', []) if isinstance(x, int)) > 20:
+            sc.pop('component')
+        if sc.get('beeld_prompt'):
+            sc['beeld_prompt'] = None
+    return json.dumps(j, ensure_ascii=False)
+
+
 def schrijf(slug: str) -> str:
+    groep = pp.film(slug)['groep']
+    # minimale gesproken lengte: groep 3-4 ~55 s, groep 5-8 ~80 s (Aoede ~13,7 tekens/s, plus ~20 s pauzes en slot)
+    min_tekens = 480 if groep <= 4 else 830
+    d = VF / 'inbox' / slug
+    d.mkdir(parents=True, exist_ok=True)
+    poging = d / 'poging.json'
     basis = prompt(slug, auto=True)
-    m = re.search(r'ongeveer (\d+) tot (\d+) tekens', basis)
-    min_tekens = int(int(m.group(1)) * 0.92) if m else 0
     tekst, fout = basis, ''
+    if poging.exists():  # vorige nacht bijna goed: verder verbeteren in plaats van opnieuw beginnen
+        tekst = basis + '\n\nJe vorige versie (nog niet goed genoeg) staat hieronder. Verbeter DIE versie; houd wat goed is.\n' + poging.read_text('utf-8')
     for ronde in range(4):
-        ruw = vraag(tekst)
-        ruw = re.sub(r'^```(?:json)?\s*|\s*```$', '', ruw.strip())
+        ruw = herstel(vraag(tekst))
         try:
             les = Les.model_validate_json(ruw)
             if les.slug != slug:
                 raise ValueError(f'slug moet "{slug}" zijn')
-            if any(s.beeld_prompt for s in les.scenes):
-                les = Les.model_validate({**json.loads(les.model_dump_json()),
-                                          'scenes': [{**s.model_dump(), 'beeld_prompt': None} for s in les.scenes]})
+            controleer(les, groep)
             totaal = sum(len(x.stem) + len(x.antwoord_stem or '') for x in les.scenes)
-            controleer(les, pp.film(slug)['groep'])
             if totaal < min_tekens:
-                raise ValueError(f'te kort: samen {totaal} tekens in "stem", minimaal {min_tekens}. Voeg uitleg of een extra voorbeeld toe.')
-            d = VF / 'inbox' / slug
-            d.mkdir(parents=True, exist_ok=True)
+                raise ValueError(f'te kort: samen {totaal} tekens in alle "stem"-velden, minimaal {min_tekens}. '
+                                 f'Voeg een of twee scènes toe met een extra voorbeeld of uitleg (korte zinnen).')
             (d / 'lesson.json').write_text(json.dumps(json.loads(les.model_dump_json(exclude_none=True)), ensure_ascii=False, indent=1) + '\n', 'utf-8')
-            tekens = sum(len(s.stem) + len(s.antwoord_stem or '') for s in les.scenes)
-            return f'les {slug}: {len(les.scenes)} scènes, {tekens} tekens stem (ronde {ronde + 1})'
-        except Exception as e:  # terug naar Gemini met de fout
+            poging.unlink(missing_ok=True)
+            return f'les {slug}: {len(les.scenes)} scènes, {totaal} tekens stem (ronde {ronde + 1})'
+        except Exception as e:  # terug naar Gemini met de fout én de vorige versie, zodat hij gericht verbetert
             fout = str(e)[:1500]
-            tekst = basis + f'\n\nJe vorige antwoord klopte niet met het schema of de regels:\n{fout}\nGeef de verbeterde JSON, en alleen de JSON.'
+            if ruw.lstrip().startswith('{'):
+                poging.write_text(ruw, 'utf-8')
+            tekst = (basis + f'\n\nJe vorige versie:\n{ruw[:9000]}\n\nDie klopte nog niet:\n{fout}\n'
+                     'Verbeter alleen wat niet klopt en geef de volledige verbeterde JSON, en alleen de JSON.')
     raise bv.Fout(f'lesson.json bleef ongeldig na 4 rondes: {fout[:300]}')
 
 

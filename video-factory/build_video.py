@@ -71,7 +71,8 @@ def zinnen(tekst: str) -> list[tuple[str, str]]:
                     z = z[knip + 1:].strip()
                 if z:
                     delen.append(('nl', z))
-    return delen
+    # losse leestekens (bijv. de punt na {en:...}) worden niet apart voorgelezen
+    return [(t, z) for t, z in delen if re.search(r'\w', z)]
 
 
 def stem_mp3(zin: str, taal: str) -> pathlib.Path:

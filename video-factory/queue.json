@@ -23,9 +23,8 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g4-plus-tot-100": {
-   "status": "taal",
-   "notitie": "2 taalmeldingen: DOOR_DE_WAR \"door de war\"; NL_SIMPLE_REPLACE_TWEE_EENHEDEN \"twee eenheden\"",
-   "bijgewerkt": "2026-12-20T06:52"
+   "status": "todo",
+   "notitie": "tekst met de hand verbeterd 20-12 (door elkaar); opnieuw bouwen"
   },
   "g4-keer": {
    "status": "todo",
@@ -373,7 +372,9 @@
    "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e7-he-plays": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T06:57",
+   "notitie": ""
   },
   "e8-past-ed": {
    "status": "todo",
