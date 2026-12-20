@@ -47,13 +47,13 @@
   {
    "id": 4,
    "layout": "stappen",
-   "stem": "Bij hij, zij, het en jij schrijf je stam plus t. Je telt er dus een t bij op aan het einde.",
+   "stem": "Bij hij, zij en het schrijf je stam plus t. Ook bij jij, als jij vóór het werkwoord staat.",
    "kop": "Hij, zij, het en jij",
-   "tekst": "Voeg een t toe bij deze woorden.",
+   "tekst": "Zet een t achter de stam.",
    "punten": [
     "Neem de stam van het werkwoord",
-    "Zit er een t aan vast? Soms hoor je het al",
-    "Schrijf stam plus t"
+    "Kijk wie het doet",
+    "Hij, zij, het of jij ervoor: stam plus t"
    ],
    "sfeer": "licht"
   },
@@ -62,7 +62,7 @@
    "layout": "uitleg",
    "stem": "Hier zie je een voorbeeld met het werkwoord werken. Bij hij, zij of het schrijf je er een t achter. Hij werkt.",
    "kop": "Voorbeeld",
-   "tekst": "Hij werkt aan zijntaak.",
+   "tekst": "Hij werkt aan zijn taak.",
    "component": {
     "type": "woorden",
     "zin": "hij werkt",
@@ -78,12 +78,12 @@
   {
    "id": 6,
    "layout": "vergelijk",
-   "stem": "Let goed op als het woord jij achter het werkwoord staat. Dan komt er namelijk geen t bij te staan.",
+   "stem": "Let goed op als het woord jij achter het werkwoord staat. Dan komt er geen t achter de stam.",
    "kop": "Let op!",
-   "tekst": "Staat jij achter het werkwoord? Geen t!",
+   "tekst": "Staat het woord jij achter het werkwoord? Geen t!",
    "links": {
     "kop": "Fout",
-    "tekst": "Werk jijst thuis?",
+    "tekst": "Werkt jij thuis?",
     "soort": "fout"
    },
    "rechts": {
@@ -115,7 +115,7 @@
    "punten": [
     "De stam vind je door en eraf te halen",
     "Bij ik schrijf je alleen de stam",
-    "Bij hij, zij, het en jij schrijf je stam plus t"
+    "Bij hij, zij en het: stam plus t"
    ],
    "sfeer": "licht"
   }

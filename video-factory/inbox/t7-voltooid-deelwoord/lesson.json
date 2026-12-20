@@ -36,7 +36,7 @@
     "Bepaal de stam van het werkwoord",
     "Kijk naar de laatste letter van de stam",
     "Zit deze letter in 't kofschip?",
-    "Ja is een t, nee is een d"
+    "Ja: een t. Nee: een d."
    ],
    "component": {
     "type": "keten",

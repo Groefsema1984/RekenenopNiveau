@@ -14,7 +14,7 @@ const TEKSTEN_LES = [
   "Bepaal de stam van het werkwoord",
   "Kijk naar de laatste letter van de stam",
   "Zit deze letter in 't kofschip?",
-  "Ja is een t, nee is een d",
+  "Ja: een t. Nee: een d.",
   "De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.",
   "Voorbeeld werkt",
   "De stam werk eindigt op k. Dat zit in 't kofschip.",

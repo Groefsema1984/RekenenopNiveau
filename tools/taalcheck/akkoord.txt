@@ -8,11 +8,15 @@ AN | an | Een veelgemaakte fout is altijd a zeggen. Begint het woord met een kli
 AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woordje an gebruikt.
 AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
 BETEKENT_HEEFT | is vindt | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
+BETEKENT_HEEFT | wordt schrijft | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
+DE_LEESTEKEN | de. | Ontdek het verschil tussen werkwoorden met te en de.
+DE_LEESTEKEN | de. | Zit de medeklinker niet in 't kofschip? Dan schrijf je de.
 DE_LEESTEKEN | de: | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te, en wanneer de?
 DE_ONVERWACHT | de? | Nu jij! Gisteren ... ik naar school. Het werkwoord is fietsen. Schrijf je te of de?
 DUBBEL_WOORD | Rekenen Rekenen | Rekenen Rekenen op Niveau
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
+DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,- en je krijgt 35% korting. Sem rekent de nieuwe prijs uit.
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Black Friday krijg je 35% korting. Wat betaal je?
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
@@ -58,6 +62,7 @@ MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
 MORFOLOGIK_RULE_NL_NL | Sendinblue | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
 MORFOLOGIK_RULE_NL_NL | Supabase | Supabase (database en inloggen), servers in Dublin, Ierland (EU). Verwerkersovereenkomst afgesloten.
 MORFOLOGIK_RULE_NL_NL | Tel- | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | Tweehonderddrieënveertig | Kijk naar de getallenlijn. Tweehonderddrieënveertig ligt tussen tweehonderd en driehonderd. Omdat er vier tientallen zijn, ligt het vlak bij tweehonderdveertig.
 MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
@@ -92,6 +97,7 @@ MORFOLOGIK_RULE_NL_NL | erafsom | Bij een erafsom gaat er iets af. Streep weg wa
 MORFOLOGIK_RULE_NL_NL | erbijsom | Bij een erbijsom komt er iets bij. Tel eerst de eerste groep. Tel dan verder met de tweede groep.
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 0,- inschrijving + € 6,- per bezoek. Tarief B: € 20,- inschrijving + € 1,- per bezoek. Bij hoeveel bezoeken 
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 5,- inschrijving + € 5,- per bezoek. Tarief B: € 11,- inschrijving + € 3,- per bezoek. Bij hoeveel bezoeken 
+MORFOLOGIK_RULE_NL_NL | fietsde | Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | friend | He is my friend.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
@@ -103,26 +109,44 @@ MORFOLOGIK_RULE_NL_NL | honingraat-tegel | Een honingraat-tegel heeft de vorm va
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
+MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 25% naar 30%. Een nieuwssite schrijft over een "stijging van 5%". Noor controleert het.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 20% naar 30%. Met hoeveel procentpunt is het gestegen?
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 25% naar 30%. Met hoeveel procent is het gestegen? Rond af op 1 decimaal.
+MORFOLOGIK_RULE_NL_NL | maatjestrap | De maatjestrap
 MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Kilometer, hectometer, decameter, meter, decimeter, centimeter, millimeter.
+MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Van boven naar beneden zie je kilometer, hectometer, decameter, meter, decimeter, centimeter en millimeter.
 MORFOLOGIK_RULE_NL_NL | my | He is my friend.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Een veelgemaakte fout is denken dat de Deltawerken voor de oorlog zijn gebouwd. Ze kwamen na de watersnood van negentienhonderddrieënvijftig.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | In negentienhonderddrieënvijftig was de watersnood. Daarna werden de Deltawerken gebouwd om Nederland te beschermen tegen de zee.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Om Nederland te beschermen tegen de zee! Dat was na de watersnood van negentienhonderddrieënvijftig.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Voorbeeld: in negentienhonderddrieënvijftig braken de dijken door een zware storm en heel hoog water. Dat is de oorzaak.
 MORFOLOGIK_RULE_NL_NL | ng | Hoi! Vandaag leer je woorden met ng en nk.
+MORFOLOGIK_RULE_NL_NL | ng | Hoor je geen k? Dan schrijf je ng.
+MORFOLOGIK_RULE_NL_NL | ng | Je schrijft slang met ng omdat je geen k hoort.
+MORFOLOGIK_RULE_NL_NL | ng | Kijk maar eens naar dit woord. Luister: ring. Aan het eind hoor je geen k. Je schrijft ng.
+MORFOLOGIK_RULE_NL_NL | ng | Klank van ng
+MORFOLOGIK_RULE_NL_NL | ng | Leer hoe je woorden met ng en nk schrijft.
 MORFOLOGIK_RULE_NL_NL | ng | Luister: ring. Aan het eind hoor je geen k. Je schrijft ng.
 MORFOLOGIK_RULE_NL_NL | ng | Met ng! In slang hoor je aan het eind geen k.
+MORFOLOGIK_RULE_NL_NL | ng | Nu doe je het samen met mij. Een slang. Luister: slang. Schrijf je ng of nk?
 MORFOLOGIK_RULE_NL_NL | ng | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
 MORFOLOGIK_RULE_NL_NL | ng | ng en nk
 MORFOLOGIK_RULE_NL_NL | ng | ng of nk
 MORFOLOGIK_RULE_NL_NL | nine | Six, seven, eight, nine, ten.
+MORFOLOGIK_RULE_NL_NL | nk | Het antwoord is prik. Bij prik hoor je een k aan het eind, dus schrijf je nk.
 MORFOLOGIK_RULE_NL_NL | nk | Hoi! Vandaag leer je woorden met ng en nk.
+MORFOLOGIK_RULE_NL_NL | nk | Hoor je de k? Dan schrijf je nk.
+MORFOLOGIK_RULE_NL_NL | nk | Hoor je wel een k? Dan schrijf je nk.
+MORFOLOGIK_RULE_NL_NL | nk | Kijk naar dit voorbeeld. Luister: bank. Aan het eind hoor je wel een k. Je schrijft nk.
+MORFOLOGIK_RULE_NL_NL | nk | Klank van nk
+MORFOLOGIK_RULE_NL_NL | nk | Leer hoe je woorden met ng en nk schrijft.
 MORFOLOGIK_RULE_NL_NL | nk | Luister: bank. Aan het eind hoor je wel een k. Je schrijft nk.
+MORFOLOGIK_RULE_NL_NL | nk | Nu doe je het samen met mij. Een slang. Luister: slang. Schrijf je ng of nk?
 MORFOLOGIK_RULE_NL_NL | nk | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | nk | Welk woord schrijf je met nk?
 MORFOLOGIK_RULE_NL_NL | nk | Zeg het woord langzaam. Hoor je de k? Dan schrijf je nk.
 MORFOLOGIK_RULE_NL_NL | nk | ng en nk
 MORFOLOGIK_RULE_NL_NL | nk | ng of nk
@@ -142,6 +166,7 @@ MORFOLOGIK_RULE_NL_NL | seven | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.
 MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four, five.
+MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Kijk. Twee plakken, vier staven en drie losse blokjes. Twee honderdtallen is tweehonderd. Vier tientallen is veertig. Drie eenheden is drie. Samen is dat tweeho
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Samen is dat tweehonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d
@@ -150,6 +175,7 @@ MORFOLOGIK_RULE_NL_NL | you | Do you play …?
 MORFOLOGIK_RULE_NL_NL | you | he is · she is · you are
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
+MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Als laatste de honderdtallen. Drie plus twee plus de één die je onthouden hebt is zes. Schrijf de zes op. Het antwoord is zeshonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Veel mensen kochten er een deeltje van. Zo betaalden ze samen de dure schepen.
@@ -165,7 +191,9 @@ NL_SIMPLE_REPLACE_CONFIG | config | Nog niet ingesteld (config.js).
 NL_SIMPLE_REPLACE_DT | dt | Let op bij een zin als: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
 NL_SIMPLE_REPLACE_HIJ_VIND | hij vind | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Hoi! Vandaag leer je wanneer je word schrijft, en wanneer wordt.
+NL_SIMPLE_REPLACE_JE_WORD | je word | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! ... jij morgen twaalf? Schrijf je word of wordt?
+NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! Puntje puntje jij morgen elf jaar? Schrijf je word of wordt? Denk even na.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,2 vermenigvuldigen.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,5 vermenigvuldigen.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 2 vermenigvuldigen.
@@ -181,48 +209,95 @@ NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u 
 STAM_DING | zonder ding | Jou gebruik je zonder ding erachter. Ik zie jou. Dit cadeau is voor jou.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+STAM_ZONDER_IK | stam speel | De stam speel eindigt op l. Dat zit niet in 't kofschip.
+T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is de stam plus t.
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is stam plus t.
 T | t | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
+T | t | Bij hij, zij en het: stam plus t
 T | t | Bij hij, zij, het en jij schrijf je stam plus t: hij werkt.
 T | t | Bij jij ook: jij wordt. Maar staat jij achter het werkwoord? Dan geen t: word jij ook groot?
+T | t | Bij jij schrijf je ook een t: jij wordt.
+T | t | Bij jij schrijf je ook een t: jij wordt. Maar let op de volgorde in de zin.
+T | t | Dan schrijf je geen t
 T | t | De hoeveelheid medicijn in je bloed is M = 200 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 6 uur? Rond af op 1 decimaal.
 T | t | De hoeveelheid medicijn in je bloed is M = 400 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 7 uur? Rond af op 1 decimaal.
+T | t | Dit heb je geleerd in deze les. Je weet nu hoe je de stam vindt en wanneer je een t extra schrijft.
+T | t | Een hoed. Schrijf je hoed met een d of met een t? Denk even na.
 T | t | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 T | t | Een veelgemaakte fout is schrijven wat je hoort. Aan het eind van geleerd hoor je een t, maar je schrijft een d.
+T | t | Een voltooid deelwoord eindigt op een t of een d
+T | t | Eindigt het op een t of een d? Gebruik 't kofschip.
 T | t | Eindigt het op een t of een d? Gebruik weer 't kofschip.
 T | t | Het aantal bacteriën is B = 50 × 1,2t, met t in uren. Hoeveel bacteriën zijn er na 4 uur? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 200 × 2t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 500 × 1,5t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 800 × 1,5t, met t in dagen. Hoeveel views zijn het na 6 dagen? Rond af op een heel getal.
+T | t | Het antwoord is word, zonder t. Jij staat hier achter het werkwoord, dus komt er geen t bij.
+T | t | Het goede antwoord is hij fietst. De stam is fiets. Omdat het om hij gaat, komt er een t bij.
+T | t | Hier zie je een voorbeeld met het werkwoord werken. Bij hij, zij of het schrijf je er een t achter. Hij werkt.
 T | t | Hij fietst! De stam is fiets. Bij hij komt er een t bij.
 T | t | Hij vindt: d plus t
+T | t | Hij wordt is stam plus t
+T | t | Hij, zij, het of jij ervoor: stam plus t
+T | t | Hond klinkt als een t aan het eind, maar schrijf je met een d.
+T | t | Hoor je een d of t
+T | t | Hoor je een d of t in het lange woord
 T | t | Houdt! De stam is houd. Bij mijn moeder komt er een t bij: houdt.
+T | t | Ik word schrijf je zonder t
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je twee t's.
+T | t | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 T | t | Je wijsvingers doen er twee: links de r en de t, rechts de u en de y.
+T | t | Jij achter het werkwoord geeft geen t
+T | t | Let goed op als het woord jij achter het werkwoord staat. Dan komt er geen t achter de stam.
 T | t | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord langer.
 T | t | Nu jij! Ik heb veel ... Het werkwoord is leren. Eindigt het op een t of een d?
+T | t | Nu jij! Ik heb veel geleerd. Het werkwoord is leren. Eindigt het op een t of een d? Denk even na.
 T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). Laat leerlingen eerst schatten hoe groot de uitkomst wordt.
+T | t | Schrijf je hoed met een d of een t?
+T | t | Soms twijfel je of je een d of een t moet schrijven aan het eind van een woord.
+T | t | Staat het woord jij achter het werkwoord? Geen t!
 T | t | Stam en stam plus t
+T | t | Twijfel je over d of t?
 T | t | Word! Jij staat achter het werkwoord. Dan komt er geen t bij.
+T | t | Zet een t achter de stam.
+T | t | Zo hoor je meteen of het een d of een t moet zijn.
 T | t | d of t aan het eind
+T | t | hoed met een t
+T | t | houten dus hout met een t
 T | t | je hoort een t, je schrijft: geleerd
 T | t | woorden met d of t
 T2 | 't | De stam is verbrand. De d staat niet in 't kofschip, dus komt er de achter. Verbrand plus de is verbrandde.
 T2 | 't | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+T2 | 't | De stam speel eindigt op l. Dat zit niet in 't kofschip.
 T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dan schrijf je te: werkte.
 T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.
+T2 | 't | De stam werk eindigt op k. Dat zit in 't kofschip.
+T2 | 't | Eindigt het op een t of een d? Gebruik 't kofschip.
 T2 | 't | Eindigt het op een t of een d? Gebruik weer 't kofschip.
+T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip, dus schrijf je te.
 T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip.
+T2 | 't | Geleerd schrijf je met een d. De stam leer eindigt op een r, en die zit niet in 't kofschip.
 T2 | 't | Geleerd, met een d! De stam leer eindigt op een r. Die zit niet in 't kofschip.
+T2 | 't | Je weet nu hoe je de verleden tijd schrijft met behulp van 't kofschip.
 T2 | 't | Kijk naar de laatste letter van de stam. Gebruik daarvoor het woord 't kofschip.
+T2 | 't | Kijk of deze letter in 't kofschip zit
+T2 | 't | Pas de regel van 't kofschip toe
 T2 | 't | Verleden tijd met 't kofschip
+T2 | 't | Zit de medeklinker in 't kofschip? Dan schrijf je te.
+T2 | 't | Zit de medeklinker niet in 't kofschip? Dan schrijf je de.
+T2 | 't | Zit deze letter in 't kofschip, dan schrijf je te
+T2 | 't | Zit deze letter in 't kofschip?
 U | U | Meteen stoppen en geld terug (herroepen, kan tot en met 3) 3 U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan dir
 VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
 VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 605 seconden | Stel: je komt bij deze opgave op 605 seconden. Welke denkfout heb je dan gemaakt?
 VINDT_IK | Staat | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
+VINDT_IK | Werkt | Werkt jij thuis?
+WORD_ZONDER_IK | word | Het antwoord is word, zonder t. Jij staat hier achter het werkwoord, dus komt er geen t bij.
+WORD_ZONDER_IK | word | Het werkwoord is worden. De stam is word.
+WORD_ZONDER_IK | word | Het werkwoord is worden. De stam is word. Bij ik schrijf je altijd de stam: ik word.
 WORD_ZONDER_IK | word | Het werkwoord is worden. De stam is word. Bij ik schrijf je de stam: ik word.
 WORD_ZONDER_IK | word | word of wordt
 XXX_DING | OUDE prijs | De nieuwe prijs is een percentage van de OUDE prijs. Bij 20% korting is de nieuwe prijs 80%. Reken via 1% terug naar 100%.

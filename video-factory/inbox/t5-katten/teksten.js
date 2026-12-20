@@ -14,7 +14,7 @@ const TEKSTEN_LES = [
   "Volg de stappen om het woord correct te schrijven.",
   "Hak het woord in klankgroepen",
   "Luister naar de klank",
-  "In het woord kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je na een korte klank twee t's.",
+  "In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.",
   "De korte klank",
   "In kat hoor je een korte a.",
   "Zo is het ook bij andere woorden. Denk aan bal en ballen, en aan pop en poppen.",

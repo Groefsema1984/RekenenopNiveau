@@ -7,7 +7,7 @@
   {
    "id": 1,
    "layout": "titel",
-   "stem": "Hoi! Vandaag leer je wanneer je word schrijf, en wanneer wordt.",
+   "stem": "Hoi! Vandaag leer je wanneer je word schrijft, en wanneer wordt.",
    "kop": "Word of wordt",
    "sfeer": "licht"
   },
@@ -40,7 +40,7 @@
    "tekst": "Volg deze stappen als je twijfelt bij jij.",
    "punten": [
     "Kijk waar het woord jij staat",
-    "Staat jij achter het werkwoord?",
+    "Staat het woord jij achter het werkwoord?",
     "Dan schrijf je geen t"
    ],
    "sfeer": "licht"
@@ -48,11 +48,11 @@
   {
    "id": 6,
    "layout": "vergelijk",
-   "stem": "Let goed op het verschil wanneer het onderwerp achter de persoonsvorm staat.",
+   "stem": "Let goed op het verschil. Bij jij achter het werkwoord komt er geen t. Bij je broer achter het werkwoord wel.",
    "links": {
     "kop": "Zonder t",
     "tekst": "Word jij morgen al twaalf jaar?",
-    "soort": "fout"
+    "soort": "goed"
    },
    "rechts": {
     "kop": "Met dt",
@@ -64,20 +64,20 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Nu jij! ... jij morgen twaalf jaar? Schrijf je word of wordt? Denk even na.",
-   "vraag": "... jij morgen twaalf jaar?",
+   "stem": "Nu jij! Puntje puntje jij morgen elf jaar? Schrijf je word of wordt? Denk even na.",
+   "vraag": "... jij morgen elf jaar?",
    "opties": [
-    "Word",
-    "Wordt"
+    "word",
+    "wordt"
    ],
-   "antwoord": "Word",
-   "antwoord_stem": "Het antwoord is Word. Jij staat hier achter het werkwoord, dus dan komt er geen t bij.",
+   "antwoord": "word",
+   "antwoord_stem": "Het antwoord is word, zonder t. Jij staat hier achter het werkwoord, dus komt er geen t bij.",
    "sfeer": "licht"
   },
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Je weet nu wanneer je word of wordt schrijf. Onthoud deze regels goed.",
+   "stem": "Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.",
    "kop": "Samenvatting",
    "punten": [
     "Ik word schrijf je zonder t",

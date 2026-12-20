@@ -70,11 +70,11 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Nu jij! Gisteren ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.",
-   "vraag": "Gisteren ik naar school. Welke spelling hoort bij fietsen?",
+   "stem": "Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.",
+   "vraag": "Gisteren ... ik naar school. (fietsen)",
    "opties": [
     "fietste",
-    "fietstde"
+    "fietsde"
    ],
    "antwoord": "fietste",
    "antwoord_stem": "Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip, dus schrijf je te.",
