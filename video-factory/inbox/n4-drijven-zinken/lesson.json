@@ -1,0 +1,90 @@
+{
+ "slug": "n4-drijven-zinken",
+ "vak": "natuur",
+ "groep": 4,
+ "titel": "Drijven of zinken",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over drijven en zinken.",
+   "kop": "Drijven of zinken",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een appel in het water blijft bovenop liggen. Hij drijft.",
+   "kop": "De appel",
+   "tekst": "Een appel in het water blijft bovenop liggen. Hij drijft.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Een steen gaat naar de bodem. Hij zinkt.",
+   "kop": "De steen",
+   "tekst": "Een steen gaat naar de bodem. Hij zinkt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Het gaat niet alleen om hoe zwaar iets is.",
+   "kop": "Groot en klein",
+   "tekst": "Het gaat niet alleen om hoe zwaar iets is.",
+   "links": {
+    "kop": "Klein",
+    "tekst": "Een klein spijkertje zinkt.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Groot",
+    "tekst": "Een groot stuk hout drijft.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hout is licht voor zijn grootte. IJzer is zwaar voor zijn grootte.",
+   "kop": "Materiaal",
+   "tekst": "Hout is licht voor zijn grootte. IJzer is zwaar.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Een kurk van een fles. Drijft hij of zinkt hij? Denk even na.",
+   "vraag": "Wat doet een kurk in het water?",
+   "opties": [
+    "Hij drijft",
+    "Hij zinkt"
+   ],
+   "antwoord": "Hij drijft",
+   "antwoord_stem": "Hij drijft! Kurk is heel licht voor zijn grootte.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Denk eraan: iets wat zwaar is, kan toch drijven. Een groot schip van ijzer drijft ook.",
+   "kop": "Grote schepen",
+   "tekst": "Een groot schip van ijzer drijft ook.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Lichte spullen drijven vaak op het water",
+    "Zware spullen zunken naar de bodem",
+    "Grote ijzeren schepen drijven ook"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

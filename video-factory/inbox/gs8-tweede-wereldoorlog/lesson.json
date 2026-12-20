@@ -1,0 +1,103 @@
+{
+ "slug": "gs8-tweede-wereldoorlog",
+ "vak": "geschiedenis",
+ "groep": 8,
+ "titel": "De Tweede Wereldoorlog",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de Tweede Wereldoorlog in Nederland.",
+   "kop": "De Tweede Wereldoorlog",
+   "tekst": "Leer alles over de bezetting en de bevrijding.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In negentienhonderdveertig viel Duitsland Nederland binnen. Vijf jaar lang was Nederland bezet.",
+   "kop": "Deval",
+   "tekst": "In 1940 viel Duitsland Nederland binnen.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 9,
+    "label": "Wereldoorlogen"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Joodse mensen werden vervolgd door de bezetters. Veel van hen werden weggevoerd en vermoord.",
+   "kop": "Vervolging",
+   "tekst": "Joodse mensen werden vervolgd, weggevoerd en vermoord.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Sommige mensen doken onder om te schuilen. Anne Frank schreef in haar schuilplaats een dagboek. Dat wordt nu over de hele wereld gelezen.",
+   "kop": "Onderduiken",
+   "tekst": "Anne Frank schreef een beroemd dagboek in haar schuilplaats.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Op vijf mei negentienhonderdvijfenveertig was Nederland weer vrij. Elk jaar vieren we dan Bevrijdingsdag.",
+   "kop": "Bevrijding",
+   "tekst": "Op 5 mei 1945 was Nederland weer vrij.",
+   "component": {
+    "type": "getal",
+    "waarde": 1945.0,
+    "voor": "Oorlog",
+    "na": "Vrij",
+    "label": "Jaartal"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is vier en vijf mei verwisselen. Op vier mei herdenken we de slachtoffers. Op vijf mei vieren we de vrijheid.",
+   "kop": "Herdenken en vieren",
+   "links": {
+    "kop": "4 mei",
+    "tekst": "Dan vieren wij de vrijheid",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "4 mei",
+    "tekst": "Dan herdenken we de slachtoffers",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Op welke dag vieren we elk jaar dat Nederland weer vrij is? Denk even na.",
+   "vraag": "Op welke dag vieren we elk jaar dat Nederland weer vrij is?",
+   "opties": [
+    "Vier mei",
+    "Vijf mei",
+    "Twaalf mei"
+   ],
+   "antwoord": "Vijf mei",
+   "antwoord_stem": "Op vijf mei vieren we dat Nederland weer vrij is. Dat is Bevrijdingsdag.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over de Tweede Wereldoorlog.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Nederland was vijf jaar bezet na de inval in 1940.",
+    "Anne Frank schreef een dagboek tijdens haar onderduik.",
+    "Op 4 mei herdenken we en op 5 mei vieren we de vrijheid."
+   ],
+   "sfeer": "donker"
+  }
+ ]
+}

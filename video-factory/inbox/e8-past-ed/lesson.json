@@ -1,0 +1,98 @@
+{
+ "slug": "e8-past-ed",
+ "vak": "engels",
+ "groep": 8,
+ "titel": "De Engelse verleden tijd",
+ "leerdoel": "Leer hoe je de verleden tijd maakt in het Engels met ed en ontdek onregelmatige werkwoorden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de Engelse verleden tijd.",
+   "kop": "De Engelse verleden tijd",
+   "tekst": "Ontdek hoe je vertelt over vroeger in het Engels.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Vandaag speel ik. Gisteren speelde ik. In het Engels klinkt dat zo: {en:Today I play}. {en:Yesterday I played}.",
+   "kop": "Nu en vroeger",
+   "tekst": "Kijk naar het verschil tussen nu en gisteren.",
+   "component": {
+    "type": "woorden",
+    "zin": "Yesterday I played",
+    "markeer": [
+     {
+      "woord": "played",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Bij veel werkwoorden zet je de letters e en d achter het werkwoord om de verleden tijd te maken.",
+   "kop": "De regel van ed",
+   "punten": [
+    "Neem het hele werkwoord",
+    "Zet er ed achter",
+    "Klaar is je verleden tijd"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Soms denk je dat elk woord ed krijgt, maar dat is niet zo. Let goed op het verschil.",
+   "kop": "Regelmatig of niet?",
+   "links": {
+    "kop": "Regelmatig",
+    "tekst": "play wordt played",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Onregelmatig",
+    "tekst": "go wordt went",
+    "soort": "fout"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Let op: sommige werkwoorden zijn onregelmatig. Die moet je uit je hoofd leren.",
+   "kop": "Onregelmatige werkwoorden",
+   "tekst": "Deze woorden veranderen helemaal van vorm in de verleden tijd.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Gisteren liep ik naar school. Hoe zeg je dat in het Engels? Denk even na.",
+   "vraag": "Gisteren liep ik naar school.",
+   "opties": [
+    "Yesterday I walked to school",
+    "Yesterday I walk to school",
+    "Yesterday I walking to school"
+   ],
+   "antwoord": "Yesterday I walked to school",
+   "antwoord_stem": "Heel goed! Het werkwoord walk krijgt ed achter zich, dus het wordt walked.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les. Tijd om het goed te onthouden.",
+   "kop": "Samenvatting",
+   "punten": [
+    "De verleden tijd gaat over vroeger",
+    "Veel werkwoorden krijgen ed",
+    "Onregelmatige werkwoorden onthoud je uit je hoofd"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

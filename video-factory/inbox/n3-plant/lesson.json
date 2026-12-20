@@ -1,0 +1,89 @@
+{
+ "slug": "n3-plant",
+ "vak": "natuur",
+ "groep": 3,
+ "titel": "Wat heeft een plant nodig?",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een plant nodig heeft om te groeien.",
+   "kop": "Wat heeft een plant nodig?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk, een klein plantje. Het wil heel graag groot worden.",
+   "tekst": "Een plantje wil graag groot worden.",
+   "component": {
+    "type": "woorden",
+    "zin": "Een plantje wil graag groot worden.",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Een plant heeft water nodig om te leven. Ook krijgt hij licht van de zon en frisse lucht.",
+   "kop": "Dit heeft een plant nodig",
+   "punten": [
+    "Water",
+    "Licht van de zon",
+    "Lucht"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Krijgt een plant geen water? Dan wordt hij slap en gaat hij dood.",
+   "kop": "Wel of geen water",
+   "links": {
+    "kop": "Geen water",
+    "tekst": "De plant wordt slap en gaat dood.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel water",
+    "tekst": "De plant kan mooi groeien.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Een plant drinkt niet via blaadjes. Hij haalt water met zijn wortels die diep in de grond zitten.",
+   "tekst": "Een plant haalt water met zijn wortels uit de grond.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Een plant staat in een donkere kast. Wat mist de plant dan? Denk even na.",
+   "vraag": "Een plant staat in een donkere kast. Wat mist de plant dan?",
+   "opties": [
+    "Licht",
+    "Snoep",
+    "Geluid"
+   ],
+   "antwoord": "Licht",
+   "antwoord_stem": "Licht is het juiste antwoord. Zonder licht kan een plant niet goed groeien.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over de plant.",
+   "kop": "Dit is de samenvatting",
+   "punten": [
+    "Een plant heeft water, licht en lucht nodig.",
+    "De wortels halen water uit de grond.",
+    "Zonder licht kan een plant niet groeien."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

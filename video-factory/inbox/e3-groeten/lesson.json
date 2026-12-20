@@ -1,0 +1,117 @@
+{
+ "slug": "e3-groeten",
+ "vak": "engels",
+ "groep": 3,
+ "titel": "Hallo en dag in het Engels",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je groeten in het Engels.",
+   "kop": "Hallo en dag",
+   "tekst": "Leer de eerste Engelse woorden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Als je iemand ziet, zeg je hallo. In het Engels klinkt dat zo: {en:Hello}.",
+   "kop": "Begroeten",
+   "tekst": "Zeg hallo tegen iemand.",
+   "component": {
+    "type": "woorden",
+    "zin": "Hello!",
+    "markeer": [
+     {
+      "woord": "Hello!",
+      "soort": "accent",
+      "label": "hallo"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Ga je weg? Dan zeg je dag. In het Engels: {en:Goodbye}.",
+   "kop": "Afscheid nemen",
+   "tekst": "Zeg dag als je weggaat.",
+   "component": {
+    "type": "woorden",
+    "zin": "Goodbye!",
+    "markeer": [
+     {
+      "woord": "Goodbye!",
+      "soort": "accent",
+      "label": "dag"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "We zetten de stappen op een rij voor elke ontmoeting.",
+   "kop": "Jouw begroeting",
+   "tekst": "Kies het juiste moment.",
+   "punten": [
+    "Je komt aan en zegt hello.",
+    "Je gaat weg en zegt goodbye."
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Aankomst: Hello!",
+     "Vertrek: Goodbye!"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil tussen binnenkomen en weggaan.",
+   "kop": "Wat zeg je wanneer?",
+   "tekst": "Vergelijk de twee woorden.",
+   "links": {
+    "kop": "Binnenkomen",
+    "tekst": "Hello!",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Weggaan",
+    "tekst": "Goodbye!",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Je komt binnen bij een Engelse juf. Wat zeg je? Denk even na.",
+   "vraag": "Wat zeg je als je binnenkomt bij de juf?",
+   "opties": [
+    "Hello!",
+    "Goodbye!"
+   ],
+   "antwoord": "Hello!",
+   "antwoord_stem": "Goed zo! Als je binnenkomt zeg je hello.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Goed onthouden",
+   "tekst": "De belangrijkste woorden op een rij.",
+   "punten": [
+    "Hello is hallo in het Engels.",
+    "Goodbye is dag in het Engels.",
+    "Je gebruikt dit bij ontmoetingen."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

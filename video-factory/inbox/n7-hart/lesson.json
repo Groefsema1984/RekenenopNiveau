@@ -1,0 +1,102 @@
+{
+ "slug": "n7-hart",
+ "vak": "natuur",
+ "groep": 7,
+ "titel": "Het hart en het bloed",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat je hart doet.",
+   "kop": "Het hart en het bloed",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Je hart is een sterke spier. Het pompt voortdurend bloed door je hele lichaam.",
+   "kop": "Een harde werker",
+   "tekst": "Je hart is een spier die bloed door je lichaam pompt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Het rondstromende bloed is erg belangrijk. Het brengt zuurstof en voedingsstoffen naar alle delen van je lichaam.",
+   "kop": "Wat doet het bloed?",
+   "punten": [
+    "Het brengt zuurstof naar je spieren",
+    "Het brengt voedingsstoffen door je lijf"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Hart",
+     "Bloed",
+     "Zuurstof",
+     "Lichaam"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Elke keer dat je hart pompt, voel je een tik. Dat is je hartslag. Je kunt hem goed voelen in je pols.",
+   "kop": "De hartslag",
+   "tekst": "Elke pompstoot geeft een tik: je voelt dit in je pols.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Nu jij! Wat gebeurt er met je hartslag als je hard gaat rennen? Je hart gaat sneller kloppen omdat je spieren meer zuurstof nodig hebben.",
+   "kop": "Tijdens het sporten",
+   "tekst": "Door hard rennen gaat je hart sneller kloppen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Sommige mensen denken dat het bloed maar eenmalig door je lichaam stroomt. Dat klopt niet.",
+   "kop": "Hoe zit dat echt?",
+   "links": {
+    "kop": "Niet waar",
+    "tekst": "Het bloed stroomt maar een keer rond.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Waar",
+    "tekst": "Het bloed komt steeds terug bij je hart.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Tijd voor een vraag. Waarom gaat je hart sneller kloppen als je rent? Denk even na.",
+   "vraag": "Waarom klopt je hart sneller als je rent?",
+   "opties": [
+    "Voor meer zuurstof",
+    "Om af te koelen",
+    "Om stil te staan"
+   ],
+   "antwoord": "Voor meer zuurstof",
+   "antwoord_stem": "Juist! Je spieren hebben tijdens het rennen extra zuurstof nodig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Wat je hebt geleerd",
+   "punten": [
+    "Je hart is een spier die bloed pompt",
+    "Bloed brengt zuurstof naar je spieren",
+    "Het bloed stroomt steeds in een kring rond"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

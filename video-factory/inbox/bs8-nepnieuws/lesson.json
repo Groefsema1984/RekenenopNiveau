@@ -1,0 +1,87 @@
+{
+ "slug": "bs8-nepnieuws",
+ "vak": "burgerschap",
+ "groep": 8,
+ "titel": "Echt of nep?",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe je nepnieuws herkent.",
+   "kop": "Echt of nep?",
+   "tekst": "Leer nepnieuws herkennen op internet.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Op internet staat heel veel nieuws. Niet alles is waar. Nieuws dat expres niet klopt, heet nepnieuws.",
+   "kop": "Wat is nepnieuws?",
+   "tekst": "Op internet staat veel nieuws. Nieuws dat expres niet klopt, heet nepnieuws.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Stel jezelf altijd drie belangrijke vragen als je een bericht ziet.",
+   "kop": "De drie vragen",
+   "punten": [
+    "Wie heeft het gemaakt?",
+    "Staat het ook op andere betrouwbare sites?",
+    "Wil het je vooral boos of bang maken?"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Twijfel je aan een bericht? Deel het dan niet en vraag het aan iemand die je vertrouwt.",
+   "kop": "Bij twijfel",
+   "tekst": "Deel het niet als je twijfelt. Vraag het aan iemand die je vertrouwt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is iets geloven omdat veel mensen het delen. Vaak gedeeld betekent nog niet dat het waar is.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Het is waar omdat veel mensen het delen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Veel gedeeld betekent nog niet dat het waar is.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Je ziet een bericht: Morgen zijn alle scholen een jaar dicht! Er staat niet bij wie het schreef. Wat doe je? Denk even na.",
+   "vraag": "Morgen zijn alle scholen een jaar dicht! Er staat geen auteur bij. Wat doe je?",
+   "opties": [
+    "Niet meteen geloven en niet delen",
+    "Direct doorsturen naar al je vrienden",
+    "Gelijk je tas uitpakken en stoppen"
+   ],
+   "antwoord": "Niet meteen geloven en niet delen",
+   "antwoord_stem": "Juist! Niet meteen geloven en niet delen. Zoek eerst of betrouwbare nieuwssites dit ook melden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd. Controleer de maker, check betrouwbare sites en deel niets bij twijfel.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Controleer wie het bericht heeft gemaakt",
+    "Check of betrouwbare sites het ook melden",
+    "Deel niets bij twijfel en vraag een betrouwbaar iemand"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

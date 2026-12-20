@@ -207,7 +207,9 @@
    "notitie": ""
   },
   "g4-tafel-van-5": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:09",
+   "notitie": ""
   },
   "g5-afronden": {
    "status": "rendered",
@@ -250,70 +252,114 @@
    "notitie": "lengte 71 s valt buiten 80-125 s voor groep 8"
   },
   "b3-titel-plaatje": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:11",
+   "notitie": ""
   },
   "b4-wie-wat-waar": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:13",
+   "notitie": "lengte 95 s valt buiten 55-90 s voor groep 4"
   },
   "b5-verwijswoorden": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:16",
+   "notitie": ""
   },
   "b5-moeilijk-woord": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:19",
+   "notitie": ""
   },
   "b6-signaalwoorden": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:22",
+   "notitie": ""
   },
   "b6-hoofdgedachte": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:24",
+   "notitie": "lengte 75 s valt buiten 80-125 s voor groep 6"
   },
   "b7-feit-mening": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:26",
+   "notitie": ""
   },
   "b8-tekstdoel": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:28",
+   "notitie": "lengte 80 s valt buiten 80-125 s voor groep 8"
   },
   "n3-plant": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:29",
+   "notitie": ""
   },
   "n4-drijven-zinken": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:31",
+   "notitie": ""
   },
   "n5-waterkringloop": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:33",
+   "notitie": "lengte 79 s valt buiten 80-125 s voor groep 5"
   },
   "n5-stroomkring": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:35",
+   "notitie": "lengte 72 s valt buiten 80-125 s voor groep 5"
   },
   "n6-voedselketen": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:37",
+   "notitie": ""
   },
   "n7-dag-nacht": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:38",
+   "notitie": "lengte 71 s valt buiten 80-125 s voor groep 7"
   },
   "n7-hart": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:40",
+   "notitie": "lengte 72 s valt buiten 80-125 s voor groep 7"
   },
   "n8-geleiders": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:42",
+   "notitie": ""
   },
   "gs3-vroeger-nu": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:44",
+   "notitie": ""
   },
   "gs4-tijdlijn": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": ""
   },
   "gs5-eeuwen": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:48",
+   "notitie": ""
   },
   "gs5-hunebedden": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:50",
+   "notitie": "lengte 70 s valt buiten 80-125 s voor groep 5"
   },
   "gs5-romeinen": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:52",
+   "notitie": ""
   },
   "gs6-middeleeuwen": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:54",
+   "notitie": "lengte 79 s valt buiten 80-125 s voor groep 6"
   },
   "gs6-gouden-eeuw": {
    "status": "rendered",
@@ -324,31 +370,49 @@
    "status": "todo"
   },
   "gs8-tweede-wereldoorlog": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:56",
+   "notitie": "lengte 75 s valt buiten 80-125 s voor groep 8"
   },
   "bs3-afspraken": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T04:57",
+   "notitie": ""
   },
   "bs5-gemeente": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T04:59",
+   "notitie": "lengte 71 s valt buiten 80-125 s voor groep 5"
   },
   "bs6-democratie": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T05:01",
+   "notitie": ""
   },
   "bs6-tweede-kamer": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T05:02",
+   "notitie": "lengte 68 s valt buiten 80-125 s voor groep 6"
   },
   "bs7-grondwet": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T05:04",
+   "notitie": "lengte 79 s valt buiten 80-125 s voor groep 7"
   },
   "bs7-kinderrechten": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T05:05",
+   "notitie": ""
   },
   "bs8-nepnieuws": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T05:07",
+   "notitie": "lengte 73 s valt buiten 80-125 s voor groep 8"
   },
   "bs8-verkiezingen": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T05:09",
+   "notitie": "lengte 76 s valt buiten 80-125 s voor groep 8"
   },
   "e3-groeten": {
    "status": "todo"
@@ -360,7 +424,9 @@
    "status": "todo"
   },
   "e6-a-an": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T05:12",
+   "notitie": "lengte 73 s valt buiten 80-125 s voor groep 6"
   },
   "e6-to-be": {
    "status": "todo"
@@ -372,28 +438,42 @@
    "status": "todo"
   },
   "e8-vragen-do": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T05:15",
+   "notitie": "lengte 76 s valt buiten 80-125 s voor groep 8"
   },
   "gs5-tien-tijdvakken": {
    "status": "todo"
   },
   "gs5-monniken-ridders": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T05:17",
+   "notitie": ""
   },
   "gs6-steden-staten": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T05:19",
+   "notitie": ""
   },
   "gs6-ontdekkers-hervormers": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T05:20",
+   "notitie": ""
   },
   "gs7-pruiken-revoluties": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T05:22",
+   "notitie": ""
   },
   "gs8-televisie-computer": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-20T05:24",
+   "notitie": ""
   },
   "gs6-bronnen": {
-   "status": "todo"
+   "status": "rendered",
+   "bijgewerkt": "2026-12-20T05:26",
+   "notitie": "lengte 75 s valt buiten 80-125 s voor groep 6"
   },
   "gs7-oorzaak-gevolg": {
    "status": "todo"

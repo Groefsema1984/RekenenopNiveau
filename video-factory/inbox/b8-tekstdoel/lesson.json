@@ -1,0 +1,115 @@
+{
+ "slug": "b8-tekstdoel",
+ "vak": "lezen",
+ "groep": 8,
+ "titel": "Waarom is een tekst geschreven?",
+ "leerdoel": "Leer het doel van een tekst te herkennen, zoals informeren, instrueren, amuseren en overtuigen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je waarom een tekst geschreven is: het doel van de schrijver.",
+   "kop": "Waarom is een tekst geschreven?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Elke tekst heeft een reden. De schrijver wil dat jij iets leert, doet of voelt.",
+   "kop": "Het doel van een tekst",
+   "tekst": "De schrijver heeft altijd een duidelijke reden om een tekst te schrijven.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Een schrijver kan je iets willen vertellen. Dan is het doel informeren, zoals in een tekst over de maan.",
+   "kop": "Informeren",
+   "punten": [
+    "Je leest nieuwe feiten",
+    "De schrijver legt uit hoe het zit",
+    "Bijvoorbeeld een tekst over de maan"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Een recept legt uit hoe je iets doet. Het doel is dan om jou te instrueren.",
+   "kop": "Instrueren",
+   "punten": [
+    "Je leest stappen of regels",
+    "De schrijver helpt je op weg",
+    "Bijvoorbeeld een handig recept"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Een grappig verhaal wil je laten lachen. Het hoofddoel van dat soort teksten is amuseren.",
+   "kop": "Amuseren",
+   "punten": [
+    "Je leest voor de ontspanning",
+    "Het verhaal is vaak grappig",
+    "Je beleeft er plezier aan"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Een reclame wil dat je iets doet of koopt. Het doel van zo een tekst is overtuigen.",
+   "kop": "Overtuigen",
+   "punten": [
+    "De schrijver wil je ergens van overtuigen",
+    "Je krijgt een mening te horen",
+    "Bijvoorbeeld in een reclame"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat een tekst met feiten altijd informeert.",
+   "kop": "Waarom is dit lastig?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Elke tekst vol feiten is puur informatief.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Feiten kunnen ook dienen om te overtuigen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Koop nu de nieuwe Superfiets! De snelste fiets van het land! Wat is het doel van deze tekst? Denk even na.",
+   "vraag": "Wat is het doel van de tekst over de Superfiets?",
+   "opties": [
+    "Informeren",
+    "Overtuigen",
+    "Instrueren"
+   ],
+   "antwoord": "Overtuigen",
+   "antwoord_stem": "Overtuigen is juist. De schrijver wil dat jij de fiets koopt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit moet je onthouden over het tekstdoel.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Er zijn vier doelen",
+    "Feiten kunnen overtuigen",
+    "Kijk goed naar de reden"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

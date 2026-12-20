@@ -1,0 +1,96 @@
+{
+ "slug": "gs6-steden-staten",
+ "vak": "geschiedenis",
+ "groep": 6,
+ "titel": "Steden en staten",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de tijd van steden en staten, van duizend tot vijftienhonderd.",
+   "kop": "Steden en staten",
+   "tekst": "De tijd van steden en staten van 1000 tot 1500",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Hier zie je de tijdbalk. De tijd van steden en staten is tijdvak vier.",
+   "kop": "Tijdvak 4",
+   "tekst": "Steden en staten duurde van 1000 tot 1500.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 4,
+    "label": "Steden en staten"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Door handel en ambacht groeiden de kleine dorpen uit tot echte steden. Ze bouwden dikke muren om zich te beschermen tegen vijanden.",
+   "kop": "Groei van steden",
+   "tekst": "Door handel en ambacht groeiden steden met muren.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Een stad kreeg stadsrechten van de heer. Dan mocht de stad bijvoorbeeld zelf markt houden en recht spreken.",
+   "kop": "Stadsrechten",
+   "tekst": "De heer gaf stadsrechten voor markt en rechtspraak.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Ambachtslieden met hetzelfde vak zaten samen in een gilde. Zoals bakkers of smeden. Het gilde zorgde voor goed werk en hielp leden die ziek werden.",
+   "kop": "Het gilde",
+   "tekst": "Ambachtslieden verenigden zich in een gilde.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Er is een veelgemaakte fout over wat een echte stad is. Laten we dat goed bekijken.",
+   "kop": "Echte stad of niet?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Elke plaats met een muur eromheen is een stad.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Een plaats werd pas een stad door stadsrechten.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoe heette een groep ambachtslieden met hetzelfde vak? Denk even na.",
+   "vraag": "Hoe heette een groep ambachtslieden met hetzelfde vak?",
+   "opties": [
+    "Een gilde",
+    "Een markt",
+    "Een heer"
+   ],
+   "antwoord": "Een gilde",
+   "antwoord_stem": "Een gilde! Dat is juist. Het gilde zorgde voor goed werk en hielp zieke leden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les. Je bent klaar om te oefenen.",
+   "kop": "Wat geleerd?",
+   "punten": [
+    "Steden groeiden door handel en ambacht.",
+    "Een heer gaf stadsrechten aan een stad.",
+    "Ambachtslieden vormden samen een gilde."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

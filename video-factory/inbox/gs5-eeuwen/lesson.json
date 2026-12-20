@@ -1,0 +1,137 @@
+{
+ "slug": "gs5-eeuwen",
+ "vak": "geschiedenis",
+ "groep": 5,
+ "titel": "In welke eeuw?",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je bij een jaartal de eeuw vinden.",
+   "kop": "In welke eeuw?",
+   "tekst": "Leer hoe je bij een jaartal de juiste eeuw vindt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een eeuw is honderd jaar. Het jaar één tot en met honderd is de eerste eeuw.",
+   "kop": "Wat is een eeuw?",
+   "tekst": "Een eeuw duurt honderd jaar. Jaar 1 tot 100 is de 1e eeuw.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 1
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Wij leven nu in de eenentwintigste eeuw.",
+   "kop": "Onze tijd",
+   "tekst": "In welke eeuw leven wij nu?",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 10
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Neem het jaar zestienhonderdvijftig. Kijk naar de eerste twee cijfers: zestien.",
+   "kop": "Stap een",
+   "tekst": "Kijk naar de eerste cijfers van het jaartal.",
+   "punten": [
+    "Neem het jaartal 1650",
+    "Kijk naar de eerste twee cijfers: 16"
+   ],
+   "component": {
+    "type": "getal",
+    "waarde": 1650.0,
+    "label": "Jaartal"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Tel er één bij op. Zestien plus één is zeventien. Het jaar zestienhonderdvijftig ligt in de zeventiende eeuw.",
+   "kop": "Stap twee",
+   "tekst": "Tel één op bij de eerste twee cijfers.",
+   "punten": [
+    "Bereken 16 plus 1",
+    "Dat is 17, dus de 17e eeuw"
+   ],
+   "component": {
+    "type": "getal",
+    "waarde": 17.0,
+    "label": "Eeuw"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Waarom plus één? Omdat de eerste eeuw al begon bij het jaar één.",
+   "kop": "Waarom plus één?",
+   "tekst": "De eerste eeuw begon al bij het jaar één.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Alleen de eerste cijfers aanhouden",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Altijd één bij de eerste cijfers optellen",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Dacht je de achttiende eeuw bij het jaar achttienhonderdtwintig? Dat is een veelgemaakte fout. Vergeet niet om er één bij op te tellen.",
+   "kop": "Veelgemaakte fout",
+   "tekst": "Let goed op dat je de optelling niet vergeet.",
+   "links": {
+    "kop": "Jaartal 1820",
+    "tekst": "Alleen 18 aanhouden is fout",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Negentiende eeuw",
+    "tekst": "18 plus 1 is 19",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig? Denk even na.",
+   "vraag": "In welke eeuw ligt het jaar 1820?",
+   "opties": [
+    "Achttiende eeuw",
+    "Negentiende eeuw",
+    "Twintigste eeuw"
+   ],
+   "antwoord": "Negentiende eeuw",
+   "antwoord_stem": "Het juiste antwoord is de negentiende eeuw. Achttien plus één is negentien.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd. Een eeuw is honderd jaar. Je kijkt naar de eerste cijfers van een jaartal. Je telt er altijd één bij op om de eeuw te vinden.",
+   "kop": "Samenvatting",
+   "tekst": "Dit moet je onthouden over eeuwen:",
+   "punten": [
+    "Een eeuw is honderd jaar",
+    "Kijk naar de eerste cijfers van het jaartal",
+    "Tel er één bij op voor de eeuw"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

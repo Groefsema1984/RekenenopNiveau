@@ -1,0 +1,88 @@
+{
+ "slug": "bs3-afspraken",
+ "vak": "burgerschap",
+ "groep": 3,
+ "titel": "Afspraken in de klas",
+ "leerdoel": "Begrijpen waarom we afspraken maken in de klas en hoe je samenwerkt.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je waarom we afspraken maken in de klas.",
+   "kop": "Afspraken in de klas",
+   "tekst": "Waarom maken we regels met elkaar?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In de klas zitten veel kinderen samen. Afspraken helpen om fijn samen te werken en te spelen.",
+   "kop": "Samen in de klas",
+   "tekst": "Met veel kinderen in een ruimte is het fijn als het rustig is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Bijvoorbeeld: we laten elkaar uitpraten. We ruimen samen op. We zijn aardig voor elkaar.",
+   "kop": "Goede afspraken",
+   "tekst": "Dit zijn belangrijke regels voor iedereen.",
+   "punten": [
+    "We laten elkaar uitpraten.",
+    "We ruimen samen op.",
+    "We zijn aardig voor elkaar."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Afspraken maak je samen. Dan weet iedereen wat de bedoeling is.",
+   "kop": "Samen maken",
+   "tekst": "Iedereen denkt mee over wat handig is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Kijk goed naar het verschil als iemand iets vertelt.",
+   "kop": "Wat doe je in de kring?",
+   "links": {
+    "kop": "Niet handig",
+    "tekst": "Door de ander heen praten.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel handig",
+    "tekst": "Eerst luisteren en wachten.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Iemand vertelt iets in de kring. Wat doe jij? Denk even na.",
+   "vraag": "Iemand vertelt iets in de kring. Wat doe jij?",
+   "opties": [
+    "Je luistert en laat de ander uitpraten!",
+    "Je gaat meteen hard roepen."
+   ],
+   "antwoord": "Je luistert en laat de ander uitpraten!",
+   "antwoord_stem": "Knap! Je luistert en laat de ander uitpraten. Daarna mag jij iets zeggen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over afspraken in de klas.",
+   "kop": "Dit onthoud je",
+   "punten": [
+    "Afspraken zorgen voor een fijne klas.",
+    "Je maakt afspraken met elkaar.",
+    "Je laat elkaar rustig uitpraten."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

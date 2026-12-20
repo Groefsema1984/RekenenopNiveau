@@ -1,0 +1,105 @@
+{
+ "slug": "gs6-ontdekkers-hervormers",
+ "vak": "geschiedenis",
+ "groep": 6,
+ "titel": "Ontdekkers en hervormers",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de tijd van ontdekkers en hervormers, van vijftienhonderd tot zestienhonderd.",
+   "kop": "Ontdekkers en hervormers",
+   "tekst": "Ontdek de wereld en nieuwe ideeën van 1500 tot 1600.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Hier zie je de tijdbalk. We zitten in tijdvak vijf, de tijd van ontdekkers en hervormers.",
+   "kop": "Tijdvak 5",
+   "tekst": "De tijd van ontdekkers en hervormers van 1500 tot 1600.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 5,
+    "label": "Ontdekkers en hervormers"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Ontdekkingsreizigers zeilden over de oceaan naar Amerika en Azië. Voor de mensen die daar al woonden, had dat vaak erge gevolgen.",
+   "kop": "Nieuwe werelddelen",
+   "tekst": "Ontdekkingsreizigers zeilden naar Amerika en Azië.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat de ontdekkers lege landen vonden. Daar woonden al mensen.",
+   "kop": "Waar of niet?",
+   "tekst": "Ontdekkers vonden geen lege gebieden.",
+   "links": {
+    "kop": "Niet waar",
+    "tekst": "De landen waren leeg",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Waar",
+    "tekst": "Er woonden al mensen",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Met de boekdrukkunst konden boeken snel worden gemaakt. Zo konden veel meer mensen lezen over nieuwe ideeën.",
+   "kop": "De boekdrukkunst",
+   "tekst": "Boeken werden snel gemaakt zodat iedereen kon lezen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Luther en Calvijn wilden de kerk veranderen: hervormen. De kerk splitste in katholiek en protestants.",
+   "kop": "Hervormers",
+   "tekst": "Luther en Calvijn wilden de kerk veranderen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "De Nederlanden kwamen in opstand tegen de Spaanse koning. Willem van Oranje werd de leider van de opstand.",
+   "kop": "De Opstand",
+   "tekst": "Willem van Oranje leidde de strijd tegen Spanje.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Welke uitvinding zorgde ervoor dat boeken snel gemaakt konden worden? Denk even na.",
+   "vraag": "Welke uitvinding zorgde ervoor dat boeken snel gemaakt konden worden?",
+   "opties": [
+    "De boekdrukkunst",
+    "Het kompas",
+    "De stoommachine"
+   ],
+   "antwoord": "De boekdrukkunst",
+   "antwoord_stem": "De boekdrukkunst! Daarvoor moesten boeken met de hand worden overgeschreven.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Wat heb je geleerd?",
+   "punten": [
+    "Ontdekkers zeilden naar Amerika en Azië.",
+    "De boekdrukkunst verspreidde nieuwe ideeën.",
+    "Luther en Calvijn hervormden de kerk."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

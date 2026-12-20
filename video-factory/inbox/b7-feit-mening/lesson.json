@@ -1,0 +1,101 @@
+{
+ "slug": "b7-feit-mening",
+ "vak": "lezen",
+ "groep": 7,
+ "titel": "Feit of mening",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het verschil tussen een feit en een mening.",
+   "kop": "Feit of mening",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Wat is precies een feit? Een feit is iets dat altijd waar is. Je kunt het controleren en opzoeken.",
+   "kop": "Wat is een feit?",
+   "tekst": "Een feit kun je controleren en opzoeken. Het is altijd waar.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Neem nu de Eiffeltoren. De Eiffeltoren staat in Parijs. Dat is een feit. Je kunt het opzoeken en het klopt.",
+   "kop": "Voorbeeld van een feit",
+   "tekst": "De Eiffeltoren staat in Parijs. Je kunt dit opzoeken en het klopt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "En wat is dan een mening? Dat is wat jij ergens van vindt. Niet iedereen hoeft hetzelfde te denken.",
+   "kop": "Wat is een mening?",
+   "tekst": "Een mening is wat jij ergens van vindt. Niet iedereen denkt hetzelfde.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Bijvoorbeeld: de Eiffeltoren is het mooiste gebouw van de wereld. Dat is een mening. Niet iedereen vindt dat.",
+   "kop": "Voorbeeld van een mening",
+   "tekst": "De Eiffeltoren is het mooiste gebouw ter wereld. Niet iedereen vindt dat.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Let op woorden zoals mooi, leuk, stom, vinden en denken. Die wijzen heel vaak op een mening.",
+   "kop": "Handige signaalwoorden",
+   "punten": [
+    "Let op woorden zoals mooi of leuk.",
+    "Ook woorden als vinden en denken.",
+    "Deze wijzen vaak op een mening."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Soms denk je dat iets een feit is omdat heel veel mensen het vinden. Maar dat is niet zo.",
+   "kop": "Veilig of lastig?",
+   "links": {
+    "kop": "Meeste mensen",
+    "tekst": "Veel mensen vinden dit.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Blijft mening",
+    "tekst": "Ook dan is het een mening.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Voetbal is de leukste sport. Is dat een feit of een mening? Denk even na.",
+   "vraag": "Voetbal is de leukste sport. Wat is dit?",
+   "opties": [
+    "Een feit",
+    "Een mening"
+   ],
+   "antwoord": "Een mening",
+   "antwoord_stem": "Juist! Dit is een mening, want niet iedereen vindt voetbal de leukste sport.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit moet je onthouden over feiten en meningen.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een feit kun je controleren en opzoeken.",
+    "Een mening is wat iemand ergens van vindt.",
+    "Woorden als vinden en mooi wijzen op een mening."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

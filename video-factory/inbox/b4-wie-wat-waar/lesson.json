@@ -1,0 +1,142 @@
+{
+ "slug": "b4-wie-wat-waar",
+ "vak": "lezen",
+ "groep": 4,
+ "titel": "Wie, wat en waar",
+ "leerdoel": "Vragen stellen over wie, wat en waar om een tekst beter te begrijpen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je vragen stellen bij een tekst: wie, wat en waar.",
+   "kop": "Wie, wat en waar",
+   "tekst": "Stel vragen bij een tekst",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Lees eerst rustig mee. Sem gaat naar het park. Hij speelt met zijn hond Max. Ze rennen over het gras.",
+   "kop": "Lees de tekst",
+   "tekst": "Sem gaat naar het park. Hij speelt met zijn hond Max. Ze rennen over het gras.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk wie er meedoen. De vraag wie gaat over mensen of dieren. Sem en zijn hond Max.",
+   "kop": "Wie?",
+   "tekst": "Wie zijn er in het verhaal?\nSem en zijn hond Max.",
+   "component": {
+    "type": "woorden",
+    "zin": "Sem speelt met zijn hond Max.",
+    "markeer": [
+     {
+      "woord": "Sem",
+      "soort": "onderwerp",
+      "label": "wie"
+     },
+     {
+      "woord": "Max",
+      "soort": "onderwerp",
+      "label": "wie"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk nu naar de plek. De vraag waar gaat over de plek. Waar zijn ze? In het park.",
+   "kop": "Waar?",
+   "tekst": "Waar zijn ze?\nIn het park.",
+   "component": {
+    "type": "woorden",
+    "zin": "Sem gaat naar het park.",
+    "markeer": [
+     {
+      "woord": "het park",
+      "soort": "accent",
+      "label": "waar"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar wat er gebeurt. Wat doen Sem en Max? Ze rennen over het gras. Dat staat in de laatste zin.",
+   "kop": "Wat?",
+   "tekst": "Wat doen ze?\nZe rennen over het gras.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ze rennen over het gras.",
+    "markeer": [
+     {
+      "woord": "rennen",
+      "soort": "pv",
+      "label": "wat"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Stel bij elke tekst deze drie vragen. Zo snap je het verhaal veel beter.",
+   "kop": "Drie vragen stellen",
+   "punten": [
+    "Wie doet er mee?",
+    "Waar gebeurt het?",
+    "Wat gebeurt er?"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil. Wie is altijd een persoon of dier. Waar is een plek.",
+   "kop": "Wie of waar?",
+   "links": {
+    "kop": "Vergissing",
+    "tekst": "Wie is het park.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Wie is Sem. Waar is het park.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Mia bakt een taart in de keuken. Wie doet er mee? Denk even na.",
+   "vraag": "Mia bakt een taart in de keuken. Wie doet er mee?",
+   "opties": [
+    "Mia",
+    "Een taart",
+    "In de keuken"
+   ],
+   "antwoord": "Mia",
+   "antwoord_stem": "Goed zo! Mia is de persoon in de zin. De taart is wát ze maakt, en de keuken is wáár ze is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Je weet het nu! Vraag steeds wie, waar en wat. Dan kun je elk verhaal goed onthouden.",
+   "kop": "Onthouden",
+   "punten": [
+    "Wie: de mensen of dieren",
+    "Waar: de plek van het verhaal",
+    "Wat: wat er gebeurt"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

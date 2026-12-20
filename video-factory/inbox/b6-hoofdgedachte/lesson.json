@@ -1,0 +1,86 @@
+{
+ "slug": "b6-hoofdgedachte",
+ "vak": "lezen",
+ "groep": 6,
+ "titel": "De hoofdgedachte",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de hoofdgedachte van een stukje tekst vinden.",
+   "kop": "De hoofdgedachte",
+   "tekst": "Leer hoe je het belangrijkste uit een tekst haalt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Lees maar mee met dit korte voorbeeld. Egels zie je in de winter bijna niet. Ze zoeken een warm plekje onder bladeren. Daar slapen ze tot het voorjaar.",
+   "kop": "Een kort verhaal",
+   "tekst": "Egels zie je in de winter bijna niet. Ze slapen onder bladeren.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "De hoofdgedachte is het belangrijkste van de tekst, in één korte zin.",
+   "kop": "Wat is het?",
+   "tekst": "De hoofdgedachte is het allerbelangrijkste in één korte zin.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Vraag jezelf af: waar gaat het verhaal vooral over? Het gaat over egels die in de winter slapen.",
+   "kop": "Zo vind je hem",
+   "punten": [
+    "Lees de hele tekst goed door",
+    "Vraag: waar gaat het vooral over?",
+    "Vat dit samen in één zin"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is dat je een leuk detail kiest. De hoofdgedachte gaat altijd over de hele tekst, niet over één losse zin.",
+   "kop": "Pas op voor details",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Egels slapen onder bladeren.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Egels slapen in de winter.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu ben je zelf aan de beurt. Bijen vliegen van bloem naar bloem en nemen stuifmeel mee. Zo helpen ze planten om vruchten te maken. Wat is de hoofdgedachte? Denk even na.",
+   "vraag": "Wat is de hoofdgedachte van de tekst over bijen?",
+   "opties": [
+    "Bijen vliegen naar bloemen",
+    "Bijen helpen planten"
+   ],
+   "antwoord": "Bijen helpen planten",
+   "antwoord_stem": "Bijen helpen planten is juist. Dat is de kern van de hele tekst.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Goed onthouden",
+   "punten": [
+    "De hoofdgedachte is het belangrijkste van de tekst",
+    "Vraag jezelf af waar het verhaal vooral over gaat",
+    "Kies geen los detail, maar de hele tekst"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

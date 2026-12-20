@@ -1,0 +1,137 @@
+{
+ "slug": "e5-kleuren",
+ "vak": "engels",
+ "groep": 5,
+ "titel": "Kleuren in het Engels",
+ "leerdoel": "Leer de basiskleuren benoemen en schrijven in het Engels.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je kleuren in het Engels.",
+   "kop": "Kleuren in het Engels",
+   "tekst": "Ontdek hoe je verschillende kleuren zegt in het Engels.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We beginnen met rood, blauw en geel. Kijk maar naar de woorden op het scherm.",
+   "kop": "Primaire kleuren",
+   "tekst": "De eerste drie kleuren die we bekijken.",
+   "component": {
+    "type": "woorden",
+    "zin": "{en:red} {en:blue} {en:yellow}",
+    "markeer": [
+     {
+      "woord": "red",
+      "soort": "accent"
+     },
+     {
+      "woord": "blue",
+      "soort": "accent"
+     },
+     {
+      "woord": "yellow",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Zo zeg je dat in het Engels: {en:red}, {en:blue} en {en:yellow}.",
+   "kop": "Uitspraak",
+   "punten": [
+    "Rood is red.",
+    "Blauw is blue.",
+    "Geel is yellow."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Daarnaast leer je ook groen, zwart en wit. Kijk goed naar de spelling.",
+   "kop": "Andere kleuren",
+   "tekst": "Nog drie handige kleuren om te onthouden.",
+   "component": {
+    "type": "woorden",
+    "zin": "{en:green} {en:black} {en:white}",
+    "markeer": [
+     {
+      "woord": "green",
+      "soort": "accent"
+     },
+     {
+      "woord": "black",
+      "soort": "accent"
+     },
+     {
+      "woord": "white",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "In het Engels zeg je voor groen, zwart en wit: {en:green}, {en:black} en {en:white}.",
+   "kop": "Nog meer kleuren",
+   "punten": [
+    "Groen is green.",
+    "Zwart is black.",
+    "Wit is white."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil tussen blauw en zwart. Ze lijken een beetje op elkaar qua klank in het Nederlands, maar in het Engels zijn ze heel anders.",
+   "kop": "Let op!",
+   "links": {
+    "kop": "Blauw",
+    "tekst": "blue",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Zwart",
+    "tekst": "black",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Welke kleur heeft een banaan? Zeg het in het Engels. Denk even na.",
+   "vraag": "Welke kleur heeft een banaan in het Engels?",
+   "opties": [
+    "red",
+    "yellow",
+    "green",
+    "blue"
+   ],
+   "antwoord": "yellow",
+   "antwoord_stem": "Juist! Een banaan is geel, en dat zeg je als yellow.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Je weet nu hoe je zes belangrijke kleuren vertaalt naar het Engels.",
+   "kop": "Wat heb je geleerd?",
+   "punten": [
+    "Rood, blauw en geel zijn red, blue en yellow.",
+    "Groen, zwart en wit zijn green, black en white.",
+    "Je kunt nu vragen over kleuren beantwoorden."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

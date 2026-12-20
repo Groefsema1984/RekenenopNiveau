@@ -1,0 +1,91 @@
+{
+ "slug": "n6-voedselketen",
+ "vak": "natuur",
+ "groep": 6,
+ "titel": "De voedselketen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een voedselketen is. In de natuur eet de een de ander op om te overleven.",
+   "kop": "De voedselketen",
+   "tekst": "Ontdek hoe de natuur werkt",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk maar naar dit voorbeeld. Een konijn eet gras, en een vos eet een konijn. Zo ontstaat er een rij van eten en gegeten worden.",
+   "kop": "Van gras naar vos",
+   "tekst": "Een konijn eet gras. Een vos eet een konijn.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Gras",
+     "Konijn",
+     "Vos"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Zo'n rij heet een voedselketen. De pijl in de keten heeft een speciale betekenis. De pijl betekent: wordt gegeten door.",
+   "kop": "De betekenis van de pijl",
+   "tekst": "De pijl betekent: wordt gegeten door.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Elke voedselketen begint bijna altijd met een plant. Planten zijn heel bijzonder, want ze maken hun eigen voedsel met zonlicht.",
+   "kop": "De start van de keten",
+   "tekst": "Planten maken hun eigen voedsel met zonlicht.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op hoe je de pijl leest. Een veelgemaakte fout is de pijl verkeerd lezen. De pijl wijst altijd naar wie eet.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Denken dat de pijl wijst naar wat het dier zelf eet.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De pijl wijst naar wie het eet: van blad naar rups.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! We hebben blad, rups en koolmees. Wie eet de rups? Denk even na.",
+   "vraag": "Wie eet de rups in deze keten?",
+   "opties": [
+    "Het blad",
+    "De koolmees",
+    "De rups"
+   ],
+   "antwoord": "De koolmees",
+   "antwoord_stem": "De koolmees is het juiste antwoord. De rups eet het blad, en de koolmees eet de rups.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les. Onthoud deze drie korte punten goed.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een voedselketen is een rij van eten en gegeten worden.",
+    "De pijl in de keten betekent: wordt gegeten door.",
+    "Een voedselketen begint bijna altijd met een plant."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

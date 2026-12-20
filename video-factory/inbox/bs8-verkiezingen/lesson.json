@@ -1,0 +1,95 @@
+{
+ "slug": "bs8-verkiezingen",
+ "vak": "burgerschap",
+ "groep": 8,
+ "titel": "Hoe werken verkiezingen?",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe verkiezingen werken in Nederland.",
+   "kop": "Hoe werken verkiezingen?",
+   "tekst": "Ontdek hoe jij straks meebepaalt wie er landelijke beslissingen neemt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Bij verkiezingen kies je wie er voor jou mag beslissen. Je stemt op een persoon van een politieke partij.",
+   "kop": "Jouw stem telt",
+   "tekst": "Je kiest een persoon van een politieke partij die past bij jouw ideeën.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Je stemt in een stemhokje. Niemand mag zien wat je kiest. Dat heet geheim stemmen.",
+   "kop": "Het stemhokje",
+   "punten": [
+    "Je gaat naar het stembureau.",
+    "Je staat helemaal alleen in het stemhokje.",
+    "Niemand mag zien op wie jij stemt."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Voor de Tweede Kamer zijn er normaal elke vier jaar verkiezingen. Je mag stemmen vanaf achttien jaar.",
+   "kop": "Wanneer en wie?",
+   "tekst": "Elke vier jaar kiest Nederland een nieuwe Tweede Kamer. Stemmen mag vanaf je achttiende verjaardag.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hoe meer stemmen een partij krijgt, hoe meer zetels in de Kamer.",
+   "kop": "Zetels verdelen",
+   "tekst": "De honderdvijftig zetels in de Tweede Kamer worden verdeeld op basis van alle uitgebrachte stemmen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat je op de minister-president stemt. Je stemt op een persoon van een partij, voor de Tweede Kamer.",
+   "kop": "Wie kies je echt?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Je stemt direct op de minister-president.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Je stemt op een persoon voor de Tweede Kamer.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Vanaf welke leeftijd mag je stemmen voor de Tweede Kamer? Denk even na.",
+   "vraag": "Vanaf welke leeftijd mag je stemmen voor de Tweede Kamer?",
+   "opties": [
+    "Vanaf zestien jaar",
+    "Vanaf achttien jaar",
+    "Vanaf eenentwintig jaar"
+   ],
+   "antwoord": "Vanaf achttien jaar",
+   "antwoord_stem": "Vanaf achttien jaar ben je volwassen in de wet en mag je stemmen bij de Tweede Kamerverkiezingen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over verkiezingen. Je stemt geheim op een persoon voor de Tweede Kamer en dit gebeurt elke vier jaar vanaf je achttiende.",
+   "kop": "Wat je moet onthouden",
+   "punten": [
+    "Je stemt in een geheim stemhokje op een persoon.",
+    "Er zijn elke vier jaar verkiezingen voor de Tweede Kamer.",
+    "Je mag zelf stemmen vanaf je achttiende verjaardag."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

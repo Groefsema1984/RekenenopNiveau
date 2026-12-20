@@ -1,0 +1,108 @@
+{
+ "slug": "n7-dag-nacht",
+ "vak": "natuur",
+ "groep": 7,
+ "titel": "Dag en nacht",
+ "leerdoel": "Begrijpen hoe de draaiing van de aarde zorgt voor dag en nacht.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je waarom het dag en nacht wordt op onze wereld.",
+   "kop": "Dag en nacht",
+   "tekst": "Ontdek hoe de aarde ronddraait in de ruimte.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Links zie je de zon. Rechts zie je de aarde. De rode stip is Nederland.",
+   "kop": "Zon en aarde",
+   "tekst": "De zon geeft licht en warmte aan de aarde.",
+   "component": {
+    "type": "kaart",
+    "gebied": "wereld",
+    "route": [],
+    "punten": [
+     {
+      "naam": "Nederland",
+      "lon": 5.2913,
+      "lat": 52.1326
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "De kant van de aarde die naar de zon kijkt, krijgt licht. Daar is het dag.",
+   "kop": "Licht en warmte",
+   "tekst": "De helft van de aarde heeft licht van de zon.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "De aarde draait om haar eigen as. Nederland draait langzaam naar de donkere kant. Daar is het nacht.",
+   "kop": "De aarde draait",
+   "punten": [
+    "De aarde draait rond om een eigen as",
+    "Nederland komt in de schaduw te liggen",
+    "Aan de donkere kant is het nacht"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Daarna draait Nederland weer naar de zon. Dan wordt het ochtend.",
+   "kop": "Een nieuwe ochtend",
+   "tekst": "Het licht van de zon komt weer tevoorschijn.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat de zon om de aarde draait. De aarde draait om haar eigen as. Daardoor wordt het dag en nacht.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De zon beweegt om de aarde heen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De aarde draait rond en de zon staat stil.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoe lang duurt het voordat de aarde één keer helemaal rond is gedraaid? Denk even na.",
+   "vraag": "Hoe lang duurt één volledige draaiing van de aarde om haar as?",
+   "opties": [
+    "Twaalf uur",
+    "Vierentwintig uur",
+    "Zeven dagen",
+    "Een jaar"
+   ],
+   "antwoord": "Vierentwintig uur",
+   "antwoord_stem": "Een dag en een nacht samen duren vierentwintig uur.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "punten": [
+    "De aarde draait rond om haar eigen as",
+    "De kant in het zonlicht heeft dag",
+    "De kant in de schaduw heeft nacht"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

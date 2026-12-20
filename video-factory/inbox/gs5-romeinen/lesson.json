@@ -1,0 +1,121 @@
+{
+ "slug": "gs5-romeinen",
+ "vak": "geschiedenis",
+ "groep": 5,
+ "titel": "De Romeinen in Nederland",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de Romeinen in Nederland en hoe zij hier tweeduizend jaar geleden leefden.",
+   "kop": "De Romeinen in Nederland",
+   "tekst": "Ontdek het Romeinse Rijk in Nederland.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Ongeveer tweeduizend jaar geleden hadden de Romeinen een heel groot rijk. Hun hoofdstad was Rome.",
+   "kop": "Het Romeinse Rijk",
+   "tekst": "De Romeinen hadden tweeduizend jaar geleden een groot rijk met Rome als hoofdstad.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 2,
+    "label": "Griekse en Romeinen"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk maar op de kaart. Het Romeinse Rijk was enorm groot en besloeg landen rond de Middellandse Zee.",
+   "kop": "Groot rijk",
+   "tekst": "Het rijk was heel groot en reikte tot ver buiten Italië.",
+   "component": {
+    "type": "kaart",
+    "gebied": "europa",
+    "route": [],
+    "punten": [
+     {
+      "naam": "Rome",
+      "lon": 12.4964,
+      "lat": 41.9028
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "De rivier de Rijn was de noordelijke grens van hun rijk. Die grens heette de limes.",
+   "kop": "De grens van het rijk",
+   "tekst": "De rivier de Rijn was de grens. Die grens heette de limes.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Langs de Rijn deden de Romeinen van alles om hun rijk te beschermen en te verbinden.",
+   "kop": "Bouwen aan de grens",
+   "tekst": "Dit deden de Romeinen langs de rivier:",
+   "punten": [
+    "Langs de Rijn bouwden de Romeinen sterke forten.",
+    "Ook legden zij lange wegen aan.",
+    "Soldaten bewaakten daar dag en nacht de grens."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms denken mensen dat de hele wereld in Nederland Romeins was, maar dat klopt niet. Alleen het zuid en midden vielen binnen het rijk.",
+   "kop": "Waar was de grens?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Heel Nederland hoorde bij het grote Romeinse Rijk.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Alleen het gebied tot aan de Rijn hoorde erbij.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "We weten heel veel over de Romeinen omdat ze veel opschreven op papyrus en steen. Daardoor kennen we hun verhalen nu nog.",
+   "kop": "Schrijven en onthouden",
+   "tekst": "De Romeinen schreven veel op. Daarom weten we zoveel over hen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Welke rivier was in Nederland de grens van het Romeinse Rijk? Denk even na.",
+   "vraag": "Welke rivier was in Nederland de grens van het Romeinse Rijk?",
+   "opties": [
+    "De Maas",
+    "De Rijn",
+    "De Waal"
+   ],
+   "antwoord": "De Rijn",
+   "antwoord_stem": "De Rijn was de grens van het Romeinse Rijk en heette ook wel de limes.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit is wat je moet onthouden over de Romeinen in Nederland.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Het Romeinse Rijk had Rome als hoofdstad.",
+    "De Rijn was de grens en heette de limes.",
+    "Langs de Rijn stonden forten en wegen."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

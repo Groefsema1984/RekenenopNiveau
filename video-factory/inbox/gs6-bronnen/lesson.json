@@ -1,0 +1,90 @@
+{
+ "slug": "gs6-bronnen",
+ "vak": "geschiedenis",
+ "groep": 6,
+ "titel": "Wat vertelt de bron?",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een bron is.",
+   "kop": "Wat vertelt de bron?",
+   "tekst": "Ontdek hoe we dingen over vroeger te weten komen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Hoe weten we wat er vroeger gebeurde? Door bronnen. Een bron is alles wat iets vertelt over het verleden.",
+   "kop": "Wat is een bron?",
+   "tekst": "Een bron is alles wat iets vertelt over het verleden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Een bron uit de tijd zelf heet een primaire bron. Zoals een oude munt of een brief van toen.",
+   "kop": "Primaire bron",
+   "tekst": "Dit is een bron uit de tijd zelf, zoals een munt of brief.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Een bron die later is gemaakt, door iemand die er niet bij was, heet een secundaire bron. Zoals een schoolboek van nu.",
+   "kop": "Secundaire bron",
+   "tekst": "Dit is later gemaakt door iemand die er niet bij was.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let op het verschil tussen de maker van toen en de schrijver van nu.",
+   "kop": "Soorten bronnen",
+   "links": {
+    "kop": "Primair",
+    "tekst": "Gemaakt in de tijd zelf",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Secundair",
+    "tekst": "Later gemaakt door een ander",
+    "soort": "neutraal"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Let op: een primaire bron is niet vanzelf betrouwbaar. Vraag altijd: wie maakte het, wanneer, en wat wilde de maker?",
+   "kop": "Betrouwbaarheid",
+   "tekst": "Vraag altijd wie het maakte, wanneer en met welk doel.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Een dagboek dat in de oorlog is geschreven. Is dat een primaire of een secundaire bron? Denk even na.",
+   "vraag": "Een dagboek geschreven tijdens de oorlog is een...",
+   "opties": [
+    "Primaire bron",
+    "Secundaire bron"
+   ],
+   "antwoord": "Primaire bron",
+   "antwoord_stem": "Een primaire bron! Het is geschreven in de tijd zelf.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over bronnen. Bekijk de punten goed om dit te onthouden.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een bron vertelt iets over het verleden.",
+    "Een primaire bron komt uit de tijd zelf.",
+    "Een secundaire bron is later gemaakt."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

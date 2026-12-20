@@ -1,0 +1,87 @@
+{
+ "slug": "gs4-tijdlijn",
+ "vak": "geschiedenis",
+ "groep": 4,
+ "titel": "Een tijdlijn",
+ "leerdoel": "Leren wat een tijdlijn is en gebeurtenissen in de juiste volgorde van tijd zetten.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een tijdlijn is en hoe je die gebruikt.",
+   "kop": "Een tijdlijn",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Op een tijdlijn zet je dingen op volgorde van tijd. Links is vroeger. Rechts is later.",
+   "kop": "Vroeger en later",
+   "tekst": "Links op de lijn gebeurde vroeger. Rechts op de lijn gebeurde later.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Kijk naar het verhaal van Noor. Eerst werd ze geboren. Toen leerde ze lopen. Toen ging ze naar school.",
+   "kop": "Het leven van Noor",
+   "punten": [
+    "Eerst werd Noor geboren",
+    "Toen leerde ze lopen",
+    "Daarna ging ze naar school"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Wat het eerst gebeurde, staat links op de tijdlijn. Wat het laatst gebeurde, staat rechts.",
+   "kop": "De juiste volgorde",
+   "tekst": "Links staat het oudste moment. Rechts staat het nieuwe moment.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Soms denk je dat alles door elkaar kan, maar dat klopt niet. Je zet gebeurtenissen altijd netjes op volgorde.",
+   "kop": "Hoe hoort het?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Eerst naar school, pas daarna geboren worden",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Eerst geboren worden, pas daarna naar school",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Noor leert fietsen. Dat gebeurde nadat ze naar school ging. Waar zet je dat op de tijdlijn? Denk even na.",
+   "vraag": "Waar zet je fietsen op de tijdlijn als dat gebeurde nadat Noor naar school ging?",
+   "opties": [
+    "Helemaal links",
+    "Helemaal rechts",
+    "In het midden"
+   ],
+   "antwoord": "Helemaal rechts",
+   "antwoord_stem": "Helemaal rechts is juist. Fietsen gebeurde als laatste, dus dat komt rechts op de tijdlijn te staan.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over de tijdlijn. Je weet nu precies hoe je dingen op volgorde zet.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Op een tijdlijn staat de tijd op volgorde",
+    "Links op de tijdlijn is vroeger",
+    "Rechts op de tijdlijn is later"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "slug": "gs3-vroeger-nu",
+ "vak": "geschiedenis",
+ "groep": 3,
+ "titel": "Vroeger en nu",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het verschil tussen vroeger en nu.",
+   "kop": "Vroeger en nu",
+   "tekst": "Ontdek hoe de tijd verandert.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Toen opa en oma klein waren, was alles heel anders. Dat noemen we vroeger.",
+   "kop": "Wat is vroeger?",
+   "tekst": "Toen opa en oma klein waren, was alles anders. Dat noemen we vroeger.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Vroeger belde je met een telefoon met een draad. Nu heb je een mobiele telefoon.",
+   "kop": "Bellen",
+   "tekst": "Vroeger gebruikte je een telefoon met een draad. Nu heb je een mobieltje.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Vroeger keek je naar een kleine televisie. Nu kijk je ook op een tablet.",
+   "kop": "Televisie",
+   "tekst": "Vroeger keek je naar een kleine televisie. Nu kijk je ook op een tablet.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Kijk goed naar het verschil in spullen van vroeger en nu.",
+   "kop": "Telefoon",
+   "links": {
+    "kop": "Vroeger",
+    "tekst": "Telefoon met een draad",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Nu",
+    "tekst": "Mobiele telefoon",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Wat nu gebeurt, is later ook vroeger. Zo maak jij ook geschiedenis!",
+   "kop": "Jouw tijd",
+   "tekst": "Wat nu gebeurt, is later ook vroeger. Zo maak jij ook geschiedenis!",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is van vroeger? Een brief met een postzegel of een berichtje op je telefoon. Denk even na.",
+   "vraag": "Wat is van vroeger?",
+   "opties": [
+    "Een brief met een postzegel",
+    "Een berichtje op je telefoon"
+   ],
+   "antwoord": "Een brief met een postzegel",
+   "antwoord_stem": "De brief met een postzegel is juist! Vroeger schreven mensen veel meer brieven.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je onthouden. Vroeger was alles anders dan nu. Spullen zoals telefoons en televisies zijn erg veranderd. Wat je vandaag doet, is later geschiedenis.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Vroeger was alles anders dan nu.",
+    "Spullen en apparaten zijn veranderd.",
+    "Wat je nu doet, wordt later geschiedenis."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

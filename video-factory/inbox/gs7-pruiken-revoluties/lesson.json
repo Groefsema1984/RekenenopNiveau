@@ -1,0 +1,104 @@
+{
+ "slug": "gs7-pruiken-revoluties",
+ "vak": "geschiedenis",
+ "groep": 7,
+ "titel": "Pruiken en revoluties",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de tijd van pruiken en revoluties, van zeventienhonderd tot achttienhonderd.",
+   "kop": "Pruiken en revoluties",
+   "tekst": "Ontdek de tijd van zeventienhonderd tot achttienhonderd.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Hier zie je de tijdbalk. De tijd van pruiken en revoluties duurt van zeventienhonderd tot achttienhonderd.",
+   "kop": "De zevende tijdvak",
+   "tekst": "De tijd van pruiken en revoluties.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 7,
+    "label": "Pruiken en revoluties"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Rijke mensen droegen in deze tijd grote pruiken. Ook dachten slimme mensen na over de samenleving.",
+   "kop": "Pruiken en verlichting",
+   "tekst": "Denkers vonden dat je je eigen verstand moest gebruiken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Er was in deze tijd ook heel veel onrecht. Op plantages in Suriname moesten tot slaaf gemaakte mensen heel hard werken, zonder enige vrijheid.",
+   "kop": "Onrecht en slavernij",
+   "tekst": "Tot slaaf gemaakte mensen moesten hard werken op plantages.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "In Frankrijk kwamen gewone burgers in opstand tegen de koning. Dit noemen we de Franse Revolutie, die begon in zeventienhonderdnegenentachtig.",
+   "kop": "De Franse Revolutie",
+   "tekst": "In zeventienhonderdnegenentachtig kwamen burgers in opstand.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Ook in de Republiek wilden de patriotten veranderingen zien. Zij wilden graag meer invloed voor de gewone burgers.",
+   "kop": "De patriotten",
+   "tekst": "De patriotten wilden meer invloed voor gewone burgers.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat de Franse Revolutie in Nederland plaatsvond. Dat klopt niet.",
+   "kop": "Waar was de revolutie?",
+   "links": {
+    "kop": "Niet waar",
+    "tekst": "De Franse Revolutie was in Nederland.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel waar",
+    "tekst": "Ze begon in Frankrijk, maar had wel gevolgen voor ons land.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoe heet de grote opstand tegen de koning in Frankrijk? Denk even na.",
+   "vraag": "Hoe heet de opstand tegen de koning in Frankrijk?",
+   "opties": [
+    "De Franse Revolutie",
+    "De gouden eeuw",
+    "De industriële revolutie"
+   ],
+   "antwoord": "De Franse Revolutie",
+   "antwoord_stem": "De Franse Revolutie! Daarna kregen burgers in veel landen meer te zeggen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les. Bekijk de samenvatting goed om het te onthouden.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Denkers vonden dat je je eigen verstand moest gebruiken.",
+    "Er was veel onrecht voor tot slaaf gemaakte mensen.",
+    "De Franse Revolutie begon in zeventienhonderdnegenentachtig."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

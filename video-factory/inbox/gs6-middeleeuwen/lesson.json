@@ -1,0 +1,103 @@
+{
+ "slug": "gs6-middeleeuwen",
+ "vak": "geschiedenis",
+ "groep": 6,
+ "titel": "De middeleeuwen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de middeleeuwen. Deze tijd duurde heel erg lang.",
+   "kop": "De middeleeuwen",
+   "tekst": "Ontdek hoe mensen leefden in de middeleeuwen.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 3,
+    "label": "Tijdvak van steden en ridders"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "De middeleeuwen duurden ongeveer duizend jaar. Ze liepen van het jaar vijfhonderd tot het jaar vijftienhonderd.",
+   "kop": "Duizend jaar",
+   "tekst": "De middeleeuwen duurden van 500 tot 1500.",
+   "component": {
+    "type": "getal",
+    "waarde": 1000.0,
+    "voor": "500",
+    "na": "1500",
+    "label": "Aantal jaar"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "In deze lange tijd had je ridders en kastelen. Edelen hadden de macht over het land en de boeren.",
+   "kop": "Ridders en edelen",
+   "tekst": "Edelen en ridders hadden de macht over het land.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Later in de middeleeuwen groeiden de steden. Daar woonden kooplieden en handige ambachtslieden.",
+   "kop": "Groei van steden",
+   "tekst": "Kooplieden en ambachtslieden woonden in de steden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Die steden kregen speciale stadsrechten van de heer. Dat zorgde voor een heel eigen bestuur.",
+   "kop": "Stadsrechten",
+   "tekst": "Steden kregen eigen rechten en een eigen bestuur.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat er in de middeleeuwen niets veranderde. Maar in duizend jaar veranderde er juist heel veel, zoals de groei van de steden.",
+   "kop": "Goed opletten",
+   "links": {
+    "kop": "Fout",
+    "tekst": "In de middeleeuwen veranderde er helemaal niets.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Er veranderde veel, zoals de groei van steden.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoe lang duurden de middeleeuwen ongeveer? Denk even na.",
+   "vraag": "Hoe lang duurden de middeleeuwen ongeveer?",
+   "opties": [
+    "Ongeveer duizend jaar",
+    "Ongeveer honderd jaar",
+    "Ongeveer tienduizend jaar"
+   ],
+   "antwoord": "Ongeveer duizend jaar",
+   "antwoord_stem": "Goed gedaan! De middeleeuwen duurden ongeveer duizend jaar, van vijfhonderd tot vijftienhonderd.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over de middeleeuwen. Bekijk de samenvatting goed.",
+   "kop": "Samenvatting",
+   "punten": [
+    "De middeleeuwen duurden van 500 tot 1500.",
+    "Edelen en ridders hadden de macht op het land.",
+    "Later ontstonden er steden met stadsrechten."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

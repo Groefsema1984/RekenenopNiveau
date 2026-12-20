@@ -1,0 +1,101 @@
+{
+ "slug": "gs5-hunebedden",
+ "vak": "geschiedenis",
+ "groep": 5,
+ "titel": "De eerste boeren en hunebedden",
+ "leerdoel": "Leer over de eerste boeren en het bouwen van hunebedden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de eerste boeren en de hunebedden.",
+   "kop": "De eerste boeren en hunebedden",
+   "tekst": "Ontdek hoe mensen vroeger leefden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Heel lang geleden waren mensen jagers en verzamelaars. Ze trokken rond en zochten eten.",
+   "kop": "Jagers en verzamelaars",
+   "tekst": "Mensen trokken vroeger rond om eten te zoeken.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 1,
+    "label": "Tijd van jagers en boeren"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Later gingen mensen op één plek wonen. Ze werden boeren. Ze hielden dieren en verbouwden graan.",
+   "kop": "Vaste woonplaats",
+   "tekst": "Mensen werden boeren en bleven op één plek wonen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Zulke eerste boeren bouwden ongeveer vijfduizend jaar geleden de hunebedden. Ze gebruikten enorme stenen.",
+   "kop": "Bouw van hunebedden",
+   "tekst": "Ongeveer vijfduizend jaar geleden bouwden boeren hunebedden.",
+   "component": {
+    "type": "getal",
+    "waarde": 5000.0,
+    "label": "jaar geleden"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Een hunebed was een graf. De meeste hunebedden in Nederland staan in Drenthe.",
+   "kop": "Graven in Drenthe",
+   "tekst": "Een hunebed is een oud graf. De meeste staan in Drenthe.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Sommige mensen denken dat hunebedden huizen waren, maar dat is niet waar. Het waren graven.",
+   "kop": "Waar of niet?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Hunebedden waren huizen om in te wonen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Hunebedden waren graven voor de doden.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Wie bouwden de hunebedden: de Romeinen of de eerste boeren? Denk even na.",
+   "vraag": "Wie bouwden de hunebedden?",
+   "opties": [
+    "De Romeinen",
+    "De eerste boeren"
+   ],
+   "antwoord": "De eerste boeren",
+   "antwoord_stem": "De eerste boeren! Dat was lang voor de Romeinen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Jagers en verzamelaars werden later vaste boeren.",
+    "Boeren bouwden vijfduizend jaar geleden hunebedden.",
+    "Een hunebed was een graf en staat vaak in Drenthe."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

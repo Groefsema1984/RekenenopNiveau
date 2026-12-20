@@ -1,0 +1,98 @@
+{
+ "slug": "bs7-kinderrechten",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "Kinderrechten",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over kinderrechten. Wat zijn dat precies en voor wie gelden ze allemaal?",
+   "kop": "Kinderrechten",
+   "tekst": "Ontdek wat kinderrechten zijn en voor wie ze gelden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kinderen hebben eigen rechten. Die zijn zo belangrijk dat ze speciaal voor jullie zijn opgeschreven in een groot verdrag.",
+   "kop": "Eigen rechten",
+   "tekst": "Kinderen hebben speciale rechten die voor iedereen gelden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Dit heet het Kinderrechtenverdrag van de Verenigde Naties. Hierin staan alle afspraken die landen samen hebben gemaakt.",
+   "kop": "Verenigde Naties",
+   "tekst": "Het verdrag is gemaakt door landen over de hele wereld.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Elk kind heeft een aantal vaste basisrechten. Zo heb je bijvoorbeeld recht op onderwijs en op goede zorg.",
+   "kop": "Basisrechten",
+   "tekst": "Belangrijke rechten voor elk kind:",
+   "punten": [
+    "Recht op onderwijs",
+    "Recht op zorg",
+    "Recht op spelen",
+    "Recht op een veilig thuis"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Dit verdrag geldt voor alle kinderen tot achttien jaar. Bijna alle landen van de hele wereld doen hier gelukkig aan mee.",
+   "kop": "Voor wie?",
+   "tekst": "Voor alle kinderen tot 18 jaar in bijna de hele wereld.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms denken mensen dat een kinderrecht hetzelfde is als iets wat je heel graag wilt hebben. Laten we dat goed vergelijken.",
+   "kop": "Wat is een recht?",
+   "links": {
+    "kop": "Geen recht",
+    "tekst": "Een nieuwe telefoon is iets wat je graag wilt.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel recht",
+    "tekst": "Naar school gaan is een belangrijk kinderrecht.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Tijd voor een vraag. Naar school gaan: is dat een kinderrecht? Denk even na.",
+   "vraag": "Naar school gaan: is dat een kinderrecht?",
+   "opties": [
+    "Nee, dat is niet zo",
+    "Ja, elk kind heeft recht op onderwijs",
+    "Alleen als je ouders dat betalen"
+   ],
+   "antwoord": "Ja, elk kind heeft recht op onderwijs",
+   "antwoord_stem": "Dat klopt! Elk kind heeft recht op onderwijs en mag dus naar school gaan.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Je weet nu wat kinderrechten zijn. Laten we de belangrijkste punten nog even kort onthouden.",
+   "kop": "Dit heb je geleerd",
+   "tekst": "De kern van deze les:",
+   "punten": [
+    "Kinderrechten staan in het Kinderrechtenverdrag",
+    "Het geldt voor alle kinderen tot 18 jaar",
+    "Je hebt recht op onderwijs, zorg, spelen en een veilig thuis"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "slug": "e4-tellen",
+ "vak": "engels",
+ "groep": 4,
+ "titel": "Tellen tot tien",
+ "leerdoel": "Leer tot tien tellen in het Engels.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je tellen in het Engels.",
+   "kop": "Tellen tot tien",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Luister goed en tel mee vanaf een tot en met drie.",
+   "kop": "De eerste getallen",
+   "tekst": "We beginnen bij een, twee en drie.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "1 - {en:one}",
+     "2 - {en:two}",
+     "3 - {en:three}"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Daarna gaan we door naar vier en vijf.",
+   "kop": "Verder tellen",
+   "tekst": "Zeg ze maar hardop na.",
+   "punten": [
+    "Vier is {en:four}",
+    "Vijf is {en:five}"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "4 - {en:four}",
+     "5 - {en:five}"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Nu gaan we verder tot tien. Luister en tel mee.",
+   "kop": "De volgende getallen",
+   "tekst": "We gaan nu door met zes tot en met tien.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "6 - {en:six}",
+     "7 - {en:seven}",
+     "8 - {en:eight}"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "De laatste twee getallen zijn negen en tien.",
+   "kop": "Bijna bij tien",
+   "tekst": "Bijna klaar met de eerste tien tellen.",
+   "punten": [
+    "Negen is {en:nine}",
+    "Tien is {en:ten}"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "9 - {en:nine}",
+     "10 - {en:ten}"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let op de uitspraak van {en:three}. Zeg het niet te Nederlands.",
+   "kop": "Uitspraak",
+   "tekst": "Soms vergelijk je het zo.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "tree",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "{en:three}",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel appels zie je? Zeg het in het Engels. Denk even na.",
+   "vraag": "Hoeveel appels zie je in het Engels?",
+   "opties": [
+    "two",
+    "three",
+    "four"
+   ],
+   "antwoord": "three",
+   "antwoord_stem": "Goed zo! Je ziet drie appels, dus dat is {en:three}.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Wat je hebt geleerd",
+   "tekst": "Je weet nu hoe je telt tot tien in het Engels.",
+   "punten": [
+    "Je kunt nu tellen van een tot vijf",
+    "Je kunt nu tellen van zes tot tien",
+    "Je weet hoe je de getallen uitspreekt"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

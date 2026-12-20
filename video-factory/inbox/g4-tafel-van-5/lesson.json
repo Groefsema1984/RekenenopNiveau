@@ -1,0 +1,134 @@
+{
+ "slug": "g4-tafel-van-5",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "De tafel van 5",
+ "leerdoel": "Je leert keersommen maken met de tafel van 5.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de tafel van vijf.",
+   "kop": "De tafel van 5",
+   "tekst": "Sprongen van 5 maken",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Op de getallenlijn maak je sprongen van vijf. Vijf, tien, vijftien.",
+   "kop": "Sprongen van 5",
+   "tekst": "Steeds 5 erbij op de getallenlijn.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 20.0,
+    "stap": 5.0,
+    "markeer": [
+     0.0,
+     5.0,
+     10.0,
+     15.0
+    ],
+    "sprong": [
+     0.0,
+     5.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hier zie je drie sprongen van vijf. Drie keer vijf is vijftien.",
+   "kop": "Keersom maken",
+   "tekst": "3 sprongen van 5 is 15.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     5,
+     5,
+     5
+    ],
+    "label": "3 x 5 = 15"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk goed naar de getallen. Ze eindigen altijd op een vijf of een nul.",
+   "kop": "Handig patroon",
+   "tekst": "De antwoorden eindigen op 0 of 5.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Handig! Vijf keer is de helft van tien keer. Tien keer vier is veertig. Vijf keer vier is twintig.",
+   "kop": "De helft van 10",
+   "tekst": "10 x 4 = 40, dus 5 x 4 = 20.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "10 x 4 = 40",
+     "helft van 40",
+     "5 x 4 = 20"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Verwar keer niet met plus. Vijf keer vier is niet negen, maar twintig.",
+   "kop": "Goed opletten",
+   "links": {
+    "kop": "Niet goed",
+    "tekst": "5 x 4 = 9 (dit is 5 + 4)",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel goed",
+    "tekst": "5 x 4 = 20 (4 sprongen van 5)",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel is zes keer vijf? Denk even na.",
+   "vraag": "Hoeveel is 6 x 5?",
+   "opties": [
+    "25",
+    "30",
+    "35"
+   ],
+   "antwoord": "30",
+   "antwoord_stem": "Dertig! Zes sprongen van vijf is dertig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud de sprongen van vijf. De getallen eindigen op nul of vijf. Goed gedaan!",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Sprongen maken van 5",
+    "Antwoorden eindigen op 0 of 5",
+    "5 keer is de helft van 10 keer"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

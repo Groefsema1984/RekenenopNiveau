@@ -1,0 +1,103 @@
+{
+ "slug": "bs6-tweede-kamer",
+ "vak": "burgerschap",
+ "groep": 6,
+ "titel": "Wie bestuurt Nederland?",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wie Nederland bestuurt.",
+   "kop": "Wie bestuurt Nederland?",
+   "tekst": "Ontdek hoe de regering en de Tweede Kamer samenwerken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "De regering bestuurt het land. In de regering zitten de ministers. De minister-president is de voorzitter van de ministers.",
+   "kop": "De regering",
+   "tekst": "De regering bestaat uit de ministers en de minister-president.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "De Tweede Kamer controleert de regering. De Tweede Kamer heeft honderdvijftig leden.",
+   "kop": "De Tweede Kamer",
+   "tekst": "De Tweede Kamer telt 150 leden en controleert de regering.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "De leden van de Tweede Kamer worden gekozen door Nederlanders van achttien jaar en ouder.",
+   "kop": "Verkiezingen",
+   "tekst": "Nederlanders vanaf 18 jaar kiezen de leden van de Tweede Kamer.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "De Tweede Kamer en de regering vergaderen in Den Haag.",
+   "kop": "Den Haag",
+   "tekst": "Alle vergaderingen vinden plaats in Den Haag.",
+   "component": {
+    "type": "kaart",
+    "gebied": "nederland",
+    "route": [],
+    "punten": [
+     {
+      "naam": "Den Haag",
+      "lon": 4.3007,
+      "lat": 52.0799
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat de minister-president alles alleen beslist. De Tweede Kamer controleert de regering.",
+   "kop": "Wie beslist alles?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De minister-president beslist alles in zijn eentje.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De minister-president overlegt en de Kamer controleert.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel leden heeft de Tweede Kamer? Denk even na.",
+   "vraag": "Hoeveel leden heeft de Tweede Kamer?",
+   "opties": [
+    "Honderdvijftig leden",
+    "Tweehonderd leden",
+    "Vijftig leden"
+   ],
+   "antwoord": "Honderdvijftig leden",
+   "antwoord_stem": "Honderdvijftig leden! Zij worden gekozen bij de verkiezingen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over het bestuur van Nederland.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "De regering met ministers bestuurt het land.",
+    "De Tweede Kamer telt 150 leden en controleert de regering.",
+    "Burgers vanaf 18 jaar kiezen de Tweede Kamer in Den Haag."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "slug": "e6-to-be",
+ "vak": "engels",
+ "groep": 6,
+ "titel": "Zijn in het Engels",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het werkwoord zijn in het Engels.",
+   "kop": "Zijn in het Engels",
+   "tekst": "Leer hoe je am, are en is gebruikt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In het Nederlands zeggen we ik ben, jij bent, hij is of zij is. Elke persoon heeft een eigen vorm.",
+   "kop": "Verschillende vormen",
+   "tekst": "Elke persoon krijgt in het Engels een eigen vorm van zijn.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Kijk goed naar de zinnen hier op het scherm. Ik ben is {en:I am}.",
+   "kop": "Ik en jij",
+   "tekst": "Bekijk de eerste vormen.",
+   "punten": [
+    "I am",
+    "You are"
+   ],
+   "component": {
+    "type": "woorden",
+    "zin": "I am You are",
+    "markeer": [
+     {
+      "woord": "I am",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "En hier zie je de vormen voor hij en zij. Hij is is {en:He is} en zij is is {en:She is}.",
+   "kop": "Hij en zij",
+   "tekst": "Bekijk nu de vormen voor de derde persoon.",
+   "punten": [
+    "He is",
+    "She is"
+   ],
+   "component": {
+    "type": "woorden",
+    "zin": "He is She is",
+    "markeer": [
+     {
+      "woord": "is",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil. Een veelgemaakte fout is om bij hij het woord van jij te gebruiken.",
+   "kop": "Veelgemaakte fout",
+   "tekst": "Gebruik bij hij en zij nooit are.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "He are",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "He is",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Bij hij en zij hoort dus altijd het woordje is. Onthoud dat goed voor de volgende opdrachten.",
+   "kop": "Onthoud dit",
+   "tekst": "Bij de persoon hij of zij gebruik je altijd is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Welk woord moet er op de puntjes in de zin: He is my friend. Denk even na.",
+   "vraag": "He ... my friend.",
+   "opties": [
+    "am",
+    "are",
+    "is"
+   ],
+   "antwoord": "is",
+   "antwoord_stem": "Het juiste antwoord is is. Bij hij hoort het woord is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les. Je weet nu hoe je de vormen van zijn gebruikt.",
+   "kop": "Samenvatting",
+   "tekst": "Dit moet je onthouden:",
+   "punten": [
+    "I am",
+    "You are",
+    "He is en She is"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

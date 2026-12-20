@@ -1,0 +1,140 @@
+{
+ "slug": "b5-moeilijk-woord",
+ "vak": "lezen",
+ "groep": 5,
+ "titel": "Een moeilijk woord snappen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat je doet bij een moeilijk woord. Soms lees je een tekst en begrijp je een woord niet.",
+   "kop": "Een moeilijk woord snappen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Wat doe je als je een lastig woord ziet? De meeste kinderen stoppen dan met lezen. Maar je kunt beter even doorlezen.",
+   "kop": "Wat doe je?",
+   "tekst": "Stop niet met lezen. Kijk naar de woorden om het moeilijke woord heen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar dit voorbeeld. De hond was uitgeput. Stel dat je het woord uitgeput niet kent. Lees dan de volgende zin.",
+   "kop": "De hond was uitgeput",
+   "component": {
+    "type": "woorden",
+    "zin": "De hond was uitgeput. Hij had de hele dag gerend.",
+    "markeer": [
+     {
+      "woord": "uitgeput",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Je volgt een paar stappen. Eerst lees je de zin met het moeilijke woord. Daarna lees je de zinnen ervoor en erna.",
+   "kop": "Zoek de betekenis",
+   "punten": [
+    "1. Lees de zin met het moeilijke woord.",
+    "2. Lees de zinnen ervoor en erna.",
+    "3. Zoek naar aanwijzingen in de tekst."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hier zie je de rest van de tekst. De hond viel meteen in slaap. Dan is uitgeput dus heel erg moe.",
+   "kop": "De betekenis vinden",
+   "component": {
+    "type": "woorden",
+    "zin": "Hij viel meteen in slaap. Dan is uitgeput: heel erg moe.",
+    "markeer": [
+     {
+      "woord": "slaap",
+      "soort": "signaal"
+     },
+     {
+      "woord": "moe",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Veel kinderen stoppen meteen als ze een moeilijk woord zien. Dat is een fout. Het is veel slimmer om even door te lezen.",
+   "links": {
+    "kop": "Moeilijk woord?",
+    "tekst": "Meteen stoppen met lezen en om hulp vragen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "De oplossing",
+    "tekst": "Lees de zinnen eromheen om het te snappen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Nu een ander voorbeeld. De taart was verrukkelijk. Iedereen wilde nog een stuk. Wat betekent verrukkelijk hier?",
+   "kop": "De taart was verrukkelijk",
+   "component": {
+    "type": "woorden",
+    "zin": "De taart was verrukkelijk. Iedereen wilde nog een stuk.",
+    "markeer": [
+     {
+      "woord": "verrukkelijk",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "uitleg",
+   "stem": "Als iedereen nog een stuk wil, dan was de taart heel lekker. Je vindt de betekenis door goed te lezen.",
+   "kop": "Verrukkelijk is lekker",
+   "tekst": "De taart was heel erg lekker. Daarom wilde iedereen nog een stukje.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Het was een gure dag. De koude wind woei hard en het regende. Wat betekent guur? Denk even na.",
+   "vraag": "Wat betekent guur?",
+   "opties": [
+    "Heel warm",
+    "Koud en onstuimig",
+    "Gezellig"
+   ],
+   "antwoord": "Koud en onstuimig",
+   "antwoord_stem": "In de tekst staat dat de wind hard woei en dat het regende. Guur betekent dus koud en onstuimig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie dingen. Stop niet bij een moeilijk woord. Lees de zinnen eromheen goed door.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Stop niet bij een moeilijk woord.",
+    "Lees de zinnen eromheen.",
+    "Zoek naar aanwijzingen in de tekst."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

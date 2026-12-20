@@ -1,0 +1,106 @@
+{
+ "slug": "gs8-televisie-computer",
+ "vak": "geschiedenis",
+ "groep": 8,
+ "titel": "Televisie en computer",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de tijd van televisie en computer, van negentienhonderdvijftig tot nu. Jij leeft nu ook in dit tijdvak.",
+   "kop": "Televisie en computer",
+   "tekst": "Ontdek de tijd van televisie en computer.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 10,
+    "label": "Televisie en computer"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Na de Tweede Wereldoorlog werd Nederland al snel welvarend. Veel mensen kregen een televisie, een wasmachine en later een auto.",
+   "kop": "Welvaart na de oorlog",
+   "tekst": "Na de oorlog werd Nederland welvarend. Veel mensen kregen een televisie, een wasmachine en later een auto.",
+   "component": {
+    "type": "getal",
+    "waarde": 1950.0,
+    "label": "Begin welvaart"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "In negentienhonderddrieënvijftig was de watersnood. Daarna werden de Deltawerken gebouwd om Nederland te beschermen tegen de zee.",
+   "kop": "De watersnood",
+   "tekst": "In 1953 was de watersnood. Daarna werden de Deltawerken gebouwd om ons te beschermen.",
+   "component": {
+    "type": "getal",
+    "waarde": 1953.0,
+    "label": "Watersnoodramp"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Ook veranderde de wereld buiten Europa. Koloniën zoals Indonesië en Suriname werden in deze periode onafhankelijk.",
+   "kop": "Onafhankelijke koloniën",
+   "tekst": "Koloniën zoals Indonesië en Suriname werden onafhankelijk.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Later kwamen ook computers en internet. Dat heeft ons dagelijks leven enorm veranderd.",
+   "kop": "Computers en internet",
+   "tekst": "Computers en internet veranderden het dagelijks leven.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op wanneer de Deltawerken zijn gebouwd. Veel mensen denken dat dit voor de oorlog was, maar dat klopt niet.",
+   "kop": "Wanneer kwamen de Deltawerken?",
+   "links": {
+    "kop": "Voor de oorlog",
+    "tekst": "Dat is een veelgemaakte fout.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Na 1953",
+    "tekst": "Na de watersnood.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Waarom werden de Deltawerken gebouwd? Denk even na.",
+   "vraag": "Waarom werden de Deltawerken gebouwd?",
+   "opties": [
+    "Om waterkracht op te wekken",
+    "Om Nederland te beschermen tegen de zee",
+    "Om nieuwe havens te maken"
+   ],
+   "antwoord": "Om Nederland te beschermen tegen de zee",
+   "antwoord_stem": "Juist! Om Nederland te beschermen tegen de zee. Dat was na de watersnood van negentienhonderddrieënvijftig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je onthouden. Nederland werd na de oorlog welvarend. Na de watersnood kwamen de Deltawerken. En computers veranderden alles.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Nederland werd na de oorlog welvarend.",
+    "De Deltawerken kwamen na de watersnood in 1953.",
+    "Computers en internet veranderden ons leven."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

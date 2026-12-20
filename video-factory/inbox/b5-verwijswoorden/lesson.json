@@ -1,0 +1,138 @@
+{
+ "slug": "b5-verwijswoorden",
+ "vak": "lezen",
+ "groep": 5,
+ "titel": "Verwijswoorden",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat verwijswoorden zijn. Dit zijn woorden die wijzen naar iets wat al eerder in de tekst stond.",
+   "kop": "Verwijswoorden",
+   "tekst": "Wat zijn verwijswoorden?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Schrijvers gebruiken deze woorden om niet steeds dezelfde namen te herhalen. Dat leest een stuk prettiger. We gaan naar een voorbeeld kijken.",
+   "kop": "Waarom gebruiken we ze?",
+   "tekst": "Verwijswoorden maken een tekst fijner om te lezen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hier zie je twee zinnen. Lisa heeft een nieuwe fiets. Ze vindt hem heel mooi. De woorden ze en hem zijn hier de verwijswoorden.",
+   "kop": "Lisa en haar fiets",
+   "tekst": "In deze zinnen staan twee verwijswoorden.",
+   "component": {
+    "type": "woorden",
+    "zin": "Lisa heeft een nieuwe fiets. Ze vindt hem heel mooi.",
+    "markeer": [
+     {
+      "woord": "Ze",
+      "soort": "accent",
+      "label": "Lisa"
+     },
+     {
+      "woord": "hem",
+      "soort": "accent",
+      "label": "de fiets"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Een verwijswoord wijst altijd ergens naar. Wie is ze? Dat is Lisa. En wat is hem? Dat is de fiets. Zo horen de zinnen bij elkaar.",
+   "kop": "Wie of wat?",
+   "tekst": "Een verwijswoord wijst naar iets anders.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Lisa",
+     "Ze",
+     "de fiets",
+     "hem"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Nu kijken we naar Tom en Ali. Zij bouwen een hut. Zij werken de hele middag aan hun bouwwerk. Wie zijn zij? Dat zijn Tom en Ali natuurlijk. Het woord zij wijst terug naar Tom en Ali.",
+   "kop": "Tom en Ali",
+   "tekst": "Verwijswoorden kunnen naar meer mensen wijzen.",
+   "component": {
+    "type": "woorden",
+    "zin": "Tom en Ali bouwen een hut. Zij werken de hele middag.",
+    "markeer": [
+     {
+      "woord": "Zij",
+      "soort": "accent",
+      "label": "Tom en Ali"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms maken kinderen een foutje. Ze denken dat een verwijswoord naar het verkeerde ding wijst. Let goed op de hele zin om dit te voorkomen.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Snel raden zonder de vorige zin te lezen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De zin ervoor lezen om de betekenis te vinden.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "stappen",
+   "stem": "Hoe vind je de betekenis van een verwijswoord? Volg deze stappen. Twijfel je? Lees de zin ervoor nog eens. Daar staat meestal waar het verwijswoord naar wijst.",
+   "kop": "Zo pak je het aan",
+   "punten": [
+    "Zoek het verwijswoord.",
+    "Lees de zin die ervoor staat.",
+    "Vraag jezelf af: over wie of wat gaat het?"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Tijd voor een vraag. De hond rent in de tuin. Hij ziet een kat. Waar wijst het woord hij naar? Denk even na.",
+   "vraag": "De hond rent in de tuin. Hij ziet een kat. Waar wijst 'hij' naar?",
+   "opties": [
+    "De tuin",
+    "De hond",
+    "De kat"
+   ],
+   "antwoord": "De hond",
+   "antwoord_stem": "Goed gedaan! Het woord hij wijst terug naar de hond uit de eerste zin.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Vandaag leerde je over verwijswoorden. Onthoud deze drie punten goed. Dan begrijp je teksten voortaan nog beter.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Verwijswoorden wijzen terug in de tekst.",
+    "Ze voorkomen dat namen steeds herhaald worden.",
+    "Lees de zin ervoor om de betekenis te vinden."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

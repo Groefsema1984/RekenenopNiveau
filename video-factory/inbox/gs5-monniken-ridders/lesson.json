@@ -1,0 +1,116 @@
+{
+ "slug": "gs5-monniken-ridders",
+ "vak": "geschiedenis",
+ "groep": 5,
+ "titel": "Monniken en ridders",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de tijd van monniken en ridders, van vijfhonderd tot duizend.",
+   "kop": "Monniken en ridders",
+   "tekst": "De tijd van monniken en ridders van 500 tot 1000.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk maar op de tijdbalk. Dit is tijdvak drie, de tijd van monniken en ridders.",
+   "kop": "Tijdvak drie",
+   "tekst": "We zijn in de tijd van monniken en ridders.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 3,
+    "label": "Monniken en ridders"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Monniken woonden in een klooster. Ze verspreidden het christendom en schreven boeken met de hand over.",
+   "kop": "Het klooster",
+   "tekst": "Monniken woonden in een klooster en schreven boeken over.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Boeken drukken kon nog niet. Daarom schreven monniken alle boeken met de hand over.",
+   "kop": "Handwerk",
+   "punten": [
+    "Er was nog geen drukpers",
+    "Monniken schreven alles met de hand",
+    "Dat kostde heel veel tijd"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Karel de Grote regeerde over een heel groot rijk. In het jaar achthonderd werd hij keizer.",
+   "kop": "Karel de Grote",
+   "tekst": "In het jaar 800 werd Karel de Grote keizer.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Een heer gaf land aan een leenman. In ruil daarvoor moest de leenman trouw zijn en meevechten.",
+   "kop": "Heer en leenman",
+   "tekst": "Een heer deelde land uit aan een leenman.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Door die afspraken over land en trouw kwamen er gewapende ridders te paard.",
+   "kop": "De ridders",
+   "tekst": "Zo ontstonden de stoere ridders.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Er is een groot verschil tussen een monnik en een ridder. Kijk goed naar hun taken.",
+   "kop": "Wie is wie",
+   "links": {
+    "kop": "Monnik",
+    "tekst": "Woonde in een klooster en schreef boeken.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Ridder",
+    "tekst": "Vocht mee voor een heer op het land.",
+    "soort": "neutraal"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Wat deed een monnik met boeken in de tijd dat er nog geen drukpers was? Denk even na.",
+   "vraag": "Wat deed een monnik met boeken zonder drukpers?",
+   "opties": [
+    "Hij schreef ze met de hand over",
+    "Hij drukte ze met een machine",
+    "Hij bracht ze naar de koning"
+   ],
+   "antwoord": "Hij schreef ze met de hand over",
+   "antwoord_stem": "Juist! Omdat er nog geen drukpers was, schreef een monnik alle boeken met de hand over. Daar deed hij soms maanden over.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les over monniken en ridders.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Monniken woonden in kloosters",
+    "Karel de Grote werd keizer",
+    "Ridders vochten voor een heer"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

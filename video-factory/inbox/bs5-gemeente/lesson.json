@@ -1,0 +1,113 @@
+{
+ "slug": "bs5-gemeente",
+ "vak": "burgerschap",
+ "groep": 5,
+ "titel": "Wat doet de gemeente?",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat de gemeente doet voor jou en je dorp of stad.",
+   "kop": "Wat doet de gemeente?",
+   "tekst": "Ontdek wie er voor jouw buurt zorgt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Jij woont in een gemeente. De gemeente zorgt voor heel veel dingen in jouw dorp of stad.",
+   "kop": "Jouw woonplaats",
+   "tekst": "De gemeente is het gebied waarin je woont met alle andere inwoners.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Hier zie je vier belangrijke taken die de gemeente voor jou regelt.",
+   "kop": "Dit doet de gemeente",
+   "punten": [
+    "Speeltuinen voor kinderen",
+    "Schone fietspaden",
+    "Het ophalen van afval",
+    "De openbare bibliotheek"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Speeltuin",
+     "Fietspad",
+     "Afval",
+     "Bieb"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "De gemeenteraad beslist waar al het geld van de gemeente aan wordt besteed.",
+   "kop": "De gemeenteraad",
+   "tekst": "De raad maakt plannen en beslist over het geld.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "De mensen in de gemeenteraad worden gekozen door de inwoners van de gemeente.",
+   "kop": "Gekozen door jou",
+   "tekst": "Inwoners mogen stemmen op personen voor de raad.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "De burgemeester is de baas van de vergadering en de voorzitter van de gemeenteraad.",
+   "kop": "De burgemeester",
+   "tekst": "De burgemeester leidt de gemeenteraad.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Soms denken mensen dat de koning alles beslist in je stad, maar dat klopt niet.",
+   "kop": "Wie beslist?",
+   "links": {
+    "kop": "Niet waar",
+    "tekst": "De koning beslist over jouw straat.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Waar",
+    "tekst": "De gemeente beslist over jouw straat.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Het klimrek in de speeltuin is kapot. Wie zorgt ervoor dat het wordt gemaakt? Denk even na.",
+   "vraag": "Wie zorgt er voor dat het kapotte klimrek in de speeltuin wordt gemaakt?",
+   "opties": [
+    "De gemeente",
+    "De koning",
+    "De brandweer"
+   ],
+   "antwoord": "De gemeente",
+   "antwoord_stem": "Juist! Je kunt de gemeente laten weten dat het klimrek kapot is. Zij zorgen dat het wordt gemaakt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je onthouden over de gemeente.",
+   "kop": "Wat heb je geleerd?",
+   "punten": [
+    "De gemeente zorgt voor speeltuinen en afval.",
+    "De gemeenteraad beslist waar het geld naartoe gaat.",
+    "De burgemeester is de voorzitter van de raad."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

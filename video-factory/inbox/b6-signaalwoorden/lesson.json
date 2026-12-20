@@ -1,0 +1,125 @@
+{
+ "slug": "b6-signaalwoorden",
+ "vak": "lezen",
+ "groep": 6,
+ "titel": "Signaalwoorden",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je signaalwoorden. Deze woorden zijn heel belangrijk voor een tekst.",
+   "kop": "Signaalwoorden",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een signaalwoord laat zien hoe zinnen bij elkaar horen. Het is een soort verkeersbord in de tekst. Het geeft je een aanwijzing over wat er komt.",
+   "kop": "Wat is een signaalwoord?",
+   "tekst": "Een signaalwoord laat zien hoe zinnen bij elkaar horen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar deze zin. Ik wilde buiten spelen, maar het regende. Het woordje maar is hier het signaalwoord. Het laat een tegenstelling zien.",
+   "kop": "Tegenstelling",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik wilde buiten spelen, maar het regende.",
+    "markeer": [
+     {
+      "woord": "maar",
+      "soort": "signaal"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Hier zie je een ander voorbeeld. Het woordje want geeft een reden aan. Je legt hiermee uit waarom iets gebeurt.",
+   "kop": "Reden",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik ben vrolijk, want de zon schijnt.",
+    "markeer": [
+     {
+      "woord": "want",
+      "soort": "signaal"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hier zie je hoe de volgorde in een tekst werkt. Het woordje daarna helpt je hierbij. Eerst doe je het een, daarna het ander.",
+   "kop": "Volgorde",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Eerst tanden poetsen",
+     "Daarna gaan slapen"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Lees niet te snel over signaalwoorden heen. Dan begrijp je de tekst minder goed. Stop even bij woorden als maar, want en daarom.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Je leest over signaalwoorden heen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Je let goed op woorden als maar en want.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "stappen",
+   "stem": "Hoe pak je dit aan? Eerst zoek je het signaalwoord in de zin. Daarna bedenk je wat dit woord betekent. Zo begrijp je de tekst beter.",
+   "kop": "Zo lees je een tekst",
+   "punten": [
+    "Zoek het signaalwoord",
+    "Bedenk wat het woord betekent",
+    "Begrijp de tekst beter"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! De hond blafte hard, omdat er een kat in de tuin liep. Wat laat het woordje omdat hier zien? Denk even na.",
+   "vraag": "Wat laat het woordje omdat hier zien?",
+   "opties": [
+    "Een tegenstelling",
+    "Een reden",
+    "Een volgorde"
+   ],
+   "antwoord": "Een reden",
+   "antwoord_stem": "Dat klopt! Het woordje omdat geeft een reden. Je weet nu waarom de hond blafte.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Vandaag leerde je alles over signaalwoorden. Onthoud deze drie punten goed. Dan word je een echte ster in begrijpend lezen.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Signaalwoorden verbinden zinnen",
+    "Ze werken als verkeersborden",
+    "Let op woorden als maar en want"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

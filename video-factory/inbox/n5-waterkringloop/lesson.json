@@ -1,0 +1,113 @@
+{
+ "slug": "n5-waterkringloop",
+ "vak": "natuur",
+ "groep": 5,
+ "titel": "De kringloop van water",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe water rondgaat op aarde.",
+   "kop": "De kringloop van water",
+   "tekst": "Ontdek hoe water overal op aarde steeds opnieuw rondreist.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "De zon verwarmt het water in de zee. Een beetje water wordt waterdamp. Dat heet verdampen.",
+   "kop": "Verdampen door de zon",
+   "tekst": "De zon verwarmt het water in de zee. Het water wordt waterdamp.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hoog in de lucht is het koud. De waterdamp wordt weer kleine druppeltjes. Dat heet condenseren. Zo ontstaan wolken.",
+   "kop": "Wolken maken",
+   "tekst": "Hoog in de lucht is het koud. De damp wordt waterdruppels en vormt wolken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Worden de druppels te zwaar? Dan valt het water naar beneden als regen.",
+   "kop": "Regen",
+   "tekst": "Zware druppels vallen als regen naar beneden op de grond.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Het regenwater stroomt via rivieren weer naar de zee. En dan begint alles opnieuw.",
+   "kop": "Terug naar zee",
+   "tekst": "Via rivieren stroomt al het water weer terug naar de grote zee.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Hier zie je de stappen van de waterkringloop achter elkaar.",
+   "kop": "De stappen op een rij",
+   "punten": [
+    "De zon verwarmt water",
+    "Waterdamp stijgt op",
+    "Wolken ontstaan",
+    "Regen stroomt naar zee"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Verwarmen",
+     "Verdampen",
+     "Condenseren",
+     "Regenen"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Soms denken mensen dat water in wolken van suiker is, maar dat is niet waar. Het zijn gewoon kleine druppeltjes water.",
+   "kop": "Wat denk jij?",
+   "links": {
+    "kop": "Niet waar",
+    "tekst": "Wolken bestaan uit suiker.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Waar",
+    "tekst": "Wolken bestaan uit waterdruppels.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoe heet het als water door de warmte van de zon waterdamp wordt? Denk even na.",
+   "vraag": "Hoe heet het als water door de warmte van de zon waterdamp wordt?",
+   "opties": [
+    "Verdampen",
+    "Condenseren",
+    "Regenen"
+   ],
+   "antwoord": "Verdampen",
+   "antwoord_stem": "Dat is verdampen! Daarna wordt de waterdamp weer wolken en regen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over de reis van het water.",
+   "kop": "Dit onthoud je",
+   "punten": [
+    "De zon maakt waterdamp van zeeWater.",
+    "Koude lucht maakt wolken en regen.",
+    "Water stroomt via rivieren terug naar zee."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
