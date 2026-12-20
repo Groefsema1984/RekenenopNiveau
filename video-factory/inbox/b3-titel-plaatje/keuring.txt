@@ -1,0 +1,4 @@
+- [Automatisch] scène 1: zin van 10 woorden (max 8): "Vandaag leer je wat je doet voordat je gaat lezen."
+- [Automatisch] scène 7: zin van 10 woorden (max 8): "Zo weet je al een beetje wat je gaat lezen."
+- [Automatisch] scène 8: zin van 10 woorden (max 8): "Dat zie je aan de titel en aan het plaatje."
+- [Automatisch] scène 9: zin van 9 woorden (max 8): "Kijk altijd eerst naar de titel en het plaatje."

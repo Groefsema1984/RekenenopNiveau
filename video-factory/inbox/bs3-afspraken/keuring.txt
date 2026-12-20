@@ -1,0 +1,4 @@
+- [Automatisch] scène 1: zin van 10 woorden (max 8): "Vandaag leer je waarom we afspraken maken in de klas."
+- [Automatisch] scène 2: zin van 10 woorden (max 8): "Afspraken helpen om fijn samen te werken en te spelen."
+- [Automatisch] scène 5: zin van 9 woorden (max 8): "Kijk goed naar het verschil als iemand iets vertelt."
+- [Automatisch] scène 7: zin van 9 woorden (max 8): "Dit heb je geleerd over afspraken in de klas."

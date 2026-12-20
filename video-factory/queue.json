@@ -38,8 +38,8 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g5-tot-1000": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:46"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "g5-kwartier": {
    "status": "todo",
@@ -58,8 +58,8 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-cijferen-plus": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:46"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "g6-keer-splitsen": {
    "status": "approved",
@@ -118,16 +118,16 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t4-d-of-t": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:46"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "t4-ei-ij": {
    "status": "todo",
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t4-ng-nk": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:46"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "t4-meervoud": {
    "status": "todo",
@@ -170,9 +170,8 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g4-tafel-van-5": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:09",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "g5-afronden": {
    "status": "todo",
@@ -207,59 +206,48 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "b3-titel-plaatje": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:11",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b4-wie-wat-waar": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T04:13",
-   "notitie": "lengte 95 s valt buiten 55-90 s voor groep 4"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b5-verwijswoorden": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:16",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b5-moeilijk-woord": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:19",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b6-signaalwoorden": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:22",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b6-hoofdgedachte": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T04:24",
-   "notitie": "lengte 75 s valt buiten 80-125 s voor groep 6"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b7-feit-mening": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:26",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b8-tekstdoel": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T04:28",
-   "notitie": "lengte 80 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n3-plant": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:29",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n4-drijven-zinken": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:31",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n5-waterkringloop": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T04:33",
-   "notitie": "lengte 79 s valt buiten 80-125 s voor groep 5"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n5-stroomkring": {
    "status": "rendered",
@@ -287,14 +275,12 @@
    "notitie": ""
   },
   "gs3-vroeger-nu": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:44",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs4-tijdlijn": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:46",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs5-eeuwen": {
    "status": "qa_ok",
@@ -302,19 +288,16 @@
    "notitie": ""
   },
   "gs5-hunebedden": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T04:50",
-   "notitie": "lengte 70 s valt buiten 80-125 s voor groep 5"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs5-romeinen": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:52",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs6-middeleeuwen": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T04:54",
-   "notitie": "lengte 79 s valt buiten 80-125 s voor groep 6"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs6-gouden-eeuw": {
    "status": "rendered",
@@ -325,39 +308,32 @@
    "status": "todo"
   },
   "gs8-tweede-wereldoorlog": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T04:56",
-   "notitie": "lengte 75 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs3-afspraken": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T04:57",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs5-gemeente": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T04:59",
-   "notitie": "lengte 71 s valt buiten 80-125 s voor groep 5"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs6-democratie": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T05:01",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs6-tweede-kamer": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T05:02",
-   "notitie": "lengte 68 s valt buiten 80-125 s voor groep 6"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs7-grondwet": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T05:04",
-   "notitie": "lengte 79 s valt buiten 80-125 s voor groep 7"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs7-kinderrechten": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T05:05",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs8-nepnieuws": {
    "status": "rendered",
@@ -365,9 +341,8 @@
    "notitie": "lengte 73 s valt buiten 80-125 s voor groep 8"
   },
   "bs8-verkiezingen": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T05:09",
-   "notitie": "lengte 76 s valt buiten 80-125 s voor groep 8"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "e3-groeten": {
    "status": "todo"
@@ -379,9 +354,8 @@
    "status": "todo"
   },
   "e6-a-an": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T05:12",
-   "notitie": "lengte 73 s valt buiten 80-125 s voor groep 6"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "e6-to-be": {
    "status": "todo"
@@ -401,34 +375,28 @@
    "status": "todo"
   },
   "gs5-monniken-ridders": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T05:17",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs6-steden-staten": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T05:19",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs6-ontdekkers-hervormers": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T05:20",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs7-pruiken-revoluties": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T05:22",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs8-televisie-computer": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T05:24",
-   "notitie": ""
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs6-bronnen": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T05:26",
-   "notitie": "lengte 75 s valt buiten 80-125 s voor groep 6"
+   "status": "todo",
+   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs7-oorzaak-gevolg": {
    "status": "todo"

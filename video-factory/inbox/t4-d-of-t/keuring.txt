@@ -1,0 +1,5 @@
+- [Automatisch] scène 1: zin van 13 woorden (max 8): "Vandaag leer je of een woord eindigt op een d of een t."
+- [Automatisch] scène 5: zin van 10 woorden (max 8): "Bij het woord voet maak je het woord ook langer."
+- [Automatisch] scène 6: zin van 18 woorden (max 8): "Soms twijfel je of je een d of een t moet schrijven aan het eind van een woord."
+- [Automatisch] scène 7: zin van 10 woorden (max 8): "Schrijf je hoed met een d of met een t?"
+- [Automatisch] scène 8: zin van 10 woorden (max 8): "Dit is handig om te onthouden voor de volgende keer."

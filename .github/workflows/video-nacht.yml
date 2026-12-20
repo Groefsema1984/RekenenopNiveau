@@ -83,6 +83,14 @@ jobs:
             video-factory/preview/*_qa/
           if-no-files-found: ignore
           retention-days: 90
+      - name: Video's als release-bestand (om te bekijken en te downloaden)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls video-factory/preview/*.mp4 >/dev/null 2>&1 || { echo "geen films"; exit 0; }
+          gh release view video-preview >/dev/null 2>&1 || gh release create video-preview --prerelease --target "$GITHUB_SHA" --title "Uitlegvideo's (concept, nog niet gekeurd)" --notes "Concepten uit de video-factory. Live pas na keuring."
+          gh release upload video-preview video-factory/preview/*.mp4 --clobber
       - name: Wachtrij en lessen terugzetten
         if: ${{ !cancelled() }}
         run: |

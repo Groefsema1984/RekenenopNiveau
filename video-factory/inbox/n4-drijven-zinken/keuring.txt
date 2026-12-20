@@ -1,0 +1,4 @@
+- [Automatisch] scène 4: zin van 9 woorden (max 8): "Het gaat niet alleen om hoe zwaar iets is."
+- [Automatisch] scène 7: zin van 9 woorden (max 8): "Denk eraan: iets wat zwaar is, kan toch drijven."
+- [Automatisch] de quiz moet direct vóór de samenvatting staan
+- [Automatisch] scène 2 verklapt het quizantwoord "Hij drijft"; kies een ander voorbeeld voor de quiz

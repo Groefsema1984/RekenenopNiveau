@@ -1,0 +1,4 @@
+- [Automatisch] scène 1: zin van 11 woorden (max 8): "Vandaag leer je wat een plant nodig heeft om te groeien."
+- [Automatisch] scène 3: zin van 10 woorden (max 8): "Ook krijgt hij licht van de zon en frisse lucht."
+- [Automatisch] scène 5: zin van 12 woorden (max 8): "Hij haalt water met zijn wortels die diep in de grond zitten."
+- [Automatisch] scène 3 verklapt het quizantwoord "Licht"; kies een ander voorbeeld voor de quiz

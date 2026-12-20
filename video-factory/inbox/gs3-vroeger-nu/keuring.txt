@@ -1,0 +1,5 @@
+- [Automatisch] scène 1: zin van 9 woorden (max 8): "Vandaag leer je het verschil tussen vroeger en nu."
+- [Automatisch] scène 2: zin van 10 woorden (max 8): "Toen opa en oma klein waren, was alles heel anders."
+- [Automatisch] scène 3: zin van 9 woorden (max 8): "Vroeger belde je met een telefoon met een draad."
+- [Automatisch] scène 5: zin van 11 woorden (max 8): "Kijk goed naar het verschil in spullen van vroeger en nu."
+- [Automatisch] scène 7: zin van 11 woorden (max 8): "Een brief met een postzegel of een berichtje op je telefoon."

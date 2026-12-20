@@ -1,0 +1,6 @@
+- [Automatisch] scène 1: zin van 14 woorden (max 12): "Vandaag leer je wat de gemeente doet voor jou en je dorp of stad."
+- [Automatisch] scène 4: zin van 13 woorden (max 12): "De gemeenteraad beslist waar al het geld van de gemeente aan wordt besteed."
+- [Automatisch] scène 5: zin van 13 woorden (max 12): "De mensen in de gemeenteraad worden gekozen door de inwoners van de gemeente."
+- [Automatisch] scène 6: zin van 14 woorden (max 12): "De burgemeester is de baas van de vergadering en de voorzitter van de gemeenteraad."
+- [Automatisch] scène 7: zin van 15 woorden (max 12): "Soms denken mensen dat de koning alles beslist in je stad, maar dat klopt niet."
+- [Automatisch] scène 1 verklapt het quizantwoord "De gemeente"; kies een ander voorbeeld voor de quiz
