@@ -1,0 +1,128 @@
+{
+ "slug": "g3-over-tien",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Over de tien",
+ "leerdoel": "Je leert optellen over het tiental door eerst naar 10 te rekenen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je sommen over de tien. Dat doen we in stappen.",
+   "kop": "Over de tien",
+   "tekst": "Eerst naar de 10",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Acht plus vijf. Dat is een lastige som. Kijk naar de acht kralen hier.",
+   "kop": "8 + 5",
+   "tekst": "Acht plus vijf",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     8
+    ],
+    "label": "8 kralen"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Maak eerst de tien vol. Bij acht moeten er twee bij. Nu heb je tien.",
+   "kop": "Eerst naar 10",
+   "tekst": "8 + 2 = 10",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     8,
+     2
+    ],
+    "label": "volle tien"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar het splitshuis. Je splitst de vijf. Twee heb je al gebruikt. Drie zijn er nog over.",
+   "kop": "Splits de 5",
+   "tekst": "5 splitst in 2 en 3",
+   "component": {
+    "type": "splitshuis",
+    "dak": "5",
+    "links": "2",
+    "rechts": "3"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Nu gaan die drie erbij. Tien plus drie is dertien. Zo vind je het antwoord.",
+   "kop": "De rest erbij",
+   "tekst": "10 + 3 = 13",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "8 + 2 = 10",
+     "10 + 3 = 13"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Reken eerst naar tien. Doe dan de rest erbij. Vergeet die rest niet.",
+   "kop": "Slim rekenen",
+   "links": {
+    "kop": "Rest vergeten",
+    "tekst": "8 + 5 = 10",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Via de 10",
+    "tekst": "8 + 2 = 10 en 10 + 3 = 13",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Reken zeven plus vier. Hoeveel moet er eerst bij tot tien? Denk even na.",
+   "kop": "Nu jij!",
+   "vraag": "7 + 4. Hoeveel moet er bij tot 10?",
+   "opties": [
+    "2",
+    "3",
+    "4"
+   ],
+   "antwoord": "3",
+   "antwoord_stem": "Drie! Zeven plus drie is tien. Dan nog één erbij. Dat is samen elf.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     7
+    ],
+    "label": "7 kralen"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Je rekent over de tien. Vul eerst aan tot de tien. Tel daarna de rest erbij.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Vul eerst aan tot 10.",
+    "Splits het tweede getal.",
+    "Doe de rest erbij."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

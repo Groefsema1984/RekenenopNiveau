@@ -1,0 +1,116 @@
+{
+ "slug": "g7-delen-happen",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Delen met grote getallen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je grote deelsommen.",
+   "kop": "Delen met grote getallen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Honderdzesenvijftig gedeeld door twaalf. Je neemt steeds een grote hap.",
+   "kop": "De eerste som",
+   "tekst": "156 : 12 = ?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Tien keer twaalf is honderdtwintig. Die hap past erin.",
+   "kop": "Eerste hap",
+   "punten": [
+    "10 × 12 = 120",
+    "156 − 120 = 36"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Er blijft zesendertig over. Drie keer twaalf is zesendertig. Dan blijft er niets over.",
+   "kop": "Tweede hap",
+   "punten": [
+    "3 × 12 = 36",
+    "36 − 36 = 0"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Je hebt tien keer en drie keer gehapt. Samen dertien keer. Dus het antwoord is dertien.",
+   "kop": "Optellen",
+   "tekst": "10 + 3 = 13",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Nog een voorbeeld. Tweehonderdtien gedeeld door vijftien. Welke grote hap neem je eerst?",
+   "kop": "Nog een voorbeeld",
+   "tekst": "210 : 15 = ?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "stappen",
+   "stem": "Tien keer vijftien is honderdvijftig. Er blijft zestig over. Vier keer vijftien is zestig. Het antwoord is veertien.",
+   "kop": "Stappen doorlopen",
+   "punten": [
+    "10 × 15 = 150",
+    "210 − 150 = 60",
+    "4 × 15 = 60"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is vergeten om de happen op te tellen. Tien plus vier is het antwoord: veertien.",
+   "kop": "Let op",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Alleen hap 1 opschrijven als antwoord: 10",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Happen optellen: 10 + 4 = 14",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Wat is honderdzevenentachtig gedeeld door elf? Denk even na.",
+   "vraag": "187 : 11 = ?",
+   "opties": [
+    "16",
+    "17",
+    "18"
+   ],
+   "antwoord": "17",
+   "antwoord_stem": "Tien keer elf is honderdtien. Er blijft zevenenzeventig over. Zeven keer elf is zevenenzeventig. Het antwoord is zeventien.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over grote deelsommen.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Neem steeds grote happen van het getal",
+    "Reken uit wat er na elke hap overblijft",
+    "Tel al je happen op voor het eindantwoord"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

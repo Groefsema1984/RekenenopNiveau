@@ -1,0 +1,152 @@
+{
+ "slug": "g3-getallenlijn-20",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Tellen tot 20 op de getallenlijn",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de getallenlijn tot twintig.",
+   "kop": "Tellen tot 20 op de getallenlijn",
+   "tekst": "Leren tellen en sprongen maken",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de lijn. Links staat nul. Rechts staat twintig. In het midden staat tien.",
+   "kop": "De getallenlijn",
+   "tekst": "Nul staat links en twintig staat rechts.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 20.0,
+    "stap": 5.0,
+    "markeer": [
+     0.0,
+     10.0,
+     20.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Waar staat dertien op de lijn? Kijk mee. Ga eerst naar tien. Doe nu drie stapjes verder. Elf, twaalf, dertien.",
+   "kop": "Vooruittellen naar 13",
+   "tekst": "Eerst naar 10, dan 3 stapjes verder.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 20.0,
+    "stap": 1.0,
+    "markeer": [
+     10.0,
+     13.0
+    ],
+    "sprong": [
+     10.0,
+     13.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Je kunt ook terugtellen. Begin bij dertien. Twee stapjes terug is elf.",
+   "kop": "Terugtellen van 13",
+   "tekst": "Vanaf 13 twee stapjes terug is 11.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 20.0,
+    "stap": 1.0,
+    "markeer": [
+     11.0,
+     13.0
+    ],
+    "sprong": [
+     13.0,
+     11.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hier zie je een grote sprong. Begin bij tien. Ga vijf stapjes verder. Je komt uit bij vijftien.",
+   "kop": "Sprong van 5",
+   "tekst": "10 en 5 is samen 15.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 20.0,
+    "stap": 5.0,
+    "markeer": [
+     10.0,
+     15.0
+    ],
+    "sprong": [
+     10.0,
+     15.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil. Vooruit is naar rechts. Terug is naar links.",
+   "links": {
+    "kop": "Vooruit naar links",
+    "tekst": "Vooruittellen doe je naar links.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Vooruit naar rechts",
+    "tekst": "Vooruittellen doe je naar rechts.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Begin bij tien. Ga vier stapjes verder. Waar kom je uit? Denk even na.",
+   "vraag": "Begin bij 10 en ga 4 stapjes verder. Waar kom je uit?",
+   "opties": [
+    "12",
+    "14",
+    "16"
+   ],
+   "antwoord": "14",
+   "antwoord_stem": "Tien en vier is veertien. Je komt uit bij veertien.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 20.0,
+    "stap": 1.0,
+    "markeer": [
+     10.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit onthoud je goed. Vooruittellen is naar rechts. Terugtellen is naar links.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "0 staat links, 20 staat rechts",
+    "Vooruittellen doe je naar rechts",
+    "Terugtellen doe je naar links"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
