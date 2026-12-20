@@ -7,7 +7,7 @@ import type { VakProps } from './VakComponent';
 type C = { type: 'breuk'; teller: number; noemer: number; vorm?: 'cirkel' | 'strook' };
 
 // Breukencirkel of breukenstrook: de delen kleuren één voor één in
-export const Breuk: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
+export const Breuk: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const f = useCurrentFrame();
   const v = vakken[les.vak];
   const n = Math.max(1, c.noemer);
@@ -34,7 +34,7 @@ export const Breuk: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
             <path d={sector(i)} fill={v.banner} opacity={vol(i)} stroke="#fff" strokeWidth="6" />
           </g>
         ))}
-      <g opacity={inF(f, s.spreekStart + Math.round(s.audioFrames * 0.6))} fontFamily={font.kop.split(',')[0].replace(/"/g, '')} fontWeight="900" fill={v.k}>
+      <g opacity={quiz ? 0 : inF(f, s.spreekStart + Math.round(s.audioFrames * 0.6))} fontFamily={font.kop.split(',')[0].replace(/"/g, '')} fontWeight="900" fill={v.k}>
         <text x={b * 0.84} y={h / 2 - 24} textAnchor="middle" fontSize="120">{c.teller}</text>
         <line x1={b * 0.84 - 80} y1={h / 2} x2={b * 0.84 + 80} y2={h / 2} stroke={v.k} strokeWidth="10" strokeLinecap="round" />
         <text x={b * 0.84} y={h / 2 + 118} textAnchor="middle" fontSize="120">{c.noemer}</text>

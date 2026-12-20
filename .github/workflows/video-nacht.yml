@@ -57,6 +57,20 @@ jobs:
         if: ${{ !cancelled() }}
         timeout-minutes: 210
         run: python3 video-factory/build_video.py --batch "$AANTAL" --concurrency 4 || true
+      - name: Taalcheck LanguageTool (cache)
+        if: ${{ !cancelled() }}
+        uses: actions/cache@v4
+        with:
+          path: tools/taalcheck/lt
+          key: languagetool-${{ hashFiles('tools/taalcheck/lt-pom.xml') }}
+      - name: Taalcheck nieuwe lessen
+        # lessen met nieuwe taalmeldingen krijgen status 'taal': eerst nakijken, dan pas keuring
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: |
+          npm install --no-save acorn@8.14.0 acorn-walk@8.3.4 >/dev/null
+          node tools/taalcheck/taalcheck.mjs || true
+          python3 video-factory/taalmarkeer.py
       - name: Video's bewaren
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

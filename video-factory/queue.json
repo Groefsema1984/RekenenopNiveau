@@ -47,9 +47,9 @@
    "notitie": ""
   },
   "g5-tot-1000": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:21",
-   "notitie": ""
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"tweehonderddrieënveertig\"; MORFOLOGIK_RULE_NL_NL \"Tweehonderddrieënveertig\""
   },
   "g5-kwartier": {
    "status": "qa_ok",
@@ -72,9 +72,9 @@
    "notitie": ""
   },
   "g6-cijferen-plus": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:33",
-   "notitie": ""
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zeshonderddrieënveertig\""
   },
   "g6-keer-splitsen": {
    "status": "qa_ok",
@@ -97,9 +97,9 @@
    "notitie": ""
   },
   "g7-metriek": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T00:44",
-   "notitie": "lengte 74 s valt buiten 80-125 s voor groep 7"
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"maatjestrap\"; MORFOLOGIK_RULE_NL_NL \"maatjestrap\""
   },
   "g8-verhoudingstabel": {
    "status": "rendered",
@@ -142,9 +142,9 @@
    "notitie": ""
   },
   "t4-d-of-t": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T00:57",
-   "notitie": ""
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "10 taalmeldingen: T \"t\"; T \"t\"; T \"t\"; T \"t\""
   },
   "t4-ei-ij": {
    "status": "qa_ok",
@@ -152,9 +152,9 @@
    "notitie": ""
   },
   "t4-ng-nk": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T01:00",
-   "notitie": ""
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "14 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"ng\""
   },
   "t4-meervoud": {
    "status": "qa_ok",
@@ -167,9 +167,9 @@
    "notitie": "lengte 75 s valt buiten 80-125 s voor groep 5"
   },
   "t5-katten": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:05",
-   "notitie": "lengte 77 s valt buiten 80-125 s voor groep 5"
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "1 taalmeldingen: T \"t\""
   },
   "t6-persoonsvorm": {
    "status": "qa_ok",
@@ -177,22 +177,24 @@
    "notitie": ""
   },
   "t6-tegenwoordige-tijd": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T01:09",
-   "notitie": ""
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "13 taalmeldingen: T \"t\"; T \"t\"; T \"t\"; T \"t\""
   },
   "t7-kofschip": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-20T01:11",
-   "notitie": ""
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "9 taalmeldingen: DE_LEESTEKEN \"de.\"; T2 \"'t\"; T2 \"'t\"; T2 \"'t\""
   },
   "t7-voltooid-deelwoord": {
-   "status": "rendered",
-   "bijgewerkt": "2026-12-20T01:12",
-   "notitie": "lengte 80 s valt buiten 80-125 s voor groep 7"
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "12 taalmeldingen: T \"t\"; T2 \"'t\"; T2 \"'t\"; NL_SIMPLE_REPLACE_JA_IS \"Ja is\""
   },
   "t8-wordt": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-20T04:46",
+   "notitie": "15 taalmeldingen: NL_SIMPLE_REPLACE_JE_WORD \"je word\"; WORD_ZONDER_IK \"word\"; WORD_ZONDER_IK \"word\"; T \"t\""
   },
   "t8-aanhalingstekens": {
    "status": "rendered",

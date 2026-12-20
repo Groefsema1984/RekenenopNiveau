@@ -103,6 +103,8 @@ def vraag(tekst: str) -> str:
 
 def schrijf(slug: str) -> str:
     basis = prompt(slug, auto=True)
+    m = re.search(r'ongeveer (\d+) tot (\d+) tekens', basis)
+    min_tekens = int(int(m.group(1)) * 0.92) if m else 0
     tekst, fout = basis, ''
     for ronde in range(3):
         ruw = vraag(tekst)
@@ -114,6 +116,9 @@ def schrijf(slug: str) -> str:
             if any(s.beeld_prompt for s in les.scenes):
                 les = Les.model_validate({**json.loads(les.model_dump_json()),
                                           'scenes': [{**s.model_dump(), 'beeld_prompt': None} for s in les.scenes]})
+            totaal = sum(len(x.stem) + len(x.antwoord_stem or '') for x in les.scenes)
+            if totaal < min_tekens:
+                raise ValueError(f'te kort: samen {totaal} tekens in "stem", minimaal {min_tekens}. Voeg uitleg of een extra voorbeeld toe.')
             d = VF / 'inbox' / slug
             d.mkdir(parents=True, exist_ok=True)
             (d / 'lesson.json').write_text(json.dumps(json.loads(les.model_dump_json(exclude_none=True)), ensure_ascii=False, indent=1) + '\n', 'utf-8')

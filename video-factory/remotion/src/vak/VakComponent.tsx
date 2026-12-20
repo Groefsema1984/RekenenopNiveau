@@ -10,7 +10,8 @@ import { Keten } from './Keten';
 import { Groepjes } from './Groepjes';
 import { Splitshuis } from './Splitshuis';
 
-export type VakProps<T> = { c: T; s: Scene; les: LesProps; b: number; h: number };
+// quiz = true: de component staat bij een quizvraag en verklapt het antwoord niet (geen getallen/labels)
+export type VakProps<T> = { c: T; s: Scene; les: LesProps; b: number; h: number; quiz?: boolean };
 
 // Kiest de geanimeerde vakcomponent voor een scène zonder plaatje
 export const VakComponent: React.FC<VakProps<Component>> = (p) => {

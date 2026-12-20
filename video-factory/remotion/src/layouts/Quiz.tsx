@@ -4,6 +4,7 @@ import { font, kleur, maat, vakken } from '../brand';
 import { inF, schuif, uitF, veer } from '../anim';
 import type { LayoutProps } from '../Les';
 import { Kaart, Vink, VLAK } from '../ui';
+import { VakComponent } from '../vak/VakComponent';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const norm = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
@@ -21,6 +22,10 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
   const sec = Math.max(0, Math.ceil(((denkTot - f) / maat.fps)));
   const goedIdx = opties.findIndex((o) => s.antwoord && norm(o) === norm(s.antwoord));
   const r = 70, omtrek = 2 * Math.PI * r;
+  // met component (bijv. breuk of splitshuis): beeld rechts, opties links in één kolom
+  const metBeeld = !!s.component;
+  const optB = metBeeld ? Math.round(VLAK.b * 0.5) : VLAK.b;
+  const beeldX = VLAK.x + optB + 48, beeldB = VLAK.b - optB - 48, beeldY = VLAK.y + 350, beeldH = VLAK.h - 350;
   return (
     <AbsoluteFill style={{ opacity: uitF(f, s.duur) }}>
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 6, display: 'inline-block', fontFamily: font.kop, fontWeight: 800,
@@ -44,8 +49,8 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
         <div style={{ fontFamily: font.tekst, fontSize: 24, color: kleur.zacht, marginTop: 6 }}>Meer tijd? Zet op pauze.</div>
       </div>
       {opties.length ? (
-        <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 350, width: VLAK.b, display: 'grid',
-          gridTemplateColumns: opties.length > 2 ? '1fr 1fr' : '1fr 1fr', gap: 28 }}>
+        <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 350, width: optB, display: 'grid',
+          gridTemplateColumns: metBeeld ? '1fr' : '1fr 1fr', gap: metBeeld ? 20 : 28 }}>
           {opties.map((o, i) => {
             const t = s.spreekStart + 10 + i * 6;
             const goed = onthuld && i === goedIdx;
@@ -62,8 +67,15 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
           })}
         </div>
       ) : null}
+      {metBeeld ? (
+        <div style={{ position: 'absolute', left: beeldX, top: beeldY, width: beeldB, height: beeldH, opacity: inF(f, 4, 10) }}>
+          <Kaart style={{ width: '100%', height: '100%', overflow: 'hidden' }}>
+            <VakComponent c={s.component!} s={s} les={les} b={beeldB} h={beeldH} quiz />
+          </Kaart>
+        </div>
+      ) : null}
       {/* antwoord */}
-      <Kaart style={{ position: 'absolute', left: VLAK.x, right: VLAK.x, bottom: 110, padding: '30px 44px', display: 'flex', alignItems: 'center', gap: 30,
+      <Kaart style={{ position: 'absolute', ...(metBeeld ? { left: beeldX + 24, width: beeldB - 48, top: beeldY + beeldH - 150 } : { left: VLAK.x, right: VLAK.x, bottom: 110 }), padding: '30px 44px', display: 'flex', alignItems: 'center', gap: 30,
         background: kleur.goedBg, borderColor: kleur.goed, borderWidth: 4,
         opacity: onthuld ? inF(f, ant, 10) : 0, transform: `translateY(${onthuld ? schuif(f, ant, 30) : 30}px)` }}>
         <Vink maat={72} voortgang={inF(f, ant + 4, 12)} />

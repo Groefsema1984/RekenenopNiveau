@@ -47,7 +47,7 @@ STEM_URL = 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem'
 STEM_ORIGIN = 'https://rekenenopniveau.nl'
 PAUZE_ZIN = 0.28  # seconden stilte tussen zinnen
 SLOTZIN = 'Oefen dit in de app Op Niveau.'
-STATUSSEN = ['todo', 'rendered', 'qa_ok', 'keuring', 'approved']
+STATUSSEN = ['todo', 'rendered', 'qa_ok', 'taal', 'keuring', 'approved']  # taal = taalcheck vond iets: eerst nakijken
 
 
 class Fout(Exception):

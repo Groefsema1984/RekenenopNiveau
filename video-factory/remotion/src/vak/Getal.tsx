@@ -7,7 +7,7 @@ import type { VakProps } from './VakComponent';
 type C = { type: 'getal'; waarde: number; voor?: string; na?: string; label?: string };
 
 // Groot getal of jaartal dat optelt naar zijn waarde
-export const Getal: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
+export const Getal: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const f = useCurrentFrame();
   const v = vakken[les.vak];
   const van = Math.abs(c.waarde) >= 1000 ? Math.round(c.waarde * 0.9) : 0;
@@ -16,7 +16,7 @@ export const Getal: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
   return (
     <div style={{ width: b, height: h, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: v.bg }}>
       <div style={{ fontFamily: font.kop, fontWeight: 900, fontSize: 210, color: v.k, lineHeight: 1, opacity: inF(f, 2) }}>
-        {c.voor || ''}{n}{c.na || ''}
+        {quiz ? '?' : `${c.voor || ''}${n}${c.na || ''}`}
       </div>
       {c.label ? (
         <div style={{ fontFamily: font.tekst, fontSize: 48, color: kleur.ink, marginTop: 40, opacity: inF(f, s.spreekStart + 30),
