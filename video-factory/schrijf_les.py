@@ -229,7 +229,10 @@ def main() -> int:
         q = bv.lees_queue()['films']
         wacht = sum(1 for k, v in q.items() if v.get('status') == 'todo' and (VF / 'inbox' / k / 'lesson.json').exists())
         n = max(0, n - wacht)  # niet verder vooruit schrijven dan er gebouwd kan worden
-        open_ = [k for k, v in q.items() if v.get('status') == 'todo' and not (VF / 'inbox' / k / 'lesson.json').exists()][:n]
+        open_ = [k for k, v in q.items() if v.get('status') == 'todo' and not (VF / 'inbox' / k / 'lesson.json').exists()]
+        # bijna-klare lessen eerst (vorige versie + keuringspunten): die kosten de minste gratis vragen per goedgekeurde film
+        open_.sort(key=lambda k: (not (VF / 'inbox' / k / 'poging.json').exists(), not (VF / 'inbox' / k / 'keuring.txt').exists()))
+        open_ = open_[:n]
         fouten = 0
         for slug in open_:
             try:
