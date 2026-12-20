@@ -53,6 +53,26 @@ def film(slug: str) -> dict:
     return f
 
 
+def voorbeeld_tekst(slug: str, vak: str, groep: int) -> str:
+    """Een al goedgekeurde les (zelfde vak, dichtstbijzijnde groep) als voorbeeld: zo ziet Gemini precies wat groen is."""
+    try:
+        q = json.loads((VF / 'queue.json').read_text('utf-8'))['films']
+    except Exception:
+        return ''
+    kandidaten = []
+    for s, v in q.items():
+        j = VF / 'inbox' / s / 'lesson.json'
+        if s == slug or v.get('status') != 'approved' or not j.exists():
+            continue
+        les = json.loads(j.read_text('utf-8'))
+        kandidaten.append((les.get('vak') != vak, abs(les.get('groep', 0) - groep), s, les))
+    if not kandidaten:
+        return ''
+    _, _, s, les = min(kandidaten, key=lambda k: k[:3])
+    return ('VOORBEELD: deze les is door de keuring goedgekeurd (ander onderwerp). Volg dezelfde opbouw, toon en kwaliteit; '
+            'neem de inhoud NIET over.\n' + json.dumps(les, ensure_ascii=False) + '\n\n')
+
+
 def keuring_tekst(slug: str) -> str:
     k = VF / 'inbox' / slug / 'keuring.txt'
     if not k.exists():
@@ -121,7 +141,7 @@ REGELS
 KWALITEITSNORMEN VAN OP NIVEAU (dezelfde normen als voor alle vragen in de apps; de film wordt hierop gekeurd)
 {NORMEN}
 
-{keuring_tekst(slug)}UITVOER
+{voorbeeld_tekst(slug, vak, groep)}{keuring_tekst(slug)}UITVOER
 Geef ALLEEN geldige JSON in één codeblok, volgens dit JSON-schema (Pydantic):
 {schema_compact()}
 

@@ -30,7 +30,7 @@ MODEL_VOORKEUR = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash')
 URL = 'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent'
 LIJST = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200'
 UIT: set[str] = set()   # modellen waarvan de gratis daglimiet op is
-_MODELLEN: list[str] = []
+_MODELLEN: dict[str, list[str]] = {}
 
 
 def _get(url: str, sleutel: str) -> dict:
@@ -39,36 +39,37 @@ def _get(url: str, sleutel: str) -> dict:
         return json.loads(r.read().decode('utf-8'))
 
 
-def modellen(sleutel: str) -> list[str]:
-    """Voorkeursmodel eerst, daarna andere Flash-modellen die tekst kunnen schrijven (elk model heeft een eigen gratis daglimiet)."""
-    if _MODELLEN:
-        return _MODELLEN
-    namen: list[str] = []
-    try:
-        for m in _get(LIJST, sleutel).get('models', []):
-            n = m.get('name', '').removeprefix('models/')
-            if 'generateContent' in m.get('supportedGenerationMethods', []) and 'flash' in n \
-                    and not any(x in n for x in ('image', 'tts', 'audio', 'live', 'embedding', 'thinking', 'exp')):
-                namen.append(n)
-    except Exception as e:  # lijst niet op te halen: alleen het voorkeursmodel
-        print(f'  modellenlijst niet op te halen: {e}', flush=True)
-    def rang(n: str):
-        lite = 'lite' in n
-        versie = re.findall(r'(\d+(?:\.\d+)?)', n)
-        return (lite, -float(versie[0]) if versie else 0, 'preview' in n, n)
-    namen = sorted(set(namen), key=rang)
-    _MODELLEN[:] = [MODEL_VOORKEUR] + [n for n in namen if n != MODEL_VOORKEUR]
-    print('  modellen: ' + ', '.join(_MODELLEN[:8]), flush=True)
-    return _MODELLEN
+def modellen(sleutel: str, soort: str = 'schrijf') -> list[str]:
+    """Schrijven: eerst de slimste gratis modellen (Pro), dan Flash. Keuren: Flash. Nooit 'lite' (te zwak voor lesinhoud)."""
+    if soort not in _MODELLEN:
+        namen: list[str] = []
+        try:
+            for m in _get(LIJST, sleutel).get('models', []):
+                n = m.get('name', '').removeprefix('models/')
+                if 'generateContent' in m.get('supportedGenerationMethods', []) and ('flash' in n or 'pro' in n) \
+                        and not any(x in n for x in ('lite', 'image', 'tts', 'audio', 'live', 'embedding', 'thinking', 'exp', 'vision')):
+                    namen.append(n)
+        except Exception as e:  # lijst niet op te halen: alleen het voorkeursmodel
+            print(f'  modellenlijst niet op te halen: {e}', flush=True)
+        def rang(n: str):
+            versie = re.findall(r'(\d+(?:\.\d+)?)', n)
+            pro_eerst = ('pro' not in n) if soort == 'schrijf' else ('pro' in n)
+            return (pro_eerst, -float(versie[0]) if versie else 0, 'preview' in n, n)
+        namen = sorted(set(namen), key=rang)
+        if soort == 'keur':
+            namen = [n for n in namen if 'pro' not in n] or namen
+        _MODELLEN[soort] = namen or [MODEL_VOORKEUR]
+        print(f'  modellen ({soort}): ' + ', '.join(_MODELLEN[soort][:8]), flush=True)
+    return _MODELLEN[soort]
 
 
-def vraag(tekst: str) -> str:
+def vraag(tekst: str, soort: str = 'schrijf') -> str:
     sleutel = os.environ.get('GEMINI_API_KEY')
     if not sleutel:
         raise bv.Fout('GEMINI_API_KEY ontbreekt')
     body = {'contents': [{'role': 'user', 'parts': [{'text': tekst}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.4}}
-    for model in modellen(sleutel):
+    for model in modellen(sleutel, soort):
         if model in UIT:
             continue
         for poging in range(5):
@@ -174,7 +175,7 @@ Antwoord ALLEEN met JSON: {{"groen": true of false, "punten": ["concreet problee
 
 def keur(les: Les, groep: int) -> list[str]:
     """Tweede, aparte Gemini-vraag als keurmeester (gratis niveau). Geeft de punten terug; leeg = groen."""
-    ruw = vraag(KEUR.format(groep=groep, vak=les.vak, normen=pp.NORMEN, les=les.model_dump_json(exclude_none=True)))
+    ruw = vraag(soort='keur', tekst=KEUR.format(groep=groep, vak=les.vak, normen=pp.NORMEN, les=les.model_dump_json(exclude_none=True)))
     try:
         j = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', ruw.strip()))
     except json.JSONDecodeError:
