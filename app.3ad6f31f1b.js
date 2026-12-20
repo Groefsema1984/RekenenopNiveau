@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '7ad33c1d08';
+const BOUW = '3ad6f31f1b';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7853,6 +7853,130 @@ SCHERMEN.docentStem=function(){
    <div class="voet" style="justify-content:flex-start">${s.ingesteld?(s.aan?`<button class="knop zacht" onclick="docStem(false)">Stem uitzetten</button>`:`<button class="knop" onclick="docStem(true)">Stem aanzetten</button>`):''}<button class="knop zacht" onclick="docStem()">Vernieuwen</button></div></div></div>`;
 };
 
+/* Op Niveau-rekenmachine (Pabo op Niveau en Rekenen op Niveau, later ook Medisch Rekenen).
+ * Dit bestand is in alle apps HETZELFDE: pas het in één app aan en kopieer het naar de andere.
+ * Werkt zoals een gewone schoolrekenmachine:
+ * - Intern rekent hij met kale getallen (komma als decimaalteken, geen punten).
+ *   Op het scherm staan duizendtallen met een punt (500.000), maar die punt telt nooit mee.
+ * - Na = rekent een rekenteken door met de uitkomst (500.000 : 100). Een cijfer begint een nieuwe som.
+ * - √ zet meteen een haakje open, net als op een Casio: √(9 + 16) = 5.
+ * - Voorrang: haakjes, dan macht en wortel, dan × en :, dan + en −. Rekenen van links naar rechts.
+ * - 2π en 3(4 + 1) betekenen keer, en dat gaat voor × en : (8 : 2(2 + 2) = 1, zoals op een Casio). Een open haakje aan het eind wordt vanzelf gesloten.
+ * - 15% betekent 15 : 100 (alleen in Rekenen op Niveau, daar is een %-toets).
+ * - Twee komma's in één getal, delen door 0 en de wortel van een negatief getal geven "Fout".
+ * Test: node tools/pabo-rekenmachinetest.js */
+(function (W) {
+  'use strict';
+  const MAX = 1e12;   // vanaf 13 cijfers voor de komma: Fout (geen stille afronding)
+
+  function berekenen(t, ans) {
+    const s = String(t).replace(/×/g, '*').replace(/[:÷]/g, '/').replace(/[−–]/g, '-').replace(/,/g, '.').replace(/π/g, 'p');
+    let i = 0;
+    const kijk = () => s[i], neem = () => s[i++];
+    const startPrim = c => c != null && /[0-9.(p√A]/.test(c);
+    function getal() {
+      const b = i; let komma = 0;
+      while (/[0-9.]/.test(s[i] || '')) { if (s[i] === '.') komma++; i++; }
+      const stuk = s.slice(b, i);
+      if (!stuk || stuk === '.' || komma > 1) throw new Error('getal');
+      return parseFloat(stuk.startsWith('.') ? '0' + stuk : stuk);
+    }
+    function prim() {
+      const c = kijk();
+      if (c === '(') { neem(); const v = som(); if (kijk() === ')') neem(); else if (i < s.length) throw new Error('haakje'); return v; }
+      if (c === 'p') { neem(); return Math.PI; }
+      if (c === 'A') { neem(); if (ans == null) throw new Error('ans'); return ans; }
+      if (c === '√') { neem(); const w = unair(); if (w < 0) throw new Error('wortel'); return Math.sqrt(w); }
+      return getal();
+    }
+    function macht() {
+      let v = prim();
+      for (;;) {
+        if (kijk() === '%') { neem(); v = v / 100; }        // 15% = 0,15
+        else if (kijk() === '²') { neem(); v = v * v; }      // 3² = 9 (en 3²5 = 45, zoals op een Casio)
+        else break;
+      }
+      if (kijk() === '^') { neem(); const e = unair(); const r = Math.pow(v, e); if (!isFinite(r) || isNaN(r)) throw new Error('macht'); return r; }
+      return v;
+    }
+    function unair() {
+      if (kijk() === '-') { neem(); return -unair(); }
+      if (kijk() === '+') { neem(); return unair(); }
+      return macht();
+    }
+    // Keer zonder teken gaat voor × en :, zoals op een Casio: 8 : 2(2 + 2) = 1 en 1 : 2π = 0,159.
+    function impliciet() {
+      let v = unair();
+      while (startPrim(kijk())) v = v * unair();
+      return v;
+    }
+    function term() {
+      let v = impliciet();
+      while (kijk() === '*' || kijk() === '/') { const c = neem(), w = impliciet(); if (c === '/' && w === 0) throw new Error('nul'); v = c === '*' ? v * w : v / w; }
+      return v;
+    }
+    function som() {
+      let v = term();
+      while (kijk() === '+' || kijk() === '-') { const o = neem(), w = term(); v = o === '+' ? v + w : v - w; }
+      return v;
+    }
+    if (!s) throw new Error('leeg');
+    const v = som();
+    if (i !== s.length || !isFinite(v) || isNaN(v) || Math.abs(v) >= MAX) throw new Error('rest');
+    return v;
+  }
+
+  // Uitkomst als kale tekst: komma, geen duizendtallenpunt, hooguit 12 cijfers nauwkeurig (0,1 + 0,2 = 0,3).
+  function kaal(v) {
+    let r = Number(v.toPrecision(12));
+    if (Math.abs(r) < 1e-10) r = 0;
+    let s = Math.abs(r) < 1e-6 && r !== 0 ? r.toFixed(12).replace(/0+$/, '') : String(r);
+    return s.replace('-', '−').replace('.', ',');
+  }
+
+  // Schermtekst: duizendtallen met een punt (vanaf 5 cijfers, zoals in de opgaven), komma blijft komma.
+  function toon(t, ans) {
+    if (t === 'Fout') return t;
+    if (ans != null) t = t.replace(/A/g, ansTekst(t, ans));
+    return t.replace(/\d+/g, (d, pos, all) => (all[pos - 1] === ',' || d.length <= 4) ? d : d.replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
+  }
+
+  // Een negatieve vorige uitkomst staat tussen haakjes zodra je doorrekent: (−5)^2 = 25.
+  function ansTekst(t, ans) { const k = kaal(ans); return t !== 'A' && ans < 0 ? '(' + k + ')' : k; }
+
+  function nieuw() {
+    // t = wat je typte; A = de vorige uitkomst, die exact bewaard blijft (1 : 3 = × 3 = geeft 1).
+    const st = { t: '', klaar: false, ans: null };
+    st.druk = function (k) {
+      if (k === 'C') { st.t = ''; st.klaar = false; return st; }
+      if (st.t === 'Fout') { st.t = ''; st.klaar = false; if (k === '⌫' || k === '=') return st; }
+      if (k === '⌫') {
+        if (st.t.endsWith('A')) st.t = st.t.replace(/A/g, () => ansTekst(st.t, st.ans));   // alleen dan wordt de vorige uitkomst tekst
+        st.t = st.t.endsWith('√(') ? st.t.slice(0, -2) : st.t.slice(0, -1);   // √( in één keer weg
+        st.klaar = false; return st;
+      }
+      if (k === '=') {
+        if (!st.t) return st;
+        try { st.ans = berekenen(st.t, st.ans); st.t = 'A'; st.klaar = true; } catch (e) { st.t = 'Fout'; st.klaar = false; }
+        return st;
+      }
+      if (st.klaar && /^[0-9,π(√]$/.test(k)) { st.t = ''; }   // een cijfer na = begint een nieuwe som
+      st.klaar = false;
+      if (k === ',') {
+        const laatste = (st.t.match(/[0-9,]*$/) || [''])[0];
+        if (laatste.includes(',')) return st;            // geen tweede komma in hetzelfde getal
+        if (!laatste) { st.t += '0,'; return st; }
+      }
+      st.t += k === '√' ? '√(' : k;
+      return st;
+    };
+    st.scherm = () => toon(st.t, st.ans);
+    return st;
+  }
+
+  W.OPN_RM = { berekenen, kaal, toon, nieuw };
+})(typeof window !== 'undefined' ? window : globalThis);
+
 // ===== Rekenmachine (alleen bij opgaven waar die in de rekentoets ook mag) =====
 let RM={uit:'',hist:''};
 function toonRekenmachine(){
@@ -7862,18 +7986,23 @@ function toonRekenmachine(){
   el.innerHTML=`<div class="rm"><div class="rmkop"><b>🧮 Rekenmachine</b><button onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><div class="rmhist">${esc(RM.hist)}</div><div class="rmscherm" id="rmScherm">${esc(RM.uit)||'0'}</div>
     <div class="rmtoetsen">${t.map(k=>`<button class="${/[÷×−+=]/.test(k)?'op':k==='C'?'wis':''}" onclick="rmToets('${k}')">${k}</button>`).join('')}<button onclick="rmToets('√')">√</button><button onclick="rmToets('π')">π</button><button onclick="rmToets('^')">xʸ</button><button onclick="rmToets('⌫')">⌫</button><button class="op" onclick="rmNaarAntw()" title="Zet in antwoordvak">→ vak</button></div></div>`;
 }
+// De rekenlogica staat in rekenmachine-kern.js (OPN_RM, zelfde bestand als in Pabo op Niveau).
+// Na = rekent een rekenteken door met de uitkomst; een cijfer begint een nieuwe som.
 function rmToets(k){
-  if(k==='C'){RM.uit='';RM.hist=''} else if(k==='⌫') RM.uit=RM.uit.slice(0,-1);
-  else if(k==='='){ const r=rmReken(RM.uit); RM.hist=RM.uit+' ='; RM.uit=isFinite(r)?nl(r,8).replace(/\./g,''):'Fout' }
-  else { if(RM.uit==='Fout') RM.uit=''; RM.uit+=k }
-  $('#rmScherm').textContent=RM.uit||'0'; $('.rmhist').textContent=RM.hist;
+  if(!RM.rm) RM.rm=OPN_RM.nieuw();
+  const voor=RM.rm.scherm();
+  RM.rm.druk(k);
+  if(k==='C') RM.hist=''; else if(k==='=' && voor && RM.rm.klaar) RM.hist=voor+' =';
+  RM.uit=RM.rm.scherm();
+  const sch=$('#rmScherm'); sch.textContent=RM.uit||'0'; sch.scrollLeft=sch.scrollWidth; $('.rmhist').textContent=RM.hist;
 }
-function rmReken(s){
-  s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/,/g,'.').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)').replace(/√\(?(\d+(?:\.\d+)?)\)?/g,'Math.sqrt($1)').replace(/\^/g,'**').replace(/π/g,'Math.PI');
-  if(!/^[\d+\-*/().\sMathsqrtPI]*$/.test(s)) return NaN;
-  try{ return Function('"use strict";return ('+s+')')() }catch(e){ return NaN }
+// In het antwoordvak komt de uitkomst zonder duizendtallenpunt (500000), zodat het nakijken hem altijd goed leest.
+function rmNaarAntw(){
+  const a=$('#antw'); if(!a||a.disabled||!RM.rm) return;
+  if(!RM.rm.klaar) rmToets('=');
+  if(!RM.rm.klaar) return;
+  a.value=OPN_RM.kaal(RM.rm.ans); $('#rekenmachine').hidden=true;
 }
-function rmNaarAntw(){ const a=$('#antw'); if(a&&!a.disabled&&RM.uit&&RM.uit!=='Fout'){ a.value=RM.uit; $('#rekenmachine').hidden=true } }
 
 // Gemaakt met tools/kerndoelen-per-niveau.js uit kerndoelen/koppeling.json van elk vak. Niet met de hand bewerken.
 const KERNDOELEN={"rekenen":{"bron":"Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)","niv":{"1":{"kd":["PO-10A","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"2":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"3":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"4":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["op weg naar 1F"]},"5":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["1F"]},"6":{"kd":["PO-10A","PO-10B","PO-10C","PO-11A","PO-12A","PO-13A","PO-14A"],"ref":["1S"]},"7":{"kd":["VO-10A","VO-10B","VO-11A","VO-12A","VO-13A"],"ref":["2F"]},"8":{"kd":["VO-10A","VO-10B","VO-11A","VO-12A","VO-13A"],"ref":["2F"]},"9":{"kd":[],"ref":["3F"]},"10":{"kd":[],"ref":["3F"]},"11":{"kd":[],"ref":["3F"]},"12":{"kd":[],"ref":["3F"]}},"ld":{"G1.afronden":["PO-10A"],"G1.nullen":["PO-10A"],"G1.cijferen":["PO-10A"],"G1.breukvan":["PO-10B"],"V1.vtabel":["PO-10C"],"V1.procent":["PO-10C"],"V1.verdelen":["PO-10C"],"M1.eenheden":["PO-11A"],"M1.tijd":["PO-11A"],"M1.rechthoek":["PO-11A"],"B1.tabel":["PO-12A"],"B1.staaf":["PO-12A"],"B1.patroon":["PO-13A"],"G2.verdelen":["PO-10A"],"M3.temperatuur":["VO-10A"],"B4.cirkeldiagram":["VO-11A","VO-12A"],"M4.prijsm2":["VO-10A","VO-13A"],"G01.tellen":["PO-10A"],"G01.plusmin":["PO-10A"],"G01.splitsen":["PO-10A"],"G01.buren":["PO-10A"],"V01.dubbel":["PO-10C"],"V01.eerlijk":["PO-10C"],"M01.klok":["PO-11A"],"M01.geld":["PO-11A"],"B01.patroon":["PO-13A"],"B01.turven":["PO-12A"],"G02.tafels":["PO-10A"],"G02.tot100":["PO-10A"],"G02.tot1000":["PO-10A"],"V02.keerverdelen":["PO-10C"],"V02.prijs":["PO-10C"],"M02.klok":["PO-11A"],"M02.meten":["PO-11A"],"M02.wisselgeld":["PO-11A"],"B02.tabel":["PO-12A"],"B02.patroon":["PO-13A"],"G03.cijferen":["PO-10A"],"G03.keer":["PO-10A"],"G03.rest":["PO-10A"],"G03.breuk":["PO-10B"],"V03.tabel":["PO-10C"],"V03.recept":["PO-10C"],"M03.omtrek":["PO-11A"],"M03.tijdsduur":["PO-11A"],"B03.staaf":["PO-12A"],"B03.rooster":["PO-12A"],"G04.groot":["PO-10A"],"G04.kommageld":["PO-10A"],"G04.breukvan":["PO-10B"],"V04.schaal":["PO-10C"],"V04.verhouding":["PO-10C"],"M04.eenheden":["PO-11A"],"M04.opp":["PO-11A"],"M04.liter":["PO-11A"],"B04.lijn":["PO-12A"],"B04.tabel":["PO-12A"],"V01.groepjes":["PO-10C"],"M01.lengte":["PO-11A"],"B01.picto":["PO-12A"],"V02.keerzoveel":["PO-10C"],"B02.staaf":["PO-12A"],"V03.perstuk":["PO-10C"],"M03.gewicht":["PO-11A"],"B03.reeks":["PO-13A"],"V04.korting":["PO-10C"],"B04.staaf":["PO-12A"],"G01.sprongen":["PO-10A"],"G01.groter":["PO-10A"],"G01.dubbel":["PO-10A"],"M01.vormen":["PO-14A"],"B01.kalender":["PO-12A"],"G02.halveren":["PO-10B"],"G02.verschil":["PO-10A"],"M02.vormen3d":["PO-14A"],"M02.kannen":["PO-11A"],"M02.hokjes":["PO-11A"],"B02.kalender":["PO-12A"],"G03.plaatswaarde":["PO-10A"],"G03.breukvergelijk":["PO-10B"],"G03.wisselgeld":["PO-10A"],"V03.kaart":["PO-10C"],"M03.flessen":["PO-11A"],"M03.symmetrie":["PO-14A"],"G04.negatief":["PO-10A"],"G04.deelsom":["PO-10A"],"M04.tijdsduur":["PO-11A"],"M04.hoeken":["PO-14A"],"B04.taxi":["PO-13A"],"B04.gemiddelde":["PO-12A"],"G05.kommavergelijk":["PO-10A"],"G05.negatief":["PO-10A"],"V05.schaal":["PO-10C"],"M05.aquarium":["PO-11A"],"M05.draaien":["PO-14A"],"B05.gemiddelde":["PO-12A"],"X5.traktatie":["PO-10A"],"G06.midden":["PO-10A"],"G06.rood":["PO-10A"],"V06.procentstijging":["PO-10C"],"M06.hoeken":["PO-14A"],"X6.zwemabonnement":["PO-10A"],"G07.ordenen":["VO-10A"],"V07.procentdaling":["VO-10A"],"V07.rente":["VO-12A"],"M07.reistijd":["VO-10A"],"V08.bouwtekening":["VO-10A"],"G08.deelvaneen":["VO-10A"],"M08.dikte":["VO-10A"],"M08.veelhoek":["VO-13A"],"X5.folder":["PO-10C"],"G05.keersom":["PO-10A"],"M05.omrekenen":["PO-11A"],"G06.kommaminus":["PO-10A"],"V06.procentvan":["PO-10C"],"G02.compenseren":["PO-10A"],"G03.splitskeer":["PO-10A"],"G03.aanvullen":["PO-10A"],"V05.anker":["PO-10C"],"G01.erbij10":["PO-10A"],"G01.eraf10":["PO-10A"],"G01.bus":["PO-10A"],"G01.vlek":["PO-10A"],"G01.huisje":["PO-10A"],"G01.dobbel":["PO-10A"],"G01.lijn20":["PO-10A"],"M01.zwaar":["PO-11A"],"G02.over10":["PO-10A"],"G02.onder10":["PO-10A"],"G02.blokjes":["PO-10A"],"G02.vlek100":["PO-10A"],"G02.honderdveld":["PO-10A"],"V02.groepjeskeer":["PO-10C"],"M02.digitaal":["PO-11A"],"G00.hoeveel":["PO-10A"],"G00.dobbel":["PO-10A"],"G00.meer":["PO-10A"],"G00.erna":["PO-10A"],"G00.vingers":["PO-10A"],"V00.eerlijk":["PO-10C"],"M00.hoogst":["PO-14A"],"M00.vormen":["PO-14A"],"B00.rij":["PO-13A"],"B00.plek":["PO-12A"],"G2.wisselgeld":["PO-10A"],"G2.kommakeer":["PO-10A"],"G2.breukkomma":["PO-10B"],"G2.delenrest":["PO-10A"],"V2.vtabel":["PO-10C"],"V2.procent":["PO-10C"],"V2.schaal":["PO-10C"],"M2.eenheden":["PO-11A"],"M2.lvorm":["PO-11A"],"M2.inhoud":["PO-11A"],"M2.uurloon":["PO-11A"],"B2.lijngrafiek":["PO-12A"],"B2.gemiddelde":["PO-12A"],"B2.woordformule":["PO-13A"],"B2.dienstregeling":["PO-12A"],"G3.volgorde":["VO-10A"],"G3.breukoptellen":["VO-10A"],"G3.kommadelen":["VO-10A"],"G3.negatief":["VO-10A"],"V3.korting":["VO-10A"],"V3.hoeveelprocent":["VO-10A"],"V3.schaal":["VO-10A"],"V3.snelheid":["VO-10A"],"V3.prijsvgl":["VO-10A"],"M3.oppeenheden":["VO-10A"],"M3.driehoek":["VO-10A","VO-13A"],"M3.liters":["VO-10A","VO-13A"],"M3.hoeken":["VO-13A"],"B3.formule":["VO-12A","VO-10B"],"B3.tweelijnen":["VO-11A","VO-12A"],"B3.mediaan":["VO-11A"],"B3.procenttabel":["VO-11A"],"G4.afronden":["VO-10A"],"G4.miljoen":["VO-10A"],"G4.negatief":["VO-10A"],"G4.kommakeerkomma":["VO-10A"],"V4.terugrekenen":["VO-10A"],"V4.btw":["VO-10A"],"V4.recept":["VO-10A"],"V4.procentverandering":["VO-10A"],"M4.snelheid":["VO-10A"],"M4.cirkel":["VO-10A","VO-13A"],"M4.inhoudmaten":["VO-10A","VO-13A"],"M4.plattegrond":["VO-10A","VO-13A"],"B4.formuleterug":["VO-12A","VO-10B"],"B4.afstandtijd":["VO-11A","VO-12A"],"B4.frequentie":["VO-11A"],"B4.grafiekverhaal":["VO-11A","VO-12A"],"X2.webshop":["PO-10A"],"X3.webshop":["VO-10A"],"X4.webshop":["VO-10A"],"X2.bus":["PO-11A"],"X4.reis":["VO-10A"],"X3.kamp":["VO-10A"],"X4.bundel":["VO-11A"],"X2.stickers":["PO-10A"],"X2.snoep":["PO-10A"],"X2.wielen":["PO-10C"],"G02.dubbelhelft":["PO-10A"],"M02.meter":["PO-11A"],"B02.picto":["PO-12A"],"X5.fietstocht":["PO-12A"],"X5.tegels":["PO-11A"],"X5.skeelers":["PO-10C"],"X5.legpuzzel":["PO-10A"],"X5.trein":["PO-11A"],"X5.pannenkoeken":["PO-10C"],"X6.kamp":["PO-10A"],"X6.kaartschaal":["PO-10C"],"X6.zwemles":["PO-10B"],"X6.stemmen":["PO-10C"],"X6.cijfers":["PO-12A"],"X6.moestuin":["PO-11A"],"X3.zakgeld":["PO-10C"],"X3.bussen":["PO-10A"],"X3.wisselgeld":["PO-11A"],"X3.film":["PO-11A"],"X3.pizza":["PO-10B"],"X3.sporten":["PO-12A"],"X4.sap":["PO-10C"],"X4.moestuin":["PO-11A"],"X4.rondjes":["PO-11A"],"X4.sparen":["PO-10A"],"X4.plattegrond":["PO-10C"],"X4.bieb":["PO-12A"],"X6.prijskaart":["PO-10C"],"X6.bijbaan":["PO-11A"],"X7.btw":["VO-10A"],"X7.voordeel":["VO-10A"],"X7.terras":["VO-10A","VO-13A"],"X7.wandelkaart":["VO-10A"],"X7.glazen":["VO-10A","VO-13A"],"X7.fietshuur":["VO-12A","VO-10B"],"X8.score":["VO-10A"],"X8.verbruik":["VO-10A"],"X8.rit":["VO-10A"],"X8.bekers":["VO-10A"],"X8.recept":["VO-10A"],"X8.aquarium":["VO-10A","VO-13A"],"X7.temperatuur":["VO-10A"],"X7.dienstregeling":["VO-10A"],"X7.schatten":["VO-10A"],"X7.afstanden":["VO-11A"],"X7.hek":["VO-10A","VO-13A"],"X8.stroom":["VO-10A"],"X8.grafiek":["VO-11A","VO-12A"],"X8.gemiddeld":["VO-11A"],"G03.kleurbreuk":["PO-10B"],"G04.kleurbreuk":["PO-10B"],"V05.kleurprocent":["PO-10C"],"G03.tiklijn":["PO-10A"],"G04.tiklijn":["PO-10A"],"G05.tiklijn":["PO-10B"],"G06.tiklijn":["PO-10A"],"G03.samen":["PO-10A"],"G04.samen":["PO-10A"],"G05.samen":["PO-10A"],"G06.samen":["PO-10A"],"G03.nietbij":["PO-10A"],"G04.nietbij":["PO-10A"],"G05.nietbij":["PO-10B"],"G06.nietbij":["PO-10B"],"G03.vergelijk":["PO-10A"],"G04.vergelijk":["PO-10A"],"G05.vergelijk":["PO-10A"],"G06.vergelijk":["PO-10B"],"G03.cijferplus":["PO-10A"],"G04.cijfermin":["PO-10A"],"G05.cijferkeer":["PO-10A"],"G05.staart":["PO-10A"],"G06.staart":["PO-10A"]},"kerndoelen":{"PO-10A":"Gehele en decimale getallen: rekenen, ordenen, getalrelaties en rekenvormen","PO-10B":"Breuken als getal, verhouding en deling, met decimalen en procenten","PO-10C":"Verhoudingen, procenten, schaal en samengestelde grootheden","PO-11A":"Meten en rekenen met grootheden en eenheden, omtrek, oppervlakte en inhoud","PO-12A":"Data in tabellen, gemiddelden en grafieken interpreteren en weergeven","PO-13A":"Patronen en verbanden herkennen, beschrijven en voortzetten","PO-14A":"Meetkundige figuren, plaatsbepaling, plattegronden, draaien en spiegelen","VO-10A":"Redeneren en rekenen met getallen en grootheden, ook machten en eenheden","VO-10B":"Vergelijkingen opstellen en oplossen","VO-11A":"Data interpreteren en analyseren: gemiddelde, modus, mediaan, spreiding","VO-12A":"Patronen en verbanden: formules, functies en standaardverbanden","VO-13A":"Redeneren over twee- en driedimensionale figuren, transformaties en hoeken"}},"taal":{"bron":"Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)","niv":{"1":{"kd":["PO-2A","PO-2B","PO-6A","PO-6B","PO-9A","PO-9B"],"ref":["op weg naar 1F"]},"2":{"kd":["PO-2A","PO-2B","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-9A","PO-9B"],"ref":["op weg naar 1F"]},"3":{"kd":["PO-1B","PO-2A","PO-2B","PO-2C","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-9A","PO-9B"],"ref":["op weg naar 1F"]},"4":{"kd":["PO-1B","PO-2A","PO-2B","PO-2C","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-9A","PO-9B"],"ref":["op weg naar 1F"]},"5":{"kd":["PO-1B","PO-2A","PO-2B","PO-2C","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-7B","PO-9A","PO-9B"],"ref":["1F"]},"6":{"kd":["PO-1B","PO-2A","PO-2B","PO-2C","PO-3A","PO-3C","PO-4A","PO-6A","PO-6B","PO-7B","PO-9A","PO-9B"],"ref":["2F"]},"7":{"kd":["VO-1B","VO-2A","VO-2B","VO-2C","VO-3A","VO-3C","VO-4A","VO-6A","VO-6B","VO-7B","VO-9A","VO-9B"],"ref":["2F"]},"8":{"kd":["VO-1B","VO-2A","VO-2B","VO-2C","VO-3A","VO-3C","VO-4A","VO-6A","VO-6B","VO-7B","VO-9A","VO-9B"],"ref":["2F"]},"9":{"kd":[],"ref":["2F → 3F"]},"10":{"kd":[],"ref":["3F"]},"11":{"kd":[],"ref":["3F"]},"12":{"kd":[],"ref":["4F"]}},"kerndoelen":{"PO-1B":"De school stimuleert de taalontwikkeling in alle leergebieden","VO-1B":"De school stimuleert de taalontwikkeling in alle leergebieden","PO-2A":"Begrip van zakelijke en literaire teksten","VO-2A":"Begrip van zakelijke en literaire teksten","PO-2B":"Evalueren van en reflecteren op zakelijke en literaire teksten","VO-2B":"Evalueren van en reflecteren op zakelijke en literaire teksten","PO-2C":"De betrouwbaarheid van verschillende bronnen verkennen","VO-2C":"De betrouwbaarheid van verschillende bronnen verkennen","PO-3A":"Spreken en schrijven afgestemd op doel, publiek en context","VO-3A":"Spreken en schrijven afgestemd op doel, publiek en context","PO-3C":"Schrijven om kennis op te bouwen","VO-3C":"Schrijven om kennis op te bouwen","PO-4A":"Gesprekken voeren afgestemd op doel en context","VO-4A":"Gesprekken voeren afgestemd op doel en context","PO-6A":"De relatie tussen vorm en betekenis van taal","VO-6A":"De relatie tussen vorm en betekenis van taal","PO-6B":"Regels en procedures voor spelling, formulering en interpunctie","VO-6B":"Regels en procedures voor spelling, formulering en interpunctie","PO-7B":"Taalvariatie en taalverandering in het Nederlandse taalgebied","VO-7B":"Taalvariatie en taalverandering in het Nederlandse taalgebied","PO-9A":"Inzicht in verhalende teksten","VO-9A":"Inzicht in verhalende teksten","PO-9B":"Inzicht in genrekenmerken van literatuur","VO-9B":"Inzicht in genrekenmerken van literatuur"}}};
