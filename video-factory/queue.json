@@ -6,8 +6,9 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g3-erbij-eraf": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-20T06:39"
   },
   "g3-getallenlijn-20": {
    "status": "todo",
@@ -22,8 +23,9 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g4-plus-tot-100": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "taal",
+   "notitie": "2 taalmeldingen: DOOR_DE_WAR \"door de war\"; NL_SIMPLE_REPLACE_TWEE_EENHEDEN \"twee eenheden\"",
+   "bijgewerkt": "2026-12-20T06:52"
   },
   "g4-keer": {
    "status": "todo",
@@ -93,8 +95,9 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g8-komma-schuiven": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-20T06:42"
   },
   "g8-omtrek-oppervlakte": {
    "status": "approved",
@@ -138,28 +141,33 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t5-katten": {
-   "status": "todo",
-   "notitie": "tekst met de hand verbeterd na taalcheck; opnieuw bouwen"
+   "status": "rendered",
+   "notitie": "lengte 76 s valt buiten 80-125 s voor groep 5",
+   "bijgewerkt": "2026-12-20T06:43"
   },
   "t6-persoonsvorm": {
    "status": "todo",
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t6-tegenwoordige-tijd": {
-   "status": "todo",
-   "notitie": "tekst met de hand verbeterd na taalcheck; opnieuw bouwen"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-20T06:45"
   },
   "t7-kofschip": {
-   "status": "todo",
-   "notitie": "tekst met de hand verbeterd na taalcheck; opnieuw bouwen"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-20T06:46"
   },
   "t7-voltooid-deelwoord": {
-   "status": "todo",
-   "notitie": "tekst met de hand verbeterd na taalcheck; opnieuw bouwen"
+   "status": "rendered",
+   "notitie": "lengte 80 s valt buiten 80-125 s voor groep 7",
+   "bijgewerkt": "2026-12-20T06:47"
   },
   "t8-wordt": {
-   "status": "todo",
-   "notitie": "tekst met de hand verbeterd na taalcheck; opnieuw bouwen"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-20T06:48"
   },
   "t8-aanhalingstekens": {
    "status": "todo",
@@ -270,8 +278,9 @@
    "notitie": "lengte 72 s valt buiten 80-125 s voor groep 7"
   },
   "n8-geleiders": {
-   "status": "todo",
-   "notitie": "tekst met de hand verbeterd 20-12; opnieuw bouwen"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-20T06:50"
   },
   "gs3-vroeger-nu": {
    "status": "todo",
@@ -371,8 +380,9 @@
    "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e8-vragen-do": {
-   "status": "todo",
-   "notitie": "tekst met de hand verbeterd 20-12; opnieuw bouwen"
+   "status": "rendered",
+   "notitie": "lengte 76 s valt buiten 80-125 s voor groep 8",
+   "bijgewerkt": "2026-12-20T06:51"
   },
   "gs5-tien-tijdvakken": {
    "status": "todo"

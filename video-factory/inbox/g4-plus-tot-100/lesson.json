@@ -1,0 +1,164 @@
+{
+ "slug": "g4-plus-tot-100",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Plussommen tot 100",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je plussommen tot honderd.",
+   "kop": "Plussommen tot 100",
+   "tekst": "Leer handig optellen tot honderd met de getallenlijn.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk maar naar deze som. Vierendertig plus vijfentwintig.",
+   "kop": "De som",
+   "tekst": "We rekenen 34 + 25 uit.",
+   "component": {
+    "type": "getal",
+    "waarde": 34.0,
+    "na": "+ 25"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Je begint bij vierendertig op de getallenlijn.",
+   "kop": "Start op de lijn",
+   "tekst": "Begin bij 34.",
+   "punten": [
+    "Start bij 34"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 30.0,
+    "tot": 60.0,
+    "stap": 10.0,
+    "markeer": [
+     34.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Eerst spring je twintig verder. Dan ben je bij vierenvijftig.",
+   "kop": "Eerst de tientallen",
+   "tekst": "Spring 20 erbij.",
+   "punten": [
+    "Spring 20 erbij"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 30.0,
+    "tot": 60.0,
+    "stap": 10.0,
+    "markeer": [
+     34.0,
+     54.0
+    ],
+    "sprong": [
+     34.0,
+     54.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Dan nog vijf verder. Dan ben je bij negenenvijftig.",
+   "kop": "Daarna de eenheden",
+   "tekst": "Spring nog 5 erbij.",
+   "punten": [
+    "Spring nog 5 erbij"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 30.0,
+    "tot": 60.0,
+    "stap": 10.0,
+    "markeer": [
+     54.0,
+     59.0
+    ],
+    "sprong": [
+     54.0,
+     59.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Kijk goed naar de tientallen en eenheden.",
+   "kop": "Let op",
+   "tekst": "Haal tientallen en eenheden niet door de war.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De twee betekent twee eenheden: twee.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De twee betekent twee tientallen: twintig.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "stappen",
+   "stem": "Nu jij! Zesenveertig plus dertig. Spring telkens tien verder.",
+   "kop": "Oefen samen",
+   "tekst": "Zesenveertig plus dertig.",
+   "punten": [
+    "Spring telkens tien verder"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 80.0,
+    "stap": 10.0,
+    "markeer": [
+     46.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Waar kom je uit bij zesenveertig plus dertig? Denk even na.",
+   "vraag": "Wat is zesenveertig plus dertig?",
+   "opties": [
+    "zesenzestig",
+    "zesenzeventig",
+    "zevenenzeventig"
+   ],
+   "antwoord": "zesenzeventig",
+   "antwoord_stem": "Zesenzeventig is goed. Je telt dertig op bij zesenveertig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "tekst": "Dit moet je onthouden:",
+   "punten": [
+    "Begin bij het eerste getal op de getallenlijn.",
+    "Tel eerst de tientallen erbij.",
+    "Tel daarna de eenheden erbij."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
