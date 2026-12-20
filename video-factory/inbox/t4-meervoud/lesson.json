@@ -1,0 +1,95 @@
+{
+ "slug": "t4-meervoud",
+ "vak": "taal",
+ "groep": 4,
+ "titel": "Eén en meer: het meervoud",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het meervoud van woorden.",
+   "kop": "Eén en meer: het meervoud",
+   "tekst": "Ontdek hoe je woorden in meervoud maakt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk maar eens naar dit voorbeeld. Eén boek. Als er meer zijn, worden het twee boeken. Je zet er vaak een erachter.",
+   "kop": "Meervoud met er",
+   "tekst": "Eén boek, twee boeken.",
+   "component": {
+    "type": "woorden",
+    "zin": "één boek twee boeken",
+    "markeer": [
+     {
+      "woord": "boeken",
+      "soort": "accent",
+      "label": "en"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Bij sommige woorden zet je er een s achter. Zoals één lepel, en twee lepels. Of één meisje, en twee meisjes.",
+   "kop": "Meervoud met s",
+   "tekst": "Eén lepel, twee lepels.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Eindigt een woord op el, er, en of je? Dan krijgt het meestal een s.",
+   "kop": "De regel",
+   "tekst": "Eindigt op el, er, en of je? Dan komt er een s achter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil. Appel eindigt op el, dus daar komt een s achter.",
+   "kop": "Vergelijk het",
+   "tekst": "Kijk goed naar de klank aan het einde van het woord.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "twee appelen",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "twee appels",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Eén appel. Twee ...? Denk even na.",
+   "vraag": "Wat is het juiste meervoud van appel?",
+   "opties": [
+    "appelen",
+    "appels",
+    "appel"
+   ],
+   "antwoord": "appels",
+   "antwoord_stem": "Appels is goed! Appel eindigt op el, dus er komt een s achter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Wat heb je geleerd?",
+   "punten": [
+    "Veel woorden krijgen er in het meervoud.",
+    "Woorden op el, er, en of je krijgen meestal een s.",
+    "Je kiest de klank die past bij het woord."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

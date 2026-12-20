@@ -1,0 +1,126 @@
+{
+ "slug": "g6-kommagetallen",
+ "vak": "rekenen",
+ "groep": 6,
+ "titel": "Kommagetallen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je alles over kommagetallen. We kijken naar getallen die tussen de hele getallen in liggen.",
+   "kop": "Kommagetallen",
+   "tekst": "Getallen tussen de helen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Tussen de nul en de één liggen nog heel veel andere getallen. Je kunt de stap van nul naar één namelijk verdelen in tien gelijke stukjes.",
+   "kop": "Tussen 0 en 1",
+   "tekst": "Er liggen veel getallen tussen de hele getallen.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 1.0,
+    "stap": 1.0,
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Elk klein stukje op de getallenlijn noemen we een tiende. Je schrijft een tiende als nul komma één. Kijk maar naar de lijn.",
+   "kop": "Verdelen in 10",
+   "tekst": "Elk stukje is een tiende.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 1.0,
+    "stap": 0.1,
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Als je zeven van die kleine stukjes hebt, is dat nul komma zeven. Hier zie je hoe je dat opschrijft. Het getal voor de komma is een heel getal. Het getal achter de komma geeft de tienden aan.",
+   "kop": "Zeven tienden",
+   "tekst": "Je schrijft dit als 0,7.",
+   "component": {
+    "type": "getal",
+    "waarde": 0.7,
+    "label": "Tienden"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Laten we een stapje verder gaan. Je begint bij de één en gaat drie tienden verder. Je komt dan uit op één komma drie. Dat is één heel getal en drie tienden.",
+   "kop": "Van 1 naar 1,3",
+   "tekst": "Springen op de getallenlijn.",
+   "punten": [
+    "Begin bij het getal 1",
+    "Spring 3 tienden verder",
+    "Je eindigt op 1,3"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 1.0,
+    "tot": 2.0,
+    "stap": 0.1,
+    "markeer": [],
+    "sprong": [
+     1.0,
+     1.3
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu is het jouw beurt. Je staat op de getallenlijn bij de twee. Je gaat vier tienden verder. Welk getal hoort daar bij? Denk even na.",
+   "vraag": "Je begint bij 2 en gaat 4 tienden verder. Welk getal is dat?",
+   "opties": [
+    "2,04",
+    "2,4",
+    "6"
+   ],
+   "antwoord": "2,4",
+   "antwoord_stem": "Klopt! Twee helen en vier tienden is twee komma vier.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat nul komma tien meer is dan nul komma negen. Nul komma negen is negen tienden. Dat is veel meer dan één tiende.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "0,10",
+    "tekst": "Dit is 1 tiende.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "0,9",
+    "tekst": "Dit zijn 9 tienden.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Een tiende schrijf je als nul komma één. Voor de komma staan de helen en erachter de tienden. En nul komma negen is meer dan nul komma tien.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een tiende schrijf je als 0,1",
+    "Voor de komma staan de helen",
+    "0,9 is meer dan 0,10"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

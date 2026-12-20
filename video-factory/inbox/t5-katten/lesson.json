@@ -1,0 +1,117 @@
+{
+ "slug": "t5-katten",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "Twee dezelfde medeklinkers",
+ "leerdoel": "Leren wanneer je twee dezelfde medeklinkers schrijft na een korte klank.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wanneer je twee dezelfde medeklinkers schrijft.",
+   "kop": "Twee dezelfde medeklinkers",
+   "tekst": "Leer de spellingregel voor woorden met een korte klank.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar dit voorbeeld. Eén kat, maar twee katten. In katten staan twee t's. Waarom is dat zo?",
+   "kop": "Waarom twee letters?",
+   "tekst": "Eén kat, twee katten.",
+   "component": {
+    "type": "woorden",
+    "zin": "Eén kat, twee katten.",
+    "markeer": [
+     {
+      "woord": "kat",
+      "soort": "accent"
+     },
+     {
+      "woord": "katten",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Om dit te begrijpen, hak je het woord in klankgroepen: kat en ten.",
+   "kop": "In klankgroepen",
+   "tekst": "Volg de stappen om het woord correct te schrijven.",
+   "punten": [
+    "Hak het woord in klankgroepen",
+    "Luister naar de klank"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Hak in klankgroepen",
+     "Luister naar de klank"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "In het woord kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je na een korte klank twee t's.",
+   "kop": "De korte klank",
+   "tekst": "In kat hoor je een korte a.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Zo is het ook bij andere woorden. Denk aan bal en ballen, en aan pop en poppen.",
+   "kop": "Meer voorbeelden",
+   "tekst": "Bal wordt ballen en pop wordt poppen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Kijk goed naar het verschil tussen fout en goed schrijven.",
+   "kop": "Zo doe je het",
+   "links": {
+    "kop": "Fout",
+    "tekst": "baten",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "batten",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Eén bus, twee... Schrijf je één s of twee? Denk even na.",
+   "vraag": "Eén bus, twee ...? Schrijf je één s of twee?",
+   "opties": [
+    "bussen",
+    "busen"
+   ],
+   "antwoord": "bussen",
+   "antwoord_stem": "Het antwoord is bussen, met twee s'en! In bus hoor je een korte u.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les. Je weet nu hoe je deze woorden spelt.",
+   "kop": "Samenvatting",
+   "tekst": "De belangrijkste regels op een rij.",
+   "punten": [
+    "Hak het woord in klankgroepen",
+    "Hoor je een korte klank?",
+    "Schrijf twee dezelfde medeklinkers"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

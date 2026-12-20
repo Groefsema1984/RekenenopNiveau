@@ -1,0 +1,127 @@
+{
+ "slug": "g7-procenten",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Procenten",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat procenten zijn. We kijken naar wat het betekent en hoe je ermee rekent.",
+   "kop": "Procenten",
+   "tekst": "Wat is het en hoe reken je ermee?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Stel je een veld voor met honderd hokjes. Het woord procent betekent letterlijk: van de honderd. Elk hokje is dus één procent van het hele veld.",
+   "kop": "Wat is procent?",
+   "tekst": "Procent betekent: van de 100.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Als je vijfentwintig hokjes kleurt, is dat vijfentwintig procent. Dat is precies een kwart van het totaal. Je ziet hier de breuk één vierde.",
+   "kop": "25 procent",
+   "tekst": "25% is hetzelfde als 1/4.",
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 4,
+    "vorm": "cirkel"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Vijftig procent is de helft van alles. En honderd procent? Dat is het hele veld, dus alles bij elkaar.",
+   "kop": "50 en 100 procent",
+   "tekst": "50% is de helft. 100% is alles.",
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 2,
+    "vorm": "cirkel"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kleur je tien hokjes? Dan heb je tien procent. Dat is één tiende deel van de honderd hokjes.",
+   "kop": "10 procent",
+   "tekst": "10% is 1/10 deel.",
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 10,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Om tien procent van een getal te vinden, deel je dat getal door tien. Kijk maar naar de som op het scherm. Tachtig gedeeld door tien is acht.",
+   "kop": "10 procent berekenen",
+   "punten": [
+    "Neem het hele getal",
+    "Deel dit getal door 10",
+    "De uitkomst is 10%"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "80",
+     ": 10",
+     "8"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat tien procent altijd tien is. Maar dat klopt niet. Tien procent van tweehonderd is namelijk twintig.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "10% is altijd 10",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "10% van 200 is 20",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is tien procent van driehonderd? Denk even na.",
+   "vraag": "Hoeveel is 10% van 300?",
+   "opties": [
+    "3",
+    "30",
+    "300"
+   ],
+   "antwoord": "30",
+   "antwoord_stem": "Tien procent is één tiende deel. Driehonderd gedeeld door tien is dertig. Het juiste antwoord is dus dertig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Procent betekent van de honderd. Vijfentwintig procent is een kwart. En tien procent bereken je door te delen door tien.",
+   "punten": [
+    "Procent betekent: van de 100",
+    "25% is 1/4 en 50% is de helft",
+    "10% bereken je door te delen door 10"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

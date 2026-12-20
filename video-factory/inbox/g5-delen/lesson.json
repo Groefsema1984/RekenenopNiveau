@@ -1,0 +1,129 @@
+{
+ "slug": "g5-delen",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Delen is eerlijk verdelen",
+ "leerdoel": "Leren wat delen is en hoe je deelsommen oplost met keersommen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je delen. Delen betekent dat je iets eerlijk verdeelt in groepjes die precies even groot zijn.",
+   "kop": "Delen is eerlijk verdelen",
+   "tekst": "Verdelen in gelijke groepjes",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Stel, je hebt twaalf koekjes. Die verdeel je eerlijk over drie bordjes. Kijk naar de bordjes: op elk bordje moeten er evenveel komen te liggen.",
+   "kop": "Twaalf koekjes verdelen",
+   "tekst": "Verdeel 12 koekjes eerlijk over 3 bordjes.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     4,
+     4
+    ],
+    "label": "12 koekjes op 3 bordjes"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Op elk bordje liggen nu vier koekjes. Kijk naar de stappen. De deelsom die hierbij hoort is: twaalf gedeeld door drie is vier.",
+   "kop": "De deelsom opschrijven",
+   "tekst": "12 verdeeld over 3 is 4 per bordje.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "12 koekjes",
+     "verdeel over 3",
+     "12 : 3 = 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Delen is het omgekeerde van keer. Kijk maar: drie keer vier is twaalf. Dus twaalf gedeeld door drie is vier. Ken je de tafel? Dan weet je ook de deelsom!",
+   "kop": "Delen is het omgekeerde van keer",
+   "tekst": "Weet je de keersom? Dan weet je de deelsom!",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "3 x 4 = 12",
+     "12 : 3 = 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op: delen mag alleen als elk groepje precies evenveel krijgt. Vijf, vier en drie is samen wel twaalf, maar het is niet eerlijk verdeeld.",
+   "kop": "Let op: eerlijk delen",
+   "links": {
+    "kop": "Niet eerlijk",
+    "tekst": "5, 4 en 3 koekjes op de bordjes.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel eerlijk",
+    "tekst": "Op elk van de 3 bordjes liggen er 4.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Nu jij! Twintig gedeeld door vijf. Welke keersom helpt je hierbij? Kijk naar de stappen: vier keer vijf is twintig. Dus twintig gedeeld door vijf is vier.",
+   "kop": "Reken met de tafel",
+   "punten": [
+    "Bekijk de deelsom: 20 : 5",
+    "Bedenk de keersom: .. x 5 = 20",
+    "4 x 5 = 20, dus 20 : 5 = 4"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "20 : 5 = ?",
+     "? x 5 = 20",
+     "4 x 5 = 20",
+     "20 : 5 = 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Tijd voor een oefening. Je hebt achttien knikkers en verdeelt ze eerlijk over drie zakjes. Wat is achttien gedeeld door drie? Welke keersom helpt je? Denk even na.",
+   "vraag": "Wat is 18 : 3?",
+   "opties": [
+    "5",
+    "6",
+    "7"
+   ],
+   "antwoord": "6",
+   "antwoord_stem": "Zes keer drie is achttien. Dus achttien gedeeld door drie is zes.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Je weet nu wat delen is. Delen is eerlijk verdelen in gelijke groepjes. Het is het omgekeerde van keer. Ken je de tafels goed? Dan los je elke deelsom zo op!",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Delen is eerlijk verdelen in gelijke groepjes",
+    "Delen is het omgekeerde van vermenigvuldigen",
+    "Gebruik de tafels om deelsommen op te lossen"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

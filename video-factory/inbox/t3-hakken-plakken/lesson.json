@@ -1,0 +1,97 @@
+{
+ "slug": "t3-hakken-plakken",
+ "vak": "taal",
+ "groep": 3,
+ "titel": "Hakken en plakken",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hakken en plakken.",
+   "kop": "Hakken en plakken",
+   "tekst": "Leer woorden verdelen in losse klanken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk, een roos. Luister goed naar het woord: roos. Je kunt een woord hakken in klanken.",
+   "kop": "Wat is hakken?",
+   "tekst": "Je hakt een woord in losse klanken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "In roos hoor je drie klanken. Elke klank krijgt een eigen hokje.",
+   "kop": "Klanken en hokjes",
+   "tekst": "Elke klank krijgt een eigen hokje.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Twee letters die samen één klank zijn, staan samen in één hokje.",
+   "kop": "Regel voor letters",
+   "tekst": "Let goed op dubbele letters of tekenklanken.",
+   "punten": [
+    "Elke klank krijgt een hokje",
+    "Twee letters samen in één hokje"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Plak je de klanken weer aan elkaar? Dan hoor je weer: roos.",
+   "kop": "Plakken maar",
+   "tekst": "Plak de klanken samen tot het hele woord.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms maak je een fout door klanken te vergeten. Kijk maar naar het verschil.",
+   "kop": "Zo doe je het goed",
+   "tekst": "Hak elk geluid dat je hoort.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Te weinig hokjes gebruiken",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Elke klank een eigen hokje",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Een vis. Luister: vis. Hoeveel hokjes heb je nodig? Denk even na.",
+   "vraag": "Hoeveel hokjes heb je nodig voor het woord vis?",
+   "opties": [
+    "Twee hokjes",
+    "Drie hokjes",
+    "Vier hokjes"
+   ],
+   "antwoord": "Drie hokjes",
+   "antwoord_stem": "Drie hokjes is goed. In vis hoor je drie klanken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "tekst": "Dit moet je onthouden.",
+   "punten": [
+    "Je kunt woorden hakken in losse klanken",
+    "Elke klank krijgt een eigen hokje",
+    "Plak de klanken weer vast tot een woord"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

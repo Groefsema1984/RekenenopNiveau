@@ -1,0 +1,119 @@
+{
+ "slug": "g3-erbij-eraf",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Erbij en eraf tot 10",
+ "leerdoel": "Leren wat plus (erbij) en min (eraf) betekenen tot en met 10.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je erbij en eraf.",
+   "kop": "Erbij en eraf tot 10",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In de bus zitten vijf kinderen. Kijk maar naar de rondjes.",
+   "kop": "Kinderen in de bus",
+   "tekst": "In de bus zitten 5 kinderen.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     5
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Bij de halte stappen er twee kinderen in. Dat is erbij. Vijf plus twee is zeven. Nu zitten er zeven kinderen in de bus.",
+   "kop": "Erbij is plus",
+   "tekst": "Er stappen 2 kinderen in: 5 + 2 = 7.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     5,
+     2
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Bij de volgende halte stappen er drie kinderen uit. Dat is eraf. Zeven min drie is vier. Er blijven vier kinderen over.",
+   "kop": "Eraf is min",
+   "tekst": "Er stappen 3 kinderen uit: 7 - 3 = 4.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     7
+    ],
+    "weg": 3
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Haal plus en min niet door elkaar. Min betekent eraf. Er gaan dingen weg. Het worden er dus minder.",
+   "kop": "Plus of min?",
+   "links": {
+    "kop": "Optellen bij min",
+    "tekst": "7 - 3 is niet 10. Er gaan juist kinderen weg.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Min is minder",
+    "tekst": "7 - 3 = 4. Er blijven 4 kinderen over.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Onthoud de tekens goed. Plus betekent erbij. Min betekent eraf.",
+   "kop": "Onthoud de tekens",
+   "tekst": "+ betekent erbij. - betekent eraf.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "+ is erbij",
+     "- is eraf"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! In de bus zitten zes kinderen. Er stappen er twee uit. Hoeveel blijven er over? Denk even na.",
+   "kop": "Wat blijft over?",
+   "vraag": "In de bus zitten 6 kinderen. Er stappen 2 kinderen uit. Hoeveel blijven er over?",
+   "opties": [
+    "3",
+    "4",
+    "8"
+   ],
+   "antwoord": "4",
+   "antwoord_stem": "Vier! Zes min twee is vier.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Je weet nu wat erbij en eraf betekenen. Plus telt op. Min haalt weg. Goed gedaan!",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Plus betekent erbij.",
+    "Min betekent eraf.",
+    "Bij min worden het er minder."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "slug": "g5-meter-centimeter",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Meter en centimeter",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je rekenen met meter en centimeter.",
+   "kop": "Meter en centimeter",
+   "tekst": "Leer alles over meters en centimeters.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk maar eens naar deze getallenlijn. Eén meter is precies honderd centimeter. Een grote stap vooruit is in het echt ongeveer één meter lang.",
+   "kop": "Wat is een meter?",
+   "tekst": "Eén meter is honderd centimeter.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 100.0,
+    "stap": 10.0,
+    "markeer": [
+     100.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Hier zie je hoe het verder gaat. Twee meter is dus tweehonderd centimeter. En drie meter is driehonderd centimeter. Je telt elke keer honderd centimeter op.",
+   "kop": "Grotere afstanden",
+   "punten": [
+    "1 meter is 100 centimeter",
+    "2 meter is 200 centimeter",
+    "3 meter is 300 centimeter"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 300.0,
+    "stap": 50.0,
+    "markeer": [
+     100.0,
+     200.0,
+     300.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar deze getallenlijn. En wat is een halve meter? Dat is precies vijftig centimeter. Dat is de helft van honderd centimeter.",
+   "kop": "De halve meter",
+   "tekst": "Een halve meter is vijftig centimeter.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 100.0,
+    "stap": 25.0,
+    "markeer": [
+     50.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil. Vier meter is vierhonderd centimeter, want je doet vier keer honderd. Soms denk je dat het veertig is, maar dat is niet zo.",
+   "kop": "Denk goed na",
+   "links": {
+    "kop": "Fout",
+    "tekst": "4 meter is 40 centimeter",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "4 meter is 400 centimeter",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu ben jij aan de beurt. Hoeveel centimeter is vier meter? Denk even na.",
+   "vraag": "Hoeveel centimeter is vier meter?",
+   "opties": [
+    "40 centimeter",
+    "400 centimeter",
+    "4000 centimeter"
+   ],
+   "antwoord": "400 centimeter",
+   "antwoord_stem": "Vierhonderd centimeter is het goede antwoord. Dat is vier keer honderd centimeter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit is handig om te onthouden voor de les. Eén meter is honderd centimeter. Twee meter is tweehonderd centimeter. En een halve meter is vijftig centimeter.",
+   "kop": "Samenvatting",
+   "punten": [
+    "1 meter = 100 centimeter",
+    "2 meter = 200 centimeter",
+    "Halve meter = 50 centimeter"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "slug": "g6-keer-splitsen",
+ "vak": "rekenen",
+ "groep": 6,
+ "titel": "Keersommen slim splitsen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je grote keersommen slim uitrekenen. We gaan getallen splitsen om het rekenen veel makkelijker te maken.",
+   "kop": "Keersommen slim splitsen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de som zes keer vierentwintig. Deze som staat niet in de tafels. Splits vierentwintig in twee handige stukken.",
+   "kop": "Grote keersommen",
+   "tekst": "6 x 24 staat niet in de tafels.",
+   "component": {
+    "type": "getal",
+    "waarde": 24.0
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Hier zie je een splitshuisje voor vierentwintig. We splitsen het getal in twintig en vier. Nu hebben we twee sommen.",
+   "kop": "Stap 1: Splitsen",
+   "punten": [
+    "Splits 24 in 20 en 4"
+   ],
+   "component": {
+    "type": "splitshuis",
+    "dak": "24",
+    "links": "20",
+    "rechts": "4"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Eerst doen we zes keer twintig. Denk aan zes keer twee. Dat is twaalf. Dus zes keer twintig is honderdtwintig.",
+   "kop": "Stap 2: Tientallen",
+   "punten": [
+    "6 x 20 = 120"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "6 x 20",
+     "120"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Daarna doen we zes keer vier. Dat is een som uit de tafel van zes. Zes keer vier is vierentwintig.",
+   "kop": "Stap 3: Eenheden",
+   "punten": [
+    "6 x 4 = 24"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "6 x 4",
+     "24"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Als laatste tellen we de twee antwoorden op. Honderdtwintig plus vierentwintig is samen honderdvierenveertig. De som is nu klaar!",
+   "kop": "Stap 4: Optellen",
+   "punten": [
+    "120 + 24 = 144"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "120 + 24",
+     "144"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let goed op! Een veelgemaakte fout is alleen het eerste deel keer doen. Doe beide delen keer. Tel ze op.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Alleen 6 x 20 uitrekenen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Beide delen keer doen en optellen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij. Hoe reken je vier keer zeventien uit? Splits zeventien in tien en zeven. Denk even na.",
+   "vraag": "Wat is 4 x 17?",
+   "opties": [
+    "47",
+    "58",
+    "68",
+    "70"
+   ],
+   "antwoord": "68",
+   "antwoord_stem": "Vier keer tien is veertig. Vier keer zeven is achtentwintig. Veertig plus achtentwintig is achtenzestig.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "17",
+    "links": "10",
+    "rechts": "7"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze stappen goed. Splits het grote getal in tientallen en eenheden. Vermenigvuldig beide delen. Tel de uitkomsten daarna op.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Splits het grote getal",
+    "Vermenigvuldig beide delen",
+    "Tel de uitkomsten bij elkaar op"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

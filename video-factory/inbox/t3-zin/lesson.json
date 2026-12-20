@@ -1,0 +1,100 @@
+{
+ "slug": "t3-zin",
+ "vak": "taal",
+ "groep": 3,
+ "titel": "Een zin schrijven",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe je een zin schrijft.",
+   "kop": "Een zin schrijven",
+   "tekst": "Leer hoe je een goede zin maakt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar deze woorden: ik zie een hond.",
+   "kop": "Wat is een zin?",
+   "tekst": "Samen vormen deze woorden een duidelijke zin.",
+   "component": {
+    "type": "woorden",
+    "zin": "ik zie een hond.",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Een zin begint altijd met een hoofdletter. Dus ik schrijf je met een grote i.",
+   "kop": "De hoofdletter",
+   "tekst": "Het eerste woord van een zin begint met een hoofdletter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Aan het eind van de zin komt een punt.",
+   "kop": "De punt",
+   "tekst": "Als de zin klaar is, zet je er een punt achter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Hoofdletter aan het begin, punt aan het eind. Dan is het een echte zin.",
+   "kop": "Zo maak je een zin",
+   "punten": [
+    "1. Denk aan de woorden",
+    "2. Begin met een hoofdletter",
+    "3. Eindig met een punt"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms vergeet je iets. Kijk maar naar het verschil.",
+   "kop": "Goed of fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "de kat slaapt",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De kat slaapt.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! De kat slaapt. Wat moet er nog bij deze zin? Denk even na.",
+   "vraag": "Wat mist er aan het begin en het eind van de zin?",
+   "opties": [
+    "Een hoofdletter en een punt",
+    "Alleen een komma",
+    "Niks meer"
+   ],
+   "antwoord": "Een hoofdletter en een punt",
+   "antwoord_stem": "Heel goed! Een zin begint met een hoofdletter en eindigt met een punt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over het schrijven van een zin.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Elke zin is een groep woorden",
+    "Je begint met een hoofdletter",
+    "Je eindigt met een punt"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

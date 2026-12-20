@@ -1,0 +1,134 @@
+{
+ "slug": "g5-afronden",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Afronden op tientallen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je afronden op tientallen.",
+   "kop": "Afronden op tientallen",
+   "tekst": "Leer hoe je getallen afrondt op het dichtstbijzijnde tiental.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar het getal zevenenveertig. Het ligt tussen veertig en vijftig.",
+   "kop": "Getallen op de lijn",
+   "tekst": "Waar ligt zevenenveertig precies?",
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 50.0,
+    "stap": 1.0,
+    "markeer": [
+     47.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Welk tiental is het dichtstbij? Vijftig! Zevenenveertig is afgerond vijftig.",
+   "kop": "Dichtstbijzijnde tiental",
+   "tekst": "Zevenenveertig ligt dichter bij vijftig dan bij veertig.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 50.0,
+    "stap": 10.0,
+    "markeer": [
+     47.0,
+     50.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "En drieënveertig? Dat ligt dichter bij veertig. Afgerond veertig.",
+   "kop": "Naar beneden afronden",
+   "tekst": "Volg deze stappen voor drieënveertig:",
+   "punten": [
+    "Kijk naar het tiental erboven en eronder",
+    "Drieënveertig ligt tussen veertig en vijftig",
+    "Het getal is dichter bij veertig"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 50.0,
+    "stap": 10.0,
+    "markeer": [
+     43.0,
+     40.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Eindigt het getal op een vijf? Dan rond je naar boven af. Vijfenveertig wordt vijftig.",
+   "kop": "Precies in het midden",
+   "tekst": "Bij een vijf rond je altijd af naar boven.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 50.0,
+    "stap": 5.0,
+    "markeer": [
+     45.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms twijfel je over de kant op afronden. Kijk goed naar het verschil.",
+   "kop": "Vergelijk",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Vijfenveertig afronden op veertig",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Vijfenveertig afronden op vijftig",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Rond achtenzestig af op een tiental. Denk even na.",
+   "vraag": "Welk tiental is achtenzestig afgerond?",
+   "opties": [
+    "zestig",
+    "zeventig",
+    "tachtig"
+   ],
+   "antwoord": "zeventig",
+   "antwoord_stem": "Zeventig is het juiste antwoord. Achtenzestig ligt dichter bij zeventig dan bij zestig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les over afronden.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Kijk tussen welke twee tientallen het getal ligt",
+    "Kies het tiental dat er het dichtstbij is",
+    "Eindigt het getal op een vijf? Rond dan naar boven af"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

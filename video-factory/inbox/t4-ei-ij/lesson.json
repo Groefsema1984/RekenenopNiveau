@@ -1,0 +1,106 @@
+{
+ "slug": "t4-ei-ij",
+ "vak": "taal",
+ "groep": 4,
+ "titel": "ei of ij",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het verschil tussen ei en ij.",
+   "kop": "ei of ij",
+   "tekst": "Leer wanneer je de korte ei of de lange ij gebruikt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Luister goed naar de woorden trein en ijs. Je hoort precies dezelfde klank.",
+   "kop": "Hetzelfde geluid",
+   "tekst": "Trein en ijs klinken hetzelfde, maar je schrijft ze anders.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "In het woord trein staat de korte ei. In het woord ijs staat de lange ij.",
+   "kop": "Korte ei en lange ij",
+   "tekst": "Je hoort het verschil niet als iemand praat.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Je kunt het niet horen. Je moet het onthouden. Kijk daarom goed naar het woord als je leest.",
+   "kop": "Goed opletten",
+   "tekst": "Lees veel boeken en kijk goed hoe woorden zijn geschreven.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Hier zie je woorden met de korte ei zoals klein, geit en trein.",
+   "kop": "Woorden met ei",
+   "punten": [
+    "klein",
+    "geit",
+    "trein"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Hier zie je woorden met de lange ij zoals pijl, rijst en ijs.",
+   "kop": "Woorden met ij",
+   "punten": [
+    "pijl",
+    "rijst",
+    "ijs"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Soms haal je de korte ei en de lange ij door elkaar. Kijk goed naar het verschil.",
+   "kop": "Let op de spelling",
+   "links": {
+    "kop": "Fout",
+    "tekst": "pijl geschreven met korte ei",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "pijl geschreven met lange ij",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Een pijl. Schrijf je pijl met de korte ei of de lange ij? Denk even na.",
+   "vraag": "Schrijf je pijl met de korte ei of de lange ij?",
+   "opties": [
+    "korte ei",
+    "lange ij"
+   ],
+   "antwoord": "lange ij",
+   "antwoord_stem": "Met de lange ij! Pijl schrijf je met ij.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Trein en ijs klinken hetzelfde.",
+    "Je hoort het verschil niet.",
+    "Je moet het onthouden door goed te lezen."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

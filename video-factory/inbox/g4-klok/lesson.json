@@ -1,0 +1,123 @@
+{
+ "slug": "g4-klok",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Klokkijken: hele en halve uren",
+ "leerdoel": "Je leert hele en halve uren aflezen op de klok.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je klokkijken met hele en halve uren.",
+   "kop": "Klokkijken",
+   "tekst": "Hele en halve uren op de klok",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een klok heeft twee wijzers. De korte wijst het uur aan. De lange wijst de minuten aan.",
+   "kop": "Twee wijzers",
+   "tekst": "Elke wijzer op de klok heeft een eigen taak.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Korte wijzer: uur",
+     "Lange wijzer: minuten"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Staat de lange wijzer bovenaan op de twaalf? Dan is het een heel uur. De korte wijzer staat op de drie. Het is drie uur.",
+   "kop": "Een heel uur",
+   "tekst": "Staat de lange wijzer op 12? Dan is het een heel uur.",
+   "component": {
+    "type": "getal",
+    "waarde": 3.0,
+    "na": "uur",
+    "label": "Lange wijzer op 12"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Nu draait de lange wijzer een half rondje. Hij staat onderaan op de zes.",
+   "kop": "Een half rondje",
+   "punten": [
+    "Lange wijzer start op 12",
+    "Hij draait een halve cirkel",
+    "Hij stopt onderaan op de 6"
+   ],
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 2,
+    "vorm": "cirkel"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "De korte wijzer staat tussen de drie en de vier. Hij is onderweg naar de vier. Het is half vier.",
+   "kop": "Half vier",
+   "tekst": "De korte wijzer schuift mee tussen twee getallen.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "3 uur geweest",
+     "op weg naar 4",
+     "het is half 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let op! Kijk bij half altijd naar het volgende uur. Noem niet het uur waar hij al vandaan kwam.",
+   "kop": "Let goed op",
+   "links": {
+    "kop": "Half 3",
+    "tekst": "Kijken naar het vorige uur.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Half 4",
+    "tekst": "Kijken naar het volgende uur.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! De lange wijzer staat onderaan. De korte wijzer staat tussen zeven en acht. Hoe laat is het? Denk even na.",
+   "vraag": "De lange wijzer staat op 6. De korte staat tussen 7 en 8. Hoe laat is het?",
+   "opties": [
+    "Half 7",
+    "Half 8",
+    "8 uur"
+   ],
+   "antwoord": "Half 8",
+   "antwoord_stem": "Goed gedaan! De korte wijzer is onderweg naar acht. Het is dus half acht.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "De lange wijzer op twaalf is een heel uur. Op de zes is het half. Kijk bij half naar het volgende uur.",
+   "kop": "Onthoud dit goed",
+   "punten": [
+    "Lange wijzer op 12 is een heel uur",
+    "Lange wijzer op 6 is een half uur",
+    "Bij half kijk je naar het volgende uur"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

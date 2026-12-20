@@ -1,0 +1,131 @@
+{
+ "slug": "g6-cijferen-plus",
+ "vak": "rekenen",
+ "groep": 6,
+ "titel": "Cijferend optellen",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je cijferend optellen. Dat is een handige manier om grote getallen snel bij elkaar op te tellen.",
+   "kop": "Cijferend optellen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We gaan driehonderdvijfenzestig plus tweehonderdachtenzeventig uitrekenen. Je zet de getallen netjes onder elkaar. Zo zie je precies wat je moet doen.",
+   "kop": "Getallen onder elkaar",
+   "tekst": "365 + 278",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Zet de eenheden onder de eenheden en de tientallen onder de tientallen. We beginnen altijd aan de rechterkant bij de eenheden.",
+   "kop": "Stap 1: De opstelling",
+   "punten": [
+    "Eenheden onder eenheden",
+    "Tientallen onder tientallen",
+    "Begin altijd rechts"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Kijk naar de eenheden. Vijf plus acht is dertien. Je schrijft de drie op onder de streep. De één van de tien onthoud je boven de tientallen.",
+   "kop": "Stap 2: De eenheden",
+   "punten": [
+    "5 + 8 = 13",
+    "Schrijf de 3 op",
+    "Onthoud de 1"
+   ],
+   "component": {
+    "type": "getal",
+    "waarde": 13.0,
+    "label": "5 + 8"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Nu de tientallen. Zes plus zeven plus de één die je onthouden hebt is veertien. Je schrijft de vier op en onthoudt weer de één.",
+   "kop": "Stap 3: De tientallen",
+   "punten": [
+    "6 + 7 + 1 = 14",
+    "Schrijf de 4 op",
+    "Onthoud de 1"
+   ],
+   "component": {
+    "type": "getal",
+    "waarde": 14.0,
+    "label": "6 + 7 + 1"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Als laatste de honderdtallen. Drie plus twee plus de één die je onthouden hebt is zes. Schrijf de zes op. Het antwoord is zeshonderddrieënveertig.",
+   "kop": "Stap 4: De honderdtallen",
+   "punten": [
+    "3 + 2 + 1 = 6",
+    "Schrijf de 6 op",
+    "Het antwoord is 643"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "365",
+     "+ 278",
+     "643"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! We rekenen honderdvierenvijftig plus tweehonderdzeventig uit. Wat schrijf je bij de tientallen op onder de streep? Denk even na.",
+   "vraag": "154 + 270. Wat schrijf je bij de tientallen?",
+   "opties": [
+    "2",
+    "5",
+    "12"
+   ],
+   "antwoord": "2",
+   "antwoord_stem": "Vijf plus zeven is twaalf. Je schrijft de twee op en onthoudt de één voor de honderdtallen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is het cijfer vergeten dat je onthoudt. Schrijf het daarom altijd klein boven de volgende kolom. Dan vergeet je het niet.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Het getal dat je onthoudt vergeten.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Schrijf het klein boven de kolom.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie dingen goed. Zet de getallen recht onder elkaar. Begin altijd rechts bij de eenheden. En vergeet nooit het getal dat je onthoudt.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Zet getallen recht onder elkaar",
+    "Begin rechts bij de eenheden",
+    "Tel het onthouden getal mee"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

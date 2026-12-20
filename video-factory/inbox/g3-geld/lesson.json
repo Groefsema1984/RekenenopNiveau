@@ -1,0 +1,103 @@
+{
+ "slug": "g3-geld",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Betalen met munten",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je betalen met munten.",
+   "kop": "Betalen met munten",
+   "tekst": "Leer munten gebruiken bij het afrekenen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk, hier zie je twee munten. Een munt van één euro en een munt van twee euro.",
+   "kop": "Verschillende munten",
+   "tekst": "Dit zijn munten van 1 euro en 2 euro.",
+   "component": {
+    "type": "getal",
+    "waarde": 2.0,
+    "label": "euro"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Een munt van twee euro is net zoveel waard als twee munten van één euro.",
+   "kop": "De waarde",
+   "tekst": "2 euro is evenveel als twee munten van 1 euro.",
+   "component": {
+    "type": "getal",
+    "waarde": 2.0,
+    "label": "euro"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Een ijsje kost drie euro. Je betaalt met een munt van twee euro en een munt van één euro. Samen drie euro.",
+   "kop": "Betalen voor een ijsje",
+   "punten": [
+    "Het ijsje kost 3 euro",
+    "Pak een munt van 2 euro",
+    "Pak een munt van 1 euro",
+    "Samen is dat 3 euro"
+   ],
+   "component": {
+    "type": "getal",
+    "waarde": 3.0,
+    "label": "euro"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op welke munten je kiest om te betalen.",
+   "kop": "Handig betalen",
+   "links": {
+    "kop": "Te weinig",
+    "tekst": "Alleen een munt van 1 euro is niet genoeg voor 3 euro.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Precies goed",
+    "tekst": "Samen 3 euro betalen doe je zo.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Je hebt twee munten van twee euro en één munt van één euro. Hoeveel euro is dat samen? Denk even na.",
+   "vraag": "Hoeveel euro is twee plus twee plus één?",
+   "opties": [
+    "4 euro",
+    "5 euro",
+    "6 euro"
+   ],
+   "antwoord": "5 euro",
+   "antwoord_stem": "Dat is vijf euro! Twee plus twee plus één is vijf.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Je weet nu hoe je kunt betalen met munten van één en twee euro.",
+   "kop": "Wat heb je geleerd?",
+   "punten": [
+    "Je kent munten van 1 en 2 euro",
+    "Je weet dat 2 euro evenveel is als twee munten van 1",
+    "Je kunt bedragen samenstellen tot 5 euro"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

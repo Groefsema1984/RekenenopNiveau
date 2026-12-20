@@ -1,0 +1,105 @@
+{
+ "slug": "t8-aanhalingstekens",
+ "vak": "taal",
+ "groep": 8,
+ "titel": "Schrijven wat iemand zegt",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe je opschrijft wat iemand zegt. Dat doe je met aanhalingstekens en leestekens.",
+   "kop": "Schrijven wat iemand zegt",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar deze zin. Sam zegt: Ik heb honger. Na zegt komt een dubbele punt.",
+   "kop": "De dubbele punt",
+   "tekst": "Na het werkwoord van zeggen komt altijd een dubbele punt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Wat Sam zegt, staat tussen aanhalingstekens. Het begint altijd met een hoofdletter.",
+   "kop": "Aanhalingstekens",
+   "tekst": "De uitspraak staat tussen aanhalingstekens en start met een hoofdletter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Hier zie je de regels op een rij om de zin stap voor stap juist op te schrijven.",
+   "kop": "Stappenplan",
+   "tekst": "Volg deze stappen:",
+   "punten": [
+    "Schrijf wie er iets zegt",
+    "Zet een dubbele punt",
+    "Gebruik aanhalingstekens",
+    "Begin met een hoofdletter"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Zegger",
+     "Dubbele punt",
+     "Aanhalingsteken",
+     "Hoofdletter"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Staat het stukje met zegt achteraan de zin? Dan komt er een komma voor het laatste aanhalingsteken.",
+   "kop": "Zegt achteraan",
+   "tekst": "Ik heb honger, zegt Sam.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil tussen een fout en een goed geschreven zin.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Mama zegt: het eten is klaar.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Mama zegt: Het eten is klaar.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Juf roept: we gaan naar buiten. Welke leestekens en letters moeten erbij? Denk even na.",
+   "vraag": "Welke zin is helemaal correct geschreven?",
+   "opties": [
+    "Juf roept: We gaan naar buiten.",
+    "Juf roept we gaan naar buiten.",
+    "Juf roept: we gaan naar buiten."
+   ],
+   "antwoord": "Juf roept: We gaan naar buiten.",
+   "antwoord_stem": "Juist! Je gebruikt een dubbele punt na roept, aanhalingstekens en een hoofdletter bij we.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les over het opschrijven van gesproken tekst.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Gebruik een dubbele punt na het woord zegt",
+    "Zet de uitspraak tussen aanhalingstekens",
+    "Begin wat iemand zegt altijd met een hoofdletter"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

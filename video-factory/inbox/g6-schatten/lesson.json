@@ -1,0 +1,94 @@
+{
+ "slug": "g6-schatten",
+ "vak": "rekenen",
+ "groep": 6,
+ "titel": "Schatten",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je schatten.",
+   "kop": "Schatten",
+   "tekst": "Leer handig rekenen met grove getallen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een boek kost negentien euro. Een spel kost eenendertig euro. Ongeveer hoeveel samen?",
+   "kop": "Voorbeeld",
+   "tekst": "Een boek kost 19 euro en een spel 31 euro.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Rond eerst af. Negentien is ongeveer twintig. Eenendertig is ongeveer dertig.",
+   "kop": "Stap 1: Afronden",
+   "punten": [
+    "19 wordt ongeveer 20",
+    "31 wordt ongeveer 30"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Twintig plus dertig is vijftig. Samen kost het ongeveer vijftig euro.",
+   "kop": "Optellen",
+   "tekst": "20 plus 30 is 50 euro.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Schatten is handig om te controleren of je antwoord kan kloppen.",
+   "kop": "Waarom schatten?",
+   "tekst": "Controleer snel of je echte antwoord klopt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is toch precies uitrekenen. Bij schatten rond je eerst af en reken je met ronde getallen.",
+   "kop": "Let op",
+   "links": {
+    "kop": "Fout",
+    "tekst": "19 + 31 precies uitrekenen",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Eerst afronden op ronde getallen",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Schat: achtenveertig plus tweeëntwintig. Ongeveer hoeveel is dat? Denk even na.",
+   "vraag": "Schat: 48 + 22. Ongeveer hoeveel is dat?",
+   "opties": [
+    "Ongeveer 60",
+    "Ongeveer 70",
+    "Ongeveer 80"
+   ],
+   "antwoord": "Ongeveer 70",
+   "antwoord_stem": "Ongeveer zeventig! Vijftig plus twintig is zeventig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over schatten.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Rond de getallen eerst af",
+    "Reken met mooie, ronde getallen",
+    "Handig om je antwoord te controleren"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

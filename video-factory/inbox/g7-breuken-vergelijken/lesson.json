@@ -1,0 +1,129 @@
+{
+ "slug": "g7-breuken-vergelijken",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Breuken vergelijken",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je breuken vergelijken. Soms is het lastig om te zien welke breuk groter is.",
+   "kop": "Breuken vergelijken",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Stel je voor. Wat is meer: twee derde of drie vierde? Kijk naar de strook van twee derde. Omdat de noemers anders zijn kun je dit niet direct zien.",
+   "kop": "Welke is groter?",
+   "tekst": "Is 2/3 meer of minder dan 3/4?",
+   "component": {
+    "type": "breuk",
+    "teller": 2,
+    "noemer": 3,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Om dit op te lossen maken we de breuken gelijknamig. Je zorgt dat de noemers onder de streep gelijk zijn. Je maakt de stroken even lang en verdeelt ze in gelijke stukken. Twaalf stukken past bij allebei.",
+   "kop": "Stap 1: Gelijknamig maken",
+   "punten": [
+    "Zoek een getal dat in beide tafels voorkomt",
+    "12 past bij de tafel van 3 en 4"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Kijk naar de eerste strook. Twee derde is evenveel als acht twaalfde. We vermenigvuldigen de teller en noemer met vier.",
+   "kop": "Stap 2: De eerste breuk",
+   "punten": [
+    "2/3 wordt 8/12",
+    "Vermenigvuldig boven en onder met 4"
+   ],
+   "component": {
+    "type": "breuk",
+    "teller": 8,
+    "noemer": 12,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Kijk nu naar de tweede strook. Drie vierde is evenveel als negen twaalfde. Hier vermenigvuldigen we alles met drie.",
+   "kop": "Stap 3: De tweede breuk",
+   "punten": [
+    "3/4 wordt 9/12",
+    "Vermenigvuldig boven en onder met 3"
+   ],
+   "component": {
+    "type": "breuk",
+    "teller": 9,
+    "noemer": 12,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Nu is het duidelijk. Negen twaalfde is meer dan acht twaalfde. Dus drie vierde is het meeste.",
+   "kop": "De uitslag",
+   "tekst": "9/12 is groter dan 8/12. Dus 3/4 is het meeste.",
+   "component": {
+    "type": "breuk",
+    "teller": 9,
+    "noemer": 12,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat een grotere noemer een groter stuk is. Hoe groter de noemer, hoe kleiner de stukken.",
+   "links": {
+    "kop": "Grote noemer",
+    "tekst": "Denken dat het stuk groter is",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Kleine noemer",
+    "tekst": "Hoe groter de noemer, hoe kleiner de stukken",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is meer: een half of twee vijfde? Maak ze eerst gelijknamig. Denk even na.",
+   "vraag": "Wat is meer: 1/2 of 2/5?",
+   "opties": [
+    "1/2",
+    "2/5"
+   ],
+   "antwoord": "1/2",
+   "antwoord_stem": "Een half is vijf tiende. Twee vijfde is vier tiende. Vijf tiende is meer. Dus een half is groter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze stappen goed. Zo kun je elke breuk vergelijken.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Maak de noemers gelijk",
+    "Reken de nieuwe tellers uit",
+    "Vergelijk de breuken met elkaar"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

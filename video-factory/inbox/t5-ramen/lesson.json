@@ -1,0 +1,139 @@
+{
+ "slug": "t5-ramen",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "Eén of twee klinkers",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wanneer je één of twee klinkers schrijft.",
+   "kop": "Eén of twee klinkers",
+   "tekst": "Leer de regel voor lange klanken in klankgroepen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de woorden raam en ramen. In raam staan twee a's, maar in ramen staat er maar één a. Hoe kan dat?",
+   "kop": "Raam en ramen",
+   "tekst": "Soms verandert de spelling als een woord langer wordt.",
+   "component": {
+    "type": "woorden",
+    "zin": "raam ramen",
+    "markeer": [
+     {
+      "woord": "aa",
+      "soort": "accent"
+     },
+     {
+      "woord": "a",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Om dit te begrijpen hak je het woord in klankgroepen. Het woord ramen hak je in ra en men.",
+   "kop": "Klankgroepen maken",
+   "tekst": "Volg deze stappen om de spelling te ontdekken.",
+   "punten": [
+    "Hak het woord in klankgroepen",
+    "Luister naar het einde van de eerste klankgroep"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "hak in klankgroepen",
+     "luister naar de klank"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "De eerste klankgroep ra eindigt op een klinker. Dan klinkt de a vanzelf lang. Eén a is dus genoeg.",
+   "kop": "Lange klank aan het eind",
+   "tekst": "Eén a is genoeg als de klank lang is.",
+   "component": {
+    "type": "woorden",
+    "zin": "ra men",
+    "markeer": [
+     {
+      "woord": "ra",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Zo is het ook bij boom en bomen, en bij muur en muren.",
+   "kop": "Meer voorbeelden",
+   "tekst": "De regel werkt hetzelfde bij andere woorden.",
+   "component": {
+    "type": "woorden",
+    "zin": "boom bomen muur muren",
+    "markeer": [
+     {
+      "woord": "oo",
+      "soort": "accent"
+     },
+     {
+      "woord": "uu",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms maken kinderen een fout door te veel letters te schrijven. Let goed op het verschil.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "boomen",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "bomen",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Eén boot, twee boten. Schrijf je één o of twee? Denk even na.",
+   "vraag": "Schrijf je één o of twee in boten?",
+   "opties": [
+    "Eén o",
+    "Twee o's"
+   ],
+   "antwoord": "Eén o",
+   "antwoord_stem": "Boten schrijf je met één o, omdat bo eindigt op een klinker en dan is één o genoeg.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Hak het woord in klankgroepen",
+    "Eindigt de eerste klankgroep op een klinker?",
+    "Schrijf dan één teken voor de lange klank"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

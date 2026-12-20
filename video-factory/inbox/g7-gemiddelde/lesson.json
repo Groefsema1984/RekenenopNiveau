@@ -1,0 +1,95 @@
+{
+ "slug": "g7-gemiddelde",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Het gemiddelde",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het gemiddelde uitrekenen.",
+   "kop": "Het gemiddelde",
+   "tekst": "Leer hoe je het gemiddelde berekent.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Drie kinderen sparen stickers. Ze hebben er vier, zes en acht.",
+   "kop": "Stickers sparen",
+   "tekst": "Drie kinderen hebben vier, zes en acht stickers.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Het gemiddelde is wat iedereen krijgt als je eerlijk verdeelt. Cas geeft er twee aan Anna.",
+   "kop": "Eerlijk verdelen",
+   "tekst": "Door eerlijk te verdelen krijgt iedereen evenveel.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Nu heeft iedereen er zes. Het gemiddelde is zes.",
+   "kop": "De uitkomst",
+   "tekst": "Nu heeft iedereen er zes. Het gemiddelde is zes.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Zo kun je het ook uitrekenen. Tel alles op: vier plus zes plus acht is achttien. Deel door het aantal kinderen: achttien gedeeld door drie is zes.",
+   "kop": "Zo reken je het uit",
+   "punten": [
+    "Tel alle getallen bij elkaar op.",
+    "Deel de uitkomst door het aantal."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is delen door het verkeerde getal. Je deelt altijd door het aantal kinderen.",
+   "kop": "Let op",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Delen door een willekeurig getal",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Delen door het aantal kinderen",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Vier kinderen lezen drie, vijf, zes en tien boeken. Wat is het gemiddelde? Denk even na.",
+   "vraag": "Vier kinderen lezen 3, 5, 6 en 10 boeken. Wat is het gemiddelde?",
+   "opties": [
+    "5",
+    "6",
+    "8",
+    "24"
+   ],
+   "antwoord": "6",
+   "antwoord_stem": "Samen zijn dat vierentwintig boeken. Vierentwintig gedeeld door vier is zes.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les. Onthoud deze stappen goed.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Het gemiddelde is de eerlijke verdeling.",
+    "Tel eerst alle getallen bij elkaar op.",
+    "Deel de som door het aantal kinderen."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

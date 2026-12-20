@@ -1,0 +1,169 @@
+{
+ "slug": "g5-plus-tot-1000",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Plus en min tot 1000",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je plus en min tot duizend.",
+   "kop": "Plus en min tot 1000",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We gaan een som uitrekenen. Tweehonderdvijfenveertig plus honderddertig. Dat doen we in stapjes op de getallenlijn.",
+   "kop": "Plus tot 1000",
+   "tekst": "245 + 130 = ?",
+   "component": {
+    "type": "getallenlijn",
+    "van": 200.0,
+    "tot": 500.0,
+    "stap": 100.0,
+    "markeer": [
+     245.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Je begint bij tweehonderdvijfenveertig. Eerst tel je de honderdtallen erbij op. Eerst de honderd erbij. Dat is driehonderdvijfenveertig.",
+   "kop": "Stap 1: Honderdtallen",
+   "punten": [
+    "Begin bij 245",
+    "Doe er 100 bij",
+    "Je komt op 345"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 200.0,
+    "tot": 500.0,
+    "stap": 100.0,
+    "markeer": [
+     245.0,
+     345.0
+    ],
+    "sprong": [
+     245.0,
+     345.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Nu moeten de tientallen er nog bij. Dan de dertig erbij. Dat is driehonderdvijfenzeventig. Dus tweehonderdvijfenveertig plus honderddertig is driehonderdvijfenzeventig.",
+   "kop": "Stap 2: Tientallen",
+   "punten": [
+    "Begin bij 345",
+    "Doe er 30 bij",
+    "De uitkomst is 375"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 300.0,
+    "tot": 400.0,
+    "stap": 10.0,
+    "markeer": [
+     345.0,
+     375.0
+    ],
+    "sprong": [
+     345.0,
+     375.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op de waarde van de cijfers. Soms vergeet je een nul en tel je per ongeluk drie op in plaats van dertig. Dat moet je goed onthouden.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "245 + 3 = 248",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "245 + 30 = 275",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Bij min werkt het net zo, maar dan spring je terug op de getallenlijn. Kijk maar naar deze som.",
+   "kop": "Min tot 1000",
+   "tekst": "560 - 200 = ?",
+   "component": {
+    "type": "getallenlijn",
+    "van": 300.0,
+    "tot": 600.0,
+    "stap": 100.0,
+    "markeer": [
+     560.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "stappen",
+   "stem": "Je springt tweehonderd terug vanaf vijfhonderdzestig. Waar kom je uit? Driehonderdzestig! Je hebt nu de honderdtallen eraf gehaald.",
+   "kop": "Terugspringen",
+   "punten": [
+    "Begin bij 560",
+    "Spring 200 terug",
+    "Je komt op 360"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 300.0,
+    "tot": 600.0,
+    "stap": 100.0,
+    "markeer": [
+     560.0,
+     360.0
+    ],
+    "sprong": [
+     560.0,
+     360.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu is het jouw beurt. Reken deze som uit. Zeshonderdtachtig min driehonderd. Waar kom je uit? Denk even na.",
+   "vraag": "680 - 300 = ?",
+   "opties": [
+    "380",
+    "280",
+    "980"
+   ],
+   "antwoord": "380",
+   "antwoord_stem": "Zeshonderdtachtig min driehonderd is driehonderdtachtig. Je springt driehonderd terug vanaf zeshonderdtachtig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Vandaag leerde je rekenen tot duizend. We herhalen de belangrijkste stappen nog een keer.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Reken in stappen op de getallenlijn",
+    "Doe eerst de honderdtallen en dan de tientallen",
+    "Bij min spring je terug op de lijn"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

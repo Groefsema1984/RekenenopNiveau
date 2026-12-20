@@ -1,0 +1,101 @@
+{
+ "slug": "g8-verhoudingstabel",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "De verhoudingstabel",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe je handig rekent met een verhoudingstabel. Daarmee los je lastige sommen makkelijk op.",
+   "kop": "De verhoudingstabel",
+   "tekst": "Leer verhoudingen handig berekenen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We beginnen met een voorbeeld. Drie pakken sap kosten zes euro. Wat kosten vijf pakken?",
+   "kop": "Pakken sap",
+   "tekst": "Drie pakken sap kosten zes euro. Wat kosten vijf pakken?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Eerst reken je uit wat één pak kost. Je deelt alles door drie. Eén pak kost twee euro.",
+   "kop": "Stap een: delen",
+   "punten": [
+    "Deel het aantal pakken door drie",
+    "Deel de prijs ook door drie",
+    "Eén pak kost twee euro"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Dan doe je alles keer vijf. Vijf pakken kosten tien euro.",
+   "kop": "Stap twee: vermenigvuldigen",
+   "punten": [
+    "Vermenigvuldig het aantal met vijf",
+    "Doe dit met de prijs ook",
+    "Vijf pakken kosten tien euro"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Onthoud goed: wat je boven in de tabel doet, doe je onder ook. Zo blijft de verhouding precies gelijk.",
+   "kop": "De gulden regel",
+   "tekst": "Wat je boven doet, doe je onder ook.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Hier zie je het verschil tussen een goede berekening en een veelgemaakte fout.",
+   "kop": "Pas op voor fouten",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Boven keer vijf en onder gedeeld door twee.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Boven en onder precies dezelfde stap zetten.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu ben je klaar om het zelf te proberen. Vier kaartjes kosten twaalf euro. Wat kosten twee kaartjes? Denk even na.",
+   "kop": "Tijd voor een quiz",
+   "vraag": "Vier kaartjes kosten twaalf euro. Wat kosten twee kaartjes?",
+   "opties": [
+    "Zes euro",
+    "Acht euro",
+    "Tien euro",
+    "Twaalf euro"
+   ],
+   "antwoord": "Zes euro",
+   "antwoord_stem": "Het goede antwoord is zes euro. Vier gedeeld door twee is twee, en twaalf gedeeld door twee is zes.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Gebruik de verhoudingstabel voor handig rekenen",
+    "Wat je boven doet, doe je onder ook",
+    "Reken eerst terug naar één als dat nodig is"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

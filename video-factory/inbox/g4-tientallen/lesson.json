@@ -1,0 +1,119 @@
+{
+ "slug": "g4-tientallen",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Tientallen en eenheden",
+ "leerdoel": "Getallen tot 100 splitsen in tientallen en eenheden en op de juiste manier opschrijven.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je getallen tot honderd. We kijken naar tientallen en eenheden.",
+   "kop": "Tientallen en eenheden",
+   "tekst": "Getallen tot 100",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Dit is een staaf met tien blokjes erin. Zo een staaf noem je een tiental.",
+   "kop": "Wat is een tiental?",
+   "tekst": "1 staaf = 10 blokjes",
+   "component": {
+    "type": "getal",
+    "waarde": 10.0,
+    "label": "1 tiental"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Een los blokje noem je een eenheid. Een eenheid telt gewoon als één.",
+   "kop": "Wat is een eenheid?",
+   "tekst": "1 los blokje = 1 eenheid",
+   "component": {
+    "type": "getal",
+    "waarde": 1.0,
+    "label": "1 eenheid"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk. Drie tientallen is dertig. Vier eenheden is vier. Samen is dat vierendertig.",
+   "kop": "Samen een getal maken",
+   "tekst": "3 staven en 4 losse blokjes",
+   "component": {
+    "type": "splitshuis",
+    "dak": "34",
+    "links": "30",
+    "rechts": "4"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "In het getal staat eerst het tiental. Pas daarna schrijf je de losse eenheid.",
+   "kop": "Hoe schrijf je het getal?",
+   "punten": [
+    "Eerst het tiental: 3",
+    "Dan de eenheid: 4"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "tiental: 3",
+     "eenheid: 4",
+     "samen: 34"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op! Je zegt vierendertig. Maar je schrijft eerst de drie en dan pas de vier.",
+   "kop": "Let goed op de volgorde!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Eerst de 4 schrijven: 43",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Eerst de 3 schrijven: 34",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Je hebt vijf staven en twee losse blokjes. Welk getal is dat? Denk even na.",
+   "vraag": "Welk getal is 5 staven en 2 losse blokjes?",
+   "opties": [
+    "25",
+    "52",
+    "7"
+   ],
+   "antwoord": "52",
+   "antwoord_stem": "Tweeënvijftig! Vijf tienen is vijftig, en twee erbij is tweeënvijftig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Een tiental is tien en een eenheid is één. Onthoud dat je eerst het tiental opschrijft.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "1 tiental is 1 staaf van 10",
+    "1 eenheid is 1 los blokje",
+    "Schrijf eerst het tiental op"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

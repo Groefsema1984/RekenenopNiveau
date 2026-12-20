@@ -1,0 +1,162 @@
+{
+ "slug": "g7-delen-happen",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Delen met grote getallen",
+ "leerdoel": "Je leert grote deelsommen oplossen door happen te nemen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je grote deelsommen. We gaan grote happen uit een getal nemen om de som op te lossen.",
+   "kop": "Delen met grote getallen",
+   "tekst": "Happen uit een getal nemen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de som honderdzesenvijftig gedeeld door twaalf. We zoeken hoe vaak twaalf in dit grote getal past.",
+   "kop": "Wat zijn happen?",
+   "tekst": "Grote stukken van een getal afhalen",
+   "component": {
+    "type": "getal",
+    "waarde": 156.0,
+    "label": "Het begingetal"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "We nemen eerst een grote hap van tien keer twaalf. Dat is honderdtwintig. Die hap past makkelijk in het getal.",
+   "kop": "Stap 1: De eerste hap",
+   "punten": [
+    "156 - 120 (10 x 12)",
+    "Er blijft 36 over"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "156",
+     "10 x 12",
+     "36"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Er blijft nu nog zesendertig over. Hoe vaak past twaalf in zesendertig? Dat is precies drie keer. Dat is onze tweede hap.",
+   "kop": "Stap 2: De rest verdelen",
+   "punten": [
+    "36 - 36 (3 x 12)",
+    "Er blijft 0 over"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "36",
+     "3 x 12",
+     "0"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Nu tellen we de happen bij elkaar op. Je hebt tien keer en drie keer gehapt. Samen is dat dertien. Dat is het antwoord.",
+   "kop": "Stap 3: Alles optellen",
+   "punten": [
+    "Hap 1: 10",
+    "Hap 2: 3",
+    "Totaal: 13"
+   ],
+   "component": {
+    "type": "splitshuis",
+    "dak": "13",
+    "links": "10",
+    "rechts": "3"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel is tweehonderdachtentachtig gedeeld door vierentwintig? Neem eerst een hap van tien keer. Denk even na.",
+   "vraag": "Hoeveel is 288 : 24?",
+   "opties": [
+    "10",
+    "12",
+    "14"
+   ],
+   "antwoord": "12",
+   "antwoord_stem": "Tien keer vierentwintig is tweehonderdveertig. Dan blijft er achtenveertig over. Dat is twee keer vierentwintig. Tien plus twee is twaalf.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Nog een voorbeeld uit de video. Tweehonderdtien gedeeld door vijftien. Eerst tien keer vijftien is honderdvijftig. Er blijft zestig over.",
+   "kop": "210 : 15",
+   "tekst": "Eerst een hap van 10",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "210",
+     "10 x 15",
+     "60"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "stappen",
+   "stem": "Vier keer vijftien is zestig. Dan blijft er niets meer over. De happen zijn tien en vier. Het antwoord is veertien.",
+   "kop": "De rest van 210 : 15",
+   "punten": [
+    "60 - 60 (4 x 15)",
+    "Er blijft 0 over"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "60",
+     "4 x 15",
+     "0"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is vergeten om de happen op te tellen. Onthoud dat je alle happen samen moet nemen voor het antwoord.",
+   "links": {
+    "kop": "Alleen de laatste hap",
+    "tekst": "Je denkt dat 4 het antwoord is.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Alle happen samen",
+    "tekst": "Je telt 10 en 4 op tot 14.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Vandaag leerde je delen met happen. Neem grote happen zoals tien keer. Tel aan het einde alle happen bij elkaar op.",
+   "punten": [
+    "Neem grote happen van het getal",
+    "Gebruik de tafel van 10",
+    "Tel alle happen aan het eind op"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

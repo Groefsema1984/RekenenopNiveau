@@ -1,0 +1,101 @@
+{
+ "slug": "t3-lang-kort",
+ "vak": "taal",
+ "groep": 3,
+ "titel": "Lange en korte klanken",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je lange en korte klanken.",
+   "kop": "Lange en korte klanken",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Luister goed naar dit woord: man. De klank in het midden is kort.",
+   "kop": "Een korte klank",
+   "tekst": "Luister naar man. De klank in het midden is kort.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Luister nu naar dit woord: maan. Nu is de klank lang.",
+   "kop": "Een lange klank",
+   "tekst": "Luister naar maan. De klank is nu lang.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Je hoort het verschil goed bij deze woorden.",
+   "kop": "Kort en lang",
+   "links": {
+    "kop": "Kort",
+    "tekst": "bos",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Lang",
+    "tekst": "boos",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Kijk maar naar pet en peet.",
+   "kop": "Nog een voorbeeld",
+   "links": {
+    "kop": "Kort",
+    "tekst": "pet",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Lang",
+    "tekst": "peet",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Zo schrijf je ze op.",
+   "kop": "Zo schrijf je het",
+   "punten": [
+    "Een korte klank schrijf je met één letter.",
+    "Een lange klank schrijf je met twee letters."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Een boom. Luister: boom. Hoor je een korte of een lange klank? Denk even na.",
+   "vraag": "Hoor je in boom een korte of een lange klank?",
+   "opties": [
+    "Een korte klank",
+    "Een lange klank"
+   ],
+   "antwoord": "Een lange klank",
+   "antwoord_stem": "Dat is juist! Een lange klank. Boom schrijf je met twee keer de o.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit ga je onthouden van deze les.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een korte klank hoor je in man en bos.",
+    "Een lange klank hoor je in maan en boos.",
+    "Een lange klank schrijf je met twee letters."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

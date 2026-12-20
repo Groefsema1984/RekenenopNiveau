@@ -1,0 +1,123 @@
+{
+ "slug": "t4-d-of-t",
+ "vak": "taal",
+ "groep": 4,
+ "titel": "d of t aan het eind",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je of een woord eindigt op een d of een t.",
+   "kop": "d of t aan het eind",
+   "tekst": "Leer hoe je de juiste letter kiest.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Luister naar het woord hond. Aan het eind hoor je een t. Toch schrijf je een d.",
+   "kop": "Wat hoor je?",
+   "tekst": "Hond klinkt als een t aan het eind, maar schrijf je met een d.",
+   "component": {
+    "type": "woorden",
+    "zin": "hond",
+    "markeer": [
+     {
+      "woord": "d",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hoe weet je dat nu zeker? Je kunt het woord langer maken.",
+   "kop": "Maak het langer",
+   "tekst": "Zo hoor je meteen of het een d of een t moet zijn.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Eén hond wordt twee honden. In honden hoor je heel duidelijk een d.",
+   "kop": "Zo werkt het",
+   "tekst": "Volg deze stappen om de juiste letter te vinden.",
+   "punten": [
+    "Zeg het woord hardop",
+    "Maak het woord langer",
+    "Hoor je een d of t"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Zeg het woord",
+     "Maak langer",
+     "Schrijf op"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Bij het woord voet maak je het woord ook langer. Dan krijg je voeten. Daar hoor je een t.",
+   "kop": "Nog een voorbeeld",
+   "tekst": "Voet wordt voeten, dus schrijf je voet met een t.",
+   "component": {
+    "type": "woorden",
+    "zin": "voet voeten",
+    "markeer": [
+     {
+      "woord": "t",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms twijfel je of je een d of een t moet schrijven aan het eind van een woord.",
+   "kop": "Twijfelgeval",
+   "links": {
+    "kop": "fout",
+    "tekst": "hout met een d",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "goed",
+    "tekst": "houten dus hout met een t",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Een hoed. Schrijf je hoed met een d of met een t? Denk even na.",
+   "vraag": "Schrijf je hoed met een d of een t?",
+   "opties": [
+    "hoed met een d",
+    "hoed met een t"
+   ],
+   "antwoord": "hoed met een d",
+   "antwoord_stem": "Dat is goed! Twee hoeden. Daar hoor je een d.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit is handig om te onthouden voor de volgende keer.",
+   "kop": "Goed onthouden",
+   "punten": [
+    "Twijfel je over d of t?",
+    "Maak het woord dan langer",
+    "Hoor je een d of t in het lange woord"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

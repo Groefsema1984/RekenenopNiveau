@@ -1,0 +1,126 @@
+{
+ "slug": "g3-over-tien",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Over de tien",
+ "leerdoel": "Sommen over het tiental uitrekenen via de tien",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je sommen over de tien. Dat doen we in handige stapjes.",
+   "kop": "Over de tien",
+   "tekst": "Handig rekenen voorbij de 10",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Acht plus vijf is een lastige som. Kijk naar de acht rondjes. Eerst maken we de tien vol.",
+   "kop": "8 plus 5",
+   "tekst": "Begin bij 8 en maak eerst de 10 vol.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     8
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de getallenlijn. Bij acht moeten er eerst twee bij. Dan ben je precies bij tien.",
+   "kop": "Eerst naar de 10",
+   "tekst": "Van 8 naar 10 is een stap van 2.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 15.0,
+    "stap": 1.0,
+    "markeer": [
+     8.0,
+     10.0
+    ],
+    "sprong": [
+     8.0,
+     10.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "We splitsen de vijf. Twee gebruik je voor de tien. Er blijven er nog drie over.",
+   "kop": "Splits de 5",
+   "tekst": "5 splits je in 2 en 3.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "5",
+    "links": "2",
+    "rechts": "3"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Die drie gaan erbij. Tien plus drie is dertien. Dus acht plus vijf is dertien.",
+   "kop": "De rest erbij",
+   "tekst": "10 plus 3 is samen 13.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "8 + 2 = 10",
+     "10 + 3 = 13"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Tel niet langzaam door op je vingers. Reken eerst naar tien en doe dan de rest erbij.",
+   "kop": "Handig rekenen",
+   "links": {
+    "kop": "Doortellen",
+    "tekst": "Op vingers tellen duurt lang en geeft fouten.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Via de 10",
+    "tekst": "Maak eerst 10 en tel de rest erbij.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Bij zeven plus vier: hoeveel moeten er eerst bij om bij tien te komen? Denk even na.",
+   "kop": "Nu jij!",
+   "vraag": "7 + 4: hoeveel moeten er eerst bij om bij 10 te komen?",
+   "opties": [
+    "2",
+    "3",
+    "4"
+   ],
+   "antwoord": "3",
+   "antwoord_stem": "Drie! Zeven plus drie is tien. Dan nog één erbij is elf.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Maak eerst tien vol. Splits het getal en tel de rest erbij.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Maak eerst de 10 vol.",
+    "Splits het tweede getal.",
+    "Tel de rest bij 10 op."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

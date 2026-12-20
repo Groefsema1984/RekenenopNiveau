@@ -1,0 +1,124 @@
+{
+ "slug": "g5-kwartier",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Klokkijken: kwart over en kwart voor",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je kwart over en kwart voor. Daarmee weet je precies hoe laat het is als de grote wijzer op de drie of de negen staat.",
+   "kop": "Klokkijken: kwart over en kwart voor",
+   "tekst": "Kwart over en kwart voor leren",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een uur is een heel rondje van de lange wijzer. Een kwartier is een kwart rondje. Hier zie je een vierde deel. Dat duurt vijftien minuten.",
+   "kop": "Een kwartier",
+   "tekst": "1 kwartier = 15 minuten",
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 4,
+    "vorm": "cirkel"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Staat de lange wijzer rechts, op de drie? Dan is het kwart over. De korte wijzer is net voorbij de vier. Het is kwart over vier.",
+   "kop": "Kwart over",
+   "tekst": "Lange wijzer op 3",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Lange wijzer op 3",
+     "Korte wijzer na 4",
+     "Kwart over 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Staat de lange wijzer links, op de negen? Dan is het kwart voor. De korte wijzer is bijna bij de vijf. Het is kwart voor vijf.",
+   "kop": "Kwart voor",
+   "tekst": "Lange wijzer op 9",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Lange wijzer op 9",
+     "Korte wijzer voor 5",
+     "Kwart voor 5"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Met een vast plan weet je het snel. Kijk eerst waar de lange wijzer staat. Kies dan of het kwart over of kwart voor is. Kijk daarna naar het uur bij de korte wijzer.",
+   "kop": "Klokkijken in 3 stappen",
+   "punten": [
+    "1. Kijk naar de lange wijzer",
+    "2. Kies: kwart over (3) of kwart voor (9)",
+    "3. Kijk naar de korte wijzer"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "1. Lange wijzer",
+     "2. Over of voor",
+     "3. Korte wijzer"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let op! Bij kwart voor maak je snel een foutje. Onthoud goed: bij kwart voor kijk je naar het volgende uur, waar de korte wijzer naar op weg is.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Bij kwart voor kijken naar het oude uur",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Bij kwart voor kijken naar het volgende uur",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! De lange wijzer staat op de drie. De korte wijzer staat net na de negen. Hoe laat is het? Denk even na.",
+   "vraag": "De lange wijzer staat op de 3. De korte wijzer staat net na de 9. Hoe laat is het?",
+   "opties": [
+    "Kwart over 9",
+    "Kwart voor 9",
+    "Kwart over 10"
+   ],
+   "antwoord": "Kwart over 9",
+   "antwoord_stem": "Goed zo! De lange wijzer staat op de drie, dus het is kwart over. De korte wijzer is net voorbij de negen. Het is kwart over negen!",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Super gedaan! Je weet nu dat drie uur kwart over is en negen uur kwart voor. En bij kwart voor kijk je altijd naar het volgende uur. Tot de volgende keer!",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Lange wijzer op 3 = kwart over",
+    "Lange wijzer op 9 = kwart voor",
+    "Bij kwart voor kijk je naar het volgende uur"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

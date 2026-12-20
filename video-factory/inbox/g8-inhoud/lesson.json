@@ -1,0 +1,84 @@
+{
+ "slug": "g8-inhoud",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "Liter en milliliter",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je rekenen met liter en milliliter.",
+   "kop": "Liter en milliliter",
+   "tekst": "Handige eenheden voor inhoud.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een pak melk is één liter. Eén liter is precies duizend milliliter.",
+   "kop": "De basis",
+   "tekst": "1 liter = 1000 milliliter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Een halve liter is vijfhonderd milliliter. Een kwart liter is tweehonderdvijftig milliliter.",
+   "kop": "Delen van een liter",
+   "tekst": "Halve liter is 500 milliliter, kwart liter is 250 milliliter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Een liter past precies in een bak van tien bij tien bij tien centimeter. Dat is één kubieke decimeter.",
+   "kop": "Kubieke decimeter",
+   "tekst": "1 liter is gelijk aan 1 kubieke decimeter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat anderhalve liter honderdvijftig milliliter is. Een liter is duizend milliliter, dus het is vijftienhonderd.",
+   "kop": "Veelgemaakte fout",
+   "tekst": "Let goed op het verschil tussen 150 en 1500 milliliter.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "1,5 liter = 150 milliliter",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "1,5 liter = 1500 milliliter",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Een fles bevat anderhalve liter. Hoeveel milliliter is dat? Denk even na.",
+   "vraag": "Hoeveel milliliter is anderhalve liter?",
+   "opties": [
+    "150 milliliter",
+    "1500 milliliter",
+    "5000 milliliter"
+   ],
+   "antwoord": "1500 milliliter",
+   "antwoord_stem": "Vijftienhonderd milliliter! Dat is duizend plus vijfhonderd.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd. Eén liter is duizend milliliter, een halve liter is vijfhonderd milliliter en een liter is één kubieke decimeter.",
+   "kop": "Samenvatting",
+   "punten": [
+    "1 liter = 1000 milliliter",
+    "Halve liter = 500 milliliter",
+    "1 liter = 1 kubieke decimeter"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "slug": "g4-plus-tot-100",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Plussommen tot 100",
+ "leerdoel": "Plussommen tot 100 oplossen op de getallenlijn via tientallen en eenheden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je plussommen tot honderd.",
+   "kop": "Plussommen tot 100",
+   "tekst": "Handig optellen in twee sprongen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We maken vierendertig plus vijfentwintig. Kijk naar het splitshuis. Vijfentwintig is twintig en vijf.",
+   "kop": "Splits het tweede getal",
+   "tekst": "We rekenen uit: 34 + 25",
+   "component": {
+    "type": "splitshuis",
+    "dak": "25",
+    "links": "20",
+    "rechts": "5"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Begin bij vierendertig. Eerst spring je twintig verder op de getallenlijn. Dan ben je bij vierenvijftig.",
+   "kop": "Sprong met tientallen",
+   "punten": [
+    "Begin bij 34",
+    "Spring 20 verder (+20)",
+    "Je komt op 54"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 30.0,
+    "tot": 60.0,
+    "stap": 5.0,
+    "markeer": [
+     34.0,
+     54.0
+    ],
+    "sprong": [
+     34.0,
+     54.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Dan spring je nog vijf verder. Vierenvijftig plus vijf is negenenvijftig. Vierendertig plus vijfentwintig is negenenvijftig.",
+   "kop": "Sprong met eenheden",
+   "punten": [
+    "Je staat op 54",
+    "Spring 5 verder (+5)",
+    "De uitkomst is 59"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 50.0,
+    "tot": 65.0,
+    "stap": 5.0,
+    "markeer": [
+     54.0,
+     59.0
+    ],
+    "sprong": [
+     54.0,
+     59.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let op: de twee in vijfentwintig is twintig. Tel dus twintig erbij, niet twee.",
+   "kop": "Let op de waarde",
+   "links": {
+    "kop": "Alleen losse 2",
+    "tekst": "34 + 2 = 36. Fout! De 2 is een tiental.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Hele tiental",
+    "tekst": "34 + 20 = 54. Goed! Tel eerst 20 erbij.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar zesenveertig plus dertig. Spring met sprongen van tien: zesenveertig, zesenvijftig, zesenzestig, zesenzeventig.",
+   "kop": "Tientallen tellen",
+   "tekst": "46 + 30 = 76",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "46",
+     "+10 = 56",
+     "+10 = 66",
+     "+10 = 76"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is drieënveertig plus vijfentwintig? Denk even na.",
+   "vraag": "Wat is 43 + 25?",
+   "opties": [
+    "58",
+    "68",
+    "78"
+   ],
+   "antwoord": "68",
+   "antwoord_stem": "Het is achtenzestig. Drieënveertig plus twintig is drieënzestig. Plus vijf is achtenzestig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud goed: eerst de tientallen, dan de eenheden.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Splits het tweede getal in tientallen en eenheden",
+    "Spring eerst de tientallen vooruit",
+    "Spring daarna de eenheden vooruit"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

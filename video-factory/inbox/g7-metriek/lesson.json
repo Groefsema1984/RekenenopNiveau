@@ -1,0 +1,92 @@
+{
+ "slug": "g7-metriek",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Het metriek stelsel",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je lengtematen omrekenen met het metriek stelsel.",
+   "kop": "Het metriek stelsel",
+   "tekst": "Leer lengtematen omrekenen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Dit is de maatjestrap. Van boven naar beneden zie je kilometer, hectometer, decameter, meter, decimeter, centimeter en millimeter.",
+   "kop": "De maatjestrap",
+   "tekst": "Kilometer, hectometer, decameter, meter, decimeter, centimeter, millimeter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Elke trede naar beneden is keer tien. Van meter naar centimeter ga je twee treden omlaag. Dat is dus keer honderd.",
+   "kop": "Omlaag rekenen",
+   "tekst": "Elke stap omlaag is keer tien.",
+   "punten": [
+    "Elke stap omlaag is keer tien.",
+    "Twee treden omlaag is keer honderd."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Ga je juist omhoog op de trap? Dan is het gedeeld door tien bij elke trede.",
+   "kop": "Omhoog rekenen",
+   "tekst": "Elke stap omhoog is gedeeld door tien.",
+   "punten": [
+    "Elke stap omhoog is gedeeld door tien."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Pas op voor een veelgemaakte fout. Ga je naar een kleinere maat, dan wordt het getal groter en niet kleiner.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Vier meter is nul komma vier centimeter",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Vier meter is vierhonderd centimeter",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel meter is vier kilometer? Denk even na.",
+   "vraag": "Hoeveel meter is vier kilometer?",
+   "opties": [
+    "Veertig meter",
+    "Vierhonderd meter",
+    "Vierduizend meter",
+    "Veertigduizend meter"
+   ],
+   "antwoord": "Vierduizend meter",
+   "antwoord_stem": "Vierduizend meter is correct. Van kilometer naar meter is drie treden omlaag. Dat is keer duizend.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit moet je onthouden over het metriek stelsel.",
+   "kop": "Samenvatting",
+   "tekst": "De belangrijkste regels op een rij.",
+   "punten": [
+    "De trap telt zeven lengtematen.",
+    "Omlaag is keer tien per trede.",
+    "Omhoog is gedeeld door tien per trede."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

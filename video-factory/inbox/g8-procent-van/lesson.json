@@ -1,0 +1,101 @@
+{
+ "slug": "g8-procent-van",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "Procent van een bedrag",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je procenten uitrekenen.",
+   "kop": "Procent van een bedrag",
+   "tekst": "Handige stappen om korting te berekenen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een fiets kost tweehonderd euro. Je krijgt dertig procent korting. Hoeveel euro korting is dat?",
+   "kop": "De opgave",
+   "tekst": "Een fiets kost 200 euro en je krijgt 30 procent korting.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Begin met tien procent. Tien procent is een tiende deel. Een tiende van tweehonderd is twintig.",
+   "kop": "Stap een",
+   "tekst": "Reken eerst tien procent uit.",
+   "punten": [
+    "10 procent is een tiende deel.",
+    "Een tiende van 200 is 20."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Dertig procent is drie keer zoveel. Drie keer twintig is zestig.",
+   "kop": "Stap twee",
+   "tekst": "Vermenigvuldig dit met drie.",
+   "punten": [
+    "30 procent is 3 keer zoveel als 10 procent.",
+    "3 keer 20 is 60."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Je krijgt zestig euro korting.",
+   "kop": "Het antwoord",
+   "tekst": "De korting is 60 euro.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is het procent als euro nemen. Twintig procent van vijftig euro is geen twintig euro, maar tien.",
+   "kop": "Let op",
+   "tekst": "Verwissel procenten en euro's niet met elkaar.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "20 procent is 20 euro",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "20 procent van 50 is 10 euro",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel is twintig procent van vijftig euro? Denk even na.",
+   "vraag": "Hoeveel is 20 procent van 50 euro?",
+   "opties": [
+    "5 euro",
+    "10 euro",
+    "20 euro",
+    "50 euro"
+   ],
+   "antwoord": "10 euro",
+   "antwoord_stem": "Tien euro is correct. Tien procent van vijftig is vijf. Twintig procent is twee keer zoveel, dus tien euro.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Reken eerst tien procent uit door te delen door tien.",
+    "Vermenigvuldig dit met het gevraagde aantal procenten.",
+    "Haal procenten en euro's nooit door elkaar."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
