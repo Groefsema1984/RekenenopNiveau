@@ -1,1 +1,1 @@
-start 2026-12-19T23:16:06Z aantal=50
+start 2026-12-20T03:43:23Z aantal=10
