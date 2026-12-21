@@ -33,6 +33,8 @@ UIT: set[str] = set()   # modellen waarvan de gratis daglimiet op is
 _MODELLEN: dict[str, list[str]] = {}
 KOSTEN = VF / 'kosten.json'   # betaald niveau (Sander 21-12): kosten bijhouden, stoppen bij het budget
 HUIDIG = {'slug': '-'}
+ZONDER_DENK: set[str] = set()
+MAX_PER_LES = 0.60  # duurder dan dit: les parkeren, niet blijven proberen (apart bekijken)
 
 
 def prijs(model: str) -> tuple[float, float]:
@@ -113,7 +115,10 @@ def vraag(tekst: str, soort: str = 'schrijf') -> str:
         if model in UIT:
             continue
         for poging in range(5):
-            req = urllib.request.Request(URL.format(m=model), method='POST', data=json.dumps(body).encode('utf-8'),
+            b2 = dict(body, generationConfig=dict(body['generationConfig']))
+            if model not in ZONDER_DENK:  # zuinig denken: denk-tokens waren ~85% van de kosten (21-12)
+                b2['generationConfig']['thinkingConfig'] = {'thinkingLevel': 'low'} if re.search(r'gemini-[3-9]', model) else {'thinkingBudget': 1024}
+            req = urllib.request.Request(URL.format(m=model), method='POST', data=json.dumps(b2).encode('utf-8'),
                                          headers={'Content-Type': 'application/json', 'x-goog-api-key': sleutel})
             try:
                 with urllib.request.urlopen(req, timeout=180) as r:
@@ -131,6 +136,10 @@ def vraag(tekst: str, soort: str = 'schrijf') -> str:
                     if poging == 0 and e.code == 429:
                         print('  ' + re.sub(r'\s+', ' ', info)[:400], flush=True)
                     time.sleep(min(30 * (poging + 1), 90))
+                    continue
+                if e.code == 400 and 'think' in info.lower() and model not in ZONDER_DENK:
+                    print(f'  {model}: denkinstelling niet ondersteund, zonder opnieuw', flush=True)
+                    ZONDER_DENK.add(model)
                     continue
                 if e.code in (400, 403, 404):  # model niet beschikbaar voor deze sleutel
                     print(f'  {model} {e.code}: overslaan', flush=True)
@@ -285,7 +294,11 @@ def main() -> int:
         open_ = [k for k, v in q.items() if v.get('status') == 'todo' and not (VF / 'inbox' / k / 'lesson.json').exists()]
         # bijna-klare lessen eerst (vorige versie + keuringspunten): die kosten de minste gratis vragen per goedgekeurde film
         open_.sort(key=lambda k: (not (VF / 'inbox' / k / 'poging.json').exists(), not (VF / 'inbox' / k / 'keuring.txt').exists()))
-        open_ = open_[:n]
+        per_les = lees_kosten().get('per_les', {})
+        duur = [k for k in open_ if per_les.get(k, 0) >= MAX_PER_LES]
+        if duur:
+            print('geparkeerd (te duur, apart bekijken): ' + ', '.join(duur), flush=True)
+        open_ = [k for k in open_ if per_les.get(k, 0) < MAX_PER_LES][:n]
         fouten = 0
         for slug in open_:
             HUIDIG['slug'] = slug
