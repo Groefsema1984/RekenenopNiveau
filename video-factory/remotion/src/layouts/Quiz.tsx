@@ -31,7 +31,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 6, display: 'inline-block', fontFamily: font.kop, fontWeight: 800,
         fontSize: 36, color: '#fff', background: v.k, borderRadius: 999, padding: '10px 30px', opacity: inF(f, 2) }}>Nu jij!</div>
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 80, width: VLAK.b - 300, fontFamily: font.kop, fontWeight: 800,
-        fontSize: 70, lineHeight: 1.15, color: kleur.ink, opacity: inF(f, 6), transform: `translateY(${schuif(f, 6)}px)` }}>{s.vraag}</div>
+        fontSize: (s.vraag ?? "").length > 70 ? 56 : 70, lineHeight: 1.15, color: kleur.ink, opacity: inF(f, 6), transform: `translateY(${schuif(f, 6)}px)` }}>{s.vraag}</div>
       {/* denkbalk: loopt leeg terwijl de vraag in beeld blijft */}
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 300, width: VLAK.b - 300, height: 12, borderRadius: 6,
         background: kleur.ring, overflow: 'hidden', opacity: f >= denkVan && !onthuld ? inF(f, denkVan, 8) : 0 }}>
