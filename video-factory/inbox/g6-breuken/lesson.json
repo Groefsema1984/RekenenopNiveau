@@ -1,0 +1,150 @@
+{
+ "slug": "g6-breuken",
+ "vak": "rekenen",
+ "groep": 6,
+ "titel": "Breuken: delen van een geheel",
+ "leerdoel": "Je leert wat een breuk is en wat de teller en de noemer betekenen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een breuk is. Je leert hoe je delen van een geheel opschrijft. Zo kun je alles eerlijk verdelen.",
+   "kop": "Wat is een breuk?",
+   "tekst": "Vandaag leer je wat een breuk is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Hier zie je een hele strook. Dit is één geheel. We verdelen de strook in vier gelijke stukken. Elk stuk is even groot.",
+   "kop": "Een strook verdelen",
+   "tekst": "We verdelen de strook in vier gelijke stukken.",
+   "component": {
+    "type": "breuk",
+    "teller": 0,
+    "noemer": 4,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Zo'n stukje noemen we een kwart. Je schrijft dat als één vierde. Een één boven de streep en een vier eronder. Kijk maar naar het gekleurde deel.",
+   "kop": "Eén vierde",
+   "tekst": "Zo'n stukje noemen we een kwart: 1/4.",
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 4,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Nu kleuren we drie stukken van de strook. Dat schrijf je als drie vierde. Drie van de vier stukken zijn gekleurd. Kijk maar naar de strook.",
+   "kop": "Drie vierde",
+   "tekst": "Nu kleuren we drie stukken van de strook: 3/4.",
+   "component": {
+    "type": "breuk",
+    "teller": 3,
+    "noemer": 4,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Kijk naar de breuk drie vierde. Het getal onder de streep heet de noemer. Die noemt in hoeveel stukken het geheel is verdeeld. Dat zijn er vier.",
+   "kop": "De noemer",
+   "punten": [
+    "Het getal onder de streep heet de noemer.",
+    "Die noemt in hoeveel stukken het geheel is verdeeld."
+   ],
+   "component": {
+    "type": "breuk",
+    "teller": 3,
+    "noemer": 4,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Kijk naar het getal boven de streep. Dat getal heet de teller. Die telt hoeveel stukken je neemt. Bij deze strook zijn dat er drie.",
+   "kop": "De teller",
+   "punten": [
+    "Het getal boven de streep heet de teller.",
+    "Die telt hoeveel stukken je neemt."
+   ],
+   "component": {
+    "type": "breuk",
+    "teller": 3,
+    "noemer": 4,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Kijk nog eens naar de breuk. Een veelgemaakte fout is teller en noemer omdraaien. De noemer staat altijd onder de streep. Die noemt alle gelijke stukken.",
+   "kop": "Let goed op",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Drie van de vier delen opschrijven als 4/3.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Drie van de vier delen opschrijven als 3/4.",
+    "soort": "goed"
+   },
+   "component": {
+    "type": "breuk",
+    "teller": 3,
+    "noemer": 4,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! De strook is in vijf gelijke stukken verdeeld. Twee stukken zijn gekleurd. Welke breuk hoort hierbij? Kijk goed naar de strook. Denk even na.",
+   "kop": "Welke breuk zie je?",
+   "vraag": "Welke breuk is gekleurd?",
+   "opties": [
+    "2/5",
+    "5/2",
+    "2/3",
+    "3/5"
+   ],
+   "antwoord": "2/5",
+   "antwoord_stem": "Het goede antwoord is twee vijfde. Het geheel telt vijf stukken, dus de noemer is vijf. Twee stukken zijn gekleurd, dus de teller is twee.",
+   "component": {
+    "type": "breuk",
+    "teller": 2,
+    "noemer": 5,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Een breuk is een deel van een geheel. De noemer onderaan noemt alle gelijke stukken. De teller bovenaan telt hoeveel stukken je hebt.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een breuk is een deel van een geheel.",
+    "De noemer onderaan noemt alle gelijke stukken.",
+    "De teller bovenaan telt hoeveel stukken je hebt."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "slug": "t3-hakken-plakken",
+ "vak": "taal",
+ "groep": 3,
+ "titel": "Hakken en plakken",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hakken en plakken.",
+   "kop": "Hakken en plakken",
+   "tekst": "Luister naar klanken in een woord",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk, daar staat roos. Luister goed: roos. Hak het woord in klanken.",
+   "kop": "Luister naar het woord",
+   "tekst": "Luister goed naar het woord roos.",
+   "component": {
+    "type": "woorden",
+    "zin": "roos",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hier zie je drie hokjes. In roos hoor je drie klanken.",
+   "kop": "Klanken in een woord",
+   "tekst": "In roos hoor je 3 klanken.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "r",
+     "oo",
+     "s"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Elke klank krijgt een eigen hokje. Twee letters maken soms één klank. Die horen in één hokje.",
+   "kop": "2 letters, 1 klank",
+   "tekst": "Twee letters zijn samen 1 klank.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "r",
+     "oo",
+     "s"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Plak de klanken weer aan elkaar. Dan hoor je weer: roos.",
+   "kop": "Aan elkaar plakken",
+   "tekst": "Plak de klanken weer aan elkaar.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "r",
+     "oo",
+     "s"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Nu jij! Luister: vis. Hoeveel hokjes heb je nodig? Drie hokjes! Vis heeft drie klanken.",
+   "kop": "Oefenen met vis",
+   "tekst": "In vis hoor je 3 klanken.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "v",
+     "i",
+     "s"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Hak niet in letters. Hak in klanken. De klank oo blijft samen.",
+   "kop": "Klanken of letters?",
+   "links": {
+    "kop": "Letters hakken",
+    "tekst": "Je splitst de letters van oo.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Klanken hakken",
+    "tekst": "De klank oo blijft samen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu met buik. Hoeveel hokjes heb je nodig? Denk even na.",
+   "vraag": "Hoeveel hokjes heb je nodig voor buik?",
+   "opties": [
+    "2 hokjes",
+    "3 hokjes",
+    "4 hokjes"
+   ],
+   "antwoord": "3 hokjes",
+   "antwoord_stem": "Drie hokjes! In buik hoor je drie klanken. De ui staat samen in één hokje.",
+   "component": {
+    "type": "woorden",
+    "zin": "buik",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit onthoud je goed. Hak een woord in klanken. Elke klank krijgt één eigen hokje.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een woord hak je in klanken",
+    "Elke klank krijgt 1 eigen hokje",
+    "Plakken maakt het woord weer heel"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

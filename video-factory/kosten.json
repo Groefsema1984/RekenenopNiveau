@@ -1,13 +1,27 @@
 {
  "budget_usd": 25.0,
- "totaal_usd": 0.5391,
- "vragen": 20,
- "tokens_in": 95638,
- "tokens_uit": 124646,
+ "totaal_usd": 2.881,
+ "vragen": 108,
+ "tokens_in": 535025,
+ "tokens_uit": 661323,
  "per_les": {
   "g3-splitsen": 0.0566,
   "g3-erbij-eraf": 0.1385,
-  "g4-tientallen": 0.2565,
-  "g4-keer": 0.0875
+  "g4-tientallen": 0.5119,
+  "g4-keer": 0.0875,
+  "g4-plus-tot-100": 0.2145,
+  "g4-klok": 0.1074,
+  "g5-delen": 0.192,
+  "g5-tot-1000": 0.1606,
+  "g5-kwartier": 0.1194,
+  "g5-plus-tot-1000": 0.1203,
+  "g6-breuken": 0.1647,
+  "g6-kommagetallen": 0.1706,
+  "g6-cijferen-plus": 0.1054,
+  "g7-metriek": 0.1713,
+  "g8-verhoudingstabel": 0.2315,
+  "g8-procent-van": 0.0732,
+  "g8-komma-schuiven": 0.039,
+  "t3-hakken-plakken": 0.2166
  }
 }

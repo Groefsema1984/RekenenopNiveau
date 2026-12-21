@@ -1,0 +1,191 @@
+{
+ "slug": "g4-plus-tot-100",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Plussommen tot 100",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je plussommen tot honderd.",
+   "kop": "Plussommen tot 100",
+   "tekst": "Handig optellen op de getallenlijn.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de som. Vierendertig plus vijfentwintig. Vijfentwintig is twintig en vijf.",
+   "kop": "Som: 34 + 25",
+   "tekst": "We splitsen 25 in 20 en 5.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "25",
+    "links": "20",
+    "rechts": "5"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Kijk naar de getallenlijn. Je begint bij vierendertig.",
+   "kop": "Start op de lijn",
+   "tekst": "Begin bij 34.",
+   "punten": [
+    "Begin bij 34"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 30.0,
+    "tot": 60.0,
+    "stap": 10.0,
+    "markeer": [
+     34.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Je maakt een sprong. Eerst spring je twintig verder. Dan ben je bij vierenvijftig.",
+   "kop": "Eerst de tientallen",
+   "tekst": "Spring 20 verder.",
+   "punten": [
+    "34 + 20 = 54"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 30.0,
+    "tot": 60.0,
+    "stap": 10.0,
+    "markeer": [
+     34.0,
+     54.0
+    ],
+    "sprong": [
+     34.0,
+     54.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Dan nog vijf verder. Dan ben je bij negenenvijftig.",
+   "kop": "Dan de eenheden",
+   "tekst": "Spring nog 5 verder.",
+   "punten": [
+    "54 + 5 = 59"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 30.0,
+    "tot": 60.0,
+    "stap": 10.0,
+    "markeer": [
+     54.0,
+     59.0
+    ],
+    "sprong": [
+     54.0,
+     59.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Vierendertig plus vijfentwintig is negenenvijftig. Eerst de tientallen, dan de eenheden.",
+   "kop": "De som is klaar",
+   "tekst": "34 + 25 = 59",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "34 + 20 = 54",
+     "54 + 5 = 59"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Kijk naar zesenveertig plus dertig. Spring dertig verder op de lijn. Zesenveertig plus dertig is zesenzeventig.",
+   "kop": "Tientallen optellen",
+   "tekst": "46 + 30 = 76",
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 80.0,
+    "stap": 10.0,
+    "markeer": [
+     46.0,
+     76.0
+    ],
+    "sprong": [
+     46.0,
+     76.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Let goed op de tientallen. De twee in vijfentwintig is twintig. Tel dus geen twee op.",
+   "kop": "Let op de tientallen",
+   "tekst": "Kijk goed naar de waarde.",
+   "links": {
+    "kop": "Twee eenheden erbij",
+    "tekst": "34 + 2 = 36. Dat klopt niet.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Twee tientallen erbij",
+    "tekst": "34 + 20 = 54. De 2 is 20.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Wat is tweeënvijftig plus vierentwintig? Spring eerst de tientallen. Spring daarna de eenheden. Denk even na.",
+   "vraag": "Wat is 52 + 24?",
+   "opties": [
+    "66",
+    "76",
+    "86"
+   ],
+   "antwoord": "76",
+   "antwoord_stem": "Zesenzeventig! Tweeënvijftig plus twintig is tweeënzeventig. Tweeënzeventig plus vier is zesenzeventig.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 50.0,
+    "tot": 90.0,
+    "stap": 10.0,
+    "markeer": [
+     52.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Onthoud dit goed. Begin bij het eerste getal. Tel eerst de tientallen erbij. Tel daarna de eenheden erbij.",
+   "kop": "Dit onthoud je",
+   "tekst": "Handig optellen in stappen:",
+   "punten": [
+    "Begin bij het eerste getal",
+    "Spring eerst de tientallen erbij",
+    "Spring daarna de eenheden erbij"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

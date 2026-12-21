@@ -1,0 +1,134 @@
+{
+ "slug": "g4-klok",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Klokkijken: hele en halve uren",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je klokkijken. Kijk je mee naar deze klok?",
+   "kop": "Klokkijken",
+   "tekst": "Hele en halve uren leren lezen.",
+   "component": {
+    "type": "klok",
+    "uur": 12,
+    "minuut": 0
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Deze klok heeft twee wijzers. Ze wijzen de tijd aan.",
+   "kop": "Twee wijzers",
+   "tekst": "Deze klok heeft twee verschillende wijzers.",
+   "component": {
+    "type": "klok",
+    "uur": 3,
+    "minuut": 0
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "De korte wijzer wijst de uren aan. De lange wijzer wijst de minuten aan.",
+   "kop": "Kort en lang",
+   "tekst": "De korte wijzer wijst uren aan. De lange wijzer wijst minuten aan.",
+   "component": {
+    "type": "klok",
+    "uur": 3,
+    "minuut": 0
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "De lange wijzer staat op de twaalf. Dan is het een heel uur. De korte wijzer staat op de drie. Het is nu precies drie uur.",
+   "kop": "Een heel uur",
+   "tekst": "De lange wijzer staat op 12.",
+   "component": {
+    "type": "klok",
+    "uur": 3,
+    "minuut": 0
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Nu draait de lange wijzer. Hij draait een half rondje. De lange wijzer staat op de zes.",
+   "kop": "Een half rondje",
+   "tekst": "De lange wijzer staat nu op de 6.",
+   "component": {
+    "type": "klok",
+    "uur": 3,
+    "minuut": 30,
+    "van_uur": 3,
+    "van_minuut": 0
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk nu naar de korte wijzer. Die staat tussen drie en vier. Het is nu half vier.",
+   "kop": "Tussen twee uren",
+   "tekst": "De korte wijzer staat tussen 3 en 4.",
+   "component": {
+    "type": "klok",
+    "uur": 3,
+    "minuut": 30
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let goed op bij half. Je kijkt naar het volgende uur.",
+   "links": {
+    "kop": "Naar het vorige uur",
+    "tekst": "Kijken naar het uur dat al voorbij is.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Naar het volgende uur",
+    "tekst": "Kijken naar het uur dat nog komt.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! De lange wijzer staat op de zes. De korte wijzer staat tussen zeven en acht. Hoe laat is het? Denk even na.",
+   "vraag": "Hoe laat is het op deze klok?",
+   "opties": [
+    "half zeven",
+    "half acht"
+   ],
+   "antwoord": "half acht",
+   "antwoord_stem": "Half acht! De wijzer is onderweg naar acht.",
+   "component": {
+    "type": "klok",
+    "uur": 7,
+    "minuut": 30
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze regels goed. Op de twaalf is heel. Op de zes is half. Kijk bij half naar het volgende uur.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Lange wijzer op 12: heel uur",
+    "Lange wijzer op 6: half uur",
+    "Bij half kijk je vooruit naar het uur"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

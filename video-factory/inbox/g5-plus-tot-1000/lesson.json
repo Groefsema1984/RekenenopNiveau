@@ -1,0 +1,148 @@
+{
+ "slug": "g5-plus-tot-1000",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Plus en min tot 1000",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je plus en min tot duizend. Grote sommen rekenen we uit in stappen. Zo maak je minder snel fouten. Doe je mee?",
+   "kop": "Plus en min tot 1000",
+   "tekst": "Handig rekenen in stappen tot 1000.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We beginnen met een plussom. Reken tweehonderdvijfenveertig plus honderddertig uit. Dat hoeft niet in één keer. We rekenen in twee handige stappen.",
+   "kop": "Plus tot 1000",
+   "tekst": "245 + 130",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "245 + 130",
+     "?"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Je begint bij tweehonderdvijfenveertig. Eerst de honderd erbij. Dat is driehonderdvijfenveertig. Je telt één honderdtal op bij de twee honderdtallen.",
+   "kop": "Stap 1: Honderdtallen",
+   "punten": [
+    "Start bij 245",
+    "Tel 100 erbij",
+    "Dat is 345"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "245 + 100",
+     "345"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Dan de dertig erbij. Dat is driehonderdvijfenzeventig. Je telt drie tienen op bij de vier tienen. Vier plus drie is zeven.",
+   "kop": "Stap 2: Tientallen",
+   "punten": [
+    "Start bij 345",
+    "Tel 30 erbij",
+    "Dat is 375"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "345 + 30",
+     "375"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Dus tweehonderdvijfenveertig plus honderddertig is driehonderdvijfenzeventig. Eerst telde je honderd op. Daarna telde je dertig op. Zo kom je bij het antwoord.",
+   "kop": "De uitkomst",
+   "tekst": "245 + 130 = 375",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "245 + 100 = 345",
+     "345 + 30 = 375"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op de waarde van een cijfer. Soms vergeet je een nul. Dan tel je per ongeluk drie op. Maar het cijfer drie staat voor dertig.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "3 erbij tellen in plaats van 30.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "30 erbij tellen, want het zijn tientallen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Bij min werkt het net zo, maar dan spring je terug. Kijk naar de sprong op de getallenlijn. We trekken tweehonderd af van vierhonderdtachtig. Zo kom je op tweehonderdtachtig.",
+   "kop": "Min tot 1000",
+   "tekst": "480 - 200 = 280",
+   "component": {
+    "type": "getallenlijn",
+    "van": 200.0,
+    "tot": 500.0,
+    "stap": 50.0,
+    "markeer": [
+     280.0,
+     480.0
+    ],
+    "sprong": [
+     480.0,
+     280.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Vijfhonderdzestig min tweehonderd. Waar kom je uit? Denk even na.",
+   "vraag": "560 - 200 = ?",
+   "opties": [
+    "260",
+    "360",
+    "460"
+   ],
+   "antwoord": "360",
+   "antwoord_stem": "Driehonderdzestig! Je springt tweehonderd terug. Vijfhonderd min tweehonderd is driehonderd. De zestig blijft hetzelfde.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze stappen goed. Reken altijd in delen. Splits in honderden en tienen. Bij plus spring je vooruit. Bij min spring je terug. Zo reken je foutloos tot duizend!",
+   "kop": "Samenvatting",
+   "punten": [
+    "Reken in handige stappen",
+    "Plus is vooruit springen",
+    "Min is terugspringen"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "slug": "g5-kwartier",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Klokkijken: kwart over en kwart voor",
+ "leerdoel": "De leerling kan tijden met kwart over en kwart voor aflezen op een analoge klok.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je kwart over en kwart voor op de klok. We kijken goed naar de wijzers. Zo weet je straks precies hoe laat het is.",
+   "kop": "Kwart over en kwart voor",
+   "tekst": "Leer klokkijken met kwartieren op de klok.",
+   "component": {
+    "type": "klok",
+    "uur": 12,
+    "minuut": 0
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de klok. Een uur is een heel rondje van de lange wijzer. Die draait helemaal rond in zestig minuten. Dat is één heel uur.",
+   "kop": "Wat is een uur?",
+   "tekst": "De lange wijzer draait in 1 uur een heel rondje.",
+   "component": {
+    "type": "klok",
+    "uur": 1,
+    "minuut": 0
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de wijzer. Een kwartier is een kwart van dat rondje. De lange wijzer schuift een kwart stukje verder. Dat duurt precies vijftien minuten.",
+   "kop": "Wat is een kwartier?",
+   "tekst": "Een kwartier is een kwart rondje. Dat duurt 15 minuten.",
+   "component": {
+    "type": "klok",
+    "uur": 12,
+    "minuut": 15
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Staat de lange wijzer rechts op de drie? Dan is het kwart over. De lange wijzer is een kwartier over het hele uur heen.",
+   "kop": "Kwart over",
+   "tekst": "Staat de lange wijzer rechts op de 3? Dan is het kwart over.",
+   "component": {
+    "type": "klok",
+    "uur": 4,
+    "minuut": 15
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk nu naar de korte wijzer. Die is net voorbij de vier. Het is kwart over vier. We noemen eerst het kwartier en dan het uur.",
+   "kop": "Kwart over vier",
+   "tekst": "De korte wijzer is net voorbij de 4. Het is kwart over 4.",
+   "component": {
+    "type": "klok",
+    "uur": 4,
+    "minuut": 15
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Staat de lange wijzer links op de negen? Dan is het kwart voor. Er is nog een kwartier te gaan tot het volgende uur.",
+   "kop": "Kwart voor",
+   "tekst": "Staat de lange wijzer links op de 9? Dan is het kwart voor.",
+   "component": {
+    "type": "klok",
+    "uur": 4,
+    "minuut": 45
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "stappen",
+   "stem": "De lange wijzer op de negen is kwart voor. De korte wijzer is bijna bij de vijf. Het is kwart voor vijf. Kijk altijd naar het volgende uur.",
+   "kop": "Kwart voor vijf",
+   "punten": [
+    "Lange wijzer op de 9: kwart voor",
+    "Korte wijzer is bijna bij de 5",
+    "Het is kwart voor 5"
+   ],
+   "component": {
+    "type": "klok",
+    "uur": 4,
+    "minuut": 45
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Maak hier geen fout. Zeg niet kwart voor vier. De korte wijzer gaat naar de vijf toe. Je zegt dus kwart voor vijf.",
+   "kop": "Let op bij kwart voor",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Kwart voor 4 zeggen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Kwart voor 5: kijk naar het volgende uur.",
+    "soort": "goed"
+   },
+   "component": {
+    "type": "klok",
+    "uur": 4,
+    "minuut": 45
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoe laat is het op deze klok? Denk even na.",
+   "kop": "Nu jij!",
+   "vraag": "Hoe laat is het op deze klok?",
+   "opties": [
+    "Kwart voor 9",
+    "Kwart over 9",
+    "Kwart over 10",
+    "Kwart voor 10"
+   ],
+   "antwoord": "Kwart over 9",
+   "antwoord_stem": "Kwart over negen! De lange wijzer staat op de drie. Dat is kwart over. De korte wijzer is net voorbij de negen.",
+   "component": {
+    "type": "klok",
+    "uur": 9,
+    "minuut": 15
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Onthoud de regels goed. Een kwartier is een kwart rondje. De lange wijzer op de drie betekent kwart over. Staat hij op de negen? Dan is het kwart voor.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een kwartier is een kwart rondje",
+    "Lange wijzer op de 3: kwart over",
+    "Lange wijzer op de 9: kwart voor"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

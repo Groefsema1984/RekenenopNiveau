@@ -1,0 +1,93 @@
+{
+ "slug": "g8-komma-schuiven",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "Keer en gedeeld door 10 en 100",
+ "leerdoel": "Kommagetallen vermenigvuldigen en delen door tien en honderd door de cijfers te verschuiven.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je keer en gedeeld door tien en honderd met kommagetallen.",
+   "kop": "Keer en gedeeld door 10 en 100",
+   "tekst": "Cijfers schuiven bij vermenigvuldigen en delen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We beginnen met een voorbeeld. Drie komma vijf keer tien. Bij keer tien schuiven alle cijfers één plek naar links. Elk cijfer wordt tien keer zoveel waard. Dus drie komma vijf keer tien is vijfendertig.",
+   "kop": "Keer tien",
+   "tekst": "3,5 x 10 = 35\nDe cijfers schuiven 1 plek naar links.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Wat gebeurt er bij keer honderd? Dan schuiven de cijfers twee plekken naar links. Neem twee komma vier keer honderd. De cijfers schuiven twee plekken naar links. Het antwoord is tweehonderdveertig.",
+   "kop": "Keer honderd",
+   "tekst": "2,4 x 100 = 240\nDe cijfers schuiven 2 plekken naar links.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Nu gaan we delen. Bij gedeeld door tien worden getallen kleiner. Alle cijfers schuiven één plek naar rechts. Vijfendertig gedeeld door tien is dus drie komma vijf.",
+   "kop": "Delen door tien",
+   "tekst": "35 : 10 = 3,5\nDe cijfers schuiven 1 plek naar rechts.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Bij gedeeld door honderd schuiven de cijfers twee plekken naar rechts. We nemen weer het getal vijfendertig. Schuif de cijfers twee plekken op. Vijfendertig gedeeld door honderd is nul komma vijfendertig.",
+   "kop": "Delen door honderd",
+   "tekst": "35 : 100 = 0,35\nDe cijfers schuiven 2 plekken naar rechts.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is alleen een nul erachter zetten. Twee komma vier keer tien is geen twee komma veertig. Twee komma veertig is evenveel als twee komma vier. Het juiste antwoord is vierentwintig.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "2,4 x 10 = 2,40",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "2,4 x 10 = 24",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu mag je het zelf proberen. Hoeveel is vijfenveertig komma zes gedeeld door tien? Denk even na.",
+   "vraag": "Hoeveel is 45,6 : 10?",
+   "opties": [
+    "0,456",
+    "4,56",
+    "45,06",
+    "456"
+   ],
+   "antwoord": "4,56",
+   "antwoord_stem": "Vier komma zesenvijftig! Bij delen door tien schuiven de cijfers één plek naar rechts. Het getal wordt kleiner.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit moet je onthouden. Bij vermenigvuldigen met tien of honderd schuiven cijfers naar links. Bij delen door tien of honderd schuiven ze naar rechts. Zet bij kommagetallen niet zomaar een nul erachter.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Keer 10 en 100: cijfers schuiven naar links.",
+    "Delen door 10 en 100: cijfers schuiven naar rechts.",
+    "Zet bij kommagetallen niet zomaar een nul erachter."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
