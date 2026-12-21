@@ -1719,7 +1719,9 @@ export function klaslijstHandler(deps) {
 // Bezoekersteller op-niveau.nl (Sander 14-12): per dag een teller per pagina en bron, verder niets.
 // Geen cookie, geen IP-adres, geen browsergegevens. De bron is een kanaal uit ?van= of alleen de domeinnaam van de vorige site.
 // ---------------------------------------------------------------------------
-export const TELLER = { KANALEN: ['insta', 'instagram', 'tiktok', 'fb', 'facebook', 'linkedin', 'youtube', 'whatsapp', 'mail', 'google', 'kerst', 'nieuwjaar', 'school', 'flyer', 'app'], MAX_PER_RIJ: 1_000_000, DAGEN_BEWAREN: 400, DAGEN_OVERZICHT: 90 };
+export const TELLER = { KANALEN: ['insta', 'instagram', 'tiktok', 'fb', 'facebook', 'linkedin', 'youtube', 'whatsapp', 'mail', 'google', 'kerst', 'nieuwjaar', 'school', 'flyer', 'app',
+  // Pabo op Niveau (Sander 21-12): kanalen vergelijken, zoals verenigingen, opleidingen, roc's, Facebookgroepen en advertenties
+  'pabo', 'vereniging', 'opleiding', 'roc', 'fbgroep', 'advertentie'], MAX_PER_RIJ: 1_000_000, DAGEN_BEWAREN: 400, DAGEN_OVERZICHT: 90 };
 export function tellerPad(p) {
   let s = String(p || '/').split(/[?#]/)[0].toLowerCase().replace(/\/index\.html$/, '/');
   if (!s.startsWith('/')) s = '/' + s;
