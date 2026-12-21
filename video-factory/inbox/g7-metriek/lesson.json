@@ -1,0 +1,134 @@
+{
+ "slug": "g7-metriek",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Het metriek stelsel",
+ "leerdoel": "Je leert lengtematen omrekenen met de maatjes van links naar rechts.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je lengtematen omrekenen.",
+   "kop": "Het metriek stelsel",
+   "tekst": "Lengtematen omrekenen"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Hier zie je de maatjes op een rij. Van links naar rechts: kilometer, hectometer, decameter, meter, decimeter, centimeter en millimeter.",
+   "kop": "De maatjes op een rij",
+   "tekst": "km - hm - dam - m - dm - cm - mm",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "km",
+     "hm",
+     "dam",
+     "m",
+     "dm",
+     "cm",
+     "mm"
+    ],
+    "rijen": [
+     "1"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Elke stap naar rechts is keer tien. Eén meter is daarom duizend millimeter. Kijk maar: elk cijfer heeft zijn eigen vakje.",
+   "kop": "Naar rechts: keer 10",
+   "tekst": "1 m = 1000 mm",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "m",
+     "dm",
+     "cm",
+     "mm"
+    ],
+    "rijen": [
+     "1000"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Van kilometer naar meter zijn drie stappen naar rechts. Dat is keer duizend. Twee kilometer is dus tweeduizend meter.",
+   "kop": "Van km naar m",
+   "tekst": "2 km = 2.000 m",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "km",
+     "hm",
+     "dam",
+     "m"
+    ],
+    "rijen": [
+     "2000"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Naar links is het juist gedeeld door tien bij elke stap. Van centimeter naar meter zijn twee stappen naar links. Vierhonderd centimeter is dus vier meter.",
+   "kop": "Naar links: gedeeld door 10",
+   "tekst": "400 cm = 4 m",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "m",
+     "dm",
+     "cm"
+    ],
+    "rijen": [
+     "400"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de verkeerde kant op rekenen. Ga je naar een kleinere maat? Dan wordt het getal groter.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "4 m = 0,04 cm",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "4 m = 400 cm",
+    "soort": "goed"
+   }
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel centimeter is vijf meter? Denk even na.",
+   "vraag": "Hoeveel centimeter is 5 meter?",
+   "opties": [
+    "50 cm",
+    "500 cm",
+    "5.000 cm",
+    "0,05 cm"
+   ],
+   "antwoord": "500 cm",
+   "antwoord_stem": "Vijfhonderd centimeter! Van meter naar centimeter zijn twee stappen naar rechts. Dat is keer honderd."
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit onthoud je goed. Elke stap naar rechts is keer tien. Elke stap naar links is gedeeld door tien. Naar een kleinere maat wordt het getal groter.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Naar rechts: keer 10 per stap",
+    "Naar links: gedeeld door 10 per stap",
+    "Kleinere maat: groter getal"
+   ]
+  }
+ ]
+}

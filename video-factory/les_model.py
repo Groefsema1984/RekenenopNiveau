@@ -117,6 +117,30 @@ class Splitshuis(Streng):
     rechts: str = Field(max_length=4)
 
 
+class Tabel(Streng):
+    type: Literal['tabel']
+    kop: list[Annotated[str, Field(max_length=10)]] = Field(min_length=2, max_length=2, description="namen van de twee rijen, bijv. ['pakken','euro']")
+    kolommen: list[list[Annotated[str, Field(max_length=6)]]] = Field(min_length=2, max_length=5, description="per kolom [boven, onder]; '?' = onbekend")
+    pijlen: Optional[list[str]] = Field(None, description="bewerking tussen kolom i en i+1, bijv. [': 3', '× 5']; '' = geen pijl")
+
+    @model_validator(mode='after')
+    def _ok(self):
+        if any(len(k) != 2 for k in self.kolommen):
+            raise ValueError('tabel: elke kolom heeft precies twee vakjes [boven, onder]')
+        if self.pijlen is not None and len(self.pijlen) > len(self.kolommen) - 1:
+            raise ValueError('tabel: er zijn hooguit evenveel pijlen als kolommen min één')
+        if self.pijlen and any(len(p) > 8 for p in self.pijlen):
+            raise ValueError('tabel: een pijl is kort, bijv. ": 3" of "× 5"')
+        return self
+
+
+class Staven(Streng):
+    type: Literal['staven']
+    tientallen: int = Field(ge=0, le=9, description='aantal staven van tien blokjes')
+    eenheden: int = Field(ge=0, le=9, description='aantal losse blokjes')
+    getal: Optional[bool] = Field(None, description='true: het getal verschijnt eronder (nooit in de quiz)')
+
+
 class Klanken(Streng):
     type: Literal['klanken']
     klanken: list[Annotated[str, Field(min_length=1, max_length=4)]] = Field(min_length=2, max_length=7,
@@ -135,7 +159,7 @@ class Klanken(Streng):
 
 class Kolom(Streng):
     type: Literal['kolom']
-    kolommen: list[Annotated[str, Field(max_length=2)]] = Field(min_length=2, max_length=8,
+    kolommen: list[Annotated[str, Field(max_length=3)]] = Field(min_length=2, max_length=8,
         description="kolomkoppen van links naar rechts, bijv. ['H','T','E'] of ['T','E',',','t','h']")
     rijen: list[Annotated[str, Field(max_length=9)]] = Field(min_length=1, max_length=3, description="getallen onder elkaar, bijv. ['236','159'] of ['3,45']")
     teken: Optional[Literal['+', '-', '×']] = None
@@ -169,7 +193,7 @@ class Klok(Streng):
     digitaal: Optional[bool] = None
 
 
-Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Klok], Field(discriminator='type')]
+Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):

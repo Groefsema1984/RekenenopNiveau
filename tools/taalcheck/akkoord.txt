@@ -23,6 +23,8 @@ DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm ze
 DUBBEL_WOORD | puntje puntje | Bovenin staat acht. Onderin staat vijf en puntje puntje puntje. Denk even na.
 DUBBEL_WOORD | puntje puntje | Ken je de tafel? Dan weet je ook de deelsom. Kijk naar twaalf gedeeld door drie. Bedenk dan: drie keer puntje puntje puntje is twaalf. Drie keer vier is twaalf.
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.
+EEN_LELIJKE_MEISJE | korte | Leer woorden met een korte ei of een lange ij herkennen en spellen.
+EEN_LELIJKE_MEISJE | korte | Wijn schrijf je met lange ij. Plein en reis hebben een korte ei.
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,- en je krijgt 35% korting. Sem rekent de nieuwe prijs uit.
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Black Friday krijg je 35% korting. Wat betaal je?
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
@@ -122,6 +124,8 @@ MORFOLOGIK_RULE_NL_NL | groeifactorⁿ | Groeit iets elke periode met hetzelfde 
 MORFOLOGIK_RULE_NL_NL | gᵗ | In de formule N = b × gᵗ is b de beginwaarde (bij t = 0) en g de groeifactor per tijdseenheid. Reken eerst de macht uit, dan pas keer b.
 MORFOLOGIK_RULE_NL_NL | gⁿ | Wil je weten wanneer een bedrag een doel haalt, probeer dan met de groeifactor: begin × gⁿ. Verhoog n tot je over het doel heen gaat. Met de rekenmachine: telke
 MORFOLOGIK_RULE_NL_NL | honingraat-tegel | Een honingraat-tegel heeft de vorm van een regelmatige zeshoek. Hoe groot is één hoek binnenin?
+MORFOLOGIK_RULE_NL_NL | hont | Hond of hont?
+MORFOLOGIK_RULE_NL_NL | hont | Let goed op. Schrijf nooit hont met een t. Maak het woord altijd langer.
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
@@ -197,6 +201,7 @@ MORFOLOGIK_RULE_NL_NL | they | Gebruik do bij I, you, we en they
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Kijk. Twee plakken, vier staven en drie losse blokjes. Twee honderdtallen is tweehonderd. Vier tientallen is veertig. Drie eenheden is drie. Samen is dat tweeho
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Samen is dat tweehonderddrieënveertig.
+MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | We tellen alles bij elkaar op. Tweehonderd plus veertig is tweehonderdveertig. Drie erbij maakt tweehonderddrieënveertig. Samen is dat tweehonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d
 MORFOLOGIK_RULE_NL_NL | you | Do you like pizza?
@@ -209,6 +214,7 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Als laatste de honderdtallen. Drie plus twee plus de één die je onthouden hebt is zes. Schrijf de zes op. Het antwoord is zeshonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Cijferen maakt grote sommen een stuk eenvoudiger.
+MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je elke grote optelsom uit.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Veel mensen kochten er een deeltje van. Zo betaalden ze samen de dure schepen.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk naar de eerste twee cijfers: zestien.
@@ -238,12 +244,14 @@ NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het b
 NL_SIMPLE_REPLACE_NÍET | níet | Dat is het deel dat níet gekleurd is.
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | De twee betekent twee eenheden: twee.
+NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | Tweeënvijftig! Vijf tientallen en twee eenheden.
 NL_SIMPLE_REPLACE__U | 4u | Voor een schaatsbaan geldt K = 4u + 10 (K in euro, u in uur). Iemand betaalt € 26,-. Hoeveel uur was dat?
 NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u in uur). Iemand betaalt € 10,-. Hoeveel uur was dat?
 STAM_DING | zonder ding | Jou gebruik je zonder ding erachter. Ik zie jou. Dit cadeau is voor jou.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op l. Dat zit niet in 't kofschip.
+T | t | Aan het eind hoor je een t
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is de stam plus t.
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is stam plus t.
 T | t | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
@@ -290,7 +298,10 @@ T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of t? Maak het woord langer.
 T | t | Nu jij! Ik heb veel ... Het werkwoord is leren. Eindigt het op een t of een d?
 T | t | Nu jij! Ik heb veel geleerd. Het werkwoord is leren. Eindigt het op een t of een d? Denk even na.
+T | t | Nu jij! Is het hoed met d of t? Maak het woord langer. Denk even na.
 T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). Laat leerlingen eerst schatten hoe groot de uitkomst wordt.
+T | t | Onthoud de regel goed. Hoor je een t? Maak het woord dan langer. Je hoort dan vanzelf de letter.
+T | t | Schrijf je hoed met d of t?
 T | t | Schrijf je hoed met een d of een t?
 T | t | Soms twijfel je of je een d of een t moet schrijven aan het eind van een woord.
 T | t | Staat het woord jij achter het werkwoord? Geen t!

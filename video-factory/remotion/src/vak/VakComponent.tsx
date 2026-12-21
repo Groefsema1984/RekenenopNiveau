@@ -12,6 +12,8 @@ import { Splitshuis } from './Splitshuis';
 import { Klok } from './Klok';
 import { Kolom } from './Kolom';
 import { Klanken } from './Klanken';
+import { Staven } from './Staven';
+import { Tabel } from './Tabel';
 
 // quiz = true: de component staat bij een quizvraag en verklapt het antwoord niet (geen getallen/labels)
 export type VakProps<T> = { c: T; s: Scene; les: LesProps; b: number; h: number; quiz?: boolean };
@@ -32,6 +34,8 @@ export const VakComponent: React.FC<VakProps<Component>> = (p) => {
     case 'klok': return <Klok {...p} c={c} />;
     case 'kolom': return <Kolom {...p} c={c} />;
     case 'klanken': return <Klanken {...p} c={c} />;
+    case 'staven': return <Staven {...p} c={c} />;
+    case 'tabel': return <Tabel {...p} c={c} />;
     default: return null;
   }
 };

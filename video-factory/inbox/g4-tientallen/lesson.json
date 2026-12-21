@@ -1,0 +1,115 @@
+{
+ "slug": "g4-tientallen",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Tientallen en eenheden",
+ "leerdoel": "Je leert getallen tot honderd maken met tientallen en eenheden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je getallen tot honderd.",
+   "kop": "Tientallen en eenheden",
+   "tekst": "Getallen tot honderd"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk. Dit is een staaf. Er zitten tien blokjes in. Dat is een tiental.",
+   "kop": "Een tiental",
+   "tekst": "Een staaf = 10 blokjes = 1 tiental",
+   "component": {
+    "type": "staven",
+    "tientallen": 1,
+    "eenheden": 0
+   }
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Dit is een los blokje. Een los blokje is een eenheid.",
+   "kop": "Een eenheid",
+   "tekst": "Een los blokje = 1 eenheid",
+   "component": {
+    "type": "staven",
+    "tientallen": 0,
+    "eenheden": 1
+   }
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk nu goed. Drie staven en vier losse blokjes. Drie tientallen is dertig. Vier eenheden is vier. Samen is dat vierendertig.",
+   "kop": "Samen een getal",
+   "tekst": "3 staven en 4 blokjes = 34",
+   "component": {
+    "type": "staven",
+    "tientallen": 3,
+    "eenheden": 4,
+    "getal": true
+   }
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Zo schrijf je het getal. De drie staat bij de T. De vier staat bij de E.",
+   "kop": "Zo schrijf je het",
+   "tekst": "Eerst de tientallen, dan de eenheden.",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "T",
+     "E"
+    ],
+    "rijen": [
+     "34"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let op! Je zegt eerst vier. Toch schrijf je eerst de drie.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Je schrijft 43.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Je schrijft 34.",
+    "soort": "goed"
+   }
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Vijf staven en twee losse blokjes. Welk getal is dat? Denk even na.",
+   "vraag": "5 staven en 2 losse blokjes. Welk getal is dat?",
+   "opties": [
+    "25",
+    "50",
+    "52",
+    "70"
+   ],
+   "antwoord": "52",
+   "antwoord_stem": "Tweeënvijftig! Vijf tientallen en twee eenheden.",
+   "component": {
+    "type": "staven",
+    "tientallen": 5,
+    "eenheden": 2
+   }
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit onthoud je goed. Een staaf is een tiental. Een los blokje is een eenheid. Schrijf eerst de tientallen op.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een staaf is een tiental",
+    "Een los blokje is een eenheid",
+    "Schrijf eerst de tientallen op"
+   ]
+  }
+ ]
+}

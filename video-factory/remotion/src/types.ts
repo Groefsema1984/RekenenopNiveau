@@ -4,6 +4,8 @@ import type { Vak } from './brand';
 export type Component =
   | { type: 'groepjes'; groepen: number[]; weg?: number; label?: string }
   | { type: 'splitshuis'; dak: string; links: string; rechts: string }
+  | { type: 'tabel'; kop: string[]; kolommen: string[][]; pijlen?: string[] }
+  | { type: 'staven'; tientallen: number; eenheden: number; getal?: boolean }
   | { type: 'klanken'; klanken: string[]; markeer?: number; plak?: boolean }
   | { type: 'kolom'; kolommen: string[]; rijen: string[]; teken?: string; uitkomst?: string; onthouden?: string[] }
   | { type: 'klok'; uur: number; minuut: number; van_uur?: number; van_minuut?: number; digitaal?: boolean }

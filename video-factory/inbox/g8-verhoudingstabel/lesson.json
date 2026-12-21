@@ -1,0 +1,156 @@
+{
+ "slug": "g8-verhoudingstabel",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "De verhoudingstabel",
+ "leerdoel": "Je leert met een verhoudingstabel rekenen: wat je boven doet, doe je ook onder.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je rekenen met de verhoudingstabel.",
+   "kop": "De verhoudingstabel",
+   "tekst": "Wat je boven doet, doe je onder"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Drie pakken sap kosten zes euro. Wat kosten vijf pakken? Dat zet je in een tabel. Boven staan de pakken, onder staan de euro's.",
+   "kop": "Zet het in een tabel",
+   "tekst": "3 pakken kosten 6 euro. Wat kosten 5 pakken?",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "pakken",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "3",
+      "6"
+     ],
+     [
+      "5",
+      "?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Eerst reken je uit wat één pak kost. Je deelt boven door drie. Dan deel je onder ook door drie. Eén pak kost twee euro.",
+   "kop": "Eerst naar 1",
+   "tekst": "Boven en onder gedeeld door 3",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "pakken",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "3",
+      "6"
+     ],
+     [
+      "1",
+      "2"
+     ]
+    ],
+    "pijlen": [
+     ": 3"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Dan doe je boven keer vijf. Onder doe je ook keer vijf. Vijf pakken kosten dus tien euro. Zo blijft de verhouding gelijk.",
+   "kop": "Dan naar 5",
+   "tekst": "Boven en onder keer 5",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "pakken",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "3",
+      "6"
+     ],
+     [
+      "1",
+      "2"
+     ],
+     [
+      "5",
+      "10"
+     ]
+    ],
+    "pijlen": [
+     ": 3",
+     "× 5"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is boven en onder iets anders doen. Dan klopt de verhouding niet meer. Wat je boven doet, doe je onder ook.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Boven × 2, onder + 2",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Boven × 2, onder × 2",
+    "soort": "goed"
+   }
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Vier kaartjes kosten twaalf euro. Wat kosten drie kaartjes? Denk even na.",
+   "vraag": "4 kaartjes kosten € 12. Wat kosten 3 kaartjes?",
+   "opties": [
+    "€ 3",
+    "€ 8",
+    "€ 9",
+    "€ 36"
+   ],
+   "antwoord": "€ 9",
+   "antwoord_stem": "Negen euro! Eerst naar één kaartje: twaalf gedeeld door vier is drie. Dan keer drie: dat is negen euro.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "kaartjes",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "4",
+      "12"
+     ],
+     [
+      "3",
+      "?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Dit onthoud je goed. Zet de getallen in een verhoudingstabel. Reken vaak eerst naar één. Wat je boven doet, doe je onder ook.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Zet de getallen in een tabel",
+    "Reken vaak eerst naar 1",
+    "Wat je boven doet, doe je onder ook"
+   ]
+  }
+ ]
+}
