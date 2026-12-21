@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '3ad6f31f1b';
+const BOUW = '390c3ed2e9';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7862,7 +7862,7 @@ SCHERMEN.docentStem=function(){
  * - √ zet meteen een haakje open, net als op een Casio: √(9 + 16) = 5.
  * - Voorrang: haakjes, dan macht en wortel, dan × en :, dan + en −. Rekenen van links naar rechts.
  * - 2π en 3(4 + 1) betekenen keer, en dat gaat voor × en : (8 : 2(2 + 2) = 1, zoals op een Casio). Een open haakje aan het eind wordt vanzelf gesloten.
- * - 15% betekent 15 : 100 (alleen in Rekenen op Niveau, daar is een %-toets).
+ * - % (alleen in Rekenen op Niveau): 200 × 15% = 30, 200 + 15% = 230 en 200 − 15% = 170.
  * - Twee komma's in één getal, delen door 0 en de wortel van een negatief getal geven "Fout".
  * Test: node tools/pabo-rekenmachinetest.js */
 (function (W) {
@@ -7917,7 +7917,11 @@ SCHERMEN.docentStem=function(){
     }
     function som() {
       let v = term();
-      while (kijk() === '+' || kijk() === '-') { const o = neem(), w = term(); v = o === '+' ? v + w : v - w; }
+      while (kijk() === '+' || kijk() === '-') {
+        const o = neem(), b = i; let w = term();
+        if (/^[0-9.]+%$/.test(s.slice(b, i))) w = v * w;   // 200 + 15% = 200 + 30 = 230, zoals op een rekenmachine
+        v = o === '+' ? v + w : v - w;
+      }
       return v;
     }
     if (!s) throw new Error('leeg');
@@ -7956,6 +7960,7 @@ SCHERMEN.docentStem=function(){
         st.klaar = false; return st;
       }
       if (k === '=') {
+        st.t = st.t.replace(/[+−×:÷^]+$/, '');   // 5 + = rekent gewoon 5 uit
         if (!st.t) return st;
         try { st.ans = berekenen(st.t, st.ans); st.t = 'A'; st.klaar = true; } catch (e) { st.t = 'Fout'; st.klaar = false; }
         return st;
