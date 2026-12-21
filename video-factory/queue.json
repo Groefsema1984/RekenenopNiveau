@@ -7,7 +7,7 @@
    "bijgewerkt": "2026-12-21T17:34"
   },
   "g3-erbij-eraf": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-21T18:31"
   },
@@ -37,7 +37,7 @@
    "bijgewerkt": "2026-12-21T14:49"
   },
   "g4-klok": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-21T18:33"
   },
@@ -52,7 +52,7 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "g5-kwartier": {
-   "status": "rendered",
+   "status": "keuring",
    "notitie": "lengte 125 s valt buiten 80-125 s voor groep 5",
    "bijgewerkt": "2026-12-21T18:35"
   },
@@ -133,17 +133,17 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t3-zin": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "lengte 92 s valt buiten 55-90 s voor groep 3",
    "bijgewerkt": "2026-12-21T17:28"
   },
   "t4-d-of-t": {
-   "status": "taal",
+   "status": "approved",
    "notitie": "7 taalmeldingen: T \"t\"; MORFOLOGIK_RULE_NL_NL \"hont\"; MORFOLOGIK_RULE_NL_NL \"hont\"; T \"t\"",
    "bijgewerkt": "2026-12-21T18:36"
   },
   "t4-ei-ij": {
-   "status": "taal",
+   "status": "approved",
    "notitie": "2 taalmeldingen: EEN_LELIJKE_MEISJE \"korte\"; EEN_LELIJKE_MEISJE \"korte\"",
    "bijgewerkt": "2026-12-21T18:36"
   },
