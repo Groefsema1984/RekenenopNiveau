@@ -137,7 +137,7 @@ export function ouderHandler(deps) {
     if (d.actie === 'cadeau_ophalen') return cadeauOphalen(deps, req, d);
     if (d.actie === 'cadeau_herroepen') return cadeauHerroepen(deps, req, d);
     // Pabo op Niveau: een student koopt een licentie zonder account en controleert de code in de oefensite
-    if (d.actie === 'pabo_info') return { bedrag: PABO.bedrag, maanden: PABO.maanden, apparaten: PABO.apparaten, voorwaarden: PABO.voorwaarden };
+    if (d.actie === 'pabo_info') return paboInfo(deps, req, d);
     if (d.actie === 'pabo_kopen') return paboKopen(deps, req, d, terugSite(req, deps.cfg));
     if (d.actie === 'pabo_ophalen') return paboOphalen(deps, req, d);
     if (d.actie === 'pabo_controleren') return paboControleren(deps, req, d);
@@ -169,6 +169,8 @@ export function ouderHandler(deps) {
       case 'beheer_democode':     return beheerDemocode(deps, wie, d);
       case 'beheer_democodes':    return beheerDemocodes(deps, wie);
       case 'beheer_statistiek':   return beheerStatistiek(deps, wie, d);
+      case 'beheer_pabo_acties':  return beheerPaboActies(deps, wie);
+      case 'beheer_pabo_actie':   return beheerPaboActie(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -328,6 +330,47 @@ function demoStap(aangemaakt, gebruikt, nu) {
   if (dag < 7) return { dag, tekst: `Opvolgen op dag 7 (over ${7 - dag} ${7 - dag === 1 ? 'dag' : 'dagen'})` };
   if (dag < 21) return { dag, tekst: gebruikt ? 'Dag 7: vragen na het rondkijken' : 'Dag 7: herinnering, code nog niet gebruikt' };
   return { dag, tekst: 'Dag 21: afspraak voorstellen' };
+}
+// beheer: per actiecode hoeveel toegangen er betaald zijn en wat de vereniging per kwartaal krijgt (Sander 21-12)
+const kwartaal = t => { const d = new Date(t); return d.getUTCFullYear() + '-K' + (Math.floor(d.getUTCMonth() / 3) + 1); };
+async function beheerPaboActies(deps, wie) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const acties = await q('select * from prive.pabo_acties order by aangemaakt, code');
+  const verkopen = await q("select actie, betaald_op from prive.pabo_licenties where actie is not null and status = 'betaald'");
+  return { acties: acties.map(a => {
+    const eigen = verkopen.filter(v => v.actie === a.code);
+    const perKwartaal = {};
+    for (const v of eigen) perKwartaal[kwartaal(v.betaald_op)] = (perKwartaal[kwartaal(v.betaald_op)] || 0) + 1;
+    const kas = Number(a.kas);
+    return { code: a.code, vereniging: a.vereniging, bedrag: Number(a.bedrag).toFixed(2), kas: kas.toFixed(2), tot: +new Date(a.tot), actief: a.actief,
+      verkocht: eigen.length, kasTotaal: (eigen.length * kas).toFixed(2),
+      kwartalen: Object.keys(perKwartaal).sort().map(k => ({ kwartaal: k, verkocht: perKwartaal[k], kas: (perKwartaal[k] * kas).toFixed(2) })) };
+  }) };
+}
+// beheer: een actiecode toevoegen of aan/uit zetten
+async function beheerPaboActie(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const code = normaliseerActie(d.code);
+  if (code.length < 3) throw new Fout('Een actiecode heeft 3 tot 16 letters of cijfers.');
+  const bestaand = (await q('select * from prive.pabo_acties where code = $1', [code]))[0];
+  if (bestaand && d.vereniging == null) {
+    await q('update prive.pabo_acties set actief = $2 where code = $1', [code, d.actief !== false]);
+    await log(q, null, 'beheer_pabo_actie', { door: wie.id, code, actief: d.actief !== false });
+    return beheerPaboActies(deps, wie);
+  }
+  if (bestaand) throw new Fout('Deze actiecode bestaat al.');
+  const vereniging = String(d.vereniging || '').trim().slice(0, 60);
+  if (vereniging.length < 2 || /[<>"&]/.test(vereniging)) throw new Fout('Vul de naam van de vereniging in (zonder < > " of &).');
+  const bedrag = Number(d.bedrag), kas = Number(d.kas || 0);
+  if (!(bedrag > 0 && bedrag <= Number(PABO.bedrag))) throw new Fout('De ledenprijs moet tussen 0 en de gewone prijs liggen.');
+  if (!(kas >= 0 && kas < bedrag)) throw new Fout('De kasbijdrage moet lager zijn dan de ledenprijs.');
+  const tot = new Date(d.tot || '');
+  if (isNaN(+tot) || +tot <= +deps.nu()) throw new Fout('Kies een einddatum in de toekomst.');
+  await q('insert into prive.pabo_acties(code, vereniging, bedrag, kas, tot) values ($1,$2,$3,$4,$5)', [code, vereniging, bedrag.toFixed(2), kas.toFixed(2), tot.toISOString()]);
+  await log(q, null, 'beheer_pabo_actie', { door: wie.id, code, nieuw: true });
+  return beheerPaboActies(deps, wie);
 }
 async function beheerCodes(deps, wie, d) {
   const q = deps.db.q;
@@ -851,18 +894,43 @@ async function cadeauVerwerken(deps, p) {
 // Zelfde opzet als het cadeau: geen account, een geheim in de browser van de koper, na het betalen een code.
 // De code leiden we af uit het nummer van de licentie met een geheime sleutel; leesbaar bewaren hoeft niet.
 async function pabocode(deps, id) { return pabocodeUit(await hmac(deps.cfg.emailSleutel, 'pabo:' + id)); }
+// actiecode van een studievereniging (Sander 21-12): ledenprijs i.p.v. de gewone prijs. Hoofdletters, cijfers, 3-16 tekens.
+const normaliseerActie = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+async function paboActie(q, deps, code) {
+  const c = normaliseerActie(code);
+  if (c.length < 3) return null;
+  const a = (await q('select * from prive.pabo_acties where code = $1 and actief and tot > $2', [c, deps.nu().toISOString()]))[0];
+  return a || null;
+}
+async function paboInfo(deps, req, d) {
+  const uit = { bedrag: PABO.bedrag, maanden: PABO.maanden, apparaten: PABO.apparaten, voorwaarden: PABO.voorwaarden };
+  if (d.actie_code != null && d.actie_code !== '') {
+    await remVol(deps.db.q, 'paboactie:' + ip(req), 30, 60);
+    const a = await paboActie(deps.db.q, deps, d.actie_code);
+    if (a) uit.actie = { code: a.code, vereniging: a.vereniging, bedrag: Number(a.bedrag).toFixed(2) };
+    else { await noteer(deps.db.q, 'paboactie:' + ip(req)); uit.actie = null; }
+  }
+  return uit;
+}
 async function paboKopen(deps, req, d, site = deps.cfg.site) {
   const q = deps.db.q;
   if (d.akkoord !== PABO.voorwaarden) throw new Fout('Ga eerst akkoord met de voorwaarden.');
   if (d.afstand !== true) throw new Fout('Geef aan dat je direct wilt beginnen en daarom afziet van de bedenktijd.');
   await rem(q, 'pabo:' + ip(req), 10, 60);
   await rem(q, 'pabo:alle', 300, 60);
+  // met een geldige actiecode de ledenprijs; een onbekende of verlopen code wordt geweigerd (de student ziet dan waarom)
+  let actie = null;
+  if (d.actie_code != null && d.actie_code !== '') {
+    actie = await paboActie(q, deps, d.actie_code);
+    if (!actie) throw new Fout('Deze actiecode kennen we niet of hij is verlopen.');
+  }
+  const bedrag = actie ? Number(actie.bedrag).toFixed(2) : PABO.bedrag;
   const geheim = nieuwToken(deps.rnd), gh = await sha256(geheim);
-  const rij = (await q('insert into prive.pabo_licenties(koper_hash, code_hash, bedrag) values ($1, $2, $3) returning id', [gh, 'tijdelijk-' + gh, PABO.bedrag]))[0];
+  const rij = (await q('insert into prive.pabo_licenties(koper_hash, code_hash, bedrag, actie) values ($1, $2, $3, $4) returning id', [gh, 'tijdelijk-' + gh, bedrag, actie ? actie.code : null]))[0];
   await q('update prive.pabo_licenties set code_hash = $2 where id = $1', [rij.id, await sha256(normaliseerPabocode(await pabocode(deps, rij.id)))]);
   const betaling = await deps.mollie.maakBetaling({
-    amount: { currency: 'EUR', value: PABO.bedrag },
-    description: PABO.naam,
+    amount: { currency: 'EUR', value: bedrag },
+    description: PABO.naam + (actie ? ' (ledenprijs ' + actie.vereniging + ')' : ''),
     method: 'ideal', sequenceType: 'oneoff',
     redirectUrl: site + '/pabo/?betaling=terug',
     webhookUrl: deps.cfg.webhookUrl,
