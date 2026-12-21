@@ -95,6 +95,6 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add video-factory/inbox video-factory/queue.json
+          git add video-factory/inbox video-factory/queue.json video-factory/kosten.json 2>/dev/null || git add video-factory/inbox video-factory/queue.json
           git commit -q -m "Video nacht: lessen en wachtrij bijgewerkt" || { echo "niets nieuw"; exit 0; }
           for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

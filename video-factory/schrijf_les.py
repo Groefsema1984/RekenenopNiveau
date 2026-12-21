@@ -31,6 +31,38 @@ URL = 'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateConte
 LIJST = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200'
 UIT: set[str] = set()   # modellen waarvan de gratis daglimiet op is
 _MODELLEN: dict[str, list[str]] = {}
+KOSTEN = VF / 'kosten.json'   # betaald niveau (Sander 21-12): kosten bijhouden, stoppen bij het budget
+HUIDIG = {'slug': '-'}
+
+
+def prijs(model: str) -> tuple[float, float]:
+    """USD per 1M tokens (in, uit incl. denken), Google-prijslijst 21-12. Onbekend model: voorzichtig hoog rekenen."""
+    na_2026 = time.strftime('%Y') >= '2027'
+    if 'flash' in model and 'lite' not in model:
+        return (1.50, 7.50) if na_2026 else (0.75, 3.75)
+    return (2.50, 15.0)
+
+
+def lees_kosten() -> dict:
+    if KOSTEN.exists():
+        return json.loads(KOSTEN.read_text())
+    return {'budget_usd': 25.0, 'totaal_usd': 0.0, 'vragen': 0, 'tokens_in': 0, 'tokens_uit': 0, 'per_les': {}}
+
+
+def tel_kosten(model: str, j: dict) -> None:
+    u = j.get('usageMetadata', {})
+    t_in = u.get('promptTokenCount', 0)
+    t_uit = u.get('candidatesTokenCount', 0) + u.get('thoughtsTokenCount', 0)
+    pi, pu = prijs(model)
+    usd = t_in / 1e6 * pi + t_uit / 1e6 * pu
+    k = lees_kosten()
+    k['totaal_usd'] = round(k['totaal_usd'] + usd, 4)
+    k['vragen'] += 1
+    k['tokens_in'] += t_in
+    k['tokens_uit'] += t_uit
+    k['per_les'][HUIDIG['slug']] = round(k['per_les'].get(HUIDIG['slug'], 0) + usd, 4)
+    KOSTEN.write_text(json.dumps(k, indent=1, ensure_ascii=False) + '\n')
+    print(f'  {model}: {t_in} in / {t_uit} uit = ${usd:.3f} (totaal ${k["totaal_usd"]:.2f} van ${k["budget_usd"]:.0f})', flush=True)
 
 
 def _get(url: str, sleutel: str) -> dict:
@@ -73,6 +105,9 @@ def vraag(tekst: str, soort: str = 'schrijf') -> str:
         raise bv.Fout('GEMINI_API_KEY ontbreekt')
     body = {'contents': [{'role': 'user', 'parts': [{'text': tekst}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.4}}
+    k = lees_kosten()
+    if k['totaal_usd'] >= k['budget_usd']:
+        raise bv.Fout(f'budget op: ${k["totaal_usd"]:.2f} van ${k["budget_usd"]:.0f} uitgegeven')
     druk = False
     for model in modellen(sleutel, soort):
         if model in UIT:
@@ -83,6 +118,7 @@ def vraag(tekst: str, soort: str = 'schrijf') -> str:
             try:
                 with urllib.request.urlopen(req, timeout=180) as r:
                     j = json.loads(r.read().decode('utf-8'))
+                tel_kosten(model, j)
                 return ''.join(p.get('text', '') for p in j['candidates'][0]['content']['parts'])
             except urllib.error.HTTPError as e:
                 info = e.read().decode('utf-8', 'replace')
@@ -246,6 +282,7 @@ def main() -> int:
         open_ = open_[:n]
         fouten = 0
         for slug in open_:
+            HUIDIG['slug'] = slug
             try:
                 for keer in range(3):  # bij drukte bij Google: wachten en dezelfde les opnieuw
                     try:
@@ -259,11 +296,15 @@ def main() -> int:
             except bv.Fout as e:
                 fouten += 1
                 print(f'FOUT {slug}: {e}', flush=True)
+                if 'budget op' in str(e):
+                    print('stop: budget bereikt, Sander beslist over meer', flush=True)
+                    break
                 if 'alle gratis' in str(e):
                     print('stop: gratis limiet van vandaag is op, de rest volgt de volgende run', flush=True)
                     break
             time.sleep(8)  # rustig voor het gratis niveau
         return 1 if fouten and fouten == len(open_) else 0
+    HUIDIG['slug'] = sys.argv[1]
     try:
         print(schrijf(sys.argv[1]))
         return 0
