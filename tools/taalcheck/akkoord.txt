@@ -20,6 +20,8 @@ DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik
 DE_ONVERWACHT | de? | Nu jij! Gisteren ... ik naar school. Het werkwoord is fietsen. Schrijf je te of de?
 DUBBEL_WOORD | Rekenen Rekenen | Rekenen Rekenen op Niveau
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
+DUBBEL_WOORD | puntje puntje | Bovenin staat acht. Onderin staat vijf en puntje puntje puntje. Denk even na.
+DUBBEL_WOORD | puntje puntje | Ken je de tafel? Dan weet je ook de deelsom. Kijk naar twaalf gedeeld door drie. Bedenk dan: drie keer puntje puntje puntje is twaalf. Drie keer vier is twaalf.
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,- en je krijgt 35% korting. Sem rekent de nieuwe prijs uit.
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Black Friday krijg je 35% korting. Wat betaal je?
@@ -170,6 +172,9 @@ MORFOLOGIK_RULE_NL_NL | nk | ng en nk
 MORFOLOGIK_RULE_NL_NL | nk | ng of nk
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
+MORFOLOGIK_RULE_NL_NL | oo | De klank oo blijft samen.
+MORFOLOGIK_RULE_NL_NL | oo | Hak niet in letters. Hak in klanken. De klank oo blijft samen.
+MORFOLOGIK_RULE_NL_NL | oo | Je splitst de letters van oo.
 MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 MORFOLOGIK_RULE_NL_NL | plays | he plays · she plays
@@ -203,6 +208,7 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Als laatste de honderdtallen. Drie plus twee plus de één die je onthouden hebt is zes. Schrijf de zes op. Het antwoord is zeshonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig.
+MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Cijferen maakt grote sommen een stuk eenvoudiger.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Veel mensen kochten er een deeltje van. Zo betaalden ze samen de dure schepen.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk naar de eerste twee cijfers: zestien.
