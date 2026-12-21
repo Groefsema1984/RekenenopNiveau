@@ -253,22 +253,22 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n5-stroomkring": {
-   "status": "rendered",
+   "status": "todo",
    "bijgewerkt": "2026-12-20T04:35",
    "notitie": "lengte 72 s valt buiten 80-125 s voor groep 5"
   },
   "n6-voedselketen": {
-   "status": "qa_ok",
+   "status": "approved",
    "bijgewerkt": "2026-12-20T04:37",
    "notitie": ""
   },
   "n7-dag-nacht": {
-   "status": "rendered",
+   "status": "todo",
    "bijgewerkt": "2026-12-20T04:38",
    "notitie": "lengte 71 s valt buiten 80-125 s voor groep 7"
   },
   "n7-hart": {
-   "status": "rendered",
+   "status": "todo",
    "bijgewerkt": "2026-12-20T04:40",
    "notitie": "lengte 72 s valt buiten 80-125 s voor groep 7"
   },
@@ -285,7 +285,7 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs5-eeuwen": {
-   "status": "qa_ok",
+   "status": "todo",
    "bijgewerkt": "2026-12-20T04:48",
    "notitie": ""
   },
@@ -338,7 +338,7 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs8-nepnieuws": {
-   "status": "rendered",
+   "status": "todo",
    "bijgewerkt": "2026-12-20T05:07",
    "notitie": "lengte 73 s valt buiten 80-125 s voor groep 8"
   },

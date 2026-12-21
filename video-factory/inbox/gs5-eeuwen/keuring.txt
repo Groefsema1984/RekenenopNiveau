@@ -1,0 +1,4 @@
+Keuring thread 16 (21-12), NIET GROEN:
+- [blokkerend] De quiz wordt verklapt. Scène 6 behandelt 1820 en geeft "negentiende eeuw" als antwoord, en de quiz vraagt daarna naar hetzelfde jaar 1820. Voorstel: Gebruik in de quiz een ander jaartal, bijvoorbeeld 1453 of 1918.
+- [blokkerend] De stem gaat over eeuwen, maar het beeld toont de tijdvakken (1, 2, 3 "Jagers en boeren, tot 3000 v.Chr." en 8, 9, 10 "Televisie en computer, 1950-nu"). Zo haalt het kind tijdvak en eeuw door elkaar. Voorstel: Toon een tijdlijn met eeuwen (1e eeuw jaar 1-100 ... 21e eeuw) en geen tijdvakken.
+- [klein] De regel "eerste twee cijfers plus één" klopt niet voor ronde jaartallen. 1600 hoort strikt bij de 16e eeuw. In de samenvatting lijkt maar één punt te staan. Voorstel: Gebruik in de les geen rond jaartal, of noem de uitzondering. Check de samenvatting.

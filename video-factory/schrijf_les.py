@@ -40,7 +40,7 @@ def _get(url: str, sleutel: str) -> dict:
 
 
 def modellen(sleutel: str, soort: str = 'schrijf') -> list[str]:
-    """Schrijven: eerst de slimste gratis modellen (Pro), dan Flash. Keuren: Flash. Nooit 'lite' (te zwak voor lesinhoud)."""
+    """Flash eerst (Pro heeft op het gratis niveau meestal geen tegoed; VF_PRO_EERST=1 zet Pro voorop). Nooit 'lite' (te zwak voor lesinhoud)."""
     if soort not in _MODELLEN:
         namen: list[str] = []
         try:
@@ -53,7 +53,7 @@ def modellen(sleutel: str, soort: str = 'schrijf') -> list[str]:
             print(f'  modellenlijst niet op te halen: {e}', flush=True)
         def rang(n: str):
             versie = re.findall(r'(\d+(?:\.\d+)?)', n)
-            pro_eerst = ('pro' not in n) if soort == 'schrijf' else ('pro' in n)
+            pro_eerst = ('pro' not in n) if soort == 'schrijf' and os.environ.get('VF_PRO_EERST') else ('pro' in n)
             return (pro_eerst, -float(versie[0]) if versie else 0, 'preview' in n, n)
         namen = sorted(set(namen), key=rang)
         if soort == 'keur':
@@ -63,12 +63,17 @@ def modellen(sleutel: str, soort: str = 'schrijf') -> list[str]:
     return _MODELLEN[soort]
 
 
+class Druk(bv.Fout):
+    """Google is tijdelijk overbelast; later opnieuw proberen."""
+
+
 def vraag(tekst: str, soort: str = 'schrijf') -> str:
     sleutel = os.environ.get('GEMINI_API_KEY')
     if not sleutel:
         raise bv.Fout('GEMINI_API_KEY ontbreekt')
     body = {'contents': [{'role': 'user', 'parts': [{'text': tekst}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.4}}
+    druk = False
     for model in modellen(sleutel, soort):
         if model in UIT:
             continue
@@ -99,7 +104,9 @@ def vraag(tekst: str, soort: str = 'schrijf') -> str:
             except (urllib.error.URLError, TimeoutError, KeyError, IndexError):
                 time.sleep(10)
         else:
-            UIT.add(model)  # 5x mislukt: dit model voor nu overslaan
+            druk = True  # 5x drukte: dit model nu overslaan, maar niet voor de hele run uitzetten
+    if druk:
+        raise Druk('Gemini is nu te druk (503)')
     raise bv.Fout('alle gratis Gemini-modellen zitten aan hun limiet')
 
 
@@ -211,6 +218,10 @@ def schrijf(slug: str) -> str:
             (d / 'lesson.json').write_text(json.dumps(json.loads(les.model_dump_json(exclude_none=True)), ensure_ascii=False, indent=1) + '\n', 'utf-8')
             poging.unlink(missing_ok=True)
             return f'les {slug}: {len(les.scenes)} scènes, {totaal} tekens stem (ronde {ronde + 1})'
+        except bv.Fout:  # limiet of drukte bij de keurmeester: niet als inhoudsfout terugsturen
+            if ruw.lstrip().startswith('{'):
+                poging.write_text(ruw, 'utf-8')
+            raise
         except Exception as e:  # terug naar Gemini met de fout én de vorige versie, zodat hij gericht verbetert
             fout = str(e)[:1500]
             if ruw.lstrip().startswith('{'):
@@ -236,7 +247,15 @@ def main() -> int:
         fouten = 0
         for slug in open_:
             try:
-                print(schrijf(slug), flush=True)
+                for keer in range(3):  # bij drukte bij Google: wachten en dezelfde les opnieuw
+                    try:
+                        print(schrijf(slug), flush=True)
+                        break
+                    except Druk:
+                        if keer == 2:
+                            raise
+                        print(f'  {slug}: Gemini te druk, 5 minuten wachten', flush=True)
+                        time.sleep(300)
             except bv.Fout as e:
                 fouten += 1
                 print(f'FOUT {slug}: {e}', flush=True)

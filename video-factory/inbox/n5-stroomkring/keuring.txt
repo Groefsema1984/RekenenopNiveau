@@ -1,0 +1,4 @@
+Keuring thread 16 (21-12), NIET GROEN:
+- [middel] Korter dan de norm voor groep 5 (80-125 s). Voorstel: Voeg een voorbeeld toe, bijvoorbeeld een kapot lampje of een batterij die verkeerd zit.
+- [middel] Bij "Open schakelaar" en "Dichte schakelaar" toont het beeld geen stroomkring, alleen een tekstkaart. Het kind ziet het gat in de kring niet. Bij "De onderdelen" noemt de stem 4 onderdelen, maar in beeld zijn er 3 te zien (de schakelaar ontbreekt of komt laat). Voorstel: Teken de kring met de schakelaar open en dicht, met een lampje dat uit en aan is. Laat alle 4 onderdelen zien terwijl de stem ze noemt.
+- [klein] De cirkel is nu rond klopt niet: een kring hoeft geen cirkel te zijn. Voorstel: De kring is nu gesloten.

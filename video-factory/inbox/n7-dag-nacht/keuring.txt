@@ -1,0 +1,4 @@
+Keuring thread 16 (21-12), NIET GROEN:
+- [blokkerend] De stem zegt "Links zie je de zon. Rechts zie je de aarde." Het beeld toont een platte wereldkaart, zonder zon en zonder bol. Licht- en donkerkant zijn nergens te zien. Voorstel: Laat een zon links zien en een aardbol rechts, met een lichte en een donkere helft en Nederland als stip die meedraait.
+- [middel] De quiz vraagt naar 24 uur, maar de uitleg noemt dat nergens. Daarmee toetst de quiz iets dat niet is uitgelegd. Ook korter dan 80 s. Voorstel: Noem in de uitleg dat één draaiing een dag en een nacht duurt. Vraag in de quiz iets wat uit de les volgt, bijvoorbeeld: "Waar is het nacht?"
+- [klein] De zon staat stil klopt in het algemeen niet. Voorstel: De zon draait niet om de aarde.
