@@ -1,3 +1,4 @@
 - [Middel] queue.json: "lengte 78 s valt buiten 80-125 s voor groep 8" -> Te kort.
 - [Middel] scène 2-7, beeld: "geen component of plaatje" -> Les over de verhoudingstabel zonder tabel in beeld (stem: "wat je boven in de tabel doet"). Tabel tonen.
 - [Klein] lesson.json: "leerdoel ontbreekt" -> Leerdoel invullen.
+- (middel) De film duurt 146 s, maximaal 125 s voor deze groep. Maak de stem korter.

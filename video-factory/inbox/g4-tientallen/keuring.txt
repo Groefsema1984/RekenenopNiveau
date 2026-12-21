@@ -1,2 +1,3 @@
 - [Middel] scène 2 + 4, stem vs beeld: "Dit is een staaf. / Kijk naar deze staven en blokjes." -> In beeld staan een rij van 10 bolletjes (scène 2) en alleen tekstvakjes (scène 4). Er zijn geen staven. Teken 3 staven en 4 blokjes, of pas de stem aan.
 - [Klein] scène 1: "(geen ondertitel)" -> Mag zo.
+- (middel) De film duurt 104 s, maximaal 90 s voor deze groep. Maak de stem korter.
