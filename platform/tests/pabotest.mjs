@@ -92,7 +92,50 @@ const p3 = Object.values(M.betalingen).at(-1); M.betalingen[p3.id].status = 'can
 gelijk((await ouder(null, { actie: 'pabo_ophalen', geheim: r3.geheim })).status, 'mislukt', 'geannuleerde betaling: mislukt, geen code');
 // geen persoonsgegevens: alleen deze kolommen
 gelijk((await q("select column_name from information_schema.columns where table_schema = 'prive' and table_name = 'pabo_licenties' order by ordinal_position")).map(x => x.column_name),
-  ['id', 'koper_hash', 'code_hash', 'mollie_id', 'bedrag', 'status', 'aangemaakt', 'betaald_op', 'loopt_tot', 'apparaten'], 'tabel heeft geen naam, e-mail of andere persoonsgegevens');
+  ['id', 'koper_hash', 'code_hash', 'mollie_id', 'bedrag', 'status', 'aangemaakt', 'betaald_op', 'loopt_tot', 'apparaten', 'actie'], 'tabel heeft geen naam, e-mail of andere persoonsgegevens');
+
+// ---------- actiecodes studieverenigingen (Sander 21-12): ledenprijs €39, €5 per toegang naar de kas ----------
+r = await ouder(null, { actie: 'pabo_info', actie_code: ' pablo ' }, '10.0.6.1');
+gelijk([r.bedrag, r.actie && r.actie.code, r.actie && r.actie.bedrag], ['49.00', 'PABLO', '39.00'], 'pabo_info met actiecode: gewone prijs €49 en ledenprijs €39 (spaties en kleine letters mogen)');
+r = await ouder(null, { actie: 'pabo_info', actie_code: 'BESTAATNIET' }, '10.0.6.1');
+gelijk(r.actie, null, 'onbekende actiecode: geen ledenprijs');
+r = await ouder(null, { actie: 'pabo_kopen', akkoord: PABO.voorwaarden, afstand: true, actie_code: 'BESTAATNIET' }, '10.0.6.2');
+gelijk(r.http, 400, 'kopen met onbekende actiecode: geweigerd, geen betaling van €49 zonder dat de student het weet');
+const voorActie = Object.keys(M.betalingen).length;
+r = await ouder(null, { actie: 'pabo_kopen', akkoord: PABO.voorwaarden, afstand: true, actie_code: 'pablo', bedrag: '1.00' }, '10.0.6.3');
+const pa = Object.values(M.betalingen).at(-1);
+ok(Object.keys(M.betalingen).length === voorActie + 1, 'kopen met actiecode: één betaling');
+gelijk([pa.amount.value, /ledenprijs S\.V\. Pablo/.test(pa.description)], ['39.00', true], 'betaling van €39 met de vereniging in de omschrijving (bedrag uit verzoek genegeerd)');
+Object.assign(M.betalingen[pa.id], { status: 'paid', paidAt: NU.toISOString() }); await hook(pa.id);
+o = await ouder(null, { actie: 'pabo_ophalen', geheim: r.geheim }, '10.0.6.3');
+gelijk([o.status, o.bedrag, isPabocode(o.code)], ['betaald', '39.00', true], 'ledenprijs betaald: gewone licentiecode');
+ok((await controle(o.code, APP(1), '10.0.6.4')).geldig, 'licentie met ledenprijs werkt zoals een gewone');
+// verlopen of uitgezette code werkt niet meer
+await q("update prive.pabo_acties set actief = false where code = 'EMILE'");
+gelijk((await ouder(null, { actie: 'pabo_info', actie_code: 'EMILE' }, '10.0.6.5')).actie, null, 'uitgezette actiecode: geen ledenprijs');
+NU = new Date('2027-09-01T12:00:00Z');
+gelijk((await ouder(null, { actie: 'pabo_info', actie_code: 'PABLO' }, '10.0.6.6')).actie, null, 'na 31-8-2027: actiecode verlopen');
+NU = new Date('2026-12-16T12:00:00Z');
+// beheer: telling per code en kasbijdrage per kwartaal
+const S = (await q("insert into auth.users(email) values ('beheer@voorbeeld.nl') returning id"))[0].id;
+await q('insert into public.beheerders(user_id) values ($1)', [S]);
+tokens.b1 = { id: S, aal: 'aal1' }; tokens.b2 = { id: S, aal: 'aal2' };
+ok(!(await ouder('b1', { actie: 'beheer_pabo_acties' })).acties, 'zonder tweestapsverificatie geen overzicht');
+r = await ouder('b2', { actie: 'beheer_pabo_acties' });
+const pablo = (r.acties || []).find(a => a.code === 'PABLO');
+gelijk([r.acties && r.acties.length, pablo && pablo.verkocht, pablo && pablo.kasTotaal, pablo && JSON.stringify(pablo.kwartalen)], [11, 1, '5.00', JSON.stringify([{ kwartaal: '2026-K4', verkocht: 1, kas: '5.00' }])], 'beheer: 11 verenigingen, PABLO 1 verkocht = €5 voor de kas in 2026-K4');
+// teruggeboekt telt niet mee voor de kas
+Object.assign(M.betalingen[pa.id], { amountChargedBack: { value: '39.00', currency: 'EUR' } }); await hook(pa.id);
+r = await ouder('b2', { actie: 'beheer_pabo_acties' });
+gelijk(r.acties.find(a => a.code === 'PABLO').verkocht, 0, 'teruggeboekte aankoop telt niet mee voor de kas');
+r = await ouder('b2', { actie: 'beheer_pabo_actie', code: 'test1', vereniging: 'Testvereniging', bedrag: '39', kas: '5', tot: '2027-06-30T21:59:59Z' });
+ok(r.acties && r.acties.some(a => a.code === 'TEST1' && a.bedrag === '39.00'), 'beheer: nieuwe actiecode toevoegen');
+gelijk((await ouder('b2', { actie: 'beheer_pabo_actie', code: 'TEST2', vereniging: 'X Y', bedrag: '60', kas: '5', tot: '2027-06-30' })).http, 400, 'ledenprijs boven de gewone prijs: geweigerd');
+gelijk((await ouder('b2', { actie: 'beheer_pabo_actie', code: 'TEST3', vereniging: 'X Y', bedrag: '39', kas: '40', tot: '2027-06-30' })).http, 400, 'kasbijdrage hoger dan de ledenprijs: geweigerd');
+r = await ouder('b2', { actie: 'beheer_pabo_actie', code: 'TEST1', actief: false });
+gelijk(r.acties.find(a => a.code === 'TEST1').actief, false, 'beheer: actiecode uitzetten');
+gelijk((await q("select column_name from information_schema.columns where table_schema = 'prive' and table_name = 'pabo_acties' order by ordinal_position")).map(x => x.column_name),
+  ['code', 'vereniging', 'bedrag', 'kas', 'tot', 'actief', 'aangemaakt'], 'actiecodes: alleen code, vereniging, bedragen en data, geen gegevens van leden');
 gelijk(PABO.bedrag, '49.00', 'prijs €49 (Sander 16-12)');
 
 console.log(`\nPabo-licentie: ${goed} goed, ${fouten} fout.`);
