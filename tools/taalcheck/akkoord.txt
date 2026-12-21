@@ -2,9 +2,12 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
 AN | an | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
+AN | an | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat spreekt makkelijker. Luister:
 AN | an | Begint het woord met een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
 AN | an | Een veelgemaakte fout is altijd a zeggen. Begint het woord met de klank van een klinker, zoals bij apple en egg? Dan wordt het an.
 AN | an | Een veelgemaakte fout is altijd a zeggen. Begint het woord met een klinker, zoals a, e, i, o of u? Dan wordt het an.
+AN | an | Het Engelse woord voor olifant begint met de klank van een klinker. Daarom zeg je an.
+AN | an | Hoi! Vandaag leer je wanneer je in het Engels a of an zegt.
 AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woordje an gebruikt.
 AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
 BETEKENT_HEEFT | is vindt | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
@@ -67,6 +70,11 @@ MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek, B rekent € 40,- lidmaatschap pl
+MORFOLOGIK_RULE_NL_NL | Vooruittellen | Dit onthoud je goed. Vooruittellen is naar rechts. Terugtellen is naar links.
+MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen doe je naar links.
+MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen doe je naar rechts
+MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen doe je naar rechts.
+MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen naar 13
 MORFOLOGIK_RULE_NL_NL | Yellow | Red. Blue. Yellow.
 MORFOLOGIK_RULE_NL_NL | Zuivelweek | Zuivelweek: yoghurt 2e halve prijs · Geldig t/m zondag · Op = op
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Dacht je de achttiende eeuw bij het jaar achttienhonderdtwintig? Dat is een veelgemaakte fout. Vergeet niet om er één bij op te tellen.
