@@ -1,0 +1,162 @@
+{
+ "slug": "g5-plus-tot-1000",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Plus en min tot 1000",
+ "leerdoel": "Je leert grote plussommen en minsommen tot 1000 handig uitrekenen op de getallenlijn.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je plus en min tot duizend. Grote sommen reken je handig uit in stappen. Zo maak je veel minder snel fouten. Reken je mee?",
+   "kop": "Plus en min tot 1000",
+   "tekst": "Handig rekenen in stappen tot 1000.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Je begint met een grote plussom. Reken tweehonderdvijfenveertig plus honderddertig uit. Splits het tweede getal in honderd en dertig.",
+   "kop": "Plus tot 1000",
+   "tekst": "245 + 130",
+   "component": {
+    "type": "splitshuis",
+    "dak": "130",
+    "links": "100",
+    "rechts": "30"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Je begint bij tweehonderdvijfenveertig. Eerst de honderd erbij. Kijk naar de getallenlijn. Een sprong van honderd brengt je bij driehonderdvijfenveertig.",
+   "kop": "Stap 1: Honderdtallen",
+   "punten": [
+    "Start bij 245",
+    "Spring 100 vooruit",
+    "Je komt op 345"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 200.0,
+    "tot": 400.0,
+    "stap": 50.0,
+    "markeer": [
+     245.0,
+     345.0
+    ],
+    "sprong": [
+     245.0,
+     345.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Dan de dertig erbij. Je springt nu dertig verder vanaf driehonderdvijfenveertig. Zo kom je uit op driehonderdvijfenzeventig.",
+   "kop": "Stap 2: Tientallen",
+   "punten": [
+    "Start bij 345",
+    "Spring 30 vooruit",
+    "Je komt op 375"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 300.0,
+    "tot": 400.0,
+    "stap": 25.0,
+    "markeer": [
+     345.0,
+     375.0
+    ],
+    "sprong": [
+     345.0,
+     375.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Dus tweehonderdvijfenveertig plus honderddertig is driehonderdvijfenzeventig. Je telt eerst de honderdtallen op en daarna de tientallen.",
+   "kop": "De uitkomst",
+   "tekst": "245 + 130 = 375",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "245 + 100 = 345",
+     "345 + 30 = 375"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op de waarde van elk cijfer. Tel geen drie op als er dertig staat. De drie staat voor drie tientallen.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "3 erbij tellen in plaats van 30.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "30 erbij tellen, want het zijn tienen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Bij min werkt het net zo, maar dan spring je terug. Kijk naar de sprong naar links op de getallenlijn. Vierhonderdtachtig min tweehonderd is tweehonderdtachtig.",
+   "kop": "Min tot 1000",
+   "tekst": "480 − 200 = 280",
+   "component": {
+    "type": "getallenlijn",
+    "van": 200.0,
+    "tot": 500.0,
+    "stap": 50.0,
+    "markeer": [
+     280.0,
+     480.0
+    ],
+    "sprong": [
+     480.0,
+     280.0
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Vijfhonderdzestig min tweehonderd. Waar kom je dan uit? Denk even na.",
+   "vraag": "560 − 200 = ?",
+   "opties": [
+    "260",
+    "360",
+    "460"
+   ],
+   "antwoord": "360",
+   "antwoord_stem": "Driehonderdzestig! Je springt tweehonderd terug. Vijfhonderd min tweehonderd is driehonderd. De zestig blijft gelijk.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze stappen goed. Splits het tweede getal in honderden en tienen. Bij plus spring je vooruit. Bij min spring je terug. Zo reken je slim tot duizend.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Splits het tweede getal in delen",
+    "Bij plus spring je vooruit",
+    "Bij min spring je terug"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "slug": "g5-delen",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Delen is eerlijk verdelen",
+ "leerdoel": "Je leert dat delen eerlijk verdelen is en het omgekeerde van keer.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je delen. Delen doe je als je iets eerlijk verdeelt. Iedereen krijgt dan precies evenveel. Dat kan met koekjes, maar ook met getallen.",
+   "kop": "Delen is eerlijk verdelen",
+   "tekst": "Leren wat delen betekent",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk maar mee. Stel je voor: je hebt twaalf koekjes gebakken. Die verdeel je eerlijk over drie bordjes. Op elk bordje komen er evenveel koekjes.",
+   "kop": "Eerlijk verdelen",
+   "tekst": "Verdeel 12 koekjes over 3 bordjes",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     4,
+     4
+    ],
+    "label": "3 bordjes"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Tel de koekjes maar. Op elk bordje liggen nu vier koekjes. Hier hoort een deelsom bij. Twaalf gedeeld door drie is vier. Je verdeelt twaalf over drie bordjes.",
+   "kop": "De deelsom",
+   "tekst": "12 : 3 = 4",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     4,
+     4
+    ],
+    "label": "12 : 3 = 4"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Let goed op. Delen moet altijd eerlijk zijn. Vijf, vier en drie koekjes is niet eerlijk verdeeld. Elk bordje moet echt evenveel krijgen. Alleen dan klopt de deelsom.",
+   "links": {
+    "kop": "Niet eerlijk",
+    "tekst": "5, 4 en 3 koekjes",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel eerlijk",
+    "tekst": "Elk bordje 4 koekjes",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Delen is het omgekeerde van keer. Kijk maar naar de getallen. Drie keer vier is twaalf. Dus twaalf gedeeld door drie is vier. Dezelfde getallen horen bij elkaar.",
+   "kop": "Omgekeerde van keer",
+   "tekst": "3 × 4 = 12 hoort bij 12 : 3 = 4",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "3 × 4 = 12",
+     "12 : 3 = 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Ken je de tafel? Dan weet je ook de deelsom. Moet je twaalf delen door drie? Bedenk dan: drie keer wat is twaalf? Drie keer vier is twaalf. Dus twaalf gedeeld door drie is vier.",
+   "kop": "De tafel helpt",
+   "tekst": "3 × ? = 12 geeft 12 : 3 = 4",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "12 : 3 = ?",
+     "3 × 4 = 12",
+     "12 : 3 = 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Twintig gedeeld door vijf. Welke keersom helpt je om dit uit te rekenen? Denk even na.",
+   "vraag": "Welke keersom helpt bij 20 : 5?",
+   "opties": [
+    "5 × 4 = 20",
+    "2 × 10 = 20",
+    "1 × 20 = 20"
+   ],
+   "antwoord": "5 × 4 = 20",
+   "antwoord_stem": "Vijf keer vier is twintig. Die keersom helpt je. Dus twintig gedeeld door vijf is vier.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze regels goed. Delen is eerlijk verdelen. Elk groepje krijgt evenveel. Delen is het omgekeerde van keer. De tafels helpen je bij het delen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Delen is eerlijk verdelen",
+    "Delen is het omgekeerde van keer",
+    "De tafels helpen bij delen"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

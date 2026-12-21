@@ -3,6 +3,7 @@
  "vak": "rekenen",
  "groep": 4,
  "titel": "Plussommen tot 100",
+ "leerdoel": "Je leert plussommen tot 100 handig uitrekenen op de getallenlijn.",
  "scenes": [
   {
    "id": 1,
@@ -15,7 +16,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk naar de som. Vierendertig plus vijfentwintig. Vijfentwintig is twintig en vijf.",
+   "stem": "Vierendertig plus vijfentwintig. We splitsen vijfentwintig in twintig en vijf.",
    "kop": "Som: 34 + 25",
    "tekst": "We splitsen 25 in 20 en 5.",
    "component": {
@@ -49,7 +50,7 @@
   {
    "id": 4,
    "layout": "stappen",
-   "stem": "Je maakt een sprong. Eerst spring je twintig verder. Dan ben je bij vierenvijftig.",
+   "stem": "Eerst spring je twintig verder. Dan ben je bij vierenvijftig.",
    "kop": "Eerst de tientallen",
    "tekst": "Spring 20 verder.",
    "punten": [
@@ -74,7 +75,7 @@
   {
    "id": 5,
    "layout": "stappen",
-   "stem": "Dan nog vijf verder. Dan ben je bij negenenvijftig.",
+   "stem": "Dan spring je nog vijf verder. Dan ben je bij negenenvijftig.",
    "kop": "Dan de eenheden",
    "tekst": "Spring nog 5 verder.",
    "punten": [
@@ -99,7 +100,7 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Vierendertig plus vijfentwintig is negenenvijftig. Eerst de tientallen, dan de eenheden.",
+   "stem": "De uitkomst is negenenvijftig. Eerst de tientallen. Dan de eenheden.",
    "kop": "De som is klaar",
    "tekst": "34 + 25 = 59",
    "component": {
@@ -114,8 +115,8 @@
   {
    "id": 7,
    "layout": "uitleg",
-   "stem": "Kijk naar zesenveertig plus dertig. Spring dertig verder op de lijn. Zesenveertig plus dertig is zesenzeventig.",
-   "kop": "Tientallen optellen",
+   "stem": "Nu zesenveertig plus dertig. Spring dertig verder. Dan kom je bij zesenzeventig.",
+   "kop": "Alleen tientallen erbij",
    "tekst": "46 + 30 = 76",
    "component": {
     "type": "getallenlijn",
@@ -136,17 +137,15 @@
   {
    "id": 8,
    "layout": "vergelijk",
-   "stem": "Let goed op de tientallen. De twee in vijfentwintig is twintig. Tel dus geen twee op.",
-   "kop": "Let op de tientallen",
-   "tekst": "Kijk goed naar de waarde.",
+   "stem": "Kijk goed naar de cijfers. De twee betekent twintig. Tel dus geen twee op.",
    "links": {
-    "kop": "Twee eenheden erbij",
-    "tekst": "34 + 2 = 36. Dat klopt niet.",
+    "kop": "Te weinig erbij",
+    "tekst": "Je doet er 2 bij: 34 + 2. Dat is te weinig.",
     "soort": "fout"
    },
    "rechts": {
-    "kop": "Twee tientallen erbij",
-    "tekst": "34 + 20 = 54. De 2 is 20.",
+    "kop": "Tientallen erbij",
+    "tekst": "25 = 20 + 5: eerst 34 + 20 = 54.",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -154,22 +153,22 @@
   {
    "id": 9,
    "layout": "quiz",
-   "stem": "Wat is tweeënvijftig plus vierentwintig? Spring eerst de tientallen. Spring daarna de eenheden. Denk even na.",
-   "vraag": "Wat is 52 + 24?",
+   "stem": "Wat is drieënveertig plus vijfendertig? Eerst de tientallen. Dan de eenheden. Denk even na.",
+   "vraag": "Wat is 43 + 35?",
    "opties": [
-    "66",
-    "76",
-    "86"
+    "68",
+    "78",
+    "88"
    ],
-   "antwoord": "76",
-   "antwoord_stem": "Zesenzeventig! Tweeënvijftig plus twintig is tweeënzeventig. Tweeënzeventig plus vier is zesenzeventig.",
+   "antwoord": "78",
+   "antwoord_stem": "Achtenzeventig! Drieënveertig plus dertig is drieënzeventig. Plus vijf is achtenzeventig.",
    "component": {
     "type": "getallenlijn",
-    "van": 50.0,
-    "tot": 90.0,
+    "van": 40.0,
+    "tot": 80.0,
     "stap": 10.0,
     "markeer": [
-     52.0
+     43.0
     ]
    },
    "sfeer": "licht"
@@ -177,9 +176,9 @@
   {
    "id": 10,
    "layout": "samenvatting",
-   "stem": "Onthoud dit goed. Begin bij het eerste getal. Tel eerst de tientallen erbij. Tel daarna de eenheden erbij.",
-   "kop": "Dit onthoud je",
-   "tekst": "Handig optellen in stappen:",
+   "stem": "Onthoud dit goed. Eerst de tientallen. Dan de eenheden.",
+   "kop": "Dit weet je nu",
+   "tekst": "Optellen in twee stappen:",
    "punten": [
     "Begin bij het eerste getal",
     "Spring eerst de tientallen erbij",

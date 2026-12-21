@@ -7,22 +7,23 @@
   {
    "id": 1,
    "layout": "titel",
-   "stem": "Hoi! Vandaag leer je erbij en eraf. We doen sommen tot tien.",
+   "stem": "Hoi! Vandaag leer je erbij en eraf.",
    "kop": "Erbij en eraf tot 10",
-   "tekst": "Sommen maken met plus en min",
+   "tekst": "Sommen met plus en min",
    "sfeer": "licht"
   },
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "In de bus zitten vijf kinderen.",
+   "stem": "In de bus zitten vijf kinderen. Elke stip is een kind.",
    "kop": "In de bus",
    "tekst": "In de bus zitten 5 kinderen.",
    "component": {
     "type": "groepjes",
     "groepen": [
      5
-    ]
+    ],
+    "label": "5"
    },
    "sfeer": "licht"
   },
@@ -31,13 +32,14 @@
    "layout": "uitleg",
    "stem": "Bij de halte stappen twee kinderen in. Dat is erbij. Vijf plus twee.",
    "kop": "Er stappen kinderen in",
-   "tekst": "Er stappen 2 kinderen in. 5 erbij 2.",
+   "tekst": "Er stappen 2 kinderen in. 5 + 2.",
    "component": {
     "type": "groepjes",
     "groepen": [
      5,
      2
-    ]
+    ],
+    "label": "5 + 2"
    },
    "sfeer": "licht"
   },
@@ -51,7 +53,8 @@
     "type": "groepjes",
     "groepen": [
      7
-    ]
+    ],
+    "label": "7"
    },
    "sfeer": "licht"
   },
@@ -60,13 +63,14 @@
    "layout": "uitleg",
    "stem": "Bij de halte stappen drie kinderen uit. Dat is eraf. Zeven min drie.",
    "kop": "Er stappen kinderen uit",
-   "tekst": "Er stappen 3 kinderen uit. 7 eraf 3.",
+   "tekst": "Er stappen 3 kinderen uit. 7 − 3.",
    "component": {
     "type": "groepjes",
     "groepen": [
      7
     ],
-    "weg": 3
+    "weg": 3,
+    "label": "7 − 3"
    },
    "sfeer": "licht"
   },
@@ -80,43 +84,15 @@
     "type": "groepjes",
     "groepen": [
      4
-    ]
+    ],
+    "label": "4"
    },
    "sfeer": "licht"
   },
   {
    "id": 7,
-   "layout": "uitleg",
-   "stem": "Kijk naar de stippen. Hier zie je acht stippen.",
-   "kop": "Nog een som eraf",
-   "tekst": "Hier zie je 8 stippen.",
-   "component": {
-    "type": "groepjes",
-    "groepen": [
-     8
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "uitleg",
-   "stem": "Nu gaan er drie stippen weg. Wegdoen is eraf. Acht min drie is vijf.",
-   "kop": "8 min 3 is 5",
-   "tekst": "Er gaan 3 stippen weg. 8 min 3 is 5.",
-   "component": {
-    "type": "groepjes",
-    "groepen": [
-     8
-    ],
-    "weg": 3
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 9,
    "layout": "vergelijk",
-   "stem": "Plus betekent erbij. Min betekent eraf. Let goed op het rekenteken.",
+   "stem": "Plus betekent erbij. Min betekent eraf.",
    "links": {
     "kop": "Plus bij weghalen",
     "tekst": "Weghalen is plus.",
@@ -130,7 +106,7 @@
    "sfeer": "licht"
   },
   {
-   "id": 10,
+   "id": 8,
    "layout": "quiz",
    "stem": "Er zitten zes vogels op een tak. Twee vliegen weg. Hoeveel blijven er over? Denk even na.",
    "vraag": "6 vogels op een tak. 2 vliegen weg. Hoeveel blijven over?",
@@ -141,17 +117,23 @@
    ],
    "antwoord": "4",
    "antwoord_stem": "Vier! Zes min twee is vier. Er blijven vier vogels over.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     6
+    ]
+   },
    "sfeer": "licht"
   },
   {
-   "id": 11,
+   "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud dit goed. Plus betekent erbij. Min betekent eraf. Zo maak je sommen tot tien.",
+   "stem": "Plus betekent erbij. Min betekent eraf. Goed gedaan!",
    "kop": "Dit weet je nu",
    "punten": [
     "Plus betekent erbij",
     "Min betekent eraf",
-    "Sommen tot 10"
+    "Sommen maken tot 10"
    ],
    "sfeer": "licht"
   }
