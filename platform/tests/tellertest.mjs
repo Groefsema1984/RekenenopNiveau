@@ -39,6 +39,7 @@ ok(tellerPad('/') === '/' && tellerPad('/index.html') === '/' && tellerPad('/dem
 ok(tellerPad('/<script>') === null && tellerPad('/' + 'a'.repeat(90)) === null, 'pad: vreemde of te lange paden geweigerd');
 ok(tellerBron('') === 'direct' && tellerBron('site:op-niveau.nl') === 'direct', 'bron: leeg of eigen site = direct');
 ok(tellerBron('van:instagram') === 'van:insta' && tellerBron('van:tiktok') === 'van:tiktok' && tellerBron('van:geheim') === 'van:anders', 'bron: kanalen uit ?van=, onbekend = anders');
+ok(tellerPad('/pabo/toegang/ab12-cd34') === null && tellerPad('/pabo/x/pablo2026') === null && tellerPad('/rekenen/groep-3/') === '/rekenen/groep-3/' && tellerPad('/2026/') === '/2026/' && tellerPad('/klik/pabo-instaptoets') === '/klik/pabo-instaptoets', 'pad: nooit een code-achtig stuk (licentie- of koppelcode) tellen');
 ok(tellerBron('van:fbgroep') === 'van:fbgroep' && tellerBron('van:vereniging') === 'van:vereniging' && tellerBron('van:roc') === 'van:roc', 'bron: pabo-kanalen (vereniging, opleiding, roc, fbgroep)');
 ok(tellerBron('site:www.google.nl') === 'site:google' && tellerBron('site:l.facebook.com') === 'site:facebook' && tellerBron('site:m.youtube.com') === 'site:youtube', 'bron: zoekmachines en socials samengenomen');
 ok(tellerBron('site:rekenenopniveau.nl') === 'site:rekenenopniveau.nl', 'bron: vaksite blijft zichtbaar');
