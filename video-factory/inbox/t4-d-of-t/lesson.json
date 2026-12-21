@@ -8,7 +8,7 @@
    "id": 1,
    "layout": "titel",
    "stem": "Hoi! Vandaag leer je woorden met d of t.",
-   "kop": "Woorden met d of t",
+   "kop": "d of t aan het eind",
    "tekst": "Kies de juiste letter aan het eind.",
    "sfeer": "licht"
   },
@@ -90,7 +90,7 @@
    "punten": [
     "Aan het eind hoor je een t",
     "Maak het woord langer",
-    "Kies de letter die je hoort"
+    "Kies de letter die je in het lange woord hoort"
    ],
    "sfeer": "licht"
   }

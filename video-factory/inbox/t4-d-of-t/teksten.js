@@ -2,7 +2,7 @@
 const TEKSTEN_LES = [
   "d of t aan het eind",
   "Hoi! Vandaag leer je woorden met d of t.",
-  "Woorden met d of t",
+  "d of t aan het eind",
   "Kies de juiste letter aan het eind.",
   "Luister goed. Je hoort het woord hond. Aan het eind hoor je een t. Toch schrijf je een d.",
   "Wat hoor je?",
@@ -30,5 +30,5 @@ const TEKSTEN_LES = [
   "Dit weet je nu",
   "Aan het eind hoor je een t",
   "Maak het woord langer",
-  "Kies de letter die je hoort"
+  "Kies de letter die je in het lange woord hoort"
 ];

@@ -8,7 +8,7 @@ const TEKSTEN_LES = [
   "Een echte zin",
   "Ik zie een hond.",
   "Ik zie een hond.",
-  "Kijk naar het eerste woord. Een zin begint met een hoofdletter. Het woord Ik begint hier met een hoofdletter.",
+  "Kijk naar het eerste woord. Een zin begint met een hoofdletter.",
   "Aan het begin",
   "Een zin begint met een hoofdletter.",
   "Ik zie een hond.",
