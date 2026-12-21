@@ -2,12 +2,12 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "g3-splitsen": {
-   "status": "taal",
+   "status": "keuring",
    "notitie": "1 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"",
    "bijgewerkt": "2026-12-21T16:19"
   },
   "g3-erbij-eraf": {
-   "status": "rendered",
+   "status": "keuring",
    "notitie": "lengte 92 s valt buiten 55-90 s voor groep 3",
    "bijgewerkt": "2026-12-21T14:47"
   },
@@ -26,22 +26,22 @@
    "notitie": "keuring 16 ronde 3 niet groen (middel): Gemini verbetert poging.json"
   },
   "g4-plus-tot-100": {
-   "status": "rendered",
+   "status": "keuring",
    "notitie": "lengte 99 s valt buiten 55-90 s voor groep 4",
    "bijgewerkt": "2026-12-21T15:54"
   },
   "g4-keer": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-21T14:49"
   },
   "g4-klok": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-21T15:56"
   },
   "g5-delen": {
-   "status": "taal",
+   "status": "keuring",
    "notitie": "1 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"",
    "bijgewerkt": "2026-12-21T16:19"
   },
@@ -50,17 +50,17 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "g5-kwartier": {
-   "status": "rendered",
+   "status": "keuring",
    "notitie": "lengte 125 s valt buiten 80-125 s voor groep 5",
    "bijgewerkt": "2026-12-21T16:01"
   },
   "g5-plus-tot-1000": {
-   "status": "rendered",
+   "status": "keuring",
    "notitie": "lengte 130 s valt buiten 80-125 s voor groep 5",
    "bijgewerkt": "2026-12-21T16:04"
   },
   "g6-breuken": {
-   "status": "rendered",
+   "status": "keuring",
    "notitie": "lengte 129 s valt buiten 80-125 s voor groep 6",
    "bijgewerkt": "2026-12-21T16:07"
   },
@@ -69,7 +69,7 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-cijferen-plus": {
-   "status": "taal",
+   "status": "keuring",
    "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zeshonderddrieënveertig\"",
    "bijgewerkt": "2026-12-21T16:19"
   },
@@ -102,12 +102,12 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g8-procent-van": {
-   "status": "rendered",
+   "status": "keuring",
    "notitie": "lengte 127 s valt buiten 80-125 s voor groep 8",
    "bijgewerkt": "2026-12-21T16:13"
   },
   "g8-komma-schuiven": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-21T16:16"
   },
@@ -117,7 +117,7 @@
    "notitie": "keuring 16 groen 20-12"
   },
   "t3-hakken-plakken": {
-   "status": "taal",
+   "status": "keuring",
    "notitie": "3 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"oo\"; MORFOLOGIK_RULE_NL_NL \"oo\"; MORFOLOGIK_RULE_NL_NL \"oo\"",
    "bijgewerkt": "2026-12-21T16:19"
   },
