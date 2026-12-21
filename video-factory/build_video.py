@@ -228,6 +228,8 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
 
     alle = [s.model_dump() for s in les.scenes] + [{'id': len(les.scenes) + 1, 'layout': 'outro', 'stem': SLOTZIN, 'kop': SLOTZIN}]
     for s in alle:
+        if isinstance(s.get('component'), dict):  # lege velden weg: null is in TypeScript niet 'ontbreekt' (klok sprong naar 12:00)
+            s['component'] = {k: v for k, v in s['component'].items() if v is not None}
         sid = s['id']
         dur, cues = scene_audio(s['stem'], pub / f's{sid:02d}.wav')
         a = frames(dur)

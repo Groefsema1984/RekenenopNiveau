@@ -117,6 +117,49 @@ class Splitshuis(Streng):
     rechts: str = Field(max_length=4)
 
 
+class Klanken(Streng):
+    type: Literal['klanken']
+    klanken: list[Annotated[str, Field(min_length=1, max_length=4)]] = Field(min_length=2, max_length=7,
+        description="de klanken van één woord, links naar rechts, bijv. ['r','oo','s']")
+    markeer: Optional[int] = Field(None, ge=0, description='index van het hokje dat oplicht (0 = eerste)')
+    plak: Optional[bool] = Field(None, description='true: hokjes schuiven tegen elkaar en het woord verschijnt')
+
+    @model_validator(mode='after')
+    def _ok(self):
+        if self.markeer is not None and self.markeer >= len(self.klanken):
+            raise ValueError('klanken: markeer wijst naar een hokje dat niet bestaat')
+        if any(' ' in k for k in self.klanken):
+            raise ValueError('klanken: één klank per hokje, zonder spaties')
+        return self
+
+
+class Kolom(Streng):
+    type: Literal['kolom']
+    kolommen: list[Annotated[str, Field(max_length=2)]] = Field(min_length=2, max_length=8,
+        description="kolomkoppen van links naar rechts, bijv. ['H','T','E'] of ['T','E',',','t','h']")
+    rijen: list[Annotated[str, Field(max_length=9)]] = Field(min_length=1, max_length=3, description="getallen onder elkaar, bijv. ['236','159'] of ['3,45']")
+    teken: Optional[Literal['+', '-', '×']] = None
+    uitkomst: Optional[str] = Field(None, max_length=9)
+    onthouden: Optional[list[str]] = Field(None, description="per kolom het cijfer dat je onthoudt ('' = niets), even lang als kolommen")
+
+    @model_validator(mode='after')
+    def _past(self):
+        ko = self.kolommen
+        ki = ko.index(',') if ',' in ko else -1
+        ei = ko.index('E') if 'E' in ko else (ki - 1 if ki >= 0 else len(ko) - 1)
+        for g in self.rijen + ([self.uitkomst] if self.uitkomst else []):
+            if not re.fullmatch(r'\d+(,\d+)?', g):
+                raise ValueError(f'kolom: "{g}" is geen getal (alleen cijfers en hooguit één komma)')
+            heel, _, deel = g.partition(',')
+            if len(heel) > ei + 1 or (deel and (ki < 0 or len(deel) > len(ko) - ki - 1)):
+                raise ValueError(f'kolom: "{g}" past niet in de kolommen {ko}')
+        if self.onthouden is not None and len(self.onthouden) != len(ko):
+            raise ValueError('kolom: onthouden moet even lang zijn als kolommen')
+        if self.teken and len(self.rijen) < 2:
+            raise ValueError('kolom: een teken hoort bij minstens twee rijen')
+        return self
+
+
 class Klok(Streng):
     type: Literal['klok']
     uur: int = Field(ge=1, le=12)
@@ -126,7 +169,7 @@ class Klok(Streng):
     digitaal: Optional[bool] = None
 
 
-Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Klok], Field(discriminator='type')]
+Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):

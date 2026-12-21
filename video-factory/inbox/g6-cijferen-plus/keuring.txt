@@ -1,2 +1,5 @@
-- [Automatisch] scène 1: zin van 14 woorden (max 12): "Dat is een handige manier om grote getallen snel bij elkaar op te tellen."
-- [Automatisch] de quiz moet direct vóór de samenvatting staan
+Keuring 16 (21-12 middag), NIET GROEN. Los deze punten op:
+- (blokkerend) Het kernbeeld van cijferend optellen ontbreekt. Scène 2 'Getallen onder elkaar' toont een genummerde lijst: '1 H T E', '2 3 6 5', '3 2 7 8 +' (frame 20 s). De oranje nummers staan vóór de cijfers en lezen als 2365 en 3278. Er is geen echte kolomsom met plusteken en streep. Scènes 3-5 tonen een horizontale keten (5+8 → 13) in plaats van de kolom. Het onthouden cijfer staat nooit klein boven de kolom, terwijl stem en samenvatting dat juist leren. Het antwoord 643 komt los in beeld, niet onder de streep. Voorstel: Component 'cijferkolom' maken: H/T/E-koppen, beide getallen rechts uitgelijnd, plusteken en streep, per stap de uitkomst onder de streep en een klein onthouden 1'tje boven de volgende kolom. Bij de getallen geen genummerde punten gebruiken.
+- (klein) Scène 7 (vergelijk Fout/Goed) heeft geen kop, de bovenkant is leeg. Bij andere films staat daar 'Let goed op'. Voorstel: Kop toevoegen, bijvoorbeeld 'Let goed op'.
+- (klein) Duur 128,4 s, dat is 3,4 s boven 125 s. Voorstel: Titelscène (ongeveer 12 s) inkorten.
+- (blokkerend) KERN: Er is geen echte cijferkolom. De genummerde lijst '2 3 6 5 / 3 2 7 8 +' misleidt, en het onthouden 1'tje staat nooit klein boven de kolom. Voorstel: Component cijferkolom bouwen en opnieuw renderen.

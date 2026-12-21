@@ -167,6 +167,12 @@ def controleer(les: Les, groep: int) -> None:
                 if ant in ' '.join(x for x in (sc.stem, sc.kop, sc.tekst) if x).lower():
                     fouten.append(f'scène {sc.id} verklapt het quizantwoord "{q.antwoord}"; kies een ander voorbeeld voor de quiz')
                     break
+    # lengte (keuring 16, 21-12: te lange films): schatting uit eerdere films, ~0,068 s per teken stem + ~3,3 s per scène (marge 3 s)
+    tekens = sum(len(sc.stem) + len(sc.antwoord_stem or '') for sc in les.scenes)
+    sec = 0.068 * tekens + 3.3 * (len(les.scenes) + 1)
+    maxi = 90 if groep <= 4 else 125
+    if sec > maxi + 3:
+        fouten.append(f'de film wordt ongeveer {sec:.0f} s, maximaal {maxi} s voor groep {groep}: maak de stem korter (nu {tekens} tekens)')
     if fouten:
         raise ValueError('Automatische keuring:\n' + '\n'.join(fouten[:15]))
 

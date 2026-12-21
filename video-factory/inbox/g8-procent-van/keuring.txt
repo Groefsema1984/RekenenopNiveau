@@ -1,2 +1,8 @@
-- [Middel] scène 6 (vlak vóór quiz scène 7): "Twintig procent van vijftig euro is geen twintig euro, maar tien." -> Quiz verklapt: de vergelijk-scène noemt precies de quizsom en het antwoord. Ander quizbedrag kiezen (bijv. 20 procent van 80 euro).
-- [Middel] queue.json: "lengte 71 s valt buiten 80-125 s voor groep 8" -> Te kort.
+Keuring 16 (21-12 middag), NIET GROEN. Los deze punten op:
+- (middel) Norm 5 'Geen prijzen' wordt geschonden. Het hoofdvoorbeeld is een fiets van €200 met label 'Prijs' (er telt een teller op van €193 naar €200), 'korting in de winkel' en de titelregel 'Bereken korting en bedragen'. Voorstel: Een context zonder prijzen kiezen, bijvoorbeeld 30% van 200 leerlingen, of 30% van 200 km, of een spaarpot. Zo blijft het rekenwerk gelijk.
+- (middel) Didactiek: procent wordt nergens uitgelegd als 'per honderd' (honderdste deel, 100% is het geheel). De film springt meteen naar '10% is een tiende deel'. Voorstel: Vóór scène 3 een scène toevoegen: 'Procent betekent per honderd. 100% is het hele bedrag.' Liefst met een honderdveld of een strook van 100%.
+- (klein) Kop 'Naar 30% toerekenen' gebruikt het verkeerde woord: 'toerekenen' betekent 'toeschrijven aan'. Voorstel: 'Door naar 30%' of 'Reken door naar 30%'.
+- (klein) De stem in de samenvatting zegt 'Vermenigvuldig dat naar het gevraagde getal'. Dat is vaag en klopt niet met de beeldtekst ('het juiste percentage'). Voorstel: 'Reken dat om naar het percentage dat je zoekt.'
+- (klein) Scène 7: de stem noemt '5% is de helft van 10%', maar in beeld staat alleen de 1/2-strook voor 50%. Voorstel: 5% = helft van 10% kort in beeld zetten (bijvoorbeeld een keten 10% → 5%).
+- (klein) Duur 126,9 s, dat is 1,9 s boven 125 s. Voorstel: Na de aanpassingen opnieuw meten. De titelscène (ongeveer 9 s) kan korter.
+- (middel) KERN: Een prijs/korting-context (fiets €200, 'Prijs') botst met 'geen prijzen'. Procent wordt niet uitgelegd als 'per honderd'. Voorstel: Context zonder prijzen kiezen en een per-honderd-scène toevoegen.

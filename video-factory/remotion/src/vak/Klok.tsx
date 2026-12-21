@@ -4,7 +4,7 @@ import { font, kleur, vakken } from '../brand';
 import { inF } from '../anim';
 import type { VakProps } from './VakComponent';
 
-type C = { type: 'klok'; uur: number; minuut: number; van_uur?: number; van_minuut?: number; digitaal?: boolean };
+type C = { type: 'klok'; uur: number; minuut: number; van_uur?: number | null; van_minuut?: number | null; digitaal?: boolean | null };
 
 // Wijzerklok: korte wijzer (uren) en lange wijzer (minuten). Met van_uur/van_minuut draaien de wijzers naar de eindtijd.
 // In de quiz (quiz = true) staat er geen digitale tijd bij, anders verklapt de klok het antwoord.
@@ -14,7 +14,7 @@ export const Klok: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const r = Math.min(b, h) * 0.38;
   const cx = b / 2, cy = h / 2 - (c.digitaal && !quiz ? 30 : 0);
   const eind = (c.uur % 12) * 60 + c.minuut;
-  const start = c.van_uur !== undefined ? (c.van_uur % 12) * 60 + (c.van_minuut ?? 0) : eind;
+  const start = c.van_uur != null ? (c.van_uur % 12) * 60 + (c.van_minuut ?? 0) : eind;
   const t0 = s.spreekStart + Math.round(s.audioFrames * 0.25), t1 = t0 + 45;
   const tot = interpolate(f, [t0, t1], [start, eind < start ? eind + 720 : eind], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
   const hoekMin = (tot % 60) * 6, hoekUur = (tot / 60) * 30;

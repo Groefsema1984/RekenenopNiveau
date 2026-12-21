@@ -1,4 +1,6 @@
-- [Middel] hele film: "duur 72,6 s" -> Onder de norm van 80 s. Voeg bijvoorbeeld een tweede eraf-voorbeeld met plaatje toe.
-- [Middel] scène 9, beeld: "…Hoeveel blijven er over? (derde regel)" -> De voortgangsbalk loopt door de derde regel van de vraag heen. Maak de vraag korter, of zet de balk lager.
-- [Klein] scène 3, beeld: "label "7" boven 5 + 2" -> De som verklapt het antwoord voordat de stem het zegt. Toon de 7 pas in scène 4.
-- [Klein] scène 10, beeld: "Je telt tot tien" -> Dat was niet het leerdoel. Schrijf: "Sommen tot tien".
+Keuring 16 (21-12 middag), NIET GROEN. Los deze punten op:
+- (middel) Quiz (6 vogels, 2 vliegen weg) is alleen tekst: geen vogels/stippen in beeld, terwijl de hele les met stippen werkt. Voor groep 3 is een tekening nodig (norm 2). Rekenkunde zelf klopt: 6 − 2 = 4, één goed antwoord (4/8/3), ander voorbeeld dan de les. Voorstel: Groepjes-component met 6 stippen (zonder 'weg', dus niet verklappen) of 6 vogeltjes bij de quiz.
+- (klein) Beeldtekst scène 3 en 5: '5 erbij 2' en '7 eraf 3' is geen schoolnotatie; kop scène 4 zegt wel '5 plus 2'. Voorstel: '5 + 2' en '7 − 3' (of '5 plus 2' / '7 min 3').
+- (klein) Scène 3: het label '7' staat al boven de groepjes 5 en 2 terwijl de stem nog 'vijf plus twee' zegt; de uitkomst wordt voorgezegd vóór scène 4. Voorstel: Label '5 + 2' of geen label in scène 3; '7' pas in scène 4.
+- (klein) Bus-verhaal (scène 2-6) toont alleen stippen; geen bus of kinderen in beeld. Voorstel: Kleine bus-tekening of kinderpoppetjes, of stem: 'Elke stip is een kind.'
+- (klein) Duur 92 s, 2 s boven 90 s. Voorstel: Titelzin of samenvatting iets inkorten.
