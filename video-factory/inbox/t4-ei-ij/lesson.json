@@ -1,0 +1,118 @@
+{
+ "slug": "t4-ei-ij",
+ "vak": "taal",
+ "groep": 4,
+ "titel": "ei of ij",
+ "leerdoel": "Leer woorden met een korte ei of een lange ij herkennen en spellen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over ei en ij.",
+   "kop": "ei of ij",
+   "tekst": "Leer woorden met ei en ij.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Luister naar trein en ijs. Je hoort bij beide dezelfde klank.",
+   "kop": "Zelfde klank",
+   "tekst": "In trein en ijs hoor je dezelfde klank.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Je hoort dezelfde klank. Toch schrijf je ze anders.",
+   "kop": "Anders schrijven",
+   "tekst": "Je hoort dezelfde klank. Toch schrijf je ze anders.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "In trein staat de korte ei. In ijs staat de lange ij.",
+   "kop": "Korte ei en lange ij",
+   "tekst": "In trein staat de korte ei. In ijs staat de lange ij.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Je kunt het verschil niet horen. Je moet het woord goed onthouden. Kijk daarom goed als je leest.",
+   "kop": "Geen regel",
+   "tekst": "Je kunt het niet horen. Je moet het onthouden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar de zin. De trein is snel. In trein staat de korte ei.",
+   "kop": "Korte ei",
+   "tekst": "De trein is snel. In trein staat de korte ei.",
+   "component": {
+    "type": "woorden",
+    "zin": "De trein is snel.",
+    "markeer": [
+     {
+      "woord": "trein",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Klein en geit hebben de korte ei. Pijl en rijst hebben de lange ij.",
+   "kop": "Meer voorbeelden",
+   "tekst": "Korte ei: klein en geit. Lange ij: pijl en rijst.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Let goed op bij het schrijven. Schrijf klein niet met lange ij. Klein schrijf je met korte ei.",
+   "kop": "Let goed op",
+   "links": {
+    "kop": "Fout",
+    "tekst": "klijn",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "klein",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Welk woord schrijf je met lange ij?",
+   "vraag": "Welk woord schrijf je met lange ij?",
+   "opties": [
+    "plein",
+    "reis",
+    "wijn"
+   ],
+   "antwoord": "wijn",
+   "antwoord_stem": "Wijn schrijf je met lange ij. Plein en reis hebben een korte ei.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "De klank is precies hetzelfde. Je hoort het verschil niet. Je moet de woorden dus onthouden.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "De klank is hetzelfde",
+    "Je hoort het verschil niet",
+    "Onthoud hoe je het schrijft"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

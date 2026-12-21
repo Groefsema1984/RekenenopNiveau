@@ -1,0 +1,98 @@
+{
+ "slug": "t4-d-of-t",
+ "vak": "taal",
+ "groep": 4,
+ "titel": "d of t aan het eind",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je woorden met d of t.",
+   "kop": "Woorden met d of t",
+   "tekst": "Kies de juiste letter aan het eind.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Luister goed. Je hoort het woord hond. Aan het eind hoor je een t. Toch schrijf je een d.",
+   "kop": "Wat hoor je?",
+   "tekst": "Bij hond hoor je een t.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hoe weet je dat? Maak het woord langer. Kijk naar de stappen.",
+   "kop": "Maak het woord langer",
+   "tekst": "Zo vind je de juiste letter.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Luister goed",
+     "Maak langer",
+     "Kies d of t"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Eén hond, twee honden. In honden hoor je een d. Dus schrijf je hond met een d.",
+   "kop": "Hond wordt honden",
+   "tekst": "Hond wordt honden. Je hoort een d.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Maak voet ook langer: voeten. Daar hoor je een t. Dus schrijf je voet met een t.",
+   "kop": "Voet wordt voeten",
+   "tekst": "Voet wordt voeten. Je hoort een t.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op. Schrijf nooit hont met een t. Maak het woord altijd langer.",
+   "kop": "Hond of hont?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "hont",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "hond",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Is het hoed met d of t? Maak het woord langer. Denk even na.",
+   "vraag": "Schrijf je hoed met d of t?",
+   "opties": [
+    "d",
+    "t"
+   ],
+   "antwoord": "d",
+   "antwoord_stem": "Met een d! Twee hoeden. Daar hoor je een d.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud de regel goed. Hoor je een t? Maak het woord dan langer. Je hoort dan vanzelf de letter.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Aan het eind hoor je een t",
+    "Maak het woord langer",
+    "Kies de letter die je hoort"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
