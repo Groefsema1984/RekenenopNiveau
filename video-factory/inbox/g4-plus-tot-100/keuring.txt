@@ -1,2 +1,3 @@
 - [Blokkerend] scène 5, vergelijk links (tekst op beeld): "34 + 2 = 36. Fout! De 2 is een tiental." -> Onjuist: de 2 in 25 staat voor 2 tientallen (20). Voorstel: "De 2 betekent 2 tientallen: 20."
 - [Middel] scène 6, stem: "Spring met sprongen van tien: zesenveertig, zesenvijftig, zesenzestig, zesenzeventig." -> 9 woorden (norm 8) en lastig om voor te lezen; splitsen: "Spring telkens tien verder."
+- Ongeldige lesson.json: component getal met "na": "+ 25". "voor" en "na" mogen alleen een teken of eenheid zijn, zonder cijfers. Eén getal per component; gebruik voor een som een ander component of twee getal-componenten.
