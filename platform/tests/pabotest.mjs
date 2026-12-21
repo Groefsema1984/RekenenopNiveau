@@ -99,6 +99,8 @@ r = await ouder(null, { actie: 'pabo_info', actie_code: ' pablo ' }, '10.0.6.1')
 gelijk([r.bedrag, r.actie && r.actie.code, r.actie && r.actie.bedrag], ['49.00', 'PABLO', '39.00'], 'pabo_info met actiecode: gewone prijs €49 en ledenprijs €39 (spaties en kleine letters mogen)');
 r = await ouder(null, { actie: 'pabo_info', actie_code: 'BESTAATNIET' }, '10.0.6.1');
 gelijk(r.actie, null, 'onbekende actiecode: geen ledenprijs');
+r = await ouder(null, { actie: 'pabo_info', actie_code: 'talland' }, '10.0.6.1');
+gelijk([r.actie && r.actie.code, r.actie && r.actie.bedrag], ['TALLAND', '39.00'], 'pabo_info met de code van een roc: €39');
 r = await ouder(null, { actie: 'pabo_kopen', akkoord: PABO.voorwaarden, afstand: true, actie_code: 'BESTAATNIET' }, '10.0.6.2');
 gelijk(r.http, 400, 'kopen met onbekende actiecode: geweigerd, geen betaling van €49 zonder dat de student het weet');
 const voorActie = Object.keys(M.betalingen).length;
@@ -123,7 +125,9 @@ tokens.b1 = { id: S, aal: 'aal1' }; tokens.b2 = { id: S, aal: 'aal2' };
 ok(!(await ouder('b1', { actie: 'beheer_pabo_acties' })).acties, 'zonder tweestapsverificatie geen overzicht');
 r = await ouder('b2', { actie: 'beheer_pabo_acties' });
 const pablo = (r.acties || []).find(a => a.code === 'PABLO');
-gelijk([r.acties && r.acties.length, pablo && pablo.verkocht, pablo && pablo.kasTotaal, pablo && JSON.stringify(pablo.kwartalen)], [11, 1, '5.00', JSON.stringify([{ kwartaal: '2026-K4', verkocht: 1, kas: '5.00' }])], 'beheer: 11 verenigingen, PABLO 1 verkocht = €5 voor de kas in 2026-K4');
+gelijk([r.acties && r.acties.length, pablo && pablo.verkocht, pablo && pablo.kasTotaal, pablo && JSON.stringify(pablo.kwartalen)], [57, 1, '5.00', JSON.stringify([{ kwartaal: '2026-K4', verkocht: 1, kas: '5.00' }])], 'beheer: 11 verenigingen + 46 opleidingen, PABLO 1 verkocht = €5 voor de kas in 2026-K4');
+const talland = r.acties.find(a => a.code === 'TALLAND');
+gelijk([talland && talland.bedrag, talland && talland.kas, talland && talland.kasTotaal], ['39.00', '0.00', '0.00'], 'opleidingscode (Sander 21-12): €39, geen kasbijdrage');
 // teruggeboekt telt niet mee voor de kas
 Object.assign(M.betalingen[pa.id], { amountChargedBack: { value: '39.00', currency: 'EUR' } }); await hook(pa.id);
 r = await ouder('b2', { actie: 'beheer_pabo_acties' });
