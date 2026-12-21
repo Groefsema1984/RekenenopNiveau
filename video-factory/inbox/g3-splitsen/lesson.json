@@ -1,0 +1,165 @@
+{
+ "slug": "g3-splitsen",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Splitsen tot 10",
+ "leerdoel": "Getallen tot 10 verdelen in twee delen met behulp van het splitshuis.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je splitsen.",
+   "kop": "Splitsen tot 10",
+   "tekst": "Leren verdelen in twee delen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk, hier zie je zeven bolletjes.",
+   "kop": "7 bolletjes",
+   "tekst": "Hier zie je 7 bolletjes.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     7
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Verdeel ze in twee groepjes. Vier en drie. Samen zijn dat er zeven.",
+   "kop": "Verdelen in twee groepjes",
+   "tekst": "Verdeel 7 in 4 en 3.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     3
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Dat schrijf je in een splitshuis. Bovenin staat het hele getal zeven. Onderin staan de twee delen.",
+   "kop": "Het splitshuis",
+   "tekst": "Bovenin staat 7. Onderin staan 4 en 3.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "7",
+    "links": "4",
+    "rechts": "3"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Je kunt zeven ook anders splitsen. Bijvoorbeeld in vijf en twee.",
+   "kop": "Anders splitsen: 5 en 2",
+   "tekst": "Je kunt 7 ook splitsen in 5 en 2.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "7",
+    "links": "5",
+    "rechts": "2"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Of in zes en één. Zes en één is samen zeven.",
+   "kop": "Anders splitsen: 6 en 1",
+   "tekst": "Je kunt 7 ook splitsen in 6 en 1.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "7",
+    "links": "6",
+    "rechts": "1"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Kijk, hier zie je acht bolletjes. Verdeel ze in zes en twee.",
+   "kop": "8 bolletjes verdelen",
+   "tekst": "Verdeel 8 in 6 en 2.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     6,
+     2
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "uitleg",
+   "stem": "Zet dit in een splitshuis. Acht bovenin. Zes en twee onderin.",
+   "kop": "8 in het splitshuis",
+   "tekst": "Bovenin staat 8. Onderin staan 6 en 2.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "8",
+    "links": "6",
+    "rechts": "2"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "vergelijk",
+   "stem": "Het hele getal staat altijd bovenin. De delen horen onderin.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Het hele getal staat onderin.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Het hele getal staat bovenin.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "quiz",
+   "stem": "Bovenin staat acht. Onderin staat vijf en puntje puntje puntje. Denk even na.",
+   "vraag": "Bovenin staat 8. Onderin staat 5 en ...",
+   "opties": [
+    "2",
+    "3",
+    "4"
+   ],
+   "antwoord": "3",
+   "antwoord_stem": "Drie! Want vijf en drie is samen acht.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "8",
+    "links": "5",
+    "rechts": "?"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 11,
+   "layout": "samenvatting",
+   "stem": "Dit onthoud je goed. Bovenin staat het hele getal. Onderin staan de twee delen. Samen maken ze het hele getal.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Bovenin staat het hele getal",
+    "Onderin staan de twee delen",
+    "Samen maken ze het hele getal"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "slug": "g4-keer",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Keer is groepjes",
+ "leerdoel": "Je leert dat een keersom bestaat uit gelijke groepjes.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat keer betekent.",
+   "kop": "Keer is groepjes",
+   "tekst": "Leren wat keer betekent",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk. Drie bordjes. Elk bordje heeft vier koekjes.",
+   "kop": "Drie bordjes",
+   "tekst": "3 bordjes met elk 4 koekjes.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     4,
+     4
+    ],
+    "label": "3 bordjes"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Dat is drie keer vier. Drie groepjes van vier.",
+   "kop": "Drie keer vier",
+   "tekst": "3 groepjes van 4 is 3 × 4.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     4,
+     4
+    ],
+    "label": "3 × 4"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Tel maar per groepje. Vier, acht, twaalf.",
+   "kop": "Tel per groepje",
+   "tekst": "Steeds 4 erbij tellen.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "4",
+     "8",
+     "12"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Dus drie keer vier is twaalf. Samen zijn het twaalf koekjes.",
+   "kop": "De uitkomst",
+   "tekst": "3 × 4 = 12",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     4,
+     4
+    ],
+    "label": "samen 12"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Het eerste getal zegt hoeveel groepjes. Het tweede getal zegt hoeveel per groepje.",
+   "kop": "Wat betekenen de getallen?",
+   "tekst": "3 groepjes van 4 koekjes.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     4,
+     4
+    ],
+    "label": "3 groepjes van 4"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Kijk goed naar de som. Drie bordjes van vier is geen plus. Je rekent drie keer vier.",
+   "links": {
+    "kop": "Verkeerde som",
+    "tekst": "3 bordjes van 4 is 3 + 4",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goede som",
+    "tekst": "3 bordjes van 4 is 3 × 4",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Twee bordjes met elk vijf koekjes. Hoeveel koekjes zijn dat samen? Denk even na.",
+   "vraag": "Twee bordjes met elk 5 koekjes. Hoeveel koekjes zijn dat samen?",
+   "opties": [
+    "7",
+    "10",
+    "12"
+   ],
+   "antwoord": "10",
+   "antwoord_stem": "Tien! Twee keer vijf is tien.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     5,
+     5
+    ],
+    "label": "2 bordjes"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud dit goed. Keer betekent groepjes maken. Je telt steeds per groepje.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Keer betekent groepjes",
+    "Eerste getal: aantal groepjes",
+    "Tweede getal: aantal per groepje"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

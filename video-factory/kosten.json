@@ -1,0 +1,13 @@
+{
+ "budget_usd": 25.0,
+ "totaal_usd": 0.5391,
+ "vragen": 20,
+ "tokens_in": 95638,
+ "tokens_uit": 124646,
+ "per_les": {
+  "g3-splitsen": 0.0566,
+  "g3-erbij-eraf": 0.1385,
+  "g4-tientallen": 0.2565,
+  "g4-keer": 0.0875
+ }
+}

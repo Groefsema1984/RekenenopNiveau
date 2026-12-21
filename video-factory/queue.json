@@ -2,12 +2,14 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "g3-splitsen": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 3 niet groen (middel): Gemini verbetert poging.json"
+   "status": "taal",
+   "notitie": "1 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"",
+   "bijgewerkt": "2026-12-21T14:50"
   },
   "g3-erbij-eraf": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
+   "status": "rendered",
+   "notitie": "lengte 92 s valt buiten 55-90 s voor groep 3",
+   "bijgewerkt": "2026-12-21T14:47"
   },
   "g3-getallenlijn-20": {
    "status": "approved",
@@ -28,8 +30,9 @@
    "notitie": "tekst met de hand verbeterd 20-12 (door elkaar); opnieuw bouwen"
   },
   "g4-keer": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-21T14:49"
   },
   "g4-klok": {
    "status": "todo",
