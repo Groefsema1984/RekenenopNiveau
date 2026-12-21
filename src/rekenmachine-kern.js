@@ -7,7 +7,7 @@
  * - √ zet meteen een haakje open, net als op een Casio: √(9 + 16) = 5.
  * - Voorrang: haakjes, dan macht en wortel, dan × en :, dan + en −. Rekenen van links naar rechts.
  * - 2π en 3(4 + 1) betekenen keer, en dat gaat voor × en : (8 : 2(2 + 2) = 1, zoals op een Casio). Een open haakje aan het eind wordt vanzelf gesloten.
- * - 15% betekent 15 : 100 (alleen in Rekenen op Niveau, daar is een %-toets).
+ * - % (alleen in Rekenen op Niveau): 200 × 15% = 30, 200 + 15% = 230 en 200 − 15% = 170.
  * - Twee komma's in één getal, delen door 0 en de wortel van een negatief getal geven "Fout".
  * Test: node tools/pabo-rekenmachinetest.js */
 (function (W) {
@@ -62,7 +62,11 @@
     }
     function som() {
       let v = term();
-      while (kijk() === '+' || kijk() === '-') { const o = neem(), w = term(); v = o === '+' ? v + w : v - w; }
+      while (kijk() === '+' || kijk() === '-') {
+        const o = neem(), b = i; let w = term();
+        if (/^[0-9.]+%$/.test(s.slice(b, i))) w = v * w;   // 200 + 15% = 200 + 30 = 230, zoals op een rekenmachine
+        v = o === '+' ? v + w : v - w;
+      }
       return v;
     }
     if (!s) throw new Error('leeg');
@@ -101,6 +105,7 @@
         st.klaar = false; return st;
       }
       if (k === '=') {
+        st.t = st.t.replace(/[+−×:÷^]+$/, '');   // 5 + = rekent gewoon 5 uit
         if (!st.t) return st;
         try { st.ans = berekenen(st.t, st.ans); st.t = 'A'; st.klaar = true; } catch (e) { st.t = 'Fout'; st.klaar = false; }
         return st;
