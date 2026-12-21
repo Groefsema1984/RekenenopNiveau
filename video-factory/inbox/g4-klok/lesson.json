@@ -110,7 +110,7 @@
     "half acht"
    ],
    "antwoord": "half acht",
-   "antwoord_stem": "Half acht! De wijzer is onderweg naar acht.",
+   "antwoord_stem": "Half acht! De korte wijzer is onderweg naar acht.",
    "component": {
     "type": "klok",
     "uur": 7,

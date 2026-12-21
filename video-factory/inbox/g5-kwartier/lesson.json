@@ -21,7 +21,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk naar de klok. Een uur is een heel rondje van de lange wijzer. Die draait helemaal rond in zestig minuten. Dat is één heel uur.",
+   "stem": "Kijk naar de klok. Een uur is een heel rondje van de lange wijzer. Die draait rond in zestig minuten.",
    "kop": "Wat is een uur?",
    "tekst": "De lange wijzer draait in 1 uur een heel rondje.",
    "component": {
@@ -39,8 +39,10 @@
    "tekst": "Een kwartier is een kwart rondje. Dat duurt 15 minuten.",
    "component": {
     "type": "klok",
-    "uur": 12,
-    "minuut": 15
+    "uur": 1,
+    "minuut": 15,
+    "van_uur": 1,
+    "van_minuut": 0
    },
    "sfeer": "licht"
   },
