@@ -42,14 +42,14 @@ L({id:'M04.route',niv:4,dom:'M',sub:'meetkunde',naam:'Een route volgen in een ro
   opties:v=>[[cap91(v.items[0].vorm),true],[cap91(v.items[1].vorm),false,`Je verwisselde de stappen. Eerst ${v.a} naar rechts, dan ${v.b} omhoog.`],[cap91(v.items[2].vorm),false,'Je ging omlaag. Omhoog is naar boven.'],[cap91(v.items[3].vorm),false,`Je ging alleen naar rechts. Ga daarna nog ${v.b} omhoog.`]],
   anders:v=>`Zet je vinger op S. Tel ${v.a} hokjes naar rechts. Tel dan ${v.b} hokjes naar boven.`
 });
-L({id:'M04.spiegel',niv:4,dom:'M',sub:'meetkunde',maxAntw:v=>2*v.m,naam:'Spiegelen in een rooster',verwar:['M03.symmetrie'],
+L({id:'M04.spiegel',niv:4,dom:'M',sub:'meetkunde',maxAntw:()=>10,naam:'Spiegelen in een rooster',verwar:['M03.symmetrie'],
   uitleg:'Het spiegelbeeld staat even ver van de lijn, aan de andere kant. Tel de hokjes tot de lijn.',
   gen(r){ const m=r.int(4,6), c=r.int(Math.max(1,m-3),m-1), y=r.int(1,4); return {m,c,y,vorm:r.pick(VORM91)} },
   vraag:v=>`De stippellijn is een spiegel. In welke kolom komt het spiegelbeeld van ${lw91(v.vorm)}?`,
   fig:v=>rooster91(10,4,[{x:v.c,y:v.y,vorm:v.vorm}],{spiegel:v.m}),
   antw:v=>2*v.m+1-v.c, eenheid:'',
   stappen:v=>[st(`Van kolom ${v.c} tot de spiegel: ${v.m-v.c+1} hokjes`,v.m-v.c+1),st(`Aan de andere kant ${v.m-v.c+1} hokjes: kolom ${2*v.m+1-v.c}`,2*v.m+1-v.c)],
-  fouten:v=>zonderGelijk(2*v.m+1-v.c,[[2*v.m-v.c,'Je telde één hokje te weinig. Tel elk hokje tot de spiegel mee.'],[2*v.m+2-v.c,'Je telde één hokje te veel. Het spiegelbeeld staat even ver van de lijn.'],[v.m+1,'Je zette de vorm direct naast de spiegel. Hij staat even ver weg als het origineel.'],[v.c+v.m,`Je schoof de vorm ${v.m} hokjes op. Bij spiegelen tel je vanaf de lijn.`],[v.c,'Dat is de kolom van de vorm zelf. Zoek het spiegelbeeld aan de andere kant.'],[2*v.m,'Dat is de laatste kolom. Tel even ver van de lijn als de vorm.']]),
+  fouten:v=>zonderGelijk(2*v.m+1-v.c,[[2*v.m-v.c,'Je telde één hokje te weinig. Tel elk hokje tot de spiegel mee.'],[2*v.m+2-v.c,'Je telde één hokje te veel. Het spiegelbeeld staat even ver van de lijn.'],[v.m+1,'Je zette de vorm direct naast de spiegel. Hij staat even ver weg als het origineel.'],[v.c+v.m,`Je schoof de vorm ${v.m} hokjes op. Bij spiegelen tel je vanaf de lijn.`],[v.c,'Dat is de kolom van de vorm zelf. Zoek het spiegelbeeld aan de andere kant.'],[v.m,'Dat is de kolom vlak voor de spiegel. Het spiegelbeeld staat aan de andere kant.']]),
   anders:v=>`Tel hoeveel hokjes ${lw91(v.vorm)} van de stippellijn af staat. Tel daarna even veel hokjes aan de andere kant.`
 });
 // bouwsel: plattegrond met het aantal blokjes per toren; voorkant onderaan
