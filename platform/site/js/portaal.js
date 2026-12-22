@@ -489,7 +489,7 @@ function tekenKinderen() {
     const ap = apparaten.filter(a => a.kind_id === k.id).map(a => `<li>${esc(a.omschrijving)} · gekoppeld ${datum(a.aangemaakt)}${a.laatst_gezien ? ' · laatst gebruikt ' + datum(a.laatst_gezien) : ''} <button class="knop zacht klein" data-intrek="${esc(a.id)}">Ontkoppelen</button></li>`).join('');
     return `<div class="kaart"><div class="rij"><h3 class="ruimte m0">${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep)}</span></h3>
       ${st.toegang.ok || gekocht.length ? `<button class="knop klein" data-link="${esc(k.id)}">Koppel een apparaat</button>` : ''}<button class="knop zacht klein" data-bewerk="${esc(k.id)}">Wijzigen</button><button class="knop zacht klein" data-wis="${esc(k.id)}">Verwijderen</button></div>
-      ${apps}${steunBlok(k)}${getoond.includes('topo') ? ovBlok(k) : ''}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
+      ${apps}${getoond.includes('engels') ? sprekenBlok(k) : ''}${steunBlok(k)}${getoond.includes('topo') ? ovBlok(k) : ''}<div class="koppelHier" data-kind="${esc(k.id)}"></div>${ap ? '<p class="klein zacht">Gekoppelde apparaten:</p><ul class="klein">' + ap + '</ul>' : ''}</div>`;
   }).join('');  if (OV && topoLijst) ovTeken();
 }
 // ---------- Topo: overhoring van school klaarzetten ----------
@@ -613,8 +613,14 @@ function steunBlok(k) {
       <p class="klein m0">${x.intro}</p><ul class="klein">${x.punten.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}
     <p class="klein zacht">Deze hulpmiddelen komen uit de landelijke richtlijnen voor scholen (Rijksoverheid en Protocol ERWD). Een verklaring is niet nodig: u bepaalt zelf of het uw kind helpt. We slaan alleen op dát de stand aan is, niet waarom. U kunt het altijd weer uitzetten. De modus vervangt geen begeleiding of behandeling.</p></details>`;
 }
+// Hardop spreken bij Engels (keuze Sander 22-12, thread 19): thuis standaard uit, alleen de ouder zet het aan.
+const SPREKEN = { veld: 'spreken', naam: 'Hardop spreken bij Engels' };
+function sprekenBlok(k) {
+  return `<div class="steunblok"><label class="rij"><input type="checkbox" data-steun="spreken" data-kind="${esc(k.id)}"${k.spreken ? ' checked' : ''}> <span><b>${SPREKEN.naam}</b></span></label>
+    <p class="klein m0">Uw kind kan Engelse woorden hardop zeggen. De browser stuurt het geluid dan naar Google of Apple om er tekst van te maken; wij krijgen alleen of het goed was. Staat dit uit, dan slaat uw kind die oefening over.</p></div>`;
+}
 async function zetSteun(inp) {
-  const k = ST.kinderen.find(x => x.id === inp.dataset.kind), veld = inp.dataset.steun, t = STEUN.find(x => x.veld === veld);
+  const k = ST.kinderen.find(x => x.id === inp.dataset.kind), veld = inp.dataset.steun, t = STEUN.concat(SPREKEN).find(x => x.veld === veld);
   if (!k || !t) return;
   inp.disabled = true;
   const r = await sb.from('kinderen').update({ [veld]: inp.checked }).eq('id', k.id);
