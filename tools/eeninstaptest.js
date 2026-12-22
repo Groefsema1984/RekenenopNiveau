@@ -56,7 +56,7 @@ async function pagina(b,q){ const c=await b.newContext({viewport:{width:1000,hei
     const st=await p.evaluate(nieuw=>{ S.niv=Math.max(2,nivMin()); S.max=S.niv; S.naam=S.naam||'Test'; delete S.opnTest; delete S.demo; bewaar(); const niv=S.niv; globalThis.OPN_GROEP=nieuw; start(); return {klas:S&&S.klas,niv:S&&S.niv,was:niv} },nieuw);
     ok(st.klas==='groep '+nieuw&&st.niv===st.was,`nieuwe groep in de app (${g} → ${nieuw}): vak neemt die over, niveau blijft (${st.klas}, ${st.niv})`);
     // gekoppeld account (ouder, school, pilot of server): de groep van de server blijft
-    for(const soort of ['gezin','school','pilot','srv']){
+    for(const soort of ['gezin','school','pilot','srv','klasinst']){
       const r=await p.evaluate(([soort,g,nieuw])=>{ laad(); S.klas='groep '+g; S.naam=S.naam||'Test'; S[soort]=soort==='srv'?'https://voorbeeld.test/':{id:'x'}; bewaar(false); globalThis.OPN_GROEP=nieuw;
         try{ start() }catch(e){} laad(); const k=S&&S.klas; if(S){ delete S[soort]; bewaar(false) } return k },[soort,g,nieuw]);
       ok(r==='groep '+g,`gekoppeld account (${soort}): de groep van de server blijft (${r})`) }
