@@ -2,47 +2,61 @@
  "versie": "2026",
  "vak": "rekenen-wiskunde",
  "bron": "Besluit vernieuwde kerndoelen Nederlands en rekenen-wiskunde, Stb. 2026, 198 (https://zoek.officielebekendmakingen.nl/stb-2026-198.html)",
- "toelichting": "Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen.",
+ "toelichting": "Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma, geen kerndoelen. Denk-werkwijzen (PO-15/16, VO-14/15) en toepassen (PO-18A, VO-17A) volgen uit kenmerken van het leerdoel: context, model, saboteur of waaromvraag, cijferen, aflezen. Attitude en gebruik in andere leergebieden (PO-17A/18B, VO-16A/17B) zijn taken van de school.",
  "leerdoelen": {
   "G1.afronden": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A"
    ],
    "ref": "1F"
   },
   "G1.nullen": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A"
    ],
    "ref": "1F"
   },
   "G1.cijferen": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-15C"
    ],
    "ref": "1F"
   },
   "G1.breukvan": {
    "kd": [
-    "PO-10B"
+    "PO-10B",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1F"
   },
   "V1.vtabel": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1F"
   },
   "V1.procent": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1F"
   },
   "V1.verdelen": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1F"
   },
@@ -66,13 +80,15 @@
   },
   "B1.tabel": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "1F"
   },
   "B1.staaf": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "1F"
   },
@@ -97,14 +113,17 @@
   "B4.cirkeldiagram": {
    "kd": [
     "VO-11A",
-    "VO-12A"
+    "VO-12A",
+    "VO-15A"
    ],
    "ref": "2F"
   },
   "M4.prijsm2": {
    "kd": [
     "VO-10A",
-    "VO-13A"
+    "VO-13A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
@@ -146,19 +165,24 @@
   },
   "V01.dubbel": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "V01.eerlijk": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "M01.klok": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-16B"
    ],
    "ref": "op weg naar 1F"
   },
@@ -176,7 +200,8 @@
   },
   "B01.turven": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -200,19 +225,24 @@
   },
   "V02.keerverdelen": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "V02.prijs": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "M02.klok": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-16B"
    ],
    "ref": "op weg naar 1F"
   },
@@ -230,7 +260,8 @@
   },
   "B02.tabel": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -242,7 +273,8 @@
   },
   "G03.cijferen": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15C"
    ],
    "ref": "op weg naar 1F"
   },
@@ -266,13 +298,17 @@
   },
   "V03.tabel": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "V03.recept": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -290,13 +326,15 @@
   },
   "B03.staaf": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "B03.rooster": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -314,19 +352,25 @@
   },
   "G04.breukvan": {
    "kd": [
-    "PO-10B"
+    "PO-10B",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "V04.schaal": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "V04.verhouding": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -350,19 +394,23 @@
   },
   "B04.lijn": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "B04.tabel": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "V01.groepjes": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -374,25 +422,31 @@
   },
   "B01.picto": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "V02.keerzoveel": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "B02.staaf": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "V03.perstuk": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -410,13 +464,16 @@
   },
   "V04.korting": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "B04.staaf": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -446,7 +503,8 @@
   },
   "B01.kalender": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -458,7 +516,8 @@
   },
   "G02.verschil": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -470,7 +529,8 @@
   },
   "M02.kannen": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -482,7 +542,8 @@
   },
   "B02.kalender": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -500,13 +561,17 @@
   },
   "G03.wisselgeld": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A"
    ],
    "ref": "op weg naar 1F"
   },
   "V03.kaart": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -524,7 +589,8 @@
   },
   "G04.negatief": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-16B"
    ],
    "ref": "op weg naar 1F"
   },
@@ -536,7 +602,8 @@
   },
   "M04.tijdsduur": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -548,7 +615,8 @@
   },
   "B04.taxi": {
    "kd": [
-    "PO-13A"
+    "PO-13A",
+    "PO-15A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -566,13 +634,16 @@
   },
   "G05.negatief": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-16B"
    ],
    "ref": "1F"
   },
   "V05.schaal": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A"
    ],
    "ref": "1F"
   },
@@ -584,7 +655,8 @@
   },
   "M05.draaien": {
    "kd": [
-    "PO-14A"
+    "PO-14A",
+    "PO-16B"
    ],
    "ref": "1F"
   },
@@ -596,7 +668,9 @@
   },
   "X5.traktatie": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1F"
   },
@@ -614,7 +688,10 @@
   },
   "V06.procentstijging": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1S"
   },
@@ -626,7 +703,9 @@
   },
   "X6.zwemabonnement": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
@@ -656,7 +735,8 @@
   },
   "V08.bouwtekening": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14C"
    ],
    "ref": "2F"
   },
@@ -708,7 +788,11 @@
   },
   "X5.folder": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "1F"
   },
@@ -732,7 +816,9 @@
   },
   "V06.procentvan": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1S"
   },
@@ -756,7 +842,9 @@
   },
   "V05.anker": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1F"
   },
@@ -804,7 +892,8 @@
   },
   "M01.zwaar": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-16B"
    ],
    "ref": "op weg naar 1F"
   },
@@ -840,7 +929,9 @@
   },
   "V02.groepjeskeer": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -882,7 +973,9 @@
   },
   "V00.eerlijk": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -906,13 +999,15 @@
   },
   "B00.plek": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
   "G2.wisselgeld": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A"
    ],
    "ref": "1S"
   },
@@ -924,7 +1019,9 @@
   },
   "G2.breukkomma": {
    "kd": [
-    "PO-10B"
+    "PO-10B",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1S"
   },
@@ -936,19 +1033,25 @@
   },
   "V2.vtabel": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1S"
   },
   "V2.procent": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15B",
+    "PO-16A"
    ],
    "ref": "1S"
   },
   "V2.schaal": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-16B"
    ],
    "ref": "1S"
   },
@@ -972,13 +1075,15 @@
   },
   "M2.uurloon": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A"
    ],
    "ref": "1S"
   },
   "B2.lijngrafiek": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "1S"
   },
@@ -996,19 +1101,22 @@
   },
   "B2.dienstregeling": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "1S"
   },
   "G3.volgorde": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14C"
    ],
    "ref": "2F"
   },
   "G3.breukoptellen": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14C"
    ],
    "ref": "2F"
   },
@@ -1026,7 +1134,8 @@
   },
   "V3.korting": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14C"
    ],
    "ref": "2F"
   },
@@ -1050,7 +1159,10 @@
   },
   "V3.prijsvgl": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14B",
+    "VO-14C",
+    "VO-15A"
    ],
    "ref": "2F"
   },
@@ -1090,7 +1202,8 @@
   "B3.tweelijnen": {
    "kd": [
     "VO-11A",
-    "VO-12A"
+    "VO-12A",
+    "VO-15A"
    ],
    "ref": "2F"
   },
@@ -1102,7 +1215,8 @@
   },
   "B3.procenttabel": {
    "kd": [
-    "VO-11A"
+    "VO-11A",
+    "VO-15A"
    ],
    "ref": "2F"
   },
@@ -1132,7 +1246,8 @@
   },
   "V4.terugrekenen": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14C"
    ],
    "ref": "2F"
   },
@@ -1144,7 +1259,9 @@
   },
   "V4.recept": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14B",
+    "VO-15A"
    ],
    "ref": "2F"
   },
@@ -1191,7 +1308,8 @@
   "B4.afstandtijd": {
    "kd": [
     "VO-11A",
-    "VO-12A"
+    "VO-12A",
+    "VO-15A"
    ],
    "ref": "2F"
   },
@@ -1204,7 +1322,8 @@
   "B4.grafiekverhaal": {
    "kd": [
     "VO-11A",
-    "VO-12A"
+    "VO-12A",
+    "VO-15A"
    ],
    "ref": "2F"
   },
@@ -1466,19 +1585,25 @@
   },
   "X2.webshop": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X3.webshop": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X4.webshop": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
@@ -1488,25 +1613,36 @@
   },
   "X2.bus": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X4.reis": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X3.kamp": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-14B",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X4.bundel": {
    "kd": [
-    "VO-11A"
+    "VO-11A",
+    "VO-14A",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
@@ -1620,19 +1756,27 @@
   },
   "X2.stickers": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X2.snoep": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X2.wielen": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -1650,7 +1794,8 @@
   },
   "B02.picto": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -1680,145 +1825,206 @@
   },
   "X5.fietstocht": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-15A",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "1F"
   },
   "X5.tegels": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1F"
   },
   "X5.skeelers": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1F"
   },
   "X5.legpuzzel": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1F"
   },
   "X5.trein": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1F"
   },
   "X5.pannenkoeken": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "1F"
   },
   "X6.kamp": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X6.kaartschaal": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X6.zwemles": {
    "kd": [
-    "PO-10B"
+    "PO-10B",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X6.stemmen": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X6.cijfers": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-15A",
+    "PO-15C",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X6.moestuin": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X3.zakgeld": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X3.bussen": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X3.wisselgeld": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X3.film": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X3.pizza": {
    "kd": [
-    "PO-10B"
+    "PO-10B",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X3.sporten": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-15A",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X4.sap": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X4.moestuin": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X4.rondjes": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X4.sparen": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X4.plattegrond": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
   "X4.bieb": {
    "kd": [
-    "PO-12A"
+    "PO-12A",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "op weg naar 1F"
   },
@@ -1872,139 +2078,186 @@
   },
   "X6.prijskaart": {
    "kd": [
-    "PO-10C"
+    "PO-10C",
+    "PO-15A",
+    "PO-15B",
+    "PO-16A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X6.bijbaan": {
    "kd": [
-    "PO-11A"
+    "PO-11A",
+    "PO-15A",
+    "PO-18A"
    ],
    "ref": "1S"
   },
   "X7.btw": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14B",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.voordeel": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-14B",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.terras": {
    "kd": [
     "VO-10A",
-    "VO-13A"
+    "VO-13A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.wandelkaart": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.glazen": {
    "kd": [
     "VO-10A",
-    "VO-13A"
+    "VO-13A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.fietshuur": {
    "kd": [
     "VO-12A",
-    "VO-10B"
+    "VO-10B",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.score": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14B",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.verbruik": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14B",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.rit": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.bekers": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.recept": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14B",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.aquarium": {
    "kd": [
     "VO-10A",
-    "VO-13A"
+    "VO-13A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.temperatuur": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.dienstregeling": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.schatten": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.afstanden": {
    "kd": [
-    "VO-11A"
+    "VO-11A",
+    "VO-14A",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X7.hek": {
    "kd": [
     "VO-10A",
-    "VO-13A"
+    "VO-13A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.stroom": {
    "kd": [
-    "VO-10A"
+    "VO-10A",
+    "VO-14A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.grafiek": {
    "kd": [
     "VO-11A",
-    "VO-12A"
+    "VO-12A",
+    "VO-14A",
+    "VO-15A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
   "X8.gemiddeld": {
    "kd": [
-    "VO-11A"
+    "VO-11A",
+    "VO-17A"
    ],
    "ref": "2F"
   },
@@ -2124,33 +2377,192 @@
   },
   "G03.cijferplus": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15C"
    ],
    "ref": "op weg naar 1F"
   },
   "G04.cijfermin": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15C"
    ],
    "ref": "op weg naar 1F"
   },
   "G05.cijferkeer": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15C"
    ],
    "ref": "1F"
   },
   "G05.staart": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15C"
    ],
    "ref": "1F"
   },
   "G06.staart": {
    "kd": [
-    "PO-10A"
+    "PO-10A",
+    "PO-15C"
    ],
    "ref": "1S"
+  },
+  "B06.kanswoorden": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "B06.draaischijf": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "B07.kansbreuk": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "B07.kansprocent": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "B07.verwachting": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "B08.rooster": {
+   "kd": [
+    "VO-11A",
+    "VO-11B",
+    "VO-14B",
+    "VO-15A"
+   ],
+   "ref": "2F"
+  },
+  "B08.combinaties": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "B08.nietkans": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "M03.rooster": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.route": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.spiegel": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M05.bouwsel": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1F"
+  },
+  "M05.vooraanzicht": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1F"
+  },
+  "M06.bouwplaat": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1S"
+  },
+  "M06.coordinaten": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1S"
+  },
+  "G04.gelijkesom": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.klopthet": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "B07.terugrekenen": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B07.bordjes": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B07.balans": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B08.tweekanten": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B08.invullen": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B08.ongelijkheid": {
+   "kd": [
+    "VO-12A",
+    "VO-10B",
+    "VO-14A",
+    "VO-17A"
+   ],
+   "ref": "2F"
   }
  },
  "kerndoelen": {
@@ -2165,6 +2577,20 @@
   "VO-10B": "Vergelijkingen opstellen en oplossen",
   "VO-11A": "Data interpreteren en analyseren: gemiddelde, modus, mediaan, spreiding",
   "VO-12A": "Patronen en verbanden: formules, functies en standaardverbanden",
-  "VO-13A": "Redeneren over twee- en driedimensionale figuren, transformaties en hoeken"
+  "VO-13A": "Redeneren over twee- en driedimensionale figuren, transformaties en hoeken",
+  "PO-15A": "Problemen oplossen, ook toepassingsproblemen, en terugkijken op de aanpak",
+  "PO-15B": "Wiskundige modellen maken en gebruiken",
+  "PO-15C": "Algoritmes (vaste rekenprocedures) uitvoeren en beschrijven",
+  "PO-16A": "Wiskundige taal, symbolen en representaties gebruiken",
+  "PO-16B": "Meetinstrumenten en andere wiskundige instrumenten gebruiken",
+  "PO-18A": "Wiskunde herkennen en gebruiken in alledaagse en maatschappelijke situaties",
+  "VO-11B": "Kansen berekenen en inschatten",
+  "VO-14A": "Niet-routinematige problemen aanpakken en de aanpak evalueren",
+  "VO-14B": "Situaties modelleren met schema's en modellen",
+  "VO-14C": "Beweringen onderbouwen met redeneringen",
+  "VO-14D": "Algoritmes uitvoeren, beschrijven en beoordelen",
+  "VO-15A": "Wiskundige symbolen, notaties en representaties gebruiken",
+  "VO-15B": "Meetinstrumenten en hulpmiddelen gebruiken",
+  "VO-17A": "Wiskunde toepassen in dagelijkse, maatschappelijke en beroepssituaties"
  }
 }
