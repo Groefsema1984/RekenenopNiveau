@@ -22,7 +22,7 @@
    "bijgewerkt": "2026-12-20T10:03"
   },
   "g4-tientallen": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T09:34"
   },
@@ -72,7 +72,7 @@
    "bijgewerkt": "2026-12-22T08:32"
   },
   "g6-cijferen-plus": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T09:40"
   },
@@ -107,7 +107,7 @@
    "bijgewerkt": "2026-12-22T04:03"
   },
   "g8-procent-van": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T09:42"
   },
@@ -122,7 +122,7 @@
    "notitie": "keuring 16 groen 20-12"
   },
   "t3-hakken-plakken": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
@@ -132,7 +132,7 @@
    "bijgewerkt": "2026-12-22T08:37"
   },
   "t3-twee-letters": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T09:47"
   },
@@ -152,22 +152,22 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "t4-ng-nk": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t4-meervoud": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t5-ramen": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t5-katten": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
@@ -177,7 +177,7 @@
    "bijgewerkt": "2026-12-22T08:47"
   },
   "t6-tegenwoordige-tijd": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
@@ -191,7 +191,7 @@
    "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "t8-wordt": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
@@ -200,22 +200,22 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g3-geld": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:07"
   },
   "g4-tafel-van-5": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:08"
   },
   "g5-afronden": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:12"
   },
   "g5-meter-centimeter": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:15"
   },
@@ -229,22 +229,22 @@
    "bijgewerkt": "2026-12-22T10:18"
   },
   "g7-negatieve-getallen": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:21"
   },
   "g7-gemiddelde": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:23"
   },
   "g8-schaal": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:26"
   },
   "g8-inhoud": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
@@ -253,17 +253,17 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b4-wie-wat-waar": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:31"
   },
   "b5-verwijswoorden": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:34"
   },
   "b5-moeilijk-woord": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T10:37"
   },
@@ -296,7 +296,7 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n5-stroomkring": {
-   "status": "qa_ok",
+   "status": "keuring",
    "bijgewerkt": "2026-12-22T10:40",
    "notitie": ""
   },
