@@ -65,7 +65,7 @@ async function laad() {
     ]);
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
-    tekenStappen(); tekenAbonnement(); tekenTypcursus(); tekenKinderen(); tekenKoppelNu(); laadWeek();
+    tekenStappen(); tekenAbonnement(); tekenTypcursus(); tekenKinderen(); tekenKoppelNu(); tekenReview(); laadWeek();
   } catch (e) { melding(e.message, true); }
 }
 
@@ -766,6 +766,30 @@ async function maakKoppellinks(kind) {
   return j.kinderen.map(k => Object.assign({}, k, { links: (k.links || []).filter(l => APPNAAM[l.app]) }));
 }
 // bovenaan: na het aanmelden (of zolang er nog niets gekoppeld is) meteen voor elk kind een link
+// Reviewkaartje (voorstel 13, getoetst door 16 op 21-12): één keer, alleen voor een betalende ouder van wie een apparaat
+// al minstens 14 dagen gekoppeld is. Alleen winkels waar de app echt te zien is (OP_NIVEAU_WINKELS). Geen sterren vooraf,
+// geen beloning, niets naar de server: weggeklikt of aangeklikt wordt alleen op dit apparaat onthouden.
+const REVIEW_KEY = 'opniveau-review';
+const REVIEW_WINKELS = [['android', 'Google Play'], ['ios', 'de App Store']];
+function tekenReview() {
+  const el = $('#reviewKaart'); if (!el) return;
+  const { st, apparaten } = ST, ab = st.abonnement;
+  let weg = false; try { weg = !!localStorage.getItem(REVIEW_KEY); } catch (_) { weg = true; }
+  const w = typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS : {};
+  const winkels = REVIEW_WINKELS.filter(([k]) => /^https:\/\//.test(w[k] || ''));
+  const lang = (apparaten || []).some(a => !a.ingetrokken && Date.now() - new Date(a.aangemaakt) >= 14 * 864e5);
+  const betalend = !!(ab && ab.status === 'actief' && st.toegang.ok && !st.gratis && !st.cadeau);
+  if (weg || !winkels.length || !lang || !betalend) { toon('#reviewKaart', false); return; }
+  el.innerHTML = `<div class="rij"><h2 class="ruimte m0">Tevreden over Op Niveau?</h2><button class="knop zacht klein" data-review="weg">Nu niet</button></div>
+    <p>Een korte review helpt andere ouders kiezen. Het kost u een minuut.</p>
+    <p class="rij">${winkels.map(([k, naam]) => `<a class="knop" data-review="ja" href="${esc(w[k])}" target="_blank" rel="noopener">Schrijf een review in ${naam}</a>`).join('')}</p>`;
+  toon('#reviewKaart');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-review]'); if (!b) return;
+  try { localStorage.setItem(REVIEW_KEY, b.dataset.review + ' ' + new Date().toISOString().slice(0, 10)); } catch (_) {}
+  toon('#reviewKaart', false);
+});
 async function tekenKoppelNu() {
   const { st, kinderen, apparaten } = ST;
   // apps die nu open zijn: abonnement en gekochte cursussen
