@@ -72,7 +72,7 @@ L({id:'G01.eraf10',niv:1,dom:'G',sub:'bewerkingen',naam:'Erafsommen tot 10 met p
   uitleg:'Bij een erafsom gaat er iets af. Streep weg wat eraf gaat. Tel wat er overblijft.',
   gen(r){ const a=r.int(3,10), b=r.int(1,a-1); const [e,m,i]=r.pick(DINGEN); return {a,b,e,m,i} },
   beeld:v=>FIG.rij(v.a,v.i,v.b),
-  beeldVraag:v=>`Er waren ${v.a} ${v.m}. De doorgestreepte ${v.m} zijn weg. Hoeveel ${v.m} zijn er over?`,
+  beeldVraag:v=>`Er waren ${v.a} ${v.m}. ${v.b===1?`De doorgestreepte ${v.e} is weg.`:`De doorgestreepte ${v.m} zijn weg.`} Hoeveel ${v.m} zijn er over?`,
   vraag:v=>`${v.a} − ${v.b} = ?`,
   antw:v=>v.a-v.b,
   stappen:v=>[st(`Begin bij ${v.a}`,v.a),st(`Tel ${v.b} terug: ${Array.from({length:v.b},(_,i)=>v.a-i-1).join(', ')}`,v.a-v.b)],

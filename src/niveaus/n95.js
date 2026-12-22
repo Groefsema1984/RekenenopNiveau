@@ -88,7 +88,7 @@ L({id:'X6.zwemles',niv:6,dom:'G',sub:'breuken',naam:'Contextopgave: wie heeft ee
   gen(r){ const b=r.pick([[3,4],[2,3],[3,5],[5,6],[3,8],[5,8]]); let n; do{ n=b[1]*r.int(2,8) }while(n<20||n>32); return {b,n} },
   vraag:v=>`${kaart95('🏊 Zwemmen',[`In de klas zitten <b>${v.n} kinderen</b>.`,`<b>${v.b[0]}/${v.b[1]}</b> van de kinderen heeft al zwemdiploma C.`])}Hoeveel kinderen hebben diploma C nog niet?`,
   antw:v=>v.n-v.n/v.b[1]*v.b[0], eenheid:'kinderen',
-  model:v=>({svg:FIG.balk(Array.from({length:v.b[1]},(_,i)=>({w:1,label:String(v.n/v.b[1]),k:i<v.b[0]?'a':'zacht'})),v.n+' kinderen'),tekst:`Verdeel de ${v.n} kinderen in ${v.b[1]} gelijke delen.`}),
+  model:v=>({svg:FIG.balk(Array.from({length:v.b[1]},(_,i)=>({w:1,label:i<v.b[0]?'':'?',k:i<v.b[0]?'a':'zacht'})),v.n+' kinderen'),tekst:`Verdeel de ${v.n} kinderen in ${v.b[1]} gelijke delen.`}),
   stappen:v=>[st(`1/${v.b[1]} deel: ${v.n} : ${v.b[1]} = ${v.n/v.b[1]}`,v.n/v.b[1],'kinderen'),st(`${v.b[0]}/${v.b[1]} deel: ${v.b[0]} × ${v.n/v.b[1]} = ${v.n/v.b[1]*v.b[0]} met diploma`,v.n/v.b[1]*v.b[0],'kinderen'),st(`Zonder diploma: ${v.n} − ${v.n/v.b[1]*v.b[0]} = ${v.n-v.n/v.b[1]*v.b[0]}`,v.n-v.n/v.b[1]*v.b[0])],
   fouten:v=>[[v.n/v.b[1]*v.b[0],'Dat zijn de kinderen mét diploma. De vraag gaat over wie het nog niet heeft.'],[v.n/v.b[1],'Dat is maar één deel.'],[v.n-v.b[0],`Je haalde ${v.b[0]} kinderen af. Het is ${v.b[0]}/${v.b[1]} deel van de klas.`]],
   anders:v=>`Welk deel heeft het nog niet? Dat is ${v.b[1]-v.b[0]}/${v.b[1]}. Reken dat deel van ${v.n} uit.`

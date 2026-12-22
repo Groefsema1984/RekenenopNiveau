@@ -161,8 +161,11 @@ function invoerVak(id,e,extra='',neg=false,breukIn=false){
 }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
-function itemHtml(it){
-  const ld=LD[it.ld]; let h=''; const neg=ld.sub==='negatief'||!!ld.negatief; const breukIn=x=>ld.sub==='breuken'&&typeof x==='number'&&!Number.isInteger(x)&&!ld.dec2;
+// enkelvoud bij 1: "1 graad", "1 stuk", "er zit er al 1 in" (figuurkeuring 22-12)
+const enkelvoud = h => h.replace(/(^|[^\d.,])([−-]?1) graden\b/g,'$1$2 graad').replace(/(^|[^\d.,])1 stukken\b/g,(m,p)=>p+'1 stuk').replace(/zitten er al 1 in\b/g,'zit er al 1 in');
+function itemHtml(it){ return enkelvoud(itemHtml0(it)) }
+function itemHtml0(it){
+  const ld=LD[it.ld]; let h=''; const neg=ld.sub==='negatief'||!!ld.negatief; const breukIn=x=>ld.sub==='breuken'&&typeof x==='number'&&!Number.isInteger(x)&&!ld.dec2&&!ld.geenBreuk;
   const vraag=`<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}`;
   switch(it.vorm){
     case 'open':
