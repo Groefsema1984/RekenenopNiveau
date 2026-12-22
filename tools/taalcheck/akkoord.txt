@@ -13,6 +13,7 @@ AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woo
 AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
 BETEKENT_HEEFT | is vindt | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 BETEKENT_HEEFT | wordt schrijft | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
+BOOMEN_BOMEN | Boomen | Boomen of bomen?
 DE_LEESTEKEN | de. | Ontdek het verschil tussen werkwoorden met te en de.
 DE_LEESTEKEN | de. | Zit de medeklinker niet in 't kofschip? Dan schrijf je de.
 DE_LEESTEKEN | de: | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
@@ -22,7 +23,11 @@ DUBBEL_WOORD | Rekenen Rekenen | Rekenen Rekenen op Niveau
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | Bovenin staat acht. Onderin staat vijf en puntje puntje puntje. Denk even na.
 DUBBEL_WOORD | puntje puntje | Ken je de tafel? Dan weet je ook de deelsom. Kijk naar twaalf gedeeld door drie. Bedenk dan: drie keer puntje puntje puntje is twaalf. Drie keer vier is twaalf.
+DUBBEL_WOORD | puntje puntje | Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Eén boot, twee puntje puntje puntje. Schrijf je één o of twee? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Eén bus, twee puntje puntje puntje. Schrijf je één s of twee? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Hij puntje puntje puntje naar school. Het werkwoord is fietsen. Hoe schrijf je het? Denk even na.
 EEN_LELIJKE_MEISJE | korte | Leer woorden met een korte ei of een lange ij herkennen en spellen.
 EEN_LELIJKE_MEISJE | korte | Wijn schrijf je met lange ij. Plein en reis hebben een korte ei.
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,- en je krijgt 35% korting. Sem rekent de nieuwe prijs uit.
@@ -75,6 +80,7 @@ MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek, B rekent € 40,- lidmaatschap pl
+MORFOLOGIK_RULE_NL_NL | Visen | Visen of vissen?
 MORFOLOGIK_RULE_NL_NL | Vooruittellen | Dit onthoud je goed. Vooruittellen is naar rechts. Terugtellen is naar links.
 MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen doe je naar links.
 MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen doe je naar rechts
@@ -132,6 +138,7 @@ MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | it | De regel voor he, she en it
 MORFOLOGIK_RULE_NL_NL | it | Gebruik does bij he, she en it
 MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
+MORFOLOGIK_RULE_NL_NL | katen | Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
@@ -146,38 +153,51 @@ MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Een veelgemaakte fout i
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | In negentienhonderddrieënvijftig was de watersnood. Daarna werden de Deltawerken gebouwd om Nederland te beschermen tegen de zee.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Om Nederland te beschermen tegen de zee! Dat was na de watersnood van negentienhonderddrieënvijftig.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Voorbeeld: in negentienhonderddrieënvijftig braken de dijken door een zware storm en heel hoog water. Dat is de oorzaak.
+MORFOLOGIK_RULE_NL_NL | ng | Geen k gehoord? Schrijf ng
 MORFOLOGIK_RULE_NL_NL | ng | Hoi! Vandaag leer je woorden met ng en nk.
 MORFOLOGIK_RULE_NL_NL | ng | Hoor je geen k? Dan schrijf je ng.
 MORFOLOGIK_RULE_NL_NL | ng | Je schrijft slang met ng omdat je geen k hoort.
 MORFOLOGIK_RULE_NL_NL | ng | Kijk maar eens naar dit woord. Luister: ring. Aan het eind hoor je geen k. Je schrijft ng.
+MORFOLOGIK_RULE_NL_NL | ng | Kijk naar de stappen. Zeg het woord langzaam. Hoor je de k? Dan schrijf je nk. Hoor je geen k? Dan schrijf je ng.
 MORFOLOGIK_RULE_NL_NL | ng | Klank van ng
 MORFOLOGIK_RULE_NL_NL | ng | Leer hoe je woorden met ng en nk schrijft.
 MORFOLOGIK_RULE_NL_NL | ng | Luister: ring. Aan het eind hoor je geen k. Je schrijft ng.
 MORFOLOGIK_RULE_NL_NL | ng | Met ng! In slang hoor je aan het eind geen k.
 MORFOLOGIK_RULE_NL_NL | ng | Met ng! In slang hoor je geen k.
 MORFOLOGIK_RULE_NL_NL | ng | Nu doe je het samen met mij. Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | ng | Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.
 MORFOLOGIK_RULE_NL_NL | ng | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | ng | Wanneer schrijf je ng en wanneer nk?
 MORFOLOGIK_RULE_NL_NL | ng | ng en nk
 MORFOLOGIK_RULE_NL_NL | ng | ng of nk
+MORFOLOGIK_RULE_NL_NL | ng | sla...: kies ng of nk
 MORFOLOGIK_RULE_NL_NL | nine | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | nk | Het antwoord is prik. Bij prik hoor je een k aan het eind, dus schrijf je nk.
 MORFOLOGIK_RULE_NL_NL | nk | Hoi! Vandaag leer je woorden met ng en nk.
 MORFOLOGIK_RULE_NL_NL | nk | Hoor je de k? Dan schrijf je nk.
 MORFOLOGIK_RULE_NL_NL | nk | Hoor je wel een k? Dan schrijf je nk.
+MORFOLOGIK_RULE_NL_NL | nk | Kijk naar de stappen. Zeg het woord langzaam. Hoor je de k? Dan schrijf je nk. Hoor je geen k? Dan schrijf je ng.
 MORFOLOGIK_RULE_NL_NL | nk | Kijk naar dit voorbeeld. Luister: bank. Aan het eind hoor je wel een k. Je schrijft nk.
 MORFOLOGIK_RULE_NL_NL | nk | Klank van nk
 MORFOLOGIK_RULE_NL_NL | nk | Leer hoe je woorden met ng en nk schrijft.
 MORFOLOGIK_RULE_NL_NL | nk | Luister: bank. Aan het eind hoor je wel een k. Je schrijft nk.
 MORFOLOGIK_RULE_NL_NL | nk | Nu doe je het samen met mij. Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | nk | Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.
 MORFOLOGIK_RULE_NL_NL | nk | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | nk | Wanneer schrijf je ng en wanneer nk?
+MORFOLOGIK_RULE_NL_NL | nk | Wel een k gehoord? Schrijf nk
 MORFOLOGIK_RULE_NL_NL | nk | Welk woord schrijf je met nk?
 MORFOLOGIK_RULE_NL_NL | nk | Zeg het woord langzaam. Hoor je de k? Dan schrijf je nk.
 MORFOLOGIK_RULE_NL_NL | nk | ng en nk
 MORFOLOGIK_RULE_NL_NL | nk | ng of nk
+MORFOLOGIK_RULE_NL_NL | nk | sla...: kies ng of nk
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | De klank oo blijft samen.
+MORFOLOGIK_RULE_NL_NL | oo | De oo blijft in 1 hokje.
+MORFOLOGIK_RULE_NL_NL | oo | De oo splitsen in twee hokjes.
 MORFOLOGIK_RULE_NL_NL | oo | Hak niet in letters. Hak in klanken. De klank oo blijft samen.
+MORFOLOGIK_RULE_NL_NL | oo | Hak niet in losse letters. Hak in klanken. De oo blijft in één hokje.
 MORFOLOGIK_RULE_NL_NL | oo | Je splitst de letters van oo.
 MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
@@ -204,6 +224,7 @@ MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Samen is dat tweehonderddrie
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | We tellen alles bij elkaar op. Tweehonderd plus veertig is tweehonderdveertig. Drie erbij maakt tweehonderddrieënveertig. Samen is dat tweehonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | two | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d
+MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf niet visen met één s. Schrijf vissen met twee s'en.
 MORFOLOGIK_RULE_NL_NL | you | Do you like pizza?
 MORFOLOGIK_RULE_NL_NL | you | Do you play …?
 MORFOLOGIK_RULE_NL_NL | you | Gebruik do bij I, you, we en they
@@ -252,11 +273,13 @@ STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit er niet in
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op l. Dat zit niet in 't kofschip.
 T | t | Aan het eind hoor je een t
+T | t | Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is de stam plus t.
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is stam plus t.
 T | t | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 T | t | Bij hij, zij en het: stam plus t
 T | t | Bij hij, zij, het en jij schrijf je stam plus t: hij werkt.
+T | t | Bij hij, zij, het en jij: stam plus t
 T | t | Bij jij ook: jij wordt. Maar staat jij achter het werkwoord? Dan geen t: word jij ook groot?
 T | t | Bij jij schrijf je ook een t: jij wordt.
 T | t | Bij jij schrijf je ook een t: jij wordt. Maar let op de volgorde in de zin.
@@ -265,6 +288,7 @@ T | t | De hoeveelheid medicijn in je bloed is M = 200 × 0,75t (in mg), met t i
 T | t | De hoeveelheid medicijn in je bloed is M = 400 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 7 uur? Rond af op 1 decimaal.
 T | t | Dit heb je geleerd in deze les. Je weet nu hoe je de stam vindt en wanneer je een t extra schrijft.
 T | t | Dit heb je geleerd in deze les. Je weet nu hoe je de stam vindt. En je weet wanneer er een t bij komt.
+T | t | Doet iemand anders het in zijn eentje? Kijk naar de stappen. Bij hij, zij, het en jij komt er een t bij.
 T | t | Een hoed. Schrijf je hoed met een d of met een t? Denk even na.
 T | t | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 T | t | Een veelgemaakte fout is schrijven wat je hoort. Aan het eind van geleerd hoor je een t, maar je schrijft een d.
@@ -292,6 +316,8 @@ T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom s
 T | t | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 T | t | Je wijsvingers doen er twee: links de r en de t, rechts de u en de y.
 T | t | Jij achter het werkwoord geeft geen t
+T | t | Jij achter het werkwoord: geen t
+T | t | Kijk naar de zin. Hij werkt. De stam is werk. Omdat het onderwerp hij is, komt er een t achter.
 T | t | Let goed op als het woord jij achter het werkwoord staat. Dan komt er geen t achter de stam.
 T | t | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord langer.
@@ -301,12 +327,15 @@ T | t | Nu jij! Ik heb veel geleerd. Het werkwoord is leren. Eindigt het op een 
 T | t | Nu jij! Is het hoed met d of t? Maak het woord langer. Denk even na.
 T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). Laat leerlingen eerst schatten hoe groot de uitkomst wordt.
 T | t | Onthoud de regel goed. Hoor je een t? Maak het woord dan langer. Je hoort dan vanzelf de letter.
+T | t | Onthoud deze regels goed. Vind eerst de stam. Tel er een t bij als het moet. Behalve als jij erachter staat.
 T | t | Schrijf je hoed met d of t?
 T | t | Schrijf je hoed met een d of een t?
 T | t | Soms twijfel je of je een d of een t moet schrijven aan het eind van een woord.
 T | t | Staat het woord jij achter het werkwoord? Geen t!
 T | t | Stam en stam plus t
+T | t | Stam plus t
 T | t | Twijfel je over d of t?
+T | t | Vier hokjes! In ster hoor je vier klanken. Je hoort: s, t, e, r.
 T | t | Word! Jij staat achter het werkwoord. Dan komt er geen t bij.
 T | t | Zet een t achter de stam.
 T | t | Zo hoor je meteen of het een d of een t moet zijn.
@@ -341,6 +370,7 @@ VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke
 VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
 VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 605 seconden | Stel: je komt bij deze opgave op 605 seconden. Welke denkfout heb je dan gemaakt?
+VINDT_IK | Staat | Let goed op! Staat jij achter het werkwoord? Dan schrijf je geen t. Je schrijft dus: werk jij thuis?
 VINDT_IK | Staat | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
 VINDT_IK | Werkt | Werkt jij thuis?
 WORD_ZONDER_IK | word | Het antwoord is word, zonder t. Jij staat hier achter het werkwoord, dus komt er geen t bij.
