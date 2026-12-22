@@ -31,7 +31,7 @@ const TEKSTEN_LES = [
   "Nee, de kring is open",
   "Ja, één draad is genoeg",
   "Ja, de batterij geeft stroom",
-  "Dit heb je geleerd over het lampje. Onthoud deze drie punten goed.",
+  "Onthoud deze drie punten goed. Een stroomkring moet helemaal gesloten zijn. Er is altijd een weg heen en een weg terug. Bij een opening of gat brandt het lampje niet.",
   "Samenvatting",
   "Een stroomkring moet helemaal gesloten zijn.",
   "Er is altijd een weg heen én een weg terug.",

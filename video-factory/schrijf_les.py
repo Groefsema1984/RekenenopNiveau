@@ -193,7 +193,7 @@ def controleer(les: Les, groep: int) -> None:
                 fouten.append(f'scène {sc.id}: de stem van de samenvatting leest niet alle punten voor (mist: {"; ".join(gemist)}); zeg elk punt in de stem')
     # lengte (keuring 16, 21-12: te lange films): schatting uit eerdere films, ~0,068 s per teken stem + ~3,3 s per scène (marge 3 s)
     tekens = sum(len(sc.stem) + len(sc.antwoord_stem or '') for sc in les.scenes)
-    sec = 0.072 * tekens + 3.3 * (len(les.scenes) + 1)
+    sec = (0.082 if les.vak == 'engels' else 0.072) * tekens + 3.3 * (len(les.scenes) + 1)  # Engelse stukken spreekt Aoede trager
     maxi = 90 if groep <= 4 else 125
     if sec > maxi + 3:
         fouten.append(f'de film wordt ongeveer {sec:.0f} s, maximaal {maxi} s voor groep {groep}: maak de stem korter (nu {tekens} tekens)')

@@ -31,7 +31,7 @@ const TEKSTEN_LES = [
   "Niet geloven en niet delen",
   "Meteen geloven en wel delen",
   "Direct aan iedereen sturen",
-  "Onthoud deze drie vragen goed. Zo herken je nepnieuws snel.",
+  "Onthoud deze drie vragen goed. Wie heeft het bericht gemaakt? Staat het ook op andere betrouwbare sites? Wil het je vooral boos of bang maken?",
   "Dit heb je geleerd",
   "Wie heeft het gemaakt?",
   "Staat het ook op andere betrouwbare sites?",

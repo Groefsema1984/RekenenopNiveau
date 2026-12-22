@@ -32,7 +32,7 @@ const TEKSTEN_LES = [
   "gepraat",
   "gepraad",
   "Ik heb veel ...",
-  "Goed gedaan! Dit moet je goed onthouden over het voltooid deelwoord. Zo maak je nooit meer een fout.",
+  "Onthoud dit goed. Let op de letter vóór -en. Zit die letter in 't kofschip? Dan kies je een t. Zit de letter er niet in? Dan kies je een d.",
   "Samenvatting",
   "Kijk naar de letter vóór -en",
   "Zit de letter in 't kofschip? Kies een t",

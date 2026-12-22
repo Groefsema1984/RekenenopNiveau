@@ -38,7 +38,7 @@ const TEKSTEN_LES = [
   "run",
   "runs",
   "is run",
-  "Goed gewerkt! Onthoud deze regels voor de tegenwoordige tijd in het Engels.",
+  "Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals bij goes.",
   "Samenvatting",
   "Bij he, she, it of één persoon of ding komt een s.",
   "Bij I, you, we en they verandert het werkwoord niet.",

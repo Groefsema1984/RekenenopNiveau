@@ -214,6 +214,7 @@ MORFOLOGIK_RULE_NL_NL | bake | bake wordt baked.
 MORFOLOGIK_RULE_NL_NL | baked | Eindigt een werkwoord al op een e? Dan zet je er alleen een d achter. Kijk maar: bake wordt baked.
 MORFOLOGIK_RULE_NL_NL | baked | Eindigt het werkwoord al op een e? Dan zet je er alleen een d achter. Kijk naar bake. Dat wordt baked.
 MORFOLOGIK_RULE_NL_NL | baked | Let op spelling: baked, cried en stopped.
+MORFOLOGIK_RULE_NL_NL | baked | Onthoud deze punten goed. Meestal zet je e d achter het werkwoord. Let op de spelling, zoals bij baked, cried en stopped. Onregelmatige werkwoorden leer je uit 
 MORFOLOGIK_RULE_NL_NL | baked | bake wordt baked.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
 MORFOLOGIK_RULE_NL_NL | bought | buy wordt bought
@@ -226,6 +227,7 @@ MORFOLOGIK_RULE_NL_NL | ch | Gebruik de medeklinkers van 't kofschip: t, k, f, s
 MORFOLOGIK_RULE_NL_NL | ch | Kijk naar de letter vóór -en in het hele werkwoord. Gebruik daarvoor 't kofschip. Daarin zitten de letters t, k, f, s, ch en p.
 MORFOLOGIK_RULE_NL_NL | ch | Medeklinkers: t, k, f, s, ch, p.
 MORFOLOGIK_RULE_NL_NL | cried | Let op spelling: baked, cried en stopped.
+MORFOLOGIK_RULE_NL_NL | cried | Onthoud deze punten goed. Meestal zet je e d achter het werkwoord. Let op de spelling, zoals bij baked, cried en stopped. Onregelmatige werkwoorden leer je uit 
 MORFOLOGIK_RULE_NL_NL | cried | Soms verandert de spelling. Staat er een medeklinker voor een y? Dan wordt het ied. Zoals bij cry en cried.
 MORFOLOGIK_RULE_NL_NL | cried | Voorbeeld: cry wordt cried.
 MORFOLOGIK_RULE_NL_NL | cry | Soms verandert de spelling. Staat er een medeklinker voor een y? Dan wordt het ied. Zoals bij cry en cried.
@@ -266,6 +268,7 @@ MORFOLOGIK_RULE_NL_NL | friend | He is my friend.
 MORFOLOGIK_RULE_NL_NL | friend | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | goes | Hoor je het? Bij hij, zij en het krijgt het Engelse werkwoord een s. Soms schrijf je e s, zoals bij goes.
+MORFOLOGIK_RULE_NL_NL | goes | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | goes | Soms wordt het -es, zoals bij goes en watches.
 MORFOLOGIK_RULE_NL_NL | goodbye | Eerst zie je elkaar. Dan zeg je hello. Daarna ga je weg. Dan zeg je goodbye.
 MORFOLOGIK_RULE_NL_NL | goodbye | Ga je weg? Dan zeg je dag. In het Engels is dat goodbye!
@@ -307,6 +310,7 @@ MORFOLOGIK_RULE_NL_NL | it | Goed gedaan! The dog is een dier, dus it. Daarom kr
 MORFOLOGIK_RULE_NL_NL | it | Goed gedaan! The dog kun je vervangen door it. In de tegenwoordige tijd krijgt het werkwoord dan een s: runs.
 MORFOLOGIK_RULE_NL_NL | it | Is het he, she of it?
 MORFOLOGIK_RULE_NL_NL | it | Kun je het vervangen door he, she of it?
+MORFOLOGIK_RULE_NL_NL | it | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | it | Vergeet de s niet bij he, she en it
 MORFOLOGIK_RULE_NL_NL | it | Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
@@ -424,6 +428,7 @@ MORFOLOGIK_RULE_NL_NL | she | Is het he, she of it?
 MORFOLOGIK_RULE_NL_NL | she | Je leert de juiste vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
 MORFOLOGIK_RULE_NL_NL | she | Kun je het vervangen door he, she of it?
 MORFOLOGIK_RULE_NL_NL | she | Onthoud deze drie regels goed. Bij I gebruik je am. Bij you gebruik je are. En bij he of she gebruik je is.
+MORFOLOGIK_RULE_NL_NL | she | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | she | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
 MORFOLOGIK_RULE_NL_NL | she | Vergeet de s niet bij he, she en it
 MORFOLOGIK_RULE_NL_NL | she | Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.
@@ -431,6 +436,7 @@ MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt
 MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
 MORFOLOGIK_RULE_NL_NL | stopped | Heeft een kort werkwoord één korte klinker en één medeklinker? Dan verdubbel je de laatste letter. Zoals stop en stopped.
 MORFOLOGIK_RULE_NL_NL | stopped | Let op spelling: baked, cried en stopped.
+MORFOLOGIK_RULE_NL_NL | stopped | Onthoud deze punten goed. Meestal zet je e d achter het werkwoord. Let op de spelling, zoals bij baked, cried en stopped. Onregelmatige werkwoorden leer je uit 
 MORFOLOGIK_RULE_NL_NL | stopped | stop wordt stopped.
 MORFOLOGIK_RULE_NL_NL | swims | Het juiste antwoord is swims. Mijn zusje is een zij, dus krijgt het werkwoord een s.
 MORFOLOGIK_RULE_NL_NL | the | My sister ... in the pool.
@@ -439,6 +445,7 @@ MORFOLOGIK_RULE_NL_NL | they | Bij I, you, we en they komt er geen s bij
 MORFOLOGIK_RULE_NL_NL | they | Bij I, you, we en they verandert het werkwoord niet.
 MORFOLOGIK_RULE_NL_NL | they | Gebruik do bij I, you, we en they
 MORFOLOGIK_RULE_NL_NL | they | Gebruik do bij I, you, we en they.
+MORFOLOGIK_RULE_NL_NL | they | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Kijk. Twee plakken, vier staven en drie losse blokjes. Twee honderdtallen is tweehonderd. Vier tientallen is veertig. Drie eenheden is drie. Samen is dat tweeho
 MORFOLOGIK_RULE_NL_NL | tweehonderddrieënveertig | Samen is dat tweehonderddrieënveertig.
@@ -470,6 +477,7 @@ MORFOLOGIK_RULE_NL_NL | you | I en you
 MORFOLOGIK_RULE_NL_NL | you | Je leert de juiste vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
 MORFOLOGIK_RULE_NL_NL | you | Like you pizza?
 MORFOLOGIK_RULE_NL_NL | you | Onthoud deze drie regels goed. Bij I gebruik je am. Bij you gebruik je are. En bij he of she gebruik je is.
+MORFOLOGIK_RULE_NL_NL | you | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | you | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
 MORFOLOGIK_RULE_NL_NL | you | he is · she is · you are
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
@@ -706,6 +714,7 @@ T2 | 't | Neem spelen. Zonder e n houd je spel over. De laatste letter is een l.
 T2 | 't | Neem werken. Zonder e n houd je werk over. De laatste letter is een k. Die zit in 't kofschip. Dan schrijf je te: werkte.
 T2 | 't | Niet in 't kofschip: de
 T2 | 't | Onthoud de regel goed. Haal altijd e n van het hele werkwoord af. Kijk naar de laatste letter. Zit die in 't kofschip? Schrijf dan te. Zit die er niet in? Schri
+T2 | 't | Onthoud dit goed. Let op de letter vóór -en. Zit die letter in 't kofschip? Dan kies je een t. Zit de letter er niet in? Dan kies je een d.
 T2 | 't | Pas de regel van 't kofschip toe
 T2 | 't | Stappen met 't kofschip
 T2 | 't | Verleden tijd met 't kofschip

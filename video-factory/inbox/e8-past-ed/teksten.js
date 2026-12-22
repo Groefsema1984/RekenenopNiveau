@@ -45,7 +45,7 @@ const TEKSTEN_LES = [
   "Yesterday I walked to school.",
   "Yesterday I walk to school.",
   "Yesterday I walkt to school.",
-  "Goed gewerkt! Bij de meeste werkwoorden zet je e en d erachter. Let op speciale spellingsregels. Onregelmatige werkwoorden moet je goed onthouden.",
+  "Onthoud deze punten goed. Meestal zet je e d achter het werkwoord. Let op de spelling, zoals bij baked, cried en stopped. Onregelmatige werkwoorden leer je uit je hoofd.",
   "Samenvatting",
   "Meestal werkwoord + ed.",
   "Let op spelling: baked, cried en stopped.",
