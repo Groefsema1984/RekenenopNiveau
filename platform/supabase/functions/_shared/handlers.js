@@ -1770,6 +1770,7 @@ export function tellerHandler(deps) {
     if (d.actie === 'pabo-slaagkans') return paboSlaagkans(deps, d);
     if (d.actie === 'pabo-groep') return paboGroep(deps, req, d);
     if (d.actie === 'pabo-groepstand') return paboGroepstand(deps, req, d);
+    if (d.actie === 'pabo-groepweg') return paboGroepWeg(deps, req, d);
     if (d.actie === 'pabo-groepsoverzicht') return paboGroepsoverzicht(deps, req, d);
     if (d.actie !== 'tel') throw new Fout('Onbekende actie');
     const pad = tellerPad(d.p), bron = tellerBron(d.b);
@@ -1890,6 +1891,15 @@ async function paboGroepstand(deps, req, d) {
       [g.id, student, t, x.sc, x.i, x.p, dag]);
   }
   if (deps.rnd ? deps.rnd() < 0.02 : Math.random() < 0.02) await q(`delete from prive.pabo_groepstand where dag < $1::date - $2::int`, [dag, PABO_GROEP.DAGEN_BEWAREN]);
+  return {};
+}
+// Stopt een student met delen, dan gaan zijn gegevens in die groep meteen weg.
+async function paboGroepWeg(deps, req, d) {
+  const q = deps.db.q, st = String(d.st || '');
+  if (!/^[A-Za-z0-9_-]{20,40}$/.test(st)) throw new Fout('Ongeldige aanvraag');
+  await rem(q, 'pabostand:' + ip(req), PABO_GROEP.STAND_PER_ADRES, 60);
+  const g = await paboGroepVan(q, d.code);
+  await q('delete from prive.pabo_groepstand where groep_id = $1 and student = $2', [g.id, await sha256('pabo-student:' + st)]);
   return {};
 }
 async function paboGroepsoverzicht(deps, req, d) {

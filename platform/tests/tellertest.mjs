@@ -133,6 +133,8 @@ ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TE
   const rwt = o1.toetsen.find(t => t.toets === 'rwt'), ak = o1.toetsen.find(t => t.toets === 'ak');
   ok(o1.studenten === 5 && rwt.genoeg && rwt.n === 5 && rwt.cirkels.length === 4 && rwt.cirkels[0].niv.reduce((a, b) => a + b) === 5 && rwt.proef === 7, 'overzicht: vanaf 5 studenten totalen per cirkel');
   ok(!ak.genoeg && ak.n === undefined && !JSON.stringify(o1).includes('st01'), 'overzicht: toets met minder dan 5 studenten blijft leeg, geen tokens zichtbaar');
+  ok((await tel({ actie: 'pabo-groepweg', code: G, st: st(5) })).ok && (await tel({ actie: 'pabo-groepsoverzicht', code: D })).studenten === null, 'groep: wie stopt met delen, is meteen weg uit het overzicht');
+  await stand(5, { rwt: { sc: [90, 50, 60, 70], i: true, p: 1 } });
   NU = new Date(+NU + 200 * 864e5);
   o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
   ok(o1.studenten === null, 'overzicht: gegevens ouder dan 180 dagen tellen niet meer mee');
