@@ -30,6 +30,8 @@ async function docentIn(){
   if(p&&!p.url){ melding('De pilot van '+esc(p.school)+' is nog niet gekoppeld aan een server.'); return }
   if(!p&&await gsMasterIn(code)) return masterIn(gsMasterCode(),false);
   const srv=p?p.url:'';
+  // de oude Google-server is uit: alleen docentcodes van het scholenplatform (met de letters van de school, zoals KU-) werken nog
+  if(!srv&&!DATA_ENDPOINT_URL){ melding('Deze docentcode kennen we niet. Een docentcode van school begint met de letters van je school, zoals KU-.'); return }
   try{ DOC.srv=srv; const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; DOC.klas=''; DOC.dossier=null; go('docent'); laadDossier() }catch(e){ DOC.srv=''; melding(esc(e.message)) }
 }
 // ---------- demo voor een presentatie: verzonnen leerlingen, niets naar een server ----------
@@ -82,6 +84,7 @@ SCHERMEN.codekaarten=function(){
 async function masterIn(code,auto){
   if(!DEV&&!auto){ if(!devZetAan()){ melding('Opslaan lukt niet op dit apparaat.'); return } location.hash=serverModus()?'#docent':''; location.reload(); return }
   if(!serverModus()) return go(DEV?'dev':'docentLogin');
+  if(!DATA_ENDPOINT_URL){ go(DEV?'dev':'docentLogin'); if(!auto) melding('Log in met de docentcode van een school (zoals KU-…).'); return }   // het masteroverzicht van de oude Google-server bestaat niet meer
   try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; DOC.dossier=null; go('docent'); laadDossier() }
   catch(e){ go(DEV?'dev':'docentLogin'); melding((DEV?'Ontwikkelaarsmodus staat aan. ':'')+'Docentendashboard: '+esc(e.message)+' (zet MASTER_CODE in de scripteigenschappen van de server).') }
 }

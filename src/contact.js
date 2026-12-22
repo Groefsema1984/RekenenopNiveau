@@ -42,7 +42,9 @@ async function contactVerstuur(e){
   if(v.bericht.length<5){ melding('Vul uw bericht in.'); return }
   const knop=$('#cKnop'); knop.disabled=true; knop.textContent='Bezig met versturen…';
   try{
-    if(!DATA_ENDPOINT_URL) throw new Error('geen server');
+    if(!DATA_ENDPOINT_URL){   // geen formulierserver (anoniem door ontwerp): het bericht gaat via uw eigen mailprogramma naar info@
+      knop.disabled=false; knop.textContent='Verstuur bericht'; location.href=contactMailto(v);
+      $('#contactKaart').insertAdjacentHTML('beforeend',`<div class="fb hint" style="margin-top:16px"><b>Uw mailprogramma gaat open.</b><p>Uw tekst staat er al in. Gaat het niet open? Mail dan naar <a href="${esc(contactMailto(v))}">${esc(CONTACT_MAIL)}</a>.</p></div>`); return }
     await api('contact', Object.assign({app:CONTACT_APP, website:$('#cWebsite').value, ms:Date.now()-contactStart}, v), DATA_ENDPOINT_URL);
     $('#contactKaart').innerHTML=`<div class="mid"><div class="groot">✉️</div><h2 style="margin-top:0">Bedankt voor uw bericht</h2>
       <p>We hebben het goed ontvangen en antwoorden zo snel mogelijk op <b>${esc(v.email)}</b>.</p>

@@ -1,6 +1,10 @@
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
-const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
+// De oude Google Apps Script-server (naam + inschrijfcode, Google Sheet) is uit: anoniem door ontwerp.
+// Leerlingen gaan via het schoolkaartje (scholenplatform) of het ouderaccount (gezin); beide staan in S.srv.
+const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
+// Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
+const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
 const BOUW = '/*BOUW*/';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
@@ -192,14 +196,17 @@ function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-
 function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
 
 // ---------- server ----------
-const serverModus = ()=>!!DATA_ENDPOINT_URL||!!(S&&S.srv);
+const serverModus = ()=>OPN_ONLINE||!!DATA_ENDPOINT_URL||!!(S&&S.srv);
+// heeft dit account (of deze docent) een server om naar op te slaan? Een oud account van de Google-server niet meer: dat blijft op dit apparaat.
+const heeftServer = data => !!serverUrl(data);
 // welke server: docentacties naar de server van de docentcode, leerlingacties naar die van de leerling (pilot) of de gewone
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return (typeof DOC!=='undefined'&&DOC.srv)||DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
 let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
 // De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
 async function api(actie,data,url){
-  let r; try{ r=await fetch(url||serverUrl(data),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+  const doel=url||serverUrl(data); if(!doel) throw new Error('Dit account staat alleen op dit apparaat. Op school log je in met het kaartje van je leerkracht.');
+  let r; try{ r=await fetch(doel,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
   try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
@@ -214,7 +221,7 @@ const SYNC_MIN_MS = 45000;
 const SYNC_KEY = KEY+'-sync';
 let syncGepland=0, syncNietVoor=0;
 function planSync(ms=4000,dringend=false){
-  if(!serverModus()||!S||!S.id||demoModus||S.demo) return;
+  if(!serverModus()||!heeftServer()||!S||!S.id||demoModus||S.demo) return;
   const nu=Date.now(); let wacht=ms; if(!dringend) wacht=Math.max(ms,SYNC_MIN_MS-(nu-syncPoging));
   wacht=Math.max(wacht,syncNietVoor-nu)+Math.floor(Math.random()*(dringend?800:3000));   // na een fout: eerst even wachten
   if(syncTimer&&syncGepland>nu&&syncGepland<=nu+wacht) return;                           // er staat al een eerdere opslag gepland
@@ -222,7 +229,7 @@ function planSync(ms=4000,dringend=false){
 }
 function laatstVerstuurd(){ try{ return +localStorage.getItem(SYNC_KEY)||0 }catch(e){ return 0 } }
 async function sync(){
-  if(!serverModus()||!S||!S.id||bezig||demoModus||S.demo) return;
+  if(!serverModus()||!heeftServer()||!S||!S.id||bezig||demoModus||S.demo) return;
   if(typeof navigator!=='undefined'&&navigator.onLine===false){ syncStatus='offline'; toonSync(); return }
   bezig=true; syncStatus='bezig'; syncPoging=Date.now(); toonSync();
   const alle=outbox(), evs=alle.slice(0,300); evs.forEach(e=>{ e.n=(e.n||0)+1 }); zetOutbox(alle);   // n > 1: al eens verstuurd
@@ -259,6 +266,7 @@ function toonSync(){ const el=$('#syncStatus'); if(el) el.innerHTML=syncLabel() 
 function oudsteNietVerstuurd(){ const l=outbox(); return l.length?Math.min(...l.map(e=>e.tijd||Date.now())):0 }
 function syncLabel(){
   if(!serverModus()) return '<span class="sync">Testmodus: alleen op dit apparaat</span>';
+  if(!heeftServer()) return '<span class="sync">Alleen op dit apparaat</span>';
   const n=outbox().length, oud=oudsteNietVerstuurd(), dag=oud&&Date.now()-oud>864e5;
   if(dag) return `<span class="sync fout" title="Maak verbinding met internet zodat je docent je werk ziet.">⚠ Werk sinds ${datumKort(oud)} nog niet verstuurd</span>`;
   if(syncStatus==='offline'||(typeof navigator!=='undefined'&&navigator.onLine===false)) return `<span class="sync offline" title="Alles wordt op deze iPad bewaard en verstuurd zodra er weer internet is.">Offline · je werk is veilig${n?` (${n} wacht)`:''}</span>`;

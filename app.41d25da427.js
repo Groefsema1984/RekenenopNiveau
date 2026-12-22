@@ -227,8 +227,12 @@ if(/^#gsm=/.test(location.hash)){
 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
-const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '6f83ea87f2';
+// De oude Google Apps Script-server (naam + inschrijfcode, Google Sheet) is uit: anoniem door ontwerp.
+// Leerlingen gaan via het schoolkaartje (scholenplatform) of het ouderaccount (gezin); beide staan in S.srv.
+const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
+// Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
+const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
+const BOUW = '41d25da427';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -419,14 +423,17 @@ function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-
 function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
 
 // ---------- server ----------
-const serverModus = ()=>!!DATA_ENDPOINT_URL||!!(S&&S.srv);
+const serverModus = ()=>OPN_ONLINE||!!DATA_ENDPOINT_URL||!!(S&&S.srv);
+// heeft dit account (of deze docent) een server om naar op te slaan? Een oud account van de Google-server niet meer: dat blijft op dit apparaat.
+const heeftServer = data => !!serverUrl(data);
 // welke server: docentacties naar de server van de docentcode, leerlingacties naar die van de leerling (pilot) of de gewone
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return (typeof DOC!=='undefined'&&DOC.srv)||DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
 let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
 // De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
 async function api(actie,data,url){
-  let r; try{ r=await fetch(url||serverUrl(data),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+  const doel=url||serverUrl(data); if(!doel) throw new Error('Dit account staat alleen op dit apparaat. Op school log je in met het kaartje van je leerkracht.');
+  let r; try{ r=await fetch(doel,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
   try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
@@ -441,7 +448,7 @@ const SYNC_MIN_MS = 45000;
 const SYNC_KEY = KEY+'-sync';
 let syncGepland=0, syncNietVoor=0;
 function planSync(ms=4000,dringend=false){
-  if(!serverModus()||!S||!S.id||demoModus||S.demo) return;
+  if(!serverModus()||!heeftServer()||!S||!S.id||demoModus||S.demo) return;
   const nu=Date.now(); let wacht=ms; if(!dringend) wacht=Math.max(ms,SYNC_MIN_MS-(nu-syncPoging));
   wacht=Math.max(wacht,syncNietVoor-nu)+Math.floor(Math.random()*(dringend?800:3000));   // na een fout: eerst even wachten
   if(syncTimer&&syncGepland>nu&&syncGepland<=nu+wacht) return;                           // er staat al een eerdere opslag gepland
@@ -449,7 +456,7 @@ function planSync(ms=4000,dringend=false){
 }
 function laatstVerstuurd(){ try{ return +localStorage.getItem(SYNC_KEY)||0 }catch(e){ return 0 } }
 async function sync(){
-  if(!serverModus()||!S||!S.id||bezig||demoModus||S.demo) return;
+  if(!serverModus()||!heeftServer()||!S||!S.id||bezig||demoModus||S.demo) return;
   if(typeof navigator!=='undefined'&&navigator.onLine===false){ syncStatus='offline'; toonSync(); return }
   bezig=true; syncStatus='bezig'; syncPoging=Date.now(); toonSync();
   const alle=outbox(), evs=alle.slice(0,300); evs.forEach(e=>{ e.n=(e.n||0)+1 }); zetOutbox(alle);   // n > 1: al eens verstuurd
@@ -486,6 +493,7 @@ function toonSync(){ const el=$('#syncStatus'); if(el) el.innerHTML=syncLabel() 
 function oudsteNietVerstuurd(){ const l=outbox(); return l.length?Math.min(...l.map(e=>e.tijd||Date.now())):0 }
 function syncLabel(){
   if(!serverModus()) return '<span class="sync">Testmodus: alleen op dit apparaat</span>';
+  if(!heeftServer()) return '<span class="sync">Alleen op dit apparaat</span>';
   const n=outbox().length, oud=oudsteNietVerstuurd(), dag=oud&&Date.now()-oud>864e5;
   if(dag) return `<span class="sync fout" title="Maak verbinding met internet zodat je docent je werk ziet.">⚠ Werk sinds ${datumKort(oud)} nog niet verstuurd</span>`;
   if(syncStatus==='offline'||(typeof navigator!=='undefined'&&navigator.onLine===false)) return `<span class="sync offline" title="Alles wordt op deze iPad bewaard en verstuurd zodra er weer internet is.">Offline · je werk is veilig${n?` (${n} wacht)`:''}</span>`;
@@ -8067,6 +8075,8 @@ async function docentIn(){
   if(p&&!p.url){ melding('De pilot van '+esc(p.school)+' is nog niet gekoppeld aan een server.'); return }
   if(!p&&await gsMasterIn(code)) return masterIn(gsMasterCode(),false);
   const srv=p?p.url:'';
+  // de oude Google-server is uit: alleen docentcodes van het scholenplatform (met de letters van de school, zoals KU-) werken nog
+  if(!srv&&!DATA_ENDPOINT_URL){ melding('Deze docentcode kennen we niet. Een docentcode van school begint met de letters van je school, zoals KU-.'); return }
   try{ DOC.srv=srv; const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; DOC.klas=''; DOC.dossier=null; go('docent'); laadDossier() }catch(e){ DOC.srv=''; melding(esc(e.message)) }
 }
 // ---------- demo voor een presentatie: verzonnen leerlingen, niets naar een server ----------
@@ -8119,6 +8129,7 @@ SCHERMEN.codekaarten=function(){
 async function masterIn(code,auto){
   if(!DEV&&!auto){ if(!devZetAan()){ melding('Opslaan lukt niet op dit apparaat.'); return } location.hash=serverModus()?'#docent':''; location.reload(); return }
   if(!serverModus()) return go(DEV?'dev':'docentLogin');
+  if(!DATA_ENDPOINT_URL){ go(DEV?'dev':'docentLogin'); if(!auto) melding('Log in met de docentcode van een school (zoals KU-…).'); return }   // het masteroverzicht van de oude Google-server bestaat niet meer
   try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; DOC.dossier=null; go('docent'); laadDossier() }
   catch(e){ go(DEV?'dev':'docentLogin'); melding((DEV?'Ontwikkelaarsmodus staat aan. ':'')+'Docentendashboard: '+esc(e.message)+' (zet MASTER_CODE in de scripteigenschappen van de server).') }
 }
@@ -9382,7 +9393,9 @@ async function contactVerstuur(e){
   if(v.bericht.length<5){ melding('Vul uw bericht in.'); return }
   const knop=$('#cKnop'); knop.disabled=true; knop.textContent='Bezig met versturen…';
   try{
-    if(!DATA_ENDPOINT_URL) throw new Error('geen server');
+    if(!DATA_ENDPOINT_URL){   // geen formulierserver (anoniem door ontwerp): het bericht gaat via uw eigen mailprogramma naar info@
+      knop.disabled=false; knop.textContent='Verstuur bericht'; location.href=contactMailto(v);
+      $('#contactKaart').insertAdjacentHTML('beforeend',`<div class="fb hint" style="margin-top:16px"><b>Uw mailprogramma gaat open.</b><p>Uw tekst staat er al in. Gaat het niet open? Mail dan naar <a href="${esc(contactMailto(v))}">${esc(CONTACT_MAIL)}</a>.</p></div>`); return }
     await api('contact', Object.assign({app:CONTACT_APP, website:$('#cWebsite').value, ms:Date.now()-contactStart}, v), DATA_ENDPOINT_URL);
     $('#contactKaart').innerHTML=`<div class="mid"><div class="groot">✉️</div><h2 style="margin-top:0">Bedankt voor uw bericht</h2>
       <p>We hebben het goed ontvangen en antwoorden zo snel mogelijk op <b>${esc(v.email)}</b>.</p>
@@ -9571,7 +9584,8 @@ SCHERMEN.inloggen = function () {
    <h1>Inloggen</h1><p class="zacht vplead">Kies hoe je wilt inloggen.</p>
    ${tegels.length ? `<div class="vptegels">${tegels.join('')}</div>` : ''}
    <div class="welkom-grid" id="aanmelden" style="margin-top:22px">
-   ${serverModus() ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
+   ${serverModus()&&!DATA_ENDPOINT_URL ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
+    <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuw apparaat, of de app opnieuw geopend? Log op school opnieuw in met het kaartje van je leerkracht. Thuis open je de koppellink van je ouder.</p></div>` : serverModus() ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
     <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuw apparaat, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
     <label class="label" for="hId">Leerling-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. K1-K7QM">
     <label class="label" for="hCode">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6" onkeydown="if(event.key==='Enter')herstelAccount()">

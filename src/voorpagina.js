@@ -158,7 +158,8 @@ SCHERMEN.inloggen = function () {
    <h1>Inloggen</h1><p class="zacht vplead">Kies hoe je wilt inloggen.</p>
    ${tegels.length ? `<div class="vptegels">${tegels.join('')}</div>` : ''}
    <div class="welkom-grid" id="aanmelden" style="margin-top:22px">
-   ${serverModus() ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
+   ${serverModus()&&!DATA_ENDPOINT_URL ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
+    <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuw apparaat, of de app opnieuw geopend? Log op school opnieuw in met het kaartje van je leerkracht. Thuis open je de koppellink van je ouder.</p></div>` : serverModus() ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
     <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuw apparaat, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
     <label class="label" for="hId">Leerling-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. K1-K7QM">
     <label class="label" for="hCode">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6" onkeydown="if(event.key==='Enter')herstelAccount()">

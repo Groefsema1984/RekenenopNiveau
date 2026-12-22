@@ -32,7 +32,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok((await p.locator('.topnav .vpinlogknop').innerText()).trim()==='Aanmelden'&&(await p.locator('.topnav .vpinlogknop').getAttribute('href'))==='https://op-niveau.nl/account.html?aanmelden=1','knop Aanmelden rechtsboven (naar op-niveau.nl)');
   await p.evaluate(()=>{location.hash='#school'; location.reload()}); await p.waitForTimeout(800);
   ok(await p.evaluate(()=>scherm==='inloggen'),'#school opent de volledige inlogpagina');
-  ok(await p.locator('#hId').count()===1&&await p.locator('#wNaam').count()===0&&await p.locator('#wCode').count()===0,'inlogpagina (#school): herstellen, maar geen nieuw account met naam (oude route dicht)');
+  ok(await p.locator('#hId').count()===0&&await p.locator('#wNaam').count()===0&&await p.locator('#wCode').count()===0&&/kaartje van je leerkracht/.test(await p.locator('#app').innerText()),'inlogpagina (#school): geen naam, inschrijfcode of herstelcode meer (oude Google-server uit), wel het kaartje');
   await p.click('text=Inloggen met kaartje'); await p.waitForTimeout(300);
   ok(await p.locator('#pCode').count()===1,'kaartje van school: inlogscherm met code');
   await p.fill('#pCode','DEMO'); await p.fill('#pNaam','Sam'); await p.check('#pToe'); await p.click('#pStart'); await p.waitForTimeout(400);
