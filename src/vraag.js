@@ -12,8 +12,11 @@ const ldsVan = (niv,dom,sub) => LDS.filter(l=>l.niv===niv&&(!dom||l.dom===dom)&&
 const subVan = (dom,id) => (SUBDOMEINEN[dom]||[]).find(s=>s.id===id)||{id,naam:id};
 const eenheidVan = (ld,v) => typeof ld.eenheid==='function'?ld.eenheid(v):(ld.eenheid||'');
 // eenheid bij precies 1: enkelvoud (1 week, niet 1 weken)
-const ENKELVOUD = {weken:'week',minuten:'minuut',seconden:'seconde',dagen:'dag',jaren:'jaar',bezoeken:'bezoek',films:'film',personen:'persoon',flesjes:'flesje',hokjes:'hokje',stuks:'stuk',graden:'graad','graden onder nul':'graad onder nul',kinderen:'kind',bekers:'beker',zakken:'zak',dozen:'doos',pakken:'pak',keer:'keer'};
-const antwTekst = (ld,v,x=ld.antw(v)) => { if(ld.toon) return ld.toon(x,v); let e=eenheidVan(ld,v); if(typeof x!=='number') return String(x); if(Math.abs(x)===1&&ENKELVOUD[e]) e=ENKELVOUD[e]; return e==='€'?eur(x):nl(x)+(e?(e==='%'||e==='°'?e:' '+e):'') };
+const ENKELVOUD = {weken:'week',minuten:'minuut',seconden:'seconde',dagen:'dag',jaren:'jaar',bezoeken:'bezoek',films:'film',personen:'persoon',flesjes:'flesje',hokjes:'hokje',stuks:'stuk',graden:'graad','graden onder nul':'graad onder nul',kinderen:'kind',bekers:'beker',zakken:'zak',dozen:'doos',pakken:'pak',keer:'keer',blokjes:'blokje'};
+const antwTekst = (ld,v,x=ld.antw(v)) => { if(ld.toon) return ld.toon(x,v); let e=eenheidVan(ld,v); if(typeof x!=='number') return String(x); if(Math.abs(x)===1&&ENKELVOUD[e]) e=ENKELVOUD[e]; return e==='€'?eur(x):metDec(nl(x),rondDec(ld,v))+(e?(e==='%'||e==='°'?e:' '+e):'') };
+// "Rond af op 1 decimaal" en het antwoord is heel: toon 32,0, niet 32 (grote ronde 22-12)
+const rondDec = (ld,v) => { try{ const m=String(ld.vraag(v)).match(/[Rr]ond (?:je antwoord )?af op (?:(1|2|één|twee) decima|(tienden|honderdsten))/); return m?(/1|één|tienden/.test(m[1]||m[2])?1:2):0 }catch(e){ return 0 } };
+const metDec = (s,d) => { if(!d||!/^[−-]?[\d.]+(,\d*)?$/.test(s)) return s; const h=(s.split(',')[1]||'').length; return h>=d?s:s+(h?'':',')+'0'.repeat(d-h) };
 
 // welke vraagvormen kan dit leerdoel op trede 3?
 // Nieuwe vormen groep 5-8 (10-12): kleuren in een strook, tikken op de getallenlijn, drie denkvragen en cijferen stap voor stap.
@@ -85,7 +88,7 @@ function maakItem(ldId,opt={}){
     if(ld.opties){ it.opties=it.r.shuffle(ld.opties(v).map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''}))) }
     else {
       // geen negatieve afleider als het antwoord positief is en negatieve getallen niet bij het leerdoel horen (−10 minuten, −5,67 uur)
-      const f=(ld.fouten(v)||[]).filter(x=>typeof x[0]==='number'&&isFinite(x[0])&&Math.abs(x[0]-it.antw)>1e-9&&!(x[0]<0&&it.antw>0&&!ld.negatief));
+      const f=(ld.fouten(v)||[]).filter(x=>typeof x[0]==='number'&&isFinite(x[0])&&Math.abs(x[0]-it.antw)>1e-9&&!(x[0]<0&&it.antw>0&&!ld.negatief)&&!((ld.kansMax||ld.maxAntw)&&(x[0]<0||x[0]>(ld.kansMax||ld.maxAntw)(v))));
       const uniek=[]; f.forEach(x=>{ if(!uniek.some(u=>Math.abs(u[0]-x[0])<1e-9)) uniek.push(x) });
       // te weinig misconcepties? vul aan met plausibele getallen (factor 10, of een stap ernaast)
       const a=it.antw, stap=Math.pow(10,Math.max(0,Math.floor(Math.log10(Math.abs(a)||1))-1))*(ld.dec===0?1:1);
@@ -93,7 +96,7 @@ function maakItem(ldId,opt={}){
       const heel=Number.isInteger(a)&&(ld.niv<=6||f.every(x=>Number.isInteger(x[0])));   // ook later: hele denkfouten = hele opvulling (geen −0,2 bij een exponent)
       // groep 3-5 (niveau 1-3) met kleine getallen: geen factor 10 (160 hokjes, 90 knikkers valt meteen af), maar bijna-goed
       const jongKlein=ld.niv<=3&&Math.abs(a)<100;
-      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,...(a>=10?[a+10,a-10]:[]),a+3*stap,a-3*stap]:[...(ld.sub==='breuken'?[]:[a*10,a/10]),a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,'']) }
+      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,...(a>=10?[a+10,a-10]:[]),a+3*stap,a-3*stap]:[...(ld.sub==='breuken'||ld.breukAntw?[]:[a*10,a/10]),a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; { const mx=ld.kansMax||ld.maxAntw; if(mx&&(xr<0||xr>mx(v))) continue; } /* kans of rooster: nooit onder 0 of boven het maximum, ook niet bij denkfouten (keuring 22-12) */ if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,'']) }
       it.opties=it.r.shuffle([{t:antwTekst(ld,v),goed:true}].concat(afleidersInBalans(uniek,pool,a,it.r).map(x=>({t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
     }
   }
@@ -165,7 +168,7 @@ function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='un
 const enkelvoud = h => h.replace(/(^|[^\d.,])([−-]?1) graden\b/g,'$1$2 graad').replace(/(^|[^\d.,])1 stukken\b/g,(m,p)=>p+'1 stuk').replace(/zitten er al 1 in\b/g,'zit er al 1 in');
 function itemHtml(it){ return enkelvoud(itemHtml0(it)) }
 function itemHtml0(it){
-  const ld=LD[it.ld]; let h=''; const neg=ld.sub==='negatief'||!!ld.negatief; const breukIn=x=>ld.sub==='breuken'&&typeof x==='number'&&!Number.isInteger(x)&&!ld.dec2&&!ld.geenBreuk;
+  const ld=LD[it.ld]; let h=''; const neg=ld.sub==='negatief'||!!ld.negatief; const breukIn=x=>(ld.sub==='breuken'||ld.breukAntw)&&typeof x==='number'&&!Number.isInteger(x)&&!ld.dec2&&!ld.geenBreuk;
   const vraag=`<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}`;
   switch(it.vorm){
     case 'open':
