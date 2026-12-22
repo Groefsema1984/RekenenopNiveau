@@ -28,8 +28,35 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(/Alleen op dit apparaat/.test(await p.evaluate(()=>syncLabel())),'oud account: "Alleen op dit apparaat"');
   await p.evaluate(async()=>{ planSync(0,true); await sync() }); await p.waitForTimeout(600);
   ok(await p.evaluate(()=>syncStatus!=='fout'),'opslaan geeft geen foutmelding');
-  // 4. contact: zonder formulierserver gaat het bericht via het mailprogramma naar info@
-  ok(await p.evaluate(()=>/^mailto:info@op-niveau\.nl\?/.test(contactMailto({bericht:'Hallo',naam:'Test',onderwerp:'Vraag'}))),'contact gaat via mailto naar info@op-niveau.nl');
+  // 4. uitloggen bij een oud account waarschuwt eerlijk dat de voortgang weg is
+  const vragen=[]; p.on('dialog',d=>{ vragen.push(d.message()); d.dismiss() });
+  await p.evaluate(()=>uitloggen()); await p.waitForTimeout(300);
+  ok(vragen.length===1&&/voortgang weg/.test(vragen[0])&&/niet meer terughalen/.test(vragen[0]),'uitloggen: eerlijke waarschuwing dat de voortgang weg is');
+  ok(await p.evaluate(()=>!!S&&S.id==='K1-K7QM'),'uitloggen geannuleerd: voortgang blijft staan');
+  await p.evaluate(()=>go('account')); await p.waitForTimeout(300);
+  ok(!/Herstelcode/.test(await p.locator('#app').innerText())&&/alleen op dit apparaat/.test(await p.locator('#app').innerText()),'accountscherm: geen herstelcode, wel "alleen op dit apparaat"');
+  // 5. contact: zonder formulierserver gaat het bericht via het mailprogramma naar info@ (productiepad)
+  await p.evaluate(()=>{ window._mails=[]; openMail=u=>window._mails.push(u); go('contact') }); await p.waitForTimeout(300);
+  ok(await p.locator('#cMail').count()===0&&/Open mijn mailprogramma/.test(await p.locator('#cKnop').innerText()),'contactformulier: geen e-mailveld, knop opent het mailprogramma');
+  ok(/eigen mailprogramma/.test(await p.locator('#contactKaart').innerText()),'privacytekst past bij mailen');
+  await p.selectOption('#cRol','ouder'); await p.fill('#cNaam','Test'); await p.fill('#cBericht','Een vraag over de app.');
+  await p.click('#cKnop'); await p.waitForTimeout(200); await p.click('#cKnop'); await p.waitForTimeout(200);
+  const mails=await p.evaluate(()=>window._mails);
+  ok(mails.length===2&&mails.every(u=>/^mailto:info@op-niveau\.nl\?/.test(u)&&/Een%20vraag/.test(u)),'contact opent mailto naar info@op-niveau.nl met het bericht');
+  ok(await p.locator('#mailHint').count()===1,'de hint staat er één keer, ook na opnieuw klikken');
+  // 6. mastercode zonder oude server: ontwikkelaarsmodus aan, geen oud docentoverzicht
+  const MC='test-master-code-1234', mz='00112233445566778899aabbccddeeff';
+  const mh=require('crypto').pbkdf2Sync(MC,Buffer.from(mz,'hex'),310000,32,'sha256').toString('hex');
+  const c3=await b.newContext(); let google3=0; await c3.route(/script\.google\.com/,r=>{ google3++; return r.abort() }); await c3.route(/unsplash|supabase/,r=>r.abort());
+  const p3=await c3.newPage(); p3.on('pageerror',e=>errs.push('master: '+e.message));
+  await p3.goto(URL+'#docent'); await p3.waitForTimeout(500);
+  await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]);
+  await p3.fill('#dCode',MC); await p3.evaluate(()=>docentIn()); await p3.waitForTimeout(3000);
+  await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]); await p3.waitForTimeout(1500);
+  ok(await p3.evaluate(()=>gsMaster()&&DEV),'master: ontwikkelaarsmodus staat aan');
+  ok(await p3.evaluate(()=>scherm!=='docent'),'master: geen oud docentoverzicht van de Google-server');
+  ok(google3===0,'master: geen verzoek naar script.google.com');
+  await c3.close();
   ok(google===0,'geen enkel verzoek naar script.google.com ('+google+')');
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.join(' | '):''));
   await b.close();

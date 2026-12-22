@@ -323,7 +323,7 @@ function analyseCsv(){ download('itemanalyse-'+vandaag()+'.csv',['leerdoel;nivea
 const VORMNAAM={open:'Zelf doen',mc:'Meerkeuze',sab:'Saboteur',tabel:'Verhoudingstabel',volgorde:'Volgorde',koppel:'Koppel',v3:'Drie antwoorden',faded1:'Voorbeeld (fase 1)',faded2:'Invulsom (fase 2)'};
 function sjabloonHtml(){
   if(DOC.data&&DOC.data.lokaal) return '<div class="kaart"><p class="zacht">De automatische kwaliteitscontrole werkt met de gegevens van alle leerlingen in de Sheet. In de lokale test is die niet beschikbaar.</p></div>';
-  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Staat de nieuwste Code.gs in Apps Script (Implementeren › Nieuwe versie)?</p></div>';
+  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Probeer het later opnieuw of meld het via info@op-niveau.nl.</p></div>';
   const rang={Verdacht:0,Geblokkeerd:1,'Werkt goed':3,Actief:2,'Te weinig gegevens':4};
   const l=DOC.sj.filter(x=>x.Sjabloon).sort((a,b)=>(rang[a.Status]??4)-(rang[b.Status]??4)||(b.Pogingen||0)-(a.Pogingen||0));
   const tel=st=>l.filter(x=>x.Status===st).length;
@@ -342,7 +342,7 @@ async function zetSjabloon(sj,status){
 // Instructiegroepjes: leerlingen met dezelfde denkfout samen, plus per leerling de eigen denkfouten.
 function instructieGroepjesHtml(d){
   const m=(d.topmisc||[]).filter(t=>t.wie&&t.wie.length);
-  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra Code.gs is bijgewerkt (nieuwe versie implementeren).</p>':'';
+  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra de server is bijgewerkt.</p>':'';
   const groepen=m.filter(t=>t.wie.length>=2).slice(0,6);
   const perLl={}; m.forEach(t=>t.wie.forEach(w=>{ (perLl[w.id]=perLl[w.id]||{naam:w.naam,mis:[]}).mis.push({naam:t.naam,keer:w.keer}) }));
   const ll=Object.values(perLl).sort((a,b)=>String(a.naam).localeCompare(String(b.naam)));
@@ -354,7 +354,7 @@ function instructieGroepjesHtml(d){
 // ---------- terugblik van vandaag: de drie meest gemaakte denkfouten, met een uitlegopgave voor op het bord ----------
 function serverMeldingHtml(){
   if(!serverModus()||!serverVersie||serverVersie>=SERVER_MIN) return '';
-  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Plak de nieuwe <code>server/Code.gs</code> in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarna bij Projectinstellingen › Scripteigenschappen je docentcode als <code>DOCENT_CODE</code>, dan blijft die bij volgende updates staan. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
+  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Sommige onderdelen werken pas na een update van de server. Meld het via info@op-niveau.nl. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
 }
 function terugblikHtml(d){
   if(!d.topmiscVandaag) return '';   // oude server

@@ -1,6 +1,6 @@
 // Rekenen op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
-// Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
-// server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
+// Contact: er is geen formulierserver meer (de oude Google-server is uit, anoniem door ontwerp). Het bericht gaat via het
+// eigen mailprogramma naar CONTACT_MAIL, met de tekst al ingevuld. Alleen tests (RON_GS_TEST) gebruiken nog de oude server.
 // Demofilm: een uitlegfilmpje voor ouders (demo/uitleg-v4.mp4, zonder geluid, met tekst in beeld) in een venster boven de pagina.
 const CONTACT_APP = 'rekenen';
 const CONTACT_MAIL = 'info@op-niveau.nl';
@@ -18,33 +18,35 @@ SCHERMEN.contact = function(){
      <label class="label" for="cRol">Ik ben</label>
      <select id="cRol">${opt('','Kies…')}${opt('ouder','Ouder of verzorger')}${opt('leerkracht','Leerkracht of docent')}${opt('schoolleiding','Schoolleiding of bestuur')}${opt('leerling','Leerling')}${opt('anders','Iets anders')}</select>
      <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="${S&&S.naam?esc(S.naam):''}">
-     <label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">
+     ${DATA_ENDPOINT_URL?`<label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">`:''}
      <label class="label" for="cOnderwerp">Onderwerp</label><input type="text" id="cOnderwerp" maxlength="120">
      <label class="label" for="cBericht">Bericht</label><textarea id="cBericht" rows="6" maxlength="3000"></textarea>
      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Laat dit leeg <input type="text" id="cWebsite" tabindex="-1" autocomplete="off"></label></div>
-     <p class="zacht klein" style="margin:12px 0 0">We gebruiken uw naam en e-mailadres alleen om dit bericht te beantwoorden. Na afhandeling worden ze binnen twaalf maanden gewist. Leerlingen: vraag het eerst aan je ouder of leerkracht.</p>
-     <div class="voet"><button class="knop vol" id="cKnop" type="submit">Verstuur bericht</button></div>
+     <p class="zacht klein" style="margin:12px 0 0">${DATA_ENDPOINT_URL?'We gebruiken uw naam en e-mailadres alleen om dit bericht te beantwoorden. Na afhandeling worden ze binnen twaalf maanden gewist.':'Uw bericht gaat via uw eigen mailprogramma naar '+CONTACT_MAIL+'. Wij slaan niets op in de app. We gebruiken uw e-mailadres alleen om te antwoorden.'} Leerlingen: vraag het eerst aan je ouder of leerkracht.</p>
+     <div class="voet"><button class="knop vol" id="cKnop" type="submit">${DATA_ENDPOINT_URL?'Verstuur bericht':'Open mijn mailprogramma'}</button></div>
     </form></div>
     <p class="mid zacht klein" style="margin-top:16px">Liever mailen? <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a></p>
     <p class="mid"><a href="#" onclick="go(S&&S.niv?'home':'welkom');return false">← Terug</a></p></div>${VOET()}`;
 };
 
+function openMail(url){ location.href=url }   // los, zodat de test het kan nabootsen
 function contactMailto(v){
   const tekst = `${v.bericht}\n\n${v.naam}${v.rol?' ('+v.rol+')':''}`;
   return `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(v.onderwerp||'Vraag over '+(CONTACT_APP==='taal'?'Taal':'Rekenen')+' op Niveau')}&body=${encodeURIComponent(tekst)}`;
 }
 async function contactVerstuur(e){
   if(e) e.preventDefault();
-  const v = { rol:$('#cRol').value, naam:$('#cNaam').value.trim(), email:$('#cMail').value.trim(), onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
+  const v = { rol:$('#cRol').value, naam:$('#cNaam').value.trim(), email:$('#cMail')?$('#cMail').value.trim():'', onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
   if(!v.rol){ melding('Kies wie u bent.'); return }
   if(v.naam.length<2){ melding('Vul uw naam in.'); return }
-  if(!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v.email)){ melding('Vul een geldig e-mailadres in, dan kunnen we u antwoorden.'); return }
+  if(DATA_ENDPOINT_URL&&!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v.email)){ melding('Vul een geldig e-mailadres in, dan kunnen we u antwoorden.'); return }
   if(v.bericht.length<5){ melding('Vul uw bericht in.'); return }
   const knop=$('#cKnop'); knop.disabled=true; knop.textContent='Bezig met versturen…';
   try{
     if(!DATA_ENDPOINT_URL){   // geen formulierserver (anoniem door ontwerp): het bericht gaat via uw eigen mailprogramma naar info@
-      knop.disabled=false; knop.textContent='Verstuur bericht'; location.href=contactMailto(v);
-      $('#contactKaart').insertAdjacentHTML('beforeend',`<div class="fb hint" style="margin-top:16px"><b>Uw mailprogramma gaat open.</b><p>Uw tekst staat er al in. Gaat het niet open? Mail dan naar <a href="${esc(contactMailto(v))}">${esc(CONTACT_MAIL)}</a>.</p></div>`); return }
+      knop.disabled=false; knop.textContent='Open mijn mailprogramma'; openMail(contactMailto(v));
+      const oud=$('#mailHint'); if(oud) oud.remove();
+      $('#contactKaart').insertAdjacentHTML('beforeend',`<div class="fb hint" id="mailHint" style="margin-top:16px"><b>Uw mailprogramma gaat open.</b><p>Uw tekst staat er al in. Gaat het niet open? Mail dan naar <a href="${esc(contactMailto(v))}">${esc(CONTACT_MAIL)}</a>.</p></div>`); return }
     await api('contact', Object.assign({app:CONTACT_APP, website:$('#cWebsite').value, ms:Date.now()-contactStart}, v), DATA_ENDPOINT_URL);
     $('#contactKaart').innerHTML=`<div class="mid"><div class="groot">✉️</div><h2 style="margin-top:0">Bedankt voor uw bericht</h2>
       <p>We hebben het goed ontvangen en antwoorden zo snel mogelijk op <b>${esc(v.email)}</b>.</p>
