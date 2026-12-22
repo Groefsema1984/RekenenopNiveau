@@ -1,1 +1,7 @@
-- [Automatisch] scène 5 verklapt het quizantwoord "Vijf mei"; kies een ander voorbeeld voor de quiz
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) Quizvraag "Waarom schreef Anne Frank haar dagboek op een geheime plek?" is onleesbaar: donkerblauwe tekst op donkerblauwe achtergrond (thema "donker"). Dit duurt de hele quiz. Voorstel: Kleur de vraagtekst wit/licht in het donkere thema.
+- (blok) Na het onthullen valt de antwoordbalk over optie C; de tweede regel "oorlog" wordt afgesneden. Ook optie B/C worden grijs met donkere tekst (slecht leesbaar). Voorstel: Zet de antwoordbalk onder de opties (meer ruimte of kortere optie: "Ze was verdwaald").
+- (middel) Tijdbalk: het jaartal "1900 – 1950" onder het label is onleesbaar (donker op donker). Kaarten 7-10 staan niet gecentreerd in het paneel, en bij de intro (0:06) is kaart 7 aan de linkerrand afgesneden. Voorstel: Jaartal licht kleuren, kaarten centreren en binnen het paneel houden.
+- (klein) Label "Tijd van de wereldoorlogen". De officiële naam van tijdvak 9 is "Tijd van wereldoorlogen". Voorstel: Tijd van wereldoorlogen.
+- (klein) De Jodenvervolging is feitelijk, sober en passend voor groep 8, zonder beelden: goed. Het kan concreter. Voorstel: Optioneel: "Van de ongeveer 140.000 Joden in Nederland werden er ruim 100.000 vermoord." Eventueel ook Sinti en Roma noemen.
+- (klein) Anne Frank schreef tijdens het onderduiken een dagboek klopt in grote lijnen. Ze kreeg het dagboek op 12 juni 1942 en begon dus al voor de onderduik (6 juli 1942). De data 10 mei 1940 en 5 mei 1945 worden niet genoemd, alleen de jaren (die kloppen). Voorstel: Optioneel: "Op 10 mei 1940 viel Duitsland Nederland binnen" en "Op 5 mei 1945 ...".

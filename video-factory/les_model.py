@@ -94,6 +94,7 @@ class Getal(Streng):
 class Keten(Streng):
     type: Literal['keten']
     stappen: list[Annotated[str, Field(max_length=32)]] = Field(min_length=2, max_length=4)
+    kring: bool = Field(False, description='true bij een kringloop: pijl van de laatste stap terug naar de eerste')
 
 
 class Groepjes(Streng):

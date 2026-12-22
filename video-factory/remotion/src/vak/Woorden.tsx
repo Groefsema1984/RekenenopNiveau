@@ -23,19 +23,33 @@ export const Woorden: React.FC<VakProps<C>> = ({ c, s, b, h }) => {
   const woorden = c.zin.split(/\s+/).filter(Boolean);
   const markeer = c.markeer || [];
   const markT = s.spreekStart + Math.round(s.audioFrames * 0.35);
+  // markering mag meer woorden beslaan ("de hond", "Tom en Ali"): zoek de reeks in de zin
+  const plek: { mi: number; eerste: boolean }[] = woorden.map(() => ({ mi: -1, eerste: false }));
+  markeer.forEach((m, mi) => {
+    const delen = m.woord.split(/\s+/).map(norm).filter(Boolean);
+    for (let i = 0; i + delen.length <= woorden.length; i++) {
+      if (delen.every((d, j) => norm(woorden[i + j]) === d) && plek.slice(i, i + delen.length).every((p) => p.mi < 0)) {
+        delen.forEach((_, j) => { plek[i + j] = { mi, eerste: j === 0 }; });
+        break;
+      }
+    }
+  });
+  let labelNr = 0;
   return (
     <div style={{ width: b, height: h, display: 'flex', flexWrap: 'wrap', alignContent: 'center', justifyContent: 'center',
       gap: '64px 22px', padding: '0 60px', boxSizing: 'border-box' }}>
       {woorden.map((w, i) => {
-        const mi = markeer.findIndex((m) => norm(m.woord) === norm(w));
+        const mi = plek[i].mi;
+        const metLabel = mi >= 0 && plek[i].eerste;
+        const onder = metLabel ? (labelNr++ % 2 === 1) : false;  // labels om en om boven en onder: ze vallen nooit over elkaar
         const m = mi >= 0 ? markeer[mi] : null;
         const st = m ? SOORT[m.soort] : null;
         const t = markT + Math.max(0, mi) * 14;
         const aan = m ? inF(f, t, 10) : 0;
         return (
           <div key={i} style={{ position: 'relative', opacity: inF(f, 4 + i * 3, 10), transform: `translateY(${schuif(f, 4 + i * 3, 20)}px)` }}>
-            {m && (m.label || st!.label) ? (
-              <div style={{ position: 'absolute', left: '50%', top: -46, transform: `translateX(-50%) scale(${veer(f, t)})`, whiteSpace: 'nowrap',
+            {m && metLabel && (m.label || st!.label) ? (
+              <div style={{ position: 'absolute', left: '50%', ...(onder ? { bottom: -46 } : { top: -46 }), transform: `translateX(-50%) scale(${veer(f, t)})`, whiteSpace: 'nowrap',
                 fontFamily: font.kop, fontWeight: 700, fontSize: 26, color: st!.rand }}>{m.label || st!.label}</div>
             ) : null}
             <div style={{ fontFamily: font.tekst, fontSize: 62, padding: '10px 22px', borderRadius: 14, color: kleur.ink,

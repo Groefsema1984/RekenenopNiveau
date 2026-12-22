@@ -1,6 +1,7 @@
 Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (blok) Tekst in beeld "Vermenigvuldig de centimeters met de echte afstand." is inhoudelijk onjuist: je vermenigvuldigt niet met de echte afstand, maar beide rijen met hetzelfde getal (×4). Leerlingen leren zo een verkeerde rekenregel. Still: vondst-g8-schaal-0m34s.jpg. Voorstel: Bijv. "Doe boven en onder hetzelfde: × 4." of "1 cm is 1 km, dus 4 cm is 4 km."
-- (middel) Stem samenvatting: "Reken altijd eerst om naar meters en kilometers" is te stellig en botst met de tabelaanpak (cm → km direct). Voorstel: Reken de centimeters in het echt om naar kilometers.
-- (klein) Bij de onthulling verdwijnt de hele tweede kolom (7 en ?) ongeveer 2 s en wordt daarna opnieuw opgebouwd; oogt als flikkering. Voorstel: Alleen het ? laten vervangen door 7, tabel laten staan.
-- (klein) Labels "kaart (cm)" en "echt (km)" staan zonder binnenmarge tegen de linkerrand van het oranje vak. Voorstel: Binnenmarge toevoegen.
-- (klein) Quiz toont "×7"-pijlen bij beide rijen; daarmee wordt de vraag erg makkelijk (1 × 7). Antwoord zelf staat niet in beeld; denktijd aanwezig. Voorstel: Onderste pijl pas bij de onthulling tonen.
+- (blok) OUDE VONDST run30: 'Vermenigvuldig de centimeters met de echte afstand.' Herkeuring: tekst is nu '1 cm is 1 km, dus 4 cm is 4 km.' en de stem zegt 'Doe boven en onder keer vier'; tabel met ×4-pijlen boven en onder. Juist. Voorstel: -
+- (middel) OUDE VONDST run30: stem 'Reken altijd eerst om naar meters en kilometers'. Herkeuring: stem is nu 'Reken de centimeters in het echt om naar kilometers. Met een tabel vind je daarna snel elke afstand.' Niet meer te stellig. Voorstel: -
+- (middel) Samenvatting in beeld: 'Schaal 1 : 100.000 betekent 1 cm = 100.000 cm.' Als som staat er iets wat niet klopt (1 cm is geen 100.000 cm); 'op de kaart' en 'in het echt' ontbreken, terwijl scène 2 het wel goed zegt. Still: vondst-g8-schaal-1m24s.jpg. Voorstel: 'Schaal 1 : 100.000: 1 cm op de kaart is 100.000 cm in het echt.'
+- (klein) Bij de onthulling verdwijnt de tweede tabelkolom even en wordt dan opnieuw opgebouwd (oude kleine vondst, niet aangepast). Voorstel: Alleen '?' vervangen door 7.
+- (klein) Labels 'kaart (cm)' en 'echt (km)' staan nog zonder binnenmarge tegen de linkerrand van het oranje vak (oude kleine vondst, niet aangepast). Voorstel: Binnenmarge toevoegen.
+- (klein) '100.000 cm = 1.000 m = 1 km' en '4 cm is 4 km.' breken af tussen getal en eenheid ('1 / km'). Voorstel: Harde spatie tussen getal en eenheid.

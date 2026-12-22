@@ -10,7 +10,9 @@ type C = { type: 'getal'; waarde: number; voor?: string; na?: string; label?: st
 export const Getal: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const f = useCurrentFrame();
   const v = vakken[les.vak];
-  const van = Math.abs(c.waarde) >= 1000 ? Math.round(c.waarde * 0.9) : 0;
+  // een jaartal telt niet op (anders flitsen er andere jaren voorbij); gewone getallen wel
+  const jaartal = Number.isInteger(c.waarde) && c.waarde >= 1000 && c.waarde <= 2100 && !c.voor && !c.na;
+  const van = jaartal ? c.waarde : Math.abs(c.waarde) >= 1000 ? Math.round(c.waarde * 0.9) : 0;
   const dec = (String(c.waarde).split('.')[1] || '').length;  // decimalen behouden, Nederlandse komma
   const ruw = interpolate(f, [s.spreekStart, s.spreekStart + 40], [van, c.waarde],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });

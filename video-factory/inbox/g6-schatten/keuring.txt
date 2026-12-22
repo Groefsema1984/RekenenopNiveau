@@ -1,2 +1,4 @@
-Automatische keuring 22-12, NIET GROEN:
-- De film duurt 127 s; het maximum is 125 s. Maak de les korter: minder of kortere zinnen, ongeveer 140 tekens minder stemtekst. Houd alle inhoud en de quiz goed.
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) Beide uitlegvoorbeelden geven bij schatten precies de echte uitkomst (19+31=50 en 48+22=70). Zo ziet de leerling niet dat een schatting ongeveer is en verschilt van het precieze antwoord; dat zie je pas in de quiz (38+59=97≈100). Voorstel: Kies ten minste één voorbeeld waarbij de schatting afwijkt, bijv. 19+34 ≈ 20+30=50 (echt 53), en noem kort het verschil.
+- (klein) De stem zegt "Schatten is handig om snel te rekenen", maar in beeld staat "Schatten hoeft niet precies". Voorstel: Laat de stem de punten uit het beeld voorlezen, of pas punt 1 aan.
+- (klein) Tekst in beeld "Hoeveel ongeveer samen?" loopt niet lekker (de stem zegt "Hoeveel is dat ongeveer samen?"). Voorstel: Hoeveel is dat samen ongeveer?

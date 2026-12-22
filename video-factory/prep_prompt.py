@@ -135,6 +135,9 @@ REGELS
 16. Houd je aan de maximale lengtes in het schema (kop 40 tekens, tekst 110, punten 60, vraag 90, optie 40).
 17. Gaat de quiz over iets wat je moet zien (klok, grafiek, breuk, getallenlijn, groepjes), geef de quizscène dat component, zonder het antwoord erin. Noem in de stem nooit iets wat niet in beeld staat. Legt "antwoord_stem" stappen uit (bijv. sprongen op de getallenlijn), geef de quiz dan ook "onthul": hetzelfde component mét die stappen; dat verschijnt pas na het antwoord.
 18. In een "vergelijk"-scène staat links (soort "fout") alleen iets wat echt fout is, en rechts (soort "goed") de juiste vorm. Kies quizopties zo dat er precies één goed is: geen twee spellingen of vormen die allebei mogen.
+19. Een "keten" staat in beeld van boven naar beneden: zeg in de stem "bovenaan" en "onderaan", nooit "links" of "rechts". Is het een kringloop (water, bloed, seizoenen)? Zet dan "kring": true, dan loopt er een pijl terug naar de eerste stap.
+20. "woorden": soort "signaal" alleen voor signaalwoorden; voor iets anders kies je "accent" met een eigen label (bijv. "aankondiging"). Een markering mag meer woorden zijn ("de hond").
+21. Een regel in de samenvatting moet altijd kloppen, ook voor de voorbeelden in de les en de quiz. Schrijf geen "altijd", "nooit" of "alleen" als er uitzonderingen zijn.
 20. Een open plek in een zin (... in beeld) zeg je in "stem" als "puntje puntje puntje". Een regel moet voor ALLE gevallen kloppen; noem anders de uitzondering. Getallen in "stem" en in beeld zijn hetzelfde getal.
 19. Spelling volgens het Groene Boekje: samenstellingen aan elkaar (vraagzin, klinkerklank). Breuken in beeld als 1/4, in stem als "een vierde". Klokken: de lange wijzer staat "op de drie", zeg niet "drie uur" als je een wijzerstand bedoelt.
 

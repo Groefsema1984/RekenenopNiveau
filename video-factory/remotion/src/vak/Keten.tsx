@@ -4,7 +4,7 @@ import { font, kleur, vakken } from '../brand';
 import { inF, moment, schuif } from '../anim';
 import type { VakProps } from './VakComponent';
 
-type C = { type: 'keten'; stappen: string[] };
+type C = { type: 'keten'; stappen: string[]; kring?: boolean };
 
 // Oorzaak-gevolg- of handelsketen: blokken met pijlen die één voor één verschijnen
 export const Keten: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
@@ -12,8 +12,18 @@ export const Keten: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
   const v = vakken[les.vak];
   const n = c.stappen.length;
   const bh = Math.min(150, (h - 80 - (n - 1) * 60) / n);
+  // kring: een pijl van de laatste stap terug naar de eerste (kringloop, bloedsomloop)
+  const totaalH = n * bh + (n - 1) * 60, top = (h - totaalH) / 2, rechts = b - 130 + 20;
+  const yEerste = top + bh / 2, yLaatste = top + totaalH - bh / 2;
+  const tTerug = moment(n - 1, n, s.spreekStart, s.audioFrames) + 20;
   return (
-    <div style={{ width: b, height: h, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 0 }}>
+    <div style={{ width: b, height: h, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 0, position: 'relative' }}>
+      {c.kring ? (
+        <svg width={b} height={h} style={{ position: 'absolute', left: 0, top: 0, opacity: inF(f, tTerug) }}>
+          <path d={`M ${rechts - 20} ${yLaatste} H ${rechts + 50} V ${yEerste} H ${rechts - 8}`} fill="none" stroke={v.k} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={`M ${rechts + 8} ${yEerste - 14} L ${rechts - 10} ${yEerste} L ${rechts + 8} ${yEerste + 14}`} fill="none" stroke={v.k} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : null}
       {c.stappen.map((t, i) => {
         const tm = moment(i, n, s.spreekStart, s.audioFrames);
         return (

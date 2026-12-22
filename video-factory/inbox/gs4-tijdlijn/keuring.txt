@@ -1,6 +1,4 @@
-- [Automatisch] scène 1: zin van 12 woorden (max 8): "Vandaag leer je wat een tijdlijn is en hoe je die gebruikt."
-- [Automatisch] scène 2: zin van 10 woorden (max 8): "Op een tijdlijn zet je dingen op volgorde van tijd."
-- [Automatisch] scène 4: zin van 9 woorden (max 8): "Wat het eerst gebeurde, staat links op de tijdlijn."
-- [Automatisch] scène 5: zin van 12 woorden (max 8): "Soms denk je dat alles door elkaar kan, maar dat klopt niet."
-- [Automatisch] scène 6: zin van 13 woorden (max 8): "Fietsen gebeurde als laatste, dus dat komt rechts op de tijdlijn te staan."
-- [Automatisch] scène 7: zin van 10 woorden (max 8): "Je weet nu precies hoe je dingen op volgorde zet."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) Beeld spreekt de kernregel tegen: stem en kaarten leren 'Links = vroeger, rechts = later', maar alle tijdlijnen (Noor, Sam, quiz) staan VERTICAAL (boven naar onder met pijlen). Bij de quiz wordt 'Helemaal rechts' goedgekeurd terwijl 'Leren zwemmen' onderaan verschijnt (1:03). Groep 4 kan dit niet rijmen. Voorstel: Keten horizontaal tekenen (links->rechts, pijlen naar rechts) in scene 3, 6 en 7, met een lijn als tijdlijn. Stills: vondst-gs4-tijdlijn-0015.jpg, vondst-gs4-tijdlijn-0103.jpg
+- (klein) Vraag in beeld 'Waar komt zwemmen?' is elliptisch (stem zegt wel 'op de lijn'). Voorstel: 'Waar komt zwemmen op de tijdlijn?'
+- (klein) Antwoordbalk 'Helemaal rechts' rechts onder het keten-paneel staat tegen de rand van het paneel aan. Voorstel: Iets meer ruimte onder het paneel.

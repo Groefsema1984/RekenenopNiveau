@@ -1,4 +1,5 @@
-- [Automatisch] scène 4: zin van 9 woorden (max 8): "Het gaat niet alleen om hoe zwaar iets is."
-- [Automatisch] scène 7: zin van 9 woorden (max 8): "Denk eraan: iets wat zwaar is, kan toch drijven."
-- [Automatisch] de quiz moet direct vóór de samenvatting staan
-- [Automatisch] scène 2 verklapt het quizantwoord "Hij drijft"; kies een ander voorbeeld voor de quiz
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) Samenvatting: de drie punten staan samen maar ±3 s in beeld en de stem leest ze niet voor ("Dit heb je geleerd in deze les."). Voor groep 4 niet te lezen. Voorstel: Laat de stem de drie punten voorlezen en houd de dia minstens 8 s in beeld.
+- (middel) Quizvraag "Wat doet een kurk van een fles?" noemt geen water. Zonder context is "drijft/zinkt" onduidelijk. Voorstel: Wat doet een kurk van een fles in water?
+- (middel) Alleen tekstkaarten, geen beeld van drijven/zinken (bakje water, appel, steen, schip). Voor groep 4 is dat didactisch zwak. Natuurkundig klopt het: "licht/zwaar voor zijn grootte" is een goede dichtheidsuitleg. Voorstel: Voeg een eenvoudige tekening toe: bak water met appel, steen, blok hout, spijker en schip.
+- (klein) De vorm bevat heel veel lucht: "bevat" is een moeilijk woord voor groep 4 en het verband met "licht voor zijn grootte" wordt niet gelegd. Voorstel: In het schip zit veel lucht. Samen is het schip licht voor zijn grootte.

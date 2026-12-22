@@ -1,5 +1,5 @@
-- [Automatisch] scène 1: zin van 9 woorden (max 8): "Vandaag leer je het verschil tussen vroeger en nu."
-- [Automatisch] scène 2: zin van 10 woorden (max 8): "Toen opa en oma klein waren, was alles heel anders."
-- [Automatisch] scène 3: zin van 9 woorden (max 8): "Vroeger belde je met een telefoon met een draad."
-- [Automatisch] scène 5: zin van 11 woorden (max 8): "Kijk goed naar het verschil in spullen van vroeger en nu."
-- [Automatisch] scène 7: zin van 11 woorden (max 8): "Een brief met een postzegel of een berichtje op je telefoon."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) Onlogisch: "Vroeger keek je televisie. Die was klein. Nu kijk je op een tablet." Een tablet is kleiner dan een tv, en het suggereert dat er nu geen tv meer is. "Je" keek vroeger (kind bestond toen niet) verwart groep 3. Voorstel: Vroeger was de tv dik en zwart-wit. Nu is de tv plat en in kleur.
+- (middel) De stem leest "Een smartphone is van vroeger. Een smartphone is van nu." zonder te zeggen welke zin fout is. Groep 3 kan "Fout/Goed" nog nauwelijks lezen, dus het foute voorbeeld is niet duidelijk gemarkeerd. Voorstel: Is een smartphone van vroeger? Nee, dat is fout. Een smartphone is van nu.
+- (middel) De quiz botst met de eigen definitie (vroeger = toen opa en oma klein waren): toen waren er al auto's en geen postkoetsen. Ook is "postkoets" een moeilijk woord voor groep 3, zonder plaatje. "Vroeger reden mensen met paard en wagen" is te ruim. Voorstel: Opties "Een telefoon met een draad" / "Een tablet", of definieer vroeger breder ("heel lang geleden") en toon plaatjes.
+- (klein) Alleen tekstkaarten, geen afbeeldingen, voor een groep die nog leert lezen. Voorstel: Voeg eenvoudige illustraties toe (draadtelefoon/mobiel, oude tv/tablet, koets/auto).

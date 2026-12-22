@@ -80,7 +80,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
       {/* antwoord */}
       <Kaart style={{ position: 'absolute', ...(metBeeld ? { left: beeldX + 24, width: beeldB - 48, top: beeldY + beeldH + 20 } : { left: VLAK.x, right: VLAK.x, bottom: 110 }), padding: '30px 44px', display: 'flex', alignItems: 'center', gap: 30,
         background: kleur.goedBg, borderColor: kleur.goed, borderWidth: 4,
-        opacity: onthuld ? inF(f, ant, 10) : 0, transform: `translateY(${onthuld ? schuif(f, ant, 30) : 30}px)` }}>
+        opacity: onthuld && (metBeeld || goedIdx < 0) ? inF(f, ant, 10) : 0, transform: `translateY(${onthuld ? schuif(f, ant, 30) : 30}px)` }}>
         <Vink maat={72} voortgang={inF(f, ant + 4, 12)} />
         <div style={{ fontFamily: font.kop, fontWeight: 800, fontSize: 54, color: kleur.goed }}>{s.antwoord}</div>
       </Kaart>

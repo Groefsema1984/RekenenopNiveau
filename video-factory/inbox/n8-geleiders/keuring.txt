@@ -1,4 +1,6 @@
-- [Blokkerend] scène 6, beeld: "Alleen metalen zoals koper, ijzer en zilver geleiden." -> Feitelijk fout: grafiet (een potloodstift) en zout water geleiden ook, en dat is een bekend proefje in groep 8. Schrijf: "Metalen zoals koper, ijzer en zilver geleiden goed."
-- [Middel] scène 6, beeld: "Hard en isolator (rood, Fout)" -> Er staat een juiste uitspraak in het rode foutvak. Zet het misverstand in het foutvak ("Alle harde stoffen geleiden") en het goede in het groene vak.
-- [Klein] scène 6, kop: "Hard is niet altijd stroom" -> Dit is krom. Schrijf: "Hard is niet altijd een geleider".
-- [Klein] scène 4, beeld: "(geen kring)" -> Scène 2 toont de kring wel. Toon die hier ook, met "Hout" en "Lampje uit".
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) De "stroomkring" staat als open, rechte keten Batterij → Sleutel van metaal → Lampje aan, zonder draad terug naar de batterij. Bij hout loopt er een pijl van "Stukje hout" naar "Lampje uit", alsof er stroom door hout gaat. Dat botst met "kring sluiten" en "geen stroom". Voorstel: Teken een gesloten kring (batterij–draad–lampje–draad–opening) en zet in de hout-versie geen pijl door het hout (bijv. een rood kruis).
+- (middel) Samenvatting: alle drie de punten staan maar ±3 s samen in beeld, en de stem leest ze niet voor. Voorstel: Laat de stem de punten voorlezen en houd de dia langer in beeld.
+- (klein) Plastic, hout en rubber zijn isolatoren / Hout laat geen stroom door: dat geldt voor droog hout. Een veiligheidsnuance ontbreekt: water (nat hout), je lichaam en potloodgrafiet geleiden ook. Voorstel: Droog hout schrijven en één zin toevoegen: "Let op: water en je lichaam geleiden ook stroom."
+- (klein) De stroom kan er moeiteloos doorheen stromen: "moeiteloos" is te stellig en "stroom ... stromen" is dubbelop. Voorstel: Stroom gaat er makkelijk doorheen.
+- (klein) De quiz (metalen lepel of plastic liniaal, 2 opties) is voor groep 8 erg makkelijk en herhaalt letterlijk de uitleg. Voorstel: Gebruik een transfervraag, bijv. een munt, een gum en een glazen knikker (welke laat het lampje branden?).

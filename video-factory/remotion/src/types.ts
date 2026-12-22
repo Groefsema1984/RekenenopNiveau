@@ -15,7 +15,7 @@ export type Component =
   | { type: 'woorden'; zin: string; markeer?: { woord: string; soort: 'pv' | 'onderwerp' | 'signaal' | 'verwijs' | 'verwezen' | 'accent'; label?: string }[] }
   | { type: 'kaart'; gebied: 'wereld' | 'europa' | 'nederland'; route?: [number, number][]; punten?: { naam: string; lon: number; lat: number }[] }
   | { type: 'getal'; waarde: number; voor?: string; na?: string; label?: string }
-  | { type: 'keten'; stappen: string[] };
+  | { type: 'keten'; stappen: string[]; kring?: boolean };
 
 export type Kant = { kop: string; tekst: string; soort: 'fout' | 'goed' | 'neutraal' };
 
