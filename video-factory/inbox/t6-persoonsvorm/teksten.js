@@ -22,7 +22,7 @@ const TEKSTEN_LES = [
   "Speelt verandert",
   "Speelt wordt speelde.",
   "Mijn broer speelt buiten.",
-  "Nu het tweede trucje. Maak een vraag: Speelt mijn broer buiten? De persoonsvorm staat dan vooraan.",
+  "Nu het tweede trucje. Maak er een vraag van zonder vraagwoord: Speelt mijn broer buiten? De persoonsvorm staat dan vooraan.",
   "Maak een vraagzin",
   "Speelt mijn broer buiten?",
   "Speelt mijn broer buiten?",
@@ -42,5 +42,5 @@ const TEKSTEN_LES = [
   "Samenvatting",
   "De persoonsvorm is een werkwoord",
   "Het woord verandert in een andere tijd",
-  "Bij een vraagzin staat hij vooraan"
+  "Bij een vraag zonder vraagwoord staat hij vooraan"
 ];

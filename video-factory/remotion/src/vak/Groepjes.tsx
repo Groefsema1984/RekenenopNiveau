@@ -13,7 +13,8 @@ export const Groepjes: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const v = vakken[les.vak];
   const totaal = c.groepen.reduce((a, x) => a + x, 0);
   const kleuren = [v.k, kleur.turkoois, kleur.paars, kleur.geel];
-  const r = Math.max(26, Math.min(54, (b - 200) / (totaal * 2.6 + (c.groepen.length - 1) * 2)));
+  const r = Math.max(12, Math.min(54,  // klein genoeg dat alle rondjes in het paneel passen
+    (b - 200) / (totaal * 2.6 + (c.groepen.length - 1) * 2)));
   const gat = r * 2.4;
   const tik = Math.max(3, Math.min(8, Math.floor((s.audioFrames * 0.35) / totaal)));
   const splitsVan = s.spreekStart + totaal * tik + 10;

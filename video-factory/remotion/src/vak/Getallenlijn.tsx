@@ -11,6 +11,8 @@ export const Getallenlijn: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
   const f = useCurrentFrame();
   const v = vakken[les.vak];
   const pad = 80, w = b - 2 * pad, y = h * 0.6;
+  // getal netjes tonen: geen afrondfouten zoals 0,30000000000000004
+  const toon = (n: number) => String(Math.round(n * 1e6) / 1e6).replace('.', ',');
   const x = (n: number) => pad + ((n - c.van) / (c.tot - c.van)) * w;
   const ticks: number[] = [];
   for (let n = c.van; n <= c.tot + 1e-9; n += c.stap) ticks.push(Math.round(n * 1000) / 1000);
@@ -20,8 +22,8 @@ export const Getallenlijn: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
   const sps: [number, number][] = c.sprongen && c.sprongen.length ? c.sprongen : c.sprong ? [c.sprong] : [];
   const spT = (k: number) => s.spreekStart + Math.round(s.audioFrames * (sps.length > 1 ? 0.25 + 0.3 * k : 0.35));
   const bogen = sps.map(([a0, b0], k) => {
-    const ax = x(a0), bx = x(b0), top = Math.max(150, y - Math.min(260, Math.max(90, Math.abs(bx - ax) * 0.6)));  // label "getallenlijn" blijft vrij
-    return { k, t: spT(k), ax, bx, top, pad: `M ${ax} ${y - 10} Q ${(ax + bx) / 2} ${top} ${bx} ${y - 10}`, verschil: b0 - a0 };
+    const ax = x(a0), bx = x(b0), top = Math.max(150, y - 50 - Math.min(260, Math.max(90, Math.abs(bx - ax) * 0.6)));  // label "getallenlijn" blijft vrij
+    return { k, t: spT(k), ax, bx, top, pad: `M ${ax} ${y - 58} Q ${(ax + bx) / 2} ${top} ${bx} ${y - 58}`, verschil: b0 - a0 };
   });
   const stipT = (n: number, i: number) => {
     const start = sps.findIndex((p) => p[0] === n), eind = sps.findIndex((p) => p[1] === n);
@@ -37,7 +39,7 @@ export const Getallenlijn: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
         <g key={i} opacity={inF(f, 4 + i, 8)}>
           <line x1={x(n)} y1={y - 18} x2={x(n)} y2={y + 18} stroke={kleur.ink} strokeWidth={i % elke === 0 ? 5 : 3} />
           {i % elke === 0 ? (
-            <text x={x(n)} y={y + 70} textAnchor="middle" fontFamily="Lexend" fontSize="36" fill={kleur.ink}>{String(n).replace('.', ',')}</text>
+            <text x={x(n)} y={y + 70} textAnchor="middle" fontFamily="Lexend" fontSize={Math.min(36, Math.round((w / Math.ceil(ticks.length / elke)) * 0.5))} fill={kleur.ink}>{toon(n)}</text>
           ) : null}
         </g>
       ))}
@@ -45,7 +47,7 @@ export const Getallenlijn: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
         <g key={`b${g.k}`}>
           <path d={g.pad} fill="none" stroke={v.k} strokeWidth="7" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - lijn(f, g.t, g.t + 30, 0, 1)} />
           <text x={(g.ax + g.bx) / 2} y={g.top - 6} textAnchor="middle" fontFamily="Montserrat" fontWeight="800" fontSize="48" fill={v.k}
-            opacity={inF(f, g.t + 24)}>{g.verschil >= 0 ? '+' : '−'}{String(Math.abs(g.verschil)).replace('.', ',')}</text>
+            opacity={inF(f, g.t + 24)}>{g.verschil >= 0 ? '+' : '−'}{toon(Math.abs(g.verschil))}</text>
         </g>
       ))}
       {(c.markeer || []).map((n, i) => {
@@ -53,7 +55,8 @@ export const Getallenlijn: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
         const k = veer(f, t);
         return (
           <g key={`m${i}`} transform={`translate(${x(n)} ${y}) scale(${k})`}>
-            <circle r="18" fill={v.banner} stroke="#fff" strokeWidth="5" />
+            <line x1={0} y1={-22} x2={0} y2={-4} stroke={v.banner} strokeWidth={6} strokeLinecap="round" />
+            <circle cy={-38} r="16" fill={v.banner} stroke="#fff" strokeWidth="4" />
           </g>
         );
       })}

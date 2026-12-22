@@ -87,7 +87,7 @@
   {
    "id": 7,
    "layout": "uitleg",
-   "stem": "Nu het tweede trucje. Maak een vraag: Speelt mijn broer buiten? De persoonsvorm staat dan vooraan.",
+   "stem": "Nu het tweede trucje. Maak er een vraag van zonder vraagwoord: Speelt mijn broer buiten? De persoonsvorm staat dan vooraan.",
    "kop": "Maak een vraagzin",
    "tekst": "Speelt mijn broer buiten?",
    "component": {
@@ -146,7 +146,7 @@
    "punten": [
     "De persoonsvorm is een werkwoord",
     "Het woord verandert in een andere tijd",
-    "Bij een vraagzin staat hij vooraan"
+    "Bij een vraag zonder vraagwoord staat hij vooraan"
    ],
    "sfeer": "licht"
   }

@@ -111,7 +111,7 @@
    "id": 8,
    "layout": "quiz",
    "stem": "Nu jij! Luister goed naar boom. Welke klank hoor je in het midden? Denk even na.",
-   "vraag": "Welke klank hoor je in het midden van boom?",
+   "vraag": "Welke klank hoor je in boom?",
    "opties": [
     "Een korte klank",
     "Een lange klank"
@@ -123,7 +123,7 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Dit onthoud je goed. Luister altijd goed naar de klank. Een korte klank heeft één letter. Een lange klank heeft twee letters.",
+   "stem": "Dit onthoud je goed. Luister altijd goed naar de klank. Kijk naar korte woorden, zoals bos en boom. Een korte klank schrijf je met één letter. Een lange klank schrijf je met twee letters.",
    "kop": "Dit weet je nu",
    "punten": [
     "Luister altijd goed naar de klank",
