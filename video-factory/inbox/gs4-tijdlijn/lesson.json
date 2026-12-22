@@ -1,0 +1,121 @@
+{
+ "slug": "gs4-tijdlijn",
+ "vak": "geschiedenis",
+ "groep": 4,
+ "titel": "Een tijdlijn",
+ "leerdoel": "Je leert wat een tijdlijn is en hoe je gebeurtenissen op volgorde zet.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een tijdlijn is.",
+   "kop": "Een tijdlijn",
+   "tekst": "Leren wat een tijdlijn is",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Op een tijdlijn zet je dingen op volgorde. Links is vroeger. Rechts is later.",
+   "kop": "Wat is een tijdlijn?",
+   "tekst": "Dingen op volgorde zetten van vroeger naar later.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de stappen van Noor. Eerst werd ze geboren. Daarna leerde ze lopen. Toen ging ze naar school.",
+   "kop": "De tijdlijn van Noor",
+   "tekst": "Gebeurtenissen op een rij.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Geboren",
+     "Leren lopen",
+     "Naar school"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Wat het eerst gebeurde, staat links. Wat het laatst gebeurde, staat rechts.",
+   "kop": "Links en rechts",
+   "tekst": "Links = eerst.\nRechts = laatst.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Zet gebeurtenissen nooit kriskras neer. Volg altijd de tijd van links naar rechts.",
+   "links": {
+    "kop": "Kriskras door elkaar",
+    "tekst": "Naar school staat vóór geboren worden.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Op volgorde",
+    "tekst": "Eerst geboren en later naar school.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar Sam. Eerst werd Sam geboren. Daarna leerde Sam praten.",
+   "kop": "De tijdlijn van Sam",
+   "tekst": "Sam groeit op.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Geboren",
+     "Leren praten"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Sam leert zwemmen na het praten. Waar komt zwemmen op de lijn? Denk even na.",
+   "vraag": "Sam leert zwemmen na het praten. Waar komt zwemmen?",
+   "opties": [
+    "Helemaal links",
+    "In het midden",
+    "Helemaal rechts"
+   ],
+   "antwoord": "Helemaal rechts",
+   "antwoord_stem": "Helemaal rechts! Zwemmen gebeurde als laatste.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Geboren",
+     "Leren praten"
+    ]
+   },
+   "onthul": {
+    "type": "keten",
+    "stappen": [
+     "Geboren",
+     "Leren praten",
+     "Leren zwemmen"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud dit goed. Een tijdlijn zet dingen op volgorde. Links is vroeger. Rechts is later.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een tijdlijn zet dingen op volgorde",
+    "Links staat wat het eerst gebeurde",
+    "Rechts staat wat het laatst gebeurde"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

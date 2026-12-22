@@ -182,13 +182,14 @@
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t7-kofschip": {
-   "status": "todo",
-   "notitie": "te lang (138 s), terug naar Gemini",
-   "bijgewerkt": "2026-12-22T10:41"
+   "status": "taal",
+   "notitie": "17 taalmeldingen: DE_ONVERWACHT \"de?\"; DE_ONVERWACHT \"de?\"; T2 \"'t\"; T \"t\"",
+   "bijgewerkt": "2026-12-22T12:11"
   },
   "t7-voltooid-deelwoord": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
+   "status": "taal",
+   "notitie": "24 taalmeldingen: T \"t\"; T2 \"'t\"; T2 \"'t\"; T \"t\"",
+   "bijgewerkt": "2026-12-22T12:11"
   },
   "t8-wordt": {
    "status": "keuring",
@@ -196,8 +197,9 @@
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t8-aanhalingstekens": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "taal",
+   "notitie": "1 taalmeldingen: KOMMA_AANHALING \",'\"",
+   "bijgewerkt": "2026-12-22T12:11"
   },
   "g3-geld": {
    "status": "keuring",
@@ -224,9 +226,9 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-schatten": {
-   "status": "todo",
-   "notitie": "te lang (127 s), terug naar Gemini",
-   "bijgewerkt": "2026-12-22T10:18"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T11:38"
   },
   "g7-negatieve-getallen": {
    "status": "keuring",
@@ -272,12 +274,14 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b6-hoofdgedachte": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T11:40"
   },
   "b7-feit-mening": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T11:42"
   },
   "b8-tekstdoel": {
    "status": "todo",
@@ -288,12 +292,14 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n4-drijven-zinken": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T11:43"
   },
   "n5-waterkringloop": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T11:45"
   },
   "n5-stroomkring": {
    "status": "keuring",
@@ -306,9 +312,9 @@
    "notitie": ""
   },
   "n7-dag-nacht": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-20T04:38",
-   "notitie": "lengte 71 s valt buiten 80-125 s voor groep 7"
+   "status": "taal",
+   "bijgewerkt": "2026-12-22T12:11",
+   "notitie": "1 taalmeldingen: HET_FIETS \"het nacht\""
   },
   "n7-hart": {
    "status": "todo",
@@ -316,25 +322,28 @@
    "notitie": "lengte 72 s valt buiten 80-125 s voor groep 7"
   },
   "n8-geleiders": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T11:50"
   },
   "gs3-vroeger-nu": {
    "status": "todo",
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs4-tijdlijn": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "taal",
+   "notitie": "2 taalmeldingen: STAM_DING \"zet dingen\"; STAM_DING \"zet dingen\"",
+   "bijgewerkt": "2026-12-22T12:11"
   },
   "gs5-eeuwen": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-20T04:48",
-   "notitie": ""
+   "status": "taal",
+   "bijgewerkt": "2026-12-22T12:11",
+   "notitie": "5 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zestienhonderdéén\"; MORFOLOGIK_RULE_NL_NL \"achttienhonderdtwintig\"; MORFOLOGIK_RULE_NL_NL \"achttienhonderdtwintig\"; MORFOLOGIK_RULE_NL_NL \"veertienhonderddrieënvijftig\""
   },
   "gs5-hunebedden": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T11:56"
   },
   "gs5-romeinen": {
    "status": "todo",
@@ -357,16 +366,19 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs3-afspraken": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T11:58"
   },
   "bs5-gemeente": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T12:00"
   },
   "bs6-democratie": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T12:02"
   },
   "bs6-tweede-kamer": {
    "status": "todo",
@@ -381,9 +393,9 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "bs8-nepnieuws": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-20T05:07",
-   "notitie": "lengte 73 s valt buiten 80-125 s voor groep 8"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-22T12:05",
+   "notitie": ""
   },
   "bs8-verkiezingen": {
    "status": "todo",
@@ -410,16 +422,18 @@
    "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e7-he-plays": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
+   "status": "taal",
+   "notitie": "17 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"she\"; MORFOLOGIK_RULE_NL_NL \"it\"; MORFOLOGIK_RULE_NL_NL \"she\"; MORFOLOGIK_RULE_NL_NL \"it\"",
+   "bijgewerkt": "2026-12-22T12:11"
   },
   "e8-past-ed": {
    "status": "todo",
    "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e8-vragen-do": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
+   "status": "taal",
+   "notitie": "6 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; MORFOLOGIK_RULE_NL_NL \"you\"; MORFOLOGIK_RULE_NL_NL \"they\"; MORFOLOGIK_RULE_NL_NL \"she\"",
+   "bijgewerkt": "2026-12-22T12:11"
   },
   "gs5-tien-tijdvakken": {
    "status": "todo"

@@ -1,0 +1,115 @@
+{
+ "slug": "t7-kofschip",
+ "vak": "taal",
+ "groep": 7,
+ "titel": "Verleden tijd met 't kofschip",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je werkwoorden in de verleden tijd schrijven.",
+   "kop": "Verleden tijd met 't kofschip",
+   "tekst": "Wanneer schrijf je te of de?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te of de?",
+   "kop": "Werkte of speelde?",
+   "tekst": "Soms schrijf je te of ten, soms de of den.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Kijk naar de letter vóór -en in het hele werkwoord. Gebruik daarvoor 't kofschip. Daarin zitten de letters t, k, f, s, ch en p.",
+   "kop": "Stappen met 't kofschip",
+   "tekst": "Kijk naar de letter vóór -en.",
+   "punten": [
+    "Neem het hele werkwoord",
+    "Haal -en eraf",
+    "Zit de laatste letter in 't kofschip?"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Haal bij werken -en weg. Je kijkt naar de k. De k zit in 't kofschip. Dan schrijf je te of ten: werkte.",
+   "kop": "Wel in 't kofschip: te",
+   "tekst": "werk + te = werkte",
+   "component": {
+    "type": "woorden",
+    "zin": "Gisteren werkte ik.",
+    "markeer": [
+     {
+      "woord": "werkte",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Haal bij spelen -en weg. Je kijkt naar de l. De l zit niet in 't kofschip. Dan schrijf je de of den: speelde.",
+   "kop": "Niet in 't kofschip: de",
+   "tekst": "speel + de = speelde",
+   "component": {
+    "type": "woorden",
+    "zin": "Gisteren speelde ik.",
+    "markeer": [
+     {
+      "woord": "speelde",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let op bij verhuizen. Vóór -en staat een z. De z zit niet in 't kofschip. Je schrijft dus verhuisde.",
+   "kop": "Let op bij v en z",
+   "links": {
+    "kop": "Fout",
+    "tekst": "verhuiste (kijken naar ik verhuis)",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "verhuisde (verhuiz-en: z)",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Gisteren puntje puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.",
+   "vraag": "Gisteren ... ik naar school. (fietsen)",
+   "opties": [
+    "fietste",
+    "fietsde"
+   ],
+   "antwoord": "fietste",
+   "antwoord_stem": "Fietste! Haal -en van fietsen af. De s zit in 't kofschip.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit moet je goed onthouden. Haal -en van het hele werkwoord af. Zit die letter in 't kofschip? Schrijf dan te of ten. Anders schrijf je de of den.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Haal -en van het hele werkwoord af",
+    "Zit de letter in 't kofschip? Schrijf te of ten",
+    "Zit de letter er niet in? Schrijf de of den"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "slug": "b7-feit-mening",
+ "vak": "lezen",
+ "groep": 7,
+ "titel": "Feit of mening",
+ "leerdoel": "Het verschil leren tussen een feit en een mening",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het verschil tussen een feit en een mening.",
+   "kop": "Feit of mening",
+   "tekst": "Leer het verschil herkennen in teksten.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "De Eiffeltoren staat in Parijs. Dat is een feit. Je kunt het opzoeken en het klopt.",
+   "kop": "Wat is een feit?",
+   "tekst": "De Eiffeltoren staat in Parijs.",
+   "component": {
+    "type": "woorden",
+    "zin": "De Eiffeltoren staat in Parijs.",
+    "markeer": [
+     {
+      "woord": "Parijs",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "De Eiffeltoren is het mooiste gebouw van de wereld. Dat is een mening. Niet iedereen vindt dat.",
+   "kop": "Wat is een mening?",
+   "tekst": "De Eiffeltoren is het mooiste gebouw van de wereld.",
+   "component": {
+    "type": "woorden",
+    "zin": "De Eiffeltoren is het mooiste gebouw van de wereld.",
+    "markeer": [
+     {
+      "woord": "mooiste",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Let op woorden als mooi, leuk, stom, vinden en denken. Die wijzen vaak op een mening.",
+   "kop": "Let op signaalwoorden",
+   "punten": [
+    "Woorden als mooi, leuk en stom",
+    "Werkwoorden zoals vinden en denken"
+   ],
+   "component": {
+    "type": "woorden",
+    "zin": "Ik vind dit boek erg leuk.",
+    "markeer": [
+     {
+      "woord": "vind",
+      "soort": "signaal"
+     },
+     {
+      "woord": "leuk",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar dit voorbeeld over sport. Voetbal is de leukste sport. Is dat een feit of een mening? Een mening! Want niet iedereen vindt voetbal de leukste sport.",
+   "kop": "Voorbeeld over sport",
+   "tekst": "Voetbal is de leukste sport.",
+   "component": {
+    "type": "woorden",
+    "zin": "Voetbal is de leukste sport.",
+    "markeer": [
+     {
+      "woord": "leukste",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let op: ook als heel veel mensen iets vinden, blijft het een mening. Denk dus nooit dat iets een feit wordt omdat iedereen het zegt.",
+   "links": {
+    "kop": "Veel mensen vinden dit",
+    "tekst": "Dus is het een feit",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wat mensen vinden",
+    "tekst": "Blijft altijd een mening",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Katten zijn de beste huisdieren. Is dat een feit of een mening? Denk even na.",
+   "vraag": "Katten zijn de beste huisdieren. Wat is dit?",
+   "opties": [
+    "Feit",
+    "Mening"
+   ],
+   "antwoord": "Mening",
+   "antwoord_stem": "Een mening! Het woord beste geeft aan wat iemand vindt. Niet iedereen is het daarmee eens.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie regels goed bij elke tekst die je leest.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Een feit kun je opzoeken en controleren",
+    "Een mening is wat iemand ergens van vindt",
+    "Ook als velen het vinden, blijft het een mening"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

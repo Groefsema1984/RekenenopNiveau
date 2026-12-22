@@ -1,0 +1,138 @@
+{
+ "slug": "gs5-hunebedden",
+ "vak": "geschiedenis",
+ "groep": 5,
+ "titel": "De eerste boeren en hunebedden",
+ "leerdoel": "Je leert hoe de eerste boeren leefden en waarom ze hunebedden bouwden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over het allereerste tijdvak. Je ontdekt hoe mensen lang geleden leefden. Ook ontdek je bijzondere oude bouwwerken.",
+   "kop": "De eerste boeren en hunebedden",
+   "tekst": "Leven in het eerste tijdvak",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk. We gaan naar tijdvak één. Dit is de tijd van jagers en boeren.",
+   "kop": "Tijdvak 1",
+   "tekst": "Tijd van jagers en boeren",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 1,
+    "label": "Jagers en boeren"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Eerst leefden er jagers en verzamelaars. Zij trokken steeds rond om voedsel te zoeken. Ze bouwden nog geen stevige huizen.",
+   "kop": "Jagers en verzamelaars",
+   "tekst": "Rondtrekken voor eten",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Trekken rond",
+     "Jagen op dieren",
+     "Planten zoeken"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Later veranderde het leven van de mensen. Ze bleven wonen op een vaste plek. Ze gingen graan verbouwen en dieren houden.",
+   "kop": "De eerste boeren",
+   "tekst": "Op één plek wonen",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Vaste boerderij",
+     "Graan verbouwen",
+     "Dieren houden"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Soms denken mensen dat hunebedden woonhuizen waren. Dat is niet waar. Het waren grote stenen graven.",
+   "links": {
+    "kop": "Denkfout",
+    "tekst": "Hunebed was een woonhuis",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Juist",
+    "tekst": "Hunebed was een grafkamer",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar het getal. Deze stenen graven zijn al heel oud. Ze werden ongeveer vijfduizend jaar geleden gemaakt.",
+   "kop": "Vijfduizend jaar oud",
+   "tekst": "Gebouwd rond 3000 voor Christus",
+   "component": {
+    "type": "getal",
+    "waarde": 5000.0,
+    "na": "jaar",
+    "label": "Ouderdom hunebedden"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Kijk op de kaart. De meeste hunebedden vind je in het noorden. In Drenthe staan er nog ruim vijftig.",
+   "kop": "Hunebedden in Nederland",
+   "tekst": "Drenthe heeft de meeste hunebedden",
+   "component": {
+    "type": "kaart",
+    "gebied": "nederland",
+    "route": [],
+    "punten": [
+     {
+      "naam": "Drenthe",
+      "lon": 6.6,
+      "lat": 52.9
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Wie bouwden de hunebedden in ons land? Denk even na.",
+   "vraag": "Wie bouwden ongeveer 5000 jaar geleden de hunebedden?",
+   "opties": [
+    "De Romeinen",
+    "De eerste boeren",
+    "Ridders en monniken"
+   ],
+   "antwoord": "De eerste boeren",
+   "antwoord_stem": "Heel goed! De eerste boeren bouwden de hunebedden. Dat was duizenden jaren vóór de Romeinen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie dingen goed. Boeren bleven op één plek wonen. Hunebedden waren oude graven. In Drenthe vind je de meeste.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Boeren woonden op een vaste plek",
+    "Hunebedden waren grote graven",
+    "De meeste hunebedden staan in Drenthe"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

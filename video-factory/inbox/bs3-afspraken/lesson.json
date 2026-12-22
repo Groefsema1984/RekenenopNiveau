@@ -1,0 +1,95 @@
+{
+ "slug": "bs3-afspraken",
+ "vak": "burgerschap",
+ "groep": 3,
+ "titel": "Afspraken in de klas",
+ "leerdoel": "Leren waarom we samen afspraken maken in de klas",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over afspraken. Afspraken in de klas.",
+   "kop": "Afspraken in de klas",
+   "tekst": "Afspraken in de klas",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In de klas zitten veel kinderen. Afspraken helpen bij samen spelen. En bij samen werken.",
+   "kop": "Samen in de klas",
+   "tekst": "Veel kinderen in de klas. Afspraken helpen bij spelen en werken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "We laten elkaar uitpraten. We ruimen samen op. We zijn aardig voor elkaar.",
+   "kop": "Goede afspraken",
+   "punten": [
+    "We laten elkaar uitpraten",
+    "We ruimen samen op",
+    "We zijn aardig voor elkaar"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk hier. Afspraken maak je samen. Dan weet iedereen de bedoeling.",
+   "kop": "Afspraken maak je samen",
+   "tekst": "Iedereen weet wat de bedoeling is.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Samen praten",
+     "Afspraak maken",
+     "Fijn werken"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Erdoorheen praten is fout. Luisteren is goed.",
+   "links": {
+    "kop": "Erdoorheen praten",
+    "tekst": "Niet wachten op je beurt.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Luisteren",
+    "tekst": "Wachten op je beurt.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Een kind valt op de grond. Wat doe je? Denk even na.",
+   "vraag": "Een kind valt op de grond. Wat doe je?",
+   "opties": [
+    "Je helpt het kind",
+    "Je lacht heel hard",
+    "Je rent snel weg"
+   ],
+   "antwoord": "Je helpt het kind",
+   "antwoord_stem": "Heel goed! Je helpt de ander. Zo ben je aardig voor elkaar.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Afspraken maak je samen. Iedereen weet de bedoeling. Samen spelen en werken.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Afspraken maak je samen",
+    "Iedereen weet de bedoeling",
+    "Samen spelen en werken"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

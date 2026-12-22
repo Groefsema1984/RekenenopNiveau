@@ -1,0 +1,111 @@
+{
+ "slug": "b6-hoofdgedachte",
+ "vak": "lezen",
+ "groep": 6,
+ "titel": "De hoofdgedachte",
+ "leerdoel": "Je leert hoe je de hoofdgedachte van een tekst vindt.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de hoofdgedachte van een stukje tekst vinden. Zo begrijp je teksten veel beter.",
+   "kop": "De hoofdgedachte",
+   "tekst": "Wat is het belangrijkste van een tekst?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Egels zie je in de winter bijna niet. Ze zoeken een warm plekje onder bladeren. Daar slapen ze tot het voorjaar.",
+   "kop": "Over egels",
+   "tekst": "Egels zie je 's winters bijna niet. Ze slapen onder bladeren tot de lente.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Wat is nu de hoofdgedachte? Het is het belangrijkste van de tekst. Je schrijft dat in één korte zin.",
+   "kop": "Wat is de hoofdgedachte?",
+   "punten": [
+    "Het belangrijkste van de tekst.",
+    "Altijd in één korte zin."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Vraag jezelf af: waar gaat het vooral over? Dit stukje gaat over egels die in de winter slapen.",
+   "kop": "Vind de kern",
+   "punten": [
+    "Vraag: waar gaat het vooral over?",
+    "Egels slapen in de winter."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is een leuk detail kiezen. De hoofdgedachte gaat over de hele tekst. Het gaat nooit over één losse zin.",
+   "kop": "Kies geen detail",
+   "links": {
+    "kop": "Detail (fout)",
+    "tekst": "Egels liggen onder bladeren.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Hoofdgedachte (goed)",
+    "tekst": "Egels slapen in de winter.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Kijk naar de stappen. Eerst lees je de hele tekst. Daarna zoek je het onderwerp. Als laatste maak je één duidelijke zin.",
+   "kop": "Stappenplan",
+   "punten": [
+    "1. Lees de hele tekst rustig door.",
+    "2. Bepaal het onderwerp.",
+    "3. Schrijf de kern in één zin."
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Lees de tekst",
+     "Zoek onderwerp",
+     "Maak één zin"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is de hoofdgedachte van dit stukje tekst? Denk even na.",
+   "kop": "Wat is de hoofdgedachte?",
+   "vraag": "Bijen vliegen van bloem naar bloem en nemen stuifmeel mee. Zo helpen ze planten.",
+   "opties": [
+    "Bijen helpen planten.",
+    "Bijen vliegen van bloem naar bloem.",
+    "Bijen nemen stuifmeel mee."
+   ],
+   "antwoord": "Bijen helpen planten.",
+   "antwoord_stem": "Bijen helpen planten is het goede antwoord. Dat is het belangrijkste van de tekst. De andere zinnen zijn details.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. De hoofdgedachte is het belangrijkste van de tekst. Het vat alles samen in één zin. Kies nooit zomaar een klein detail.",
+   "kop": "Samenvatting",
+   "punten": [
+    "De hoofdgedachte is het belangrijkste.",
+    "Het vat de hele tekst samen in één zin.",
+    "Kies de grote boodschap, geen los detail."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

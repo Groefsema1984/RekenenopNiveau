@@ -1,0 +1,121 @@
+{
+ "slug": "t8-aanhalingstekens",
+ "vak": "taal",
+ "groep": 8,
+ "titel": "Schrijven wat iemand zegt",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe je opschrijft wat iemand zegt. Dat noem je de directe rede. Je leert precies welke leestekens je gebruikt.",
+   "kop": "Schrijven wat iemand zegt",
+   "tekst": "Zo gebruik je aanhalingstekens en andere leestekens.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar deze zin op het scherm. Sam zegt: 'Ik heb honger.' Staat het stukje met zegt vooraan? Dan zet je daarachter een dubbele punt.",
+   "kop": "Aankondiging vooraan",
+   "tekst": "Sam zegt: 'Ik heb honger.'",
+   "component": {
+    "type": "woorden",
+    "zin": "Sam zegt: 'Ik heb honger.'",
+    "markeer": [
+     {
+      "woord": "zegt:",
+      "soort": "signaal"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Wat Sam precies zegt, staat tussen aanhalingstekens. Een volledige zin begint met een hoofdletter. De punt aan het eind hoort vóór het laatste aanhalingsteken.",
+   "kop": "Aanhalingstekens en punt",
+   "tekst": "Wat iemand zegt, begint met een hoofdletter. De punt staat binnen de aanhalingstekens.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Hier zie je de vaste stappen. Wie zegt het krijgt een dubbele punt. Dan open je het aanhalingsteken. Aan het eind zet je eerst de punt en sluit je het aanhalingsteken.",
+   "kop": "Stappenplan",
+   "tekst": "Volg deze stappen voor een correcte directe rede.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Wie zegt het?",
+     "Dubbele punt en openen",
+     "Zin met hoofdletter",
+     "Punt en sluiten"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar deze zin. Staat het stukje met zegt achteraan? Dan komt er een komma voor het laatste aanhalingsteken. Er komt dan geen dubbele punt.",
+   "kop": "Zegt achteraan",
+   "tekst": "'Ik heb honger,' zegt Sam.",
+   "component": {
+    "type": "woorden",
+    "zin": "'Ik heb honger,' zegt Sam.",
+    "markeer": [
+     {
+      "woord": "honger,'",
+      "soort": "signaal"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de hoofdletter vergeten. Wat iemand zegt, begint met een hoofdletter. Kijk goed naar het verschil.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Mama zegt: 'het eten is klaar.'",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Mama zegt: 'Het eten is klaar.'",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Welke zin is helemaal correct geschreven? Denk even na.",
+   "vraag": "Welke zin is helemaal correct geschreven?",
+   "opties": [
+    "Juf roept: 'We gaan naar buiten.'",
+    "Juf roept 'We gaan naar buiten.'",
+    "Juf roept: 'we gaan naar buiten.'",
+    "Juf roept: We gaan naar buiten."
+   ],
+   "antwoord": "Juf roept: 'We gaan naar buiten.'",
+   "antwoord_stem": "Juf roept: 'We gaan naar buiten.' Na roept komt een dubbele punt. De uitspraak heeft aanhalingstekens, een hoofdletter en de punt staat binnen de aanhalingstekens.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit moet je goed onthouden. Staat zegt vooraan, zet dan een dubbele punt. Wat iemand zegt, staat tussen aanhalingstekens en begint met een hoofdletter. De punt staat binnen de aanhalingstekens.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Zegt vooraan? Gebruik een dubbele punt.",
+    "Wat iemand zegt, staat tussen aanhalingstekens.",
+    "Begin met een hoofdletter en eindig met een punt."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

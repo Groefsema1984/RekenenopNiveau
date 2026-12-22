@@ -1,0 +1,134 @@
+{
+ "slug": "e8-vragen-do",
+ "vak": "engels",
+ "groep": 8,
+ "titel": "Vragen maken in het Engels",
+ "leerdoel": "Vragen maken in de present simple met de hulpwerkwoorden do en does.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je vragen maken in het Engels.",
+   "kop": "Vragen maken in het Engels",
+   "tekst": "Vragen stellen met de hulpwoorden do en does.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In het Nederlands zet je het werkwoord vooraan. Vind je pizza lekker? Bij de meeste Engelse werkwoorden begin je met een hulpwoordje. Luister maar.",
+   "kop": "Nederlands tegenover Engels",
+   "tekst": "In het Nederlands zet je het werkwoord vooraan.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hier zie je een Engelse vraag. Luister: {en:Do you like pizza?} Je begint met het hulpwoordje {en:do}.",
+   "kop": "Beginnen met do",
+   "tekst": "Do you like pizza?",
+   "component": {
+    "type": "woorden",
+    "zin": "Do you like pizza?",
+    "markeer": [
+     {
+      "woord": "Do",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Gaat de vraag over hij of zij? Dan wordt het hulpwoordje anders. Je gebruikt dan {en:does}. Het werkwoord erachter krijgt geen s.",
+   "kop": "Vragen met does",
+   "punten": [
+    "Gebruik do bij I, you, we en they.",
+    "Gebruik does bij he, she en it.",
+    "Het werkwoord krijgt geen s: Does she like..."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hier zie je een vraag over een meisje. Luister goed: {en:Does she like pizza?} Het gaat over {en:she}. Daarom gebruik je {en:does}.",
+   "kop": "Vraag over zij",
+   "tekst": "Does she like pizza?",
+   "component": {
+    "type": "woorden",
+    "zin": "Does she like pizza?",
+    "markeer": [
+     {
+      "woord": "Does",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Hier zie je nog een voorbeeld met een jongen. Luister: {en:Does he play football?} Ook bij {en:he} begin je met {en:does}.",
+   "kop": "Vraag over hij",
+   "tekst": "Does he play football?",
+   "component": {
+    "type": "woorden",
+    "zin": "Does he play football?",
+    "markeer": [
+     {
+      "woord": "Does",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de vraag beginnen met het werkwoord, zoals in het Nederlands. Bij een gewoon werkwoord begin je met {en:do} of {en:does}.",
+   "kop": "Let op de volgorde",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Like you pizza?",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Do you like pizza?",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Je wilt vragen: speel jij voetbal? Welke vraag is goed? Denk even na.",
+   "vraag": "Welke vraag is goed?",
+   "opties": [
+    "Do you play football?",
+    "Does you play football?",
+    "Play you football?"
+   ],
+   "antwoord": "Do you play football?",
+   "antwoord_stem": "Goed gekozen: {en:Do you play football?} Bij {en:you} gebruik je altijd {en:do}.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Bij de meeste werkwoorden begin je een Engelse vraag met een hulpwoordje. Onthoud deze regels goed.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Begin een vraag met een hulpwoordje.",
+    "Gebruik do bij I, you, we en they.",
+    "Gebruik does bij he, she en it."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

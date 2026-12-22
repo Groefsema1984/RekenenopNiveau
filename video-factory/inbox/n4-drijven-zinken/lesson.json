@@ -1,0 +1,99 @@
+{
+ "slug": "n4-drijven-zinken",
+ "vak": "natuur",
+ "groep": 4,
+ "titel": "Drijven of zinken",
+ "leerdoel": "Leren waarom voorwerpen drijven of zinken in water.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over drijven en zinken.",
+   "kop": "Drijven of zinken",
+   "tekst": "Vandaag leer je over drijven en zinken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een appel blijft op water liggen. Dat noem je drijven.",
+   "kop": "Wat is drijven?",
+   "tekst": "Een appel blijft op water liggen. Dat noem je drijven.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Een steen gaat naar de bodem. Dat noem je zinken.",
+   "kop": "Wat is zinken?",
+   "tekst": "Een steen gaat naar de bodem. Dat noem je zinken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Het gewicht zegt niet alles.",
+   "kop": "Zwaar of licht?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Alles wat zwaar is, zinkt naar de bodem.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Een zwaar blok hout kan toch drijven.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Een groot stuk hout drijft. Een klein spijkertje zinkt juist.",
+   "kop": "Hout en ijzer",
+   "tekst": "Een groot stuk hout drijft. Een klein spijkertje zinkt juist.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Hout is licht voor zijn grootte. IJzer is zwaar voor zijn grootte.",
+   "kop": "Grootte en gewicht",
+   "tekst": "Hout is licht voor zijn grootte. IJzer is zwaar voor zijn grootte.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Een ijzeren schip drijft toch. De vorm bevat heel veel lucht.",
+   "kop": "Een schip drijft",
+   "tekst": "Een ijzeren schip drijft toch. De vorm bevat heel veel lucht.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Wat doet een kurk van een fles? Denk even na.",
+   "vraag": "Wat doet een kurk van een fles?",
+   "opties": [
+    "Hij drijft",
+    "Hij zinkt"
+   ],
+   "antwoord": "Hij drijft",
+   "antwoord_stem": "Hij drijft! Kurk is heel licht voor zijn grootte.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Drijven is op het water blijven liggen.",
+    "Zinken is naar de bodem gaan.",
+    "Kurk en hout zijn licht voor hun grootte."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

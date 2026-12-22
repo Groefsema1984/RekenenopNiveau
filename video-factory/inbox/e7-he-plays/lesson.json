@@ -1,0 +1,142 @@
+{
+ "slug": "e7-he-plays",
+ "vak": "engels",
+ "groep": 7,
+ "titel": "Een s bij hij, zij en het",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wanneer een Engels werkwoord een s krijgt. Het is een handige regel.",
+   "kop": "Een s bij hij, zij en het",
+   "tekst": "Ontdek wanneer een werkwoord in het Engels een s krijgt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Luister naar deze twee zinnen. Ik speel voetbal. En zij speelt voetbal.",
+   "kop": "Twee zinnen",
+   "tekst": "Luister goed naar de twee verschillende vormen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "In het Engels zeg je: {en:I play football}. En kijk, hier zie je de tweede zin: {en:She plays football}.",
+   "kop": "I play en She plays",
+   "tekst": "Kijk goed naar het eind van het werkwoord.",
+   "component": {
+    "type": "woorden",
+    "zin": "She plays football",
+    "markeer": [
+     {
+      "woord": "plays",
+      "soort": "accent",
+      "label": "let op de s"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Hoor je het? Bij hij, zij en het krijgt het Engelse werkwoord een s.",
+   "kop": "De regel",
+   "tekst": "Bij he, she en it krijgt het werkwoord een s.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar een ander voorbeeld. Mijn broer speelt tennis. Hoe schrijf je dat werkwoord? {en:My brother plays tennis}.",
+   "kop": "Nog een voorbeeld",
+   "tekst": "My brother plays tennis.",
+   "component": {
+    "type": "woorden",
+    "zin": "My brother plays tennis",
+    "markeer": [
+     {
+      "woord": "plays",
+      "soort": "accent",
+      "label": "met een s"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Mijn broer is een hij. Dus komt er een s bij. Bij ik, jij, wij en zij meervoud komt er geen s bij.",
+   "kop": "Wanneer wel en niet?",
+   "tekst": "Alleen bij he, she en it komt er een s achter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "stappen",
+   "stem": "Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.",
+   "kop": "Stappenplan",
+   "punten": [
+    "Zoek het onderwerp in de zin",
+    "Is het he, she of it?",
+    "Schrijf dan een s achter het werkwoord"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "onderwerp zoeken",
+     "he, she of it?",
+     "s toevoegen"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de s vergeten bij hij en zij. Bij hij, zij en het komt er een s achter het werkwoord.",
+   "kop": "Veelgemaakte fout",
+   "tekst": "Vergeet de s niet.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "He play tennis.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "He plays tennis.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat hoort op de plek van puntje puntje puntje? De hond rent in het park. Denk even na.",
+   "vraag": "The dog ... in the park.",
+   "opties": [
+    "run",
+    "runs",
+    "is run"
+   ],
+   "antwoord": "runs",
+   "antwoord_stem": "Goed gedaan! {en:The dog} is een dier, dus {en:it}. Daarom krijgt het werkwoord een s: {en:runs}.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze regel voortaan goed bij het schrijven en praten.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Bij he, she en it krijgt het werkwoord een s",
+    "Bij I, you, we en they komt er geen s bij",
+    "Vergeet de s niet bij he, she en it"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

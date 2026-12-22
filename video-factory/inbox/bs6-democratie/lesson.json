@@ -1,0 +1,109 @@
+{
+ "slug": "bs6-democratie",
+ "vak": "burgerschap",
+ "groep": 6,
+ "titel": "Wat is democratie?",
+ "leerdoel": "Je leert wat democratie is en hoe stemmen en samen beslissen werken.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat democratie is. Je ontdekt hoe mensen samen beslissingen nemen.",
+   "kop": "Wat is democratie?",
+   "tekst": "Vandaag leer je wat democratie is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Stel je voor. De klas mag kiezen: naar het bos of de dierentuin. Iedereen stemt.",
+   "kop": "Kiezen met de klas",
+   "tekst": "Gaan we naar het bos of naar de dierentuin? Iedereen stemt mee.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Zeventien kinderen kiezen de dierentuin. Elf kinderen kiezen het bos. De meeste stemmen winnen.",
+   "kop": "De uitslag",
+   "punten": [
+    "17 kinderen kiezen de dierentuin.",
+    "11 kinderen kiezen het bos.",
+    "De meeste stemmen winnen."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Dat heet democratie. Iedereen heeft een stem. Samen neem je een besluit.",
+   "kop": "Wat betekent democratie?",
+   "punten": [
+    "Samen beslissen over een plan.",
+    "Iedereen mag meedoen.",
+    "Iedereen heeft een stem."
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Iedereen stemt",
+     "Stemmen tellen",
+     "Samen beslissen"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Bij democratie hoort ook luisteren. Je houdt rekening met wie verloren heeft. Iedereen hoort erbij.",
+   "kop": "Rekening houden met elkaar",
+   "tekst": "Luister naar elkaar. Houd ook rekening met wie niet heeft gewonnen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms denken mensen dat de grootste groep alles mag bepalen. Dat klopt niet. Je luistert ook naar de kleinere groep.",
+   "kop": "Grootste groep beslist alles?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De winnaars bepalen alles alleen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Je luistert ook naar de minderheid.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Zes kinderen willen voetballen. Negen kinderen willen tikkertje. Wat wordt het? Denk even na.",
+   "kop": "Wat kiest de groep?",
+   "vraag": "6 kinderen willen voetballen en 9 willen tikkertje. Wat wordt het?",
+   "opties": [
+    "Voetballen",
+    "Tikkertje",
+    "Allebei tegelijk"
+   ],
+   "antwoord": "Tikkertje",
+   "antwoord_stem": "Het juiste antwoord is tikkertje. Negen is meer dan zes. De meeste stemmen winnen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. In een democratie telt ieders stem. De meeste stemmen bepalen de keuze. Je houdt altijd rekening met elkaar.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Democratie is samen beslissen.",
+    "De meeste stemmen winnen.",
+    "Houd rekening met de verliezers."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

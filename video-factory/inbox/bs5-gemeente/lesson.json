@@ -1,0 +1,111 @@
+{
+ "slug": "bs5-gemeente",
+ "vak": "burgerschap",
+ "groep": 5,
+ "titel": "Wat doet de gemeente?",
+ "leerdoel": "Je leert wat de taken van de gemeente zijn en wie er besluiten nemen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat het bestuur van jouw woonplaats doet.",
+   "kop": "Wat doet de gemeente?",
+   "tekst": "Wat gebeurt er in jouw buurt?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Jij woont in een gemeente. Dat is een stad of een aantal dorpen samen. Het bestuur regelt veel dingen in jouw buurt.",
+   "kop": "Wonen in de gemeente",
+   "tekst": "Elke woonplaats hoort bij een gemeente",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Denk aan goede fietspaden in het dorp. Ook haalt men het afval op bij huizen. En er is geld voor een bibliotheek.",
+   "kop": "Taken in de buurt",
+   "punten": [
+    "Fietspaden aanleggen",
+    "Afval ophalen bij huizen",
+    "De bibliotheek betalen"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Al die plannen kosten geld. De gemeenteraad beslist waar dit geld heen gaat. Zij bepalen wat er gebeurt.",
+   "kop": "De gemeenteraad beslist",
+   "tekst": "De raad verdeelt het geld",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Wie zitten er in de raad? De inwoners kiezen deze mensen zelf. Eens in de vier jaar zijn er verkiezingen.",
+   "kop": "Kiezen door inwoners",
+   "tekst": "Inwoners stemmen op raadsleden",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Inwoners stemmen",
+     "Gemeenteraad gekozen",
+     "Plannen maken"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Bij de raad hoort ook een burgemeester. De burgemeester leidt de vergadering. Hij of zij is de voorzitter van de gemeenteraad.",
+   "kop": "De burgemeester",
+   "tekst": "Voorzitter van de gemeenteraad",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Wie beslist er over een nieuw fietspad? Niet de koning. Dat doet de gemeenteraad.",
+   "links": {
+    "kop": "Niet het land",
+    "tekst": "De koning beslist niet over een stoep of fietspad",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel lokaal",
+    "tekst": "De gemeenteraad beslist over de eigen buurt",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Het klimrek in de speeltuin is kapot. Wie zorgt dat het gemaakt wordt? De gemeente, de politie of de school? Denk even na.",
+   "vraag": "Het klimrek in de speeltuin is kapot. Wie zorgt dat het gemaakt wordt?",
+   "opties": [
+    "De gemeente",
+    "De politie",
+    "De school"
+   ],
+   "antwoord": "De gemeente",
+   "antwoord_stem": "De gemeente! Je kunt de gemeente laten weten dat het klimrek kapot is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud dit goed. De gemeente zorgt voor fietspaden, speeltuinen en afval. Inwoners kiezen de gemeenteraad. De burgemeester is de voorzitter van de raad.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Zorgt voor paden, afval en speelplekken",
+    "Inwoners kiezen de gemeenteraad",
+    "De burgemeester is de voorzitter"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

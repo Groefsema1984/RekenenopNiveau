@@ -1,0 +1,106 @@
+{
+ "slug": "n7-dag-nacht",
+ "vak": "natuur",
+ "groep": 7,
+ "titel": "Dag en nacht",
+ "leerdoel": "Begrijpen hoe de draaiing van de aarde zorgt voor het ontstaan van dag en nacht.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je waarom het dag en nacht wordt.",
+   "kop": "Dag en nacht",
+   "tekst": "Ontdek waarom het licht en donker wordt",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "De zon schijnt altijd op de aarde. De kant die naar de zon kijkt, krijgt volop licht. Daar is het dag. De achterkant krijgt geen zonlicht. Aan die kant is het donker.",
+   "kop": "Licht en donker",
+   "tekst": "De zon verlicht steeds één helft van de aarde.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "De aarde draait steeds om haar eigen as. Dat is een denkbeeldige lijn dwars door de noordpool en zuidpool. Door deze draaiing schuiven landen steeds door het licht en door het donker.",
+   "kop": "De aardas",
+   "punten": [
+    "De aarde draait om haar eigen as",
+    "De as loopt tussen noordpool en zuidpool",
+    "Landen schuiven door licht en donker"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Denk aan Nederland op de wereldbol. Nederland draait langzaam naar de donkere kant toe. Dan wordt het nacht en gaan we slapen. Daarna draait Nederland weer naar de zon. Dan wordt het ochtend.",
+   "kop": "Van avond naar ochtend",
+   "punten": [
+    "Nederland draait naar de schaduwkant",
+    "In de schaduw wordt het nacht",
+    "Nederland draait terug naar de zon: ochtend"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Eén rondje om de aardas duurt precies een dag en een nacht samen. Dat duurt vierentwintig uur. Kijk maar naar dit getal. Elke vierentwintig uur beleef je dus één keer dag en één keer nacht.",
+   "kop": "Een heel rondje",
+   "tekst": "Eén volledige draaiing duurt 24 uur: een dag en een nacht.",
+   "component": {
+    "type": "getal",
+    "waarde": 24.0,
+    "na": "uur",
+    "label": "Draaiing om eigen as"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Veel mensen denken dat de zon om de aarde draait. Dat lijkt zo, omdat de zon langs de hemel beweegt. Maar dat is niet waar. De aarde draait om haar eigen as. De zon draait niet om de aarde.",
+   "kop": "Wat draait er?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De zon draait elke dag een rondje om de aarde.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De aarde draait zelf om haar as. De zon draait niet om ons.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Stel, in Nederland is het twaalf uur 's middags. Wat is het dan precies aan de andere kant van de aarde? Denk even na.",
+   "vraag": "Wat is het aan de andere kant van de aarde als het hier middag is?",
+   "opties": [
+    "Middag",
+    "Nacht",
+    "Ochtend"
+   ],
+   "antwoord": "Nacht",
+   "antwoord_stem": "Nacht is juist. De andere kant van de aarde ligt dan helemaal in de schaduw.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd in deze les. Onthoud deze drie punten goed.",
+   "kop": "Samenvatting",
+   "punten": [
+    "De aarde draait om haar eigen as",
+    "Aan de zonkant is het dag, in de schaduw nacht",
+    "Een heel rondje duurt 24 uur"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
