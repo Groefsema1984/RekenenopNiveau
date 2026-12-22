@@ -1,2 +1,4 @@
-- [Automatisch] scène 4: zin van 15 woorden (max 12): "De leden van de Tweede Kamer worden gekozen door Nederlanders van achttien jaar en ouder."
-- [Automatisch] scène 3 verklapt het quizantwoord "Honderdvijftig leden"; kies een ander voorbeeld voor de quiz
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) Renderer: in de keten (component keten) staat de tekst tegen de randen van de vakjes zonder binnenmarge; "Minister maakt plan" raakt links en rechts de rand, "Kamer beoordeelt plan" en "Kamerleden stemmen" breken af en staan links uitgelijnd tegen de rand (still vondst-bs6-tweede-kamer-0m59.jpg). In bs8 past de keten wel, dus het gaat mis bij langere labels. Voorstel: Renderer: binnenmarge en gecentreerde terugloop in ketenvakjes, of de vakjes breder maken; anders kortere labels (Plan van minister / Kamer bespreekt / Kamer stemt).
+- (klein) De ministers en de Kamer beslissen samen (en stem "beslissen samen over wetten") laat de Eerste Kamer weg; dat is voor groep 6 een bruikbare vereenvoudiging, maar de regel is wat stellig. Voorstel: Regering en parlement beslissen samen over wetten of "De Tweede Kamer stemt mee over nieuwe wetten".
+- (klein) Optellen van 0 naar 150: een tussenframe toont alleen een losse "0" zonder label of zijtekst. Voorstel: Optellen pas starten als label en kop in beeld staan, of 150 direct tonen.

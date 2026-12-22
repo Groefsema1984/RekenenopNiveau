@@ -28,12 +28,15 @@ BETEKENT_HEEFT | wordt schrijft | Weten wanneer je word of wordt schrijft in de 
 BOOMEN_BOMEN | Boomen | Boomen of bomen?
 BOOMEN_BOMEN | boomen | Let goed op. Schrijf nooit boomen met twee o's. De klankgroep bo eindigt op een lange klank. Je schrijft dus maar één o.
 DEN | den | Haal bij spelen -en weg. Je kijkt naar de l. De l zit niet in 't kofschip. Dan schrijf je de of den: speelde.
+DE_LEESTEKEN | de. | Bovenaan haal je -en van het hele werkwoord af. Kijk of de laatste letter in 't kofschip zit. Onderaan schrijf je de ik-vorm plus te of de.
+DE_LEESTEKEN | de. | Dit moet je goed onthouden. Haal -en van het hele werkwoord af. Controleer 't kofschip. Schrijf de ik-vorm met te of de.
 DE_LEESTEKEN | de. | Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de.
 DE_LEESTEKEN | de. | Ontdek het verschil tussen werkwoorden met te en de.
 DE_LEESTEKEN | de. | Onthoud de regel goed. Haal altijd e n van het hele werkwoord af. Kijk naar de laatste letter. Zit die in 't kofschip? Schrijf dan te. Zit die er niet in? Schri
 DE_LEESTEKEN | de. | Soms schrijf je te en soms schrijf je de.
 DE_LEESTEKEN | de. | Zit de medeklinker niet in 't kofschip? Dan schrijf je de.
 DE_LEESTEKEN | de: | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+DE_LEESTEKEN | de: | Kijk naar het werkwoord spelen. Haal -en eraf: spel. De l zit niet in 't kofschip. Schrijf de ik-vorm speel plus de: speelde.
 DE_LEESTEKEN | de: | Neem spelen. Zonder e n houd je spel over. De laatste letter is een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te en wanneer de?
 DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te of de?
@@ -44,6 +47,7 @@ DE_ONVERWACHT | de? | Wanneer schrijf je te of de?
 DUBBEL_WOORD | Rekenen Rekenen | Rekenen Rekenen op Niveau
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | Bovenin staat acht. Onderin staat vijf en puntje puntje puntje. Denk even na.
+DUBBEL_WOORD | puntje puntje | Gisteren puntje puntje puntje ik naar school. Denk even na.
 DUBBEL_WOORD | puntje puntje | Ken je de tafel? Dan weet je ook de deelsom. Kijk naar twaalf gedeeld door drie. Bedenk dan: drie keer puntje puntje puntje is twaalf. Drie keer vier is twaalf.
 DUBBEL_WOORD | puntje puntje | Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Eén boot, twee puntje puntje puntje. Schrijf je één o of twee? Denk even na.
@@ -68,6 +72,8 @@ HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 HET_FIETS | het nacht | In de schaduw wordt het nacht
+HET_FIETS | het nacht | In het donker wordt het nacht
+HET_FIETS | het ochtend | In het licht wordt het ochtend
 JOU_JOUW | jou beslissingen | Je kiest wie er namens jou beslissingen neemt in het land.
 JOU_JOUW | jouw | Hoi! Vandaag leer je wanneer je jou schrijft, en wanneer jouw.
 JOU_JOUW | jouw | Jou of jouw
@@ -134,6 +140,7 @@ MORFOLOGIK_RULE_NL_NL | Supabase | Supabase (database en inloggen), servers in D
 MORFOLOGIK_RULE_NL_NL | Tel- | Tel- en stapfouten
 MORFOLOGIK_RULE_NL_NL | Tweehonderddrieënveertig | Kijk naar de getallenlijn. Tweehonderddrieënveertig ligt tussen tweehonderd en driehonderd. Omdat er vier tientallen zijn, ligt het vlak bij tweehonderdveertig.
 MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
+MORFOLOGIK_RULE_NL_NL | Veertienhonderddrieënvijftig | De vijftiende eeuw! Veertien plus één is vijftien. Veertienhonderddrieënvijftig ligt in de vijftiende eeuw.
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek, B rekent € 40,- lidmaatschap pl
@@ -144,11 +151,13 @@ MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen doe je naar rechts
 MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen doe je naar rechts.
 MORFOLOGIK_RULE_NL_NL | Vooruittellen | Vooruittellen naar 13
 MORFOLOGIK_RULE_NL_NL | Yellow | Red. Blue. Yellow.
+MORFOLOGIK_RULE_NL_NL | Zestienhonderdvijftig | Tel er nu één bij op. Zestien plus één is zeventien. Zestienhonderdvijftig ligt dus in de zeventiende eeuw.
 MORFOLOGIK_RULE_NL_NL | Zuivelweek | Zuivelweek: yoghurt 2e halve prijs · Geldig t/m zondag · Op = op
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Dacht je bij achttienhonderdtwintig aan de achttiende eeuw? Dat is een veelgemaakte fout. Vergeet niet om er één bij op te tellen.
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Dacht je de achttiende eeuw bij het jaar achttienhonderdtwintig? Dat is een veelgemaakte fout. Vergeet niet om er één bij op te tellen.
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig?
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig? Denk even na.
+MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | We oefenen nog een keer. Neem het jaar achttienhonderdtwintig. Achttien plus één is negentien. Dat is dus de negentiende eeuw.
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | We oefenen samen met achttienhonderdtwintig. Achttien plus één is negentien. Dit jaar ligt dus in de negentiende eeuw.
 MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | Ook kinderen werkten in fabrieken, lange dagen. In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.
 MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
@@ -179,6 +188,7 @@ MORFOLOGIK_RULE_NL_NL | baked | Eindigt een werkwoord al op een e? Dan zet je er
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
 MORFOLOGIK_RULE_NL_NL | bought | buy wordt bought
 MORFOLOGIK_RULE_NL_NL | brother | My brother play tennis.
+MORFOLOGIK_RULE_NL_NL | bu | Bussen, met twee s'en! Klankgroep bu eindigt op een korte u.
 MORFOLOGIK_RULE_NL_NL | buy | buy wordt bought
 MORFOLOGIK_RULE_NL_NL | ch | Gebruik de medeklinkers van 't kofschip: t, k, f, s, ch, p.
 MORFOLOGIK_RULE_NL_NL | ch | Kijk naar de letter vóór -en in het hele werkwoord. Gebruik daarvoor 't kofschip. Daarin zitten de letters t, k, f, s, ch en p.
@@ -237,6 +247,7 @@ MORFOLOGIK_RULE_NL_NL | it | Vergeet de s niet bij he, she en it
 MORFOLOGIK_RULE_NL_NL | it | Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
+MORFOLOGIK_RULE_NL_NL | katen | In ka hoor je een korte a aan het eind. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je de medeklinker dubbel.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
@@ -360,8 +371,10 @@ MORFOLOGIK_RULE_NL_NL | uu | Hoor je aa, ee, oo of uu aan het eind van een klank
 MORFOLOGIK_RULE_NL_NL | uu | Kijk naar de stappen. Hak eerst in klankgroepen. Luister naar het eind van de klankgroep. Hoor je aa, ee, oo of uu? Schrijf dan één klinker.
 MORFOLOGIK_RULE_NL_NL | veertienhonderddrieënvijftig | De vijftiende eeuw! Veertien plus één is vijftien. Het jaar veertienhonderddrieënvijftig ligt in de vijftiende eeuw.
 MORFOLOGIK_RULE_NL_NL | veertienhonderddrieënvijftig | Nu jij! In welke eeuw ligt het jaar veertienhonderddrieënvijftig? Denk even na.
+MORFOLOGIK_RULE_NL_NL | verhuiste | verhuiste (kijken naar de s van verhuis)
 MORFOLOGIK_RULE_NL_NL | verhuiste | verhuiste (kijken naar ik verhuis)
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf niet visen met één s. Schrijf vissen met twee s'en.
+MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee dezelfde medeklinkers.
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee s'en.
 MORFOLOGIK_RULE_NL_NL | you | Bij I, you, we en they komt er geen s bij
 MORFOLOGIK_RULE_NL_NL | you | Bij you hoort are.
@@ -382,12 +395,14 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Als laatste de honderdtallen. Drie plus twee plus de één die je onthouden hebt is zes. Schrijf de zes op. Het antwoord is zeshonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig.
+MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan netjes op hun plek. Zo reken je cijferend uit.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Cijferen maakt grote sommen een stuk eenvoudiger.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je elke grote optelsom uit.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je grote optelsommen uit.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdeen | Let op bij een rond honderdtal. Het jaar zestienhonderd is het laatste jaar van de zestiende eeuw. Pas bij zestienhonderdeen begint de zeventiende eeuw.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Veel mensen kochten er een deeltje van. Zo betaalden ze samen de dure schepen.
+MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk bij een jaartal van vier cijfers naar de eerste twee cijfers.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk naar de eerste twee cijfers: zestien.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Tel er één bij op. Zestien plus één is zeventien. Het jaar zestienhonderdvijftig ligt in de zeventiende eeuw.
 MORFOLOGIK_RULE_NL_NL | zeventienhonderdnegenentachtig | In Frankrijk kwamen burgers in opstand tegen de koning: de Franse Revolutie. Die begon in zeventienhonderdnegenentachtig.
@@ -438,10 +453,12 @@ NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | Tweeënvijftig! Vijf tientalle
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Word jij of wordt jij?
 NL_SIMPLE_REPLACE__U | 4u | Voor een schaatsbaan geldt K = 4u + 10 (K in euro, u in uur). Iemand betaalt € 26,-. Hoeveel uur was dat?
 NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u in uur). Iemand betaalt € 10,-. Hoeveel uur was dat?
+NL_SIMPLE_REPLACE___DE | + de | ik-vorm speel + de = speelde
 NL_SIMPLE_REPLACE___DE | + de | speel + de = speelde
 STAM_DING | zet dingen | Een tijdlijn zet dingen op volgorde
 STAM_DING | zet dingen | Onthoud dit goed. Een tijdlijn zet dingen op volgorde. Links is vroeger. Rechts is later.
 STAM_DING | zonder ding | Jou gebruik je zonder ding erachter. Ik zie jou. Dit cadeau is voor jou.
+STAM_ZONDER_IK | ik-vorm speel | ik-vorm speel + de = speelde
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op l. Dat zit niet in 't kofschip.
@@ -497,6 +514,7 @@ T | t | Hoor je een d of t
 T | t | Hoor je een d of t in het lange woord
 T | t | Houdt! De stam is houd. Bij mijn moeder komt er een t bij: houdt.
 T | t | Ik word schrijf je zonder t
+T | t | In ka hoor je een korte a aan het eind. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je de medeklinker dubbel.
 T | t | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je twee t's.
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
@@ -550,6 +568,7 @@ T | t | houten dus hout met een t
 T | t | je hoort een t, je schrijft: geleerd
 T | t | leven min -en = lev. reizen min -en = reiz. Geen t, maar een d!
 T | t | woorden met d of t
+T2 | 't | Bovenaan haal je -en van het hele werkwoord af. Kijk of de laatste letter in 't kofschip zit. Onderaan schrijf je de ik-vorm plus te of de.
 T2 | 't | De letters van 't kofschip
 T2 | 't | De stam is verbrand. De d staat niet in 't kofschip, dus komt er de achter. Verbrand plus de is verbrandde.
 T2 | 't | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
@@ -557,6 +576,7 @@ T2 | 't | De stam speel eindigt op l. Dat zit niet in 't kofschip.
 T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dan schrijf je te: werkte.
 T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.
 T2 | 't | De stam werk eindigt op k. Dat zit in 't kofschip.
+T2 | 't | Dit moet je goed onthouden. Haal -en van het hele werkwoord af. Controleer 't kofschip. Schrijf de ik-vorm met te of de.
 T2 | 't | Dit moet je goed onthouden. Haal -en van het hele werkwoord af. Zit die letter in 't kofschip? Schrijf dan te of ten. Anders schrijf je de of den.
 T2 | 't | Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de.
 T2 | 't | Eindigt het op een t of een d? Gebruik 't kofschip.
@@ -565,6 +585,7 @@ T2 | 't | Fietste! Bij fietsen haal je e n eraf: je houdt fiets over. De s zit i
 T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip, dus schrijf je te.
 T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip.
 T2 | 't | Fietste! Haal -en van fietsen af. De s zit in 't kofschip.
+T2 | 't | Fietste! Haal -en van fietsen af: je houdt de s over. De letter s zit in 't kofschip.
 T2 | 't | Gebruik de medeklinkers van 't kofschip: t, k, f, s, ch, p.
 T2 | 't | Gefietst, met een t! Fietsen min e-n is fiets. De s zit in 't kofschip.
 T2 | 't | Geleerd schrijf je met een d. De stam leer eindigt op een r, en die zit niet in 't kofschip.
@@ -577,6 +598,8 @@ T2 | 't | Je leert hoe je het voltooid deelwoord van zwakke werkwoorden op een d
 T2 | 't | Je weet nu hoe je de verleden tijd schrijft met behulp van 't kofschip.
 T2 | 't | Kijk naar de laatste letter van de stam. Gebruik daarvoor het woord 't kofschip.
 T2 | 't | Kijk naar de letter vóór -en in het hele werkwoord. Gebruik daarvoor 't kofschip. Daarin zitten de letters t, k, f, s, ch en p.
+T2 | 't | Kijk naar het werkwoord spelen. Haal -en eraf: spel. De l zit niet in 't kofschip. Schrijf de ik-vorm speel plus de: speelde.
+T2 | 't | Kijk naar het werkwoord werken. Haal -en eraf: werk. De letter k zit in 't kofschip. Schrijf de ik-vorm werk plus te: werkte.
 T2 | 't | Kijk naar het werkwoord werken. Haal er e-n vanaf. Dan houd je werk over. De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.
 T2 | 't | Kijk nog eens naar praten en horen. Haal bij praten e n eraf. Je ziet een t. Die zit in 't kofschip. Dus praatte. Bij horen houd je een r over. Die zit er niet 
 T2 | 't | Kijk of deze letter in 't kofschip zit
@@ -597,6 +620,7 @@ T2 | 't | Zit de medeklinker in 't kofschip? Dan schrijf je te.
 T2 | 't | Zit de medeklinker niet in 't kofschip? Dan schrijf je de.
 T2 | 't | Zit deze letter in 't kofschip, dan schrijf je te
 T2 | 't | Zit deze letter in 't kofschip?
+T2 | 't | Zit die letter in 't kofschip? Kies te of de
 T2 | 't | Zit die letter in 't kofschip? Schrijf te
 T2 | 't | Zit die letter in 't kofschip? Wel: t, niet: d
 T2 | 't | leren min -en = leer. De r zit niet in 't kofschip. Dus: geleerd met een d.

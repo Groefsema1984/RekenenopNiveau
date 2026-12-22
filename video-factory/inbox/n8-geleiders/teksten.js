@@ -13,7 +13,7 @@ const TEKSTEN_LES = [
   "Nu stoppen we er een stukje droog hout tussen. Het lampje brandt niet. Droog hout laat geen stroom door. De kring blijft onderbroken.",
   "Onderbroken stroomkring",
   "Droog hout sluit de kring niet.",
-  "Een stof die geen stroom doorlaat, heet een isolator. Plastic, droog hout en rubber zijn isolatoren. Isolatoren worden gebruikt om stroomveilig te werken.",
+  "Een stof die geen stroom doorlaat, heet een isolator. Plastic, droog hout en rubber zijn isolatoren. Met isolatoren werk je veilig met stroom.",
   "Wat is een isolator?",
   "Plastic, droog hout en rubber zijn isolatoren.",
   "Let goed op met veiligheid. Water en je lichaam geleiden ook stroom! Raak stopcontacten en elektrische draden daarom nooit met natte handen aan.",

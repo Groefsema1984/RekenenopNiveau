@@ -1,3 +1,4 @@
-- [Automatisch] scène 7: zin van 17 woorden (max 15): "Vanaf achttien jaar ben je volwassen in de wet en mag je stemmen bij de Tweede Kamerverkiezingen."
-- [Automatisch] scène 8: zin van 19 woorden (max 15): "Je stemt geheim op een persoon voor de Tweede Kamer en dit gebeurt elke vier jaar vanaf je achttiende."
-- [Automatisch] scène 4 verklapt het quizantwoord "Vanaf achttien jaar"; kies een ander voorbeeld voor de quiz
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) In beeld te stellig: "Nederlanders vanaf 18 jaar mogen elke 4 jaar stemmen." De stem zegt terecht "normaal elke vier jaar", maar er waren vervroegde verkiezingen (2023, 2025), en er zijn ook gemeente-, provincie-, waterschaps- en Europese verkiezingen. Een kind leest dit als: je stemt maar eens per 4 jaar (still vondst-bs8-verkiezingen-0m31.jpg). Voorstel: Voor de Tweede Kamer is er meestal om de 4 jaar een verkiezing. Stemmen mag vanaf 18 jaar.
+- (klein) Je stemt altijd alleen in een stemhokje is te stellig: kiezers met een lichamelijke beperking mogen zich laten helpen, en je kunt per volmacht of vanuit het buitenland per brief stemmen. Voorstel: altijd weglaten: "Je stemt alleen in een stemhokje."
+- (klein) De stem zegt "Deze mensen maken samen de wetten in ons land". De Tweede Kamer doet dat samen met de regering en de Eerste Kamer. Voorstel: Deze mensen beslissen mee over de wetten.

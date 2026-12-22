@@ -7,7 +7,7 @@ const TEKSTEN_LES = [
   "Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te, en wanneer de?",
   "Werkte of speelde?",
   "Soms schrijf je te of ten, en soms de of den.",
-  "Bovenaan haal je -en van het hele werkwoord af. Kijk of de laatste letter in 't kofschip zit. Onderraan schrijf je de ik-vorm plus te of de.",
+  "Bovenaan haal je -en van het hele werkwoord af. Kijk of de laatste letter in 't kofschip zit. Onderaan schrijf je de ik-vorm plus te of de.",
   "De vaste stappen",
   "Kijk naar het werkwoord werken. Haal -en eraf: werk. De letter k zit in 't kofschip. Schrijf de ik-vorm werk plus te: werkte.",
   "Wel in 't kofschip: te",

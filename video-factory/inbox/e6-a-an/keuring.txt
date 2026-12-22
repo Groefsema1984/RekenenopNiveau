@@ -1,4 +1,1 @@
-- [Automatisch] scène 1: zin van 16 woorden (max 12): "Vandaag leer je wanneer je in het Engels het woordje a of het woordje an gebruikt."
-- [Automatisch] scène 4: zin van 13 woorden (max 12): "Je kijkt eerst naar de klank van het eerste teken van het woord."
-- [Automatisch] scène 6: zin van 14 woorden (max 12): "Het Engelse woord voor olifant begint met een e, en dat is een klinker."
-- [Automatisch] scène 7: zin van 16 woorden (max 12): "Dit is handig om te onthouden voor de volgende keer dat je Engels schrijft of praat."
+Automatische controle (22-12): de film duurt 137 s, de grens voor groep 6 is 125 s. Maak de les korter: minder of kortere zinnen, zelfde inhoud. Richtlijn: maximaal 1.500 tekens gesproken tekst.

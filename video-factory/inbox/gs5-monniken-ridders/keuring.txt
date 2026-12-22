@@ -1,4 +1,5 @@
-- [Automatisch] scène 1: zin van 14 woorden (max 12): "Vandaag leer je over de tijd van monniken en ridders, van vijfhonderd tot duizend."
-- [Automatisch] scène 7: zin van 13 woorden (max 12): "Door die afspraken over land en trouw kwamen er gewapende ridders te paard."
-- [Automatisch] scène 9: zin van 15 woorden (max 12): "Wat deed een monnik met boeken in de tijd dat er nog geen drukpers was?"
-- [Automatisch] scène 9: zin van 15 woorden (max 12): "Omdat er nog geen drukpers was, schreef een monnik alle boeken met de hand over."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) De samenvatting "Leenmannen kregen land en vochten als ridders" brengt de misvatting terug die op 1:06 net is rechtgezet ("Niet waar: De leenman kreeg het land cadeau") (still vondst-gs5-monniken-ridders-1m39.jpg). Voorstel: Leenmannen kregen land in leen en vochten mee voor hun heer.
+- (klein) Het jaartal 800 telt op vanaf 0, waardoor tussengetallen als 605 in beeld komen. Bij een jaartal kan dat verwarren. Voorstel: Jaartallen niet laten optellen; 800 direct tonen.
+- (klein) 500 - 1000 (titel) en "500 – 1000" (tijdbalk) staan met spaties en verschillende streepjes. Taaladvies: tussen getallen een streepje zonder spaties. Voorstel: Overal "500-1000" (of "500 tot 1000").
+- (klein) De vergelijkingsscène heeft geen kop (andere vergelijkingen wel). De stem van de samenvatting noemt de punten niet. Voorstel: Kop "Geleend of gekregen?" toevoegen; de stem de punten laten voorlezen.

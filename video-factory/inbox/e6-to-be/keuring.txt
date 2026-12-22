@@ -1,4 +1,1 @@
-- [Automatisch] scène 2: zin van 14 woorden (max 12): "In het Nederlands zeggen we ik ben, jij bent, hij is of zij is."
-- [Automatisch] scène 4: zin van 13 woorden (max 12): "Hij is is {en:He is} en zij is is {en:She is}."
-- [Automatisch] scène 5: zin van 13 woorden (max 12): "Een veelgemaakte fout is om bij hij het woord van jij te gebruiken."
-- [Automatisch] scène 7: zin van 14 woorden (max 12): "Welk woord moet er op de puntjes in de zin: He is my friend."
+Automatische controle (22-12): de film duurt 137 s, de grens voor groep 6 is 125 s. Maak de les korter: minder of kortere zinnen, zelfde inhoud. Richtlijn: maximaal 1.500 tekens gesproken tekst.
