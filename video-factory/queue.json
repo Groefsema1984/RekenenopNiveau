@@ -22,8 +22,8 @@
    "bijgewerkt": "2026-12-20T10:03"
   },
   "g4-tientallen": {
-   "status": "taal",
-   "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_TWEE_EENHEDEN \"twee eenheden\"",
+   "status": "todo",
+   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
    "bijgewerkt": "2026-12-21T18:36"
   },
   "g4-plus-tot-100": {
@@ -47,8 +47,8 @@
    "bijgewerkt": "2026-12-22T08:30"
   },
   "g5-tot-1000": {
-   "status": "taal",
-   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"tweehonderddrieënveertig\"; MORFOLOGIK_RULE_NL_NL \"tweehonderddrieënveertig\"",
+   "status": "todo",
+   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
    "bijgewerkt": "2026-12-21T18:36"
   },
   "g5-kwartier": {
@@ -57,7 +57,7 @@
    "bijgewerkt": "2026-12-22T03:53"
   },
   "g5-plus-tot-1000": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T03:56"
   },
@@ -72,8 +72,8 @@
    "bijgewerkt": "2026-12-22T08:32"
   },
   "g6-cijferen-plus": {
-   "status": "taal",
-   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zeshonderddrieënveertig\"",
+   "status": "todo",
+   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
    "bijgewerkt": "2026-12-21T18:36"
   },
   "g6-keer-splitsen": {
@@ -97,22 +97,22 @@
    "bijgewerkt": "2026-12-20T10:07"
   },
   "g7-metriek": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T04:01"
   },
   "g8-verhoudingstabel": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T04:03"
   },
   "g8-procent-van": {
-   "status": "keuring",
+   "status": "todo",
    "notitie": "",
    "bijgewerkt": "2026-12-22T04:06"
   },
   "g8-komma-schuiven": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T04:08"
   },
@@ -122,8 +122,8 @@
    "notitie": "keuring 16 groen 20-12"
   },
   "t3-hakken-plakken": {
-   "status": "taal",
-   "notitie": "4 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"oo\"; MORFOLOGIK_RULE_NL_NL \"oo\"; MORFOLOGIK_RULE_NL_NL \"oo\"; T \"t\"",
+   "status": "todo",
+   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
    "bijgewerkt": "2026-12-22T08:51"
   },
   "t3-lang-kort": {
@@ -151,8 +151,8 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "t4-ng-nk": {
-   "status": "taal",
-   "notitie": "11 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"ng\"",
+   "status": "todo",
+   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
    "bijgewerkt": "2026-12-22T08:51"
   },
   "t4-meervoud": {
@@ -160,13 +160,13 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "t5-ramen": {
-   "status": "taal",
-   "notitie": "2 taalmeldingen: BOOMEN_BOMEN \"Boomen\"; DUBBEL_WOORD \"puntje puntje\"",
+   "status": "todo",
+   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
    "bijgewerkt": "2026-12-22T08:51"
   },
   "t5-katten": {
-   "status": "taal",
-   "notitie": "5 taalmeldingen: T \"t\"; MORFOLOGIK_RULE_NL_NL \"katen\"; MORFOLOGIK_RULE_NL_NL \"visen\"; MORFOLOGIK_RULE_NL_NL \"Visen\"",
+   "status": "todo",
+   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
    "bijgewerkt": "2026-12-22T08:51"
   },
   "t6-persoonsvorm": {
@@ -175,8 +175,8 @@
    "bijgewerkt": "2026-12-22T08:47"
   },
   "t6-tegenwoordige-tijd": {
-   "status": "taal",
-   "notitie": "8 taalmeldingen: T \"t\"; T \"t\"; T \"t\"; T \"t\"",
+   "status": "todo",
+   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
    "bijgewerkt": "2026-12-22T08:51"
   },
   "t7-kofschip": {
