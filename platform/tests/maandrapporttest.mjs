@@ -1,6 +1,6 @@
 // Maandrapport twijfelvragen: zelfde SQL en regels als de server, op een echte (nagebootste) database
 import { maakDb } from './testdb.mjs';
-import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst } from '../supabase/functions/_shared/kwaliteit.js';
+import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst, kansLijst } from '../supabase/functions/_shared/kwaliteit.js';
 import { maakRapport } from '../kwaliteit/maandrapport.mjs';
 let goed = 0, fout = 0; const ok = (c, t) => { if (c) { goed++; console.log('✓ ' + t); } else { fout++; console.log('✗ ' + t); } };
 const { q } = await maakDb();
@@ -22,6 +22,14 @@ const vragen = await q(vraagSql("'taal'")), keuzes = await q(keuzeSql("'taal'"))
 ok(vragen.length === 3 && vragen.every(v => /^vq:[a-z]+$/.test(v.vc)), 'per vraag geteld; ongeldige vraagcode genegeerd');
 const lijst = sjabloonLijst(await q(statsSql("'taal'")), await q(meldSql("'taal'")), vragen);
 ok(lijst.blok.includes('vq:slecht') && !lijst.blok.includes('vq:verwar') && !lijst.blok.includes('vq:makkelijk') && !lijst.blok.includes('L5.hoofdzaak|mc'), 'losse slechte vraag uit, de rest van het leerdoel blijft aan');
+// 4.1: p-waarden per sjabloon voor de vraagkeuze, apart voor sterke en zwakke leerlingen, pas vanaf 20 pogingen per groep
+for (let i = 0; i < 25; i++) await ev(k2, 'k' + i, { t: 'item', sj: 'K5.kans|open', goed: i < 20, sec: 20, sterk: false });
+for (let i = 0; i < 10; i++) await ev(k1, 'ks' + i, { t: 'item', sj: 'K5.kans|open', goed: true, sec: 20, sterk: true });
+const kans = sjabloonLijst(await q(statsSql("'taal'")), [], []).kans;
+ok(kans['K5.kans|open'] && kans['K5.kans|open'].z === 80 && kans['K5.kans|open'].s === undefined, 'p-waarde zwakke leerlingen 80%, sterke nog te weinig pogingen');
+ok(kans['S5.leestekens|mc'] && kans['S5.leestekens|mc'].s === 6, 'p-waarde sterke leerlingen bij een moeilijk sjabloon');
+ok(JSON.stringify(kansLijst([{ sj: 'X|mc', sn: 5, sg: 5, zn: 3, zg: 1 }])) === '{}', 'weinig pogingen: geen p-waarde');
+ok(!JSON.stringify(kans).includes(k1) && !JSON.stringify(kans).includes('Mila'), 'p-waarden zonder kind-id of naam');
 const data = { taal: { stats: await q(statsSql("'taal'")), meldingen: await q(meldSql("'taal'")), vragen, keuzes }, rekenen: { stats: [], meldingen: [] } };
 const { tekst, totaal } = maakRapport(data, '2026-12');
 ok(totaal === 5, 'vijf twijfelgevallen: gemelde vraag, slecht sjabloon, slechte losse vraag en twee verwarrende afleiders');

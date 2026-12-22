@@ -14,6 +14,7 @@ export const ITEM = {
   STERK_MIN: 0.30,    // sterke leerlingen minder dan 30% goed
   MELD_KINDEREN: 2,   // zoveel verschillende kinderen melden dezelfde vraag: uitzetten tot de maandcontrole
   DAGEN: 365,         // alleen events van het laatste jaar tellen mee
+  P_GROEP: 20,        // p-waarde per sjabloon voor de vraagkeuze: pas vanaf zoveel pogingen per groep (sterk/zwak)
 };
 
 // p = de plek van de app in de query: '$1' (met parameters) of een letterlijke naam (maandrapport)
@@ -109,10 +110,23 @@ export function beoordeelSjabloon(x) {
 }
 
 // de lijst voor de apps: welke sjablonen en vragen niet meer aanbieden, welke vaker
+// p-waarden per sjabloon voor de vraagkeuze (rapport 22-12 punt 4.1, Vermeiren e.a. 2025): de app kiest binnen een leerdoel
+// vaker de vorm met een verwachte kans van 75-85% goed. Apart voor sterke en zwakke leerlingen, alleen met genoeg pogingen
+// (ITEM.P_GROEP per groep). Alleen groepsgetallen: niets over één kind.
+export function kansLijst(stats) {
+  const kans = {};
+  for (const r of stats) {
+    const sN = +r.sn || 0, sG = +r.sg || 0, zN = +r.zn || 0, zG = +r.zg || 0, x = {};
+    if (sN >= ITEM.P_GROEP) x.s = Math.round(100 * sG / sN);
+    if (zN >= ITEM.P_GROEP) x.z = Math.round(100 * zG / zN);
+    if (r.sj && (x.s !== undefined || x.z !== undefined)) kans[r.sj] = x;
+  }
+  return kans;
+}
 export function sjabloonLijst(stats, meldingen, vragen = []) {
   const blok = [], sterk = [];
   for (const r of stats) { const o = beoordeelSjabloon(r); if (o.status === 'blok') blok.push(r.sj); else if (o.status === 'sterk') sterk.push(r.sj); }
   for (const r of vragen) if (beoordeelSjabloon(r).status === 'blok') blok.push(r.vc);   // losse vraag met slechte cijfers: de app slaat hem over (vraagUit)
   for (const m of meldingen) if (m.kinderen >= ITEM.MELD_KINDEREN) blok.push(m.vc);
-  return { blok, sterk };
+  return { blok, sterk, kans: kansLijst(stats) };
 }
