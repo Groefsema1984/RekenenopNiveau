@@ -1,2 +1,6 @@
-- [Automatisch] scène 1: zin van 14 woorden (max 12): "Vandaag leer je over de tijd van steden en staten, van duizend tot vijftienhonderd."
-- [Automatisch] scène 5 verklapt het quizantwoord "Een gilde"; kies een ander voorbeeld voor de quiz
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) De quiz toetst iets dat niet is uitgelegd ("Welk voorrecht kon een stad ook krijgen?"). Muntrecht was geen gewoon stadsrecht ("vaak" in de antwoordstem is te ruim), en "Geen belasting betalen" is te verdedigen (tolvrijdom). Er is dus geen eenduidig goed antwoord. Voorstel: Vraag over geleerde stof: "Wat mocht een stad met stadsrechten?" A Zelf een markt houden / B Een eigen koning kiezen / C Het leger afschaffen.
+- (middel) De titel is "Steden en staten", maar over staten (landsheren, graafschappen, begin van centraal gezag) zegt de film niets. Voorstel: Eén scène over graven/hertogen die hun gebied tot een staat maakten, of de titel aanpassen naar "Steden in de middeleeuwen".
+- (klein) De tijdbalk uit de json (tijdvak 4, label "1000 - 1500") is op de titelkaart niet te zien; het label heeft bovendien spaties rond het streepje. Voorstel: Tijdbalk tonen met "1000-1500".
+- (klein) Gegeven door de heer: steden kochten stadsrechten vaak. Voorstel: Gekregen of gekocht van de heer.
+- De samenvatting moet elk punt ook in de stem voorlezen.

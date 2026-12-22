@@ -1,4 +1,8 @@
 Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (middel) Nu de doffe e weg is, is de regel '-el, -er, -en: meestal -s' te ruim voor groep 4. Bekende woorden met een korte of lange klank voor l/r/n gaan anders: bel-bellen, pen-pennen, ster-sterren, been-benen, beer-beren. 'Meestal' vangt dat voor een kind van groep 4 niet op. Still: vondst-t4-meervoud-0030.jpg Voorstel: 'Eindigt een lang woord op -el, -er of -en, zoals lepel, bakker of keuken? Dan komt er meestal een s.' Of 'Hoor je aan het eind een doffe e met l, r of n?'
-- (klein) Het afbreekstreepje breekt aan het regeleind: kop 'Meervoud met -' / 'en' en tekst 'Zet er vaak -' / 'en achter.' (tekst 'Meervoud met -s' bij 0:12 ging wel goed). Voorstel: Koppelteken niet laten breken (U+2011 of nowrap om -en, -el, -er, -je).
-- (klein) Stem 'Twee appels krijgt een s.' loopt niet. Voorstel: 'Bij twee appels komt er een s achter.'
+- (middel) Leesnorm groep 4 (max 8) overschreden in beeld: "Hoor je een doffe e met l, r of n?" (10) en "Lange woorden op el, er, en krijgen vaak s." (9). Voorstel: Eindigt het op el, er of en? Dan meestal s.
+- (middel) Lange woorden / keten "Lang woord" is het verkeerde kenmerk: het gaat om de toonloze uitgang (-el, -er, -en), niet om de lengte (olifant → olifanten, boterham → boterhammen). Groep 4 leert zo een verkeerde vuistregel. Voorstel: Kop "Woorden op el, er, en" en keten "Eindigt op el, er of en → meestal s".
+- (klein) De stem van de samenvatting zegt "Lange woorden op el krijgen vaak s", maar in beeld staat "el, er, en". De stem leest het punt dus niet helemaal voor. Voorstel: Stem gelijk aan het punt.
+- (klein) Duur 1:30,5: dat is 0,5 s boven de norm voor groep 4 (max 90 s). De json heeft geen leerdoel (None). Voorstel: Pauze na de quiz iets korter; leerdoel invullen.
+- (klein) De woordkaartjes markeren niets (markeer leeg), dus -en en -s zijn niet gemarkeerd. Voorstel: De uitgang -en/-s laten oplichten.
+- (klein) Quizstem zegt "Twee puntje puntje puntje?"; eerder werd dit bij t5-ramen als onnatuurlijk gemeld. Voorstel: Eén vork. En twee? (pauze)
+- De samenvatting moet elk punt ook in de stem voorlezen.

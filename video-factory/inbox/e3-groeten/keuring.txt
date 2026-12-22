@@ -1,2 +1,7 @@
-- [Automatisch] scène 4: zin van 10 woorden (max 8): "We zetten de stappen op een rij voor elke ontmoeting."
-- [Automatisch] scène 5: zin van 9 woorden (max 8): "Let goed op het verschil tussen binnenkomen en weggaan."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) Duur 1:31,7: dat is boven de norm voor groep 3 (55-90 s). Voorstel: Bij "Een vriend ontmoeten" of in de titel ~2 s inkorten.
+- (middel) Het derde samenvattingspunt "Engels groeten" is geen regel en wordt niet voorgelezen; de stem zegt alleen hello/goodbye en "Onthoud dit goed". Voorstel: Derde punt weglaten, of "Je gaat weg? Goodbye!" en dat voorlezen.
+- (middel) Groep 3 moet de Engelse opties "Goodbye!" en "Hello!" lezen; de stem leest de opties niet voor. Beginnende lezers kunnen Engelse spelling nog niet lezen. Voorstel: In de quizstem de opties uitspreken ("Zeg je {en:goodbye} of {en:hello}?") of iconen (zwaaiend kind naar huis) bij de opties.
+- (middel) Alleen tekstkaarten (Hello!/Goodbye! in een kader); er is geen plaatje van binnenkomen, een vriend of weggaan. Voor groep 3 draagt beeld te weinig; dat sluit aan bij de eerdere v3-vondst. Voorstel: Eenvoudige illustraties: kind komt de klas in / kind zwaait bij de schooldeur.
+- (klein) Uitspraaktags {en:hello}/{en:goodbye} staan in de stem. De echte uitspraak is niet gecontroleerd.
+- De samenvatting moet elk punt ook in de stem voorlezen.

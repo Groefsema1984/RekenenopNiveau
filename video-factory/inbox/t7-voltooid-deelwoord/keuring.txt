@@ -1,2 +1,7 @@
-Automatische keuring 22-12, NIET GROEN:
-- De film duurt 129 s; het maximum voor groep 7 is 125 s. Maak de les korter: ongeveer 200 tekens minder stemtekst. Houd de inhoud en de quiz goed.
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) De regel is te ruim: "Zo schrijf je het voltooid deelwoord" met alleen 't kofschip. Die regel geldt alleen voor zwakke werkwoorden. Wie hem toepast op lopen of zwemmen schrijft "geloopt" of "gezwemd". Nergens staat "bij regelmatige werkwoorden". Voorstel: In titel/kop en samenvatting: "Regelmatige werkwoorden: d of t?" en één zin: "Sterke werkwoorden zoals gelopen leer je apart."
+- (klein) De stem zegt "Gebruik weer 't kofschip. Kijk naar de letters bovenaan tot onderaan." Dat is onduidelijk (bedoeld is de keten), en "weer" gaat uit van voorkennis. Voorstel: Volg de stappen van boven naar beneden.
+- (klein) Quiz gepraat: de stam eindigt al op t, dus er komt geen extra t bij. De regel "Kies een t" kan een kind naar "gepraatt" leiden; dat wordt niet benoemd. De opties zijn wel goed (één juist antwoord). Voorstel: In de antwoordstem: "Er staat al een t, je schrijft er niet nog een bij."
+- (klein) De zinnen breken af als "Ik heb gewerkt. Ik / heb gespeeld." Het label "deelwoord" staat bij de ene zin boven en bij de andere onder het woord. De markeringen zelf staan op de goede woorden. Voorstel: Elke zin op een eigen regel.
+- (klein) Quizstem "Ik heb veel puntje puntje puntje". Het fout-voorbeeld "geleert" is duidelijk als fout gemarkeerd (dat mag). Voorstel: Ik heb veel… (pauze).
+- De samenvatting moet elk punt ook in de stem voorlezen.

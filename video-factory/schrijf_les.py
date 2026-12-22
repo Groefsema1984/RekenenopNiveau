@@ -160,9 +160,9 @@ def controleer(les: Les, groep: int) -> None:
     norm = pp.norm_woorden(groep)
     fouten = []
     for sc in les.scenes:
-        for tekst in (sc.stem, sc.antwoord_stem or ''):
+        for tekst in (sc.stem, sc.antwoord_stem or '', sc.tekst or '', getattr(sc, 'vraag', None) or '', *(sc.punten or [])):
             for zin in re.split(r'(?<=[.!?])\s+', tekst):
-                n = len(re.findall(r"[\w'’-]+", zin))
+                n = len([w for w in re.findall(r"[\w'’-]+", zin) if re.search(r'[^\W\d_]', w)])  # getallen tellen niet als woord
                 if n > norm:
                     fouten.append(f'scène {sc.id}: zin van {n} woorden (max {norm}): "{zin}"')
     lay = [s.layout for s in les.scenes]
@@ -188,7 +188,7 @@ def controleer(les: Les, groep: int) -> None:
     for sc in les.scenes:  # keuring 16 (22-12): de samenvatting moet de punten ook echt voorlezen
         if sc.layout == 'samenvatting' and sc.punten:
             woorden = lambda t: set(w for w in re.findall(r'\w+', t.lower()) if len(w) > 3)
-            gemist = [p for p in sc.punten if woorden(p) and len(woorden(p) & woorden(sc.stem)) < max(1, len(woorden(p)) // 2)]
+            gemist = [p for p in sc.punten if woorden(p) and len(woorden(p) & woorden(sc.stem)) < max(1, -(-len(woorden(p)) * 2 // 3))]
             if gemist:
                 fouten.append(f'scène {sc.id}: de stem van de samenvatting leest niet alle punten voor (mist: {"; ".join(gemist)}); zeg elk punt in de stem')
     # lengte (keuring 16, 21-12: te lange films): schatting uit eerdere films, ~0,068 s per teken stem + ~3,3 s per scène (marge 3 s)
