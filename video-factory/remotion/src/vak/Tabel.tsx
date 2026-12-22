@@ -12,7 +12,7 @@ export const Tabel: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
   const f = useCurrentFrame();
   const v = vakken[les.vak];
   const n = c.kolommen.length;
-  const kopB = 220, cel = Math.min(190, Math.floor((b * 0.86 - kopB) / n)), rij = 120;
+  const kopB = 200, cel = Math.min(180, Math.floor((b * 0.78 - kopB) / n)), rij = 110;
   const x0 = (b - kopB - n * cel) / 2, y0 = h / 2 - rij;
   const A = s.audioFrames, t = (p: number) => s.spreekStart + Math.round(A * p);
   const kT = (i: number) => t(0.05 + 0.75 * (i / Math.max(1, n)));
@@ -32,16 +32,16 @@ export const Tabel: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
       <svg width={b} height={h} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
         {(c.pijlen ?? []).map((p, i) => {
           if (!p || i >= n - 1) return null;
-          const xa = x0 + kopB + i * cel + cel / 2, xb = xa + cel, op = inF(f, pT(i));
+          const xa = x0 + kopB + i * cel + cel * 0.62, xb = xa + cel * 0.76, op = inF(f, pT(i));  // bogen raken elkaar niet
           const boog = (y: number, op1: number, d: number) => (
             <path d={`M${xa} ${y} Q${(xa + xb) / 2} ${y + d} ${xb - 8} ${y}`} fill="none" stroke={v.k} strokeWidth={6} opacity={op1} markerEnd="url(#pijlkop)" />
           );
           return (
             <g key={'p' + i}>
-              {boog(y0 - 6, op, -70)}
-              {boog(y0 + 2 * rij + 6, op, 70)}
-              <text x={(xa + xb) / 2} y={y0 - 54} textAnchor="middle" fontFamily={font.kop} fontWeight={900} fontSize={44} fill={v.k} opacity={op}>{p}</text>
-              <text x={(xa + xb) / 2} y={y0 + 2 * rij + 88} textAnchor="middle" fontFamily={font.kop} fontWeight={900} fontSize={44} fill={v.k} opacity={op}>{p}</text>
+              {boog(y0 - 6, op, -50)}
+              {boog(y0 + 2 * rij + 6, op, 50)}
+              <text x={(xa + xb) / 2} y={y0 - 44} textAnchor="middle" fontFamily={font.kop} fontWeight={900} fontSize={44} fill={v.k} opacity={op}>{p}</text>
+              <text x={(xa + xb) / 2} y={y0 + 2 * rij + 78} textAnchor="middle" fontFamily={font.kop} fontWeight={900} fontSize={44} fill={v.k} opacity={op}>{p}</text>
             </g>
           );
         })}

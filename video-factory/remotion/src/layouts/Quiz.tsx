@@ -25,7 +25,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
   // met component (bijv. breuk of splitshuis): beeld rechts, opties links in één kolom
   const metBeeld = !!s.component;
   const optB = metBeeld ? Math.round(VLAK.b * 0.5) : VLAK.b;
-  const beeldX = VLAK.x + optB + 48, beeldB = VLAK.b - optB - 48, beeldY = VLAK.y + 350, beeldH = VLAK.h - 350;
+  const beeldX = VLAK.x + optB + 48, beeldB = VLAK.b - optB - 48, beeldY = VLAK.y + 350, beeldH = VLAK.h - 350 - 170;  // onderste 170 px: antwoordbalk, nooit over het beeld
   return (
     <AbsoluteFill style={{ opacity: uitF(f, s.duur) }}>
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 6, display: 'inline-block', fontFamily: font.kop, fontWeight: 800,
@@ -75,7 +75,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
         </div>
       ) : null}
       {/* antwoord */}
-      <Kaart style={{ position: 'absolute', ...(metBeeld ? { left: beeldX + 24, width: beeldB - 48, top: beeldY + beeldH - 150 } : { left: VLAK.x, right: VLAK.x, bottom: 110 }), padding: '30px 44px', display: 'flex', alignItems: 'center', gap: 30,
+      <Kaart style={{ position: 'absolute', ...(metBeeld ? { left: beeldX + 24, width: beeldB - 48, top: beeldY + beeldH + 20 } : { left: VLAK.x, right: VLAK.x, bottom: 110 }), padding: '30px 44px', display: 'flex', alignItems: 'center', gap: 30,
         background: kleur.goedBg, borderColor: kleur.goed, borderWidth: 4,
         opacity: onthuld ? inF(f, ant, 10) : 0, transform: `translateY(${onthuld ? schuif(f, ant, 30) : 30}px)` }}>
         <Vink maat={72} voortgang={inF(f, ant + 4, 12)} />

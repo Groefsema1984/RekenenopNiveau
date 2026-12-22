@@ -26,7 +26,7 @@ export const Kolom: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const f = useCurrentFrame();
   const v = vakken[les.vak];
   const n = c.kolommen.length;
-  const cel = Math.min(150, Math.floor((b * 0.62) / (n + 1)));
+  const cel = Math.min(150, Math.floor((b * (n >= 5 ? 0.9 : 0.62)) / (n + 1)));
   const fs = Math.round(cel * 0.72);
   const aantalRijen = c.rijen.length + (c.uitkomst ? 1 : 0);
   const x0 = (b - cel * (n + 1)) / 2 + cel;           // eerste kolom; links daarvan staat het teken
@@ -44,9 +44,9 @@ export const Kolom: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   return (
     <div style={{ width: b, height: h, position: 'relative', background: v.bg }}>
       {c.kolommen.map((k, j) => (
-        <div key={'k' + j} style={{ position: 'absolute', left: x0 + j * cel + 8, top: yKop, width: cel - 16, height: cel * 0.8, borderRadius: 18,
+        <div key={'k' + j} style={{ position: 'absolute', left: x0 + j * cel + Math.round(cel * 0.05), top: yKop, width: Math.round(cel * 0.9), height: cel * 0.8, borderRadius: 18,
           background: k === ',' ? 'transparent' : v.k, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: font.kop, fontWeight: 900, fontSize: Math.round(cel * 0.42), opacity: inF(f, 2 + j * 3) }}>{k === ',' ? '' : k}</div>
+          fontFamily: font.kop, fontWeight: 900, fontSize: Math.round(cel * (k.length >= 3 ? 0.3 : k.length === 2 ? 0.36 : 0.42)), opacity: inF(f, 2 + j * 3) }}>{k === ',' ? '' : k}</div>
       ))}
       <svg width={b} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>
         {c.kolommen.map((k, j) => j === 0 ? null : (

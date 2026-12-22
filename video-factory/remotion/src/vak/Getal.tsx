@@ -18,7 +18,7 @@ export const Getal: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   return (
     <div style={{ width: b, height: h, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: v.bg }}>
       <div style={{ fontFamily: font.kop, fontWeight: 900, fontSize: 210, color: v.k, lineHeight: 1, opacity: inF(f, 2) }}>
-        {quiz ? '?' : `${c.voor || ''}${n}${c.na || ''}`}
+        {quiz ? '?' : `${c.voor ? c.voor + '\u202F' : ''}${n}${c.na ? (c.na === '%' ? '' : '\u202F') + c.na : ''}`}
       </div>
       {c.label ? (
         <div style={{ fontFamily: font.tekst, fontSize: 48, color: kleur.ink, marginTop: 40, opacity: inF(f, s.spreekStart + 30),

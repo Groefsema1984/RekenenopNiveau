@@ -29,7 +29,7 @@ const TEKSTEN_LES = [
   "Kijk goed naar de cijfers. De twee betekent twintig. Tel dus geen twee op.",
   "Je doet er 2 bij: 34 + 2. Dat is te weinig.",
   "25 = 20 + 5: eerst 34 + 20 = 54.",
-  "Wat is drieënveertig plus vijfendertig? Eerst de tientallen. Dan de eenheden. Denk even na.",
+  "Wat is drieënveertig plus vijfendertig? Denk even na.",
   "Wat is 43 + 35?",
   "78",
   "Achtenzeventig! Drieënveertig plus dertig is drieënzeventig. Plus vijf is achtenzeventig.",

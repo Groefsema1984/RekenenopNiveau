@@ -153,7 +153,7 @@
   {
    "id": 9,
    "layout": "quiz",
-   "stem": "Wat is drieënveertig plus vijfendertig? Eerst de tientallen. Dan de eenheden. Denk even na.",
+   "stem": "Wat is drieënveertig plus vijfendertig? Denk even na.",
    "vraag": "Wat is 43 + 35?",
    "opties": [
     "68",

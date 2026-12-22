@@ -41,7 +41,7 @@ export const Getallenlijn: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
         </g>
       ) : null}
       {(c.markeer || []).map((n, i) => {
-        const t = s.spreekStart + 10 + i * 12;
+        const t = sp && n === sp[0] ? s.spreekStart + 10 : sp && n === sp[1] ? spT + 28 : s.spreekStart + 10 + i * 12;  // startpunt eerst, eindpunt na de sprong
         const k = veer(f, t);
         return (
           <g key={`m${i}`} transform={`translate(${x(n)} ${y}) scale(${k})`}>

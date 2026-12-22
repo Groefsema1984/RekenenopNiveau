@@ -176,6 +176,9 @@ def controleer(les: Les, groep: int) -> None:
                 if ant in ' '.join(x for x in (sc.stem, sc.kop, sc.tekst) if x).lower():
                     fouten.append(f'scène {sc.id} verklapt het quizantwoord "{q.antwoord}"; kies een ander voorbeeld voor de quiz')
                     break
+    for sc in les.scenes:  # keuring 16 (22-12): een 'Nu jij!' buiten de quiz geeft het antwoord zonder denktijd
+        if sc.layout != 'quiz' and re.search(r'\bnu jij\b', sc.stem.lower()):
+            fouten.append(f'scène {sc.id}: "Nu jij!" hoort alleen in de quiz (met denktijd); maak hier een gewoon voorbeeld van')
     # lengte (keuring 16, 21-12: te lange films): schatting uit eerdere films, ~0,068 s per teken stem + ~3,3 s per scène (marge 3 s)
     tekens = sum(len(sc.stem) + len(sc.antwoord_stem or '') for sc in les.scenes)
     sec = 0.068 * tekens + 3.3 * (len(les.scenes) + 1)

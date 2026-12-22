@@ -161,7 +161,7 @@ class Kolom(Streng):
     type: Literal['kolom']
     kolommen: list[Annotated[str, Field(max_length=3)]] = Field(min_length=2, max_length=8,
         description="kolomkoppen van links naar rechts, bijv. ['H','T','E'] of ['T','E',',','t','h']")
-    rijen: list[Annotated[str, Field(max_length=9)]] = Field(min_length=1, max_length=3, description="getallen onder elkaar, bijv. ['236','159'] of ['3,45']")
+    rijen: list[Annotated[str, Field(max_length=9)]] = Field(default_factory=list, max_length=3, description="getallen onder elkaar, bijv. ['236','159'] of ['3,45']; leeg = alleen de kolomkoppen")
     teken: Optional[Literal['+', '-', '×']] = None
     uitkomst: Optional[str] = Field(None, max_length=9)
     onthouden: Optional[list[str]] = Field(None, description="per kolom het cijfer dat je onthoudt ('' = niets), even lang als kolommen")

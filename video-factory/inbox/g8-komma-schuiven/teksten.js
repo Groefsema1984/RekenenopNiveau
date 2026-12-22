@@ -33,5 +33,5 @@ const TEKSTEN_LES = [
   "Samenvatting",
   "Keer 10 en 100: cijfers schuiven naar links.",
   "Delen door 10 en 100: cijfers schuiven naar rechts.",
-  "Zet bij kommagetallen nooit zomaar een nul erachter."
+  "Een nul erachter maakt een kommagetal niet groter."
 ];

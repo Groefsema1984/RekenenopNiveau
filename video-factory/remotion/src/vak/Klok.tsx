@@ -15,7 +15,7 @@ export const Klok: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const cx = b / 2, cy = h / 2 - (c.digitaal && !quiz ? 30 : 0);
   const eind = (c.uur % 12) * 60 + c.minuut;
   const start = c.van_uur != null ? (c.van_uur % 12) * 60 + (c.van_minuut ?? 0) : eind;
-  const t0 = s.spreekStart + Math.round(s.audioFrames * 0.25), t1 = t0 + 45;
+  const t0 = s.spreekStart + Math.round(s.audioFrames * 0.4), t1 = t0 + 45;
   const tot = interpolate(f, [t0, t1], [start, eind < start ? eind + 720 : eind], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
   const hoekMin = (tot % 60) * 6, hoekUur = (tot / 60) * 30;
   const wijzer = (hoek: number, lengte: number, dik: number, k: string) => {
@@ -32,14 +32,14 @@ export const Klok: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
           return <line key={i} x1={cx + Math.cos(a) * (r * (groot ? 0.86 : 0.92))} y1={cy + Math.sin(a) * (r * (groot ? 0.86 : 0.92))}
             x2={cx + Math.cos(a) * (r * 0.97)} y2={cy + Math.sin(a) * (r * 0.97)} stroke={kleur.ink} strokeWidth={groot ? 6 : 2} />;
         })}
-        {Array.from({ length: 12 }, (_, i) => {
-          const n = i + 1, a = (n * 30 - 90) * Math.PI / 180;
-          return <text key={n} x={cx + Math.cos(a) * (r * 0.7)} y={cy + Math.sin(a) * (r * 0.7) + r * 0.07} textAnchor="middle"
-            fontFamily={font.kop} fontWeight={800} fontSize={r * 0.2} fill={kleur.ink}>{n}</text>;
-        })}
         {wijzer(hoekUur, r * 0.5, 18, kleur.ink)}
         {wijzer(hoekMin, r * 0.8, 10, v.k)}
         <circle cx={cx} cy={cy} r={14} fill={kleur.ink} />
+        {Array.from({ length: 12 }, (_, i) => {
+          const n = i + 1, a = (n * 30 - 90) * Math.PI / 180;
+          return <text key={n} x={cx + Math.cos(a) * (r * 0.7)} y={cy + Math.sin(a) * (r * 0.7) + r * 0.07} textAnchor="middle"
+            fontFamily={font.kop} fontWeight={800} fontSize={r * 0.2} fill={kleur.ink} stroke="#fff" strokeWidth={r * 0.03} paintOrder="stroke">{n}</text>;
+        })}
       </svg>
       {c.digitaal && !quiz && (
         <div style={{ position: 'absolute', left: 0, width: b, top: cy + r + 18, textAlign: 'center', fontFamily: font.kop, fontWeight: 900,
