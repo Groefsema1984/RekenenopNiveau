@@ -1148,7 +1148,7 @@ async function exporteer(deps, wie) {
       account: { ...(await q('select aangemaakt, voorwaarden_versie, voorwaarden_akkoord, proef_gebruikt, mollie_klant from public.ouders where id = $1', [id]))[0] },
       abonnement: await abonnementVan(q, id),
       betalingen: await q('select mollie_id, soort, pakket, plan, bedrag, status, aangemaakt, betaald_op from public.betalingen where ouder_id = $1 order by aangemaakt', [id]),
-      kinderen: await q(`select k.id, k.bijnaam, k.groep, k.leessteun, k.rekensteun, k.aangemaakt,
+      kinderen: await q(`select k.id, k.bijnaam, k.groep, k.leessteun, k.rekensteun, k.spreken, k.aangemaakt,
           (select coalesce(json_agg(json_build_object('app', v.app, 'bijgewerkt', v.bijgewerkt, 'staat', v.staat)), '[]') from public.voortgang v where v.kind_id = k.id) as voortgang,
           (select coalesce(json_agg(json_build_object('aangemaakt', a.aangemaakt, 'laatst_gezien', a.laatst_gezien, 'ingetrokken', a.ingetrokken)), '[]') from public.apparaten a where a.kind_id = k.id) as apparaten,
           (select count(*)::int from public.leer_events e where e.kind_id = k.id) as aantal_antwoorden
@@ -1242,7 +1242,7 @@ async function koppel(deps, req, app, d) {
     if (ander && APPNAAM_APPARAAT[ander.app]) throw new Fout(`Deze code is voor ${APPNAAM_APPARAAT[ander.app]}. Elke app heeft een eigen code: klik in het ouderportaal bij ${APPNAAM_APPARAAT[app]} op "Koppel apparaat".`);
     throw new Fout(`Deze koppelcode klopt niet of is verlopen. Elke app heeft een eigen code: maak in het ouderportaal bij ${APPNAAM_APPARAAT[app] || 'deze app'} een nieuwe.`);
   }
-  const kind = (await q('select id, bijnaam as naam, groep, leessteun, rekensteun from public.kinderen where id = $1', [r.kind_id]))[0];
+  const kind = (await q('select id, bijnaam as naam, groep, leessteun, rekensteun, spreken from public.kinderen where id = $1', [r.kind_id]))[0];
   const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
   await log(q, null, 'gekoppeld', { app });
   return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), steun: steunVan(kind), sv: 1 };
@@ -1260,7 +1260,7 @@ async function koppelMetSleutel(deps, req, app, d) {
     throw new Fout('Dit apparaat is niet (meer) gekoppeld. Vraag je ouder om een nieuwe koppellink.', 401);
   }
   if (a.ingetrokken) throw new Fout('Dit apparaat is ontkoppeld door je ouder.', 401);
-  const kind = (await q('select id, bijnaam as naam, groep, leessteun, rekensteun from public.kinderen where id = $1', [a.kind_id]))[0];
+  const kind = (await q('select id, bijnaam as naam, groep, leessteun, rekensteun, spreken from public.kinderen where id = $1', [a.kind_id]))[0];
   const v = (await q('select staat from public.voortgang where kind_id = $1 and app = $2', [kind.id, app]))[0];
   return { id: kind.id, code: String(d.token), naam: kind.naam, klas: kind.groep, staat: v ? v.staat : null, toegang: await toegangVanKind(q, deps, kind.id, app), steun: steunVan(kind), sv: 1 };
 }
@@ -1340,7 +1340,7 @@ async function demoKoppel(deps, app, hash, token) {
     const dc = (await q('update prive.democodes set gebruikt = gebruikt + 1 where code_hash = $1 and verloopt > $2 and gebruikt < $3 returning ouder_id',
       [hash, deps.nu().toISOString(), MAX_DEMO_APPARATEN]))[0];
     if (!dc) return null;
-    const kind = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Demo', 'groep 6') returning id, bijnaam as naam, groep, leessteun, rekensteun", [dc.ouder_id]))[0];
+    const kind = (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, 'Demo', 'groep 6') returning id, bijnaam as naam, groep, leessteun, rekensteun, spreken", [dc.ouder_id]))[0];
     await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [kind.id, await sha256(token), APPNAAM_APPARAAT[app]]);
     await log(q, null, 'gekoppeld_demo', { app });
     return { id: kind.id, code: token, naam: kind.naam, klas: kind.groep, staat: null, toegang: await toegangOuder(q, deps, dc.ouder_id, app), steun: steunVan(kind), demo: true, sv: 1 };
@@ -1373,7 +1373,7 @@ async function demoKlas(deps, req, app, d) {
 }
 
 // Dyslexie- en dyscalculiemodus: twee neutrale schakelaars die de ouder in het portaal zet (geen reden, geen verklaring).
-const steunVan = k => ({ lezen: !!(k && k.leessteun), rekenen: !!(k && k.rekensteun) });
+const steunVan = k => ({ lezen: !!(k && k.leessteun), rekenen: !!(k && k.rekensteun), spreken: !!(k && k.spreken) });   // spreken: hardop spreken bij Engels (standaard uit)
 
 async function sync(deps, app, d) {
   const q = deps.db.q;
@@ -1384,7 +1384,7 @@ async function sync(deps, app, d) {
   await q('update public.apparaten set laatst_gezien = now() where id = $1', [apparaat.id]);
   // zonder toegang slaan we niets op; de app bewaart alles en verstuurt het weer zodra het abonnement loopt
   if (!t.ok) return { toegang: t, staat: null, verwerkt: [], sv: 1 };
-  const kind = (await q('select bijnaam as naam, groep, leessteun, rekensteun from public.kinderen where id = $1', [apparaat.kind_id]))[0];
+  const kind = (await q('select bijnaam as naam, groep, leessteun, rekensteun, spreken from public.kinderen where id = $1', [apparaat.kind_id]))[0];
   const steun = steunVan(kind);
   const events = Array.isArray(d.events) ? d.events.slice(0, MAX_EVENTS) : [];
   return deps.db.tx(async q => {

@@ -52,7 +52,7 @@ await page.route(SB + '/**', async r => {
     if (m === 'GET') return json(st.kinderen);
     if (m === 'POST') { st.rechtstreeks = true; return json({ message: 'permission denied' }, 403); }
     if (m === 'PATCH') { const id = (u.searchParams.get('id') || '').replace(/^eq\./, ''), k = st.kinderen.find(x => x.id === id), d = JSON.parse(body || '{}');
-      if (!k || Object.keys(d).some(x => !['bijnaam', 'groep', 'leessteun', 'rekensteun'].includes(x))) return json({ message: 'permission denied' }, 403); Object.assign(k, d); st.steunGezet = d; return json([]); }
+      if (!k || Object.keys(d).some(x => !['bijnaam', 'groep', 'leessteun', 'rekensteun', 'spreken'].includes(x))) return json({ message: 'permission denied' }, 403); Object.assign(k, d); st.steunGezet = d; return json([]); }
   }
   if (u.pathname === '/rest/v1/voortgang') return json([{ kind_id: 'k0', app: 'rekenen', staat: { niv: 6, aantal: 120, week: { '2026-W48': 1800 } }, bijgewerkt: new Date().toISOString() },
     { kind_id: 'k0', app: 'taal', staat: { niv: 4, aantal: 30, week: { '2026-W48': 600 } }, vak: { n: 4, p: 37, d: [40, 30, 40, 38], od: 9 }, bijgewerkt: new Date().toISOString() },
@@ -210,6 +210,17 @@ try {
     await page.waitForSelector('text=Dyslexiemodus staat aan');
     ok(st.steunGezet && st.steunGezet.leessteun === true && Object.keys(st.steunGezet).length === 1, 'steun: alleen het vinkje wordt opgeslagen');
     await page.uncheck('#kinderen input[data-steun=leessteun]'); await page.waitForSelector('text=Dyslexiemodus staat uit'); }
+  { // hardop spreken bij Engels: alleen als Engels open is, standaard uit, alleen het vinkje naar de server
+    ok(!(await page.$('#kinderen input[data-steun=spreken]')), 'spreken: geen schakelaar zonder Engels');
+    const was = st.abonnement.pakket; st.abonnement.pakket = 'compleet'; st.steunGezet = null;
+    await page.reload(); await page.waitForSelector('#kinderen input[data-steun=spreken]');
+    const tekst = await page.textContent('#kinderen .kaart');
+    ok(tekst.includes('Hardop spreken bij Engels') && tekst.includes('Google of Apple') && !(await page.isChecked('#kinderen input[data-steun=spreken]')), 'spreken: schakelaar bij Engels met uitleg, standaard uit');
+    await page.check('#kinderen input[data-steun=spreken]'); await page.waitForSelector('text=Hardop spreken bij Engels staat aan');
+    ok(st.steunGezet && st.steunGezet.spreken === true && Object.keys(st.steunGezet).length === 1, 'spreken: alleen dit vinkje wordt opgeslagen');
+    await foto('spreken-engels', '#kinderen > .kaart >> nth=0');
+    await page.uncheck('#kinderen input[data-steun=spreken]'); await page.waitForSelector('text=Hardop spreken bij Engels staat uit');
+    st.abonnement.pakket = was; await page.reload(); await page.waitForSelector('#kinderen .kaart'); }
   st.kinderen.push({ id: 'k9', bijnaam: '<img src=x onerror=alert(1)>', groep: 'groep 3' });
   await page.reload(); await page.waitForSelector('text=Mila');
   ok(!(await page.$('#kinderen img')), 'naam wordt niet als HTML uitgevoerd');
@@ -303,10 +314,35 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(st.acties.includes('nieuwe_codes') && await page.isHidden('#portaal'), 'oud account: eerst overstappen op een accountcode');
   await page.check('#cBewaard'); await page.click('#cVerder'); await page.waitForSelector('#portaal:not(.verborgen)');
   ok(/@ouder\.op-niveau\.nl$/.test(gebruiker.email), 'daarna ingelogd met de nieuwe accountcode');
+  // reviewkaartje: alleen een betalende ouder met een apparaat dat 14+ dagen gekoppeld is, alleen winkels met een adres, één keer
+  await page.route('**/js/sociaal.js*', r => r.fulfill({ contentType: 'text/javascript', body: "var OP_NIVEAU_SOCIAAL = []; var OP_NIVEAU_WINKELS = { ios: '', android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app' };" }));
+  const oudAp = { id: 'oud', kind_id: 'k0', omschrijving: 'Rekenen op Niveau', aangemaakt: new Date(Date.now() - 20 * 864e5).toISOString(), laatst_gezien: null, ingetrokken: null };
+  const reviewAbo = { pakket: 'compleet', plan: 'maand', status: 'actief', bedrag: '7.95', betaald_tot: new Date(Date.now() + 9 * 864e5).toISOString(), mollie_abonnement: 'sub_x' };
+  const bewaarRv = { ab: st.abonnement, toegang: st.toegang, ap: st.apparaten };
+  st.abonnement = reviewAbo; st.toegang = { ok: true, status: 'actief' }; st.apparaten = [oudAp];
+  await page.evaluate(() => localStorage.removeItem('opniveau-review'));
+  await page.reload(); await page.waitForSelector('#reviewKaart:not(.verborgen)');
+  const rv = await page.textContent('#reviewKaart');
+  ok(rv.includes('Tevreden over Op Niveau?') && rv.includes('Google Play') && !rv.includes('App Store') && !rv.includes('€') && !/ster/i.test(rv), 'reviewkaart: alleen Google Play, geen bedrag en geen sterren vooraf');
+  await foto('reviewkaart', '#reviewKaart');
+  await page.click('[data-review="weg"]');
+  ok(await page.isHidden('#reviewKaart') && (await page.evaluate(() => localStorage.getItem('opniveau-review') || '')).startsWith('weg'), 'reviewkaart: Nu niet verbergt hem en onthoudt dat');
+  await page.reload(); await page.waitForSelector('#kinderen .kaart');
+  ok(await page.isHidden('#reviewKaart'), 'reviewkaart: daarna nooit meer');
+  await page.evaluate(() => localStorage.removeItem('opniveau-review'));
+  st.apparaten = [Object.assign({}, oudAp, { aangemaakt: new Date(Date.now() - 3 * 864e5).toISOString() })];
+  await page.reload(); await page.waitForSelector('#kinderen .kaart');
+  ok(await page.isHidden('#reviewKaart'), 'reviewkaart: niet als het apparaat korter dan 14 dagen gekoppeld is');
+  st.apparaten = [oudAp]; st.abonnement = Object.assign({}, reviewAbo, { status: 'proef' }); st.toegang = { ok: true, status: 'proef' };
+  await page.reload(); await page.waitForSelector('#kinderen .kaart');
+  ok(await page.isHidden('#reviewKaart'), 'reviewkaart: niet in de proefweek');
+  st.abonnement = bewaarRv.ab; st.toegang = bewaarRv.toegang; st.apparaten = bewaarRv.ap;
+  await page.unroute('**/js/sociaal.js*');
   // gratis account (door beheer gemaakt): geen bedragen, en een kind erbij noemt geen prijs
   st.gratis = true; st.abonnement = { pakket: 'combi', extra: ['topo', 'typen'], plan: 'jaar', status: 'actief', betaald_tot: '2100-01-01T00:00:00Z', bedrag: null }; st.toegang = { ok: true, status: 'actief' };
   await page.reload(); await page.waitForSelector('#abonnement .status.ok');
   const abTekst = await page.textContent('#abonnement');
+  ok(await page.isHidden('#reviewKaart'), 'reviewkaart: niet bij een gratis account');
   ok(abTekst.includes('Gratis account') && abTekst.includes('geen einddatum') && !abTekst.includes('€') && !abTekst.includes('opzeggen'), 'gratis account: geen bedragen, wijzigen of opzeggen');
   await page.click('#kindNieuwKnop');
   ok(await page.isHidden('#kPrijs'), 'gratis account: kind toevoegen zonder prijsmelding');
