@@ -617,7 +617,7 @@ function steunBlok(k) {
 const SPREKEN = { veld: 'spreken', naam: 'Hardop spreken bij Engels' };
 function sprekenBlok(k) {
   return `<div class="steunblok"><label class="rij"><input type="checkbox" data-steun="spreken" data-kind="${esc(k.id)}"${k.spreken ? ' checked' : ''}> <span><b>${SPREKEN.naam}</b></span></label>
-    <p class="klein m0">Uw kind kan Engelse woorden hardop zeggen. De browser stuurt het geluid dan naar Google of Apple om er tekst van te maken; wij krijgen alleen of het goed was. Staat dit uit, dan slaat uw kind die oefening over.</p></div>`;
+    <p class="klein m0">Uw kind kan Engelse woorden hardop zeggen. De browser stuurt het geluid dan naar Google of Apple om er tekst van te maken; wij krijgen alleen of het goed was. Staat dit uit, dan krijgt uw kind dezelfde opgave met keuzes om aan te klikken.</p></div>`;
 }
 async function zetSteun(inp) {
   const k = ST.kinderen.find(x => x.id === inp.dataset.kind), veld = inp.dataset.steun, t = STEUN.concat(SPREKEN).find(x => x.veld === veld);
