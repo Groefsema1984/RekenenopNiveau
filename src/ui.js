@@ -70,6 +70,8 @@ const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b
 function klasSelect(id,gekozen=''){ if(!gekozen&&globalThis.OPN_GROEP&&KLASSEN.includes('groep '+OPN_GROEP)) gekozen='groep '+OPN_GROEP; const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
   return `<select id="${id}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
 async function nieuwAccount(){
+  // De oude route (naam + inschrijfcode naar de Google Apps Script-server) is dicht: anoniem door ontwerp. Scholen gebruiken het kaartje, thuis het ouderaccount.
+  if(serverModus()){ melding('Een nieuw account maak je met het kaartje van school of met een ouderaccount op op-niveau.nl.'); return }
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
   if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in.'); return }
