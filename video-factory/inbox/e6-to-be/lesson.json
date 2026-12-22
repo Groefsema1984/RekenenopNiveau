@@ -46,7 +46,7 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk nu naar hij en zij. Hij is vertaal je als {en:He is}. Zij is wordt in het Engels {en:She is}.",
+   "stem": "Kijk nu naar hij en zij. Hij is vertaal je als {en:He is}. Zij is, dat wordt in het Engels {en:She is}.",
    "kop": "He en she",
    "tekst": "He is. She is.",
    "component": {

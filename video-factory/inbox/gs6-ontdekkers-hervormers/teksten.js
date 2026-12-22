@@ -33,9 +33,9 @@ const TEKSTEN_LES = [
   "Met de hand overgeschreven",
   "Met een grote stoommachine",
   "Met een typemachine",
-  "Onthoud deze drie punten goed. Ontdekkingsreizigers vonden landen waar al mensen woonden. De kerk splitste in katholiek en protestants. Willem van Oranje leidde de Nederlandse opstand.",
+  "Onthoud deze drie punten goed. Ontdekkingsreizigers vonden landen waar al mensen woonden. De kerk splitste in katholiek en protestants. Willem van Oranje leidde de Nederlandse Opstand.",
   "Samenvatting",
   "In de ontdekte gebieden woonden al mensen.",
   "De kerk splitste in katholiek en protestants.",
-  "Willem van Oranje leidde de Nederlandse opstand."
+  "Willem van Oranje leidde de Nederlandse Opstand."
 ];

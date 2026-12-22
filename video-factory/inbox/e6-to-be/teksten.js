@@ -12,7 +12,7 @@ const TEKSTEN_LES = [
   "I en you",
   "I am. You are.",
   "I am. You are.",
-  "Kijk nu naar hij en zij. Hij is vertaal je als He is. Zij is wordt in het Engels She is.",
+  "Kijk nu naar hij en zij. Hij is vertaal je als He is. Zij is, dat wordt in het Engels She is.",
   "He en she",
   "He is. She is.",
   "He is. She is.",
