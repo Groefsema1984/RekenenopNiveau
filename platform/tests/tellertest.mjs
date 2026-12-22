@@ -1,7 +1,7 @@
 // Bezoekersteller op-niveau.nl (Sander 14-12-2026): tellen per dag, pagina en bron, zonder cookie, IP of browsergegevens.
 // Draaien: npm install --no-save @electric-sql/pglite@0.2.17 && node platform/tests/tellertest.mjs
 import { maakDb } from './testdb.mjs';
-import { sha256 } from '../supabase/functions/_shared/regels.js';
+import { sha256, hmac } from '../supabase/functions/_shared/regels.js';
 import { tellerHandler, ouderHandler, tellerPad, tellerBron, TELLER } from '../supabase/functions/_shared/handlers.js';
 
 let fouten = 0, goed = 0;
@@ -87,7 +87,7 @@ ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TE
   ok(r.ok, 'pabo-tel: opgeslagen');
   const rij = await q("select * from prive.pabo_vraagtellingen where toets = 'ak' order by vraag");
   ok(rij.length === 2 && rij.find(x => x.vraag === 'B.8.2:k3f9a').goed === 1 && rij.find(x => x.vraag === 'B.8.2:k3f9a').fout === 1, 'pabo-tel: goed en fout per vraag opgeteld');
-  ok(Object.keys(rij[0]).sort().join() === 'fout,goed,toets,vraag', 'pabo-tel: alleen toets, vraag en aantallen; geen naam, apparaat, IP of tijd');
+  ok(Object.keys(rij[0]).sort().join() === 'bijgewerkt,fout,goed,toets,vraag', 'pabo-tel: alleen toets, vraag, aantallen en de dag van de laatste telling (voor de 5 jaar); geen naam, apparaat, IP of tijdstip');
   await tel({ actie: 'pabo-tel', t: 'rwt', r: [['C.14:f3', 0]] });
   ok((await q("select fout from prive.pabo_vraagtellingen where toets = 'rwt'"))[0].fout === 1, 'pabo-tel: rekentoets per eindterm en niveau');
   ok((await tel({ actie: 'pabo-tel', t: 'xx', r: [['A.1:x', 1]] })).http === 400 && (await tel({ actie: 'pabo-tel', t: 'ak', r: [['<b>', 1]] })).http === 400
@@ -98,7 +98,7 @@ ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TE
   ok((await tel({ actie: 'pabo-ijk', t: 'ak', band: 75, uitslag: 'geslaagd' })).ok && (await tel({ actie: 'pabo-ijk', t: 'ak', band: 75, uitslag: 'niet' })).ok, 'ijking: opgeslagen');
   ok((await tel({ actie: 'pabo-ijk', t: 'ak', band: 73, uitslag: 'geslaagd' })).http === 400 && (await tel({ actie: 'pabo-ijk', t: 'ak', band: 80, uitslag: 'ja' })).http === 400, 'ijking: alleen banden van 5% en geslaagd/niet');
   const ij = await q('select * from prive.pabo_ijking');
-  ok(ij.length === 2 && Object.keys(ij[0]).sort().join() === 'aantal,band,toets,uitslag', 'ijking: alleen toets, scoreband, uitslag en aantal');
+  ok(ij.length === 2 && Object.keys(ij[0]).sort().join() === 'aantal,band,bijgewerkt,toets,uitslag', 'ijking: alleen toets, scoreband, uitslag, aantal en de dag van de laatste telling');
   const pog = await q('select sleutel from prive.pogingen');
   ok(pog.length > 0 && !pog.some(x => x.sleutel.startsWith('pabo') && x.sleutel.includes('10.0.0.7')) && pog.some(x => /^pabotel:[0-9a-f]{24}$/.test(x.sleutel)), 'rem: het IP-adres staat nergens, alleen een onleesbare code per dag');
   await q("update prive.pabo_ijking set aantal = 150 where uitslag = 'geslaagd'"); await q("update prive.pabo_ijking set aantal = 60 where uitslag = 'niet'");
@@ -130,40 +130,63 @@ ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TE
   await q("delete from prive.pogingen where sleutel like 'pabogroepfout:%'");
   const st = i => 'st' + String(i).padStart(2, '0') + 'abcdefghijklmnopqrstuvw';
   const stand = (i, s) => tel({ actie: 'pabo-groepstand', code: G, st: st(i), s });
+  const dag = n => { NU = new Date(+NU + n * 864e5); };
   ok((await stand(1, { rwt: { sc: [90, 85, 80, 95], i: true, p: 2 }, ak: { sc: [40, 30, 20, 10], i: true, p: 0 } })).ok, 'groepstand: opgeslagen');
   ok((await stand(1, { rwt: { sc: [90, 85, 80, 95], i: true, p: 3 } })).ok && (await q('select count(*)::int as n from prive.pabo_groepstand'))[0].n === 2, 'groepstand: zelfde student wordt bijgewerkt, niet dubbel geteld');
   const kolommen = Object.keys((await q('select * from prive.pabo_groepstand'))[0]).sort().join();
-  ok(kolommen === 'dag,groep_id,instap,proef,sc,student,toets', 'groepstand: geen naam, account, apparaat of tijdstip; alleen een hash van een willekeurig token');
+  ok(kolommen === 'dag,groep_id,instap,proef,sc,sinds,student,toets', 'groepstand: geen naam, account, apparaat of tijdstip; alleen een hash van een willekeurig token');
   ok((await stand(2, { rwt: { sc: [90, 85, 80], i: true, p: 0 } })).http === 400 && (await stand(2, { xx: { sc: [1, 2, 3, 4], i: true, p: 0 } })).http === 400
     && (await stand(2, { rwt: { sc: [101, 0, 0, 0], i: true, p: 0 } })).http === 400 && (await tel({ actie: 'pabo-groepstand', code: G, st: 'kort', s: { rwt: { sc: [1, 2, 3, 4], i: true, p: 0 } } })).http === 400, 'groepstand: alleen geldige scores en een geldig token');
   ok((await tel({ actie: 'pabo-groepstand', code: 'AAAA-BBBB', st: st(3), s: { rwt: { sc: [1, 2, 3, 4], i: true, p: 0 } } })).http === 400, 'groepstand: alleen met een bestaande groepscode');
   let o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
   ok(o1.ok && o1.studenten === null && o1.toetsen.every(t => !t.genoeg), 'overzicht: onder de 10 studenten geen cijfers');
   ok((await tel({ actie: 'pabo-groepsoverzicht', code: G })).http === 400, 'overzicht: groepscode geeft geen overzicht');
-  for (let i = 2; i <= 10; i++) await stand(i, { rwt: { sc: [40 + i * 5, 50, 60, 70], i: true, p: 1 } });
+  // keuring N5: foute docentcodes vullen de limiet voor iedereen niet
+  const alleVoor = (await q("select count(*)::int as n from prive.pogingen where sleutel = 'pabooverzicht:alle'"))[0].n;
+  await tel({ actie: 'pabo-groepsoverzicht', code: 'AAAA-BBBB' });
+  ok((await q("select count(*)::int as n from prive.pogingen where sleutel = 'pabooverzicht:alle'"))[0].n === alleVoor, 'rem: een foute code telt niet mee in de limiet voor iedereen (één netwerk kan het overzicht niet voor alle docenten blokkeren)');
+  // keuring G1: per groep hooguit 5 nieuwe studenten per dag
+  for (let i = 2; i <= 5; i++) await stand(i, { rwt: { sc: [40 + i * 5, 50, 60, 70], i: true, p: 1 } });
+  const zesde = await stand(6, { rwt: { sc: [50, 50, 60, 70], i: true, p: 1 } });
+  ok(zesde.http === 400 && /morgen/.test(zesde.fout) && (await stand(5, { rwt: { sc: [65, 50, 60, 70], i: true, p: 1 } })).ok, 'groep: hooguit 5 nieuwe studenten per dag; bestaande studenten kunnen gewoon bijwerken');
+  dag(1); for (let i = 6; i <= 10; i++) await stand(i, { rwt: { sc: [40 + i * 5, 50, 60, 70], i: true, p: 1 } });
   o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
-  ok(o1.studenten === null, 'overzicht: hooguit één keer per dag ververst (zelfde dag, zelfde overzicht)');
-  NU = new Date(+NU + 864e5);
+  ok(o1.studenten === null, 'overzicht: nieuwe studenten tellen de eerste 7 dagen nog niet mee');
+  dag(7);
   o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
   const rwt = o1.toetsen.find(t => t.toets === 'rwt'), ak = o1.toetsen.find(t => t.toets === 'ak');
-  ok(o1.studenten === 10 && rwt.genoeg && rwt.n === 10 && rwt.cirkels.length === 4 && rwt.cirkels.every(c => c.gem % 10 === 0 && c.pct.every(p => p % 10 === 0) && !c.niv) && rwt.groen % 10 === 0 && rwt.proef === 1, 'overzicht: vanaf 10 studenten alleen afgeronde totalen (op 10), geen exacte aantallen');
+  ok(o1.studenten === 10 && o1.wacht === 7 && rwt.genoeg && rwt.n === 10 && rwt.cirkels.length === 4 && rwt.cirkels.every(c => c.gem % 10 === 0 && !c.pct && !c.niv) && rwt.groen % 20 === 0, 'overzicht: vanaf 10 studenten alleen afgeronde gemiddelden; geen verdeling over niveaus onder de 20');
   ok(!ak.genoeg && ak.n === undefined && !JSON.stringify(o1).includes('st01'), 'overzicht: toets met minder dan 10 studenten blijft leeg, geen tokens zichtbaar');
+  const ov = (await q('select vingers from prive.pabo_groepoverzicht'))[0].vingers;
+  ok(Object.values(ov).length === 10 && Object.values(ov).every(v => /^[0-9a-f]{16}$/.test(v)), 'overzicht: de momentopname bewaart per student alleen een korte code, geen scores (keuring N4)');
   const weg = await tel({ actie: 'pabo-groepweg', code: G, st: st(10) });
+  const wegHash = await hmac('test-sleutel', 'pabo-student:' + st(10));
   ok(weg.ok && weg.weg && (await q('select count(*)::int as n from prive.pabo_groepstand where sc[1] = 90 and toets = $1', ['rwt']))[0].n === 1 && (await q('select count(*)::int as n from prive.pabo_groepstand'))[0].n === 10, 'groep: wie stopt met delen, is meteen gewist');
-  NU = new Date(+NU + 864e5);
+  ok(!JSON.stringify((await q('select vingers from prive.pabo_groepoverzicht'))[0].vingers).includes(wegHash), 'groep: wie stopt, staat ook niet meer in de momentopname');
+  dag(1);
   ok((await tel({ actie: 'pabo-groepsoverzicht', code: D })).studenten === 10, 'overzicht: één student die stopt of start verandert het overzicht niet (verschil verraadt niemand)');
-  for (let i = 11; i <= 13; i++) await stand(i, { rwt: { sc: [90, 90, 90, 90], i: true, p: 4 } });
-  NU = new Date(+NU + 864e5);
+  // 20 studenten: dan ook de verdeling over niveaus, op 20% afgerond
+  for (let i = 10; i <= 14; i++) await stand(i, { rwt: { sc: [90, 90, 90, 90], i: true, p: 4 } });
+  dag(1); for (let i = 15; i <= 19; i++) await stand(i, { rwt: { sc: [30, 30, 30, 30], i: true, p: 0 } });
+  dag(1); for (let i = 20; i <= 21; i++) await stand(i, { rwt: { sc: [60, 60, 60, 60], i: true, p: 2 } });
+  dag(7);
   o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
-  ok(o1.studenten === 10 && o1.toetsen.find(t => t.toets === 'rwt').n === 10 && o1.toetsen.find(t => t.toets === 'rwt').proef === 2, 'overzicht: na minstens 3 veranderingen ververst, aantallen afgerond op 5');
-  NU = new Date(+NU + 200 * 864e5);
+  const r20 = o1.toetsen.find(t => t.toets === 'rwt');
+  ok(o1.studenten === 20 && r20.n === 20 && r20.cirkels.every(c => Array.isArray(c.pct) && c.pct.every(p => p % 20 === 0)), 'overzicht: vanaf 20 studenten de verdeling over niveaus, afgerond op 20%');
+  await q('delete from prive.pabo_groepoverzicht'); const o2 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
+  ok(JSON.stringify(o2.toetsen) === JSON.stringify(o1.toetsen), 'overzicht: de ruis is vast per groep (opnieuw rekenen geeft hetzelfde, dus niet uitmiddelen)');
+  dag(200);
   o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
   ok(o1.studenten === null, 'overzicht: gegevens ouder dan 180 dagen tellen niet meer mee');
-  NU = new Date(+NU - 203 * 864e5);
+  dag(-218);
   await q("update prive.pabo_groepstand set dag = current_date - 200 where student = (select student from prive.pabo_groepstand limit 1)");
+  await q("update prive.pabo_groepoverzicht set berekend = current_date - 8");
+  await q("update prive.pabo_vraagtellingen set bijgewerkt = current_date - 2000 where toets = 'rwt'");
   const voor = (await q('select count(*)::int as n from prive.pabo_groepstand'))[0].n;
   await q('select prive.pabo_opruimen()');
   ok((await q('select count(*)::int as n from prive.pabo_groepstand'))[0].n < voor, 'opruimen: elke nacht gaat alles ouder dan 180 dagen weg');
+  ok((await q('select count(*)::int as n from prive.pabo_groepoverzicht'))[0].n === 0, 'opruimen: een momentopname ouder dan 7 dagen gaat weg');
+  ok((await q("select count(*)::int as n from prive.pabo_vraagtellingen where toets = 'rwt'"))[0].n === 0 && (await q("select count(*)::int as n from prive.pabo_vraagtellingen where toets = 'ak'"))[0].n > 0, 'opruimen: tellers zonder nieuwe antwoorden in 5 jaar gaan weg (keuring B10)');
   const bg = await ouder('b2', { actie: 'beheer_pabo_groepen' });
   ok(bg.ok && typeof bg.groepen[0].studenten === 'number', 'beheer: aantal studenten per groep');
   await ouder('b2', { actie: 'beheer_pabo_groep', id: n.groepen[0].id, actief: false });
