@@ -1944,7 +1944,7 @@ function paboOverzichtVan(alleRijen, dag) {
     const r = rijen.filter(x => x.toets === t), n = r.length;
     if (n < PABO_GROEP.MIN) return { toets: t, genoeg: false };
     const kleur = [0, 0, 0]; r.forEach(x => kleur[x.kleur]++);
-    return { toets: t, genoeg: true, n: Math.floor(n / 10) * 10, rood: tien(kleur[0]), oranje: tien(kleur[1]), groen: tien(kleur[2]) };
+    return { toets: t, genoeg: true, n: tien(n), rood: tien(kleur[0]), oranje: tien(kleur[1]), groen: tien(kleur[2]) };
   });
   return { toetsen, berekend: dag };
 }
