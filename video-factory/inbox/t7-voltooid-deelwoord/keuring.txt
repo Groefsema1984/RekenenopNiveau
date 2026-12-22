@@ -1,4 +1,2 @@
-- [Middel] scène 7 + 8: "Fout geleert / Goed geleerd, quiz: geleert / geleerd" -> De quiz is precies het voorbeeld van scène 7, dus het antwoord is verklapt. Neem een ander werkwoord in de quiz (bijvoorbeeld "Ik heb gefietst/gefietsd").
-- [Middel] scène 4, stappenplan: "Kijk naar de laatste letter van de stam" -> De v/z-uitzondering ontbreekt (geleefd, gereisd). Zelfde punt als bij t7-kofschip: voeg de stap toe "f of s in de stam? Kijk naar het hele werkwoord".
-- [Klein] hele film: "duur 79,7 s" -> Net onder de 80 s. Wordt opgelost door het extra voorbeeld.
-- [Klein] scène 5, kop: "Voorbeeld werkt" -> Schrijf: "Voorbeeld gewerkt".
+Automatische keuring 22-12, NIET GROEN:
+- De film duurt 129 s; het maximum voor groep 7 is 125 s. Maak de les korter: ongeveer 200 tekens minder stemtekst. Houd de inhoud en de quiz goed.

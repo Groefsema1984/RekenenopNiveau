@@ -42,6 +42,7 @@ DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. He
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Hij puntje puntje puntje naar school. Het werkwoord is fietsen. Hoe schrijf je het? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Ik heb naar school puntje puntje puntje. Het werkwoord is fietsen. Eindigt het op een t of een d? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Puntje puntje puntje jij morgen twaalf? Schrijf je word of wordt? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Wat hoort op de plek van puntje puntje puntje? De hond rent in het park. Denk even na.
 EEN_LELIJKE_MEISJE | korte | Leer woorden met een korte ei of een lange ij herkennen en spellen.
 EEN_LELIJKE_MEISJE | korte | Wijn schrijf je met lange ij. Plein en reis hebben een korte ei.
@@ -62,14 +63,22 @@ KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
 KOMMA_MAAR | 39 maar | Je haalde 9 eraf. Maar je had 39 maar 1 groter gemaakt.
 KOMMA_MAAR | 49 maar | Je haalde 9 eraf. Maar je had 49 maar 1 groter gemaakt.
 KOMMA_MAAR | 59 maar | Je haalde 9 eraf. Maar je had 59 maar 1 groter gemaakt.
+MORFOLOGIK_RULE_NL_NL | -el | Appel eindigt op -el. Dus er komt een -s achter.
+MORFOLOGIK_RULE_NL_NL | -el | Op -el, -er, -en of -je? Meestal -s.
+MORFOLOGIK_RULE_NL_NL | -el | Op -el, -er, -en of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -je | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -je | Doffe e of -je achteraan krijgt -s.
+MORFOLOGIK_RULE_NL_NL | -je | Op -el, -er, -en of -je? Meestal -s.
+MORFOLOGIK_RULE_NL_NL | -je | Op -el, -er, -en of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -l | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -r | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
+MORFOLOGIK_RULE_NL_NL | -s | Appel eindigt op -el. Dus er komt een -s achter.
 MORFOLOGIK_RULE_NL_NL | -s | De regel voor -s
 MORFOLOGIK_RULE_NL_NL | -s | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -s | Doffe e of -je achteraan krijgt -s.
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud met -s
+MORFOLOGIK_RULE_NL_NL | -s | Op -el, -er, -en of -je? Meestal -s.
+MORFOLOGIK_RULE_NL_NL | -s | Op -el, -er, -en of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek lezen
 MORFOLOGIK_RULE_NL_NL | Authenticator | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | Brevo | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
@@ -178,6 +187,7 @@ MORFOLOGIK_RULE_NL_NL | it | Zo pak je het aan in een zin. Kijk eerst wie het do
 MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
+MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | leefte | Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
@@ -236,7 +246,9 @@ MORFOLOGIK_RULE_NL_NL | nk | sla...: kies ng of nk
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | De klank oo blijft samen.
+MORFOLOGIK_RULE_NL_NL | oo | De oo blijft in 1 hokje
 MORFOLOGIK_RULE_NL_NL | oo | De oo blijft in 1 hokje.
+MORFOLOGIK_RULE_NL_NL | oo | De oo in 2 hokjes splitsen
 MORFOLOGIK_RULE_NL_NL | oo | De oo splitsen in twee hokjes.
 MORFOLOGIK_RULE_NL_NL | oo | Hak niet in letters. Hak in klanken. De klank oo blijft samen.
 MORFOLOGIK_RULE_NL_NL | oo | Hak niet in losse letters. Hak in klanken. De oo blijft in één hokje.
@@ -282,6 +294,7 @@ MORFOLOGIK_RULE_NL_NL | veertienhonderddrieënvijftig | De vijftiende eeuw! Veer
 MORFOLOGIK_RULE_NL_NL | veertienhonderddrieënvijftig | Nu jij! In welke eeuw ligt het jaar veertienhonderddrieënvijftig? Denk even na.
 MORFOLOGIK_RULE_NL_NL | verhuiste | verhuiste (kijken naar ik verhuis)
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf niet visen met één s. Schrijf vissen met twee s'en.
+MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee s'en.
 MORFOLOGIK_RULE_NL_NL | you | Bij I, you, we en they komt er geen s bij
 MORFOLOGIK_RULE_NL_NL | you | Do you like pizza?
 MORFOLOGIK_RULE_NL_NL | you | Do you play …?
@@ -297,6 +310,7 @@ MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Als laatste de honderdtallen.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Cijferen maakt grote sommen een stuk eenvoudiger.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je elke grote optelsom uit.
+MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je grote optelsommen uit.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdeen | Let op bij een rond honderdtal. Het jaar zestienhonderd is het laatste jaar van de zestiende eeuw. Pas bij zestienhonderdeen begint de zeventiende eeuw.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Veel mensen kochten er een deeltje van. Zo betaalden ze samen de dure schepen.
@@ -310,18 +324,24 @@ MORFOLOGIK_RULE_NL_NL | √oppervlakte | Bij een vierkant is zijde × zijde = op
 NL_CHECKCASE_ALGEMENE_VOORWAARDEN | Algemene voorwaarden | Privacyverklaring · Algemene voorwaarden
 NL_SIMPLE_REPLACE_CONFIG | config | Nog niet ingesteld (config.js).
 NL_SIMPLE_REPLACE_DT | dt | Bij hij, zij en het komt er een t bij. Dat is stam plus t. De stam is word. Met een t erbij schrijf je dt: hij wordt.
+NL_SIMPLE_REPLACE_DT | dt | Hij, zij, het: stam plus t (dt)
+NL_SIMPLE_REPLACE_DT | dt | Kijk goed naar het onderwerp in de zin. Kijk naar: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
 NL_SIMPLE_REPLACE_DT | dt | Let goed op het onderwerp in de zin. Kijk naar deze zin: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
 NL_SIMPLE_REPLACE_DT | dt | Let op bij een zin als: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
 NL_SIMPLE_REPLACE_DT | dt | Let op deze fout. Schrijf nooit dt als jij achter de persoonsvorm staat.
+NL_SIMPLE_REPLACE_DT | dt | Let op deze veelgemaakte fout. Schrijf nooit dt als jij direct achter het werkwoord staat.
 NL_SIMPLE_REPLACE_EEN_DE | een de | Hoi! Vandaag leer je wat een voedselketen is. In de natuur eet de een de ander op om te overleven.
+NL_SIMPLE_REPLACE_EEN_ÉÉN | een één | Kijk, een munt van één euro. Er staat een één op.
 NL_SIMPLE_REPLACE_GELEERT | geleert | Ik heb geleert.
 NL_SIMPLE_REPLACE_HIJ_VIND | hij vind | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
+NL_SIMPLE_REPLACE_JE_WORD | je word | ... jij morgen twaalf? Schrijf je word of wordt?
 NL_SIMPLE_REPLACE_JE_WORD | je word | ... jij snel boos? Schrijf je word of wordt?
 NL_SIMPLE_REPLACE_JE_WORD | je word | Hoi! Vandaag leer je wanneer je word schrijft, en wanneer wordt.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Leer wanneer je word of wordt schrijft.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! ... jij morgen twaalf? Schrijf je word of wordt?
 NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! Puntje puntje jij morgen elf jaar? Schrijf je word of wordt? Denk even na.
+NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! Puntje puntje puntje jij morgen twaalf? Schrijf je word of wordt? Denk even na.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Puntje puntje puntje jij snel boos? Schrijf je word of wordt? Denk even na.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Weten wanneer je word of wordt schrijft in de tegenwoordige tijd.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,2 vermenigvuldigen.
@@ -335,6 +355,9 @@ NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het b
 NL_SIMPLE_REPLACE_N_VAN | n van | Haal de letters e n van het hele werkwoord af. Gebruik daarna het woord 't kofschip.
 NL_SIMPLE_REPLACE_N_VAN | n van | Onthoud de regel goed. Haal altijd e n van het hele werkwoord af. Kijk naar de laatste letter. Zit die in 't kofschip? Schrijf dan te. Zit die er niet in? Schri
 NL_SIMPLE_REPLACE_NÍET | níet | Dat is het deel dat níet gekleurd is.
+NL_SIMPLE_REPLACE_OP_T | op t | Stam op t of jij erachter: geen extra t
+NL_SIMPLE_REPLACE_OP_T | op t | Stam zit eindigt op t: hij zit.
+NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Een postkoets! Vroeger reden mensen met paard en wagen.
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | De twee betekent twee eenheden: twee.
 NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | Tweeënvijftig! Vijf tientallen en twee eenheden.
@@ -356,6 +379,7 @@ T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is de stam plus t.
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is stam plus t.
 T | t | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 T | t | Bij hij, zij en het: stam plus t
+T | t | Bij hij, zij en jij ervoor: stam plus t
 T | t | Bij hij, zij, het en jij schrijf je stam plus t: hij werkt.
 T | t | Bij hij, zij, het en jij: stam plus t
 T | t | Bij jij komt er meestal ook een t bij. Je schrijft dus: jij wordt.
@@ -373,6 +397,7 @@ T | t | Een hoed. Schrijf je hoed met een d of met een t? Denk even na.
 T | t | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 T | t | Een veelgemaakte fout is schrijven wat je hoort. Aan het eind van geleerd hoor je een t, maar je schrijft een d.
 T | t | Een voltooid deelwoord eindigt op een t of een d
+T | t | Eindigt de stam al op een t? Dan komt er geen tweede t bij. Kijk naar zitten. De stam is zit. Hij zit krijgt geen extra t.
 T | t | Eindigt het op d of t?
 T | t | Eindigt het op een t of een d? Gebruik 't kofschip.
 T | t | Eindigt het op een t of een d? Gebruik weer 't kofschip.
@@ -385,11 +410,13 @@ T | t | Het aantal views van een filmpje is V = 800 × 1,5t, met t in dagen. Hoe
 T | t | Het antwoord is word, zonder t. Jij staat hier achter het werkwoord, dus komt er geen t bij.
 T | t | Het goede antwoord is hij fietst. De stam is fiets. Omdat het om hij gaat, komt er een t bij.
 T | t | Hier zie je een voorbeeld met het werkwoord werken. Bij hij, zij of het schrijf je er een t achter. Hij werkt.
+T | t | Hij fietst! De stam is fiets. Bij hij ervoor komt er een t bij.
 T | t | Hij fietst! De stam is fiets. Bij hij komt er een t bij.
 T | t | Hij vindt: d plus t
 T | t | Hij wordt is stam plus t
 T | t | Hij wordt: stam plus t bij enkelvoud
 T | t | Hij, zij, het of jij ervoor: stam plus t
+T | t | Hij, zij, het: stam plus t (dt)
 T | t | Hond klinkt als een t aan het eind, maar schrijf je met een d.
 T | t | Hoor je een d of t
 T | t | Hoor je een d of t in het lange woord
@@ -397,15 +424,18 @@ T | t | Houdt! De stam is houd. Bij mijn moeder komt er een t bij: houdt.
 T | t | Ik word schrijf je zonder t
 T | t | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je twee t's.
+T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 T | t | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
 T | t | Je leert hoe je het voltooid deelwoord van zwakke werkwoorden op een d of een t schrijft met behulp van 't kofschip.
 T | t | Je wijsvingers doen er twee: links de r en de t, rechts de u en de y.
 T | t | Jij achter het werkwoord geeft geen t
 T | t | Jij achter het werkwoord: geen t
 T | t | Kijk naar de letter vóór -en in het hele werkwoord. Gebruik daarvoor 't kofschip. Daarin zitten de letters t, k, f, s, ch en p.
+T | t | Kijk naar de regel in de keten. Staat jij of je achter het werkwoord? Dan komt er geen t bij: word jij ook groot?
 T | t | Kijk naar de regel voor jij achter het werkwoord. Staat jij achter de persoonsvorm? Dan komt er geen t bij: word jij ook groot?
 T | t | Kijk naar de zin. Hij werkt. De stam is werk. Omdat het onderwerp hij is, komt er een t achter.
 T | t | Let goed op als het woord jij achter het werkwoord staat. Dan komt er geen t achter de stam.
+T | t | Let op! Staan jij of je achter het werkwoord? Dan komt er geen t bij: werk jij thuis? Schrijf dan alleen de stam.
 T | t | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
 T | t | Medeklinkers: t, k, f, s, ch, p.
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord langer.
@@ -421,8 +451,13 @@ T | t | Schrijf je hoed met d of t?
 T | t | Schrijf je hoed met een d of een t?
 T | t | Soms twijfel je of je een d of een t moet schrijven aan het eind van een woord.
 T | t | Staat het woord jij achter het werkwoord? Geen t!
+T | t | Staat jij achter het werkwoord? Dan geen t erbij.
 T | t | Staat jij erachter? Dan geen t erbij.
+T | t | Staat jij vóór het werkwoord? Dan schrijf je ook stam plus t: jij wordt.
+T | t | Staat jij vóór het werkwoord? Stam plus t: jij wordt.
 T | t | Stam en stam plus t
+T | t | Stam op een t
+T | t | Stam op t of jij erachter: geen extra t
 T | t | Stam plus t
 T | t | Stam plus t: hij wordt.
 T | t | Twijfel je over d of t?
@@ -433,6 +468,8 @@ T | t | Zet een t achter de stam.
 T | t | Zit die letter in 't kofschip? Wel: t, niet: d
 T | t | Zo hoor je meteen of het een d of een t moet zijn.
 T | t | d of t aan het eind
+T | t | hij of jij ervoor: stam plus t
+T | t | hij, zij, jij, u: stam plus t
 T | t | hoed met een t
 T | t | houten dus hout met een t
 T | t | je hoort een t, je schrijft: geleerd
@@ -495,11 +532,16 @@ VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke
 VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
 VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 605 seconden | Stel: je komt bij deze opgave op 605 seconden. Welke denkfout heb je dan gemaakt?
+VINDT_IK | Staat | Kijk naar de regel in de keten. Staat jij of je achter het werkwoord? Dan komt er geen t bij: word jij ook groot?
 VINDT_IK | Staat | Kijk naar de regel voor jij achter het werkwoord. Staat jij achter de persoonsvorm? Dan komt er geen t bij: word jij ook groot?
 VINDT_IK | Staat | Let goed op! Staat jij achter het werkwoord? Dan schrijf je geen t. Je schrijft dus: werk jij thuis?
 VINDT_IK | Staat | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
+VINDT_IK | Staat | Onthoud deze drie regels goed. Bij ik schrijf je altijd de stam. Bij hij, zij of het schrijf je stam plus t. Staat jij achter het werkwoord? Schrijf dan alleen 
 VINDT_IK | Staat | Onthoud deze regels goed. Bij ik schrijf je altijd de stam. Bij hij of een ander in het enkelvoud schrijf je stam plus t. Staat jij erachter? Dan schrijf je all
+VINDT_IK | Staat | Staat jij achter het werkwoord? Dan geen t erbij.
 VINDT_IK | Staat | Staat jij erachter? Dan geen t erbij.
+VINDT_IK | Staat | Staat jij vóór het werkwoord? Dan schrijf je ook stam plus t: jij wordt.
+VINDT_IK | Staat | Staat jij vóór het werkwoord? Stam plus t: jij wordt.
 VINDT_IK | Werkt | Werkt jij thuis?
 WORD_ZONDER_IK | word | Bij hij, zij en het komt er een t bij. Dat is stam plus t. De stam is word. Met een t erbij schrijf je dt: hij wordt.
 WORD_ZONDER_IK | word | De stam is word. Bij ik schrijf je de stam: ik word.
@@ -509,6 +551,8 @@ WORD_ZONDER_IK | word | Het werkwoord is worden. De stam is word. Bij ik schrijf
 WORD_ZONDER_IK | word | Het werkwoord is worden. De stam is word. Bij ik schrijf je de stam: ik word.
 WORD_ZONDER_IK | word | word of wordt
 X-EN | verhuiz-en | verhuisde (verhuiz-en: z)
+XXXYJE | , -er | Op -el, -er, -en of -je? Meestal -s.
+XXXYJE | , -er | Op -el, -er, -en of -je? Meestal een -s.
 XXX_DING | OUDE prijs | De nieuwe prijs is een percentage van de OUDE prijs. Bij 20% korting is de nieuwe prijs 80%. Reken via 1% terug naar 100%.
 XXX_DING | OUDE prijs | Je haalde 10% van de nieuwe prijs af. De 10% hoorde bij de OUDE prijs.
 XXX_DING | OUDE prijs | Je nam 15% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.
