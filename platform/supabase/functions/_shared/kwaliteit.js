@@ -130,3 +130,38 @@ export function sjabloonLijst(stats, meldingen, vragen = []) {
   for (const m of meldingen) if (m.kinderen >= ITEM.MELD_KINDEREN) blok.push(m.vc);
   return { blok, sterk, kans: kansLijst(stats) };
 }
+
+// ---------------------------------------------------------------------------
+// Leereffect anoniem meten (rapport grote ronde 22-12, §5). Alleen groepsgetallen per app; een uitkomst pas vanaf
+// LEEREFFECT_MIN verschillende kinderen. Geen namen, geen kind-id in de uitkomst.
+// ---------------------------------------------------------------------------
+export const LEEREFFECT_MIN = 15;
+export const HERHAAL_DAGEN = [2, 7, 14, 30, 60];
+// 5.1 onthouden: goed bij herhalingsmomenten per stap in het schema (h 0-4 = na 2, 7, 14, 30, 60 dagen)
+export const onthoudSql = p => `
+  select (data->>'h')::int as h,
+    count(*) filter (where data->>'goed' in ('true','false'))::int as n,
+    count(*) filter (where data->>'goed' = 'true')::int as g,
+    count(distinct kind_id)::int as kinderen,
+    coalesce(avg((data->>'dg')::numeric) filter (where (data->>'dg') ~ '^[0-9]{1,4}$'), 0)::float as dg
+  from public.leer_events
+  where app = ${p} and data->>'t' = 'item' and data->>'bron' = 'onderhoud' and data->>'h' ~ '^[0-4]$' and tijd > now() - interval '${ITEM.DAGEN} days'
+  group by 1 order by 1`;
+// 5.2 start- en eindmeting met controle binnen het kind: groei op geoefende min groei op niet-geoefende leerdoelen
+export const effectSql = p => `
+  select count(distinct kind_id)::int as kinderen,
+    avg((data->'geoefend'->>'na')::numeric - (data->'geoefend'->>'voor')::numeric)::float as groei_geoefend,
+    avg((data->'niet'->>'na')::numeric - (data->'niet'->>'voor')::numeric)::float as groei_niet
+  from public.leer_events
+  where app = ${p} and data->>'t' = 'metingeffect' and (data->'geoefend'->>'n') ~ '^[1-9][0-9]*$' and (data->'niet'->>'n') ~ '^[1-9][0-9]*$'`;
+export function leereffectRegels(onthoud = [], effect = []) {
+  const uit = [];
+  const rij = onthoud.filter(r => +r.kinderen >= LEEREFFECT_MIN && +r.n > 0);
+  if (rij.length) uit.push('Onthouden bij herhalingsmomenten: ' + rij.map(r => `na ${HERHAAL_DAGEN[+r.h]} dagen ${Math.round(100 * r.g / r.n)}% (${r.kinderen} kinderen)`).join(', ') + '.');
+  const e = effect[0];
+  if (e && +e.kinderen >= LEEREFFECT_MIN && e.groei_geoefend != null && e.groei_niet != null) {
+    const f = x => (x >= 0 ? '+' : '') + Math.round(x);
+    uit.push(`Start- en eindmeting (${e.kinderen} kinderen): geoefende leerdoelen ${f(e.groei_geoefend)} procentpunt, niet geoefende ${f(e.groei_niet)}, verschil ${f(e.groei_geoefend - e.groei_niet)}.`);
+  }
+  return uit;
+}

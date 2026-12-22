@@ -1,6 +1,6 @@
 // Maandrapport twijfelvragen: zelfde SQL en regels als de server, op een echte (nagebootste) database
 import { maakDb } from './testdb.mjs';
-import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst, kansLijst } from '../supabase/functions/_shared/kwaliteit.js';
+import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst, kansLijst, onthoudSql, effectSql, leereffectRegels } from '../supabase/functions/_shared/kwaliteit.js';
 import { maakRapport } from '../kwaliteit/maandrapport.mjs';
 let goed = 0, fout = 0; const ok = (c, t) => { if (c) { goed++; console.log('✓ ' + t); } else { fout++; console.log('✗ ' + t); } };
 const { q } = await maakDb();
@@ -41,5 +41,24 @@ ok(tekst.includes('S5.leestekens\\|mc') && tekst.includes('bijna iedereen fout')
 ok(!tekst.includes('Mila') && !tekst.includes('Sem') && !tekst.includes(k1), 'geen namen of kind-id in het rapport');
 ok(!tekst.includes('## Rekenen'), 'app zonder twijfelgevallen niet in het rapport');
 ok(maakRapport({ taal: { stats: [], meldingen: [] } }, '2026-12').tekst.includes('geen twijfelvragen'), 'lege maand: korte melding');
+// leereffect: onthouden per herhaalstap en start/eindmeting met controle binnen het kind, pas vanaf 15 kinderen
+const kids = [];
+for (let i = 0; i < 16; i++) {   // hooguit 4 kinderen per ouder: elk kind een eigen ouder
+  const o = (await q("insert into auth.users(email) values ($1) returning id", ['ouder' + i + '@x.nl']))[0].id;
+  await q('insert into public.ouders(id) values ($1) on conflict do nothing', [o]);
+  kids.push((await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, $2, 'groep 6') returning id", [o, 'K' + i]))[0].id);
+}
+for (let i = 0; i < 16; i++) {
+  await q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [kids[i], 'rekenen', 'o' + i, JSON.stringify({ t: 'item', bron: 'onderhoud', h: 0, dg: 2, goed: i < 12, sj: 'X|open' })]);
+  await q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [kids[i], 'rekenen', 'e' + i, JSON.stringify({ t: 'metingeffect', niv: 4, dagen: 30, geoefend: { n: 6, voor: 50, na: 75 }, niet: { n: 4, voor: 50, na: 60 } })]);
+}
+await q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [kids[0], 'rekenen', 'o-h1', JSON.stringify({ t: 'item', bron: 'onderhoud', h: 1, goed: true })]);
+const on = await q(onthoudSql("'rekenen'")), ef = await q(effectSql("'rekenen'"));
+const regels = leereffectRegels(on, ef).join(' ');
+ok(regels.includes('na 2 dagen 75% (16 kinderen)') && !regels.includes('na 7 dagen'), 'onthouden na 2 dagen 75%; stap met 1 kind niet getoond');
+ok(regels.includes('geoefende leerdoelen +25 procentpunt, niet geoefende +10, verschil +15'), 'leereffect: groei geoefend min niet geoefend');
+ok(leereffectRegels(on.map(r => ({ ...r, kinderen: 14 })), ef.map(r => ({ ...r, kinderen: 14 }))).length === 0, 'onder 15 kinderen: geen uitkomst');
+const rap = maakRapport({ rekenen: { stats: [], meldingen: [], onthoud: on, effect: ef } }, '2026-12').tekst;
+ok(rap.includes('## Leereffect') && rap.includes('**Rekenen**') && !rap.includes(kids[0]) && !/K1\b/.test(rap), 'leereffect in het maandrapport, zonder kind-id of bijnaam');
 console.log(`\nMaandrapport: ${goed} goed, ${fout} fout.`);
 process.exit(fout ? 1 : 0);
