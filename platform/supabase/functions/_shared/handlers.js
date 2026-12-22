@@ -1719,11 +1719,17 @@ export function klaslijstHandler(deps) {
 // Bezoekersteller op-niveau.nl (Sander 14-12): per dag een teller per pagina en bron, verder niets.
 // Geen cookie, geen IP-adres, geen browsergegevens. De bron is een kanaal uit ?van= of alleen de domeinnaam van de vorige site.
 // ---------------------------------------------------------------------------
-export const TELLER = { KANALEN: ['insta', 'instagram', 'tiktok', 'fb', 'facebook', 'linkedin', 'youtube', 'whatsapp', 'mail', 'google', 'kerst', 'nieuwjaar', 'school', 'flyer', 'app'], MAX_PER_RIJ: 1_000_000, DAGEN_BEWAREN: 400, DAGEN_OVERZICHT: 90 };
+export const TELLER = { KANALEN: ['insta', 'instagram', 'tiktok', 'fb', 'facebook', 'linkedin', 'youtube', 'whatsapp', 'mail', 'google', 'kerst', 'nieuwjaar', 'school', 'flyer', 'app',
+  // Pabo op Niveau (Sander 21-12): kanalen vergelijken, zoals verenigingen, opleidingen, roc's, Facebookgroepen en advertenties
+  'pabo', 'vereniging', 'opleiding', 'roc', 'fbgroep', 'advertentie'], MAX_PER_RIJ: 1_000_000, DAGEN_BEWAREN: 400, DAGEN_OVERZICHT: 90 };
 export function tellerPad(p) {
   let s = String(p || '/').split(/[?#]/)[0].toLowerCase().replace(/\/index\.html$/, '/');
   if (!s.startsWith('/')) s = '/' + s;
-  return /^\/[a-z0-9/._-]{0,80}$/.test(s) ? s : null;
+  if (!/^\/[a-z0-9/._-]{0,80}$/.test(s)) return null;
+  // nooit een code als pad tellen (bv. een licentie- of koppelcode in /pabo/toegang/ab12-cd34): een stukje met letters
+  // én meerdere cijfers telt niet, behalve gewone namen als groep-3, ty6, 2026 of index.html
+  const codeAchtig = seg => /\d.*\d/.test(seg) && /[a-z]/.test(seg) && !/^[a-z]+(-[a-z]+)*-\d{1,4}(\.html)?$/.test(seg);
+  return s.split('/').some(codeAchtig) ? null : s;
 }
 export function tellerBron(b) {
   const s = String(b || '').toLowerCase().trim();
