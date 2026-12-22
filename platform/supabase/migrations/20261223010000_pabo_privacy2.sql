@@ -1,9 +1,8 @@
--- Pabo op Niveau: tweede privacyherstel na de keuring van 22-12-2026 (G1, N4, B10, G6).
--- * Nepstudenten moeilijker maken (G1): een student telt pas mee in het groepsoverzicht als zijn token minstens 7 dagen
---   bestaat (sinds), en per groep komen er hooguit 5 nieuwe tokens per dag bij (zie handlers.js).
--- * De momentopname (N4): vingers bevat nu per student alleen een korte HMAC van de stand, geen scores. Wie stopt, gaat
---   meteen uit vingers. De totalen (data) zijn hooguit 7 dagen oud (berekend); daarna gooit de nacht ze weg en worden
---   ze opnieuw berekend.
+-- Pabo op Niveau: tweede privacyherstel na de keuringen van 22-12-2026 (G1, N4, B10, G6).
+-- * Het groepsoverzicht is klein gebouwd (zie handlers.js): per toets alleen het aantal studenten per kleur, op tientallen,
+--   vanaf 20 studenten, hooguit één keer per week opnieuw berekend. Een student telt pas mee als zijn token minstens
+--   7 dagen bestaat (sinds). De momentopname bewaart geen gegevens per student meer (vingers blijft leeg) en is hooguit
+--   7 dagen oud (berekend); daarna gooit de nacht hem weg.
 -- * Tellers (B10): bijgewerkt per vraag en per band. Na 5 jaar zonder nieuwe antwoorden gaan ze weg.
 alter table prive.pabo_groepstand add column if not exists sinds date not null default current_date;
 alter table prive.pabo_groepoverzicht add column if not exists berekend date not null default current_date;
