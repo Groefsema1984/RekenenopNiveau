@@ -1,0 +1,149 @@
+{
+ "slug": "b6-signaalwoorden",
+ "vak": "lezen",
+ "groep": 6,
+ "titel": "Signaalwoorden",
+ "leerdoel": "Je leert signaalwoorden herkennen en begrijpen hoe ze zinnen met elkaar verbinden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je signaalwoorden. Een signaalwoord laat zien hoe zinnen bij elkaar horen. Het is een soort verkeersbord in de tekst.",
+   "kop": "Signaalwoorden",
+   "tekst": "Signaalwoorden verbinden zinnen met elkaar.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Lees mee. Kijk naar deze zin. Ik wilde buiten spelen, maar het regende. Het woord maar laat een tegenstelling zien.",
+   "kop": "Tegenstelling",
+   "tekst": "Ik wilde buiten spelen, maar het regende.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik wilde buiten spelen, maar het regende.",
+    "markeer": [
+     {
+      "woord": "maar",
+      "soort": "signaal",
+      "label": "tegenstelling"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar nog een signaalwoord. Luuk bleef thuis, want hij was ziek. Het woord want geeft hier een reden aan.",
+   "kop": "Een reden",
+   "tekst": "Luuk bleef thuis, want hij was ziek.",
+   "component": {
+    "type": "woorden",
+    "zin": "Luuk bleef thuis, want hij was ziek.",
+    "markeer": [
+     {
+      "woord": "want",
+      "soort": "signaal",
+      "label": "reden"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Andere woorden geven tijd aan. We deden eerst boodschappen. Daarna kookten we soep. Daarna laat zien wat er later gebeurt.",
+   "kop": "In de tijd",
+   "tekst": "We deden eerst boodschappen. Daarna kookten we soep.",
+   "component": {
+    "type": "woorden",
+    "zin": "We deden eerst boodschappen. Daarna kookten we soep.",
+    "markeer": [
+     {
+      "woord": "Daarna",
+      "soort": "signaal",
+      "label": "tijd"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Signaalwoorden wijzen je de weg in een tekst. Volg steeds deze drie stappen.",
+   "kop": "Stappenplan",
+   "punten": [
+    "Lees de zinnen rustig door",
+    "Zoek het signaalwoord",
+    "Bedenk wat de zinnen verbindt"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Lees de zinnen",
+     "Zoek het signaalwoord",
+     "Bedenk het verband"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is over het signaalwoord heen lezen. Stop bij woorden als maar, want en daarom. Ze vertellen hoe de zinnen bij elkaar horen.",
+   "kop": "Let op het signaalwoord",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Snel over het signaalwoord heen lezen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Stoppen bij woorden als maar, want en daarom.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Kijk naar de zin in beeld. We dekten de tafel. Vervolgens schepte papa de soep op. Wat laat het woord vervolgens zien? Denk even na.",
+   "kop": "Wat laat het woord zien?",
+   "vraag": "Wat laat het woord vervolgens in de tekst zien?",
+   "opties": [
+    "Een volgorde in de tijd",
+    "Een tegenstelling",
+    "Een reden"
+   ],
+   "antwoord": "Een volgorde in de tijd",
+   "antwoord_stem": "Een volgorde in de tijd! Eerst dekten we de tafel. Daarna schepte papa op. Vervolgens geeft dus de volgorde in de tijd aan.",
+   "component": {
+    "type": "woorden",
+    "zin": "We dekten de tafel. Vervolgens schepte papa de soep op.",
+    "markeer": [
+     {
+      "woord": "Vervolgens",
+      "soort": "signaal"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze regels goed. Signaalwoorden zijn verkeersborden in de tekst. Ze laten zien hoe zinnen bij elkaar horen. Stop bij woorden als maar, want en daarom.",
+   "kop": "Onthoud dit goed",
+   "punten": [
+    "Signaalwoorden zijn verkeersborden in de tekst",
+    "Ze laten zien hoe zinnen bij elkaar horen",
+    "Stop bij woorden als maar, want en daarom"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

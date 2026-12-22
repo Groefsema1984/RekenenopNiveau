@@ -3,32 +3,33 @@
  "vak": "engels",
  "groep": 7,
  "titel": "Een s bij hij, zij en het",
+ "leerdoel": "De regel van de s achter het werkwoord in de tegenwoordige tijd bij he, she, it en enkelvoud.",
  "scenes": [
   {
    "id": 1,
    "layout": "titel",
-   "stem": "Hoi! Vandaag leer je wanneer een Engels werkwoord een s krijgt. Het is een handige regel.",
+   "stem": "Hoi! Vandaag leer je wanneer een Engels werkwoord een s krijgt. We kijken naar de gewone tegenwoordige tijd.",
    "kop": "Een s bij hij, zij en het",
-   "tekst": "Ontdek wanneer een werkwoord in het Engels een s krijgt.",
+   "tekst": "Werkwoorden in de tegenwoordige tijd in het Engels.",
    "sfeer": "licht"
   },
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Luister naar deze twee zinnen. Ik speel voetbal. En zij speelt voetbal.",
+   "stem": "Luister naar deze twee zinnen. Ik speel voetbal. Zij speelt voetbal. In het Nederlands hoor je al verschil.",
    "kop": "Twee zinnen",
-   "tekst": "Luister goed naar de twee verschillende vormen.",
+   "tekst": "Ik speel voetbal. Zij speelt voetbal.",
    "sfeer": "licht"
   },
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "In het Engels zeg je: {en:I play football}. En kijk, hier zie je de tweede zin: {en:She plays football}.",
+   "stem": "In het Engels zeg je: {en:I play football}. En hier zie je: {en:She plays football}.",
    "kop": "I play en She plays",
-   "tekst": "Kijk goed naar het eind van het werkwoord.",
+   "tekst": "I play football. She plays football.",
    "component": {
     "type": "woorden",
-    "zin": "She plays football",
+    "zin": "She plays football.",
     "markeer": [
      {
       "woord": "plays",
@@ -42,20 +43,20 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Hoor je het? Bij hij, zij en het krijgt het Engelse werkwoord een s.",
-   "kop": "De regel",
+   "stem": "Hoor je het? Bij hij, zij en het krijgt het Engelse werkwoord een s. Soms schrijf je e s, zoals bij {en:goes}.",
+   "kop": "De regel voor nu",
    "tekst": "Bij he, she en it krijgt het werkwoord een s.",
    "sfeer": "licht"
   },
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Kijk naar een ander voorbeeld. Mijn broer speelt tennis. Hoe schrijf je dat werkwoord? {en:My brother plays tennis}.",
-   "kop": "Nog een voorbeeld",
+   "stem": "Kijk naar dit voorbeeld: mijn broer speelt tennis. Hoe schrijf je dat werkwoord? Hier zie je: {en:My brother plays tennis}.",
+   "kop": "Mijn broer speelt",
    "tekst": "My brother plays tennis.",
    "component": {
     "type": "woorden",
-    "zin": "My brother plays tennis",
+    "zin": "My brother plays tennis.",
     "markeer": [
      {
       "woord": "plays",
@@ -71,27 +72,19 @@
    "layout": "uitleg",
    "stem": "Mijn broer is een hij. Dus komt er een s bij. Bij ik, jij, wij en zij meervoud komt er geen s bij.",
    "kop": "Wanneer wel en niet?",
-   "tekst": "Alleen bij he, she en it komt er een s achter.",
+   "tekst": "Bij he, she, it of één persoon komt er een s achter.",
    "sfeer": "licht"
   },
   {
    "id": 7,
    "layout": "stappen",
-   "stem": "Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.",
+   "stem": "Bovenaan zoek je wie het nu doet. Kun je het vervangen door {en:he}, {en:she} of {en:it}? Onderaan zet je dan een s.",
    "kop": "Stappenplan",
    "punten": [
-    "Zoek het onderwerp in de zin",
-    "Is het he, she of it?",
-    "Schrijf dan een s achter het werkwoord"
+    "Zoek het onderwerp in de zin.",
+    "Kun je het vervangen door he, she of it?",
+    "Zet in de tegenwoordige tijd een s achter het woord."
    ],
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "onderwerp zoeken",
-     "he, she of it?",
-     "s toevoegen"
-    ]
-   },
    "sfeer": "licht"
   },
   {
@@ -99,7 +92,6 @@
    "layout": "vergelijk",
    "stem": "Een veelgemaakte fout is de s vergeten bij hij en zij. Bij hij, zij en het komt er een s achter het werkwoord.",
    "kop": "Veelgemaakte fout",
-   "tekst": "Vergeet de s niet.",
    "links": {
     "kop": "Fout",
     "tekst": "He play tennis.",
@@ -123,18 +115,18 @@
     "is run"
    ],
    "antwoord": "runs",
-   "antwoord_stem": "Goed gedaan! {en:The dog} is een dier, dus {en:it}. Daarom krijgt het werkwoord een s: {en:runs}.",
+   "antwoord_stem": "Goed gedaan! {en:The dog} kun je vervangen door {en:it}. In de tegenwoordige tijd krijgt het werkwoord dan een s: {en:runs}.",
    "sfeer": "licht"
   },
   {
    "id": 10,
    "layout": "samenvatting",
-   "stem": "Onthoud deze regel voortaan goed bij het schrijven en praten.",
-   "kop": "Dit heb je geleerd",
+   "stem": "Goed gewerkt! Onthoud deze regels voor de tegenwoordige tijd in het Engels.",
+   "kop": "Samenvatting",
    "punten": [
-    "Bij he, she en it krijgt het werkwoord een s",
-    "Bij I, you, we en they komt er geen s bij",
-    "Vergeet de s niet bij he, she en it"
+    "Bij he, she, it of één persoon of ding komt een s.",
+    "Bij I, you, we en they verandert het werkwoord niet.",
+    "Soms wordt het -es, zoals bij goes en watches."
    ],
    "sfeer": "licht"
   }

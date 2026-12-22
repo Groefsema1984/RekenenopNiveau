@@ -27,9 +27,9 @@
    "stem": "Zeventien kinderen kiezen de dierentuin. Elf kinderen kiezen het bos. De meeste stemmen winnen.",
    "kop": "De uitslag",
    "punten": [
-    "17 kinderen kiezen de dierentuin.",
-    "11 kinderen kiezen het bos.",
-    "De meeste stemmen winnen."
+    "17 kinderen kiezen de dierentuin",
+    "11 kinderen kiezen het bos",
+    "De meeste stemmen winnen"
    ],
    "sfeer": "licht"
   },
@@ -39,9 +39,9 @@
    "stem": "Dat heet democratie. Iedereen heeft een stem. Samen neem je een besluit.",
    "kop": "Wat betekent democratie?",
    "punten": [
-    "Samen beslissen over een plan.",
-    "Iedereen mag meedoen.",
-    "Iedereen heeft een stem."
+    "Samen beslissen over een plan",
+    "Iedereen mag meedoen",
+    "Iedereen heeft een stem"
    ],
    "component": {
     "type": "keten",
@@ -49,7 +49,8 @@
      "Iedereen stemt",
      "Stemmen tellen",
      "Samen beslissen"
-    ]
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
@@ -68,12 +69,12 @@
    "kop": "Grootste groep beslist alles?",
    "links": {
     "kop": "Fout",
-    "tekst": "De winnaars bepalen alles alleen.",
+    "tekst": "De grootste groep mag alles alleen bepalen.",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "Je luistert ook naar de minderheid.",
+    "tekst": "Je luistert ook naar de kleinere groep.",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -81,27 +82,27 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Nu jij! Zes kinderen willen voetballen. Negen kinderen willen tikkertje. Wat wordt het? Denk even na.",
-   "kop": "Wat kiest de groep?",
-   "vraag": "6 kinderen willen voetballen en 9 willen tikkertje. Wat wordt het?",
+   "stem": "Nu jij! De groep stemt over een spel. Zes stemmen voor voetballen. Negen stemmen voor tikkertje. Wat wint? Denk even na.",
+   "kop": "Stemmen tellen",
+   "vraag": "De groep stemt: 6 stemmen voor voetballen, 9 voor tikkertje. Wat wint?",
    "opties": [
     "Voetballen",
     "Tikkertje",
-    "Allebei tegelijk"
+    "De juf kiest zelf"
    ],
    "antwoord": "Tikkertje",
-   "antwoord_stem": "Het juiste antwoord is tikkertje. Negen is meer dan zes. De meeste stemmen winnen.",
+   "antwoord_stem": "Tikkertje wint! Negen stemmen is meer dan zes stemmen. De meeste stemmen winnen.",
    "sfeer": "licht"
   },
   {
    "id": 8,
    "layout": "samenvatting",
    "stem": "Onthoud deze drie punten goed. In een democratie telt ieders stem. De meeste stemmen bepalen de keuze. Je houdt altijd rekening met elkaar.",
-   "kop": "Samenvatting",
+   "kop": "Dit heb je geleerd",
    "punten": [
-    "Democratie is samen beslissen.",
-    "De meeste stemmen winnen.",
-    "Houd rekening met de verliezers."
+    "Democratie is samen beslissen",
+    "De meeste stemmen winnen",
+    "Houd rekening met de kleinere groep"
    ],
    "sfeer": "licht"
   }

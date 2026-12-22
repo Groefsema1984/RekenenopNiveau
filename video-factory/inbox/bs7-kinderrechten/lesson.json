@@ -1,0 +1,118 @@
+{
+ "slug": "bs7-kinderrechten",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "Kinderrechten",
+ "leerdoel": "Je leert wat kinderrechten zijn, waar ze staan en voor wie ze gelden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over kinderrechten. Ieder kind heeft rechten die je beschermen.",
+   "kop": "Kinderrechten",
+   "tekst": "Afspraken voor ieder kind",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kinderen hebben eigen rechten. Die staan in het Kinderrechtenverdrag van de Verenigde Naties. De afkorting is VN.",
+   "kop": "Het Kinderrechtenverdrag",
+   "tekst": "Kinderen hebben eigen rechten in het Kinderrechtenverdrag van de Verenigde Naties.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "De VN maakte het verdrag in negentienhonderdnegenentachtig. Nederland doet mee sinds negentienhonderdvijfennegentig.",
+   "kop": "Belangrijke jaartallen",
+   "punten": [
+    "1989: De VN maakt het Kinderrechtenverdrag",
+    "1995: Het verdrag geldt ook in Nederland"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Het verdrag geldt voor alle kinderen tot achttien jaar. Bijna alle landen ter wereld doen mee.",
+   "kop": "Voor wie geldt het?",
+   "tekst": "Het verdrag geldt voor ieder kind tot 18 jaar. Bijna alle landen houden zich eraan.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Kinderrechten gaan over bescherming, zorg en meedoen. Elk kind heeft bijvoorbeeld recht op onderwijs en bescherming.",
+   "kop": "Drie belangrijke onderdelen",
+   "punten": [
+    "Bescherming tegen gevaar en geweld",
+    "Zorg, onderwijs en spelen",
+    "Meedoen en gehoord worden"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Ook kunnen spelen en ontspannen hoort bij de rechten. Zo kunnen kinderen gezond opgroeien.",
+   "kop": "Spelen en ontwikkelen",
+   "tekst": "Kinderen hebben recht op rust, ontspanning en tijd om te spelen.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ieder kind heeft het recht om te spelen en te rusten.",
+    "markeer": [
+     {
+      "woord": "spelen en te rusten",
+      "soort": "accent",
+      "label": "ontwikkeling"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat een recht hetzelfde is als een wens. Een nieuwe telefoon is geen kinderrecht. Onderwijs wel.",
+   "kop": "Wens of recht?",
+   "links": {
+    "kop": "Wens (geen recht)",
+    "tekst": "Een nieuwe telefoon",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Kinderrecht",
+    "tekst": "Onderwijs en bescherming",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is een officieel kinderrecht? Denk even na.",
+   "vraag": "Wat is een officieel kinderrecht?",
+   "opties": [
+    "Goede medische zorg krijgen",
+    "Een eigen mobiele telefoon",
+    "Elke dag snoep krijgen"
+   ],
+   "antwoord": "Goede medische zorg krijgen",
+   "antwoord_stem": "Heel goed! Goede medische zorg is een officieel kinderrecht. Elk kind heeft recht op een dokter en medicijnen bij ziekte.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze punten goed. Kinderrechten staan in het VN-verdrag. Ze gelden voor kinderen tot achttien jaar. Ze gaan over bescherming, zorg en meedoen.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Kinderrechten staan in het VN-verdrag.",
+    "Het verdrag geldt voor kinderen tot 18 jaar.",
+    "Kinderrechten gaan over bescherming, zorg en meedoen."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

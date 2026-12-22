@@ -1,0 +1,129 @@
+{
+ "slug": "t7-voltooid-deelwoord",
+ "vak": "taal",
+ "groep": 7,
+ "titel": "Het voltooid deelwoord",
+ "leerdoel": "Je leert hoe je het voltooid deelwoord op een d of t schrijft met behulp van 't kofschip.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het voltooid deelwoord schrijven.",
+   "kop": "Het voltooid deelwoord",
+   "tekst": "Zo schrijf je het voltooid deelwoord.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Ik heb gewerkt. Ik heb gespeeld. Gewerkt en gespeeld zijn voltooide deelwoorden.",
+   "kop": "Het voltooid deelwoord",
+   "tekst": "Ik heb gewerkt. Ik heb gespeeld.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik heb gewerkt. Ik heb gespeeld.",
+    "markeer": [
+     {
+      "woord": "gewerkt.",
+      "soort": "accent",
+      "label": "deelwoord"
+     },
+     {
+      "woord": "gespeeld.",
+      "soort": "accent",
+      "label": "deelwoord"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Eindigt het op een t of een d? Gebruik weer 't kofschip. Kijk naar de letters bovenaan tot onderaan.",
+   "kop": "Gebruik 't kofschip",
+   "tekst": "Kijk naar de medeklinkers in 't kofschip.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Hele werkwoord",
+     "Haal -en eraf",
+     "Check 't kofschip"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Neem het werkwoord werken. De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.",
+   "kop": "Voorbeeld: werken",
+   "tekst": "werk eindigt op k. Die zit in 't kofschip: gewerkt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Neem nu het werkwoord spelen. De stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.",
+   "kop": "Voorbeeld: spelen",
+   "tekst": "speel eindigt op l. Die zit niet in 't kofschip: gespeeld.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk ook naar het werkwoord leren. De stam leer eindigt op een r. Die letter zit niet in 't kofschip. Daarom schrijf je geleerd met een d aan het eind.",
+   "kop": "Voorbeeld: leren",
+   "tekst": "leer eindigt op r. Die zit niet in 't kofschip: geleerd.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is schrijven wat je hoort. Aan het eind van geleerd hoor je een t, maar je schrijft een d.",
+   "kop": "Schrijf niet wat je hoort",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Ik heb geleert.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Ik heb geleerd.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Ik heb veel puntje puntje puntje. Het werkwoord is praten. Eindigt het op een t of een d? Denk even na.",
+   "vraag": "Ik heb veel ... (praten)",
+   "opties": [
+    "gepraat",
+    "gepraad"
+   ],
+   "antwoord": "gepraat",
+   "antwoord_stem": "Gepraat, met een t! De stam van praten eindigt op een t. Die letter zit in 't kofschip.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik heb veel ...",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Dit moet je goed onthouden over het voltooid deelwoord. Zo maak je nooit meer een fout.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Kijk naar de letter vóór -en",
+    "Zit de letter in 't kofschip? Kies een t",
+    "Zit de letter er niet in? Kies een d"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

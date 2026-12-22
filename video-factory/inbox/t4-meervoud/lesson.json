@@ -1,0 +1,127 @@
+{
+ "slug": "t4-meervoud",
+ "vak": "taal",
+ "groep": 4,
+ "titel": "Eén en meer: het meervoud",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het meervoud.",
+   "kop": "Het meervoud",
+   "tekst": "Eén en meer.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Eén boek. Twee boeken. Zijn er meer? Dan zet je er vaak en achter.",
+   "kop": "Meervoud met en",
+   "tekst": "Eén boek. Twee boeken. Vaak komt er en achter.",
+   "component": {
+    "type": "woorden",
+    "zin": "één boek, twee boeken",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Soms zet je een s erachter. Eén lepel, twee lepels.",
+   "kop": "Meervoud met s",
+   "tekst": "Eén lepel, twee lepels.",
+   "component": {
+    "type": "woorden",
+    "zin": "één lepel, twee lepels",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Eén meisje, twee meisjes. Woorden op je krijgen een s.",
+   "kop": "Woorden op je",
+   "tekst": "Eén meisje, twee meisjes.",
+   "component": {
+    "type": "woorden",
+    "zin": "één meisje, twee meisjes",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar de stappen bovenaan. Hoor je een doffe e? Met l, r of n? Dan komt er meestal een s.",
+   "kop": "Lange woorden",
+   "tekst": "Hoor je een doffe e met l, r of n? Dan meestal een s.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Lang woord",
+     "Doffe e met l, r of n",
+     "Meestal een s"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar de zin. Eén appel. Twee appels. Appel eindigt op el. Bij twee appels komt een s.",
+   "kop": "Eén appel, twee appels",
+   "tekst": "Eén appel, twee appels.",
+   "component": {
+    "type": "woorden",
+    "zin": "één appel, twee appels",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let goed op het meervoud. Zeg nooit twee lepelen. Het is twee lepels met een s.",
+   "kop": "Lepels of lepelen?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "twee lepelen",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "twee lepels",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Eén vork. Twee puntje puntje puntje? Denk even na.",
+   "vraag": "Eén vork. Twee ...?",
+   "opties": [
+    "vorken",
+    "vorks"
+   ],
+   "antwoord": "vorken",
+   "antwoord_stem": "Vorken! Vorks is fout. Bij vork komt er en achter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Zijn er meer? Dan is het meervoud. Veel woorden krijgen en. Lange woorden op el krijgen vaak s.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Zijn er meer? Dat is meervoud.",
+    "Veel woorden krijgen en.",
+    "Lange woorden op el, er, en krijgen vaak s."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

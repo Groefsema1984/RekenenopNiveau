@@ -1,0 +1,156 @@
+{
+ "slug": "e8-past-ed",
+ "vak": "engels",
+ "groep": 8,
+ "titel": "De Engelse verleden tijd",
+ "leerdoel": "De regelmatige verleden tijd met -ed vormen en onregelmatige werkwoorden herkennen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de Engelse verleden tijd.",
+   "kop": "De Engelse verleden tijd",
+   "tekst": "Past simple: praten over vroeger",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Vandaag speel ik. Gisteren speelde ik. In het Engels klinkt dat zo: {en:Today I play}. En: {en:Yesterday I played}.",
+   "kop": "Today en yesterday",
+   "tekst": "Today I play. Yesterday I played.",
+   "component": {
+    "type": "woorden",
+    "zin": "Today I play. Yesterday I played.",
+    "markeer": [
+     {
+      "woord": "played",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Bij veel werkwoorden zet je de letters e en d achter het werkwoord. Kijk naar {en:play}. Dat wordt {en:played}.",
+   "kop": "Meestal +ed",
+   "punten": [
+    "Neem het werkwoord.",
+    "Zet er meestal -ed achter.",
+    "Voorbeeld: play wordt played."
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "play",
+     "+ ed",
+     "played"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Eindigt het werkwoord al op een e? Dan zet je er alleen een d achter. Kijk naar {en:bake}. Dat wordt {en:baked}.",
+   "kop": "Eindigt het op een e?",
+   "punten": [
+    "Eindigt het werkwoord op -e?",
+    "Zet er alleen een d achter.",
+    "bake wordt baked."
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "bake",
+     "+ d",
+     "baked"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Soms verandert de spelling. Staat er een medeklinker voor een y? Dan wordt het {en:ied}. Zoals bij {en:cry} en {en:cried}.",
+   "kop": "Medeklinker met een y",
+   "punten": [
+    "Medeklinker vóór de y: y wordt -ied.",
+    "Voorbeeld: cry wordt cried.",
+    "Bij klinker + y blijft het gewoon: played."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Heeft een kort werkwoord één korte klinker en één medeklinker? Dan verdubbel je de laatste letter. Zoals {en:stop} en {en:stopped}.",
+   "kop": "Medeklinker verdubbelen",
+   "punten": [
+    "Korte klank plus één medeklinker.",
+    "Verdubbel de laatste letter.",
+    "stop wordt stopped."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is een enkele medeklinker laten staan bij {en:stop}. Schrijf dubbel p.",
+   "kop": "Let op de verdubbeling",
+   "links": {
+    "kop": "Fout",
+    "tekst": "stoped",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "stopped",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "stappen",
+   "stem": "Let op: sommige werkwoorden zijn onregelmatig. Deze werkwoorden krijgen geen e en d. Ze hebben een eigen vorm. Die moet je uit je hoofd leren.",
+   "kop": "Onregelmatige werkwoorden",
+   "punten": [
+    "Deze werkwoorden krijgen geen -ed.",
+    "go wordt went.",
+    "see wordt saw en buy wordt bought."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Nu jij! Gisteren liep ik naar school. Hoe zeg je dat in het Engels? Denk even na.",
+   "vraag": "Gisteren liep ik naar school.",
+   "opties": [
+    "Yesterday I walked to school.",
+    "Yesterday I walk to school.",
+    "Yesterday I walkt to school."
+   ],
+   "antwoord": "Yesterday I walked to school.",
+   "antwoord_stem": "Goed gekozen! Het is: {en:Yesterday I walked to school.} Achter {en:walk} komt e en d.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Goed gewerkt! Bij de meeste werkwoorden zet je e en d erachter. Let op speciale spellingsregels. Onregelmatige werkwoorden moet je goed onthouden.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Meestal werkwoord + ed.",
+    "Let op spelling: baked, cried en stopped.",
+    "Onregelmatige werkwoorden uit je hoofd leren."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
