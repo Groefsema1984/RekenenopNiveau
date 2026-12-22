@@ -228,7 +228,7 @@ if(/^#gsm=/.test(location.hash)){
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Rekenen op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
 const DATA_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbx06Umt0TrpcQwBXHowIVxfGkeiEKwwZllbfVOJIyvAt5Qq10VjExg_-dSz9HYf89rd/exec";            // URL van de Google Apps Script web-app (leeg = testmodus, alleen op dit apparaat)
-const BOUW = '390c3ed2e9';
+const BOUW = '66476c9af1';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -707,10 +707,11 @@ const FIG = {
   },
   // balk (3D) l×b×h
   doos(l,b,h,ll,lb,lh){
-    const d=40,w=220,hh=110,x=40,y=60;
+    // maten in verhouding (figuurkeuring 22-12: 60 cm hoog stond lager dan 30 cm lang); labels met ruimte links, zodat "0,8 m" heel blijft
+    const sc=Math.min(220/(l||1),150/(h||1)); const w=Math.max(70,Math.min(220,(l||1)*sc)),hh=Math.max(50,Math.min(150,(h||1)*sc)),d=Math.max(18,Math.min(50,(b||1)*sc*.45)),x=100,y=d+20;
     let o=`<path d="M${x} ${y} h${w} v${hh} h-${w} Z" class="vlak a"/><path d="M${x} ${y} l${d} -${d} h${w} l-${d} ${d} Z" class="vlak b"/><path d="M${x+w} ${y} l${d} -${d} v${hh} l-${d} ${d} Z" class="vlak c"/>`;
     o+=FIG.t(x+w/2,y+hh+26,ll)+FIG.t(x+w+d/2+12,y+hh-6,lb,{a:'start'})+FIG.t(x-10,y+hh/2+6,lh,{a:'end'});
-    return FIG.wrap(o,360,y+hh+40);
+    return FIG.wrap(o,x+w+d+110,y+hh+40);
   },
   // lijngrafiek: series [{punten:[[x,y]...],naam,k}], as {xmax,ymax,xs,ys,xl,yl}
   grafiek(series,as){
@@ -721,7 +722,7 @@ const FIG = {
     o+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" class="ax"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" class="ax"/>`;
     o+=FIG.t((L+W-R)/2,H-8,as.xl||'',{fs:15})+`<text x="14" y="${(T+H-B)/2}" transform="rotate(-90 14 ${(T+H-B)/2})" text-anchor="middle" font-size="15">${esc(as.yl||'')}</text>`;
     series.forEach((s,i)=>{ o+=`<polyline points="${s.punten.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" class="serie s${i}" fill="none"/>`+s.punten.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" class="pt s${i}"/>`).join('') });
-    if(series.length>1) o+=series.map((s,i)=>`<rect x="${L+10+i*150}" y="${T+4}" width="14" height="14" class="leg s${i}"/>`+FIG.t(L+30+i*150,T+16,s.naam,{a:'start',fs:14})).join('');
+    if(series.length>1) o+=series.map((s,i)=>`<rect x="${L+10+i*240}" y="${T+4}" width="14" height="14" class="leg s${i}"/>`+FIG.t(L+30+i*240,T+16,s.naam,{a:'start',fs:14})).join('');
     return FIG.wrap(o,W,H);
   },
   staaf(labels,waarden,as){
@@ -751,9 +752,9 @@ const FIG = {
     return FIG.wrap(o,W,134);
   },
   meetlat(cm,label){
-    const w=Math.min(500,cm*40); let o=`<line x1="20" y1="30" x2="${20+w}" y2="30" class="dik"/>`;
-    for(let i=0;i<=cm;i++) o+=`<line x1="${20+i*w/cm}" y1="22" x2="${20+i*w/cm}" y2="38" class="lijn"/>`;
-    return FIG.wrap(o+FIG.t(20+w/2,62,label),Math.max(260,w+40),74);
+    const w=Math.min(500,cm*40), W=Math.max(260,w+40), x0=(W-w)/2; let o=`<line x1="${x0}" y1="30" x2="${x0+w}" y2="30" class="dik"/>`; // label in het midden, niet afgesneden (figuurkeuring 22-12)
+    for(let i=0;i<=cm;i++) o+=`<line x1="${x0+i*w/cm}" y1="22" x2="${x0+i*w/cm}" y2="38" class="lijn"/>`;
+    return FIG.wrap(o+FIG.t(W/2,62,label),W,74);
   }
 };
 // verhoudingstabel als html-tabel; cellen met null worden een invulvak (data-i volgnummer)
@@ -927,8 +928,11 @@ function invoerVak(id,e,extra='',neg=false,breukIn=false){
 }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
-function itemHtml(it){
-  const ld=LD[it.ld]; let h=''; const neg=ld.sub==='negatief'||!!ld.negatief; const breukIn=x=>ld.sub==='breuken'&&typeof x==='number'&&!Number.isInteger(x)&&!ld.dec2;
+// enkelvoud bij 1: "1 graad", "1 stuk", "er zit er al 1 in" (figuurkeuring 22-12)
+const enkelvoud = h => h.replace(/(^|[^\d.,])([−-]?1) graden\b/g,'$1$2 graad').replace(/(^|[^\d.,])1 stukken\b/g,(m,p)=>p+'1 stuk').replace(/zitten er al 1 in\b/g,'zit er al 1 in');
+function itemHtml(it){ return enkelvoud(itemHtml0(it)) }
+function itemHtml0(it){
+  const ld=LD[it.ld]; let h=''; const neg=ld.sub==='negatief'||!!ld.negatief; const breukIn=x=>ld.sub==='breuken'&&typeof x==='number'&&!Number.isInteger(x)&&!ld.dec2&&!ld.geenBreuk;
   const vraag=`<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}`;
   switch(it.vorm){
     case 'open':
@@ -1738,7 +1742,15 @@ FIG.klok=(u,m)=>{ const c=90,R=78; let o=`<circle cx="${c}" cy="${c}" r="${R}" c
   for(let i=1;i<=12;i++){ const a=i*30*Math.PI/180; o+=FIG.t(c+56*Math.sin(a),c-56*Math.cos(a)+5,String(i),{fs:15}) }
   for(let i=0;i<60;i++){ const a=i*6*Math.PI/180, r1=i%5?74:68; o+=`<line x1="${c+r1*Math.sin(a)}" y1="${c-r1*Math.cos(a)}" x2="${c+R*Math.sin(a)}" y2="${c-R*Math.cos(a)}" class="ax" stroke-width="${i%5?1:2}"/>` }
   const am=m*6*Math.PI/180, au=((u%12)*30+m/2)*Math.PI/180;
-  o+=`<line x1="${c}" y1="${c}" x2="${c+40*Math.sin(au)}" y2="${c-40*Math.cos(au)}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${c+60*Math.sin(am)}" y2="${c-60*Math.cos(am)}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="5" fill="var(--ink)"/>`;
+  o+=`<line x1="${c}" y1="${c}" x2="${c+30*Math.sin(au)}" y2="${c-30*Math.cos(au)}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${c+44*Math.sin(am)}" y2="${c-44*Math.cos(am)}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="5" fill="var(--ink)"/>`; // wijzers korter dan de cijfers (figuurkeuring 22-12)
+  return FIG.wrap(o,180,180,'style="max-width:220px"') };
+// draaiende grote wijzer: gestippeld waar hij begint (op de 12), oranje waar hij eindigt, met een boogje; geen uurwijzer (figuurkeuring 22-12: leek 12:05)
+FIG.klokdraai=k=>{ const c=90,R=78; let o=`<circle cx="${c}" cy="${c}" r="${R}" class="vlak leeg" style="fill:var(--kaart)"/>`;
+  for(let i=1;i<=12;i++){ const a=i*30*Math.PI/180; o+=FIG.t(c+56*Math.sin(a),c-56*Math.cos(a)+5,String(i),{fs:15}) }
+  for(let i=0;i<60;i++){ const a=i*6*Math.PI/180, r1=i%5?74:68; o+=`<line x1="${c+r1*Math.sin(a)}" y1="${c-r1*Math.cos(a)}" x2="${c+R*Math.sin(a)}" y2="${c-R*Math.cos(a)}" class="ax" stroke-width="${i%5?1:2}"/>` }
+  const ae=k*30*Math.PI/180, rb=24;
+  o+=`<path d="M${c} ${c-rb} A${rb} ${rb} 0 ${k>6?1:0} 1 ${c+rb*Math.sin(ae)} ${c-rb*Math.cos(ae)}" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+  o+=`<line x1="${c}" y1="${c}" x2="${c}" y2="${c-44}" stroke="var(--acc)" stroke-width="4" stroke-dasharray="5 4" stroke-linecap="round" opacity=".6"/><line x1="${c}" y1="${c}" x2="${c+44*Math.sin(ae)}" y2="${c-44*Math.cos(ae)}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="5" fill="var(--ink)"/>`;
   return FIG.wrap(o,180,180,'style="max-width:220px"') };
 // munten en briefjes (bedragen in euro)
 FIG.munten=lijst=>{ let x=16,o=''; lijst.forEach(w=>{ if(w>=5){ o+=`<rect x="${x}" y="14" width="78" height="44" rx="5" class="vlak b"/>`+FIG.t(x+39,43,'€ '+w,{c:'op',fs:17}); x+=88 } else { o+=`<circle cx="${x+24}" cy="36" r="24" class="vlak a"/>`+FIG.t(x+24,42,w<1?Math.round(w*100)+' ct':'€ '+w,{c:'op',fs:w<1?13:15}); x+=56 } });
@@ -1999,8 +2011,8 @@ L({id:'G03.breuk',niv:3,dom:'G',sub:'breuken',naam:'Breuken: de helft, een kwart
   gen(r){ const [t,n]=r.pick([[1,2],[1,4],[3,4],[1,3],[2,3],[1,5],[2,5],[1,8],[3,8]]); return {t,n} },
   vraag:v=>`Welk deel van de strook is gekleurd?`,
   fig:v=>FIG.strook(v.t,v.n),
-  opties:v=>{ const goed=`${v.t}/${v.n}`; const f=[[`${v.t}/${v.n-v.t}`,'Je vergeleek gekleurd met niet-gekleurd. De noemer is het aantal stukken in totaal.'],[`${v.n-v.t}/${v.n}`,'Dat is het deel dat níet gekleurd is.'],[`${v.n}/${v.t}`,'Teller en noemer zijn omgedraaid.'],[`1/${v.n}`,'Er zijn meer stukken gekleurd.']];
-    const u=[]; f.forEach(x=>{ if(x[0]!==goed&&!u.some(y=>y[0]===x[0])) u.push(x) }); return [[goed,true]].concat(u.slice(0,3).map(x=>[x[0],false,x[1]])) },
+  opties:v=>{ const goed=`${v.t}/${v.n}`; const f=[[`${v.t}/${v.n-v.t}`,'Je vergeleek gekleurd met niet-gekleurd. De noemer is het aantal stukken in totaal.'],[`${v.n-v.t}/${v.n}`,'Dat is het deel dat níet gekleurd is.'],[`${v.n}/${v.t}`,'Teller en noemer zijn omgedraaid.'],[`1/${v.n}`,'Er zijn meer stukken gekleurd.'],[`${v.t+1}/${v.n}`,'Tel de gekleurde stukken nog eens.'],[`${v.t}/${v.n+1}`,'Tel alle stukken nog eens.']];
+    const u=[]; f.forEach(x=>{ if(x[0]!==goed&&!/\/1$/.test(x[0])&&!u.some(y=>y[0]===x[0])) u.push(x) }); /* geen noemer 1: de stem las die als deling en de goede als breuk (figuurkeuring 22-12) */ return [[goed,true]].concat(u.slice(0,3).map(x=>[x[0],false,x[1]])) },
   anders:v=>`Tel eerst alle stukken: ${v.n}. Dat komt onder de streep. Tel dan de gekleurde stukken: ${v.t}. Dat komt boven de streep.`
 });
 L({id:'V03.tabel',niv:3,dom:'V',sub:'vtabel',naam:'Verhoudingstabel: hoeveel voor zoveel?',
@@ -2025,7 +2037,7 @@ L({id:'V03.recept',niv:3,dom:'V',sub:'vtabel',naam:'Een recept voor meer kindere
 });
 L({id:'M03.omtrek',niv:3,dom:'M',sub:'oppervlak',naam:'Omtrek en oppervlakte in hokjes',
   uitleg:'Omtrek: hoe lang is de rand eromheen? Oppervlakte: hoeveel hokjes passen erin?',
-  gen(r){ return {b:r.int(2,8),h:r.int(2,6),t:r.pick(['omtrek','opp']),d:r.pick(['moestuintje','zandbak','vloerkleed','zwembadje'])} },
+  gen(r){ let b=r.int(2,8),h=r.int(2,6); if(h>b) [b,h]=[h,b]; return {b,h,t:r.pick(['omtrek','opp']),d:r.pick(['moestuintje','zandbak','vloerkleed','zwembadje'])} },
   vraag:v=>{ const L=v.d==='zandbak'?'De':'Het'; return v.t==='omtrek'?`${L} ${v.d} is ${v.b} hokjes lang en ${v.h} hokjes breed. Elk hokje is 1 meter. Hoeveel meter hek moet er rondom?`:`${L} ${v.d} is ${v.b} hokjes lang en ${v.h} hokjes breed. Hoeveel hokjes is ${L.toLowerCase()} ${v.d} groot?` },
   fig:v=>FIG.hokjes(v.b,v.h),
   antw:v=>v.t==='omtrek'?2*(v.b+v.h):v.b*v.h, eenheid:v=>v.t==='omtrek'?'m':'hokjes',
@@ -2123,7 +2135,7 @@ L({id:'M04.eenheden',niv:4,dom:'M',sub:'eenheden',naam:'Meter, centimeter, kilo 
 });
 L({id:'M04.opp',niv:4,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een rechthoek in m²',
   uitleg:'Oppervlakte = lengte × breedte. Een vierkant van 1 meter bij 1 meter is 1 m².',
-  gen(r){ return {l:r.int(3,12),b:r.int(2,8),d:r.pick(['de slaapkamer','het grasveld van de speeltuin','de moestuin','het podium'])} },
+  gen(r){ let l=r.int(3,12),b=r.int(2,8); if(b>l) [l,b]=[b,l]; return {l,b,d:r.pick(['de slaapkamer','het grasveld van de speeltuin','de moestuin','het podium'])} },
   vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} is ${v.l} meter lang. De breedte is ${v.b} meter. Hoeveel m² is dat?`,
   fig:v=>FIG.hokjes(v.l,v.b),
   antw:v=>v.l*v.b, eenheid:m2,
@@ -2553,7 +2565,7 @@ L({id:'M05.draaien',niv:5,dom:'M',sub:'meetkunde',naam:'Graden: draaien met de k
   uitleg:'Een heel rondje is 360°. De klok heeft 12 uren, dus elke uurstap van de grote wijzer is 360 : 12 = 30°. Een kwartslag is 90°.',
   gen(r){ return {k:r.pick([1,2,3,4,5,6,8,9]),t:r.pick(['grote wijzer','draaimolen'])} },
   vraag:v=>v.t==='grote wijzer'?`De grote wijzer van een klok draait van de 12 naar de ${v.k*1}. Hoeveel graden is dat?`:`Een draaimolen heeft 12 paardjes op gelijke afstand. Hij draait ${v.k} paardjes verder. Hoeveel graden is dat?`,
-  fig:v=>v.t==='grote wijzer'?FIG.klok(0,v.k*5):'',
+  fig:v=>v.t==='grote wijzer'?FIG.klokdraai(v.k):'',
   antw:v=>v.k*30, eenheid:'graden',
   stappen:v=>[st(`360 : 12 = 30 graden per stap`,30),st(`${v.k} × 30 = ${v.k*30}`,v.k*30)],
   fouten:v=>zonderGelijk(v.k*30,[[v.k*5,'Je nam 5 per stap, zoals de minuten op een klok. Bij 12 paardjes is één stap 30 graden.'],[v.k*60,'Je nam 60 per stap. Een rondje is 360°, dat zijn 12 stappen van 30°.'],[v.k*36,'Je deelde 360 door 10. Er zijn 12 stappen.']]),
@@ -2763,8 +2775,8 @@ L({id:'V12.nettoverandering',niv:12,dom:'V',sub:'pverandering',naam:'Eerst omhoo
 });
 L({id:'B12.gemverandering',niv:12,dom:'B',sub:'grafieken',naam:'Gemiddelde verandering uit een grafiek',rm:true,verwar:['B7.gemtoename'],
   uitleg:'Gemiddelde verandering op een interval = (eindwaarde − beginwaarde) : (eindtijd − begintijd). Lees beide punten precies af, let op de eenheden op de assen.',
-  gen(r){ const k=r.pick([2,3,4,5]); let y; do{ y=[r.int(2,6)*10]; for(let i=1;i<=6;i++) y.push(y[i-1]+r.int(-1,4)*10) }while(Math.max(...y)>200||Math.min(...y)<10); let i,j; do{ i=r.int(0,3); j=r.int(i+2,6) }while(y[j]===y[i]); return {k,y,i,j,c:r.pick([['Hoogte van een zonnebloem','dag','cm'],['Aantal downloads van een app','week','× 1000'],['Waterstand in een stuwmeer','uur','cm']])} },
-  vraag:v=>`De grafiek toont: ${v.c[0].toLowerCase()} (${v.c[2]}). Bereken de gemiddelde verandering per ${v.c[1]} tussen ${v.c[1]} ${v.i*v.k} en ${v.c[1]} ${v.j*v.k}. Rond af op 2 decimalen.`,
+  gen(r){ const k=r.pick([2,3,4,5]); let y; do{ y=[r.int(2,6)*10]; for(let i=1;i<=6;i++) y.push(y[i-1]+r.int(-1,4)*10) }while(Math.max(...y)>200||Math.min(...y)<10); let i,j; do{ i=r.int(0,3); j=r.int(i+2,6) }while(y[j]===y[i]); return {k,y,i,j,c:r.pick([['Hoogte van een zonnebloem','dag','cm'],['Aantal downloads van een app','week','× 1000',' Geef je antwoord in duizenden downloads.'],['Waterstand in een stuwmeer','uur','cm']])} },
+  vraag:v=>`De grafiek toont: ${v.c[0].toLowerCase()} (${v.c[2]}). Bereken de gemiddelde verandering per ${v.c[1]} tussen ${v.c[1]} ${v.i*v.k} en ${v.c[1]} ${v.j*v.k}. Rond af op 2 decimalen.${v.c[3]||''}`,
   fig:v=>FIG.grafiek([{punten:v.y.map((y,t)=>[t*v.k,y])}],{xmin:0,xmax:6*v.k,xs:v.k,ymin:0,ymax:Math.ceil((Math.max(...v.y)+10)/20)*20,ys:Math.max(...v.y)>90?20:10,xl:v.c[1],yl:v.c[2]}),
   negatief:true,
   antw:v=>rondaf((v.y[v.j]-v.y[v.i])/((v.j-v.i)*v.k),2),
@@ -2958,7 +2970,7 @@ L({id:'G01.eraf10',niv:1,dom:'G',sub:'bewerkingen',naam:'Erafsommen tot 10 met p
   uitleg:'Bij een erafsom gaat er iets af. Streep weg wat eraf gaat. Tel wat er overblijft.',
   gen(r){ const a=r.int(3,10), b=r.int(1,a-1); const [e,m,i]=r.pick(DINGEN); return {a,b,e,m,i} },
   beeld:v=>FIG.rij(v.a,v.i,v.b),
-  beeldVraag:v=>`Er waren ${v.a} ${v.m}. De doorgestreepte ${v.m} zijn weg. Hoeveel ${v.m} zijn er over?`,
+  beeldVraag:v=>`Er waren ${v.a} ${v.m}. ${v.b===1?`De doorgestreepte ${v.e} is weg.`:`De doorgestreepte ${v.m} zijn weg.`} Hoeveel ${v.m} zijn er over?`,
   vraag:v=>`${v.a} − ${v.b} = ?`,
   antw:v=>v.a-v.b,
   stappen:v=>[st(`Begin bij ${v.a}`,v.a),st(`Tel ${v.b} terug: ${Array.from({length:v.b},(_,i)=>v.a-i-1).join(', ')}`,v.a-v.b)],
@@ -3153,7 +3165,7 @@ L({id:'G00.meer',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Meer of minder
   vraag:v=>`Zijn er ${v.w} ${v.a[1]} of ${v.w} ${v.b[1]}?`,
   fig:v=>FIG.rij(v.x,v.a[2])+FIG.rij(v.y,v.b[2]),
   opties:v=>{ const meerA=v.x>v.y, goedA=v.w==='meer'?meerA:!meerA; return [[`${v.w[0].toUpperCase()+v.w.slice(1)} ${v.a[1]}`,goedA,goedA?'':`Tel ze allebei. Er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`],[`${v.w[0].toUpperCase()+v.w.slice(1)} ${v.b[1]}`,!goedA,!goedA?'':`Tel ze allebei. Er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`],['Evenveel',false,`Het is niet evenveel: er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`]] },
-  anders:v=>`Tel de ${v.a[1]}: ${v.x}. Tel de ${v.b[1]}: ${v.y}. Welk getal is groter? Daar zijn er meer.`
+  anders:v=>`Tel de ${v.a[1]}: ${v.x}. Tel de ${v.b[1]}: ${v.y}. ${v.w==='meer'?'Welk getal is groter? Daar zijn er meer.':'Welk getal is kleiner? Daar zijn er minder.'}`
 });
 L({id:'G00.erna',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Welk getal komt erna of ervoor? (tot 10)',verwar:['G00.hoeveel'],
   uitleg:'Tel hardop vanaf 1. Het getal erna is één meer. Het getal ervoor is één minder.',
@@ -4548,9 +4560,9 @@ L({id:'X7.afbetalen',niv:11,dom:'V',sub:'procent',naam:'Toetsopgave: contant of 
 // ---------- Grafiek met twee lijnen: N7 ----------
 L({id:'X7.tweelijnen',niv:11,dom:'B',sub:'grafieken',naam:'Toetsopgave: twee grafieken vergelijken',ctx:true,verwar:['B3.tweelijnen','B6.snijpunt'],
   uitleg:'Bij twee lijnen in één grafiek: lees bij dezelfde waarde op de horizontale as beide lijnen af en vergelijk. Het snijpunt is waar ze even groot zijn.',
-  gen(r){ const a1=r.pick([0,10,20]),b1=r.pick([4,5,6]),a2=r.pick([40,50,60]),b2=r.pick([1,2]); const x0=(a2-a1)/(b1-b2); return Number.isInteger(x0)&&x0<=20&&x0>0?{a1,b1,a2,b2,x0,c:r.pick([['Klimhal Boulder','Klimhal Vertical'],['Zwembad De Wiel','Sportfondsenbad']])}:{a1:0,b1:5,a2:40,b2:3,x0:20,c:['Klimhal Boulder','Klimhal Vertical']} },
+  gen(r){ let a1,b1,a2,b2,x0,n=0; do{ a1=r.pick([0,10,20]);b1=r.pick([4,5,6]);a2=r.pick([40,50,60]);b2=r.pick([1,2]);x0=(a2-a1)/(b1-b2) }while(!(Number.isInteger(x0)&&x0<=20&&x0>0)&&++n<200); return {a1,b1,a2,b2,x0,c:r.pick([['Klimhal Boulder','Klimhal De Wand'],['Zwembad De Wiel','Sportfondsenbad']])} }, // altijd een nieuwe combinatie, geen vaste terugval (figuurkeuring 22-12: dubbel item)
   vraag:v=>`De kosten van een jaar sporten bij twee aanbieders (lijn A: ${v.c[0]}, lijn B: ${v.c[1]}). A rekent € ${v.b1} per bezoek${v.a1?` plus ${eur(v.a1)} inschrijfgeld`:''}, B rekent ${eur(v.a2)} lidmaatschap plus € ${v.b2} per bezoek. Vanaf hoeveel bezoeken is B goedkoper dan A?`,
-  fig:v=>FIG.grafiek([{punten:[[0,v.a1],[30,v.a1+30*v.b1]],k:'a',label:'A'},{punten:[[0,v.a2],[30,v.a2+30*v.b2]],k:'b',label:'B'}],{xmax:30,xs:5,ymax:Math.ceil((v.a1+30*v.b1)/50)*50,ys:25,xl:'aantal bezoeken',yl:'kosten (€)'}),
+  fig:v=>FIG.grafiek([{punten:[[0,v.a1],[30,v.a1+30*v.b1]],k:'a',naam:'A: '+v.c[0]},{punten:[[0,v.a2],[30,v.a2+30*v.b2]],k:'b',naam:'B: '+v.c[1]}],{xmax:30,xs:5,ymax:Math.ceil((v.a1+30*v.b1)/50)*50,ys:25,xl:'aantal bezoeken',yl:'kosten (€)'}),
   antw:v=>v.x0+1, eenheid:'bezoeken',
   stappen:v=>[st(`Even duur: ${v.a1} + ${v.b1}x = ${v.a2} + ${v.b2}x`),st(`Verschil per bezoek ${v.b1-v.b2}, verschil vast ${v.a2-v.a1}: ${v.a2-v.a1} : ${v.b1-v.b2} = ${v.x0}`,v.x0),st(`Bij ${v.x0} even duur, vanaf ${v.x0+1} is B goedkoper`,v.x0+1)],
   fouten:v=>[[v.x0,'Bij '+v.x0+' bezoeken zijn ze even duur. Pas daarna is B goedkoper.'],[v.a2-v.a1,'Deel het verschil in vaste kosten nog door het verschil per bezoek.'],[v.x0-1,'Bij minder bezoeken is A juist goedkoper.']],
@@ -4982,7 +4994,7 @@ L({id:'X6.zwemles',niv:6,dom:'G',sub:'breuken',naam:'Contextopgave: wie heeft ee
   gen(r){ const b=r.pick([[3,4],[2,3],[3,5],[5,6],[3,8],[5,8]]); let n; do{ n=b[1]*r.int(2,8) }while(n<20||n>32); return {b,n} },
   vraag:v=>`${kaart95('🏊 Zwemmen',[`In de klas zitten <b>${v.n} kinderen</b>.`,`<b>${v.b[0]}/${v.b[1]}</b> van de kinderen heeft al zwemdiploma C.`])}Hoeveel kinderen hebben diploma C nog niet?`,
   antw:v=>v.n-v.n/v.b[1]*v.b[0], eenheid:'kinderen',
-  model:v=>({svg:FIG.balk(Array.from({length:v.b[1]},(_,i)=>({w:1,label:String(v.n/v.b[1]),k:i<v.b[0]?'a':'zacht'})),v.n+' kinderen'),tekst:`Verdeel de ${v.n} kinderen in ${v.b[1]} gelijke delen.`}),
+  model:v=>({svg:FIG.balk(Array.from({length:v.b[1]},(_,i)=>({w:1,label:i<v.b[0]?'':'?',k:i<v.b[0]?'a':'zacht'})),v.n+' kinderen'),tekst:`Verdeel de ${v.n} kinderen in ${v.b[1]} gelijke delen.`}),
   stappen:v=>[st(`1/${v.b[1]} deel: ${v.n} : ${v.b[1]} = ${v.n/v.b[1]}`,v.n/v.b[1],'kinderen'),st(`${v.b[0]}/${v.b[1]} deel: ${v.b[0]} × ${v.n/v.b[1]} = ${v.n/v.b[1]*v.b[0]} met diploma`,v.n/v.b[1]*v.b[0],'kinderen'),st(`Zonder diploma: ${v.n} − ${v.n/v.b[1]*v.b[0]} = ${v.n-v.n/v.b[1]*v.b[0]}`,v.n-v.n/v.b[1]*v.b[0])],
   fouten:v=>[[v.n/v.b[1]*v.b[0],'Dat zijn de kinderen mét diploma. De vraag gaat over wie het nog niet heeft.'],[v.n/v.b[1],'Dat is maar één deel.'],[v.n-v.b[0],`Je haalde ${v.b[0]} kinderen af. Het is ${v.b[0]}/${v.b[1]} deel van de klas.`]],
   anders:v=>`Welk deel heeft het nog niet? Dat is ${v.b[1]-v.b[0]}/${v.b[1]}. Reken dat deel van ${v.n} uit.`
@@ -5536,12 +5548,13 @@ const procentModel = (p,geheel,onder) => ({svg:FIG.dubbel(['procent',onder],[[p,
 // G1.breukvan en G04.breukvan: de strook was altijd te zien; nu alleen als model in het begin, daarna de kale vraag
 LD['G1.breukvan'].model=v=>breukModel(v.t,v.n,nl(v.tot)); delete LD['G1.breukvan'].fig;
 LD['G04.breukvan'].model=v=>breukModel(v.t,v.n,`${v.tot} ${v.m}`); delete LD['G04.breukvan'].fig;
-LD['V1.procent'].model=v=>procentModel(v.p,v.x,'euro');
+LD['V1.procent'].model=v=>v.vraagNaar==='nieuw'?{svg:FIG.dubbel(['procent','euro'],[[v.p,''],[100-v.p,null],[100,v.x]]),tekst:`De hele lijn is 100%. Je betaalt nog ${100-v.p}%. Reken eerst ${v.p}% uit.`}:procentModel(v.p,v.x,'euro'); // vraagteken bij wat je betaalt, niet alleen bij de korting (figuurkeuring 22-12)
 LD['V05.anker'].model=v=>procentModel(v.p,v.a,'getal');
 LD['V06.procentvan'].model=v=>procentModel(v.p,v.g,'getal');
 LD['V04.korting'].model=v=>{ const n=v.k==='helft'?2:4; return {svg:FIG.balk(Array.from({length:n},(_,i)=>({w:1,label:i===0?'korting':'',k:i===0?'zacht':'a'})),`€ ${v.p}`),tekst:`Verdeel € ${v.p} in ${n} gelijke stukken.`} };
-LD['V1.verdelen'].model=v=>({svg:FIG.balk(Array.from({length:v.a+v.b},(_,i)=>({w:1,label:'',k:i<v.a?'a':'b',onder:i===0?v.n1:i===v.a?v.n2:''})),eur(v.tot)),tekst:`${v.a} stukken voor ${v.n1} en ${v.b} voor ${v.n2}. Alle stukken zijn even groot.`});
+LD['V1.verdelen'].model=v=>({svg:FIG.balk(Array.from({length:v.a+v.b},(_,i)=>({w:1,label:'',k:i<v.a?'a':'b',onder:i===0?v.n1:i===v.a?v.n2:''})),eur(v.tot)),tekst:`${v.a} ${v.a===1?'stuk':'stukken'} voor ${v.n1} en ${v.b} voor ${v.n2}. Alle stukken zijn even groot.`});
 LD['V03.perstuk'].model=v=>({svg:vtabelHtml(['aantal','prijs (€)'],[[v.a,v.a*v.p],[1,null],[v.b,null]]),tekst:'Reken eerst terug naar 1.'});
+LD['G2.breukkomma'].geenBreuk=true; // gevraagd is een kommagetal of procent: geen /-knop (figuurkeuring 22-12)
 LD['G2.breukkomma'].model=v=>({svg:FIG.strook(v.t,v.n)+(v.naar==='procent'?FIG.lijn(0,100,100/v.n,[],v.n):FIG.lijn(0,1,1/v.n,[],v.n)),tekst:v.naar==='procent'?'De hele strook is 100%.':'De hele strook is 1.'});
 
 // ---------- 2. kleuren in de strook ----------
@@ -7712,6 +7725,7 @@ function breukWoorden(t,n){
   const TT={20:'twintig',30:'dertig',40:'veertig',50:'vijftig',60:'zestig',70:'zeventig',80:'tachtig',90:'negentig',100:'honderd',1000:'duizend'};
   const N=+n; if(!/^\d+$/.test(n)||!/^\d+$/.test(t)) return t+' gedeeld door '+n;
   if(N===2) return t==='1'?'een half':t+' halven';
+  if(N===4&&+t<4) return t==='1'?'een kwart':t+' kwart';
   let w; if(N<2) return t+' gedeeld door '+n; if(N===3) w='derde'; else if(N===8) w='achtste'; else if(N<20) w=T[N]+'de'; else if(TT[N]) w=TT[N]+'ste'; else if(N<100){ const e=T[N%10].replace('één','een'); w=e+(/e$/.test(e)?'ën':'en')+TT[N-N%10]+'ste' } else return t+' gedeeld door '+n;
   return (t==='1'?'een':t)+' '+w;
 }
@@ -7749,7 +7763,7 @@ function voorleesTekst(){
   // na de vraag een pauze, anders plakt de som aan de eerste stap ("52 keer 32 52 keer 30")
   kloon.querySelectorAll('.vraag').forEach(e=>{ if(!/[.?!:]\s*$/.test(e.textContent)) e.append('. ') }); kloon.querySelectorAll('.bronkop>span').forEach(e=>e.prepend('. '));
   kloon.querySelectorAll('p,div,h2,h3,tr,caption').forEach(e=>e.append(' '));
-  return kloon.textContent.replace(/[★☆]{3,5}/g,m=>' '+[...m].filter(c=>c==='★').length+' van de '+[...m].length+' sterren ').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/(\d)\s*:\s*…?\s*(?=[.?!]|$)/g,'$1 op hoeveel').replace(/(\d)\s?min\b/g,'$1 minuten').replace(/\^\s*\(([^)]*)\)/g,' tot de macht $1 ').replace(/\^\s*(−?[\d,]+)/g,' tot de macht $1 ').replace(/\b([Kk]olom)\s+(ma|di|wo|do|vr|za|zo)\b/g,(m,k,d)=>k+' '+DAG[d]).replace(/(\d)\s*([½¼¾⅓⅔⅛])/g,'$1 en $2').replace(/½/g,' een half ').replace(/¼/g,' een kwart ').replace(/¾/g,' driekwart ').replace(/⅓/g,' een derde ').replace(/⅔/g,' twee derde ').replace(/⅛/g,' een achtste ').replace(/(?<!\p{L}\s*)\?(?=\s*[=+−×:<>])/gu,' hoeveel ').replace(/([=+−×:]\s*)\?/g,'$1 hoeveel? ').replace(/€\s?…/g,' hoeveel euro ').replace(/=\s*…/g,'= hoeveel ').replace(/(\d)…/g,'$1, enzovoort. ').replace(/…/g,' ').replace(/€\s?(−?\d{1,3}(?:\.\d{3})+|−?\d+)(?:,(-|\d{1,2}))?/g,(m,e,c)=>{ const ct=c&&c!=='-'?Number(c.padEnd(2,'0')):0; return e==='0'&&ct?' '+ct+' cent ':' '+e+' euro'+(ct?(ct<10?' en '+ct+' cent':' '+ct):'')+' ' }).replace(/𝍸|(?<=[\s.])\|{1,5}(?=[\s.,]|$)/gu,' ').replace(/\bt\/m\b/g,'tot en met').replace(/\bkm\/u\b/g,'kilometer per uur').replace(/\bm\/s\b/g,'meter per seconde').replace(/\bMbit\/s\b/g,'megabit per seconde').replace(/\bkB\/s\b/g,'kilobyte per seconde').replace(/(?<=\d\s?|\b(?:[Hh]oeveel|in|naar|per|halve|hele)\s)(km|hm|dam|dm|cm|mm|kg|hg|mg|kl|hl|dl|cl|ml|m|g|l)\b(?![²³\/\p{L}])/gu,e=>' '+EENH[e]+' ').replace(/(?<![\p{L}\d])(mm|cm|dm|m|km)²/gu,(m,e)=>' vierkante '+({mm:'millimeter',cm:'centimeter',dm:'decimeter',m:'meter',km:'kilometer'})[e]+' ').replace(/(?<![\p{L}\d])(mm|cm|dm|m)³/gu,(m,e)=>' kubieke '+({mm:'millimeter',cm:'centimeter',dm:'decimeter',m:'meter'})[e]+' ').replace(/(\d|\))(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,d,mi,e)=>{ const n=[...e].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''); return !mi&&n==='2'?d+' kwadraat ':d+' tot de macht '+(mi?'min ':'')+n+' ' }).replace(/(\d+,\d+)\s?\/\s?(\d+)/g,'$1 gedeeld door $2').replace(/(?<![\d\/.,])(\d{1,3})\s?\/\s?(\d{1,3})(?![\d\/]|,\d)/g,(m,t,n)=>' '+breukWoorden(t,n)+' ').replace(/een half\s+deel/g,'de helft').replace(/(\d)\s*–\s*<?\s*(\d)/g,'$1 tot $2').replace(/\s–\s/g,', ').replace(/–/g,' ').replace(/(\p{L})\s?\/\s?(?=\p{L})/gu,'$1 per ').replace(/→/g,' naar ').replace(/≈/g,' is ongeveer ').replace(/√\s?/g,' de wortel van ').replace(/·/g,', ').replace(/\s?=\s?/g,' is ').replace(/\s?\+\s?/g,' plus ').replace(/\s≤\s/g,' kleiner dan of gelijk aan ').replace(/\s≥\s/g,' groter dan of gelijk aan ').replace(/\s<\s/g,' kleiner dan ').replace(/\s>\s/g,' groter dan ').replace(/°C/g,' graden Celsius').replace(/°/g,' graden').replace(/×/g,' keer ').replace(/(verhouding\s+)(\d+(?:\s*:\s*\d+)+)/g,(m,a,b)=>a+b.replace(/\s*:\s*/g,' staat tot ')).replace(/\s+:\s+(?=[\d(−-]|hoeveel)/g,' gedeeld door ').replace(/\s+:(?=\s+\p{L})/gu,':').replace(/\sof\s:\)/g,' of gedeeld door)').replace(/\(−\s?(\d+)\)\s?kwadraat/g,' min $1 tussen haakjes, kwadraat').replace(/(^|[^\d)\p{L}]\s?)−\s?(\d+)\s?kwadraat/gu,'$1min, $2 kwadraat, zonder haakjes').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/³/g,' tot de derde').replace(/\s+([.,?!])/g,'$1').replace(/([.?!])(\s*[.?!])+/g,'$1').replace(/\s+/g,' ').trim()
+  return kloon.textContent.replace(/[★☆]{3,5}/g,m=>' '+[...m].filter(c=>c==='★').length+' van de '+[...m].length+' sterren ').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/(\bschaal\s+)(\d[\d .]*?) : (\d[\d .]*\d|\d)/gi,'$1$2 op $3').replace(/(\d)\s*:\s*…?\s*(?=[.?!]|$)/g,'$1 op hoeveel').replace(/(\d)\s?min\b/g,'$1 minuten').replace(/\^\s*\(([^)]*)\)/g,' tot de macht $1 ').replace(/\^\s*(−?[\d,]+)/g,' tot de macht $1 ').replace(/\b([Kk]olom)\s+(ma|di|wo|do|vr|za|zo)\b/g,(m,k,d)=>k+' '+DAG[d]).replace(/(\d)\s*([½¼¾⅓⅔⅛])/g,'$1 en $2').replace(/½/g,' een half ').replace(/¼/g,' een kwart ').replace(/¾/g,' driekwart ').replace(/⅓/g,' een derde ').replace(/⅔/g,' twee derde ').replace(/⅛/g,' een achtste ').replace(/(?<!\p{L}\s*)\?(?=\s*[=+−×:<>])/gu,' hoeveel ').replace(/([=+−×:]\s*)\?/g,'$1 hoeveel? ').replace(/€\s?…/g,' hoeveel euro ').replace(/=\s*…/g,'= hoeveel ').replace(/(\d)…/g,'$1, enzovoort. ').replace(/…/g,' ').replace(/€\s?(−?\d{1,3}(?:\.\d{3})+|−?\d+)(?:,(-|\d{1,2}))?/g,(m,e,c)=>{ const ct=c&&c!=='-'?Number(c.padEnd(2,'0')):0; return e==='0'&&ct?' '+ct+' cent ':' '+e+' euro'+(ct?(ct<10?' en '+ct+' cent':' '+ct):'')+' ' }).replace(/𝍸|(?<=[\s.])\|{1,5}(?=[\s.,]|$)/gu,' ').replace(/\bt\/m\b/g,'tot en met').replace(/\bkm\/u\b/g,'kilometer per uur').replace(/\bm\/s\b/g,'meter per seconde').replace(/\bMbit\/s\b/g,'megabit per seconde').replace(/\bkB\/s\b/g,'kilobyte per seconde').replace(/(?<=\d\s?|\b(?:[Hh]oeveel|in|naar|per|halve|hele)\s)(km|hm|dam|dm|cm|mm|kg|hg|mg|kl|hl|dl|cl|ml|m|g|l)\b(?![²³\/\p{L}])/gu,e=>' '+EENH[e]+' ').replace(/(?<![\p{L}\d])(mm|cm|dm|m|km)²/gu,(m,e)=>' vierkante '+({mm:'millimeter',cm:'centimeter',dm:'decimeter',m:'meter',km:'kilometer'})[e]+' ').replace(/(?<![\p{L}\d])(mm|cm|dm|m)³/gu,(m,e)=>' kubieke '+({mm:'millimeter',cm:'centimeter',dm:'decimeter',m:'meter'})[e]+' ').replace(/(\d|\))(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,d,mi,e)=>{ const n=[...e].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''); return !mi&&n==='2'?d+' kwadraat ':d+' tot de macht '+(mi?'min ':'')+n+' ' }).replace(/(\d+,\d+)\s?\/\s?(\d+)/g,'$1 gedeeld door $2').replace(/(?<![\d\/.,])(\d{1,3})\s?\/\s?(\d{1,3})(?![\d\/]|,\d)/g,(m,t,n)=>' '+breukWoorden(t,n)+' ').replace(/een half\s+deel/g,'de helft').replace(/(\d)\s*–\s*<?\s*(\d)/g,'$1 tot $2').replace(/\s–\s/g,', ').replace(/–/g,' ').replace(/(\p{L})\s?\/\s?(?=\p{L})/gu,'$1 per ').replace(/→/g,' naar ').replace(/≈/g,' is ongeveer ').replace(/√\s?/g,' de wortel van ').replace(/·/g,', ').replace(/\s?=\s?/g,' is ').replace(/\s?\+\s?/g,' plus ').replace(/\s≤\s/g,' kleiner dan of gelijk aan ').replace(/\s≥\s/g,' groter dan of gelijk aan ').replace(/\s<\s/g,' kleiner dan ').replace(/\s>\s/g,' groter dan ').replace(/(^|[^\d,.])([−-]?\s?1)\s?°C/g,'$1$2 graad Celsius').replace(/°C/g,' graden Celsius').replace(/°/g,' graden').replace(/×/g,' keer ').replace(/(verhouding\s+)(\d+(?:\s*:\s*\d+)+)/g,(m,a,b)=>a+b.replace(/\s*:\s*/g,' staat tot ')).replace(/\s+:\s+(?=[\d(−-]|hoeveel)/g,' gedeeld door ').replace(/\s+:(?=\s+\p{L})/gu,':').replace(/\sof\s:\)/g,' of gedeeld door)').replace(/\(−\s?(\d+)\)\s?kwadraat/g,' min $1 tussen haakjes, kwadraat').replace(/(^|[^\d)\p{L}]\s?)−\s?(\d+)\s?kwadraat/gu,'$1min, $2 kwadraat, zonder haakjes').replace(/−/g,' min ').replace(/€\s?/g,'euro ').replace(/%/g,' procent').replace(/²/g,' kwadraat').replace(/³/g,' tot de derde').replace(/\s+([.,?!])/g,'$1').replace(/([.?!])(\s*[.?!])+/g,'$1').replace(/\s+/g,' ').trim()
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);

@@ -183,8 +183,8 @@ L({id:'V12.nettoverandering',niv:12,dom:'V',sub:'pverandering',naam:'Eerst omhoo
 });
 L({id:'B12.gemverandering',niv:12,dom:'B',sub:'grafieken',naam:'Gemiddelde verandering uit een grafiek',rm:true,verwar:['B7.gemtoename'],
   uitleg:'Gemiddelde verandering op een interval = (eindwaarde − beginwaarde) : (eindtijd − begintijd). Lees beide punten precies af, let op de eenheden op de assen.',
-  gen(r){ const k=r.pick([2,3,4,5]); let y; do{ y=[r.int(2,6)*10]; for(let i=1;i<=6;i++) y.push(y[i-1]+r.int(-1,4)*10) }while(Math.max(...y)>200||Math.min(...y)<10); let i,j; do{ i=r.int(0,3); j=r.int(i+2,6) }while(y[j]===y[i]); return {k,y,i,j,c:r.pick([['Hoogte van een zonnebloem','dag','cm'],['Aantal downloads van een app','week','× 1000'],['Waterstand in een stuwmeer','uur','cm']])} },
-  vraag:v=>`De grafiek toont: ${v.c[0].toLowerCase()} (${v.c[2]}). Bereken de gemiddelde verandering per ${v.c[1]} tussen ${v.c[1]} ${v.i*v.k} en ${v.c[1]} ${v.j*v.k}. Rond af op 2 decimalen.`,
+  gen(r){ const k=r.pick([2,3,4,5]); let y; do{ y=[r.int(2,6)*10]; for(let i=1;i<=6;i++) y.push(y[i-1]+r.int(-1,4)*10) }while(Math.max(...y)>200||Math.min(...y)<10); let i,j; do{ i=r.int(0,3); j=r.int(i+2,6) }while(y[j]===y[i]); return {k,y,i,j,c:r.pick([['Hoogte van een zonnebloem','dag','cm'],['Aantal downloads van een app','week','× 1000',' Geef je antwoord in duizenden downloads.'],['Waterstand in een stuwmeer','uur','cm']])} },
+  vraag:v=>`De grafiek toont: ${v.c[0].toLowerCase()} (${v.c[2]}). Bereken de gemiddelde verandering per ${v.c[1]} tussen ${v.c[1]} ${v.i*v.k} en ${v.c[1]} ${v.j*v.k}. Rond af op 2 decimalen.${v.c[3]||''}`,
   fig:v=>FIG.grafiek([{punten:v.y.map((y,t)=>[t*v.k,y])}],{xmin:0,xmax:6*v.k,xs:v.k,ymin:0,ymax:Math.ceil((Math.max(...v.y)+10)/20)*20,ys:Math.max(...v.y)>90?20:10,xl:v.c[1],yl:v.c[2]}),
   negatief:true,
   antw:v=>rondaf((v.y[v.j]-v.y[v.i])/((v.j-v.i)*v.k),2),

@@ -12,7 +12,15 @@ FIG.klok=(u,m)=>{ const c=90,R=78; let o=`<circle cx="${c}" cy="${c}" r="${R}" c
   for(let i=1;i<=12;i++){ const a=i*30*Math.PI/180; o+=FIG.t(c+56*Math.sin(a),c-56*Math.cos(a)+5,String(i),{fs:15}) }
   for(let i=0;i<60;i++){ const a=i*6*Math.PI/180, r1=i%5?74:68; o+=`<line x1="${c+r1*Math.sin(a)}" y1="${c-r1*Math.cos(a)}" x2="${c+R*Math.sin(a)}" y2="${c-R*Math.cos(a)}" class="ax" stroke-width="${i%5?1:2}"/>` }
   const am=m*6*Math.PI/180, au=((u%12)*30+m/2)*Math.PI/180;
-  o+=`<line x1="${c}" y1="${c}" x2="${c+40*Math.sin(au)}" y2="${c-40*Math.cos(au)}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${c+60*Math.sin(am)}" y2="${c-60*Math.cos(am)}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="5" fill="var(--ink)"/>`;
+  o+=`<line x1="${c}" y1="${c}" x2="${c+30*Math.sin(au)}" y2="${c-30*Math.cos(au)}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${c+44*Math.sin(am)}" y2="${c-44*Math.cos(am)}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="5" fill="var(--ink)"/>`; // wijzers korter dan de cijfers (figuurkeuring 22-12)
+  return FIG.wrap(o,180,180,'style="max-width:220px"') };
+// draaiende grote wijzer: gestippeld waar hij begint (op de 12), oranje waar hij eindigt, met een boogje; geen uurwijzer (figuurkeuring 22-12: leek 12:05)
+FIG.klokdraai=k=>{ const c=90,R=78; let o=`<circle cx="${c}" cy="${c}" r="${R}" class="vlak leeg" style="fill:var(--kaart)"/>`;
+  for(let i=1;i<=12;i++){ const a=i*30*Math.PI/180; o+=FIG.t(c+56*Math.sin(a),c-56*Math.cos(a)+5,String(i),{fs:15}) }
+  for(let i=0;i<60;i++){ const a=i*6*Math.PI/180, r1=i%5?74:68; o+=`<line x1="${c+r1*Math.sin(a)}" y1="${c-r1*Math.cos(a)}" x2="${c+R*Math.sin(a)}" y2="${c-R*Math.cos(a)}" class="ax" stroke-width="${i%5?1:2}"/>` }
+  const ae=k*30*Math.PI/180, rb=24;
+  o+=`<path d="M${c} ${c-rb} A${rb} ${rb} 0 ${k>6?1:0} 1 ${c+rb*Math.sin(ae)} ${c-rb*Math.cos(ae)}" fill="none" stroke="var(--acc)" stroke-width="2"/>`;
+  o+=`<line x1="${c}" y1="${c}" x2="${c}" y2="${c-44}" stroke="var(--acc)" stroke-width="4" stroke-dasharray="5 4" stroke-linecap="round" opacity=".6"/><line x1="${c}" y1="${c}" x2="${c+44*Math.sin(ae)}" y2="${c-44*Math.cos(ae)}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="5" fill="var(--ink)"/>`;
   return FIG.wrap(o,180,180,'style="max-width:220px"') };
 // munten en briefjes (bedragen in euro)
 FIG.munten=lijst=>{ let x=16,o=''; lijst.forEach(w=>{ if(w>=5){ o+=`<rect x="${x}" y="14" width="78" height="44" rx="5" class="vlak b"/>`+FIG.t(x+39,43,'€ '+w,{c:'op',fs:17}); x+=88 } else { o+=`<circle cx="${x+24}" cy="36" r="24" class="vlak a"/>`+FIG.t(x+24,42,w<1?Math.round(w*100)+' ct':'€ '+w,{c:'op',fs:w<1?13:15}); x+=56 } });
@@ -273,8 +281,8 @@ L({id:'G03.breuk',niv:3,dom:'G',sub:'breuken',naam:'Breuken: de helft, een kwart
   gen(r){ const [t,n]=r.pick([[1,2],[1,4],[3,4],[1,3],[2,3],[1,5],[2,5],[1,8],[3,8]]); return {t,n} },
   vraag:v=>`Welk deel van de strook is gekleurd?`,
   fig:v=>FIG.strook(v.t,v.n),
-  opties:v=>{ const goed=`${v.t}/${v.n}`; const f=[[`${v.t}/${v.n-v.t}`,'Je vergeleek gekleurd met niet-gekleurd. De noemer is het aantal stukken in totaal.'],[`${v.n-v.t}/${v.n}`,'Dat is het deel dat níet gekleurd is.'],[`${v.n}/${v.t}`,'Teller en noemer zijn omgedraaid.'],[`1/${v.n}`,'Er zijn meer stukken gekleurd.']];
-    const u=[]; f.forEach(x=>{ if(x[0]!==goed&&!u.some(y=>y[0]===x[0])) u.push(x) }); return [[goed,true]].concat(u.slice(0,3).map(x=>[x[0],false,x[1]])) },
+  opties:v=>{ const goed=`${v.t}/${v.n}`; const f=[[`${v.t}/${v.n-v.t}`,'Je vergeleek gekleurd met niet-gekleurd. De noemer is het aantal stukken in totaal.'],[`${v.n-v.t}/${v.n}`,'Dat is het deel dat níet gekleurd is.'],[`${v.n}/${v.t}`,'Teller en noemer zijn omgedraaid.'],[`1/${v.n}`,'Er zijn meer stukken gekleurd.'],[`${v.t+1}/${v.n}`,'Tel de gekleurde stukken nog eens.'],[`${v.t}/${v.n+1}`,'Tel alle stukken nog eens.']];
+    const u=[]; f.forEach(x=>{ if(x[0]!==goed&&!/\/1$/.test(x[0])&&!u.some(y=>y[0]===x[0])) u.push(x) }); /* geen noemer 1: de stem las die als deling en de goede als breuk (figuurkeuring 22-12) */ return [[goed,true]].concat(u.slice(0,3).map(x=>[x[0],false,x[1]])) },
   anders:v=>`Tel eerst alle stukken: ${v.n}. Dat komt onder de streep. Tel dan de gekleurde stukken: ${v.t}. Dat komt boven de streep.`
 });
 L({id:'V03.tabel',niv:3,dom:'V',sub:'vtabel',naam:'Verhoudingstabel: hoeveel voor zoveel?',
@@ -299,7 +307,7 @@ L({id:'V03.recept',niv:3,dom:'V',sub:'vtabel',naam:'Een recept voor meer kindere
 });
 L({id:'M03.omtrek',niv:3,dom:'M',sub:'oppervlak',naam:'Omtrek en oppervlakte in hokjes',
   uitleg:'Omtrek: hoe lang is de rand eromheen? Oppervlakte: hoeveel hokjes passen erin?',
-  gen(r){ return {b:r.int(2,8),h:r.int(2,6),t:r.pick(['omtrek','opp']),d:r.pick(['moestuintje','zandbak','vloerkleed','zwembadje'])} },
+  gen(r){ let b=r.int(2,8),h=r.int(2,6); if(h>b) [b,h]=[h,b]; return {b,h,t:r.pick(['omtrek','opp']),d:r.pick(['moestuintje','zandbak','vloerkleed','zwembadje'])} },
   vraag:v=>{ const L=v.d==='zandbak'?'De':'Het'; return v.t==='omtrek'?`${L} ${v.d} is ${v.b} hokjes lang en ${v.h} hokjes breed. Elk hokje is 1 meter. Hoeveel meter hek moet er rondom?`:`${L} ${v.d} is ${v.b} hokjes lang en ${v.h} hokjes breed. Hoeveel hokjes is ${L.toLowerCase()} ${v.d} groot?` },
   fig:v=>FIG.hokjes(v.b,v.h),
   antw:v=>v.t==='omtrek'?2*(v.b+v.h):v.b*v.h, eenheid:v=>v.t==='omtrek'?'m':'hokjes',
@@ -397,7 +405,7 @@ L({id:'M04.eenheden',niv:4,dom:'M',sub:'eenheden',naam:'Meter, centimeter, kilo 
 });
 L({id:'M04.opp',niv:4,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een rechthoek in m²',
   uitleg:'Oppervlakte = lengte × breedte. Een vierkant van 1 meter bij 1 meter is 1 m².',
-  gen(r){ return {l:r.int(3,12),b:r.int(2,8),d:r.pick(['de slaapkamer','het grasveld van de speeltuin','de moestuin','het podium'])} },
+  gen(r){ let l=r.int(3,12),b=r.int(2,8); if(b>l) [l,b]=[b,l]; return {l,b,d:r.pick(['de slaapkamer','het grasveld van de speeltuin','de moestuin','het podium'])} },
   vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} is ${v.l} meter lang. De breedte is ${v.b} meter. Hoeveel m² is dat?`,
   fig:v=>FIG.hokjes(v.l,v.b),
   antw:v=>v.l*v.b, eenheid:m2,

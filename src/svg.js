@@ -52,10 +52,11 @@ const FIG = {
   },
   // balk (3D) l×b×h
   doos(l,b,h,ll,lb,lh){
-    const d=40,w=220,hh=110,x=40,y=60;
+    // maten in verhouding (figuurkeuring 22-12: 60 cm hoog stond lager dan 30 cm lang); labels met ruimte links, zodat "0,8 m" heel blijft
+    const sc=Math.min(220/(l||1),150/(h||1)); const w=Math.max(70,Math.min(220,(l||1)*sc)),hh=Math.max(50,Math.min(150,(h||1)*sc)),d=Math.max(18,Math.min(50,(b||1)*sc*.45)),x=100,y=d+20;
     let o=`<path d="M${x} ${y} h${w} v${hh} h-${w} Z" class="vlak a"/><path d="M${x} ${y} l${d} -${d} h${w} l-${d} ${d} Z" class="vlak b"/><path d="M${x+w} ${y} l${d} -${d} v${hh} l-${d} ${d} Z" class="vlak c"/>`;
     o+=FIG.t(x+w/2,y+hh+26,ll)+FIG.t(x+w+d/2+12,y+hh-6,lb,{a:'start'})+FIG.t(x-10,y+hh/2+6,lh,{a:'end'});
-    return FIG.wrap(o,360,y+hh+40);
+    return FIG.wrap(o,x+w+d+110,y+hh+40);
   },
   // lijngrafiek: series [{punten:[[x,y]...],naam,k}], as {xmax,ymax,xs,ys,xl,yl}
   grafiek(series,as){
@@ -66,7 +67,7 @@ const FIG = {
     o+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" class="ax"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" class="ax"/>`;
     o+=FIG.t((L+W-R)/2,H-8,as.xl||'',{fs:15})+`<text x="14" y="${(T+H-B)/2}" transform="rotate(-90 14 ${(T+H-B)/2})" text-anchor="middle" font-size="15">${esc(as.yl||'')}</text>`;
     series.forEach((s,i)=>{ o+=`<polyline points="${s.punten.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" class="serie s${i}" fill="none"/>`+s.punten.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" class="pt s${i}"/>`).join('') });
-    if(series.length>1) o+=series.map((s,i)=>`<rect x="${L+10+i*150}" y="${T+4}" width="14" height="14" class="leg s${i}"/>`+FIG.t(L+30+i*150,T+16,s.naam,{a:'start',fs:14})).join('');
+    if(series.length>1) o+=series.map((s,i)=>`<rect x="${L+10+i*240}" y="${T+4}" width="14" height="14" class="leg s${i}"/>`+FIG.t(L+30+i*240,T+16,s.naam,{a:'start',fs:14})).join('');
     return FIG.wrap(o,W,H);
   },
   staaf(labels,waarden,as){
@@ -96,9 +97,9 @@ const FIG = {
     return FIG.wrap(o,W,134);
   },
   meetlat(cm,label){
-    const w=Math.min(500,cm*40); let o=`<line x1="20" y1="30" x2="${20+w}" y2="30" class="dik"/>`;
-    for(let i=0;i<=cm;i++) o+=`<line x1="${20+i*w/cm}" y1="22" x2="${20+i*w/cm}" y2="38" class="lijn"/>`;
-    return FIG.wrap(o+FIG.t(20+w/2,62,label),Math.max(260,w+40),74);
+    const w=Math.min(500,cm*40), W=Math.max(260,w+40), x0=(W-w)/2; let o=`<line x1="${x0}" y1="30" x2="${x0+w}" y2="30" class="dik"/>`; // label in het midden, niet afgesneden (figuurkeuring 22-12)
+    for(let i=0;i<=cm;i++) o+=`<line x1="${x0+i*w/cm}" y1="22" x2="${x0+i*w/cm}" y2="38" class="lijn"/>`;
+    return FIG.wrap(o+FIG.t(W/2,62,label),W,74);
   }
 };
 // verhoudingstabel als html-tabel; cellen met null worden een invulvak (data-i volgnummer)

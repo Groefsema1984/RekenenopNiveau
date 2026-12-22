@@ -41,7 +41,7 @@ L({id:'G00.meer',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Meer of minder
   vraag:v=>`Zijn er ${v.w} ${v.a[1]} of ${v.w} ${v.b[1]}?`,
   fig:v=>FIG.rij(v.x,v.a[2])+FIG.rij(v.y,v.b[2]),
   opties:v=>{ const meerA=v.x>v.y, goedA=v.w==='meer'?meerA:!meerA; return [[`${v.w[0].toUpperCase()+v.w.slice(1)} ${v.a[1]}`,goedA,goedA?'':`Tel ze allebei. Er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`],[`${v.w[0].toUpperCase()+v.w.slice(1)} ${v.b[1]}`,!goedA,!goedA?'':`Tel ze allebei. Er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`],['Evenveel',false,`Het is niet evenveel: er zijn ${v.x} ${v.a[1]} en ${v.y} ${v.b[1]}.`]] },
-  anders:v=>`Tel de ${v.a[1]}: ${v.x}. Tel de ${v.b[1]}: ${v.y}. Welk getal is groter? Daar zijn er meer.`
+  anders:v=>`Tel de ${v.a[1]}: ${v.x}. Tel de ${v.b[1]}: ${v.y}. ${v.w==='meer'?'Welk getal is groter? Daar zijn er meer.':'Welk getal is kleiner? Daar zijn er minder.'}`
 });
 L({id:'G00.erna',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Welk getal komt erna of ervoor? (tot 10)',verwar:['G00.hoeveel'],
   uitleg:'Tel hardop vanaf 1. Het getal erna is één meer. Het getal ervoor is één minder.',

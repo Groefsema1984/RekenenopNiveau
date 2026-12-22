@@ -21,12 +21,13 @@ const procentModel = (p,geheel,onder) => ({svg:FIG.dubbel(['procent',onder],[[p,
 // G1.breukvan en G04.breukvan: de strook was altijd te zien; nu alleen als model in het begin, daarna de kale vraag
 LD['G1.breukvan'].model=v=>breukModel(v.t,v.n,nl(v.tot)); delete LD['G1.breukvan'].fig;
 LD['G04.breukvan'].model=v=>breukModel(v.t,v.n,`${v.tot} ${v.m}`); delete LD['G04.breukvan'].fig;
-LD['V1.procent'].model=v=>procentModel(v.p,v.x,'euro');
+LD['V1.procent'].model=v=>v.vraagNaar==='nieuw'?{svg:FIG.dubbel(['procent','euro'],[[v.p,''],[100-v.p,null],[100,v.x]]),tekst:`De hele lijn is 100%. Je betaalt nog ${100-v.p}%. Reken eerst ${v.p}% uit.`}:procentModel(v.p,v.x,'euro'); // vraagteken bij wat je betaalt, niet alleen bij de korting (figuurkeuring 22-12)
 LD['V05.anker'].model=v=>procentModel(v.p,v.a,'getal');
 LD['V06.procentvan'].model=v=>procentModel(v.p,v.g,'getal');
 LD['V04.korting'].model=v=>{ const n=v.k==='helft'?2:4; return {svg:FIG.balk(Array.from({length:n},(_,i)=>({w:1,label:i===0?'korting':'',k:i===0?'zacht':'a'})),`€ ${v.p}`),tekst:`Verdeel € ${v.p} in ${n} gelijke stukken.`} };
-LD['V1.verdelen'].model=v=>({svg:FIG.balk(Array.from({length:v.a+v.b},(_,i)=>({w:1,label:'',k:i<v.a?'a':'b',onder:i===0?v.n1:i===v.a?v.n2:''})),eur(v.tot)),tekst:`${v.a} stukken voor ${v.n1} en ${v.b} voor ${v.n2}. Alle stukken zijn even groot.`});
+LD['V1.verdelen'].model=v=>({svg:FIG.balk(Array.from({length:v.a+v.b},(_,i)=>({w:1,label:'',k:i<v.a?'a':'b',onder:i===0?v.n1:i===v.a?v.n2:''})),eur(v.tot)),tekst:`${v.a} ${v.a===1?'stuk':'stukken'} voor ${v.n1} en ${v.b} voor ${v.n2}. Alle stukken zijn even groot.`});
 LD['V03.perstuk'].model=v=>({svg:vtabelHtml(['aantal','prijs (€)'],[[v.a,v.a*v.p],[1,null],[v.b,null]]),tekst:'Reken eerst terug naar 1.'});
+LD['G2.breukkomma'].geenBreuk=true; // gevraagd is een kommagetal of procent: geen /-knop (figuurkeuring 22-12)
 LD['G2.breukkomma'].model=v=>({svg:FIG.strook(v.t,v.n)+(v.naar==='procent'?FIG.lijn(0,100,100/v.n,[],v.n):FIG.lijn(0,1,1/v.n,[],v.n)),tekst:v.naar==='procent'?'De hele strook is 100%.':'De hele strook is 1.'});
 
 // ---------- 2. kleuren in de strook ----------

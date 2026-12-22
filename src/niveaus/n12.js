@@ -282,7 +282,7 @@ L({id:'M05.draaien',niv:5,dom:'M',sub:'meetkunde',naam:'Graden: draaien met de k
   uitleg:'Een heel rondje is 360°. De klok heeft 12 uren, dus elke uurstap van de grote wijzer is 360 : 12 = 30°. Een kwartslag is 90°.',
   gen(r){ return {k:r.pick([1,2,3,4,5,6,8,9]),t:r.pick(['grote wijzer','draaimolen'])} },
   vraag:v=>v.t==='grote wijzer'?`De grote wijzer van een klok draait van de 12 naar de ${v.k*1}. Hoeveel graden is dat?`:`Een draaimolen heeft 12 paardjes op gelijke afstand. Hij draait ${v.k} paardjes verder. Hoeveel graden is dat?`,
-  fig:v=>v.t==='grote wijzer'?FIG.klok(0,v.k*5):'',
+  fig:v=>v.t==='grote wijzer'?FIG.klokdraai(v.k):'',
   antw:v=>v.k*30, eenheid:'graden',
   stappen:v=>[st(`360 : 12 = 30 graden per stap`,30),st(`${v.k} × 30 = ${v.k*30}`,v.k*30)],
   fouten:v=>zonderGelijk(v.k*30,[[v.k*5,'Je nam 5 per stap, zoals de minuten op een klok. Bij 12 paardjes is één stap 30 graden.'],[v.k*60,'Je nam 60 per stap. Een rondje is 360°, dat zijn 12 stappen van 30°.'],[v.k*36,'Je deelde 360 door 10. Er zijn 12 stappen.']]),
