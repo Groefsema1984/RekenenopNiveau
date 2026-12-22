@@ -1,0 +1,161 @@
+{
+ "slug": "gs6-gouden-eeuw",
+ "vak": "geschiedenis",
+ "groep": 6,
+ "titel": "De Gouden Eeuw",
+ "leerdoel": "Je leert wanneer de Gouden Eeuw was, hoe Nederland rijk werd door handel, en welke schaduwkanten er waren.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de Gouden Eeuw. Je leert hoe Nederland rijk werd door handel. Ook ontdek je de schaduwkanten.",
+   "kop": "De Gouden Eeuw",
+   "tekst": "Hoe werd Nederland rijk door de handel?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk. De Gouden Eeuw valt in de zeventiende eeuw. Dat is tijdvak zes.",
+   "kop": "De zeventiende eeuw",
+   "tekst": "De Gouden Eeuw valt in de 17e eeuw.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 6,
+    "label": "1600-1700"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "vergelijk",
+   "stem": "Veel kinderen zeggen de zestiende eeuw. Het jaartal begint toch met zestien? Maar zestienhonderdvijftig hoort bij de zeventiende eeuw.",
+   "kop": "Welke eeuw?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "1650 hoort bij de 16e eeuw",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "1650 hoort bij de 17e eeuw",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Nederland werd in die tijd heel rijk. Schepen voeren over de hele wereld. Kooplieden verdienden heel veel geld.",
+   "kop": "Rijk door handel",
+   "tekst": "Nederland werd een belangrijk land voor wereldwijde handel.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "In zestienhonderdtwee werd de VOC opgericht. Schepen van de VOC voeren naar Azië. Kooplieden werkten daarin samen.",
+   "kop": "1602: de VOC",
+   "tekst": "In 1602 werd de VOC opgericht voor handel met Azië.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar de route op de wereldkaart. VOC-schepen voeren helemaal om Afrika heen. Zo bereikten ze Azië na een lange reis.",
+   "kop": "Route naar Azië",
+   "tekst": "Een lange zeereis om Afrika heen naar Azië.",
+   "component": {
+    "type": "kaart",
+    "gebied": "wereld",
+    "route": [
+     [
+      4.9,
+      52.4
+     ],
+     [
+      -17.5,
+      14.7
+     ],
+     [
+      18.4,
+      -34.0
+     ],
+     [
+      106.8,
+      -6.2
+     ]
+    ],
+    "punten": [
+     {
+      "naam": "Nederland",
+      "lon": 4.9,
+      "lat": 52.4
+     },
+     {
+      "naam": "Kaap de Goede Hoop",
+      "lon": 18.4,
+      "lat": -34.0
+     },
+     {
+      "naam": "Batavia",
+      "lon": 106.8,
+      "lat": -6.2
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Kijk bovenaan de keten. De schepen kochten specerijen zoals peper. Die brachten ze naar Europa. Onderaan zie je de verkoop met winst.",
+   "kop": "Handel in specerijen",
+   "tekst": "Handel bracht grote winsten naar Nederland.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Specerijen kopen in Azië",
+     "Vervoer per schip",
+     "Verkoop met winst"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "uitleg",
+   "stem": "Er waren ook schaduwkanten. Nederlanders handelden ook in mensen. Mensen uit Afrika werden tot slaaf gemaakt. Dat bracht veel verdriet.",
+   "kop": "Schaduwkanten",
+   "tekst": "Nederlanders handelden ook in mensen.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Nu jij! Welk product haalden VOC-schepen vooral uit Azië? Denk even na.",
+   "vraag": "Welk product haalden VOC-schepen vooral uit Azië?",
+   "opties": [
+    "Aardappels",
+    "Nootmuskaat",
+    "Graan"
+   ],
+   "antwoord": "Nootmuskaat",
+   "antwoord_stem": "Nootmuskaat! Dat was een hele dure specerij uit Azië.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. De Gouden Eeuw valt in de zeventiende eeuw. Nederland werd rijk door handel met de VOC. Een grote schaduwkant was de handel in mensen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Gouden Eeuw: in de 17e eeuw",
+    "Rijk door handel met de VOC",
+    "Schaduwkant: handel in mensen"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

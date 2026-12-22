@@ -36,7 +36,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "De zon schijnt altijd op één helft van de aarde. De kant die naar de zon kijkt, krijgt licht. Daar is het dag. Aan de achterkant valt schaduw. Daar is het nacht.",
+   "stem": "De zon schijnt op één kant van de aarde. De kant die naar de zon kijkt, krijgt licht. Daar is het dag. Aan de achterkant valt schaduw. Daar is het nacht.",
    "kop": "Licht en donker",
    "tekst": "Aan de zonkant is het dag. Aan de schaduwkant is het nacht.",
    "sfeer": "licht"
@@ -89,7 +89,7 @@
    "id": 7,
    "layout": "quiz",
    "stem": "Nu jij! Stel, in Nederland is het twaalf uur 's middags. Wat is het dan precies aan de andere kant van de aarde? Denk even na.",
-   "vraag": "Wat is het aan de andere kant van de aarde als het in Nederland middag is?",
+   "vraag": "Het is middag in Nederland. Wat is het aan de andere kant van de aarde?",
    "opties": [
     "Ochtend",
     "Middag",
@@ -102,7 +102,7 @@
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie punten goed. Eén: de aarde draait om haar eigen as. Twee: aan de zonkant is het dag, aan de achterkant nacht. Drie: één rondje duurt ongeveer vierentwintig uur.",
+   "stem": "Onthoud deze drie punten goed. Eén: de aarde draait om haar eigen as. Twee: aan de zonkant is het dag, in de schaduw nacht. Drie: één rondje duurt ongeveer vierentwintig uur.",
    "kop": "Samenvatting",
    "punten": [
     "De aarde draait om haar eigen as",

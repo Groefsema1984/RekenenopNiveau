@@ -33,7 +33,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Neem het jaar zestienhonderdvijftig. Kijk bij een jaartal van vier cijfers naar de eerste twee cijfers.",
+   "stem": "Neem het jaar zestienhonderdvijftig. Kijk bij vier cijfers naar de eerste twee cijfers.",
    "kop": "Eerste twee cijfers",
    "tekst": "Bij vier cijfers: kijk naar de eerste twee cijfers.",
    "component": {
@@ -131,7 +131,7 @@
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "18 + 1 = 19e eeuw",
+    "tekst": "18 + 1 = 19, dus de 19e eeuw",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -154,11 +154,11 @@
   {
    "id": 10,
    "layout": "samenvatting",
-   "stem": "Onthoud dit goed. Een eeuw is honderd jaar. Kijk bij vier cijfers naar de eerste twee cijfers. Eindigt het jaartal op dubbel nul? Dan tel je er niets bij op.",
+   "stem": "Onthoud dit goed. Een eeuw is honderd jaar. Neem de eerste twee cijfers en tel er één bij op. Eindigt het jaartal op dubbel nul? Dan tel je er niets bij op.",
    "kop": "Onthoud dit goed",
    "punten": [
     "Een eeuw is 100 jaar",
-    "Bij vier cijfers: kijk naar de eerste twee",
+    "Neem de eerste twee cijfers en tel er 1 bij op",
     "Eindigt het jaartal op 00? Dan tel je er niets bij op"
    ],
    "sfeer": "licht"

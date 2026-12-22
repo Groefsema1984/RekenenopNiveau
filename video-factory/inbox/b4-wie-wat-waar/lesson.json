@@ -26,18 +26,13 @@
    "layout": "uitleg",
    "stem": "Kijk goed. Wie zijn er in het verhaal? Sem en zijn hond Max.",
    "kop": "Wie?",
-   "tekst": "Wie? Sem en zijn hond Max.",
+   "tekst": "Sem en zijn hond Max.",
    "component": {
     "type": "woorden",
-    "zin": "Sem speelt met zijn hond Max.",
+    "zin": "Hij speelt met zijn hond Max.",
     "markeer": [
      {
-      "woord": "Sem",
-      "soort": "accent",
-      "label": "wie"
-     },
-     {
-      "woord": "Max",
+      "woord": "zijn hond Max",
       "soort": "accent",
       "label": "wie"
      }
@@ -48,34 +43,15 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Wat doen Sem en Max? Kijk maar. Ze rennen over het gras. Dat staat in de laatste zin.",
-   "kop": "Wat?",
-   "tekst": "Wat? Ze rennen over het gras.",
-   "component": {
-    "type": "woorden",
-    "zin": "Ze rennen over het gras.",
-    "markeer": [
-     {
-      "woord": "rennen",
-      "soort": "accent",
-      "label": "wat"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "uitleg",
-   "stem": "Kijk weer. Waar zijn ze? In het park.",
+   "stem": "Waar zijn ze? Kijk naar de eerste zin. In het park.",
    "kop": "Waar?",
-   "tekst": "Waar? In het park.",
+   "tekst": "In het park.",
    "component": {
     "type": "woorden",
     "zin": "Sem gaat naar het park.",
     "markeer": [
      {
-      "woord": "park",
+      "woord": "het park",
       "soort": "accent",
       "label": "waar"
      }
@@ -84,11 +60,30 @@
    "sfeer": "licht"
   },
   {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Wat doen Sem en Max? Kijk maar. Ze rennen over het gras. Dat staat in de laatste zin.",
+   "kop": "Wat?",
+   "tekst": "Ze rennen over het gras.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ze rennen over het gras.",
+    "markeer": [
+     {
+      "woord": "rennen over het gras",
+      "soort": "accent",
+      "label": "wat"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
    "id": 6,
    "layout": "vergelijk",
-   "stem": "Kijk goed in de tekst. Verzin zelf geen antwoord.",
+   "stem": "Kijk altijd goed in de tekst. Verzin zelf geen antwoord.",
    "links": {
-    "kop": "Verzonnen",
+    "kop": "Zelf verzonnen",
     "tekst": "Sem fietst op straat.",
     "soort": "fout"
    },
@@ -102,19 +97,19 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Kijk op het scherm. Wat doet Saar? Denk even na.",
-   "kop": "Lees en kies",
+   "stem": "Nu jij! Kijk naar de tekst. Wat doet Saar? Denk even na.",
+   "kop": "Wat doet Saar?",
    "vraag": "Wat doet Saar?",
    "opties": [
-    "Ze bakt taart.",
+    "Ze pakt taart.",
     "Ze leest.",
     "Ze rent."
    ],
    "antwoord": "Ze leest.",
-   "antwoord_stem": "Ze leest! Dat staat in de tekst.",
+   "antwoord_stem": "Ze leest! Dat staat in de tweede zin.",
    "component": {
     "type": "woorden",
-    "zin": "Saar leest een boek.",
+    "zin": "Saar pakt een boek. Ze leest.",
     "markeer": []
    },
    "sfeer": "licht"
@@ -122,7 +117,7 @@
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie vragen goed. Wie, wat en waar helpen je.",
+   "stem": "Onthoud deze drie vragen goed. Wie: over wie gaat het? Wat: wat doet iemand? Waar: op welke plek is het?",
    "kop": "Onthoud dit goed",
    "punten": [
     "Wie: over wie gaat het?",

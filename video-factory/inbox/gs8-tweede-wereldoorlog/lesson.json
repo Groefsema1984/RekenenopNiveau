@@ -1,0 +1,97 @@
+{
+ "slug": "gs8-tweede-wereldoorlog",
+ "vak": "geschiedenis",
+ "groep": 8,
+ "titel": "De Tweede Wereldoorlog",
+ "leerdoel": "Je leert over de bezetting van Nederland, de Jodenvervolging, onderduiken en herdenken en vieren.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de Tweede Wereldoorlog in Nederland.",
+   "kop": "De Tweede Wereldoorlog",
+   "tekst": "De Tweede Wereldoorlog in Nederland",
+   "sfeer": "donker"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk. Tijdvak negen is de Tijd van wereldoorlogen. In negentienhonderdveertig viel Duitsland Nederland binnen. Vijf jaar lang was Nederland bezet.",
+   "kop": "Tijd van wereldoorlogen",
+   "tekst": "1940: Duitsland valt Nederland binnen",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 9,
+    "label": "Tijd van wereldoorlogen"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Joodse mensen werden vervolgd. Veel van hen werden weggevoerd en vermoord. Ook Roma en Sinti werden vervolgd.",
+   "kop": "De vervolging",
+   "tekst": "Joodse mensen werden vervolgd, weggevoerd en vermoord.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Sommige mensen zochten een geheime schuilplek. Anne Frank schreef in haar schuilplaats een dagboek. Dat wordt nu over de hele wereld gelezen.",
+   "kop": "Schuilplaats",
+   "tekst": "Anne Frank schreef in haar schuilplaats een dagboek.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Op vijf mei negentienhonderdvijfenveertig was Nederland weer vrij. Elk jaar vieren we dan Bevrijdingsdag. Op vier mei herdenken we de slachtoffers.",
+   "kop": "Bevrijdingsdag",
+   "tekst": "Op 5 mei 1945 was Nederland weer vrij.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is vier en vijf mei verwisselen. Op vier mei herdenken we. Op vijf mei vieren we de vrijheid.",
+   "kop": "Vier en vijf mei",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Feest vieren op 4 mei",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "4 mei herdenken, 5 mei vieren",
+    "soort": "goed"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat betekent het woord onderduiken in de oorlog? Denk even na.",
+   "vraag": "Wat betekent het woord onderduiken in de oorlog?",
+   "opties": [
+    "Zwemmen onder water",
+    "Stiekem schuilen op een geheime plek",
+    "Vluchten naar een ander land"
+   ],
+   "antwoord": "Stiekem schuilen op een geheime plek",
+   "antwoord_stem": "Stiekem schuilen op een geheime plek! Onderduikers verstopten zich om niet gepakt te worden door de bezetter.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Nederland was bezet van negentienhonderdveertig tot negentienhonderdvijfenveertig. Veel vervolgde mensen doken onder op een schuilplek. Op vier mei herdenken we en op vijf mei vieren we de vrijheid.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Nederland was bezet van 1940 tot 1945",
+    "Vervolgde mensen zochten een schuilplek",
+    "4 mei herdenken, 5 mei vrijheid vieren"
+   ],
+   "sfeer": "donker"
+  }
+ ]
+}

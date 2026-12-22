@@ -8,7 +8,7 @@
   {
    "id": 1,
    "layout": "titel",
-   "stem": "Hoi! Vandaag leer je over de Romeinen in Nederland. Ongeveer tweeduizend jaar geleden hadden zij een groot rijk.",
+   "stem": "Hoi! Vandaag leer je over de Romeinen in Nederland. Ongeveer tweeduizend jaar geleden hadden zij een heel groot rijk.",
    "kop": "De Romeinen in Nederland",
    "tekst": "Ongeveer 2000 jaar geleden",
    "sfeer": "licht"
@@ -18,7 +18,7 @@
    "layout": "uitleg",
    "stem": "Kijk naar de tijdbalk. Hier zie je tijdvak twee. Dat is de tijd van Grieken en Romeinen.",
    "kop": "Tijdvak 2",
-   "tekst": "De tijd van Grieken en Romeinen.",
+   "tekst": "500 v.Chr.-500 n.Chr.",
    "component": {
     "type": "tijdbalk",
     "actief": 2,
@@ -29,9 +29,9 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Kijk naar de kaart. Het Romeinse Rijk begon in Italië. Rome was de grote hoofdstad.",
+   "stem": "Kijk naar de kaart van Europa. Het Romeinse Rijk begon in Italië. Rome was de grote hoofdstad.",
    "kop": "Het Romeinse Rijk",
-   "tekst": "Rome was de hoofdstad.",
+   "tekst": "Rome was de hoofdstad",
    "component": {
     "type": "kaart",
     "gebied": "europa",
@@ -49,16 +49,33 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk naar de kaart van Nederland. De rivier de Rijn was de grens. Die grens heette de limes.",
+   "stem": "Kijk naar de kaart van Nederland. De rivier de Rijn was de noordgrens. Deze grenslijn heette de limes.",
    "kop": "De limes in Nederland",
-   "tekst": "De grens heette de limes.",
+   "tekst": "De grens heette de limes",
    "component": {
     "type": "kaart",
     "gebied": "nederland",
-    "route": [],
+    "route": [
+     [
+      4.48,
+      52.2
+     ],
+     [
+      5.12,
+      52.09
+     ],
+     [
+      5.86,
+      51.84
+     ],
+     [
+      6.08,
+      51.87
+     ]
+    ],
     "punten": [
      {
-      "naam": "De grens bij de Rijn",
+      "naam": "De Rijn (de limes)",
       "lon": 5.1214,
       "lat": 52.0907
      }
@@ -69,7 +86,7 @@
   {
    "id": 5,
    "layout": "stappen",
-   "stem": "Langs de Rijn bouwden de Romeinen forten en wegen. Soldaten bewaakten daar de grens.",
+   "stem": "Langs de Rijn bouwden de Romeinen forten en wegen. Soldaten bewaakten daar dag en nacht de grens.",
    "kop": "Langs de grens",
    "punten": [
     "Romeinen bouwden forten",
@@ -81,15 +98,15 @@
   {
    "id": 6,
    "layout": "vergelijk",
-   "stem": "Sommige mensen denken dat heel Nederland Romeins was. Dat klopt niet. Alleen het gebied ten zuiden van de Rijn hoorde erbij.",
+   "stem": "Was heel Nederland Romeins gebied? Nee, zeker niet! Alleen het gebied ten zuiden van de Rijn hoorde erbij.",
    "links": {
     "kop": "Fout",
-    "tekst": "Heel Nederland was Romeins.",
+    "tekst": "Heel Nederland was Romeins",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "Alleen het gebied onder de Rijn.",
+    "tekst": "Alleen ten zuiden van de Rijn",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -98,29 +115,29 @@
    "id": 7,
    "layout": "uitleg",
    "stem": "De Romeinen schreven heel veel op. Daarom weten we nu zoveel over hun leven. We vinden nog steeds oude teksten terug.",
-   "kop": "Romeinse schrijvers",
-   "tekst": "De Romeinen schreven veel op.",
+   "kop": "Romeinen schreven veel op",
+   "tekst": "Veel kennis door geschreven bronnen",
    "sfeer": "licht"
   },
   {
    "id": 8,
    "layout": "quiz",
-   "stem": "Nu jij! Wat is een echte geschreven bron van de Romeinen? Denk even na.",
+   "stem": "Nu jij! Wat is een voorbeeld van een geschreven bron van de Romeinen? Denk even na.",
    "kop": "Geschreven bron",
    "vraag": "Wat is een geschreven bron van de Romeinen?",
    "opties": [
     "Een Romeinse brief op hout",
-    "Een foto van een Romeins fort",
-    "Een podcast over soldaten"
+    "Een Romeinse zilveren munt",
+    "Een stuk Romeins aardewerk"
    ],
    "antwoord": "Een Romeinse brief op hout",
-   "antwoord_stem": "Een Romeinse brief op hout! De Romeinen schreven op hout en steen. Foto's en podcasts bestonden toen nog niet.",
+   "antwoord_stem": "Een Romeinse brief op hout! Een brief is geschreven om een boodschap door te geven. Munten en potten zijn vooral gebruiksvoorwerpen.",
    "sfeer": "licht"
   },
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze punten goed. De Rijn was de grens. Deze grens heette de limes. De Romeinen schreven veel op.",
+   "stem": "Onthoud deze drie punten goed. De Rijn was de grens. De grens heette de limes. De Romeinen schreven veel op.",
    "kop": "Dit weet je nu",
    "punten": [
     "De Rijn was de grens",

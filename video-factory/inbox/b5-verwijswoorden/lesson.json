@@ -24,7 +24,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Ze en hem zijn verwijswoorden. Ze wijzen terug naar iets wat al eerder in de tekst stond. Kijk naar Lisa en ze.",
+   "stem": "Ze en hem zijn verwijswoorden. Ze wijzen terug naar iets wat al eerder in de tekst stond. Kijk naar Lisa en ze. Wie is ze? Dat is Lisa.",
    "kop": "Wie is ze?",
    "tekst": "Wie is ze? Dat is Lisa.",
    "component": {
@@ -48,9 +48,9 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "En wat is hem? Dat is de fiets. Het verwijswoord hem wijst naar de fiets.",
-   "kop": "Wat is hem?",
-   "tekst": "En wat is hem? Dat is de fiets.",
+   "stem": "Kijk naar de fiets en hem. Naar wat wijst hem? Naar de fiets.",
+   "kop": "Naar wat wijst hem?",
+   "tekst": "Naar wat wijst hem? Naar de fiets.",
    "component": {
     "type": "woorden",
     "zin": "Lisa heeft een nieuwe fiets. Ze vindt hem heel mooi.",
@@ -94,9 +94,9 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Tom en Ali! Het woord zij wijst terug naar Tom en Ali. Het zijn twee kinderen samen.",
+   "stem": "Tom en Ali! Zij wijst terug naar Tom en Ali. Het zijn twee kinderen samen.",
    "kop": "Wie zijn zij?",
-   "tekst": "Het woord zij wijst terug naar Tom en Ali.",
+   "tekst": "Zij wijst terug naar Tom en Ali.",
    "sfeer": "licht"
   },
   {
@@ -123,7 +123,7 @@
   {
    "id": 8,
    "layout": "vergelijk",
-   "stem": "Kijk goed naar over wie het gaat. Zeg geen ze tegen een jongen. Bij een jongen hoort het woord hij.",
+   "stem": "Let goed op wie er bedoeld wordt. Zeg geen ze tegen een jongen. Bij een jongen hoort het woord hij.",
    "links": {
     "kop": "Fout",
     "tekst": "De jongen fietst. Ze gaat snel.",
@@ -139,9 +139,9 @@
   {
    "id": 9,
    "layout": "quiz",
-   "stem": "Nu jij! Lees de tekst in beeld. Waar wijst het woord Hij naar terug? Denk even na.",
-   "kop": "Waar wijst Hij naar?",
-   "vraag": "Daan aait de hond. Hij kwispelt vrolijk. Waar wijst Hij naar terug?",
+   "stem": "Nu jij! Lees de tekst in beeld. Waar wijst het woord hij naar terug? Denk even na.",
+   "kop": "Waar wijst hij naar?",
+   "vraag": "Daan aait de hond. Hij kwispelt vrolijk. Waar wijst het woord hij naar terug?",
    "opties": [
     "Daan",
     "de hond",
@@ -178,11 +178,11 @@
   {
    "id": 10,
    "layout": "samenvatting",
-   "stem": "Dit weet je nu over verwijswoorden. Onthoud deze regels goed.",
+   "stem": "Onthoud deze drie punten goed. Verwijswoorden wijzen terug in de tekst. Ze vervangen iets wat al eerder genoemd is. Lees bij twijfel de zin ervoor nog eens.",
    "kop": "Dit weet je nu",
    "punten": [
     "Verwijswoorden wijzen terug in de tekst",
-    "Ze vervangen een woord dat al eerder genoemd is",
+    "Ze vervangen iets wat al eerder genoemd is",
     "Lees bij twijfel de zin ervoor nog eens"
    ],
    "sfeer": "licht"

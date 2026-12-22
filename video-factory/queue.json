@@ -72,9 +72,9 @@
    "bijgewerkt": "2026-12-22T08:32"
   },
   "g6-cijferen-plus": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:49"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T21:04"
   },
   "g6-keer-splitsen": {
    "status": "approved",
@@ -202,14 +202,14 @@
    "bijgewerkt": "2026-12-22T16:16"
   },
   "g3-geld": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:18"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T21:06"
   },
   "g4-tafel-van-5": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:19"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T21:07"
   },
   "g5-afronden": {
    "status": "approved",
@@ -255,14 +255,14 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b4-wie-wat-waar": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:25"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T21:09"
   },
   "b5-verwijswoorden": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:27"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T21:11"
   },
   "b5-moeilijk-woord": {
    "status": "approved",
@@ -313,14 +313,14 @@
    "notitie": ""
   },
   "n7-dag-nacht": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-22T16:49",
-   "notitie": "keuring 16 niet groen 22-12 run5"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-22T21:14",
+   "notitie": ""
   },
   "n7-hart": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-22T16:34",
-   "notitie": "keuring 16 niet groen 22-12 run5"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-22T21:16",
+   "notitie": ""
   },
   "n8-geleiders": {
    "status": "approved",
@@ -338,9 +338,9 @@
    "bijgewerkt": "2026-12-22T16:40"
   },
   "gs5-eeuwen": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-22T16:49",
-   "notitie": "keuring 16 niet groen 22-12 run5"
+   "status": "taal",
+   "bijgewerkt": "2026-12-22T21:32",
+   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zestienhonderdvijftig\""
   },
   "gs5-hunebedden": {
    "status": "approved",
@@ -348,26 +348,26 @@
    "bijgewerkt": "2026-12-22T16:45"
   },
   "gs5-romeinen": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:47"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T21:20"
   },
   "gs6-middeleeuwen": {
    "status": "todo",
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs6-gouden-eeuw": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-19T20:13",
-   "notitie": "keuring 16 niet groen, terug naar Gemini"
+   "status": "taal",
+   "bijgewerkt": "2026-12-22T21:32",
+   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zestienhonderdvijftig\"; MORFOLOGIK_RULE_NL_NL \"zestienhonderdtwee\""
   },
   "gs7-fabrieken": {
    "status": "todo"
   },
   "gs8-tweede-wereldoorlog": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen, terug naar Gemini",
-   "bijgewerkt": "2026-12-22T13:40"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T21:25"
   },
   "bs3-afspraken": {
    "status": "approved",
@@ -428,9 +428,9 @@
    "bijgewerkt": "2026-12-22T19:02"
   },
   "e6-to-be": {
-   "status": "todo",
-   "notitie": "137 s, te lang voor groep 6",
-   "bijgewerkt": "2026-12-22T15:22"
+   "status": "taal",
+   "notitie": "11 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; MORFOLOGIK_RULE_NL_NL \"she\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"my\"",
+   "bijgewerkt": "2026-12-22T21:32"
   },
   "e7-he-plays": {
    "status": "keuring",
@@ -466,8 +466,9 @@
    "bijgewerkt": "2026-12-22T15:22"
   },
   "gs7-pruiken-revoluties": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T21:30"
   },
   "gs8-televisie-computer": {
    "status": "todo",

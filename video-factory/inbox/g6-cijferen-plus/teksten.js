@@ -37,7 +37,7 @@ const TEKSTEN_LES = [
   "1",
   "2",
   "4",
-  "Onthoud deze drie regels goed. Zet getallen recht onder elkaar. Begin altijd rechts bij de eenheden. Schrijf een cijfer dat je onthoudt klein erboven.",
+  "Onthoud deze drie regels goed. Zet getallen recht onder elkaar. Begin altijd rechts bij de eenheden. Schrijf een onthouden cijfer klein erboven.",
   "Samenvatting",
   "Zet getallen recht onder elkaar",
   "Begin altijd rechts bij de eenheden",

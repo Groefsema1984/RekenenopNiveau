@@ -23,19 +23,19 @@
   {
    "id": 3,
    "layout": "stappen",
-   "stem": "Het bloed brengt zuurstof en voedingsstoffen naar alle delen van je lichaam. Zo kunnen al je organen energie maken.",
+   "stem": "Het bloed brengt zuurstof en voedingsstoffen naar alle delen van je lichaam. Zo krijgen al je organen energie.",
    "kop": "Wat doet het bloed?",
    "punten": [
     "Brengt zuurstof naar al je spieren",
     "Vervoert voedingsstoffen door je lijf",
-    "Zo kunnen organen energie maken"
+    "Geeft je organen energie"
    ],
    "sfeer": "licht"
   },
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk maar naar deze kringloop. Het bloed stroomt van het hart naar de longen. Daarna gaat het via het hart naar de rest van het lichaam.",
+   "stem": "Kijk maar naar deze kringloop. Het bloed stroomt bovenaan vanuit het hart naar de longen. Daarna gaat het via het hart naar de rest van het lichaam. En dan stroomt het weer terug naar het hart.",
    "kop": "De dubbele bloedsomloop",
    "tekst": "Het bloed stroomt telkens via het hart rond.",
    "component": {
@@ -69,16 +69,16 @@
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Let goed op hoe het bloed blijft stromen. Een veelgemaakte fout is denken dat bloed opraakt of stilstaat. Het bloed stroomt continu rond.",
+   "stem": "Let goed op hoe het bloed blijft stromen. Een veelgemaakte fout is denken dat bloed maar één keer rondgaat. Het bloed komt juist steeds terug bij je hart.",
    "kop": "Veelgemaakte fout",
    "links": {
     "kop": "Fout",
-    "tekst": "Denken dat het bloed in je lichaam stilstaat of opraakt.",
+    "tekst": "Denken dat het bloed maar één keer rondgaat.",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "Het bloed komt steeds terug bij je hart in een kringloop.",
+    "tekst": "Het bloed komt steeds terug bij je hart.",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -94,13 +94,13 @@
     "Je hartslag wordt sneller."
    ],
    "antwoord": "Je hartslag wordt trager.",
-   "antwoord_stem": "Het goede antwoord is: je hartslag wordt trager. In rust verbruiken je spieren veel minder zuurstof.",
+   "antwoord_stem": "Je hartslag wordt trager. In rust verbruiken je spieren veel minder zuurstof.",
    "sfeer": "licht"
   },
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Dit heb je geleerd over het hart. Onthoud deze drie belangrijke punten goed.",
+   "stem": "Onthoud deze drie punten goed. Je hart is een spier die bloed rondpompt. Het bloed brengt zuurstof en voedingsstoffen rond. En het bloed stroomt telkens terug in een kringloop.",
    "kop": "Samenvatting",
    "punten": [
     "Het hart is een spier die bloed rondpompt.",

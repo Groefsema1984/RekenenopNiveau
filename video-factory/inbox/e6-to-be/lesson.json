@@ -1,0 +1,155 @@
+{
+ "slug": "e6-to-be",
+ "vak": "engels",
+ "groep": 6,
+ "titel": "Zijn in het Engels",
+ "leerdoel": "Je leert de vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het werkwoord zijn in het Engels.",
+   "kop": "Zijn in het Engels",
+   "tekst": "Het werkwoord to be: zijn.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In het Nederlands verandert dit werkwoord. Ik ben, jij bent, hij is, zij is. Elke persoon heeft een eigen vorm.",
+   "kop": "Verschillende vormen",
+   "tekst": "Ik ben, jij bent, hij is, zij is.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk hoe dat er in het Engels uitziet. Bij ik zeg je {en:I am}. En bij jij zeg je {en:You are}.",
+   "kop": "I en you",
+   "tekst": "I am. You are.",
+   "component": {
+    "type": "woorden",
+    "zin": "I am. You are.",
+    "markeer": [
+     {
+      "woord": "am",
+      "soort": "accent"
+     },
+     {
+      "woord": "are",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk nu naar hij en zij. Bij hij zeg je {en:He is}. En bij zij zeg je {en:She is}.",
+   "kop": "He en she",
+   "tekst": "He is. She is.",
+   "component": {
+    "type": "woorden",
+    "zin": "He is. She is.",
+    "markeer": [
+     {
+      "woord": "is",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Elke persoon heeft dus een eigen vorm. Deze vormen moet je goed onthouden.",
+   "kop": "Vormen op een rij",
+   "punten": [
+    "I am (ik ben)",
+    "You are (jij bent)",
+    "He is (hij is)",
+    "She is (zij is)"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Hier zie je een hele zin. Luister maar: {en:She is ten years old}. Omdat het over {en:she} gaat, gebruik je {en:is}.",
+   "kop": "Voorbeeld in een zin",
+   "tekst": "She is ten years old.",
+   "component": {
+    "type": "woorden",
+    "zin": "She is ten years old.",
+    "markeer": [
+     {
+      "woord": "is",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is bij hij het woord van jij gebruiken. Zeg nooit {en:he are}. Bij hij en zij hoort {en:is}.",
+   "kop": "Let goed op",
+   "links": {
+    "kop": "Fout",
+    "tekst": "He are happy.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "He is happy.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Hij is mijn vriend. Welk woord moet er op de puntjes? {en:He} puntje puntje puntje {en:my friend}. Denk even na.",
+   "kop": "Kies het juiste woord",
+   "vraag": "He ... my friend.",
+   "opties": [
+    "is",
+    "are",
+    "am"
+   ],
+   "antwoord": "is",
+   "antwoord_stem": "Goed gedaan! {en:He is my friend}. Het gaat over hij, dus je kiest {en:is}.",
+   "component": {
+    "type": "woorden",
+    "zin": "He ... my friend.",
+    "markeer": []
+   },
+   "onthul": {
+    "type": "woorden",
+    "zin": "He is my friend.",
+    "markeer": [
+     {
+      "woord": "is",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Super gedaan! Bij {en:I} hoort {en:am}. Bij {en:you} hoort {en:are}. En bij {en:he} en {en:she} gebruik je {en:is}.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Bij I hoort am.",
+    "Bij you hoort are.",
+    "Bij he en she hoort is."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

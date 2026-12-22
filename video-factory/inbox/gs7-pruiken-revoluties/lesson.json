@@ -1,0 +1,108 @@
+{
+ "slug": "gs7-pruiken-revoluties",
+ "vak": "geschiedenis",
+ "groep": 7,
+ "titel": "Pruiken en revoluties",
+ "leerdoel": "Je leert over de tijd van pruiken en revoluties, de verlichting, slavernij en burgeropstanden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de tijd van pruiken en revoluties. Deze tijd duurde van zeventienhonderd tot achttienhonderd.",
+   "kop": "Pruiken en revoluties",
+   "tekst": "De achttiende eeuw (1700-1800)",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk. Hier zie je tijdvak zeven. Rijke mensen droegen in die tijd grote pruiken met wit poeder.",
+   "kop": "Tijdvak 7",
+   "tekst": "1700 - 1800: tijd van pruiken en revoluties",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 7,
+    "label": "1700 - 1800"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "In deze eeuw begon de verlichting. Denkers vonden dat mensen hun eigen verstand moesten gebruiken.",
+   "kop": "De verlichting",
+   "tekst": "Gebruik je eigen verstand en denk kritisch na.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Er was ook veel onrecht. Op plantages in Suriname moesten tot slaaf gemaakte mensen zwaar werken. Zij hadden geen vrijheid.",
+   "kop": "Onrecht en plantages",
+   "tekst": "Tot slaaf gemaakte mensen werkten zonder vrijheid.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "In Frankrijk kwamen burgers in opstand tegen de koning: de Franse Revolutie. Die begon in zeventienhonderdnegenentachtig.",
+   "kop": "Franse Revolutie",
+   "tekst": "Burgers kwamen in opstand tegen de Franse koning.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "In de Republiek wilden burgers ook verandering. Een groep burgers noemde zichzelf de patriotten. Zij wilden meer invloed voor gewone burgers.",
+   "kop": "Onrust in de Republiek",
+   "punten": [
+    "Burgers wilden zelf meebeslissen",
+    "Patriotten kwamen in verzet",
+    "Minder macht voor regenten"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Sommige mensen denken dat de Franse Revolutie in Nederland plaatsvond. Dat is een fout. Ze begon in Frankrijk en veranderde later ook Nederland.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Franse Revolutie was in Nederland",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Begon in Frankrijk met gevolgen voor Nederland",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Ook in Amerika kwamen burgers in opstand tegen een koning. Hoe heet die opstand? Denk even na.",
+   "vraag": "Hoe heet de opstand van Amerikaanse kolonisten tegen de Britse koning?",
+   "opties": [
+    "De Amerikaanse Revolutie",
+    "De Industriële Revolutie",
+    "De Russische Revolutie"
+   ],
+   "antwoord": "De Amerikaanse Revolutie",
+   "antwoord_stem": "De Amerikaanse Revolutie! Ook daar eisten burgers vrijheid en een eigen bestuur zonder koning.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Verlichting: gebruik je eigen verstand. Tot slaaf gemaakten werkten zonder vrijheid. En burgers eisten meer inspraak in het bestuur.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Verlichting: gebruik je eigen verstand",
+    "Tot slaaf gemaakten werkten zonder vrijheid",
+    "Burgers eisten meer inspraak in het bestuur"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
