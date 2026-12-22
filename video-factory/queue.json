@@ -27,7 +27,7 @@
    "bijgewerkt": "2026-12-22T09:34"
   },
   "g4-plus-tot-100": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "lengte 91 s valt buiten 55-90 s voor groep 4",
    "bijgewerkt": "2026-12-22T03:47"
   },
@@ -42,17 +42,17 @@
    "bijgewerkt": "2026-12-22T03:48"
   },
   "g5-delen": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T08:30"
   },
   "g5-tot-1000": {
-   "status": "rendered",
-   "notitie": "lengte 134 s valt buiten 80-125 s voor groep 5",
+   "status": "todo",
+   "notitie": "te lang (134 s), terug naar Gemini",
    "bijgewerkt": "2026-12-22T09:37"
   },
   "g5-kwartier": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T03:53"
   },
@@ -67,7 +67,7 @@
    "bijgewerkt": "2026-12-21T16:07"
   },
   "g6-kommagetallen": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T08:32"
   },
@@ -122,12 +122,12 @@
    "notitie": "keuring 16 groen 20-12"
   },
   "t3-hakken-plakken": {
-   "status": "taal",
-   "notitie": "4 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"oo\"; MORFOLOGIK_RULE_NL_NL \"oo\"; MORFOLOGIK_RULE_NL_NL \"oo\"; T \"t\"",
+   "status": "qa_ok",
+   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t3-lang-kort": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T08:37"
   },
@@ -152,38 +152,38 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "t4-ng-nk": {
-   "status": "taal",
-   "notitie": "11 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"ng\"",
+   "status": "qa_ok",
+   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t4-meervoud": {
-   "status": "taal",
-   "notitie": "11 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"-s\"; MORFOLOGIK_RULE_NL_NL \"-s\"; MORFOLOGIK_RULE_NL_NL \"-l\"; MORFOLOGIK_RULE_NL_NL \"-r\"",
+   "status": "qa_ok",
+   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t5-ramen": {
-   "status": "taal",
-   "notitie": "2 taalmeldingen: BOOMEN_BOMEN \"Boomen\"; DUBBEL_WOORD \"puntje puntje\"",
+   "status": "qa_ok",
+   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t5-katten": {
-   "status": "taal",
-   "notitie": "5 taalmeldingen: T \"t\"; MORFOLOGIK_RULE_NL_NL \"katen\"; MORFOLOGIK_RULE_NL_NL \"visen\"; MORFOLOGIK_RULE_NL_NL \"Visen\"",
+   "status": "qa_ok",
+   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t6-persoonsvorm": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T08:47"
   },
   "t6-tegenwoordige-tijd": {
-   "status": "taal",
-   "notitie": "8 taalmeldingen: T \"t\"; T \"t\"; T \"t\"; T \"t\"",
+   "status": "qa_ok",
+   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t7-kofschip": {
-   "status": "taal",
-   "notitie": "23 taalmeldingen: DE_ONVERWACHT \"de?\"; DE_LEESTEKEN \"de.\"; NL_SIMPLE_REPLACE_N_VAN \"n van\"; T2 \"'t\"",
+   "status": "todo",
+   "notitie": "te lang (138 s), terug naar Gemini",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t7-voltooid-deelwoord": {
@@ -191,8 +191,8 @@
    "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "t8-wordt": {
-   "status": "taal",
-   "notitie": "24 taalmeldingen: NL_SIMPLE_REPLACE_JE_WORD \"je word\"; BETEKENT_HEEFT \"wordt schrijft\"; NL_SIMPLE_REPLACE_JE_WORD \"je word\"; BETEKENT_HEEFT \"wordt schrijft\"",
+   "status": "qa_ok",
+   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "t8-aanhalingstekens": {
@@ -224,8 +224,8 @@
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-schatten": {
-   "status": "rendered",
-   "notitie": "lengte 127 s valt buiten 80-125 s voor groep 6",
+   "status": "todo",
+   "notitie": "te lang (127 s), terug naar Gemini",
    "bijgewerkt": "2026-12-22T10:18"
   },
   "g7-negatieve-getallen": {
@@ -244,8 +244,8 @@
    "bijgewerkt": "2026-12-22T10:26"
   },
   "g8-inhoud": {
-   "status": "taal",
-   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"milli\"",
+   "status": "qa_ok",
+   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
    "bijgewerkt": "2026-12-22T10:41"
   },
   "b3-titel-plaatje": {

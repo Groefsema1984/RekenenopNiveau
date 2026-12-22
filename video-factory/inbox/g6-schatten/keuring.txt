@@ -1,4 +1,2 @@
-- [Middel] queue.json: "lengte 69 s valt buiten 80-125 s voor groep 6" -> Te kort; tweede voorbeeld toevoegen.
-- [Klein] scène 2 en 7: "19 + 31 = 50 en 48 + 22 = 70" -> Schatting is gelijk aan de precieze uitkomst; kies getallen waarbij schatten echt verschilt (bijv. 48 + 23).
-- [Klein] scène 6, vergelijk: "Een veelgemaakte fout is toch precies uitrekenen." -> Precies rekenen is niet fout; liever "Bij schatten hoef je niet precies te rekenen."
-- [Klein] alle scènes, beeld: "geen component of plaatje" -> Alleen tekstkaarten; getallenlijn bij afronden toevoegen.
+Automatische keuring 22-12, NIET GROEN:
+- De film duurt 127 s; het maximum is 125 s. Maak de les korter: minder of kortere zinnen, ongeveer 140 tekens minder stemtekst. Houd alle inhoud en de quiz goed.

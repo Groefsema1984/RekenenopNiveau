@@ -1,3 +1,2 @@
-- [Blokkerend] scène 6, stem + beeld: "Fout: Kijken naar het hele werkwoord" -> De valkuil is omgekeerd. Bij v/z kijk je juist naar het hele werkwoord: leven geeft leefde (niet leefte), verhuizen geeft verhuisde. Een kind dat deze film volgt, schrijft "leefte". Zet hier de v/z-regel: "Stam eindigt op f of s? Kijk naar het hele werkwoord: leven → leefde."
-- [Klein] scène 3, beeld: "Gebruik daarvoor het woord 't kofschip." -> Toon de letters in beeld: t, k, f, s, ch, p.
-- [Klein] scène 7, stem: "Gisteren puntje puntje ik naar school." -> Volgens de standaard moeten het er drie zijn: "puntje puntje puntje".
+Automatische keuring 22-12, NIET GROEN:
+- De film duurt 138 s; het maximum is 125 s. Maak de les korter: minder of kortere zinnen, ongeveer 294 tekens minder stemtekst. Houd alle inhoud en de quiz goed.

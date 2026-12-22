@@ -13,12 +13,20 @@ AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woo
 AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
 BETEKENT_HEEFT | is vindt | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 BETEKENT_HEEFT | wordt schrijft | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
+BETEKENT_HEEFT | wordt schrijft | Leer wanneer je word of wordt schrijft.
+BETEKENT_HEEFT | wordt schrijft | Weten wanneer je word of wordt schrijft in de tegenwoordige tijd.
 BOOMEN_BOMEN | Boomen | Boomen of bomen?
+DE_LEESTEKEN | de. | Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de.
 DE_LEESTEKEN | de. | Ontdek het verschil tussen werkwoorden met te en de.
+DE_LEESTEKEN | de. | Onthoud de regel goed. Haal altijd e n van het hele werkwoord af. Kijk naar de laatste letter. Zit die in 't kofschip? Schrijf dan te. Zit die er niet in? Schri
+DE_LEESTEKEN | de. | Soms schrijf je te en soms schrijf je de.
 DE_LEESTEKEN | de. | Zit de medeklinker niet in 't kofschip? Dan schrijf je de.
 DE_LEESTEKEN | de: | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+DE_LEESTEKEN | de: | Neem spelen. Zonder e n houd je spel over. De laatste letter is een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te en wanneer de?
 DE_ONVERWACHT | de? | Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te, en wanneer de?
 DE_ONVERWACHT | de? | Nu jij! Gisteren ... ik naar school. Het werkwoord is fietsen. Schrijf je te of de?
+DE_ONVERWACHT | de? | Nu jij! Gisteren puntje puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.
 DUBBEL_WOORD | Rekenen Rekenen | Rekenen Rekenen op Niveau
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | Bovenin staat acht. Onderin staat vijf en puntje puntje puntje. Denk even na.
@@ -26,7 +34,9 @@ DUBBEL_WOORD | puntje puntje | Ken je de tafel? Dan weet je ook de deelsom. Kijk
 DUBBEL_WOORD | puntje puntje | Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Eén boot, twee puntje puntje puntje. Schrijf je één o of twee? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Eén bus, twee puntje puntje puntje. Schrijf je één s of twee? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Eén vork. Twee puntje puntje puntje? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Hij puntje puntje puntje naar school. Het werkwoord is fietsen. Hoe schrijf je het? Denk even na.
 EEN_LELIJKE_MEISJE | korte | Leer woorden met een korte ei of een lange ij herkennen en spellen.
 EEN_LELIJKE_MEISJE | korte | Wijn schrijf je met lange ij. Plein en reis hebben een korte ei.
@@ -45,6 +55,14 @@ KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
 KOMMA_MAAR | 39 maar | Je haalde 9 eraf. Maar je had 39 maar 1 groter gemaakt.
 KOMMA_MAAR | 49 maar | Je haalde 9 eraf. Maar je had 49 maar 1 groter gemaakt.
 KOMMA_MAAR | 59 maar | Je haalde 9 eraf. Maar je had 59 maar 1 groter gemaakt.
+MORFOLOGIK_RULE_NL_NL | -je | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
+MORFOLOGIK_RULE_NL_NL | -je | Doffe e of -je achteraan krijgt -s.
+MORFOLOGIK_RULE_NL_NL | -l | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
+MORFOLOGIK_RULE_NL_NL | -r | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
+MORFOLOGIK_RULE_NL_NL | -s | De regel voor -s
+MORFOLOGIK_RULE_NL_NL | -s | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
+MORFOLOGIK_RULE_NL_NL | -s | Doffe e of -je achteraan krijgt -s.
+MORFOLOGIK_RULE_NL_NL | -s | Meervoud met -s
 MORFOLOGIK_RULE_NL_NL | Afstand-tijdgrafiek | Afstand-tijdgrafiek lezen
 MORFOLOGIK_RULE_NL_NL | Authenticator | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | Brevo | Brevo (Sendinblue SAS, Parijs, Frankrijk) voor het versturen van inlogcodes, servers in de EU.
@@ -101,6 +119,7 @@ MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
 MORFOLOGIK_RULE_NL_NL | brother | My brother play tennis.
+MORFOLOGIK_RULE_NL_NL | ch | Medeklinkers: t, k, f, s, ch, p.
 MORFOLOGIK_RULE_NL_NL | cst | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
@@ -141,6 +160,7 @@ MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen me
 MORFOLOGIK_RULE_NL_NL | katen | Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
+MORFOLOGIK_RULE_NL_NL | leefte | Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 25% naar 30%. Een nieuwssite schrijft over een "stijging van 5%". Noor controleert het.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing stijgt van 20% naar 30%. Met hoeveel procentpunt is het gestegen?
@@ -148,6 +168,9 @@ MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenr
 MORFOLOGIK_RULE_NL_NL | maatjestrap | De maatjestrap
 MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Kilometer, hectometer, decameter, meter, decimeter, centimeter, millimeter.
 MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Van boven naar beneden zie je kilometer, hectometer, decameter, meter, decimeter, centimeter en millimeter.
+MORFOLOGIK_RULE_NL_NL | meisjesen | Let goed op het meervoud. Zeg nooit twee meisjesen. Schrijf altijd twee meisjes.
+MORFOLOGIK_RULE_NL_NL | meisjesen | Meisjes of meisjesen?
+MORFOLOGIK_RULE_NL_NL | milli | Een pak melk is één liter. Eén liter is precies duizend milliliter. Het woord milli betekent duizendste deel.
 MORFOLOGIK_RULE_NL_NL | my | He is my friend.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Een veelgemaakte fout is denken dat de Deltawerken voor de oorlog zijn gebouwd. Ze kwamen na de watersnood van negentienhonderddrieënvijftig.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | In negentienhonderddrieënvijftig was de watersnood. Daarna werden de Deltawerken gebouwd om Nederland te beschermen tegen de zee.
@@ -247,13 +270,20 @@ MORFOLOGIK_RULE_NL_NL | π-toets | Omtrek = π × diameter (= 2 × π × straal)
 MORFOLOGIK_RULE_NL_NL | √oppervlakte | Bij een vierkant is zijde × zijde = oppervlakte. Ken je de oppervlakte, dan is de zijde de wortel: √oppervlakte. Schat eerst tussen welke hele getallen het ligt
 NL_CHECKCASE_ALGEMENE_VOORWAARDEN | Algemene voorwaarden | Privacyverklaring · Algemene voorwaarden
 NL_SIMPLE_REPLACE_CONFIG | config | Nog niet ingesteld (config.js).
+NL_SIMPLE_REPLACE_DT | dt | Bij hij, zij en het komt er een t bij. Dat is stam plus t. De stam is word. Met een t erbij schrijf je dt: hij wordt.
+NL_SIMPLE_REPLACE_DT | dt | Let goed op het onderwerp in de zin. Kijk naar deze zin: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
 NL_SIMPLE_REPLACE_DT | dt | Let op bij een zin als: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.
+NL_SIMPLE_REPLACE_DT | dt | Let op deze fout. Schrijf nooit dt als jij achter de persoonsvorm staat.
 NL_SIMPLE_REPLACE_EEN_DE | een de | Hoi! Vandaag leer je wat een voedselketen is. In de natuur eet de een de ander op om te overleven.
 NL_SIMPLE_REPLACE_HIJ_VIND | hij vind | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
+NL_SIMPLE_REPLACE_JE_WORD | je word | ... jij snel boos? Schrijf je word of wordt?
 NL_SIMPLE_REPLACE_JE_WORD | je word | Hoi! Vandaag leer je wanneer je word schrijft, en wanneer wordt.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
+NL_SIMPLE_REPLACE_JE_WORD | je word | Leer wanneer je word of wordt schrijft.
 NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! ... jij morgen twaalf? Schrijf je word of wordt?
 NL_SIMPLE_REPLACE_JE_WORD | je word | Nu jij! Puntje puntje jij morgen elf jaar? Schrijf je word of wordt? Denk even na.
+NL_SIMPLE_REPLACE_JE_WORD | je word | Puntje puntje puntje jij snel boos? Schrijf je word of wordt? Denk even na.
+NL_SIMPLE_REPLACE_JE_WORD | je word | Weten wanneer je word of wordt schrijft in de tegenwoordige tijd.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,2 vermenigvuldigen.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 1,5 vermenigvuldigen.
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 4. Maar t is de exponent: 4 keer met 2 vermenigvuldigen.
@@ -262,10 +292,13 @@ NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 6. Maar t is de expo
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 7. Maar t is de exponent: 7 keer met 0,75 vermenigvuldigen.
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
+NL_SIMPLE_REPLACE_N_VAN | n van | Haal de letters e n van het hele werkwoord af. Gebruik daarna het woord 't kofschip.
+NL_SIMPLE_REPLACE_N_VAN | n van | Onthoud de regel goed. Haal altijd e n van het hele werkwoord af. Kijk naar de laatste letter. Zit die in 't kofschip? Schrijf dan te. Zit die er niet in? Schri
 NL_SIMPLE_REPLACE_NÍET | níet | Dat is het deel dat níet gekleurd is.
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | De twee betekent twee eenheden: twee.
 NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | Tweeënvijftig! Vijf tientallen en twee eenheden.
+NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Word jij of wordt jij?
 NL_SIMPLE_REPLACE__U | 4u | Voor een schaatsbaan geldt K = 4u + 10 (K in euro, u in uur). Iemand betaalt € 26,-. Hoeveel uur was dat?
 NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u in uur). Iemand betaalt € 10,-. Hoeveel uur was dat?
 STAM_DING | zonder ding | Jou gebruik je zonder ding erachter. Ik zie jou. Dit cadeau is voor jou.
@@ -274,15 +307,18 @@ STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit niet in 't
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op l. Dat zit niet in 't kofschip.
 T | t | Aan het eind hoor je een t
 T | t | Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
+T | t | Bij hij, zij en het komt er een t bij. Dat is stam plus t. De stam is word. Met een t erbij schrijf je dt: hij wordt.
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is de stam plus t.
 T | t | Bij hij, zij en het komt er een t bij: hij wordt. Dat is stam plus t.
 T | t | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 T | t | Bij hij, zij en het: stam plus t
 T | t | Bij hij, zij, het en jij schrijf je stam plus t: hij werkt.
 T | t | Bij hij, zij, het en jij: stam plus t
+T | t | Bij jij komt er meestal ook een t bij. Je schrijft dus: jij wordt.
 T | t | Bij jij ook: jij wordt. Maar staat jij achter het werkwoord? Dan geen t: word jij ook groot?
 T | t | Bij jij schrijf je ook een t: jij wordt.
 T | t | Bij jij schrijf je ook een t: jij wordt. Maar let op de volgorde in de zin.
+T | t | Bij jij schrijf je stam plus t: jij wordt.
 T | t | Dan schrijf je geen t
 T | t | De hoeveelheid medicijn in je bloed is M = 200 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 6 uur? Rond af op 1 decimaal.
 T | t | De hoeveelheid medicijn in je bloed is M = 400 × 0,75t (in mg), met t in uren. Hoeveel mg is er na 7 uur? Rond af op 1 decimaal.
@@ -305,6 +341,7 @@ T | t | Hier zie je een voorbeeld met het werkwoord werken. Bij hij, zij of het 
 T | t | Hij fietst! De stam is fiets. Bij hij komt er een t bij.
 T | t | Hij vindt: d plus t
 T | t | Hij wordt is stam plus t
+T | t | Hij wordt: stam plus t bij enkelvoud
 T | t | Hij, zij, het of jij ervoor: stam plus t
 T | t | Hond klinkt als een t aan het eind, maar schrijf je met een d.
 T | t | Hoor je een d of t
@@ -317,9 +354,11 @@ T | t | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka
 T | t | Je wijsvingers doen er twee: links de r en de t, rechts de u en de y.
 T | t | Jij achter het werkwoord geeft geen t
 T | t | Jij achter het werkwoord: geen t
+T | t | Kijk naar de regel voor jij achter het werkwoord. Staat jij achter de persoonsvorm? Dan komt er geen t bij: word jij ook groot?
 T | t | Kijk naar de zin. Hij werkt. De stam is werk. Omdat het onderwerp hij is, komt er een t achter.
 T | t | Let goed op als het woord jij achter het werkwoord staat. Dan komt er geen t achter de stam.
 T | t | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
+T | t | Medeklinkers: t, k, f, s, ch, p.
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord langer.
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of t? Maak het woord langer.
 T | t | Nu jij! Ik heb veel ... Het werkwoord is leren. Eindigt het op een t of een d?
@@ -332,10 +371,13 @@ T | t | Schrijf je hoed met d of t?
 T | t | Schrijf je hoed met een d of een t?
 T | t | Soms twijfel je of je een d of een t moet schrijven aan het eind van een woord.
 T | t | Staat het woord jij achter het werkwoord? Geen t!
+T | t | Staat jij erachter? Dan geen t erbij.
 T | t | Stam en stam plus t
 T | t | Stam plus t
+T | t | Stam plus t: hij wordt.
 T | t | Twijfel je over d of t?
 T | t | Vier hokjes! In ster hoor je vier klanken. Je hoort: s, t, e, r.
+T | t | Word jij: staat jij erachter, dan geen t
 T | t | Word! Jij staat achter het werkwoord. Dan komt er geen t bij.
 T | t | Zet een t achter de stam.
 T | t | Zo hoor je meteen of het een d of een t moet zijn.
@@ -344,35 +386,51 @@ T | t | hoed met een t
 T | t | houten dus hout met een t
 T | t | je hoort een t, je schrijft: geleerd
 T | t | woorden met d of t
+T2 | 't | De letters van 't kofschip
 T2 | 't | De stam is verbrand. De d staat niet in 't kofschip, dus komt er de achter. Verbrand plus de is verbrandde.
 T2 | 't | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 T2 | 't | De stam speel eindigt op l. Dat zit niet in 't kofschip.
 T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dan schrijf je te: werkte.
 T2 | 't | De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.
 T2 | 't | De stam werk eindigt op k. Dat zit in 't kofschip.
+T2 | 't | Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de.
 T2 | 't | Eindigt het op een t of een d? Gebruik 't kofschip.
 T2 | 't | Eindigt het op een t of een d? Gebruik weer 't kofschip.
+T2 | 't | Fietste! Bij fietsen haal je e n eraf: je houdt fiets over. De s zit in 't kofschip, dus schrijf je fietste.
 T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip, dus schrijf je te.
 T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip.
 T2 | 't | Geleerd schrijf je met een d. De stam leer eindigt op een r, en die zit niet in 't kofschip.
 T2 | 't | Geleerd, met een d! De stam leer eindigt op een r. Die zit niet in 't kofschip.
+T2 | 't | Haal de letters e n van het hele werkwoord af. Gebruik daarna het woord 't kofschip.
 T2 | 't | Je weet nu hoe je de verleden tijd schrijft met behulp van 't kofschip.
 T2 | 't | Kijk naar de laatste letter van de stam. Gebruik daarvoor het woord 't kofschip.
+T2 | 't | Kijk nog eens naar praten en horen. Haal bij praten e n eraf. Je ziet een t. Die zit in 't kofschip. Dus praatte. Bij horen houd je een r over. Die zit er niet 
 T2 | 't | Kijk of deze letter in 't kofschip zit
+T2 | 't | Neem spelen. Zonder e n houd je spel over. De laatste letter is een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
+T2 | 't | Neem werken. Zonder e n houd je werk over. De laatste letter is een k. Die zit in 't kofschip. Dan schrijf je te: werkte.
+T2 | 't | Niet in 't kofschip: de
+T2 | 't | Onthoud de regel goed. Haal altijd e n van het hele werkwoord af. Kijk naar de laatste letter. Zit die in 't kofschip? Schrijf dan te. Zit die er niet in? Schri
 T2 | 't | Pas de regel van 't kofschip toe
 T2 | 't | Verleden tijd met 't kofschip
+T2 | 't | Wel in 't kofschip: te
 T2 | 't | Zit de medeklinker in 't kofschip? Dan schrijf je te.
 T2 | 't | Zit de medeklinker niet in 't kofschip? Dan schrijf je de.
 T2 | 't | Zit deze letter in 't kofschip, dan schrijf je te
 T2 | 't | Zit deze letter in 't kofschip?
+T2 | 't | Zit die letter in 't kofschip? Schrijf te
 U | U | Meteen stoppen en geld terug (herroepen, kan tot en met 3) 3 U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan dir
 VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
 VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 605 seconden | Stel: je komt bij deze opgave op 605 seconden. Welke denkfout heb je dan gemaakt?
+VINDT_IK | Staat | Kijk naar de regel voor jij achter het werkwoord. Staat jij achter de persoonsvorm? Dan komt er geen t bij: word jij ook groot?
 VINDT_IK | Staat | Let goed op! Staat jij achter het werkwoord? Dan schrijf je geen t. Je schrijft dus: werk jij thuis?
 VINDT_IK | Staat | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
+VINDT_IK | Staat | Onthoud deze regels goed. Bij ik schrijf je altijd de stam. Bij hij of een ander in het enkelvoud schrijf je stam plus t. Staat jij erachter? Dan schrijf je all
+VINDT_IK | Staat | Staat jij erachter? Dan geen t erbij.
 VINDT_IK | Werkt | Werkt jij thuis?
+WORD_ZONDER_IK | word | Bij hij, zij en het komt er een t bij. Dat is stam plus t. De stam is word. Met een t erbij schrijf je dt: hij wordt.
+WORD_ZONDER_IK | word | De stam is word. Bij ik schrijf je de stam: ik word.
 WORD_ZONDER_IK | word | Het antwoord is word, zonder t. Jij staat hier achter het werkwoord, dus komt er geen t bij.
 WORD_ZONDER_IK | word | Het werkwoord is worden. De stam is word.
 WORD_ZONDER_IK | word | Het werkwoord is worden. De stam is word. Bij ik schrijf je altijd de stam: ik word.

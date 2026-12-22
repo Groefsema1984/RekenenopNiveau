@@ -1,1 +1,2 @@
-- [Automatisch] scène 4: zin van 13 woorden (max 12): "Vooraan staan de honderdtallen, in het midden de tientallen en achteraan de eenheden."
+Automatische keuring 22-12, NIET GROEN:
+- De film duurt 134 s; het maximum is 125 s. Maak de les korter: minder of kortere zinnen, ongeveer 238 tekens minder stemtekst. Houd alle inhoud en de quiz goed.
