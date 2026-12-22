@@ -709,3 +709,7 @@ body.filmopen{overflow:hidden}
 .filmtegel span{padding:8px 10px}
 .filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
 .filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}
+
+/* Kleine tekst minstens 4,5:1 contrast (WCAG 1.4.3, adviesrapport 22-12) */
+.vpslimey{color:#A8520F}
+.vpladder .vpref{opacity:1;color:#5F6676}

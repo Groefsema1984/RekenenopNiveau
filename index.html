@@ -1015,6 +1015,10 @@ body.filmopen{overflow:hidden}
 .filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
 .filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}
 
+/* Kleine tekst minstens 4,5:1 contrast (WCAG 1.4.3, adviesrapport 22-12) */
+.vpslimey{color:#A8520F}
+.vpladder .vpref{opacity:1;color:#5F6676}
+
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand in Rekenen op Niveau en Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
    Lettertypen en logo's staan in huisstijl/ (kopie van het huisstijlpakket). Schoolthema's (schoolthema.js) gaan hier boven. */
@@ -1100,7 +1104,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.51758bdbe8.js"></script>
+<script src="app.52be1b509f.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
