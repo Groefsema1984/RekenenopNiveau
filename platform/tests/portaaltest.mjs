@@ -303,10 +303,35 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(st.acties.includes('nieuwe_codes') && await page.isHidden('#portaal'), 'oud account: eerst overstappen op een accountcode');
   await page.check('#cBewaard'); await page.click('#cVerder'); await page.waitForSelector('#portaal:not(.verborgen)');
   ok(/@ouder\.op-niveau\.nl$/.test(gebruiker.email), 'daarna ingelogd met de nieuwe accountcode');
+  // reviewkaartje: alleen een betalende ouder met een apparaat dat 14+ dagen gekoppeld is, alleen winkels met een adres, één keer
+  await page.route('**/js/sociaal.js*', r => r.fulfill({ contentType: 'text/javascript', body: "var OP_NIVEAU_SOCIAAL = []; var OP_NIVEAU_WINKELS = { ios: '', android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app' };" }));
+  const oudAp = { id: 'oud', kind_id: 'k0', omschrijving: 'Rekenen op Niveau', aangemaakt: new Date(Date.now() - 20 * 864e5).toISOString(), laatst_gezien: null, ingetrokken: null };
+  const reviewAbo = { pakket: 'compleet', plan: 'maand', status: 'actief', bedrag: '7.95', betaald_tot: new Date(Date.now() + 9 * 864e5).toISOString(), mollie_abonnement: 'sub_x' };
+  const bewaarRv = { ab: st.abonnement, toegang: st.toegang, ap: st.apparaten };
+  st.abonnement = reviewAbo; st.toegang = { ok: true, status: 'actief' }; st.apparaten = [oudAp];
+  await page.evaluate(() => localStorage.removeItem('opniveau-review'));
+  await page.reload(); await page.waitForSelector('#reviewKaart:not(.verborgen)');
+  const rv = await page.textContent('#reviewKaart');
+  ok(rv.includes('Tevreden over Op Niveau?') && rv.includes('Google Play') && !rv.includes('App Store') && !rv.includes('€') && !/ster/i.test(rv), 'reviewkaart: alleen Google Play, geen bedrag en geen sterren vooraf');
+  await foto('reviewkaart', '#reviewKaart');
+  await page.click('[data-review="weg"]');
+  ok(await page.isHidden('#reviewKaart') && (await page.evaluate(() => localStorage.getItem('opniveau-review') || '')).startsWith('weg'), 'reviewkaart: Nu niet verbergt hem en onthoudt dat');
+  await page.reload(); await page.waitForSelector('#kinderen .kaart');
+  ok(await page.isHidden('#reviewKaart'), 'reviewkaart: daarna nooit meer');
+  await page.evaluate(() => localStorage.removeItem('opniveau-review'));
+  st.apparaten = [Object.assign({}, oudAp, { aangemaakt: new Date(Date.now() - 3 * 864e5).toISOString() })];
+  await page.reload(); await page.waitForSelector('#kinderen .kaart');
+  ok(await page.isHidden('#reviewKaart'), 'reviewkaart: niet als het apparaat korter dan 14 dagen gekoppeld is');
+  st.apparaten = [oudAp]; st.abonnement = Object.assign({}, reviewAbo, { status: 'proef' }); st.toegang = { ok: true, status: 'proef' };
+  await page.reload(); await page.waitForSelector('#kinderen .kaart');
+  ok(await page.isHidden('#reviewKaart'), 'reviewkaart: niet in de proefweek');
+  st.abonnement = bewaarRv.ab; st.toegang = bewaarRv.toegang; st.apparaten = bewaarRv.ap;
+  await page.unroute('**/js/sociaal.js*');
   // gratis account (door beheer gemaakt): geen bedragen, en een kind erbij noemt geen prijs
   st.gratis = true; st.abonnement = { pakket: 'combi', extra: ['topo', 'typen'], plan: 'jaar', status: 'actief', betaald_tot: '2100-01-01T00:00:00Z', bedrag: null }; st.toegang = { ok: true, status: 'actief' };
   await page.reload(); await page.waitForSelector('#abonnement .status.ok');
   const abTekst = await page.textContent('#abonnement');
+  ok(await page.isHidden('#reviewKaart'), 'reviewkaart: niet bij een gratis account');
   ok(abTekst.includes('Gratis account') && abTekst.includes('geen einddatum') && !abTekst.includes('€') && !abTekst.includes('opzeggen'), 'gratis account: geen bedragen, wijzigen of opzeggen');
   await page.click('#kindNieuwKnop');
   ok(await page.isHidden('#kPrijs'), 'gratis account: kind toevoegen zonder prijsmelding');
