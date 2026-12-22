@@ -52,7 +52,7 @@ await page.route(SB + '/**', async r => {
     if (m === 'GET') return json(st.kinderen);
     if (m === 'POST') { st.rechtstreeks = true; return json({ message: 'permission denied' }, 403); }
     if (m === 'PATCH') { const id = (u.searchParams.get('id') || '').replace(/^eq\./, ''), k = st.kinderen.find(x => x.id === id), d = JSON.parse(body || '{}');
-      if (!k || Object.keys(d).some(x => !['bijnaam', 'groep', 'leessteun', 'rekensteun'].includes(x))) return json({ message: 'permission denied' }, 403); Object.assign(k, d); st.steunGezet = d; return json([]); }
+      if (!k || Object.keys(d).some(x => !['bijnaam', 'groep', 'leessteun', 'rekensteun', 'spreken'].includes(x))) return json({ message: 'permission denied' }, 403); Object.assign(k, d); st.steunGezet = d; return json([]); }
   }
   if (u.pathname === '/rest/v1/voortgang') return json([{ kind_id: 'k0', app: 'rekenen', staat: { niv: 6, aantal: 120, week: { '2026-W48': 1800 } }, bijgewerkt: new Date().toISOString() },
     { kind_id: 'k0', app: 'taal', staat: { niv: 4, aantal: 30, week: { '2026-W48': 600 } }, vak: { n: 4, p: 37, d: [40, 30, 40, 38], od: 9 }, bijgewerkt: new Date().toISOString() },
@@ -210,6 +210,17 @@ try {
     await page.waitForSelector('text=Dyslexiemodus staat aan');
     ok(st.steunGezet && st.steunGezet.leessteun === true && Object.keys(st.steunGezet).length === 1, 'steun: alleen het vinkje wordt opgeslagen');
     await page.uncheck('#kinderen input[data-steun=leessteun]'); await page.waitForSelector('text=Dyslexiemodus staat uit'); }
+  { // hardop spreken bij Engels: alleen als Engels open is, standaard uit, alleen het vinkje naar de server
+    ok(!(await page.$('#kinderen input[data-steun=spreken]')), 'spreken: geen schakelaar zonder Engels');
+    const was = st.abonnement.pakket; st.abonnement.pakket = 'compleet'; st.steunGezet = null;
+    await page.reload(); await page.waitForSelector('#kinderen input[data-steun=spreken]');
+    const tekst = await page.textContent('#kinderen .kaart');
+    ok(tekst.includes('Hardop spreken bij Engels') && tekst.includes('Google of Apple') && !(await page.isChecked('#kinderen input[data-steun=spreken]')), 'spreken: schakelaar bij Engels met uitleg, standaard uit');
+    await page.check('#kinderen input[data-steun=spreken]'); await page.waitForSelector('text=Hardop spreken bij Engels staat aan');
+    ok(st.steunGezet && st.steunGezet.spreken === true && Object.keys(st.steunGezet).length === 1, 'spreken: alleen dit vinkje wordt opgeslagen');
+    await foto('spreken-engels', '#kinderen > .kaart >> nth=0');
+    await page.uncheck('#kinderen input[data-steun=spreken]'); await page.waitForSelector('text=Hardop spreken bij Engels staat uit');
+    st.abonnement.pakket = was; await page.reload(); await page.waitForSelector('#kinderen .kaart'); }
   st.kinderen.push({ id: 'k9', bijnaam: '<img src=x onerror=alert(1)>', groep: 'groep 3' });
   await page.reload(); await page.waitForSelector('text=Mila');
   ok(!(await page.$('#kinderen img')), 'naam wordt niet als HTML uitgevoerd');
