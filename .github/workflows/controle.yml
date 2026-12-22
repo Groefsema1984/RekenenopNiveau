@@ -88,6 +88,8 @@ jobs:
           node tools/terugtest.js
           node tools/winkelapptest.js
           node tools/schiltest.js
+      - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
+        run: node tools/slimdagtest.js
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs
