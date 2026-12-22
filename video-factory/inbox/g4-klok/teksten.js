@@ -25,7 +25,7 @@ const TEKSTEN_LES = [
   "Nu jij! De lange wijzer staat op de zes. De korte wijzer staat tussen zeven en acht. Hoe laat is het? Denk even na.",
   "Hoe laat is het op deze klok?",
   "half acht",
-  "Half acht! De wijzer is onderweg naar acht.",
+  "Half acht! De korte wijzer is onderweg naar acht.",
   "half zeven",
   "half acht",
   "Onthoud deze regels goed. Op de twaalf is heel. Op de zes is half. Kijk bij half naar het volgende uur.",

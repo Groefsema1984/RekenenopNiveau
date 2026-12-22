@@ -27,9 +27,9 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "g4-plus-tot-100": {
-   "status": "todo",
-   "notitie": "lengte 99 s valt buiten 55-90 s voor groep 4",
-   "bijgewerkt": "2026-12-21T15:54"
+   "status": "rendered",
+   "notitie": "lengte 91 s valt buiten 55-90 s voor groep 4",
+   "bijgewerkt": "2026-12-22T03:47"
   },
   "g4-keer": {
    "status": "approved",
@@ -37,14 +37,14 @@
    "bijgewerkt": "2026-12-21T14:49"
   },
   "g4-klok": {
-   "status": "todo",
+   "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-21T18:33"
+   "bijgewerkt": "2026-12-22T03:48"
   },
   "g5-delen": {
-   "status": "todo",
-   "notitie": "1 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"",
-   "bijgewerkt": "2026-12-21T17:34"
+   "status": "rendered",
+   "notitie": "lengte 127 s valt buiten 80-125 s voor groep 5",
+   "bijgewerkt": "2026-12-22T03:51"
   },
   "g5-tot-1000": {
    "status": "taal",
@@ -52,14 +52,14 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "g5-kwartier": {
-   "status": "todo",
-   "notitie": "lengte 125 s valt buiten 80-125 s voor groep 5",
-   "bijgewerkt": "2026-12-21T18:35"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T03:53"
   },
   "g5-plus-tot-1000": {
-   "status": "todo",
-   "notitie": "lengte 130 s valt buiten 80-125 s voor groep 5",
-   "bijgewerkt": "2026-12-21T16:04"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T03:56"
   },
   "g6-breuken": {
    "status": "approved",
@@ -67,8 +67,9 @@
    "bijgewerkt": "2026-12-21T16:07"
   },
   "g6-kommagetallen": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "rendered",
+   "notitie": "lengte 131 s valt buiten 80-125 s voor groep 6",
+   "bijgewerkt": "2026-12-22T03:59"
   },
   "g6-cijferen-plus": {
    "status": "taal",
@@ -96,23 +97,24 @@
    "bijgewerkt": "2026-12-20T10:07"
   },
   "g7-metriek": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 3 niet groen (middel): Gemini verbetert poging.json"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T04:01"
   },
   "g8-verhoudingstabel": {
-   "status": "todo",
-   "notitie": "lengte 147 s valt buiten 80-125 s voor groep 8",
-   "bijgewerkt": "2026-12-21T17:26"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T04:03"
   },
   "g8-procent-van": {
-   "status": "todo",
-   "notitie": "lengte 127 s valt buiten 80-125 s voor groep 8",
-   "bijgewerkt": "2026-12-21T16:13"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T04:06"
   },
   "g8-komma-schuiven": {
-   "status": "todo",
+   "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-21T16:16"
+   "bijgewerkt": "2026-12-22T04:08"
   },
   "g8-omtrek-oppervlakte": {
    "status": "approved",

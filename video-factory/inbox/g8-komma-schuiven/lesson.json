@@ -1,0 +1,162 @@
+{
+ "slug": "g8-komma-schuiven",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "Keer en gedeeld door 10 en 100",
+ "leerdoel": "Kommagetallen vermenigvuldigen en delen door tien en honderd door de cijfers in het positieschema te verschuiven.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je keer en gedeeld door tien en honderd met kommagetallen.",
+   "kop": "Keer en gedeeld door 10 en 100",
+   "tekst": "Cijfers schuiven bij vermenigvuldigen en delen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar het schema. Drie komma vijf keer tien. Elk cijfer wordt tien keer zoveel waard. Alle cijfers schuiven één plek naar links. Drie komma vijf keer tien is vijfendertig.",
+   "kop": "Keer 10: één plek naar links",
+   "tekst": "3,5 × 10 = 35",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "T",
+     "E",
+     ",",
+     "t",
+     "h"
+    ],
+    "rijen": [
+     "3,5",
+     "35"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Bij keer honderd schuiven de cijfers twee plekken naar links. Kijk naar twee komma vier. Een lege plek vul je op met een nul. De uitkomst is tweehonderdveertig.",
+   "kop": "Keer 100: twee plekken naar links",
+   "tekst": "2,4 × 100 = 240",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "H",
+     "T",
+     "E",
+     ",",
+     "t"
+    ],
+    "rijen": [
+     "2,4",
+     "240"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Bij delen door tien schuiven de cijfers één plek naar rechts. Kijk naar vijfendertig gedeeld door tien. Elk cijfer wordt tien keer kleiner. Dit wordt drie komma vijf.",
+   "kop": "Delen door 10: één plek naar rechts",
+   "tekst": "35 : 10 = 3,5",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "T",
+     "E",
+     ",",
+     "t",
+     "h"
+    ],
+    "rijen": [
+     "35",
+     "3,5"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Bij delen door honderd schuiven alle cijfers twee plekken naar rechts. Kijk naar vijfendertig. Vóór de komma komt nu een nul. De uitkomst is nul komma vijfendertig.",
+   "kop": "Delen door 100: twee naar rechts",
+   "tekst": "35 : 100 = 0,35",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "T",
+     "E",
+     ",",
+     "t",
+     "h"
+    ],
+    "rijen": [
+     "35",
+     "0,35"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is alleen een nul erachter zetten. Twee komma vier keer tien is geen twee komma veertig, maar vierentwintig.",
+   "kop": "Let op met nullen",
+   "links": {
+    "kop": "Fout",
+    "tekst": "2,4 × 10 = 2,40 (nul erachter)",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "2,4 × 10 = 24 (cijfers schuiven)",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Kijk naar het getal in het schema. Hoeveel is vijfenveertig komma zes gedeeld door tien? Denk even na.",
+   "vraag": "Hoeveel is 45,6 : 10?",
+   "opties": [
+    "0,456",
+    "4,56",
+    "45,06",
+    "456"
+   ],
+   "antwoord": "4,56",
+   "antwoord_stem": "Vier komma zesenvijftig! Bij delen door tien schuiven alle cijfers één plek naar rechts.",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "T",
+     "E",
+     ",",
+     "t",
+     "h"
+    ],
+    "rijen": [
+     "45,6"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Bij keer tien en honderd schuiven cijfers naar links. Bij delen door tien en honderd schuiven ze naar rechts.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Keer 10 en 100: cijfers schuiven naar links.",
+    "Delen door 10 en 100: cijfers schuiven naar rechts.",
+    "Zet bij kommagetallen nooit zomaar een nul erachter."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

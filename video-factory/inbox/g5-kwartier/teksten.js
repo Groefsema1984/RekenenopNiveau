@@ -5,7 +5,7 @@ const TEKSTEN_LES = [
   "Hoi! Vandaag leer je kwart over en kwart voor op de klok. We kijken goed naar de wijzers. Zo weet je straks precies hoe laat het is.",
   "Kwart over en kwart voor",
   "Leer klokkijken met kwartieren op de klok.",
-  "Kijk naar de klok. Een uur is een heel rondje van de lange wijzer. Die draait helemaal rond in zestig minuten. Dat is één heel uur.",
+  "Kijk naar de klok. Een uur is een heel rondje van de lange wijzer. Die draait rond in zestig minuten.",
   "Wat is een uur?",
   "De lange wijzer draait in 1 uur een heel rondje.",
   "Kijk naar de wijzer. Een kwartier is een kwart van dat rondje. De lange wijzer schuift een kwart stukje verder. Dat duurt precies vijftien minuten.",
