@@ -57,6 +57,8 @@ MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek beteken
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
+MORFOLOGIK_RULE_NL_NL | bordjesmethode | Haal links en rechts evenveel x weg, zodat x nog maar aan één kant staat. Los daarna op met de bordjesmethode.
+MORFOLOGIK_RULE_NL_NL | bordjesmethode | Vergelijking oplossen met de bordjesmethode
 MORFOLOGIK_RULE_NL_NL | busrooster | Vanaf groep 5 rekent uw kind ook met echte situaties: een prijslijst, een busrooster of een folder. Zo leert uw kind de rekensom in een verhaal te vinden, net a
 MORFOLOGIK_RULE_NL_NL | cst | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
@@ -119,7 +121,10 @@ NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 6. Maar t is de expo
 NL_SIMPLE_REPLACE_MAAR_T | Maar t | Je vermenigvuldigde met 7. Maar t is de exponent: 7 keer met 0,75 vermenigvuldigen.
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
+NL_SIMPLE_REPLACE_NÍET | níet | Dat is de kans op níet blauw.
 NL_SIMPLE_REPLACE_NÍET | níet | Dat is het deel dat níet gekleurd is.
+NL_SIMPLE_REPLACE_NÍET | níet | Dat is hoe vaak het níet gebeurt.
+NL_SIMPLE_REPLACE_NÍET | níet | De kans dat iets níet gebeurt
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE__U | 4u | Voor een schaatsbaan geldt K = 4u + 10 (K in euro, u in uur). Iemand betaalt € 26,-. Hoeveel uur was dat?
 NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u in uur). Iemand betaalt € 10,-. Hoeveel uur was dat?
@@ -143,6 +148,45 @@ XXX_DING | OUDE prijs | Je nam 20% van de nieuwe prijs. De korting hoorde bij de
 XXX_DING | OUDE prijs | Je nam 25% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.
 XXX_DING | OUDE prijs | Je nam 30% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.
 XXX_DING | OUDE waarde | Procentuele verandering = (nieuw − oud) : oud × 100%. Je deelt altijd door de OUDE waarde.
+X_KEER | 2x | Dat is 2x. Deel nog door 2.
+X_KEER | 2x | Haal 2x weg aan beide kanten: 3x + 3 = 30
+X_KEER | 2x | Haal 2x weg aan beide kanten: x + 6 = 8
+X_KEER | 2x | Haal 4x weg aan beide kanten: 2x + 2 = 12
+X_KEER | 2x | Je telde 3x en 2x op. Haal 2x weg aan beide kanten: dat is aftrekken.
+X_KEER | 2x | Je telde 5x en 2x op. Haal 2x weg aan beide kanten: dat is aftrekken.
+X_KEER | 2x | Je vergat 2x weg te halen.
+X_KEER | 3x | Dat is 3x. Deel nog door 3.
+X_KEER | 3x | Haal 2x weg aan beide kanten: 3x + 3 = 30
+X_KEER | 3x | Haal 3x weg aan beide kanten: x + 12 = 14
+X_KEER | 3x | Haal x weg aan beide kanten: 3x + 4 = 16
+X_KEER | 3x | Je telde 3x en 2x op. Haal 2x weg aan beide kanten: dat is aftrekken.
+X_KEER | 3x | Je telde 4x en 3x op. Haal 3x weg aan beide kanten: dat is aftrekken.
+X_KEER | 3x | Je telde 7x en 3x op. Haal 3x weg aan beide kanten: dat is aftrekken.
+X_KEER | 3x | Je vergat 3x weg te halen.
+X_KEER | 4x | Dat is 4x, niet x. Vul in: 4 × 16 is veel te groot.
+X_KEER | 4x | Dat is 4x. Deel nog door 4.
+X_KEER | 4x | Haal 4x weg aan beide kanten: 2x + 2 = 12
+X_KEER | 4x | Je haalde 4 eraf. 4x betekent 4 keer x: delen.
+X_KEER | 4x | Je telde 4x en 3x op. Haal 3x weg aan beide kanten: dat is aftrekken.
+X_KEER | 4x | Je telde 4x en x op. Haal x weg aan beide kanten: dat is aftrekken.
+X_KEER | 4x | Je telde 6x en 4x op. Haal 4x weg aan beide kanten: dat is aftrekken.
+X_KEER | 4x | Welk getal is de oplossing van 4x − 11 = 5? Controleer door in te vullen.
+X_KEER | 5x | Dat is 5x, niet x. Vul in: 5 × 10 is veel te groot.
+X_KEER | 5x | Dat is 5x, niet x. Vul in: 5 × 40 is veel te groot.
+X_KEER | 5x | Je haalde 5 eraf. 5x betekent 5 keer x: delen.
+X_KEER | 5x | Je telde 5x en 2x op. Haal 2x weg aan beide kanten: dat is aftrekken.
+X_KEER | 5x | Welk getal is de oplossing van 5x − 10 = 30? Controleer door in te vullen.
+X_KEER | 5x | Welk getal is de oplossing van 5x − 2 = 8? Controleer door in te vullen.
+X_KEER | 6x | Dat is 6x, niet x. Vul in: 6 × 36 is veel te groot.
+X_KEER | 6x | Dat is 6x. Deel nog door 6.
+X_KEER | 6x | Je telde 6x en 4x op. Haal 4x weg aan beide kanten: dat is aftrekken.
+X_KEER | 6x | Welk getal is de oplossing van 6x − 13 = 23? Controleer door in te vullen.
+X_KEER | 7x | Dat is 7x, niet x. Vul in: 7 × 14 is veel te groot.
+X_KEER | 7x | Dat is 7x. Deel nog door 7.
+X_KEER | 7x | Je telde 7x en 3x op. Haal 3x weg aan beide kanten: dat is aftrekken.
+X_KEER | 7x | Welk getal is de oplossing van 7x − 4 = 10? Controleer door in te vullen.
+X_KEER | 8x | Dat is 8x, niet x. Vul in: 8 × 40 is veel te groot.
+X_KEER | 8x | Welk getal is de oplossing van 8x − 6 = 34? Controleer door in te vullen.
 _3G | 3g | Voor een mobiel abonnement geldt de formule K = 3g + 10. Hierin is K de prijs in euro en g het aantal GB extra. Bereken K bij 5 GB.
 _3G | 5g | 2,5g betekent 2,5 keer g.
 _3G | 5g | Voor een mobiel abonnement geldt de formule K = 2,5g + 15. Hierin is K de prijs in euro en g het aantal GB extra. Bereken K bij 22 GB.
