@@ -1,7 +1,8 @@
-- [Automatisch] scène 1: zin van 16 woorden (max 12): "Vandaag leer je over de Romeinen in Nederland en hoe zij hier tweeduizend jaar geleden leefden."
-- [Automatisch] scène 3: zin van 13 woorden (max 12): "Het Romeinse Rijk was enorm groot en besloeg landen rond de Middellandse Zee."
-- [Automatisch] scène 5: zin van 16 woorden (max 12): "Langs de Rijn deden de Romeinen van alles om hun rijk te beschermen en te verbinden."
-- [Automatisch] scène 6: zin van 15 woorden (max 12): "Soms denken mensen dat de hele wereld in Nederland Romeins was, maar dat klopt niet."
-- [Automatisch] scène 7: zin van 15 woorden (max 12): "We weten heel veel over de Romeinen omdat ze veel opschreven op papyrus en steen."
-- [Automatisch] scène 8: zin van 15 woorden (max 12): "De Rijn was de grens van het Romeinse Rijk en heette ook wel de limes."
-- [Automatisch] scène 4 verklapt het quizantwoord "De Rijn"; kies een ander voorbeeld voor de quiz
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) Nieuwe film. De kaart van Nederland toont alleen één stip met het label 'De grens bij de Rijn' (bij Utrecht). De Rijn en de limes zelf zijn niet getekend. De kern van de les ('alleen het gebied ten zuiden van de Rijn hoorde erbij', vergelijking op 0:45-0:52) is daardoor in beeld niet te zien. De stip ligt wel op de goede plek (Utrecht/Traiectum lag aan de limes). Voorstel: Teken de Rijn/limes als lijn op de kaart en kleur het gebied ten zuiden ervan als Romeins.
+- (klein) Europakaart 'Het Romeinse Rijk': alleen Rome is gemarkeerd en Nederland is bruin gekleurd. Het rijk zelf is niet te zien; de kleur kan suggereren dat Nederland het rijk is. Voorstel: Het gebied van het Romeinse Rijk inkleuren, of Nederland niet apart kleuren.
+- (klein) Tijdbalk '3000 v.Chr. – 500' met spaties rond het streepje (Taaladvies: tussen getallen een streepje zonder spaties). Voorstel: '3000 v.Chr.-500 n.Chr.' of '3000 v.Chr. tot 500 n.Chr.'
+- (klein) 'Alleen het gebied onder de Rijn' is vaag ('onder' = op de kaart). De stem zegt wel 'ten zuiden van de Rijn'. Voorstel: 'Alleen het gebied ten zuiden van de Rijn.'
+- (klein) Kop 'Romeinse schrijvers' past niet bij de tekst (het gaat over dat Romeinen veel opschreven, niet over schrijvers). Quiz is juist (brief op hout = schrijfplankje) maar erg makkelijk: foto en podcast vallen meteen af. Voorstel: Kop 'Romeinen schreven veel op'; een sterkere afleider, bijv. 'een Romeinse munt' of 'een stuk aardewerk'.
+- (klein) Gecontroleerd en juist: tijdvak 2 (Grieken en Romeinen), ongeveer 2000 jaar geleden, Rome hoofdstad, Rijn als grens (limes), forten en wegen, soldaten. Denktijd aanwezig, antwoord niet vooraf in beeld; duur 95,9 s.
+- De samenvatting moet elk punt ook in de stem voorlezen.

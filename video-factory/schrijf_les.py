@@ -185,6 +185,12 @@ def controleer(les: Les, groep: int) -> None:
             fouten.append(f'scène {sc.id}: de stem zegt "kijk naar…", maar in deze scène staat geen component of plaatje (een titel toont geen component)')
         if sc.component is not None and getattr(sc.component, 'type', '') == 'keten' and re.search(r'\b(rondje|kring|terug naar het begin)\b', sc.stem.lower()) and not getattr(sc.component, 'kring', False):
             fouten.append(f'scène {sc.id}: de stem noemt een rondje/kringloop: zet "kring": true in de keten')
+    for sc in les.scenes:  # keuring 16 (22-12): de samenvatting moet de punten ook echt voorlezen
+        if sc.layout == 'samenvatting' and sc.punten:
+            woorden = lambda t: set(w for w in re.findall(r'\w+', t.lower()) if len(w) > 3)
+            gemist = [p for p in sc.punten if woorden(p) and len(woorden(p) & woorden(sc.stem)) < max(1, len(woorden(p)) // 2)]
+            if gemist:
+                fouten.append(f'scène {sc.id}: de stem van de samenvatting leest niet alle punten voor (mist: {"; ".join(gemist)}); zeg elk punt in de stem')
     # lengte (keuring 16, 21-12: te lange films): schatting uit eerdere films, ~0,068 s per teken stem + ~3,3 s per scène (marge 3 s)
     tekens = sum(len(sc.stem) + len(sc.antwoord_stem or '') for sc in les.scenes)
     sec = 0.072 * tekens + 3.3 * (len(les.scenes) + 1)

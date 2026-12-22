@@ -254,6 +254,12 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
         else:
             sp = 14
             duur = sp + a + (28 if lay in ('stappen', 'samenvatting', 'vergelijk') else 18)
+            # keuring 16 (22-12): samenvatting stond maar 2 s in beeld; minstens 2,5 s per punt om mee te lezen
+            if lay == 'samenvatting':
+                duur = max(duur, sp + 75 * len(sc.get('punten') or []) + 45)
+            # een complete kring moet even blijven staan (de pijl terug komt pas aan het eind)
+            if (sc.get('component') or {}).get('kring'):
+                duur += 45
         sc['spreekStart'] = sp
         sc['duur'] = duur
         if lay not in ('titel', 'outro', 'quiz', 'samenvatting', 'vergelijk'):

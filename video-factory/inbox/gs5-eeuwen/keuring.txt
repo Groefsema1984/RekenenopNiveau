@@ -1,6 +1,4 @@
 Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (middel) Samenvattingsregel 'Behalve bij 00: tel er 1 bij op' (stem: 'Tel er behalve bij dubbel nul één bij op') is dubbelzinnig: lees je 'bij 00: tel er 1 bij op', dan leer je precies de verkeerde regel. Dit is de regel die kinderen onthouden. Voorstel: 'Eindigt het jaartal op 00? Dan tel je er níets bij op.' Stem idem. Still: vondst-gs5-eeuwen-0138.jpg
-- (middel) Optellend getal-effect bij een jaartal: in beeld flitsen 1485, 1599, 1646 naast 'Kijk naar de eerste cijfers / 1650 begint met 16'. In een les over eeuwen is 1599 (16e eeuw) naast '16 -> 17e eeuw' verwarrend. Voorstel: Bij jaartallen geen optel-animatie; 1650 direct tonen (fade-in). Still: vondst-gs5-eeuwen-0013.jpg
-- (middel) 'Jaar 1 tot 100: 1e eeuw' en 'Jaar 2001 tot 2100: 21e eeuw' – 'tot' sluit 100/2100 uit, in strijd met scene 2 ('1 t/m 100') en de 00-regel uit scene 6 (1600 = 16e eeuw). Voorstel: 'Jaar 1 t/m 100: 1e eeuw' en 'Jaar 2001 t/m 2100: 21e eeuw'.
-- (klein) Regel 'Kijk naar de eerste 2 cijfers' werkt alleen voor jaartallen met vier cijfers (800 -> 9e eeuw). Voorstel: 'Bij een jaartal van vier cijfers: kijk naar de eerste twee cijfers.'
-- (klein) Stem 'Het jaar één tot en met honderd is de eerste eeuw' (enkelvoud bij een reeks). Voorstel: 'De jaren één tot en met honderd vormen de eerste eeuw.'
+- (middel) De samenvatting (beeld en stem) noemt de kernregel 'tel er 1 bij op' niet: 'Een eeuw is 100 jaar / Bij vier cijfers: kijk naar de eerste twee / Eindigt het jaartal op 00? Dan tel je er niets bij op'. Wie alleen de samenvatting onthoudt, maakt van 1650 de 16e eeuw, precies de veelgemaakte fout uit 1:01. Voorstel: Punt 2: 'Kijk naar de eerste twee cijfers en tel er 1 bij op.'
+- (klein) Goed-kaart '18 + 1 = 19e eeuw' is als som slordig. Voorstel: '18 + 1 = 19, dus de 19e eeuw'.
+- De samenvatting moet elk punt ook in de stem voorlezen.

@@ -1,5 +1,5 @@
 Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (middel) OUDE VONDST run30: boog '+30' terwijl de stem 'zes sprongen van vijf' zegt. Herkeuring: de boog '+30' is weg, maar nu staat er één boog '+5' van 25 naar 30. De stem zegt nog steeds 'Dertig! Zes sprongen van vijf.' Beeld en stem kloppen dus nog niet. Still: vondst-g4-tafel-van-5-0m57s.jpg. Voorstel: Toon zes boogjes '+5' van 0 naar 30 (sprongen [0,5]…[25,30]), zoals in scène 3.
-- (middel) Leesnorm groep 4 (max 8 woorden): 'De uitkomsten van de tafel van 5 eindigen op 5 of 0.' (11 woorden) en 'Uitkomst van tafel van 5 eindigt op 0 of 5' (9 woorden, ook zonder 'de'). Voorstel: 'Ze eindigen op 5 of 0.' / 'Eindigt op 0 of 5.'
-- (klein) Rekenvoorbeeld '10 × 4 = 40, dus 5 × 4 = 20' gebruikt een andere notatie dan scène 3 (3 × 5 = 3 sprongen van 5). In de tafel van 5 is 4 × 5 gebruikelijker. Voorstel: '4 × 10 = 40, dus 4 × 5 = 20' (helft nemen).
-- (klein) Foutkaart 'Uitkomst eindigt op 2 of 7' zonder context: niet duidelijk welke fout een kind maakt. Voorstel: Bijv. 'Fout: 6 × 5 = 32' naast 'Goed: 6 × 5 = 30, eindigt op 0'.
+- (middel (oud, terug)) OUDE VONDST run30/run30c: beeld en stem bij de onthulling kloppen niet. NIET OPGELOST, zelfs terug naar de oorspronkelijke fout: er staat weer één grote boog '+30' van 0 naar 30 (onthul.sprong [0,30]), terwijl de stem zegt 'Zes sprongen van vijf.' Voorstel: Zes boogjes '+5' van 0 naar 30 (sprongen [0,5] … [25,30]).
+- (klein) '5 × is de helft van 10 ×' wordt getoond als 10 stippen in twee groepjes van 5 ('helft van 10'). Dat laat zien dat 5 de helft van 10 is, niet dat 5 keer de helft van 10 keer is. Voorstel: Bijv. 10 × 4 = 40 als staaf en de helft gemarkeerd, of weglaten (de keten in 0:33 laat het al zien).
+- (klein) Samenvattingspunt 'Eindigt altijd op 0 of 5' zonder onderwerp. Voorstel: 'Uitkomsten eindigen op 0 of 5.'
+- De samenvatting moet elk punt ook in de stem voorlezen.

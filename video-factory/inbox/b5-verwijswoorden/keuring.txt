@@ -1,3 +1,6 @@
 Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (blok) Labels staan over elkaar. 'hier verwijst het naar' (boven fiets) en 'verwijswoord' (boven Ze) lopen in elkaar over tot 'hier verwijst het nverwijswoord'. Ook is niet te zien welk verwijswoord bij welk woord hoort. Still: vondst-b5-verwijswoorden-0016.jpg Voorstel: Labels laten uitwijken of korter maken ('naar' / 'verwijs'), of labels om en om boven en onder het woord zetten. Koppeling met kleur of pijl.
-- (klein) 'Zij wijst terug naar Tom en Ali.' (beeld en stem) leest als een fout (zij wijzen), omdat 'zij' hier het woord bedoelt. Voorstel: 'Het woord zij wijst terug naar Tom en Ali.'
+- (klein (oud, terug)) REGRESSIE: kop en tekst zijn weer 'Wat is hem?' / 'En wat is hem? Dat is de fiets.' (run30c meldde dit als opgelost met 'Naar wat wijst hem?'). Loopt grammaticaal niet. Voorstel: 'Naar wat wijst hem? Naar de fiets.'
+- (klein (oud, terug)) REGRESSIE: samenvatting zegt weer 'Ze vervangen een woord dat al eerder genoemd is', terwijl 'zij' naar Tom en Ali (meer woorden) wijst. run30c meldde 'iets wat al genoemd is' als opgelost. Voorstel: 'Ze vervangen iets wat al eerder genoemd is.'
+- (middel) Samenvatting: alle drie de punten staan maar ongeveer 2 s samen in beeld (1:38-1:40) en de stem leest ze niet voor ('Onthoud deze regels goed.'). Voorstel: Stem laat de punten voorlezen; dia langer laten staan.
+- (klein) Quizvraag 'Waar wijst Hij naar terug?' met hoofdletter midden in de zin; het woord wordt bedoeld, maar dat is niet te zien. Voorstel: 'Waar wijst het woord hij naar terug?'
+- De samenvatting moet elk punt ook in de stem voorlezen.

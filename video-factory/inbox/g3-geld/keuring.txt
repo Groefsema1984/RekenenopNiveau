@@ -1,7 +1,5 @@
 Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (blok) OUDE VONDST run30: munt van 2 euro als twee bolletjes in beeld. Herkeuring: er staan geen bolletjes meer; elke munt is één kaart met het bedrag (€2, €1). Voorstel: -
-- (blok) OUDE VONDST run30: quiz toonde vijf bolletjes bij drie munten. Herkeuring: quiz toont drie kaarten €2, €2, €1; geen bolletjes meer. Voorstel: -
-- (middel) Quiz: de drie munten staan als keten €2 → €2 → €1 met pijlen, en de laatste kaart (€1) is oranje gevuld. In de uitleg is de oranje kaart steeds de uitkomst (= €3, = €4). Een kind kan '€1' als antwoord lezen. Still: vondst-g3-geld-0m54s.jpg. Voorstel: Toon drie losse munten naast elkaar in dezelfde (lichte) stijl, zonder pijlen en zonder oranje uitkomstkaart.
-- (klein) Bij '2 euro' telt het bedrag op van €0 via €1 naar €2, terwijl de tekst al 'Een munt van 2 euro' zegt. Een munt telt niet op; '€0' en '€1' staan even in beeld. Voorstel: Bedrag direct als €2 tonen, geen optel-animatie.
-- (klein) Stem: 'Dat is samen twee euro. Dat is net zoveel als twee euro.' De tweede zin zegt niets nieuws (oude kleine vondst, niet aangepast). Voorstel: 'Dat is net zoveel als één munt van twee euro.'
-- (klein) 'Een munt van €2 telt voor 2.' breekt af: '2.' staat alleen op de tweede regel; 'telt voor 2' zonder eenheid is vaag. Voorstel: 'Een munt van €2 is 2 euro.'
+- (middel (oud)) OUDE VONDST run30c: quiz toont de munten als keten €2 → €2 → €1 met pijlen en de laatste kaart (€1) oranje gevuld, zoals een uitkomst. NIET OPGELOST: precies hetzelfde beeld. Een kind kan '€1' als antwoord lezen. Voorstel: Drie losse munten naast elkaar in dezelfde lichte stijl, zonder pijlen en zonder oranje uitkomstkaart.
+- (klein (oud)) OUDE VONDST run30c: bedrag telt op van €0 naar €2. NIET OPGELOST: '€0' staat bij 0:09 groot in beeld. Voorstel: Bedrag direct tonen, geen optelanimatie.
+- (middel) Samenvatting: alle drie de punten staan maar ongeveer 2 s samen in beeld (1:02-1:03,5) en de stem leest ze niet voor ('Je weet nu hoe je betaalt met munten. Goed gedaan!'). Voor groep 3 niet te lezen. 'Bedragen samenstellen met munten' is bovendien te moeilijk geformuleerd voor groep 3. Voorstel: Stem leest drie korte punten voor (bijv. 'Kijk wat er op de munt staat.'); dia langer laten staan.
+- De samenvatting moet elk punt ook in de stem voorlezen.
