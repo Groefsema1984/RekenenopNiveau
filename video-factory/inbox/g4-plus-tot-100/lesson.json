@@ -39,7 +39,7 @@
    "component": {
     "type": "getallenlijn",
     "van": 30.0,
-    "tot": 60.0,
+    "tot": 70.0,
     "stap": 10.0,
     "markeer": [
      34.0
@@ -59,7 +59,7 @@
    "component": {
     "type": "getallenlijn",
     "van": 30.0,
-    "tot": 60.0,
+    "tot": 70.0,
     "stap": 10.0,
     "markeer": [
      34.0,
@@ -84,7 +84,7 @@
    "component": {
     "type": "getallenlijn",
     "van": 30.0,
-    "tot": 60.0,
+    "tot": 70.0,
     "stap": 10.0,
     "markeer": [
      54.0,
@@ -140,15 +140,16 @@
    "stem": "Kijk goed naar de cijfers. De twee betekent twintig. Tel dus geen twee op.",
    "links": {
     "kop": "Te weinig erbij",
-    "tekst": "Je doet er 2 bij: 34 + 2. Dat is te weinig.",
+    "tekst": "Je doet er 2 bij: 34 + 2. Dat is te weinig.",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Tientallen erbij",
-    "tekst": "25 = 20 + 5: eerst 34 + 20 = 54.",
+    "tekst": "25 is 20 en 5. Eerst 34 + 20 = 54. Dan 54 + 5 = 59.",
     "soort": "goed"
    },
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "kop": "Let op de tientallen"
   },
   {
    "id": 9,
@@ -171,7 +172,28 @@
      43.0
     ]
    },
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "onthul": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 80.0,
+    "stap": 10.0,
+    "markeer": [
+     43.0,
+     73.0,
+     78.0
+    ],
+    "sprongen": [
+     [
+      43.0,
+      73.0
+     ],
+     [
+      73.0,
+      78.0
+     ]
+    ]
+   }
   },
   {
    "id": 10,

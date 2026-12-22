@@ -10,7 +10,7 @@ export type Component =
   | { type: 'kolom'; kolommen: string[]; rijen: string[]; teken?: string; uitkomst?: string; onthouden?: string[] }
   | { type: 'klok'; uur: number; minuut: number; van_uur?: number; van_minuut?: number; digitaal?: boolean }
   | { type: 'tijdbalk'; actief: number; label?: string }
-  | { type: 'getallenlijn'; van: number; tot: number; stap: number; markeer?: number[]; sprong?: [number, number] }
+  | { type: 'getallenlijn'; van: number; tot: number; stap: number; markeer?: number[]; sprong?: [number, number]; sprongen?: [number, number][] }
   | { type: 'breuk'; teller: number; noemer: number; vorm?: 'cirkel' | 'strook' }
   | { type: 'woorden'; zin: string; markeer?: { woord: string; soort: 'pv' | 'onderwerp' | 'signaal' | 'accent'; label?: string }[] }
   | { type: 'kaart'; gebied: 'wereld' | 'europa' | 'nederland'; route?: [number, number][]; punten?: { naam: string; lon: number; lat: number }[] }
@@ -32,6 +32,7 @@ export type Scene = {
   opties?: string[];
   antwoord?: string;
   component?: Component;
+  onthul?: Component;
   sfeer?: 'licht' | 'donker';
   // door build_video.py ingevuld
   beeld?: string | null;

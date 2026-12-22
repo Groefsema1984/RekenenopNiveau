@@ -25,15 +25,16 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
   // met component (bijv. breuk of splitshuis): beeld rechts, opties links in één kolom
   const metBeeld = !!s.component;
   const optB = metBeeld ? Math.round(VLAK.b * 0.5) : VLAK.b;
-  const beeldX = VLAK.x + optB + 48, beeldB = VLAK.b - optB - 48, beeldY = VLAK.y + 350, beeldH = VLAK.h - 350 - 170;  // onderste 170 px: antwoordbalk, nooit over het beeld
+  const beeldX = VLAK.x + optB + 48, beeldB = VLAK.b - optB - 48, beeldY = VLAK.y + 20, beeldH = VLAK.h - 20 - 170;  // beeld rechts over de volle hoogte; onderste 170 px: antwoordbalk, nooit over het beeld
+  const vraagB = metBeeld ? optB : VLAK.b - 300;
   return (
     <AbsoluteFill style={{ opacity: uitF(f, s.duur) }}>
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 6, display: 'inline-block', fontFamily: font.kop, fontWeight: 800,
         fontSize: 36, color: '#fff', background: v.k, borderRadius: 999, padding: '10px 30px', opacity: inF(f, 2) }}>Nu jij!</div>
-      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 80, width: VLAK.b - 300, fontFamily: font.kop, fontWeight: 800,
-        fontSize: (s.vraag ?? "").length > 70 ? 56 : 70, lineHeight: 1.15, color: kleur.ink, opacity: inF(f, 6), transform: `translateY(${schuif(f, 6)}px)` }}>{s.vraag}</div>
+      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 80, width: vraagB, fontFamily: font.kop, fontWeight: 800,
+        fontSize: (s.vraag ?? "").length > (metBeeld ? 40 : 70) ? 56 : 70, lineHeight: 1.15, color: kleur.ink, opacity: inF(f, 6), transform: `translateY(${schuif(f, 6)}px)` }}>{s.vraag}</div>
       {/* denkbalk: loopt leeg terwijl de vraag in beeld blijft */}
-      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 300, width: VLAK.b - 300, height: 12, borderRadius: 6,
+      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 300, width: vraagB, height: 12, borderRadius: 6,
         background: kleur.ring, overflow: 'hidden', opacity: f >= denkVan && !onthuld ? inF(f, denkVan, 8) : 0 }}>
         <div style={{ width: `${rest * 100}%`, height: '100%', background: kleur.goed, borderRadius: 6 }} />
       </div>
@@ -70,7 +71,9 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
       {metBeeld ? (
         <div style={{ position: 'absolute', left: beeldX, top: beeldY, width: beeldB, height: beeldH, opacity: inF(f, 4, 10) }}>
           <Kaart style={{ width: '100%', height: '100%', overflow: 'hidden' }}>
-            <VakComponent c={s.component!} s={s} les={les} b={beeldB} h={beeldH} quiz />
+            {onthuld && s.onthul
+              ? <VakComponent c={s.onthul} s={{ ...s, spreekStart: ant, audioFrames: Math.max(60, s.duur - ant - 20) }} les={les} b={beeldB} h={beeldH} />
+              : <VakComponent c={s.component!} s={s} les={les} b={beeldB} h={beeldH} quiz />}
           </Kaart>
         </div>
       ) : null}

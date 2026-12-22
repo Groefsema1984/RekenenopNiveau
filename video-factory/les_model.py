@@ -33,6 +33,7 @@ class Getallenlijn(Streng):
     stap: float = Field(gt=0)
     markeer: list[float] = []
     sprong: Optional[tuple[float, float]] = None
+    sprongen: list[tuple[float, float]] = Field(default_factory=list, max_length=3, description='meerdere sprongen na elkaar, bijv. [[43,73],[73,78]]')
 
     @model_validator(mode='after')
     def _bereik(self):
@@ -216,6 +217,7 @@ class Scene(Streng):
     antwoord: Optional[str] = Field(None, max_length=60)
     antwoord_stem: Optional[str] = Field(None, max_length=300)
     component: Optional[Component] = None
+    onthul: Optional[Component] = Field(None, description='alleen bij quiz: beeld na het antwoord, bijv. de getallenlijn mét sprongen')
     sfeer: Literal['licht', 'donker'] = Field('licht', description="'donker' alleen voor ernstige onderwerpen (bijv. slavernij, oorlog)")
     beeld_prompt: Optional[str] = Field(None, max_length=900, description='alleen voor de maker; build negeert dit')
 
