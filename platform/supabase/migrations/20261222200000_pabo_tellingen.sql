@@ -1,5 +1,6 @@
 -- Pabo op Niveau: anonieme tellingen per vraag en ijking met echte uitslagen (grote ronde 22-12-2026, akkoord Sander).
--- Anoniem door ontwerp: geen account, geen apparaat-id, geen IP-adres, geen datum of tijdstip. Per vraag alleen hoe vaak
+-- Anoniem door ontwerp: geen account, geen apparaat-id, geen datum of tijdstip. Het IP-adres staat nergens; de rem tegen
+-- misbruik bewaart alleen een HMAC van netwerk en datum, hooguit 2 dagen (prive.pogingen). Per vraag alleen hoe vaak
 -- hij goed en fout is beantwoord; bij de ijking alleen per toets en scoreband (per 5%) hoeveel studenten slaagden.
 create table if not exists prive.pabo_vraagtellingen (
   toets text not null check (toets in ('rwt', 'ak', 'gs', 'nt')),

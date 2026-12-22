@@ -1,6 +1,6 @@
 -- Pabo op Niveau: groepsoverzicht voor opleidingen, zonder namen (grote ronde 22-12-2026, punt 5, akkoord Sander).
 -- Een opleiding krijgt per groep twee codes: een groepscode voor studenten en een docentcode voor het overzicht.
--- Beide staan alleen als hash in de database. Een student meldt zich aan met een willekeurig token dat zijn eigen
+-- Beide staan alleen als HMAC met een geheime sleutel in de database. Een student meldt zich aan met een willekeurig token dat zijn eigen
 -- browser maakt (geen naam, account of apparaat-id); per toets bewaren we alleen vier cirkelscores, of de
 -- instaptoets gedaan is, hoeveel proefexamens en de dag van de laatste update. Het overzicht toont alleen totalen,
 -- en pas vanaf 5 studenten per toets.

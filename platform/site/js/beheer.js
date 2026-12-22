@@ -118,12 +118,15 @@ const PABO_TOETS = { rwt: 'Rekentoets', ak: 'Aardrijkskunde', gs: 'Geschiedenis'
 async function paboTellingen() {
   try { const r = await functie('ouder', { actie: 'beheer_pabo_tellingen' });
     $('#paboTotaal').innerHTML = r.totaal.length ? '<tr><th>Toets</th><th>Vragen</th><th>Antwoorden</th></tr>' + r.totaal.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.vragen}</td><td>${x.antwoorden}</td></tr>`).join('') : '<tr><td>Nog geen antwoorden geteld.</td></tr>';
-    $('#paboIjking').innerHTML = r.ijking.length ? '<tr><th>Toets</th><th>Score proefexamens</th><th>Uitslag</th><th>Aantal</th></tr>' + r.ijking.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.band}%</td><td>${x.uitslag === 'geslaagd' ? 'geslaagd' : 'niet geslaagd'}</td><td>${x.aantal}</td></tr>`).join('') : '';
+    // ijking pas vanaf 200 uitslagen per toets, en alleen banden met minstens 10 uitslagen (zo is niemand terug te vinden)
+    $('#paboIjking').innerHTML = (r.ijkingTotaal || []).length ? '<tr><th>Toets</th><th>Score proefexamens</th><th>Uitslagen</th><th>Geslaagd</th></tr>'
+      + r.ijkingTotaal.map(t => t.n == null ? `<tr><td>${PABO_TOETS[t.toets]}</td><td colspan="3">nog minder dan 200 uitslagen</td></tr>`
+        : r.ijking.filter(x => x.toets === t.toets).map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.band}%</td><td>${x.n}</td><td>${Math.round(100 * x.geslaagd / x.n)}%</td></tr>`).join('')).join('') : '';
     $('#paboVragen').innerHTML = r.vragen.length ? '<tr><th>Toets</th><th>Vraag</th><th>Goed</th><th>Fout</th><th>% goed</th></tr>' + r.vragen.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${esc(x.vraag)}</td><td>${x.goed}</td><td>${x.fout}</td><td>${x.pct}%</td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer */ }
 }
 function paboGroepenTabel(r) {
-  $('#paboGroepen').innerHTML = r.groepen.length ? '<tr><th>Opleiding</th><th>Groep</th><th>Studenten</th><th>Sinds</th><th></th></tr>' + r.groepen.map(g => `<tr><td>${esc(g.opleiding)}</td><td>${esc(g.groep)}</td><td>${g.studenten}</td><td>${esc(g.aangemaakt)}</td><td><button class="knop klein" type="button" data-pg="${g.id}" data-aan="${g.actief ? '0' : '1'}">${g.actief ? 'Uitzetten' : 'Weer aanzetten'}</button></td></tr>`).join('') : '<tr><td>Nog geen groepen.</td></tr>';
+  $('#paboGroepen').innerHTML = r.groepen.length ? '<tr><th>Opleiding</th><th>Groep</th><th>Studenten</th><th>Sinds</th><th></th></tr>' + r.groepen.map(g => `<tr><td>${esc(g.opleiding)}</td><td>${esc(g.groep)}</td><td>${g.studenten}</td><td>${esc(g.aangemaakt)}</td><td><button class="knop klein" type="button" data-pg="${g.id}" data-aan="${g.actief ? '0' : '1'}">${g.actief ? 'Uitzetten (wist alle standen)' : 'Weer aanzetten'}</button></td></tr>`).join('') : '<tr><td>Nog geen groepen.</td></tr>';
 }
 async function paboGroepen() {
   try { paboGroepenTabel(await functie('ouder', { actie: 'beheer_pabo_groepen' })); } catch (x) { /* nog niet ingelogd of geen beheer */ }
