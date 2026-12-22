@@ -87,6 +87,7 @@ jobs:
           node tools/werkbladtest.js
           node tools/contacttest.js
           node tools/voorpaginatest.js
+          node tools/googleuittest.js
           node tools/terugtest.js
           node tools/winkelapptest.js
           node tools/schiltest.js

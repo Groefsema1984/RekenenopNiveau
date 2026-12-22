@@ -187,29 +187,12 @@ function apparaatStem(t,tempo){
     zinnen(t).forEach(z=>{ const u=new SpeechSynthesisUtterance(z); u.lang=stem?stem.lang:'nl-NL'; if(stem) try{ u.voice=stem }catch(e){} u.rate=r; u.pitch=1; s.speak(u) });
   });
 }
-async function stemSleutel(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('roos|'+t)); return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('') }
-async function stemRoos(t){
-  if(STEM.uit||!serverModus()||t.length>400||!window.crypto||!crypto.subtle) return false;
-  try{
-    const k=await stemSleutel(t), url='https://stem.rekenen-op-niveau.local/'+k; let blob=null, cache=null;
-    try{ cache=await caches.open('ron-stem'); const hit=await cache.match(url); if(hit) blob=await hit.blob() }catch(e){}
-    if(!blob){
-      const j=await fetch(serverUrl(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({actie:'tts',tekst:t,id:S&&S.id,code:S&&S.code})}).then(r=>r.json());
-      if(!j.ok||!j.audio){ if(j.uit||j.op||/Onbekende actie/i.test(j.fout||'')){ STEM.uit=true; if(j.uit){ STEM.actief=false; try{ localStorage.removeItem('ron-stem-actief') }catch(e){} } } return false }
-      const bin=atob(j.audio), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
-      blob=new Blob([u8],{type:j.mime||'audio/mpeg'});
-      try{ if(cache) await cache.put(url,new Response(blob.slice(0),{headers:{'Content-Type':blob.type}})) }catch(e){}
-    }
-    if(!STEM.bezig) return true;   // intussen gestopt
-    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; try{ a.preservesPitch=true; a.playbackRate=roosTempo() }catch(e){} a.onended=()=>{ STEM.bezig=false; STEM.audio=null };
-    await a.play(); if(!STEM.actief){ STEM.actief=true; try{ localStorage.setItem('ron-stem-actief','1') }catch(e){} } return true;
-  }catch(e){ return false }
-}
+// (stemRoos, de oude voorleesstem via de Google-server, is weg: voorlezen gaat alleen via Aoede, aoede.js)
 // ----- docent: voorleesstem aan/uit en verbruik -----
 async function docStem(aan){
   if(DOC.data&&DOC.data.lokaal){ melding('Dit werkt alleen met de server.'); return }
   try{ DOC.stem=await api('steminstelling',Object.assign({docentcode:DOC.code},aan===undefined?{}:{aan})); if(aan!==undefined){ STEM.uit=!aan } go('docentStem') }
-  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  catch(e){ melding(/Onbekende actie/i.test(e.message)?'De server kent dit nog niet. Meld het via info@op-niveau.nl.':esc(e.message)) }
 }
 SCHERMEN.docentStem=function(){
   const s=DOC.stem||{}; const pct=s.max?Math.round(100*s.gebruikt/s.max):0;
