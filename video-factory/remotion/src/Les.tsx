@@ -66,7 +66,7 @@ export const Les: React.FC<LesProps> = (les) => {
         const L = LAYOUT[s.layout];
         return (
           <Sequence key={s.id} from={s.start} durationInFrames={s.duur} name={`${s.id} ${s.layout}`}>
-            {s.sfeer === 'donker' && s.layout !== 'quiz' ? <Donker duur={s.duur} /> : null}
+            {s.sfeer === 'donker' && s.layout === 'uitleg' ? <Donker duur={s.duur} /> : null}
             <L s={s} les={les} />
             <Sequence from={s.spreekStart} name="stem">
               <Audio src={staticFile(s.audio)} />

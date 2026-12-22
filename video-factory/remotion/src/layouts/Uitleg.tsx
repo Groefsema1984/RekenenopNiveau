@@ -24,6 +24,14 @@ export const Uitleg: React.FC<LayoutProps> = ({ s, les }) => {
           borderTop: `10px solid ${v.banner}`, ...kaartDonker, opacity: inF(f, 2), transform: `translateY(${schuif(f, 2)}px)` }}>
           {s.kop ? <Kop kleur={kopKleur} style={{ fontSize: 78 }}>{s.kop}</Kop> : null}
           {s.tekst ? <Tekst style={{ fontSize: 54, marginTop: 36, ...tekstDonker, opacity: inF(f, s.spreekStart + 8) }}>{s.tekst}</Tekst> : null}
+          {(s.punten || []).map((p, i) => {
+            const t = s.spreekStart + 20 + (i * Math.max(30, s.audioFrames - 40)) / Math.max(1, (s.punten || []).length);
+            return (
+              <Tekst key={i} style={{ fontSize: 50, marginTop: i === 0 ? 40 : 16, fontWeight: 700, ...tekstDonker, opacity: inF(f, t), transform: `translateY(${schuif(f, t, 20)}px)` }}>
+                <span style={{ color: kopKleur, marginRight: 18 }}>•</span>{p}
+              </Tekst>
+            );
+          })}
         </Kaart>
       </AbsoluteFill>
     );

@@ -179,9 +179,15 @@ def controleer(les: Les, groep: int) -> None:
     for sc in les.scenes:  # keuring 16 (22-12): een 'Nu jij!' buiten de quiz geeft het antwoord zonder denktijd
         if sc.layout != 'quiz' and re.search(r'\bnu jij\b', sc.stem.lower()):
             fouten.append(f'scène {sc.id}: "Nu jij!" hoort alleen in de quiz (met denktijd); maak hier een gewoon voorbeeld van')
+    for sc in les.scenes:  # keuring 16 (22-12): "kijk naar de kaart/tijdbalk" terwijl er niets te zien is
+        zichtbaar = sc.component is not None and sc.layout not in ('titel', 'outro', 'samenvatting')
+        if re.search(r'\bkijk (eens |goed |maar )?(naar|op)\b', sc.stem.lower()) and not zichtbaar:
+            fouten.append(f'scène {sc.id}: de stem zegt "kijk naar…", maar in deze scène staat geen component of plaatje (een titel toont geen component)')
+        if sc.component is not None and getattr(sc.component, 'type', '') == 'keten' and re.search(r'\b(rondje|kring|terug naar het begin)\b', sc.stem.lower()) and not getattr(sc.component, 'kring', False):
+            fouten.append(f'scène {sc.id}: de stem noemt een rondje/kringloop: zet "kring": true in de keten')
     # lengte (keuring 16, 21-12: te lange films): schatting uit eerdere films, ~0,068 s per teken stem + ~3,3 s per scène (marge 3 s)
     tekens = sum(len(sc.stem) + len(sc.antwoord_stem or '') for sc in les.scenes)
-    sec = 0.068 * tekens + 3.3 * (len(les.scenes) + 1)
+    sec = 0.072 * tekens + 3.3 * (len(les.scenes) + 1)
     maxi = 90 if groep <= 4 else 125
     if sec > maxi + 3:
         fouten.append(f'de film wordt ongeveer {sec:.0f} s, maximaal {maxi} s voor groep {groep}: maak de stem korter (nu {tekens} tekens)')

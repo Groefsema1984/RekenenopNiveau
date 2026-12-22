@@ -34,7 +34,7 @@ export const Keten: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
               </svg>
             ) : null}
             <div style={{ width: b - 260, height: bh, borderRadius: 20, background: i === n - 1 ? v.k : v.bg, border: `3px solid ${v.k}`,
-              display: 'grid', placeItems: 'center', fontFamily: font.kop, fontWeight: 800, fontSize: 46,
+              display: 'grid', placeItems: 'center', textAlign: 'center', padding: '0 28px', boxSizing: 'border-box', lineHeight: 1.15, fontFamily: font.kop, fontWeight: 800, fontSize: Math.min(46, Math.max(30, (b - 320) / Math.max(8, t.length) * 1.7)),
               color: i === n - 1 ? '#fff' : kleur.ink, opacity: inF(f, tm), transform: `translateY(${schuif(f, tm, 24)}px)` }}>{t}</div>
           </React.Fragment>
         );
