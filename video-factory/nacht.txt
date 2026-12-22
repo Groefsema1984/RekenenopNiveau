@@ -1,1 +1,1 @@
-start 2026-12-22T03:43:22Z aantal=10
+start 2026-12-22T08:19:42Z aantal=12 (betaald, budget 25)
