@@ -8,7 +8,7 @@
   {
    "id": 1,
    "layout": "titel",
-   "stem": "Hoi! Vandaag leer je cijferend optellen. Zo reken je grote sommen makkelijk uit.",
+   "stem": "Hoi! Vandaag leer je cijferend optellen. Zo tel je grote getallen makkelijk bij elkaar op.",
    "kop": "Cijferend optellen",
    "tekst": "Grote getallen handig onder elkaar optellen.",
    "sfeer": "licht"
@@ -16,7 +16,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "We tellen driehonderdvijfenzestig en tweehonderdachtenzeventig bij elkaar op. Zet de getallen recht onder elkaar. De eenheden onder de eenheden. En de tientallen onder de tientallen. Je begint altijd rechts.",
+   "stem": "Driehonderdvijfenzestig plus tweehonderdachtenzeventig. Je zet de getallen onder elkaar. Eenheden onder eenheden. Tientallen onder tientallen. Je begint rechts.",
    "kop": "Onder elkaar zetten",
    "tekst": "Zet eenheden, tientallen en honderdtallen netjes onder elkaar.",
    "component": {
@@ -37,12 +37,12 @@
   {
    "id": 3,
    "layout": "stappen",
-   "stem": "Kijk naar de eenheden. Vijf plus acht is dertien. Schrijf de drie onder de streep. De één onthoud je. Zet die boven de tientallen.",
+   "stem": "Kijk naar de eenheden. Vijf plus acht is dertien. Je schrijft de drie op en de één onthoud je. Zet de één boven de tientallen.",
    "kop": "Stap 1: Eenheden",
    "punten": [
     "5 + 8 = 13",
     "Schrijf de 3 onder de streep",
-    "Onthoud de 1 boven de tientallen"
+    "Zet de 1 boven de tientallen"
    ],
    "component": {
     "type": "kolom",
@@ -68,12 +68,12 @@
   {
    "id": 4,
    "layout": "stappen",
-   "stem": "Dan de tientallen. Zes plus zeven plus de één is veertien. Schrijf de vier onder de streep. De één onthoud je weer. Zet die boven de honderdtallen.",
+   "stem": "Dan de tientallen. Zes plus zeven plus de één is veertien. Je schrijft de vier op en onthoudt weer één. Zet de één boven de honderdtallen.",
    "kop": "Stap 2: Tientallen",
    "punten": [
     "6 + 7 + 1 = 14",
     "Schrijf de 4 onder de streep",
-    "Onthoud de 1 boven de honderdtallen"
+    "Zet de 1 boven de honderdtallen"
    ],
    "component": {
     "type": "kolom",
@@ -99,7 +99,7 @@
   {
    "id": 5,
    "layout": "stappen",
-   "stem": "Dan de honderdtallen. Drie plus twee plus de één is zes. Schrijf de zes onder de streep.",
+   "stem": "Dan de honderdtallen. Drie plus twee plus de één is zes. Schrijf de zes onder de streep bij de honderdtallen.",
    "kop": "Stap 3: Honderdtallen",
    "punten": [
     "3 + 2 + 1 = 6",
@@ -129,7 +129,7 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je grote optelsommen uit.",
+   "stem": "Het antwoord is zeshonderddrieënveertig. Alle cijfers staan netjes op hun plek. Zo reken je cijferend uit.",
    "kop": "Het antwoord",
    "tekst": "365 + 278 = 643",
    "component": {
@@ -160,7 +160,7 @@
    "kop": "Let goed op",
    "links": {
     "kop": "Fout",
-    "tekst": "Het onthouden cijfer vergeten mee te tellen.",
+    "tekst": "Het onthouden cijfer niet opschrijven en vergeten.",
     "soort": "fout"
    },
    "rechts": {
@@ -220,12 +220,12 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze regels goed. Zet getallen recht onder elkaar. Begin altijd rechts. En schrijf onthouden cijfers klein erboven.",
+   "stem": "Onthoud deze drie regels goed. Zet getallen recht onder elkaar. Begin altijd rechts bij de eenheden. Schrijf een cijfer dat je onthoudt klein erboven.",
    "kop": "Samenvatting",
    "punten": [
     "Zet getallen recht onder elkaar",
     "Begin altijd rechts bij de eenheden",
-    "Schrijf onthouden cijfers klein erboven"
+    "Schrijf een onthouden cijfer klein erboven"
    ],
    "sfeer": "licht"
   }

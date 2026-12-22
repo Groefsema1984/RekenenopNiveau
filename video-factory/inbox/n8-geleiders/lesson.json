@@ -1,0 +1,109 @@
+{
+ "slug": "n8-geleiders",
+ "vak": "natuur",
+ "groep": 8,
+ "titel": "Geleiders en isolatoren",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je welke stoffen stroom doorlaten. Sommige stoffen laten stroom door, andere houden stroom juist tegen.",
+   "kop": "Geleiders en isolatoren",
+   "tekst": "Welke stoffen laten stroom door?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "In de stroomkring zit een opening. We plaatsen er een sleutel van metaal tussen. De kring is nu gesloten en het lampje brandt!",
+   "kop": "Metaal sluit de stroomkring",
+   "tekst": "De metalen sleutel maakt de kring compleet.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Batterij",
+     "Draad naar sleutel",
+     "Metalen sleutel",
+     "Lampje en draad terug"
+    ],
+    "kring": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Metaal laat stroom door. Zo'n stof heet een geleider. Stroom gaat er makkelijk doorheen.",
+   "kop": "Wat is een geleider?",
+   "tekst": "Geleiders laten stroom makkelijk door.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Nu stoppen we er een stukje droog hout tussen. Het lampje brandt niet. Droog hout laat geen stroom door. De kring blijft onderbroken.",
+   "kop": "Onderbroken stroomkring",
+   "tekst": "Droog hout sluit de kring niet.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Een stof die geen stroom doorlaat, heet een isolator. Plastic, droog hout en rubber zijn isolatoren. Isolatoren worden gebruikt om stroomveilig te werken.",
+   "kop": "Wat is een isolator?",
+   "tekst": "Plastic, droog hout en rubber zijn isolatoren.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Let goed op met veiligheid. Water en je lichaam geleiden ook stroom! Raak stopcontacten en elektrische draden daarom nooit met natte handen aan.",
+   "kop": "Veiligheid en stroom",
+   "tekst": "Water en het menselijk lichaam geleiden ook stroom.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat alles wat hard is, stroom doorlaat. Hout, plastic en glas zijn hard, maar het zijn isolatoren.",
+   "kop": "Hard betekent niet altijd geleidend",
+   "links": {
+    "kop": "Veelgemaakte fout",
+    "tekst": "Denken dat alle harde stoffen stroom doorlaten.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Hoe het zit",
+    "tekst": "Hout, plastic en glas zijn hard, maar isoleren.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! We testen drie voorwerpen in de open stroomkring. Bij welk voorwerp gaat het lampje branden? Denk even na.",
+   "vraag": "Bij welk voorwerp gaat het lampje branden?",
+   "opties": [
+    "Glazen knikker",
+    "Metalen munt",
+    "Rubberen gum"
+   ],
+   "antwoord": "Metalen munt",
+   "antwoord_stem": "De metalen munt is een geleider en laat stroom door. Glas en rubber zijn isolatoren.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Een geleider laat stroom makkelijk door, zoals metaal. Een isolator laat geen stroom door, zoals plastic of droog hout. Let op: water en je lichaam geleiden stroom wel.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Geleiders laten stroom door, zoals metalen.",
+    "Isolatoren laten geen stroom door, zoals plastic en rubber.",
+    "Water en het menselijk lichaam geleiden ook stroom."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

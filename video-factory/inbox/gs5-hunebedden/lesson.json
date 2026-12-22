@@ -2,21 +2,21 @@
  "slug": "gs5-hunebedden",
  "vak": "geschiedenis",
  "groep": 5,
- "titel": "De eerste boeren en hunebedden",
- "leerdoel": "Je leert hoe de eerste boeren leefden en waarom ze hunebedden bouwden.",
+ "titel": "Vroege boeren en hunebedden",
+ "leerdoel": "Je leert hoe vroege boeren leefden en waarom ze hunebedden bouwden.",
  "scenes": [
   {
    "id": 1,
    "layout": "titel",
-   "stem": "Hoi! Vandaag leer je over het allereerste tijdvak. Je ontdekt hoe mensen lang geleden leefden. Ook ontdek je bijzondere oude bouwwerken.",
-   "kop": "De eerste boeren en hunebedden",
+   "stem": "Hoi! Vandaag leer je over het allereerste tijdvak. Je ontdekt hoe mensen leefden. Ook leer je over hunebedden.",
+   "kop": "Vroege boeren en hunebedden",
    "tekst": "Leven in het eerste tijdvak",
    "sfeer": "licht"
   },
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk naar de tijdbalk. We gaan naar tijdvak één. Dit is de tijd van jagers en boeren.",
+   "stem": "Kijk naar de tijdbalk. We reizen naar tijdvak één. Dit is de tijd van jagers en boeren.",
    "kop": "Tijdvak 1",
    "tekst": "Tijd van jagers en boeren",
    "component": {
@@ -29,7 +29,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Eerst leefden er jagers en verzamelaars. Zij trokken steeds rond om voedsel te zoeken. Ze bouwden nog geen stevige huizen.",
+   "stem": "Eerst leefden er jagers en verzamelaars. Zij trokken rond en zochten eten. Ze bouwden nog geen vaste dorpen.",
    "kop": "Jagers en verzamelaars",
    "tekst": "Rondtrekken voor eten",
    "component": {
@@ -38,15 +38,16 @@
      "Trekken rond",
      "Jagen op dieren",
      "Planten zoeken"
-    ]
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Later veranderde het leven van de mensen. Ze bleven wonen op een vaste plek. Ze gingen graan verbouwen en dieren houden.",
-   "kop": "De eerste boeren",
+   "stem": "Later gingen mensen op één plek wonen. Ze werden boeren. Ze verbouwden graan en hielden dieren.",
+   "kop": "Vroege boeren",
    "tekst": "Op één plek wonen",
    "component": {
     "type": "keten",
@@ -54,21 +55,22 @@
      "Vaste boerderij",
      "Graan verbouwen",
      "Dieren houden"
-    ]
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
   {
    "id": 5,
    "layout": "vergelijk",
-   "stem": "Soms denken mensen dat hunebedden woonhuizen waren. Dat is niet waar. Het waren grote stenen graven.",
+   "stem": "Waren hunebedden huizen om in te wonen? Nee, zeker niet. Een hunebed was een grafkamer van zware stenen.",
    "links": {
-    "kop": "Denkfout",
+    "kop": "Fout",
     "tekst": "Hunebed was een woonhuis",
     "soort": "fout"
    },
    "rechts": {
-    "kop": "Juist",
+    "kop": "Goed",
     "tekst": "Hunebed was een grafkamer",
     "soort": "goed"
    },
@@ -77,21 +79,21 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Kijk naar het getal. Deze stenen graven zijn al heel oud. Ze werden ongeveer vijfduizend jaar geleden gemaakt.",
-   "kop": "Vijfduizend jaar oud",
+   "stem": "Kijk naar het getal op het scherm. Hunebedden zijn al ongeveer vijfduizend jaar oud.",
+   "kop": "Ongeveer 5000 jaar oud",
    "tekst": "Gebouwd rond 3000 voor Christus",
    "component": {
     "type": "getal",
     "waarde": 5000.0,
-    "na": "jaar",
-    "label": "Ouderdom hunebedden"
+    "na": "jaar oud",
+    "label": "Ouderdom van hunebedden"
    },
    "sfeer": "licht"
   },
   {
    "id": 7,
    "layout": "uitleg",
-   "stem": "Kijk op de kaart. De meeste hunebedden vind je in het noorden. In Drenthe staan er nog ruim vijftig.",
+   "stem": "Kijk naar de kaart van Nederland. De meeste hunebedden staan in Drenthe. Daar vind je er meer dan vijftig.",
    "kop": "Hunebedden in Nederland",
    "tekst": "Drenthe heeft de meeste hunebedden",
    "component": {
@@ -111,25 +113,25 @@
   {
    "id": 8,
    "layout": "quiz",
-   "stem": "Nu jij! Wie bouwden de hunebedden in ons land? Denk even na.",
+   "stem": "Nu jij! Wie bouwden ongeveer vijfduizend jaar geleden de hunebedden? Denk even na.",
    "vraag": "Wie bouwden ongeveer 5000 jaar geleden de hunebedden?",
    "opties": [
     "De Romeinen",
-    "De eerste boeren",
+    "Vroege boeren",
     "Ridders en monniken"
    ],
-   "antwoord": "De eerste boeren",
-   "antwoord_stem": "Heel goed! De eerste boeren bouwden de hunebedden. Dat was duizenden jaren vóór de Romeinen.",
+   "antwoord": "Vroege boeren",
+   "antwoord_stem": "Vroege boeren! Zij bouwden de hunebedden met enorme zwerfkeien. Dat was lang voor de Romeinen.",
    "sfeer": "licht"
   },
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie dingen goed. Boeren bleven op één plek wonen. Hunebedden waren oude graven. In Drenthe vind je de meeste.",
+   "stem": "Goed gedaan! Onthoud deze drie dingen goed. Boeren bleven op één vaste plek wonen. Hunebedden waren grote graven. De meeste hunebedden staan in Drenthe.",
    "kop": "Dit weet je nu",
    "punten": [
     "Boeren woonden op een vaste plek",
-    "Hunebedden waren grote graven",
+    "Een hunebed was een graf",
     "De meeste hunebedden staan in Drenthe"
    ],
    "sfeer": "licht"

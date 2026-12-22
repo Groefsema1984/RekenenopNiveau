@@ -8,7 +8,7 @@
   {
    "id": 1,
    "layout": "titel",
-   "stem": "Hoi! Vandaag leer je schatten. Je weet dan snel hoeveel iets ongeveer is. Handig om je antwoord te controleren.",
+   "stem": "Hoi! Vandaag leer je schatten. Je weet dan snel hoeveel iets ongeveer is. Handig om te controleren of je antwoord kan kloppen.",
    "kop": "Schatten",
    "tekst": "Vandaag leer je handig schatten.",
    "sfeer": "licht"
@@ -16,9 +16,9 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Een boek kost negentien euro. Een spel kost eenendertig euro. Hoeveel is dat ongeveer samen?",
+   "stem": "Een boek kost negentien euro. Een spel kost eenendertig euro. Hoeveel is dat samen ongeveer?",
    "kop": "In de winkel",
-   "tekst": "Een boek van € 19 en een spel van € 31. Hoeveel ongeveer samen?",
+   "tekst": "Een boek van € 19 en een spel van € 31. Hoeveel is dat samen ongeveer?",
    "sfeer": "licht"
   },
   {
@@ -46,7 +46,7 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk naar de keten. Twintig plus dertig is vijftig. Samen kost het ongeveer vijftig euro.",
+   "stem": "Kijk naar de keten. Twintig plus dertig is vijftig. Samen kost het ongeveer vijftig euro. Schatten is handig om te controleren of je antwoord kan kloppen.",
    "kop": "Stap 2: schatten",
    "tekst": "20 + 30 = 50 euro",
    "component": {
@@ -55,23 +55,24 @@
      "20",
      "+ 30",
      "= 50"
-    ]
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
   {
    "id": 5,
    "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is verkeerd afronden. Rond negentien af naar het dichtstbijzijnde tiental. Dat is twintig, niet tien.",
-   "kop": "Goed afronden",
+   "stem": "Een veelgemaakte fout is toch precies uitrekenen. Bij schatten rond je eerst af. Je rekent daarna met ronde getallen.",
+   "kop": "Niet precies rekenen",
    "links": {
     "kop": "Fout",
-    "tekst": "19 afronden naar 10",
+    "tekst": "Meteen precies uitrekenen",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "19 afronden naar 20",
+    "tekst": "Eerst afronden naar ronde getallen",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -79,12 +80,55 @@
   {
    "id": 6,
    "layout": "stappen",
-   "stem": "Kijk naar de getallenlijn voor nog een som. Schat achtenveertig plus tweeëntwintig. Achtenveertig wordt vijftig. Tweeëntwintig wordt twintig.",
-   "kop": "Nog een som",
+   "stem": "Kijk naar de getallenlijn voor nog een som. Een pet kost negentien euro. Een trui kost vierendertig euro. Negentien wordt twintig. Vierendertig rond je af naar dertig.",
+   "kop": "Nog een voorbeeld",
    "punten": [
-    "48 is ongeveer 50.",
-    "22 is ongeveer 20."
+    "19 is ongeveer 20.",
+    "34 is ongeveer 30."
    ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 10.0,
+    "tot": 40.0,
+    "stap": 10.0,
+    "markeer": [
+     19.0,
+     34.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Kijk naar de keten. Twintig plus dertig is vijftig euro. Precies is het drieënvijftig euro. Een schatting wijkt dus vaak een klein beetje af.",
+   "kop": "Ongeveer en precies",
+   "tekst": "Schatting: 20 + 30 = 50. Precies: 19 + 34 = 53.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "20",
+     "+ 30",
+     "= 50"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Schat: achtenveertig plus tweeëntwintig. Hoeveel is dat ongeveer? Kijk naar de getallenlijn. Denk even na.",
+   "kop": "Nu jij!",
+   "vraag": "Hoeveel is 48 + 22 ongeveer?",
+   "opties": [
+    "Ongeveer 60",
+    "Ongeveer 70",
+    "Ongeveer 80"
+   ],
+   "antwoord": "Ongeveer 70",
+   "antwoord_stem": "Ongeveer zeventig! Achtenveertig rond je af naar vijftig. Tweeëntwintig rond je af naar twintig. Vijftig plus twintig is zeventig.",
    "component": {
     "type": "getallenlijn",
     "van": 20.0,
@@ -96,57 +140,18 @@
     ],
     "sprongen": []
    },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "uitleg",
-   "stem": "Kijk naar de keten. Vijftig plus twintig is zeventig. Het antwoord is ongeveer zeventig.",
-   "kop": "Uitkomst",
-   "tekst": "50 + 20 = 70",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "50",
-     "+ 20",
-     "= 70"
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "quiz",
-   "stem": "Nu jij! Kijk naar de getallenlijn. Schat: hoeveel is achtendertig plus negenenvijftig ongeveer? Denk even na.",
-   "kop": "Nu jij!",
-   "vraag": "Hoeveel is 38 + 59 ongeveer?",
-   "opties": [
-    "Ongeveer 90",
-    "Ongeveer 100",
-    "Ongeveer 110"
-   ],
-   "antwoord": "Ongeveer 100",
-   "antwoord_stem": "Ongeveer honderd! Achtendertig wordt veertig. Negenenvijftig wordt zestig. Veertig plus zestig is honderd.",
-   "component": {
-    "type": "getallenlijn",
-    "van": 30.0,
-    "tot": 70.0,
-    "stap": 10.0,
-    "markeer": [
-     38.0,
-     59.0
-    ],
-    "sprongen": []
-   },
    "onthul": {
     "type": "getallenlijn",
-    "van": 30.0,
-    "tot": 110.0,
+    "van": 20.0,
+    "tot": 80.0,
     "stap": 10.0,
-    "markeer": [],
+    "markeer": [
+     20.0,
+     50.0
+    ],
     "sprong": [
-     40.0,
-     100.0
+     50.0,
+     70.0
     ],
     "sprongen": []
    },
@@ -155,7 +160,7 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie punten goed. Schatten is handig om snel te rekenen. Rond getallen eerst af. Reken daarna met de ronde getallen.",
+   "stem": "Onthoud deze drie punten goed. Schatten hoeft niet precies. Rond getallen eerst af. Reken daarna met de ronde getallen.",
    "kop": "Samenvatting",
    "punten": [
     "Schatten hoeft niet precies.",

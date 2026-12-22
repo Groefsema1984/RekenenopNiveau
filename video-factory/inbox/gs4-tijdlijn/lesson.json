@@ -18,23 +18,20 @@
    "layout": "uitleg",
    "stem": "Op een tijdlijn zet je dingen op volgorde. Links is vroeger. Rechts is later.",
    "kop": "Wat is een tijdlijn?",
-   "tekst": "Dingen op volgorde zetten van vroeger naar later.",
+   "tekst": "Gebeurtenissen op volgorde zetten: van links naar rechts.",
    "sfeer": "licht"
   },
   {
    "id": 3,
-   "layout": "uitleg",
-   "stem": "Kijk naar de stappen van Noor. Eerst werd ze geboren. Daarna leerde ze lopen. Toen ging ze naar school.",
+   "layout": "stappen",
+   "stem": "Dit is de tijdlijn van Noor. Eerst werd ze geboren. Toen leerde ze lopen. Daarna ging ze naar school.",
    "kop": "De tijdlijn van Noor",
-   "tekst": "Gebeurtenissen op een rij.",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Geboren",
-     "Leren lopen",
-     "Naar school"
-    ]
-   },
+   "tekst": "Van links naar rechts in de tijd.",
+   "punten": [
+    "Links: Geboren",
+    "Midden: Lopen",
+    "Rechts: Naar school"
+   ],
    "sfeer": "licht"
   },
   {
@@ -48,14 +45,14 @@
   {
    "id": 5,
    "layout": "vergelijk",
-   "stem": "Zet gebeurtenissen nooit kriskras neer. Volg altijd de tijd van links naar rechts.",
+   "stem": "Zet gebeurtenissen niet door elkaar. Volg altijd de tijd van links naar rechts.",
    "links": {
-    "kop": "Kriskras door elkaar",
+    "kop": "Verkeerde volgorde",
     "tekst": "Naar school staat vóór geboren worden.",
     "soort": "fout"
    },
    "rechts": {
-    "kop": "Op volgorde",
+    "kop": "Goede volgorde",
     "tekst": "Eerst geboren en later naar school.",
     "soort": "goed"
    },
@@ -63,24 +60,21 @@
   },
   {
    "id": 6,
-   "layout": "uitleg",
+   "layout": "stappen",
    "stem": "Kijk naar Sam. Eerst werd Sam geboren. Daarna leerde Sam praten.",
    "kop": "De tijdlijn van Sam",
    "tekst": "Sam groeit op.",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Geboren",
-     "Leren praten"
-    ]
-   },
+   "punten": [
+    "Links: Geboren",
+    "Midden: Praten"
+   ],
    "sfeer": "licht"
   },
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Nu jij! Sam leert zwemmen na het praten. Waar komt zwemmen op de lijn? Denk even na.",
-   "vraag": "Sam leert zwemmen na het praten. Waar komt zwemmen?",
+   "stem": "Nu jij! Sam leert zwemmen na het praten. Waar komt zwemmen op de tijdlijn? Denk even na.",
+   "vraag": "Waar komt zwemmen op de tijdlijn?",
    "opties": [
     "Helemaal links",
     "In het midden",
@@ -88,21 +82,6 @@
    ],
    "antwoord": "Helemaal rechts",
    "antwoord_stem": "Helemaal rechts! Zwemmen gebeurde als laatste.",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Geboren",
-     "Leren praten"
-    ]
-   },
-   "onthul": {
-    "type": "keten",
-    "stappen": [
-     "Geboren",
-     "Leren praten",
-     "Leren zwemmen"
-    ]
-   },
    "sfeer": "licht"
   },
   {

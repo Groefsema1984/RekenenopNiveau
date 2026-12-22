@@ -16,24 +16,32 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Egels zie je in de winter bijna niet. Ze zoeken een warm plekje onder bladeren. Daar slapen ze tot het voorjaar.",
-   "kop": "Over egels",
-   "tekst": "Egels zie je 's winters bijna niet. Ze slapen onder bladeren tot de lente.",
+   "stem": "Lees mee. Egels zie je in de winter bijna niet. Ze zoeken een warm plekje onder bladeren.",
+   "kop": "Lees mee",
+   "tekst": "Egels zie je in de winter bijna niet. Ze zoeken een warm plekje onder bladeren.",
    "sfeer": "licht"
   },
   {
    "id": 3,
-   "layout": "stappen",
-   "stem": "Wat is nu de hoofdgedachte? Het is het belangrijkste van de tekst. Je schrijft dat in één korte zin.",
-   "kop": "Wat is de hoofdgedachte?",
-   "punten": [
-    "Het belangrijkste van de tekst.",
-    "Altijd in één korte zin."
-   ],
+   "layout": "uitleg",
+   "stem": "Daar slapen ze tot het voorjaar.",
+   "kop": "Lees verder",
+   "tekst": "Daar slapen ze tot het voorjaar.",
    "sfeer": "licht"
   },
   {
    "id": 4,
+   "layout": "stappen",
+   "stem": "Wat is nu de hoofdgedachte? Het is het belangrijkste van de tekst. Schrijf hem in één korte zin.",
+   "kop": "Wat is de hoofdgedachte?",
+   "punten": [
+    "Het belangrijkste van de tekst.",
+    "Schrijf hem in één korte zin."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
    "layout": "stappen",
    "stem": "Vraag jezelf af: waar gaat het vooral over? Dit stukje gaat over egels die in de winter slapen.",
    "kop": "Vind de kern",
@@ -44,9 +52,9 @@
    "sfeer": "licht"
   },
   {
-   "id": 5,
+   "id": 6,
    "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is een leuk detail kiezen. De hoofdgedachte gaat over de hele tekst. Het gaat nooit over één losse zin.",
+   "stem": "Een veelgemaakte fout is een leuk detail kiezen. De hoofdgedachte gaat over de hele tekst, niet over één klein detail.",
    "kop": "Kies geen detail",
    "links": {
     "kop": "Detail (fout)",
@@ -61,14 +69,14 @@
    "sfeer": "licht"
   },
   {
-   "id": 6,
+   "id": 7,
    "layout": "stappen",
-   "stem": "Kijk naar de stappen. Eerst lees je de hele tekst. Daarna zoek je het onderwerp. Als laatste maak je één duidelijke zin.",
+   "stem": "Kijk bovenaan naar de stappen. Eerst lees je de tekst. Daarna zoek je het onderwerp. Onderaan maak je één zin.",
    "kop": "Stappenplan",
    "punten": [
-    "1. Lees de hele tekst rustig door.",
-    "2. Bepaal het onderwerp.",
-    "3. Schrijf de kern in één zin."
+    "Lees de hele tekst rustig door.",
+    "Bepaal het onderwerp.",
+    "Schrijf de kern in één zin."
    ],
    "component": {
     "type": "keten",
@@ -76,14 +84,15 @@
      "Lees de tekst",
      "Zoek onderwerp",
      "Maak één zin"
-    ]
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
   {
-   "id": 7,
+   "id": 8,
    "layout": "quiz",
-   "stem": "Nu jij! Wat is de hoofdgedachte van dit stukje tekst? Denk even na.",
+   "stem": "Nu jij! Lees de tekst in beeld. Wat is de hoofdgedachte? Denk even na.",
    "kop": "Wat is de hoofdgedachte?",
    "vraag": "Bijen vliegen van bloem naar bloem en nemen stuifmeel mee. Zo helpen ze planten.",
    "opties": [
@@ -92,18 +101,18 @@
     "Bijen nemen stuifmeel mee."
    ],
    "antwoord": "Bijen helpen planten.",
-   "antwoord_stem": "Bijen helpen planten is het goede antwoord. Dat is het belangrijkste van de tekst. De andere zinnen zijn details.",
+   "antwoord_stem": "Bijen helpen planten! Dat is het belangrijkste van de tekst. De andere zinnen zijn details.",
    "sfeer": "licht"
   },
   {
-   "id": 8,
+   "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie punten goed. De hoofdgedachte is het belangrijkste van de tekst. Het vat alles samen in één zin. Kies nooit zomaar een klein detail.",
-   "kop": "Samenvatting",
+   "stem": "Onthoud deze drie punten goed. De hoofdgedachte is het belangrijkste. Die vat de hele tekst samen in één zin. Kies nooit zomaar een klein detail.",
+   "kop": "Dit weet je nu",
    "punten": [
-    "De hoofdgedachte is het belangrijkste.",
-    "Het vat de hele tekst samen in één zin.",
-    "Kies de grote boodschap, geen los detail."
+    "De hoofdgedachte is het belangrijkste van de tekst.",
+    "Die vat de hele tekst samen in één zin.",
+    "Kies de kern en geen klein detail."
    ],
    "sfeer": "licht"
   }

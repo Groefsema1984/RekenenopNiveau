@@ -67,9 +67,9 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk naar de uitkomsten. Ze eindigen altijd op vijf of nul.",
+   "stem": "Kijk naar de getallen. Ze eindigen altijd op vijf of nul.",
    "kop": "Vaste eindcijfers",
-   "tekst": "De uitkomsten van de tafel van 5 eindigen op 5 of 0.",
+   "tekst": "Ze eindigen op 5 of 0.",
    "component": {
     "type": "keten",
     "stappen": [
@@ -77,7 +77,8 @@
      "10",
      "15",
      "20"
-    ]
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
@@ -100,31 +101,32 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Tien keer vier is veertig. Vijf keer vier is twintig.",
+   "stem": "Vier keer tien is veertig. Vier keer vijf is twintig.",
    "kop": "Rekenvoorbeeld",
-   "tekst": "10 × 4 = 40, dus 5 × 4 = 20",
+   "tekst": "4 × 10 = 40, dus 4 × 5 = 20",
    "component": {
     "type": "keten",
     "stappen": [
-     "10 × 4 = 40",
+     "4 × 10 = 40",
      "helft nemen",
-     "5 × 4 = 20"
-    ]
+     "4 × 5 = 20"
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Kijk naar het laatste cijfer van de uitkomst.",
+   "stem": "Let op het laatste cijfer. Een vijf of een nul klopt.",
    "links": {
     "kop": "Fout",
-    "tekst": "Uitkomst eindigt op 2 of 7",
+    "tekst": "4 × 5 = 22 (fout cijfer)",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "Uitkomst van tafel van 5 eindigt op 0 of 5",
+    "tekst": "4 × 5 = 20 (eindigt op 0)",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -158,7 +160,7 @@
      30.0
     ],
     "sprong": [
-     25.0,
+     0.0,
      30.0
     ],
     "sprongen": []
@@ -172,7 +174,7 @@
    "kop": "Onthoud dit goed",
    "punten": [
     "Sprongen van 5 op de getallenlijn",
-    "Uitkomsten eindigen op 0 of 5",
+    "Eindigt altijd op 0 of 5",
     "5 keer is de helft van 10 keer"
    ],
    "sfeer": "licht"

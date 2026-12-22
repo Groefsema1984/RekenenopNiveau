@@ -1,0 +1,133 @@
+{
+ "slug": "gs5-romeinen",
+ "vak": "geschiedenis",
+ "groep": 5,
+ "titel": "De Romeinen in Nederland",
+ "leerdoel": "Je leert over het Romeinse Rijk, de grens langs de Rijn en geschreven bronnen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de Romeinen in Nederland. Ongeveer tweeduizend jaar geleden hadden zij een groot rijk.",
+   "kop": "De Romeinen in Nederland",
+   "tekst": "Ongeveer 2000 jaar geleden",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk. Hier zie je tijdvak twee. Dat is de tijd van Grieken en Romeinen.",
+   "kop": "Tijdvak 2",
+   "tekst": "De tijd van Grieken en Romeinen.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 2,
+    "label": "Grieken en Romeinen"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de kaart. Het Romeinse Rijk begon in Italië. Rome was de grote hoofdstad.",
+   "kop": "Het Romeinse Rijk",
+   "tekst": "Rome was de hoofdstad.",
+   "component": {
+    "type": "kaart",
+    "gebied": "europa",
+    "route": [],
+    "punten": [
+     {
+      "naam": "Rome",
+      "lon": 12.4964,
+      "lat": 41.9028
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de kaart van Nederland. De rivier de Rijn was de grens. Die grens heette de limes.",
+   "kop": "De limes in Nederland",
+   "tekst": "De grens heette de limes.",
+   "component": {
+    "type": "kaart",
+    "gebied": "nederland",
+    "route": [],
+    "punten": [
+     {
+      "naam": "De grens bij de Rijn",
+      "lon": 5.1214,
+      "lat": 52.0907
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Langs de Rijn bouwden de Romeinen forten en wegen. Soldaten bewaakten daar de grens.",
+   "kop": "Langs de grens",
+   "punten": [
+    "Romeinen bouwden forten",
+    "Romeinen legden wegen aan",
+    "Soldaten bewaakten de grens"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Sommige mensen denken dat heel Nederland Romeins was. Dat klopt niet. Alleen het gebied ten zuiden van de Rijn hoorde erbij.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Heel Nederland was Romeins.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Alleen het gebied onder de Rijn.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "De Romeinen schreven heel veel op. Daarom weten we nu zoveel over hun leven. We vinden nog steeds oude teksten terug.",
+   "kop": "Romeinse schrijvers",
+   "tekst": "De Romeinen schreven veel op.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is een echte geschreven bron van de Romeinen? Denk even na.",
+   "kop": "Geschreven bron",
+   "vraag": "Wat is een geschreven bron van de Romeinen?",
+   "opties": [
+    "Een Romeinse brief op hout",
+    "Een foto van een Romeins fort",
+    "Een podcast over soldaten"
+   ],
+   "antwoord": "Een Romeinse brief op hout",
+   "antwoord_stem": "Een Romeinse brief op hout! De Romeinen schreven op hout en steen. Foto's en podcasts bestonden toen nog niet.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze punten goed. De Rijn was de grens. Deze grens heette de limes. De Romeinen schreven veel op.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "De Rijn was de grens",
+    "De grens heette de limes",
+    "De Romeinen schreven veel op"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

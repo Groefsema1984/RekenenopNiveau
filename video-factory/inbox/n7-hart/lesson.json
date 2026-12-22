@@ -1,0 +1,113 @@
+{
+ "slug": "n7-hart",
+ "vak": "natuur",
+ "groep": 7,
+ "titel": "Het hart en het bloed",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat je hart doet. Het is de motor van je hele lichaam.",
+   "kop": "Het hart en het bloed",
+   "tekst": "Ontdek hoe je hart werkt",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Je hart is een heel sterke spier. Het pompt dag en nacht bloed rond.",
+   "kop": "Een sterke spier",
+   "tekst": "Het hart pompt bloed door je hele lichaam.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Het bloed brengt zuurstof en voedingsstoffen naar alle delen van je lichaam. Zo kunnen al je organen energie maken.",
+   "kop": "Wat doet het bloed?",
+   "punten": [
+    "Brengt zuurstof naar al je spieren",
+    "Vervoert voedingsstoffen door je lijf",
+    "Zo kunnen organen energie maken"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk maar naar deze kringloop. Het bloed stroomt van het hart naar de longen. Daarna gaat het via het hart naar de rest van het lichaam.",
+   "kop": "De dubbele bloedsomloop",
+   "tekst": "Het bloed stroomt telkens via het hart rond.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Hart",
+     "Longen",
+     "Hart",
+     "Lichaam"
+    ],
+    "kring": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Elke keer dat je hart pompt, voel je een tik. Dat is je hartslag. Je kunt hem voelen in je pols.",
+   "kop": "De hartslag voelen",
+   "tekst": "Elke slag voel je als een tik in je pols.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Wat gebeurt er met je hartslag als je hard gaat rennen? Je hart gaat sneller kloppen! Je spieren hebben dan namelijk meer zuurstof nodig.",
+   "kop": "Sneller bij inspanning",
+   "tekst": "Bij rennen klopt je hart sneller voor meer zuurstof.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let goed op hoe het bloed blijft stromen. Een veelgemaakte fout is denken dat bloed opraakt of stilstaat. Het bloed stroomt continu rond.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Denken dat het bloed in je lichaam stilstaat of opraakt.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Het bloed komt steeds terug bij je hart in een kringloop.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Wat gebeurt er met je hartslag als je rustig gaat slapen? Denk even na.",
+   "vraag": "Wat gebeurt er met je hartslag als je rustig slaapt?",
+   "opties": [
+    "Je hartslag wordt trager.",
+    "Je hartslag stopt even.",
+    "Je hartslag wordt sneller."
+   ],
+   "antwoord": "Je hartslag wordt trager.",
+   "antwoord_stem": "Het goede antwoord is: je hartslag wordt trager. In rust verbruiken je spieren veel minder zuurstof.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit heb je geleerd over het hart. Onthoud deze drie belangrijke punten goed.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Het hart is een spier die bloed rondpompt.",
+    "Het bloed brengt zuurstof en voedingsstoffen rond.",
+    "Het bloed stroomt telkens terug in een kringloop."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

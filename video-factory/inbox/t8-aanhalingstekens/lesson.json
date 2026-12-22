@@ -3,6 +3,7 @@
  "vak": "taal",
  "groep": 8,
  "titel": "Schrijven wat iemand zegt",
+ "leerdoel": "Weten hoe je leestekens en aanhalingstekens gebruikt als je opschrijft wat iemand zegt.",
  "scenes": [
   {
    "id": 1,
@@ -15,7 +16,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk naar deze zin op het scherm. Sam zegt: 'Ik heb honger.' Staat het stukje met zegt vooraan? Dan zet je daarachter een dubbele punt.",
+   "stem": "Kijk naar deze zin op het scherm. Sam zegt: Ik heb honger. Staat het stukje met zegt vooraan? Dan zet je daarachter een dubbele punt.",
    "kop": "Aankondiging vooraan",
    "tekst": "Sam zegt: 'Ik heb honger.'",
    "component": {
@@ -24,7 +25,8 @@
     "markeer": [
      {
       "woord": "zegt:",
-      "soort": "signaal"
+      "soort": "accent",
+      "label": "aankondiging"
      }
     ]
    },
@@ -33,7 +35,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Wat Sam precies zegt, staat tussen aanhalingstekens. Een volledige zin begint met een hoofdletter. De punt aan het eind hoort vóór het laatste aanhalingsteken.",
+   "stem": "Wat Sam precies zegt, staat tussen aanhalingstekens. Een gewone zin begint met een hoofdletter. Het leesteken aan het eind staat binnen de aanhalingstekens.",
    "kop": "Aanhalingstekens en punt",
    "tekst": "Wat iemand zegt, begint met een hoofdletter. De punt staat binnen de aanhalingstekens.",
    "sfeer": "licht"
@@ -41,9 +43,9 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Hier zie je de vaste stappen. Wie zegt het krijgt een dubbele punt. Dan open je het aanhalingsteken. Aan het eind zet je eerst de punt en sluit je het aanhalingsteken.",
+   "stem": "Hier zie je de vaste stappen. Na wie het zegt, komt een dubbele punt. Dan open je het aanhalingsteken. Aan het eind zet je het leesteken en sluit je af.",
    "kop": "Stappenplan",
-   "tekst": "Volg deze stappen voor een correcte directe rede.",
+   "tekst": "Volg deze stappen voor een juiste directe rede.",
    "component": {
     "type": "keten",
     "stappen": [
@@ -51,7 +53,8 @@
      "Dubbele punt en openen",
      "Zin met hoofdletter",
      "Punt en sluiten"
-    ]
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
@@ -67,7 +70,8 @@
     "markeer": [
      {
       "woord": "honger,'",
-      "soort": "signaal"
+      "soort": "accent",
+      "label": "komma vóór '"
      }
     ]
    },
@@ -102,18 +106,18 @@
     "Juf roept: We gaan naar buiten."
    ],
    "antwoord": "Juf roept: 'We gaan naar buiten.'",
-   "antwoord_stem": "Juf roept: 'We gaan naar buiten.' Na roept komt een dubbele punt. De uitspraak heeft aanhalingstekens, een hoofdletter en de punt staat binnen de aanhalingstekens.",
+   "antwoord_stem": "Juf roept: 'We gaan naar buiten.' Na roept komt een dubbele punt. De uitspraak staat tussen aanhalingstekens en begint met een hoofdletter. De punt staat binnen de aanhalingstekens.",
    "sfeer": "licht"
   },
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Dit moet je goed onthouden. Staat zegt vooraan, zet dan een dubbele punt. Wat iemand zegt, staat tussen aanhalingstekens en begint met een hoofdletter. De punt staat binnen de aanhalingstekens.",
+   "stem": "Dit moet je goed onthouden. Na wie het zegt, komt meestal een dubbele punt. Wat iemand zegt, staat tussen aanhalingstekens en begint met een hoofdletter. Het leesteken aan het eind staat binnen de aanhalingstekens.",
    "kop": "Samenvatting",
    "punten": [
     "Zegt vooraan? Gebruik een dubbele punt.",
     "Wat iemand zegt, staat tussen aanhalingstekens.",
-    "Begin met een hoofdletter en eindig met een punt."
+    "Het leesteken (. ? !) staat binnen de aanhalingstekens."
    ],
    "sfeer": "licht"
   }

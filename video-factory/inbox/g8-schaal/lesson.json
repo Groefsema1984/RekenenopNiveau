@@ -26,14 +26,15 @@
    "layout": "uitleg",
    "stem": "Honderdduizend centimeter reken je om naar meters en kilometers. Honderdduizend centimeter is duizend meter. Duizend meter is precies één kilometer.",
    "kop": "Omrekenen naar kilometer",
-   "tekst": "100.000 cm = 1.000 m = 1 km",
+   "tekst": "100.000 cm = 1.000 m = 1 km",
    "component": {
     "type": "keten",
     "stappen": [
-     "100.000 cm",
-     ": 100 = 1.000 m",
-     ": 1.000 = 1 km"
-    ]
+     "100.000 cm",
+     ": 100 = 1.000 m",
+     ": 1.000 = 1 km"
+    ],
+    "kring": false
    },
    "sfeer": "licht"
   },
@@ -42,7 +43,7 @@
    "layout": "uitleg",
    "stem": "Kijk naar de tabel. Eén centimeter op de kaart is één kilometer in het echt. Doe boven en onder keer vier. Vier centimeter is dan vier kilometer.",
    "kop": "Gebruik een tabel",
-   "tekst": "1 cm is 1 km, dus 4 cm is 4 km.",
+   "tekst": "1 cm is 1 km, dus 4 cm is 4 km.",
    "component": {
     "type": "tabel",
     "kop": [
@@ -72,12 +73,12 @@
    "kop": "Let op de nullen",
    "links": {
     "kop": "Fout",
-    "tekst": "100.000 cm = 10 km (te weinig nullen weg)",
+    "tekst": "100.000 cm = 10 km (te weinig nullen weg)",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "100.000 cm = 1.000 m = 1 km",
+    "tekst": "100.000 cm = 1.000 m = 1 km",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -126,9 +127,6 @@
       "7",
       "7"
      ]
-    ],
-    "pijlen": [
-     "× 7"
     ]
    },
    "sfeer": "licht"
@@ -139,8 +137,8 @@
    "stem": "Goed gedaan! Schaal laat zien hoeveel centimeter in het echt bij één centimeter op de kaart hoort. Reken de centimeters in het echt om naar kilometers. Met een tabel vind je daarna snel elke afstand.",
    "kop": "Samenvatting",
    "punten": [
-    "Schaal 1 : 100.000 betekent 1 cm = 100.000 cm.",
-    "100.000 cm = 1.000 m = 1 km.",
+    "1 cm op de kaart is 100.000 cm in het echt.",
+    "100.000 cm = 1.000 m = 1 km.",
     "Met een verhoudingstabel reken je afstanden uit."
    ],
    "sfeer": "licht"
