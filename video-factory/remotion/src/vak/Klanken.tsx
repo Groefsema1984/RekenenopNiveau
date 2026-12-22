@@ -37,7 +37,7 @@ export const Klanken: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
             background: aan && f > t(0.4) ? `rgba(255,255,255,1)` : '#fff', border: `10px solid ${aan && f > t(0.4) ? v.k : kleur.ink}`,
             boxShadow: aan && f > t(0.4) ? `0 0 ${30 * licht}px ${v.k}` : 'none', borderRadius: 22, boxSizing: 'border-box',
             display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: inF(f, ti), transform: `translateY(${schuif(f, ti, 24)}px)`,
-            fontFamily: font.kop, fontWeight: 900, fontSize: Math.round(hok * 0.5), color: aan && f > t(0.4) ? v.k : kleur.ink }}>
+            fontFamily: font.kop, fontWeight: 900, fontSize: Math.round(hok * (k.length >= 3 ? 0.34 : k.length === 2 ? 0.44 : 0.5)), color: aan && f > t(0.4) ? v.k : kleur.ink }}>
             {k}
           </div>
         );

@@ -17,6 +17,8 @@ export const Getallenlijn: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
   const ticks: number[] = [];
   for (let n = c.van; n <= c.tot + 1e-9; n += c.stap) ticks.push(Math.round(n * 1000) / 1000);
   const elke = ticks.length > 21 ? 5 : ticks.length > 11 ? 2 : 1;
+  // label op ronde veelvouden (zodat 0 altijd een label krijgt, ook als de lijn bij -5 begint)
+  const metLabel = (n: number, i: number) => elke === 1 || Math.abs(Math.round(n / c.stap) % elke) === 0;
   const teken = lijn(f, 2, 26, 0, 1);
   // één of meer sprongen na elkaar; elke boog komt op zijn eigen moment in de zin
   const sps: [number, number][] = c.sprongen && c.sprongen.length ? c.sprongen : c.sprong ? [c.sprong] : [];
@@ -37,8 +39,8 @@ export const Getallenlijn: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
       <line x1={pad} y1={y} x2={pad + w * teken} y2={y} stroke={kleur.ink} strokeWidth="6" strokeLinecap="round" />
       {ticks.map((n, i) => (
         <g key={i} opacity={inF(f, 4 + i, 8)}>
-          <line x1={x(n)} y1={y - 18} x2={x(n)} y2={y + 18} stroke={kleur.ink} strokeWidth={i % elke === 0 ? 5 : 3} />
-          {i % elke === 0 ? (
+          <line x1={x(n)} y1={y - 18} x2={x(n)} y2={y + 18} stroke={kleur.ink} strokeWidth={metLabel(n, i) ? 5 : 3} />
+          {metLabel(n, i) ? (
             <text x={x(n)} y={y + 70} textAnchor="middle" fontFamily="Lexend" fontSize={Math.min(36, Math.round((w / Math.ceil(ticks.length / elke)) * 0.5))} fill={kleur.ink}>{toon(n)}</text>
           ) : null}
         </g>

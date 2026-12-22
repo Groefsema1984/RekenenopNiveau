@@ -1,3 +1,5 @@
-- [Middel] scène 7, vraag (tekst op beeld): "Schrijf je één o of twee in boten?" -> Quiz verklapt: het woord "boten" staat goed gespeld in de vraag. Schrijf "b..ten" of "Hoe schrijf je het meervoud van boot?" met opties "boten / booten".
-- [Middel] queue.json: "lengte 75 s valt buiten 80-125 s voor groep 5" -> Te kort.
-- [Middel] scène 7, antwoord_stem: "Boten schrijf je met één o, omdat bo eindigt op een klinker en dan is één o genoeg." -> 18 woorden (norm groep 5: 12); ook scène 2 (13) en 5 (13).
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) De lettergreep 'men' is breder dan het hokje: de m en de n steken over de rand van het kader heen (tekst over de rand). Still: vondst-t5-ramen-0018.jpg Voorstel: Hokjes even breed maken als de tekst (auto-breedte) of het lettertype voor klankgroepen kleiner maken.
+- (middel) Stappenketen in beeld: 'Hoor je een lange klank? → Schrijf één klinker' is te ruim, want 'aan het eind van de klankgroep' ontbreekt (stem zegt het wel). Zo wordt maan-den → 'manden'. Voorstel: Stap 2: 'Lange klank aan het eind van de klankgroep?'
+- (middel) Regel geldt alleen voor aa, ee, oo en uu, en niet voor ee aan het eind van een woord (zee, thee, twee). Een lange klank als ie, oe of eu blijft twee letters (kie-zen). Ook de samenvatting 'Hoor je aan het eind een lange klank? Schrijf dan één klinker' zegt niet waarvan het eind is. Voorstel: Samenvatting: 'Hoor je aa, ee, oo of uu aan het eind van de klankgroep? Schrijf dan één letter.' Eventueel een korte zin over zee/thee.
+- (klein) Tekst 'boom wordt bomen' en 'muur wordt muren' staat zonder scheiding op één regel: 'boom wordt bomen muur wordt muren'. Voorstel: Regelafbreking echt laten werken of een komma of punt zetten.

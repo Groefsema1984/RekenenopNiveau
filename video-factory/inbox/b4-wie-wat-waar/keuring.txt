@@ -1,2 +1,5 @@
-- [Automatisch] scène 1: zin van 12 woorden (max 8): "Vandaag leer je vragen stellen bij een tekst: wie, wat en waar."
-- [Automatisch] scène 8: zin van 13 woorden (max 8): "De taart is wát ze maakt, en de keuken is wáár ze is."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) Scène Wie?: 'Max.' krijgt het label 'onderwerp'. In 'Sem speelt met zijn hond Max' is alleen Sem het onderwerp; Max is dat niet. Grammaticaterm is fout en hoort bovendien niet bij een wie-vraag in groep 4. Voorstel: Labels weg bij lezen-componenten, of een neutraal label als 'wie' boven Sem en Max.
+- (blok) Scène Waar?: 'park.' heeft het label 'signaalwoord'. Park is geen signaalwoord; dat is een ander leesbegrip (maar, want, daarna). Voorstel: Label 'waar' of geen label; markeer 'het park' in plaats van alleen 'park.' (stem zegt 'In het park').
+- (klein) Scène Wat?: 'rennen' krijgt 'persoonsvorm'. Klopt, maar zinsontleding is geen stof voor groep 4 en leidt af van de wat-vraag. Voorstel: Label 'wat' of geen label; eventueel 'rennen over het gras' markeren.
+- (klein) Samenvatting staat in volgorde wie-waar-wat, titel en intro zeggen wie-wat-waar. Voorstel: Volgorde gelijk trekken.

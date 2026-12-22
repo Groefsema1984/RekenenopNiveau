@@ -53,7 +53,7 @@ class Breuk(Streng):
 
 class Markering(Streng):
     woord: str
-    soort: Literal['pv', 'onderwerp', 'signaal', 'accent']
+    soort: Literal['pv', 'onderwerp', 'signaal', 'verwijs', 'verwezen', 'accent']
     label: Optional[str] = Field(None, max_length=24)
 
 

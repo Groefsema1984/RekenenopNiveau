@@ -1,3 +1,3 @@
-- [Middel] queue.json: "lengte 70 s valt buiten 80-125 s voor groep 7" -> Te kort.
-- [Middel] scène 7 punten (en scène 3 punten): "Kouder is omlaag op de getallenlijn / Ga vijf stappen omlaag" -> Tegenstrijdig met scène 3 ("Kouder betekent naar links op de getallenlijn") en met de liggende getallenlijn in beeld. Voorstel: "Kouder is naar links op de getallenlijn" of een staande thermometer tonen.
-- [Klein] scène 4, tekst op beeld: "2 - 5 = -3" -> Minteken − gebruiken; ook "Warmer tellen naar beneden" (scène 5) helderder formuleren.
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) Openingsgetallenlijn loopt van -5 tot 6 en labelt alleen oneven getallen: 0 staat er niet bij, terwijl de stem zegt "Nul vormt het handige middelpunt" (lijn is ook niet symmetrisch). Gemarkeerde stip op 0 heeft geen label. Voorstel: Lijn -5 tot 5 met elk getal gelabeld (zoals in de latere scènes), of in elk geval 0 labelen.
+- (klein) Getallenlijn gebruikt een koppelteken (-5) en de tekst een minteken (−4, −3): ongelijke typografie. Voorstel: Overal het minteken − gebruiken in de getallenlijnlabels.

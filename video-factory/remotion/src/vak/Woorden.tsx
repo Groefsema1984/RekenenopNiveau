@@ -4,13 +4,15 @@ import { font, kleur } from '../brand';
 import { inF, schuif, veer } from '../anim';
 import type { VakProps } from './VakComponent';
 
-type Soort = 'pv' | 'onderwerp' | 'signaal' | 'accent';
+type Soort = 'pv' | 'onderwerp' | 'signaal' | 'verwijs' | 'verwezen' | 'accent';
 type C = { type: 'woorden'; zin: string; markeer?: { woord: string; soort: Soort; label?: string }[] };
 
 const SOORT: Record<Soort, { bg: string; rand: string; label: string }> = {
   pv: { bg: '#FDEBD8', rand: '#F28C28', label: 'persoonsvorm' },
   onderwerp: { bg: '#DDF3F0', rand: '#22B8A7', label: 'onderwerp' },
   signaal: { bg: '#ECE6FA', rand: '#7B55D6', label: 'signaalwoord' },
+  verwijs: { bg: '#ECE6FA', rand: '#7B55D6', label: 'verwijswoord' },
+  verwezen: { bg: '#DDF3F0', rand: '#22B8A7', label: 'hier verwijst het naar' },
   accent: { bg: '#FEF4D6', rand: '#E0A800', label: '' },
 };
 const norm = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');

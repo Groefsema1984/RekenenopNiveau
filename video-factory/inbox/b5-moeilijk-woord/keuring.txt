@@ -1,1 +1,5 @@
-- [Automatisch] scène 9: zin van 13 woorden (max 12): "In de tekst staat dat de wind hard woei en dat het regende."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) Quiz 'Wat betekent verrukkelijk in de tekst?' toont geen tekst. De contextzinnen (De taart was verrukkelijk. Iedereen wilde nog een stuk.) staan in lesson.json maar worden niet getoond; alleen de stem leest ze. De strategie is lezen in context, dus de tekst moet in beeld staan. Voorstel: Quiz-layout met woorden-component met de twee zinnen en 'verrukkelijk' gemarkeerd, zoals bij b5-verwijswoorden.
+- (klein) Stem: 'De tekst geeft je bijna altijd een hint' en slot 'Zo ontdek je de betekenis vanzelf' zijn te stellig: context helpt vaak, niet bijna altijd. Voorstel: 'De tekst geeft je vaak een hint.' Tip toevoegen: lukt het niet, vraag het of zoek het op.
+- (klein) 'Verder lezen voor hints': 'hints' is een anglicisme, eerder in de les heet het 'aanwijzingen'. Voorstel: 'Verder lezen voor aanwijzingen.'
+- (klein) 'Het kind was reusachtig. Hij stak ...': 'reusachtig' bij een kind is onnatuurlijk. Voorstel: Bijvoorbeeld 'De boom was reusachtig. Hij stak boven alle huizen uit.'

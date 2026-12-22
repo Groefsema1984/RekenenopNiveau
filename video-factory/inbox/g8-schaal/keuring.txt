@@ -1,3 +1,6 @@
-- [Middel] scène 4, stem: "Als één centimeter op de kaart één kilometer in het echt is, dan is vier centimeter op de kaart vier kilometer in het echt." -> 24 woorden (norm groep 8: 15); ook scène 2 (17). Opknippen.
-- [Klein] scène 2, stem: "Op een kaart staat vaak een schaalverdeling, zoals een op honderdduizend." -> "Schaalverdeling" is de streepjesbalk; 1 : 100.000 heet "schaal". Voorstel: "Op een kaart staat vaak een schaal, zoals een op honderdduizend."
-- [Klein] scène 4, beeld: "maak je een handige tabel" -> Er staat geen tabel in beeld.
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) Tekst in beeld "Vermenigvuldig de centimeters met de echte afstand." is inhoudelijk onjuist: je vermenigvuldigt niet met de echte afstand, maar beide rijen met hetzelfde getal (×4). Leerlingen leren zo een verkeerde rekenregel. Still: vondst-g8-schaal-0m34s.jpg. Voorstel: Bijv. "Doe boven en onder hetzelfde: × 4." of "1 cm is 1 km, dus 4 cm is 4 km."
+- (middel) Stem samenvatting: "Reken altijd eerst om naar meters en kilometers" is te stellig en botst met de tabelaanpak (cm → km direct). Voorstel: Reken de centimeters in het echt om naar kilometers.
+- (klein) Bij de onthulling verdwijnt de hele tweede kolom (7 en ?) ongeveer 2 s en wordt daarna opnieuw opgebouwd; oogt als flikkering. Voorstel: Alleen het ? laten vervangen door 7, tabel laten staan.
+- (klein) Labels "kaart (cm)" en "echt (km)" staan zonder binnenmarge tegen de linkerrand van het oranje vak. Voorstel: Binnenmarge toevoegen.
+- (klein) Quiz toont "×7"-pijlen bij beide rijen; daarmee wordt de vraag erg makkelijk (1 × 7). Antwoord zelf staat niet in beeld; denktijd aanwezig. Voorstel: Onderste pijl pas bij de onthulling tonen.

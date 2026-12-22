@@ -1,1 +1,3 @@
-- [Automatisch] scène 4: zin van 9 woorden (max 8): "Ze eindigen altijd op een vijf of een nul."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) De onthulling toont één boog '+30' van 0 naar 30. De stem zegt 'Zes sprongen van vijf'. De film leert juist sprongen van 5. Voorstel: Toon zes boogjes van +5 van 0 naar 30.
+- (klein) 'De getallen eindigen altijd op 5 of 0': het is niet duidelijk dat het om de uitkomsten van de tafel van 5 gaat. Voorstel: 'De uitkomsten van de tafel van 5 eindigen op 5 of 0.'

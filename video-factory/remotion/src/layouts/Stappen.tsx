@@ -15,10 +15,9 @@ export const Stappen: React.FC<LayoutProps> = ({ s, les }) => {
   const lijstB = VLAK.b - (zij ? zij + 64 : 0);
   return (
     <AbsoluteFill style={{ opacity: uitF(f, s.duur) }}>
-      {s.kop ? (
-        <Kop kleur={v.k} style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 10, width: lijstB, opacity: inF(f, 4) }}>{s.kop}</Kop>
-      ) : null}
-      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + (s.kop ? 120 : 20), width: lijstB, display: 'flex', flexDirection: 'column', gap: 26 }}>
+      {/* kop en stappen in één kolom: een kop van twee regels duwt de stappen omlaag in plaats van eroverheen te vallen */}
+      <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 10, width: lijstB, display: 'flex', flexDirection: 'column', gap: 26 }}>
+        {s.kop ? <Kop kleur={v.k} style={{ opacity: inF(f, 4), marginBottom: 4 }}>{s.kop}</Kop> : null}
         {punten.map((p, i) => {
           const t = moment(i, punten.length, s.spreekStart, s.audioFrames);
           return (

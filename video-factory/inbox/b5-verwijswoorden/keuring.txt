@@ -1,1 +1,5 @@
-- [Automatisch] scène 1: zin van 14 woorden (max 12): "Dit zijn woorden die wijzen naar iets wat al eerder in de tekst stond."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) Boven elk verwijswoord (Ze, hem, Zij, Hij) staat het label 'signaalwoord'. Dat is een ander begrip in begrijpend lezen; in een les over verwijswoorden leert het kind zo de verkeerde term. Voorstel: Label 'verwijswoord' (soort 'verwijs' in de component) of geen label.
+- (middel) Het woord waarnaar verwezen wordt (Lisa, fiets; Tom en Ali) wordt nergens gemarkeerd en er is geen pijl. 'Ze wijzen terug' is in beeld niet te zien. Voorstel: Na het verwijswoord ook het antecedent markeren met een boog of pijl terug: Ze → Lisa, hem → fiets, Zij → Tom en Ali.
+- (klein) 'Wat is hem? Dat is de fiets.' (beeld en stem) loopt grammaticaal niet. Voorstel: 'Naar wie wijst ze? Naar Lisa. Naar wat wijst hem? Naar de fiets.'
+- (klein) 'Ze vervangen een woord dat al genoemd is': bij Tom en Ali gaat het om meer woorden. Voorstel: 'Ze vervangen iets wat al genoemd is' of 'een woord of woordgroep'.

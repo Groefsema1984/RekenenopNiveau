@@ -1,1 +1,4 @@
-- [Middel] scène 5, stem: "Soms haal je de letters uit elkaar, maar dat is niet de bedoeling bij deze klanken." -> 16 woorden (norm groep 3: 8). "Haal deze letters niet uit elkaar."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) Quiz 'Welke twee letters horen in het middelste hokje van buik?': de vraag in beeld spelt 'buik' uit, dus 'ui' staat er al. Het paneel b?k verbergt het juist, maar de vraagtekst verklapt het. Still: vondst-t3-twee-letters-0050.jpg Voorstel: Vraag in beeld: 'Welke twee letters horen in het middelste hokje?' Het woord buik alleen uitspreken (of plaatje van een buik).
+- (klein) Vraag in beeld heeft 10 woorden (norm groep 3: max 8). Voorstel: Na de fix hierboven: 'Welke letters horen in het middelste hokje?' (7).
+- (middel) Samenvatting (beeld + stem) 'Ze horen altijd bij elkaar' is te stellig: dezelfde lettercombinatie is niet altijd één klank (mu-se-um, ru-ïne, Is-ra-ël, ze-eën). Voorstel: 'Ze horen samen in één hokje' of 'In koe, zie en buik horen ze bij elkaar'. 'altijd' schrappen.

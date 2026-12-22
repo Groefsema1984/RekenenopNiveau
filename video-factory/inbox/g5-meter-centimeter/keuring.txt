@@ -1,3 +1,3 @@
-- [Middel] scène 5 (vlak vóór quiz scène 6): "4 meter is 400 centimeter" -> Quiz verklapt: de vergelijk-scène geeft precies het quizantwoord. Ander quizgetal kiezen (bijv. 6 meter).
-- [Klein] scène 2, stem: "Een grote stap vooruit is in het echt ongeveer één meter lang." -> Voor een kind van groep 5 is een grote stap korter dan 1 m; liever "Een grote stap van een volwassene".
-- [Klein] scène 7, stem: "Dit is handig om te onthouden voor de les." -> Onduidelijk welke les; schrappen of "Onthoud dit goed."
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) De titel 'Steeds 100 centimeter erbij' loopt over twee regels. De tweede regel valt half onder de eerste stapkaart: de staart van de j is weg, er staat 'erbii'. Voorstel: Kortere titel ('Steeds 100 cm erbij'), of de stapkaarten lager zetten bij een titel van twee regels.
+- (middel) Quizstem: 'Kijk naar het getal op het bord.' In beeld staat alleen een groot vraagteken, geen 6 m (de component 'getal 6 m' wordt niet getoond). Voorstel: 6 m in het paneel tonen, of die zin uit de stem halen.

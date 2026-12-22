@@ -1,4 +1,5 @@
-- [Middel] scène 3, stem: "Een munt van twee euro is net zoveel waard als twee munten van één euro." -> 15 woorden (norm 8). Ook boven 8: scène 2 (11), 4 (14), 5 (10), 6 (13), 7 (14). Opknippen.
-- [Klein] scène 2, beeld/stem: "Kijk, hier zie je twee munten." -> Component toont het getal 2 (euro), geen twee munten; beeld en stem passen niet.
-- [Klein] scène 7, punten: "Je kunt bedragen samenstellen tot 5 euro" -> "samenstellen" is moeilijk voor groep 3: "Je kunt betalen tot 5 euro".
-- [Klein] lesson.json: "leerdoel ontbreekt" -> Leerdoel invullen.
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (blok) Een munt van 2 euro wordt getekend als twee losse bolletjes (2+1 = drie bolletjes, 2+2 = vier bolletjes). De stem zegt 'Kijk naar de munten', maar in beeld staan meer munten dan er echt zijn. Dat is precies de fout die de film zelf afkeurt ('alleen munten tellen'): het kind ziet nooit één munt met 2 erop. Voorstel: Teken elke munt als één cirkel met het bedrag erin (€2, €1). Bij 2+1 dus twee cirkels: €2 en €1. Bij 2+2 twee cirkels met €2.
+- (blok) Quiz: de stem zegt 'Je hebt deze munten' (2 euro + 2 euro + 1 euro = drie munten), maar in beeld staan vijf bolletjes. Wie de bolletjes telt, komt op 5 zonder naar het bedrag te kijken. Zo toetst de quiz de misvatting niet, en beeld en stem kloppen niet. Voorstel: Toon drie munten met €2, €2 en €1 erop. Dan is 3 euro (munten tellen) een echte afleider.
+- (klein) Regel 'Een munt van 2 euro is 1 euro.' breekt af tussen '1' en 'euro'. Voorstel: Een harde spatie tussen getal en eenheid, of een kortere zin.
+- (klein) Stem: 'Eén plus één is twee euro. Dat is evenveel als twee euro.' De tweede zin zegt niets nieuws. Voorstel: 'Dat is evenveel als één munt van twee euro.'

@@ -1,5 +1,5 @@
-- [Blokkerend] scène 2, 3, 8: "De stam vind je zo: haal en eraf." -> De regel klopt niet voor veel werkwoorden: lopen geeft "lop", leven "lev", zitten "zitt". In de methodes is de stam de ik-vorm. Schrijf: "De stam is de ik-vorm: ik werk."
-- [Klein] scène 2, beeld: "werken (markering 'werk' niet zichtbaar)" -> De stam wordt niet gemarkeerd, omdat het woord heel blijft. Toon "werk|en" met de stam gekleurd.
-- [Klein] scène 7, quiz: "opties "hij fietst / hij fiets / hij fietsen"" -> Hij staat al in de zin. Gebruik als opties alleen: fietst / fiets / fietsen.
-- [Klein] scène 7, stem: "Hij ... naar school." -> Lees de lege plek voor als "puntje puntje puntje" (punt 7).
-- [Klein] scène 8: "(samenvatting)" -> De jij-regel ontbreekt. Voeg toe: "Jij achter het werkwoord: geen t".
+Keuring 16 (22-12), NIET GROEN. Los deze punten op:
+- (middel) 'Bij hij, zij, het en jij: stam plus t' (stappen, voorbeelden en samenvatting) is te ruim: bij een stam op -t komt er geen extra t (hij zit, hij eet). Ook 'u' en 'je' ontbreken in de rij. Voorstel: Toevoegen: 'Eindigt de stam al op t? Dan geen tweede t: hij zit.' Eventueel 'jij/je, u' in het rijtje.
+- (klein) 'Bij ... jij: stam plus t' staat eerst zonder voorbehoud. Het voorbehoud 'jij achter: geen t' komt pas later (dat gebeurt wel). Voorstel: In de eerste regel al 'jij (vóór het werkwoord)' zetten of '(meestal)' toevoegen.
+- (klein) 'De stam is de ik-vorm' klopt niet bij zijn, hebben, kunnen en dergelijke (ik ben, ik heb, ik kan). Voorstel: Voor groep 6 acceptabel. Eventueel 'bij de meeste werkwoorden'.
+- (klein) Stem 'Tel er een t bij als het moet' is vaag (wanneer moet het?). Voorstel: 'Bij hij, zij, het en jij vóór het werkwoord komt er een t bij.'
