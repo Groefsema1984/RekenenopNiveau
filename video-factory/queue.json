@@ -27,7 +27,7 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "g4-plus-tot-100": {
-   "status": "rendered",
+   "status": "keuring",
    "notitie": "lengte 91 s valt buiten 55-90 s voor groep 4",
    "bijgewerkt": "2026-12-22T03:47"
   },
@@ -37,12 +37,12 @@
    "bijgewerkt": "2026-12-21T14:49"
   },
   "g4-klok": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-22T03:48"
   },
   "g5-delen": {
-   "status": "rendered",
+   "status": "todo",
    "notitie": "lengte 127 s valt buiten 80-125 s voor groep 5",
    "bijgewerkt": "2026-12-22T03:51"
   },
@@ -52,12 +52,12 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "g5-kwartier": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T03:53"
   },
   "g5-plus-tot-1000": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T03:56"
   },
@@ -67,7 +67,7 @@
    "bijgewerkt": "2026-12-21T16:07"
   },
   "g6-kommagetallen": {
-   "status": "rendered",
+   "status": "todo",
    "notitie": "lengte 131 s valt buiten 80-125 s voor groep 6",
    "bijgewerkt": "2026-12-22T03:59"
   },
@@ -97,22 +97,22 @@
    "bijgewerkt": "2026-12-20T10:07"
   },
   "g7-metriek": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T04:01"
   },
   "g8-verhoudingstabel": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T04:03"
   },
   "g8-procent-van": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T04:06"
   },
   "g8-komma-schuiven": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-22T04:08"
   },

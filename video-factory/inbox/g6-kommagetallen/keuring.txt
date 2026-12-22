@@ -2,3 +2,4 @@
 - [Middel] scène 7, stem: "Een veelgemaakte fout is denken dat nul komma tien meer is dan nul komma negen." -> 15 woorden (norm 12); ook scène 2 (14) en scène 4 (13).
 - [Middel] volgorde scènes 6-7: "quiz (6) vóór vergelijk (7)" -> Didactische volgorde: eerst uitleg en voorbeelden, daarna de quiz. Quiz na scène 7 zetten.
 - [Klein] scène 6, antwoord_stem: "Klopt! Twee helen en vier tienden is twee komma vier." -> "Klopt!" past niet bij wie fout koos; begin met "Twee komma vier!".
+- (middel) De film duurt 130 s, maximaal 125 s voor deze groep. Maak de stem korter.
