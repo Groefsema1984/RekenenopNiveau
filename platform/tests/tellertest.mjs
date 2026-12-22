@@ -105,5 +105,41 @@ ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TE
   ok(b.ok && b.totaal.length === 2 && b.ijking.length === 2, 'beheer: tellingen en ijking zichtbaar');
   ok((await ouder('o1', { actie: 'beheer_pabo_tellingen' })).http >= 400, 'beheer: alleen voor beheer'); }
 
+// Pabo-groepsoverzicht voor opleidingen (22-12-2026): codes alleen als hash, totalen pas vanaf 5 studenten
+{ const n = await ouder('b2', { actie: 'beheer_pabo_groep', opleiding: 'Pabo Voorbeeld', naam: 'Voltijd 1A' });
+  ok(n.ok && /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(n.nieuw.groepscode) && /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(n.nieuw.docentcode) && n.groepen.length === 1, 'groep: beheer maakt een groep met groepscode en docentcode');
+  const rij = (await q('select * from prive.pabo_groepen'))[0];
+  ok(!JSON.stringify(rij).includes(n.nieuw.groepscode.replace('-', '')) && !JSON.stringify(rij).includes(n.nieuw.docentcode.replace('-', '')), 'groep: codes staan alleen als hash in de database');
+  ok((await ouder('o', { actie: 'beheer_pabo_groep', opleiding: 'X', naam: 'Y' })).http >= 400, 'groep: alleen beheer maakt groepen');
+  const G = n.nieuw.groepscode, D = n.nieuw.docentcode;
+  const g = await tel({ actie: 'pabo-groep', code: G.toLowerCase() });
+  ok(g.ok && g.opleiding === 'Pabo Voorbeeld' && g.groep === 'Voltijd 1A', 'groep: student controleert de groepscode');
+  ok((await tel({ actie: 'pabo-groep', code: 'AAAA-BBBB' })).http === 400, 'groep: onbekende code geweigerd');
+  ok((await tel({ actie: 'pabo-groep', code: D })).http === 400, 'groep: docentcode werkt niet als groepscode');
+  const st = i => 'st' + String(i).padStart(2, '0') + 'abcdefghijklmnopqrstuvw';
+  const stand = (i, s) => tel({ actie: 'pabo-groepstand', code: G, st: st(i), s });
+  ok((await stand(1, { rwt: { sc: [90, 85, 80, 95], i: true, p: 2 }, ak: { sc: [40, 30, 20, 10], i: true, p: 0 } })).ok, 'groepstand: opgeslagen');
+  ok((await stand(1, { rwt: { sc: [90, 85, 80, 95], i: true, p: 3 } })).ok && (await q('select count(*)::int as n from prive.pabo_groepstand'))[0].n === 2, 'groepstand: zelfde student wordt bijgewerkt, niet dubbel geteld');
+  const kolommen = Object.keys((await q('select * from prive.pabo_groepstand'))[0]).sort().join();
+  ok(kolommen === 'dag,groep_id,instap,proef,sc,student,toets', 'groepstand: geen naam, account, apparaat of tijdstip; alleen een hash van een willekeurig token');
+  ok((await stand(2, { rwt: { sc: [90, 85, 80], i: true, p: 0 } })).http === 400 && (await stand(2, { xx: { sc: [1, 2, 3, 4], i: true, p: 0 } })).http === 400
+    && (await stand(2, { rwt: { sc: [101, 0, 0, 0], i: true, p: 0 } })).http === 400 && (await tel({ actie: 'pabo-groepstand', code: G, st: 'kort', s: { rwt: { sc: [1, 2, 3, 4], i: true, p: 0 } } })).http === 400, 'groepstand: alleen geldige scores en een geldig token');
+  ok((await tel({ actie: 'pabo-groepstand', code: 'AAAA-BBBB', st: st(3), s: { rwt: { sc: [1, 2, 3, 4], i: true, p: 0 } } })).http === 400, 'groepstand: alleen met een bestaande groepscode');
+  let o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
+  ok(o1.ok && o1.studenten === null && o1.toetsen.every(t => !t.genoeg), 'overzicht: onder de 5 studenten geen cijfers');
+  ok((await tel({ actie: 'pabo-groepsoverzicht', code: G })).http === 400, 'overzicht: groepscode geeft geen overzicht');
+  for (let i = 2; i <= 5; i++) await stand(i, { rwt: { sc: [40 + i * 10, 50, 60, 70], i: true, p: 1 } });
+  o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
+  const rwt = o1.toetsen.find(t => t.toets === 'rwt'), ak = o1.toetsen.find(t => t.toets === 'ak');
+  ok(o1.studenten === 5 && rwt.genoeg && rwt.n === 5 && rwt.cirkels.length === 4 && rwt.cirkels[0].niv.reduce((a, b) => a + b) === 5 && rwt.proef === 7, 'overzicht: vanaf 5 studenten totalen per cirkel');
+  ok(!ak.genoeg && ak.n === undefined && !JSON.stringify(o1).includes('st01'), 'overzicht: toets met minder dan 5 studenten blijft leeg, geen tokens zichtbaar');
+  NU = new Date(+NU + 200 * 864e5);
+  o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
+  ok(o1.studenten === null, 'overzicht: gegevens ouder dan 180 dagen tellen niet meer mee');
+  NU = new Date(+NU - 200 * 864e5);
+  await ouder('b2', { actie: 'beheer_pabo_groep', id: n.groepen[0].id, actief: false });
+  ok((await tel({ actie: 'pabo-groep', code: G })).http === 400 && (await tel({ actie: 'pabo-groepsoverzicht', code: D })).http === 400, 'groep: na uitzetten werken de codes niet meer');
+}
+
 console.log(`\ntellertest: ${goed} goed, ${fouten} fout`);
 if (fouten) process.exit(1);

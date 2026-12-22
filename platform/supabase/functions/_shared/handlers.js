@@ -172,6 +172,8 @@ export function ouderHandler(deps) {
       case 'beheer_pabo_acties':  return beheerPaboActies(deps, wie);
       case 'beheer_pabo_tellingen': return beheerPaboTellingen(deps, wie);
       case 'beheer_pabo_actie':   return beheerPaboActie(deps, wie, d);
+      case 'beheer_pabo_groepen': return beheerPaboGroepen(deps, wie);
+      case 'beheer_pabo_groep':   return beheerPaboGroep(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
     }
@@ -1766,6 +1768,9 @@ export function tellerHandler(deps) {
     if (d.actie === 'pabo-tel') return paboTel(deps, req, d);
     if (d.actie === 'pabo-ijk') return paboIjk(deps, req, d);
     if (d.actie === 'pabo-slaagkans') return paboSlaagkans(deps, d);
+    if (d.actie === 'pabo-groep') return paboGroep(deps, req, d);
+    if (d.actie === 'pabo-groepstand') return paboGroepstand(deps, req, d);
+    if (d.actie === 'pabo-groepsoverzicht') return paboGroepsoverzicht(deps, req, d);
     if (d.actie !== 'tel') throw new Fout('Onbekende actie');
     const pad = tellerPad(d.p), bron = tellerBron(d.b);
     if (!pad || !bron) throw new Fout('Ongeldige aanvraag');
@@ -1846,6 +1851,95 @@ export async function beheerPaboTellingen(deps, wie) {
     q(`select toets, band::int as band, uitslag, aantal from prive.pabo_ijking order by toets, band, uitslag`),
   ]);
   return { vragen, totaal, ijking };
+}
+// Pabo op Niveau: groepsoverzicht voor opleidingen, zonder namen (grote ronde 22-12-2026, punt 5).
+// Studenten melden zich met de groepscode aan; hun browser maakt zelf een willekeurig token (st) dat alleen als hash
+// wordt bewaard. Per toets alleen vier cirkelscores, instaptoets ja/nee, aantal proefexamens en de dag. De docent ziet
+// met de docentcode alleen totalen, en per toets pas vanaf 5 studenten. Gegevens ouder dan 180 dagen gaan weg.
+export const PABO_GROEP = { MIN: 5, DAGEN_BEWAREN: 180, ACTIEF_DAGEN: 14, CHECK_PER_ADRES: 20, STAND_PER_ADRES: 60, OVERZICHT_PER_ADRES: 30,
+  TOETSEN: { rwt: 'Rekentoets (RWT)', ak: 'Aardrijkskunde', gs: 'Geschiedenis', nt: 'Natuur en techniek' } };
+const paboGroepHash = c => sha256('pabo-groep:' + normaliseerKoppelcode(c));
+const paboDocentHash = c => sha256('pabo-docent:' + normaliseerKoppelcode(c));
+async function paboGroepVan(q, code) {
+  if (normaliseerKoppelcode(code).length !== 8) throw new Fout('Deze groepscode klopt niet.');
+  const g = (await q('select id, opleiding, groep from prive.pabo_groepen where groep_hash = $1 and actief', [await paboGroepHash(code)]))[0];
+  if (!g) throw new Fout('Deze groepscode klopt niet.');
+  return g;
+}
+async function paboGroep(deps, req, d) {
+  const q = deps.db.q;
+  await rem(q, 'pabogroep:' + ip(req), PABO_GROEP.CHECK_PER_ADRES, 60);
+  const g = await paboGroepVan(q, d.code);
+  return { opleiding: g.opleiding, groep: g.groep };
+}
+async function paboGroepstand(deps, req, d) {
+  const q = deps.db.q;
+  const st = String(d.st || ''), s = d.s;
+  if (!/^[A-Za-z0-9_-]{20,40}$/.test(st) || !s || typeof s !== 'object' || Array.isArray(s)) throw new Fout('Ongeldige aanvraag');
+  const rijen = Object.entries(s);
+  if (!rijen.length || rijen.length > 4) throw new Fout('Ongeldige aanvraag');
+  for (const [t, x] of rijen) {
+    if (!PABO_GROEP.TOETSEN[t] || !x || !Array.isArray(x.sc) || x.sc.length !== 4 || !x.sc.every(v => Number.isInteger(v) && v >= 0 && v <= 100)
+      || typeof x.i !== 'boolean' || !Number.isInteger(x.p) || x.p < 0 || x.p > 4) throw new Fout('Ongeldige aanvraag');
+  }
+  await rem(q, 'pabostand:' + ip(req), PABO_GROEP.STAND_PER_ADRES, 60);
+  const g = await paboGroepVan(q, d.code), student = await sha256('pabo-student:' + st), dag = deps.nu().toISOString().slice(0, 10);
+  for (const [t, x] of rijen) {
+    await q(`insert into prive.pabo_groepstand(groep_id, student, toets, sc, instap, proef, dag) values ($1,$2,$3,$4,$5,$6,$7)
+             on conflict (groep_id, student, toets) do update set sc = excluded.sc, instap = excluded.instap, proef = excluded.proef, dag = excluded.dag`,
+      [g.id, student, t, x.sc, x.i, x.p, dag]);
+  }
+  if (deps.rnd ? deps.rnd() < 0.02 : Math.random() < 0.02) await q(`delete from prive.pabo_groepstand where dag < $1::date - $2::int`, [dag, PABO_GROEP.DAGEN_BEWAREN]);
+  return {};
+}
+async function paboGroepsoverzicht(deps, req, d) {
+  const q = deps.db.q;
+  await rem(q, 'pabooverzicht:' + ip(req), PABO_GROEP.OVERZICHT_PER_ADRES, 60);
+  if (normaliseerKoppelcode(d.code).length !== 8) throw new Fout('Deze docentcode klopt niet.');
+  const g = (await q('select id, opleiding, groep from prive.pabo_groepen where docent_hash = $1 and actief', [await paboDocentHash(d.code)]))[0];
+  if (!g) throw new Fout('Deze docentcode klopt niet.');
+  const dag = deps.nu().toISOString().slice(0, 10);
+  const rijen = await q(`select student, toets, sc, instap, proef, dag::text as dag from prive.pabo_groepstand where groep_id = $1 and dag >= $2::date - $3::int`,
+    [g.id, dag, PABO_GROEP.DAGEN_BEWAREN]);
+  const studenten = new Set(rijen.map(r => r.student)), recent = new Set(rijen.filter(r => r.dag >= new Date(+new Date(dag) - PABO_GROEP.ACTIEF_DAGEN * 864e5).toISOString().slice(0, 10)).map(r => r.student));
+  const genoeg = n => n >= PABO_GROEP.MIN;
+  const toetsen = Object.keys(PABO_GROEP.TOETSEN).map(t => {
+    const r = rijen.filter(x => x.toets === t && x.instap), n = r.length;
+    if (!genoeg(n)) return { toets: t, genoeg: false };
+    const cirkels = [0, 1, 2, 3].map(k => {
+      const sc = r.map(x => x.sc[k]), niv = [0, 0, 0];
+      sc.forEach(p => niv[p >= 80 ? 2 : p >= 50 ? 1 : 0]++);
+      return { gem: Math.round(sc.reduce((a, b) => a + b, 0) / n), niv };
+    });
+    const totaal = r.map(x => x.sc.reduce((a, b) => a + b, 0) / 4);
+    return { toets: t, genoeg: true, n, cirkels, groen: totaal.filter(p => p >= 80).length, proef: r.reduce((a, x) => a + x.proef, 0) };
+  });
+  // aantallen over de hele groep ook pas vanaf 5 studenten
+  return { opleiding: g.opleiding, groep: g.groep, min: PABO_GROEP.MIN,
+    studenten: genoeg(studenten.size) ? studenten.size : null, actief: genoeg(studenten.size) ? recent.size : null, toetsen };
+}
+export async function beheerPaboGroepen(deps, wie) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const groepen = await q(`select g.id, g.opleiding, g.groep, g.actief, g.aangemaakt::date::text as aangemaakt, count(distinct s.student)::int as studenten
+    from prive.pabo_groepen g left join prive.pabo_groepstand s on s.groep_id = g.id group by g.id order by g.opleiding, g.groep`);
+  return { groepen };
+}
+async function beheerPaboGroep(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  if (d.id != null) {
+    await q('update prive.pabo_groepen set actief = $2 where id = $1', [parseInt(d.id, 10), d.actief !== false]);
+    await log(q, null, 'beheer_pabo_groep', { door: wie.id, id: parseInt(d.id, 10), actief: d.actief !== false });
+    return beheerPaboGroepen(deps, wie);
+  }
+  const opleiding = String(d.opleiding || '').trim().slice(0, 80), naam = String(d.naam || '').trim().slice(0, 60);
+  if (opleiding.length < 2 || naam.length < 2 || /[<>"&]/.test(opleiding + naam)) throw new Fout('Vul de opleiding en de naam van de groep in (zonder < > " of &).');
+  const groepscode = nieuweKoppelcode(), docentcode = nieuweKoppelcode();
+  await q('insert into prive.pabo_groepen(opleiding, groep, groep_hash, docent_hash) values ($1,$2,$3,$4)', [opleiding, naam, await paboGroepHash(groepscode), await paboDocentHash(docentcode)]);
+  await log(q, null, 'beheer_pabo_groep', { door: wie.id, nieuw: true });
+  // de codes zijn maar één keer te zien: daarna staan ze alleen als hash in de database
+  return Object.assign(await beheerPaboGroepen(deps, wie), { nieuw: { groepscode, docentcode } });
 }
 // beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
 export async function beheerStatistiek(deps, wie, d) {
