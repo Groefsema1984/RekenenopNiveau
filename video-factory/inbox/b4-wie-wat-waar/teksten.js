@@ -11,12 +11,12 @@ const TEKSTEN_LES = [
   "Kijk goed. Wie zijn er in het verhaal? Sem en zijn hond Max.",
   "Wie?",
   "Sem speelt met zijn hond Max.",
+  "Wat doen Sem en Max? Kijk maar. Ze rennen over het gras.",
+  "Wat?",
+  "Ze rennen over het gras.",
   "Kijk weer. Waar zijn ze? In het park.",
   "Waar?",
   "Sem gaat naar het park.",
-  "Kijk naar de actie. Wat doen Sem en Max? Ze rennen over het gras.",
-  "Wat?",
-  "Ze rennen over het gras.",
   "Kijk goed in de zin. Verzin zelf geen antwoord.",
   "Sem fietst op straat.",
   "Sem rent in het park.",
@@ -32,6 +32,6 @@ const TEKSTEN_LES = [
   "Onthoud deze drie vragen goed. Wie, wat en waar helpen je.",
   "Onthoud dit goed",
   "Wie: over wie gaat het?",
-  "Waar: op welke plek is het?",
-  "Wat: wat doet iemand?"
+  "Wat: wat doet iemand?",
+  "Waar: op welke plek is het?"
 ];

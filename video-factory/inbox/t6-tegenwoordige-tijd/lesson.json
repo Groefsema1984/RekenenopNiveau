@@ -1,0 +1,169 @@
+{
+ "slug": "t6-tegenwoordige-tijd",
+ "vak": "taal",
+ "groep": 6,
+ "titel": "Stam en stam plus t",
+ "leerdoel": "Werkwoorden in de tegenwoordige tijd spellen met stam of stam plus t.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je werkwoorden schrijven in de tegenwoordige tijd. Dat gebeurt nu.",
+   "kop": "Stam en stam plus t",
+   "tekst": "Werkwoorden in de tegenwoordige tijd",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "De stam is de ik-vorm. Het werkwoord is werken. Haal en eraf. Dan houd je werk over. Soms pas je de spelling aan.",
+   "kop": "De stam vinden",
+   "tekst": "De stam is de ik-vorm.",
+   "component": {
+    "type": "woorden",
+    "zin": "werken",
+    "markeer": [
+     {
+      "woord": "werk",
+      "soort": "accent",
+      "label": "stam"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Bij ik schrijf je alleen de stam: ik werk. Kijk maar naar de zin.",
+   "kop": "Alleen de stam",
+   "tekst": "Bij ik schrijf je alleen de stam: ik werk.",
+   "component": {
+    "type": "woorden",
+    "zin": "ik werk",
+    "markeer": [
+     {
+      "woord": "werk",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Kijk wie het doet. Staat hij, zij, jij of u ervoor? Dan schrijf je stam plus t. Dus: hij werkt.",
+   "kop": "Stam plus t",
+   "tekst": "Zo schrijf je het werkwoord:",
+   "punten": [
+    "Zoek de stam: werk",
+    "Kijk wie het doet: hij",
+    "hij of jij ervoor: stam plus t"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar de zin: Hij werkt hard. Bij hij schrijf je de stam plus een t.",
+   "kop": "Voorbeeld",
+   "tekst": "hij, zij, jij, u: stam plus t",
+   "component": {
+    "type": "woorden",
+    "zin": "Hij werkt hard.",
+    "markeer": [
+     {
+      "woord": "werkt",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Eindigt de stam al op een t? Dan komt er geen tweede t bij. Kijk naar zitten. De stam is zit. Hij zit krijgt geen extra t.",
+   "kop": "Stam op een t",
+   "tekst": "Stam zit eindigt op t: hij zit.",
+   "component": {
+    "type": "woorden",
+    "zin": "Hij zit op de stoel.",
+    "markeer": [
+     {
+      "woord": "zit",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Nog een voorbeeld met een t. Het werkwoord is praten. De stam is praat. Je schrijft: zij praat. Nooit twee t's achteraan.",
+   "kop": "Nog een voorbeeld",
+   "tekst": "praten wordt praat: zij praat",
+   "component": {
+    "type": "woorden",
+    "zin": "Zij praat met de juf.",
+    "markeer": [
+     {
+      "woord": "praat",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Let op! Staan jij of je achter het werkwoord? Dan komt er geen t bij: werk jij thuis? Schrijf dan alleen de stam.",
+   "kop": "Jij of je erachter",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Werkt jij thuis?",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Werk jij thuis?",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Nu jij! Hij puntje puntje puntje naar school. Het werkwoord is fietsen. Hoe schrijf je het? Denk even na.",
+   "vraag": "Hij ... naar school. (fietsen)",
+   "opties": [
+    "fietst",
+    "fiets",
+    "fietsen"
+   ],
+   "antwoord": "fietst",
+   "antwoord_stem": "Hij fietst! De stam is fiets. Bij hij ervoor komt er een t bij.",
+   "component": {
+    "type": "woorden",
+    "zin": "Hij ... naar school.",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Dit moet je goed onthouden over de tegenwoordige tijd. Gebruik altijd eerst de stam.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Bij ik schrijf je alleen de stam",
+    "Bij hij, zij en jij ervoor: stam plus t",
+    "Stam op t of jij erachter: geen extra t"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -40,9 +40,9 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk naar de tabel. Eén centimeter op de kaart is één kilometer in het echt. Meet je vier centimeter? Dan is de afstand in het echt vier kilometer.",
+   "stem": "Kijk naar de tabel. Eén centimeter op de kaart is één kilometer in het echt. Doe boven en onder keer vier. Vier centimeter is dan vier kilometer.",
    "kop": "Gebruik een tabel",
-   "tekst": "Vermenigvuldig de centimeters met de echte afstand.",
+   "tekst": "1 cm is 1 km, dus 4 cm is 4 km.",
    "component": {
     "type": "tabel",
     "kop": [
@@ -68,7 +68,7 @@
   {
    "id": 5,
    "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is de nullen verkeerd tellen. Honderdduizend centimeter is niet tien kilometer, maar één kilometer.",
+   "stem": "Een veelgemaakte fout is de nullen verkeerd tellen. Honderdduizend centimeter is duizend meter. Dat is één kilometer, niet tien kilometer.",
    "kop": "Let op de nullen",
    "links": {
     "kop": "Fout",
@@ -93,7 +93,7 @@
     "70 km"
    ],
    "antwoord": "7 km",
-   "antwoord_stem": "Zeven kilometer! Elke centimeter op de kaart is immers één kilometer in het echt.",
+   "antwoord_stem": "Zeven kilometer! Elke centimeter op de kaart is immers één kilometer in het echt. Dus zeven centimeter is zeven kilometer.",
    "component": {
     "type": "tabel",
     "kop": [
@@ -109,9 +109,6 @@
       "7",
       "?"
      ]
-    ],
-    "pijlen": [
-     "× 7"
     ]
    },
    "onthul": {
@@ -139,12 +136,12 @@
   {
    "id": 7,
    "layout": "samenvatting",
-   "stem": "Goed gedaan! Schaal laat zien hoeveel centimeter in het echt bij één centimeter op de kaart hoort. Reken altijd eerst om naar meters en kilometers.",
+   "stem": "Goed gedaan! Schaal laat zien hoeveel centimeter in het echt bij één centimeter op de kaart hoort. Reken de centimeters in het echt om naar kilometers. Met een tabel vind je daarna snel elke afstand.",
    "kop": "Samenvatting",
    "punten": [
     "Schaal 1 : 100.000 betekent 1 cm = 100.000 cm.",
     "100.000 cm = 1.000 m = 1 km.",
-    "Met een verhoudingstabel reken je andere afstanden uit."
+    "Met een verhoudingstabel reken je afstanden uit."
    ],
    "sfeer": "licht"
   }

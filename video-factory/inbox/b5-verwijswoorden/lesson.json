@@ -16,7 +16,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Lees maar mee. Lisa heeft een nieuwe fiets. Ze vindt hem heel mooi. Kijk naar de gekleurde woorden.",
+   "stem": "Lees maar mee. Lisa heeft een nieuwe fiets. Ze vindt hem heel mooi. Kijk naar de gemarkeerde woorden.",
    "kop": "Lees mee",
    "tekst": "Lisa heeft een nieuwe fiets. Ze vindt hem heel mooi.",
    "component": {
@@ -24,12 +24,20 @@
     "zin": "Lisa heeft een nieuwe fiets. Ze vindt hem heel mooi.",
     "markeer": [
      {
+      "woord": "Lisa",
+      "soort": "verwezen"
+     },
+     {
+      "woord": "fiets",
+      "soort": "verwezen"
+     },
+     {
       "woord": "Ze",
-      "soort": "signaal"
+      "soort": "verwijs"
      },
      {
       "woord": "hem",
-      "soort": "signaal"
+      "soort": "verwijs"
      }
     ]
    },
@@ -46,11 +54,11 @@
   {
    "id": 4,
    "layout": "stappen",
-   "stem": "Wie is ze? Dat is Lisa. En wat is hem? Dat is de fiets. Zo weet je precies wie wat doet.",
-   "kop": "Wie en wat?",
+   "stem": "Naar wie wijst ze? Naar Lisa. Naar wat wijst hem? Naar de fiets. Zo weet je precies wie wat doet.",
+   "kop": "Naar wie en naar wat?",
    "punten": [
-    "Wie is ze? Dat is Lisa.",
-    "Wat is hem? Dat is de fiets."
+    "Naar wie wijst ze? Naar Lisa.",
+    "Naar wat wijst hem? Naar de fiets."
    ],
    "sfeer": "licht"
   },
@@ -65,8 +73,12 @@
     "zin": "Tom en Ali bouwen een hut. Zij werken de hele middag.",
     "markeer": [
      {
+      "woord": "Tom en Ali",
+      "soort": "verwezen"
+     },
+     {
       "woord": "Zij",
-      "soort": "signaal"
+      "soort": "verwijs"
      }
     ]
    },
@@ -75,7 +87,7 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Wie zijn zij? Tom en Ali! Zij wijst terug naar Tom en Ali. Het zijn er twee, dus gebruik je zij.",
+   "stem": "Wie zijn zij? Tom en Ali! Zij wijst terug naar Tom en Ali. Het zijn er twee. Daarom gebruik je het woord zij.",
    "kop": "Wie zijn zij?",
    "tekst": "Zij wijst terug naar Tom en Ali.",
    "sfeer": "licht"
@@ -126,7 +138,21 @@
     "markeer": [
      {
       "woord": "Hij",
-      "soort": "signaal"
+      "soort": "verwijs"
+     }
+    ]
+   },
+   "onthul": {
+    "type": "woorden",
+    "zin": "Daan aait de hond. Hij kwispelt vrolijk.",
+    "markeer": [
+     {
+      "woord": "de hond",
+      "soort": "verwezen"
+     },
+     {
+      "woord": "Hij",
+      "soort": "verwijs"
      }
     ]
    },
@@ -139,7 +165,7 @@
    "kop": "Dit weet je nu",
    "punten": [
     "Verwijswoorden wijzen terug in de tekst",
-    "Ze vervangen een woord dat al genoemd is",
+    "Ze vervangen iets wat al genoemd is",
     "Lees bij twijfel de zin ervoor"
    ],
    "sfeer": "licht"

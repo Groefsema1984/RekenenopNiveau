@@ -32,7 +32,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Zo zijn er meer. Denk aan zie, neus, huis en ei.",
+   "stem": "Zo zijn er meer. Zoals zie, neus, huis en ei.",
    "kop": "Meer klanken",
    "tekst": "Denk aan zie, neus, huis en ei.",
    "sfeer": "licht"
@@ -75,7 +75,7 @@
   {
    "id": 6,
    "layout": "vergelijk",
-   "stem": "Haal deze letters niet uit elkaar. Ze horen echt bij elkaar in één hokje.",
+   "stem": "Haal deze letters niet uit elkaar. Ze horen samen in één hokje.",
    "kop": "Niet loshalen",
    "links": {
     "kop": "Fout",
@@ -94,7 +94,7 @@
    "layout": "quiz",
    "stem": "Kijk naar de hokjes. Welke twee letters horen in buik? Denk even na.",
    "kop": "Nu jij!",
-   "vraag": "Welke twee letters horen in het middelste hokje van buik?",
+   "vraag": "Welke letters horen in het middelste hokje?",
    "opties": [
     "ui",
     "oe",
@@ -127,12 +127,12 @@
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Dit onthoud je goed. Twee letters maken soms één klank. Ze staan samen in één hokje. Ze horen altijd bij elkaar.",
+   "stem": "Dit onthoud je goed. Twee letters maken soms één klank. Ze staan samen in één hokje. In deze woorden horen ze bij elkaar.",
    "kop": "Dit weet je nu",
    "punten": [
     "Twee letters maken soms één klank",
     "Ze staan samen in één hokje",
-    "Ze horen altijd bij elkaar"
+    "In deze woorden horen ze bij elkaar"
    ],
    "sfeer": "licht"
   }

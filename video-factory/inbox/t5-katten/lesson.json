@@ -3,7 +3,7 @@
  "vak": "taal",
  "groep": 5,
  "titel": "Twee dezelfde medeklinkers",
- "leerdoel": "Leren wanneer je twee dezelfde medeklinkers schrijft na een korte klank.",
+ "leerdoel": "Leren wanneer je twee dezelfde medeklinkers schrijft als de klankgroep eindigt op een korte klank.",
  "scenes": [
   {
    "id": 1,
@@ -38,17 +38,17 @@
   {
    "id": 3,
    "layout": "stappen",
-   "stem": "Verdeel het woord in klankgroepen: ka en ten. Luister goed naar de eerste klankgroep: ka.",
-   "kop": "Verdeel in klankgroepen",
-   "tekst": "Verdeel het woord in klankgroepen.",
+   "stem": "Hak het woord in klankgroepen: kat en ten. Luister goed naar de eerste klankgroep.",
+   "kop": "Hak in klankgroepen",
+   "tekst": "Hak het woord in klankgroepen.",
    "punten": [
-    "Verdeel in klankgroepen: ka en ten",
-    "Luister naar de klank aan het eind van ka"
+    "Hak in klankgroepen: kat en ten",
+    "In kat hoor je een korte klank"
    ],
    "component": {
     "type": "klanken",
     "klanken": [
-     "ka",
+     "kat",
      "ten"
     ],
     "markeer": 0,
@@ -59,15 +59,15 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.",
+   "stem": "In kat hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.",
    "kop": "Korte klank",
-   "tekst": "Na een korte klank schrijf je de medeklinker dubbel.",
+   "tekst": "Eindigt de klankgroep op een korte klank? Dan schrijf je twee medeklinkers.",
    "sfeer": "licht"
   },
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Hier zie je meer voorbeelden. Kijk naar bal en ballen. En kijk naar pop en poppen. Ook daar hoor je een korte klank.",
+   "stem": "Hier zie je meer voorbeelden. Kijk naar bal en ballen. En kijk naar pop en poppen. Zo werkt de regel steeds.",
    "kop": "Bal en pop",
    "tekst": "bal wordt ballen, pop wordt poppen",
    "component": {
@@ -89,14 +89,14 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Kijk naar de afspraak. Hoor je een korte klank aan het einde van de klankgroep? Dan schrijf je de medeklinker daarna dubbel.",
+   "stem": "Kijk naar de stappen. Eindigt de klankgroep op een korte klank? Schrijf de medeklinker daarna dubbel.",
    "kop": "De afspraak",
-   "tekst": "Hoor je een korte klank? Schrijf de medeklinker daarna dubbel.",
+   "tekst": "Eindigt de klankgroep op een korte klank? Schrijf de medeklinker daarna dubbel.",
    "component": {
     "type": "keten",
     "stappen": [
-     "Verdeel in klankgroepen",
-     "Hoor een korte klank",
+     "Hak in klankgroepen",
+     "Korte klank aan het eind?",
      "Schrijf medeklinker dubbel"
     ]
    },
@@ -105,7 +105,7 @@
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Let goed op. Schrijf niet visen met één s. Schrijf vissen met twee s'en.",
+   "stem": "Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee s'en.",
    "kop": "Visen of vissen?",
    "links": {
     "kop": "Fout",
@@ -135,12 +135,12 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud de regel goed. Hak het woord in klankgroepen. Hoor je een korte klank? Schrijf dan twee dezelfde medeklinkers.",
-   "kop": "Onthoud dit goed",
+   "stem": "Onthoud de regel goed. Hak het woord in klankgroepen. Eindigt de klankgroep op een korte klank? Schrijf de medeklinker dubbel.",
+   "kop": "Dit weet je nu",
    "punten": [
     "Hak het woord in klankgroepen",
     "Luister naar de klank aan het eind",
-    "Schrijf na een korte klank de medeklinker dubbel"
+    "Eindigt de klankgroep kort? Schrijf twee medeklinkers"
    ],
    "sfeer": "licht"
   }

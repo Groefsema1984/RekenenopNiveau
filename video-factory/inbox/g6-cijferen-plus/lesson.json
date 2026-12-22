@@ -90,7 +90,7 @@
     "uitkomst": "43",
     "onthouden": [
      "1",
-     "",
+     "1",
      ""
     ]
    },
@@ -119,8 +119,8 @@
     "teken": "+",
     "uitkomst": "643",
     "onthouden": [
-     "",
-     "",
+     "1",
+     "1",
      ""
     ]
    },
@@ -129,7 +129,7 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je elke grote optelsom uit.",
+   "stem": "Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je grote optelsommen uit.",
    "kop": "Het antwoord",
    "tekst": "365 + 278 = 643",
    "component": {
@@ -144,7 +144,12 @@
      "278"
     ],
     "teken": "+",
-    "uitkomst": "643"
+    "uitkomst": "643",
+    "onthouden": [
+     "1",
+     "1",
+     ""
+    ]
    },
    "sfeer": "licht"
   },
@@ -174,8 +179,7 @@
    "opties": [
     "1",
     "2",
-    "4",
-    "7"
+    "4"
    ],
    "antwoord": "2",
    "antwoord_stem": "Twee! Vijf plus zeven is twaalf. Je schrijft de twee op en onthoudt één. Het antwoord is vierhonderdvierentwintig.",
@@ -191,6 +195,25 @@
      "270"
     ],
     "teken": "+"
+   },
+   "onthul": {
+    "type": "kolom",
+    "kolommen": [
+     "H",
+     "T",
+     "E"
+    ],
+    "rijen": [
+     "154",
+     "270"
+    ],
+    "teken": "+",
+    "uitkomst": "424",
+    "onthouden": [
+     "1",
+     "",
+     ""
+    ]
    },
    "sfeer": "licht"
   },

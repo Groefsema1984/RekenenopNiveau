@@ -32,23 +32,23 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Bij jij komt er meestal ook een t bij. Je schrijft dus: jij wordt.",
-   "kop": "Jij wordt",
-   "tekst": "Bij jij schrijf je stam plus t: jij wordt.",
+   "stem": "Staat jij vóór het werkwoord? Dan schrijf je ook stam plus t: jij wordt.",
+   "kop": "Jij vóór het werkwoord",
+   "tekst": "Staat jij vóór het werkwoord? Stam plus t: jij wordt.",
    "sfeer": "licht"
   },
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Kijk naar de regel voor jij achter het werkwoord. Staat jij achter de persoonsvorm? Dan komt er geen t bij: word jij ook groot?",
+   "stem": "Kijk naar de regel in de keten. Staat jij of je achter het werkwoord? Dan komt er geen t bij: word jij ook groot?",
    "kop": "Jij achter het werkwoord",
-   "tekst": "Staat jij erachter? Dan geen t erbij.",
+   "tekst": "Staat jij achter het werkwoord? Dan geen t erbij.",
    "component": {
     "type": "keten",
     "stappen": [
      "Zoek het onderwerp",
      "Staat jij erachter?",
-     "Schrijf alleen de stam"
+     "Schrijf alleen stam"
     ]
    },
    "sfeer": "licht"
@@ -56,7 +56,7 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Let goed op het onderwerp in de zin. Kijk naar deze zin: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.",
+   "stem": "Kijk goed naar het onderwerp in de zin. Kijk naar: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.",
    "kop": "Let op het onderwerp",
    "tekst": "Het onderwerp is je broer, niet jij.",
    "component": {
@@ -78,7 +78,7 @@
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Let op deze fout. Schrijf nooit dt als jij achter de persoonsvorm staat.",
+   "stem": "Let op deze veelgemaakte fout. Schrijf nooit dt als jij direct achter het werkwoord staat.",
    "kop": "Word jij of wordt jij?",
    "links": {
     "kop": "Fout",
@@ -95,8 +95,8 @@
   {
    "id": 8,
    "layout": "quiz",
-   "stem": "Puntje puntje puntje jij snel boos? Schrijf je word of wordt? Denk even na.",
-   "vraag": "... jij snel boos? Schrijf je word of wordt?",
+   "stem": "Nu jij! Puntje puntje puntje jij morgen twaalf? Schrijf je word of wordt? Denk even na.",
+   "vraag": "... jij morgen twaalf? Schrijf je word of wordt?",
    "opties": [
     "Word",
     "Wordt"
@@ -108,11 +108,11 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze regels goed. Bij ik schrijf je altijd de stam. Bij hij of een ander in het enkelvoud schrijf je stam plus t. Staat jij erachter? Dan schrijf je alleen de stam.",
+   "stem": "Onthoud deze drie regels goed. Bij ik schrijf je altijd de stam. Bij hij, zij of het schrijf je stam plus t. Staat jij achter het werkwoord? Schrijf dan alleen de stam.",
    "kop": "Dit weet je nu",
    "punten": [
     "Ik word: alleen de stam",
-    "Hij wordt: stam plus t bij enkelvoud",
+    "Hij, zij, het: stam plus t (dt)",
     "Word jij: staat jij erachter, dan geen t"
    ],
    "sfeer": "licht"

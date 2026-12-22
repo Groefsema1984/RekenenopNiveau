@@ -1,0 +1,97 @@
+{
+ "slug": "gs8-tweede-wereldoorlog",
+ "vak": "geschiedenis",
+ "groep": 8,
+ "titel": "De Tweede Wereldoorlog",
+ "leerdoel": "Leren over de bezetting van Nederland tijdens de Tweede Wereldoorlog, het onderduiken, en het verschil tussen 4 en 5 mei.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de Tweede Wereldoorlog in Nederland.",
+   "kop": "De Tweede Wereldoorlog",
+   "tekst": "Nederland tijdens de Tweede Wereldoorlog.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk. We zijn in tijdvak negen: de tijd van de wereldoorlogen. In negentienhonderdveertig viel Duitsland Nederland binnen. Vijf jaar lang was ons land bezet.",
+   "kop": "Bezetting van Nederland",
+   "tekst": "Duitsland bezette Nederland van 1940 tot 1945.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 9,
+    "label": "Tijd van de wereldoorlogen"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Tijdens de bezetting werden Joodse mensen vervolgd. Veel van hen werden weggevoerd en vermoord.",
+   "kop": "Jodenvervolging",
+   "tekst": "Joodse mensen werden vervolgd, weggevoerd en vermoord.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Sommige mensen doken onder in een schuilplaats. Anne Frank schreef tijdens het onderduiken een dagboek. Dat dagboek wordt nu over de hele wereld gelezen.",
+   "kop": "Onderduiken",
+   "tekst": "Anne Frank schreef in haar schuilplaats een dagboek.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "In negentienhonderdvijfenveertig werd Nederland bevrijd van de bezetters. Elk jaar staan we stil bij de oorlog en de vrijheid.",
+   "kop": "Einde van de oorlog",
+   "tekst": "In 1945 kwam er een einde aan de bezetting van Nederland.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is vier en vijf mei verwisselen. Onthoud het verschil goed. Op vier mei herdenken we alle slachtoffers. Op vijf mei vieren we de vrijheid.",
+   "kop": "Vier en vijf mei",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De vrijheid vieren op 4 mei",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "4 mei herdenken, 5 mei vieren",
+    "soort": "goed"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Waarom schreef Anne Frank haar dagboek op een geheime plek? Denk even na.",
+   "vraag": "Waarom schreef Anne Frank haar dagboek op een geheime plek?",
+   "opties": [
+    "Ze was ondergedoken voor de bezetters",
+    "Ze vierde daar de bevrijding",
+    "Ze was daar verdwaald in de oorlog"
+   ],
+   "antwoord": "Ze was ondergedoken voor de bezetters",
+   "antwoord_stem": "Ze was ondergedoken voor de bezetters! Joodse mensen moesten vluchten en zich verstoppen. Ze vierde daar geen feest en was niet verdwaald.",
+   "sfeer": "donker"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Nederland was bezet van negentienhonderdveertig tot negentienhonderdvijfenveertig. Anne Frank schreef een wereldberoemd dagboek tijdens het onderduiken. Op vier mei herdenken we en op vijf mei vieren we de vrijheid.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Nederland was bezet van 1940 tot 1945.",
+    "Anne Frank dook onder en schreef een dagboek.",
+    "Op 4 mei herdenken we en op 5 mei vieren we vrijheid."
+   ],
+   "sfeer": "donker"
+  }
+ ]
+}

@@ -16,7 +16,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk naar de tabel. Eén meter is precies honderd centimeter. Een grote stap van een volwassene is ongeveer één meter lang.",
+   "stem": "Kijk naar de tabel. Eén meter is precies honderd centimeter. Een grote stap is ongeveer een meter.",
    "kop": "Wat is een meter?",
    "tekst": "1 meter = 100 centimeter",
    "component": {
@@ -42,7 +42,7 @@
    "id": 3,
    "layout": "stappen",
    "stem": "Kijk naar de getallenlijn. Twee meter is tweehonderd centimeter. Drie meter is driehonderd centimeter. Je telt er telkens honderd centimeter bij.",
-   "kop": "Steeds 100 centimeter erbij",
+   "kop": "Steeds 100 cm erbij",
    "punten": [
     "1 meter is 100 cm",
     "2 meter is 200 cm",
@@ -78,7 +78,7 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk naar de splitsing. Wat is een halve meter? De helft van honderd is vijftig. Een halve meter is dus vijftig centimeter.",
+   "stem": "Kijk naar de splitsing. En een halve meter? Dat is vijftig centimeter. De helft van honderd is vijftig.",
    "kop": "Een halve meter",
    "tekst": "De helft van 100 cm is 50 cm.",
    "component": {
@@ -92,8 +92,8 @@
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Kijk naar de rekenregel. Van meter naar centimeter doe je keer honderd. Vier meter is dus vier keer honderd centimeter. Dat is vierhonderd centimeter.",
-   "kop": "Handig omrekenen",
+   "stem": "Kijk naar de stappen. Hoeveel centimeter is vier meter? Vierhonderd centimeter! Vier keer honderd.",
+   "kop": "Vier meter",
    "tekst": "4 m = 400 cm",
    "component": {
     "type": "keten",
@@ -108,7 +108,7 @@
   {
    "id": 6,
    "layout": "vergelijk",
-   "stem": "Let goed op het aantal nullen. Denk niet dat één meter tien centimeter is. Er gaan honderd centimeters in een meter.",
+   "stem": "Let goed op het aantal nullen. Denk niet dat één meter tien centimeter is. Er gaan altijd honderd centimeters in een meter.",
    "links": {
     "kop": "Fout",
     "tekst": "1 meter = 10 centimeter",
@@ -124,7 +124,7 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Nu jij! Hoeveel centimeter is zes meter? Kijk naar het getal op het bord. Denk even na.",
+   "stem": "Nu jij! Hoeveel centimeter is zes meter? Denk even na.",
    "vraag": "Hoeveel centimeter is 6 meter?",
    "opties": [
     "60 centimeter",
@@ -133,11 +133,6 @@
    ],
    "antwoord": "600 centimeter",
    "antwoord_stem": "Zeshonderd centimeter! Zes meter is zes keer honderd. Zes keer honderd is zeshonderd centimeter.",
-   "component": {
-    "type": "getal",
-    "waarde": 6.0,
-    "na": "m"
-   },
    "sfeer": "licht"
   },
   {

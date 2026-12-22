@@ -32,11 +32,13 @@
     "markeer": [
      {
       "woord": "Sem",
-      "soort": "onderwerp"
+      "soort": "accent",
+      "label": "wie"
      },
      {
       "woord": "Max",
-      "soort": "onderwerp"
+      "soort": "accent",
+      "label": "wie"
      }
     ]
    },
@@ -45,15 +47,16 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk weer. Waar zijn ze? In het park.",
-   "kop": "Waar?",
+   "stem": "Wat doen Sem en Max? Kijk maar. Ze rennen over het gras.",
+   "kop": "Wat?",
    "component": {
     "type": "woorden",
-    "zin": "Sem gaat naar het park.",
+    "zin": "Ze rennen over het gras.",
     "markeer": [
      {
-      "woord": "park",
-      "soort": "signaal"
+      "woord": "rennen over het gras",
+      "soort": "accent",
+      "label": "wat"
      }
     ]
    },
@@ -62,15 +65,16 @@
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Kijk naar de actie. Wat doen Sem en Max? Ze rennen over het gras.",
-   "kop": "Wat?",
+   "stem": "Kijk weer. Waar zijn ze? In het park.",
+   "kop": "Waar?",
    "component": {
     "type": "woorden",
-    "zin": "Ze rennen over het gras.",
+    "zin": "Sem gaat naar het park.",
     "markeer": [
      {
-      "woord": "rennen",
-      "soort": "pv"
+      "woord": "het park",
+      "soort": "accent",
+      "label": "waar"
      }
     ]
    },
@@ -119,8 +123,8 @@
    "kop": "Onthoud dit goed",
    "punten": [
     "Wie: over wie gaat het?",
-    "Waar: op welke plek is het?",
-    "Wat: wat doet iemand?"
+    "Wat: wat doet iemand?",
+    "Waar: op welke plek is het?"
    ],
    "sfeer": "licht"
   }

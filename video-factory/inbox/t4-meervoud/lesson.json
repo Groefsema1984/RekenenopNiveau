@@ -15,7 +15,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Hier zie je een boek. Eén boek. Twee boeken. Zijn er meer? Zet er vaak -en achter.",
+   "stem": "Eén boek. Twee boeken. Zijn er meer? Dan zet je er vaak en achter.",
    "kop": "Meervoud met -en",
    "tekst": "Zijn er meer? Zet er vaak -en achter.",
    "component": {
@@ -44,14 +44,14 @@
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Hier zie je de regel. Hoor je achteraan een doffe e? Zoals bij lepel, bakker of toren? Of hoor je je? Dan komt er een s.",
+   "stem": "Kijk naar de stappen. Eindigt het op el, er of en? Of op je? Dan komt er meestal een s.",
    "kop": "De regel voor -s",
-   "tekst": "Doffe e met -l, -r of -n? Of -je? Meestal een -s.",
+   "tekst": "Op -el, -er, -en of -je? Meestal een -s.",
    "component": {
     "type": "keten",
     "stappen": [
      "Kijk naar het eind",
-     "Doffe e of -je?",
+     "-el, -er, -en of -je?",
      "Meestal een -s"
     ]
    },
@@ -59,6 +59,14 @@
   },
   {
    "id": 6,
+   "layout": "uitleg",
+   "stem": "Neem het woord appel. Appel eindigt op el. Twee appels krijgt een s.",
+   "kop": "Eén appel, twee appels",
+   "tekst": "Appel eindigt op -el. Dus er komt een -s achter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
    "layout": "vergelijk",
    "stem": "Let goed op het meervoud. Zeg nooit twee meisjesen. Schrijf altijd twee meisjes.",
    "kop": "Meisjes of meisjesen?",
@@ -75,7 +83,7 @@
    "sfeer": "licht"
   },
   {
-   "id": 7,
+   "id": 8,
    "layout": "quiz",
    "stem": "Nu jij! Eén vork. Twee puntje puntje puntje? Denk even na.",
    "vraag": "Eén vork. Twee ...?",
@@ -84,18 +92,18 @@
     "vorks"
    ],
    "antwoord": "vorken",
-   "antwoord_stem": "Vorken! Er komt -en achter.",
+   "antwoord_stem": "Vorken! Er komt en achter.",
    "sfeer": "licht"
   },
   {
-   "id": 8,
+   "id": 9,
    "layout": "samenvatting",
-   "stem": "Dit weet je nu over meervoud. Veel woorden krijgen -en. Hoor je een doffe e achteraan? Of hoor je je? Dan komt er een s. Onthoud deze regels goed.",
+   "stem": "Zijn er meer? Dan is het meervoud. Veel woorden krijgen en. Staat achteraan el, er, en of je? Dan komt er meestal een s.",
    "kop": "Dit weet je nu",
    "punten": [
     "Zijn er meer? Dan is het meervoud.",
     "Veel woorden krijgen -en.",
-    "Doffe e of -je achteraan krijgt -s."
+    "Op -el, -er, -en of -je? Meestal -s."
    ],
    "sfeer": "licht"
   }

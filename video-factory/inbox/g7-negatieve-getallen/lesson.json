@@ -55,7 +55,7 @@
    "component": {
     "type": "getallenlijn",
     "van": -5.0,
-    "tot": 5.0,
+    "tot": 6.0,
     "stap": 1.0,
     "markeer": [],
     "sprong": [
@@ -79,7 +79,7 @@
    "component": {
     "type": "getallenlijn",
     "van": -5.0,
-    "tot": 5.0,
+    "tot": 6.0,
     "stap": 1.0,
     "markeer": [],
     "sprong": [
@@ -121,7 +121,7 @@
    "component": {
     "type": "getallenlijn",
     "van": -5.0,
-    "tot": 5.0,
+    "tot": 6.0,
     "stap": 1.0,
     "markeer": [
      -2.0
@@ -131,7 +131,7 @@
    "onthul": {
     "type": "getallenlijn",
     "van": -5.0,
-    "tot": 5.0,
+    "tot": 6.0,
     "stap": 1.0,
     "markeer": [],
     "sprong": [

@@ -15,7 +15,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Luister goed naar het woord: roos. Hak het woord in klanken.",
+   "stem": "Kijk, een roos. Luister goed: roos. Hak het woord in klanken.",
    "kop": "Een woord hakken",
    "tekst": "Luister goed naar het woord roos.",
    "component": {
@@ -31,8 +31,8 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Hier zie je drie hokjes. In roos hoor je drie klanken.",
-   "kop": "3 hokjes",
+   "stem": "In roos hoor je drie klanken. Kijk, hier zijn de hokjes.",
+   "kop": "Klanken in roos",
    "tekst": "In roos hoor je 3 klanken.",
    "component": {
     "type": "klanken",
@@ -81,8 +81,8 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Luister naar: vis. In vis hoor je drie klanken. Kijk, vis krijgt drie hokjes.",
-   "kop": "Oefenen met vis",
+   "stem": "Luister naar: vis. Hoeveel hokjes heb je nodig? Drie hokjes! In vis hoor je drie klanken.",
+   "kop": "Woord met 3 klanken",
    "tekst": "In vis hoor je 3 klanken.",
    "component": {
     "type": "klanken",
@@ -100,13 +100,13 @@
    "stem": "Hak niet in losse letters. Hak in klanken. De oo blijft in één hokje.",
    "kop": "Klanken of letters?",
    "links": {
-    "kop": "Losse letters",
-    "tekst": "De oo splitsen in twee hokjes.",
+    "kop": "Fout",
+    "tekst": "De oo in 2 hokjes splitsen",
     "soort": "fout"
    },
    "rechts": {
-    "kop": "Klanken samen",
-    "tekst": "De oo blijft in 1 hokje.",
+    "kop": "Goed",
+    "tekst": "De oo blijft in 1 hokje",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -114,19 +114,21 @@
   {
    "id": 8,
    "layout": "quiz",
-   "stem": "Luister naar: ster. Hoeveel hokjes heb je nodig? Denk even na.",
-   "vraag": "Hoeveel hokjes heb je nodig voor ster?",
+   "stem": "Nu jij! Luister goed naar: koe. Hoeveel hokjes heb je nodig? Denk even na.",
+   "vraag": "Hoeveel hokjes heb je nodig voor koe?",
    "opties": [
     "2 hokjes",
     "3 hokjes",
     "4 hokjes"
    ],
-   "antwoord": "4 hokjes",
-   "antwoord_stem": "Vier hokjes! In ster hoor je vier klanken. Je hoort: s, t, e, r.",
-   "component": {
-    "type": "woorden",
-    "zin": "ster",
-    "markeer": []
+   "antwoord": "2 hokjes",
+   "antwoord_stem": "Twee hokjes! Je hoort twee klanken. De oe staat samen in één hokje.",
+   "onthul": {
+    "type": "klanken",
+    "klanken": [
+     "k",
+     "oe"
+    ]
    },
    "sfeer": "licht"
   },

@@ -16,7 +16,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk goed. Dit is één euro. Je ziet het cijfer één.",
+   "stem": "Kijk, een munt van één euro. Er staat een één op.",
    "kop": "1 euro",
    "tekst": "Een munt van 1 euro.",
    "component": {
@@ -30,7 +30,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Kijk. Dit is twee euro. Er staat een twee op.",
+   "stem": "Kijk, een munt van twee euro. Er staat een twee op.",
    "kop": "2 euro",
    "tekst": "Een munt van 2 euro.",
    "component": {
@@ -44,63 +44,63 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk. Twee munten van één euro. Eén plus één is twee euro. Dat is evenveel als twee euro.",
+   "stem": "Eén euro plus één euro. Dat is samen twee euro. Dat is net zoveel als twee euro.",
    "kop": "Samen 2 euro",
-   "tekst": "1 euro en 1 euro is 2 euro.",
+   "tekst": "€1 + €1 is samen €2.",
    "component": {
-    "type": "groepjes",
-    "groepen": [
-     1,
-     1
-    ],
-    "label": "1 + 1 = 2 euro"
+    "type": "keten",
+    "stappen": [
+     "€1",
+     "+ €1",
+     "= €2"
+    ]
    },
    "sfeer": "licht"
   },
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Een ijsje kost drie euro. Kijk, twee euro en één euro erbij. Twee plus één is drie.",
-   "kop": "IJsje van 3 euro",
-   "tekst": "2 euro en 1 euro is 3 euro.",
+   "stem": "Hier zie je drie euro. Twee euro plus één euro. Samen is dat drie euro.",
+   "kop": "Samen 3 euro",
+   "tekst": "€2 + €1 = €3",
    "component": {
-    "type": "groepjes",
-    "groepen": [
-     2,
-     1
-    ],
-    "label": "2 + 1 = 3 euro"
+    "type": "keten",
+    "stappen": [
+     "€2",
+     "+ €1",
+     "= €3"
+    ]
    },
    "sfeer": "licht"
   },
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Een schrift kost vier euro. Kijk naar de munten. Twee plus twee is vier euro.",
-   "kop": "Schrift van 4 euro",
-   "tekst": "2 euro en 2 euro is 4 euro.",
+   "stem": "Hier zie je vier euro. Twee euro plus twee euro. Samen is dat vier euro.",
+   "kop": "Samen 4 euro",
+   "tekst": "€2 + €2 = €4",
    "component": {
-    "type": "groepjes",
-    "groepen": [
-     2,
-     2
-    ],
-    "label": "2 + 2 = 4 euro"
+    "type": "keten",
+    "stappen": [
+     "€2",
+     "+ €2",
+     "= €4"
+    ]
    },
    "sfeer": "licht"
   },
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Let goed op het cijfer. Tel niet alleen de munten. Kijk wat er op staat.",
+   "stem": "Kijk goed naar de munt. Tel niet alleen de munten.",
    "links": {
     "kop": "Alleen munten tellen",
-    "tekst": "Een munt van 2 euro is 1 euro.",
+    "tekst": "1 munt is altijd €1.",
     "soort": "fout"
    },
    "rechts": {
-    "kop": "Kijk naar het getal",
-    "tekst": "Een munt van 2 euro is 2 euro.",
+    "kop": "Kijk naar de munt",
+    "tekst": "Een munt van €2 telt voor 2.",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -108,35 +108,42 @@
   {
    "id": 8,
    "layout": "quiz",
-   "stem": "Je hebt deze munten. Hoeveel euro is dat samen? Denk even na.",
-   "vraag": "2 euro + 2 euro + 1 euro = ?",
+   "stem": "Twee euro plus twee euro plus één euro. Hoeveel euro is dat samen? Denk even na.",
+   "vraag": "€2 + €2 + €1 is samen hoeveel euro?",
    "opties": [
     "3 euro",
-    "4 euro",
-    "5 euro"
+    "5 euro",
+    "6 euro"
    ],
    "antwoord": "5 euro",
    "antwoord_stem": "Vijf euro! Twee plus twee plus één is vijf.",
    "component": {
-    "type": "groepjes",
-    "groepen": [
-     2,
-     2,
-     1
-    ],
-    "label": "2 euro, 2 euro en 1 euro"
+    "type": "keten",
+    "stappen": [
+     "€2",
+     "€2",
+     "€1"
+    ]
+   },
+   "onthul": {
+    "type": "keten",
+    "stappen": [
+     "€2 + €2",
+     "+ €1",
+     "= €5"
+    ]
    },
    "sfeer": "licht"
   },
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Nu kun je betalen met munten. Goed gedaan!",
+   "stem": "Je weet nu hoe je betaalt met munten. Goed gedaan!",
    "kop": "Dit weet je nu",
    "punten": [
     "Munten van 1 en 2 euro",
-    "Twee munten van 1 euro is 2 euro",
-    "Je kunt betalen tot 5 euro"
+    "Twee munten van 1 euro zijn 2 euro",
+    "Bedragen samenstellen tot 5 euro"
    ],
    "sfeer": "licht"
   }

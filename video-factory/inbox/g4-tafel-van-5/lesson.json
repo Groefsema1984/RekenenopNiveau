@@ -44,7 +44,9 @@
     "van": 0.0,
     "tot": 25.0,
     "stap": 5.0,
-    "markeer": [],
+    "markeer": [
+     15.0
+    ],
     "sprongen": [
      [
       0.0,
@@ -65,9 +67,9 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk naar de getallen. Ze eindigen op vijf of nul.",
+   "stem": "Kijk naar de uitkomsten. Ze eindigen altijd op vijf of nul.",
    "kop": "Vaste eindcijfers",
-   "tekst": "De getallen eindigen altijd op 5 of 0.",
+   "tekst": "De uitkomsten van de tafel van 5 eindigen op 5 of 0.",
    "component": {
     "type": "keten",
     "stappen": [
@@ -114,7 +116,7 @@
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Kijk goed naar het laatste cijfer.",
+   "stem": "Kijk naar het laatste cijfer van de uitkomst.",
    "links": {
     "kop": "Fout",
     "tekst": "Uitkomst eindigt op 2 of 7",
@@ -122,7 +124,7 @@
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "Uitkomst eindigt op 0 of 5",
+    "tekst": "Uitkomst van tafel van 5 eindigt op 0 of 5",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -142,7 +144,7 @@
    "component": {
     "type": "getallenlijn",
     "van": 0.0,
-    "tot": 40.0,
+    "tot": 35.0,
     "stap": 5.0,
     "markeer": [],
     "sprongen": []
@@ -150,13 +152,13 @@
    "onthul": {
     "type": "getallenlijn",
     "van": 0.0,
-    "tot": 40.0,
+    "tot": 35.0,
     "stap": 5.0,
     "markeer": [
      30.0
     ],
     "sprong": [
-     0.0,
+     25.0,
      30.0
     ],
     "sprongen": []
@@ -166,7 +168,7 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud dit goed. Je maakt sprongen van vijf. De getallen eindigen op nul of vijf.",
+   "stem": "Onthoud dit goed. Je maakt sprongen van vijf. Uitkomsten eindigen op nul of vijf.",
    "kop": "Onthoud dit goed",
    "punten": [
     "Sprongen van 5 op de getallenlijn",

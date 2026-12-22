@@ -62,12 +62,12 @@
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Kijk naar nog een voorbeeld. Het kind was reusachtig. Hij stak met zijn hoofd boven iedereen uit.",
+   "stem": "Kijk naar nog een voorbeeld. De boom was reusachtig. Hij stak boven alle huizen uit.",
    "kop": "Nog een voorbeeld",
-   "tekst": "Het kind was reusachtig. Hij stak met zijn hoofd boven iedereen uit.",
+   "tekst": "De boom was reusachtig. Hij stak boven alle huizen uit.",
    "component": {
     "type": "woorden",
-    "zin": "Het kind was reusachtig. Hij stak met zijn hoofd boven iedereen uit.",
+    "zin": "De boom was reusachtig. Hij stak boven alle huizen uit.",
     "markeer": [
      {
       "woord": "reusachtig",
@@ -80,7 +80,7 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Hij stak overal bovenuit. Dan begrijp je het al. Reusachtig betekent dus ontzettend groot.",
+   "stem": "Hij stak boven alle huizen uit. Dan begrijp je het al. Reusachtig betekent dus ontzettend groot.",
    "kop": "Aanwijzing in de tekst",
    "tekst": "Reusachtig betekent: ontzettend groot.",
    "sfeer": "licht"
@@ -88,7 +88,7 @@
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Wat doe je als een woord moeilijk is? Stop nooit meteen met lezen. Lees juist door. De tekst geeft je bijna altijd een hint.",
+   "stem": "Wat doe je bij een moeilijk woord? Stop nooit meteen met lezen. Lees juist door. De tekst geeft je vaak een aanwijzing.",
    "links": {
     "kop": "Fout",
     "tekst": "Meteen stoppen met lezen.",
@@ -96,7 +96,7 @@
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "Verder lezen voor hints.",
+    "tekst": "Verder lezen voor aanwijzingen.",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -104,9 +104,8 @@
   {
    "id": 8,
    "layout": "quiz",
-   "stem": "Nu jij! De taart was verrukkelijk. Iedereen wilde nog een stuk. Wat betekent verrukkelijk? Denk even na.",
-   "kop": "De taart was verrukkelijk",
-   "tekst": "De taart was verrukkelijk. Iedereen wilde nog een stuk.",
+   "stem": "Nu jij! Lees de tekst op het scherm. Wat betekent verrukkelijk? Denk even na.",
+   "kop": "Wat betekent het woord?",
    "vraag": "Wat betekent verrukkelijk in de tekst?",
    "opties": [
     "Heel erg lekker",
@@ -115,17 +114,27 @@
    ],
    "antwoord": "Heel erg lekker",
    "antwoord_stem": "Heel erg lekker! Iedereen wilde nog een stuk. Dan was de taart dus heel lekker.",
+   "component": {
+    "type": "woorden",
+    "zin": "De taart was verrukkelijk. Iedereen wilde nog een stuk.",
+    "markeer": [
+     {
+      "woord": "verrukkelijk",
+      "soort": "accent"
+     }
+    ]
+   },
    "sfeer": "licht"
   },
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze tips goed. Stop niet bij een moeilijk woord. Lees de zinnen eromheen. Zo ontdek je de betekenis vanzelf.",
+   "stem": "Onthoud deze tips goed. Stop niet bij een moeilijk woord. Lees de zinnen eromheen. Lukt het niet? Vraag het of zoek het op.",
    "kop": "Dit weet je nu",
    "punten": [
     "Stop niet bij een lastig woord",
-    "Lees de zinnen eromheen",
-    "Vind de betekenis in het verhaal"
+    "Lees de zinnen eromheen voor aanwijzingen",
+    "Lukt het niet? Vraag of zoek het op"
    ],
    "sfeer": "licht"
   }

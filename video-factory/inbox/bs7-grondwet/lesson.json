@@ -1,0 +1,113 @@
+{
+ "slug": "bs7-grondwet",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "Artikel 1 van de Grondwet",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de Grondwet. Dit is de belangrijkste wet van ons land.",
+   "kop": "Artikel 1 van de Grondwet",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "De Grondwet staat boven alle andere wetten in Nederland. Daarin staan de grondrechten van iedereen.",
+   "kop": "De belangrijkste wet",
+   "tekst": "In de Grondwet staan alle belangrijke grondrechten van burgers in Nederland.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Het allereerste artikel is heel bijzonder. Het heet artikel één. Hierin staat de basis voor hoe we met elkaar omgaan.",
+   "kop": "Artikel 1",
+   "punten": [
+    "Het allereerste artikel van de Grondwet",
+    "Regelt gelijke behandeling voor iedereen"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Artikel één zegt: iedereen in Nederland moet in gelijke gevallen gelijk behandeld worden. Discriminatie mag niet.",
+   "kop": "Gelijke behandeling",
+   "tekst": "Allen die zich in Nederland bevinden, worden in gelijke gevallen gelijk behandeld.",
+   "component": {
+    "type": "woorden",
+    "zin": "Iedereen wordt in gelijke gevallen gelijk behandeld.",
+    "markeer": [
+     {
+      "woord": "gelijk behandeld",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Het maakt niet uit wat je gelooft. Het maakt ook niet uit waar je vandaan komt. Of dat je een jongen of meisje bent.",
+   "kop": "Geen onderscheid",
+   "punten": [
+    "Geloof of levensovertuiging",
+    "Herkomst of huidskleur",
+    "Geslacht of wie je bent"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Iemand buitensluiten of oneerlijk behandelen om zulke kenmerken heet discriminatie. Dat verbiedt de wet dus streng.",
+   "kop": "Verbod op discriminatie",
+   "tekst": "Discriminatie wegens godsdienst, herkomst of geslacht is verboden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Sommige mensen denken dat artikel één alleen voor volwassenen geldt. Dat is een fout. Het geldt voor iedereen, ook voor kinderen.",
+   "links": {
+    "kop": "Alleen volwassenen",
+    "tekst": "Denken dat grondrechten niet gelden voor kinderen",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Voor iedereen",
+    "tekst": "Artikel 1 beschermt volwassenen én kinderen",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Een kind mag niet meedoen met voetbal omdat het uit een ander land komt. Mag dat volgens artikel één? Denk even na.",
+   "vraag": "Een kind mag niet meedoen vanwege herkomst. Mag dat volgens artikel 1?",
+   "opties": [
+    "Nee, dat is discriminatie",
+    "Ja, bij een spel mag dat"
+   ],
+   "antwoord": "Nee, dat is discriminatie",
+   "antwoord_stem": "Nee, dat mag niet! Iedereen moet gelijk behandeld worden. Buitensluiten om herkomst is discriminatie.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze punten goed. Zo weet je precies wat artikel één betekent.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "De Grondwet is de belangrijkste wet",
+    "Iedereen wordt gelijk behandeld",
+    "Artikel 1 geldt voor iedereen, ook kinderen"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
