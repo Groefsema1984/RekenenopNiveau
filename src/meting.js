@@ -53,7 +53,7 @@ SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<
 // ----- docent: rapportage -----
 async function docEffect(){
   if(DOC.data&&DOC.data.lokaal){ melding('De rapportage werkt alleen met de server.'); return }
-  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'De server kent dit nog niet. Meld het via info@op-niveau.nl.':esc(e.message)) }
 }
 const METING_WEINIG = 15;   // onder zoveel leerlingen met beide metingen: voorzichtig met de groeimaat
 SCHERMEN.docentEffect=function(){

@@ -19,7 +19,7 @@ const d=bladen.Data.rijen.find(x=>x[0]===acc.id); const st=JSON.parse(d.slice(2)
 bladen.Foutenlog.rijen.find(x=>x[0]==='e1')[17]=X1;
 const kop=vm.runInContext('KOP.Sjablonen',ctx); const sj=kop.map(()=>''); sj[0]=X2; sj[1]='x'; sj[2]='open'; sj[4]=40; sj[16]='Verdacht'; bladen.Sjablonen.rijen.push(sj);
 (async()=>{
-  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}});
+  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}}); await c.addInitScript(()=>{ window.RON_GS_TEST='https://script.google.com/macros/s/TEST/exec' });  /* de oude Google-server is uit; deze test bootst hem na (gs-mock) */
   await c.route(/script\.google\.com/,async r=>{ const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   await c.route(/unsplash/,r=>r.abort());
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('dialog',dl=>{ errs.push('dialoog'); dl.dismiss() });
