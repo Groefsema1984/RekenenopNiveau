@@ -167,7 +167,7 @@ code(){
    <div class="voet" style="justify-content:center"><button class="knop" onclick="go(S.niv?'home':'instapIntro')">Ik heb een screenshot gemaakt</button></div></div></div>`;
 },
 instapIntro(){
-  if(instapJong(S.klas)) return instapIntroJong();   // groep 3-4: korte zinnen, korte toets
+  if(instapJong(S.klas)){ setTimeout(()=>{ try{ if(document.querySelector('.instapjong')) voorlezen() }catch(e){} },500); return instapIntroJong() }   // groep 3-4: korte zinnen, korte toets
   const opnieuw=!!S.plaatsing;
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
@@ -496,6 +496,8 @@ function start(){
   if(location.hash==='#installeren') return go('installeren');
   if(location.hash==='#school') window.VP_SCHOOLINLOG=true;
   if(!S||!S.naam) return go(location.hash==='#inloggen'||location.hash==='#school'?'inloggen':'welkom');
+  // één keer kiezen in de app: de groep uit de app wint van een oude groep in dit vak (alleen de groep, nooit het niveau)
+  if(S&&S.klas&&klasVanApp()&&S.klas!==klasVanApp()){ S.klas=klasVanApp(); bewaar() }
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
   go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500); setTimeout(()=>{ try{ filmsLaden() }catch(e){} },1200);

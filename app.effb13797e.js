@@ -241,7 +241,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '4543fc3b10';
+const BOUW = 'effb13797e';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6316,7 +6316,7 @@ code(){
    <div class="voet" style="justify-content:center"><button class="knop" onclick="go(S.niv?'home':'instapIntro')">Ik heb een screenshot gemaakt</button></div></div></div>`;
 },
 instapIntro(){
-  if(instapJong(S.klas)) return instapIntroJong();   // groep 3-4: korte zinnen, korte toets
+  if(instapJong(S.klas)){ setTimeout(()=>{ try{ if(document.querySelector('.instapjong')) voorlezen() }catch(e){} },500); return instapIntroJong() }   // groep 3-4: korte zinnen, korte toets
   const opnieuw=!!S.plaatsing;
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
@@ -6645,6 +6645,8 @@ function start(){
   if(location.hash==='#installeren') return go('installeren');
   if(location.hash==='#school') window.VP_SCHOOLINLOG=true;
   if(!S||!S.naam) return go(location.hash==='#inloggen'||location.hash==='#school'?'inloggen':'welkom');
+  // één keer kiezen in de app: de groep uit de app wint van een oude groep in dit vak (alleen de groep, nooit het niveau)
+  if(S&&S.klas&&klasVanApp()&&S.klas!==klasVanApp()){ S.klas=klasVanApp(); bewaar() }
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
   go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500); setTimeout(()=>{ try{ filmsLaden() }catch(e){} },1200);
@@ -7157,10 +7159,28 @@ const INSTAP_N = 20;
 const INSTAP_JONG_N = 10;
 const instapJong = klas => /^groep [34]$/.test(String(klas||''));
 const instapLaagste = () => typeof instapMin==='function' ? instapMin() : nivMin();
+// Plafond groep 3-4 (Sander 22-12): groep 3 krijgt alleen groep-3-stof; groep 4 mag door naar groep 5, pas na 4x zeker goed op rij op groep-4-stof.
+function instapPlafond(J){ return Math.min(nivMax(),J.klas==='groep 3'?J.eigen:J.eigen+1) }
+// Plaatsing groep 3-4: groep 3 hooguit de eigen groep; groep 4 alleen op groep 5 als alle vragen op groep-5-stof zeker goed waren (minstens 3).
+function instapNiveauJong(niv){
+  const J=SES&&SES.jong; if(!J) return niv;
+  if(niv<=J.eigen) return niv;
+  if(J.klas==='groep 3') return J.eigen;
+  const boven=SES.log.filter(x=>x.niv>J.eigen);
+  return boven.length>=3&&boven.every(x=>x.goed&&x.zeker!==false)?Math.min(niv,J.eigen+1):J.eigen;
+}
+// Uitslag groep 3-4: korte zinnen (max 8 woorden), voorlezen kan met de knop.
+function instapUitslagJong(niv){
+  const g=S.plaatsing.goed, n=S.plaatsing.vragen;
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Klaar!</span><div class="nivbadge">${niv}</div>
+   <h2 style="margin:6px 0">Je had er ${g} van de ${n} goed.</h2>
+   <ul class="lijst" style="text-align:left"><li>${g*2>=n?'Goed gedaan!':'Fout is niet erg.'}</li><li>Je oefent nu op niveau ${niv}.</li><li>Eerst doen we het samen.</li><li>Daarna doe je het zelf.</li></ul></div>
+   <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="go('home')">Verder</button></div></div></div>`});
+}
 function instapIntroJong(){
-  return `<div class="wrap smal"><div class="kaart instapjong"><span class="eyebrow" style="color:var(--knop)">Instaptoets</span><h1 style="margin-top:6px">We kijken wat je al kunt.</h1>
-   <ul class="lijst"><li>Je krijgt ${INSTAP_JONG_N} korte vragen.</li><li>Weet je het zeker? Tik dan op <b>Zeker</b>.</li><li>Weet je het niet zeker? Tik dan op <b>Gok</b>.</li><li>Fout is niet erg. Zo leer je.</li></ul>
-   <div class="voet"><button class="knop groot" onclick="startInstap()">Begin</button></div></div></div>`;
+  return `<div class="wrap smal"><div class="kaart instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Instaptoets</span><h1 style="margin-top:6px">We kijken wat je al kunt.</h1>
+   <ul class="lijst"><li>Je krijgt ${INSTAP_JONG_N} korte vragen.</li><li>Kies eerst een antwoord.</li><li>Weet je het zeker? Tik dan op <b>Zeker</b>.</li><li>Weet je het niet zeker? Tik dan op <b>Gok</b>.</li><li>Fout is niet erg. Zo leer je.</li></ul></div>
+   <div class="voet"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="stopVoorlezen();startInstap()">Begin</button></div></div></div>`;
 }
 // open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
 function instapVorm(ld){ if(ld.opties) return 'mc'; if(!ld.antw) return null; if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.fouten) return 'mc'; return 'open' }
@@ -7194,7 +7214,7 @@ function startInstap(){
   let k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax())); if(k===nivMin()&&heeftBegin()) k=0;   // groep 3: begin bij de beginstof
   SES={soort:'instap',titel:'Instaptoets',k,startK:k,reeks:0,gebruikt:[],log:[],res:[],i:0,n:INSTAP_N,start:Date.now()};
   if(instapJong(S.klas)){ const eigen=Math.max(nivMin(),Math.min(nivMax(),typeof startNiveau==='function'?startNiveau(S.klas):nivMin()));
-    SES.jong={eigen,fout:0}; SES.n=INSTAP_JONG_N; SES.k=SES.startK=Math.max(instapLaagste(),eigen-1) }   // groep 3: de beginstof, groep 4: de stof van groep 3
+    SES.jong={eigen,fout:0,klas:S.klas}; SES.n=INSTAP_JONG_N; SES.k=SES.startK=Math.max(instapLaagste(),eigen-1) }   // groep 3: de beginstof, groep 4: de stof van groep 3
   instapVraag(); volgendeItem();
 }
 const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
@@ -7219,11 +7239,14 @@ function instapProfiel(log,niv){
 function instapAntwoord(res){
   const it=Q.it; SES.log.push({niv:it.instapK!=null?it.instapK:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
   if(SES.jong){ const J=SES.jong;
-    if(res.goed&&res.zeker!==false){ J.fout=0; SES.reeks++; if(SES.reeks>=3&&SES.k<Math.min(nivMax(),J.eigen+1)){ SES.k++; SES.reeks=0 } }
-    else if(!res.goed){ SES.reeks=0; J.fout++; if(J.fout>=2&&SES.k>instapLaagste()){ SES.k--; J.fout=0 } } }
+    // groep 3-4: omhoog na 3x zeker goed op rij (4x op rij als het naar boven de eigen groep gaat), nooit boven het plafond;
+    // omlaag na 2 fouten op rij. Gok-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
+    if(res.goed&&res.zeker!==false){ J.fout=0; SES.reeks++; const nodig=SES.k>=J.eigen?4:3; if(SES.reeks>=nodig&&SES.k<instapPlafond(J)){ SES.k++; SES.reeks=0 } }
+    else if(!res.goed){ SES.reeks=0; J.fout++; if(J.fout>=2&&SES.k>instapLaagste()){ SES.k--; J.fout=0 } }
+    else { SES.reeks=0; J.fout=0 } }
   else if(res.goed){ SES.reeks++; if(SES.reeks>=2&&SES.k<nivMax()){ SES.k++; SES.reeks=0 } }
   else { SES.reeks=0; if(SES.k>instapMin()) SES.k--; }
-  if(SES.log.length>=(SES.n||INSTAP_N)) return instapKlaar(instapNiveau(SES.log));
+  if(SES.log.length>=(SES.n||INSTAP_N)) return instapKlaar(instapNiveauJong(instapNiveau(SES.log)));
   instapVraag(); volgendeItem();
 }
 // Leer van je fouten: na de instaptoets kun je elke foute vraag openklikken (zo werkt het in alle vakken van Op Niveau).
@@ -7247,6 +7270,7 @@ function instapKlaar(niv){
   const perDom={}; DOMEINEN.forEach(d=>{ const l=SES.log.filter(x=>x.dom===d.id); perDom[d.id]=l.length?Math.round(100*l.filter(x=>x.goed).length/l.length):'' });
   event({t:'toets',soort:'Instaptoets',niveau:niv,profiel:S.plaatsing.profiel,poging:1,totaal:Math.round(100*S.plaatsing.goed/S.plaatsing.vragen),perDomein:perDom,geslaagd:true,duurMin:Math.round((Date.now()-SES.start)/60000)});
   badgesBijwerken(); bewaar();
+  if(SES.jong) return instapUitslagJong(niv);   // groep 3-4: korte uitslag
   const N=NIVEAUS[niv-1];
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Uitslag instaptoets</span><div class="nivbadge">${niv}</div>
    <h2 style="margin:6px 0">Je start op Niveau ${niv}</h2><p class="zacht">${esc(N.titel)} · ${esc(N.ref)}</p>
