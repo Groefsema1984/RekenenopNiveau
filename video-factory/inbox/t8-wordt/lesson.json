@@ -1,0 +1,121 @@
+{
+ "slug": "t8-wordt",
+ "vak": "taal",
+ "groep": 8,
+ "titel": "Word of wordt",
+ "leerdoel": "Weten wanneer je word of wordt schrijft in de tegenwoordige tijd.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wanneer je word schrijft, en wanneer wordt.",
+   "kop": "Word of wordt",
+   "tekst": "Leer wanneer je word of wordt schrijft.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Het werkwoord is worden. De stam is de ik-vorm: word. Bij ik schrijf je altijd de stam: ik word.",
+   "kop": "Ik word",
+   "tekst": "De stam is word. Bij ik schrijf je de stam: ik word.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Bij hij, zij en het komt er een t bij. Dat is stam plus t. De stam is word. Met een t erbij schrijf je dt: hij wordt.",
+   "kop": "Hij wordt",
+   "tekst": "Stam plus t: hij wordt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Bij jij komt er meestal ook een t bij. Je schrijft dus: jij wordt.",
+   "kop": "Jij wordt",
+   "tekst": "Bij jij schrijf je stam plus t: jij wordt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar de regel voor jij achter het werkwoord. Staat jij achter de persoonsvorm? Dan komt er geen t bij: word jij ook groot?",
+   "kop": "Jij achter het werkwoord",
+   "tekst": "Staat jij erachter? Dan geen t erbij.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Zoek het onderwerp",
+     "Staat jij erachter?",
+     "Schrijf alleen de stam"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Let goed op het onderwerp in de zin. Kijk naar deze zin: Wordt je broer ook tien? Het onderwerp is je broer, niet jij. Dan schrijf je wel dt.",
+   "kop": "Let op het onderwerp",
+   "tekst": "Het onderwerp is je broer, niet jij.",
+   "component": {
+    "type": "woorden",
+    "zin": "Wordt je broer ook tien?",
+    "markeer": [
+     {
+      "woord": "Wordt",
+      "soort": "pv"
+     },
+     {
+      "woord": "je broer",
+      "soort": "onderwerp"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let op deze fout. Schrijf nooit dt als jij achter de persoonsvorm staat.",
+   "kop": "Word jij of wordt jij?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Wordt jij vandaag kampioen?",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Word jij vandaag kampioen?",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Puntje puntje puntje jij snel boos? Schrijf je word of wordt? Denk even na.",
+   "vraag": "... jij snel boos? Schrijf je word of wordt?",
+   "opties": [
+    "Word",
+    "Wordt"
+   ],
+   "antwoord": "Word",
+   "antwoord_stem": "Word! Jij staat achter het werkwoord. Dan komt er geen t bij.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze regels goed. Bij ik schrijf je altijd de stam. Bij hij of een ander in het enkelvoud schrijf je stam plus t. Staat jij erachter? Dan schrijf je alleen de stam.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Ik word: alleen de stam",
+    "Hij wordt: stam plus t bij enkelvoud",
+    "Word jij: staat jij erachter, dan geen t"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

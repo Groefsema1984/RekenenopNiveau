@@ -1,0 +1,152 @@
+{
+ "slug": "g8-schaal",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "Rekenen met schaal",
+ "leerdoel": "Afstanden op een kaart omrekenen naar de werkelijke afstand in kilometers met behulp van schaal en een verhoudingstabel.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je rekenen met de schaal van een kaart.",
+   "kop": "Rekenen met schaal",
+   "tekst": "Afstanden op de kaart omrekenen naar de werkelijkheid.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Op een kaart staat vaak een schaal, zoals één op honderdduizend. Dat betekent: één centimeter op de kaart is honderdduizend centimeter in het echt.",
+   "kop": "Wat is schaal?",
+   "tekst": "Schaal 1 : 100.000 betekent: 1 cm op de kaart is 100.000 cm in het echt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Honderdduizend centimeter reken je om naar meters en kilometers. Honderdduizend centimeter is duizend meter. Duizend meter is precies één kilometer.",
+   "kop": "Omrekenen naar kilometer",
+   "tekst": "100.000 cm = 1.000 m = 1 km",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "100.000 cm",
+     ": 100 = 1.000 m",
+     ": 1.000 = 1 km"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tabel. Eén centimeter op de kaart is één kilometer in het echt. Meet je vier centimeter? Dan is de afstand in het echt vier kilometer.",
+   "kop": "Gebruik een tabel",
+   "tekst": "Vermenigvuldig de centimeters met de echte afstand.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "kaart (cm)",
+     "echt (km)"
+    ],
+    "kolommen": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "4",
+      "4"
+     ]
+    ],
+    "pijlen": [
+     "× 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de nullen verkeerd tellen. Honderdduizend centimeter is niet tien kilometer, maar één kilometer.",
+   "kop": "Let op de nullen",
+   "links": {
+    "kop": "Fout",
+    "tekst": "100.000 cm = 10 km (te weinig nullen weg)",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "100.000 cm = 1.000 m = 1 km",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Kijk naar de tabel. Op de kaart is de afstand zeven centimeter. Hoeveel kilometer is dat in het echt? Denk even na.",
+   "vraag": "Schaal 1 : 100.000. Hoeveel km is 7 cm op de kaart?",
+   "opties": [
+    "0,7 km",
+    "7 km",
+    "70 km"
+   ],
+   "antwoord": "7 km",
+   "antwoord_stem": "Zeven kilometer! Elke centimeter op de kaart is immers één kilometer in het echt.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "kaart (cm)",
+     "echt (km)"
+    ],
+    "kolommen": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "7",
+      "?"
+     ]
+    ],
+    "pijlen": [
+     "× 7"
+    ]
+   },
+   "onthul": {
+    "type": "tabel",
+    "kop": [
+     "kaart (cm)",
+     "echt (km)"
+    ],
+    "kolommen": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "7",
+      "7"
+     ]
+    ],
+    "pijlen": [
+     "× 7"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Schaal laat zien hoeveel centimeter in het echt bij één centimeter op de kaart hoort. Reken altijd eerst om naar meters en kilometers.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Schaal 1 : 100.000 betekent 1 cm = 100.000 cm.",
+    "100.000 cm = 1.000 m = 1 km.",
+    "Met een verhoudingstabel reken je andere afstanden uit."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

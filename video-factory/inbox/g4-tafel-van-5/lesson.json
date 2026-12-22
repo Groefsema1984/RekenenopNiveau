@@ -1,0 +1,179 @@
+{
+ "slug": "g4-tafel-van-5",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "De tafel van 5",
+ "leerdoel": "Je leert de tafel van 5 met sprongen op de getallenlijn.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de tafel van vijf.",
+   "kop": "De tafel van 5",
+   "tekst": "Oefenen met sprongen van 5",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de getallenlijn. Maak sprongen van vijf. Vijf, tien, vijftien.",
+   "kop": "Sprongen van 5",
+   "tekst": "Sprongen maken op de getallenlijn.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 25.0,
+    "stap": 5.0,
+    "markeer": [
+     5.0,
+     10.0,
+     15.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk goed. Drie sprongen van vijf. Drie keer vijf is vijftien.",
+   "kop": "3 sprongen van 5",
+   "tekst": "3 × 5 = 15",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 25.0,
+    "stap": 5.0,
+    "markeer": [],
+    "sprongen": [
+     [
+      0.0,
+      5.0
+     ],
+     [
+      5.0,
+      10.0
+     ],
+     [
+      10.0,
+      15.0
+     ]
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de getallen. Ze eindigen op vijf of nul.",
+   "kop": "Vaste eindcijfers",
+   "tekst": "De getallen eindigen altijd op 5 of 0.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Handig! Vijf keer is de helft van tien keer.",
+   "kop": "Handig trucje",
+   "tekst": "5 × is de helft van 10 ×",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     5,
+     5
+    ],
+    "label": "helft van 10"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Tien keer vier is veertig. Vijf keer vier is twintig.",
+   "kop": "Rekenvoorbeeld",
+   "tekst": "10 × 4 = 40, dus 5 × 4 = 20",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "10 × 4 = 40",
+     "helft nemen",
+     "5 × 4 = 20"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Kijk goed naar het laatste cijfer.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Uitkomst eindigt op 2 of 7",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Uitkomst eindigt op 0 of 5",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel is zes keer vijf? Denk even na.",
+   "vraag": "Hoeveel is 6 × 5?",
+   "opties": [
+    "25",
+    "30",
+    "35"
+   ],
+   "antwoord": "30",
+   "antwoord_stem": "Dertig! Zes sprongen van vijf.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 40.0,
+    "stap": 5.0,
+    "markeer": [],
+    "sprongen": []
+   },
+   "onthul": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 40.0,
+    "stap": 5.0,
+    "markeer": [
+     30.0
+    ],
+    "sprong": [
+     0.0,
+     30.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud dit goed. Je maakt sprongen van vijf. De getallen eindigen op nul of vijf.",
+   "kop": "Onthoud dit goed",
+   "punten": [
+    "Sprongen van 5 op de getallenlijn",
+    "Uitkomsten eindigen op 0 of 5",
+    "5 keer is de helft van 10 keer"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

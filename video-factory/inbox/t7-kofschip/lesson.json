@@ -1,0 +1,131 @@
+{
+ "slug": "t7-kofschip",
+ "vak": "taal",
+ "groep": 7,
+ "titel": "Verleden tijd met 't kofschip",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je werkwoorden in de verleden tijd schrijven.",
+   "kop": "Verleden tijd met 't kofschip",
+   "tekst": "Leer wanneer je te of de achter de stam schrijft.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Ik werk. Gisteren werkte ik. Ik speel. Gisteren speelde ik. Wanneer schrijf je te en wanneer de?",
+   "kop": "Werkte of speelde?",
+   "tekst": "Soms schrijf je te en soms schrijf je de.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Haal de letters e n van het hele werkwoord af. Gebruik daarna het woord 't kofschip.",
+   "kop": "De letters van 't kofschip",
+   "tekst": "Medeklinkers: t, k, f, s, ch, p.",
+   "punten": [
+    "Neem het hele werkwoord",
+    "Haal -en eraf",
+    "Letters: t, k, f, s, ch, p"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Neem werken. Zonder e n houd je werk over. De laatste letter is een k. Die zit in 't kofschip. Dan schrijf je te: werkte.",
+   "kop": "Wel in 't kofschip: te",
+   "tekst": "werken min en = werk. De k zit erin, dus werkte.",
+   "component": {
+    "type": "woorden",
+    "zin": "Gisteren werkte ik de hele dag.",
+    "markeer": [
+     {
+      "woord": "werkte",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Neem spelen. Zonder e n houd je spel over. De laatste letter is een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.",
+   "kop": "Niet in 't kofschip: de",
+   "tekst": "spelen min en = spel. De l zit er niet in, dus speelde.",
+   "component": {
+    "type": "woorden",
+    "zin": "Gisteren speelde ik buiten in de zon.",
+    "markeer": [
+     {
+      "woord": "speelde",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk nog eens naar praten en horen. Haal bij praten e n eraf. Je ziet een t. Die zit in 't kofschip. Dus praatte. Bij horen houd je een r over. Die zit er niet in. Dus hoorde.",
+   "kop": "Nog twee voorbeelden",
+   "tekst": "praten wordt praatte en horen wordt hoorde.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "praten: t in 't kofschip -> te",
+     "horen: r niet erin -> de"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de. Niet leefte.",
+   "kop": "Let op bij f en s",
+   "tekst": "Stam eindigt op f of s? Kijk naar het hele werkwoord: leven → leefde.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "leefte",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "leefde",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Gisteren puntje puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.",
+   "vraag": "Gisteren ... ik naar school. (fietsen)",
+   "opties": [
+    "fietste",
+    "fietsde"
+   ],
+   "antwoord": "fietste",
+   "antwoord_stem": "Fietste! Bij fietsen haal je e n eraf: je houdt fiets over. De s zit in 't kofschip, dus schrijf je fietste.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud de regel goed. Haal altijd e n van het hele werkwoord af. Kijk naar de laatste letter. Zit die in 't kofschip? Schrijf dan te. Zit die er niet in? Schrijf dan de.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Haal -en van het hele werkwoord af",
+    "Zit die letter in 't kofschip? Schrijf te",
+    "Zit die letter er niet in? Schrijf de"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

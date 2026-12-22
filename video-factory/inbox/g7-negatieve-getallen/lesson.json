@@ -1,0 +1,158 @@
+{
+ "slug": "g7-negatieve-getallen",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Onder nul",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je getallen onder nul. We gaan rekenen met negatieve getallen op de getallenlijn.",
+   "kop": "Onder nul",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Op een thermometer zie je getallen onder nul. Min drie graden is drie graden onder nul. Deze getallen noemen we negatieve getallen. Kijk naar de getallenlijn. Nul vormt het handige middelpunt.",
+   "kop": "Onder nul",
+   "tekst": "Getallen onder nul zijn negatief.",
+   "component": {
+    "type": "getallenlijn",
+    "van": -5.0,
+    "tot": 6.0,
+    "stap": 1.0,
+    "markeer": [
+     0.0,
+     -3.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Stel je voor: het is twee graden. Het wordt vijf graden kouder. Hoe koud is het dan? Kouder betekent dat het getal kleiner wordt. Je telt dus terug naar links.",
+   "kop": "Het wordt kouder",
+   "punten": [
+    "Begin bij 2 graden",
+    "Het wordt 5 graden kouder",
+    "Spring 5 stappen terug naar links"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Spring vijf stappen terug. Eerst twee naar nul, dan nog drie. Je komt op min drie. Twee min vijf is min drie.",
+   "kop": "Twee min vijf",
+   "punten": [
+    "Eerst 2 stappen naar 0",
+    "Dan nog 3 stappen verder naar links",
+    "2 − 5 = −3"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": -5.0,
+    "tot": 5.0,
+    "stap": 1.0,
+    "markeer": [],
+    "sprong": [
+     2.0,
+     -3.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Kijk naar een ander voorbeeld. Het is min vier graden. Het wordt zes graden warmer. Hoe warm is het dan? Twee graden! Eerst vier naar nul, dan nog twee.",
+   "kop": "Het wordt warmer",
+   "punten": [
+    "Begin bij −4 graden",
+    "Eerst 4 stappen naar 0",
+    "Dan nog 2 stappen naar rechts: uitkomst 2"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": -5.0,
+    "tot": 5.0,
+    "stap": 1.0,
+    "markeer": [],
+    "sprong": [
+     -4.0,
+     2.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de verkeerde kant op tellen. Warmer is omhoog op een thermometer en naar rechts op de getallenlijn. Kouder is omlaag en naar links.",
+   "links": {
+    "kop": "Verkeerde richting",
+    "tekst": "Kouder tellen naar rechts of warmer naar links",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Juiste richting",
+    "tekst": "Warmer is naar rechts, kouder is naar links",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Het is min twee graden. Het wordt vijf graden warmer. Hoe warm is het dan? Kijk naar de lijn en denk even na.",
+   "vraag": "Het is −2 °C. Het wordt 5 °C warmer. Hoe warm is het?",
+   "opties": [
+    "3 °C",
+    "−7 °C",
+    "7 °C"
+   ],
+   "antwoord": "3 °C",
+   "antwoord_stem": "Goed gedaan! Eerst ga je twee stappen naar nul. Daarna nog drie stappen naar rechts. Min twee plus vijf is drie graden.",
+   "component": {
+    "type": "getallenlijn",
+    "van": -5.0,
+    "tot": 5.0,
+    "stap": 1.0,
+    "markeer": [
+     -2.0
+    ],
+    "sprongen": []
+   },
+   "onthul": {
+    "type": "getallenlijn",
+    "van": -5.0,
+    "tot": 5.0,
+    "stap": 1.0,
+    "markeer": [],
+    "sprong": [
+     -2.0,
+     3.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze regels goed als je rekent met temperaturen onder nul.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Min 3 graden is 3 graden onder nul",
+    "Kouder is naar links op de getallenlijn",
+    "Warmer is naar rechts op de getallenlijn"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

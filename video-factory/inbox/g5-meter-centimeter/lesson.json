@@ -1,0 +1,156 @@
+{
+ "slug": "g5-meter-centimeter",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Meter en centimeter",
+ "leerdoel": "Je leert lengtematen omrekenen tussen meter en centimeter.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je rekenen met meter en centimeter. We meten lengtes vaak in meters of centimeters. We gaan ontdekken hoe die twee bij elkaar horen.",
+   "kop": "Meter en centimeter",
+   "tekst": "Lengtes omrekenen tussen meter en centimeter.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tabel. Eén meter is precies honderd centimeter. Een grote stap van een volwassene is ongeveer één meter lang.",
+   "kop": "Wat is een meter?",
+   "tekst": "1 meter = 100 centimeter",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "meter",
+     "cm"
+    ],
+    "kolommen": [
+     [
+      "1",
+      "100"
+     ],
+     [
+      "2",
+      "200"
+     ]
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Kijk naar de getallenlijn. Twee meter is tweehonderd centimeter. Drie meter is driehonderd centimeter. Je telt er telkens honderd centimeter bij.",
+   "kop": "Steeds 100 centimeter erbij",
+   "punten": [
+    "1 meter is 100 cm",
+    "2 meter is 200 cm",
+    "3 meter is 300 cm"
+   ],
+   "component": {
+    "type": "getallenlijn",
+    "van": 0.0,
+    "tot": 400.0,
+    "stap": 100.0,
+    "markeer": [
+     100.0,
+     200.0,
+     300.0
+    ],
+    "sprongen": [
+     [
+      0.0,
+      100.0
+     ],
+     [
+      100.0,
+      200.0
+     ],
+     [
+      200.0,
+      300.0
+     ]
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de splitsing. Wat is een halve meter? De helft van honderd is vijftig. Een halve meter is dus vijftig centimeter.",
+   "kop": "Een halve meter",
+   "tekst": "De helft van 100 cm is 50 cm.",
+   "component": {
+    "type": "splitshuis",
+    "dak": "100",
+    "links": "50",
+    "rechts": "50"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar de rekenregel. Van meter naar centimeter doe je keer honderd. Vier meter is dus vier keer honderd centimeter. Dat is vierhonderd centimeter.",
+   "kop": "Handig omrekenen",
+   "tekst": "4 m = 400 cm",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "4 meter",
+     "× 100",
+     "400 cm"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Let goed op het aantal nullen. Denk niet dat één meter tien centimeter is. Er gaan honderd centimeters in een meter.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "1 meter = 10 centimeter",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "1 meter = 100 centimeter",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel centimeter is zes meter? Kijk naar het getal op het bord. Denk even na.",
+   "vraag": "Hoeveel centimeter is 6 meter?",
+   "opties": [
+    "60 centimeter",
+    "600 centimeter",
+    "6000 centimeter"
+   ],
+   "antwoord": "600 centimeter",
+   "antwoord_stem": "Zeshonderd centimeter! Zes meter is zes keer honderd. Zes keer honderd is zeshonderd centimeter.",
+   "component": {
+    "type": "getal",
+    "waarde": 6.0,
+    "na": "m"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud dit goed. Eén meter is honderd centimeter. Een halve meter is vijftig centimeter. Je rekent meters om met keer honderd.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "1 meter = 100 centimeter",
+    "Een halve meter = 50 centimeter",
+    "Van meter naar centimeter: × 100"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

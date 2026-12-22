@@ -1,0 +1,128 @@
+{
+ "slug": "b4-wie-wat-waar",
+ "vak": "lezen",
+ "groep": 4,
+ "titel": "Wie, wat en waar",
+ "leerdoel": "Je leert vragen stellen bij een tekst met wie, wat en waar.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je vragen stellen. Je vraagt wie, wat en waar.",
+   "kop": "Wie, wat en waar",
+   "tekst": "Vragen stellen bij een tekst",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Lees mee. Sem gaat naar het park. Hij speelt met zijn hond Max. Ze rennen over het gras.",
+   "kop": "Lees mee",
+   "tekst": "Sem gaat naar het park. Hij speelt met zijn hond Max. Ze rennen over het gras.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk goed. Wie zijn er in het verhaal? Sem en zijn hond Max.",
+   "kop": "Wie?",
+   "component": {
+    "type": "woorden",
+    "zin": "Sem speelt met zijn hond Max.",
+    "markeer": [
+     {
+      "woord": "Sem",
+      "soort": "onderwerp"
+     },
+     {
+      "woord": "Max",
+      "soort": "onderwerp"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk weer. Waar zijn ze? In het park.",
+   "kop": "Waar?",
+   "component": {
+    "type": "woorden",
+    "zin": "Sem gaat naar het park.",
+    "markeer": [
+     {
+      "woord": "park",
+      "soort": "signaal"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar de actie. Wat doen Sem en Max? Ze rennen over het gras.",
+   "kop": "Wat?",
+   "component": {
+    "type": "woorden",
+    "zin": "Ze rennen over het gras.",
+    "markeer": [
+     {
+      "woord": "rennen",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Kijk goed in de zin. Verzin zelf geen antwoord.",
+   "links": {
+    "kop": "Verzonnen",
+    "tekst": "Sem fietst op straat.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "In de tekst",
+    "tekst": "Sem rent in het park.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Lees mee. Saar leest een boek. Wat doet Saar? Denk even na.",
+   "kop": "Lees en kies",
+   "vraag": "Wat doet Saar?",
+   "opties": [
+    "Ze bakt taart.",
+    "Ze leest.",
+    "Ze rent."
+   ],
+   "antwoord": "Ze leest.",
+   "antwoord_stem": "Goed zo! Dat staat in de tekst.",
+   "component": {
+    "type": "woorden",
+    "zin": "Saar leest een boek.",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie vragen goed. Wie, wat en waar helpen je.",
+   "kop": "Onthoud dit goed",
+   "punten": [
+    "Wie: over wie gaat het?",
+    "Waar: op welke plek is het?",
+    "Wat: wat doet iemand?"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

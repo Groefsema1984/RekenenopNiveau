@@ -1,0 +1,159 @@
+{
+ "slug": "g5-afronden",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Afronden op tientallen",
+ "leerdoel": "Je leert getallen afronden op het dichtstbijzijnde tiental.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je afronden op tientallen. Soms wil je snel een getal schatten. Dan zoek je het tiental dat het dichtstbij ligt.",
+   "kop": "Afronden op tientallen",
+   "tekst": "Welk tiental is het dichtstbij?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de getallenlijn. Hier zie je het getal zevenenveertig. Het ligt tussen veertig en vijftig. Welk tiental is het dichtstbij? Vijftig! Zevenenveertig is afgerond vijftig.",
+   "kop": "Naar boven afronden",
+   "tekst": "47 ligt tussen 40 en 50.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 60.0,
+    "stap": 10.0,
+    "markeer": [
+     47.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "En drieënveertig? Kijk weer naar de getallenlijn. Drieënveertig ligt dichter bij veertig. Afgerond veertig.",
+   "kop": "Naar beneden afronden",
+   "tekst": "43 is afgerond 40.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 60.0,
+    "stap": 10.0,
+    "markeer": [
+     43.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Eindigt het getal op een vijf? Dan rond je naar boven af. Kijk naar de getallenlijn. Vijfenveertig wordt vijftig.",
+   "kop": "Precies in het midden",
+   "tekst": "Eindigt op 5? Rond naar boven af.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 40.0,
+    "tot": 60.0,
+    "stap": 5.0,
+    "markeer": [
+     45.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Kijk altijd naar de losse eenheden. Is het één, twee, drie of vier? Rond af naar beneden. Is het vijf of meer? Rond af naar boven.",
+   "kop": "De vaste regel",
+   "punten": [
+    "Kijk naar de eenheid",
+    "1, 2, 3 of 4: naar beneden",
+    "5, 6, 7, 8 of 9: naar boven"
+   ],
+   "component": {
+    "type": "staven",
+    "tientallen": 5,
+    "eenheden": 2,
+    "getal": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Soms twijfel je naar welke kant je afrondt. Tweeënvijftig heeft een twee als eenheid. Twee is lager dan vijf. Rond dus af naar vijftig.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "52 afronden op 60.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "52 afronden op 50.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Kijk naar de getallenlijn bij achtenzestig. Achtenzestig ligt dichter bij zeventig dan bij zestig. Afgerond wordt het dus zeventig.",
+   "kop": "Nog een voorbeeld: 68",
+   "tekst": "68 is afgerond 70.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 60.0,
+    "tot": 80.0,
+    "stap": 10.0,
+    "markeer": [
+     68.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Rond vijfentachtig af op een tiental. Wat krijg je? Denk even na.",
+   "vraag": "Rond 85 af op een tiental. Wat krijg je?",
+   "opties": [
+    "80",
+    "90",
+    "100"
+   ],
+   "antwoord": "90",
+   "antwoord_stem": "Negentig! Vijfentachtig eindigt op een vijf. Bij een vijf rond je naar boven af.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 80.0,
+    "tot": 100.0,
+    "stap": 5.0,
+    "markeer": [
+     85.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud de regels goed. Zoek het tiental dat het dichtstbij ligt. Bij één tot en met vier ga je omlaag. Bij vijf of hoger ga je omhoog.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Kies het dichtstbijzijnde tiental",
+    "1, 2, 3 of 4: rond af naar beneden",
+    "5 of meer: rond af naar boven"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -22,9 +22,9 @@
    "bijgewerkt": "2026-12-20T10:03"
   },
   "g4-tientallen": {
-   "status": "todo",
-   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
-   "bijgewerkt": "2026-12-21T18:36"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T09:34"
   },
   "g4-plus-tot-100": {
    "status": "keuring",
@@ -47,9 +47,9 @@
    "bijgewerkt": "2026-12-22T08:30"
   },
   "g5-tot-1000": {
-   "status": "todo",
-   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
-   "bijgewerkt": "2026-12-21T18:36"
+   "status": "rendered",
+   "notitie": "lengte 134 s valt buiten 80-125 s voor groep 5",
+   "bijgewerkt": "2026-12-22T09:37"
   },
   "g5-kwartier": {
    "status": "keuring",
@@ -72,9 +72,9 @@
    "bijgewerkt": "2026-12-22T08:32"
   },
   "g6-cijferen-plus": {
-   "status": "todo",
-   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
-   "bijgewerkt": "2026-12-21T18:36"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T09:40"
   },
   "g6-keer-splitsen": {
    "status": "approved",
@@ -107,9 +107,9 @@
    "bijgewerkt": "2026-12-22T04:03"
   },
   "g8-procent-van": {
-   "status": "todo",
+   "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-22T04:06"
+   "bijgewerkt": "2026-12-22T09:42"
   },
   "g8-komma-schuiven": {
    "status": "approved",
@@ -122,9 +122,9 @@
    "notitie": "keuring 16 groen 20-12"
   },
   "t3-hakken-plakken": {
-   "status": "todo",
-   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
-   "bijgewerkt": "2026-12-22T08:51"
+   "status": "taal",
+   "notitie": "4 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"oo\"; MORFOLOGIK_RULE_NL_NL \"oo\"; MORFOLOGIK_RULE_NL_NL \"oo\"; T \"t\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "t3-lang-kort": {
    "status": "qa_ok",
@@ -132,8 +132,9 @@
    "bijgewerkt": "2026-12-22T08:37"
   },
   "t3-twee-letters": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T09:47"
   },
   "t3-zin": {
    "status": "approved",
@@ -151,23 +152,24 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "t4-ng-nk": {
-   "status": "todo",
-   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
-   "bijgewerkt": "2026-12-22T08:51"
+   "status": "taal",
+   "notitie": "11 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"ng\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "t4-meervoud": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "taal",
+   "notitie": "11 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"-s\"; MORFOLOGIK_RULE_NL_NL \"-s\"; MORFOLOGIK_RULE_NL_NL \"-l\"; MORFOLOGIK_RULE_NL_NL \"-r\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "t5-ramen": {
-   "status": "todo",
-   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
-   "bijgewerkt": "2026-12-22T08:51"
+   "status": "taal",
+   "notitie": "2 taalmeldingen: BOOMEN_BOMEN \"Boomen\"; DUBBEL_WOORD \"puntje puntje\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "t5-katten": {
-   "status": "todo",
-   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
-   "bijgewerkt": "2026-12-22T08:51"
+   "status": "taal",
+   "notitie": "5 taalmeldingen: T \"t\"; MORFOLOGIK_RULE_NL_NL \"katen\"; MORFOLOGIK_RULE_NL_NL \"visen\"; MORFOLOGIK_RULE_NL_NL \"Visen\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "t6-persoonsvorm": {
    "status": "qa_ok",
@@ -175,81 +177,95 @@
    "bijgewerkt": "2026-12-22T08:47"
   },
   "t6-tegenwoordige-tijd": {
-   "status": "todo",
-   "notitie": "taalmeldingen nagekeken en akkoord (getallen voluit, klanken); opnieuw bouwen",
-   "bijgewerkt": "2026-12-22T08:51"
+   "status": "taal",
+   "notitie": "8 taalmeldingen: T \"t\"; T \"t\"; T \"t\"; T \"t\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "t7-kofschip": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
+   "status": "taal",
+   "notitie": "23 taalmeldingen: DE_ONVERWACHT \"de?\"; DE_LEESTEKEN \"de.\"; NL_SIMPLE_REPLACE_N_VAN \"n van\"; T2 \"'t\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "t7-voltooid-deelwoord": {
    "status": "todo",
    "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
   },
   "t8-wordt": {
-   "status": "todo",
-   "notitie": "keuring 16 ronde 2 (20-12) niet groen: Gemini verbetert poging.json met keuring.txt"
+   "status": "taal",
+   "notitie": "24 taalmeldingen: NL_SIMPLE_REPLACE_JE_WORD \"je word\"; BETEKENT_HEEFT \"wordt schrijft\"; NL_SIMPLE_REPLACE_JE_WORD \"je word\"; BETEKENT_HEEFT \"wordt schrijft\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "t8-aanhalingstekens": {
    "status": "todo",
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g3-geld": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:07"
   },
   "g4-tafel-van-5": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:08"
   },
   "g5-afronden": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:12"
   },
   "g5-meter-centimeter": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:15"
   },
   "g6-staafgrafiek": {
    "status": "todo",
    "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
   },
   "g6-schatten": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "rendered",
+   "notitie": "lengte 127 s valt buiten 80-125 s voor groep 6",
+   "bijgewerkt": "2026-12-22T10:18"
   },
   "g7-negatieve-getallen": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:21"
   },
   "g7-gemiddelde": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:23"
   },
   "g8-schaal": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:26"
   },
   "g8-inhoud": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+   "status": "taal",
+   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"milli\"",
+   "bijgewerkt": "2026-12-22T10:41"
   },
   "b3-titel-plaatje": {
    "status": "todo",
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "b4-wie-wat-waar": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:31"
   },
   "b5-verwijswoorden": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:34"
   },
   "b5-moeilijk-woord": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-22T10:37"
   },
   "b6-signaalwoorden": {
    "status": "todo",
@@ -280,9 +296,9 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n5-stroomkring": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-20T04:35",
-   "notitie": "lengte 72 s valt buiten 80-125 s voor groep 5"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-22T10:40",
+   "notitie": ""
   },
   "n6-voedselketen": {
    "status": "approved",

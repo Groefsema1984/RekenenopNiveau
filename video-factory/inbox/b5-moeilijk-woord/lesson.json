@@ -1,0 +1,133 @@
+{
+ "slug": "b5-moeilijk-woord",
+ "vak": "lezen",
+ "groep": 5,
+ "titel": "Een moeilijk woord snappen",
+ "leerdoel": "Je leert de betekenis van een moeilijk woord ontdekken met de zinnen eromheen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat je doet bij een moeilijk woord. Kom je een lastig woord tegen? Geen paniek. De zinnen eromheen helpen je verder.",
+   "kop": "Een moeilijk woord snappen",
+   "tekst": "Ontdek de betekenis met zinnen eromheen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Lees mee. Kijk naar deze zinnen. De hond was uitgeput. Hij had de hele dag gerend en viel meteen in slaap.",
+   "kop": "Lees mee",
+   "tekst": "De hond was uitgeput. Hij had de hele dag gerend en viel meteen in slaap.",
+   "component": {
+    "type": "woorden",
+    "zin": "De hond was uitgeput. Hij had de hele dag gerend en viel meteen in slaap.",
+    "markeer": [
+     {
+      "woord": "uitgeput",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Ken je het woord uitgeput niet? Lees dan verder. De zinnen eromheen helpen je. Daarin vind je handige aanwijzingen.",
+   "kop": "Wat doe je?",
+   "punten": [
+    "Lees de zin met het woord",
+    "Lees rustig verder",
+    "Zoek aanwijzingen in de tekst"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Lees de zin",
+     "Lees verder",
+     "Vind aanwijzingen"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "De hond had de hele dag gerend. En hij viel meteen in slaap. Dan is uitgeput: heel erg moe.",
+   "kop": "Wat betekent het woord?",
+   "tekst": "Uitgeput betekent: heel erg moe.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar nog een voorbeeld. Het kind was reusachtig. Hij stak met zijn hoofd boven iedereen uit.",
+   "kop": "Nog een voorbeeld",
+   "tekst": "Het kind was reusachtig. Hij stak met zijn hoofd boven iedereen uit.",
+   "component": {
+    "type": "woorden",
+    "zin": "Het kind was reusachtig. Hij stak met zijn hoofd boven iedereen uit.",
+    "markeer": [
+     {
+      "woord": "reusachtig",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Hij stak overal bovenuit. Dan begrijp je het al. Reusachtig betekent dus ontzettend groot.",
+   "kop": "Aanwijzing in de tekst",
+   "tekst": "Reusachtig betekent: ontzettend groot.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Wat doe je als een woord moeilijk is? Stop nooit meteen met lezen. Lees juist door. De tekst geeft je bijna altijd een hint.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Meteen stoppen met lezen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Verder lezen voor hints.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! De taart was verrukkelijk. Iedereen wilde nog een stuk. Wat betekent verrukkelijk? Denk even na.",
+   "kop": "De taart was verrukkelijk",
+   "tekst": "De taart was verrukkelijk. Iedereen wilde nog een stuk.",
+   "vraag": "Wat betekent verrukkelijk in de tekst?",
+   "opties": [
+    "Heel erg lekker",
+    "Heel erg groot",
+    "Heel erg oud"
+   ],
+   "antwoord": "Heel erg lekker",
+   "antwoord_stem": "Heel erg lekker! Iedereen wilde nog een stuk. Dan was de taart dus heel lekker.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze tips goed. Stop niet bij een moeilijk woord. Lees de zinnen eromheen. Zo ontdek je de betekenis vanzelf.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Stop niet bij een lastig woord",
+    "Lees de zinnen eromheen",
+    "Vind de betekenis in het verhaal"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

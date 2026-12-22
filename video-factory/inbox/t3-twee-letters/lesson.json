@@ -1,0 +1,140 @@
+{
+ "slug": "t3-twee-letters",
+ "vak": "taal",
+ "groep": 3,
+ "titel": "Klanken met twee letters",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je klanken met twee letters.",
+   "kop": "Klanken met twee letters",
+   "tekst": "Leer klanken met twee letters.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk maar naar koe. Deze klank heeft twee letters.",
+   "kop": "Koe",
+   "tekst": "Kijk maar naar koe.",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "k",
+     "oe"
+    ],
+    "markeer": 1,
+    "plak": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Zo zijn er meer. Denk aan zie, neus, huis en ei.",
+   "kop": "Meer klanken",
+   "tekst": "Denk aan zie, neus, huis en ei.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "De twee letters horen bij elkaar. Ze staan samen in één hokje.",
+   "kop": "Samen in één hokje",
+   "tekst": "De twee letters horen bij elkaar.",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "z",
+     "ie"
+    ],
+    "markeer": 1,
+    "plak": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar boek. Luister: boek. Welke twee letters horen in het midden? De o en de e! Samen maken ze die klank.",
+   "kop": "Boek",
+   "tekst": "De o en e maken samen oe.",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "b",
+     "oe",
+     "k"
+    ],
+    "markeer": 1,
+    "plak": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Haal deze letters niet uit elkaar. Ze horen echt bij elkaar in één hokje.",
+   "kop": "Niet loshalen",
+   "links": {
+    "kop": "Fout",
+    "tekst": "k - o - e",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "k - oe",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Kijk naar de hokjes. Welke twee letters horen in buik? Denk even na.",
+   "kop": "Nu jij!",
+   "vraag": "Welke twee letters horen in het middelste hokje van buik?",
+   "opties": [
+    "ui",
+    "oe",
+    "ie"
+   ],
+   "antwoord": "ui",
+   "antwoord_stem": "In buik hoor je de ui. Die twee letters horen samen.",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "b",
+     "?",
+     "k"
+    ],
+    "markeer": 1,
+    "plak": false
+   },
+   "onthul": {
+    "type": "klanken",
+    "klanken": [
+     "b",
+     "ui",
+     "k"
+    ],
+    "markeer": 1,
+    "plak": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit onthoud je goed. Twee letters maken soms één klank. Ze staan samen in één hokje. Ze horen altijd bij elkaar.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Twee letters maken soms één klank",
+    "Ze staan samen in één hokje",
+    "Ze horen altijd bij elkaar"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
