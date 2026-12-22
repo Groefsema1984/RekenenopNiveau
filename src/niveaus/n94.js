@@ -113,7 +113,7 @@ L({id:'G11.valuta',niv:11,dom:'G',sub:'komma',naam:'Contextopgave: geld wisselen
 L({id:'G12.plank',niv:12,dom:'G',sub:'bewerkingen',naam:'Contextopgave: stukken zagen en de rest',ctx:true,rm:true,
   uitleg:'Deel de lengte van de plank door de lengte van een stuk. Alleen hele stukken tellen. Wat overblijft is de rest.',
   gen(r){ let p,s; do{ p=r.pick([180,210,240,270,300]); s=r.pick([35,40,45,55,65]) }while(p%s===0); return {p,s} },
-  vraag:v=>`${kaart94('🪚 Planken zagen',[`Een plank is <b>${nl(v.p/100)} m</b> lang.`,`Je zaagt er zoveel mogelijk stukken van <b>${nl(v.s/100)} m</b> af.`])}Hoeveel centimeter blijft er over?`,
+  vraag:v=>`${kaart94('📏 Planken zagen',[`Een plank is <b>${nl(v.p/100)} m</b> lang.`,`Je zaagt er zoveel mogelijk stukken van <b>${nl(v.s/100)} m</b> af.`])}Hoeveel centimeter blijft er over?`,
   antw:v=>v.p%v.s, eenheid:'cm',
   stappen:v=>[st(`${nl(v.p/100)} : ${nl(v.s/100)} = ${nl(rondaf(v.p/v.s,3))}, dus ${Math.floor(v.p/v.s)} hele stukken`,Math.floor(v.p/v.s),'stukken'),st(`${Math.floor(v.p/v.s)} × ${v.s} cm = ${Math.floor(v.p/v.s)*v.s} cm`,Math.floor(v.p/v.s)*v.s,'cm'),st(`Rest: ${v.p} − ${Math.floor(v.p/v.s)*v.s} = ${v.p%v.s}`,v.p%v.s)],
   fouten:v=>{ const q=v.p/v.s; return [[Math.round((q-Math.floor(q))*100),`De ${Math.round((q-Math.floor(q))*100)} achter de komma is een deel van een stuk, geen centimeters.`],[Math.floor(q),'Dat is het aantal hele stukken. De vraag is de rest.'],[v.s-v.p%v.s,'Dat is wat je tekortkomt voor nog een stuk.']] },
