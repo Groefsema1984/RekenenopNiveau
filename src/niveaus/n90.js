@@ -19,7 +19,7 @@ const KANSSIT = [
 const FRUIT = ['appel','peer','kers','druif'];
 
 L({id:'B06.kanswoorden',niv:6,dom:'B',sub:'statistiek',kans:true,naam:'Kans in woorden: onmogelijk, klein, groot of zeker',
-  uitleg:'Kan het nooit? Dan is het onmogelijk. Gebeurt het altijd? Dan is het zeker. Daartussen is de kans klein, half om half of groot.',
+  uitleg:'Kan het nooit? Dan is het onmogelijk. Gebeurt het altijd? Dan is het zeker. Daartussen is de kans klein, even groot als niet, of groot.',
   gen(r){ const i=r.int(0,KANSSIT.length-1), g=KANSSIT[i][1]; const ander=r.shuffle([0,1,2,3,4].filter(x=>x!==g)).slice(0,3); return {i,ander} },
   vraag:v=>`${KANSSIT[v.i][0]} Hoe groot is de kans?`,
   opties:v=>{ const [,g,w]=KANSSIT[v.i]; return [[KANSWOORD[g],true]].concat(v.ander.map(a=>[KANSWOORD[a],false,`${w} Dus: ${KANSWOORD[g].toLowerCase()}.`])) },
@@ -59,7 +59,7 @@ L({id:'B07.verwachting',niv:7,dom:'B',sub:'statistiek',kans:true,naam:'Hoe vaak 
   vraag:v=>{ const [d,u]=VERWACHT[v.i]; return `Je gooit ${v.n} keer met ${d}. Hoe vaak verwacht je ongeveer ${u}?` },
   antw:v=>v.n*VERWACHT[v.i][2], eenheid:'keer',
   stappen:v=>{ const [,u,p]=VERWACHT[v.i]; return [st(`Kans op ${u}: ${fr(p)}`,p),st(`${fr(p)} van ${v.n} = ${v.n} : ${Math.round(1/p)} = ${v.n*p}`,v.n*p)] },
-  fouten:v=>{ const p=VERWACHT[v.i][2]; return zonderGelijk(v.n*p,[[v.n-v.n*p,'Dat is hoe vaak het níet gebeurt.'],[v.n/2,'Niet elke kans is half om half. Reken met de kans '+fr(p)+'.'],[Math.round(1/p),'Dat is het aantal mogelijke uitkomsten. Deel '+v.n+' door dat getal.'],[v.n*p*2,'Je verdubbelde. Neem '+fr(p)+' van '+v.n+'.'],[v.n/6,'Niet alles gaat met een dobbelsteen. Hier is de kans '+fr(p)+'.'],[v.n*p/2,'Je nam de helft te weinig. Neem '+fr(p)+' van '+v.n+'.']]) },
+  fouten:v=>{ const p=VERWACHT[v.i][2]; return zonderGelijk(v.n*p,[[v.n-v.n*p,'Dat is hoe vaak het níet gebeurt.'],[v.n/2,'Niet elke kans is 50%. Reken met de kans '+fr(p)+'.'],[Math.round(1/p),'Dat is het aantal mogelijke uitkomsten. Deel '+v.n+' door dat getal.'],[v.n*p*2,'Je verdubbelde. Neem '+fr(p)+' van '+v.n+'.'],[v.n/6,'Niet alles gaat met een dobbelsteen. Hier is de kans '+fr(p)+'.'],[v.n*p/2,'Je nam de helft te weinig. Neem '+fr(p)+' van '+v.n+'.']]) },
   anders:v=>{ const p=VERWACHT[v.i][2]; return `Verdeel de ${v.n} keer in groepjes van ${Math.round(1/p)}. In elk groepje verwacht je het ongeveer één keer.` }
 });
 const somRooster = () => `<table class="vtab"><thead><tr><th>+</th>${[1,2,3,4,5,6].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4,5,6].map(a=>`<tr><th>${a}</th>${[1,2,3,4,5,6].map(b=>`<td>${a+b}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -87,10 +87,10 @@ const NIETKANS=[['op regen morgen','dat het morgen droog blijft'],['dat de bus t
 L({id:'B08.nietkans',niv:8,dom:'B',sub:'statistiek',kans:true,naam:'De kans dat iets níet gebeurt',verwar:['B07.kansprocent'],
   uitleg:'De kans dat iets gebeurt plus de kans dat het niet gebeurt is samen 100%. Dus: niet = 100% min wel.',
   gen(r){ return {i:r.int(0,NIETKANS.length-1),p:r.pick([5,10,15,20,25,30,35,40,45,60,65,70,80,85])} },
-  vraag:v=>{ const [a,b]=NIETKANS[v.i]; return `De kans ${a} is ${v.p}%. Er zijn maar twee uitkomsten. Hoe groot is de kans ${b}?` },
+  vraag:v=>{ const [a,b]=NIETKANS[v.i]; return `De kans is ${v.p}% ${a}. Er zijn maar twee uitkomsten. Hoe groot is de kans ${b}?` },
   antw:v=>100-v.p, eenheid:'%',
   stappen:v=>[st('Samen is het 100%',100),st(`100 − ${v.p} = ${100-v.p}%`,100-v.p)],
-  fouten:v=>zonderGelijk(100-v.p,[[v.p,'Dat is de kans dat het wél gebeurt.'],[50,'Twee uitkomsten betekent niet half om half.'],[rondaf((100-v.p)/100,2),'Dat is een kommagetal. De vraag is in procent.'],[100+v.p,'Je telde op. Samen is het 100%, dus haal eraf.'],[rondaf(v.p/2,1),'Je deelde door de twee uitkomsten. Reken 100 min de wel-kans.']]),
+  fouten:v=>zonderGelijk(100-v.p,[[v.p,'Dat is de kans dat het wél gebeurt.'],[50,'Twee uitkomsten betekent niet dat elke kans 50% is.'],[rondaf((100-v.p)/100,2),'Dat is een kommagetal. De vraag is in procent.'],[100+v.p,'Je telde op. Samen is het 100%, dus haal eraf.'],[rondaf(v.p/2,1),'Je deelde door de twee uitkomsten. Reken 100 min de wel-kans.']]),
   anders:v=>`Teken een strook van 100%. Kleur ${v.p}% voor 'wel'. De rest is 'niet'.`
 });
 LDS.slice(NIEUW_KANS_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,23,5) });

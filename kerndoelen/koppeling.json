@@ -2409,6 +2409,160 @@
     "PO-15C"
    ],
    "ref": "1S"
+  },
+  "B06.kanswoorden": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "B06.draaischijf": {
+   "kd": [
+    "PO-12A"
+   ],
+   "ref": "1S"
+  },
+  "B07.kansbreuk": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "B07.kansprocent": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "B07.verwachting": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "B08.rooster": {
+   "kd": [
+    "VO-11A",
+    "VO-11B",
+    "VO-14B",
+    "VO-15A"
+   ],
+   "ref": "2F"
+  },
+  "B08.combinaties": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "B08.nietkans": {
+   "kd": [
+    "VO-11A",
+    "VO-11B"
+   ],
+   "ref": "2F"
+  },
+  "M03.rooster": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.route": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M04.spiegel": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "M05.bouwsel": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1F"
+  },
+  "M05.vooraanzicht": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1F"
+  },
+  "M06.bouwplaat": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1S"
+  },
+  "M06.coordinaten": {
+   "kd": [
+    "PO-14A"
+   ],
+   "ref": "1S"
+  },
+  "G04.gelijkesom": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.klopthet": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "B07.terugrekenen": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B07.bordjes": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B07.balans": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B08.tweekanten": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B08.invullen": {
+   "kd": [
+    "VO-12A",
+    "VO-10B"
+   ],
+   "ref": "2F"
+  },
+  "B08.ongelijkheid": {
+   "kd": [
+    "VO-12A",
+    "VO-10B",
+    "VO-14A",
+    "VO-17A"
+   ],
+   "ref": "2F"
   }
  },
  "kerndoelen": {
