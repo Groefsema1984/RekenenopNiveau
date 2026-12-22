@@ -1,0 +1,133 @@
+{
+ "slug": "t6-tegenwoordige-tijd",
+ "vak": "taal",
+ "groep": 6,
+ "titel": "Stam en stam plus t",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je werkwoorden schrijven in de tegenwoordige tijd. Dat is wat er nu gebeurt.",
+   "kop": "Stam en stam plus t",
+   "tekst": "Werkwoorden in de tegenwoordige tijd",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We beginnen met het werkwoord werken. De stam is de ik-vorm: ik werk. Kijk maar naar het scherm.",
+   "kop": "Wat is de stam?",
+   "tekst": "De stam is de ik-vorm van het werkwoord.",
+   "component": {
+    "type": "woorden",
+    "zin": "werk|en",
+    "markeer": [
+     {
+      "woord": "werk",
+      "soort": "accent",
+      "label": "stam"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Bij ik gebruik je altijd alleen de stam. Je schrijft dus: ik werk. Er komt geen letter achter.",
+   "kop": "Alleen de stam",
+   "tekst": "Bij ik schrijf je alleen de stam: ik werk.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Doet iemand anders het in zijn eentje? Kijk naar de stappen. Bij hij, zij, het en jij komt er een t bij.",
+   "kop": "Stam plus t",
+   "tekst": "Zo schrijf je het werkwoord goed:",
+   "punten": [
+    "Vind de stam: ik werk",
+    "Kijk wie het doet",
+    "Bij hij, zij, het en jij: stam plus t"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar de zin. Hij werkt. De stam is werk. Omdat het onderwerp hij is, komt er een t achter.",
+   "kop": "Voorbeeld",
+   "tekst": "stam + t = werkt",
+   "component": {
+    "type": "woorden",
+    "zin": "Hij werkt.",
+    "markeer": [
+     {
+      "woord": "werkt",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Dit geldt ook voor zij, het en jij. Zij werkt hard. Het werkt goed. Jij werkt vandaag.",
+   "kop": "Meer voorbeelden",
+   "tekst": "Zij werkt, het werkt en jij werkt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let goed op! Staat jij achter het werkwoord? Dan schrijf je geen t. Je schrijft dus: werk jij thuis?",
+   "kop": "Jij achter de persoonsvorm",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Werkt jij thuis?",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Werk jij thuis?",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "uitleg",
+   "stem": "Kijk naar het verschil. Jij loopt snel, met een t. Maar loop jij snel is zonder t.",
+   "kop": "Jij voor of achter?",
+   "tekst": "Jij loopt snel. Loop jij snel?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Nu jij! Hij puntje puntje puntje naar school. Het werkwoord is fietsen. Hoe schrijf je het? Denk even na.",
+   "vraag": "Hij ... naar school. (fietsen)",
+   "opties": [
+    "fietst",
+    "fiets",
+    "fietsen"
+   ],
+   "antwoord": "fietst",
+   "antwoord_stem": "Hij fietst! De stam is fiets. Bij hij komt er een t bij.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze regels goed. Vind eerst de stam. Tel er een t bij als het moet. Behalve als jij erachter staat.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "De stam is de ik-vorm",
+    "Bij hij, zij, het en jij: stam plus t",
+    "Jij achter het werkwoord: geen t"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

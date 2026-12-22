@@ -1,0 +1,110 @@
+{
+ "slug": "t4-ng-nk",
+ "vak": "taal",
+ "groep": 4,
+ "titel": "ng of nk",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je woorden met ng en nk.",
+   "kop": "ng of nk",
+   "tekst": "Wanneer schrijf je ng en wanneer nk?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Luister: ring. Aan het eind hoor je geen k. Je schrijft ng.",
+   "kop": "Luister naar ring",
+   "tekst": "Aan het eind hoor je geen k.",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "r",
+     "i",
+     "ng"
+    ],
+    "markeer": 2,
+    "plak": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Luister: bank. Aan het eind hoor je wel een k. Je schrijft nk.",
+   "kop": "Luister naar bank",
+   "tekst": "Aan het eind hoor je wel een k.",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "b",
+     "a",
+     "nk"
+    ],
+    "markeer": 2,
+    "plak": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de stappen. Zeg het woord langzaam. Hoor je de k? Dan schrijf je nk. Hoor je geen k? Dan schrijf je ng.",
+   "kop": "Hoe doe je dat?",
+   "tekst": "Zo kies je de juiste klank.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Zeg het langzaam",
+     "Hoor je de k?",
+     "Kies ng of nk"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Let goed op. Schrijf nooit een g voor de k. De letter n plakt direct aan k.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "bangk",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "bank",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "quiz",
+   "stem": "Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.",
+   "vraag": "sla...: kies ng of nk",
+   "opties": [
+    "ng",
+    "nk"
+   ],
+   "antwoord": "ng",
+   "antwoord_stem": "Met ng! In slang hoor je geen k.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze regel goed. Zeg het woord altijd langzaam. Luister naar de laatste klank.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Zeg het woord altijd langzaam",
+    "Geen k gehoord? Schrijf ng",
+    "Wel een k gehoord? Schrijf nk"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "t5-ramen",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "Eén of twee klinkers",
+ "leerdoel": "Leer wanneer je één klinker schrijft bij een lange klank aan het eind van een klankgroep.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wanneer je één of twee klinkers schrijft.",
+   "kop": "Eén of twee klinkers",
+   "tekst": "Wanneer schrijf je één of twee klinkers?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Eén raam, twee ramen. In raam staan twee a's. In ramen staat er één. Hoe kan dat?",
+   "kop": "Raam en ramen",
+   "tekst": "Eén raam, twee ramen. Waarom heeft ramen maar één a?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hak het woord in klankgroepen: ra en men.",
+   "kop": "Hak in klankgroepen",
+   "tekst": "ra - men",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "ra",
+     "men"
+    ],
+    "markeer": 0,
+    "plak": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "De eerste klankgroep ra eindigt op een lange klank: aa. Dan schrijf je één klinker. Eén a is genoeg.",
+   "kop": "Lange klank aan het eind",
+   "punten": [
+    "Hak het woord in klankgroepen: ra-men",
+    "Hoor je aan het eind een lange klank aa?",
+    "Dan schrijf je één klinker: ramen"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Zo is het ook bij boom en bomen. En bij muur en muren. Hak maar in stukken: bo-men en mu-ren. Je hoort een lange klank aan het eind. Dan schrijf je één klinker.",
+   "kop": "Boom en muur",
+   "tekst": "boom wordt bomen\nmuur wordt muren",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar de stappen. Hak eerst het woord. Hoor je een lange klank aan het eind van de klankgroep? Schrijf dan één klinker.",
+   "kop": "Hoe pak je het aan?",
+   "tekst": "Volg de stappen voor de juiste spelling.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Hak in klankgroepen",
+     "Hoor je een lange klank?",
+     "Schrijf één klinker"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let goed op. Schrijf nooit twee o's in bomen. De klankgroep bo eindigt op een lange klank. Je schrijft dus één o.",
+   "kop": "Boomen of bomen?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "boomen",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "bomen",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Eén boot, twee puntje puntje puntje. Schrijf je één o of twee? Denk even na.",
+   "vraag": "Eén boot, twee ...? Schrijf je één o of twee?",
+   "opties": [
+    "booten",
+    "boten"
+   ],
+   "antwoord": "boten",
+   "antwoord_stem": "Boten, met één o! Bo eindigt op een lange klank. Dan is één o genoeg.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud de regel goed. Hak het woord in klankgroepen. Hoor je aan het eind een lange klank? Dan schrijf je één klinker.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Hak het woord in klankgroepen",
+    "Hoor je aan het eind een lange klank?",
+    "Schrijf dan één klinker"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

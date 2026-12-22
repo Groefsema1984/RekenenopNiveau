@@ -8,7 +8,7 @@
   {
    "id": 1,
    "layout": "titel",
-   "stem": "Hoi! Vandaag leer je kommagetallen. Tussen nul en één liggen nog veel getallen. Kommagetallen zijn getallen tussen de hele getallen.",
+   "stem": "Hoi! Vandaag leer je kommagetallen. Tussen nul en één liggen nog veel getallen. Kommagetallen zijn getallen tussen de helen.",
    "kop": "Kommagetallen",
    "tekst": "Kommagetallen zijn getallen tussen de hele getallen.",
    "sfeer": "licht"
@@ -16,7 +16,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk naar de getallenlijn. Tussen nul en één liggen nog veel getallen. We verdelen die stap in tien gelijke stukjes. Elk stukje is een tiende.",
+   "stem": "Kijk naar de getallenlijn. Tussen nul en één liggen veel getallen. We verdelen die stap in tien stukjes. Elk stukje is een tiende.",
    "kop": "Verdelen in tienden",
    "tekst": "Verdeel de stap van 0 naar 1 in 10 gelijke stukjes.",
    "component": {
@@ -31,7 +31,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Kijk naar het getal. Een tiende schrijf je als nul komma één. Het eerste cijfer na de komma toont de tienden. Voor de komma staan de hele getallen.",
+   "stem": "Kijk naar het getal. Een tiende schrijf je als nul komma één. Vóór de komma staan de hele getallen. Het eerste cijfer achter de komma zijn de tienden.",
    "kop": "Eén tiende schrijven",
    "tekst": "1 tiende schrijf je als 0,1.",
    "component": {
@@ -43,7 +43,7 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk weer naar de getallenlijn. We tellen zeven stukjes vanaf nul. Zeven stukjes is nul komma zeven. Dat zijn zeven tienden.",
+   "stem": "Kijk naar de getallenlijn. We tellen zeven stukjes vanaf nul. Zeven stukjes is nul komma zeven. Dat zijn zeven tienden.",
    "kop": "Zeven tienden",
    "tekst": "7 stukjes van 1 tiende is 0,7.",
    "component": {
@@ -59,20 +59,8 @@
   },
   {
    "id": 5,
-   "layout": "uitleg",
-   "stem": "Hier zie je één komma zeven. Voor de komma staan de hele getallen. Eén is een hele. Het eerste cijfer na de komma toont de tienden.",
-   "kop": "Voor en na de komma",
-   "tekst": "Voor de komma: helen. Direct na de komma: tienden.",
-   "component": {
-    "type": "getal",
-    "waarde": 1.7
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
    "layout": "stappen",
-   "stem": "Kijk naar de getallenlijn. Je begint bij één. Dan ga je drie tienden verder. Welk getal is dat? Eén komma drie! Eén hele en drie tienden.",
+   "stem": "Kijk naar de getallenlijn. Je begint bij één. Dan ga je drie tienden verder. Welk getal is dat? Eén komma drie! Eén heel en drie tienden.",
    "kop": "Verder tellen vanaf 1",
    "punten": [
     "Begin bij 1",
@@ -95,24 +83,24 @@
    "sfeer": "licht"
   },
   {
-   "id": 7,
+   "id": 6,
    "layout": "vergelijk",
-   "stem": "Kijk goed naar de hele getallen. Sommige kinderen kijken alleen naar het cijfer negen. Ze denken dat nul komma negen meer is. Dat klopt niet. Kijk altijd eerst naar de helen voor de komma. Eén komma één heeft al een hele. Nul komma negen heeft nog geen hele. Daarom is één komma één meer.",
+   "stem": "Veel kinderen denken: nul komma tien is meer. Dat is een fout. Nul komma tien is één tiende. Nul komma negen is negen tienden. Dat is meer.",
    "kop": "Let goed op",
    "links": {
     "kop": "Fout",
-    "tekst": "0,9 is meer dan 1,1",
+    "tekst": "0,10 is meer dan 0,9",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "1,1 is meer dan 0,9",
+    "tekst": "0,9 is meer dan 0,10",
     "soort": "goed"
    },
    "sfeer": "licht"
   },
   {
-   "id": 8,
+   "id": 7,
    "layout": "quiz",
    "stem": "Nu jij! Welk getal is twee en vier tienden? Denk even na.",
    "kop": "Welk kommagetal is dit?",
@@ -127,14 +115,14 @@
    "sfeer": "licht"
   },
   {
-   "id": 9,
+   "id": 8,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie dingen goed. Tussen hele getallen liggen tienden. Voor de komma staan de hele getallen. Het eerste cijfer na de komma toont de tienden.",
+   "stem": "Onthoud deze drie dingen goed. Tussen hele getallen liggen tienden. Vóór de komma staan hele getallen. Het eerste cijfer achter de komma noemt de tienden.",
    "kop": "Samenvatting",
    "punten": [
     "Tussen hele getallen liggen tienden",
     "Voor de komma staan hele getallen",
-    "Direct na de komma staan de tienden"
+    "Eerste cijfer achter de komma toont tienden"
    ],
    "sfeer": "licht"
   }

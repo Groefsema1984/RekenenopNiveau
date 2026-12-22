@@ -15,13 +15,16 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk, daar staat roos. Luister goed: roos. Hak het woord in klanken.",
-   "kop": "Luister naar het woord",
+   "stem": "Luister goed naar het woord: roos. Hak het woord in klanken.",
+   "kop": "Een woord hakken",
    "tekst": "Luister goed naar het woord roos.",
    "component": {
-    "type": "woorden",
-    "zin": "roos",
-    "markeer": []
+    "type": "klanken",
+    "klanken": [
+     "r",
+     "oo",
+     "s"
+    ]
    },
    "sfeer": "licht"
   },
@@ -29,11 +32,11 @@
    "id": 3,
    "layout": "uitleg",
    "stem": "Hier zie je drie hokjes. In roos hoor je drie klanken.",
-   "kop": "Klanken in een woord",
+   "kop": "3 hokjes",
    "tekst": "In roos hoor je 3 klanken.",
    "component": {
-    "type": "keten",
-    "stappen": [
+    "type": "klanken",
+    "klanken": [
      "r",
      "oo",
      "s"
@@ -44,44 +47,46 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Elke klank krijgt een eigen hokje. Twee letters maken soms één klank. Die horen in één hokje.",
+   "stem": "Elke klank krijgt een eigen hokje. Twee letters maken soms één klank. Die staan samen in één hokje.",
    "kop": "2 letters, 1 klank",
    "tekst": "Twee letters zijn samen 1 klank.",
    "component": {
-    "type": "keten",
-    "stappen": [
+    "type": "klanken",
+    "klanken": [
      "r",
      "oo",
      "s"
-    ]
+    ],
+    "markeer": 1
    },
    "sfeer": "licht"
   },
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Plak de klanken weer aan elkaar. Dan hoor je weer: roos.",
-   "kop": "Aan elkaar plakken",
+   "stem": "Plak je de klanken weer aan elkaar? Dan hoor je weer: roos.",
+   "kop": "Klanken plakken",
    "tekst": "Plak de klanken weer aan elkaar.",
    "component": {
-    "type": "keten",
-    "stappen": [
+    "type": "klanken",
+    "klanken": [
      "r",
      "oo",
      "s"
-    ]
+    ],
+    "plak": true
    },
    "sfeer": "licht"
   },
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Nu jij! Luister: vis. Hoeveel hokjes heb je nodig? Drie hokjes! Vis heeft drie klanken.",
+   "stem": "Luister naar: vis. In vis hoor je drie klanken. Kijk, vis krijgt drie hokjes.",
    "kop": "Oefenen met vis",
    "tekst": "In vis hoor je 3 klanken.",
    "component": {
-    "type": "keten",
-    "stappen": [
+    "type": "klanken",
+    "klanken": [
      "v",
      "i",
      "s"
@@ -92,16 +97,16 @@
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Hak niet in letters. Hak in klanken. De klank oo blijft samen.",
+   "stem": "Hak niet in losse letters. Hak in klanken. De oo blijft in één hokje.",
    "kop": "Klanken of letters?",
    "links": {
-    "kop": "Letters hakken",
-    "tekst": "Je splitst de letters van oo.",
+    "kop": "Losse letters",
+    "tekst": "De oo splitsen in twee hokjes.",
     "soort": "fout"
    },
    "rechts": {
-    "kop": "Klanken hakken",
-    "tekst": "De klank oo blijft samen.",
+    "kop": "Klanken samen",
+    "tekst": "De oo blijft in 1 hokje.",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -109,18 +114,18 @@
   {
    "id": 8,
    "layout": "quiz",
-   "stem": "Nu met buik. Hoeveel hokjes heb je nodig? Denk even na.",
-   "vraag": "Hoeveel hokjes heb je nodig voor buik?",
+   "stem": "Luister naar: ster. Hoeveel hokjes heb je nodig? Denk even na.",
+   "vraag": "Hoeveel hokjes heb je nodig voor ster?",
    "opties": [
     "2 hokjes",
     "3 hokjes",
     "4 hokjes"
    ],
-   "antwoord": "3 hokjes",
-   "antwoord_stem": "Drie hokjes! In buik hoor je drie klanken. De ui staat samen in één hokje.",
+   "antwoord": "4 hokjes",
+   "antwoord_stem": "Vier hokjes! In ster hoor je vier klanken. Je hoort: s, t, e, r.",
    "component": {
     "type": "woorden",
-    "zin": "buik",
+    "zin": "ster",
     "markeer": []
    },
    "sfeer": "licht"
@@ -128,7 +133,7 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Dit onthoud je goed. Hak een woord in klanken. Elke klank krijgt één eigen hokje.",
+   "stem": "Dit onthoud je goed. Je hakt een woord in klanken. Elke klank krijgt één eigen hokje. Plakken maakt het woord weer heel.",
    "kop": "Dit weet je nu",
    "punten": [
     "Een woord hak je in klanken",

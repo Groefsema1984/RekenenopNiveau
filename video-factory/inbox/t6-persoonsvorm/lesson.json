@@ -1,0 +1,154 @@
+{
+ "slug": "t6-persoonsvorm",
+ "vak": "taal",
+ "groep": 6,
+ "titel": "De persoonsvorm vinden",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de persoonsvorm vinden.",
+   "kop": "De persoonsvorm vinden",
+   "tekst": "Zo vind je de persoonsvorm.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Elke zin heeft een persoonsvorm. Dat is altijd een werkwoord. Kijk naar deze zin: Mijn broer speelt buiten.",
+   "kop": "Kijk naar de zin",
+   "tekst": "Mijn broer speelt buiten.",
+   "component": {
+    "type": "woorden",
+    "zin": "Mijn broer speelt buiten.",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Hoe vind je de persoonsvorm? Daarvoor zijn twee handige trucjes. Kijk maar eens mee.",
+   "kop": "Twee trucjes",
+   "tekst": "Zo zoek je de persoonsvorm.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Verander de tijd",
+     "Maak een vraagzin"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de eerste stap. Zet de zin in een andere tijd. Het werkwoord dat dan verandert, is de persoonsvorm.",
+   "kop": "Verander de tijd",
+   "tekst": "Het werkwoord dat verandert, is de persoonsvorm.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Zet de zin in de verleden tijd: Mijn broer speelde buiten. Welk woord verandert?",
+   "kop": "Verleden tijd",
+   "tekst": "Mijn broer speelde buiten.",
+   "component": {
+    "type": "woorden",
+    "zin": "Mijn broer speelde buiten.",
+    "markeer": [
+     {
+      "woord": "speelde",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Speelt wordt speelde. Speelt verandert dus. Speelt is de persoonsvorm in de zin.",
+   "kop": "Speelt verandert",
+   "tekst": "Speelt wordt speelde.",
+   "component": {
+    "type": "woorden",
+    "zin": "Mijn broer speelt buiten.",
+    "markeer": [
+     {
+      "woord": "speelt",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Nu het tweede trucje. Maak een vraag: Speelt mijn broer buiten? De persoonsvorm staat dan vooraan.",
+   "kop": "Maak een vraagzin",
+   "tekst": "Speelt mijn broer buiten?",
+   "component": {
+    "type": "woorden",
+    "zin": "Speelt mijn broer buiten?",
+    "markeer": [
+     {
+      "woord": "Speelt",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is het eerste woord van de zin kiezen. Dat klopt vaak niet. Zet de zin altijd in een andere tijd.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Zomaar het eerste woord kiezen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De zin in een andere tijd zetten.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Nu jij! Kijk naar de zin: De kinderen fietsen naar school. Wat is de persoonsvorm? Denk even na.",
+   "vraag": "Wat is de persoonsvorm in: De kinderen fietsen naar school?",
+   "opties": [
+    "kinderen",
+    "fietsen",
+    "school"
+   ],
+   "antwoord": "fietsen",
+   "antwoord_stem": "Fietsen! In de verleden tijd wordt het fietsten. Het woord fietsen verandert.",
+   "component": {
+    "type": "woorden",
+    "zin": "De kinderen fietsen naar school.",
+    "markeer": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Dit moet je goed onthouden over de persoonsvorm. Gebruik de twee handige trucjes als je twijfelt.",
+   "kop": "Samenvatting",
+   "punten": [
+    "De persoonsvorm is een werkwoord",
+    "Het woord verandert in een andere tijd",
+    "Bij een vraagzin staat hij vooraan"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

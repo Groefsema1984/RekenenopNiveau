@@ -1,0 +1,136 @@
+{
+ "slug": "t3-lang-kort",
+ "vak": "taal",
+ "groep": 3,
+ "titel": "Lange en korte klanken",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je lange en korte klanken.",
+   "kop": "Lange en korte klanken",
+   "tekst": "Luister goed naar de klank.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de klanken van man. De klank in het midden is kort.",
+   "kop": "Klank in man",
+   "tekst": "De klank in het midden is kort.",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "m",
+     "a",
+     "n"
+    ],
+    "markeer": 1,
+    "plak": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de klanken van maan. Nu klinkt de klank lang.",
+   "kop": "Klank in maan",
+   "tekst": "Nu klinkt de klank lang.",
+   "component": {
+    "type": "klanken",
+    "klanken": [
+     "m",
+     "aa",
+     "n"
+    ],
+    "markeer": 1,
+    "plak": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Let op bij een kort woord. Een korte klank schrijf je met één letter. Een lange schrijf je met twee letters.",
+   "kop": "In een kort woord",
+   "tekst": "Korte klank: 1 letter. Lange klank: 2 letters.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Luister naar het verschil. In bos klinkt het kort. In boos klinkt het lang.",
+   "kop": "Bos en boos",
+   "links": {
+    "kop": "Kort",
+    "tekst": "bos",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Lang",
+    "tekst": "boos",
+    "soort": "neutraal"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Zo is het ook bij zak en zaak. In zak klinkt het kort. In zaak klinkt het lang.",
+   "kop": "Zak en zaak",
+   "links": {
+    "kop": "Kort",
+    "tekst": "zak",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Lang",
+    "tekst": "zaak",
+    "soort": "neutraal"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Let goed op. Schrijf niet bos als je boos bedoelt. Boos klinkt lang. Schrijf twee keer de o.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "ik ben bos",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "ik ben boos",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Luister goed naar boom. Welke klank hoor je in het midden? Denk even na.",
+   "vraag": "Welke klank hoor je in het midden van boom?",
+   "opties": [
+    "Een korte klank",
+    "Een lange klank"
+   ],
+   "antwoord": "Een lange klank",
+   "antwoord_stem": "Een lange klank! Boom schrijf je met twee keer de o.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit onthoud je goed. Luister altijd goed naar de klank. Een korte klank heeft één letter. Een lange klank heeft twee letters.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Luister altijd goed naar de klank",
+    "In een kort woord: kort heeft 1 letter",
+    "In een kort woord: lang heeft 2 letters"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
