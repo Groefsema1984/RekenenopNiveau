@@ -20,7 +20,7 @@ const TEKSTEN_LES = [
   "Waarom plus één? Omdat de eerste eeuw al begon bij het jaar één. Wij leven nu in de eenentwintigste eeuw.",
   "Waarom plus één?",
   "De 1e eeuw begon al bij jaar 1. Nu leven we in de 21e eeuw.",
-  "Let op bij een rond honderdtal. Het jaar zestienhonderd is het laatste jaar van de zestiende eeuw. Pas bij zestienhonderdéén begint de zeventiende eeuw.",
+  "Let op bij een rond honderdtal. Het jaar zestienhonderd is het laatste jaar van de zestiende eeuw. Pas bij zestienhonderdeen begint de zeventiende eeuw.",
   "Let op bij ronde honderdtallen",
   "Jaar 1600 hoort bij de 16e eeuw. Vanaf 1601 tel je er 1 bij op.",
   "We oefenen samen met achttienhonderdtwintig. Achttien plus één is negentien. Dit jaar ligt dus in de negentiende eeuw.",
