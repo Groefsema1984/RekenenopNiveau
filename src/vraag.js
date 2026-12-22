@@ -13,7 +13,10 @@ const subVan = (dom,id) => (SUBDOMEINEN[dom]||[]).find(s=>s.id===id)||{id,naam:i
 const eenheidVan = (ld,v) => typeof ld.eenheid==='function'?ld.eenheid(v):(ld.eenheid||'');
 // eenheid bij precies 1: enkelvoud (1 week, niet 1 weken)
 const ENKELVOUD = {weken:'week',minuten:'minuut',seconden:'seconde',dagen:'dag',jaren:'jaar',bezoeken:'bezoek',films:'film',personen:'persoon',flesjes:'flesje',hokjes:'hokje',stuks:'stuk',graden:'graad','graden onder nul':'graad onder nul',kinderen:'kind',bekers:'beker',zakken:'zak',dozen:'doos',pakken:'pak',keer:'keer'};
-const antwTekst = (ld,v,x=ld.antw(v)) => { if(ld.toon) return ld.toon(x,v); let e=eenheidVan(ld,v); if(typeof x!=='number') return String(x); if(Math.abs(x)===1&&ENKELVOUD[e]) e=ENKELVOUD[e]; return e==='€'?eur(x):nl(x)+(e?(e==='%'||e==='°'?e:' '+e):'') };
+const antwTekst = (ld,v,x=ld.antw(v)) => { if(ld.toon) return ld.toon(x,v); let e=eenheidVan(ld,v); if(typeof x!=='number') return String(x); if(Math.abs(x)===1&&ENKELVOUD[e]) e=ENKELVOUD[e]; return e==='€'?eur(x):metDec(nl(x),rondDec(ld,v))+(e?(e==='%'||e==='°'?e:' '+e):'') };
+// "Rond af op 1 decimaal" en het antwoord is heel: toon 32,0, niet 32 (grote ronde 22-12)
+const rondDec = (ld,v) => { try{ const m=String(ld.vraag(v)).match(/[Rr]ond (?:je antwoord )?af op (1|2|één|twee) decima/); return m?(/1|één/.test(m[1])?1:2):0 }catch(e){ return 0 } };
+const metDec = (s,d) => { if(!d||!/^[−-]?[\d.]+(,\d*)?$/.test(s)) return s; const h=(s.split(',')[1]||'').length; return h>=d?s:s+(h?'':',')+'0'.repeat(d-h) };
 
 // welke vraagvormen kan dit leerdoel op trede 3?
 // Nieuwe vormen groep 5-8 (10-12): kleuren in een strook, tikken op de getallenlijn, drie denkvragen en cijferen stap voor stap.
