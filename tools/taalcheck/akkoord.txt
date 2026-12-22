@@ -2,29 +2,41 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
 AN | an | Begint een woord met een klinkerklank? Dan zet je er an voor. Dat spreekt veel makkelijker uit. Zoals bij an apple of an egg.
+AN | an | Begint het met een klinkerklank? Gebruik an.
 AN | an | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
 AN | an | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat spreekt makkelijker. Luister:
+AN | an | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat spreekt makkelijker. Luister: an apple, an egg.
 AN | an | Begint het woord met een klinker? Dan zet je er an voor. Dat praat makkelijker. Luister:
+AN | an | Begint het woord met een klinkerklank? Dan zeg je an.
 AN | an | Een klinkerklank: an
 AN | an | Een veelgemaakte fout is altijd a zeggen. Apple en egg beginnen met de klank van een klinker. Dan wordt het an.
+AN | an | Een veelgemaakte fout is altijd a zeggen. Apple en egg beginnen met een klinkerklank. Dan wordt het an.
 AN | an | Een veelgemaakte fout is altijd a zeggen. Begint het woord met de klank van een klinker, zoals bij apple en egg? Dan wordt het an.
 AN | an | Een veelgemaakte fout is altijd a zeggen. Begint het woord met een klinker, zoals a, e, i, o of u? Dan wordt het an.
 AN | an | Het Engelse woord voor olifant begint met de klank van een klinker. Daarom zeg je an.
 AN | an | Het goede antwoord is an elephant. Elephant begint met een klinkerklank. Daarom zeg je an.
+AN | an | Hier zie je het stappenplan. Bovenaan: spreek het woord uit. Dan luister je naar de beginklank. Onderaan kies je a of an.
 AN | an | Hier zie je het stappenplan. Stap één: spreek het woord rustig uit. Stap twee: luister naar de beginklank. Stap drie: kies a of an.
 AN | an | Hoi! Vandaag leer je over a en an. Beide woorden betekenen een. Maar wanneer gebruik je welke?
+AN | an | Hoi! Vandaag leer je over het Engels. Wanneer zeg je a of an?
 AN | an | Hoi! Vandaag leer je wanneer je in het Engels a of an zegt.
 AN | an | Hoi! Vandaag leer je wanneer je in het Engels het woordje a of het woordje an gebruikt.
 AN | an | Je leert wanneer je in het Engels a of an gebruikt.
+AN | an | Juist, an elephant! Olifant begint met de klank van een klinker. Daarom zeg je an.
+AN | an | Kies a of an.
 AN | an | Kijk naar deze zin. Hier staat an orange. Het woord orange begint met een klinkerklank. Daarom staat er an.
 AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an?
+AN | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a of an? Denk even na.
+AN | an | Onthoud deze regels goed. Bij een medeklinkerklank gebruik je a. Bij een klinkerklank gebruik je an.
 AN | an | Onthoud deze regels goed. Bij een medeklinkerklank gebruik je a. Bij een klinkerklank gebruik je an. Luister altijd naar de beginklank.
 AN | an | Wanneer schrijf je a en wanneer an?
+AN | an | Wanneer zeg je a en wanneer an?
 AN | an | a of an?
 BETEKENT_HEEFT | is vindt | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 BETEKENT_HEEFT | wordt schrijft | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
 BETEKENT_HEEFT | wordt schrijft | Leer wanneer je word of wordt schrijft.
 BETEKENT_HEEFT | wordt schrijft | Weten wanneer je word of wordt schrijft in de tegenwoordige tijd.
+BETEKENT_HEEFT | wordt went | go wordt went.
 BOOMEN_BOMEN | Boomen | Boomen of bomen?
 BOOMEN_BOMEN | boomen | Let goed op. Schrijf nooit boomen met twee o's. De klankgroep bo eindigt op een lange klank. Je schrijft dus maar één o.
 DEN | den | Haal bij spelen -en weg. Je kijkt naar de l. De l zit niet in 't kofschip. Dan schrijf je de of den: speelde.
@@ -57,6 +69,7 @@ DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. He
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Hij puntje puntje puntje naar school. Het werkwoord is fietsen. Hoe schrijf je het? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Ik heb naar school puntje puntje puntje. Het werkwoord is fietsen. Eindigt het op een t of een d? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Ik heb veel puntje puntje puntje. Het werkwoord is praten. Eindigt het op een t of een d? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Puntje puntje puntje jij morgen twaalf? Schrijf je word of wordt? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! She puntje puntje puntje happy. Welk woord past op de puntjes? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Wat hoort op de plek van puntje puntje puntje? De hond rent in het park. Denk even na.
@@ -68,6 +81,8 @@ EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,- en je k
 EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Black Friday krijg je 35% korting. Wat betaal je?
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+ERG_LANG_WOORD | negentienhonderdnegenentachtig | De VN maakte het verdrag in negentienhonderdnegenentachtig. Nederland doet mee sinds negentienhonderdvijfennegentig.
+ERG_LANG_WOORD | negentienhonderdvijfennegentig | De VN maakte het verdrag in negentienhonderdnegenentachtig. Nederland doet mee sinds negentienhonderdvijfennegentig.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
@@ -84,14 +99,19 @@ KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
 KOMMA_MAAR | 39 maar | Je haalde 9 eraf. Maar je had 39 maar 1 groter gemaakt.
 KOMMA_MAAR | 49 maar | Je haalde 9 eraf. Maar je had 49 maar 1 groter gemaakt.
 KOMMA_MAAR | 59 maar | Je haalde 9 eraf. Maar je had 59 maar 1 groter gemaakt.
+KOMMA_MAAR | woord maar | Lees mee. Kijk naar deze zin. Ik wilde buiten spelen, maar het regende. Het woord maar laat een tegenstelling zien.
 MORFOLOGIK_RULE_NL_NL | -e | Eindigt het werkwoord op -e?
 MORFOLOGIK_RULE_NL_NL | -e | Eindigt op -e: alleen + d
 MORFOLOGIK_RULE_NL_NL | -e | Let op bij werkwoorden op -e
 MORFOLOGIK_RULE_NL_NL | -ed | De regelmatige verleden tijd met -ed vormen en onregelmatige werkwoorden herkennen.
+MORFOLOGIK_RULE_NL_NL | -ed | Deze werkwoorden krijgen geen -ed.
 MORFOLOGIK_RULE_NL_NL | -ed | Zet er -ed achter
+MORFOLOGIK_RULE_NL_NL | -ed | Zet er meestal -ed achter.
 MORFOLOGIK_RULE_NL_NL | -el | Appel eindigt op -el. Dus er komt een -s achter.
 MORFOLOGIK_RULE_NL_NL | -el | Op -el, -er, -en of -je? Meestal -s.
 MORFOLOGIK_RULE_NL_NL | -el | Op -el, -er, -en of -je? Meestal een -s.
+MORFOLOGIK_RULE_NL_NL | -es | Soms wordt het -es, zoals bij goes en watches.
+MORFOLOGIK_RULE_NL_NL | -ied | Medeklinker vóór de y: y wordt -ied.
 MORFOLOGIK_RULE_NL_NL | -je | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -je | Doffe e of -je achteraan krijgt -s.
 MORFOLOGIK_RULE_NL_NL | -je | Op -el, -er, -en of -je? Meestal -s.
@@ -116,6 +136,8 @@ MORFOLOGIK_RULE_NL_NL | Elephant | Het goede antwoord is an elephant. Elephant b
 MORFOLOGIK_RULE_NL_NL | Erafsommen | Erafsommen tot 10 met plaatjes
 MORFOLOGIK_RULE_NL_NL | Erbijsommen | Erbijsommen tot 10 met plaatjes
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
+MORFOLOGIK_RULE_NL_NL | Goodbye | Dag is Goodbye!
+MORFOLOGIK_RULE_NL_NL | Goodbye | Je gaat weg: Goodbye!
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Invulsom | Invulsom (fase 2)
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
@@ -162,10 +184,12 @@ MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | We oefenen samen met achttienho
 MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | Ook kinderen werkten in fabrieken, lange dagen. In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.
 MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
 MORFOLOGIK_RULE_NL_NL | an | Begint een woord met een klinkerklank? Dan zet je er an voor. Dat spreekt veel makkelijker uit. Zoals bij an apple of an egg.
+MORFOLOGIK_RULE_NL_NL | an | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat spreekt makkelijker. Luister: an apple, an egg.
 MORFOLOGIK_RULE_NL_NL | an | Een veelgemaakte fout is altijd a zeggen. Zeg nooit a apple. Zeg altijd an apple. Dat klinkt veel vloeiender.
 MORFOLOGIK_RULE_NL_NL | an | Gebruik 'an' voor een klinkerklank.
 MORFOLOGIK_RULE_NL_NL | an | Het goede antwoord is an elephant. Elephant begint met een klinkerklank. Daarom zeg je an.
 MORFOLOGIK_RULE_NL_NL | an | I eat an orange.
+MORFOLOGIK_RULE_NL_NL | an | Juist, an elephant! Olifant begint met de klank van een klinker. Daarom zeg je an.
 MORFOLOGIK_RULE_NL_NL | an | Kies 'an' bij een klinkerklank.
 MORFOLOGIK_RULE_NL_NL | an | Kijk naar deze zin. Hier staat an orange. Het woord orange begint met een klinkerklank. Daarom staat er an.
 MORFOLOGIK_RULE_NL_NL | an | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a elephant of an elephant? Denk even na.
@@ -175,6 +199,7 @@ MORFOLOGIK_RULE_NL_NL | an | an apple of an egg
 MORFOLOGIK_RULE_NL_NL | an | an apple · an egg
 MORFOLOGIK_RULE_NL_NL | apple | An apple. An egg.
 MORFOLOGIK_RULE_NL_NL | apple | Begint een woord met een klinkerklank? Dan zet je er an voor. Dat spreekt veel makkelijker uit. Zoals bij an apple of an egg.
+MORFOLOGIK_RULE_NL_NL | apple | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat spreekt makkelijker. Luister: an apple, an egg.
 MORFOLOGIK_RULE_NL_NL | apple | Een veelgemaakte fout is altijd a zeggen. Begint het woord met de klank van een klinker, zoals bij apple en egg? Dan wordt het an.
 MORFOLOGIK_RULE_NL_NL | apple | Een veelgemaakte fout is altijd a zeggen. Zeg nooit a apple. Zeg altijd an apple. Dat klinkt veel vloeiender.
 MORFOLOGIK_RULE_NL_NL | apple | Voorbeelden: an apple, an egg.
@@ -184,15 +209,27 @@ MORFOLOGIK_RULE_NL_NL | apple | an apple · an egg
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Scan deze QR-code met een authenticator-app (bijv. Microsoft Authenticator, Google Authenticator of 1Password). Dit hoeft maar één keer.
 MORFOLOGIK_RULE_NL_NL | bake | Eindigt een werkwoord al op een e? Dan zet je er alleen een d achter. Kijk maar: bake wordt baked.
+MORFOLOGIK_RULE_NL_NL | bake | Eindigt het werkwoord al op een e? Dan zet je er alleen een d achter. Kijk naar bake. Dat wordt baked.
+MORFOLOGIK_RULE_NL_NL | bake | bake wordt baked.
 MORFOLOGIK_RULE_NL_NL | baked | Eindigt een werkwoord al op een e? Dan zet je er alleen een d achter. Kijk maar: bake wordt baked.
+MORFOLOGIK_RULE_NL_NL | baked | Eindigt het werkwoord al op een e? Dan zet je er alleen een d achter. Kijk naar bake. Dat wordt baked.
+MORFOLOGIK_RULE_NL_NL | baked | Let op spelling: baked, cried en stopped.
+MORFOLOGIK_RULE_NL_NL | baked | bake wordt baked.
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
 MORFOLOGIK_RULE_NL_NL | bought | buy wordt bought
+MORFOLOGIK_RULE_NL_NL | bought | see wordt saw en buy wordt bought.
 MORFOLOGIK_RULE_NL_NL | brother | My brother play tennis.
 MORFOLOGIK_RULE_NL_NL | bu | Bussen, met twee s'en! Klankgroep bu eindigt op een korte u.
 MORFOLOGIK_RULE_NL_NL | buy | buy wordt bought
+MORFOLOGIK_RULE_NL_NL | buy | see wordt saw en buy wordt bought.
 MORFOLOGIK_RULE_NL_NL | ch | Gebruik de medeklinkers van 't kofschip: t, k, f, s, ch, p.
 MORFOLOGIK_RULE_NL_NL | ch | Kijk naar de letter vóór -en in het hele werkwoord. Gebruik daarvoor 't kofschip. Daarin zitten de letters t, k, f, s, ch en p.
 MORFOLOGIK_RULE_NL_NL | ch | Medeklinkers: t, k, f, s, ch, p.
+MORFOLOGIK_RULE_NL_NL | cried | Let op spelling: baked, cried en stopped.
+MORFOLOGIK_RULE_NL_NL | cried | Soms verandert de spelling. Staat er een medeklinker voor een y? Dan wordt het ied. Zoals bij cry en cried.
+MORFOLOGIK_RULE_NL_NL | cried | Voorbeeld: cry wordt cried.
+MORFOLOGIK_RULE_NL_NL | cry | Soms verandert de spelling. Staat er een medeklinker voor een y? Dan wordt het ied. Zoals bij cry en cried.
+MORFOLOGIK_RULE_NL_NL | cry | Voorbeeld: cry wordt cried.
 MORFOLOGIK_RULE_NL_NL | cst | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
@@ -204,7 +241,9 @@ MORFOLOGIK_RULE_NL_NL | e-sportclub | Aantal leden van een e-sportclub: Jaar
 MORFOLOGIK_RULE_NL_NL | eenhedentrapje | Gebruik consequent het eenhedentrapje en laat leerlingen de eenheid bij elke tussenstap opschrijven.
 MORFOLOGIK_RULE_NL_NL | egg | An apple. An egg.
 MORFOLOGIK_RULE_NL_NL | egg | Begint een woord met een klinkerklank? Dan zet je er an voor. Dat spreekt veel makkelijker uit. Zoals bij an apple of an egg.
+MORFOLOGIK_RULE_NL_NL | egg | Begint het woord met de klank van een klinker? Dan zet je er an voor. Dat spreekt makkelijker. Luister: an apple, an egg.
 MORFOLOGIK_RULE_NL_NL | egg | Een veelgemaakte fout is altijd a zeggen. Apple en egg beginnen met de klank van een klinker. Dan wordt het an.
+MORFOLOGIK_RULE_NL_NL | egg | Een veelgemaakte fout is altijd a zeggen. Apple en egg beginnen met een klinkerklank. Dan wordt het an.
 MORFOLOGIK_RULE_NL_NL | egg | Een veelgemaakte fout is altijd a zeggen. Begint het woord met de klank van een klinker, zoals bij apple en egg? Dan wordt het an.
 MORFOLOGIK_RULE_NL_NL | egg | Voorbeelden: an apple, an egg.
 MORFOLOGIK_RULE_NL_NL | egg | a apple of a egg
@@ -213,6 +252,7 @@ MORFOLOGIK_RULE_NL_NL | egg | an apple · an egg
 MORFOLOGIK_RULE_NL_NL | eight | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | elephant | An elephant.
 MORFOLOGIK_RULE_NL_NL | elephant | Het goede antwoord is an elephant. Elephant begint met een klinkerklank. Daarom zeg je an.
+MORFOLOGIK_RULE_NL_NL | elephant | Juist, an elephant! Olifant begint met de klank van een klinker. Daarom zeg je an.
 MORFOLOGIK_RULE_NL_NL | elephant | Nu jij! Hoe zeg je een olifant in het Engels? Kies je a elephant of an elephant? Denk even na.
 MORFOLOGIK_RULE_NL_NL | ending | Kijk goed naar de ending van het werkwoord.
 MORFOLOGIK_RULE_NL_NL | erafsom | Bij een erafsom gaat er iets af. Streep weg wat eraf gaat. Tel wat er overblijft.
@@ -225,24 +265,48 @@ MORFOLOGIK_RULE_NL_NL | friend | He are my friend.
 MORFOLOGIK_RULE_NL_NL | friend | He is my friend.
 MORFOLOGIK_RULE_NL_NL | friend | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
+MORFOLOGIK_RULE_NL_NL | goes | Hoor je het? Bij hij, zij en het krijgt het Engelse werkwoord een s. Soms schrijf je e s, zoals bij goes.
+MORFOLOGIK_RULE_NL_NL | goes | Soms wordt het -es, zoals bij goes en watches.
+MORFOLOGIK_RULE_NL_NL | goodbye | Eerst zie je elkaar. Dan zeg je hello. Daarna ga je weg. Dan zeg je goodbye.
+MORFOLOGIK_RULE_NL_NL | goodbye | Ga je weg? Dan zeg je dag. In het Engels is dat goodbye!
+MORFOLOGIK_RULE_NL_NL | goodbye | Heel goed! Je gaat weg. Dan zeg je goodbye!
+MORFOLOGIK_RULE_NL_NL | goodbye | Je leert groeten en afscheid nemen in het Engels met hello en goodbye.
+MORFOLOGIK_RULE_NL_NL | goodbye | Je weet nu hoe je groet. hello is hallo. goodbye is dag. Onthoud dit goed!
+MORFOLOGIK_RULE_NL_NL | goodbye | Je zegt goodbye.
+MORFOLOGIK_RULE_NL_NL | goodbye | Let goed op. Ga je weg? Zeg dan niet hello. Zeg netjes goodbye.
 MORFOLOGIK_RULE_NL_NL | groeifactorᵗ | Elke stap hetzelfde erbij: lineair, N = begin + toename × t. Elke stap een vast percentage erbij of eraf: exponentieel, N = begin × groeifactorᵗ.
 MORFOLOGIK_RULE_NL_NL | groeifactorⁿ | Groeit iets elke periode met hetzelfde percentage, dan vermenigvuldig je elke periode met dezelfde groeifactor. Na n perioden: beginwaarde × groeifactorⁿ.
 MORFOLOGIK_RULE_NL_NL | gᵗ | In de formule N = b × gᵗ is b de beginwaarde (bij t = 0) en g de groeifactor per tijdseenheid. Reken eerst de macht uit, dan pas keer b.
 MORFOLOGIK_RULE_NL_NL | gⁿ | Wil je weten wanneer een bedrag een doel haalt, probeer dan met de groeifactor: begin × gⁿ. Verhoog n tot je over het doel heen gaat. Met de rekenmachine: telke
+MORFOLOGIK_RULE_NL_NL | hello | Als je iemand ziet, zeg je hallo. In het Engels klinkt dat zo: hello!
+MORFOLOGIK_RULE_NL_NL | hello | Eerst zie je elkaar. Dan zeg je hello. Daarna ga je weg. Dan zeg je goodbye.
+MORFOLOGIK_RULE_NL_NL | hello | Je komt binnen bij een Engelse juf. Wat zeg je dan? Je zegt: hello!
+MORFOLOGIK_RULE_NL_NL | hello | Je leert groeten en afscheid nemen in het Engels met hello en goodbye.
+MORFOLOGIK_RULE_NL_NL | hello | Je weet nu hoe je groet. hello is hallo. goodbye is dag. Onthoud dit goed!
+MORFOLOGIK_RULE_NL_NL | hello | Je zegt hello.
+MORFOLOGIK_RULE_NL_NL | hello | Let goed op. Ga je weg? Zeg dan niet hello. Zeg netjes goodbye.
+MORFOLOGIK_RULE_NL_NL | hello | Zie je een vriend op het plein? Ook dan zeg je hello!
 MORFOLOGIK_RULE_NL_NL | honingraat-tegel | Een honingraat-tegel heeft de vorm van een regelmatige zeshoek. Hoe groot is één hoek binnenin?
 MORFOLOGIK_RULE_NL_NL | hont | Hond of hont?
 MORFOLOGIK_RULE_NL_NL | hont | Let goed op. Schrijf nooit hont met een t. Maak het woord altijd langer.
+MORFOLOGIK_RULE_NL_NL | ied | Soms verandert de spelling. Staat er een medeklinker voor een y? Dan wordt het ied. Zoals bij cry en cried.
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | it | Alleen bij he, she en it komt er een s achter.
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it krijgt het werkwoord een s
 MORFOLOGIK_RULE_NL_NL | it | Bij he, she en it krijgt het werkwoord een s.
+MORFOLOGIK_RULE_NL_NL | it | Bij he, she, it of één persoon komt er een s achter.
+MORFOLOGIK_RULE_NL_NL | it | Bij he, she, it of één persoon of ding komt een s.
+MORFOLOGIK_RULE_NL_NL | it | Bovenaan zoek je wie het nu doet. Kun je het vervangen door he, she of it? Onderaan zet je dan een s.
+MORFOLOGIK_RULE_NL_NL | it | De regel van de s achter het werkwoord in de tegenwoordige tijd bij he, she, it en enkelvoud.
 MORFOLOGIK_RULE_NL_NL | it | De regel voor he, she en it
 MORFOLOGIK_RULE_NL_NL | it | Gebruik does bij he, she en it
 MORFOLOGIK_RULE_NL_NL | it | Gebruik does bij he, she en it.
 MORFOLOGIK_RULE_NL_NL | it | Goed gedaan! The dog is een dier, dus it. Daarom krijgt het werkwoord een s: runs.
+MORFOLOGIK_RULE_NL_NL | it | Goed gedaan! The dog kun je vervangen door it. In de tegenwoordige tijd krijgt het werkwoord dan een s: runs.
 MORFOLOGIK_RULE_NL_NL | it | Is het he, she of it?
+MORFOLOGIK_RULE_NL_NL | it | Kun je het vervangen door he, she of it?
 MORFOLOGIK_RULE_NL_NL | it | Vergeet de s niet bij he, she en it
 MORFOLOGIK_RULE_NL_NL | it | Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
@@ -323,7 +387,10 @@ MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 MORFOLOGIK_RULE_NL_NL | orange | I eat an orange.
 MORFOLOGIK_RULE_NL_NL | orange | Kijk naar deze zin. Hier staat an orange. Het woord orange begint met een klinkerklank. Daarom staat er an.
+MORFOLOGIK_RULE_NL_NL | played | Bij klinker + y blijft het gewoon: played.
+MORFOLOGIK_RULE_NL_NL | played | Bij veel werkwoorden zet je de letters e en d achter het werkwoord. Kijk naar play. Dat wordt played.
 MORFOLOGIK_RULE_NL_NL | played | Voorbeeld: play wordt played
+MORFOLOGIK_RULE_NL_NL | played | Voorbeeld: play wordt played.
 MORFOLOGIK_RULE_NL_NL | plays | he plays · she plays
 MORFOLOGIK_RULE_NL_NL | prefers-reduced-motion | (prefers-reduced-motion: reduce)
 MORFOLOGIK_RULE_NL_NL | procent- | Laat leerlingen bij elke procent- of verhoudingsvraag eerst opschrijven: "… van wat?" (het geheel = 100%).
@@ -333,15 +400,21 @@ MORFOLOGIK_RULE_NL_NL | reiz | Let goed op bij werkwoorden zoals leven en reizen
 MORFOLOGIK_RULE_NL_NL | reiz | leven min -en = lev. reizen min -en = reiz. Geen t, maar een d!
 MORFOLOGIK_RULE_NL_NL | rondstromende | Het rondstromende bloed is erg belangrijk. Het brengt zuurstof en voedingsstoffen naar alle delen van je lichaam.
 MORFOLOGIK_RULE_NL_NL | saw | see wordt saw
+MORFOLOGIK_RULE_NL_NL | saw | see wordt saw en buy wordt bought.
 MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Lars rekent de prijs zonder btw uit.
 MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Wat is de prijs zonder btw?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | see | see wordt saw
+MORFOLOGIK_RULE_NL_NL | see | see wordt saw en buy wordt bought.
 MORFOLOGIK_RULE_NL_NL | seven | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | she | Alleen bij he, she en it komt er een s achter.
 MORFOLOGIK_RULE_NL_NL | she | Bij he en she hoort is.
 MORFOLOGIK_RULE_NL_NL | she | Bij he, she en it krijgt het werkwoord een s
 MORFOLOGIK_RULE_NL_NL | she | Bij he, she en it krijgt het werkwoord een s.
+MORFOLOGIK_RULE_NL_NL | she | Bij he, she, it of één persoon komt er een s achter.
+MORFOLOGIK_RULE_NL_NL | she | Bij he, she, it of één persoon of ding komt een s.
+MORFOLOGIK_RULE_NL_NL | she | Bovenaan zoek je wie het nu doet. Kun je het vervangen door he, she of it? Onderaan zet je dan een s.
+MORFOLOGIK_RULE_NL_NL | she | De regel van de s achter het werkwoord in de tegenwoordige tijd bij he, she, it en enkelvoud.
 MORFOLOGIK_RULE_NL_NL | she | De regel voor he, she en it
 MORFOLOGIK_RULE_NL_NL | she | Gebruik does bij he, she en it
 MORFOLOGIK_RULE_NL_NL | she | Gebruik does bij he, she en it.
@@ -349,16 +422,21 @@ MORFOLOGIK_RULE_NL_NL | she | He en she
 MORFOLOGIK_RULE_NL_NL | she | Het goede antwoord is is. Bij she hoort altijd is. Are hoort bij you. En am hoort bij I.
 MORFOLOGIK_RULE_NL_NL | she | Is het he, she of it?
 MORFOLOGIK_RULE_NL_NL | she | Je leert de juiste vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
+MORFOLOGIK_RULE_NL_NL | she | Kun je het vervangen door he, she of it?
 MORFOLOGIK_RULE_NL_NL | she | Onthoud deze drie regels goed. Bij I gebruik je am. Bij you gebruik je are. En bij he of she gebruik je is.
 MORFOLOGIK_RULE_NL_NL | she | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
 MORFOLOGIK_RULE_NL_NL | she | Vergeet de s niet bij he, she en it
 MORFOLOGIK_RULE_NL_NL | she | Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.
 MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | stopped | Heeft een kort werkwoord één korte klinker en één medeklinker? Dan verdubbel je de laatste letter. Zoals stop en stopped.
+MORFOLOGIK_RULE_NL_NL | stopped | Let op spelling: baked, cried en stopped.
+MORFOLOGIK_RULE_NL_NL | stopped | stop wordt stopped.
 MORFOLOGIK_RULE_NL_NL | swims | Het juiste antwoord is swims. Mijn zusje is een zij, dus krijgt het werkwoord een s.
 MORFOLOGIK_RULE_NL_NL | the | My sister ... in the pool.
 MORFOLOGIK_RULE_NL_NL | the | The dog ... in the park.
 MORFOLOGIK_RULE_NL_NL | they | Bij I, you, we en they komt er geen s bij
+MORFOLOGIK_RULE_NL_NL | they | Bij I, you, we en they verandert het werkwoord niet.
 MORFOLOGIK_RULE_NL_NL | they | Gebruik do bij I, you, we en they
 MORFOLOGIK_RULE_NL_NL | they | Gebruik do bij I, you, we en they.
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four, five.
@@ -376,7 +454,10 @@ MORFOLOGIK_RULE_NL_NL | verhuiste | verhuiste (kijken naar ik verhuis)
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf niet visen met één s. Schrijf vissen met twee s'en.
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee dezelfde medeklinkers.
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee s'en.
+MORFOLOGIK_RULE_NL_NL | watches | Soms wordt het -es, zoals bij goes en watches.
+MORFOLOGIK_RULE_NL_NL | yesterday | Today en yesterday
 MORFOLOGIK_RULE_NL_NL | you | Bij I, you, we en they komt er geen s bij
+MORFOLOGIK_RULE_NL_NL | you | Bij I, you, we en they verandert het werkwoord niet.
 MORFOLOGIK_RULE_NL_NL | you | Bij you hoort are.
 MORFOLOGIK_RULE_NL_NL | you | Do you like pizza?
 MORFOLOGIK_RULE_NL_NL | you | Do you play …?
@@ -450,6 +531,7 @@ NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ | paard en wagen. | Een postkoets! Vroeger red
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | De twee betekent twee eenheden: twee.
 NL_SIMPLE_REPLACE_TWEE_EENHEDEN | twee eenheden | Tweeënvijftig! Vijf tientallen en twee eenheden.
+NL_SIMPLE_REPLACE_WANT_GEEFT | want geeft | Kijk naar nog een signaalwoord. Luuk bleef thuis, want hij was ziek. Het woord want geeft hier een reden aan.
 NL_SIMPLE_REPLACE_WORDT_JIJ | wordt jij | Word jij of wordt jij?
 NL_SIMPLE_REPLACE__U | 4u | Voor een schaatsbaan geldt K = 4u + 10 (K in euro, u in uur). Iemand betaalt € 26,-. Hoeveel uur was dat?
 NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u in uur). Iemand betaalt € 10,-. Hoeveel uur was dat?
@@ -458,11 +540,13 @@ NL_SIMPLE_REPLACE___DE | + de | speel + de = speelde
 STAM_DING | zet dingen | Een tijdlijn zet dingen op volgorde
 STAM_DING | zet dingen | Onthoud dit goed. Een tijdlijn zet dingen op volgorde. Links is vroeger. Rechts is later.
 STAM_DING | zonder ding | Jou gebruik je zonder ding erachter. Ik zie jou. Dit cadeau is voor jou.
+STAM_ZONDER_IK | Achter walk | Goed gekozen! Het is: Yesterday I walked to school. Achter walk komt e en d.
 STAM_ZONDER_IK | ik-vorm speel | ik-vorm speel + de = speelde
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 STAM_ZONDER_IK | stam speel | De stam speel eindigt op l. Dat zit niet in 't kofschip.
 STAM_ZONDER_IK | stam speel | Kijk nu naar spelen. Haal e-n eraf: de stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.
+STAM_ZONDER_IK | stam speel | Neem nu het werkwoord spelen. De stam speel eindigt op een l. Die zit er niet in. Dus gespeeld, met een d.
 STAM_ZONDER_IK | werkwoord walk | Yesterday I walked to school! Het werkwoord walk is regelmatig. Je zet er dus de letters e en d achter.
 T | t | Aan het eind hoor je een t
 T | t | Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
@@ -493,8 +577,10 @@ T | t | Eindigt de stam al op een t? Dan komt er geen tweede t bij. Kijk naar zi
 T | t | Eindigt het op d of t?
 T | t | Eindigt het op een t of een d? Gebruik 't kofschip.
 T | t | Eindigt het op een t of een d? Gebruik weer 't kofschip.
+T | t | Eindigt het op een t of een d? Gebruik weer 't kofschip. Kijk naar de letters bovenaan tot onderaan.
 T | t | Gebruik de medeklinkers van 't kofschip: t, k, f, s, ch, p.
 T | t | Gefietst, met een t! Fietsen min e-n is fiets. De s zit in 't kofschip.
+T | t | Gepraat, met een t! De stam van praten eindigt op een t. Die letter zit in 't kofschip.
 T | t | Het aantal bacteriën is B = 50 × 1,2t, met t in uren. Hoeveel bacteriën zijn er na 4 uur? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 200 × 2t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
 T | t | Het aantal views van een filmpje is V = 500 × 1,5t, met t in dagen. Hoeveel views zijn het na 4 dagen? Rond af op een heel getal.
@@ -519,6 +605,7 @@ T | t | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je ee
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Daarom schrijf je twee t's.
 T | t | In kat hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 T | t | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
+T | t | Je leert hoe je het voltooid deelwoord op een d of t schrijft met behulp van 't kofschip.
 T | t | Je leert hoe je het voltooid deelwoord van zwakke werkwoorden op een d of een t schrijft met behulp van 't kofschip.
 T | t | Je wijsvingers doen er twee: links de r en de t, rechts de u en de y.
 T | t | Jij achter het werkwoord geeft geen t
@@ -536,6 +623,7 @@ T | t | Nu jij! Een hoed. Schrijf je hoed met een d of t? Maak het woord langer.
 T | t | Nu jij! Ik heb naar school puntje puntje puntje. Het werkwoord is fietsen. Eindigt het op een t of een d? Denk even na.
 T | t | Nu jij! Ik heb veel ... Het werkwoord is leren. Eindigt het op een t of een d?
 T | t | Nu jij! Ik heb veel geleerd. Het werkwoord is leren. Eindigt het op een t of een d? Denk even na.
+T | t | Nu jij! Ik heb veel puntje puntje puntje. Het werkwoord is praten. Eindigt het op een t of een d? Denk even na.
 T | t | Nu jij! Is het hoed met d of t? Maak het woord langer. Denk even na.
 T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). Laat leerlingen eerst schatten hoe groot de uitkomst wordt.
 T | t | Onthoud de regel goed. Hoor je een t? Maak het woord dan langer. Je hoort dan vanzelf de letter.
@@ -558,6 +646,7 @@ T | t | Vier hokjes! In ster hoor je vier klanken. Je hoort: s, t, e, r.
 T | t | Word jij: staat jij erachter, dan geen t
 T | t | Word! Jij staat achter het werkwoord. Dan komt er geen t bij.
 T | t | Zet een t achter de stam.
+T | t | Zit de letter in 't kofschip? Kies een t
 T | t | Zit die letter in 't kofschip? Wel: t, niet: d
 T | t | Zo hoor je meteen of het een d of een t moet zijn.
 T | t | d of t aan het eind
@@ -581,31 +670,38 @@ T2 | 't | Dit moet je goed onthouden. Haal -en van het hele werkwoord af. Zit di
 T2 | 't | Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de.
 T2 | 't | Eindigt het op een t of een d? Gebruik 't kofschip.
 T2 | 't | Eindigt het op een t of een d? Gebruik weer 't kofschip.
+T2 | 't | Eindigt het op een t of een d? Gebruik weer 't kofschip. Kijk naar de letters bovenaan tot onderaan.
 T2 | 't | Fietste! Bij fietsen haal je e n eraf: je houdt fiets over. De s zit in 't kofschip, dus schrijf je fietste.
 T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip, dus schrijf je te.
 T2 | 't | Fietste! De stam fiets eindigt op een s. Die zit in 't kofschip.
 T2 | 't | Fietste! Haal -en van fietsen af. De s zit in 't kofschip.
 T2 | 't | Fietste! Haal -en van fietsen af: je houdt de s over. De letter s zit in 't kofschip.
+T2 | 't | Gebruik 't kofschip
 T2 | 't | Gebruik de medeklinkers van 't kofschip: t, k, f, s, ch, p.
 T2 | 't | Gefietst, met een t! Fietsen min e-n is fiets. De s zit in 't kofschip.
 T2 | 't | Geleerd schrijf je met een d. De stam leer eindigt op een r, en die zit niet in 't kofschip.
 T2 | 't | Geleerd, met een d! De stam leer eindigt op een r. Die zit niet in 't kofschip.
+T2 | 't | Gepraat, met een t! De stam van praten eindigt op een t. Die letter zit in 't kofschip.
 T2 | 't | Haal bij spelen -en weg. Je kijkt naar de l. De l zit niet in 't kofschip. Dan schrijf je de of den: speelde.
 T2 | 't | Haal bij werken -en weg. Je kijkt naar de k. De k zit in 't kofschip. Dan schrijf je te of ten: werkte.
 T2 | 't | Haal de letters e n van het hele werkwoord af. Gebruik daarna het woord 't kofschip.
 T2 | 't | Hier zie je een voorbeeld met leren. Haal er e-n vanaf: leer. De stam leer eindigt op een r. Die zit niet in 't kofschip. Geleerd schrijf je met een d.
+T2 | 't | Je leert hoe je het voltooid deelwoord op een d of t schrijft met behulp van 't kofschip.
 T2 | 't | Je leert hoe je het voltooid deelwoord van zwakke werkwoorden op een d of een t schrijft met behulp van 't kofschip.
 T2 | 't | Je weet nu hoe je de verleden tijd schrijft met behulp van 't kofschip.
 T2 | 't | Kijk naar de laatste letter van de stam. Gebruik daarvoor het woord 't kofschip.
 T2 | 't | Kijk naar de letter vóór -en in het hele werkwoord. Gebruik daarvoor 't kofschip. Daarin zitten de letters t, k, f, s, ch en p.
+T2 | 't | Kijk naar de medeklinkers in 't kofschip.
 T2 | 't | Kijk naar het werkwoord spelen. Haal -en eraf: spel. De l zit niet in 't kofschip. Schrijf de ik-vorm speel plus de: speelde.
 T2 | 't | Kijk naar het werkwoord werken. Haal -en eraf: werk. De letter k zit in 't kofschip. Schrijf de ik-vorm werk plus te: werkte.
 T2 | 't | Kijk naar het werkwoord werken. Haal er e-n vanaf. Dan houd je werk over. De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.
 T2 | 't | Kijk nog eens naar praten en horen. Haal bij praten e n eraf. Je ziet een t. Die zit in 't kofschip. Dus praatte. Bij horen houd je een r over. Die zit er niet 
 T2 | 't | Kijk of deze letter in 't kofschip zit
+T2 | 't | Kijk ook naar het werkwoord leren. De stam leer eindigt op een r. Die letter zit niet in 't kofschip. Daarom schrijf je geleerd met een d aan het eind.
 T2 | 't | Leer het voltooid deelwoord goed schrijven met 't kofschip.
 T2 | 't | Let goed op bij werkwoorden zoals leven en reizen. Haal e-n van het hele werkwoord af. Dan krijg je lev en reiz. De v en z zitten niet in 't kofschip. Dus gelee
 T2 | 't | Let op bij verhuizen. Vóór -en staat een z. De z zit niet in 't kofschip. Je schrijft dus verhuisde.
+T2 | 't | Neem het werkwoord werken. De stam werk eindigt op een k. Die zit in 't kofschip. Dus gewerkt, met een t.
 T2 | 't | Neem spelen. Zonder e n houd je spel over. De laatste letter is een l. Die zit niet in 't kofschip. Dan schrijf je de: speelde.
 T2 | 't | Neem werken. Zonder e n houd je werk over. De laatste letter is een k. Die zit in 't kofschip. Dan schrijf je te: werkte.
 T2 | 't | Niet in 't kofschip: de
@@ -615,6 +711,7 @@ T2 | 't | Stappen met 't kofschip
 T2 | 't | Verleden tijd met 't kofschip
 T2 | 't | Wel in 't kofschip: te
 T2 | 't | Zit de laatste letter in 't kofschip?
+T2 | 't | Zit de letter in 't kofschip? Kies een t
 T2 | 't | Zit de letter in 't kofschip? Schrijf te of ten
 T2 | 't | Zit de medeklinker in 't kofschip? Dan schrijf je te.
 T2 | 't | Zit de medeklinker niet in 't kofschip? Dan schrijf je de.
@@ -623,8 +720,11 @@ T2 | 't | Zit deze letter in 't kofschip?
 T2 | 't | Zit die letter in 't kofschip? Kies te of de
 T2 | 't | Zit die letter in 't kofschip? Schrijf te
 T2 | 't | Zit die letter in 't kofschip? Wel: t, niet: d
+T2 | 't | leer eindigt op r. Die zit niet in 't kofschip: geleerd.
 T2 | 't | leren min -en = leer. De r zit niet in 't kofschip. Dus: geleerd met een d.
+T2 | 't | speel eindigt op l. Die zit niet in 't kofschip: gespeeld.
 T2 | 't | spelen min -en = speel. De l zit niet in 't kofschip. Dus: gespeeld met een d.
+T2 | 't | werk eindigt op k. Die zit in 't kofschip: gewerkt.
 T2 | 't | werken min -en = werk. De k zit in 't kofschip. Dus: gewerkt met een t.
 U | U | Meteen stoppen en geld terug (herroepen, kan tot en met 3) 3 U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan dir
 VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke denkfout heb je dan gemaakt?
