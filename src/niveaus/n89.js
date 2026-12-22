@@ -21,7 +21,7 @@ L({id:'G05.klopthet',niv:5,dom:'G',sub:'bewerkingen',naam:'Klopt deze aanpak? Re
   uitleg:'Bij handig rekenen maak je een getal rond. Kijk daarna goed: moet je iets terugdoen? Plus wordt dan min, of min wordt plus.',
   gen(r){ const k=r.int(1,3); return {t:r.int(0,AANPAK.length-1),k,a:r.pick([100,200,300])-k,b:r.int(421,880),c:r.int(13,48),juist:r.ja()} },
   vraag:v=>{ const p=AANPAK[v.t](v); return `Lisa rekent ${p.som} uit als ${v.juist?p.goed:p.fout}. Klopt dat?` },
-  opties:v=>{ const p=AANPAK[v.t](v); return v.juist?[['Ja, dat klopt',true],['Nee, het moet andersom: plus en min wisselen',false,`Lisa deed het goed. Reken het maar na: ${p.som} is ${p.uit}.`],['Nee, je mag een getal nooit veranderen',false,'Je mag een getal veranderen, als je het daarna weer goedmaakt.']]
+  opties:v=>{ const p=AANPAK[v.t](v); return v.juist?[['Ja, dat klopt',true],['Nee, ze maakt het niet goed terug',false,`Lisa deed het goed. Reken het maar na: ${p.som} is ${p.uit}.`],['Nee, je mag een getal nooit veranderen',false,'Je mag een getal veranderen, als je het daarna weer goedmaakt.']]
     :[['Nee, ze maakt het niet goed terug',true],['Ja, dat klopt',false,p.why],['Nee, je mag een getal nooit veranderen',false,'Je mag een getal veranderen, als je het daarna weer goedmaakt. Hier gaat het terugdoen fout.']] },
   anders:v=>'Reken beide sommen echt uit. Komt er hetzelfde uit? Dan klopt de aanpak.'
 });
@@ -39,7 +39,7 @@ L({id:'B07.terugrekenen',niv:7,dom:'B',sub:'formules',naam:'Terugrekenen: ik den
   vraag:v=>`Ik denk aan een getal. Ik doe het keer ${v.a} en dan plus ${v.b}. Ik krijg ${v.u}. Aan welk getal dacht ik?`,
   antw:v=>v.x,
   stappen:v=>[st(`Laatste stap terug: ${v.u} − ${v.b} = ${v.u-v.b}`,v.u-v.b),st(`Dan: ${v.u-v.b} : ${v.a} = ${v.x}`,v.x),st(`Controle: ${v.x} × ${v.a} + ${v.b} = ${v.u}`)],
-  fouten:v=>zonderGelijk(v.x,[[rondaf(v.u/v.a-v.b,2),'Je begon bij de eerste stap. Reken terug vanaf de laatste stap.'],[rondaf((v.u+v.b)/v.a,2),'Plus terugdoen is min, niet plus.'],[v.u-v.b,`Je vergat de laatste stap terug: nog delen door ${v.a}.`],[rondaf(v.u/v.a,2),`Je vergat eerst ${v.b} eraf te halen.`]]),
+  fouten:v=>zonderGelijk(v.x,[[rondaf(v.u/v.a-v.b,2),'Je begon bij de eerste stap. Reken terug vanaf de laatste stap.'],[rondaf((v.u+v.b)/v.a,2),'Plus terugdoen is min, niet plus.'],[v.u-v.b,`Je vergat de laatste stap terug: nog delen door ${v.a}.`],[rondaf(v.u/v.a,2),`Je vergat eerst ${v.b} eraf te halen.`],[(v.u-v.b)*v.a,`Keer terugdoen is delen, niet keer.`],[v.x+v.b,`Je telde ${v.b} op bij het antwoord. Controleer door het in te vullen.`]]),
   anders:v=>`Schrijf de pijlen op: ? → × ${v.a} → + ${v.b} → ${v.u}. Loop de pijlen terug: − ${v.b}, dan : ${v.a}.`
 });
 L({id:'B07.bordjes',niv:7,dom:'B',sub:'formules',naam:'Vergelijking oplossen met de bordjesmethode',verwar:['B07.terugrekenen'],
@@ -48,7 +48,7 @@ L({id:'B07.bordjes',niv:7,dom:'B',sub:'formules',naam:'Vergelijking oplossen met
   vraag:v=>`Los op: ${v.a}x + ${v.b} = ${v.u}. Hoeveel is x?`,
   antw:v=>v.x,
   stappen:v=>[st(`Dek ${v.a}x af: wat + ${v.b} = ${v.u}? Dus ${v.a}x = ${v.u-v.b}`,v.u-v.b),st(`${v.a} × wat = ${v.u-v.b}? Dus x = ${v.x}`,v.x),st(`Controle: ${v.a} × ${v.x} + ${v.b} = ${v.u}`)],
-  fouten:v=>zonderGelijk(v.x,[[v.u-v.b,`Dat is ${v.a}x. Deel nog door ${v.a}.`],[rondaf((v.u+v.b)/v.a,2),`Je telde ${v.b} erbij. Het moet eraf.`],[rondaf(v.u/v.a-v.b,2),`Je deelde eerst. Haal eerst ${v.b} eraf.`],[v.u-v.b-v.a,`Je haalde ${v.a} eraf. ${v.a}x betekent ${v.a} keer x: delen.`]]),
+  fouten:v=>zonderGelijk(v.x,[[v.u-v.b,`Dat is ${v.a}x. Deel nog door ${v.a}.`],[rondaf((v.u+v.b)/v.a,2),`Je telde ${v.b} erbij. Het moet eraf.`],[rondaf(v.u/v.a-v.b,2),`Je deelde eerst. Haal eerst ${v.b} eraf.`],[v.u-v.b-v.a,`Je haalde ${v.a} eraf. ${v.a}x betekent ${v.a} keer x: delen.`],[(v.u-v.b)*v.a,`Je deed keer ${v.a}. Terug van keer is delen.`],[v.x+v.b,`Vul in: ${v.a} × ${v.x+v.b} + ${v.b} is niet ${v.u}.`]]),
   anders:v=>`Probeer getallen: x = 1 geeft ${v.a+v.b}, x = 2 geeft ${2*v.a+v.b}. Ga door tot je ${v.u} krijgt.`
 });
 L({id:'B07.balans',niv:7,dom:'B',sub:'formules',naam:'Vergelijking met een balans',verwar:['B07.bordjes'],
@@ -58,7 +58,7 @@ L({id:'B07.balans',niv:7,dom:'B',sub:'formules',naam:'Vergelijking met een balan
   fig:v=>balans89(v.a,v.b,v.u),
   antw:v=>v.x, eenheid:'blokjes',
   stappen:v=>[st(`Haal links en rechts ${v.b} ${v.b===1?'blokje':'blokjes'} weg: ${v.a} zakjes = ${v.u-v.b}`,v.u-v.b),st(`Eén zakje: ${v.u-v.b} : ${v.a} = ${v.x}`,v.x)],
-  fouten:v=>zonderGelijk(v.x,[[v.u-v.b,`Dat zit in de ${v.a} zakjes samen. Deel nog door ${v.a}.`],[rondaf(v.u/v.a,2),'Haal eerst de losse blokjes weg.'],[rondaf((v.u+v.b)/v.a,2),'Je legde blokjes erbij. Haal ze links en rechts weg.'],[v.u-v.b-v.a,`Je haalde ${v.a} blokjes weg. Er zijn ${v.a} zakjes: delen.`]]),
+  fouten:v=>zonderGelijk(v.x,[[v.u-v.b,`Dat zit in de ${v.a} zakjes samen. Deel nog door ${v.a}.`],[rondaf(v.u/v.a,2),'Haal eerst de losse blokjes weg.'],[rondaf((v.u+v.b)/v.a,2),'Je legde blokjes erbij. Haal ze links en rechts weg.'],[v.u-v.b-v.a,`Je haalde ${v.a} blokjes weg. Er zijn ${v.a} zakjes: delen.`],[v.x+v.b,'Je telde de losse blokjes bij één zakje. Die liggen los op de balans.'],[v.u,'Dat is alles rechts samen. Haal eerst de losse blokjes weg en deel dan.']]),
   anders:v=>`Stel je voor dat je ${v.b} blokjes van elke kant pakt. Wat ligt er dan nog? Verdeel dat over de ${v.a} zakjes.`
 });
 L({id:'B08.tweekanten',niv:8,dom:'B',sub:'formules',naam:'Vergelijking met x aan twee kanten',verwar:['B07.balans'],
@@ -79,11 +79,11 @@ L({id:'B08.invullen',niv:8,dom:'B',sub:'formules',naam:'Een oplossing controlere
 });
 L({id:'B08.ongelijkheid',niv:8,dom:'B',sub:'formules',naam:'Hoeveel kan het hooguit? Een ongelijkheid in een context',ctx:true,verwar:['B8.breakeven'],
   uitleg:'Schrijf op wat er mag: vast bedrag + prijs per stuk × aantal ≤ budget. Los op alsof het = is en rond dan naar beneden af.',
-  gen(r){ const v=r.int(2,5),p=r.pick([2,3,4,5]),b=r.int(20,45); return {v,p,b,c:r.pick([['Een taxi','kilometer'],['Een fietsverhuur','uur'],['Een bowlingbaan','spelletje']])} },
-  vraag:v=>`${v.c[0]} kost € ${v.v} plus € ${v.p} per ${v.c[1]}. Je hebt € ${v.b}. Hoeveel ${v.c[1]==='kilometer'?'kilometer':v.c[1]==='uur'?'uur':'spelletjes'} kun je hooguit betalen?`,
+  gen(r){ let v,p,b; do{ v=r.int(2,5);p=r.pick([2,3,4,5]);b=r.int(20,45) }while((b-v)%p===0); return {v,p,b,c:r.pick([['Een bowlingbaan','€ VAST huur voor de schoenen','spelletje','spelletjes'],['De kermis','€ VAST entree','ritje','ritjes'],['Een fietsverhuur','€ VAST voor het slot','hele dag','hele dagen']])} },
+  vraag:v=>`${v.c[0]} kost ${v.c[1].replace('VAST',v.v)}, plus € ${v.p} per ${v.c[2]}. Je hebt € ${v.b}. Hoeveel ${v.c[3]} kun je hooguit betalen?`,
   antw:v=>Math.floor((v.b-v.v)/v.p),
   stappen:v=>[st(`${v.v} + ${v.p} × aantal ≤ ${v.b}`),st(`${v.p} × aantal ≤ ${v.b} − ${v.v} = ${v.b-v.v}`,v.b-v.v),st(`Aantal ≤ ${v.b-v.v} : ${v.p} = ${nl(rondaf((v.b-v.v)/v.p,2))}, dus hooguit ${Math.floor((v.b-v.v)/v.p)}`,Math.floor((v.b-v.v)/v.p))],
-  fouten:v=>{ const g=Math.floor((v.b-v.v)/v.p); return zonderGelijk(g,[[Math.floor(v.b/v.p),`Je vergat het vaste bedrag van € ${v.v}.`],[Math.ceil((v.b-v.v)/v.p),'Je rondde naar boven af. Dan kom je geld tekort.'],[Math.floor((v.b+v.v)/v.p),'Het vaste bedrag gaat eraf, niet erbij.'],[v.b-v.v,`Dat is het geld dat overblijft. Deel nog door ${v.p}.`]]) },
+  fouten:v=>{ const g=Math.floor((v.b-v.v)/v.p); return zonderGelijk(g,[[Math.floor(v.b/v.p),`Je vergat het vaste bedrag van € ${v.v}.`],[Math.ceil((v.b-v.v)/v.p),'Je rondde naar boven af. Dan kom je geld tekort.'],[Math.floor((v.b+v.v)/v.p),'Het vaste bedrag gaat eraf, niet erbij.'],[v.b-v.v,`Dat is het geld dat overblijft. Deel nog door ${v.p}.`],...(Math.floor(v.b/v.p)-v.v>0?[[Math.floor(v.b/v.p)-v.v,'Je haalde het vaste bedrag van het aantal af. Haal het eerst van je geld af.']]:[]),[Math.floor((v.b-v.v)/v.p)*v.p,`Dat is wat de ${v.c[3]} samen kosten. De vraag is hoeveel ${v.c[3]} het zijn.`]]) },
   anders:v=>`Haal eerst € ${v.v} van je € ${v.b} af. Hoe vaak past € ${v.p} in wat over is?`
 });
 LDS.slice(NIEUW_AANPAK_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,23,5) });

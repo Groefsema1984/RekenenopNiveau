@@ -42,14 +42,14 @@ L({id:'M04.route',niv:4,dom:'M',sub:'meetkunde',naam:'Een route volgen in een ro
   opties:v=>[[cap91(v.items[0].vorm),true],[cap91(v.items[1].vorm),false,`Je verwisselde de stappen. Eerst ${v.a} naar rechts, dan ${v.b} omhoog.`],[cap91(v.items[2].vorm),false,'Je ging omlaag. Omhoog is naar boven.'],[cap91(v.items[3].vorm),false,`Je ging alleen naar rechts. Ga daarna nog ${v.b} omhoog.`]],
   anders:v=>`Zet je vinger op S. Tel ${v.a} hokjes naar rechts. Tel dan ${v.b} hokjes naar boven.`
 });
-L({id:'M04.spiegel',niv:4,dom:'M',sub:'meetkunde',naam:'Spiegelen in een rooster',verwar:['M03.symmetrie'],
-  uitleg:'Het spiegelbeeld staat even ver van de spiegellijn, maar aan de andere kant. Tel de hokjes tot de lijn.',
+L({id:'M04.spiegel',niv:4,dom:'M',sub:'meetkunde',maxAntw:v=>2*v.m,naam:'Spiegelen in een rooster',verwar:['M03.symmetrie'],
+  uitleg:'Het spiegelbeeld staat even ver van de lijn, aan de andere kant. Tel de hokjes tot de lijn.',
   gen(r){ const m=r.int(4,6), c=r.int(Math.max(1,m-3),m-1), y=r.int(1,4); return {m,c,y,vorm:r.pick(VORM91)} },
   vraag:v=>`De stippellijn is een spiegel. In welke kolom komt het spiegelbeeld van ${lw91(v.vorm)}?`,
   fig:v=>rooster91(10,4,[{x:v.c,y:v.y,vorm:v.vorm}],{spiegel:v.m}),
   antw:v=>2*v.m+1-v.c, eenheid:'',
   stappen:v=>[st(`Van kolom ${v.c} tot de spiegel: ${v.m-v.c+1} hokjes`,v.m-v.c+1),st(`Aan de andere kant ${v.m-v.c+1} hokjes: kolom ${2*v.m+1-v.c}`,2*v.m+1-v.c)],
-  fouten:v=>zonderGelijk(2*v.m+1-v.c,[[2*v.m-v.c,'Je telde één hokje te weinig. Tel elk hokje tot de spiegel mee.'],[2*v.m+2-v.c,'Je telde één hokje te veel. Het spiegelbeeld staat even ver van de lijn.'],[v.m+1,'Je zette de vorm direct naast de spiegel. Hij staat even ver weg als het origineel.'],[v.c+v.m,`Je schoof de vorm ${v.m} hokjes op. Bij spiegelen tel je vanaf de lijn.`]]),
+  fouten:v=>zonderGelijk(2*v.m+1-v.c,[[2*v.m-v.c,'Je telde één hokje te weinig. Tel elk hokje tot de spiegel mee.'],[2*v.m+2-v.c,'Je telde één hokje te veel. Het spiegelbeeld staat even ver van de lijn.'],[v.m+1,'Je zette de vorm direct naast de spiegel. Hij staat even ver weg als het origineel.'],[v.c+v.m,`Je schoof de vorm ${v.m} hokjes op. Bij spiegelen tel je vanaf de lijn.`],[v.c,'Dat is de kolom van de vorm zelf. Zoek het spiegelbeeld aan de andere kant.'],[2*v.m,'Dat is de laatste kolom. Tel even ver van de lijn als de vorm.']]),
   anders:v=>`Tel hoeveel hokjes ${lw91(v.vorm)} van de stippellijn af staat. Tel daarna even veel hokjes aan de andere kant.`
 });
 // bouwsel: plattegrond met het aantal blokjes per toren; voorkant onderaan
@@ -64,10 +64,10 @@ L({id:'M05.bouwsel',niv:5,dom:'M',sub:'meetkunde',naam:'Blokjes tellen met een p
   fig:v=>bouwsel91(v.h,false),
   antw:v=>v.h.flat().reduce((a,b)=>a+b,0), eenheid:'blokjes',
   stappen:v=>[st(`Achter: ${v.h[0].filter(Boolean).join(' + ')} = ${v.h[0].reduce((a,b)=>a+b,0)}`,v.h[0].reduce((a,b)=>a+b,0)),st(`Voor: ${v.h[1].filter(Boolean).join(' + ')} = ${v.h[1].reduce((a,b)=>a+b,0)}`,v.h[1].reduce((a,b)=>a+b,0)),st(`Samen: ${v.h.flat().reduce((a,b)=>a+b,0)}`,v.h.flat().reduce((a,b)=>a+b,0))],
-  fouten:v=>{ const n=v.h.flat().filter(Boolean).length, m=Math.max(...v.h.flat()); return zonderGelijk(v.h.flat().reduce((a,b)=>a+b,0),[[n,'Dat is het aantal torens. Het getal zegt hoeveel blokjes er op elkaar staan.'],[m,'Dat is de hoogste toren. Tel alle torens op.'],[n*m,'Niet elke toren is even hoog. Tel de getallen op.']]) },
+  fouten:v=>{ const n=v.h.flat().filter(Boolean).length, m=Math.max(...v.h.flat()); return zonderGelijk(v.h.flat().reduce((a,b)=>a+b,0),[[n,'Dat is het aantal torens. Het getal zegt hoeveel blokjes er op elkaar staan.'],[m,'Dat is de hoogste toren. Tel alle torens op.'],[v.h.flat().reduce((a,b)=>a+b,0)-v.h[0].reduce((a,b)=>a+b,0),'Dat is alleen de voorste rij. Tel de achterste rij ook mee.'],[v.h.flat().reduce((a,b)=>a+b,0)-v.h[1].reduce((a,b)=>a+b,0),'Dat is alleen de achterste rij. Tel de voorste rij ook mee.'],[n*m,'Niet elke toren is even hoog. Tel de getallen op.']]) },
   anders:v=>'Elk getal is een toren van blokjes. Tel de torens één voor één bij elkaar op.'
 });
-const rijTekst91 = a => a.join(' – ');
+const rijTekst91 = a => a.slice(0,-1).join(', ')+' en '+a[a.length-1];
 L({id:'M05.vooraanzicht',niv:5,dom:'M',sub:'meetkunde',naam:'Vooraanzicht van een bouwsel',verwar:['M05.bouwsel'],
   uitleg:'Van voren zie je per kolom alleen de hoogste toren. Torens erachter die lager zijn, zie je niet.',
   gen(r){ let h,o; do{ h=[0,1].map(()=>[0,1,2].map(()=>r.int(1,4)));
@@ -83,7 +83,7 @@ const bouwplaat91 = v => { const s=46,L=12,T=12; let g=''; const vak=(x,y,n,k)=>
   for(let x=0;x<4;x++) g+=vak(x,1,v.n[x],v.n[x]===v.x?'a':'leeg'); g+=vak(v.i,0,v.n[4],v.n[4]===v.x?'a':'leeg')+vak(v.j,2,v.n[5],v.n[5]===v.x?'a':'leeg');
   return FIG.wrap(g,L*2+4*s,T*2+3*s,'style="max-width:300px"') };
 L({id:'M06.bouwplaat',niv:6,dom:'M',sub:'meetkunde',naam:'Bouwplaat van een kubus: wat komt tegenover elkaar?',verwar:['M05.vooraanzicht'],
-  uitleg:'In een rij van vier vlakken komen het eerste en het derde vlak tegenover elkaar, en het tweede en het vierde. Het vlak erboven komt tegenover het vlak eronder.',
+  uitleg:'In een rij van vier komen vlak 1 en 3 tegenover elkaar. Vlak 2 en 4 ook. Het vlak erboven komt tegenover het vlak eronder.',
   gen(r){ const n=r.shuffle([1,2,3,4,5,6]); const i=r.int(0,3), j=r.int(0,3); const x=r.pick(n); return {n,i,j,x} },
   vraag:v=>`Je vouwt deze bouwplaat tot een kubus. Welk getal komt tegenover ${v.x}?`,
   fig:v=>bouwplaat91(v),
@@ -94,11 +94,11 @@ L({id:'M06.bouwplaat',niv:6,dom:'M',sub:'meetkunde',naam:'Bouwplaat van een kubu
 const PUNT91 = ['P','Q','R','S'];
 L({id:'M06.coordinaten',niv:6,dom:'M',sub:'meetkunde',naam:'Coördinaten aflezen: eerst opzij, dan omhoog',verwar:['M03.rooster'],
   uitleg:'Bij een punt (4, 2) ga je eerst 4 naar rechts en dan 2 omhoog. Het eerste getal is opzij, het tweede is omhoog.',
-  gen(r){ let a,b; do{ a=r.int(1,7); b=r.int(1,7) }while(a===b||Math.abs(a-b)<2); const pl=[[a,b],[b,a],[a,Math.min(7,b+1)===b?b-1:b+1],[a+1>7?a-1:a+1,b]]; const lab=r.shuffle(PUNT91.slice()); return {a,b,pl,lab} },
+  gen(r){ let a,b; do{ a=r.int(1,7); b=r.int(1,7) }while(a===b||Math.abs(a-b)<2); const pl=[[a,b],[b,a],[a,b+2>7?b-2:b+2],[a+2>7?a-2:a+2,b]]; const lab=r.shuffle(PUNT91.slice()); return {a,b,pl,lab} },
   vraag:v=>`Welk punt ligt op (${v.a}, ${v.b})?`,
   fig:v=>{ const s=34,L=30,T=12,N=8; let g=''; for(let i=0;i<=N;i++){ g+=`<line x1="${L+i*s}" y1="${T}" x2="${L+i*s}" y2="${T+N*s}" class="rast"/><line x1="${L}" y1="${T+i*s}" x2="${L+N*s}" y2="${T+i*s}" class="rast"/>`+FIG.t(L+i*s,T+N*s+20,String(i),{fs:13,c:'zacht'})+(i?FIG.t(L-12,T+(N-i)*s+5,String(i),{fs:13,c:'zacht'}):'') }
     g+=`<line x1="${L}" y1="${T+N*s}" x2="${L+N*s}" y2="${T+N*s}" class="ax"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T+N*s}" class="ax"/>`;
-    v.pl.forEach(([x,y],n)=>{ g+=`<circle cx="${L+x*s}" cy="${T+(N-y)*s}" r="6" fill="var(--acc)"/>`+FIG.t(L+x*s+13,T+(N-y)*s-8,v.lab[n],{fs:16,a:'start'}) }); return FIG.wrap(g,L+N*s+30,T+N*s+30) },
+    v.pl.forEach(([x,y],n)=>{ g+=`<circle cx="${L+x*s}" cy="${T+(N-y)*s}" r="6" fill="var(--acc)"/>`+FIG.t(L+x*s,T+(N-y)*s-12,v.lab[n],{fs:16}) }); return FIG.wrap(g,L+N*s+30,T+N*s+30) },
   opties:v=>[[v.lab[0],true],[v.lab[1],false,`Je verwisselde de getallen. Ga eerst ${v.a} naar rechts, dan ${v.b} omhoog.`],[v.lab[2],false,'Tel de hokjes omhoog nog eens precies.'],[v.lab[3],false,'Tel de hokjes opzij nog eens precies.']],
   anders:v=>`Begin bij 0. Loop ${v.a} streepjes naar rechts. Klim dan ${v.b} streepjes omhoog.`
 });

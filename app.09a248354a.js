@@ -241,7 +241,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '6bc4c53143';
+const BOUW = '09a248354a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -796,10 +796,10 @@ const ldsVan = (niv,dom,sub) => LDS.filter(l=>l.niv===niv&&(!dom||l.dom===dom)&&
 const subVan = (dom,id) => (SUBDOMEINEN[dom]||[]).find(s=>s.id===id)||{id,naam:id};
 const eenheidVan = (ld,v) => typeof ld.eenheid==='function'?ld.eenheid(v):(ld.eenheid||'');
 // eenheid bij precies 1: enkelvoud (1 week, niet 1 weken)
-const ENKELVOUD = {weken:'week',minuten:'minuut',seconden:'seconde',dagen:'dag',jaren:'jaar',bezoeken:'bezoek',films:'film',personen:'persoon',flesjes:'flesje',hokjes:'hokje',stuks:'stuk',graden:'graad','graden onder nul':'graad onder nul',kinderen:'kind',bekers:'beker',zakken:'zak',dozen:'doos',pakken:'pak',keer:'keer'};
+const ENKELVOUD = {weken:'week',minuten:'minuut',seconden:'seconde',dagen:'dag',jaren:'jaar',bezoeken:'bezoek',films:'film',personen:'persoon',flesjes:'flesje',hokjes:'hokje',stuks:'stuk',graden:'graad','graden onder nul':'graad onder nul',kinderen:'kind',bekers:'beker',zakken:'zak',dozen:'doos',pakken:'pak',keer:'keer',blokjes:'blokje'};
 const antwTekst = (ld,v,x=ld.antw(v)) => { if(ld.toon) return ld.toon(x,v); let e=eenheidVan(ld,v); if(typeof x!=='number') return String(x); if(Math.abs(x)===1&&ENKELVOUD[e]) e=ENKELVOUD[e]; return e==='€'?eur(x):metDec(nl(x),rondDec(ld,v))+(e?(e==='%'||e==='°'?e:' '+e):'') };
 // "Rond af op 1 decimaal" en het antwoord is heel: toon 32,0, niet 32 (grote ronde 22-12)
-const rondDec = (ld,v) => { try{ const m=String(ld.vraag(v)).match(/[Rr]ond (?:je antwoord )?af op (1|2|één|twee) decima/); return m?(/1|één/.test(m[1])?1:2):0 }catch(e){ return 0 } };
+const rondDec = (ld,v) => { try{ const m=String(ld.vraag(v)).match(/[Rr]ond (?:je antwoord )?af op (?:(1|2|één|twee) decima|(tienden|honderdsten))/); return m?(/1|één|tienden/.test(m[1]||m[2])?1:2):0 }catch(e){ return 0 } };
 const metDec = (s,d) => { if(!d||!/^[−-]?[\d.]+(,\d*)?$/.test(s)) return s; const h=(s.split(',')[1]||'').length; return h>=d?s:s+(h?'':',')+'0'.repeat(d-h) };
 
 // welke vraagvormen kan dit leerdoel op trede 3?
@@ -872,7 +872,7 @@ function maakItem(ldId,opt={}){
     if(ld.opties){ it.opties=it.r.shuffle(ld.opties(v).map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''}))) }
     else {
       // geen negatieve afleider als het antwoord positief is en negatieve getallen niet bij het leerdoel horen (−10 minuten, −5,67 uur)
-      const f=(ld.fouten(v)||[]).filter(x=>typeof x[0]==='number'&&isFinite(x[0])&&Math.abs(x[0]-it.antw)>1e-9&&!(x[0]<0&&it.antw>0&&!ld.negatief));
+      const f=(ld.fouten(v)||[]).filter(x=>typeof x[0]==='number'&&isFinite(x[0])&&Math.abs(x[0]-it.antw)>1e-9&&!(x[0]<0&&it.antw>0&&!ld.negatief)&&!((ld.kansMax||ld.maxAntw)&&(x[0]<0||x[0]>(ld.kansMax||ld.maxAntw)(v))));
       const uniek=[]; f.forEach(x=>{ if(!uniek.some(u=>Math.abs(u[0]-x[0])<1e-9)) uniek.push(x) });
       // te weinig misconcepties? vul aan met plausibele getallen (factor 10, of een stap ernaast)
       const a=it.antw, stap=Math.pow(10,Math.max(0,Math.floor(Math.log10(Math.abs(a)||1))-1))*(ld.dec===0?1:1);
@@ -880,7 +880,7 @@ function maakItem(ldId,opt={}){
       const heel=Number.isInteger(a)&&(ld.niv<=6||f.every(x=>Number.isInteger(x[0])));   // ook later: hele denkfouten = hele opvulling (geen −0,2 bij een exponent)
       // groep 3-5 (niveau 1-3) met kleine getallen: geen factor 10 (160 hokjes, 90 knikkers valt meteen af), maar bijna-goed
       const jongKlein=ld.niv<=3&&Math.abs(a)<100;
-      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,...(a>=10?[a+10,a-10]:[]),a+3*stap,a-3*stap]:[...(ld.sub==='breuken'?[]:[a*10,a/10]),a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,'']) }
+      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,...(a>=10?[a+10,a-10]:[]),a+3*stap,a-3*stap]:[...(ld.sub==='breuken'||ld.breukAntw?[]:[a*10,a/10]),a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; { const mx=ld.kansMax||ld.maxAntw; if(mx&&(xr<0||xr>mx(v))) continue; } /* kans of rooster: nooit onder 0 of boven het maximum, ook niet bij denkfouten (keuring 22-12) */ if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,'']) }
       it.opties=it.r.shuffle([{t:antwTekst(ld,v),goed:true}].concat(afleidersInBalans(uniek,pool,a,it.r).map(x=>({t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
     }
   }
@@ -5873,77 +5873,89 @@ const fig92 = (id,v) => LD[id]&&LD[id].fig?LD[id].fig(v):'';
 // rooster en combinaties. Alleen verzonnen situaties met dobbelstenen, munten, knikkers en loten: niets veroudert.
 // Nieuwe leerdoelen tellen voor bestaande accounts pas mee na oefenen (sinds).
 const NIEUW_KANS_LDS = LDS.length;
-const KANSWOORD = ['Onmogelijk','Kleine kans','Even grote kans als niet','Grote kans','Zeker'];
-// [situatie, index in KANSWOORD, waarom]
+const KANSWOORD = ['Onmogelijk','Kleine kans','Even grote kans','Grote kans','Zeker'];
+// [situatie, gebeurtenis, index in KANSWOORD, waarom]
+const DOB='Je gooit een gewone dobbelsteen.', ZAK='In een zak zitten 9 rode knikkers en 1 blauwe. Je pakt er zonder te kijken één.';
+const KAART='Je trekt een kaartje uit de getallen 1 tot en met 10.', SOK='In een la liggen 8 zwarte sokken en 2 witte. Je pakt er zonder te kijken één.', BAK='In een bak liggen 5 groene en 5 gele ballen. Je pakt er zonder te kijken één.';
 const KANSSIT = [
-  ['Je gooit een gewone dobbelsteen. Je gooit een 7.',0,'Een dobbelsteen heeft geen 7. Het kan dus nooit.'],
-  ['Je gooit een gewone dobbelsteen. Je gooit minder dan 7.',4,'Elke kant van de dobbelsteen is minder dan 7. Het gebeurt dus altijd.'],
-  ['Je gooit een munt. Hij komt op kop.',2,'Een munt heeft twee kanten: kop en munt. Kop is één van de twee.'],
-  ['Je gooit een gewone dobbelsteen. Je gooit een 6.',1,'Een 6 is maar één van de zes kanten.'],
-  ['Je gooit een gewone dobbelsteen. Je gooit meer dan 1.',3,'Vijf van de zes kanten zijn meer dan 1.'],
-  ['In een zak zitten 9 rode knikkers en 1 blauwe. Je pakt er zonder te kijken een rode.',3,'Bijna alle knikkers zijn rood.'],
-  ['In een zak zitten 9 rode knikkers en 1 blauwe. Je pakt er zonder te kijken een blauwe.',1,'Er is maar één blauwe knikker tussen tien.'],
-  ['In een zak zitten 9 rode knikkers en 1 blauwe. Je pakt er zonder te kijken een groene.',0,'Er zit geen groene knikker in de zak.'],
-  ['Je gooit een gewone dobbelsteen. Je gooit een even getal.',2,'Drie kanten zijn even (2, 4 en 6) en drie zijn oneven.'],
-  ['Je trekt een kaartje uit de getallen 1 tot en met 10. Het getal is kleiner dan 11.',4,'Alle kaartjes zijn kleiner dan 11.']];
+  [DOB,'je een 7 gooit',0,'Een dobbelsteen heeft geen 7. Het kan dus nooit.'],
+  [DOB,'je minder dan 7 gooit',4,'Elke kant van de dobbelsteen is minder dan 7. Het gebeurt dus altijd.'],
+  ['Je gooit een munt.','hij op kop valt',2,'Een munt heeft twee kanten: kop en munt. Kop is één van de twee.'],
+  [DOB,'je een 6 gooit',1,'Een 6 is maar één van de zes kanten.'],
+  [DOB,'je meer dan 1 gooit',3,'Vijf van de zes kanten zijn meer dan 1.'],
+  [ZAK,'je een rode pakt',3,'Bijna alle knikkers zijn rood.'],
+  [ZAK,'je een blauwe pakt',1,'Er is maar één blauwe knikker tussen tien.'],
+  [ZAK,'je een groene pakt',0,'Er zit geen groene knikker in de zak.'],
+  [DOB,'je een even getal gooit',2,'Drie kanten zijn even (2, 4 en 6) en drie zijn oneven.'],
+  [KAART,'het getal kleiner is dan 11',4,'Alle kaartjes zijn kleiner dan 11.'],
+  [KAART,'je de 10 trekt',1,'Er is maar één kaartje met 10, tussen tien kaartjes.'],
+  [KAART,'het getal 0 is',0,'Er is geen kaartje met 0.'],
+  [KAART,'het getal oneven is',2,'Vijf kaartjes zijn oneven en vijf zijn even.'],
+  [KAART,'het getal groter is dan 1',3,'Negen van de tien kaartjes zijn groter dan 1.'],
+  [SOK,'je een zwarte pakt',3,'De meeste sokken zijn zwart.'],
+  [SOK,'je een witte pakt',1,'Maar twee van de tien sokken zijn wit.'],
+  [SOK,'je een rode pakt',0,'Er liggen geen rode sokken in de la.'],
+  [BAK,'je een groene pakt',2,'Er zijn evenveel groene als gele ballen.'],
+  [BAK,'je een groene of een gele pakt',4,'Alle ballen zijn groen of geel.'],
+  ['Een draaischijf heeft 4 vakken. Ze zijn allemaal rood.','de pijl op rood stopt',4,'Elk vak is rood. Het gebeurt dus altijd.']];
 const FRUIT = ['appel','peer','kers','druif'];
 
 L({id:'B06.kanswoorden',niv:6,dom:'B',sub:'statistiek',kans:true,naam:'Kans in woorden: onmogelijk, klein, groot of zeker',
-  uitleg:'Kan het nooit? Dan is het onmogelijk. Gebeurt het altijd? Dan is het zeker. Daartussen is de kans klein, even groot als niet, of groot.',
-  gen(r){ const i=r.int(0,KANSSIT.length-1), g=KANSSIT[i][1]; const ander=r.shuffle([0,1,2,3,4].filter(x=>x!==g)).slice(0,3); return {i,ander} },
-  vraag:v=>`${KANSSIT[v.i][0]} Hoe groot is de kans?`,
-  opties:v=>{ const [,g,w]=KANSSIT[v.i]; return [[KANSWOORD[g],true]].concat(v.ander.map(a=>[KANSWOORD[a],false,`${w} Dus: ${KANSWOORD[g].toLowerCase()}.`])) },
+  uitleg:'Kan het nooit? Dan is het onmogelijk. Gebeurt het altijd? Dan is het zeker. Daartussen is de kans klein, even groot of groot.',
+  gen(r){ const i=r.int(0,KANSSIT.length-1), g=KANSSIT[i][2]; const ander=r.shuffle([0,1,2,3,4].filter(x=>x!==g)).slice(0,3); return {i,ander} },
+  vraag:v=>`${KANSSIT[v.i][0]} Hoe groot is de kans dat ${KANSSIT[v.i][1]}?`,
+  opties:v=>{ const [,,g,w]=KANSSIT[v.i]; return [[KANSWOORD[g],true]].concat(v.ander.map(a=>[KANSWOORD[a],false,`${w} Dus: ${KANSWOORD[g].toLowerCase()}.`])) },
   anders:v=>'Vraag jezelf eerst: kan het ooit? Gebeurt het altijd? Tel daarna hoeveel uitkomsten goed zijn en hoeveel er zijn.'
 });
 L({id:'B06.draaischijf',niv:6,dom:'B',sub:'statistiek',kans:true,naam:'Kansen vergelijken op een draaischijf',
-  uitleg:'Hoe groter het vak op de draaischijf, hoe groter de kans dat de pijl daar stopt.',
+  uitleg:'Hoe groter het vak, hoe groter de kans dat de pijl daar stopt.',
   gen(r){ const n=r.pick([3,4]); const f=r.shuffle(FRUIT.slice()).slice(0,n); let w; do{ w=f.map(()=>r.int(1,5)) }while(new Set(w).size<n); return {f,w,t:r.pick(['grootst','kleinst'])} },
   vraag:v=>`Je draait aan de schijf. Bij welk vak is de kans het ${v.t}?`,
-  fig:v=>FIG.taart(v.f.map((x,i)=>({w:v.w[i],label:x,kort:''}))),
+  fig:v=>FIG.taart(v.f.map((x,i)=>({w:v.w[i],label:x,kort:''}))).replace('</svg>','<polygon points="130,46 121,120 139,120" fill="var(--ink)"/><circle cx="130" cy="120" r="9" fill="var(--ink)"/></svg>'),
   opties:v=>{ const doel=v.t==='grootst'?Math.max(...v.w):Math.min(...v.w), i=v.w.indexOf(doel); const ander=v.t==='grootst'?'kleinst':'grootst';
     return [[v.f[i][0].toUpperCase()+v.f[i].slice(1),true]].concat(v.f.map((x,j)=>j===i?null:[x[0].toUpperCase()+x.slice(1),false,v.w[j]===(v.t==='grootst'?Math.min(...v.w):Math.max(...v.w))?`Daar is de kans het ${ander}. Kijk naar het ${v.t==='grootst'?'grootste':'kleinste'} vak.`:`Dat vak is niet het ${v.t==='grootst'?'grootste':'kleinste'}. Vergelijk alle vakken.`]).filter(Boolean)).slice(0,3).concat([['Bij elk vak even groot',false,'De vakken zijn niet even groot. Dan is de kans ook niet gelijk.']]) },
   anders:v=>`Zoek het ${v.t==='grootst'?'grootste':'kleinste'} vak. Hoe ${v.t==='grootst'?'groter':'kleiner'} het vak, hoe ${v.t==='grootst'?'groter':'kleiner'} de kans.`
 });
-L({id:'B07.kansbreuk',niv:7,dom:'B',sub:'statistiek',kans:true,breukAntw:true,naam:'Kans als breuk: gunstig gedeeld door alle uitkomsten',dec:9,tol:.002,toon:x=>fr(x),verwar:['G1.breukvan'],
+L({id:'B07.kansbreuk',niv:7,dom:'B',sub:'statistiek',kans:true,kansMax:()=>1,breukAntw:true,naam:'Kans als breuk: gunstig gedeeld door alle uitkomsten',dec:9,tol:.002,toon:x=>fr(x),verwar:['G1.breukvan'],
   uitleg:'Kans = aantal gunstige uitkomsten gedeeld door het aantal mogelijke uitkomsten. Vereenvoudig de breuk als het kan.',
-  gen(r){ let a,b,c; do{ a=r.int(1,8);b=r.int(2,8);c=r.int(1,8) }while(a===b||b===c||a===c); return {a,b,c,k:r.pick(['knikkers','snoepjes','ballen'])} },
+  gen(r){ let a,b,c; do{ a=r.int(2,8);b=r.int(2,8);c=r.int(2,8) }while(a===b||b===c||a===c); return {a,b,c,k:r.pick(['knikkers','snoepjes','ballen'])} },
   vraag:v=>`In een zak zitten ${v.a} rode, ${v.b} blauwe en ${v.c} gele ${v.k}. Je pakt er zonder te kijken één. Hoe groot is de kans op blauw? Geef je antwoord als breuk.`,
   antw:v=>v.b/(v.a+v.b+v.c),
   stappen:v=>{ const t=v.a+v.b+v.c, g=ggd(v.b,t); return [st(`Alle ${v.k}: ${v.a} + ${v.b} + ${v.c} = ${t}`,t),st(`Blauw: ${v.b} van de ${t}`,v.b),st(`Kans: ${v.b}/${t}${g>1?' = '+fr(v.b/t):''}`,v.b/t)] },
-  fouten:v=>{ const t=v.a+v.b+v.c; return zonderGelijk(v.b/t,[[v.b/(v.a+v.c),'Je deelde door de andere kleuren. Deel door alle '+v.k+'.'],[(v.a+v.c)/t,'Dat is de kans op níet blauw.'],[1/3,'Er zijn drie kleuren, maar niet evenveel van elke kleur.'],[1/t,'Er zijn '+v.b+' blauwe, niet één.']]) },
+  fouten:v=>{ const t=v.a+v.b+v.c; return zonderGelijk(v.b/t,[[v.b/(v.a+v.c),'Je deelde door de andere kleuren. Deel door alle '+v.k+'.'],[(v.a+v.c)/t,'Dat is de kans op níet blauw.'],[1/3,'Er zijn drie kleuren, maar niet evenveel van elke kleur.'],[1/t,'Er zijn '+v.b+' blauwe, niet één.'],[v.a/t,'Dat is de kans op rood. De vraag gaat over blauw.'],[v.c/t,'Dat is de kans op geel. De vraag gaat over blauw.'],[v.b/(v.a+v.b),'Je vergat de gele '+v.k+'. Deel door alle '+v.k+'.']]) },
   anders:v=>`Stel je voor dat je alle ${v.a+v.b+v.c} ${v.k} op een rij legt. Hoeveel daarvan zijn blauw? Dat getal komt boven de streep.`
 });
-L({id:'B07.kansprocent',niv:7,dom:'B',sub:'statistiek',kans:true,naam:'Kans in procent',dec:1,verwar:['V1.procent'],
+L({id:'B07.kansprocent',niv:7,dom:'B',sub:'statistiek',kans:true,kansMax:()=>100,naam:'Kans in procent',dec:1,verwar:['V1.procent'],
   uitleg:'Reken eerst de kans uit als deel van het geheel. Doe dat keer 100, dan heb je de kans in procent.',
   gen(r){ const t=r.pick([50,80,200,250,400,500]); let p; do{ p=r.int(1,Math.floor(t/4)) }while((p*100/t*10)%5!==0); return {t,p,c:r.pick(['de schoolloterij','de kerstloterij','de tombola'])} },
   vraag:v=>`Bij ${v.c} zijn ${v.t} loten. Op ${v.p} loten valt een prijs. Je koopt één lot. Hoe groot is de kans op een prijs in procent?`,
   antw:v=>rondaf(v.p/v.t*100,1), eenheid:'%',
   stappen:v=>[st(`Kans: ${v.p} van de ${v.t} = ${v.p}/${v.t}`),st(`${v.p} : ${v.t} = ${nl(v.p/v.t)}`,v.p/v.t),st(`${nl(v.p/v.t)} × 100 = ${nl(rondaf(v.p/v.t*100,1))}%`,rondaf(v.p/v.t*100,1))],
-  fouten:v=>zonderGelijk(rondaf(v.p/v.t*100,1),[[v.p,'Dat is het aantal prijzen. Reken uit welk deel van alle loten dat is.'],[rondaf((v.t-v.p)/v.t*100,1),'Dat is de kans op géén prijs.'],[rondaf(v.p/v.t,4),'Dat is de kans als kommagetal. Doe nog keer 100.'],[rondaf(v.p/v.t*10,2),'Je deed keer 10. Voor procent doe je keer 100.'],[rondaf(v.t/v.p,1),'Je deelde andersom. Deel het aantal prijzen door alle loten.'],[rondaf(v.p/(v.t-v.p)*100,1),'Je deelde door de loten zonder prijs. Deel door alle loten.']]),
+  fouten:v=>zonderGelijk(rondaf(v.p/v.t*100,1),[[v.p,'Dat is het aantal prijzen. Reken uit welk deel van alle loten dat is.'],[rondaf((v.t-v.p)/v.t*100,1),'Dat is de kans op géén prijs.'],[rondaf(v.p/v.t*10,2),'Je deed keer 10. Voor procent doe je keer 100.'],[rondaf(v.t/v.p,1),'Je deelde andersom. Deel het aantal prijzen door alle loten.'],[rondaf(v.p/(v.t-v.p)*100,1),'Je deelde door de loten zonder prijs. Deel door alle loten.']]),
   anders:v=>`Stel dat er 100 loten waren. Hoeveel prijzen zouden er dan zijn? Bij ${v.t} loten zijn het er ${v.p}.`
 });
-const VERWACHT=[['een gewone dobbelsteen','een 6',1/6],['een gewone dobbelsteen','een even getal',1/2],['een munt','kop',1/2],['een draaischijf met 4 even grote vakken','het rode vak',1/4],['een draaischijf met 3 even grote vakken','het blauwe vak',1/3]];
-L({id:'B07.verwachting',niv:7,dom:'B',sub:'statistiek',kans:true,naam:'Hoe vaak verwacht je het?',verwar:['B07.kansbreuk'],
+const VERWACHT=[['Je gooit','keer met een gewone dobbelsteen.','een 6',1/6],['Je gooit','keer met een gewone dobbelsteen.','een even getal',1/2],['Je gooit','keer een munt op.','kop',1/2],['Je draait','keer aan een draaischijf met 4 even grote vakken. Eén vak is rood.','rood',1/4],['Je draait','keer aan een draaischijf met 3 even grote vakken. Eén vak is blauw.','blauw',1/3]];
+L({id:'B07.verwachting',niv:7,dom:'B',sub:'statistiek',kans:true,kansMax:v=>v.n,naam:'Hoe vaak verwacht je het?',verwar:['B07.kansbreuk'],
   uitleg:'Verwachting = aantal keer × kans. Bij een kans van 1/6 verwacht je het ongeveer 1 op de 6 keer.',
   gen(r){ const i=r.int(0,VERWACHT.length-1); return {i,n:r.pick([60,120,240,300,600])} },
-  vraag:v=>{ const [d,u]=VERWACHT[v.i]; return `Je gooit ${v.n} keer met ${d}. Hoe vaak verwacht je ongeveer ${u}?` },
-  antw:v=>v.n*VERWACHT[v.i][2], eenheid:'keer',
-  stappen:v=>{ const [,u,p]=VERWACHT[v.i]; return [st(`Kans op ${u}: ${fr(p)}`,p),st(`${fr(p)} van ${v.n} = ${v.n} : ${Math.round(1/p)} = ${v.n*p}`,v.n*p)] },
-  fouten:v=>{ const p=VERWACHT[v.i][2]; return zonderGelijk(v.n*p,[[v.n-v.n*p,'Dat is hoe vaak het níet gebeurt.'],[v.n/2,'Niet elke kans is 50%. Reken met de kans '+fr(p)+'.'],[Math.round(1/p),'Dat is het aantal mogelijke uitkomsten. Deel '+v.n+' door dat getal.'],[v.n*p*2,'Je verdubbelde. Neem '+fr(p)+' van '+v.n+'.'],[v.n/6,'Niet alles gaat met een dobbelsteen. Hier is de kans '+fr(p)+'.'],[v.n*p/2,'Je nam de helft te weinig. Neem '+fr(p)+' van '+v.n+'.']]) },
-  anders:v=>{ const p=VERWACHT[v.i][2]; return `Verdeel de ${v.n} keer in groepjes van ${Math.round(1/p)}. In elk groepje verwacht je het ongeveer één keer.` }
+  vraag:v=>{ const [w,d,u]=VERWACHT[v.i]; return `${w} ${v.n} ${d} Hoe vaak verwacht je ongeveer ${u}?` },
+  antw:v=>v.n*VERWACHT[v.i][3], eenheid:'keer',
+  stappen:v=>{ const [,,u,p]=VERWACHT[v.i]; return [st(`Kans op ${u}: ${fr(p)}`,p),st(`${fr(p)} van ${v.n} = ${v.n} : ${Math.round(1/p)} = ${v.n*p}`,v.n*p)] },
+  fouten:v=>{ const p=VERWACHT[v.i][3], dob=/dobbelsteen/.test(VERWACHT[v.i][1]); return zonderGelijk(v.n*p,[[v.n-v.n*p,'Dat is hoe vaak het níet gebeurt.'],[v.n/2,'Niet elke kans is 50%. Reken met de kans '+fr(p)+'.'],[Math.round(1/p),'Dat is het aantal mogelijke uitkomsten. Deel '+v.n+' door dat getal.'],[v.n*p*2,'Je verdubbelde. Neem '+fr(p)+' van '+v.n+'.'],[v.n/6,dob?'Je nam de kans op één getal. Er zijn 3 even getallen.':'Niet alles gaat met een dobbelsteen. Hier is de kans '+fr(p)+'.'],[v.n*p/2,'Je nam de helft te weinig. Neem '+fr(p)+' van '+v.n+'.']]) },
+  anders:v=>{ const p=VERWACHT[v.i][3]; return `Verdeel de ${v.n} keer in groepjes van ${Math.round(1/p)}. In elk groepje verwacht je het ongeveer één keer.` }
 });
-const somRooster = () => `<table class="vtab"><thead><tr><th>+</th>${[1,2,3,4,5,6].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4,5,6].map(a=>`<tr><th>${a}</th>${[1,2,3,4,5,6].map(b=>`<td>${a+b}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-L({id:'B08.rooster',niv:8,dom:'B',sub:'statistiek',kans:true,breukAntw:true,naam:'Kans met twee dobbelstenen (rooster)',dec:9,tol:.002,toon:x=>fr(x),verwar:['B07.kansbreuk'],
+const somRooster = () => `<div aria-hidden="true"><table class="vtab"><thead><tr><th>+</th>${[1,2,3,4,5,6].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4,5,6].map(a=>`<tr><th>${a}</th>${[1,2,3,4,5,6].map(b=>`<td>${a+b}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+L({id:'B08.rooster',niv:8,dom:'B',sub:'statistiek',kans:true,kansMax:()=>1,breukAntw:true,naam:'Kans met twee dobbelstenen (rooster)',dec:9,tol:.002,toon:x=>fr(x),verwar:['B07.kansbreuk'],
   uitleg:'Bij twee dobbelstenen zijn er 6 × 6 = 36 uitkomsten. Zet ze in een rooster en tel de vakjes die passen.',
   gen(r){ return {s:r.pick([3,4,5,6,7,8,9,10,11])} },
-  vraag:v=>`Je gooit met twee gewone dobbelstenen en telt de ogen op. Hoe groot is de kans op ${v.s}? Geef je antwoord als breuk.`,
+  vraag:v=>`Je gooit met twee gewone dobbelstenen en telt de ogen op. Hoe groot is de kans dat de som ${v.s} is? Geef je antwoord als breuk.`,
   model:v=>({svg:somRooster(),tekst:'In het rooster staan alle 36 uitkomsten. Tel de vakjes met jouw som.'}),
   antw:v=>(6-Math.abs(7-v.s))/36,
   stappen:v=>{ const k=6-Math.abs(7-v.s); return [st('Alle uitkomsten: 6 × 6 = 36',36),st(`Vakjes met som ${v.s}: ${k}`,k),st(`Kans: ${k}/36${ggd(k,36)>1?' = '+fr(k/36):''}`,k/36)] },
-  fouten:v=>{ const k=6-Math.abs(7-v.s); return zonderGelijk(k/36,[[1/11,'Er zijn 11 sommen, maar die zijn niet even vaak. Tel de vakjes in het rooster.'],[1/36,`Je kunt ${v.s} op ${k} manieren gooien, niet op één.`],[k/6,'Er zijn 36 uitkomsten, niet 6.'],[k/12,'Er zijn 6 × 6 uitkomsten, niet 6 + 6.']]) },
-  anders:v=>`Schrijf de manieren op: bijvoorbeeld 1 en ${v.s-1>6?'…':v.s-1}. Let op: 1 en 2 is iets anders dan 2 en 1.`
+  fouten:v=>{ const k=6-Math.abs(7-v.s); return zonderGelijk(k/36,[[1/11,'Er zijn 11 sommen, maar die zijn niet even vaak. Tel de vakjes in het rooster.'],[1/36,`Je kunt ${v.s} op ${k} manieren gooien, niet op één.`],[k/6,'Er zijn 36 uitkomsten, niet 6.'],[k/12,'Er zijn 6 × 6 uitkomsten, niet 6 + 6.'],...(k>1?[[Math.ceil(k/2)/36,'Je telde 1 en 2 en 2 en 1 als één uitkomst. Het zijn er twee.']]:[])]) },
+  anders:v=>`Schrijf de manieren op: bijvoorbeeld ${v.s>7?v.s-6:1} en ${v.s>7?6:v.s-1}. Let op: 1 en 2 is iets anders dan 2 en 1.`
 });
-const LUNCH=[['broodjes','drankjes','stukken fruit'],['shirts','broeken','petten'],['voorgerechten','hoofdgerechten','toetjes']];
+const LUNCH=[['broodjes','drankjes','soorten fruit'],['shirts','broeken','petten'],['voorgerechten','hoofdgerechten','toetjes']];
 L({id:'B08.combinaties',niv:8,dom:'B',sub:'statistiek',kans:true,naam:'Combinaties tellen (boomdiagram)',verwar:['B08.rooster'],
   uitleg:'Bij elke keuze horen alle keuzes daarna. Vermenigvuldig daarom de aantallen: 3 shirts en 2 broeken geven 3 × 2 = 6 combinaties.',
   gen(r){ return {i:r.int(0,LUNCH.length-1),a:r.int(2,5),b:r.int(2,4),c:r.int(2,4)} },
@@ -5953,14 +5965,14 @@ L({id:'B08.combinaties',niv:8,dom:'B',sub:'statistiek',kans:true,naam:'Combinati
   fouten:v=>zonderGelijk(v.a*v.b*v.c,[[v.a+v.b+v.c,'Bij elke keuze horen alle andere keuzes. Vermenigvuldig in plaats van optellen.'],[v.a*v.b,'Vergeet de derde keuze niet.'],[v.a*v.b+v.c,'Ook de laatste keuze vermenigvuldig je.'],[(v.a+v.b)*v.c,'Je telde de eerste twee keuzes op. Vermenigvuldig alle drie.'],[v.a*(v.b+v.c),'Je telde de laatste twee keuzes op. Vermenigvuldig alle drie.'],[v.a*v.b*v.c+v.a*v.b,'Je telde ook de combinaties zonder derde keuze mee. Je kiest van elk één.']]),
   anders:v=>`Teken een boom: ${v.a} takken, aan elke tak ${v.b} takjes, aan elk takje weer ${v.c}. Tel de uiteinden.`
 });
-const NIETKANS=[['op regen morgen','dat het morgen droog blijft'],['dat de bus te laat komt','dat de bus op tijd komt'],['dat je een prijs wint','dat je geen prijs wint'],['op een volle trein','dat er nog plek is']];
-L({id:'B08.nietkans',niv:8,dom:'B',sub:'statistiek',kans:true,naam:'De kans dat iets níet gebeurt',verwar:['B07.kansprocent'],
+const NIETKANS=[['De kans op regen morgen','dat het morgen droog blijft'],['De kans dat de bus te laat komt,','dat de bus op tijd komt'],['De kans dat je een prijs wint,','dat je geen prijs wint'],['De kans op een volle trein','dat er nog plek is']];
+L({id:'B08.nietkans',niv:8,dom:'B',sub:'statistiek',kans:true,kansMax:()=>100,naam:'De kans dat iets níet gebeurt',verwar:['B07.kansprocent'],
   uitleg:'De kans dat iets gebeurt plus de kans dat het niet gebeurt is samen 100%. Dus: niet = 100% min wel.',
   gen(r){ return {i:r.int(0,NIETKANS.length-1),p:r.pick([5,10,15,20,25,30,35,40,45,60,65,70,80,85])} },
-  vraag:v=>{ const [a,b]=NIETKANS[v.i]; return `De kans is ${v.p}% ${a}. Er zijn maar twee uitkomsten. Hoe groot is de kans ${b}?` },
+  vraag:v=>{ const [a,b]=NIETKANS[v.i]; return `${a} is ${v.p}%. Er zijn maar twee uitkomsten. Hoe groot is de kans ${b}?` },
   antw:v=>100-v.p, eenheid:'%',
   stappen:v=>[st('Samen is het 100%',100),st(`100 − ${v.p} = ${100-v.p}%`,100-v.p)],
-  fouten:v=>zonderGelijk(100-v.p,[[v.p,'Dat is de kans dat het wél gebeurt.'],[50,'Twee uitkomsten betekent niet dat elke kans 50% is.'],[rondaf((100-v.p)/100,2),'Dat is een kommagetal. De vraag is in procent.'],[100+v.p,'Je telde op. Samen is het 100%, dus haal eraf.'],[rondaf(v.p/2,1),'Je deelde door de twee uitkomsten. Reken 100 min de wel-kans.']]),
+  fouten:v=>zonderGelijk(100-v.p,[[v.p,'Dat is de kans dat het wél gebeurt.'],[50,'Twee uitkomsten betekent niet dat elke kans 50% is.'],[100+v.p,'Je telde op. Samen is het 100%, dus haal eraf.'],[rondaf(v.p/2,1),'Je deelde door de twee uitkomsten. Reken 100 min de kans dat het wél gebeurt.']]),
   anders:v=>`Teken een strook van 100%. Kleur ${v.p}% voor 'wel'. De rest is 'niet'.`
 });
 LDS.slice(NIEUW_KANS_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,23,5) });
@@ -6009,14 +6021,14 @@ L({id:'M04.route',niv:4,dom:'M',sub:'meetkunde',naam:'Een route volgen in een ro
   opties:v=>[[cap91(v.items[0].vorm),true],[cap91(v.items[1].vorm),false,`Je verwisselde de stappen. Eerst ${v.a} naar rechts, dan ${v.b} omhoog.`],[cap91(v.items[2].vorm),false,'Je ging omlaag. Omhoog is naar boven.'],[cap91(v.items[3].vorm),false,`Je ging alleen naar rechts. Ga daarna nog ${v.b} omhoog.`]],
   anders:v=>`Zet je vinger op S. Tel ${v.a} hokjes naar rechts. Tel dan ${v.b} hokjes naar boven.`
 });
-L({id:'M04.spiegel',niv:4,dom:'M',sub:'meetkunde',naam:'Spiegelen in een rooster',verwar:['M03.symmetrie'],
-  uitleg:'Het spiegelbeeld staat even ver van de spiegellijn, maar aan de andere kant. Tel de hokjes tot de lijn.',
+L({id:'M04.spiegel',niv:4,dom:'M',sub:'meetkunde',maxAntw:v=>2*v.m,naam:'Spiegelen in een rooster',verwar:['M03.symmetrie'],
+  uitleg:'Het spiegelbeeld staat even ver van de lijn, aan de andere kant. Tel de hokjes tot de lijn.',
   gen(r){ const m=r.int(4,6), c=r.int(Math.max(1,m-3),m-1), y=r.int(1,4); return {m,c,y,vorm:r.pick(VORM91)} },
   vraag:v=>`De stippellijn is een spiegel. In welke kolom komt het spiegelbeeld van ${lw91(v.vorm)}?`,
   fig:v=>rooster91(10,4,[{x:v.c,y:v.y,vorm:v.vorm}],{spiegel:v.m}),
   antw:v=>2*v.m+1-v.c, eenheid:'',
   stappen:v=>[st(`Van kolom ${v.c} tot de spiegel: ${v.m-v.c+1} hokjes`,v.m-v.c+1),st(`Aan de andere kant ${v.m-v.c+1} hokjes: kolom ${2*v.m+1-v.c}`,2*v.m+1-v.c)],
-  fouten:v=>zonderGelijk(2*v.m+1-v.c,[[2*v.m-v.c,'Je telde één hokje te weinig. Tel elk hokje tot de spiegel mee.'],[2*v.m+2-v.c,'Je telde één hokje te veel. Het spiegelbeeld staat even ver van de lijn.'],[v.m+1,'Je zette de vorm direct naast de spiegel. Hij staat even ver weg als het origineel.'],[v.c+v.m,`Je schoof de vorm ${v.m} hokjes op. Bij spiegelen tel je vanaf de lijn.`]]),
+  fouten:v=>zonderGelijk(2*v.m+1-v.c,[[2*v.m-v.c,'Je telde één hokje te weinig. Tel elk hokje tot de spiegel mee.'],[2*v.m+2-v.c,'Je telde één hokje te veel. Het spiegelbeeld staat even ver van de lijn.'],[v.m+1,'Je zette de vorm direct naast de spiegel. Hij staat even ver weg als het origineel.'],[v.c+v.m,`Je schoof de vorm ${v.m} hokjes op. Bij spiegelen tel je vanaf de lijn.`],[v.c,'Dat is de kolom van de vorm zelf. Zoek het spiegelbeeld aan de andere kant.'],[2*v.m,'Dat is de laatste kolom. Tel even ver van de lijn als de vorm.']]),
   anders:v=>`Tel hoeveel hokjes ${lw91(v.vorm)} van de stippellijn af staat. Tel daarna even veel hokjes aan de andere kant.`
 });
 // bouwsel: plattegrond met het aantal blokjes per toren; voorkant onderaan
@@ -6031,10 +6043,10 @@ L({id:'M05.bouwsel',niv:5,dom:'M',sub:'meetkunde',naam:'Blokjes tellen met een p
   fig:v=>bouwsel91(v.h,false),
   antw:v=>v.h.flat().reduce((a,b)=>a+b,0), eenheid:'blokjes',
   stappen:v=>[st(`Achter: ${v.h[0].filter(Boolean).join(' + ')} = ${v.h[0].reduce((a,b)=>a+b,0)}`,v.h[0].reduce((a,b)=>a+b,0)),st(`Voor: ${v.h[1].filter(Boolean).join(' + ')} = ${v.h[1].reduce((a,b)=>a+b,0)}`,v.h[1].reduce((a,b)=>a+b,0)),st(`Samen: ${v.h.flat().reduce((a,b)=>a+b,0)}`,v.h.flat().reduce((a,b)=>a+b,0))],
-  fouten:v=>{ const n=v.h.flat().filter(Boolean).length, m=Math.max(...v.h.flat()); return zonderGelijk(v.h.flat().reduce((a,b)=>a+b,0),[[n,'Dat is het aantal torens. Het getal zegt hoeveel blokjes er op elkaar staan.'],[m,'Dat is de hoogste toren. Tel alle torens op.'],[n*m,'Niet elke toren is even hoog. Tel de getallen op.']]) },
+  fouten:v=>{ const n=v.h.flat().filter(Boolean).length, m=Math.max(...v.h.flat()); return zonderGelijk(v.h.flat().reduce((a,b)=>a+b,0),[[n,'Dat is het aantal torens. Het getal zegt hoeveel blokjes er op elkaar staan.'],[m,'Dat is de hoogste toren. Tel alle torens op.'],[v.h.flat().reduce((a,b)=>a+b,0)-v.h[0].reduce((a,b)=>a+b,0),'Dat is alleen de voorste rij. Tel de achterste rij ook mee.'],[v.h.flat().reduce((a,b)=>a+b,0)-v.h[1].reduce((a,b)=>a+b,0),'Dat is alleen de achterste rij. Tel de voorste rij ook mee.'],[n*m,'Niet elke toren is even hoog. Tel de getallen op.']]) },
   anders:v=>'Elk getal is een toren van blokjes. Tel de torens één voor één bij elkaar op.'
 });
-const rijTekst91 = a => a.join(' – ');
+const rijTekst91 = a => a.slice(0,-1).join(', ')+' en '+a[a.length-1];
 L({id:'M05.vooraanzicht',niv:5,dom:'M',sub:'meetkunde',naam:'Vooraanzicht van een bouwsel',verwar:['M05.bouwsel'],
   uitleg:'Van voren zie je per kolom alleen de hoogste toren. Torens erachter die lager zijn, zie je niet.',
   gen(r){ let h,o; do{ h=[0,1].map(()=>[0,1,2].map(()=>r.int(1,4)));
@@ -6050,7 +6062,7 @@ const bouwplaat91 = v => { const s=46,L=12,T=12; let g=''; const vak=(x,y,n,k)=>
   for(let x=0;x<4;x++) g+=vak(x,1,v.n[x],v.n[x]===v.x?'a':'leeg'); g+=vak(v.i,0,v.n[4],v.n[4]===v.x?'a':'leeg')+vak(v.j,2,v.n[5],v.n[5]===v.x?'a':'leeg');
   return FIG.wrap(g,L*2+4*s,T*2+3*s,'style="max-width:300px"') };
 L({id:'M06.bouwplaat',niv:6,dom:'M',sub:'meetkunde',naam:'Bouwplaat van een kubus: wat komt tegenover elkaar?',verwar:['M05.vooraanzicht'],
-  uitleg:'In een rij van vier vlakken komen het eerste en het derde vlak tegenover elkaar, en het tweede en het vierde. Het vlak erboven komt tegenover het vlak eronder.',
+  uitleg:'In een rij van vier komen vlak 1 en 3 tegenover elkaar. Vlak 2 en 4 ook. Het vlak erboven komt tegenover het vlak eronder.',
   gen(r){ const n=r.shuffle([1,2,3,4,5,6]); const i=r.int(0,3), j=r.int(0,3); const x=r.pick(n); return {n,i,j,x} },
   vraag:v=>`Je vouwt deze bouwplaat tot een kubus. Welk getal komt tegenover ${v.x}?`,
   fig:v=>bouwplaat91(v),
@@ -6061,11 +6073,11 @@ L({id:'M06.bouwplaat',niv:6,dom:'M',sub:'meetkunde',naam:'Bouwplaat van een kubu
 const PUNT91 = ['P','Q','R','S'];
 L({id:'M06.coordinaten',niv:6,dom:'M',sub:'meetkunde',naam:'Coördinaten aflezen: eerst opzij, dan omhoog',verwar:['M03.rooster'],
   uitleg:'Bij een punt (4, 2) ga je eerst 4 naar rechts en dan 2 omhoog. Het eerste getal is opzij, het tweede is omhoog.',
-  gen(r){ let a,b; do{ a=r.int(1,7); b=r.int(1,7) }while(a===b||Math.abs(a-b)<2); const pl=[[a,b],[b,a],[a,Math.min(7,b+1)===b?b-1:b+1],[a+1>7?a-1:a+1,b]]; const lab=r.shuffle(PUNT91.slice()); return {a,b,pl,lab} },
+  gen(r){ let a,b; do{ a=r.int(1,7); b=r.int(1,7) }while(a===b||Math.abs(a-b)<2); const pl=[[a,b],[b,a],[a,b+2>7?b-2:b+2],[a+2>7?a-2:a+2,b]]; const lab=r.shuffle(PUNT91.slice()); return {a,b,pl,lab} },
   vraag:v=>`Welk punt ligt op (${v.a}, ${v.b})?`,
   fig:v=>{ const s=34,L=30,T=12,N=8; let g=''; for(let i=0;i<=N;i++){ g+=`<line x1="${L+i*s}" y1="${T}" x2="${L+i*s}" y2="${T+N*s}" class="rast"/><line x1="${L}" y1="${T+i*s}" x2="${L+N*s}" y2="${T+i*s}" class="rast"/>`+FIG.t(L+i*s,T+N*s+20,String(i),{fs:13,c:'zacht'})+(i?FIG.t(L-12,T+(N-i)*s+5,String(i),{fs:13,c:'zacht'}):'') }
     g+=`<line x1="${L}" y1="${T+N*s}" x2="${L+N*s}" y2="${T+N*s}" class="ax"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T+N*s}" class="ax"/>`;
-    v.pl.forEach(([x,y],n)=>{ g+=`<circle cx="${L+x*s}" cy="${T+(N-y)*s}" r="6" fill="var(--acc)"/>`+FIG.t(L+x*s+13,T+(N-y)*s-8,v.lab[n],{fs:16,a:'start'}) }); return FIG.wrap(g,L+N*s+30,T+N*s+30) },
+    v.pl.forEach(([x,y],n)=>{ g+=`<circle cx="${L+x*s}" cy="${T+(N-y)*s}" r="6" fill="var(--acc)"/>`+FIG.t(L+x*s,T+(N-y)*s-12,v.lab[n],{fs:16}) }); return FIG.wrap(g,L+N*s+30,T+N*s+30) },
   opties:v=>[[v.lab[0],true],[v.lab[1],false,`Je verwisselde de getallen. Ga eerst ${v.a} naar rechts, dan ${v.b} omhoog.`],[v.lab[2],false,'Tel de hokjes omhoog nog eens precies.'],[v.lab[3],false,'Tel de hokjes opzij nog eens precies.']],
   anders:v=>`Begin bij 0. Loop ${v.a} streepjes naar rechts. Klim dan ${v.b} streepjes omhoog.`
 });
@@ -6094,7 +6106,7 @@ L({id:'G05.klopthet',niv:5,dom:'G',sub:'bewerkingen',naam:'Klopt deze aanpak? Re
   uitleg:'Bij handig rekenen maak je een getal rond. Kijk daarna goed: moet je iets terugdoen? Plus wordt dan min, of min wordt plus.',
   gen(r){ const k=r.int(1,3); return {t:r.int(0,AANPAK.length-1),k,a:r.pick([100,200,300])-k,b:r.int(421,880),c:r.int(13,48),juist:r.ja()} },
   vraag:v=>{ const p=AANPAK[v.t](v); return `Lisa rekent ${p.som} uit als ${v.juist?p.goed:p.fout}. Klopt dat?` },
-  opties:v=>{ const p=AANPAK[v.t](v); return v.juist?[['Ja, dat klopt',true],['Nee, het moet andersom: plus en min wisselen',false,`Lisa deed het goed. Reken het maar na: ${p.som} is ${p.uit}.`],['Nee, je mag een getal nooit veranderen',false,'Je mag een getal veranderen, als je het daarna weer goedmaakt.']]
+  opties:v=>{ const p=AANPAK[v.t](v); return v.juist?[['Ja, dat klopt',true],['Nee, ze maakt het niet goed terug',false,`Lisa deed het goed. Reken het maar na: ${p.som} is ${p.uit}.`],['Nee, je mag een getal nooit veranderen',false,'Je mag een getal veranderen, als je het daarna weer goedmaakt.']]
     :[['Nee, ze maakt het niet goed terug',true],['Ja, dat klopt',false,p.why],['Nee, je mag een getal nooit veranderen',false,'Je mag een getal veranderen, als je het daarna weer goedmaakt. Hier gaat het terugdoen fout.']] },
   anders:v=>'Reken beide sommen echt uit. Komt er hetzelfde uit? Dan klopt de aanpak.'
 });
@@ -6112,7 +6124,7 @@ L({id:'B07.terugrekenen',niv:7,dom:'B',sub:'formules',naam:'Terugrekenen: ik den
   vraag:v=>`Ik denk aan een getal. Ik doe het keer ${v.a} en dan plus ${v.b}. Ik krijg ${v.u}. Aan welk getal dacht ik?`,
   antw:v=>v.x,
   stappen:v=>[st(`Laatste stap terug: ${v.u} − ${v.b} = ${v.u-v.b}`,v.u-v.b),st(`Dan: ${v.u-v.b} : ${v.a} = ${v.x}`,v.x),st(`Controle: ${v.x} × ${v.a} + ${v.b} = ${v.u}`)],
-  fouten:v=>zonderGelijk(v.x,[[rondaf(v.u/v.a-v.b,2),'Je begon bij de eerste stap. Reken terug vanaf de laatste stap.'],[rondaf((v.u+v.b)/v.a,2),'Plus terugdoen is min, niet plus.'],[v.u-v.b,`Je vergat de laatste stap terug: nog delen door ${v.a}.`],[rondaf(v.u/v.a,2),`Je vergat eerst ${v.b} eraf te halen.`]]),
+  fouten:v=>zonderGelijk(v.x,[[rondaf(v.u/v.a-v.b,2),'Je begon bij de eerste stap. Reken terug vanaf de laatste stap.'],[rondaf((v.u+v.b)/v.a,2),'Plus terugdoen is min, niet plus.'],[v.u-v.b,`Je vergat de laatste stap terug: nog delen door ${v.a}.`],[rondaf(v.u/v.a,2),`Je vergat eerst ${v.b} eraf te halen.`],[(v.u-v.b)*v.a,`Keer terugdoen is delen, niet keer.`],[v.x+v.b,`Je telde ${v.b} op bij het antwoord. Controleer door het in te vullen.`]]),
   anders:v=>`Schrijf de pijlen op: ? → × ${v.a} → + ${v.b} → ${v.u}. Loop de pijlen terug: − ${v.b}, dan : ${v.a}.`
 });
 L({id:'B07.bordjes',niv:7,dom:'B',sub:'formules',naam:'Vergelijking oplossen met de bordjesmethode',verwar:['B07.terugrekenen'],
@@ -6121,7 +6133,7 @@ L({id:'B07.bordjes',niv:7,dom:'B',sub:'formules',naam:'Vergelijking oplossen met
   vraag:v=>`Los op: ${v.a}x + ${v.b} = ${v.u}. Hoeveel is x?`,
   antw:v=>v.x,
   stappen:v=>[st(`Dek ${v.a}x af: wat + ${v.b} = ${v.u}? Dus ${v.a}x = ${v.u-v.b}`,v.u-v.b),st(`${v.a} × wat = ${v.u-v.b}? Dus x = ${v.x}`,v.x),st(`Controle: ${v.a} × ${v.x} + ${v.b} = ${v.u}`)],
-  fouten:v=>zonderGelijk(v.x,[[v.u-v.b,`Dat is ${v.a}x. Deel nog door ${v.a}.`],[rondaf((v.u+v.b)/v.a,2),`Je telde ${v.b} erbij. Het moet eraf.`],[rondaf(v.u/v.a-v.b,2),`Je deelde eerst. Haal eerst ${v.b} eraf.`],[v.u-v.b-v.a,`Je haalde ${v.a} eraf. ${v.a}x betekent ${v.a} keer x: delen.`]]),
+  fouten:v=>zonderGelijk(v.x,[[v.u-v.b,`Dat is ${v.a}x. Deel nog door ${v.a}.`],[rondaf((v.u+v.b)/v.a,2),`Je telde ${v.b} erbij. Het moet eraf.`],[rondaf(v.u/v.a-v.b,2),`Je deelde eerst. Haal eerst ${v.b} eraf.`],[v.u-v.b-v.a,`Je haalde ${v.a} eraf. ${v.a}x betekent ${v.a} keer x: delen.`],[(v.u-v.b)*v.a,`Je deed keer ${v.a}. Terug van keer is delen.`],[v.x+v.b,`Vul in: ${v.a} × ${v.x+v.b} + ${v.b} is niet ${v.u}.`]]),
   anders:v=>`Probeer getallen: x = 1 geeft ${v.a+v.b}, x = 2 geeft ${2*v.a+v.b}. Ga door tot je ${v.u} krijgt.`
 });
 L({id:'B07.balans',niv:7,dom:'B',sub:'formules',naam:'Vergelijking met een balans',verwar:['B07.bordjes'],
@@ -6131,7 +6143,7 @@ L({id:'B07.balans',niv:7,dom:'B',sub:'formules',naam:'Vergelijking met een balan
   fig:v=>balans89(v.a,v.b,v.u),
   antw:v=>v.x, eenheid:'blokjes',
   stappen:v=>[st(`Haal links en rechts ${v.b} ${v.b===1?'blokje':'blokjes'} weg: ${v.a} zakjes = ${v.u-v.b}`,v.u-v.b),st(`Eén zakje: ${v.u-v.b} : ${v.a} = ${v.x}`,v.x)],
-  fouten:v=>zonderGelijk(v.x,[[v.u-v.b,`Dat zit in de ${v.a} zakjes samen. Deel nog door ${v.a}.`],[rondaf(v.u/v.a,2),'Haal eerst de losse blokjes weg.'],[rondaf((v.u+v.b)/v.a,2),'Je legde blokjes erbij. Haal ze links en rechts weg.'],[v.u-v.b-v.a,`Je haalde ${v.a} blokjes weg. Er zijn ${v.a} zakjes: delen.`]]),
+  fouten:v=>zonderGelijk(v.x,[[v.u-v.b,`Dat zit in de ${v.a} zakjes samen. Deel nog door ${v.a}.`],[rondaf(v.u/v.a,2),'Haal eerst de losse blokjes weg.'],[rondaf((v.u+v.b)/v.a,2),'Je legde blokjes erbij. Haal ze links en rechts weg.'],[v.u-v.b-v.a,`Je haalde ${v.a} blokjes weg. Er zijn ${v.a} zakjes: delen.`],[v.x+v.b,'Je telde de losse blokjes bij één zakje. Die liggen los op de balans.'],[v.u,'Dat is alles rechts samen. Haal eerst de losse blokjes weg en deel dan.']]),
   anders:v=>`Stel je voor dat je ${v.b} blokjes van elke kant pakt. Wat ligt er dan nog? Verdeel dat over de ${v.a} zakjes.`
 });
 L({id:'B08.tweekanten',niv:8,dom:'B',sub:'formules',naam:'Vergelijking met x aan twee kanten',verwar:['B07.balans'],
@@ -6152,11 +6164,11 @@ L({id:'B08.invullen',niv:8,dom:'B',sub:'formules',naam:'Een oplossing controlere
 });
 L({id:'B08.ongelijkheid',niv:8,dom:'B',sub:'formules',naam:'Hoeveel kan het hooguit? Een ongelijkheid in een context',ctx:true,verwar:['B8.breakeven'],
   uitleg:'Schrijf op wat er mag: vast bedrag + prijs per stuk × aantal ≤ budget. Los op alsof het = is en rond dan naar beneden af.',
-  gen(r){ const v=r.int(2,5),p=r.pick([2,3,4,5]),b=r.int(20,45); return {v,p,b,c:r.pick([['Een taxi','kilometer'],['Een fietsverhuur','uur'],['Een bowlingbaan','spelletje']])} },
-  vraag:v=>`${v.c[0]} kost € ${v.v} plus € ${v.p} per ${v.c[1]}. Je hebt € ${v.b}. Hoeveel ${v.c[1]==='kilometer'?'kilometer':v.c[1]==='uur'?'uur':'spelletjes'} kun je hooguit betalen?`,
+  gen(r){ let v,p,b; do{ v=r.int(2,5);p=r.pick([2,3,4,5]);b=r.int(20,45) }while((b-v)%p===0); return {v,p,b,c:r.pick([['Een bowlingbaan','€ VAST huur voor de schoenen','spelletje','spelletjes'],['De kermis','€ VAST entree','ritje','ritjes'],['Een fietsverhuur','€ VAST voor het slot','hele dag','hele dagen']])} },
+  vraag:v=>`${v.c[0]} kost ${v.c[1].replace('VAST',v.v)}, plus € ${v.p} per ${v.c[2]}. Je hebt € ${v.b}. Hoeveel ${v.c[3]} kun je hooguit betalen?`,
   antw:v=>Math.floor((v.b-v.v)/v.p),
   stappen:v=>[st(`${v.v} + ${v.p} × aantal ≤ ${v.b}`),st(`${v.p} × aantal ≤ ${v.b} − ${v.v} = ${v.b-v.v}`,v.b-v.v),st(`Aantal ≤ ${v.b-v.v} : ${v.p} = ${nl(rondaf((v.b-v.v)/v.p,2))}, dus hooguit ${Math.floor((v.b-v.v)/v.p)}`,Math.floor((v.b-v.v)/v.p))],
-  fouten:v=>{ const g=Math.floor((v.b-v.v)/v.p); return zonderGelijk(g,[[Math.floor(v.b/v.p),`Je vergat het vaste bedrag van € ${v.v}.`],[Math.ceil((v.b-v.v)/v.p),'Je rondde naar boven af. Dan kom je geld tekort.'],[Math.floor((v.b+v.v)/v.p),'Het vaste bedrag gaat eraf, niet erbij.'],[v.b-v.v,`Dat is het geld dat overblijft. Deel nog door ${v.p}.`]]) },
+  fouten:v=>{ const g=Math.floor((v.b-v.v)/v.p); return zonderGelijk(g,[[Math.floor(v.b/v.p),`Je vergat het vaste bedrag van € ${v.v}.`],[Math.ceil((v.b-v.v)/v.p),'Je rondde naar boven af. Dan kom je geld tekort.'],[Math.floor((v.b+v.v)/v.p),'Het vaste bedrag gaat eraf, niet erbij.'],[v.b-v.v,`Dat is het geld dat overblijft. Deel nog door ${v.p}.`],...(Math.floor(v.b/v.p)-v.v>0?[[Math.floor(v.b/v.p)-v.v,'Je haalde het vaste bedrag van het aantal af. Haal het eerst van je geld af.']]:[]),[Math.floor((v.b-v.v)/v.p)*v.p,`Dat is wat de ${v.c[3]} samen kosten. De vraag is hoeveel ${v.c[3]} het zijn.`]]) },
   anders:v=>`Haal eerst € ${v.v} van je € ${v.b} af. Hoe vaak past € ${v.p} in wat over is?`
 });
 LDS.slice(NIEUW_AANPAK_LDS).forEach(l=>{ l.sinds=Date.UTC(2026,11,23,5) });
@@ -9835,7 +9847,7 @@ SCHERMEN.welkom = function () {
     <h2>Van ${esc(VP.doelgroep)}</h2>
     <p class="vplead">${esc(VP.niveaus)}</p>
     <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
-    ${NIVEAUS.some(x => /F$/.test(x.ref)) ? '<p class="klein zacht" style="margin-top:10px">De groep of klas is een richtlijn: uw kind begint op het eigen niveau. 1F, 2F en 3F zijn de landelijke rekenniveaus. 1F hoort bij het eind van de basisschool, 1S is het streefniveau voor groep 8, 2F hoort bij het vmbo en de onderbouw, 3F bij havo en vwo. In het voortgezet onderwijs oefent uw kind rekenen, geen volledige wiskunde zoals algebra en meetkunde van havo en vwo.</p>' : ''}
+    ${NIVEAUS.some(x => /F$/.test(x.ref)) ? '<p class="klein zacht" style="margin-top:10px">De groep of klas is een richtlijn: uw kind begint op het eigen niveau. 1F, 2F en 3F zijn de landelijke rekenniveaus. 1F hoort bij het eind van de basisschool, 1S is het streefniveau voor groep 8, 2F hoort bij het vmbo en de onderbouw, 3F bij havo en vwo. In het voortgezet onderwijs oefent uw kind vooral rekenen, met eenvoudige vergelijkingen en kansen. Het is geen volledige wiskundemethode voor havo en vwo.</p>' : ''}
    </div></section>
    <section class="vpblok vpgrijs" id="aan-de-slag"><div class="vpin">
     <div class="kaart vpstartblok"><div><span class="eyebrow vpey">Aan de slag</span><h2>Probeer 7 dagen gratis</h2>

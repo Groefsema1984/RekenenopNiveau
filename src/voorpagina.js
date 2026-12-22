@@ -119,7 +119,7 @@ SCHERMEN.welkom = function () {
     <h2>Van ${esc(VP.doelgroep)}</h2>
     <p class="vplead">${esc(VP.niveaus)}</p>
     <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
-    ${NIVEAUS.some(x => /F$/.test(x.ref)) ? '<p class="klein zacht" style="margin-top:10px">De groep of klas is een richtlijn: uw kind begint op het eigen niveau. 1F, 2F en 3F zijn de landelijke rekenniveaus. 1F hoort bij het eind van de basisschool, 1S is het streefniveau voor groep 8, 2F hoort bij het vmbo en de onderbouw, 3F bij havo en vwo. In het voortgezet onderwijs oefent uw kind rekenen, geen volledige wiskunde zoals algebra en meetkunde van havo en vwo.</p>' : ''}
+    ${NIVEAUS.some(x => /F$/.test(x.ref)) ? '<p class="klein zacht" style="margin-top:10px">De groep of klas is een richtlijn: uw kind begint op het eigen niveau. 1F, 2F en 3F zijn de landelijke rekenniveaus. 1F hoort bij het eind van de basisschool, 1S is het streefniveau voor groep 8, 2F hoort bij het vmbo en de onderbouw, 3F bij havo en vwo. In het voortgezet onderwijs oefent uw kind vooral rekenen, met eenvoudige vergelijkingen en kansen. Het is geen volledige wiskundemethode voor havo en vwo.</p>' : ''}
    </div></section>
    <section class="vpblok vpgrijs" id="aan-de-slag"><div class="vpin">
     <div class="kaart vpstartblok"><div><span class="eyebrow vpey">Aan de slag</span><h2>Probeer 7 dagen gratis</h2>
