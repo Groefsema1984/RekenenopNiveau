@@ -170,6 +170,7 @@ export function ouderHandler(deps) {
       case 'beheer_democodes':    return beheerDemocodes(deps, wie);
       case 'beheer_statistiek':   return beheerStatistiek(deps, wie, d);
       case 'beheer_pabo_acties':  return beheerPaboActies(deps, wie);
+      case 'beheer_pabo_tellingen': return beheerPaboTellingen(deps, wie);
       case 'beheer_pabo_actie':   return beheerPaboActie(deps, wie, d);
       case 'verwijderen':return verwijder(deps, wie, d);
       default: throw new Fout('Onbekende actie');
@@ -1762,6 +1763,9 @@ export function tellerHandler(deps) {
     if (!req.headers.get('origin')) throw new Fout('Niet toegestaan', 403);
     const d = await leesJson(req, 2_000);
     if (d.actie === 'melding') return meldingAnoniem(deps, req, d);
+    if (d.actie === 'pabo-tel') return paboTel(deps, req, d);
+    if (d.actie === 'pabo-ijk') return paboIjk(deps, req, d);
+    if (d.actie === 'pabo-slaagkans') return paboSlaagkans(deps, d);
     if (d.actie !== 'tel') throw new Fout('Onbekende actie');
     const pad = tellerPad(d.p), bron = tellerBron(d.b);
     if (!pad || !bron) throw new Fout('Ongeldige aanvraag');
@@ -1789,6 +1793,59 @@ async function meldingAnoniem(deps, req, d) {
     [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, kortTekst(d.vraag, 400), kortTekst(d.opties, 400)]);
   if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) await q(`delete from prive.meldingen where tijd < now() - ($1::int * interval '1 day')`, [MELDING.DAGEN_BEWAREN]);
   return {};
+}
+// Pabo op Niveau (grote ronde 22-12-2026, akkoord Sander): anonieme tellingen per vraag en ijking met echte uitslagen.
+// De app stuurt per keer hooguit 40 antwoorden: alleen een vraagcode (onderdeel en een korte code van de vraag) en goed of fout.
+// Bij de ijking alleen de toets, de gemiddelde score van de laatste twee proefexamens (per 5%) en geslaagd of niet.
+// Geen account, apparaat-id, datum of tijdstip; het IP-adres alleen kort in de rem tegen misbruik.
+export const PABO_TEL = { TOETSEN: ['rwt', 'ak', 'gs', 'nt'], PER_KEER: 40, PER_ADRES: 120, ALLE: 6000, MAX: 10_000_000, IJK_PER_ADRES: 8, MIN_SLAAGKANS: 200 };
+const paboVraag = v => typeof v === 'string' && /^[0-9A-D](\.[0-9]{1,2}){1,2}:[a-z0-9]{1,12}$/.test(v) ? v : null;
+async function paboTel(deps, req, d) {
+  const q = deps.db.q, toets = String(d.t || '');
+  if (!PABO_TEL.TOETSEN.includes(toets) || !Array.isArray(d.r) || !d.r.length || d.r.length > PABO_TEL.PER_KEER) throw new Fout('Ongeldige aanvraag');
+  const per = new Map();
+  for (const x of d.r) {
+    const v = Array.isArray(x) ? paboVraag(x[0]) : null;
+    if (!v || (x[1] !== 0 && x[1] !== 1)) throw new Fout('Ongeldige aanvraag');
+    const t = per.get(v) || [0, 0]; t[x[1] ? 0 : 1]++; per.set(v, t);
+  }
+  await rem(q, 'pabotel:' + ip(req), PABO_TEL.PER_ADRES, 60);
+  await rem(q, 'pabotel:alle', PABO_TEL.ALLE, 60);
+  const vr = [...per.keys()], g = vr.map(v => per.get(v)[0]), f = vr.map(v => per.get(v)[1]);
+  await q(`insert into prive.pabo_vraagtellingen(toets, vraag, goed, fout)
+           select $1, v, g, f from unnest($2::text[], $3::int[], $4::int[]) as u(v, g, f)
+           on conflict (toets, vraag) do update set goed = least(prive.pabo_vraagtellingen.goed + excluded.goed, $5),
+                                                     fout = least(prive.pabo_vraagtellingen.fout + excluded.fout, $5)`, [toets, vr, g, f, PABO_TEL.MAX]);
+  return {};
+}
+async function paboIjk(deps, req, d) {
+  const q = deps.db.q, toets = String(d.t || ''), band = Number(d.band), uitslag = d.uitslag;
+  if (!PABO_TEL.TOETSEN.includes(toets) || !Number.isInteger(band) || band < 0 || band > 100 || band % 5 || !['geslaagd', 'niet'].includes(uitslag)) throw new Fout('Ongeldige aanvraag');
+  await rem(q, 'paboijk:' + ip(req), PABO_TEL.IJK_PER_ADRES, 60 * 24);
+  await q(`insert into prive.pabo_ijking(toets, band, uitslag, aantal) values ($1,$2,$3,1)
+           on conflict (toets, band, uitslag) do update set aantal = least(prive.pabo_ijking.aantal + 1, $4)`, [toets, band, uitslag, PABO_TEL.MAX]);
+  return {};
+}
+// Slaagkans per scoreband, pas als er genoeg uitslagen zijn (anders alleen het aantal tot nu toe).
+async function paboSlaagkans(deps, d) {
+  const toets = String(d.t || '');
+  if (!PABO_TEL.TOETSEN.includes(toets)) throw new Fout('Ongeldige aanvraag');
+  const r = await deps.db.q(`select band::int as band, sum(case when uitslag = 'geslaagd' then aantal else 0 end)::int as geslaagd, sum(aantal)::int as n
+                             from prive.pabo_ijking where toets = $1 group by band order by band`, [toets]);
+  const n = r.reduce((s, x) => s + x.n, 0);
+  return n < PABO_TEL.MIN_SLAAGKANS ? { genoeg: false, n } : { genoeg: true, n, banden: r };
+}
+// beheer: moeilijkste vragen per toets (minstens 20 antwoorden) en de ijking tot nu toe
+export async function beheerPaboTellingen(deps, wie) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const [vragen, totaal, ijking] = await Promise.all([
+    q(`select toets, vraag, goed, fout, round(100.0 * goed / (goed + fout))::int as pct from prive.pabo_vraagtellingen
+       where goed + fout >= 20 order by pct, goed + fout desc limit 60`),
+    q(`select toets, count(*)::int as vragen, sum(goed + fout)::int as antwoorden from prive.pabo_vraagtellingen group by toets order by toets`),
+    q(`select toets, band::int as band, uitslag, aantal from prive.pabo_ijking order by toets, band, uitslag`),
+  ]);
+  return { vragen, totaal, ijking };
 }
 // beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
 export async function beheerStatistiek(deps, wie, d) {

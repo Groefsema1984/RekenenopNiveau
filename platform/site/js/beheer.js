@@ -18,7 +18,7 @@ async function stap() {
     }
     return toon('#mfa');
   }
-  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); statistiek();
+  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); statistiek(); paboTellingen();
 }
 // scholen (functie school; de server eist ook hier tweestapsverificatie)
 const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
@@ -111,6 +111,15 @@ async function statistiek() {
     $('#statDag').innerHTML = r.perDag.length ? '<tr><th>Dag</th><th>Pagina\'s geopend</th></tr>' + r.perDag.slice().reverse().map(x => `<tr><td>${dag(x.dag)}</td><td>${x.n}</td></tr>`).join('') : '';
     $('#statBron').innerHTML = r.perBron.length ? '<tr><th>Kwam vandaan</th><th>Aantal</th></tr>' + r.perBron.map(x => `<tr><td>${esc(BRONNAAM(x.bron))}</td><td>${x.n}</td></tr>`).join('') : '';
     $('#statPad').innerHTML = r.perPad.length ? '<tr><th>Pagina</th><th>Aantal</th></tr>' + r.perPad.map(x => `<tr><td>${esc(x.pad)}</td><td>${x.n}</td></tr>`).join('') : ''; }
+  catch (x) { /* nog niet ingelogd of geen beheer */ }
+}
+// Pabo op Niveau: anonieme tellingen per vraag en de ijking met echte uitslagen
+const PABO_TOETS = { rwt: 'Rekentoets', ak: 'Aardrijkskunde', gs: 'Geschiedenis', nt: 'Natuur en techniek' };
+async function paboTellingen() {
+  try { const r = await functie('ouder', { actie: 'beheer_pabo_tellingen' });
+    $('#paboTotaal').innerHTML = r.totaal.length ? '<tr><th>Toets</th><th>Vragen</th><th>Antwoorden</th></tr>' + r.totaal.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.vragen}</td><td>${x.antwoorden}</td></tr>`).join('') : '<tr><td>Nog geen antwoorden geteld.</td></tr>';
+    $('#paboIjking').innerHTML = r.ijking.length ? '<tr><th>Toets</th><th>Score proefexamens</th><th>Uitslag</th><th>Aantal</th></tr>' + r.ijking.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.band}%</td><td>${x.uitslag === 'geslaagd' ? 'geslaagd' : 'niet geslaagd'}</td><td>${x.aantal}</td></tr>`).join('') : '';
+    $('#paboVragen').innerHTML = r.vragen.length ? '<tr><th>Toets</th><th>Vraag</th><th>Goed</th><th>Fout</th><th>% goed</th></tr>' + r.vragen.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${esc(x.vraag)}</td><td>${x.goed}</td><td>${x.fout}</td><td>${x.pct}%</td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer */ }
 }
 (async function () {

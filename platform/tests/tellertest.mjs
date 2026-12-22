@@ -81,5 +81,29 @@ const s2 = await ouder('b2', { actie: 'beheer_statistiek', dagen: 1 });
 ok(s2.totaal === 2, 'overzicht: periode van 1 dag telt alleen vandaag');
 ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TELLER.DAGEN_OVERZICHT, 'overzicht: hooguit 90 dagen');
 
+// Pabo op Niveau (22-12-2026): anonieme tellingen per vraag en ijking met echte uitslagen
+{ const r = await tel({ actie: 'pabo-tel', t: 'ak', r: [['B.8.2:k3f9a', 1], ['B.8.2:k3f9a', 0], ['A.1:x1', 1]], naam: 'Piet', apparaat: 'abc' });
+  ok(r.ok, 'pabo-tel: opgeslagen');
+  const rij = await q("select * from prive.pabo_vraagtellingen where toets = 'ak' order by vraag");
+  ok(rij.length === 2 && rij.find(x => x.vraag === 'B.8.2:k3f9a').goed === 1 && rij.find(x => x.vraag === 'B.8.2:k3f9a').fout === 1, 'pabo-tel: goed en fout per vraag opgeteld');
+  ok(Object.keys(rij[0]).sort().join() === 'fout,goed,toets,vraag', 'pabo-tel: alleen toets, vraag en aantallen; geen naam, apparaat, IP of tijd');
+  await tel({ actie: 'pabo-tel', t: 'rwt', r: [['C.14:f3', 0]] });
+  ok((await q("select fout from prive.pabo_vraagtellingen where toets = 'rwt'"))[0].fout === 1, 'pabo-tel: rekentoets per eindterm en niveau');
+  ok((await tel({ actie: 'pabo-tel', t: 'xx', r: [['A.1:x', 1]] })).http === 400 && (await tel({ actie: 'pabo-tel', t: 'ak', r: [['<b>', 1]] })).http === 400
+    && (await tel({ actie: 'pabo-tel', t: 'ak', r: [['A.1:x', 2]] })).http === 400 && (await tel({ actie: 'pabo-tel', t: 'ak', r: Array(41).fill(['A.1:x', 1]) })).http === 400, 'pabo-tel: alleen geldige toets, vraagcode en 0/1, hooguit 40 per keer');
+  ok((await tel({ actie: 'pabo-tel', t: 'ak', r: [['A.1:x', 1]] }, null)).http === 403, 'pabo-tel: alleen vanaf de eigen site');
+  const s0 = await tel({ actie: 'pabo-slaagkans', t: 'ak' });
+  ok(s0.ok && s0.genoeg === false && s0.n === 0, 'slaagkans: nog niet genoeg uitslagen');
+  ok((await tel({ actie: 'pabo-ijk', t: 'ak', band: 75, uitslag: 'geslaagd' })).ok && (await tel({ actie: 'pabo-ijk', t: 'ak', band: 75, uitslag: 'niet' })).ok, 'ijking: opgeslagen');
+  ok((await tel({ actie: 'pabo-ijk', t: 'ak', band: 73, uitslag: 'geslaagd' })).http === 400 && (await tel({ actie: 'pabo-ijk', t: 'ak', band: 80, uitslag: 'ja' })).http === 400, 'ijking: alleen banden van 5% en geslaagd/niet');
+  const ij = await q('select * from prive.pabo_ijking');
+  ok(ij.length === 2 && Object.keys(ij[0]).sort().join() === 'aantal,band,toets,uitslag', 'ijking: alleen toets, scoreband, uitslag en aantal');
+  await q("update prive.pabo_ijking set aantal = 150 where uitslag = 'geslaagd'"); await q("update prive.pabo_ijking set aantal = 60 where uitslag = 'niet'");
+  const s1 = await tel({ actie: 'pabo-slaagkans', t: 'ak' });
+  ok(s1.genoeg && s1.n === 210 && s1.banden[0].band === 75 && s1.banden[0].geslaagd === 150, 'slaagkans: per scoreband zodra er 200 uitslagen zijn');
+  const b = await ouder('b2', { actie: 'beheer_pabo_tellingen' });
+  ok(b.ok && b.totaal.length === 2 && b.ijking.length === 2, 'beheer: tellingen en ijking zichtbaar');
+  ok((await ouder('o1', { actie: 'beheer_pabo_tellingen' })).http >= 400, 'beheer: alleen voor beheer'); }
+
 console.log(`\ntellertest: ${goed} goed, ${fouten} fout`);
 if (fouten) process.exit(1);
