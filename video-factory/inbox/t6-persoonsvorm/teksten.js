@@ -23,7 +23,7 @@ const TEKSTEN_LES = [
   "Speelt wordt speelde.",
   "Mijn broer speelt buiten.",
   "Nu het tweede trucje. Maak er een vraag van zonder vraagwoord: Speelt mijn broer buiten? De persoonsvorm staat dan vooraan.",
-  "Maak een vraagzin",
+  "Vraag zonder vraagwoord",
   "Speelt mijn broer buiten?",
   "Speelt mijn broer buiten?",
   "Een veelgemaakte fout is het eerste woord van de zin kiezen. Dat klopt vaak niet. Zet de zin altijd in een andere tijd.",

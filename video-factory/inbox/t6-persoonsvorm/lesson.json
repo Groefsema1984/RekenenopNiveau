@@ -35,7 +35,7 @@
     "type": "keten",
     "stappen": [
      "Verander de tijd",
-     "Maak een vraagzin"
+     "Vraag zonder vraagwoord"
     ]
    },
    "sfeer": "licht"
@@ -88,7 +88,7 @@
    "id": 7,
    "layout": "uitleg",
    "stem": "Nu het tweede trucje. Maak er een vraag van zonder vraagwoord: Speelt mijn broer buiten? De persoonsvorm staat dan vooraan.",
-   "kop": "Maak een vraagzin",
+   "kop": "Vraag zonder vraagwoord",
    "tekst": "Speelt mijn broer buiten?",
    "component": {
     "type": "woorden",
