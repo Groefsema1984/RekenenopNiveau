@@ -1,0 +1,113 @@
+{
+ "slug": "bs7-kinderrechten",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "Kinderrechten",
+ "leerdoel": "Je leert wat kinderrechten zijn, waar ze staan opgeschreven en voor wie ze gelden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over kinderrechten. Ieder kind heeft rechten die je beschermen.",
+   "kop": "Kinderrechten",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kinderen hebben eigen rechten. Die staan in het Kinderrechtenverdrag van de Verenigde Naties. De afkorting daarvoor is VN.",
+   "kop": "Het Kinderrechtenverdrag",
+   "tekst": "Kinderen hebben eigen rechten in het Kinderrechtenverdrag van de Verenigde Naties.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Het verdrag geldt voor alle kinderen tot achttien jaar. Bijna alle landen van de wereld doen mee. Samen hebben die landen duidelijke afspraken gemaakt.",
+   "kop": "Voor wie geldt het?",
+   "punten": [
+    "Het verdrag geldt voor kinderen tot 18 jaar",
+    "Bijna alle landen van de wereld doen mee",
+    "Afspraken gelden voor ieder kind"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de kaart van de wereld. Vrijwel elk land heeft het verdrag ondertekend. De landen beloven zo kinderen goed te beschermen.",
+   "kop": "Wereldwijde afspraak",
+   "tekst": "Bijna alle landen van de wereld doen mee en beschermen kinderen.",
+   "component": {
+    "type": "kaart",
+    "gebied": "wereld",
+    "route": [],
+    "punten": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Elk kind heeft bijvoorbeeld recht op onderwijs, zorg, spelen en een veilig thuis. Deze rechten zorgen ervoor dat je gezond en veilig kunt opgroeien.",
+   "kop": "Belangrijke rechten",
+   "punten": [
+    "Recht op onderwijs",
+    "Recht op zorg",
+    "Recht op spelen",
+    "Recht op een veilig thuis"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Rechten gaan over dingen die je echt nodig hebt om te leven. Zonder school of een dokter kun je niet goed opgroeien.",
+   "kop": "Wat heb je nodig?",
+   "tekst": "Kinderrechten gaan over basisbehoeften zoals gezondheid, veiligheid en ontwikkeling.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat een kinderrecht iets is wat je graag wilt hebben. Een nieuwe telefoon is geen kinderrecht. Onderwijs wel.",
+   "kop": "Wens of recht?",
+   "links": {
+    "kop": "Geen kinderrecht",
+    "tekst": "Een nieuwe telefoon",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel een kinderrecht",
+    "tekst": "Onderwijs",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is een officieel kinderrecht? Een eigen spelcomputer, of je mening mogen geven? Denk even na.",
+   "vraag": "Wat is een officieel kinderrecht?",
+   "opties": [
+    "Een eigen spelcomputer",
+    "Je mening mogen geven"
+   ],
+   "antwoord": "Je mening mogen geven",
+   "antwoord_stem": "Je mening mogen geven is een kinderrecht. Kinderen mogen meepraten over beslissingen die over hen gaan. Een spelcomputer is een wens.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze punten goed. Kinderrechten beschermen ieder kind, overal ter wereld.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Kinderrechten staan in het VN-verdrag",
+    "Het verdrag geldt voor kinderen tot 18 jaar",
+    "Rechten zijn dingen die elk kind echt nodig heeft"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

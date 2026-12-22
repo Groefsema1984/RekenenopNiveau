@@ -1,0 +1,144 @@
+{
+ "slug": "gs6-ontdekkers-hervormers",
+ "vak": "geschiedenis",
+ "groep": 6,
+ "titel": "Ontdekkers en hervormers",
+ "leerdoel": "Je leert over ontdekkingsreizen, de kerkhervorming en de opstand in de Nederlanden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de tijd van ontdekkers en hervormers. Deze tijd duurde van vijftienhonderd tot zestienhonderd. Kijk maar naar de tijdbalk.",
+   "kop": "Ontdekkers en hervormers",
+   "tekst": "1500 tot 1600",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 5,
+    "label": "1500 - 1600"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Ontdekkingsreizigers voeren met schepen over de oceaan. Kijk maar naar de route op de wereldkaart. Voor de mensen die er al woonden, bracht dit verdriet.",
+   "kop": "Reizen over de oceaan",
+   "tekst": "Schepen zeilden over de oceaan naar Amerika.",
+   "component": {
+    "type": "kaart",
+    "gebied": "wereld",
+    "route": [
+     [
+      -9.1,
+      38.7
+     ],
+     [
+      -25.0,
+      15.0
+     ],
+     [
+      -40.0,
+      -10.0
+     ]
+    ],
+    "punten": [
+     {
+      "naam": "Europa",
+      "lon": -9.1,
+      "lat": 38.7
+     },
+     {
+      "naam": "Amerika",
+      "lon": -40.0,
+      "lat": -10.0
+     }
+    ]
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 3,
+   "layout": "vergelijk",
+   "stem": "Let goed op. Veel mensen denken dat ontdekkers lege landen vonden. Dat klopt niet. Er woonden al heel lang mensen.",
+   "kop": "Geen leeg land",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Ontdekkers vonden lege landen zonder mensen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "In die landen woonden al duizenden jaren mensen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Rond deze tijd kwam een grote uitvinding: de boekdrukkunst. Boeken werden veel sneller gemaakt. Daardoor konden steeds meer mensen nieuwe ideeën lezen.",
+   "kop": "Nieuwe uitvinding",
+   "punten": [
+    "De boekdrukkunst werd uitgevonden.",
+    "Boeken werden veel sneller gemaakt.",
+    "Veel meer mensen konden boeken lezen."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Luther en Calvijn wilden fouten in de kerk aanpakken. Veranderen noem je hervormen. De kerk splitste in twee groepen: katholiek en protestants.",
+   "kop": "De kerk verandert",
+   "tekst": "Hervormers wilden de kerk veranderen.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Kritiek op de kerk",
+     "Kerk hervormen",
+     "Twee groepen"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "In de Nederlanden brak oorlog uit. De mensen kwamen in opstand tegen de Spaanse koning. Willem van Oranje werd de leider.",
+   "kop": "In opstand",
+   "punten": [
+    "De Nederlanden hoorden bij Spanje.",
+    "Mensen kwamen in opstand tegen de koning.",
+    "Willem van Oranje werd de leider."
+   ],
+   "sfeer": "donker"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Vóór de boekdrukkunst duurde het maken van boeken heel lang. Hoe werden boeken toen gemaakt? Denk even na.",
+   "kop": "Boeken maken",
+   "vraag": "Hoe werden boeken gemaakt vóór de boekdrukkunst?",
+   "opties": [
+    "Met de hand overgeschreven",
+    "Met een grote stoommachine",
+    "Met een typemachine"
+   ],
+   "antwoord": "Met de hand overgeschreven",
+   "antwoord_stem": "Heel goed! Vroeger moesten monniken elk boek met de hand overschrijven. Dat kostte maanden werk.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Ontdekkingsreizigers vonden landen waar al mensen woonden. De kerk splitste in katholiek en protestants. Willem van Oranje leidde de Nederlandse opstand.",
+   "kop": "Samenvatting",
+   "punten": [
+    "In de ontdekte gebieden woonden al mensen.",
+    "De kerk splitste in katholiek en protestants.",
+    "Willem van Oranje leidde de Nederlandse opstand."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

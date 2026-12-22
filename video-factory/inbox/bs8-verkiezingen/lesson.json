@@ -1,0 +1,112 @@
+{
+ "slug": "bs8-verkiezingen",
+ "vak": "burgerschap",
+ "groep": 8,
+ "titel": "Hoe werken verkiezingen?",
+ "leerdoel": "Begrijpen hoe verkiezingen voor de Tweede Kamer werken, wie mag stemmen en wat geheim stemmen is.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe verkiezingen werken.",
+   "kop": "Hoe werken verkiezingen?",
+   "tekst": "Kiezen voor de Tweede Kamer",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Bij verkiezingen kies je wie er voor jou mag beslissen. Je stemt op een persoon van een politieke partij. Deze mensen maken samen de wetten in ons land.",
+   "kop": "Waarom verkiezingen?",
+   "tekst": "Je kiest wie er namens jou beslissingen neemt in het land.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Je stemt altijd alleen in een stemhokje. Niemand mag zien wat je kiest. Dat heet geheim stemmen. Zo kan niemand jou dwingen om op iemand te stemmen.",
+   "kop": "Geheim stemmen",
+   "tekst": "In het stemhokje ziet niemand jouw keuze. Dat heet geheim stemmen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "In Nederland mag je stemmen vanaf achttien jaar. Voor de Tweede Kamer zijn er normaal elke vier jaar verkiezingen.",
+   "kop": "Wie mag er stemmen?",
+   "tekst": "Nederlanders vanaf 18 jaar mogen elke 4 jaar stemmen.",
+   "component": {
+    "type": "getal",
+    "waarde": 18.0,
+    "na": "jaar",
+    "label": "Kiesgerechtigde leeftijd"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Na het stemmen telt het stembureau alle stemmen. Hoe meer stemmen een partij krijgt, hoe meer zetels in de Kamer. Zo verdelen we de honderdvijftig zetels.",
+   "kop": "Van stem naar zetel",
+   "tekst": "Hoe stemmen worden omgezet in zetels:",
+   "punten": [
+    "Mensen brengen hun stem uit.",
+    "Alle stemmen worden eerlijk geteld.",
+    "Meer stemmen betekent meer zetels in de Kamer."
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Stemmen tellen",
+     "Zetels verdelen",
+     "Tweede Kamer"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat je op de minister-president stemt. Dat klopt niet. Je stemt op een persoon van een partij, voor de Tweede Kamer.",
+   "kop": "Op wie stem je?",
+   "links": {
+    "kop": "Niet waar",
+    "tekst": "Je stemt direct op de minister-president.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel waar",
+    "tekst": "Je stemt op een persoon voor de Tweede Kamer.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Samira is zeventien jaar oud. Mag zij stemmen bij de Tweede Kamerverkiezingen? Denk even na.",
+   "vraag": "Samira is 17 jaar oud. Mag zij stemmen?",
+   "opties": [
+    "Ja, want iedereen mag stemmen",
+    "Nee, je moet minimaal 18 jaar zijn",
+    "Alleen met toestemming van ouders"
+   ],
+   "antwoord": "Nee, je moet minimaal 18 jaar zijn",
+   "antwoord_stem": "Nee, Samira mag nog niet stemmen! Je mag pas stemmen als je minimaal achttien jaar bent. Dan ben je officieel volwassen voor de wet.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Je stemt geheim in een stemhokje. Stemmen mag vanaf achttien jaar. En hoe meer stemmen een partij krijgt, hoe meer zetels.",
+   "kop": "Samenvatting",
+   "tekst": "Wat je nu weet over verkiezingen:",
+   "punten": [
+    "Stemmen is geheim in een stemhokje.",
+    "Je mag stemmen vanaf 18 jaar.",
+    "Meer stemmen betekent meer zetels in de Kamer."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "slug": "gs5-monniken-ridders",
+ "vak": "geschiedenis",
+ "groep": 5,
+ "titel": "Monniken en ridders",
+ "leerdoel": "Je leert over de tijd van monniken en ridders van 500 tot 1000.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over monniken en ridders. Deze tijd duurde van vijfhonderd tot duizend.",
+   "kop": "Monniken en ridders",
+   "tekst": "De vroege middeleeuwen (500 - 1000)",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 3,
+    "label": "500 - 1000"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk. Dit is het derde tijdvak. We noemen deze periode ook wel de vroege middeleeuwen.",
+   "kop": "Het derde tijdvak",
+   "tekst": "Tijd van monniken en ridders",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 3,
+    "label": "Tijdvak 3"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Monniken woonden samen in een klooster. Ze baden veel. Ook verspreidden ze het christendom.",
+   "kop": "Het leven in het klooster",
+   "tekst": "Monniken hadden vaste taken.",
+   "punten": [
+    "Wonen in een klooster",
+    "Bidden en werken",
+    "Het christendom verspreiden"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Er bestonden toen nog geen drukmachines. Monniken schreven daarom boeken met de hand over. Dat kostte maanden werk.",
+   "kop": "Boeken overschrijven",
+   "tekst": "Monniken schreven elk boek met de hand.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar het jaartal. In het jaar achthonderd werd Karel de Grote keizer. Hij bestuurde een heel groot rijk.",
+   "kop": "Karel de Grote",
+   "tekst": "Karel werd keizer in het jaar 800.",
+   "component": {
+    "type": "getal",
+    "waarde": 800.0,
+    "label": "Karel de Grote keizer"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar de keten. Een heer gaf land te leen. In ruil beloofde de leenman trouw. Hij vocht mee in het leger.",
+   "kop": "Het leenstelsel",
+   "tekst": "Land in ruil voor trouw en bescherming.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Heer leent land uit",
+     "Leenman belooft trouw",
+     "Leenman vecht mee"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Zo ontstonden de ridders. Dit waren ruiters met schilden, zwaarden en maliënkolders. Zij beschermden het gebied.",
+   "kop": "Ridders te paard",
+   "tekst": "Ruiters met schilden en maliënkolders.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "vergelijk",
+   "stem": "Kreeg een ridder het land voor altijd als cadeau? Nee, de heer leende het alleen maar uit.",
+   "links": {
+    "kop": "Niet waar",
+    "tekst": "De leenman kreeg het land cadeau.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Wel waar",
+    "tekst": "De heer leende het land uit.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "quiz",
+   "stem": "Stel, een leenman krijgt een stuk land van zijn heer. Wat moet hij als ridder terugdoen? Denk even na.",
+   "vraag": "Wat moest een leenman doen in ruil voor het land?",
+   "opties": [
+    "Meevechten en trouw blijven",
+    "Boeken schrijven in een klooster",
+    "Belasting betalen aan de paus"
+   ],
+   "antwoord": "Meevechten en trouw blijven",
+   "antwoord_stem": "Klopt! De heer gaf land. In ruil daarvoor moest de leenman trouw zijn en meevechten.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 10,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie dingen goed. Dit vat de tijd van monniken en ridders samen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Tijdvak 3 duurde van 500 tot 1000",
+    "Monniken verspreidden het geloof en schreven boeken",
+    "Leenmannen kregen land en vochten als ridders"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

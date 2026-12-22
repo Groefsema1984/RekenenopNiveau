@@ -1,0 +1,138 @@
+{
+ "slug": "bs6-tweede-kamer",
+ "vak": "burgerschap",
+ "groep": 6,
+ "titel": "Wie bestuurt Nederland?",
+ "leerdoel": "Je leert wie Nederland bestuurt en hoe de Tweede Kamer en de regering samenwerken.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wie Nederland bestuurt. Je ontdekt wie het land leidt. Ook ontdek je hoe wetten ontstaan.",
+   "kop": "Wie bestuurt Nederland?",
+   "tekst": "Vandaag leer je wie Nederland bestuurt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "stappen",
+   "stem": "De regering bestuurt ons land. De Koning en de ministers vormen samen de regering. De minister-president is de voorzitter van de ministers.",
+   "kop": "De regering",
+   "punten": [
+    "De Koning en ministers vormen de regering.",
+    "Zij besturen samen het land.",
+    "De minister-president leidt de ministers."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar het getal. De Tweede Kamer telt honderdvijftig leden. Zij letten goed op het bestuur van het land.",
+   "kop": "De Tweede Kamer",
+   "tekst": "De Tweede Kamer telt 150 leden.",
+   "component": {
+    "type": "getal",
+    "waarde": 150.0,
+    "label": "leden in de Tweede Kamer"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Wie kiest deze leden? Dat doen de kiezers. Burgers van achttien jaar en ouder kiezen hen. Dat gebeurt bij verkiezingen.",
+   "kop": "Verkiezingen",
+   "punten": [
+    "Burgers kiezen de leden van de Kamer.",
+    "Stemmen mag vanaf 18 jaar.",
+    "Dat gebeurt tijdens verkiezingen."
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hier zie je Den Haag op de kaart. De regering en de Tweede Kamer vergaderen in Den Haag.",
+   "kop": "Vergaderen in Den Haag",
+   "tekst": "De regering en Tweede Kamer vergaderen in Den Haag.",
+   "component": {
+    "type": "kaart",
+    "gebied": "nederland",
+    "route": [],
+    "punten": [
+     {
+      "naam": "Den Haag",
+      "lon": 4.3007,
+      "lat": 52.0705
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Kijk naar de stappen. Een minister bedenkt eerst een plan. De Tweede Kamer bekijkt het plan kritisch. Daarna stemmen de leden over het plan.",
+   "kop": "Samenwerken aan regels",
+   "punten": [
+    "Een minister bedenkt een plan.",
+    "De Tweede Kamer beoordeelt het plan.",
+    "De Kamer stemt over het voorstel."
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Minister maakt plan",
+     "Kamer beoordeelt plan",
+     "Kamerleden stemmen"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Veel mensen maken een denkfout. De minister-president kan niet alles alleen bepalen. De regering en de Kamer beslissen samen over wetten.",
+   "kop": "Wie beslist?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De minister-president beslist alles alleen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De ministers en de Kamer beslissen samen.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Wat gebeurt er als de Tweede Kamer tegen een nieuw plan stemt? Denk even na.",
+   "kop": "Stemmen in de Kamer",
+   "vraag": "Wat gebeurt er als een meerderheid tegen een plan stemt?",
+   "opties": [
+    "Het plan gaat niet door",
+    "De Koning beslist alsnog",
+    "Het plan geldt meteen"
+   ],
+   "antwoord": "Het plan gaat niet door",
+   "antwoord_stem": "Klopt! Zonder steun van de Tweede Kamer kan een plan geen wet worden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. De regering bestuurt het land. De Tweede Kamer heeft honderdvijftig leden. De Tweede Kamer controleert de regering.",
+   "kop": "Samenvatting",
+   "punten": [
+    "De regering bestuurt het land.",
+    "De Tweede Kamer telt 150 leden.",
+    "De Tweede Kamer controleert de regering."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

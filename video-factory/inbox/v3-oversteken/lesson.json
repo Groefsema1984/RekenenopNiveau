@@ -1,0 +1,111 @@
+{
+ "slug": "v3-oversteken",
+ "vak": "verkeer",
+ "groep": 3,
+ "titel": "Veilig oversteken",
+ "leerdoel": "Je leert hoe je veilig de weg oversteekt.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je veilig oversteken.",
+   "kop": "Veilig oversteken",
+   "tekst": "Hoi! Vandaag leer je veilig oversteken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kies een plek met goed zicht. Dan zien de auto's jou ook.",
+   "kop": "Een goede plek",
+   "tekst": "Kies een plek met goed zicht. Dan zien de auto's jou ook.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "vergelijk",
+   "stem": "Niet tussen auto's oversteken. Kies een vrije plek.",
+   "links": {
+    "kop": "Tussen auto's",
+    "tekst": "Niet tussen auto's oversteken.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Vrije plek",
+    "tekst": "Kies een vrije plek.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Stop bij de stoeprand. Stap nog niet op de weg.",
+   "kop": "Bij de stoeprand",
+   "tekst": "Stop bij de stoeprand. Stap nog niet op de weg.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Kijk links, rechts en weer links. Luister ook goed.",
+   "kop": "Kijken en luisteren",
+   "punten": [
+    "1. Kijk naar links",
+    "2. Kijk naar rechts",
+    "3. Kijk nog eens naar links"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Links",
+     "Rechts",
+     "Nogmaals links"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Verkeer van links rijdt dichtbij. Kijk daarom nog eens links.",
+   "kop": "Waarom links?",
+   "tekst": "Verkeer van links rijdt dichtbij. Kijk daarom nog eens links.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Steek recht over. Loop door en ren niet. Blijf goed kijken.",
+   "kop": "Oversteken",
+   "tekst": "Steek recht over. Loop door en ren niet. Blijf goed kijken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Er komt een auto van rechts aan. Wat doe je? Denk even na.",
+   "vraag": "Er komt een auto van rechts aan. Wat doe je?",
+   "opties": [
+    "Snel rennen",
+    "Wachten op de stoep",
+    "Meteen oversteken"
+   ],
+   "antwoord": "Wachten op de stoep",
+   "antwoord_stem": "Wachten op de stoep! Kijk daarna opnieuw naar het verkeer.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Kies een veilige plek. Kijk links, rechts, links. Steek recht over.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Kies een veilige plek",
+    "Kijk links, rechts, links",
+    "Steek recht over"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
