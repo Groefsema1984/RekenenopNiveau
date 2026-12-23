@@ -1,0 +1,160 @@
+{
+ "slug": "t7-hij-vindt",
+ "vak": "taal",
+ "groep": 7,
+ "titel": "Hij vindt: d plus t",
+ "leerdoel": "Werkwoorden spellen in de tegenwoordige tijd waarvan de stam op een d eindigt.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je werkwoorden schrijven waarvan de stam eindigt op een d.",
+   "kop": "Hij vindt: d plus t",
+   "tekst": "Werkwoorden in de tegenwoordige tijd",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Het hele werkwoord is vinden. Bij vinden haal je -en eraf en houd je vind over. De stam is vind, met een d.",
+   "kop": "Zoek eerst de stam",
+   "tekst": "vinden - en = vind",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Hele werkwoord: vinden",
+     "Haal -en eraf",
+     "Stam: vind"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de ik-vorm. Bij ik schrijf je alleen de stam: ik vind. Je hoort een t, maar schrijft een d.",
+   "kop": "Bij ik: alleen de stam",
+   "tekst": "ik vind",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik vind een mooie schelp.",
+    "markeer": [
+     {
+      "woord": "Ik",
+      "soort": "onderwerp"
+     },
+     {
+      "woord": "vind",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.",
+   "kop": "Hij, zij, het: stam + t",
+   "tekst": "stam vind + t = vindt",
+   "component": {
+    "type": "woorden",
+    "zin": "Hij vindt de weg naar huis.",
+    "markeer": [
+     {
+      "woord": "Hij",
+      "soort": "onderwerp"
+     },
+     {
+      "woord": "vindt",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hier zie je een ander voorbeeld. Mijn moeder puntje puntje puntje van katten. Het werkwoord is houden. Hoe schrijf je dat?",
+   "kop": "Voorbeeld met houden",
+   "tekst": "Mijn moeder ... van katten. (houden)",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk mee. Houdt! De stam is houd. Bij mijn moeder komt er een t bij: houdt met d t.",
+   "kop": "Mijn moeder houdt",
+   "tekst": "stam houd + t = houdt",
+   "component": {
+    "type": "woorden",
+    "zin": "Mijn moeder houdt van katten.",
+    "markeer": [
+     {
+      "woord": "Mijn moeder",
+      "soort": "onderwerp"
+     },
+     {
+      "woord": "houdt",
+      "soort": "pv"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek daarom altijd eerst de stam.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "hij vind (je vergeet de t)",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "hij vindt (stam vind + t)",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Sem puntje puntje puntje elke dag een appel. Denk even na.",
+   "vraag": "Sem ... elke dag een appel. (snijden)",
+   "opties": [
+    "snijdt",
+    "snijd"
+   ],
+   "antwoord": "snijdt",
+   "antwoord_stem": "Snijdt met d t! De stam is snijd. Bij Sem komt er een t bij de stam.",
+   "component": {
+    "type": "woorden",
+    "zin": "Sem ... elke dag een appel.",
+    "markeer": [
+     {
+      "woord": "Sem",
+      "soort": "onderwerp"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit moet je goed onthouden. Eén. Zoek altijd eerst de stam. Twee. Bij ik schrijf je alleen de stam, zoals ik vind. Drie. Bij hij, zij en het schrijf je stam plus t, zoals hij vindt.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Zoek altijd eerst de stam",
+    "Bij ik: alleen de stam (ik vind)",
+    "Bij hij, zij en het: stam + t (hij vindt)"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

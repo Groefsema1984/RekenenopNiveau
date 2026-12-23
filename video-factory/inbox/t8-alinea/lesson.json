@@ -1,0 +1,120 @@
+{
+ "slug": "t8-alinea",
+ "vak": "taal",
+ "groep": 8,
+ "titel": "Een alinea opbouwen",
+ "leerdoel": "Leren hoe een alinea is opgebouwd rondom één onderwerp, een kernzin en toelichtende zinnen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe een goede alinea in elkaar zit. Zo worden jouw teksten overzichtelijk en prettig leesbaar.",
+   "kop": "Een alinea opbouwen",
+   "tekst": "Zo bouw je een duidelijke alinea op.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Een alinea is een groepje zinnen dat bij elkaar hoort. Een alinea gaat over één onderwerp. Dat zorgt voor rust en structuur in je tekst.",
+   "kop": "Eén onderwerp",
+   "tekst": "Elke alinea behandelt precies één deelonderwerp.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "De belangrijkste zin heet de kernzin. Vaak is dat de eerste zin van de alinea: Katten zijn handige huisdieren. Die zin vertelt waar het over gaat.",
+   "kop": "De kernzin",
+   "tekst": "Katten zijn handige huisdieren.",
+   "component": {
+    "type": "woorden",
+    "zin": "Katten zijn handige huisdieren.",
+    "markeer": [
+     {
+      "woord": "Katten zijn handige huisdieren.",
+      "soort": "accent",
+      "label": "kernzin"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "De zinnen daarna leggen de kernzin uit. Ze wassen zichzelf. Ze kunnen een dag alleen thuisblijven. Deze zinnen geven voorbeelden en uitleg.",
+   "kop": "Uitleg en voorbeelden",
+   "tekst": "Ze wassen zichzelf. Ze kunnen een dag alleen thuisblijven.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hier zie je een handige opbouw. Bepaal eerst je onderwerp. Maak dan een duidelijke kernzin. Werk die daarna uit met uitleg.",
+   "kop": "Vaste structuur",
+   "tekst": "Zo bouw je elke alinea logisch op.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Onderwerp bepalen",
+     "Kernzin maken",
+     "Uitleg en voorbeelden"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Alle zinnen passen bij de kernzin. Zo is de alinea makkelijk te lezen. De lezer raakt nooit de draad kwijt.",
+   "kop": "Alles past bij elkaar",
+   "tekst": "Alle zinnen sluiten direct aan bij de kernzin.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is in één alinea over twee onderwerpen schrijven. Mijn opa heeft een boot hoort niet bij katten. Nieuw onderwerp? Begin een nieuwe alinea.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Katten zijn handig. Mijn opa heeft een boot.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Katten zijn handig. Ze wassen zichzelf.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Welke zin past niet in deze alinea over de schooltuin? Denk even na.",
+   "vraag": "Welke zin past niet in de alinea over de schooltuin?",
+   "opties": [
+    "In de lente zaaien we wortels.",
+    "Onze cavia slaapt in een mandje.",
+    "De tomatenplanten krijgen water."
+   ],
+   "antwoord": "Onze cavia slaapt in een mandje.",
+   "antwoord_stem": "Onze cavia slaapt in een mandje. Die zin gaat over een huisdier. De alinea gaat over tuinieren en planten.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Dit moet je goed onthouden. Een alinea gaat over één onderwerp. De kernzin staat vaak vooraan en vertelt waar het over gaat. De andere zinnen geven uitleg.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een alinea gaat over één onderwerp.",
+    "De kernzin vertelt waar het over gaat.",
+    "De zinnen daarna geven uitleg."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

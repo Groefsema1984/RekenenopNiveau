@@ -289,8 +289,9 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n3-plant": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-23T12:57"
   },
   "n4-drijven-zinken": {
    "status": "qa_ok",
@@ -560,10 +561,14 @@
    "notitie": "3 taalmeldingen: JOU_JOUW \"jouw\"; DUBBEL_WOORD \"puntje puntje\"; JOU_JOUW \"jouw\""
   },
   "t7-dubbelop": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T12:59",
+   "notitie": ""
   },
   "t7-hij-vindt": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T13:09",
+   "notitie": "12 taalmeldingen: STAM_ZONDER_IK \"je vind\"; T \"t\"; DUBBEL_WOORD \"puntje puntje\"; T \"t\""
   },
   "t8-lijdend-voorwerp": {
    "status": "taal",
@@ -571,7 +576,9 @@
    "notitie": "1 taalmeldingen: BETEKENT_HEEFT \"is koopt\""
   },
   "t8-verbrande": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T13:09",
+   "notitie": "5 taalmeldingen: T2 \"'t\"; NL_SIMPLE_REPLACE___DE \"+ de\"; DE_ORDENDE \"verbrandde\"; DUBBEL_WOORD \"puntje puntje\""
   },
   "t8-want-omdat": {
    "status": "qa_ok",
@@ -579,7 +586,9 @@
    "notitie": ""
   },
   "t8-alinea": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T13:08",
+   "notitie": ""
   },
   "t8-voorzetsels": {
    "status": "taal",
