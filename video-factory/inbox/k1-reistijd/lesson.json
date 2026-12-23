@@ -1,0 +1,105 @@
+{
+ "slug": "k1-reistijd",
+ "vak": "rekenen",
+ "groep": 9,
+ "titel": "Reistijd in minuten",
+ "leerdoel": "Reistijd berekenen met afstand en snelheid, en kommagetallen in uren omrekenen naar minuten.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je uitrekenen hoe lang je onderweg bent. We rekenen reistijd om naar minuten.",
+   "kop": "Reistijd in minuten",
+   "tekst": "Bereken je reistijd met afstand en snelheid.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Je fietst achttien kilometer. Je snelheid is vijftien kilometer per uur. Hoe lang ben je onderweg?",
+   "kop": "Het voorbeeld",
+   "tekst": "Afstand: 18 km\nSnelheid: 15 km/u\n\nHoe lang fiets je?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Tijd is afstand gedeeld door snelheid. Achttien gedeeld door vijftien is één komma twee uur.",
+   "kop": "Tijd berekenen",
+   "tekst": "Tijd = afstand : snelheid\n18 : 15 = 1,2 uur",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Let op: één komma twee uur is niet één uur en twintig minuten. Een uur heeft namelijk zestig minuten en niet honderd.",
+   "kop": "Let op het verschil",
+   "links": {
+    "kop": "Fout",
+    "tekst": "1,2 uur = 1 uur en 20 min",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "1,2 uur = 1 uur en 12 min",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Bovenaan splits je de tijd. Nul komma twee uur is nul komma twee keer zestig. Dat is twaalf minuten.",
+   "kop": "Van uren naar minuten",
+   "tekst": "Het deel achter de komma omrekenen",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "1,2 uur = 1 uur + 0,2 uur",
+     "0,2 × 60 = 12 minuten"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "stappen",
+   "stem": "Eén uur is zestig minuten. Tel daar twaalf minuten bij op. Je bent dus tweeënzeventig minuten onderweg.",
+   "kop": "Totale reistijd",
+   "tekst": "Tel de minuten bij elkaar op",
+   "punten": [
+    "1 uur = 60 minuten",
+    "0,2 uur = 12 minuten",
+    "60 + 12 = 72 minuten onderweg"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Je fietst negen kilometer met twaalf kilometer per uur. Hoeveel minuten ben je onderweg? Denk even na.",
+   "vraag": "9 km met 12 km/u. Hoeveel minuten is dat?",
+   "opties": [
+    "45 minuten",
+    "75 minuten",
+    "36 minuten"
+   ],
+   "antwoord": "45 minuten",
+   "antwoord_stem": "Vijfenveertig minuten! Negen gedeeld door twaalf is nul komma vijfenzeventig uur. Nul komma vijfenzeventig keer zestig is vijfenveertig.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed onthouden! Tijd is afstand gedeeld door snelheid. Een uur telt zestig minuten. Vermenigvuldig uren achter de komma daarom met zestig.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Tijd = afstand : snelheid",
+    "1 uur = 60 minuten",
+    "Vermenigvuldig het deel achter de komma met 60"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

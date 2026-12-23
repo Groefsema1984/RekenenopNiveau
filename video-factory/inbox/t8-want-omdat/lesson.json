@@ -1,0 +1,156 @@
+{
+ "slug": "t8-want-omdat",
+ "vak": "taal",
+ "groep": 8,
+ "titel": "Want of omdat",
+ "leerdoel": "Weten wat er met de woordvolgorde gebeurt als je zinnen verbindt met want of omdat.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je twee zinnen aan elkaar maken met want of omdat. Allebei geven ze een reden.",
+   "kop": "Want of omdat",
+   "tekst": "Twee zinnen verbinden met want of omdat.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "We beginnen met twee zinnen. Ik neem een jas mee. Het is buiten koud.",
+   "kop": "Twee losse zinnen",
+   "tekst": "Ik neem een jas mee. Het is buiten koud.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de zin met want. Met want blijft de tweede zin hetzelfde. De persoonsvorm is staat vooraan.",
+   "kop": "Verbinden met want",
+   "tekst": "Ik neem een jas mee, want het is buiten koud.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik neem een jas mee, want het is buiten koud.",
+    "markeer": [
+     {
+      "woord": "want",
+      "soort": "signaal",
+      "label": "voegwoord"
+     },
+     {
+      "woord": "is",
+      "soort": "pv",
+      "label": "persoonsvorm"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk nu naar omdat. Met omdat schuift de persoonsvorm naar achteren. Na omdat staat is achteraan.",
+   "kop": "Verbinden met omdat",
+   "tekst": "Ik neem een jas mee, omdat het buiten koud is.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik neem een jas mee, omdat het buiten koud is.",
+    "markeer": [
+     {
+      "woord": "omdat",
+      "soort": "signaal",
+      "label": "voegwoord"
+     },
+     {
+      "woord": "is",
+      "soort": "pv",
+      "label": "persoonsvorm"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Hier zie je het verschil. Bovenaan staat want: de persoonsvorm blijft vooraan. Onderaan staat omdat: de persoonsvorm schuift naar achteren.",
+   "kop": "De regel",
+   "tekst": "Let op de plek van de persoonsvorm.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "want: persoonsvorm vooraan",
+     "omdat: persoonsvorm achteraan"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk naar dit voorbeeld. Tim lacht. Hij vindt de grap leuk. Maak je er één zin van met omdat? Dan zeg je: Tim lacht, omdat hij de grap leuk vindt. De persoonsvorm vindt staat nu achteraan.",
+   "kop": "Nog een voorbeeld",
+   "tekst": "Tim lacht, omdat hij de grap leuk vindt.",
+   "component": {
+    "type": "woorden",
+    "zin": "Tim lacht, omdat hij de grap leuk vindt.",
+    "markeer": [
+     {
+      "woord": "omdat",
+      "soort": "signaal",
+      "label": "voegwoord"
+     },
+     {
+      "woord": "vindt",
+      "soort": "pv",
+      "label": "persoonsvorm"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is na omdat de woorden in dezelfde volgorde laten staan. Zet de persoonsvorm achteraan.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Ik blijf binnen, omdat het regent hard.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Ik blijf binnen, omdat het hard regent.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Welke zin is goed samengevoegd met omdat? Denk even na.",
+   "vraag": "Welke zin is goed samengevoegd met omdat?",
+   "opties": [
+    "Eva rent, omdat zij heeft haast.",
+    "Eva rent, omdat zij haast heeft.",
+    "Eva rent, want zij haast heeft."
+   ],
+   "antwoord": "Eva rent, omdat zij haast heeft.",
+   "antwoord_stem": "Eva rent, omdat zij haast heeft. Na het voegwoord omdat schuift de persoonsvorm heeft naar achteren.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud de regels goed. Want en omdat noemen allebei een reden. Na want blijft de persoonsvorm vooraan in de zin. Na omdat schuift de persoonsvorm juist naar achteren.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Want en omdat noemen allebei een reden.",
+    "Na want blijft de persoonsvorm vooraan.",
+    "Na omdat schuift de persoonsvorm naar achteren."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

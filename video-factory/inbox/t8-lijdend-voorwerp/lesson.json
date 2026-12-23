@@ -1,0 +1,160 @@
+{
+ "slug": "t8-lijdend-voorwerp",
+ "vak": "taal",
+ "groep": 8,
+ "titel": "Het lijdend voorwerp",
+ "leerdoel": "Het lijdend voorwerp in een zin vinden met de juiste vraag.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het lijdend voorwerp vinden in een zin. Je ontdekt welke vraag je stelt en wat de vaste volgorde is.",
+   "kop": "Het lijdend voorwerp",
+   "tekst": "Zo vind je het lijdend voorwerp in een zin.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar deze zin op het scherm: Sem eet een appel. Eerst zoek je het gezegde en het onderwerp. Het gezegde is het woord eet. Het onderwerp is Sem.",
+   "kop": "Gezegde en onderwerp",
+   "tekst": "Sem eet een appel.",
+   "component": {
+    "type": "woorden",
+    "zin": "Sem eet een appel.",
+    "markeer": [
+     {
+      "woord": "Sem",
+      "soort": "onderwerp",
+      "label": "onderwerp"
+     },
+     {
+      "woord": "eet",
+      "soort": "pv",
+      "label": "gezegde"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Nu stel je de hulpvraag: wie of wat plus gezegde plus onderwerp? Wie of wat eet Sem? Een appel! Een appel is het lijdend voorwerp.",
+   "kop": "De hulpvraag",
+   "tekst": "Sem eet een appel.",
+   "component": {
+    "type": "woorden",
+    "zin": "Sem eet een appel.",
+    "markeer": [
+     {
+      "woord": "een appel",
+      "soort": "accent",
+      "label": "lijdend voorwerp"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Hier zie je het vaste stappenplan. Bovenaan zoek je eerst alle werkwoorden. Daarna vind je het onderwerp. Onderaan stel je de vraag voor het lijdend voorwerp.",
+   "kop": "Vaste stappen",
+   "tekst": "Volg altijd deze vaste volgorde.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "1. Gezegde zoeken",
+     "2. Onderwerp vinden",
+     "3. Wie of wat-vraag stellen"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Let op: niet elke zin heeft een lijdend voorwerp. Kijk maar naar de zin: Sem slaapt. Wie of wat slaapt Sem? Die vraag kun je niet stellen.",
+   "kop": "Niet in elke zin",
+   "tekst": "Sem slaapt.",
+   "component": {
+    "type": "woorden",
+    "zin": "Sem slaapt.",
+    "markeer": [
+     {
+      "woord": "Sem",
+      "soort": "onderwerp",
+      "label": "onderwerp"
+     },
+     {
+      "woord": "slaapt",
+      "soort": "pv",
+      "label": "gezegde"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is het lijdend voorwerp verwarren met het onderwerp. Zoek daarom altijd eerst het onderwerp. Pas daarna zoek je het lijdend voorwerp.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Meteen naar het lijdend voorwerp raden.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Eerst gezegde en onderwerp, dan de vraag.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Kijk naar de zin: Mijn opa koopt een krant. Wat is in deze zin het lijdend voorwerp? Denk even na.",
+   "vraag": "Wat is het lijdend voorwerp in: 'Mijn opa koopt een krant'?",
+   "opties": [
+    "Mijn opa",
+    "koopt",
+    "een krant"
+   ],
+   "antwoord": "een krant",
+   "antwoord_stem": "Een krant! Het gezegde is koopt. Het onderwerp is mijn opa. Wie of wat koopt mijn opa? Een krant.",
+   "component": {
+    "type": "woorden",
+    "zin": "Mijn opa koopt een krant.",
+    "markeer": []
+   },
+   "onthul": {
+    "type": "woorden",
+    "zin": "Mijn opa koopt een krant.",
+    "markeer": [
+     {
+      "woord": "een krant",
+      "soort": "accent",
+      "label": "lijdend voorwerp"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Dit moet je goed onthouden. Zoek eerst het gezegde en het onderwerp. Vraag dan: wie of wat plus gezegde plus onderwerp? Het antwoord is het lijdend voorwerp.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Zoek eerst het gezegde en het onderwerp.",
+    "Vraag: wie of wat + gezegde + onderwerp?",
+    "Het antwoord is het lijdend voorwerp."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

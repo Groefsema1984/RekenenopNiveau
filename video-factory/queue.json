@@ -157,9 +157,9 @@
    "bijgewerkt": "2026-12-23T09:09"
   },
   "t4-meervoud": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T18:22"
+   "status": "taal",
+   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"-s\"; MORFOLOGIK_RULE_NL_NL \"stoels\"",
+   "bijgewerkt": "2026-12-23T12:39"
   },
   "t5-ramen": {
    "status": "approved",
@@ -293,9 +293,9 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "n4-drijven-zinken": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen, terug naar Gemini",
-   "bijgewerkt": "2026-12-22T11:43"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-23T12:07"
   },
   "n5-waterkringloop": {
    "status": "keuring",
@@ -363,7 +363,9 @@
    "notitie": "keuring 16 groen 23-12"
   },
   "gs7-fabrieken": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T12:39",
+   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"achttienhonderdvierenzeventig\"; MORFOLOGIK_RULE_NL_NL \"achttienhonderdvierenzeventig\""
   },
   "gs8-tweede-wereldoorlog": {
    "status": "approved",
@@ -479,8 +481,9 @@
    "bijgewerkt": "2026-12-23T09:09"
   },
   "gs6-bronnen": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+   "status": "taal",
+   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"geschiedenisstrip\"",
+   "bijgewerkt": "2026-12-23T12:39"
   },
   "gs7-oorzaak-gevolg": {
    "status": "keuring",
@@ -506,7 +509,9 @@
    "status": "todo"
   },
   "ty6-bovenrij": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T12:39",
+   "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_EN_T \"en t\""
   },
   "to5-provincies": {
    "status": "todo"
@@ -530,19 +535,29 @@
    "status": "todo"
   },
   "k1-reistijd": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T12:18",
+   "notitie": ""
   },
   "k2-deel-van-deel": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T12:21",
+   "notitie": ""
   },
   "t7-onderwerp": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T12:39",
+   "notitie": "1 taalmeldingen: PIJLEN \"->\""
   },
   "t7-gezegde": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T12:26",
+   "notitie": ""
   },
   "t7-jou-jouw": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T12:39",
+   "notitie": "3 taalmeldingen: JOU_JOUW \"jouw\"; DUBBEL_WOORD \"puntje puntje\"; JOU_JOUW \"jouw\""
   },
   "t7-dubbelop": {
    "status": "todo"
@@ -551,19 +566,25 @@
    "status": "todo"
   },
   "t8-lijdend-voorwerp": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T12:39",
+   "notitie": "1 taalmeldingen: BETEKENT_HEEFT \"is koopt\""
   },
   "t8-verbrande": {
    "status": "todo"
   },
   "t8-want-omdat": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T12:35",
+   "notitie": ""
   },
   "t8-alinea": {
    "status": "todo"
   },
   "t8-voorzetsels": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T12:39",
+   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"doos-proef\"; MORFOLOGIK_RULE_NL_NL \"doos-proef\""
   }
  }
 }

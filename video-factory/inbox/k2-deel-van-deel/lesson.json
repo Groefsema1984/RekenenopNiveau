@@ -1,0 +1,109 @@
+{
+ "slug": "k2-deel-van-deel",
+ "vak": "rekenen",
+ "groep": 10,
+ "titel": "Een deel van een deel",
+ "leerdoel": "Berekenen van een deel van een deel door breuken met elkaar te vermenigvuldigen en de uitkomst te vereenvoudigen.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je uitrekenen wat een deel van een deel is. We gebruiken breuken.",
+   "kop": "Een deel van een deel",
+   "tekst": "Breuken vermenigvuldigen en vereenvoudigen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Drie vierde van de leerlingen komt op de fiets. Twee derde daarvan fietst meer dan vijf kilometer.",
+   "kop": "Naar school op de fiets",
+   "tekst": "3/4 fietst naar school. 2/3 daarvan fietst meer dan 5 km.",
+   "component": {
+    "type": "breuk",
+    "teller": 3,
+    "noemer": 4,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Welk deel van alle leerlingen fietst meer dan vijf kilometer? Een deel van een deel reken je uit met keer.",
+   "kop": "Een deel van een deel",
+   "tekst": "2/3 van 3/4 = 2/3 × 3/4",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Dit zijn de stappen. Teller keer teller: twee keer drie is zes. Noemer keer noemer: drie keer vier is twaalf.",
+   "kop": "Vermenigvuldigen",
+   "tekst": "2/3 × 3/4 uitrekenen",
+   "punten": [
+    "Teller × teller: 2 × 3 = 6",
+    "Noemer × noemer: 3 × 4 = 12",
+    "Samen: 6/12"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Zes twaalfde kun je vereenvoudigen. Zes twaalfde is hetzelfde als de helft. De helft van alle leerlingen fietst dus meer dan vijf kilometer.",
+   "kop": "Vereenvoudigen",
+   "tekst": "6/12 = 1/2",
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 2,
+    "vorm": "strook"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de tellers en de noemers optellen. Bij een deel van een deel doe je keer.",
+   "kop": "Keer of plus?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "2/3 + 3/4 = tellers optellen",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "2/3 × 3/4 = 6/12 = 1/2",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel is de helft van twee vijfde? Denk even na.",
+   "vraag": "Hoeveel is 1/2 van 2/5?",
+   "opties": [
+    "1/5",
+    "3/7",
+    "2/5"
+   ],
+   "antwoord": "1/5",
+   "antwoord_stem": "Een vijfde! Eén keer twee is twee. Twee keer vijf is tien. Twee tiende is een vijfde.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Een deel van een deel reken je uit met keer. Teller keer teller en noemer keer noemer. Vereenvoudig altijd de uitkomst.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Een deel van een deel reken je uit met keer",
+    "Teller × teller en noemer × noemer",
+    "Vereenvoudig altijd de uitkomst"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}
