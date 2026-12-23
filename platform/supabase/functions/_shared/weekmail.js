@@ -29,6 +29,9 @@ export function appsVan(ab) {
 // Verkeer houdt in S.dag rondes bij: dat is geen tijd. Begrijpend Lezen houdt B.tijd bij sinds 23-12-2026.
 const TIJD_IN_STAAT = { rekenen: 'dag', taal: 'dag', engels: 'dag', geschiedenis: 'dag', natuur: 'dag', burgerschap: 'dag', topo: 'tijd', typen: 'tijd', lezen: 'tijd' };
 const sleutelVan = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });   // JJJJ-MM-DD
+// n kalenderdagen terug vanaf vandaag (Nederlandse tijd), nieuwste eerst; rekent op datums, niet met 24 uur, i.v.m. zomer-/wintertijd
+function dagenTerug(nu, n) { const [y, m, d] = sleutelVan(nu).split('-').map(Number); return Array.from({ length: n }, (_, i) => new Date(Date.UTC(y, m - 1, d - i)).toISOString().slice(0, 10)); }
+const DAG_MAX = 4 * 3600;   // plafond: hooguit 4 uur oefentijd per vak per dag (een vergeten open scherm telt niet door)
 function tijdKaart(staat, app) {
   const k = TIJD_IN_STAAT[app], m = k && staat && staat[k];
   if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
@@ -42,7 +45,7 @@ function tijdKaart(staat, app) {
     for (const t of Object.values(tpa)) if (t && typeof t === 'object') for (const [d, v] of Object.entries(t)) { const sec = Number(v); if (dag.test(d) && Number.isFinite(sec) && sec > 0) som[d] = (som[d] || 0) + sec; }
     for (const [d, sec] of Object.entries(som)) o[d] = Math.max(o[d] || 0, sec);
   }
-  for (const d of Object.keys(o)) o[d] = Math.min(o[d], 6 * 3600);
+  for (const d of Object.keys(o)) o[d] = Math.min(o[d], DAG_MAX);
   return o;
 }
 export function weekCijfers(events, staat, nu, app) {
@@ -59,18 +62,19 @@ export function weekCijfers(events, staat, nu, app) {
   const fouten = events.filter(e => e.t === 'fout').length;
   const c = { opgaven: items.length, goed, pGoed: items.length ? Math.round(100 * goed / items.length) : null, minuten: Math.round(sec / 60), dagen, niveau: staat && staat.niv || null, gehaald, instap, omlaag, fouten };
   if (nu) {
-    const dag = Array.from({ length: 7 }, (_, i) => dagVan(+nu - (6 - i) * 864e5)), s = dag.map(() => 0);
-    for (const e of items) { const i = dag.indexOf(dagVan(e.tijd || e._tijd)); if (i >= 0) s[i] += Math.max(0, Math.min(Number(e.sec) || 0, 1800)); }
+    // de laatste 7 kalenderdagen in Nederlandse tijd (oud -> nieuw); zo gaat de wissel van zomer- en wintertijd goed
+    const k7 = dagenTerug(nu, 7).reverse(), s = k7.map(() => 0);
+    for (const e of items) { const i = k7.indexOf(sleutelVan(e.tijd || e._tijd)); if (i >= 0) s[i] += Math.max(0, Math.min(Number(e.sec) || 0, 1800)); }
     // per dag de grootste van de twee metingen (vraag-events of de tijd in de staat): zo telt niets dubbel
     const kaart = tijdKaart(staat, app);
+    if (kaart) k7.forEach((k, i) => { s[i] = Math.max(s[i], kaart[k] || 0); });
+    for (let i = 0; i < 7; i++) s[i] = Math.min(s[i], DAG_MAX);
+    c.minuten = Math.round(s.reduce((t, x) => t + x, 0) / 60);
     if (kaart) {
-      const k7 = Array.from({ length: 7 }, (_, i) => sleutelVan(+nu - (6 - i) * 864e5));
-      k7.forEach((k, i) => { s[i] = Math.max(s[i], kaart[k] || 0); });
-      let maand = 0; for (let i = 0; i < 30; i++) { const k = sleutelVan(+nu - i * 864e5), j = k7.indexOf(k); maand += j >= 0 ? s[j] : (kaart[k] || 0); }
-      c.minuten = Math.round(s.reduce((t, x) => t + x, 0) / 60);
+      let maand = 0; for (const k of dagenTerug(nu, 30)) { const j = k7.indexOf(k); maand += j >= 0 ? s[j] : Math.min(kaart[k] || 0, DAG_MAX); }
       c.minutenMaand = Math.round(maand / 60);
-      c.dagen = Math.max(c.dagen, s.filter(x => x >= 60).length);
     }
+    c.dagen = Math.max(c.dagen, s.filter(x => x >= 60).length);
     c.perDag = s.map(x => Math.round(x / 60));
   }
   // Woordjes op Niveau houdt zelf per week bij hoeveel woordjes er geoefend zijn

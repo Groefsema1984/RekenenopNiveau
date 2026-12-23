@@ -80,6 +80,17 @@ ok(m.html.includes('Niveautoets gehaald'), 'gehaalde toets genoemd');
   ok(!sn.tpa.oud && sn.tpa.x[sl(1)] === 30 && !sn.tpa.x['2026-09-01'], 'tijd per apparaat: ouder dan 62 dagen eruit');
   const veel = { tpa: {} }; for (let i = 0; i < 10; i++) veel.tpa['a' + i] = { [sl(i)]: 15 };
   snoeiTpa(veel, +nu); ok(Object.keys(veel.tpa).length === 8 && veel.tpa.a0 && !veel.tpa.a9, 'hooguit 8 apparaten, de recentste blijven');
+  // zomer-/wintertijd: elke kalenderdag precies één keer
+  for (const [nuT, dagK] of [['2026-10-25T23:30:00Z', '2026-10-25'], ['2026-10-26T08:00:00Z', '2026-10-25'], ['2027-03-28T22:30:00Z', '2027-03-28'], ['2027-03-29T09:00:00Z', '2027-03-28'], ['2027-03-30T00:30:00Z', '2027-03-28']]) {
+    const cz = weekCijfers([], { dag: { [dagK]: 1800 } }, new Date(nuT), 'rekenen');
+    ok(cz.minuten === 30 && cz.minutenMaand === 30 && cz.perDag.filter(x => x === 30).length === 1, `wissel zomer-/wintertijd (${nuT}): 30 min blijft 30: ${cz.minuten}/${cz.minutenMaand}`);
+  }
+  const ce = weekCijfers([{ t: 'item', goed: true, sec: 600, tijd: Date.parse('2026-10-25T23:30:00Z') }], null, new Date('2026-10-26T08:00:00Z'), 'rekenen');
+  ok(ce.minuten === 10 && ce.perDag[6] === 10, 'event net na middernacht (wintertijd) telt op de goede dag');
+  const cp = weekCijfers([], { dag: { [sl(0)]: 1800 }, tpa: { a: { [sl(0)]: 6 * 3600 }, b: { [sl(0)]: 4 * 3600 } } }, nu, 'rekenen');
+  ok(cp.minuten === 240 && cp.minutenMaand === 240, 'plafond: hooguit 4 uur per vak per dag: ' + cp.minuten);
+  const cv = weekCijfers(Array.from({ length: 40 }, (_, i) => ({ t: 'item', goed: true, sec: 1800, tijd: +nu - i * 1000 })), null, nu, 'rekenen');
+  ok(cv.minuten === 240, 'plafond geldt ook voor tijd uit vraag-events: ' + cv.minuten);
   const c4 = weekCijfers(ev, null, nu, 'rekenen');
   ok(c4.minuten === 5, 'zonder staat: alleen de events');
 }
@@ -96,6 +107,15 @@ ok(r.status === 200 && j.gestopt === true && j.verstuurd === 0 && verstuurd.leng
 r = await roep({ voorbeeld: true }, 'onzin'); ok((await r.json()).verstuurd === 0 && verstuurd.length === 0, 'ook geen voorbeeldmail');
 const pg = await F(new Request('https://x.supabase.co/functions/v1/weekmail?uit=' + id + '.abc'));
 ok(pg.status === 200 && /ouderportaal/.test(await pg.text()), 'oude afmeldlink geeft een nette pagina');
+// ---------- nachtelijke opruiming: tijd per apparaat ouder dan 62 dagen eruit, ook zonder sync ----------
+{
+  const vandaagS = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+  await q("update public.voortgang set staat = $2 where kind_id = $1 and app = 'rekenen'", [k, JSON.stringify({ niv: 4, tpa: { oud: { '2020-01-01': 60 }, x: { [vandaagS]: 30, '2020-02-02': 10 } } })]);
+  await q('select prive.opruimen()');
+  const st = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [k]))[0].staat;
+  ok(!st.tpa.oud && st.tpa.x[vandaagS] === 30 && !st.tpa.x['2020-02-02'] && st.niv === 4, 'nachtelijke opruiming: tpa ouder dan 62 dagen weg, de rest blijft: ' + JSON.stringify(st));
+  await q("update public.voortgang set staat = $2 where kind_id = $1 and app = 'rekenen'", [k, JSON.stringify({ niv: 4 })]);
+}
 // ---------- weekoverzicht in het portaal ----------
 tokens.t = { id, email: 'oabc@ouder.op-niveau.nl' };
 const OF = ouderHandler(deps);
