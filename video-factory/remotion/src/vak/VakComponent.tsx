@@ -14,6 +14,11 @@ import { Kolom } from './Kolom';
 import { Klanken } from './Klanken';
 import { Staven } from './Staven';
 import { Tabel } from './Tabel';
+import { Tijdlijn } from './Tijdlijn';
+import { Aarde } from './Aarde';
+import { Kruispunt } from './Kruispunt';
+import { Straat } from './Straat';
+import { Kringloop } from './Kringloop';
 
 // quiz = true: de component staat bij een quizvraag en verklapt het antwoord niet (geen getallen/labels)
 export type VakProps<T> = { c: T; s: Scene; les: LesProps; b: number; h: number; quiz?: boolean };
@@ -36,6 +41,11 @@ export const VakComponent: React.FC<VakProps<Component>> = (p) => {
     case 'klanken': return <Klanken {...p} c={c} />;
     case 'staven': return <Staven {...p} c={c} />;
     case 'tabel': return <Tabel {...p} c={c} />;
+    case 'tijdlijn': return <Tijdlijn {...p} c={c} />;
+    case 'aarde': return <Aarde {...p} c={c} />;
+    case 'kruispunt': return <Kruispunt {...p} c={c} />;
+    case 'straat': return <Straat {...p} c={c} />;
+    case 'kringloop': return <Kringloop {...p} c={c} />;
     default: return null;
   }
 };

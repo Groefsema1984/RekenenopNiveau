@@ -94,7 +94,9 @@ EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Bla
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 ERG_LANG_WOORD | negentienhonderdnegenentachtig | De VN maakte het verdrag in negentienhonderdnegenentachtig. Nederland doet mee sinds negentienhonderdvijfennegentig.
+ERG_LANG_WOORD | negentienhonderdnegenenveertig | Ook de band met de koloniën veranderde. Indonesië werd onafhankelijk in negentienhonderdnegenenveertig. Suriname volgde in negentienhonderdvijfenzeventig.
 ERG_LANG_WOORD | negentienhonderdvijfennegentig | De VN maakte het verdrag in negentienhonderdnegenentachtig. Nederland doet mee sinds negentienhonderdvijfennegentig.
+ERG_LANG_WOORD | negentienhonderdvijfenzeventig | Ook de band met de koloniën veranderde. Indonesië werd onafhankelijk in negentienhonderdnegenenveertig. Suriname volgde in negentienhonderdvijfenzeventig.
 ERG_LANG_WOORD | negentienhonderdvijfenzeventig | Suriname! Suriname werd onafhankelijk in negentienhonderdvijfenzeventig. België en Duitsland waren toen al lang zelfstandige landen in Europa.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
@@ -112,6 +114,7 @@ KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
 KOMMA_MAAR | 39 maar | Je haalde 9 eraf. Maar je had 39 maar 1 groter gemaakt.
 KOMMA_MAAR | 49 maar | Je haalde 9 eraf. Maar je had 49 maar 1 groter gemaakt.
 KOMMA_MAAR | 59 maar | Je haalde 9 eraf. Maar je had 59 maar 1 groter gemaakt.
+KOMMA_MAAR | schijnt maar | Kijk naar de zon en de aarde. De zon schijnt maar op één kant van de aarde. Die kant is licht: daar is het dag. De andere kant ligt in de schaduw: daar is het n
 KOMMA_MAAR | woord maar | Lees mee. Kijk naar deze zin. Ik wilde buiten spelen, maar het regende. Het woord maar laat een tegenstelling zien.
 MORFOLOGIK_RULE_NL_NL | -e | Eindigt het werkwoord op -e?
 MORFOLOGIK_RULE_NL_NL | -e | Eindigt op -e: alleen + d
@@ -246,7 +249,9 @@ MORFOLOGIK_RULE_NL_NL | bangk | Bank of bangk?
 MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
 MORFOLOGIK_RULE_NL_NL | bought | buy wordt bought
 MORFOLOGIK_RULE_NL_NL | bought | see wordt saw en buy wordt bought.
+MORFOLOGIK_RULE_NL_NL | brother | My brother is een he: my brother plays.
 MORFOLOGIK_RULE_NL_NL | brother | My brother play tennis.
+MORFOLOGIK_RULE_NL_NL | brother | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. My brother is een he, dus my brother plays. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | bu | Bussen, met twee s'en! De klankgroep bu eindigt op een korte u. Daarom schrijf je twee s'en.
 MORFOLOGIK_RULE_NL_NL | bu | Bussen, met twee s'en! Klankgroep bu eindigt op een korte u.
 MORFOLOGIK_RULE_NL_NL | buy | buy wordt bought
@@ -352,6 +357,7 @@ MORFOLOGIK_RULE_NL_NL | it | Goed gedaan! The dog is een dier, dus it. Daarom kr
 MORFOLOGIK_RULE_NL_NL | it | Goed gedaan! The dog kun je vervangen door it. In de tegenwoordige tijd krijgt het werkwoord dan een s: runs.
 MORFOLOGIK_RULE_NL_NL | it | Is het he, she of it?
 MORFOLOGIK_RULE_NL_NL | it | Kun je het vervangen door he, she of it?
+MORFOLOGIK_RULE_NL_NL | it | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. My brother is een he, dus my brother plays. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | it | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. Ook bij één persoon of dier komt er een s. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | it | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | it | Vergeet de s niet bij he, she en it
@@ -389,6 +395,7 @@ MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | In negentienhonderddrie
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Om Nederland te beschermen tegen de zee! Dat was na de watersnood van negentienhonderddrieënvijftig.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Voorbeeld: in negentienhonderddrieënvijftig braken de dijken door een zware storm en heel hoog water. Dat is de oorzaak.
 MORFOLOGIK_RULE_NL_NL | ng | Geen k gehoord? Schrijf ng
+MORFOLOGIK_RULE_NL_NL | ng | Hoe eindigt het woord: ng of nk?
 MORFOLOGIK_RULE_NL_NL | ng | Hoi! Vandaag leer je woorden met ng en nk.
 MORFOLOGIK_RULE_NL_NL | ng | Hoor je geen k? Dan schrijf je ng.
 MORFOLOGIK_RULE_NL_NL | ng | Hoor je geen k? Schrijf ng
@@ -408,6 +415,8 @@ MORFOLOGIK_RULE_NL_NL | ng | Met ng! In slang hoor je geen k.
 MORFOLOGIK_RULE_NL_NL | ng | Nu doe je het samen met mij. Een slang. Luister: slang. Schrijf je ng of nk?
 MORFOLOGIK_RULE_NL_NL | ng | Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.
 MORFOLOGIK_RULE_NL_NL | ng | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | ng | Nu jij! Luister goed: koning. Hoe eindigt koning? Met ng of met nk? Denk even na.
+MORFOLOGIK_RULE_NL_NL | ng | Onthoud de regel goed. Zeg het woord langzaam. Hoor je geen k? Schrijf ng. Hoor je wel een k? Schrijf nk.
 MORFOLOGIK_RULE_NL_NL | ng | Schrijf je koning met ng of nk?
 MORFOLOGIK_RULE_NL_NL | ng | Wanneer schrijf je ng en wanneer nk?
 MORFOLOGIK_RULE_NL_NL | ng | Woorden spellen met ng of nk
@@ -416,6 +425,7 @@ MORFOLOGIK_RULE_NL_NL | ng | ng of nk
 MORFOLOGIK_RULE_NL_NL | ng | sla...: kies ng of nk
 MORFOLOGIK_RULE_NL_NL | nine | Six, seven, eight, nine, ten.
 MORFOLOGIK_RULE_NL_NL | nk | Het antwoord is prik. Bij prik hoor je een k aan het eind, dus schrijf je nk.
+MORFOLOGIK_RULE_NL_NL | nk | Hoe eindigt het woord: ng of nk?
 MORFOLOGIK_RULE_NL_NL | nk | Hoi! Vandaag leer je woorden met ng en nk.
 MORFOLOGIK_RULE_NL_NL | nk | Hoor je de k? Dan schrijf je nk.
 MORFOLOGIK_RULE_NL_NL | nk | Hoor je nk? Schrijf dan n en k, zonder g.
@@ -431,7 +441,9 @@ MORFOLOGIK_RULE_NL_NL | nk | Luister: bank. Aan het eind hoor je wel een k. Je s
 MORFOLOGIK_RULE_NL_NL | nk | Nu doe je het samen met mij. Een slang. Luister: slang. Schrijf je ng of nk?
 MORFOLOGIK_RULE_NL_NL | nk | Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.
 MORFOLOGIK_RULE_NL_NL | nk | Nu jij! Een slang. Luister: slang. Schrijf je ng of nk?
+MORFOLOGIK_RULE_NL_NL | nk | Nu jij! Luister goed: koning. Hoe eindigt koning? Met ng of met nk? Denk even na.
 MORFOLOGIK_RULE_NL_NL | nk | Onthoud de regel goed. Zeg het woord langzaam. Hoor je een k? Dan schrijf je nk.
+MORFOLOGIK_RULE_NL_NL | nk | Onthoud de regel goed. Zeg het woord langzaam. Hoor je geen k? Schrijf ng. Hoor je wel een k? Schrijf nk.
 MORFOLOGIK_RULE_NL_NL | nk | Schrijf je koning met ng of nk?
 MORFOLOGIK_RULE_NL_NL | nk | Wanneer schrijf je ng en wanneer nk?
 MORFOLOGIK_RULE_NL_NL | nk | Wel een k gehoord? Schrijf nk
@@ -501,6 +513,7 @@ MORFOLOGIK_RULE_NL_NL | she | Is het he, she of it?
 MORFOLOGIK_RULE_NL_NL | she | Je leert de juiste vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
 MORFOLOGIK_RULE_NL_NL | she | Je leert de vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
 MORFOLOGIK_RULE_NL_NL | she | Kun je het vervangen door he, she of it?
+MORFOLOGIK_RULE_NL_NL | she | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. My brother is een he, dus my brother plays. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | she | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. Ook bij één persoon of dier komt er een s. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | she | Onthoud deze drie regels goed. Bij I gebruik je am. Bij you gebruik je are. En bij he of she gebruik je is.
 MORFOLOGIK_RULE_NL_NL | she | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
@@ -523,6 +536,7 @@ MORFOLOGIK_RULE_NL_NL | they | Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | they | Bij I, you, we en they verandert het werkwoord niet.
 MORFOLOGIK_RULE_NL_NL | they | Gebruik do bij I, you, we en they
 MORFOLOGIK_RULE_NL_NL | they | Gebruik do bij I, you, we en they.
+MORFOLOGIK_RULE_NL_NL | they | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. My brother is een he, dus my brother plays. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | they | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. Ook bij één persoon of dier komt er een s. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | they | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four, five.
@@ -561,6 +575,7 @@ MORFOLOGIK_RULE_NL_NL | you | I en you
 MORFOLOGIK_RULE_NL_NL | you | Je leert de juiste vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
 MORFOLOGIK_RULE_NL_NL | you | Je leert de vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
 MORFOLOGIK_RULE_NL_NL | you | Like you pizza?
+MORFOLOGIK_RULE_NL_NL | you | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. My brother is een he, dus my brother plays. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | you | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. Ook bij één persoon of dier komt er een s. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | you | Onthoud deze drie regels goed. Bij I gebruik je am. Bij you gebruik je are. En bij he of she gebruik je is.
 MORFOLOGIK_RULE_NL_NL | you | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
@@ -637,6 +652,7 @@ NL_SIMPLE_REPLACE___DE | + de | ik-vorm speel + de = speelde
 NL_SIMPLE_REPLACE___DE | + de | speel + de = speelde
 PIJLEN | -> | go -> went en see -> saw
 STAM_DING | zet dingen | Een tijdlijn zet dingen op volgorde
+STAM_DING | zet dingen | Goed gedaan! Onthoud deze drie dingen goed. Een tijdlijn zet dingen op volgorde. Links staat wat eerder was. Rechts staat wat later kwam.
 STAM_DING | zet dingen | Goed gedaan! Onthoud deze drie dingen goed. Een tijdlijn zet dingen op volgorde. Links staat wat eerst gebeurde. Rechts staat wat laatst gebeurde.
 STAM_DING | zet dingen | Onthoud dit goed. Een tijdlijn zet dingen op volgorde. Links is vroeger. Rechts is later.
 STAM_DING | zonder ding | Jou gebruik je zonder ding erachter. Ik zie jou. Dit cadeau is voor jou.

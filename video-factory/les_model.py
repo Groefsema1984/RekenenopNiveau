@@ -195,7 +195,47 @@ class Klok(Streng):
     digitaal: Optional[bool] = None
 
 
-Component = Annotated[Union[Tijdbalk, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
+class Tijdlijn(Streng):
+    type: Literal['tijdlijn']
+    punten: list[Annotated[str, Field(max_length=24)]] = Field(min_length=2, max_length=5, description='gebeurtenissen van vroeg naar laat')
+    onder: Optional[list[Annotated[str, Field(max_length=20)]]] = Field(None, description='korte tekst onder elk punt, bijv. een leeftijd of jaartal')
+    markeer: Optional[int] = Field(None, ge=1, le=5)
+
+
+class Aarde(Streng):
+    type: Literal['aarde']
+    stand: Literal['dag', 'nacht', 'draai'] = Field(description="waar Nederland staat: op de lichte kant, de donkere kant, of 'draai' (schuift van dag naar nacht)")
+    label: Optional[bool] = None
+
+
+class Weg(Streng):
+    van: Literal['links', 'rechts', 'boven']
+    soort: Literal['auto', 'fiets', 'tram']
+
+
+class Kruispunt(Streng):
+    type: Literal['kruispunt']
+    jij: Literal['fiets', 'auto', 'lopen'] = 'fiets'
+    anderen: list[Weg] = Field(min_length=1, max_length=3)
+    voor: Optional[Literal['jij', 'links', 'rechts', 'boven']] = Field(None, description='wie er eerst mag; die rijdt als eerste (niet in de quiz)')
+    haaientanden: Optional[bool] = None
+
+
+class Straat(Streng):
+    type: Literal['straat']
+    stap: Literal['plek', 'stop', 'kijk', 'over']
+    zebrapad: Optional[bool] = None
+    auto: Optional[Literal['links', 'rechts']] = None
+    geparkeerd: Optional[bool] = None
+
+
+class Kringloop(Streng):
+    type: Literal['kringloop']
+    stap: Optional[int] = Field(None, ge=1, le=4, description='1 verdampen, 2 condenseren, 3 neerslag, 4 rivier naar zee; leeg = alles na elkaar')
+    labels: Optional[bool] = None
+
+
+Component = Annotated[Union[Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):

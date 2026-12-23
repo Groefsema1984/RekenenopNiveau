@@ -33,10 +33,26 @@ export const Kolom: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const yKop = (h - cel * (aantalRijen + 1.6)) / 2;
   const yRij = (i: number) => yKop + cel * 1.25 + i * cel;
   const A = s.audioFrames, t = (p: number) => s.spreekStart + Math.round(A * p);
-  const rijT = (i: number) => t(0.05 + 0.5 * (i / Math.max(1, c.rijen.length)));
-  const tOnth = t(0.6), tStreep = t(0.62);
+  const rijT0 = (i: number) => t(0.05 + 0.5 * (i / Math.max(1, c.rijen.length)));
+  const tOnth0 = t(0.6), tStreep0 = t(0.62);
+  // Vervolgstap: stond dezelfde som al in de vorige scène, dan blijft wat er al stond meteen staan
+  // en verschijnt alleen het nieuwe cijfer (de som bouwt niet opnieuw op vanaf leeg).
+  const si = les.scenes.findIndex((x) => x.id === s.id);
+  const vc = si > 0 ? (les.scenes[si - 1].component as C | undefined) : undefined;
+  const zelfde = !quiz && !!vc && vc.type === 'kolom' && vc.kolommen.join('|') === c.kolommen.join('|') && vc.rijen.join('|') === c.rijen.join('|');
+  const al = -100;   // al zichtbaar vanaf het eerste beeld
+  const vUitk = zelfde && vc!.uitkomst ? plaats(c.kolommen, vc!.uitkomst) : [];
   const uitk = c.uitkomst ? plaats(c.kolommen, c.uitkomst) : [];
-  const cijferT = (j: number) => t(0.64 + 0.3 * ((n - 1 - j) / Math.max(1, n)));
+  const rijT = (i: number) => (zelfde ? al : rijT0(i));
+  const tStreep = zelfde && vc!.uitkomst ? al : tStreep0;
+  const onthT = (j: number) => (zelfde && (vc!.onthouden?.[j] ?? '').trim() === (c.onthouden?.[j] ?? '').trim() ? al : (zelfde ? t(0.2) : tOnth0));
+  const nieuw = uitk.map((d, j) => d !== null && vUitk[j] !== d);
+  const aantalNieuw = Math.max(1, nieuw.filter(Boolean).length);
+  const cijferT = (j: number) => {
+    if (zelfde && !nieuw[j]) return al;
+    if (zelfde) { const k = nieuw.slice(j + 1).filter(Boolean).length; return t(0.3 + 0.3 * (k / aantalNieuw)); }
+    return t(0.64 + 0.3 * ((n - 1 - j) / Math.max(1, n)));
+  };
   const tekst = (txt: string, x: number, y: number, op: number, dy: number, kl: string = kleur.ink, groot = fs) => (
     <div style={{ position: 'absolute', left: x, top: y, width: cel, height: cel, display: 'flex', alignItems: 'center', justifyContent: 'center',
       fontFamily: font.kop, fontWeight: 900, fontSize: groot, color: kl, opacity: op, transform: `translateY(${dy}px)` }}>{txt}</div>
@@ -59,7 +75,7 @@ export const Kolom: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
         )}
       </svg>
       {c.onthouden && c.onthouden.map((d, j) => d && d.trim() ? (
-        <React.Fragment key={'o' + j}>{tekst(d.trim(), x0 + j * cel + cel * 0.28, yRij(0) - cel * 0.62, inF(f, tOnth), schuif(f, tOnth, 16), v.k, Math.round(fs * 0.5))}</React.Fragment>
+        <React.Fragment key={'o' + j}>{tekst(d.trim(), x0 + j * cel + cel * 0.28, yRij(0) - cel * 0.62, inF(f, onthT(j)), schuif(f, onthT(j), 16), v.k, Math.round(fs * 0.5))}</React.Fragment>
       ) : null)}
       {c.rijen.map((r, i) => (
         <React.Fragment key={'r' + i}>
