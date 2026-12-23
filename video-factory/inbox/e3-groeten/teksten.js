@@ -24,7 +24,7 @@ const TEKSTEN_LES = [
   "Nu jij! De school is uit. Sam gaat naar huis. Zeg je goodbye, Sam? Of hello, Sam? Denk even na.",
   "De school is uit. Sam gaat naar huis. Wat zeg je?",
   "Goodbye, Sam!",
-  "Goodbye, Sam! Je gaat weg. Dan zeg je goodbye.",
+  "Goodbye, Sam! Sam gaat weg. Dan zeg je goodbye.",
   "Goodbye, Sam!",
   "Hello, Sam!",
   "Onthoud dit goed. Zie je iemand? Zeg hello! Ga je weg? Zeg goodbye!",

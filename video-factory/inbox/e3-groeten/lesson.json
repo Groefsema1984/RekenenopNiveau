@@ -95,7 +95,7 @@
         "Hello, Sam!"
       ],
       "antwoord": "Goodbye, Sam!",
-      "antwoord_stem": "{en:Goodbye, Sam}! Je gaat weg. Dan zeg je {en:goodbye}.",
+      "antwoord_stem": "{en:Goodbye, Sam}! Sam gaat weg. Dan zeg je {en:goodbye}.",
       "sfeer": "licht"
     },
     {

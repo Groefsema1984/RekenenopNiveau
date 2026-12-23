@@ -86,17 +86,6 @@
       ],
       "antwoord": "Je overhalen een eigen tas mee te nemen",
       "antwoord_stem": "Je overhalen een eigen tas mee te nemen! De tekst noemt een feit. Maar de schrijver wil dat jij iets doet. Het doel is dus overtuigen.",
-      "component": {
-        "type": "woorden",
-        "zin": "Koop nu de nieuwe Superfiets!",
-        "markeer": [
-          {
-            "woord": "Koop",
-            "soort": "accent",
-            "label": "oproep"
-          }
-        ]
-      },
       "sfeer": "licht"
     },
     {

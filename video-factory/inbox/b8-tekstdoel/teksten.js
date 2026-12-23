@@ -33,7 +33,6 @@ const TEKSTEN_LES = [
   "Je overhalen een eigen tas mee te nemen",
   "Je uitleggen hoe je een tas maakt",
   "Je laten lachen om plastic",
-  "Koop nu de nieuwe Superfiets!",
   "Onthoud deze drie regels goed. Informeren geeft feiten en instrueren stappen. Amuseren wil de lezer vermaken of laten lachen. Overtuigen wil dat je iets gaat doen of vinden.",
   "Dit heb je geleerd",
   "Informeren geeft feiten en instrueren stappen",

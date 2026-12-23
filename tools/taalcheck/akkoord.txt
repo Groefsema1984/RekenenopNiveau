@@ -169,6 +169,7 @@ MORFOLOGIK_RULE_NL_NL | Goodbye | Dag is Goodbye!
 MORFOLOGIK_RULE_NL_NL | Goodbye | Ga je weg? Zeg Goodbye!
 MORFOLOGIK_RULE_NL_NL | Goodbye | Goodbye, Sam!
 MORFOLOGIK_RULE_NL_NL | Goodbye | Goodbye, Sam! Je gaat weg. Dan zeg je goodbye.
+MORFOLOGIK_RULE_NL_NL | Goodbye | Goodbye, Sam! Sam gaat weg. Dan zeg je goodbye.
 MORFOLOGIK_RULE_NL_NL | Goodbye | Je gaat weg: Goodbye!
 MORFOLOGIK_RULE_NL_NL | Goodbye | Vertrekken: Goodbye!
 MORFOLOGIK_RULE_NL_NL | Goodbye | Weggaan en Goodbye zeggen
@@ -359,6 +360,7 @@ MORFOLOGIK_RULE_NL_NL | goodbye | Eerst zie je elkaar. Dan zeg je hello. Daarna 
 MORFOLOGIK_RULE_NL_NL | goodbye | Ga je weg? Dan zeg je dag. In het Engels is dat goodbye!
 MORFOLOGIK_RULE_NL_NL | goodbye | Ga je weg? Dan zeg je dag. In het Engels is dat goodbye.
 MORFOLOGIK_RULE_NL_NL | goodbye | Goodbye, Sam! Je gaat weg. Dan zeg je goodbye.
+MORFOLOGIK_RULE_NL_NL | goodbye | Goodbye, Sam! Sam gaat weg. Dan zeg je goodbye.
 MORFOLOGIK_RULE_NL_NL | goodbye | Heel goed! Je gaat weg. Dan zeg je goodbye!
 MORFOLOGIK_RULE_NL_NL | goodbye | Je leert groeten en afscheid nemen in het Engels met hello en goodbye.
 MORFOLOGIK_RULE_NL_NL | goodbye | Je weet nu hoe je groet. hello is hallo. goodbye is dag. Onthoud dit goed!

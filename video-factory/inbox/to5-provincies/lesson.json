@@ -103,35 +103,31 @@
     {
       "id": 7,
       "layout": "uitleg",
-      "stem": "Kijk naar het vraagteken. Er is nog één provincie over. Die ligt helemaal in het zuiden. Ze is lang en smal.",
-      "kop": "Helemaal onderaan",
-      "tekst": "Nog één provincie: lang en smal, helemaal in het zuiden.",
+      "stem": "Er is nog één provincie over: Limburg. Limburg is lang en smal. Je vindt het onderaan de kaart.",
+      "kop": "Limburg",
+      "tekst": "Limburg is lang en smal. Het ligt onderaan de kaart.",
       "component": {
         "type": "provincies",
-        "markeer": [],
-        "vraag": "Limburg"
+        "markeer": [
+          "Limburg"
+        ]
       },
       "sfeer": "licht"
     },
     {
       "id": 8,
       "layout": "quiz",
-      "stem": "Nu jij! Kijk naar het vraagteken op de kaart. Welke smalle provincie ligt helemaal onderaan? Denk even na.",
-      "kop": "Welke provincie is dit?",
-      "vraag": "Welke smalle provincie ligt helemaal onderaan?",
+      "stem": "Nu jij! Limburg ligt onderaan de kaart. In welk deel van Nederland ligt Limburg? Denk even na.",
+      "kop": "Waar ligt Limburg?",
+      "vraag": "Limburg ligt onderaan de kaart. In welk deel van Nederland ligt het?",
       "opties": [
-        "Limburg",
-        "Friesland",
-        "Utrecht"
+        "In het zuiden",
+        "In het noorden",
+        "In het westen"
       ],
-      "antwoord": "Limburg",
-      "antwoord_stem": "Limburg! Limburg is de smalle provincie helemaal onderaan op de kaart.",
+      "antwoord": "In het zuiden",
+      "antwoord_stem": "In het zuiden! Onderaan op de kaart is het zuiden.",
       "component": {
-        "type": "provincies",
-        "markeer": [],
-        "vraag": "Limburg"
-      },
-      "onthul": {
         "type": "provincies",
         "markeer": [
           "Limburg"
@@ -142,12 +138,12 @@
     {
       "id": 9,
       "layout": "samenvatting",
-      "stem": "Onthoud deze drie punten goed. Nederland heeft twaalf provincies. Boven op de kaart is het noorden. Limburg ligt helemaal onderaan.",
+      "stem": "Onthoud deze drie punten goed. Nederland heeft twaalf provincies. Boven op de kaart is het noorden. Limburg ligt helemaal in het zuiden.",
       "kop": "Dit weet je nu",
       "punten": [
         "Nederland heeft 12 provincies",
         "Boven op de kaart is het noorden",
-        "Limburg is smal en ligt helemaal onderaan"
+        "Limburg ligt helemaal in het zuiden"
       ],
       "sfeer": "licht",
       "component": {
