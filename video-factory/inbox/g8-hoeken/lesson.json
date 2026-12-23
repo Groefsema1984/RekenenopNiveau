@@ -16,12 +16,12 @@
     {
       "id": 2,
       "layout": "uitleg",
-      "stem": "Een rechte hoek is negentig graden. Een rechte lijn is honderdtachtig graden. Een heel rondje is driehonderdzestig graden.",
+      "stem": "Een rechte hoek is negentig graden. Een rechte lijn is een gestrekte hoek: honderdtachtig graden. Een heel rondje is driehonderdzestig graden.",
       "kop": "Vaste hoekmaten",
       "tekst": "Belangrijke hoeken om te onthouden",
       "punten": [
         "Rechte hoek = 90 graden",
-        "Rechte lijn = 180 graden",
+        "Gestrekte hoek (rechte lijn) = 180 graden",
         "Heel rondje = 360 graden"
       ],
       "sfeer": "licht"
@@ -29,7 +29,7 @@
     {
       "id": 3,
       "layout": "uitleg",
-      "stem": "Twee hoeken liggen samen op een rechte lijn. De ene is honderdtwintig graden. Hoe groot is de andere?",
+      "stem": "Twee hoeken liggen samen op een rechte lijn. Samen vormen ze een gestrekte hoek. De ene is honderdtwintig graden. Hoe groot is de andere?",
       "kop": "Hoeken op een rechte lijn",
       "tekst": "Samen vormen ze een rechte lijn van 180 graden.",
       "sfeer": "licht",
@@ -129,11 +129,11 @@
     {
       "id": 9,
       "layout": "samenvatting",
-      "stem": "Goed gedaan! Een rechte hoek is negentig graden. Een rechte lijn is honderdtachtig graden. Trek de bekende hoek af van het totaal.",
+      "stem": "Goed gedaan! Een rechte hoek is negentig graden. Een gestrekte hoek is honderdtachtig graden. Trek de bekende hoek af van het totaal.",
       "kop": "Samenvatting",
       "punten": [
         "Rechte hoek = 90 graden",
-        "Rechte lijn = 180 graden",
+        "Gestrekte hoek = 180 graden",
         "Totaal min bekende hoek = rest"
       ],
       "sfeer": "licht"

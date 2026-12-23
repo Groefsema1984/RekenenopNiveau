@@ -113,10 +113,12 @@ HET_FIETS | het nacht | In het donker wordt het nacht
 HET_FIETS | het ochtend | In het licht wordt het ochtend
 JOU_JOUW | jou beslissingen | Je kiest wie er namens jou beslissingen neemt in het land.
 JOU_JOUW | jouw | Bezit: jouw met een w
+JOU_JOUW | jouw | Eerst lees je de zin. Dan vervang je het woord door mijn of mij. Past mijn? Schrijf jouw. Past mij? Schrijf jou.
 JOU_JOUW | jouw | Hoi! Vandaag leer je wanneer je jou schrijft, en wanneer jouw.
 JOU_JOUW | jouw | Jou of jouw
 JOU_JOUW | jouw | Nu jij! Ik heb een kaart voor ... gemaakt. Jou of jouw?
 JOU_JOUW | jouw | Nu jij! Ik heb een kaart voor puntje puntje puntje gemaakt. Is het jou of jouw? Denk even na.
+JOU_JOUW | jouw | Past mijn? Dan jouw
 JOU_JOUW | jouw | Twijfel je? Zet er mijn voor in de plaats. Kan dat? Dan schrijf je jouw. Is dit mijn fiets? Dat kan.
 KOMMA_AANHALING | ,' | 'Ik heb honger,' zegt Sam.
 KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
@@ -195,6 +197,8 @@ MORFOLOGIK_RULE_NL_NL | She | Nu jij! She puntje puntje puntje happy. Welk woord
 MORFOLOGIK_RULE_NL_NL | She | She ... happy.
 MORFOLOGIK_RULE_NL_NL | Supabase | Supabase (database en inloggen), servers in Dublin, Ierland (EU). Verwerkersovereenkomst afgesloten.
 MORFOLOGIK_RULE_NL_NL | Tel- | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | Three | Onthoud de getallen goed. Tel van één tot vijf. Tel van zes tot tien. Three: tong tussen je tanden.
+MORFOLOGIK_RULE_NL_NL | Three | Three: tong tussen je tanden.
 MORFOLOGIK_RULE_NL_NL | Tweehonderddrieënveertig | Kijk naar de getallenlijn. Tweehonderddrieënveertig ligt tussen tweehonderd en driehonderd. Omdat er vier tientallen zijn, ligt het vlak bij tweehonderdveertig.
 MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
 MORFOLOGIK_RULE_NL_NL | Veertienhonderddrieënvijftig | De vijftiende eeuw! Veertien plus één is vijftien. Veertienhonderddrieënvijftig ligt in de vijftiende eeuw.
@@ -299,6 +303,7 @@ MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
 MORFOLOGIK_RULE_NL_NL | doosproef | De doosproef
 MORFOLOGIK_RULE_NL_NL | doosproef | Dit moet je goed onthouden. Een voorzetsel geeft vaak een plaats of een tijd aan. Bij plaats helpt de doosproef: past het voor de doos? En onthoud: de en het zi
+MORFOLOGIK_RULE_NL_NL | doosproef | Dit moet je goed onthouden. Een voorzetsel geeft vaak een plaats of een tijd aan. Bij plaats helpt de doosproef: zegt het waar iets is ten opzichte van de doos?
 MORFOLOGIK_RULE_NL_NL | doosproef | Er zijn ook voorzetsels voor tijd. Die vertellen wanneer iets gebeurt. Denk aan na school of tijdens de les. De doosproef werkt hier niet.
 MORFOLOGIK_RULE_NL_NL | doosproef | Voorzetsels van plaats en tijd herkennen in een zin met de doosproef.
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Of de dyslexiemodus of dyscalculiemodus aan is (alleen aan of uit, geen reden of verklaring)
@@ -360,6 +365,7 @@ MORFOLOGIK_RULE_NL_NL | goodbye | Je weet nu hoe je groet. hello is hallo. goodb
 MORFOLOGIK_RULE_NL_NL | goodbye | Je zegt goodbye.
 MORFOLOGIK_RULE_NL_NL | goodbye | Let goed op. Ga je weg? Zeg dan niet hello. Zeg netjes goodbye.
 MORFOLOGIK_RULE_NL_NL | goodbye | Nu jij! De school is uit. Je zwaait naar Sam. Zeg je goodbye, Sam? Of hello, Sam? Denk even na.
+MORFOLOGIK_RULE_NL_NL | goodbye | Nu jij! De school is uit. Sam gaat naar huis. Zeg je goodbye, Sam? Of hello, Sam? Denk even na.
 MORFOLOGIK_RULE_NL_NL | goodbye | Onthoud dit goed. Zie je iemand? Zeg hello! Ga je weg? Zeg goodbye!
 MORFOLOGIK_RULE_NL_NL | groeifactorᵗ | Elke stap hetzelfde erbij: lineair, N = begin + toename × t. Elke stap een vast percentage erbij of eraf: exponentieel, N = begin × groeifactorᵗ.
 MORFOLOGIK_RULE_NL_NL | groeifactorⁿ | Groeit iets elke periode met hetzelfde percentage, dan vermenigvuldig je elke periode met dezelfde groeifactor. Na n perioden: beginwaarde × groeifactorⁿ.
@@ -374,6 +380,7 @@ MORFOLOGIK_RULE_NL_NL | hello | Je weet nu hoe je groet. hello is hallo. goodbye
 MORFOLOGIK_RULE_NL_NL | hello | Je zegt hello.
 MORFOLOGIK_RULE_NL_NL | hello | Let goed op. Ga je weg? Zeg dan niet hello. Zeg netjes goodbye.
 MORFOLOGIK_RULE_NL_NL | hello | Nu jij! De school is uit. Je zwaait naar Sam. Zeg je goodbye, Sam? Of hello, Sam? Denk even na.
+MORFOLOGIK_RULE_NL_NL | hello | Nu jij! De school is uit. Sam gaat naar huis. Zeg je goodbye, Sam? Of hello, Sam? Denk even na.
 MORFOLOGIK_RULE_NL_NL | hello | Onthoud dit goed. Zie je iemand? Zeg hello! Ga je weg? Zeg goodbye!
 MORFOLOGIK_RULE_NL_NL | hello | Zie je een vriend op het plein? Ook dan zeg je hello!
 MORFOLOGIK_RULE_NL_NL | hello | Zie je iemand? Dan zeg je hallo. In het Engels is dat hello.
@@ -606,6 +613,7 @@ MORFOLOGIK_RULE_NL_NL | they | Onthoud de regels goed. Bij he, she en it krijgt 
 MORFOLOGIK_RULE_NL_NL | they | Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. Ook bij één persoon of dier komt er een s. Bij I, you, we en they komt er geen s bij.
 MORFOLOGIK_RULE_NL_NL | they | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | three | Let goed op bij de uitspraak. Zeg niet tree. Dat betekent boom. Zeg altijd three.
+MORFOLOGIK_RULE_NL_NL | three | Let goed op bij de uitspraak. Zeg niet tree. Dat betekent boom. Zeg three. Je tong zit dan tussen je tanden.
 MORFOLOGIK_RULE_NL_NL | three | Luister en tel mee. One, two, three. En dan: four, five.
 MORFOLOGIK_RULE_NL_NL | three | One, two, three, four, five.
 MORFOLOGIK_RULE_NL_NL | three | Onthoud de getallen goed. Tel van één tot vijf. Tel van zes tot tien. Spreek three uit met th.
@@ -629,6 +637,9 @@ MORFOLOGIK_RULE_NL_NL | veertienhonderddrieënvijftig | Nu jij! In welke eeuw li
 MORFOLOGIK_RULE_NL_NL | veertienhonderdvijftig | Kort daarvoor was de boekdrukkunst uitgevonden. Dat gebeurde rond veertienhonderdvijftig. Boeken werden veel sneller gemaakt. Meer mensen lazen over nieuwe idee
 MORFOLOGIK_RULE_NL_NL | verhuiste | verhuiste (kijken naar de s van verhuis)
 MORFOLOGIK_RULE_NL_NL | verhuiste | verhuiste (kijken naar ik verhuis)
+MORFOLOGIK_RULE_NL_NL | vervangproef | De vervangproef
+MORFOLOGIK_RULE_NL_NL | vervangproef | Dit moet je goed onthouden. Past mijn? Schrijf jouw, zoals jouw jas. Past mij? Schrijf jou, zoals voor jou. Twijfel je? Doe de vervangproef.
+MORFOLOGIK_RULE_NL_NL | vervangproef | Twijfel je? Doe de vervangproef
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf niet visen met één s. Schrijf vissen met twee s'en.
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Na de korte i schrijf je vissen met twee s'en.
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee dezelfde medeklinkers.

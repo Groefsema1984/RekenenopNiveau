@@ -1,166 +1,171 @@
 {
- "slug": "t7-dubbelop",
- "vak": "taal",
- "groep": 7,
- "titel": "Dubbelop",
- "leerdoel": "Herkennen en verbeteren van overbodige woorden in een zin (dubbelop).",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je wat dubbelop is.",
-   "kop": "Dubbelop",
-   "tekst": "Duidelijke en kortere zinnen schrijven",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Kijk naar deze zin: Ik teken een ronde cirkel.",
-   "kop": "Een ronde cirkel",
-   "tekst": "Ik teken een ronde cirkel.",
-   "component": {
-    "type": "woorden",
-    "zin": "Ik teken een ronde cirkel.",
-    "markeer": [
-     {
-      "woord": "ronde cirkel",
-      "soort": "accent",
-      "label": "dubbelop"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "uitleg",
-   "stem": "Een cirkel is altijd rond. Het woord rond zegt dus niets nieuws. Dat is dubbelop.",
-   "kop": "Niets nieuws",
-   "tekst": "Een cirkel is altijd rond.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "uitleg",
-   "stem": "Schrap het woord dat dubbel is. Ik teken een cirkel. Zo is de zin korter en beter.",
-   "kop": "Korter en beter",
-   "tekst": "Schrap het overbodige woord.",
-   "component": {
-    "type": "woorden",
-    "zin": "Ik teken een cirkel.",
-    "markeer": [
-     {
-      "woord": "cirkel",
-      "soort": "accent",
-      "label": "duidelijk"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "uitleg",
-   "stem": "Kijk naar een ander voorbeeld: Ik doe het weer opnieuw.",
-   "kop": "Nog een voorbeeld",
-   "tekst": "Ik doe het weer opnieuw.",
-   "component": {
-    "type": "woorden",
-    "zin": "Ik doe het weer opnieuw.",
-    "markeer": [
-     {
-      "woord": "weer",
-      "soort": "accent",
-      "label": "nog een keer"
-     },
-     {
-      "woord": "opnieuw",
-      "soort": "accent",
-      "label": "nog een keer"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "uitleg",
-   "stem": "Welke twee woorden betekenen hetzelfde? Weer en opnieuw! Ze betekenen allebei: nog een keer. Je hebt er maar één nodig: Ik doe het opnieuw.",
-   "kop": "Weer of opnieuw",
-   "tekst": "Ze betekenen allebei: nog een keer.",
-   "component": {
-    "type": "woorden",
-    "zin": "Ik doe het opnieuw.",
-    "markeer": [
-     {
-      "woord": "opnieuw",
-      "soort": "accent",
-      "label": "voldoende"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "uitleg",
-   "stem": "Bovenaan lees je de zin aandachtig. Zoek woorden met dezelfde betekenis. Onderaan schrap je het overbodige woord.",
-   "kop": "Stappenplan",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Lees de zin aandachtig",
-     "Zoek dubbele betekenissen",
-     "Schrap het overbodige woord"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is denken dat meer woorden altijd beter is. Staat er twee keer hetzelfde? Schrap er één.",
-   "kop": "Veelgemaakte fout",
-   "links": {
-    "kop": "Fout",
-    "tekst": "Zij keert weer terug naar huis.",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Goed",
-    "tekst": "Zij keert terug naar huis.",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 9,
-   "layout": "quiz",
-   "stem": "Welk woord is dubbelop met van tevoren in deze zin? Wij gaan de datum vooraf van tevoren plannen. Denk even na.",
-   "kop": "Wat is dubbelop?",
-   "vraag": "Welk woord is dubbelop met 'van tevoren'?",
-   "opties": [
-    "vooraf",
-    "datum",
-    "plannen"
-   ],
-   "antwoord": "vooraf",
-   "antwoord_stem": "Vooraf! Vooraf en van tevoren betekenen allebei al eerder. Eén van de twee is genoeg.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 10,
-   "layout": "samenvatting",
-   "stem": "Dit moet je goed onthouden. Dubbelop betekent twee keer hetzelfde zeggen. Schrap woorden die niets nieuws toevoegen. Kortere zinnen zijn vaak duidelijker.",
-   "kop": "Samenvatting",
-   "punten": [
-    "Dubbelop zegt twee keer hetzelfde",
-    "Schrap woorden die niets nieuws toevoegen",
-    "Kortere zinnen zijn duidelijker"
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "t7-dubbelop",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Dubbelop",
+  "leerdoel": "Herkennen en verbeteren van overbodige woorden in een zin (dubbelop).",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je wat dubbelop is.",
+      "kop": "Dubbelop",
+      "tekst": "Duidelijke en kortere zinnen schrijven",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Kijk naar deze zin: Ik teken een ronde cirkel.",
+      "kop": "Een ronde cirkel",
+      "tekst": "Ik teken een ronde cirkel.",
+      "component": {
+        "type": "woorden",
+        "zin": "Ik teken een ronde cirkel.",
+        "markeer": [
+          {
+            "woord": "ronde cirkel",
+            "soort": "accent",
+            "label": "dubbelop"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Een cirkel is altijd rond. Het woord rond zegt dus niets nieuws. Dat is dubbelop.",
+      "kop": "Niets nieuws",
+      "tekst": "Een cirkel is altijd rond.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Schrap het woord dat dubbel is. Ik teken een cirkel. Zo is de zin korter en beter.",
+      "kop": "Korter en beter",
+      "tekst": "Schrap het overbodige woord.",
+      "component": {
+        "type": "woorden",
+        "zin": "Ik teken een cirkel.",
+        "markeer": [
+          {
+            "woord": "cirkel",
+            "soort": "accent",
+            "label": "duidelijk"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Kijk naar een ander voorbeeld: Ik doe het weer opnieuw.",
+      "kop": "Nog een voorbeeld",
+      "tekst": "Ik doe het weer opnieuw.",
+      "component": {
+        "type": "woorden",
+        "zin": "Ik doe het weer opnieuw.",
+        "markeer": [
+          {
+            "woord": "weer",
+            "soort": "accent",
+            "label": "nog een keer"
+          },
+          {
+            "woord": "opnieuw",
+            "soort": "accent",
+            "label": "nog een keer"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Welke twee woorden betekenen hetzelfde? Weer en opnieuw! Ze betekenen allebei: nog een keer. Je hebt er maar één nodig: Ik doe het opnieuw.",
+      "kop": "Weer of opnieuw",
+      "tekst": "Ze betekenen allebei: nog een keer.",
+      "component": {
+        "type": "woorden",
+        "zin": "Ik doe het opnieuw.",
+        "markeer": [
+          {
+            "woord": "opnieuw",
+            "soort": "accent",
+            "label": "voldoende"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "uitleg",
+      "stem": "Bovenaan lees je de zin aandachtig. Daarna zoek je woorden die hetzelfde zeggen. Onderaan schrap je het overbodige woord.",
+      "kop": "Stappenplan",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Lees de zin aandachtig",
+          "Zoek twee keer hetzelfde",
+          "Schrap het overbodige woord"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "vergelijk",
+      "stem": "Een veelgemaakte fout is denken dat meer woorden altijd beter is. Staat er twee keer hetzelfde? Schrap er één.",
+      "kop": "Veelgemaakte fout",
+      "links": {
+        "kop": "Fout",
+        "tekst": "Zij keert weer terug naar huis.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "Zij keert terug naar huis.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 9,
+      "layout": "quiz",
+      "stem": "Nu jij! Samen werken we met elkaar aan het werkstuk. Welke woorden zeggen hetzelfde als samen? Denk even na.",
+      "kop": "Wat is dubbelop?",
+      "vraag": "Samen werken we met elkaar aan het werkstuk. Wat zegt hetzelfde als 'samen'?",
+      "opties": [
+        "met elkaar",
+        "aan het",
+        "het werkstuk"
+      ],
+      "antwoord": "met elkaar",
+      "antwoord_stem": "Met elkaar! Samen en met elkaar betekenen hetzelfde. Eén van de twee is genoeg.",
+      "sfeer": "licht",
+      "component": {
+        "type": "woorden",
+        "zin": "Samen werken we met elkaar aan het werkstuk.",
+        "markeer": []
+      }
+    },
+    {
+      "id": 10,
+      "layout": "samenvatting",
+      "stem": "Dit moet je goed onthouden. Dubbelop betekent twee keer hetzelfde zeggen. Schrap woorden die niets nieuws toevoegen. Kortere zinnen zijn vaak duidelijker.",
+      "kop": "Samenvatting",
+      "punten": [
+        "Dubbelop zegt twee keer hetzelfde",
+        "Schrap woorden die niets nieuws toevoegen",
+        "Kortere zinnen zijn duidelijker"
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

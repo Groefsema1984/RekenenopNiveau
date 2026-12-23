@@ -10,7 +10,7 @@
       "layout": "titel",
       "stem": "Hoi! Vandaag leer je tellen in het Engels.",
       "kop": "Tellen tot tien",
-      "tekst": "Tellen in het Engels van 1 tot en met 10.",
+      "tekst": "Tellen in het Engels tot 10.",
       "sfeer": "licht"
     },
     {
@@ -71,7 +71,7 @@
     {
       "id": 5,
       "layout": "vergelijk",
-      "stem": "Let goed op bij de uitspraak. Zeg niet {en:tree}. Dat betekent boom. Zeg altijd {en:three}.",
+      "stem": "Let goed op bij de uitspraak. Zeg niet {en:tree}. Dat betekent boom. Zeg {en:three}. Je tong zit dan tussen je tanden.",
       "kop": "Let op de uitspraak",
       "links": {
         "kop": "Fout",
@@ -110,12 +110,12 @@
     {
       "id": 7,
       "layout": "samenvatting",
-      "stem": "Onthoud de getallen goed. Tel van één tot vijf. Tel van zes tot tien. Spreek {en:three} uit met th.",
+      "stem": "Onthoud de getallen goed. Tel van één tot vijf. Tel van zes tot tien. Three: tong tussen je tanden.",
       "kop": "Samenvatting",
       "punten": [
         "Tel van 1 tot 5.",
         "Tel van 6 tot 10.",
-        "Spreek three uit met th."
+        "Three: tong tussen je tanden."
       ],
       "sfeer": "licht"
     }

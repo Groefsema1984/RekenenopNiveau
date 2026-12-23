@@ -76,16 +76,16 @@
     {
       "id": 8,
       "layout": "quiz",
-      "stem": "Nu jij! Lees de tekst. Koop nu de nieuwe Superfiets! De snelste fiets van het land! Wat wil de schrijver? Denk even na.",
-      "vraag": "Koop nu de nieuwe Superfiets! Wat wil de schrijver?",
+      "stem": "Nu jij! Lees de tekst. Veel plastic komt in zee. Neem daarom je eigen tas mee! Wat wil de schrijver? Denk even na.",
+      "vraag": "Veel plastic komt in zee. Neem daarom je eigen tas mee! Wat wil de schrijver?",
       "opties": [
-        "Je uitleggen hoe een fiets werkt",
-        "Je laten lachen om een fiets",
-        "Je overhalen de fiets te kopen",
-        "Je vertellen hoe oud fietsen zijn"
+        "Je feiten over plastic in zee geven",
+        "Je overhalen een eigen tas mee te nemen",
+        "Je uitleggen hoe je een tas maakt",
+        "Je laten lachen om plastic"
       ],
-      "antwoord": "Je overhalen de fiets te kopen",
-      "antwoord_stem": "Hij wil je overhalen de fiets te kopen! Het doel is dus overtuigen.",
+      "antwoord": "Je overhalen een eigen tas mee te nemen",
+      "antwoord_stem": "Je overhalen een eigen tas mee te nemen! De tekst noemt een feit. Maar de schrijver wil dat jij iets doet. Het doel is dus overtuigen.",
       "component": {
         "type": "woorden",
         "zin": "Koop nu de nieuwe Superfiets!",

@@ -4,7 +4,7 @@ const TEKSTEN_LES = [
   "Je leert tellen van 1 tot en met 10 in het Engels.",
   "Hoi! Vandaag leer je tellen in het Engels.",
   "Tellen tot tien",
-  "Tellen in het Engels van 1 tot en met 10.",
+  "Tellen in het Engels tot 10.",
   "Luister en tel mee. One, two, three. En dan: four, five.",
   "Tellen van 1 tot 5",
   "1 = one, 2 = two, 3 = three, 4 = four, 5 = five",
@@ -17,7 +17,7 @@ const TEKSTEN_LES = [
   "Tellen van 6 tot 10",
   "6 = six, 7 = seven, 8 = eight, 9 = nine, 10 = ten",
   "six, seven, eight, nine, ten",
-  "Let goed op bij de uitspraak. Zeg niet tree. Dat betekent boom. Zeg altijd three.",
+  "Let goed op bij de uitspraak. Zeg niet tree. Dat betekent boom. Zeg three. Je tong zit dan tussen je tanden.",
   "Let op de uitspraak",
   "tree (betekent boom)",
   "three (betekent 3)",
@@ -29,9 +29,9 @@ const TEKSTEN_LES = [
   "five apples",
   "seven apples",
   "ten apples",
-  "Onthoud de getallen goed. Tel van één tot vijf. Tel van zes tot tien. Spreek three uit met th.",
+  "Onthoud de getallen goed. Tel van één tot vijf. Tel van zes tot tien. Three: tong tussen je tanden.",
   "Samenvatting",
   "Tel van 1 tot 5.",
   "Tel van 6 tot 10.",
-  "Spreek three uit met th."
+  "Three: tong tussen je tanden."
 ];

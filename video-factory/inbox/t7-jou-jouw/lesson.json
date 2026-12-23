@@ -16,9 +16,9 @@
     {
       "id": 2,
       "layout": "uitleg",
-      "stem": "Jouw met een w staat vóór een zelfstandig naamwoord. Denk aan jouw fiets of jouw jas.",
-      "kop": "Jouw: vóór een zelfstandig naamwoord",
-      "tekst": "jouw fiets, jouw jas",
+      "stem": "Jouw met een w kun je vervangen door mijn. Jouw fiets wordt dan mijn fiets.",
+      "kop": "Past mijn? Dan jouw",
+      "tekst": "jouw fiets, mijn fiets",
       "component": {
         "type": "woorden",
         "zin": "Is dit jouw fiets?",
@@ -35,9 +35,9 @@
     {
       "id": 3,
       "layout": "uitleg",
-      "stem": "Kijk naar deze zin. Na jou komt geen zelfstandig naamwoord. Dan schrijf je jou zonder w.",
-      "kop": "Anders: jou zonder w",
-      "tekst": "Ik zie jou. Dit cadeau is voor jou.",
+      "stem": "Past mij beter? Dan schrijf je jou zonder w. Dit cadeau is voor mij, dus voor jou.",
+      "kop": "Past mij? Dan jou",
+      "tekst": "voor mij, voor jou",
       "component": {
         "type": "woorden",
         "zin": "Dit cadeau is voor jou.",
@@ -54,14 +54,15 @@
     {
       "id": 4,
       "layout": "uitleg",
-      "stem": "Eerst lees je de zin rustig door. Vervolgens vervang je het woord door mijn. Past dat? Schrijf tot slot jouw met een w.",
-      "kop": "De controletruc",
+      "stem": "Eerst lees je de zin. Dan vervang je het woord door mijn of mij. Past mijn? Schrijf jouw. Past mij? Schrijf jou.",
+      "kop": "De vervangproef",
       "component": {
         "type": "keten",
         "stappen": [
           "Lees de zin",
-          "Vervang door 'mijn'",
-          "Past het? Schrijf 'jouw'"
+          "Vervang door mijn of mij",
+          "Past mijn? Schrijf jouw",
+          "Past mij? Schrijf jou"
         ],
         "kring": false
       },
@@ -89,17 +90,17 @@
     {
       "id": 6,
       "layout": "uitleg",
-      "stem": "Kijk naar het andere voorbeeld. Dit cadeau is voor mijn? Nee, dat klinkt vreemd. Mijn past niet, dus je schrijft jou zonder w.",
-      "kop": "Truc testen: het past niet",
-      "tekst": "Dit cadeau is voor mijn? Dat kan niet!",
+      "stem": "Kijk naar het andere voorbeeld. Dit cadeau is voor mijn? Nee, dat klinkt vreemd. Voor mij past wel. Dus schrijf je jou.",
+      "kop": "Truc testen: mij past",
+      "tekst": "Dit cadeau is voor mij. Dus: voor jou.",
       "component": {
         "type": "woorden",
-        "zin": "Dit cadeau is voor mijn?",
+        "zin": "Dit cadeau is voor mij.",
         "markeer": [
           {
-            "woord": "mijn",
+            "woord": "mij",
             "soort": "accent",
-            "label": "past niet"
+            "label": "past"
           }
         ]
       },
@@ -108,7 +109,7 @@
     {
       "id": 7,
       "layout": "vergelijk",
-      "stem": "In een snelle zin klinken jou en jouw vaak precies hetzelfde. Schrijf niet zomaar altijd een w. Kijk eerst of mijn past.",
+      "stem": "In een snelle zin klinken jou en jouw vaak precies hetzelfde. Schrijf niet zomaar altijd een w. Kijk eerst of mijn of mij past.",
       "kop": "Veelgemaakte fout",
       "links": {
         "kop": "Fout",
@@ -132,18 +133,18 @@
         "jouw"
       ],
       "antwoord": "jou",
-      "antwoord_stem": "Jou! Na jou komt geen zelfstandig naamwoord. Voor mijn gemaakt kan ook niet.",
+      "antwoord_stem": "Jou! Voor mij gemaakt past. Dus schrijf je jou.",
       "sfeer": "licht"
     },
     {
       "id": 9,
       "layout": "samenvatting",
-      "stem": "Dit moet je goed onthouden. Jouw staat vóór een zelfstandig naamwoord, zoals jouw jas. Anders schrijf je jou. Vervang bij twijfel door mijn.",
+      "stem": "Dit moet je goed onthouden. Past mijn? Schrijf jouw, zoals jouw jas. Past mij? Schrijf jou, zoals voor jou. Twijfel je? Doe de vervangproef.",
       "kop": "Samenvatting",
       "punten": [
-        "Jouw staat vóór een zelfstandig naamwoord (jouw jas)",
-        "Anders schrijf je jou",
-        "Vervang bij twijfel door mijn"
+        "Past mijn? Schrijf jouw (jouw jas)",
+        "Past mij? Schrijf jou (voor jou)",
+        "Twijfel je? Doe de vervangproef"
       ],
       "sfeer": "licht"
     }

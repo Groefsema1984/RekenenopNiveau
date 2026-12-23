@@ -97,20 +97,20 @@
     {
       "id": 8,
       "layout": "quiz",
-      "stem": "Nu jij! Kijk naar het boek. De titel is: Een dag aan zee. Waar speelt dit verhaal? Denk even na.",
+      "stem": "Nu jij! Kijk naar het boek. De titel is: Op zoek naar Pip. Waar speelt dit verhaal? Kijk naar het plaatje. Denk even na.",
       "kop": "Waar speelt dit verhaal?",
       "vraag": "Waar speelt dit verhaal?",
       "opties": [
-        "Aan zee, op het strand",
         "In het bos",
+        "Aan zee",
         "In de stad"
       ],
-      "antwoord": "Aan zee, op het strand",
-      "antwoord_stem": "Aan zee, op het strand! Dat zie je aan de titel en aan het plaatje.",
+      "antwoord": "In het bos",
+      "antwoord_stem": "In het bos! Dat zie je op het plaatje.",
       "component": {
         "type": "boekkaft",
-        "titel": "Een dag aan zee",
-        "beeld": "zee"
+        "titel": "Op zoek naar Pip",
+        "beeld": "bos"
       },
       "onthul": null,
       "sfeer": "licht"

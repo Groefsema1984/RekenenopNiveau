@@ -77,6 +77,17 @@ class Kaart(Streng):
     nl: Optional[bool] = Field(None, description='false: Nederland niet inkleuren (als de les niet over Nederland gaat)')
 
 
+PROVINCIES = ('Groningen', 'Friesland', 'Drenthe', 'Overijssel', 'Flevoland', 'Gelderland', 'Utrecht',
+              'Noord-Holland', 'Zuid-Holland', 'Zeeland', 'Noord-Brabant', 'Limburg')
+
+
+class Provincies(Streng):
+    type: Literal['provincies']
+    markeer: list[Literal[PROVINCIES]] = Field([], description='provincies die oplichten, met naam (echte provinciekaart)')
+    vraag: Optional[Literal[PROVINCIES]] = Field(None, description='deze provincie krijgt een vraagteken (quiz)')
+    namen: Optional[bool] = None
+
+
 class Getal(Streng):
     type: Literal['getal']
     waarde: float
@@ -303,7 +314,7 @@ class DodeHoek(Streng):
     afstand: Optional[bool] = None
 
 
-Component = Annotated[Union[Staafgrafiek, Boekkaft, Toetsenbord, Hoek, Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
+Component = Annotated[Union[Provincies, Staafgrafiek, Boekkaft, Toetsenbord, Hoek, Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):

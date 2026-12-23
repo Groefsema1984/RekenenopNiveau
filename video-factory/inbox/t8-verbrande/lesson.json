@@ -1,151 +1,151 @@
 {
- "slug": "t8-verbrande",
- "vak": "taal",
- "groep": 8,
- "titel": "Verbrande of verbrandde",
- "leerdoel": "Het verschil leren tussen de persoonsvorm in de verleden tijd en het verbogen bijvoeglijk naamwoord.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je het verschil tussen verbrande en verbrandde. Je hoort precies hetzelfde. Toch schrijf je het anders.",
-   "kop": "Verbrande of verbrandde",
-   "tekst": "Leer het verschil tussen de persoonsvorm en het bijvoeglijk naamwoord.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Kijk naar deze zin. Ik verbrandde de pannenkoek. Het woord verbrandde is hier de persoonsvorm in de verleden tijd.",
-   "kop": "Persoonsvorm in verleden tijd",
-   "tekst": "Ik verbrandde de pannenkoek.",
-   "component": {
-    "type": "woorden",
-    "zin": "Ik verbrandde de pannenkoek.",
-    "markeer": [
-     {
-      "woord": "verbrandde",
-      "soort": "pv"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "uitleg",
-   "stem": "Bovenaan zie je de stam verbrand. De d zit niet in 't kofschip. Stam plus de is verbrandde.",
-   "kop": "Stam plus de",
-   "tekst": "stam (verbrand) + de = verbrandde",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Stam: verbrand",
-     "d niet in 't kofschip",
-     "stam + de",
-     "verbrandde"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "uitleg",
-   "stem": "Kijk naar deze zin. De verbrande pannenkoek ligt op een bord. Verbrande staat voor een ding. Het is een bijvoeglijk naamwoord.",
-   "kop": "Voor een zelfstandig naamwoord",
-   "tekst": "De verbrande pannenkoek ligt op een bord.",
-   "component": {
-    "type": "woorden",
-    "zin": "De verbrande pannenkoek ligt op een bord.",
-    "markeer": [
-     {
-      "woord": "verbrande",
-      "soort": "accent",
-      "label": "bijvoeglijk n.w."
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "uitleg",
-   "stem": "Bovenaan staat het voltooid deelwoord verbrand. Daar komt een e achter. Je schrijft het zo kort mogelijk: verbrande.",
-   "kop": "Bijvoeglijk gebruikt",
-   "tekst": "voltooid deelwoord (verbrand) + e = verbrande",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Voltooid deelwoord: verbrand",
-     "+ e erachter",
-     "Zo kort mogelijk",
-     "verbrande"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "uitleg",
-   "stem": "Kijk naar dit voorbeeld. Dit is een gebruikte fiets. Het voltooid deelwoord is gebruikt. Met een e wordt dat gebruikte.",
-   "kop": "Ander voorbeeld",
-   "tekst": "Dit is een gebruikte fiets.",
-   "component": {
-    "type": "woorden",
-    "zin": "Dit is een gebruikte fiets.",
-    "markeer": [
-     {
-      "woord": "gebruikte",
-      "soort": "accent",
-      "label": "gebruikt + e"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is twee d's schrijven voor een ding. De verbrande pannenkoek heeft er maar één.",
-   "kop": "Veelgemaakte fout",
-   "links": {
-    "kop": "Fout",
-    "tekst": "De verbrandde pannenkoek",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Goed",
-    "tekst": "De verbrande pannenkoek",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "quiz",
-   "stem": "Nu jij! De puntje puntje puntje diefstal staat in de krant. Het werkwoord is melden. Denk even na.",
-   "vraag": "De ... diefstal staat in de krant. (melden)",
-   "opties": [
-    "gemelde",
-    "gemeldde"
-   ],
-   "antwoord": "gemelde",
-   "antwoord_stem": "Gemelde! Het voltooid deelwoord is gemeld. Met een e erachter schrijf je het zo kort mogelijk, met één d.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 9,
-   "layout": "samenvatting",
-   "stem": "Onthoud dit goed. De verleden tijd is stam plus de of te. Een bijvoeglijk naamwoord is het voltooid deelwoord plus e. Schrijf een bijvoeglijk naamwoord altijd zo kort mogelijk.",
-   "kop": "Samenvatting",
-   "punten": [
-    "Verleden tijd: stam + de of te (verbrandde)",
-    "Bijvoeglijk naamwoord: voltooid deelwoord + e (verbrande)",
-    "Schrijf een bijvoeglijk naamwoord zo kort mogelijk."
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "t8-verbrande",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Verbrande of verbrandde",
+  "leerdoel": "Het verschil leren tussen de persoonsvorm in de verleden tijd en het verbogen bijvoeglijk naamwoord.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je het verschil tussen verbrande en verbrandde. Je hoort precies hetzelfde. Toch schrijf je het anders.",
+      "kop": "Verbrande of verbrandde",
+      "tekst": "Leer het verschil tussen de persoonsvorm en het bijvoeglijk naamwoord.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Kijk naar deze zin. Ik verbrandde de pannenkoek. Het woord verbrandde is hier de persoonsvorm in de verleden tijd.",
+      "kop": "Persoonsvorm in verleden tijd",
+      "tekst": "Ik verbrandde de pannenkoek.",
+      "component": {
+        "type": "woorden",
+        "zin": "Ik verbrandde de pannenkoek.",
+        "markeer": [
+          {
+            "woord": "verbrandde",
+            "soort": "pv"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Bovenaan zie je de stam verbrand. De d zit niet in 't kofschip. Stam plus de is verbrandde.",
+      "kop": "Stam plus de",
+      "tekst": "stam (verbrand) + de = verbrandde",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Stam: verbrand",
+          "d niet in 't kofschip",
+          "stam + de",
+          "verbrandde"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Kijk naar deze zin. De verbrande pannenkoek ligt op een bord. Verbrande staat voor een ding. Het is een bijvoeglijk naamwoord.",
+      "kop": "Voor een zelfstandig naamwoord",
+      "tekst": "De verbrande pannenkoek ligt op een bord.",
+      "component": {
+        "type": "woorden",
+        "zin": "De verbrande pannenkoek ligt op een bord.",
+        "markeer": [
+          {
+            "woord": "verbrande",
+            "soort": "accent",
+            "label": "bijvoeglijk n.w."
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Bovenaan staat het voltooid deelwoord verbrand. Daar komt een e achter. Je schrijft het zo kort mogelijk: verbrande.",
+      "kop": "Bijvoeglijk gebruikt",
+      "tekst": "voltooid deelwoord (verbrand) + e = verbrande",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Voltooid deelwoord: verbrand",
+          "+ e erachter",
+          "Zo kort mogelijk",
+          "verbrande"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Kijk naar dit voorbeeld. Dit is een gebruikte fiets. Het voltooid deelwoord is gebruikt. Met een e wordt dat gebruikte.",
+      "kop": "Ander voorbeeld",
+      "tekst": "Dit is een gebruikte fiets.",
+      "component": {
+        "type": "woorden",
+        "zin": "Dit is een gebruikte fiets.",
+        "markeer": [
+          {
+            "woord": "gebruikte",
+            "soort": "accent",
+            "label": "gebruikt + e"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "vergelijk",
+      "stem": "Een veelgemaakte fout is twee d's schrijven voor een ding. De verbrande pannenkoek heeft er maar één.",
+      "kop": "Veelgemaakte fout",
+      "links": {
+        "kop": "Fout",
+        "tekst": "De verbrandde pannenkoek",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "De verbrande pannenkoek",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "quiz",
+      "stem": "Nu jij! De puntje puntje puntje diefstal staat in de krant. Het werkwoord is melden. Denk even na.",
+      "vraag": "De ... diefstal staat in de krant. (melden)",
+      "opties": [
+        "gemelde",
+        "gemeldde"
+      ],
+      "antwoord": "gemelde",
+      "antwoord_stem": "Gemelde! Het voltooid deelwoord is gemeld. Met een e erachter schrijf je het zo kort mogelijk, met één d.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 9,
+      "layout": "samenvatting",
+      "stem": "Onthoud dit goed. De verleden tijd is stam plus de of te. Staat het voltooid deelwoord vóór een zelfstandig naamwoord? Dan krijgt het meestal een e. Schrijf het zo kort mogelijk.",
+      "kop": "Samenvatting",
+      "punten": [
+        "Verleden tijd: stam + de of te (verbrandde)",
+        "Vóór een zelfstandig naamwoord: meestal + e (verbrande)",
+        "Schrijf het zo kort mogelijk."
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

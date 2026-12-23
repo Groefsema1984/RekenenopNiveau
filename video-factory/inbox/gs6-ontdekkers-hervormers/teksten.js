@@ -27,7 +27,7 @@ const TEKSTEN_LES = [
   "Opstand tegen Spanje",
   "De koning van Spanje was de baas. De Nederlanden kwamen in opstand.",
   "Nu jij! Waardoor kwam er naast de katholieke kerk een protestantse kerk? Denk even na.",
-  "Waardoor kwam er naast de katholieke kerk een protestantse kerk?",
+  "Waardoor kwam er een protestantse kerk bij?",
   "Hervormers wilden de kerk veranderen",
   "Hervormers wilden de kerk veranderen! Daarom splitste de kerk zich.",
   "Hervormers wilden de kerk veranderen",

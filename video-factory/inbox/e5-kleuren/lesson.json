@@ -108,16 +108,16 @@
     {
       "id": 6,
       "layout": "vergelijk",
-      "stem": "Let goed op. Het woord {en:black} betekent zwart. Schrijf niet het woord blank. Dat betekent heel iets anders.",
-      "kop": "Let op de betekenis",
+      "stem": "Let goed op bij het schrijven. Geel is {en:yellow}. Je schrijft het met een y, niet met een j.",
+      "kop": "Let op de spelling",
       "links": {
         "kop": "Fout",
-        "tekst": "blank = zwart",
+        "tekst": "jellow",
         "soort": "fout"
       },
       "rechts": {
         "kop": "Goed",
-        "tekst": "black = zwart",
+        "tekst": "yellow",
         "soort": "goed"
       },
       "sfeer": "licht"

@@ -5,6 +5,7 @@ import { Getallenlijn } from './Getallenlijn';
 import { Breuk } from './Breuk';
 import { Woorden } from './Woorden';
 import { Landkaart } from './Landkaart';
+import { Provincies } from './Provincies';
 import { Getal } from './Getal';
 import { Keten } from './Keten';
 import { Groepjes } from './Groepjes';
@@ -39,6 +40,7 @@ export const VakComponent: React.FC<VakProps<Component>> = (p) => {
     case 'breuk': return <Breuk {...p} c={c} />;
     case 'woorden': return <Woorden {...p} c={c} />;
     case 'kaart': return <Landkaart {...p} c={c} />;
+    case 'provincies': return <Provincies {...p} c={c} />;
     case 'getal': return <Getal {...p} c={c} />;
     case 'keten': return <Keten {...p} c={c} />;
     case 'groepjes': return <Groepjes {...p} c={c} />;

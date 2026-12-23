@@ -1,101 +1,101 @@
 {
- "slug": "n3-plant",
- "vak": "natuur",
- "groep": 3,
- "titel": "Wat heeft een plant nodig?",
- "leerdoel": "Je leert wat een plant nodig heeft om te groeien.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je over planten. Wat heeft een plant nodig?",
-   "kop": "Wat heeft een plant nodig?",
-   "tekst": "Ontdek wat een plant nodig heeft",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Kijk maar mee. Eerst is er een zaadje. Dat groeit uit tot een plant.",
-   "kop": "Groeien",
-   "tekst": "Een plantje wil groot worden.",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Zaadje",
-     "Klein plantje",
-     "Grote plant"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "uitleg",
-   "stem": "Een plant heeft wortels. Daarmee haalt hij water uit aarde. Water geeft kracht om te groeien.",
-   "kop": "Water uit de grond",
-   "tekst": "Wortels halen water uit de grond.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "vergelijk",
-   "stem": "Geef een plant genoeg water. Krijgt hij geen water? Dan wordt hij slap. Hij gaat dan zelfs dood.",
-   "kop": "Wel of geen water?",
-   "links": {
-    "kop": "Geen water",
-    "tekst": "De plant wordt slap en gaat dood.",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Wel water",
-    "tekst": "De plant blijft fris en groeit goed.",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "uitleg",
-   "stem": "Een plant heeft ook lucht nodig. Die lucht zweeft rond de bladeren.",
-   "kop": "Lucht",
-   "tekst": "Een plant heeft lucht nodig.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "uitleg",
-   "stem": "Ook schijnt er iets warms buiten. Dat komt van de grote zon. Zonder dit kan niets groeien.",
-   "kop": "Van de zon",
-   "tekst": "Een plant kan niet zonder de zon.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "quiz",
-   "stem": "Nu jij! Een plant staat in een donkere kast. Wat mist de plant dan? Denk even na.",
-   "vraag": "Een plant staat in een donkere kast. Wat mist de plant dan?",
-   "opties": [
-    "Licht",
-    "Water",
-    "Lucht"
-   ],
-   "antwoord": "Licht",
-   "antwoord_stem": "Licht is goed! In een donkere kast is geen licht. Zonder licht groeit de plant niet.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "samenvatting",
-   "stem": "Onthoud dit goed. Wortels halen water uit de aarde. Een plant heeft lucht nodig. En zonder licht kan een plant niet groeien.",
-   "kop": "Samenvatting",
-   "punten": [
-    "Wortels halen water uit de aarde.",
-    "Een plant heeft lucht nodig.",
-    "Zonder licht kan een plant niet groeien."
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "n3-plant",
+  "vak": "natuur",
+  "groep": 3,
+  "titel": "Wat heeft een plant nodig?",
+  "leerdoel": "Je leert wat een plant nodig heeft om te groeien.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je over planten. Wat heeft een plant nodig?",
+      "kop": "Wat heeft een plant nodig?",
+      "tekst": "Ontdek wat een plant nodig heeft",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Kijk maar mee. Eerst is er een zaadje. Dat groeit uit tot een plant.",
+      "kop": "Groeien",
+      "tekst": "Een plantje wil groot worden.",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Zaadje",
+          "Klein plantje",
+          "Grote plant"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Een plant heeft wortels. Daarmee haalt hij water uit aarde. Water geeft kracht om te groeien.",
+      "kop": "Water uit de grond",
+      "tekst": "Wortels halen water uit de grond.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "vergelijk",
+      "stem": "Geef een plant genoeg water. Krijgt hij geen water? Dan wordt hij slap. Hij gaat dan zelfs dood.",
+      "kop": "Wel of geen water?",
+      "links": {
+        "kop": "Geen water",
+        "tekst": "De plant wordt slap en gaat dood.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Wel water",
+        "tekst": "De plant blijft fris en groeit goed.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Een plant heeft ook lucht nodig. Die lucht zweeft rond de bladeren.",
+      "kop": "Lucht",
+      "tekst": "Een plant heeft lucht nodig.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "De plant heeft ook licht nodig. Licht komt van de zon.",
+      "kop": "Licht van de zon",
+      "tekst": "Een plant heeft licht nodig.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "quiz",
+      "stem": "Nu jij! Een plant staat in een donkere kast. Wat mist de plant dan? Denk even na.",
+      "vraag": "Een plant staat in een donkere kast. Wat mist de plant dan?",
+      "opties": [
+        "Het licht",
+        "Het water",
+        "De lucht"
+      ],
+      "antwoord": "Het licht",
+      "antwoord_stem": "Het licht! In een donkere kast is geen licht. Zonder licht groeit de plant niet.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "samenvatting",
+      "stem": "Onthoud dit goed. Wortels halen water uit de aarde. Een plant heeft lucht nodig. En zonder licht kan een plant niet groeien.",
+      "kop": "Samenvatting",
+      "punten": [
+        "Wortels halen water uit de aarde.",
+        "Een plant heeft lucht nodig.",
+        "Zonder licht kan een plant niet groeien."
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

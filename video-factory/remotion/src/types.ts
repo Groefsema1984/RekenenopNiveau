@@ -25,6 +25,7 @@ export type Component =
   | { type: 'getallenlijn'; van: number; tot: number; stap: number; markeer?: number[]; sprong?: [number, number]; sprongen?: [number, number][] }
   | { type: 'breuk'; teller: number; noemer: number; vorm?: 'cirkel' | 'strook' }
   | { type: 'woorden'; zin: string; markeer?: { woord: string; soort: 'pv' | 'onderwerp' | 'signaal' | 'verwijs' | 'verwezen' | 'accent'; label?: string }[] }
+  | { type: 'provincies'; markeer?: string[]; vraag?: string; namen?: boolean }
   | { type: 'kaart'; gebied: 'wereld' | 'europa' | 'nederland'; route?: [number, number][]; punten?: { naam: string; lon: number; lat: number }[]; nl?: boolean }
   | { type: 'getal'; waarde: number; voor?: string; na?: string; label?: string }
   | { type: 'keten'; stappen: string[]; kring?: boolean };

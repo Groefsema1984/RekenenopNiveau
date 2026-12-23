@@ -33,9 +33,9 @@ const TEKSTEN_LES = [
   "Gemelde! Het voltooid deelwoord is gemeld. Met een e erachter schrijf je het zo kort mogelijk, met één d.",
   "gemelde",
   "gemeldde",
-  "Onthoud dit goed. De verleden tijd is stam plus de of te. Een bijvoeglijk naamwoord is het voltooid deelwoord plus e. Schrijf een bijvoeglijk naamwoord altijd zo kort mogelijk.",
+  "Onthoud dit goed. De verleden tijd is stam plus de of te. Staat het voltooid deelwoord vóór een zelfstandig naamwoord? Dan krijgt het meestal een e. Schrijf het zo kort mogelijk.",
   "Samenvatting",
   "Verleden tijd: stam + de of te (verbrandde)",
-  "Bijvoeglijk naamwoord: voltooid deelwoord + e (verbrande)",
-  "Schrijf een bijvoeglijk naamwoord zo kort mogelijk."
+  "Vóór een zelfstandig naamwoord: meestal + e (verbrande)",
+  "Schrijf het zo kort mogelijk."
 ];

@@ -29,7 +29,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
   const vraagB = metBeeld ? optB : VLAK.b - 300;
   // keuring 16 (22-12): een lange vraag liep door de denkbalk; kies een lettergrootte waarbij de vraag in 3 regels past
   const vlen = (s.vraag ?? '').length;
-  const vraagFs = [70, 62, 56, 50, 44, 40].find((fs) => fs <= (vlen > (metBeeld ? 40 : 70) ? 56 : 70) && Math.ceil(vlen / (vraagB / (fs * 0.56))) * fs * 1.15 <= 200) ?? 40;
+  const vraagFs = [70, 62, 56, 50, 44, 40].find((fs) => fs <= (vlen > (metBeeld ? 40 : 70) ? 56 : 70) && Math.ceil(vlen / (vraagB / (fs * 0.64))) * fs * 1.15 <= 200) ?? 40;
   return (
     <AbsoluteFill style={{ opacity: uitF(f, s.duur) }}>
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 6, display: 'inline-block', fontFamily: font.kop, fontWeight: 800,

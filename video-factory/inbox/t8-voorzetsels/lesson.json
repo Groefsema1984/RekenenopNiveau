@@ -24,15 +24,15 @@
     {
       "id": 3,
       "layout": "uitleg",
-      "stem": "Hier zie je een handige test voor voorzetsels van plaats. Zet het woord voor de doos. Past het logisch? Dan is het een voorzetsel. Bij tijd werkt deze proef niet.",
+      "stem": "Hier zie je een handige proef voor plaats. Zet het woord voor de doos. Zegt het waar iets is ten opzichte van de doos? Dan is het een voorzetsel. Bij tijd werkt deze proef niet.",
       "kop": "De doosproef",
-      "tekst": "Alleen voor plaats: past het voor 'de doos'?",
+      "tekst": "Zegt het waar iets is ten opzichte van de doos?",
       "component": {
         "type": "keten",
         "stappen": [
           "Kies een woord",
-          "Zet voor 'de doos'",
-          "Past het goed?",
+          "Zet het voor 'de doos'",
+          "Zegt het waar iets is?",
           "Dan is het een voorzetsel"
         ],
         "kring": false
@@ -42,7 +42,7 @@
     {
       "id": 4,
       "layout": "uitleg",
-      "stem": "Kijk naar deze voorbeelden. Op de doos kan prima. In de doos kan ook. En onder de doos klopt eveneens.",
+      "stem": "Kijk naar deze voorbeelden. In de doos, op de doos, onder de doos. Ze zeggen allemaal waar iets is ten opzichte van de doos.",
       "kop": "Voorbeelden met de doos",
       "tekst": "op de doos, in de doos, onder de doos",
       "component": {
@@ -117,7 +117,7 @@
         "hek"
       ],
       "antwoord": "langs",
-      "antwoord_stem": "Langs! Langs de doos kan prima. Langs geeft hier de plaats aan. Het woord het is een lidwoord.",
+      "antwoord_stem": "Langs! Langs zegt waar de hond rent: langs het hek. Het woord het is een lidwoord.",
       "component": {
         "type": "woorden",
         "zin": "De hond rent langs het hek.",
@@ -139,11 +139,11 @@
     {
       "id": 8,
       "layout": "samenvatting",
-      "stem": "Dit moet je goed onthouden. Een voorzetsel geeft vaak een plaats of een tijd aan. Bij plaats helpt de doosproef: past het voor de doos? En onthoud: de en het zijn lidwoorden, geen voorzetsels.",
+      "stem": "Dit moet je goed onthouden. Een voorzetsel geeft vaak een plaats of een tijd aan. Bij plaats helpt de doosproef: zegt het waar iets is ten opzichte van de doos? En onthoud: de en het zijn lidwoorden, geen voorzetsels.",
       "kop": "Samenvatting",
       "punten": [
         "Geeft vaak een plaats of een tijd aan.",
-        "Bij plaats: past het voor 'de doos'?",
+        "Bij plaats: waar is iets ten opzichte van de doos?",
         "De en het zijn lidwoorden, geen voorzetsels."
       ],
       "sfeer": "licht"

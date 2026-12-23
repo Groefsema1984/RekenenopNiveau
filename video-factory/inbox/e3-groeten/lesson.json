@@ -88,8 +88,8 @@
     {
       "id": 6,
       "layout": "quiz",
-      "stem": "Nu jij! De school is uit. Je zwaait naar Sam. Zeg je {en:goodbye, Sam}? Of {en:hello, Sam}? Denk even na.",
-      "vraag": "De school is uit. Je zwaait naar Sam. Wat zeg je?",
+      "stem": "Nu jij! De school is uit. Sam gaat naar huis. Zeg je {en:goodbye, Sam}? Of {en:hello, Sam}? Denk even na.",
+      "vraag": "De school is uit. Sam gaat naar huis. Wat zeg je?",
       "opties": [
         "Goodbye, Sam!",
         "Hello, Sam!"

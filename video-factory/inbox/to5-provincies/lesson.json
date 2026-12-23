@@ -20,24 +20,11 @@
       "kop": "In het noorden",
       "tekst": "In het noorden liggen Friesland, Groningen en Drenthe.",
       "component": {
-        "type": "kaart",
-        "gebied": "nederland",
-        "punten": [
-          {
-            "naam": "Friesland",
-            "lon": 5.8,
-            "lat": 53.15
-          },
-          {
-            "naam": "Groningen",
-            "lon": 6.6,
-            "lat": 53.25
-          },
-          {
-            "naam": "Drenthe",
-            "lon": 6.6,
-            "lat": 52.85
-          }
+        "type": "provincies",
+        "markeer": [
+          "Friesland",
+          "Groningen",
+          "Drenthe"
         ]
       },
       "sfeer": "licht"
@@ -45,18 +32,13 @@
     {
       "id": 3,
       "layout": "uitleg",
-      "stem": "Kijk naar Flevoland. Flevoland is nieuw land. Het is gemaakt uit het water van het IJsselmeer.",
+      "stem": "Kijk naar Flevoland. Flevoland is nieuw land. Het is gemaakt uit water. Ernaast zie je het IJsselmeer.",
       "kop": "Nieuw land",
       "tekst": "Flevoland is gemaakt uit water van het IJsselmeer.",
       "component": {
-        "type": "kaart",
-        "gebied": "nederland",
-        "punten": [
-          {
-            "naam": "Flevoland",
-            "lon": 5.5,
-            "lat": 52.5
-          }
+        "type": "provincies",
+        "markeer": [
+          "Flevoland"
         ]
       },
       "sfeer": "licht"
@@ -68,24 +50,11 @@
       "kop": "In het westen",
       "tekst": "Noord-Holland, Zuid-Holland en Zeeland liggen in het westen.",
       "component": {
-        "type": "kaart",
-        "gebied": "nederland",
-        "punten": [
-          {
-            "naam": "Noord-Holland",
-            "lon": 4.9,
-            "lat": 52.6
-          },
-          {
-            "naam": "Zuid-Holland",
-            "lon": 4.5,
-            "lat": 52.0
-          },
-          {
-            "naam": "Zeeland",
-            "lon": 3.8,
-            "lat": 51.5
-          }
+        "type": "provincies",
+        "markeer": [
+          "Noord-Holland",
+          "Zuid-Holland",
+          "Zeeland"
         ]
       },
       "sfeer": "licht"
@@ -105,7 +74,14 @@
         "tekst": "Zuid-Holland ligt erboven, aan de zee.",
         "soort": "goed"
       },
-      "sfeer": "licht"
+      "sfeer": "licht",
+      "component": {
+        "type": "provincies",
+        "markeer": [
+          "Zuid-Holland",
+          "Zeeland"
+        ]
+      }
     },
     {
       "id": 6,
@@ -114,29 +90,12 @@
       "kop": "Midden en zuiden",
       "tekst": "Hier liggen Overijssel, Gelderland, Utrecht en Noord-Brabant.",
       "component": {
-        "type": "kaart",
-        "gebied": "nederland",
-        "punten": [
-          {
-            "naam": "Overijssel",
-            "lon": 6.4,
-            "lat": 52.45
-          },
-          {
-            "naam": "Gelderland",
-            "lon": 5.9,
-            "lat": 52.05
-          },
-          {
-            "naam": "Utrecht",
-            "lon": 5.2,
-            "lat": 52.1
-          },
-          {
-            "naam": "Noord-Brabant",
-            "lon": 5.2,
-            "lat": 51.6
-          }
+        "type": "provincies",
+        "markeer": [
+          "Overijssel",
+          "Gelderland",
+          "Utrecht",
+          "Noord-Brabant"
         ]
       },
       "sfeer": "licht"
@@ -144,10 +103,14 @@
     {
       "id": 7,
       "layout": "uitleg",
-      "stem": "Er is nog één provincie over. Die ligt helemaal in het zuiden. Ze is lang en smal.",
+      "stem": "Kijk naar het vraagteken. Er is nog één provincie over. Die ligt helemaal in het zuiden. Ze is lang en smal.",
       "kop": "Helemaal onderaan",
       "tekst": "Nog één provincie: lang en smal, helemaal in het zuiden.",
-      "component": null,
+      "component": {
+        "type": "provincies",
+        "markeer": [],
+        "vraag": "Limburg"
+      },
       "sfeer": "licht"
     },
     {
@@ -164,25 +127,14 @@
       "antwoord": "Limburg",
       "antwoord_stem": "Limburg! Limburg is de smalle provincie helemaal onderaan op de kaart.",
       "component": {
-        "type": "kaart",
-        "gebied": "nederland",
-        "punten": [
-          {
-            "naam": "?",
-            "lon": 5.9,
-            "lat": 51.0
-          }
-        ]
+        "type": "provincies",
+        "markeer": [],
+        "vraag": "Limburg"
       },
       "onthul": {
-        "type": "kaart",
-        "gebied": "nederland",
-        "punten": [
-          {
-            "naam": "Limburg",
-            "lon": 5.9,
-            "lat": 51.0
-          }
+        "type": "provincies",
+        "markeer": [
+          "Limburg"
         ]
       },
       "sfeer": "licht"
@@ -197,7 +149,25 @@
         "Boven op de kaart is het noorden",
         "Limburg is smal en ligt helemaal onderaan"
       ],
-      "sfeer": "licht"
+      "sfeer": "licht",
+      "component": {
+        "type": "provincies",
+        "markeer": [
+          "Groningen",
+          "Friesland",
+          "Drenthe",
+          "Overijssel",
+          "Flevoland",
+          "Gelderland",
+          "Utrecht",
+          "Noord-Holland",
+          "Zuid-Holland",
+          "Zeeland",
+          "Noord-Brabant",
+          "Limburg"
+        ],
+        "namen": false
+      }
     }
   ]
 }
