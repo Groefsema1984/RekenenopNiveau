@@ -9,7 +9,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { APPS } from '../supabase/functions/_shared/regels.js';
-import { ITEM, LEEREFFECT_MIN, statsSql, meldSql, vraagSql, keuzeSql, onthoudSql, effectSql, beoordeelSjabloon, verwarrendeAfleiders, leereffectRegels } from '../supabase/functions/_shared/kwaliteit.js';
+import { ITEM, statsSql, meldSql, vraagSql, keuzeSql, beoordeelSjabloon, verwarrendeAfleiders } from '../supabase/functions/_shared/kwaliteit.js';
 
 const NAAM = { rekenen: 'Rekenen', taal: 'Taal', engels: 'Engels', geschiedenis: 'Geschiedenis', burgerschap: 'Burgerschap', natuur: 'Natuur & Techniek', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', woordjes: 'Woordjes' };
 const REPO = { rekenen: 'rekentrainer', taal: 'taalopniveua', engels: 'engelsopniveau', geschiedenis: 'geschiedenisopniveau', burgerschap: 'burgerschapopniveau', natuur: 'natuurentechniekopniveau', topo: 'topoopniveau', verkeer: 'verkeeropniveau', typen: 'typenopniveau', woordjes: 'woordjesopniveau' };
@@ -70,9 +70,6 @@ export function maakRapport(data, maand) {
     }
   }
   if (uit.length < 5) uit.push('Deze maand geen twijfelvragen: niets gemeld en geen opgaven met slechte cijfers.', '');
-  // leereffect (anoniem, alleen groepsgetallen vanaf LEEREFFECT_MIN kinderen)
-  const effect = Object.keys(data).map(app => [app, leereffectRegels(data[app].onthoud, data[app].effect)]).filter(([, r]) => r.length);
-  if (effect.length) { uit.push('## Leereffect', '', `Alleen groepsgetallen, pas vanaf ${LEEREFFECT_MIN} kinderen.`, ''); for (const [app, r] of effect) uit.push(`- **${NAAM[app] || app}**: ${r.join(' ')}`); uit.push(''); }
   return { tekst: uit.join('\n'), totaal };
 }
 
@@ -90,8 +87,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const maand = vorige.toISOString().slice(0, 7);
   const data = {};
   for (const app of APPS) data[app] = { stats: await query(statsSql(`'${app}'`)), meldingen: await query(meldSql(`'${app}'`)),
-    vragen: await query(vraagSql(`'${app}'`)), keuzes: await query(keuzeSql(`'${app}'`)),
-    onthoud: await query(onthoudSql(`'${app}'`)), effect: await query(effectSql(`'${app}'`)) };
+    vragen: await query(vraagSql(`'${app}'`)), keuzes: await query(keuzeSql(`'${app}'`)) };
   const label = process.env.MAAND || maand;
   const { tekst, totaal } = maakRapport(data, label);
   const bestand = process.argv[2] || `kwaliteit/rapporten/${label}.md`;
