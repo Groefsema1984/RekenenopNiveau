@@ -1874,12 +1874,11 @@ export async function beheerPaboTellingen(deps, wie) {
   return { vragen, totaal, ijking, ijkingTotaal };
 }
 // Pabo op Niveau: groepsoverzicht voor opleidingen, zonder namen (grote ronde 22-12-2026, punt 5; keuringen 22-12 van thread 16).
-// Klein gebouwd (advies keuring ronde 3): de student stuurt per toets alleen zijn kleur (rood, oranje of groen) en of hij de
-// instaptoets deed. Geen scores, geen gemiddelden, geen proefexamens. De docent ziet per toets alleen hoeveel studenten
-// rood, oranje en groen zijn, afgerond op tientallen, pas vanaf 20 studenten, en het overzicht wordt hooguit één keer per
-// week opnieuw berekend. Een nieuwe student telt pas na 7 dagen mee. Codes en token staan alleen als HMAC in de database.
+// Keuze Sander 23-12 (na keuring ronde 3): de student stuurt per toets alleen dat hij daar oefent (instaptoets gedaan).
+// Geen kleur, geen scores, geen proefexamens. De docent ziet per toets alleen hoeveel studenten de laatste 14 dagen
+// oefenden, afgerond op tientallen, pas vanaf 20, en het overzicht wordt hooguit één keer per week opnieuw berekend. Een nieuwe student telt pas na 7 dagen mee. Codes en token staan alleen als HMAC in de database.
 // Het IP-adres slaan we niet op. Limieten voor iedereen samen tellen pas na de controle per netwerk en code (keuring N5).
-export const PABO_GROEP = { MIN: 20, DAGEN_BEWAREN: 180, WACHT_DAGEN: 7, VERVERS_DAGEN: 7, NIEUW_PER_DAG: 40,
+export const PABO_GROEP = { MIN: 20, DAGEN_BEWAREN: 180, WACHT_DAGEN: 7, ACTIEF_DAGEN: 14, VERVERS_DAGEN: 7, NIEUW_PER_DAG: 40,
   FOUT_PER_ADRES: 30, STAND_PER_ADRES: 300, CHECK_ALLE: 5000, STAND_PER_GROEP: 1500, STAND_ALLE: 30000, OVERZICHT_ALLE: 3000,
   TOETSEN: { rwt: 'Rekentoets (RWT)', ak: 'Aardrijkskunde', gs: 'Geschiedenis', nt: 'Natuur en techniek' } };
 const paboGroepHash = (deps, c) => hmac(deps.cfg.emailSleutel, 'pabo-groep:' + normaliseerKoppelcode(c));
@@ -1906,7 +1905,7 @@ async function paboGroepstand(deps, req, d) {
   const rijen = Object.entries(s);
   if (!rijen.length || rijen.length > 4) throw new Fout('Ongeldige aanvraag');
   for (const [t, x] of rijen) {
-    if (!PABO_GROEP.TOETSEN[t] || !x || ![0, 1, 2].includes(x.k) || typeof x.i !== 'boolean' || Object.keys(x).some(k => k !== 'k' && k !== 'i')) throw new Fout('Ongeldige aanvraag');
+    if (!PABO_GROEP.TOETSEN[t] || !x || x.i !== true || Object.keys(x).length !== 1) throw new Fout('Ongeldige aanvraag');
   }
   await rem(q, await paboRem(deps, req, 'pabostand'), PABO_GROEP.STAND_PER_ADRES, 60);
   const g = await paboGroepVan(deps, req, d.code);
@@ -1919,10 +1918,10 @@ async function paboGroepstand(deps, req, d) {
     if (nieuw >= PABO_GROEP.NIEUW_PER_DAG) throw new Fout('Vandaag hebben zich al heel veel studenten aangemeld bij deze groep. Probeer het morgen nog eens.');
   }
   for (const [t, x] of rijen) {
-    await q(`insert into prive.pabo_groepstand(groep_id, student, toets, kleur, instap, dag, sinds)
-             values ($1,$2,$3,$4,$5,$6, coalesce((select min(sinds) from prive.pabo_groepstand where groep_id = $1 and student = $2), $6::date))
-             on conflict (groep_id, student, toets) do update set kleur = excluded.kleur, instap = excluded.instap, dag = excluded.dag`,
-      [g.id, student, t, x.k, x.i, dag]);
+    await q(`insert into prive.pabo_groepstand(groep_id, student, toets, instap, dag, sinds)
+             values ($1,$2,$3,true,$4, coalesce((select min(sinds) from prive.pabo_groepstand where groep_id = $1 and student = $2), $4::date))
+             on conflict (groep_id, student, toets) do update set dag = excluded.dag`,
+      [g.id, student, t, dag]);
   }
   return {};
 }
@@ -1936,15 +1935,14 @@ async function paboGroepWeg(deps, req, d) {
   return { weg: true };
 }
 const tien = x => Math.round(x / 10) * 10;
-// het overzicht zelf uitrekenen: per toets alleen het aantal studenten per kleur, op tientallen, vanaf 20 studenten
+// het overzicht zelf uitrekenen: per toets alleen het aantal actieve studenten, op tientallen, vanaf 20
 function paboOverzichtVan(alleRijen, dag) {
-  const wacht = new Date(+new Date(dag) - PABO_GROEP.WACHT_DAGEN * 864e5).toISOString().slice(0, 10);
-  const rijen = alleRijen.filter(r => r.sinds <= wacht && r.instap);
+  const terug = n => new Date(+new Date(dag) - n * 864e5).toISOString().slice(0, 10);
+  const wacht = terug(PABO_GROEP.WACHT_DAGEN), actief = terug(PABO_GROEP.ACTIEF_DAGEN);
+  const rijen = alleRijen.filter(r => r.sinds <= wacht && r.instap && r.dag >= actief);
   const toetsen = Object.keys(PABO_GROEP.TOETSEN).map(t => {
-    const r = rijen.filter(x => x.toets === t), n = r.length;
-    if (n < PABO_GROEP.MIN) return { toets: t, genoeg: false };
-    const kleur = [0, 0, 0]; r.forEach(x => kleur[x.kleur]++);
-    return { toets: t, genoeg: true, n: tien(n), rood: tien(kleur[0]), oranje: tien(kleur[1]), groen: tien(kleur[2]) };
+    const n = rijen.filter(x => x.toets === t).length;
+    return n < PABO_GROEP.MIN ? { toets: t, genoeg: false } : { toets: t, genoeg: true, n: tien(n) };
   });
   return { toetsen, berekend: dag };
 }
@@ -1961,13 +1959,13 @@ async function paboGroepsoverzicht(deps, req, d) {
   let data = oud && oud.data;
   // hooguit één keer per week opnieuw berekend, zodat een verschil tussen twee keer kijken weinig zegt
   if (!oud || oud.berekend <= vers) {
-    const rijen = await q(`select toets, kleur::int as kleur, instap, sinds::text as sinds from prive.pabo_groepstand where groep_id = $1 and dag >= $2::date - $3::int`,
+    const rijen = await q(`select toets, instap, sinds::text as sinds, dag::text as dag from prive.pabo_groepstand where groep_id = $1 and dag >= $2::date - $3::int`,
       [g.id, dag, PABO_GROEP.DAGEN_BEWAREN]);
     data = paboOverzichtVan(rijen, dag);
     await q(`insert into prive.pabo_groepoverzicht(groep_id, dag, data, vingers, berekend) values ($1,$2,$3,'{}',$2)
              on conflict (groep_id) do update set dag = excluded.dag, data = excluded.data, vingers = '{}', berekend = excluded.berekend`, [g.id, dag, JSON.stringify(data)]);
   }
-  return Object.assign({ opleiding: g.opleiding, groep: g.groep, min: PABO_GROEP.MIN, wacht: PABO_GROEP.WACHT_DAGEN }, typeof data === 'string' ? JSON.parse(data) : data);
+  return Object.assign({ opleiding: g.opleiding, groep: g.groep, min: PABO_GROEP.MIN, wacht: PABO_GROEP.WACHT_DAGEN, actief: PABO_GROEP.ACTIEF_DAGEN }, typeof data === 'string' ? JSON.parse(data) : data);
 }
 export async function beheerPaboGroepen(deps, wie) {
   const q = deps.db.q;

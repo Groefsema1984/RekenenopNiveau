@@ -1,5 +1,5 @@
 -- Pabo op Niveau: tweede privacyherstel na de keuringen van 22-12-2026 (G1, N4, B10, G6).
--- * Het groepsoverzicht is klein gebouwd (zie handlers.js): per toets alleen het aantal studenten per kleur, op tientallen,
+-- * Het groepsoverzicht is klein gebouwd (zie handlers.js): per toets alleen het aantal actieve studenten (keuze Sander 23-12), op tientallen,
 --   vanaf 20 studenten, hooguit één keer per week opnieuw berekend. Een student telt pas mee als zijn token minstens
 --   7 dagen bestaat (sinds). De momentopname bewaart geen gegevens per student meer (vingers blijft leeg) en is hooguit
 --   7 dagen oud (berekend); daarna gooit de nacht hem weg.
