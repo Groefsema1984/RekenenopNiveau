@@ -33,9 +33,9 @@ const TEKSTEN_LES = [
   "run",
   "runs",
   "is run",
-  "Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. Ook bij één persoon of dier komt er een s. Bij I, you, we en they komt er geen s bij.",
+  "Onthoud de regels goed. Bij he, she en it krijgt het werkwoord een s. My brother is een he, dus my brother plays. Bij I, you, we en they komt er geen s bij.",
   "Samenvatting",
   "Bij he, she en it krijgt het werkwoord een s.",
-  "Bij één persoon of dier krijgt het werkwoord een s.",
+  "My brother is een he: my brother plays.",
   "Bij I, you, we en they komt er geen s bij."
 ];

@@ -13,7 +13,7 @@ const TEKSTEN_LES = [
   "Klank van een klinker",
   "Begint het woord met een klinkerklank? Dan zeg je an: an apple, an egg.",
   "an apple, an egg",
-  "Zo kies je. Spreek het woord uit. Luister naar de eerste klank. Kies dan a of an.",
+  "Zo kies je. Zeg het woord en luister naar de eerste klank.",
   "Zo kies je",
   "Spreek het woord uit.",
   "Luister naar de beginklank.",

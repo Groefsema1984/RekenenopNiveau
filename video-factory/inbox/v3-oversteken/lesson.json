@@ -10,25 +10,19 @@
    "layout": "titel",
    "stem": "Hoi! Vandaag leer je veilig oversteken.",
    "kop": "Veilig oversteken",
-   "tekst": "Veilig oversteken",
+   "tekst": "Zo steek je veilig over.",
    "sfeer": "licht"
   },
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Zoek eerst een veilige plek. Is er een zebrapad? Steek dan daar over.",
+   "stem": "Zoek eerst een veilige plek. Kijk, daar is een zebrapad. Steek daar over.",
    "kop": "Een veilige plek",
    "tekst": "Kies een veilige plek om over te steken.",
    "component": {
-    "type": "woorden",
-    "zin": "Steek over bij een zebrapad.",
-    "markeer": [
-     {
-      "woord": "zebrapad",
-      "soort": "accent",
-      "label": "veilige plek"
-     }
-    ]
+    "type": "straat",
+    "stap": "plek",
+    "zebrapad": true
    },
    "sfeer": "licht"
   },
@@ -55,22 +49,16 @@
    "kop": "Stop bij de stoeprand",
    "tekst": "Blijf op de stoep staan. Stap niet op de weg.",
    "component": {
-    "type": "woorden",
-    "zin": "Stop altijd bij de stoeprand.",
-    "markeer": [
-     {
-      "woord": "stoeprand",
-      "soort": "accent",
-      "label": "stop hier"
-     }
-    ]
+    "type": "straat",
+    "stap": "stop",
+    "zebrapad": true
    },
    "sfeer": "licht"
   },
   {
    "id": 5,
    "layout": "stappen",
-   "stem": "Kijk goed uit je doppen. Luister ook goed naar verkeer.",
+   "stem": "Kijk dan goed. Eerst naar links. Dan naar rechts. Dan nog eens naar links.",
    "kop": "Kijk en luister",
    "punten": [
     "Kijk eerst naar links",
@@ -78,32 +66,23 @@
     "Kijk nog een keer naar links"
    ],
    "component": {
-    "type": "keten",
-    "stappen": [
-     "Links kijken",
-     "Rechts kijken",
-     "Nog een keer links"
-    ],
-    "kring": false
+    "type": "straat",
+    "stap": "kijk",
+    "zebrapad": true
    },
    "sfeer": "licht"
   },
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Kijk nogmaals naar links. Verkeer van links rijdt het dichtstbij.",
+   "stem": "Kijk nog eens naar links. Verkeer van links rijdt het dichtstbij.",
    "kop": "Waarom nog eens links?",
    "tekst": "Verkeer van links is het dichtst bij jou.",
    "component": {
-    "type": "woorden",
-    "zin": "Verkeer van links rijdt dichtbij.",
-    "markeer": [
-     {
-      "woord": "dichtbij",
-      "soort": "accent",
-      "label": "als eerste bij jou"
-     }
-    ]
+    "type": "straat",
+    "stap": "stop",
+    "zebrapad": true,
+    "auto": "links"
    },
    "sfeer": "licht"
   },
@@ -118,13 +97,9 @@
     "Loop rustig door en ren niet"
    ],
    "component": {
-    "type": "keten",
-    "stappen": [
-     "Wacht op vrije weg",
-     "Loop recht over",
-     "Blijf steeds kijken"
-    ],
-    "kring": false
+    "type": "straat",
+    "stap": "over",
+    "zebrapad": true
    },
    "sfeer": "licht"
   },
@@ -140,7 +115,13 @@
    ],
    "antwoord": "Wachten op de stoep",
    "antwoord_stem": "Wachten op de stoep. De weg is nog niet vrij.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "component": {
+    "type": "straat",
+    "stap": "stop",
+    "zebrapad": true,
+    "auto": "rechts"
+   }
   },
   {
    "id": 9,

@@ -20,10 +20,11 @@ const TEKSTEN_LES = [
   "Het maakt niet uit hoe groot een voertuig is. Een fietser van rechts gaat ook voor een auto.",
   "Groot of klein?",
   "Grootte maakt niets uit: rechts gaat voor.",
-  "Zie je haaientanden of een voorrangsbord? Dan geldt een andere regel. Die leer je later.",
-  "Let op borden",
-  "Bij haaientanden en borden geldt een andere regel.",
-  "Kom je zelf van rechts? Rijd nooit zomaar door. Kijk altijd of de ander jou echt voor laat gaan.",
+  "Let op: een tram gaat altijd voor, ook van links. Zie je haaientanden of een voorrangsbord? Dan geldt een andere regel. Die leer je later.",
+  "Let op de tram",
+  "Een tram gaat altijd voor. Bij haaientanden en borden geldt een andere regel.",
+  "Kom je zelf van rechts? Rijd nooit zomaar door. Kijk altijd of de ander jou echt voorlaat.",
+  "Ook als je van rechts komt",
   "Zomaar doorrijden van rechts.",
   "Kijken of de ander echt stopt.",
   "Nu jij! Je fietst op een gelijkwaardig kruispunt. Er nadert een fietser van links. Wie mag er eerst? Denk even na.",
@@ -34,9 +35,9 @@ const TEKSTEN_LES = [
   "Jij mag eerst",
   "De andere fietser mag eerst",
   "Wie het snelste fietst",
-  "Onthoud dit goed. Op een gelijkwaardig kruispunt gaat rechts voor. De grootte van het voertuig maakt niets uit. Kijk altijd of de ander jou echt voor laat.",
+  "Onthoud dit goed. Op een gelijkwaardig kruispunt gaat rechts voor. De grootte van het voertuig maakt niets uit, behalve bij de tram. Kijk altijd of de ander jou echt voorlaat.",
   "Dit weet je nu",
   "Op een gelijkwaardig kruispunt gaat rechts voor",
-  "Grootte van het voertuig maakt niets uit",
-  "Kijk altijd of de ander jou echt voor laat"
+  "Grootte maakt niets uit, maar de tram gaat altijd voor",
+  "Kijk altijd of de ander jou echt voorlaat"
 ];

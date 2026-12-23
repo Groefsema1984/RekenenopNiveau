@@ -19,7 +19,11 @@
    "stem": "De zon verwarmt het water in de zee. Een beetje water wordt waterdamp. Dat heet verdampen. Waterdamp kun je niet zien.",
    "kop": "Verdampen",
    "tekst": "De zon verwarmt de zee. Water verandert in onzichtbare waterdamp.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "component": {
+    "type": "kringloop",
+    "stap": 1
+   }
   },
   {
    "id": 3,
@@ -27,7 +31,11 @@
    "stem": "De warme waterdamp stijgt op. Hoog in de lucht is het koud. Daar koelt de waterdamp snel af.",
    "kop": "Omhoog in de lucht",
    "tekst": "Waterdamp stijgt op naar de koude lucht.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "component": {
+    "type": "kringloop",
+    "stap": 1
+   }
   },
   {
    "id": 4,
@@ -35,7 +43,11 @@
    "stem": "Koude waterdamp verandert weer in kleine waterdruppels. Dat heet condenseren. Heel veel druppeltjes samen vormen wolken.",
    "kop": "Condenseren",
    "tekst": "Waterdamp koelt af en vormt druppeltjes. Zo ontstaan wolken.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "component": {
+    "type": "kringloop",
+    "stap": 2
+   }
   },
   {
    "id": 5,
@@ -43,23 +55,20 @@
    "stem": "Worden de druppels te zwaar? Dan valt het water naar beneden als regen. Regen en sneeuw noemen we neerslag.",
    "kop": "Neerslag",
    "tekst": "Zware druppels vallen als regen naar beneden.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "component": {
+    "type": "kringloop",
+    "stap": 3
+   }
   },
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Kijk, bovenaan zie je de eerste stap. Het water stroomt via rivieren naar zee. Daarna begint alles weer opnieuw.",
+   "stem": "Kijk, hier zie je de hele kringloop. Het water stroomt via rivieren terug naar zee. Daarna begint alles weer opnieuw.",
    "kop": "De kringloop",
    "tekst": "De reis van het water stopt nooit.",
    "component": {
-    "type": "keten",
-    "stappen": [
-     "Water verdampt",
-     "Wolken ontstaan",
-     "Regen valt",
-     "Stroom naar zee"
-    ],
-    "kring": true
+    "type": "kringloop"
    },
    "sfeer": "licht"
   },
@@ -91,7 +100,7 @@
     "Het water bevriest"
    ],
    "antwoord": "Het water verdampt",
-   "antwoord_stem": "Het water verdampt is goed. Door warmte van de zon verandert het water in onzichtbare waterdamp.",
+   "antwoord_stem": "Goed zo, het water verdampt! De zon maakt van het water waterdamp.",
    "sfeer": "licht"
   },
   {

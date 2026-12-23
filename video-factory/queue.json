@@ -72,7 +72,7 @@
    "bijgewerkt": "2026-12-22T08:32"
   },
   "g6-cijferen-plus": {
-   "status": "taal",
+   "status": "approved",
    "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zeshonderddrieënveertig\"",
    "bijgewerkt": "2026-12-23T11:11"
   },
@@ -152,7 +152,7 @@
    "bijgewerkt": "2026-12-21T18:36"
   },
   "t4-ng-nk": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "16 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"",
    "bijgewerkt": "2026-12-23T09:09"
   },
@@ -187,7 +187,7 @@
    "bijgewerkt": "2026-12-22T16:49"
   },
   "t7-voltooid-deelwoord": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "12 taalmeldingen: T \"t\"; T \"t\"; T \"t\"; T2 \"'t\"",
    "bijgewerkt": "2026-12-23T09:09"
   },
@@ -313,7 +313,7 @@
    "notitie": ""
   },
   "n7-dag-nacht": {
-   "status": "taal",
+   "status": "keuring",
    "bijgewerkt": "2026-12-23T11:11",
    "notitie": "1 taalmeldingen: HET_FIETS \"het ochtend\""
   },
@@ -333,7 +333,7 @@
    "bijgewerkt": "2026-12-23T11:11"
   },
   "gs4-tijdlijn": {
-   "status": "taal",
+   "status": "approved",
    "notitie": "1 taalmeldingen: STAM_DING \"zet dingen\"",
    "bijgewerkt": "2026-12-23T11:11"
   },
@@ -353,7 +353,7 @@
    "bijgewerkt": "2026-12-22T21:20"
   },
   "gs6-middeleeuwen": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-23T08:50"
   },
@@ -381,7 +381,7 @@
    "bijgewerkt": "2026-12-22T18:34"
   },
   "bs6-democratie": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-23T08:52"
   },
@@ -401,7 +401,7 @@
    "bijgewerkt": "2026-12-22T19:02"
   },
   "bs8-nepnieuws": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2026-12-23T08:54",
    "notitie": ""
   },
@@ -424,7 +424,7 @@
    "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e6-a-an": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "32 taalmeldingen: AN \"an\"; AN \"an\"; AN \"an\"; MORFOLOGIK_RULE_NL_NL \"an\"",
    "bijgewerkt": "2026-12-23T09:09"
   },
@@ -434,12 +434,12 @@
    "bijgewerkt": "2026-12-23T11:11"
   },
   "e7-he-plays": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "7 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; MORFOLOGIK_RULE_NL_NL \"they\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"she\"",
    "bijgewerkt": "2026-12-23T09:09"
   },
   "e8-past-ed": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "17 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"played\"; MORFOLOGIK_RULE_NL_NL \"baked\"; MORFOLOGIK_RULE_NL_NL \"ied\"; MORFOLOGIK_RULE_NL_NL \"cry\"",
    "bijgewerkt": "2026-12-23T09:09"
   },
@@ -474,7 +474,7 @@
    "bijgewerkt": "2026-12-23T10:55"
   },
   "gs8-televisie-computer": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "4 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"; MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"; ERG_LANG_WOORD \"negentienhonderdvijfenzeventig\"; MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"",
    "bijgewerkt": "2026-12-23T09:09"
   },
@@ -493,7 +493,7 @@
    "notitie": ""
   },
   "v5-rechts-gaat-voor": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2026-12-23T09:08",
    "notitie": ""
   },

@@ -101,8 +101,8 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Luister goed: koning. Schrijf je koning met ng of nk? Denk even na.",
-   "vraag": "Schrijf je koning met ng of nk?",
+   "stem": "Nu jij! Luister goed: koning. Hoe eindigt koning? Met ng of met nk? Denk even na.",
+   "vraag": "Hoe eindigt het woord: ng of nk?",
    "opties": [
     "ng",
     "nk"
@@ -114,7 +114,7 @@
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Onthoud de regel goed. Zeg het woord langzaam. Hoor je een k? Dan schrijf je nk.",
+   "stem": "Onthoud de regel goed. Zeg het woord langzaam. Hoor je geen k? Schrijf ng. Hoor je wel een k? Schrijf nk.",
    "kop": "Dit weet je nu",
    "punten": [
     "Zeg het woord langzaam",

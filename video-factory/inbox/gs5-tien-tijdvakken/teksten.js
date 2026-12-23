@@ -4,7 +4,7 @@ const TEKSTEN_LES = [
   "Je leert de geschiedenis indelen in tien tijdvakken en jaartallen voor Christus begrijpen.",
   "Hoi! Vandaag leer je de tien tijdvakken. De geschiedenis is heel lang. Daarom delen we haar op in tien stukken. Dat zijn de tien tijdvakken.",
   "De tien tijdvakken",
-  "De geschiedenis verdeeld in 10 stukken",
+  "De geschiedenis in 10 stukken",
   "Elk tijdvak heeft een eigen naam. Die namen vertellen wat toen belangrijk was.",
   "Namen van tijdvakken",
   "Elke naam vertelt wat belangrijk was.",

@@ -19,7 +19,17 @@
    "stem": "Soms heeft een kruispunt geen borden. En ook geen haaientanden of verkeerslichten. Dat noem je een gelijkwaardig kruispunt.",
    "kop": "Gelijkwaardig kruispunt",
    "tekst": "Geen borden, geen haaientanden en geen verkeerslichten.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "component": {
+    "type": "kruispunt",
+    "jij": "fiets",
+    "anderen": [
+     {
+      "van": "rechts",
+      "soort": "auto"
+     }
+    ]
+   }
   },
   {
    "id": 3,
@@ -51,13 +61,15 @@
     "Jij wacht en de auto rijdt eerst"
    ],
    "component": {
-    "type": "keten",
-    "stappen": [
-     "Kijk vanuit jezelf",
-     "Auto komt van rechts",
-     "Auto gaat voor"
+    "type": "kruispunt",
+    "jij": "fiets",
+    "anderen": [
+     {
+      "van": "rechts",
+      "soort": "auto"
+     }
     ],
-    "kring": false
+    "voor": "rechts"
    },
    "sfeer": "licht"
   },
@@ -67,20 +79,42 @@
    "stem": "Het maakt niet uit hoe groot een voertuig is. Een fietser van rechts gaat ook voor een auto.",
    "kop": "Groot of klein?",
    "tekst": "Grootte maakt niets uit: rechts gaat voor.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "component": {
+    "type": "kruispunt",
+    "jij": "auto",
+    "anderen": [
+     {
+      "van": "rechts",
+      "soort": "fiets"
+     }
+    ],
+    "voor": "rechts"
+   }
   },
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Zie je haaientanden of een voorrangsbord? Dan geldt een andere regel. Die leer je later.",
-   "kop": "Let op borden",
-   "tekst": "Bij haaientanden en borden geldt een andere regel.",
-   "sfeer": "licht"
+   "stem": "Let op: een tram gaat altijd voor, ook van links. Zie je haaientanden of een voorrangsbord? Dan geldt een andere regel. Die leer je later.",
+   "kop": "Let op de tram",
+   "tekst": "Een tram gaat altijd voor. Bij haaientanden en borden geldt een andere regel.",
+   "sfeer": "licht",
+   "component": {
+    "type": "kruispunt",
+    "jij": "fiets",
+    "anderen": [
+     {
+      "van": "links",
+      "soort": "tram"
+     }
+    ],
+    "voor": "links"
+   }
   },
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Kom je zelf van rechts? Rijd nooit zomaar door. Kijk altijd of de ander jou echt voor laat gaan.",
+   "stem": "Kom je zelf van rechts? Rijd nooit zomaar door. Kijk altijd of de ander jou echt voorlaat.",
    "links": {
     "kop": "Fout",
     "tekst": "Zomaar doorrijden van rechts.",
@@ -91,7 +125,8 @@
     "tekst": "Kijken of de ander echt stopt.",
     "soort": "goed"
    },
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "kop": "Ook als je van rechts komt"
   },
   {
    "id": 8,
@@ -106,17 +141,27 @@
    ],
    "antwoord": "Jij mag eerst",
    "antwoord_stem": "Jij mag eerst! De andere fietser ziet jou van rechts komen. Jij hebt dus voorrang.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "component": {
+    "type": "kruispunt",
+    "jij": "fiets",
+    "anderen": [
+     {
+      "van": "links",
+      "soort": "fiets"
+     }
+    ]
+   }
   },
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud dit goed. Op een gelijkwaardig kruispunt gaat rechts voor. De grootte van het voertuig maakt niets uit. Kijk altijd of de ander jou echt voor laat.",
+   "stem": "Onthoud dit goed. Op een gelijkwaardig kruispunt gaat rechts voor. De grootte van het voertuig maakt niets uit, behalve bij de tram. Kijk altijd of de ander jou echt voorlaat.",
    "kop": "Dit weet je nu",
    "punten": [
     "Op een gelijkwaardig kruispunt gaat rechts voor",
-    "Grootte van het voertuig maakt niets uit",
-    "Kijk altijd of de ander jou echt voor laat"
+    "Grootte maakt niets uit, maar de tram gaat altijd voor",
+    "Kijk altijd of de ander jou echt voorlaat"
    ],
    "sfeer": "licht"
   }

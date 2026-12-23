@@ -109,11 +109,11 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud de regels goed. Bij {en:he}, {en:she} en {en:it} krijgt het werkwoord een s. Ook bij één persoon of dier komt er een s. Bij {en:I}, {en:you}, {en:we} en {en:they} komt er geen s bij.",
+   "stem": "Onthoud de regels goed. Bij {en:he}, {en:she} en {en:it} krijgt het werkwoord een s. {en:My brother} is een {en:he}, dus {en:my brother plays}. Bij {en:I}, {en:you}, {en:we} en {en:they} komt er geen s bij.",
    "kop": "Samenvatting",
    "punten": [
     "Bij he, she en it krijgt het werkwoord een s.",
-    "Bij één persoon of dier krijgt het werkwoord een s.",
+    "My brother is een he: my brother plays.",
     "Bij I, you, we en they komt er geen s bij."
    ],
    "sfeer": "licht"

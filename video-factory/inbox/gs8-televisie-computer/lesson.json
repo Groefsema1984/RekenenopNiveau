@@ -59,12 +59,12 @@
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Ook de band met koloniën veranderde. Verschillende gebieden kozen voor zelfstandigheid en werden onafhankelijk van Nederland.",
+   "stem": "Ook de band met de koloniën veranderde. Indonesië werd onafhankelijk in negentienhonderdnegenenveertig. Suriname volgde in negentienhonderdvijfenzeventig.",
    "kop": "Zelfstandige landen",
    "tekst": "Koloniën worden onafhankelijk",
    "punten": [
-    "Koloniën wilden zelfstandig zijn",
-    "Nieuwe landen ontstonden",
+    "Indonesië werd onafhankelijk in 1949",
+    "Suriname werd onafhankelijk in 1975",
     "De rol van Nederland veranderde"
    ],
    "sfeer": "licht"
@@ -85,15 +85,15 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Nu jij! Welk land werd in dit tijdvak onafhankelijk van Nederland? Denk even na.",
-   "vraag": "Welk land werd in dit tijdvak onafhankelijk van Nederland?",
+   "stem": "Nu jij! Welke uitvinding hoort bij dit tiende tijdvak? Denk even na.",
+   "vraag": "Welke uitvinding hoort bij dit tijdvak?",
    "opties": [
-    "Suriname",
-    "België",
-    "Duitsland"
+    "De stoommachine",
+    "De boekdrukkunst",
+    "Het internet"
    ],
-   "antwoord": "Suriname",
-   "antwoord_stem": "Suriname! Suriname werd onafhankelijk in negentienhonderdvijfenzeventig. België en Duitsland waren toen al lang zelfstandige landen in Europa.",
+   "antwoord": "Het internet",
+   "antwoord_stem": "Het internet! Dat kwam in het tiende tijdvak. De stoommachine en de boekdrukkunst zijn veel ouder.",
    "sfeer": "licht"
   },
   {

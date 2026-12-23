@@ -2,7 +2,7 @@
 const TEKSTEN_LES = [
   "Het voltooid deelwoord",
   "Je leert hoe je het voltooid deelwoord van regelmatige werkwoorden op d of t schrijft.",
-  "Hoi! Vandaag leer je het voltooid deelwoord schrijven. We kijken naar regelmatige werkwoorden.",
+  "Hoi! Vandaag leer je het voltooid deelwoord schrijven.",
   "Het voltooid deelwoord",
   "Regelmatige werkwoorden: d of t?",
   "Ik heb gewerkt en gespeeld. Gewerkt en gespeeld zijn voltooide deelwoorden.",
