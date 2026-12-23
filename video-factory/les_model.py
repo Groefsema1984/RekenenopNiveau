@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from typing import Annotated, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import field_validator, BaseModel, ConfigDict, Field, model_validator
 
 Vak = Literal['rekenen', 'taal', 'lezen', 'engels', 'topo', 'geschiedenis', 'natuur', 'burgerschap', 'verkeer', 'typen']
 Layout = Literal['titel', 'uitleg', 'stappen', 'vergelijk', 'quiz', 'samenvatting']
@@ -235,7 +235,36 @@ class Kringloop(Streng):
     labels: Optional[bool] = None
 
 
-Component = Annotated[Union[Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
+class Munten(Streng):
+    type: Literal['munten']
+    munten: list[float] = Field(..., min_length=1, max_length=6, description='echte euromunten: 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01')
+    totaal: Optional[bool] = None
+
+    @field_validator('munten')
+    @classmethod
+    def _echt(cls, v):
+        for m in v:
+            if m not in (2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01):
+                raise ValueError(f'{m} is geen euromunt')
+        return v
+
+
+class Stroomkring(Streng):
+    type: Literal['stroomkring']
+    schakelaar: Literal['open', 'dicht']
+    los: Optional[bool] = None
+    labels: Optional[bool] = None
+
+
+class DodeHoek(Streng):
+    type: Literal['dodehoek']
+    voertuig: Optional[Literal['vrachtwagen', 'bus']] = None
+    zones: Optional[list[Literal['rechts', 'rechtsvoor', 'voor', 'achter', 'links']]] = None
+    fiets: Optional[Literal['rechts', 'achter-dicht', 'veilig']] = None
+    afstand: Optional[bool] = None
+
+
+Component = Annotated[Union[Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):

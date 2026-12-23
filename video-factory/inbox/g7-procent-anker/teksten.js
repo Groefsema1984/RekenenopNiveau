@@ -29,9 +29,9 @@ const TEKSTEN_LES = [
   "9",
   "5",
   "25",
-  "Koppel percentages steeds aan vaste breuken. Vijftig procent is delen door twee, en vijfentwintig procent is delen door vier. Twintig procent is delen door vijf, en tien procent is delen door tien.",
+  "Onthoud dit goed. Vijftig procent is de helft: deel door twee. Vijfentwintig procent is een kwart: deel door vier. Twintig procent is een vijfde: deel door vijf.",
   "Dit heb je geleerd",
-  "Koppel percentages aan vaste breuken",
-  "50% = : 2 en 25% = : 4",
-  "20% = : 5 en 10% = : 10"
+  "50% is de helft: deel door 2",
+  "25% is een kwart: deel door 4",
+  "20% is een vijfde: deel door 5"
 ];

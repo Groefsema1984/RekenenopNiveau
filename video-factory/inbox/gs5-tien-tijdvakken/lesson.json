@@ -1,170 +1,166 @@
 {
- "slug": "gs5-tien-tijdvakken",
- "vak": "geschiedenis",
- "groep": 5,
- "titel": "De tien tijdvakken",
- "leerdoel": "Je leert de geschiedenis indelen in tien tijdvakken en jaartallen voor Christus begrijpen.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je de tien tijdvakken. De geschiedenis is heel lang. Daarom delen we haar op in tien stukken. Dat zijn de tien tijdvakken.",
-   "kop": "De tien tijdvakken",
-   "tekst": "De geschiedenis in 10 stukken",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Elk tijdvak heeft een eigen naam. Die namen vertellen wat toen belangrijk was.",
-   "kop": "Namen van tijdvakken",
-   "tekst": "Elke naam vertelt wat belangrijk was.",
-   "component": {
-    "type": "tijdbalk",
-    "actief": 1,
-    "label": "Tijdvak 1 tot en met 10"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "stappen",
-   "stem": "Kijk naar de eerste tijdvakken. Jagers en boeren. Grieken en Romeinen. Monniken en ridders. Steden en staten.",
-   "kop": "Tijdvak 1 tot en met 4",
-   "punten": [
-    "1. Jagers en boeren",
-    "2. Grieken en Romeinen",
-    "3. Monniken en ridders",
-    "4. Steden en staten"
-   ],
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "1. Jagers en boeren",
-     "2. Grieken en Romeinen",
-     "3. Monniken en ridders",
-     "4. Steden en staten"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "stappen",
-   "stem": "Kijk naar de volgende tijdvakken. Ontdekkers en hervormers. Regenten en vorsten. En pruiken en revoluties.",
-   "kop": "Tijdvak 5 tot en met 7",
-   "punten": [
-    "5. Ontdekkers en hervormers",
-    "6. Regenten en vorsten",
-    "7. Pruiken en revoluties"
-   ],
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "5. Ontdekkers en hervormers",
-     "6. Regenten en vorsten",
-     "7. Pruiken en revoluties"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "stappen",
-   "stem": "Kijk naar de laatste drie tijdvakken. Burgers en stoommachines. Wereldoorlogen. En televisie en computer.",
-   "kop": "Tijdvak 8 tot en met 10",
-   "punten": [
-    "8. Burgers en stoommachines",
-    "9. Wereldoorlogen",
-    "10. Televisie en computer"
-   ],
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "8. Burgers en stoommachines",
-     "9. Wereldoorlogen",
-     "10. Televisie en computer"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "uitleg",
-   "stem": "Kijk naar tijdvak acht op de tijdbalk. Daar kwamen treinen en fabrieken. Dit tijdvak heet burgers en stoommachines. Het liep van achttienhonderd tot negentienhonderd.",
-   "kop": "Burgers en stoommachines",
-   "tekst": "Tijdvak 8 liep van 1800 tot 1900.",
-   "component": {
-    "type": "tijdbalk",
-    "actief": 8,
-    "label": "Burgers en stoommachines"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "uitleg",
-   "stem": "Kijk naar de keten. Bij voor Christus tel je terug. Driehonderd voor Christus is eerder dan tweehonderd voor Christus.",
-   "kop": "Voor Christus terugtellen",
-   "tekst": "Voor Christus tel je terug in de tijd.",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "300 voor Christus",
-     "200 voor Christus",
-     "100 voor Christus",
-     "Begin jaartelling"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "vergelijk",
-   "stem": "Bestaat er een jaar nul? Nee, een jaar nul bestaat niet. Na één voor Christus komt meteen het jaar één.",
-   "kop": "Bestaat jaar 0?",
-   "links": {
-    "kop": "Fout",
-    "tekst": "Er was een jaar 0.",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Goed",
-    "tekst": "Na 1 voor Christus komt jaar 1.",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 9,
-   "layout": "quiz",
-   "stem": "Nu jij! Welk jaartal was eerder in de tijd? Denk even na.",
-   "kop": "Wat was eerder?",
-   "vraag": "Welk jaartal was eerder in de tijd?",
-   "opties": [
-    "500 voor Christus",
-    "200 voor Christus",
-    "500 na Christus"
-   ],
-   "antwoord": "500 voor Christus",
-   "antwoord_stem": "Vijfhonderd voor Christus! Voor Christus tel je terug. Vijfhonderd voor Christus is dus eerder dan tweehonderd voor Christus.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 10,
-   "layout": "samenvatting",
-   "stem": "Onthoud deze drie punten goed. De geschiedenis telt tien tijdvakken. Voor Christus tel je terug. En een jaar nul bestaat niet.",
-   "kop": "Onthoud dit goed",
-   "punten": [
-    "Geschiedenis telt 10 tijdvakken",
-    "Voor Christus tel je terug in de tijd",
-    "Een jaar 0 bestaat niet"
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "gs5-tien-tijdvakken",
+  "vak": "geschiedenis",
+  "groep": 5,
+  "titel": "De tien tijdvakken",
+  "leerdoel": "Je leert de geschiedenis indelen in tien tijdvakken en jaartallen voor Christus begrijpen.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! De geschiedenis is heel lang. Daarom delen we haar op in tien stukken: de tien tijdvakken.",
+      "kop": "De tien tijdvakken",
+      "tekst": "De geschiedenis in 10 stukken",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Elk tijdvak heeft een eigen naam. Die namen vertellen wat toen belangrijk was.",
+      "kop": "Namen van tijdvakken",
+      "tekst": "Elke naam vertelt wat toen belangrijk was.",
+      "component": null,
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "stappen",
+      "stem": "Kijk naar de eerste tijdvakken. Jagers en boeren. Grieken en Romeinen. Monniken en ridders. Steden en staten.",
+      "kop": "Tijdvak 1 tot en met 4",
+      "punten": [
+        "1. Jagers en boeren",
+        "2. Grieken en Romeinen",
+        "3. Monniken en ridders",
+        "4. Steden en staten"
+      ],
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "1. Jagers en boeren",
+          "2. Grieken en Romeinen",
+          "3. Monniken en ridders",
+          "4. Steden en staten"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "stappen",
+      "stem": "Kijk naar de volgende tijdvakken. Ontdekkers en hervormers. Regenten en vorsten. En pruiken en revoluties.",
+      "kop": "Tijdvak 5 tot en met 7",
+      "punten": [
+        "5. Ontdekkers en hervormers",
+        "6. Regenten en vorsten",
+        "7. Pruiken en revoluties"
+      ],
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "5. Ontdekkers en hervormers",
+          "6. Regenten en vorsten",
+          "7. Pruiken en revoluties"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "stappen",
+      "stem": "Kijk naar de laatste drie tijdvakken. Burgers en stoommachines. Wereldoorlogen. En televisie en computer.",
+      "kop": "Tijdvak 8 tot en met 10",
+      "punten": [
+        "8. Burgers en stoommachines",
+        "9. Wereldoorlogen",
+        "10. Televisie en computer"
+      ],
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "8. Burgers en stoommachines",
+          "9. Wereldoorlogen",
+          "10. Televisie en computer"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Kijk naar tijdvak acht op de tijdbalk. Daar kwamen treinen en fabrieken. Dit tijdvak heet burgers en stoommachines. Het liep van achttienhonderd tot negentienhonderd.",
+      "kop": "Burgers en stoommachines",
+      "tekst": "Tijdvak 8 liep van 1800 tot 1900.",
+      "component": {
+        "type": "tijdbalk",
+        "actief": 8,
+        "label": "Burgers en stoommachines"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "uitleg",
+      "stem": "Kijk naar de keten. Bij voor Christus tel je terug. Driehonderd voor Christus is eerder dan tweehonderd voor Christus.",
+      "kop": "Voor Christus terugtellen",
+      "tekst": "Voor Christus tel je terug in de tijd.",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "300 voor Christus",
+          "200 voor Christus",
+          "100 voor Christus",
+          "Begin jaartelling"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "vergelijk",
+      "stem": "Bestaat er een jaar nul? Nee, een jaar nul bestaat niet. Na één voor Christus komt meteen het jaar één.",
+      "kop": "Bestaat jaar 0?",
+      "links": {
+        "kop": "Fout",
+        "tekst": "Er was een jaar 0.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "Na 1 voor Christus komt jaar 1.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 9,
+      "layout": "quiz",
+      "stem": "Nu jij! Welk jaartal was eerder in de tijd? Denk even na.",
+      "kop": "Wat was eerder?",
+      "vraag": "Welk jaartal was eerder in de tijd?",
+      "opties": [
+        "500 voor Christus",
+        "200 voor Christus",
+        "500 na Christus"
+      ],
+      "antwoord": "500 voor Christus",
+      "antwoord_stem": "Vijfhonderd voor Christus! Voor Christus tel je terug. Vijfhonderd voor Christus is dus eerder dan tweehonderd voor Christus.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 10,
+      "layout": "samenvatting",
+      "stem": "Onthoud deze drie punten goed. De geschiedenis telt tien tijdvakken. Voor Christus tel je terug. En een jaar nul bestaat niet.",
+      "kop": "Onthoud dit goed",
+      "punten": [
+        "Geschiedenis telt 10 tijdvakken",
+        "Voor Christus tel je terug in de tijd",
+        "Een jaar 0 bestaat niet"
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

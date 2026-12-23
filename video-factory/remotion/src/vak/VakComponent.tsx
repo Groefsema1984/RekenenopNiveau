@@ -19,6 +19,9 @@ import { Aarde } from './Aarde';
 import { Kruispunt } from './Kruispunt';
 import { Straat } from './Straat';
 import { Kringloop } from './Kringloop';
+import { Munten } from './Munten';
+import { Stroomkring } from './Stroomkring';
+import { DodeHoek } from './DodeHoek';
 
 // quiz = true: de component staat bij een quizvraag en verklapt het antwoord niet (geen getallen/labels)
 export type VakProps<T> = { c: T; s: Scene; les: LesProps; b: number; h: number; quiz?: boolean };
@@ -46,6 +49,9 @@ export const VakComponent: React.FC<VakProps<Component>> = (p) => {
     case 'kruispunt': return <Kruispunt {...p} c={c} />;
     case 'straat': return <Straat {...p} c={c} />;
     case 'kringloop': return <Kringloop {...p} c={c} />;
+    case 'munten': return <Munten {...p} c={c} />;
+    case 'stroomkring': return <Stroomkring {...p} c={c} />;
+    case 'dodehoek': return <DodeHoek {...p} c={c} />;
     default: return null;
   }
 };

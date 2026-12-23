@@ -12,8 +12,10 @@ export const Getal: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) => {
   const v = vakken[les.vak];
   // een jaartal telt niet op (anders flitsen er andere jaren voorbij); gewone getallen wel
   const jaartal = Number.isInteger(c.waarde) && c.waarde >= 1000 && c.waarde <= 2100 && !c.voor && !c.na;
-  const van = jaartal ? c.waarde : Math.abs(c.waarde) >= 1000 ? Math.round(c.waarde * 0.9) : 0;
-  const dec = (String(c.waarde).split('.')[1] || '').length;  // decimalen behouden, Nederlandse komma
+  // een geldbedrag telt ook niet op en heeft altijd twee cijfers achter de komma (€ 0,50), behalve hele euro's (€ 5)
+  const geld = c.voor === '€';
+  const van = jaartal || geld ? c.waarde : Math.abs(c.waarde) >= 1000 ? Math.round(c.waarde * 0.9) : 0;
+  const dec = geld ? (Number.isInteger(c.waarde) ? 0 : 2) : (String(c.waarde).split('.')[1] || '').length;  // Nederlandse komma
   const ruw = interpolate(f, [s.spreekStart, s.spreekStart + 40], [van, c.waarde],
     { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
   const n = ruw.toFixed(dec).replace('.', ',');

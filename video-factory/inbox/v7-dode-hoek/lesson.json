@@ -1,112 +1,141 @@
 {
- "slug": "v7-dode-hoek",
- "vak": "verkeer",
- "groep": 7,
- "titel": "De dode hoek",
- "leerdoel": "Weten wat de dode hoek is en hoe je veilig blijft bij vrachtwagens en bussen",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je wat de dode hoek is. En hoe je veilig blijft bij grote voertuigen in het verkeer.",
-   "kop": "De dode hoek",
-   "tekst": "Veilig fietsen rond grote voertuigen",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "De chauffeur van een vrachtwagen zit hoog. Hij kan niet overal zien. Zelfs met zijn spiegels ziet hij niet alles.",
-   "kop": "Hoog in de cabine",
-   "tekst": "De chauffeur zit hoog en kan niet overal kijken.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "stappen",
-   "stem": "De plekken waar hij jou niet ziet, heten de dode hoek. Rechts naast de vrachtwagen is de grootste hoek. Vlak voor de cabine ziet hij je niet.",
-   "kop": "Gevaarlijke plekken rond de wagen",
-   "punten": [
-    "Rechts naast de vrachtwagen is de grootste hoek",
-    "Vlak voor de cabine ziet hij je niet"
-   ],
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "uitleg",
-   "stem": "Wacht jij bij een kruispunt rechts naast een vrachtwagen? En slaat hij rechtsaf? Dan kan hij jou raken zonder dat hij het weet.",
-   "kop": "Gevaar bij het kruispunt",
-   "tekst": "Rechts naast een afslaande vrachtwagen ben je onzichtbaar.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "vergelijk",
-   "stem": "Wat doe je als een vrachtwagen stopt bij het verkeerslicht? Rechts naast de cabine wachten is levensgevaarlijk. Blijf achter de wagen met voldoende tussenruimte.",
-   "kop": "Wachten voor het stoplicht",
-   "links": {
-    "kop": "Naast de cabine",
-    "tekst": "De chauffeur ziet je niet en raakt je bij afslaan",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Achter de vrachtwagen",
-    "tekst": "Je blijft buiten gevaar en ziet wat er gebeurt",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "uitleg",
-   "stem": "Kijk naar deze handige regel. Kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet.",
-   "kop": "Handige spiegelregel",
-   "tekst": "Kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet.",
-   "component": {
-    "type": "woorden",
-    "zin": "Kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet.",
-    "markeer": [
-     {
-      "woord": "niet",
-      "soort": "accent"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "uitleg",
-   "stem": "Let op: een bus heeft ook een dode hoek. Houd daarom bij grote bussen net zo goed afstand.",
-   "kop": "Let ook op bussen",
-   "tekst": "Grote stadsbussen en touringcars hebben ook een dode hoek.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "quiz",
-   "stem": "Nu jij! Je fietst achter een grote stadsbus. Je ziet de chauffeur niet in de buitenspiegel. Ziet de chauffeur jou dan wel? Denk even na.",
-   "vraag": "Je ziet de chauffeur niet in de spiegel. Ziet hij jou wel?",
-   "opties": [
-    "Nee, hij ziet jou dan ook niet",
-    "Ja, vanuit zijn hoge zitplek wel"
-   ],
-   "antwoord": "Nee, hij ziet jou dan ook niet",
-   "antwoord_stem": "Nee, hij ziet jou dan ook niet! Want als jij de chauffeur niet ziet in de spiegel, ziet hij jou ook niet.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 9,
-   "layout": "samenvatting",
-   "stem": "Onthoud deze drie regels goed. De dode hoek is waar de chauffeur jou niet ziet. Zie je hem niet in de spiegel? Dan ziet hij jou ook niet. Blijf altijd ruim achter een vrachtwagen of bus.",
-   "kop": "Dit heb je geleerd",
-   "punten": [
-    "De dode hoek is waar de chauffeur jou niet ziet",
-    "Zie je hem niet in de spiegel, dan ziet hij jou ook niet",
-    "Blijf altijd ruim achter een vrachtwagen of bus"
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "v7-dode-hoek",
+  "vak": "verkeer",
+  "groep": 7,
+  "titel": "De dode hoek",
+  "leerdoel": "Weten wat de dode hoek is en hoe je veilig blijft bij vrachtwagens en bussen",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je wat de dode hoek is. En hoe je veilig blijft bij grote voertuigen.",
+      "kop": "De dode hoek",
+      "tekst": "Veilig fietsen rond grote voertuigen",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "De chauffeur van een vrachtwagen zit hoog. Zelfs met zijn spiegels ziet hij niet alles.",
+      "kop": "Hoog in de cabine",
+      "tekst": "De chauffeur zit hoog en kan niet overal kijken.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "stappen",
+      "stem": "De plekken waar hij jou niet ziet, heten de dode hoek. Rechts naast de vrachtwagen is de grootste. Ook schuin rechts voor de cabine en vlak ervoor ziet hij je niet.",
+      "kop": "Gevaarlijke plekken rond de wagen",
+      "punten": [
+        "Rechts naast de vrachtwagen",
+        "Schuin rechts voor de cabine",
+        "Vlak voor en vlak achter"
+      ],
+      "sfeer": "licht",
+      "component": {
+        "type": "dodehoek",
+        "zones": [
+          "rechts",
+          "rechtsvoor",
+          "voor",
+          "achter"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Wacht jij bij een kruispunt rechts naast een vrachtwagen? En slaat hij rechtsaf? Dan kan hij jou raken zonder dat hij het weet.",
+      "kop": "Gevaar bij het kruispunt",
+      "tekst": "Rechts naast een afslaande vrachtwagen ben je onzichtbaar.",
+      "sfeer": "licht",
+      "component": {
+        "type": "dodehoek",
+        "zones": [
+          "rechts",
+          "rechtsvoor"
+        ],
+        "fiets": "rechts"
+      }
+    },
+    {
+      "id": 5,
+      "layout": "vergelijk",
+      "stem": "Wat doe je als een vrachtwagen stopt bij het verkeerslicht? Wacht nooit rechts naast de cabine. Blijf minstens drie meter achter de vrachtwagen.",
+      "kop": "Wachten voor het stoplicht",
+      "links": {
+        "kop": "Naast de cabine",
+        "tekst": "De chauffeur ziet je niet en kan je raken bij het afslaan.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "3 meter erachter",
+        "tekst": "Zo ziet de chauffeur je in zijn spiegel.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Een handige regel: kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet. Blijf daarom minstens drie meter achter of naast hem.",
+      "kop": "Handige spiegelregel",
+      "tekst": "Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.",
+      "component": {
+        "type": "dodehoek",
+        "zones": [
+          "rechts",
+          "rechtsvoor",
+          "voor",
+          "achter"
+        ],
+        "fiets": "veilig",
+        "afstand": true
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "uitleg",
+      "stem": "Let op: een bus heeft ook een dode hoek. Houd dus ook afstand van grote bussen.",
+      "kop": "Let ook op bussen",
+      "tekst": "Grote stadsbussen en touringcars hebben ook een dode hoek.",
+      "sfeer": "licht",
+      "component": {
+        "type": "dodehoek",
+        "voertuig": "bus",
+        "zones": [
+          "rechts",
+          "rechtsvoor",
+          "voor",
+          "achter"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "layout": "quiz",
+      "stem": "Nu jij! Je fietst achter een grote stadsbus. Je ziet de chauffeur niet in de buitenspiegel. Ziet de chauffeur jou dan wel? Denk even na.",
+      "vraag": "Je ziet de chauffeur niet in de spiegel. Ziet hij jou wel?",
+      "opties": [
+        "Nee, hij ziet jou dan ook niet",
+        "Ja, vanuit zijn hoge zitplek wel"
+      ],
+      "antwoord": "Nee, hij ziet jou dan ook niet",
+      "antwoord_stem": "Nee, hij ziet jou dan ook niet! Want als jij de chauffeur niet ziet in de spiegel, ziet hij jou ook niet.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 9,
+      "layout": "samenvatting",
+      "stem": "Onthoud deze drie regels goed. De dode hoek is waar de chauffeur jou niet ziet. Zie je hem niet in de spiegel? Dan ziet hij jou ook niet. Blijf minstens drie meter achter of naast hem.",
+      "kop": "Dit heb je geleerd",
+      "punten": [
+        "De dode hoek is waar de chauffeur jou niet ziet",
+        "Zie je hem niet in de spiegel, dan ziet hij jou ook niet",
+        "Blijf minstens 3 meter achter of naast hem"
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

@@ -1,101 +1,102 @@
 {
- "slug": "gs3-vroeger-nu",
- "vak": "geschiedenis",
- "groep": 3,
- "titel": "Vroeger en nu",
- "leerdoel": "Je leert het verschil tussen vroeger en nu herkennen.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je over vroeger en nu.",
-   "kop": "Vroeger en nu",
-   "tekst": "Hoi! Vandaag leer je over vroeger en nu.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Opa en oma waren ook klein. Toen was alles anders. Dat noemen we vroeger.",
-   "kop": "Wat is vroeger?",
-   "tekst": "Opa en oma waren ook klein. Toen was alles anders. Dat noemen we vroeger.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "uitleg",
-   "stem": "Vroeger had de telefoon een draad. Nu heb je een mobiele telefoon.",
-   "kop": "De telefoon",
-   "tekst": "Vroeger had de telefoon een draad. Nu heb je een mobiele telefoon.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "uitleg",
-   "stem": "Vroeger keek je naar een kleine televisie. Nu kijk je ook op een tablet.",
-   "kop": "Kijken op een scherm",
-   "tekst": "Vroeger keek je naar een kleine televisie. Nu kijk je ook op een tablet.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "vergelijk",
-   "stem": "Blijft alles altijd hetzelfde? Nee, dat is fout. Spullen veranderen juist door de tijd.",
-   "kop": "Blijft alles hetzelfde?",
-   "links": {
-    "kop": "Fout",
-    "tekst": "Alles blijft hetzelfde.",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Goed",
-    "tekst": "Spullen veranderen door de tijd.",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "uitleg",
-   "stem": "Wat nu gebeurt, is later ook vroeger. Zo maak jij ook geschiedenis!",
-   "kop": "De tijd gaat verder",
-   "tekst": "Wat nu gebeurt, is later ook vroeger. Zo maak jij ook geschiedenis!",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Vroeger",
-     "Nu",
-     "Later"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "quiz",
-   "stem": "Nu jij! Wat hoort echt bij vroeger? Reizen met paard en wagen. Of reizen met de snelle trein. Denk even na.",
-   "kop": "Wat hoort bij vroeger?",
-   "vraag": "Wat hoort echt bij vroeger?",
-   "opties": [
-    "Paard en wagen",
-    "Snelle trein"
-   ],
-   "antwoord": "Paard en wagen",
-   "antwoord_stem": "Paard en wagen! Vroeger reden mensen met paarden. Nu reizen we snel met de trein.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "samenvatting",
-   "stem": "Onthoud dit goed. Vroeger was veel anders. Spullen veranderen door de tijd. Wat nu gebeurt, is later vroeger.",
-   "kop": "Onthoud dit goed",
-   "punten": [
-    "Vroeger was veel anders",
-    "Spullen veranderen door de tijd",
-    "Wat nu gebeurt, is later vroeger"
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "gs3-vroeger-nu",
+  "vak": "geschiedenis",
+  "groep": 3,
+  "titel": "Vroeger en nu",
+  "leerdoel": "Je leert het verschil tussen vroeger en nu herkennen.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je over vroeger en nu.",
+      "kop": "Vroeger en nu",
+      "tekst": "Hoi! Vandaag leer je over vroeger en nu.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Opa en oma waren ook klein. Toen was alles anders. Dat noemen we vroeger.",
+      "kop": "Wat is vroeger?",
+      "tekst": "Opa en oma waren ook klein. Toen was alles anders. Dat noemen we vroeger.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Vroeger had de telefoon een draad. Nu heb je een mobiele telefoon.",
+      "kop": "De telefoon",
+      "tekst": "Vroeger had de telefoon een draad. Nu heb je een mobiele telefoon.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Vroeger was de televisie dik en zwart-wit. Nu is hij plat en in kleur.",
+      "kop": "Kijken op een scherm",
+      "tekst": "Vroeger was de televisie dik en zwart-wit. Nu is hij plat en in kleur.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "vergelijk",
+      "stem": "Blijft alles altijd hetzelfde? Nee. Spullen veranderen juist door de tijd.",
+      "kop": "Blijft alles hetzelfde?",
+      "links": {
+        "kop": "Fout",
+        "tekst": "Alles blijft hetzelfde.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "Spullen veranderen door de tijd.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Wat nu gebeurt, is later ook vroeger. Zo maak jij ook geschiedenis!",
+      "kop": "De tijd gaat verder",
+      "tekst": "Wat nu gebeurt, is later ook vroeger. Zo maak jij ook geschiedenis!",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Vroeger",
+          "Nu",
+          "Later"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "quiz",
+      "stem": "Nu jij! Wat had opa als kind thuis? Een telefoon met een draaischijf. Of een tablet. Denk even na.",
+      "kop": "Wat had opa thuis?",
+      "vraag": "Wat had opa als kind thuis?",
+      "opties": [
+        "Een telefoon met draaischijf",
+        "Een tablet",
+        "Een mobiele telefoon"
+      ],
+      "antwoord": "Een telefoon met draaischijf",
+      "antwoord_stem": "Een telefoon met draaischijf! Die had een draad. Tablets en mobiele telefoons kwamen pas veel later.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "samenvatting",
+      "stem": "Onthoud dit goed. Vroeger was veel anders. Spullen veranderen door de tijd. Wat nu gebeurt, is later vroeger.",
+      "kop": "Onthoud dit goed",
+      "punten": [
+        "Vroeger was veel anders",
+        "Spullen veranderen door de tijd",
+        "Wat nu gebeurt, is later vroeger"
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

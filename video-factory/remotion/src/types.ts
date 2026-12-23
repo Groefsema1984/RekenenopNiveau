@@ -9,6 +9,9 @@ export type Component =
   | { type: 'kruispunt'; jij: 'fiets' | 'auto' | 'lopen'; anderen: { van: 'links' | 'rechts' | 'boven'; soort: 'auto' | 'fiets' | 'tram' }[]; voor?: 'jij' | 'links' | 'rechts' | 'boven'; haaientanden?: boolean }
   | { type: 'straat'; stap: 'plek' | 'stop' | 'kijk' | 'over'; zebrapad?: boolean; auto?: 'links' | 'rechts'; geparkeerd?: boolean }
   | { type: 'kringloop'; stap?: number; labels?: boolean }
+  | { type: 'munten'; munten: number[]; totaal?: boolean }
+  | { type: 'stroomkring'; schakelaar: 'open' | 'dicht'; los?: boolean; labels?: boolean }
+  | { type: 'dodehoek'; voertuig?: 'vrachtwagen' | 'bus'; zones?: ('rechts' | 'rechtsvoor' | 'voor' | 'achter' | 'links')[]; fiets?: 'rechts' | 'achter-dicht' | 'veilig'; afstand?: boolean }
   | { type: 'tabel'; kop: string[]; kolommen: string[][]; pijlen?: string[] }
   | { type: 'staven'; tientallen: number; eenheden: number; getal?: boolean }
   | { type: 'klanken'; klanken: string[]; markeer?: number; plak?: boolean }

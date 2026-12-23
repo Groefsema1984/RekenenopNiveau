@@ -1,118 +1,120 @@
 {
- "slug": "g3-geld",
- "vak": "rekenen",
- "groep": 3,
- "titel": "Betalen met munten",
- "leerdoel": "Je leert bedragen tot en met 5 euro betalen met munten van 1 en 2 euro.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je betalen met munten.",
-   "kop": "Betalen met munten",
-   "tekst": "Met munten van 1 en 2 euro",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Kijk, twee munten. Een munt van één euro. En een munt van twee euro.",
-   "kop": "Munten van 1 en 2 euro",
-   "tekst": "Kijk goed naar het getal.",
-   "component": {
-    "type": "groepjes",
-    "groepen": [
-     1,
-     1
-    ],
-    "label": "€1 en €2"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "uitleg",
-   "stem": "Twee munten van één euro? Dat is samen twee euro. Net zoveel als één munt van twee euro.",
-   "kop": "Samen 2 euro",
-   "tekst": "1 euro + 1 euro = 2 euro",
-   "component": {
-    "type": "splitshuis",
-    "dak": "€2",
-    "links": "€1",
-    "rechts": "€1"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "uitleg",
-   "stem": "Een ijsje kost drie euro. Je betaalt met twee euro. En met één euro. Samen drie euro.",
-   "kop": "IJsje van 3 euro",
-   "tekst": "Het ijsje kost 3 euro: €2 + €1.",
-   "component": {
-    "type": "splitshuis",
-    "dak": "€3",
-    "links": "€2",
-    "rechts": "€1"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "vergelijk",
-   "stem": "Let op het getal op de munt. Tel niet alleen de losse munten.",
-   "links": {
-    "kop": "Alleen munten tellen",
-    "tekst": "2 munten zijn altijd 2 euro.",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Getal op de munt",
-    "tekst": "2 munten van 2 euro zijn 4 euro.",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "quiz",
-   "stem": "Nu jij! Je hebt twee munten van twee euro. En één munt van één euro. Hoeveel euro is dat samen? Denk even na.",
-   "vraag": "2 munten van €2 en 1 van €1. Hoeveel euro samen?",
-   "opties": [
-    "4 euro",
-    "5 euro",
-    "6 euro"
-   ],
-   "antwoord": "5 euro",
-   "antwoord_stem": "Vijf euro! Twee plus twee plus één is vijf.",
-   "component": {
-    "type": "groepjes",
-    "groepen": [
-     1,
-     1,
-     1
-    ],
-    "label": "€2 en €2 en €1"
-   },
-   "onthul": {
-    "type": "getal",
-    "waarde": 5.0,
-    "voor": "€",
-    "label": "2 + 2 + 1 = 5"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "samenvatting",
-   "stem": "Kijk wat er op de munt staat. Twee munten van één euro zijn twee euro. Tel de getallen bij elkaar op.",
-   "kop": "Dit weet je nu",
-   "punten": [
-    "Kijk wat er op de munt staat",
-    "Twee munten van 1 euro zijn 2 euro",
-    "Tel de getallen bij elkaar op"
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "g3-geld",
+  "vak": "rekenen",
+  "groep": 3,
+  "titel": "Betalen met munten",
+  "leerdoel": "Je leert bedragen tot en met 5 euro betalen met munten van 1 en 2 euro.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je betalen met munten.",
+      "kop": "Betalen met munten",
+      "tekst": "Met munten van 1 en 2 euro",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Kijk, twee munten. Een munt van één euro. En een munt van twee euro.",
+      "kop": "Munten van 1 en 2 euro",
+      "tekst": "Kijk goed naar het getal.",
+      "component": {
+        "type": "munten",
+        "munten": [
+          1,
+          2
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Twee munten van één euro? Dat is samen twee euro. Net zoveel als één munt van twee euro.",
+      "kop": "Samen 2 euro",
+      "tekst": "1 euro + 1 euro = 2 euro",
+      "component": {
+        "type": "munten",
+        "munten": [
+          1,
+          1
+        ],
+        "totaal": true
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Een ijsje kost drie euro. Je betaalt met twee euro. En met één euro. Samen drie euro.",
+      "kop": "IJsje van 3 euro",
+      "tekst": "Het ijsje kost 3 euro: €2 + €1.",
+      "component": {
+        "type": "munten",
+        "munten": [
+          2,
+          1
+        ],
+        "totaal": true
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "vergelijk",
+      "stem": "Let op het getal op de munt. Tel niet alleen de losse munten.",
+      "links": {
+        "kop": "Alleen munten tellen",
+        "tekst": "2 munten zijn altijd 2 euro.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Getal op de munt",
+        "tekst": "2 munten van 2 euro zijn 4 euro.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "quiz",
+      "stem": "Nu jij! Je hebt twee munten van twee euro. En één munt van één euro. Hoeveel euro is dat samen? Denk even na.",
+      "vraag": "2 munten van €2 en 1 van €1. Hoeveel euro samen?",
+      "opties": [
+        "4 euro",
+        "5 euro",
+        "6 euro"
+      ],
+      "antwoord": "5 euro",
+      "antwoord_stem": "Vijf euro! Twee plus twee plus één is vijf.",
+      "component": {
+        "type": "munten",
+        "munten": [
+          2,
+          2,
+          1
+        ]
+      },
+      "onthul": {
+        "type": "getal",
+        "waarde": 5.0,
+        "voor": "€",
+        "label": "2 + 2 + 1 = 5"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "samenvatting",
+      "stem": "Kijk wat er op de munt staat. Twee munten van één euro zijn twee euro. Tel de getallen bij elkaar op.",
+      "kop": "Dit weet je nu",
+      "punten": [
+        "Kijk wat er op de munt staat",
+        "Twee munten van 1 euro zijn 2 euro",
+        "Tel de getallen bij elkaar op"
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }
