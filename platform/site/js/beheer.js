@@ -18,7 +18,7 @@ async function stap() {
     }
     return toon('#mfa');
   }
-  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); statistiek();
+  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); maandcodes(); statistiek();
 }
 // scholen (functie school; de server eist ook hier tweestapsverificatie)
 const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
@@ -102,6 +102,17 @@ async function democodes() {
       `<tr><td>${esc(c.omschrijving || '–')}</td><td>${datum(c.tot)}</td><td>${c.gebruikt}</td><td>${c.laatst ? datum(c.laatst) : 'nog niet'}</td><td>${esc((c.vakken || []).join(', ') || '–')}</td><td>${esc(c.stap ? c.stap.tekst : '')}</td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
 }
+// maandcodes: een maand gratis voor veel gezinnen met één code (Sander 23-12)
+function tekenMaandcodes(r) {
+  const datum = t => new Date(t).toLocaleDateString('nl-NL');
+  $('#maandcodes').innerHTML = r.maandcodes.length ? '<tr><th>Code</th><th>Omschrijving</th><th>Gebruikt</th><th>Dagen</th><th>In te wisselen t/m</th><th>Link</th><th></th></tr>' + r.maandcodes.map(c =>
+    `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.omschrijving || '–')}</td><td>${c.gebruikt} van ${c.max}</td><td>${c.dagen}</td><td>${datum(c.tot)}</td><td class="klein">op-niveau.nl/account.html?aanmelden=1&amp;maand=${esc(c.code)}</td>
+     <td><button class="knop zacht klein" type="button" data-maand="${esc(c.code)}" data-aan="${c.actief ? '0' : '1'}">${c.actief ? 'Zet uit' : 'Zet aan'}</button></td></tr>`).join('') : '';
+}
+async function maandcodes() {
+  try { tekenMaandcodes(await functie('ouder', { actie: 'beheer_maandcodes' })); }
+  catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
+}
 // bezoekers op op-niveau.nl: alleen tellers per dag, pagina en bron
 const BRONNAAM = b => b === 'direct' ? 'Direct of onbekend' : b === 'site:overig' ? 'Overige sites (minder dan 3 bezoeken)' : b.startsWith('van:') ? 'Link uit ' + b.slice(4) : b.slice(5);
 async function statistiek() {
@@ -132,6 +143,17 @@ async function statistiek() {
     try { const r = await functie('ouder', { actie: 'beheer_democode', omschrijving: $('#dOmschrijving').value.trim() });
       const uit = $('#dUit'); uit.textContent = 'Democode: ' + r.democode + '  ·  geldig tot en met ' + new Date(r.tot).toLocaleDateString('nl-NL'); uit.classList.remove('verborgen');
       e.target.reset(); democodes(); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#fMaand').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { tekenMaandcodes(await functie('ouder', { actie: 'beheer_maandcode', code: $('#mCode').value, omschrijving: $('#mOmschrijving').value.trim(), max: +$('#mMax').value, dagen: +$('#mDagen').value, tot: $('#mTot').value }));
+      e.target.reset(); melding('Maandcode gemaakt.'); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#maandcodes').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-maand]'); if (!b) return;
+    try { tekenMaandcodes(await functie('ouder', { actie: 'beheer_maandcode', code: b.dataset.maand, actief: b.dataset.aan === '1' })); }
     catch (x) { melding(x.message, true, 8000); }
   });
   inlogFormulier(stap);

@@ -159,6 +159,7 @@ export function ouderHandler(deps) {
       case 'overhoring': return overhoring(deps, wie, d);
       case 'kopen':      return kopen(deps, wie, d, terugSite(req, deps.cfg));
       case 'cadeau_inwisselen': return cadeauInwisselen(deps, req, wie, d);
+      case 'maandcode_inwisselen': return maandcodeInwisselen(deps, req, wie, d);
       case 'kind_toevoegen':   return kindToevoegen(deps, wie, d);
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
       case 'export':     return exporteer(deps, wie);
@@ -168,6 +169,8 @@ export function ouderHandler(deps) {
       case 'beheer_vrij_account': return beheerVrijAccount(deps, wie, d);
       case 'beheer_democode':     return beheerDemocode(deps, wie, d);
       case 'beheer_democodes':    return beheerDemocodes(deps, wie);
+      case 'beheer_maandcode':    return beheerMaandcode(deps, wie, d);
+      case 'beheer_maandcodes':   return beheerMaandcodes(deps, wie);
       case 'beheer_statistiek':   return beheerStatistiek(deps, wie, d);
       case 'beheer_pabo_acties':  return beheerPaboActies(deps, wie);
       case 'beheer_pabo_actie':   return beheerPaboActie(deps, wie, d);
@@ -201,6 +204,8 @@ async function status(deps, wie) {
     // ingewisseld cadeau: een jaar Compleet zonder incasso; daarna stopt het vanzelf
     cadeau: metCadeau ? await cadeauVan(q, wie.id, deps.nu()) : null,
     cadeauGeweest: metCadeau,
+    // gratis maand met een maandcode (vrienden, of de ouders van een school): na de maand stopt het vanzelf
+    maandcode: !!(ab && !ab.mollie_abonnement && (await q('select 1 from prive.maandcode_gebruik where ouder_id = $1', [wie.id])).length),
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
     // ontvangstbewijs van een herroeping: blijft zichtbaar zolang het account bestaat
     herroepen: await (async () => { const r = (await q("select tijd, details from public.logboek where ouder_id = $1 and soort = 'herroepen' order by tijd desc limit 1", [wie.id]))[0]; return r ? { op: new Date(r.tijd).toISOString(), terugbetaald: String((r.details && r.details.terug) || '0.00') } : null; })(),
@@ -267,7 +272,7 @@ async function alleenBeheer(q, wie) {
 async function beheerVrijAccount(deps, wie, d) {
   const q = deps.db.q;
   await alleenBeheer(q, wie);
-  await rem(q, 'vrij:' + wie.id, 10, 60);
+  await rem(q, 'vrij:' + wie.id, 40, 60);   // ook voor een rij vriendenmaanden achter elkaar (Sander 23-12)
   const tot = d.tot ? new Date(String(d.tot) + 'T23:59:59Z') : new Date('2099-12-31T23:59:59Z');
   if (isNaN(+tot) || +tot < +deps.nu()) throw new Fout('Kies een datum in de toekomst.');
   const code = nieuweAccountcode(deps.rnd), reserve = nieuweAccountcode(deps.rnd);
@@ -1036,6 +1041,64 @@ async function cadeauInwisselen(deps, req, wie, d) {
     await log(q, wie.id, 'cadeau_ingewisseld', { cadeau: c.id, tot: tot.toISOString(), stopte_proef: !!(ab && ab.mollie_abonnement) });
   });
   return { cadeau: { tot: tot.toISOString(), kinderen: CADEAU.kinderen } };
+}
+
+// ---------- maandcode (Sander 23-12-2026) ----------
+// Eén code voor veel gezinnen: een nieuw account krijgt een maand Compleet op Niveau, zonder iDEAL en zonder incasso.
+// Elk account kan maar één maandcode gebruiken; een account dat al een abonnement of gratis toegang had, kan het niet.
+async function beheerMaandcodes(deps, wie) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const rijen = await q('select code, omschrijving, dagen, max, gebruikt, tot, actief from prive.maandcodes order by aangemaakt desc limit 200');
+  return { maandcodes: rijen.map(r => ({ code: r.code, omschrijving: r.omschrijving, dagen: r.dagen, max: r.max, gebruikt: r.gebruikt, tot: new Date(r.tot).toISOString(), actief: r.actief })) };
+}
+async function beheerMaandcode(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  await rem(q, 'maandcode:' + wie.id, 30, 60);
+  const code = normaliseerActie(d.code);
+  if (code.length < 4) throw new Fout('Een maandcode heeft 4 tot 16 letters of cijfers.');
+  const bestaand = (await q('select code from prive.maandcodes where code = $1', [code]))[0];
+  if (bestaand && d.max == null) {
+    await q('update prive.maandcodes set actief = $2 where code = $1', [code, d.actief !== false]);
+    await log(q, null, 'beheer_maandcode', { door: wie.id, code, actief: d.actief !== false });
+    return beheerMaandcodes(deps, wie);
+  }
+  if (bestaand) throw new Fout('Deze maandcode bestaat al.');
+  const omschrijving = String(d.omschrijving || '').trim().slice(0, 40);
+  if (/[<>"&]/.test(omschrijving)) throw new Fout('Gebruik in de omschrijving geen < > " of &.');
+  const max = Math.floor(Number(d.max)), dagen = Math.floor(Number(d.dagen || 30));
+  if (!(max >= 1 && max <= 5000)) throw new Fout('Kies hoe vaak de code te gebruiken is: 1 tot 5000 keer.');
+  if (!(dagen >= 1 && dagen <= 92)) throw new Fout('Kies 1 tot 92 gratis dagen.');
+  const tot = new Date(String(d.tot || '') + 'T22:59:59Z');
+  if (isNaN(+tot) || +tot <= +deps.nu()) throw new Fout('Kies tot wanneer de code in te wisselen is: een datum in de toekomst.');
+  await q('insert into prive.maandcodes(code, omschrijving, dagen, max, tot) values ($1,$2,$3,$4,$5)', [code, omschrijving, dagen, max, tot.toISOString()]);
+  await log(q, null, 'beheer_maandcode', { door: wie.id, code, nieuw: true, max, dagen });
+  return beheerMaandcodes(deps, wie);
+}
+async function maandcodeInwisselen(deps, req, wie, d) {
+  const q = deps.db.q, nu = deps.nu();
+  if (d.akkoord !== VOORWAARDEN_VERSIE) throw new Fout('Ga eerst akkoord met de voorwaarden.');
+  await remVol(q, 'inwissel:' + ip(req), 10, 60);
+  await remVol(q, 'inwissel:' + wie.id, 10, 60);
+  const fout = async tekst => { await noteer(q, 'inwissel:' + ip(req)); await noteer(q, 'inwissel:' + wie.id); throw new Fout(tekst, 403); };
+  const code = normaliseerActie(d.code);
+  const m = code.length >= 4 ? (await q('select * from prive.maandcodes where code = $1', [code]))[0] : null;
+  if (!m || !m.actief) return fout('Deze code kennen we niet. Kijk of u hem goed heeft overgetypt.');
+  if (+new Date(m.tot) <= +nu) throw new Fout('Deze code is verlopen.', 409);
+  if ((await q('select 1 from prive.maandcode_gebruik where ouder_id = $1', [wie.id])).length) throw new Fout('Uw account heeft al een gratis maand gehad.', 409);
+  const ab = await abonnementVan(q, wie.id);
+  if (ab) throw new Fout('De gratis maand is voor een nieuw account. Uw account heeft al een abonnement of gratis toegang gehad.', 409);
+  const tot = plusDagen(nu, m.dagen);
+  await deps.db.tx(async q => {
+    const gezet = await q('update prive.maandcodes set gebruikt = gebruikt + 1 where code = $1 and gebruikt < max returning code', [code]);
+    if (!gezet.length) throw new Fout('Deze code is al zo vaak gebruikt als de bedoeling was.', 409);
+    await q('insert into prive.maandcode_gebruik(ouder_id, code, op) values ($1, $2, $3)', [wie.id, code, nu.toISOString()]);
+    await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'compleet', 'maand', 'actief', $2, '{}')", [wie.id, tot.toISOString()]);
+    await q('update public.ouders set proef_gebruikt = true, voorwaarden_versie = $2, voorwaarden_akkoord = now() where id = $1', [wie.id, VOORWAARDEN_VERSIE]);
+    await log(q, wie.id, 'maandcode_ingewisseld', { code, tot: tot.toISOString() });
+  });
+  return { maand: { tot: tot.toISOString(), dagen: m.dagen } };
 }
 
 async function koppelcode(deps, wie, d) {

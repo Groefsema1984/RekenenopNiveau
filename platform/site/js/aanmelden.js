@@ -120,6 +120,27 @@
       } catch (err) { knop.disabled = false; knop.textContent = 'Cadeau inwisselen'; melding(err.message, true, 9000); }
     };
   }
+  // een maand gratis met een maandcode (account.html?aanmelden=1&maand=CODE): account maken met één kind, geen betaling
+  if (new URLSearchParams(location.search).has('maand')) {
+    toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapMaand');
+    $('#mdGroep').innerHTML = opties;
+    $('#mdCode').value = (new URLSearchParams(location.search).get('maand') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+    $('#mdKnop').onclick = async e => {
+      const code = $('#mdCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (code.length < 4 || code.length > 16) return toonFout(veldFout($('#mdCode'), 'Vul de code in die u heeft gekregen.'));
+      const k = { bijnaam: $('#mdBijnaam').value.trim(), groep: $('#mdGroep').value };
+      if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) return toonFout(veldFout($('#mdBijnaam'), k.bijnaam ? 'Een bijnaam is hooguit 20 tekens, zonder tekens als < en >.' : 'Vul een bijnaam in, bijvoorbeeld Vos.'));
+      if (!GROEPEN.includes(k.groep)) return toonFout(veldFout($('#mdGroep'), 'Kies de groep of klas.'));
+      if (!$('#mdAkkoord').checked) return toonFout(veldFout($('#mdAkkoord'), 'Zet hier een vinkje om verder te gaan.'));
+      const knop = e.target; knop.disabled = true; knop.textContent = 'Even geduld…';
+      try {
+        const st = await accountEnKinderen([k]);
+        await functie('ouder', { actie: 'maandcode_inwisselen', code, akkoord: st.voorwaarden });
+        // net als na iDEAL: eerst de accountcode laten bewaren, dan koppelen
+        location.href = 'account.html?betaling=terug';
+      } catch (err) { knop.disabled = false; knop.textContent = 'Start de gratis maand'; melding(err.message, true, 9000); }
+    };
+  }
   // stap 1 → 2
   $('#naarUitleg').onclick = () => {
     let l; try { l = kinderen(); } catch (e) { return toonFout(e); }

@@ -346,6 +346,12 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(abTekst.includes('Gratis account') && abTekst.includes('geen einddatum') && !abTekst.includes('€') && !abTekst.includes('opzeggen'), 'gratis account: geen bedragen, wijzigen of opzeggen');
   await page.click('#kindNieuwKnop');
   ok(await page.isHidden('#kPrijs'), 'gratis account: kind toevoegen zonder prijsmelding');
+  // gratis periode voorbij (bv. vriendenmaand): geen "alles staat open" meer, wel de keuze voor een abonnement
+  st.abonnement = { ...st.abonnement, betaald_tot: '2026-01-01T00:00:00Z' }; st.toegang = { ok: false, status: 'actief' };
+  await page.reload(); await page.waitForSelector('#abonnement .status.uit');
+  { const t = await page.textContent('#abonnement');
+    ok(t.includes('gratis periode is voorbij') && !t.includes('Alle apps staan open') && await page.isVisible('#startKnop'), 'gratis periode voorbij: melding en keuze voor een abonnement');
+    if (FOTO) await page.locator('#abonnement').screenshot({ path: `${FOTO}/gratis-voorbij.png` }); }
   // ---------- terug van iDEAL in een andere browser (bank-app → Safari): nog niet ingelogd, uitleg om in te loggen ----------
   { const p3 = await browser.newPage({ viewport: { width: 390, height: 900 }, deviceScaleFactor: FOTO ? 2 : 1 });
     p3.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina (andere browser): ' + e.message); });
