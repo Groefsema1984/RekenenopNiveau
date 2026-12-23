@@ -202,7 +202,7 @@
    "bijgewerkt": "2026-12-22T16:16"
   },
   "g3-geld": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-23T10:36"
   },
@@ -303,7 +303,7 @@
    "bijgewerkt": "2026-12-23T08:48"
   },
   "n5-stroomkring": {
-   "status": "qa_ok",
+   "status": "keuring",
    "bijgewerkt": "2026-12-23T10:39",
    "notitie": ""
   },
@@ -328,7 +328,7 @@
    "bijgewerkt": "2026-12-22T16:49"
   },
   "gs3-vroeger-nu": {
-   "status": "taal",
+   "status": "keuring",
    "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ \"paard en wagen.\"",
    "bijgewerkt": "2026-12-23T11:11"
   },
@@ -429,7 +429,7 @@
    "bijgewerkt": "2026-12-23T09:09"
   },
   "e6-to-be": {
-   "status": "taal",
+   "status": "keuring",
    "notitie": "6 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"my\"; MORFOLOGIK_RULE_NL_NL \"friend\"",
    "bijgewerkt": "2026-12-23T11:11"
   },
@@ -449,7 +449,7 @@
    "bijgewerkt": "2026-12-22T12:11"
   },
   "gs5-tien-tijdvakken": {
-   "status": "taal",
+   "status": "keuring",
    "bijgewerkt": "2026-12-23T11:11",
    "notitie": "1 taalmeldingen: DT_CORRECTIES \"verdeeld\""
   },
@@ -469,7 +469,7 @@
    "bijgewerkt": "2026-12-22T15:22"
   },
   "gs7-pruiken-revoluties": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
    "bijgewerkt": "2026-12-23T10:55"
   },
@@ -483,7 +483,7 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs7-oorzaak-gevolg": {
-   "status": "taal",
+   "status": "keuring",
    "bijgewerkt": "2026-12-23T11:11",
    "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\""
   },
@@ -498,7 +498,7 @@
    "notitie": ""
   },
   "v7-dode-hoek": {
-   "status": "qa_ok",
+   "status": "keuring",
    "bijgewerkt": "2026-12-23T11:01",
    "notitie": ""
   },
@@ -512,17 +512,17 @@
    "status": "todo"
   },
   "g7-komma-vergelijken": {
-   "status": "qa_ok",
+   "status": "keuring",
    "bijgewerkt": "2026-12-23T11:04",
    "notitie": ""
   },
   "g7-procent-anker": {
-   "status": "qa_ok",
+   "status": "keuring",
    "bijgewerkt": "2026-12-23T11:07",
    "notitie": ""
   },
   "g8-procent-duurder": {
-   "status": "taal",
+   "status": "keuring",
    "bijgewerkt": "2026-12-23T11:11",
    "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"pizzaprijs\""
   },
