@@ -19,9 +19,10 @@ const s = await roep({ actie: 'school_maken', naam: 'Kindcentrum De Kerkuil', ap
 const inr = await roep({ actie: 'school_inrichten', school: s.school.id, klassen: [{ naam: 'Groep 5A', groep: 'groep 5' }, { naam: 'Groep 6B', groep: 'groep 6' }], leerlingen: 3 }, 'beheer');
 ok(inr.ok, 'school ingericht met 2 groepen');
 
+// bypassCSP: de nep-server draait op een eigen poort, die de CSP van de app (terecht) niet kent
 const browser = await chromium.launch();
 try {
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext({ bypassCSP: true });
   await ctx.route(/pgdnappzbdlukhtjpkhk\.supabase\.co\/functions\/v1\/school/, async route => {
     const r = route.request();
     const res = await F(new Request(r.url(), { method: r.method(), headers: Object.assign({}, r.headers(), { origin: 'http://127.0.0.1:8765', 'x-forwarded-for': '10.0.0.5' }), body: r.method() === 'POST' ? r.postData() : undefined }));

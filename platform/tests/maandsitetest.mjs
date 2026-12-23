@@ -1,0 +1,69 @@
+// Browsertest van de maandcode (een maand gratis, Sander 23-12): aanmelden met de link uit het beheer, met een nagebootste Supabase.
+// Nodig: python3 -m http.server 8766 --directory platform/site. Met FOTO=<map> maakt hij ook schermafbeeldingen.
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+let fouten = 0, goed = 0;
+const ok = (v, t) => { if (v) { goed++; console.log('✓ ' + t); } else { fouten++; console.log('✗ ' + t); } };
+const FOTO = process.env.FOTO, SB = 'https://test.supabase.co', CODE = 'OPN-K7QX-M4TB-9WHC';
+const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: '', aud: 'authenticated', role: 'authenticated' };
+const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456-789A' };
+const st = { acties: [], kinderen: [], cadeau: null, betaald: false, maand: null };
+const prijzen = { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { compleet: { maand: '7.95', jaar: '49.00' }, rekenen: { maand: '3.95', jaar: '29.00' } }, extra: {}, korting: [0, 0.2, 0.3, 0.4], aankopen: {} };
+const status = () => ({ ok: true, abonnement: st.maand ? { pakket: 'compleet', extra: [], plan: 'maand', status: 'actief', betaald_tot: st.maand.tot, bedrag: null } : null, toegang: { ok: !!st.maand, tot: st.maand && +new Date(st.maand.tot) },
+  proefMogelijk: !st.maand, gratis: !!st.maand, maandcode: !!st.maand, cadeau: null, cadeauGeweest: false, kinderen: st.kinderen.length, prijzen, aankopen: [], voorwaarden: '2026-12-11-cadeau' });
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 420, height: 900 }, deviceScaleFactor: FOTO ? 2 : 1 });
+const page = await ctx.newPage();
+page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
+page.on('console', m => { if (m.type() === 'error' && /Content Security Policy/.test(m.text())) { fouten++; console.log('✗ CSP: ' + m.text()); } });
+page.on('dialog', d => d.accept());
+await page.route('https://www.mollie.com/**', r => r.fulfill({ contentType: 'text/html', body: 'Mollie' }));
+await page.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{},toon:['rekenen','taal','topo','engels','lezen','compleet']};` }));
+await page.route(SB + '/**', async r => {
+  const u = new URL(r.request().url()), body = r.request().postData();
+  const json = (b, s = 200) => r.fulfill({ status: s, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(b) });
+  const sessie = () => json({ access_token: 'h.' + Buffer.from(JSON.stringify({ sub: gebruiker.id, exp: 9999999999 })).toString('base64url') + '.s', token_type: 'bearer', expires_in: 3600, expires_at: 9999999999, refresh_token: 'r', user: gebruiker });
+  if (u.pathname === '/auth/v1/token') { const b = JSON.parse(body); gebruiker.email = b.email; return sessie(); }
+  if (u.pathname === '/auth/v1/logout') return r.fulfill({ status: 204 });
+  if (u.pathname === '/functions/v1/ouder') {
+    const d = JSON.parse(body); st.acties.push(d.actie);
+    if (d.actie === 'cadeau_kopen') { st.koop = d; st.zonderInlog = !r.request().headers().authorization; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/cadeau', geheim: 'gz_' + 'a'.repeat(43) }); }
+    if (d.actie === 'cadeau_herroepen') { st.herroepen = true; return json({ ok: true, status: 'herroepen', terugbetaald: '49.00' }); }
+    if (d.actie === 'cadeau_ophalen') return json(st.herroepen ? { ok: true, status: 'herroepen', bedrag: '49.00', herroepen: { op: '2026-12-14T06:00:00Z', terugbetaald: '49.00' } } : st.betaald ? { ok: true, status: 'betaald', bedrag: '49.00', code: CODE, geldigTot: '2027-12-11T05:00:00Z', ingewisseld: false, herroepenTot: '2026-12-25T05:00:00Z' } : { ok: true, status: 'open' });
+    if (d.actie === 'account_maken') return json(Object.assign({ ok: true }, CODES));
+    if (d.actie === 'kind_toevoegen') { st.kinderen.push({ id: 'k0', bijnaam: d.bijnaam, groep: d.groep, aangemaakt: new Date().toISOString() }); return json({ ok: true }); }
+    if (d.actie === 'maandcode_inwisselen') { st.inwissel = d; st.maand = { tot: '2027-01-22T06:00:00Z', dagen: 30 }; return json({ ok: true, maand: st.maand }); }
+    if (d.actie === 'cadeau_inwisselen') { st.inwissel = d; st.cadeau = { tot: '2027-12-11T05:00:00Z', kinderen: 1 }; return json({ ok: true, cadeau: st.cadeau }); }
+    if (d.actie === 'status') return json(status());
+    if (d.actie === 'weekoverzicht') return json({ ok: true, kinderen: [] });
+    if (d.actie === 'koppellinks') return json({ ok: true, verloopt: Date.now() + 6048e5, kinderen: [] });
+    return json({ ok: false, fout: 'onbekend' }, 400);
+  }
+  if (u.pathname === '/rest/v1/kinderen') return json(st.kinderen);
+  if (u.pathname === '/rest/v1/voortgang' || u.pathname === '/rest/v1/apparaten') return json([]);
+  return json({ message: 'niet nagebootst' }, 404);
+});
+const foto = async (naam, sel) => { if (FOTO) await (sel ? page.locator(sel) : page).screenshot({ path: `${FOTO}/${naam}.png`, ...(sel ? {} : { fullPage: true }) }); };
+try {
+  await page.goto('http://127.0.0.1:8766/account.html?aanmelden=1&maand=vrienden');
+  ok(await page.isVisible('#stapMaand') && await page.isHidden('#kiesStap') && (await page.inputValue('#mdCode')) === 'VRIENDEN', 'maandlink: stap "een maand gratis" met de code al ingevuld');
+  const uitleg = await page.textContent('#stapMaand');
+  ok(uitleg.includes('nooit iets afgeschreven') && uitleg.includes('stopt het vanzelf') && !/€/.test(uitleg), 'maandstap: geen bedrag, niets afgeschreven, stopt vanzelf');
+  await page.fill('#mdBijnaam', 'Vos'); await page.selectOption('#mdGroep', 'groep 5');
+  await foto('maand-1-aanmelden');
+  await page.click('#mdKnop');
+  ok(!st.inwissel && await page.isVisible('.veldmelding'), 'zonder vinkje: melding bij het vinkje');
+  await page.check('#mdAkkoord'); await page.click('#mdKnop');
+  await page.waitForSelector('#codesKaart:not(.verborgen)', { timeout: 10000 });
+  ok(st.inwissel && st.inwissel.code === 'VRIENDEN' && st.inwissel.akkoord && st.kinderen.length === 1, 'maandcode: account gemaakt, kind toegevoegd, code ingewisseld');
+  ok(!st.acties.includes('start') && !st.acties.includes('kopen'), 'maandcode: geen betaling');
+  await page.check('#cBewaard'); await page.click('#cVerder');
+  await page.waitForSelector('#abonnement .status');
+  const ab = (await page.textContent('#abonnement')).replace(/\s+/g, ' ');
+  ok(ab.includes('Gratis maand') && ab.includes('22 januari 2027') && ab.includes('nooit iets afgeschreven') && !/€/.test(ab), 'portaal: gratis maand tot en met 22 januari 2027, geen bedrag');
+  await foto('maand-2-portaal', '#abonnement');
+} catch (e) { fouten++; console.log('✗ ' + e.message); }
+await browser.close();
+console.log(`\nMaandcode op de site: ${goed} goed, ${fouten} fout.`);
+process.exit(fouten ? 1 : 0);

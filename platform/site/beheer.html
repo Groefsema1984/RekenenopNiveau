@@ -48,6 +48,15 @@
       <form id="fDemo" class="rij"><input type="text" id="dOmschrijving" maxlength="40" placeholder="Omschrijving, bv. school A (mag leeg)" aria-label="Omschrijving (mag leeg)"><button class="knop klein" type="submit">Democode maken</button></form>
       <p id="dUit" class="code verborgen"></p>
       <div class="tabel"><table id="democodes"></table></div></div>
+    <div class="kaart"><h2>Maandcode: een maand gratis</h2>
+      <p class="klein zacht">Eén code voor veel gezinnen, bijvoorbeeld vrienden of de ouders van een school. Wie de code invult, krijgt een nieuw account met een maand Compleet op Niveau: alle vakken, alle kinderen. Geen iDEAL en geen incasso; na de maand stopt het vanzelf. Elk account kan maar één maandcode gebruiken. Deel de link uit de tabel.</p>
+      <form id="fMaand" class="rij"><input type="text" id="mCode" maxlength="16" placeholder="Code, bv. VRIENDEN" aria-label="Code (4 tot 16 letters of cijfers)" required>
+        <input type="text" id="mOmschrijving" maxlength="40" placeholder="Omschrijving (mag leeg)" aria-label="Omschrijving (mag leeg)">
+        <label>Hoe vaak <input type="number" id="mMax" min="1" max="5000" value="25" required></label>
+        <label>Dagen gratis <input type="number" id="mDagen" min="1" max="92" value="30" required></label>
+        <label>In te wisselen tot en met <input type="date" id="mTot" required></label>
+        <button class="knop klein" type="submit">Maandcode maken</button></form>
+      <div class="tabel"><table id="maandcodes"></table></div></div>
     <div class="kaart"><h2>Bezoekers op op-niveau.nl</h2>
       <p class="klein zacht">Anoniem geteld: geen cookie, geen IP-adres, geen browsergegevens. Per dag alleen hoeveel keer een pagina is geopend en waar de bezoeker vandaan kwam (een kanaal uit de link, of alleen de naam van de vorige site).</p>
       <form id="fStat" class="rij"><label>Periode <select id="statDagen"><option value="7">7 dagen</option><option value="30" selected>30 dagen</option><option value="90">90 dagen</option></select></label><button class="knop klein" type="submit">Bekijken</button></form>
@@ -55,6 +64,16 @@
       <div class="tabel"><table id="statDag"></table></div>
       <div class="tabel"><table id="statBron"></table></div>
       <div class="tabel"><table id="statPad"></table></div></div>
+    <div class="kaart"><h2>Pabo op Niveau: vragen en ijking</h2>
+      <p class="klein zacht">Anoniem geteld: per vraag alleen hoe vaak hij goed en fout is beantwoord, en bij de ijking alleen toets, score in stappen van 5% (gemiddelde van de laatste proefexamens, hooguit twee) en geslaagd of niet. De ijking is pas te zien vanaf 200 uitslagen per toets, en alleen voor scores met minstens 10 uitslagen. De moeilijkste vragen (minstens 20 antwoorden) staan bovenaan.</p>
+      <div class="tabel"><table id="paboTotaal"></table></div>
+      <div class="tabel"><table id="paboIjking"></table></div>
+      <div class="tabel"><table id="paboVragen"></table></div></div>
+    <div class="kaart"><h2>Pabo op Niveau: groepen voor opleidingen</h2>
+      <p class="klein zacht">Per groep een groepscode (voor de studenten, op hun dashboard) en een docentcode (voor het overzicht op op-niveau.nl/pabo/opleidingen/overzicht/). De codes zijn maar één keer te zien. Het overzicht toont per toets alleen hoeveel studenten de laatste 14 dagen oefenden, afgerond op tientallen, pas vanaf 20 studenten, en wordt hooguit één keer per week opnieuw berekend. Een student telt pas na 7 dagen mee. Spreek met de opleiding af dat zij geen nepdeelnemers toevoegen (zie de voorwaarden). Uitzetten wist meteen alle standen van die groep; de groep zelf gaat na een jaar weg.</p>
+      <form id="fPaboGroep" class="rij"><input type="text" id="pgOpleiding" maxlength="80" placeholder="Opleiding, bv. Pabo HvA" required aria-label="Opleiding"><input type="text" id="pgNaam" maxlength="60" placeholder="Groep, bv. Voltijd 1A" required aria-label="Naam van de groep"><button class="knop klein" type="submit">Groep maken</button></form>
+      <p id="pgUit" class="code verborgen"></p>
+      <div class="tabel"><table id="paboGroepen"></table></div></div>
     <div class="kaart"><h2>Scholen</h2><div class="tabel"><table id="scholen"></table></div>
       <form id="fSchool" class="mt"><div class="rij"><input type="text" id="sNaam" maxlength="80" placeholder="Naam van de school" required aria-label="Naam van de school">
         <input type="text" id="sPrefix" maxlength="2" placeholder="Letters, bv. KU" aria-label="Twee schoolletters voor de kaartjes" class="smalgetal">

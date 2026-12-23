@@ -28,7 +28,7 @@ L({id:'X5.tegels',niv:5,dom:'M',sub:'oppervlak',naam:'Contextopgave: tegels voor
 L({id:'X5.skeelers',niv:5,dom:'V',sub:'procent',naam:'Contextopgave: skeelers in de uitverkoop',ctx:true,
   uitleg:'Reken eerst uit hoeveel euro de korting is. Haal dat bedrag van de oude prijs af.',
   gen(r){ const p=r.pick([40,60,80,120,140,160]),k=r.pick([10,20,25,50]); return {p,k} },
-  vraag:v=>`${kaart95('🛼 Uitverkoop',[`Skeelers kosten <b>${eur(v.p)}</b>.`,`Deze week krijg je <b>${v.k}% korting</b>.`])}Hoeveel euro betaal je nu?`,
+  vraag:v=>`${kaart95('🏷️ Uitverkoop',[`Skeelers kosten <b>${eur(v.p)}</b>.`,`Deze week krijg je <b>${v.k}% korting</b>.`])}Hoeveel euro betaal je nu?`,
   antw:v=>v.p*(100-v.k)/100, eenheid:'€',
   stappen:v=>[st(`${v.k}% van ${eur(v.p)} = ${eur(v.p*v.k/100)}`,v.p*v.k/100,'€'),st(`Je betaalt ${eur(v.p)} − ${eur(v.p*v.k/100)} = ${eur(v.p*(100-v.k)/100)}`,v.p*(100-v.k)/100)],
   fouten:v=>[[v.p*v.k/100,'Dat is de korting. De vraag is wat je nog betaalt.'],[v.p-v.k,`Je haalde ${v.k} euro af. Het is ${v.k} procent.`],[v.p+v.p*v.k/100,'Bij korting wordt het goedkoper, niet duurder.']],
