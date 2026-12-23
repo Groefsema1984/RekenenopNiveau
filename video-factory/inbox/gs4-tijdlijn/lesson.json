@@ -41,6 +41,7 @@
    "id": 5,
    "layout": "vergelijk",
    "stem": "Zet gebeurtenissen niet achterstevoren. Vroeger staat links. Later staat rechts.",
+   "kop": "Let goed op",
    "links": {
     "kop": "Fout",
     "tekst": "Naar school  —→  Geboren",
@@ -56,7 +57,7 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Noor leert fietsen. Dat gebeurde na school. Waar zet je dat? Helemaal rechts! Fietsen gebeurde als laatste.",
+   "stem": "Noor leert fietsen. Dat gebeurde later dan naar school gaan. Waar zet je dat? Helemaal rechts! Fietsen gebeurde als laatste.",
    "kop": "Noor leert fietsen",
    "tekst": "Geboren  —→  Naar school  —→  Fietsen",
    "sfeer": "licht"
@@ -64,21 +65,22 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Waar komt kruipen? Puntje puntje puntje, lopen, fietsen. Denk even na.",
-   "vraag": "Waar komt kruipen? ... —→ Lopen —→ Fietsen",
+   "stem": "Kruipen, lopen, fietsen. Wat deed Noor als eerste? Waar zet je dat op de tijdlijn? Denk even na.",
+   "kop": "Waar op de tijdlijn?",
+   "vraag": "Kruipen deed Noor het eerst. Waar zet je dat?",
    "opties": [
     "Helemaal links",
     "In het midden",
     "Helemaal rechts"
    ],
    "antwoord": "Helemaal links",
-   "antwoord_stem": "Helemaal links! Kruipen gebeurde als eerste. Wat eerst gebeurt, staat links.",
+   "antwoord_stem": "Helemaal links! Kruipen gebeurde als eerste. Wat eerst gebeurt, staat links op de tijdlijn.",
    "sfeer": "licht"
   },
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Goed gedaan! Onthoud deze drie dingen goed. Een tijdlijn zet dingen op volgorde. Links staat wat eerst gebeurde. Rechts staat wat laatst gebeurde.",
+   "stem": "Onthoud deze drie dingen goed. Een tijdlijn zet dingen op volgorde. Links staat wat eerst gebeurde. Rechts staat wat laatst gebeurde.",
    "kop": "Dit weet je nu",
    "punten": [
     "Een tijdlijn zet dingen op volgorde",

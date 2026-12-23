@@ -1,0 +1,118 @@
+{
+ "slug": "g7-procent-anker",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Procenten handig uitrekenen",
+ "leerdoel": "Handige percentages omrekenen naar bekende breuken en delen door de noemer.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je procenten handig uitrekenen. Sommige percentages zijn een makkelijke breuk.",
+   "kop": "Procenten handig uitrekenen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de cirkel. Vijftig procent is precies de helft. Je deelt door twee.",
+   "kop": "50% is de helft",
+   "tekst": "50% = 1/2. Deel het getal door 2.",
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 2,
+    "vorm": "cirkel"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk nu naar deze breuk. Vijfentwintig procent is een kwart. Je deelt door vier.",
+   "kop": "25% is een kwart",
+   "tekst": "25% = 1/4. Deel het getal door 4.",
+   "component": {
+    "type": "breuk",
+    "teller": 1,
+    "noemer": 4,
+    "vorm": "cirkel"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Ook andere percentages zijn handige breuken. Twintig procent is een vijfde: delen door vijf. Tien procent is een tiende: delen door tien.",
+   "kop": "Vaste ankergetallen",
+   "punten": [
+    "20% = 1/5 (deel door 5)",
+    "10% = 1/10 (deel door 10)"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Hier zie je een voorbeeld. We berekenen vijfentwintig procent van zestig. Vijfentwintig procent is een vierde deel. Zestig gedeeld door vier is vijftien.",
+   "kop": "Voorbeeld: 25% van 60",
+   "punten": [
+    "25% is gelijk aan 1/4",
+    "60 : 4 = 15",
+    "Het antwoord is 15"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "25% van 60",
+     "1/4 deel van 60",
+     "60 : 4 = 15"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is delen door het percentage zelf. Deel bij twintig procent dus nooit door twintig. Twintig procent is een vijfde, dus je deelt door vijf.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Delen door 20",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Delen door 5 (want 20% = 1/5)",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel is twintig procent van vijfenveertig? Denk even na.",
+   "vraag": "Hoeveel is 20% van 45?",
+   "opties": [
+    "9",
+    "5",
+    "25"
+   ],
+   "antwoord": "9",
+   "antwoord_stem": "Negen! Twintig procent is een vijfde. Vijfenveertig gedeeld door vijf is negen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Koppel percentages steeds aan vaste breuken. Vijftig procent is delen door twee, en vijfentwintig procent is delen door vier. Twintig procent is delen door vijf, en tien procent is delen door tien.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Koppel percentages aan vaste breuken",
+    "50% = : 2 en 25% = : 4",
+    "20% = : 5 en 10% = : 10"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "slug": "gs7-oorzaak-gevolg",
+ "vak": "geschiedenis",
+ "groep": 7,
+ "titel": "Oorzaak en gevolg",
+ "leerdoel": "Je leert het verschil tussen oorzaak en gevolg en herkent signaalwoorden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je denken in oorzaak en gevolg. In de geschiedenis zijn gebeurtenissen met elkaar verbonden.",
+   "kop": "Oorzaak en gevolg",
+   "tekst": "Verbanden in de geschiedenis begrijpen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Wat betekenen deze begrippen precies? Een oorzaak is waardoor iets gebeurt. Een gevolg is wat er daarna door gebeurt.",
+   "kop": "Wat betekent het?",
+   "tekst": "Oorzaak: waardoor iets gebeurt. Gevolg: wat er daarna door gebeurt.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk bij tijdvak tien. We gaan naar negentienhonderddrieënvijftig. Toen braken de dijken door een zware storm en hoog water. Dat is de oorzaak.",
+   "kop": "Watersnoodramp 1953",
+   "tekst": "In 1953 braken de dijken door storm en hoog water.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 10,
+    "label": "Tijdvak 10: 1950-heden"
+   },
+   "sfeer": "donker"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de keten. Bovenaan zie je de storm en het hoge water. Onderaan zie je het gevolg. Er kwamen Deltawerken om het land beter te beschermen.",
+   "kop": "Van oorzaak naar gevolg",
+   "tekst": "De Deltawerken werden gebouwd na de overstroming.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Storm en hoog water",
+     "Bouw van Deltawerken"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "stappen",
+   "stem": "Signaalwoorden helpen je om het verband te zien. Let goed op woorden zoals door, daardoor, omdat en waardoor.",
+   "kop": "Signaalwoorden",
+   "punten": [
+    "door",
+    "daardoor",
+    "omdat",
+    "waardoor"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Let op! Iets wat eerder gebeurde, is niet altijd de oorzaak. En vaak zijn er meer oorzaken tegelijk.",
+   "kop": "Goed opletten",
+   "tekst": "Eerder gebeurd betekent niet altijd een oorzaak. Vaak zijn er meer oorzaken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Verwar de volgorde nooit. Eerst gebeurt de oorzaak. Pas daarna volgt het gevolg van die gebeurtenis.",
+   "kop": "Juiste volgorde",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De Deltawerken veroorzaakten de watersnoodramp.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De ramp leidde tot de bouw van de Deltawerken.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Er kwamen stoommachines. Daardoor konden fabrieken veel meer maken. Wat is hier het gevolg? Denk even na.",
+   "vraag": "Er kwamen stoommachines. Daardoor maakten fabrieken meer. Gevolg?",
+   "opties": [
+    "Fabrieken konden veel meer maken",
+    "Er kwamen stoommachines",
+    "Er kwamen minder fabrieken"
+   ],
+   "antwoord": "Fabrieken konden veel meer maken",
+   "antwoord_stem": "Fabrieken konden veel meer maken! De stoommachine was de oorzaak.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Een oorzaak is waardoor iets gebeurt. Een gevolg is wat er daarna door gebeurt. Signaalwoorden helpen het verband te vinden.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een oorzaak is waardoor iets gebeurt",
+    "Een gevolg is wat er daarna door gebeurt",
+    "Signaalwoorden helpen het verband te vinden"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

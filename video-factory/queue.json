@@ -72,9 +72,9 @@
    "bijgewerkt": "2026-12-22T08:32"
   },
   "g6-cijferen-plus": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 23-12",
-   "bijgewerkt": "2026-12-22T21:04"
+   "status": "taal",
+   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zeshonderddrieënveertig\"",
+   "bijgewerkt": "2026-12-23T11:11"
   },
   "g6-keer-splitsen": {
    "status": "approved",
@@ -202,9 +202,9 @@
    "bijgewerkt": "2026-12-22T16:16"
   },
   "g3-geld": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 23-12",
-   "bijgewerkt": "2026-12-22T21:06"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-23T10:36"
   },
   "g4-tafel-van-5": {
    "status": "approved",
@@ -303,9 +303,9 @@
    "bijgewerkt": "2026-12-23T08:48"
   },
   "n5-stroomkring": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-22T18:31",
-   "notitie": "keuring 16 niet groen 22-12 run6"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T10:39",
+   "notitie": ""
   },
   "n6-voedselketen": {
    "status": "approved",
@@ -313,9 +313,9 @@
    "notitie": ""
   },
   "n7-dag-nacht": {
-   "status": "todo",
-   "bijgewerkt": "2026-12-22T21:14",
-   "notitie": "keuring 16 niet groen 23-12"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T11:11",
+   "notitie": "1 taalmeldingen: HET_FIETS \"het ochtend\""
   },
   "n7-hart": {
    "status": "approved",
@@ -328,14 +328,14 @@
    "bijgewerkt": "2026-12-22T16:49"
   },
   "gs3-vroeger-nu": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:39"
+   "status": "taal",
+   "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ \"paard en wagen.\"",
+   "bijgewerkt": "2026-12-23T11:11"
   },
   "gs4-tijdlijn": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 23-12",
-   "bijgewerkt": "2026-12-23T03:56"
+   "status": "taal",
+   "notitie": "1 taalmeldingen: STAM_DING \"zet dingen\"",
+   "bijgewerkt": "2026-12-23T11:11"
   },
   "gs5-eeuwen": {
    "status": "approved",
@@ -429,9 +429,9 @@
    "bijgewerkt": "2026-12-23T09:09"
   },
   "e6-to-be": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 23-12",
-   "bijgewerkt": "2026-12-23T03:56"
+   "status": "taal",
+   "notitie": "6 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"my\"; MORFOLOGIK_RULE_NL_NL \"friend\"",
+   "bijgewerkt": "2026-12-23T11:11"
   },
   "e7-he-plays": {
    "status": "keuring",
@@ -449,7 +449,9 @@
    "bijgewerkt": "2026-12-22T12:11"
   },
   "gs5-tien-tijdvakken": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T11:11",
+   "notitie": "1 taalmeldingen: DT_CORRECTIES \"verdeeld\""
   },
   "gs5-monniken-ridders": {
    "status": "approved",
@@ -467,9 +469,9 @@
    "bijgewerkt": "2026-12-22T15:22"
   },
   "gs7-pruiken-revoluties": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 23-12",
-   "bijgewerkt": "2026-12-22T21:30"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-23T10:55"
   },
   "gs8-televisie-computer": {
    "status": "keuring",
@@ -481,7 +483,9 @@
    "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
   },
   "gs7-oorzaak-gevolg": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T11:11",
+   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\""
   },
   "v3-oversteken": {
    "status": "keuring",
@@ -494,7 +498,9 @@
    "notitie": ""
   },
   "v7-dode-hoek": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T11:01",
+   "notitie": ""
   },
   "ty5-thuisrij": {
    "status": "todo"
@@ -506,13 +512,19 @@
    "status": "todo"
   },
   "g7-komma-vergelijken": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T11:04",
+   "notitie": ""
   },
   "g7-procent-anker": {
-   "status": "todo"
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-23T11:07",
+   "notitie": ""
   },
   "g8-procent-duurder": {
-   "status": "todo"
+   "status": "taal",
+   "bijgewerkt": "2026-12-23T11:11",
+   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"pizzaprijs\""
   },
   "g8-hoeken": {
    "status": "todo"

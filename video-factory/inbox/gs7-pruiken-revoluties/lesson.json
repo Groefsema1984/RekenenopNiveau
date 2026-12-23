@@ -3,7 +3,7 @@
  "vak": "geschiedenis",
  "groep": 7,
  "titel": "Pruiken en revoluties",
- "leerdoel": "Je leert over de tijd van pruiken en revoluties, de verlichting, slavernij en burgeropstanden.",
+ "leerdoel": "Je leert over de tijd van pruiken en revoluties, de Verlichting, plantages en burgeropstanden.",
  "scenes": [
   {
    "id": 1,
@@ -16,28 +16,28 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Kijk naar de tijdbalk. Hier zie je tijdvak zeven. Rijke mensen droegen in die tijd grote pruiken met wit poeder.",
+   "stem": "Kijk naar de tijdbalk. Hier zie je tijdvak zeven. Rijke mensen droegen in die tijd grote pruiken met poeder.",
    "kop": "Tijdvak 7",
-   "tekst": "1700 - 1800: tijd van pruiken en revoluties",
+   "tekst": "Tijd van pruiken en revoluties",
    "component": {
     "type": "tijdbalk",
     "actief": 7,
-    "label": "1700 - 1800"
+    "label": "1700-1800"
    },
    "sfeer": "licht"
   },
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "In deze eeuw begon de verlichting. Denkers vonden dat mensen hun eigen verstand moesten gebruiken.",
-   "kop": "De verlichting",
+   "stem": "In deze eeuw begon de Verlichting. Denkers van de Verlichting vonden dat je je eigen verstand moest gebruiken.",
+   "kop": "De Verlichting",
    "tekst": "Gebruik je eigen verstand en denk kritisch na.",
    "sfeer": "licht"
   },
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Er was ook veel onrecht. Op plantages in Suriname moesten tot slaaf gemaakte mensen zwaar werken. Zij hadden geen vrijheid.",
+   "stem": "Er was ook veel onrecht. Op plantages in Suriname moesten tot slaaf gemaakte mensen hard werken, zonder vrijheid.",
    "kop": "Onrecht en plantages",
    "tekst": "Tot slaaf gemaakte mensen werkten zonder vrijheid.",
    "sfeer": "donker"
@@ -53,11 +53,11 @@
   {
    "id": 6,
    "layout": "stappen",
-   "stem": "In de Republiek wilden burgers ook verandering. Een groep burgers noemde zichzelf de patriotten. Zij wilden meer invloed voor gewone burgers.",
+   "stem": "Ook in de Republiek ontstond verzet. Een groep burgers noemde zichzelf patriotten. Zij eisten veranderingen in het bestuur van het land.",
    "kop": "Onrust in de Republiek",
    "punten": [
-    "Burgers wilden zelf meebeslissen",
     "Patriotten kwamen in verzet",
+    "Kritiek op de stadhouder",
     "Minder macht voor regenten"
    ],
    "sfeer": "licht"
@@ -65,7 +65,7 @@
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Sommige mensen denken dat de Franse Revolutie in Nederland plaatsvond. Dat is een fout. Ze begon in Frankrijk en veranderde later ook Nederland.",
+   "stem": "Sommige mensen denken dat de Franse Revolutie in Nederland plaatsvond. Dat is een fout. Ze begon in Frankrijk en had ook gevolgen voor Nederland.",
    "links": {
     "kop": "Fout",
     "tekst": "Franse Revolutie was in Nederland",
@@ -81,26 +81,26 @@
   {
    "id": 8,
    "layout": "quiz",
-   "stem": "Nu jij! Ook in Amerika kwamen burgers in opstand tegen een koning. Hoe heet die opstand? Denk even na.",
-   "vraag": "Hoe heet de opstand van Amerikaanse kolonisten tegen de Britse koning?",
+   "stem": "Nu jij! Wat eisten de patriotten in de Republiek? Denk even na.",
+   "vraag": "Wat eisten de patriotten in de Republiek?",
    "opties": [
-    "De Amerikaanse Revolutie",
-    "De Industriële Revolutie",
-    "De Russische Revolutie"
+    "Meer invloed voor gewone burgers",
+    "Alle macht aan de koning",
+    "Herstel van de ridders"
    ],
-   "antwoord": "De Amerikaanse Revolutie",
-   "antwoord_stem": "De Amerikaanse Revolutie! Ook daar eisten burgers vrijheid en een eigen bestuur zonder koning.",
+   "antwoord": "Meer invloed voor gewone burgers",
+   "antwoord_stem": "Meer invloed voor gewone burgers! De patriotten wilden juist minder macht voor leiders. Ze wilden zelf meebeslissen.",
    "sfeer": "licht"
   },
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie punten goed. Verlichting: gebruik je eigen verstand. Tot slaaf gemaakten werkten zonder vrijheid. En burgers eisten meer inspraak in het bestuur.",
+   "stem": "Onthoud deze drie punten goed. De Verlichting: gebruik je eigen verstand. Tot slaaf gemaakten werkten zonder vrijheid. En burgers eisten meer invloed in het bestuur.",
    "kop": "Dit weet je nu",
    "punten": [
     "Verlichting: gebruik je eigen verstand",
     "Tot slaaf gemaakten werkten zonder vrijheid",
-    "Burgers eisten meer inspraak in het bestuur"
+    "Burgers eisten meer invloed in het bestuur"
    ],
    "sfeer": "licht"
   }

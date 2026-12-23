@@ -1,0 +1,112 @@
+{
+ "slug": "g7-komma-vergelijken",
+ "vak": "rekenen",
+ "groep": 7,
+ "titel": "Kommagetallen vergelijken",
+ "leerdoel": "Kommagetallen vergelijken door ze even lang te maken en positiewaarde te gebruiken.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je kommagetallen vergelijken. Soms lijkt een getal groter, maar is dat niet zo.",
+   "kop": "Kommagetallen vergelijken",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Welk getal is groter: nul komma vijf of nul komma vijfenveertig? Veel kinderen twijfelen hierover.",
+   "kop": "Welk getal is groter?",
+   "tekst": "0,5 of 0,45?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Maak de getallen eerst even lang. Zet een nul achter nul komma vijf. Dan krijg je nul komma vijftig. De waarde verandert niet.",
+   "kop": "Stap 1: Even lang maken",
+   "punten": [
+    "Zet een 0 achter 0,5",
+    "0,5 wordt 0,50",
+    "Nu hebben beide getallen 2 cijfers achter de komma"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar het positieschema. Vergelijk nu cijfer voor cijfer, van links naar rechts. Vijf tienden is meer dan vier tienden.",
+   "kop": "Positiewaarde bekijken",
+   "tekst": "Kijk van links naar rechts.",
+   "component": {
+    "type": "kolom",
+    "kolommen": [
+     "E",
+     ",",
+     "t",
+     "h"
+    ],
+    "rijen": [
+     "0,50",
+     "0,45"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Dus nul komma vijf is groter dan nul komma vijfenveertig. Denk maar aan geld: vijftig cent is meer dan vijfenveertig cent.",
+   "kop": "Denk aan geld",
+   "tekst": "€ 0,50 is meer dan € 0,45.",
+   "component": {
+    "type": "getal",
+    "waarde": 0.5,
+    "voor": "€",
+    "label": "50 cent is meer dan 45 cent"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat meer cijfers achter de komma een groter getal betekent. Maak ze eerst even lang.",
+   "links": {
+    "kop": "Veel cijfers",
+    "tekst": "Denken dat 0,45 groter is dan 0,5",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Eerst even lang",
+    "tekst": "0,50 vergelijken met 0,45",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Welk getal is groter: een komma drie of een komma vijfentwintig? Denk even na.",
+   "vraag": "Welk getal is groter?",
+   "opties": [
+    "1,3",
+    "1,25"
+   ],
+   "antwoord": "1,3",
+   "antwoord_stem": "Een komma drie! Een komma dertig is meer dan een komma vijfentwintig. Drie tienden is immers meer dan twee tienden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Maak getallen even lang met nullen. Kijk van links naar rechts naar de cijfers. Denk eventueel aan euro's en centen.",
+   "kop": "Dit heb je geleerd",
+   "punten": [
+    "Maak getallen even lang met nullen",
+    "Kijk van links naar rechts naar de cijfers",
+    "Denk eventueel aan euro's en centen"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

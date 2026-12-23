@@ -1,0 +1,172 @@
+{
+ "slug": "g8-procent-duurder",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "Hoeveel procent duurder?",
+ "leerdoel": "Berekenen met hoeveel procent een bedrag toeneemt ten opzichte van de oude prijs.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je uitrekenen hoeveel procent iets duurder wordt. We gaan stap voor stap aan de slag.",
+   "kop": "Hoeveel procent duurder?",
+   "tekst": "Bereken de procentuele toename.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de getallenlijn. Een pizza kostte eerst twintig euro. Nu kost dezelfde pizza vijfentwintig euro.",
+   "kop": "De pizzaprijs stijgt",
+   "tekst": "Van € 20 naar € 25.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 15.0,
+    "tot": 30.0,
+    "stap": 5.0,
+    "markeer": [
+     20.0,
+     25.0
+    ],
+    "sprong": [
+     20.0,
+     25.0
+    ],
+    "sprongen": []
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "stappen",
+   "stem": "Reken eerst uit hoeveel euro erbij kwam. Vijfentwintig min twintig is vijf euro. Dat noem je het verschil.",
+   "kop": "Stap 1: Verschil berekenen",
+   "tekst": "Hoeveel euro komt erbij?",
+   "punten": [
+    "Nieuwe prijs: € 25",
+    "Oude prijs: € 20",
+    "Verschil: € 25 - € 20 = € 5"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Vergelijk dat verschil nu met de oude prijs. De oude prijs is honderd procent. Dat is het beginpunt.",
+   "kop": "Stap 2: De oude prijs is 100%",
+   "tekst": "Je vergelijkt altijd met het begin.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "euro",
+     "procent"
+    ],
+    "kolommen": [
+     [
+      "20",
+      "100"
+     ],
+     [
+      "5",
+      "?"
+     ]
+    ],
+    "pijlen": [
+     ": 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tabel. Twintig gedeeld door vier is vijf euro. Honderd gedeeld door vier is vijfentwintig procent. De pizza is vijfentwintig procent duurder geworden.",
+   "kop": "Stap 3: Reken de procenten uit",
+   "tekst": "Deel boven en onder door hetzelfde getal.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "euro",
+     "procent"
+    ],
+    "kolommen": [
+     [
+      "20",
+      "100"
+     ],
+     [
+      "5",
+      "25"
+     ]
+    ],
+    "pijlen": [
+     ": 4"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is vergelijken met de nieuwe prijs. Een prijsstijging vergelijk je altijd met de oude prijs.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Vergelijken met € 25 (nieuwe prijs)",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Vergelijken met € 20 (oude prijs)",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Een kaartje kostte tien euro. Nu kost het twaalf euro. Hoeveel procent duurder is het? Denk even na.",
+   "vraag": "Een kaartje ging van € 10 naar € 12. Hoeveel procent duurder?",
+   "opties": [
+    "12 procent",
+    "20 procent",
+    "50 procent"
+   ],
+   "antwoord": "20 procent",
+   "antwoord_stem": "Twintig procent! Er kwam twee euro bij. Twee euro van de tien euro is een vijfde deel. En een vijfde deel is twintig procent.",
+   "onthul": {
+    "type": "tabel",
+    "kop": [
+     "euro",
+     "procent"
+    ],
+    "kolommen": [
+     [
+      "10",
+      "100"
+     ],
+     [
+      "2",
+      "20"
+     ]
+    ],
+    "pijlen": [
+     ": 5"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Reken eerst het verschil uit tussen nieuw en oud. De oude prijs is altijd honderd procent. Daarna reken je het percentage uit met de tabel.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Verschil = nieuwe prijs - oude prijs",
+    "Oude prijs is altijd 100%",
+    "Reken het percentage uit met de tabel"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

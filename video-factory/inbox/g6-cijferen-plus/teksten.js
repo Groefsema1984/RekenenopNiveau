@@ -22,7 +22,7 @@ const TEKSTEN_LES = [
   "Stap 3: Honderdtallen",
   "3 + 2 + 1 = 6",
   "Schrijf de 6 onder de streep",
-  "Het antwoord is zeshonderddrieënveertig. Alle cijfers staan netjes op hun plek. Zo reken je cijferend uit.",
+  "Het antwoord is zeshonderddrieënveertig. Alle cijfers staan nu netjes op hun plek. Zo reken je cijferend uit.",
   "Het antwoord",
   "365 + 278 = 643",
   "Een veelgemaakte fout is het cijfer vergeten dat je onthoudt. Schrijf het klein boven de volgende kolom.",
