@@ -393,14 +393,14 @@ async function beheerCodes(deps, wie, d) {
 }
 // weekoverzicht in het portaal (vervangt de wekelijkse e-mail): per kind en app de cijfers van de afgelopen 7 dagen
 async function weekoverzicht(deps, wie) {
-  const q = deps.db.q, sinds = new Date(+deps.nu() - 7 * 864e5);
+  const q = deps.db.q, sinds = new Date(+deps.nu() - 8 * 864e5);   // ruim genoeg voor 7 kalenderdagen; weekCijfers knipt per dag
   const kinderen = [];
   for (const k of await q('select id, bijnaam, groep from public.kinderen where ouder_id = $1 order by aangemaakt', [wie.id])) {
     const staten = Object.fromEntries((await q('select app, staat from public.voortgang where kind_id = $1', [k.id])).map(r => [r.app, r.staat]));
     const ev = await q('select app, data, tijd from public.leer_events where kind_id = $1 and tijd > $2 order by tijd', [k.id, sinds]);
     const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
     kinderen.push({ id: k.id, bijnaam: k.bijnaam, apps: apps.map(app => ({ app,
-      cijfers: weekCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], deps.nu()) })) });
+      cijfers: weekCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], deps.nu(), app) })) });
   }
   return { kinderen, van: +sinds, tot: +deps.nu() };
 }
