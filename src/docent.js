@@ -206,9 +206,9 @@ function dossierHtml(){
     </tbody></table></div>${signalenPerVakHtml(ll)}${dossierXHtml(ll,vk)}</div>`;
 }
 // ---------- signalen per vak: de vaste drie (vastgelopen, zeker-fout, herhalen te laat) uit elk vak, alleen getallen ----------
-// v = noodrem ging af (laatste 14 dagen), z = open zeker-fouten (Verkeer: terugval), h = leerdoelen meer dan 7 dagen te laat met herhalen,
-// e = Verkeer: oefent op examenniveau (0/1). Een hulpmiddel voor de leerkracht, geen oordeel: het programma oefent, het toetst niet.
-const SIGNAAL_SOORT=[['v','Vastgelopen','zit vast op het eigen niveau: even naast het kind zitten of een stap terug'],['z','Zeker-fout','was zeker van een fout antwoord: wijst vaak op een denkfout'],['h','Herhalen te laat','herhaalt al meer dan een week niet: even aansporen']];
+// v = noodrem ging af (laatste 14 dagen), z = open zeker-fouten, t = Verkeer: terugval (kende een vraag en had hem daarna fout),
+// h = leerdoelen meer dan 7 dagen te laat met herhalen, e = Verkeer: kent 70% of meer van de examenvragen (0/1). Een hulpmiddel voor de leerkracht, geen oordeel: het programma oefent, het toetst niet.
+const SIGNAAL_SOORT=[['v','Vastgelopen','zit vast op het eigen niveau: even naast het kind zitten of een stap terug'],['z','Zeker-fout','was zeker van een fout antwoord: wijst vaak op een denkfout'],['t','Terugval','kende een vraag eerst en had hem later fout (Verkeer)'],['h','Herhalen te laat','herhaalt al meer dan een week niet: even aansporen']];
 function signalenPerVakHtml(ll){
   const vk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.signalen&&l.signalen[id]));
   if(!vk.length) return '';
@@ -219,7 +219,7 @@ function signalenPerVakHtml(ll){
   const cel=(l,id)=>{ const c=SIGNAAL_SOORT.filter(([k])=>tel(l,id,k)>0).map(([k,n])=>`<span class="chip rood" title="${esc(n)}">${esc(n)}${tel(l,id,k)>1?' '+tel(l,id,k):''}</span>`); return c.length?`<td>${c.join(' ')}</td>`:'<td class="zacht">–</td>' };
   return `<h2 class="sectie">Signalen per vak</h2>
     <p class="zacht klein">Hier kijkt u elke week naar. ${SIGNAAL_SOORT.map(([,n,u])=>`<b>${esc(n)}</b>: ${esc(u)}.`).join(' ')} Alleen leerlingen met een signaal staan in de tabel.</p>
-    <div class="kaart melden" style="margin-bottom:12px">${tot.length?tot.map(([n,a])=>`${a} leerling(en) ${esc(n.toLowerCase())}`).join(' · '):'Geen signalen: alle leerlingen oefenen zonder vast te lopen.'}${ex.length?` · Verkeer: ${exJa} van ${ex.length} oefent op examenniveau`:''}</div>
+    <div class="kaart melden" style="margin-bottom:12px">${tot.length?tot.map(([n,a])=>`${a} leerling(en) ${esc(n.toLowerCase())}`).join(' · '):'Geen signalen.'}${ex.length?` · Verkeer: ${exJa} van ${ex.length} kent 70% of meer van de examenvragen`:''}</div>
     ${met.length?`<div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>
     ${met.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l,id)).join('')}</tr>`).join('')}</tbody></table></div>`:''}`;
 }

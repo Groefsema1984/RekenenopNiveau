@@ -12,7 +12,7 @@ const F = schoolHandler({ db, nu: () => new Date(), async wie(t) { return t === 
 const roep = async (body, token, app = 'rekenen') => (await F(new Request('https://x/functions/v1/school?app=' + app, { method: 'POST', headers: Object.assign({ 'content-type': 'text/plain', origin: 'https://x', 'x-forwarded-for': '10.9.0.' + (ip++) }, token ? { authorization: 'Bearer ' + token } : {}), body: JSON.stringify(body) }))).json();
 // 1. de filter zelf
 ok(JSON.stringify(signalenUit({ 'Vastgelopen': 1, 'Zeker én fout (open)': 2, 'Herhalen te laat': 3, 'Naam': 'Piet', 'Oefentijd totaal (min)': 40 })) === '{"v":1,"z":2,"h":3}', 'alleen de drie signalen, geen naam of andere kolommen');
-ok(JSON.stringify(signalenUit({ 'Terugval (open)': 4, 'Op examenniveau (0/1)': 1 })) === '{"z":4,"e":1}', 'Verkeer: terugval telt als zeker-fout, examenniveau gaat mee');
+ok(JSON.stringify(signalenUit({ 'Terugval (open)': 4, 'Op examenniveau (0/1)': 1 })) === '{"t":4,"e":1}', 'Verkeer: terugval is een eigen signaal, examenniveau gaat mee');
 ok(signalenUit({ 'Vastgelopen': '' }) === null && signalenUit(null) === null && signalenUit([1]) === null, 'leeg of geen object: geen signalen');
 ok(signalenUit({ 'Herhalen te laat': 1e6 }).h === 999 && signalenUit({ 'Vastgelopen': -3 }).v === 0, 'getallen begrensd 0-999');
 // 2. van sync tot dossier
@@ -31,7 +31,7 @@ ok(r.ok, 'Verkeer: samenvatting zonder vak-dossier opgeslagen');
 const dos = await roep({ actie: 'dossier', docentcode: inr.groepen[0].docentcode });
 const l1 = dos.leerlingen.find(x => x.nummer === 1), l2 = dos.leerlingen.find(x => x.nummer === 2), l3 = dos.leerlingen.find(x => x.nummer === 3);
 ok(l1 && l1.signalen && JSON.stringify(l1.signalen.rekenen) === '{"v":1,"z":2,"h":0}', 'dossier: signalen Rekenen van leerling 1 (' + JSON.stringify(l1 && l1.signalen) + ')');
-ok(l2 && l2.signalen && JSON.stringify(l2.signalen.verkeer) === '{"z":0,"h":5,"e":1}', 'dossier: Verkeer verschijnt ook zonder vak-dossier (' + JSON.stringify(l2 && l2.signalen) + ')');
+ok(l2 && l2.signalen && JSON.stringify(l2.signalen.verkeer) === '{"t":0,"h":5,"e":1}', 'dossier: Verkeer verschijnt ook zonder vak-dossier (' + JSON.stringify(l2 && l2.signalen) + ')');
 ok(l3 && !l3.signalen, 'leerling zonder oefenen: geen signalen');
 ok(!JSON.stringify(dos).includes('Piet'), 'geen namen in het dossier');
 console.log(fouten ? fouten + ' fout(en)' : 'signalentest: alles goed'); process.exit(fouten ? 1 : 0);

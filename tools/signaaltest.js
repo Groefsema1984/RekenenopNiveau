@@ -1,7 +1,7 @@
 // Rekenen op Niveau © 2026 Op Niveau. Test van de gedeelde docentweergave en de oefentijd in de samenvatting:
 // - oefentijd telt alle apparaten op (S.tpa), ook als een ander apparaat later synchroniseert;
 // - de docentsignalen (Vastgelopen, Herhalen te laat, Zeker én fout) staan met vaste kolomnamen in samenvattingRij;
-// - "Signalen per vak" in Alle vakken toont alleen leerlingen met een signaal, en voor Verkeer "x van y oefent op examenniveau".
+// - "Signalen per vak" in Alle vakken toont alleen leerlingen met een signaal, en voor Verkeer "x van y kent 70% of meer van de examenvragen".
 // Start eerst: python3 -m http.server 8765, dan: node tools/signaaltest.js
 const {chromium}=require('playwright');
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
@@ -26,14 +26,17 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const html=await p.evaluate(()=>{
     DOC={code:'X',klas:'',data:{klassen:['Groep 7A'],leerlingen:[],topfouten:[],klasinst:{}},dossier:{klassen:['Groep 7A'],leerlingen:[
       {nummer:1,klas:'Groep 7A',vakken:{rekenen:{n:4,p:30,od:3}},signalen:{rekenen:{v:1,z:2,h:0}}},
-      {nummer:2,klas:'Groep 7A',vakken:{},signalen:{verkeer:{z:0,h:0,e:1}}},
-      {nummer:3,klas:'Groep 7A',vakken:{rekenen:{n:5,p:10,od:1}},signalen:{rekenen:{v:0,z:0,h:4},verkeer:{z:0,h:0,e:0}}}]}};
+      {nummer:2,klas:'Groep 7A',vakken:{},signalen:{verkeer:{t:2,h:0,e:1}}},
+      {nummer:3,klas:'Groep 7A',vakken:{rekenen:{n:5,p:10,od:1}},signalen:{rekenen:{v:0,z:0,h:4},verkeer:{t:0,h:0,e:0}}},
+      {nummer:4,klas:'Groep 7A',vakken:{},signalen:{verkeer:{t:0,h:0,e:1}}}]}};
     return dossierHtml(); });
   const t=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
   ok(/Signalen per vak/.test(t),'kopje Signalen per vak');
   ok(/1 leerling\(en\) vastgelopen/.test(t)&&/1 leerling\(en\) zeker-fout/.test(t)&&/1 leerling\(en\) herhalen te laat/.test(t),'telling per signaal');
-  ok(/Verkeer: 1 van 2 oefent op examenniveau/.test(t),'Verkeer: x van y oefent op examenniveau');
-  ok(!/Nr 2 Groep 7A/.test(t.split('Signalen per vak')[1].split('Meer per vak')[0].replace(/oefent op examenniveau.*?(?=Leerling)/,'')),'leerling zonder signaal staat niet in de signalentabel');
+  ok(/Verkeer: 2 van 3 kent 70% of meer van de examenvragen/.test(t),'Verkeer: x van y kent 70% of meer');
+  ok(/1 leerling\(en\) terugval/.test(t)&&/Terugval 2/.test(t),'Verkeer: terugval met eigen label');
+  ok(!/oefenen zonder vast te lopen/.test(t),'geen te grote belofte');
+  ok(!/Nr 4 /.test(t.split('Signalen per vak')[1].split('Meer per vak')[0]),'leerling zonder signaal staat niet in de signalentabel');
   ok(!/geslaagd|haalt het examen/i.test(t),'nooit "geslaagd" of "haalt het examen"');
   ok(!errs.length,'geen fouten op de pagina '+errs.join(' | '));
   await b.close(); console.log(fouten?fouten+' fout(en)':'signaaltest: alles goed'); process.exit(fouten?1:0);
