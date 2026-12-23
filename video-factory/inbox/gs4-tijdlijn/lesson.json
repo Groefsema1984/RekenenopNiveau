@@ -1,0 +1,91 @@
+{
+ "slug": "gs4-tijdlijn",
+ "vak": "geschiedenis",
+ "groep": 4,
+ "titel": "Een tijdlijn",
+ "leerdoel": "Je leert wat een tijdlijn is en hoe je gebeurtenissen op volgorde zet.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een tijdlijn is.",
+   "kop": "Een tijdlijn",
+   "tekst": "Leren wat een tijdlijn is",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Op een tijdlijn zet je dingen op volgorde. Links is vroeger. Rechts is later.",
+   "kop": "Wat is een tijdlijn?",
+   "tekst": "Links = vroeger  —→  Rechts = later",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Dit is de tijdlijn van Noor. Eerst werd ze geboren. Toen leerde ze lopen. Daarna ging ze naar school.",
+   "kop": "De tijdlijn van Noor",
+   "tekst": "Geboren  —→  Lopen  —→  Naar school",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Wat het eerst gebeurde, staat links. Wat het laatst gebeurde, staat rechts.",
+   "kop": "Links en rechts",
+   "tekst": "Links = eerst  —→  Rechts = laatst",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Zet gebeurtenissen niet achterstevoren. Vroeger staat links. Later staat rechts.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Naar school  —→  Geboren",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Geboren  —→  Naar school",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Noor leert fietsen. Dat gebeurde na school. Waar zet je dat? Helemaal rechts! Fietsen gebeurde als laatste.",
+   "kop": "Noor leert fietsen",
+   "tekst": "Geboren  —→  Naar school  —→  Fietsen",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Waar komt kruipen? Puntje puntje puntje, lopen, fietsen. Denk even na.",
+   "vraag": "Waar komt kruipen? ... —→ Lopen —→ Fietsen",
+   "opties": [
+    "Helemaal links",
+    "In het midden",
+    "Helemaal rechts"
+   ],
+   "antwoord": "Helemaal links",
+   "antwoord_stem": "Helemaal links! Kruipen gebeurde als eerste. Wat eerst gebeurt, staat links.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Onthoud deze drie dingen goed. Een tijdlijn zet dingen op volgorde. Links staat wat eerst gebeurde. Rechts staat wat laatst gebeurde.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een tijdlijn zet dingen op volgorde",
+    "Links staat wat eerst gebeurde",
+    "Rechts staat wat laatst gebeurde"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

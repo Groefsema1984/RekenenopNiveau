@@ -167,9 +167,9 @@
    "bijgewerkt": "2026-12-22T15:22"
   },
   "t5-katten": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:49"
+   "status": "taal",
+   "notitie": "6 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"ka-ten\"; T \"t\"; MORFOLOGIK_RULE_NL_NL \"katen\"; MORFOLOGIK_RULE_NL_NL \"visen\"",
+   "bijgewerkt": "2026-12-23T03:56"
   },
   "t6-persoonsvorm": {
    "status": "approved",
@@ -333,13 +333,13 @@
    "bijgewerkt": "2026-12-22T16:39"
   },
   "gs4-tijdlijn": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:40"
+   "status": "taal",
+   "notitie": "2 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"; STAM_DING \"zet dingen\"",
+   "bijgewerkt": "2026-12-23T03:56"
   },
   "gs5-eeuwen": {
    "status": "taal",
-   "bijgewerkt": "2026-12-22T21:32",
+   "bijgewerkt": "2026-12-23T03:56",
    "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zestienhonderdvijftig\""
   },
   "gs5-hunebedden": {
@@ -358,8 +358,8 @@
   },
   "gs6-gouden-eeuw": {
    "status": "taal",
-   "bijgewerkt": "2026-12-22T21:32",
-   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zestienhonderdvijftig\"; MORFOLOGIK_RULE_NL_NL \"zestienhonderdtwee\""
+   "bijgewerkt": "2026-12-23T03:56",
+   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zestienhonderdtwee\"; MORFOLOGIK_RULE_NL_NL \"zestienhonderdvijftig\""
   },
   "gs7-fabrieken": {
    "status": "todo"
@@ -430,7 +430,7 @@
   "e6-to-be": {
    "status": "taal",
    "notitie": "11 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; MORFOLOGIK_RULE_NL_NL \"she\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"my\"",
-   "bijgewerkt": "2026-12-22T21:32"
+   "bijgewerkt": "2026-12-23T03:56"
   },
   "e7-he-plays": {
    "status": "keuring",
