@@ -51,7 +51,9 @@ export const Stroomkring: React.FC<VakProps<C>> = ({ c, s, b, h, quiz }) => {
         {/* lampje */}
         <circle cx={lx} cy={y0} r={90} fill={kleur.geel} opacity={0.35 * aan} />
         <circle cx={lx} cy={y0} r={50} fill={aan > 0.5 ? '#FFE680' : '#FFFFFF'} stroke="#26324F" strokeWidth={6} />
-        <path d={`M ${lx - 24} ${y0 + 8} q 12 -30 24 0 q 12 -30 24 0`} fill="none" stroke={aan > 0.5 ? kleur.oranje : '#9AA1AE'} strokeWidth={5} />
+        {quiz
+          ? <text x={lx} y={y0 + 18} textAnchor="middle" fontFamily={font.kop} fontWeight={900} fontSize={50} fill="#26324F">?</text>
+          : <path d={`M ${lx - 24} ${y0 + 8} q 12 -30 24 0 q 12 -30 24 0`} fill="none" stroke={aan > 0.5 ? kleur.oranje : '#9AA1AE'} strokeWidth={5} />}
         {/* schakelaar */}
         <circle cx={x1} cy={sy - 70} r={10} fill="#26324F" />
         <circle cx={x1} cy={sy + 40} r={10} fill="#26324F" />

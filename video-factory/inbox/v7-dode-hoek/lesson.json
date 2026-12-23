@@ -69,8 +69,8 @@
         "soort": "fout"
       },
       "rechts": {
-        "kop": "3 meter erachter",
-        "tekst": "Zo ziet de chauffeur je in zijn spiegel.",
+        "kop": "Minstens 3 meter afstand",
+        "tekst": "Blijf 3 meter achter of naast hem. Zie je hem in zijn spiegel? Dan ziet hij jou ook.",
         "soort": "goed"
       },
       "sfeer": "licht"

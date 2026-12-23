@@ -21,7 +21,7 @@ const TEKSTEN_LES = [
   "Wat nu gebeurt, is later ook vroeger. Zo maak jij ook geschiedenis!",
   "De tijd gaat verder",
   "Wat nu gebeurt, is later ook vroeger. Zo maak jij ook geschiedenis!",
-  "Nu jij! Wat had opa als kind thuis? Een telefoon met een draaischijf. Of een tablet. Denk even na.",
+  "Nu jij! Wat had opa als kind thuis? Een telefoon met draaischijf? Een tablet? Of een mobiele telefoon? Denk even na.",
   "Wat had opa thuis?",
   "Wat had opa als kind thuis?",
   "Een telefoon met draaischijf",

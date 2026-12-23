@@ -20,12 +20,15 @@ export const Stappen: React.FC<LayoutProps> = ({ s, les }) => {
         {s.kop ? <Kop kleur={v.k} style={{ opacity: inF(f, 4), marginBottom: 4 }}>{s.kop}</Kop> : null}
         {punten.map((p, i) => {
           const t = moment(i, punten.length, s.spreekStart, s.audioFrames);
+          // begint een punt met een eigen nummer ("5. Ontdekkers")? Dan staat dat nummer in de badge en niet dubbel in de tekst
+          const m = /^(\d{1,2})\.\s+(.*)$/.exec(p);
+          const nr = m ? m[1] : String(i + 1), tekst = m ? m[2] : p;
           return (
             <Kaart key={i} style={{ display: 'flex', alignItems: 'center', gap: 34, padding: '28px 40px',
               opacity: inF(f, t), transform: `translateY(${schuif(f, t)}px)` }}>
               <div style={{ flex: 'none', width: 76, height: 76, borderRadius: 18, background: v.k, color: '#fff',
-                fontFamily: font.kop, fontWeight: 800, fontSize: 42, display: 'grid', placeItems: 'center' }}>{i + 1}</div>
-              <div style={{ fontFamily: font.tekst, fontSize: 44, lineHeight: 1.3, color: kleur.ink }}>{p}</div>
+                fontFamily: font.kop, fontWeight: 800, fontSize: 42, display: 'grid', placeItems: 'center' }}>{nr}</div>
+              <div style={{ fontFamily: font.tekst, fontSize: 44, lineHeight: 1.3, color: kleur.ink }}>{tekst}</div>
             </Kaart>
           );
         })}
