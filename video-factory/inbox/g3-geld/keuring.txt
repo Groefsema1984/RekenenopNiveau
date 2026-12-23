@@ -1,5 +1,5 @@
-Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (middel (oud)) OUDE VONDST run30c: quiz toont de munten als keten €2 → €2 → €1 met pijlen en de laatste kaart (€1) oranje gevuld, zoals een uitkomst. NIET OPGELOST: precies hetzelfde beeld. Een kind kan '€1' als antwoord lezen. Voorstel: Drie losse munten naast elkaar in dezelfde lichte stijl, zonder pijlen en zonder oranje uitkomstkaart.
-- (klein (oud)) OUDE VONDST run30c: bedrag telt op van €0 naar €2. NIET OPGELOST: '€0' staat bij 0:09 groot in beeld. Voorstel: Bedrag direct tonen, geen optelanimatie.
-- (middel) Samenvatting: alle drie de punten staan maar ongeveer 2 s samen in beeld (1:02-1:03,5) en de stem leest ze niet voor ('Je weet nu hoe je betaalt met munten. Goed gedaan!'). Voor groep 3 niet te lezen. 'Bedragen samenstellen met munten' is bovendien te moeilijk geformuleerd voor groep 3. Voorstel: Stem leest drie korte punten voor (bijv. 'Kijk wat er op de munt staat.'); dia langer laten staan.
-- De samenvatting moet elk punt ook in de stem voorlezen.
+Keuring 16 (23-12), NIET GROEN. Los deze punten op:
+- (middel (oud)) OUDE VONDST run6 (keten met oranje €1-kaart): OPGELOST, geen pijlen en geen uitkomstkaart meer. Maar nu staan er in de quiz 5 stippen (2 + 2 + 1) voor 3 munten. Wie de stippen telt, heeft het antwoord (5 euro) al voor de onthulling. Voorstel: Drie munten tekenen met het getal erop (€2, €2, €1), zonder één stip per euro.
+- (middel) Er worden geen munten getoond maar stippen per euro: "Kijk, twee munten" terwijl er drie stippen staan (1 + 2); bij "samen €2" staan twee stippen in verschillende kleuren. Beeld en stem kloppen niet, en het beeld leert juist tellen in plaats van "kijk naar het getal op de munt". Voorstel: Munten als munt tekenen met €1/€2 erop; één munt = één cirkel.
+- (middel) Leesnorm groep 3 (max 8): de vraag in beeld "2 munten van €2 en 1 munt van €1." telt 9 woorden. Voorstel: Je hebt 2 munten van €2. En 1 munt van €1. Hoeveel euro is dat?
+- (klein (oud)) OUDE VONDSTEN run6 (optellend bedrag €0 en samenvatting niet voorgelezen): OPGELOST. Geen optelanimatie meer; de stem leest de drie korte punten voor; "Bedragen samenstellen" is weg.

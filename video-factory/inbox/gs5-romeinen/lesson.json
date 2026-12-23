@@ -18,7 +18,7 @@
    "layout": "uitleg",
    "stem": "Kijk naar de tijdbalk. Hier zie je tijdvak twee. Dat is de tijd van Grieken en Romeinen.",
    "kop": "Tijdvak 2",
-   "tekst": "500 v.Chr.-500 n.Chr.",
+   "tekst": "3000 v.Chr. tot 500 n.Chr.",
    "component": {
     "type": "tijdbalk",
     "actief": 2,

@@ -1,4 +1,3 @@
-Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (middel (oud)) OUDE VONDST run30b: geen beeld van aarde, zon en draairichting. DEELS OPGELOST: er is nu een platte wereldkaart met een stip voor Nederland. Een zon, een dag- en nachthelft en een draaipijl ontbreken nog; met een platte kaart is 'de aarde draait van west naar oost om haar as' en 'Nederland draait naar de donkere kant' niet te zien. Voorstel: Schema: zon links, aardbol met lichte en donkere helft, draaipijl en NL als stip.
-- (middel) Leesnorm groep 7 (max 15): de quizvraag in beeld 'Wat is het aan de andere kant van de aarde als het in Nederland middag is?' telt 16 woorden. Voorstel: 'Het is middag in Nederland. Wat is het aan de andere kant van de aarde?'
-- De samenvatting moet elk punt ook in de stem voorlezen.
+Keuring 16 (23-12), NIET GROEN. Los deze punten op:
+- (middel (oud)) OUDE VONDST run6 (geen zon, dag/nachthelft of draaipijl): NIET OPGELOST. Nog steeds alleen een platte wereldkaart met een stip voor Nederland. "Van west naar oost om haar as" en "Nederland draait naar de donkere kant" zijn zo niet te zien; de scène "Licht en donker" is alleen tekst. Voorstel: Schema: zon links, aardbol met lichte en donkere helft, draaipijl en stip voor Nederland.
+- (klein (oud)) OUDE VONDST run6 (quizvraag 16 woorden): OPGELOST. Nu "Het is middag in Nederland. Wat is het aan de andere kant van de aarde?" Quiz C (nacht) juist, denktijd, de cirkel raakt de vraag niet.

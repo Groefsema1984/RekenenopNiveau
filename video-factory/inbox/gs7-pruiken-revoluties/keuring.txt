@@ -1,1 +1,6 @@
-- [Automatisch] scène 5 verklapt het quizantwoord "De Franse Revolutie"; kies een ander voorbeeld voor de quiz
+Keuring 16 (23-12), NIET GROEN. Los deze punten op:
+- (middel) De quiz gaat over de Amerikaanse Revolutie, die in de les niet aan bod kwam. Het antwoord is te raden doordat "Amerikaanse" in de vraag staat ("opstand van Amerikaanse kolonisten") en de stem al zegt "Ook in Amerika kwamen burgers in opstand". Voorstel: Quiz over de les, bijv. "Waar begon de Franse Revolutie?" of "Wat wilden de patriotten?" met 3 opties.
+- (middel (bekend, fix volgt)) De denktijdbalk loopt door de derde regel van de vraag ("Britse koning?"). Bekend: deze build heeft de denkbalkfix nog niet. Voorstel: Denkbalkfix; of de vraag inkorten tot twee regels.
+- (klein) De verlichting met kleine letter; voor de stroming/het tijdperk schrijft de Woordenlijst "Verlichting". Voorstel: De Verlichting.
+- (klein) Tijdbalk "1700 - 1800" staat dubbel en met spaties rond het streepje (ook in de tekst). Voorstel: 1700-1800, één keer.
+- (klein) Nieuwe film. Gecontroleerd en juist: tijdvak 7 = tijd van pruiken en revoluties (1700-1800), Verlichting, plantages in Suriname met tot slaaf gemaakte mensen, Franse Revolutie 1789, patriotten in de Republiek. De fout/goed-kaart is helder.

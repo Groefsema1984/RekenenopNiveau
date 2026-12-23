@@ -7,7 +7,7 @@ const TEKSTEN_LES = [
   "Ongeveer 2000 jaar geleden",
   "Kijk naar de tijdbalk. Hier zie je tijdvak twee. Dat is de tijd van Grieken en Romeinen.",
   "Tijdvak 2",
-  "500 v.Chr.-500 n.Chr.",
+  "3000 v.Chr. tot 500 n.Chr.",
   "Kijk naar de kaart van Europa. Het Romeinse Rijk begon in Italië. Rome was de grote hoofdstad.",
   "Het Romeinse Rijk",
   "Rome was de hoofdstad",

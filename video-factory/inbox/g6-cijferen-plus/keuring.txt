@@ -1,4 +1,3 @@
-Keuring 16 (22-12), NIET GROEN. Los deze punten op:
-- (middel (oud)) OUDE VONDST run30c: elke stap bouwt de som opnieuw op vanaf leeg. NIET OPGELOST: bij het begin van stap 2 (0:37) en stap 3 (0:49) staat alleen 365, zonder 278, streep, onthouden 1 en eerdere uitkomst, terwijl kaart en stem al '6 + 7 + 1' en '3 + 2 + 1' zeggen. Bij 'Het antwoord' (1:05) staat onder de streep alleen 3 terwijl de tekst al 643 zegt. Voorstel: Som niet per stap opnieuw opbouwen; per stap alleen het nieuwe cijfer en de nieuwe onthouden 1 toevoegen.
-- (klein) Gecontroleerd en juist: 365 + 278 = 643; quiz 154 + 270 = 424, bij de tientallen 5 + 7 = 12, je schrijft 2 (antwoord B). Antwoord pas na de onthulling in beeld, denktijd aanwezig.
-- De samenvatting moet elk punt ook in de stem voorlezen.
+Keuring 16 (23-12), NIET GROEN. Los deze punten op:
+- (middel (oud)) OUDE VONDST run30c/run6 (elke stap bouwt de som opnieuw op vanaf leeg): NIET OPGELOST. Bij stap 2 (still 0:37,5) en stap 3 staat eerst alleen 365, zonder 278, streep, onthouden 1 en eerdere uitkomst, terwijl kaart en stem al "6 + 7 + 1" zeggen. Bij "Het antwoord" bouwt de som opnieuw op. Voorstel: Kolomsom tussen de stappen laten staan en per stap alleen het nieuwe cijfer toevoegen.
+- (klein) Gecontroleerd en juist: 365 + 278 = 643; quiz 154 + 270: tientallen 5 + 7 = 12, je schrijft 2 (B), uitkomst 424. Denktijd, antwoord pas na de onthulling.
