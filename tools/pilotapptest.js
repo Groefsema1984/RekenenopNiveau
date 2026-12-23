@@ -5,12 +5,12 @@ const {maakServer}=require('./gs-mock.js');
 const {props,bladen,ctx,post}=maakServer();
 props.DOCENT_CODE='beheer-geheim'; props.PILOT_PREFIX='KU'; props.PILOT_SCHOOL='Kindcentrum Test'; props.PILOT_EIND='2099-12-31'; ctx.pilotInstalleren();
 const code=bladen.Codes.rijen.find(x=>x[1]===5&&x[2]===3)[0], d5=bladen.Docenten.rijen.find(x=>x[1]==='5')[0];
-const URL='http://127.0.0.1:8765/index.html?school=KU', PURL='https://script.google.com/macros/s/PILOT/exec';
+const URL='http://127.0.0.1:8765/index.html?school=KU', PURL='http://127.0.0.1:8765/gs-test/PILOT/exec';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 (async()=>{
   const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}}); const p=await c.newPage();
   const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('dialog',d=>d.accept());
-  const naar=[]; await c.route(/script\.google\.com/,async r=>{ naar.push(r.request().url()); const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
+  const naar=[]; await c.route(/\/gs-test\//,async r=>{ naar.push(r.request().url()); const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   const extern=[]; p.on('request',r=>{ if(!/127\.0\.0\.1|script\.google\.com/.test(r.url())&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:')) extern.push(r.url()) });
   await p.addInitScript(u=>{ document.addEventListener('DOMContentLoaded',()=>{ try{ PILOTS.KU.url=u }catch(e){} }) },PURL);
   await p.goto(URL); await p.waitForTimeout(500); await p.evaluate(u=>{ PILOTS.KU.url=u; go('welkom') },PURL);
@@ -38,7 +38,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.evaluate(()=>go('pilotInfo')); ok(/Wat wordt er opgeslagen/.test(await p.locator('#app').innerText()),'uitleg voor ouders');
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/3-uitleg-ouders.png',fullPage:true});
   // ander apparaat
-  const c2=await b.newContext({viewport:{width:1180,height:820}}); await c2.route(/script\.google\.com/,async r=>{ naar.push(r.request().url()); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(post(JSON.parse(r.request().postData())))}) });
+  const c2=await b.newContext({viewport:{width:1180,height:820}}); await c2.route(/\/gs-test\//,async r=>{ naar.push(r.request().url()); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(post(JSON.parse(r.request().postData())))}) });
   const p2=await c2.newPage(); p2.on('pageerror',e=>errs.push(e.message)); await p2.goto(URL); await p2.waitForTimeout(400);
   await p2.evaluate(u=>{ PILOTS.KU.url=u; go('welkom') },PURL); await p2.fill('#pCode',code.toLowerCase()); await p2.fill('#pNaam','Fleur'); await p2.check('#pToe'); await p2.click('#pStart'); await p2.waitForTimeout(800);
   ok(await p2.evaluate(()=>S&&S.niv===3&&S.naam==='Fleur'),'zelfde kaartje op een andere computer: voortgang terug');
@@ -53,7 +53,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.click('text=Gegevens wissen'); await p.waitForTimeout(800);
   ok(bladen.Leerlingen.getLastRow()===1,'docent wist de leerling');
   // demo
-  const c3=await b.newContext({viewport:{width:1180,height:820}}); await c3.route(/script\.google\.com/,async r=>{ naar.push(r.request().url()); await r.fulfill({status:200,contentType:'application/json',body:'{"ok":false}'}) }); await c3.route(/unsplash/,r=>r.abort());
+  const c3=await b.newContext({viewport:{width:1180,height:820}}); await c3.route(/\/gs-test\//,async r=>{ naar.push(r.request().url()); await r.fulfill({status:200,contentType:'application/json',body:'{"ok":false}'}) }); await c3.route(/unsplash/,r=>r.abort());
   const p3=await c3.newPage(); p3.on('pageerror',e=>errs.push(e.message)); await p3.goto('http://127.0.0.1:8765/index.html'); await p3.waitForTimeout(400);
   const voor=naar.length; await p3.evaluate(()=>go('docentLogin')); await p3.fill('#dCode','demo'); await p3.click('text=Inloggen'); await p3.waitForTimeout(500);
   ok(/demo met verzonnen leerlingen/.test(await p3.locator('#app').innerText())&&(await p3.locator('tbody tr').count())>=50,'docentdemo met verzonnen leerlingen');
