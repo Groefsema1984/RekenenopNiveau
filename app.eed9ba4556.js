@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '8a7cb2dfd6';
+const BOUW = 'eed9ba4556';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -8591,17 +8591,34 @@ async function docentDemoKlas(code){
     go('docent');
   }catch(e){ go('docentLogin'); melding(esc(e.message)) }
 }
+// Oefentijd telt alle apparaten op (tijdOpDag/secTussen in core.js); staat van vóór 23-12 valt terug op S.dag en S.tijd.
+function oefenMinuten(){
+  const terug=n=>{ const d=new Date(); d.setDate(d.getDate()-n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') };
+  const nu=Date.now(), vandaagIso=terug(0), dagVanWeek=(new Date().getDay()+6)%7;   // week = maandag t/m vandaag
+  const tot=typeof secTussen==='function'?Math.max(secTussen('0000-01-01',vandaagIso),S.tijd||0):(S.tijd||0);
+  const week=typeof secTussen==='function'?secTussen(terug(dagVanWeek),vandaagIso):((S.week||{})[weekId()]||0);
+  const vier=typeof secTussen==='function'?secTussen(terug(dagVanWeek+21),vandaagIso):[0,1,2,3].reduce((s,i)=>s+((S.week||{})[weekId(new Date(nu-i*7*864e5))]||0),0);
+  return {tot:Math.round(tot/60),week:Math.round(week/60),vier:Math.round(vier/60)};
+}
+// Docentsignalen (zelfde kolomnamen in alle vakken): vastgelopen = noodrem ging af in de laatste 14 dagen (aantal niveaus),
+// herhalen te laat = leerdoelen waarvan het herhaalmoment meer dan 7 dagen voorbij is (foutenbank en gespreide herhaling).
+function docentSignalen(){
+  const nu=Date.now(), week=7*864e5;
+  const vast=Object.values(S.vast||{}).filter(t=>nu-t<14*864e5).length;
+  const laatFb=fbOpen().filter(([k,f])=>f.dueT&&nu-f.dueT>week).length;
+  const laatOnd=typeof onderhoudDue==='function'?onderhoudDue().filter(([k,x])=>nu-x.hd>week).length:0;
+  return {'Vastgelopen':vast,'Herhalen te laat':laatFb+laatOnd};
+}
 function samenvattingRij(){
-  const w=[0,1,2,3].reduce((s,i)=>s+((S.week||{})[weekId(new Date(Date.now()-i*7*864e5))]||0),0);
-  return {'Huidig niveau':S.niv||'','Startniveau':S.plaatsing?S.plaatsing.niv:'','Hoogst ontgrendeld':S.max||'','Oefentijd totaal (min)':Math.round((S.tijd||0)/60),
-    'Oefentijd deze week (min)':Math.round(((S.week||{})[weekId()]||0)/60),'Oefentijd 4 weken (min)':Math.round(w/60),'Opgaven gemaakt':S.aantal||0,
+  const m=oefenMinuten();
+  return Object.assign({'Huidig niveau':S.niv||'','Startniveau':S.plaatsing?S.plaatsing.niv:'','Hoogst ontgrendeld':S.max||'','Oefentijd totaal (min)':m.tot,
+    'Oefentijd deze week (min)':m.week,'Oefentijd 4 weken (min)':m.vier,'Opgaven gemaakt':S.aantal||0,
     'Getallen %':S.niv?domB(S.niv,'G'):'','Verhoudingen %':S.niv?domB(S.niv,'V'):'','Meten en meetkunde %':S.niv?domB(S.niv,'M'):'','Verbanden %':S.niv?domB(S.niv,'B'):'',
-    'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length};
+    'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length},docentSignalen());
 }
 function docentLokaal(){
   if(!S||!S.naam){ melding('Er staat geen leerling op dit apparaat.'); return }
-  const r={'Leerling-ID':S.id,'Naam':S.naam,'Klas':S.klas,'Herstelcode':S.code,'Laatst gezien':S.upd,'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':Math.round(S.tijd/60),'Oefentijd deze week (min)':Math.round((S.week[weekId()]||0)/60),'Opgaven gemaakt':S.aantal,
-    'Getallen %':domB(S.niv,'G'),'Verhoudingen %':domB(S.niv,'V'),'Meten en meetkunde %':domB(S.niv,'M'),'Verbanden %':domB(S.niv,'B'),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas).length};
+  const r=Object.assign({'Leerling-ID':S.id,'Naam':S.naam,'Klas':S.klas,'Herstelcode':S.code,'Laatst gezien':S.upd},samenvattingRij());
   DOC.data={klassen:KLASSEN,leerlingen:[r],topfouten:[],klasinst:{},lokaal:true}; DOC.dossier=null; go('docent');
 }
 async function docentVernieuw(){ if(DOC.data&&DOC.data.demoklas) return docentDemoKlas(DOC.demoklasCode); if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent'); laadDossier() }catch(e){ melding(esc(e.message)) } }
@@ -8661,13 +8678,31 @@ function dossierHtml(){
   const d=DOC.dossier; if(!d||!Array.isArray(d.leerlingen)) return '<div id="dossierKaart"></div>';
   const ll=d.leerlingen.filter(l=>!DOC.klas||l.klas===DOC.klas).sort((a,b)=>String(a.klas).localeCompare(String(b.klas))||a.nummer-b.nummer);
   const vk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.vakken&&l.vakken[id]));
-  if(!vk.length) return '<div id="dossierKaart"></div>';
+  if(!vk.length) return `<div id="dossierKaart">${signalenPerVakHtml(ll)}</div>`;
   const cel=v=>v&&v.n?`<td><b>${v.n}</b> <span class="zacht klein">${v.n<12?(v.p||0)+'%':''}</span></td>`:'<td class="zacht">–</td>';
   return `<div id="dossierKaart">${groepsoverzichtHtml(ll)}${rapportenKaartHtml()}<h2 class="sectie">Alle vakken${DOC.klas?' in '+esc(DOC.klas):''}</h2>
     <p class="zacht klein">Per leerling het niveau in elk vak van Op Niveau en hoe ver de leerling op weg is naar het volgende niveau. Een streepje: in dat vak nog niet geoefend.</p>
     <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen</th></tr></thead><tbody>
     ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l.vakken[id])).join('')}<td>${Math.max(0,...Object.values(l.vakken||{}).map(v=>v.od||0))||'–'}</td></tr>`).join('')}
-    </tbody></table></div>${dossierXHtml(ll,vk)}</div>`;
+    </tbody></table></div>${signalenPerVakHtml(ll)}${dossierXHtml(ll,vk)}</div>`;
+}
+// ---------- signalen per vak: de vaste drie (vastgelopen, zeker-fout, herhalen te laat) uit elk vak, alleen getallen ----------
+// v = noodrem ging af (laatste 14 dagen), z = open zeker-fouten, t = Verkeer: terugval (kende een vraag en had hem daarna fout),
+// h = leerdoelen meer dan 7 dagen te laat met herhalen, e = Verkeer: kent 70% of meer van de examenvragen (0/1). Een hulpmiddel voor de leerkracht, geen oordeel: het programma oefent, het toetst niet.
+const SIGNAAL_SOORT=[['v','Vastgelopen','zit vast op het eigen niveau: even naast het kind zitten of een stap terug'],['z','Zeker-fout','was zeker van een fout antwoord: wijst vaak op een denkfout'],['t','Terugval','kende een vraag eerst en had hem later fout (Verkeer)'],['h','Herhalen te laat','herhaalt al meer dan een week niet: even aansporen']];
+function signalenPerVakHtml(ll){
+  const vk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.signalen&&l.signalen[id]));
+  if(!vk.length) return '';
+  const tel=(l,id,k)=>(l.signalen&&l.signalen[id]&&+l.signalen[id][k])||0;
+  const met=ll.filter(l=>vk.some(([id])=>SIGNAAL_SOORT.some(([k])=>tel(l,id,k)>0)));
+  const tot=SIGNAAL_SOORT.map(([k,n])=>[n,ll.filter(l=>vk.some(([id])=>tel(l,id,k)>0)).length]).filter(([,n])=>n);
+  const ex=ll.filter(l=>l.signalen&&l.signalen.verkeer&&l.signalen.verkeer.e!=null), exJa=ex.filter(l=>+l.signalen.verkeer.e>0).length;
+  const cel=(l,id)=>{ const c=SIGNAAL_SOORT.filter(([k])=>tel(l,id,k)>0).map(([k,n])=>`<span class="chip rood" title="${esc(n)}">${esc(n)}${tel(l,id,k)>1?' '+tel(l,id,k):''}</span>`); return c.length?`<td>${c.join(' ')}</td>`:'<td class="zacht">–</td>' };
+  return `<h2 class="sectie">Signalen per vak</h2>
+    <p class="zacht klein">Hier kijkt u elke week naar. ${SIGNAAL_SOORT.map(([,n,u])=>`<b>${esc(n)}</b>: ${esc(u)}.`).join(' ')} Alleen leerlingen met een signaal staan in de tabel.</p>
+    <div class="kaart melden" style="margin-bottom:12px">${tot.length?tot.map(([n,a])=>`${a} leerling(en) ${esc(n.toLowerCase())}`).join(' · '):'Geen signalen.'}${ex.length?` · Verkeer: ${exJa} van ${ex.length} kent 70% of meer van de examenvragen`:''}</div>
+    ${met.length?`<div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>
+    ${met.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l,id)).join('')}</tr>`).join('')}</tbody></table></div>`:''}`;
 }
 // ---------- groepsoverzicht: grafieken per groep voor Algemeen, Rekenen, Taal en Begrijpend lezen ----------
 // Waarde van een leerling in een vak = niveau + deel op weg naar het volgende niveau (niveau 4, 50% = 4,5).
