@@ -18,7 +18,7 @@ async function stap() {
     }
     return toon('#mfa');
   }
-  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); statistiek();
+  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); maandcodes(); statistiek(); paboTellingen(); paboGroepen();
 }
 // scholen (functie school; de server eist ook hier tweestapsverificatie)
 const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
@@ -102,6 +102,17 @@ async function democodes() {
       `<tr><td>${esc(c.omschrijving || '–')}</td><td>${datum(c.tot)}</td><td>${c.gebruikt}</td><td>${c.laatst ? datum(c.laatst) : 'nog niet'}</td><td>${esc((c.vakken || []).join(', ') || '–')}</td><td>${esc(c.stap ? c.stap.tekst : '')}</td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
 }
+// maandcodes: een maand gratis voor veel gezinnen met één code (Sander 23-12)
+function tekenMaandcodes(r) {
+  const datum = t => new Date(t).toLocaleDateString('nl-NL');
+  $('#maandcodes').innerHTML = r.maandcodes.length ? '<tr><th>Code</th><th>Omschrijving</th><th>Gebruikt</th><th>Dagen</th><th>In te wisselen t/m</th><th>Link</th><th></th></tr>' + r.maandcodes.map(c =>
+    `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.omschrijving || '–')}</td><td>${c.gebruikt} van ${c.max}</td><td>${c.dagen}</td><td>${datum(c.tot)}</td><td class="klein">op-niveau.nl/account.html?aanmelden=1&amp;maand=${esc(c.code)}</td>
+     <td><button class="knop zacht klein" type="button" data-maand="${esc(c.code)}" data-aan="${c.actief ? '0' : '1'}">${c.actief ? 'Zet uit' : 'Zet aan'}</button></td></tr>`).join('') : '';
+}
+async function maandcodes() {
+  try { tekenMaandcodes(await functie('ouder', { actie: 'beheer_maandcodes' })); }
+  catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
+}
 // bezoekers op op-niveau.nl: alleen tellers per dag, pagina en bron
 const BRONNAAM = b => b === 'direct' ? 'Direct of onbekend' : b === 'site:overig' ? 'Overige sites (minder dan 3 bezoeken)' : b.startsWith('van:') ? 'Link uit ' + b.slice(4) : b.slice(5);
 async function statistiek() {
@@ -112,6 +123,24 @@ async function statistiek() {
     $('#statBron').innerHTML = r.perBron.length ? '<tr><th>Kwam vandaan</th><th>Aantal</th></tr>' + r.perBron.map(x => `<tr><td>${esc(BRONNAAM(x.bron))}</td><td>${x.n}</td></tr>`).join('') : '';
     $('#statPad').innerHTML = r.perPad.length ? '<tr><th>Pagina</th><th>Aantal</th></tr>' + r.perPad.map(x => `<tr><td>${esc(x.pad)}</td><td>${x.n}</td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer */ }
+}
+// Pabo op Niveau: anonieme tellingen per vraag en de ijking met echte uitslagen
+const PABO_TOETS = { rwt: 'Rekentoets', ak: 'Aardrijkskunde', gs: 'Geschiedenis', nt: 'Natuur en techniek' };
+async function paboTellingen() {
+  try { const r = await functie('ouder', { actie: 'beheer_pabo_tellingen' });
+    $('#paboTotaal').innerHTML = r.totaal.length ? '<tr><th>Toets</th><th>Vragen</th><th>Antwoorden</th></tr>' + r.totaal.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.vragen}</td><td>${x.antwoorden}</td></tr>`).join('') : '<tr><td>Nog geen antwoorden geteld.</td></tr>';
+    // ijking pas vanaf 200 uitslagen per toets, en alleen banden met minstens 10 uitslagen (zo is niemand terug te vinden)
+    $('#paboIjking').innerHTML = (r.ijkingTotaal || []).length ? '<tr><th>Toets</th><th>Score proefexamens</th><th>Uitslagen</th><th>Geslaagd</th></tr>'
+      + r.ijkingTotaal.map(t => t.n == null ? `<tr><td>${PABO_TOETS[t.toets]}</td><td colspan="3">nog minder dan 200 uitslagen</td></tr>`
+        : r.ijking.filter(x => x.toets === t.toets).map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.band}%</td><td>${x.n}</td><td>${Math.round(100 * x.geslaagd / x.n)}%</td></tr>`).join('')).join('') : '';
+    $('#paboVragen').innerHTML = r.vragen.length ? '<tr><th>Toets</th><th>Vraag</th><th>Goed</th><th>Fout</th><th>% goed</th></tr>' + r.vragen.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${esc(x.vraag)}</td><td>${x.goed}</td><td>${x.fout}</td><td>${x.pct}%</td></tr>`).join('') : ''; }
+  catch (x) { /* nog niet ingelogd of geen beheer */ }
+}
+function paboGroepenTabel(r) {
+  $('#paboGroepen').innerHTML = r.groepen.length ? '<tr><th>Opleiding</th><th>Groep</th><th>Studenten</th><th>Sinds</th><th></th></tr>' + r.groepen.map(g => `<tr><td>${esc(g.opleiding)}</td><td>${esc(g.groep)}</td><td>${g.studenten}</td><td>${esc(g.aangemaakt)}</td><td><button class="knop klein" type="button" data-pg="${g.id}" data-aan="${g.actief ? '0' : '1'}">${g.actief ? 'Uitzetten (wist alle standen)' : 'Weer aanzetten'}</button></td></tr>`).join('') : '<tr><td>Nog geen groepen.</td></tr>';
+}
+async function paboGroepen() {
+  try { paboGroepenTabel(await functie('ouder', { actie: 'beheer_pabo_groepen' })); } catch (x) { /* nog niet ingelogd of geen beheer */ }
 }
 (async function () {
   if (!LIVE) return toon('#nietLive');
@@ -127,11 +156,34 @@ async function statistiek() {
     catch (x) { melding(x.message, true, 8000); }
   });
   $('#fStat').addEventListener('submit', e => { e.preventDefault(); statistiek(); });
+  $('#fPaboGroep').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { const r = await functie('ouder', { actie: 'beheer_pabo_groep', opleiding: $('#pgOpleiding').value.trim(), naam: $('#pgNaam').value.trim() });
+      const uit = $('#pgUit'); uit.textContent = 'Groepscode (studenten): ' + r.nieuw.groepscode + '  ·  docentcode (overzicht): ' + r.nieuw.docentcode + '  ·  schrijf ze nu op, ze zijn maar één keer te zien'; uit.classList.remove('verborgen');
+      e.target.reset(); paboGroepenTabel(r); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#paboGroepen').addEventListener('click', async e => {
+    const b = e.target.closest('[data-pg]'); if (!b) return;
+    try { paboGroepenTabel(await functie('ouder', { actie: 'beheer_pabo_groep', id: +b.dataset.pg, actief: b.dataset.aan === '1' })); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
   $('#fDemo').addEventListener('submit', async e => {
     e.preventDefault();
     try { const r = await functie('ouder', { actie: 'beheer_democode', omschrijving: $('#dOmschrijving').value.trim() });
       const uit = $('#dUit'); uit.textContent = 'Democode: ' + r.democode + '  ·  geldig tot en met ' + new Date(r.tot).toLocaleDateString('nl-NL'); uit.classList.remove('verborgen');
       e.target.reset(); democodes(); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#fMaand').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { tekenMaandcodes(await functie('ouder', { actie: 'beheer_maandcode', code: $('#mCode').value, omschrijving: $('#mOmschrijving').value.trim(), max: +$('#mMax').value, dagen: +$('#mDagen').value, tot: $('#mTot').value }));
+      e.target.reset(); melding('Maandcode gemaakt.'); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#maandcodes').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-maand]'); if (!b) return;
+    try { tekenMaandcodes(await functie('ouder', { actie: 'beheer_maandcode', code: b.dataset.maand, actief: b.dataset.aan === '1' })); }
     catch (x) { melding(x.message, true, 8000); }
   });
   inlogFormulier(stap);
