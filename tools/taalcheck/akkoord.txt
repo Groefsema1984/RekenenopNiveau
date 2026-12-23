@@ -38,6 +38,7 @@ AN | an | Wanneer schrijf je a en wanneer an?
 AN | an | Wanneer zeg je a en wanneer an?
 AN | an | Zo kies je. Spreek het woord uit. Luister naar de eerste klank. Kies dan a of an.
 AN | an | a of an?
+BETEKENT_HEEFT | is koopt | Een krant! Het gezegde is koopt. Het onderwerp is mijn opa. Wie of wat koopt mijn opa? Een krant.
 BETEKENT_HEEFT | is vindt | Bij hij, zij en het schrijf je stam plus t. Vind plus t is vindt. Je hoort het niet, maar je schrijft d t.
 BETEKENT_HEEFT | wordt schrijft | Je weet nu wanneer je word of wordt schrijft. Onthoud deze regels goed.
 BETEKENT_HEEFT | wordt schrijft | Leer wanneer je word of wordt schrijft.
@@ -78,6 +79,7 @@ DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. He
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Hij is mijn vriend. Welk woord moet er op de puntjes? He puntje puntje puntje my friend. Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Hij puntje puntje puntje naar school. Het werkwoord is fietsen. Hoe schrijf je het? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Ik heb een kaart voor puntje puntje puntje gemaakt. Is het jou of jouw? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Ik heb naar school puntje puntje puntje. Het werkwoord is fietsen. Eindigt het op een t of een d? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Ik heb veel puntje puntje puntje. Het werkwoord is praten. Eindigt het op een t of een d? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Puntje puntje puntje jij morgen twaalf? Schrijf je word of wordt? Denk even na.
@@ -106,9 +108,11 @@ HET_FIETS | het nacht | In de schaduw wordt het nacht
 HET_FIETS | het nacht | In het donker wordt het nacht
 HET_FIETS | het ochtend | In het licht wordt het ochtend
 JOU_JOUW | jou beslissingen | Je kiest wie er namens jou beslissingen neemt in het land.
+JOU_JOUW | jouw | Bezit: jouw met een w
 JOU_JOUW | jouw | Hoi! Vandaag leer je wanneer je jou schrijft, en wanneer jouw.
 JOU_JOUW | jouw | Jou of jouw
 JOU_JOUW | jouw | Nu jij! Ik heb een kaart voor ... gemaakt. Jou of jouw?
+JOU_JOUW | jouw | Nu jij! Ik heb een kaart voor puntje puntje puntje gemaakt. Is het jou of jouw? Denk even na.
 JOU_JOUW | jouw | Twijfel je? Zet er mijn voor in de plaats. Kan dat? Dan schrijf je jouw. Is dit mijn fiets? Dat kan.
 KOMMA_AANHALING | ,' | 'Ik heb honger,' zegt Sam.
 KOMMA_MAAR | 29 maar | Je haalde 9 eraf. Maar je had 29 maar 1 groter gemaakt.
@@ -139,6 +143,7 @@ MORFOLOGIK_RULE_NL_NL | -s | Appel eindigt op -el. Dus er komt een -s achter.
 MORFOLOGIK_RULE_NL_NL | -s | De regel voor -s
 MORFOLOGIK_RULE_NL_NL | -s | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -s | Doffe e of -je achteraan krijgt -s.
+MORFOLOGIK_RULE_NL_NL | -s | Je leert wanneer je in het meervoud -en of -s achter een woord schrijft.
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud met -s
 MORFOLOGIK_RULE_NL_NL | -s | Op -el, -er, -en of -je? Meestal -s.
 MORFOLOGIK_RULE_NL_NL | -s | Op -el, -er, -en of -je? Meestal een -s.
@@ -199,6 +204,8 @@ MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het 
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | Nu jij! In welke eeuw ligt het jaar achttienhonderdtwintig? Denk even na.
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | We oefenen nog een keer. Neem het jaar achttienhonderdtwintig. Achttien plus één is negentien. Dat is dus de negentiende eeuw.
 MORFOLOGIK_RULE_NL_NL | achttienhonderdtwintig | We oefenen samen met achttienhonderdtwintig. Achttien plus één is negentien. Dit jaar ligt dus in de negentiende eeuw.
+MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.
+MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | Onthoud deze drie punten goed. Stoommachines brachten grote fabrieken en treinen. Mensen en kinderen werkten lange, zware dagen. In achttienhonderdvierenzeventi
 MORFOLOGIK_RULE_NL_NL | achttienhonderdvierenzeventig | Ook kinderen werkten in fabrieken, lange dagen. In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.
 MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
 MORFOLOGIK_RULE_NL_NL | an | Begint een woord met een klinkerklank? Dan zet je er an voor. Dat spreekt veel makkelijker uit. Zoals bij an apple of an egg.
@@ -271,6 +278,8 @@ MORFOLOGIK_RULE_NL_NL | cry | Voorbeeld: cry wordt cried.
 MORFOLOGIK_RULE_NL_NL | cst | Vraag de ouder om de datum en het bedrag van een betaling. Zoek die betaling op in het Mollie-dashboard en neem daar het klantnummer over (het nummer dat met cs
 MORFOLOGIK_RULE_NL_NL | dagengratis | Eerste 7 dagengratis
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Het docentendashboard opent u in de app zelf: kies daar Docent en log in met dit e-mailadres.
+MORFOLOGIK_RULE_NL_NL | doosproef | De doosproef
+MORFOLOGIK_RULE_NL_NL | doosproef | Voorzetsels van plaats en tijd herkennen in een zin met de doosproef.
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | Of de dyslexiemodus of dyscalculiemodus aan is (alleen aan of uit, geen reden of verklaring)
 MORFOLOGIK_RULE_NL_NL | dyscalculiemodus | dyslexiemodus en dyscalculiemodus
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Of de dyslexiemodus of dyscalculiemodus aan is (alleen aan of uit, geen reden of verklaring)
@@ -530,6 +539,7 @@ MORFOLOGIK_RULE_NL_NL | she | Vergeet de s niet bij he, she en it
 MORFOLOGIK_RULE_NL_NL | she | Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.
 MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
+MORFOLOGIK_RULE_NL_NL | stoels | Let goed op. Zeg nooit twee stoels. Het is twee stoelen.
 MORFOLOGIK_RULE_NL_NL | stopped | Heeft een kort werkwoord één korte klinker en één medeklinker? Dan verdubbel je de laatste letter. Zoals stop en stopped.
 MORFOLOGIK_RULE_NL_NL | stopped | Heeft een werkwoord één lettergreep met één korte klinker en medeklinker? Dan verdubbel je de laatste letter. Zoals stopped.
 MORFOLOGIK_RULE_NL_NL | stopped | Let op spelling: baked, cried en stopped.
@@ -623,6 +633,7 @@ NL_SIMPLE_REPLACE_DT | dt | Let op deze fout. Schrijf nooit dt als jij achter de
 NL_SIMPLE_REPLACE_DT | dt | Let op deze veelgemaakte fout. Schrijf nooit dt als jij direct achter het werkwoord staat.
 NL_SIMPLE_REPLACE_EEN_DE | een de | Hoi! Vandaag leer je wat een voedselketen is. In de natuur eet de een de ander op om te overleven.
 NL_SIMPLE_REPLACE_EEN_ÉÉN | een één | Kijk, een munt van één euro. Er staat een één op.
+NL_SIMPLE_REPLACE_EN_T | en t | Links typt r en t
 NL_SIMPLE_REPLACE_GELEERT | geleert | Ik heb geleert.
 NL_SIMPLE_REPLACE_HIJ_VIND | hij vind | Een veelgemaakte fout is hij vind schrijven, omdat je de t niet hoort. Zoek altijd eerst de stam.
 NL_SIMPLE_REPLACE_JE_WORD | je word | ... jij morgen twaalf? Schrijf je word of wordt?

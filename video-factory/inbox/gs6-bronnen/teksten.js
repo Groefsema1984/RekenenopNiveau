@@ -27,7 +27,7 @@ const TEKSTEN_LES = [
   "Is oud altijd waar?",
   "Een oude bron vertelt altijd precies de waarheid.",
   "Onderzoek wie de maker was en wat het doel was.",
-  "Nu jij! Een geschiedenisstrip die vorige week is getekend over ridders. Is dat primair of secundair? Denk even na.",
+  "Nu jij! Een strip over ridders, vorige week getekend. Is dat primair of secundair? Denk even na.",
   "Een strip van nu over ridders van vroeger is...",
   "Een secundaire bron",
   "Een secundaire bron! De tekenaar leefde immers niet in de riddertijd.",

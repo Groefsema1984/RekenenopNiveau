@@ -1,7 +1,7 @@
 // Automatisch gemaakt door build_video.py voor de taalcheck. Niet met de hand aanpassen.
 const TEKSTEN_LES = [
   "Voorzetsels",
-  "Voorzetsels van plaats en tijd herkennen in een zin met de doos-proef.",
+  "Voorzetsels van plaats en tijd herkennen in een zin met de doosproef.",
   "Hoi! Vandaag leer je wat een voorzetsel is. Je ontdekt hoe je voorzetsels snel herkent in een zin. Ook leer je een handig trucje.",
   "Voorzetsels",
   "Ontdek wat voorzetsels zijn en hoe je ze herkent.",
@@ -9,7 +9,7 @@ const TEKSTEN_LES = [
   "Voorzetsel van plaats",
   "Geeft een plek of richting aan: op, in, onder, naast, achter.",
   "Hier zie je een handige test. Zet het woord voor de doos. Past het woord daar logisch voor? Dan is het woord een voorzetsel.",
-  "De doos-proef",
+  "De doosproef",
   "Test of een woord past voor 'de doos'.",
   "Kijk naar deze voorbeelden. Op de doos kan prima. In de doos kan ook. En onder de doos klopt eveneens.",
   "Voorbeelden met de doos",

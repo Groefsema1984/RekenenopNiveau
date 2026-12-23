@@ -3,7 +3,7 @@
  "vak": "taal",
  "groep": 8,
  "titel": "Voorzetsels",
- "leerdoel": "Voorzetsels van plaats en tijd herkennen in een zin met de doos-proef.",
+ "leerdoel": "Voorzetsels van plaats en tijd herkennen in een zin met de doosproef.",
  "scenes": [
   {
    "id": 1,
@@ -25,7 +25,7 @@
    "id": 3,
    "layout": "uitleg",
    "stem": "Hier zie je een handige test. Zet het woord voor de doos. Past het woord daar logisch voor? Dan is het woord een voorzetsel.",
-   "kop": "De doos-proef",
+   "kop": "De doosproef",
    "tekst": "Test of een woord past voor 'de doos'.",
    "component": {
     "type": "keten",

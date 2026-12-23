@@ -49,7 +49,7 @@
    "layout": "uitleg",
    "stem": "Dan vraag je: wie of wat fietst? Mijn zus fietst. Mijn zus is dus het onderwerp.",
    "kop": "Stap 2: wie of wat + pv?",
-   "tekst": "Wie fietst? -> Mijn zus",
+   "tekst": "Wie fietst? → Mijn zus",
    "component": {
     "type": "woorden",
     "zin": "Morgen fietst mijn zus.",

@@ -15,7 +15,7 @@ const TEKSTEN_LES = [
   "Morgen fietst mijn zus.",
   "Dan vraag je: wie of wat fietst? Mijn zus fietst. Mijn zus is dus het onderwerp.",
   "Stap 2: wie of wat + pv?",
-  "Wie fietst? -> Mijn zus",
+  "Wie fietst? → Mijn zus",
   "Morgen fietst mijn zus.",
   "Bovenaan zoek je eerst de persoonsvorm. Daarna vraag je wie of wat plus de persoonsvorm. Onderaan zie je: het antwoord is het onderwerp.",
   "De vaste stappen",
