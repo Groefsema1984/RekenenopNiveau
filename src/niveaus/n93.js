@@ -113,7 +113,7 @@ L({id:'V11.mengsel',niv:11,dom:'V',sub:'procent',naam:'Contextopgave: limonade a
 L({id:'V11.literprijs',niv:11,dom:'V',sub:'vtabel',naam:'Contextopgave: welke fles is voordeliger per liter?',ctx:true,rm:true,dec:1,
   uitleg:'Reken voor beide flessen de prijs per liter uit: prijs gedeeld door het aantal liter. Vergelijk dan.',
   gen(r){ let a,b,c,d; do{ a=r.pick([1.5,1.25,0.75]); b=r.pick([1.29,1.49,1.69,1.89]); c=r.pick([2,3]); d=r.pick([1.99,2.39,2.79,3.49]) }while(Math.abs(b/a-d/c)<0.03); return {a,b,c,d} },
-  vraag:v=>`${bron('🧃 Sap in de supermarkt',bronTabel(['Fles','Inhoud','Prijs'],[['A',nl(v.a)+' liter',eur(v.b,true)],['B',nl(v.c)+' liter',eur(v.d,true)]]))}Hoeveel cent per liter is de voordeligste fles goedkoper? Rond af op één decimaal.`,
+  vraag:v=>`${bron('🥤 Sap in de supermarkt',bronTabel(['Fles','Inhoud','Prijs'],[['A',nl(v.a)+' liter',eur(v.b,true)],['B',nl(v.c)+' liter',eur(v.d,true)]]))}Hoeveel cent per liter is de voordeligste fles goedkoper? Rond af op één decimaal.`,
   antw:v=>rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1), eenheid:'cent',
   stappen:v=>[st(`A: ${eur(v.b,true)} : ${nl(v.a)} = ${nl(rondaf(v.b/v.a,4))} euro per liter`,rondaf(v.b/v.a,4)),st(`B: ${eur(v.d,true)} : ${nl(v.c)} = ${nl(rondaf(v.d/v.c,4))} euro per liter`,rondaf(v.d/v.c,4)),st(`Verschil: ${nl(rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1))} cent per liter`,rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1))],
   fouten:v=>[[rondaf(Math.abs(v.b-v.d)*100,1),'Dat is het verschil in prijs per fles. De vraag is per liter.'],[rondaf(Math.abs(v.b*v.a-v.d*v.c)*100,1),'Je deed keer. Prijs per liter is prijs gedeeld door liters.'],[rondaf(Math.abs(v.b/v.a-v.d/v.c),1),'Dat is in euro. De vraag is in cent.']],

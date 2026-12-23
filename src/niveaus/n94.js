@@ -27,7 +27,7 @@ L({id:'X2.snoep',niv:2,dom:'G',sub:'bewerkingen',naam:'Verhaalsom: snoepjes uitd
 });
 L({id:'X2.wielen',niv:2,dom:'V',sub:'vtabel',naam:'Verhaalsom: hoeveel wielen?',ctx:true,
   uitleg:'Elk ding heeft evenveel. Doe het aantal dingen keer het aantal per ding.',
-  gen(r){ const d=r.pick([['fietsen','fiets',2,'🚲'],['auto\'s','auto',4,'🚗'],['stoelen','stoel',4,'🪑']]); return {d,n:r.int(3,9)} },
+  gen(r){ const d=r.pick([['fietsen','fiets',2,'🚲'],['auto\'s','auto',4,'🚗'],['stoelen','stoel',4,'💺']]); return {d,n:r.int(3,9)} },
   vraag:v=>`${kaart94(v.d[3]+' '+v.d[0][0].toUpperCase()+v.d[0].slice(1),[`Er staan <b>${v.n} ${v.d[0]}</b>.`,`Elke ${v.d[1]} heeft <b>${v.d[2]}</b> ${v.d[1]==='stoel'?'poten':'wielen'}.`])}Hoeveel ${v.d[1]==='stoel'?'poten':'wielen'} zijn het samen?`,
   antw:v=>v.n*v.d[2],
   tabel:v=>({kop:[v.d[0],v.d[1]==='stoel'?'poten':'wielen'],rijen:[[1,v.d[2]],[v.n,v.n*v.d[2]]],leeg:[[1,1]]}),
