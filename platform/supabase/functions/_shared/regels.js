@@ -258,10 +258,23 @@ export function merge(a, b, pad = '') {
     if ('u' in a || 'u' in b) return (a.u || 0) > (b.u || 0) ? a : b;
     const o = {}; for (const k of Object.keys(a).concat(Object.keys(b))) if (!(k in o)) o[k] = merge(a[k], b[k], pad + '.' + k); return o;
   }
-  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || BOVEN_MAX.has(pad) || pad.startsWith('.week.') || pad.startsWith('.dag.')) return Math.max(a, b); }
+  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || BOVEN_MAX.has(pad) || pad.startsWith('.week.') || pad.startsWith('.dag.') || pad.startsWith('.tijd.') || pad.startsWith('.tpa.')) return Math.max(a, b); }   // .tijd.<datum>: oefenseconden per dag (Topo, Typen, Begrijpend Lezen)
   return b;
 }
-export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); return m; }
+export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); snoeiTpa(m); return m; }
+// Tijd per apparaat (S.tpa) niet langer bewaren dan 62 dagen (afspraak privacy 23-12-2026); lege apparaten eruit, hooguit 8.
+export function snoeiTpa(m, nu = Date.now()) {
+  if (!m || !m.tpa || typeof m.tpa !== 'object') return m;
+  const grens = new Date(nu - 62 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+  for (const [a, t] of Object.entries(m.tpa)) {
+    if (!t || typeof t !== 'object') { delete m.tpa[a]; continue; }
+    for (const d of Object.keys(t)) if (d < grens) delete t[d];
+    if (!Object.keys(t).length) delete m.tpa[a];
+  }
+  const as = Object.keys(m.tpa).sort((x, y) => Object.keys(m.tpa[y]).sort().at(-1).localeCompare(Object.keys(m.tpa[x]).sort().at(-1)));
+  as.slice(8).forEach(a => delete m.tpa[a]);
+  return m;
+}
 
 // velden die nooit in de database horen
 // Leerlingdossier: per vak een kleine samenvatting die de app zelf uitrekent (zie opnvak.js in elk vak).
