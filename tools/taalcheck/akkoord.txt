@@ -52,6 +52,7 @@ MORFOLOGIK_RULE_NL_NL | Unlimited | Unlimited: 17 = 17 per maand
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 5 per bezoek, B rekent € 40,- lidmaatschap pl
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek plus € 10,- inschrijfgeld, B rek
 MORFOLOGIK_RULE_NL_NL | Vertical | De kosten van een jaar sporten bij twee aanbieders (lijn A: Klimhal Boulder, lijn B: Klimhal Vertical). A rekent € 6 per bezoek, B rekent € 40,- lidmaatschap pl
+MORFOLOGIK_RULE_NL_NL | Zeker-fout | Zeker-fout nog één keer
 MORFOLOGIK_RULE_NL_NL | Zuivelweek | Zuivelweek: yoghurt 2e halve prijs · Geldig t/m zondag · Op = op
 MORFOLOGIK_RULE_NL_NL | afstand-tijdgrafiek | In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.
 MORFOLOGIK_RULE_NL_NL | authenticator-app | Code uit de authenticator-app
