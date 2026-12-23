@@ -785,6 +785,9 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' }, '10.0.3.9', 'https://raw.githack.com')).ok, 'stem: ook vanaf de testlinks');
   const rij = await q('select * from prive.stem'); ok(rij.length === 2 && Object.keys(rij[0]).sort().join() === 'gemaakt,sleutel,taal,tekens', 'stem: alleen sleutel, taal, aantal tekens en tijd bewaard (geen tekst, niets over het kind)');
   { // ruimte voor de kinderen: het inlezen stopt bij de helft van de daggrens, een kind kan dan nog verder
+    const onder = await stem({ t: 'Een zin onder de helft.', taal: 'nl', inlezen: true });
+    ok(onder.ok && OPN.length === 3, 'stem: nachtelijk inlezen lukt wel zolang de helft van de daggrens niet op is');
+    await q('delete from prive.stem where tekens = $1', ['Een zin onder de helft.'.length]); OPN.pop();
     await q("insert into prive.stem (sleutel, taal, tekens) values ('half', 'nl', $1)", [STEM_TEKENS_PER_DAG / 2]);
     const inl = await stem({ t: 'Een zin voor de nacht.', taal: 'nl', inlezen: true });
     ok(inl.http === 429 && inl.fout === 'vol' && OPN.length === 2, 'stem: nachtelijk inlezen stopt als de helft van de daggrens op is');
