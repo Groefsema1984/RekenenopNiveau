@@ -105,6 +105,11 @@ function tekenAbonnement() {
       <p class="klein zacht">Het cadeau is voor één kind. Wilt u een kind erbij? Mail ons via info@op-niveau.nl.</p>`;
   } else if (ab && st.cadeauGeweest && !st.toegang.ok) {
     h += '<p class="rij"><span class="status uit">Voorbij</span><span><b>Het jaar met het cadeau is voorbij.</b></span></p><p>De voortgang van uw kind is bewaard. Kies hieronder een abonnement om verder te gaan.</p>';
+  } else if (ab && st.gratis && !st.toegang.ok) {
+    h += `<p class="rij"><span class="status uit">Voorbij</span><span><b>Uw gratis periode is voorbij.</b></span></p><p>Er is niets afgeschreven. De voortgang van uw kinderen is bewaard. Wilt u verder? Kies hieronder een abonnement.</p>`;
+  } else if (ab && st.gratis && st.maandcode) {
+    h += `<p class="rij"><span class="status ok">Gratis</span><span><b>Gratis maand</b>: Compleet op Niveau voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>
+      <p>Alle vakken staan open tot en met <b>${datum(ab.betaald_tot)}</b>. U betaalt niets en er wordt nooit iets afgeschreven. Daarna stopt het vanzelf; wilt u dan verder, dan kiest u hier zelf een abonnement. Een kind erbij kost niets.</p>`;
   } else if (ab && st.gratis) {
     const eind = ab.betaald_tot && new Date(ab.betaald_tot).getFullYear() < 2100 ? `Het account is geldig tot en met <b>${datum(ab.betaald_tot)}</b>.` : 'Er is geen einddatum.';
     h += `<p class="rij"><span class="status ok">Gratis</span><span><b>Gratis account</b> voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>
@@ -632,7 +637,7 @@ async function zetSteun(inp) {
 // wat een kind erbij kost (gezinskorting), zodat de ouder het weet voordat hij opslaat
 function kindPrijsTekst() {
   const { st } = ST, ab = st.abonnement, n = ST.kinderen.length;
-  if (st.gratis) return '';   // gratis account: een kind erbij kost niets
+  if (st.gratis && st.toegang.ok) return '';   // gratis account: een kind erbij kost niets
   if (!n || !ab || !['proef', 'actief', 'achterstand'].includes(ab.status) || !st.toegang.ok) return '';
   const p = st.prijzen && st.prijzen.pakketten ? st.prijzen : TARIEVEN, pk = PAKKET[ab.pakket] ? ab.pakket : 'combi', ex = extraVan(ab), per = PER[ab.plan] || '';
   const oud = gezinsprijs(pk, ab.plan, n, p, ex).totaal, nieuw = gezinsprijs(pk, ab.plan, n + 1, p, ex).totaal;
@@ -932,6 +937,7 @@ async function verwijder() {
   const hash = esc(location.hash || '');
   $('#wissel').innerHTML = MET_CADEAU ? (aanmelden ? `Heeft u al een account? <a href="account.html?cadeau=1${hash}">Log in</a> en wissel het cadeau daar in.` : `Nog geen account? <a href="account.html?aanmelden=1&amp;cadeau=1${hash}">Wissel uw cadeau in</a> (u krijgt dan een nieuw account).`)
     : aanmelden ? `Heeft u al een account? <a href="account.html${START.get('kopen') === 'typen' ? '?kopen=typen&amp;inloggen=1' : ''}">Inloggen</a>` : START.get('kopen') === 'typen' ? 'Nog geen account? <a href="account.html?aanmelden=1&amp;kopen=typen">Koop alleen de typcursus</a> of <a href="account.html?aanmelden=1">meld u aan</a> (eerst 7 dagen gratis)' : 'Nog geen account? <a href="account.html?aanmelden=1">Aanmelden</a> (eerst 7 dagen gratis)';
+  if (START.has('maand') && !aanmelden) $('#wissel').innerHTML = `Nog geen account? <a href="account.html?aanmelden=1&amp;maand=${encodeURIComponent((START.get('maand') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 16))}">Start uw gratis maand</a> (u krijgt dan een nieuw account).`;
   if (MET_CADEAU && !aanmelden) $('#inlogUitleg').textContent = 'Log in met uw accountcode. Daarna wisselt u het cadeau in bij "Abonnement".';
   inlogFormulier(laad);
   $('#uitlog').onclick = uitloggen;

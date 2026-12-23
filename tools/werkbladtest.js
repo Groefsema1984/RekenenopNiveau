@@ -72,7 +72,7 @@ ctx.pilotAfsluiten(); ok(bladen.IEP.getLastRow()<=1,'pilot afsluiten wist ook IE
   const e5=s2.bladen.Docenten.rijen.find(x=>x[1]==='5')[0], ll=[1,2].map(n=>s2.post({actie:'activeer',code:s2.bladen.Codes.rijen.find(x=>x[1]===5&&x[2]===n)[0]}));
   const ld=await p.evaluate(()=>LDS.filter(l=>l.niv===3&&wbBruikbaar(l)).slice(0,2).map(l=>l.id));
   s2.post({actie:'sync2',id:ll[0].id,code:ll[0].code,staat:{ver:2,upd:Date.now(),niv:3,max:3,ld:{[ld[1]]:{b:20,n:5,u:1}},fb:{[ld[0]]:{keer:2,zf:true}},plaatsing:{niv:3,tijd:Date.now()-50*864e5},gr:{'2026-W40':{y:2.3,u:Date.now()-40*864e5}},toetsen:[]},events:[]});
-  const PURL='https://script.google.com/macros/s/PILOT/exec'; await cx.route(/script\.google\.com/,async rt=>{ const j=s2.post(JSON.parse(rt.request().postData())); await rt.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
+  const PURL='http://127.0.0.1:8765/gs-test/PILOT/exec'; await cx.route(/\/gs-test\//,async rt=>{ const j=s2.post(JSON.parse(rt.request().postData())); await rt.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   await p.evaluate(u=>{ PILOTS.KU.url=u; DOC.data=null; go('docentLogin') },PURL); await p.fill('#dCode',e5); await p.click('text=Inloggen'); await p.waitForTimeout(600);
   await p.click('button:has-text("Toetsresultaten")'); await p.waitForTimeout(300); await p.fill('#iepN-0','5a'); await p.fill('#iepS-0','44'); await p.fill('#iepMoment','2026-06'); await p.click('#iepOpslaan'); await p.waitForTimeout(600);
   ok(s2.bladen.IEP&&s2.bladen.IEP.getLastRow()===2&&s2.bladen.IEP.rijen[1][3]==='5a','IEP opgeslagen op de server van de school');

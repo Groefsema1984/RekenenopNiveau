@@ -30,7 +30,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const reeks=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={};
     const klassen=Object.keys(STARTNIVEAU_KLAS).filter(k=>/groep [3478]/.test(k));
     for(const klas of klassen) for(let ronde=0;ronde<5;ronde++){ S.klas=klas; S.ld={}; startInstap(); const v=[]; let n=0;
-      while(n<INSTAP_N){ v.push(Q.it.vorm); instapAntwoord({goed:n%2===0,zeker:true}); n++ }
+      const N=SES.n||INSTAP_N; while(n<N){ v.push(Q.it.vorm); instapAntwoord({goed:n%2===0,zeker:true}); n++ }
       if(new Set(SES.vragen).size!==SES.vragen.length) return klas+': dubbele vraag: '+SES.vragen.filter((x,i,a)=>a.indexOf(x)!==i).join(' # ');
       const s=v.join(','); if(/mc,mc,mc/.test(s)) return klas+': '+s; uit[klas]=s }
     for(const n of [...new Set(LDS.map(l=>l.niv))]){ startToets(n); const s=SES.items.map(x=>x.vorm).join(','); if(/mc,mc,mc/.test(s)) return 'toets '+n+': '+s }

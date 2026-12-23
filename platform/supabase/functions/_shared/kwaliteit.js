@@ -14,6 +14,7 @@ export const ITEM = {
   STERK_MIN: 0.30,    // sterke leerlingen minder dan 30% goed
   MELD_KINDEREN: 2,   // zoveel verschillende kinderen melden dezelfde vraag: uitzetten tot de maandcontrole
   DAGEN: 365,         // alleen events van het laatste jaar tellen mee
+  P_GROEP: 20,        // p-waarde per sjabloon voor de vraagkeuze: pas vanaf zoveel verschillende kinderen per groep (sterk/zwak)
 };
 
 // p = de plek van de app in de query: '$1' (met parameters) of een letterlijke naam (maandrapport)
@@ -26,7 +27,11 @@ export const statsSql = p => `
     count(*) filter (where data->>'sterk' = 'true' and data->>'goed' in ('true','false'))::int as sn,
     count(*) filter (where data->>'sterk' = 'true' and data->>'goed' = 'true')::int as sg,
     count(*) filter (where data->>'sterk' = 'false' and data->>'goed' in ('true','false'))::int as zn,
-    count(*) filter (where data->>'sterk' = 'false' and data->>'goed' = 'true')::int as zg
+    count(*) filter (where data->>'sterk' = 'false' and data->>'goed' = 'true')::int as zg,
+    count(*) filter (where data->>'sterk' = 'true' and data->>'skip' = 'true')::int as ssk,
+    count(*) filter (where data->>'sterk' = 'false' and data->>'skip' = 'true')::int as zsk,
+    count(distinct kind_id) filter (where data->>'sterk' = 'true')::int as skn,
+    count(distinct kind_id) filter (where data->>'sterk' = 'false')::int as zkn
   from public.leer_events
   where app = ${p} and data->>'t' = 'item' and data ? 'sj' and tijd > now() - interval '${ITEM.DAGEN} days'
   group by 1`;
@@ -109,10 +114,70 @@ export function beoordeelSjabloon(x) {
 }
 
 // de lijst voor de apps: welke sjablonen en vragen niet meer aanbieden, welke vaker
+// p-waarden per sjabloon voor de vraagkeuze (rapport 22-12 punt 4.1; vuistregel ~80% goed, een heuristiek): de app kiest binnen
+// een leerdoel vaker de vorm met een verwachte kans van 75-85% goed. Apart voor sterke en zwakke leerlingen, pas vanaf
+// ITEM.P_GROEP verschillende kinderen per groep. Overslaan telt als niet goed. Alleen groepsgetallen: niets over één kind.
+export function kansLijst(stats) {
+  const kans = {};
+  for (const r of stats) {
+    const sN = (+r.sn || 0) + (+r.ssk || 0), sG = +r.sg || 0, zN = (+r.zn || 0) + (+r.zsk || 0), zG = +r.zg || 0, x = {};
+    if (+r.skn >= ITEM.P_GROEP && sN) x.s = Math.round(100 * sG / sN);
+    if (+r.zkn >= ITEM.P_GROEP && zN) x.z = Math.round(100 * zG / zN);
+    if (r.sj && (x.s !== undefined || x.z !== undefined)) kans[r.sj] = x;
+  }
+  return kans;
+}
 export function sjabloonLijst(stats, meldingen, vragen = []) {
   const blok = [], sterk = [];
   for (const r of stats) { const o = beoordeelSjabloon(r); if (o.status === 'blok') blok.push(r.sj); else if (o.status === 'sterk') sterk.push(r.sj); }
   for (const r of vragen) if (beoordeelSjabloon(r).status === 'blok') blok.push(r.vc);   // losse vraag met slechte cijfers: de app slaat hem over (vraagUit)
   for (const m of meldingen) if (m.kinderen >= ITEM.MELD_KINDEREN) blok.push(m.vc);
-  return { blok, sterk };
+  return { blok, sterk, kans: kansLijst(stats) };
+}
+
+// ---------------------------------------------------------------------------
+// Leereffect (rapport grote ronde 22-12, §5; keuring 16 LE-2 t/m LE-5). De events staan gepseudonimiseerd bij het kind; de uitkomst
+// is alleen een groepsgetal. Daarom:
+//  - vaste, niet-overlappende periodes (een kalenderkwartaal, alleen events met tijd in die periode), zodat twee uitkomsten van elkaar
+//    aftrekken niets over één kind zegt; pas vanaf LEEREFFECT_MIN kinderen; eerst per kind middelen (geen kind telt zwaarder);
+//    percentages afgerond op 5;
+//  - het staat NIET in het openbare maandrapport: alleen platform/kwaliteit/leereffect.mjs, met de hand gedraaid, uitvoer op het scherm.
+// Het is een samenhang, geen bewijs van effect.
+// ---------------------------------------------------------------------------
+export const LEEREFFECT_MIN = 15;
+export const HERHAAL_DAGEN = [2, 7, 14, 30, 60];
+export const DOSIS = [['0', '0 keer'], ['12', '1-2 keer'], ['35', '3-5 keer'], ['6', '6 keer of meer']];
+// kwartaal '2027-1' -> [begin, eind) als ISO-datum
+export function kwartaal(k) {
+  const m = /^(\d{4})-([1-4])$/.exec(String(k || '')); if (!m) throw new Error('kwartaal als JJJJ-K, bijv. 2027-1');
+  const j = +m[1], q = +m[2], b = `${j}-${String(3 * q - 2).padStart(2, '0')}-01`, e = q === 4 ? `${j + 1}-01-01` : `${j}-${String(3 * q + 1).padStart(2, '0')}-01`;
+  return [b, e];
+}
+export function vorigKwartaal(nu = new Date()) { const q = Math.floor(nu.getUTCMonth() / 3); return q ? `${nu.getUTCFullYear()}-${q}` : `${nu.getUTCFullYear() - 1}-4`; }
+const periode = ([b, e]) => `tijd >= '${b}'::date and tijd < '${e}'::date`;
+// 5.1 onthouden per stap h (0-4 = na 2, 7, 14, 30, 60 dagen): eerst per kind het deel goed, dan het gemiddelde over kinderen
+export const onthoudSql = (p, per) => `
+  with k as (select kind_id, (data->>'h')::int as h, avg(case when data->>'goed' = 'true' then 1.0 else 0.0 end) as p
+    from public.leer_events
+    where app = ${p} and data->>'t' = 'item' and data->>'bron' = 'onderhoud' and data->>'h' ~ '^[0-4]$' and data->>'goed' in ('true','false') and ${periode(per)}
+    group by 1, 2)
+  select h, count(*)::int as kinderen, avg(p)::float as p from k group by 1 order by 1`;
+// 5.2 start- en eindmeting: per kind alleen de laatste meting in de periode; per dosisgroep alleen kinderen met minstens 2 leerdoelen
+export const effectSql = (p, per) => `
+  with laatste as (select distinct on (kind_id) kind_id, data from public.leer_events
+      where app = ${p} and data->>'t' = 'metingeffect' and jsonb_typeof(data->'groepen') = 'object' and ${periode(per)}
+      order by kind_id, tijd desc),
+    g as (select l.kind_id, x.key as d, (x.value->>'n')::int as n, (x.value->>'voor')::numeric as voor, (x.value->>'na')::numeric as na
+      from laatste l, jsonb_each(l.data->'groepen') x where (x.value->>'n') ~ '^[0-9]+$')
+  select d, count(*)::int as kinderen, avg(voor)::float as voor, avg(na - voor)::float as groei from g where n >= 2 group by 1`;
+const r5 = x => Math.round(x / 5) * 5;
+export function leereffectRegels(onthoud = [], effect = []) {
+  const uit = [];
+  const rij = onthoud.filter(r => +r.kinderen >= LEEREFFECT_MIN);
+  if (rij.length) uit.push('Onthouden bij herhalingsmomenten, bij kinderen die de eerdere herhalingen goed hadden: ' + rij.map(r => `na ${HERHAAL_DAGEN[+r.h]} dagen ${r5(100 * r.p)}% goed (${r.kinderen} kinderen)`).join(', ') + '.');
+  const per = Object.fromEntries(effect.filter(r => +r.kinderen >= LEEREFFECT_MIN).map(r => [r.d, r]));
+  const f = x => (x >= 0 ? '+' : '') + r5(x);
+  const reg = DOSIS.filter(([d]) => per[d]).map(([d, l]) => `${l} geoefend: start ${r5(per[d].voor)}%, groei ${f(per[d].groei)} procentpunt (${per[d].kinderen} kinderen)`);
+  if (reg.length) uit.push('Start- en eindmeting, per leerdoel naar hoe vaak het kind het oefende: ' + reg.join('; ') + '. Leerdoelen die bij de start al helemaal goed waren, tellen niet mee. Dit is een samenhang, geen bewijs dat oefenen de groei veroorzaakt: kinderen oefenen vooral wat ze nog niet goed konden en wat in de klas aan bod komt.');
+  return uit;
 }
