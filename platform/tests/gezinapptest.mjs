@@ -26,6 +26,7 @@ const server = createServer(async (req, res) => {
   res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer()));
 }).listen(8790, '127.0.0.1');
 
+// bypassCSP: de nep-server draait op een eigen poort, die de CSP van de app (terecht) niet kent
 const browser = await chromium.launch();
 try {
   // zonder ouderomgeving (zoals nu live): niets van te zien
@@ -41,7 +42,7 @@ try {
   await page.close();
 
   // met ouderomgeving
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext({ bypassCSP: true });
   await ctx.addInitScript(() => { window.GEZIN_URL = 'http://127.0.0.1:8790'; });
   page = await ctx.newPage();
   page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
@@ -53,7 +54,7 @@ try {
   ok((await page.textContent('#app')).includes('Thuis met een ouderaccount'), '#school: volledige inlogpagina');
   // iPad in Safari: de link koppelt nog niet, maar zegt "Zet op beginscherm"; het startadres van de beginscherm-app bevat de code
   const IPAD = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
-  const ios = await browser.newContext({ userAgent: IPAD, hasTouch: true });
+  const ios = await browser.newContext({ bypassCSP: true, userAgent: IPAD, hasTouch: true });
   await ios.addInitScript(() => { window.GEZIN_URL = 'http://127.0.0.1:8790'; });
   let ip = await ios.newPage();
   await ip.goto('http://127.0.0.1:8765/?koppel=ABCD-EFGH');

@@ -49,6 +49,7 @@ const server = createServer(async (req, res) => {
   res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer()));
 }).listen(8791, '127.0.0.1');
 
+// bypassCSP: de nep-server draait op een eigen poort, die de CSP van de app (terecht) niet kent
 const browser = await chromium.launch();
 try {
   // zonder SCHOOL_AAN (zoals nu live): de oude 'binnenkort'-kaart
@@ -57,7 +58,7 @@ try {
   ok(!(await page.$('#sCode')), 'school staat uit: geen inlogcode-veld');
   await page.close();
 
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext({ bypassCSP: true });
   await ctx.addInitScript(() => { window.SCHOOL_AAN = true; window.GEZIN_URL = 'http://127.0.0.1:8791'; });
   page = await ctx.newPage();
   page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });

@@ -69,7 +69,7 @@ L({id:'X3.sporten',niv:3,dom:'B',sub:'tabellen',naam:'Contextopgave: welke sport
 L({id:'X4.sap',niv:4,dom:'V',sub:'vtabel',naam:'Contextopgave: pakjes sap kopen',ctx:true,verwar:['V04.verhouding'],
   uitleg:'Reken eerst uit wat één pakje kost. Doe dat daarna keer het aantal pakjes dat je wilt.',
   gen(r){ const p=r.pick([0.4,0.5,0.6,0.75,0.8]),a=r.pick([2,3,4]); let b; do{ b=r.int(5,9) }while(b===a); return {p,a,b} },
-  vraag:v=>`${kaart96('🧃 Supermarkt',[`<b>${v.a} pakjes</b> sap kosten samen <b>${eur(v.a*v.p,true)}</b>.`])}Hoeveel kosten ${v.b} pakjes sap?`,
+  vraag:v=>`${kaart96('🛒 Supermarkt',[`<b>${v.a} pakjes</b> sap kosten samen <b>${eur(v.a*v.p,true)}</b>.`])}Hoeveel kosten ${v.b} pakjes sap?`,
   antw:v=>rondaf(v.b*v.p,2), eenheid:'€',
   tabel:v=>({kop:['pakjes','euro'],rijen:[[v.a,rondaf(v.a*v.p,2)],[1,v.p],[v.b,rondaf(v.b*v.p,2)]],leeg:[[2,1]]}),
   stappen:v=>[st(`1 pakje: ${eur(v.a*v.p,true)} : ${v.a} = ${eur(v.p,true)}`,v.p),st(`${v.b} pakjes: ${v.b} × ${eur(v.p,true)} = ${eur(v.b*v.p,true)}`,rondaf(v.b*v.p,2))],
