@@ -34,7 +34,7 @@
   {
    "id": 3,
    "layout": "uitleg",
-   "stem": "Begint een woord met een klinkerklank? Dan zet je er {en:an} voor. Dat spreekt makkelijker. Luister maar: {en:an apple}, {en:an egg}.",
+   "stem": "Begint een woord met een klinkerklank? Dan zet je er {en:an} voor. Luister maar: {en:an apple}, {en:an egg}.",
    "kop": "Klank van een klinker",
    "tekst": "Begint het woord met een klinkerklank? Dan zeg je an: an apple, an egg.",
    "component": {
@@ -52,7 +52,7 @@
   {
    "id": 4,
    "layout": "stappen",
-   "stem": "Hier zie je het stappenplan. Kijk goed naar het scherm. Bovenaan spreek je het woord uit. Daarna luister je naar de klank. Onderaan kies je {en:a} of {en:an}.",
+   "stem": "Zo kies je. Spreek het woord uit. Luister naar de eerste klank. Kies dan {en:a} of {en:an}.",
    "kop": "Zo kies je",
    "punten": [
     "Spreek het woord uit.",
@@ -73,7 +73,7 @@
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Let op! Het gaat om de beginklank, niet om de letter. Bij {en:hour} hoor je de h niet. Je hoort een klinker. Dus zeg je {en:an hour}. Bij {en:university} hoor je eerst een j-klank. Dat is een medeklinkerklank. Daarom zeg je {en:a university}.",
+   "stem": "Let op! Het gaat om de klank, niet om de letter. Bij {en:hour} hoor je geen h. Dus zeg je {en:an hour}. {en:University} begint met een j-klank. Dus zeg je {en:a university}.",
    "kop": "Klank tegenover letter",
    "tekst": "an hour: klinkerklank. a university: j-klank.",
    "component": {
@@ -95,7 +95,7 @@
   {
    "id": 6,
    "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is altijd {en:a} zeggen. {en:Apple} en {en:egg} beginnen met een klinkerklank. Dan wordt het {en:an}.",
+   "stem": "Kies niet altijd {en:a}. {en:Egg} begint met een klinkerklank. Dus wordt het {en:an egg}.",
    "kop": "Let op de beginklank",
    "links": {
     "kop": "Fout",
