@@ -117,9 +117,9 @@
     {
       "id": 8,
       "layout": "quiz",
-      "stem": "Nu jij! Limburg ligt onderaan de kaart. In welk deel van Nederland ligt Limburg? Denk even na.",
+      "stem": "Nu jij! Kijk naar de kaart. In welk deel van Nederland ligt Limburg? Denk even na.",
       "kop": "Waar ligt Limburg?",
-      "vraag": "Limburg ligt onderaan de kaart. In welk deel van Nederland ligt het?",
+      "vraag": "Kijk naar de kaart. In welk deel van Nederland ligt Limburg?",
       "opties": [
         "In het zuiden",
         "In het noorden",
