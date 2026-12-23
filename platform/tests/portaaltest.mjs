@@ -389,6 +389,7 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   await p2.click('label:has(input[name=kN][value="1"])');
   await p2.click('label:has(input[name=kSoort][value=een])');
   ok(await p2.isVisible('#kVakRij') && (await p2.textContent('#kVakRij')).includes('Begrijpend Lezen') && !(await p2.textContent('#kVakRij')).includes('Typen'), 'toon: één vak, keuze uit de gelanceerde vakken (zonder Typen)');
+  ok(!(await p2.textContent('#kVakRij')).includes('Digitaal') && await p2.isHidden('label[data-toon=digitaal]'), 'toon: Digitaal staat er nog niet bij (niet gelanceerd)');
   await p2.click('label:has(input[name=kVak][value=topo])');
   ok((await ov2()).includes('Alleen Topo, per jaar, 1 kind') && (await ov2()).includes('€29 per jaar') && /pakket=topo&plan=jaar&n=1$/.test(p2.url()), 'toon: één vak Topo €29 per jaar');
   await p2.click('label:has(input[name=kPlan][value=maand])');

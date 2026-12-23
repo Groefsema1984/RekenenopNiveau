@@ -2,7 +2,7 @@
 // Alles gaat via de serverfunctie `school`; die controleert bij elk verzoek of u schoolbeheerder van deze school bent.
 'use strict';
 const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', engels: 'Engels op Niveau', topo: 'Topo op Niveau', geschiedenis: 'Geschiedenis op Niveau',
-  woordjes: 'Woordjes op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau' };
+  woordjes: 'Woordjes op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', digitaal: 'Digitaal op Niveau' };
 const APPURL = Object.assign({ engels: 'https://engelsopniveau.nl/', topo: 'https://topoopniveau.nl/' }, C.apps || {});
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8']
   .concat(['vmbo-bb', 'vmbo-kb', 'mavo', 'havo', 'vwo'].flatMap(t => [1, 2, 3, 4, 5, 6].filter(n => n <= ({ havo: 5, vwo: 6 }[t] || 4)).map(n => `klas ${n} ${t}`)));
