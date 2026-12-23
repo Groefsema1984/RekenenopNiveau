@@ -18,7 +18,7 @@ async function stap() {
     }
     return toon('#mfa');
   }
-  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); maandcodes(); statistiek();
+  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); maandcodes(); statistiek(); paboTellingen(); paboGroepen();
 }
 // scholen (functie school; de server eist ook hier tweestapsverificatie)
 const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
@@ -124,6 +124,24 @@ async function statistiek() {
     $('#statPad').innerHTML = r.perPad.length ? '<tr><th>Pagina</th><th>Aantal</th></tr>' + r.perPad.map(x => `<tr><td>${esc(x.pad)}</td><td>${x.n}</td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer */ }
 }
+// Pabo op Niveau: anonieme tellingen per vraag en de ijking met echte uitslagen
+const PABO_TOETS = { rwt: 'Rekentoets', ak: 'Aardrijkskunde', gs: 'Geschiedenis', nt: 'Natuur en techniek' };
+async function paboTellingen() {
+  try { const r = await functie('ouder', { actie: 'beheer_pabo_tellingen' });
+    $('#paboTotaal').innerHTML = r.totaal.length ? '<tr><th>Toets</th><th>Vragen</th><th>Antwoorden</th></tr>' + r.totaal.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.vragen}</td><td>${x.antwoorden}</td></tr>`).join('') : '<tr><td>Nog geen antwoorden geteld.</td></tr>';
+    // ijking pas vanaf 200 uitslagen per toets, en alleen banden met minstens 10 uitslagen (zo is niemand terug te vinden)
+    $('#paboIjking').innerHTML = (r.ijkingTotaal || []).length ? '<tr><th>Toets</th><th>Score proefexamens</th><th>Uitslagen</th><th>Geslaagd</th></tr>'
+      + r.ijkingTotaal.map(t => t.n == null ? `<tr><td>${PABO_TOETS[t.toets]}</td><td colspan="3">nog minder dan 200 uitslagen</td></tr>`
+        : r.ijking.filter(x => x.toets === t.toets).map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${x.band}%</td><td>${x.n}</td><td>${Math.round(100 * x.geslaagd / x.n)}%</td></tr>`).join('')).join('') : '';
+    $('#paboVragen').innerHTML = r.vragen.length ? '<tr><th>Toets</th><th>Vraag</th><th>Goed</th><th>Fout</th><th>% goed</th></tr>' + r.vragen.map(x => `<tr><td>${PABO_TOETS[x.toets]}</td><td>${esc(x.vraag)}</td><td>${x.goed}</td><td>${x.fout}</td><td>${x.pct}%</td></tr>`).join('') : ''; }
+  catch (x) { /* nog niet ingelogd of geen beheer */ }
+}
+function paboGroepenTabel(r) {
+  $('#paboGroepen').innerHTML = r.groepen.length ? '<tr><th>Opleiding</th><th>Groep</th><th>Studenten</th><th>Sinds</th><th></th></tr>' + r.groepen.map(g => `<tr><td>${esc(g.opleiding)}</td><td>${esc(g.groep)}</td><td>${g.studenten}</td><td>${esc(g.aangemaakt)}</td><td><button class="knop klein" type="button" data-pg="${g.id}" data-aan="${g.actief ? '0' : '1'}">${g.actief ? 'Uitzetten (wist alle standen)' : 'Weer aanzetten'}</button></td></tr>`).join('') : '<tr><td>Nog geen groepen.</td></tr>';
+}
+async function paboGroepen() {
+  try { paboGroepenTabel(await functie('ouder', { actie: 'beheer_pabo_groepen' })); } catch (x) { /* nog niet ingelogd of geen beheer */ }
+}
 (async function () {
   if (!LIVE) return toon('#nietLive');
   $('#fCodes').addEventListener('submit', codesVoorOuder);
@@ -138,6 +156,18 @@ async function statistiek() {
     catch (x) { melding(x.message, true, 8000); }
   });
   $('#fStat').addEventListener('submit', e => { e.preventDefault(); statistiek(); });
+  $('#fPaboGroep').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { const r = await functie('ouder', { actie: 'beheer_pabo_groep', opleiding: $('#pgOpleiding').value.trim(), naam: $('#pgNaam').value.trim() });
+      const uit = $('#pgUit'); uit.textContent = 'Groepscode (studenten): ' + r.nieuw.groepscode + '  ·  docentcode (overzicht): ' + r.nieuw.docentcode + '  ·  schrijf ze nu op, ze zijn maar één keer te zien'; uit.classList.remove('verborgen');
+      e.target.reset(); paboGroepenTabel(r); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#paboGroepen').addEventListener('click', async e => {
+    const b = e.target.closest('[data-pg]'); if (!b) return;
+    try { paboGroepenTabel(await functie('ouder', { actie: 'beheer_pabo_groep', id: +b.dataset.pg, actief: b.dataset.aan === '1' })); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
   $('#fDemo').addEventListener('submit', async e => {
     e.preventDefault();
     try { const r = await functie('ouder', { actie: 'beheer_democode', omschrijving: $('#dOmschrijving').value.trim() });
