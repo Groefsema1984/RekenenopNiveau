@@ -1,599 +1,599 @@
 {
- "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
- "films": {
-  "g3-splitsen": {
-   "status": "approved",
-   "notitie": "1 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"",
-   "bijgewerkt": "2026-12-21T17:34"
-  },
-  "g3-erbij-eraf": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-21T18:31"
-  },
-  "g3-getallenlijn-20": {
-   "status": "approved",
-   "notitie": "keuring 16 ronde 3 groen 20-12",
-   "bijgewerkt": "2026-12-20T10:09"
-  },
-  "g3-over-tien": {
-   "status": "approved",
-   "notitie": "keuring 16 ronde 3 groen 20-12",
-   "bijgewerkt": "2026-12-20T10:03"
-  },
-  "g4-tientallen": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T09:34"
-  },
-  "g4-plus-tot-100": {
-   "status": "approved",
-   "notitie": "lengte 91 s valt buiten 55-90 s voor groep 4",
-   "bijgewerkt": "2026-12-22T03:47"
-  },
-  "g4-keer": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-21T14:49"
-  },
-  "g4-klok": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T03:48"
-  },
-  "g5-delen": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T08:30"
-  },
-  "g5-tot-1000": {
-   "status": "todo",
-   "notitie": "te lang (134 s), terug naar Gemini",
-   "bijgewerkt": "2026-12-22T09:37"
-  },
-  "g5-kwartier": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T03:53"
-  },
-  "g5-plus-tot-1000": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T03:56"
-  },
-  "g6-breuken": {
-   "status": "approved",
-   "notitie": "lengte 129 s valt buiten 80-125 s voor groep 6",
-   "bijgewerkt": "2026-12-21T16:07"
-  },
-  "g6-kommagetallen": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T08:32"
-  },
-  "g6-cijferen-plus": {
-   "status": "approved",
-   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zeshonderddrieënveertig\"",
-   "bijgewerkt": "2026-12-23T11:11"
-  },
-  "g6-keer-splitsen": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-20T00:35",
-   "notitie": "keuring 16 groen 20-12"
-  },
-  "g7-procenten": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-20T00:38",
-   "notitie": "keuring 16 groen 20-12"
-  },
-  "g7-breuken-vergelijken": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-20T00:40",
-   "notitie": "keuring 16 groen 20-12"
-  },
-  "g7-delen-happen": {
-   "status": "approved",
-   "notitie": "keuring 16 ronde 3 groen 20-12",
-   "bijgewerkt": "2026-12-20T10:07"
-  },
-  "g7-metriek": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T04:01"
-  },
-  "g8-verhoudingstabel": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T04:03"
-  },
-  "g8-procent-van": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T09:42"
-  },
-  "g8-komma-schuiven": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T04:08"
-  },
-  "g8-omtrek-oppervlakte": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-20T00:50",
-   "notitie": "keuring 16 groen 20-12"
-  },
-  "t3-hakken-plakken": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:43"
-  },
-  "t3-lang-kort": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T08:37"
-  },
-  "t3-twee-letters": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:10"
-  },
-  "t3-zin": {
-   "status": "approved",
-   "notitie": "lengte 92 s valt buiten 55-90 s voor groep 3",
-   "bijgewerkt": "2026-12-21T17:28"
-  },
-  "t4-d-of-t": {
-   "status": "approved",
-   "notitie": "7 taalmeldingen: T \"t\"; MORFOLOGIK_RULE_NL_NL \"hont\"; MORFOLOGIK_RULE_NL_NL \"hont\"; T \"t\"",
-   "bijgewerkt": "2026-12-21T18:36"
-  },
-  "t4-ei-ij": {
-   "status": "approved",
-   "notitie": "2 taalmeldingen: EEN_LELIJKE_MEISJE \"korte\"; EEN_LELIJKE_MEISJE \"korte\"",
-   "bijgewerkt": "2026-12-21T18:36"
-  },
-  "t4-ng-nk": {
-   "status": "approved",
-   "notitie": "16 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"",
-   "bijgewerkt": "2026-12-23T09:09"
-  },
-  "t4-meervoud": {
-   "status": "taal",
-   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"-s\"; MORFOLOGIK_RULE_NL_NL \"stoels\"",
-   "bijgewerkt": "2026-12-23T12:39"
-  },
-  "t5-ramen": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T15:22"
-  },
-  "t5-katten": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 23-12",
-   "bijgewerkt": "2026-12-23T03:56"
-  },
-  "t6-persoonsvorm": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T08:47"
-  },
-  "t6-tegenwoordige-tijd": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:43"
-  },
-  "t7-kofschip": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:49"
-  },
-  "t7-voltooid-deelwoord": {
-   "status": "approved",
-   "notitie": "12 taalmeldingen: T \"t\"; T \"t\"; T \"t\"; T2 \"'t\"",
-   "bijgewerkt": "2026-12-23T09:09"
-  },
-  "t8-wordt": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:43"
-  },
-  "t8-aanhalingstekens": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:16"
-  },
-  "g3-geld": {
-   "status": "keuring",
-   "notitie": "",
-   "bijgewerkt": "2026-12-23T10:36"
-  },
-  "g4-tafel-van-5": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 23-12",
-   "bijgewerkt": "2026-12-22T21:07"
-  },
-  "g5-afronden": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T10:12"
-  },
-  "g5-meter-centimeter": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:24"
-  },
-  "g6-staafgrafiek": {
-   "status": "todo",
-   "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
-  },
-  "g6-schatten": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:22"
-  },
-  "g7-negatieve-getallen": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:26"
-  },
-  "g7-gemiddelde": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-22T10:23"
-  },
-  "g8-schaal": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:23"
-  },
-  "g8-inhoud": {
-   "status": "approved",
-   "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
-   "bijgewerkt": "2026-12-22T10:41"
-  },
-  "b3-titel-plaatje": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
-  },
-  "b4-wie-wat-waar": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 23-12",
-   "bijgewerkt": "2026-12-22T21:09"
-  },
-  "b5-verwijswoorden": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 23-12",
-   "bijgewerkt": "2026-12-22T21:11"
-  },
-  "b5-moeilijk-woord": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:33"
-  },
-  "b6-signaalwoorden": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T19:02"
-  },
-  "b6-hoofdgedachte": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:29"
-  },
-  "b7-feit-mening": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T11:42"
-  },
-  "b8-tekstdoel": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
-  },
-  "n3-plant": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-23T12:57"
-  },
-  "n4-drijven-zinken": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-23T12:07"
-  },
-  "n5-waterkringloop": {
-   "status": "keuring",
-   "notitie": "",
-   "bijgewerkt": "2026-12-23T08:48"
-  },
-  "n5-stroomkring": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T10:39",
-   "notitie": ""
-  },
-  "n6-voedselketen": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-20T04:37",
-   "notitie": ""
-  },
-  "n7-dag-nacht": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T11:11",
-   "notitie": "1 taalmeldingen: HET_FIETS \"het ochtend\""
-  },
-  "n7-hart": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-22T21:16",
-   "notitie": "keuring 16 groen 23-12"
-  },
-  "n8-geleiders": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:49"
-  },
-  "gs3-vroeger-nu": {
-   "status": "keuring",
-   "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ \"paard en wagen.\"",
-   "bijgewerkt": "2026-12-23T11:11"
-  },
-  "gs4-tijdlijn": {
-   "status": "approved",
-   "notitie": "1 taalmeldingen: STAM_DING \"zet dingen\"",
-   "bijgewerkt": "2026-12-23T11:11"
-  },
-  "gs5-eeuwen": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-23T03:56",
-   "notitie": "keuring 16 groen 23-12"
-  },
-  "gs5-hunebedden": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:45"
-  },
-  "gs5-romeinen": {
-   "status": "approved",
-   "notitie": "herkeuring 16 groen 23-12",
-   "bijgewerkt": "2026-12-22T21:20"
-  },
-  "gs6-middeleeuwen": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-23T08:50"
-  },
-  "gs6-gouden-eeuw": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-23T03:56",
-   "notitie": "keuring 16 groen 23-12"
-  },
-  "gs7-fabrieken": {
-   "status": "taal",
-   "bijgewerkt": "2026-12-23T12:39",
-   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"achttienhonderdvierenzeventig\"; MORFOLOGIK_RULE_NL_NL \"achttienhonderdvierenzeventig\""
-  },
-  "gs8-tweede-wereldoorlog": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 23-12",
-   "bijgewerkt": "2026-12-22T21:25"
-  },
-  "bs3-afspraken": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T11:58"
-  },
-  "bs5-gemeente": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T18:34"
-  },
-  "bs6-democratie": {
-   "status": "approved",
-   "notitie": "",
-   "bijgewerkt": "2026-12-23T08:52"
-  },
-  "bs6-tweede-kamer": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T18:38"
-  },
-  "bs7-grondwet": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:42"
-  },
-  "bs7-kinderrechten": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T19:02"
-  },
-  "bs8-nepnieuws": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-23T08:54",
-   "notitie": ""
-  },
-  "bs8-verkiezingen": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T18:44"
-  },
-  "e3-groeten": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T19:02"
-  },
-  "e4-tellen": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
-  },
-  "e5-kleuren": {
-   "status": "todo",
-   "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
-  },
-  "e6-a-an": {
-   "status": "approved",
-   "notitie": "32 taalmeldingen: AN \"an\"; AN \"an\"; AN \"an\"; MORFOLOGIK_RULE_NL_NL \"an\"",
-   "bijgewerkt": "2026-12-23T09:09"
-  },
-  "e6-to-be": {
-   "status": "keuring",
-   "notitie": "6 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"my\"; MORFOLOGIK_RULE_NL_NL \"friend\"",
-   "bijgewerkt": "2026-12-23T11:11"
-  },
-  "e7-he-plays": {
-   "status": "approved",
-   "notitie": "7 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; MORFOLOGIK_RULE_NL_NL \"they\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"she\"",
-   "bijgewerkt": "2026-12-23T09:09"
-  },
-  "e8-past-ed": {
-   "status": "approved",
-   "notitie": "17 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"played\"; MORFOLOGIK_RULE_NL_NL \"baked\"; MORFOLOGIK_RULE_NL_NL \"ied\"; MORFOLOGIK_RULE_NL_NL \"cry\"",
-   "bijgewerkt": "2026-12-23T09:09"
-  },
-  "e8-vragen-do": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T12:11"
-  },
-  "gs5-tien-tijdvakken": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T11:11",
-   "notitie": "1 taalmeldingen: DT_CORRECTIES \"verdeeld\""
-  },
-  "gs5-monniken-ridders": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T18:58"
-  },
-  "gs6-steden-staten": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run6",
-   "bijgewerkt": "2026-12-22T19:01"
-  },
-  "gs6-ontdekkers-hervormers": {
-   "status": "todo",
-   "notitie": "keuring 16 niet groen 22-12 run4",
-   "bijgewerkt": "2026-12-22T15:22"
-  },
-  "gs7-pruiken-revoluties": {
-   "status": "keuring",
-   "notitie": "",
-   "bijgewerkt": "2026-12-23T10:55"
-  },
-  "gs8-televisie-computer": {
-   "status": "approved",
-   "notitie": "4 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"; MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"; ERG_LANG_WOORD \"negentienhonderdvijfenzeventig\"; MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"",
-   "bijgewerkt": "2026-12-23T09:09"
-  },
-  "gs6-bronnen": {
-   "status": "taal",
-   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"geschiedenisstrip\"",
-   "bijgewerkt": "2026-12-23T12:39"
-  },
-  "gs7-oorzaak-gevolg": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T11:11",
-   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\""
-  },
-  "v3-oversteken": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T09:05",
-   "notitie": ""
-  },
-  "v5-rechts-gaat-voor": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-23T09:08",
-   "notitie": ""
-  },
-  "v7-dode-hoek": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T11:01",
-   "notitie": ""
-  },
-  "ty5-thuisrij": {
-   "status": "todo"
-  },
-  "ty6-bovenrij": {
-   "status": "taal",
-   "bijgewerkt": "2026-12-23T12:39",
-   "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_EN_T \"en t\""
-  },
-  "to5-provincies": {
-   "status": "todo"
-  },
-  "g7-komma-vergelijken": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T11:04",
-   "notitie": ""
-  },
-  "g7-procent-anker": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T11:07",
-   "notitie": ""
-  },
-  "g8-procent-duurder": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-23T11:11",
-   "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"pizzaprijs\""
-  },
-  "g8-hoeken": {
-   "status": "todo"
-  },
-  "k1-reistijd": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-23T12:18",
-   "notitie": ""
-  },
-  "k2-deel-van-deel": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-23T12:21",
-   "notitie": ""
-  },
-  "t7-onderwerp": {
-   "status": "taal",
-   "bijgewerkt": "2026-12-23T12:39",
-   "notitie": "1 taalmeldingen: PIJLEN \"->\""
-  },
-  "t7-gezegde": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-23T12:26",
-   "notitie": ""
-  },
-  "t7-jou-jouw": {
-   "status": "taal",
-   "bijgewerkt": "2026-12-23T12:39",
-   "notitie": "3 taalmeldingen: JOU_JOUW \"jouw\"; DUBBEL_WOORD \"puntje puntje\"; JOU_JOUW \"jouw\""
-  },
-  "t7-dubbelop": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-23T12:59",
-   "notitie": ""
-  },
-  "t7-hij-vindt": {
-   "status": "taal",
-   "bijgewerkt": "2026-12-23T13:09",
-   "notitie": "12 taalmeldingen: STAM_ZONDER_IK \"je vind\"; T \"t\"; DUBBEL_WOORD \"puntje puntje\"; T \"t\""
-  },
-  "t8-lijdend-voorwerp": {
-   "status": "taal",
-   "bijgewerkt": "2026-12-23T12:39",
-   "notitie": "1 taalmeldingen: BETEKENT_HEEFT \"is koopt\""
-  },
-  "t8-verbrande": {
-   "status": "taal",
-   "bijgewerkt": "2026-12-23T13:09",
-   "notitie": "5 taalmeldingen: T2 \"'t\"; NL_SIMPLE_REPLACE___DE \"+ de\"; DE_ORDENDE \"verbrandde\"; DUBBEL_WOORD \"puntje puntje\""
-  },
-  "t8-want-omdat": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-23T12:35",
-   "notitie": ""
-  },
-  "t8-alinea": {
-   "status": "qa_ok",
-   "bijgewerkt": "2026-12-23T13:08",
-   "notitie": ""
-  },
-  "t8-voorzetsels": {
-   "status": "taal",
-   "bijgewerkt": "2026-12-23T12:39",
-   "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"doos-proef\"; MORFOLOGIK_RULE_NL_NL \"doos-proef\""
+  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
+  "films": {
+    "g3-splitsen": {
+      "status": "approved",
+      "notitie": "1 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"",
+      "bijgewerkt": "2026-12-21T17:34"
+    },
+    "g3-erbij-eraf": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-21T18:31"
+    },
+    "g3-getallenlijn-20": {
+      "status": "approved",
+      "notitie": "keuring 16 ronde 3 groen 20-12",
+      "bijgewerkt": "2026-12-20T10:09"
+    },
+    "g3-over-tien": {
+      "status": "approved",
+      "notitie": "keuring 16 ronde 3 groen 20-12",
+      "bijgewerkt": "2026-12-20T10:03"
+    },
+    "g4-tientallen": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T09:34"
+    },
+    "g4-plus-tot-100": {
+      "status": "approved",
+      "notitie": "lengte 91 s valt buiten 55-90 s voor groep 4",
+      "bijgewerkt": "2026-12-22T03:47"
+    },
+    "g4-keer": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-21T14:49"
+    },
+    "g4-klok": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T03:48"
+    },
+    "g5-delen": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T08:30"
+    },
+    "g5-tot-1000": {
+      "status": "todo",
+      "notitie": "te lang (134 s), terug naar Gemini",
+      "bijgewerkt": "2026-12-22T09:37"
+    },
+    "g5-kwartier": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T03:53"
+    },
+    "g5-plus-tot-1000": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T03:56"
+    },
+    "g6-breuken": {
+      "status": "approved",
+      "notitie": "lengte 129 s valt buiten 80-125 s voor groep 6",
+      "bijgewerkt": "2026-12-21T16:07"
+    },
+    "g6-kommagetallen": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T08:32"
+    },
+    "g6-cijferen-plus": {
+      "status": "approved",
+      "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"zeshonderddrieënveertig\"",
+      "bijgewerkt": "2026-12-23T11:11"
+    },
+    "g6-keer-splitsen": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-20T00:35",
+      "notitie": "keuring 16 groen 20-12"
+    },
+    "g7-procenten": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-20T00:38",
+      "notitie": "keuring 16 groen 20-12"
+    },
+    "g7-breuken-vergelijken": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-20T00:40",
+      "notitie": "keuring 16 groen 20-12"
+    },
+    "g7-delen-happen": {
+      "status": "approved",
+      "notitie": "keuring 16 ronde 3 groen 20-12",
+      "bijgewerkt": "2026-12-20T10:07"
+    },
+    "g7-metriek": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T04:01"
+    },
+    "g8-verhoudingstabel": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T04:03"
+    },
+    "g8-procent-van": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T09:42"
+    },
+    "g8-komma-schuiven": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T04:08"
+    },
+    "g8-omtrek-oppervlakte": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-20T00:50",
+      "notitie": "keuring 16 groen 20-12"
+    },
+    "t3-hakken-plakken": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T13:43"
+    },
+    "t3-lang-kort": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T08:37"
+    },
+    "t3-twee-letters": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T13:10"
+    },
+    "t3-zin": {
+      "status": "approved",
+      "notitie": "lengte 92 s valt buiten 55-90 s voor groep 3",
+      "bijgewerkt": "2026-12-21T17:28"
+    },
+    "t4-d-of-t": {
+      "status": "approved",
+      "notitie": "7 taalmeldingen: T \"t\"; MORFOLOGIK_RULE_NL_NL \"hont\"; MORFOLOGIK_RULE_NL_NL \"hont\"; T \"t\"",
+      "bijgewerkt": "2026-12-21T18:36"
+    },
+    "t4-ei-ij": {
+      "status": "approved",
+      "notitie": "2 taalmeldingen: EEN_LELIJKE_MEISJE \"korte\"; EEN_LELIJKE_MEISJE \"korte\"",
+      "bijgewerkt": "2026-12-21T18:36"
+    },
+    "t4-ng-nk": {
+      "status": "approved",
+      "notitie": "16 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"; MORFOLOGIK_RULE_NL_NL \"ng\"; MORFOLOGIK_RULE_NL_NL \"nk\"",
+      "bijgewerkt": "2026-12-23T09:09"
+    },
+    "t4-meervoud": {
+      "status": "keuring",
+      "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"-s\"; MORFOLOGIK_RULE_NL_NL \"stoels\"",
+      "bijgewerkt": "2026-12-23T12:39"
+    },
+    "t5-ramen": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T15:22"
+    },
+    "t5-katten": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 23-12",
+      "bijgewerkt": "2026-12-23T03:56"
+    },
+    "t6-persoonsvorm": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T08:47"
+    },
+    "t6-tegenwoordige-tijd": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T13:43"
+    },
+    "t7-kofschip": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run5",
+      "bijgewerkt": "2026-12-22T16:49"
+    },
+    "t7-voltooid-deelwoord": {
+      "status": "approved",
+      "notitie": "12 taalmeldingen: T \"t\"; T \"t\"; T \"t\"; T2 \"'t\"",
+      "bijgewerkt": "2026-12-23T09:09"
+    },
+    "t8-wordt": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T13:43"
+    },
+    "t8-aanhalingstekens": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run5",
+      "bijgewerkt": "2026-12-22T16:16"
+    },
+    "g3-geld": {
+      "status": "keuring",
+      "notitie": "",
+      "bijgewerkt": "2026-12-23T10:36"
+    },
+    "g4-tafel-van-5": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 23-12",
+      "bijgewerkt": "2026-12-22T21:07"
+    },
+    "g5-afronden": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T10:12"
+    },
+    "g5-meter-centimeter": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T13:24"
+    },
+    "g6-staafgrafiek": {
+      "status": "todo",
+      "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
+    },
+    "g6-schatten": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run5",
+      "bijgewerkt": "2026-12-22T16:22"
+    },
+    "g7-negatieve-getallen": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T13:26"
+    },
+    "g7-gemiddelde": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-22T10:23"
+    },
+    "g8-schaal": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run5",
+      "bijgewerkt": "2026-12-22T16:23"
+    },
+    "g8-inhoud": {
+      "status": "approved",
+      "notitie": "taalmeldingen nagekeken: metataal en bewust foute voorbeelden (akkoord)",
+      "bijgewerkt": "2026-12-22T10:41"
+    },
+    "b3-titel-plaatje": {
+      "status": "todo",
+      "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+    },
+    "b4-wie-wat-waar": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 23-12",
+      "bijgewerkt": "2026-12-22T21:09"
+    },
+    "b5-verwijswoorden": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 23-12",
+      "bijgewerkt": "2026-12-22T21:11"
+    },
+    "b5-moeilijk-woord": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T13:33"
+    },
+    "b6-signaalwoorden": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run6",
+      "bijgewerkt": "2026-12-22T19:02"
+    },
+    "b6-hoofdgedachte": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run5",
+      "bijgewerkt": "2026-12-22T16:29"
+    },
+    "b7-feit-mening": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T11:42"
+    },
+    "b8-tekstdoel": {
+      "status": "todo",
+      "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
+    },
+    "n3-plant": {
+      "status": "qa_ok",
+      "notitie": "",
+      "bijgewerkt": "2026-12-23T12:57"
+    },
+    "n4-drijven-zinken": {
+      "status": "keuring",
+      "notitie": "",
+      "bijgewerkt": "2026-12-23T12:07"
+    },
+    "n5-waterkringloop": {
+      "status": "keuring",
+      "notitie": "",
+      "bijgewerkt": "2026-12-23T08:48"
+    },
+    "n5-stroomkring": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T10:39",
+      "notitie": ""
+    },
+    "n6-voedselketen": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-20T04:37",
+      "notitie": ""
+    },
+    "n7-dag-nacht": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T11:11",
+      "notitie": "1 taalmeldingen: HET_FIETS \"het ochtend\""
+    },
+    "n7-hart": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-22T21:16",
+      "notitie": "keuring 16 groen 23-12"
+    },
+    "n8-geleiders": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run5",
+      "bijgewerkt": "2026-12-22T16:49"
+    },
+    "gs3-vroeger-nu": {
+      "status": "keuring",
+      "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_PAARD_EN_WAGEN_ \"paard en wagen.\"",
+      "bijgewerkt": "2026-12-23T11:11"
+    },
+    "gs4-tijdlijn": {
+      "status": "approved",
+      "notitie": "1 taalmeldingen: STAM_DING \"zet dingen\"",
+      "bijgewerkt": "2026-12-23T11:11"
+    },
+    "gs5-eeuwen": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-23T03:56",
+      "notitie": "keuring 16 groen 23-12"
+    },
+    "gs5-hunebedden": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run5",
+      "bijgewerkt": "2026-12-22T16:45"
+    },
+    "gs5-romeinen": {
+      "status": "approved",
+      "notitie": "herkeuring 16 groen 23-12",
+      "bijgewerkt": "2026-12-22T21:20"
+    },
+    "gs6-middeleeuwen": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-23T08:50"
+    },
+    "gs6-gouden-eeuw": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-23T03:56",
+      "notitie": "keuring 16 groen 23-12"
+    },
+    "gs7-fabrieken": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:39",
+      "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"achttienhonderdvierenzeventig\"; MORFOLOGIK_RULE_NL_NL \"achttienhonderdvierenzeventig\""
+    },
+    "gs8-tweede-wereldoorlog": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 23-12",
+      "bijgewerkt": "2026-12-22T21:25"
+    },
+    "bs3-afspraken": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T11:58"
+    },
+    "bs5-gemeente": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run6",
+      "bijgewerkt": "2026-12-22T18:34"
+    },
+    "bs6-democratie": {
+      "status": "approved",
+      "notitie": "",
+      "bijgewerkt": "2026-12-23T08:52"
+    },
+    "bs6-tweede-kamer": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run6",
+      "bijgewerkt": "2026-12-22T18:38"
+    },
+    "bs7-grondwet": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T13:42"
+    },
+    "bs7-kinderrechten": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run6",
+      "bijgewerkt": "2026-12-22T19:02"
+    },
+    "bs8-nepnieuws": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-23T08:54",
+      "notitie": ""
+    },
+    "bs8-verkiezingen": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run6",
+      "bijgewerkt": "2026-12-22T18:44"
+    },
+    "e3-groeten": {
+      "status": "todo",
+      "notitie": "keuring 16 niet groen 22-12 run6",
+      "bijgewerkt": "2026-12-22T19:02"
+    },
+    "e4-tellen": {
+      "status": "todo",
+      "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
+    },
+    "e5-kleuren": {
+      "status": "todo",
+      "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
+    },
+    "e6-a-an": {
+      "status": "approved",
+      "notitie": "32 taalmeldingen: AN \"an\"; AN \"an\"; AN \"an\"; MORFOLOGIK_RULE_NL_NL \"an\"",
+      "bijgewerkt": "2026-12-23T09:09"
+    },
+    "e6-to-be": {
+      "status": "keuring",
+      "notitie": "6 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"my\"; MORFOLOGIK_RULE_NL_NL \"friend\"",
+      "bijgewerkt": "2026-12-23T11:11"
+    },
+    "e7-he-plays": {
+      "status": "approved",
+      "notitie": "7 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"you\"; MORFOLOGIK_RULE_NL_NL \"they\"; DUBBEL_WOORD \"puntje puntje\"; MORFOLOGIK_RULE_NL_NL \"she\"",
+      "bijgewerkt": "2026-12-23T09:09"
+    },
+    "e8-past-ed": {
+      "status": "approved",
+      "notitie": "17 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"played\"; MORFOLOGIK_RULE_NL_NL \"baked\"; MORFOLOGIK_RULE_NL_NL \"ied\"; MORFOLOGIK_RULE_NL_NL \"cry\"",
+      "bijgewerkt": "2026-12-23T09:09"
+    },
+    "e8-vragen-do": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12",
+      "bijgewerkt": "2026-12-22T12:11"
+    },
+    "gs5-tien-tijdvakken": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T11:11",
+      "notitie": "1 taalmeldingen: DT_CORRECTIES \"verdeeld\""
+    },
+    "gs5-monniken-ridders": {
+      "status": "approved",
+      "notitie": "keuring 16 groen 22-12 run6",
+      "bijgewerkt": "2026-12-22T18:58"
+    },
+    "gs6-steden-staten": {
+      "status": "todo",
+      "notitie": "keuring 16 niet groen 22-12 run6",
+      "bijgewerkt": "2026-12-22T19:01"
+    },
+    "gs6-ontdekkers-hervormers": {
+      "status": "todo",
+      "notitie": "keuring 16 niet groen 22-12 run4",
+      "bijgewerkt": "2026-12-22T15:22"
+    },
+    "gs7-pruiken-revoluties": {
+      "status": "keuring",
+      "notitie": "",
+      "bijgewerkt": "2026-12-23T10:55"
+    },
+    "gs8-televisie-computer": {
+      "status": "approved",
+      "notitie": "4 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"; MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"; ERG_LANG_WOORD \"negentienhonderdvijfenzeventig\"; MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\"",
+      "bijgewerkt": "2026-12-23T09:09"
+    },
+    "gs6-bronnen": {
+      "status": "keuring",
+      "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"geschiedenisstrip\"",
+      "bijgewerkt": "2026-12-23T12:39"
+    },
+    "gs7-oorzaak-gevolg": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T11:11",
+      "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"negentienhonderddrieënvijftig\""
+    },
+    "v3-oversteken": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T09:05",
+      "notitie": ""
+    },
+    "v5-rechts-gaat-voor": {
+      "status": "approved",
+      "bijgewerkt": "2026-12-23T09:08",
+      "notitie": ""
+    },
+    "v7-dode-hoek": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T11:01",
+      "notitie": ""
+    },
+    "ty5-thuisrij": {
+      "status": "todo"
+    },
+    "ty6-bovenrij": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:39",
+      "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_EN_T \"en t\""
+    },
+    "to5-provincies": {
+      "status": "todo"
+    },
+    "g7-komma-vergelijken": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T11:04",
+      "notitie": ""
+    },
+    "g7-procent-anker": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T11:07",
+      "notitie": ""
+    },
+    "g8-procent-duurder": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T11:11",
+      "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"pizzaprijs\""
+    },
+    "g8-hoeken": {
+      "status": "todo"
+    },
+    "k1-reistijd": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:18",
+      "notitie": ""
+    },
+    "k2-deel-van-deel": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:21",
+      "notitie": ""
+    },
+    "t7-onderwerp": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:39",
+      "notitie": "1 taalmeldingen: PIJLEN \"->\""
+    },
+    "t7-gezegde": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:26",
+      "notitie": ""
+    },
+    "t7-jou-jouw": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:39",
+      "notitie": "3 taalmeldingen: JOU_JOUW \"jouw\"; DUBBEL_WOORD \"puntje puntje\"; JOU_JOUW \"jouw\""
+    },
+    "t7-dubbelop": {
+      "status": "qa_ok",
+      "bijgewerkt": "2026-12-23T12:59",
+      "notitie": ""
+    },
+    "t7-hij-vindt": {
+      "status": "taal",
+      "bijgewerkt": "2026-12-23T13:09",
+      "notitie": "12 taalmeldingen: STAM_ZONDER_IK \"je vind\"; T \"t\"; DUBBEL_WOORD \"puntje puntje\"; T \"t\""
+    },
+    "t8-lijdend-voorwerp": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:39",
+      "notitie": "1 taalmeldingen: BETEKENT_HEEFT \"is koopt\""
+    },
+    "t8-verbrande": {
+      "status": "taal",
+      "bijgewerkt": "2026-12-23T13:09",
+      "notitie": "5 taalmeldingen: T2 \"'t\"; NL_SIMPLE_REPLACE___DE \"+ de\"; DE_ORDENDE \"verbrandde\"; DUBBEL_WOORD \"puntje puntje\""
+    },
+    "t8-want-omdat": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:35",
+      "notitie": ""
+    },
+    "t8-alinea": {
+      "status": "qa_ok",
+      "bijgewerkt": "2026-12-23T13:08",
+      "notitie": ""
+    },
+    "t8-voorzetsels": {
+      "status": "keuring",
+      "bijgewerkt": "2026-12-23T12:39",
+      "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"doos-proef\"; MORFOLOGIK_RULE_NL_NL \"doos-proef\""
+    }
   }
- }
 }
