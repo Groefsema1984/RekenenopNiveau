@@ -392,9 +392,9 @@ ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder me
   ok(!JSON.stringify(vn).includes('Mila') && vn.diplomas.A.wpm === 20, 'oude namen in de opgeslagen staat verdwijnen bij de volgende sync');
   // en de migratie maakt alles wat er al stond in één keer schoon
   await q("update public.voortgang set staat = staat || '{\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);
-  await q('update public.voortgang set staat = prive.zonder_namen(staat) where staat is distinct from prive.zonder_namen(staat)');
+  await q('select prive.opruimen()');
   const vm = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
-  ok(!JSON.stringify(vm).includes('Mila') && vm.diplomas.A.wpm === 20, 'migratie prive.zonder_namen wist bestaande namen en laat de rest staan');
+  ok(!JSON.stringify(vm).includes('Mila') && vm.diplomas.A.wpm === 20, 'nachtelijke opruiming (prive.namen_wissen) wist bestaande namen en laat de rest staan');
 }
 gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 2, 'dubbel event niet opnieuw opgeslagen');
 
@@ -856,6 +856,7 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   const sc = schoonStaat({ Naam: 'A', name: 'B', 'ｎａａｍ': 'C', ['na\u200bam']: 'D', ' bijnaam': 'E', Diplomas: { A: { Naam: 'F', extra: { naam: 'G' } } }, diploma: [{ naam: 'H', wpm: 3 }], diep, arr: JSON.parse('[[[[[[[[[[[[[[[{"voornaam":"I"}]]]]]]]]]]]]]]]'), ['__proto__']: { p: 1 }, niv: 2 });
   const tekst = JSON.stringify(sc);
   ok(!/:"[A-I]"/.test(tekst) && sc.niv === 2 && sc.diploma[0].wpm === 3, 'schoonStaat vangt hoofdletters, name, unicode, diploma-arrays en diepe nesting: ' + tekst);
+  ok(!/Mila/.test(JSON.stringify(schoonStaat({ voor_naam: 'Mila', first_name: 'Mila', kindNaam: 'Mila', displayName: 'Mila', user: { name: 'Mila' }, kind: { naam: 'Mila' } }))), 'ook voor_naam, first_name, kindNaam, displayName en user.name gaan weg');
   ok(JSON.stringify(schoonEvent({ eid: 'e9', t: 'item', gegeven: 'Mila', extra: { bijnaam: 'Mila' } })) === '{"eid":"e9","t":"item","gegeven":"Mila","extra":{}}', 'events krijgen dezelfde vangrail (vrije tekst blijft)');
   const sq = (await q(`select prive.zonder_namen($1::jsonb) j`, [JSON.stringify({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] })]))[0].j;
   const vast = x => x && typeof x === 'object' ? (Array.isArray(x) ? x.map(vast) : Object.fromEntries(Object.keys(x).sort().map(k => [k, vast(x[k])]))) : x;
