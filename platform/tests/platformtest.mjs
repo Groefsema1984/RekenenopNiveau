@@ -721,6 +721,30 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   const mollieVoor = JSON.stringify([M.abonnementen, M.betalingen]);
   for (const naam of ['Vrij1', 'Vrij2']) ok((await ouder('tVrij', { actie: 'kind_toevoegen', bijnaam: naam, groep: 'groep 5' })).ok, 'gratis account: kind toevoegen');
   ok(JSON.stringify([M.abonnementen, M.betalingen]) === mollieVoor && (await ouder('tVrij', { actie: 'status' })).toegang.ok, 'gratis account: kind erbij brengt niets in rekening bij Mollie'); }
+// maandcode (Sander 23-12): één code voor veel gezinnen, een maand Compleet zonder iDEAL; elk nieuw account één keer
+{ ok(!(await ouder('tB', { actie: 'beheer_maandcode', code: 'VRIENDEN', max: 2, tot: '2027-02-01' })).ok, 'maandcode: alleen beheer maakt er een');
+  ok(!(await ouder('tS2', { actie: 'beheer_maandcode', code: 'OUD1', max: 5, tot: '2020-01-01' })).ok, 'maandcode: geen einddatum in het verleden');
+  let m = await ouder('tS2', { actie: 'beheer_maandcode', code: 'vrienden', omschrijving: 'vrienden', max: 2, dagen: 30, tot: '2027-02-01' });
+  ok(m.ok && m.maandcodes[0].code === 'VRIENDEN' && m.maandcodes[0].gebruikt === 0, 'maandcode: beheer maakt VRIENDEN (hoofdletters)');
+  ok(!(await ouder('tS2', { actie: 'beheer_maandcode', code: 'VRIENDEN', max: 3, tot: '2027-02-01' })).ok, 'maandcode: dezelfde code kan niet twee keer');
+  const nieuw = async () => { const id = await nieuweGebruiker('m' + (++M.n) + 'x@ouder.op-niveau.nl'); const t = 'tM' + M.n; tokens[t] = { id, email: 'm' + M.n + 'x@ouder.op-niveau.nl' }; await ouder(t, { actie: 'status' }); return t; };
+  const mollieVoor = JSON.stringify([M.abonnementen, M.betalingen]);
+  const a = await nieuw(), b = await nieuw(), c = await nieuw();
+  ok((await ouder(a, { actie: 'maandcode_inwisselen', code: 'VRIENDEN' })).http === 400, 'maandcode: zonder akkoord voorwaarden geweigerd');
+  ok((await ouder(a, { actie: 'maandcode_inwisselen', code: 'ONBEKEND', akkoord: VOORWAARDEN_VERSIE })).http === 403, 'maandcode: onbekende code geweigerd');
+  r = await ouder(a, { actie: 'maandcode_inwisselen', code: 'vrienden', akkoord: VOORWAARDEN_VERSIE });
+  const st = await ouder(a, { actie: 'status' });
+  ok(r.ok && r.maand.dagen === 30 && st.gratis && st.maandcode && st.toegang.ok && st.abonnement.pakket === 'compleet', 'maandcode: nieuw account krijgt een maand Compleet, gratis');
+  ok(Math.abs(+new Date(st.abonnement.betaald_tot) - (+NU + 30 * 864e5)) < 864e5, 'maandcode: loopt 30 dagen');
+  ok((await ouder(a, { actie: 'maandcode_inwisselen', code: 'VRIENDEN', akkoord: VOORWAARDEN_VERSIE })).http === 409, 'maandcode: hetzelfde account kan niet nog een keer');
+  ok((await ouder('tB', { actie: 'maandcode_inwisselen', code: 'VRIENDEN', akkoord: VOORWAARDEN_VERSIE })).http === 409, 'maandcode: niet voor een account met een abonnement');
+  ok((await ouder(b, { actie: 'maandcode_inwisselen', code: 'VRIENDEN', akkoord: VOORWAARDEN_VERSIE })).ok, 'maandcode: een tweede gezin kan hem ook gebruiken');
+  ok((await ouder(c, { actie: 'maandcode_inwisselen', code: 'VRIENDEN', akkoord: VOORWAARDEN_VERSIE })).http === 409 && !(await ouder(c, { actie: 'status' })).abonnement, 'maandcode: na het maximum (2) geweigerd, er komt niets bij');
+  ok(JSON.stringify([M.abonnementen, M.betalingen]) === mollieVoor, 'maandcode: er gaat niets naar Mollie');
+  m = await ouder('tS2', { actie: 'beheer_maandcode', code: 'VRIENDEN', actief: false });
+  ok(m.ok && m.maandcodes[0].actief === false && m.maandcodes[0].gebruikt === 2, 'maandcode: beheer ziet het gebruik en zet de code uit');
+  const na = new Date(+NU + 40 * 864e5), ab = (await q('select * from public.abonnementen where ouder_id = $1', [tokens[a].id]))[0];
+  ok(!toegang(ab, na, 'rekenen').ok, 'maandcode: na de maand (en de paar dagen coulance) geen toegang meer (stopt vanzelf)'); }
 // één proefweek per bankrekening: een tweede account met dezelfde rekening krijgt geen proef
 let laatsteP = '';
 async function proefMet(rekening) {
