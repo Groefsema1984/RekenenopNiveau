@@ -18,7 +18,7 @@ export const Straat: React.FC<VakProps<C>> = ({ c, s, b, h, quiz }) => {
   const kx = c.stap === 'plek' ? lijn(f, t(0.15), t(0.7), b * 0.18, zx) : zx;
   const ky = c.stap === 'over' && !quiz ? lijn(f, t(0.35), t(0.9), wegY1 + 46 * k, wegY0 - 46 * k) : wegY1 + 46 * k;
   // auto: van links rijdt op de rijbaan dichtbij (onder), van rechts op de rijbaan ver weg (boven)
-  const autoX = c.auto === 'links' ? lijn(f, 0, Math.max(60, A + s.spreekStart), -200, b + 200) : lijn(f, 0, Math.max(60, A + s.spreekStart), b + 200, -200);
+  const autoX = c.auto === 'links' ? lijn(f, 0, Math.max(60, A + s.spreekStart), b * 0.06, b + 150 * k) : lijn(f, 0, Math.max(60, A + s.spreekStart), b * 0.94, -150 * k);
   const autoY = c.auto === 'links' ? mid + (wegY1 - mid) / 2 : wegY0 + (mid - wegY0) / 2;
   const kijk = c.stap === 'kijk' ? [t(0.1), t(0.38), t(0.66)] : [];
   const kijkNu = kijk.filter((k) => f >= k).length;           // 1 = links, 2 = rechts, 3 = links

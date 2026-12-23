@@ -204,7 +204,7 @@ class Tijdlijn(Streng):
 
 class Aarde(Streng):
     type: Literal['aarde']
-    stand: Literal['dag', 'nacht', 'draai'] = Field(description="waar Nederland staat: op de lichte kant, de donkere kant, of 'draai' (schuift van dag naar nacht)")
+    stand: Literal['dag', 'nacht', 'draai', 'ochtend'] = Field(description="waar Nederland staat: lichte kant, donkere kant, 'draai' (dag wordt nacht) of 'ochtend' (nacht wordt weer dag)")
     label: Optional[bool] = None
 
 

@@ -5,7 +5,7 @@ export type Component =
   | { type: 'groepjes'; groepen: number[]; weg?: number; label?: string }
   | { type: 'splitshuis'; dak: string; links: string; rechts: string }
   | { type: 'tijdlijn'; punten: string[]; onder?: string[]; markeer?: number }
-  | { type: 'aarde'; stand: 'dag' | 'nacht' | 'draai'; label?: boolean }
+  | { type: 'aarde'; stand: 'dag' | 'nacht' | 'draai' | 'ochtend'; label?: boolean }
   | { type: 'kruispunt'; jij: 'fiets' | 'auto' | 'lopen'; anderen: { van: 'links' | 'rechts' | 'boven'; soort: 'auto' | 'fiets' | 'tram' }[]; voor?: 'jij' | 'links' | 'rechts' | 'boven'; haaientanden?: boolean }
   | { type: 'straat'; stap: 'plek' | 'stop' | 'kijk' | 'over'; zebrapad?: boolean; auto?: 'links' | 'rechts'; geparkeerd?: boolean }
   | { type: 'kringloop'; stap?: number; labels?: boolean }

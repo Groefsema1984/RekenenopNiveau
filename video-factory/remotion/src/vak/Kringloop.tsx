@@ -62,7 +62,7 @@ export const Kringloop: React.FC<VakProps<C>> = ({ c, s, b, h, quiz }) => {
         </g>
       </svg>
       {label(1, b * 0.22, zeeY - 250)}
-      {label(2, b * 0.56, h * 0.3)}
+      {label(2, b * 0.33, h * 0.03)}
       {label(3, b * 0.82, h * 0.48)}
       {label(4, b * 0.62, zeeY + 40)}
     </div>
