@@ -784,6 +784,13 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok((await stem({ t: 'hoi', taal: 'nl' }, '10.0.3.9', 'https://kwaadaardig.example')).http === 403, 'stem: alleen vanaf de eigen sites');
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' }, '10.0.3.9', 'https://raw.githack.com')).ok, 'stem: ook vanaf de testlinks');
   const rij = await q('select * from prive.stem'); ok(rij.length === 2 && Object.keys(rij[0]).sort().join() === 'gemaakt,sleutel,taal,tekens', 'stem: alleen sleutel, taal, aantal tekens en tijd bewaard (geen tekst, niets over het kind)');
+  { // ruimte voor de kinderen: het inlezen stopt bij de helft van de daggrens, een kind kan dan nog verder
+    await q("insert into prive.stem (sleutel, taal, tekens) values ('half', 'nl', $1)", [STEM_TEKENS_PER_DAG / 2]);
+    const inl = await stem({ t: 'Een zin voor de nacht.', taal: 'nl', inlezen: true });
+    ok(inl.http === 429 && inl.fout === 'vol' && OPN.length === 2, 'stem: nachtelijk inlezen stopt als de helft van de daggrens op is');
+    const kind = await stem({ t: 'Een zin voor de nacht.', taal: 'nl' });
+    ok(kind.ok && OPN.length === 3, 'stem: een kind krijgt dan nog wel een nieuwe zin (ruimte voor de kinderen)');
+    await q("delete from prive.stem where sleutel = 'half' or tekens = $1", ['Een zin voor de nacht.'.length]); OPN.pop(); }
   await q("insert into prive.stem (sleutel, taal, tekens) values ('vol', 'nl', $1)", [STEM_TEKENS_PER_DAG]);
   const v = await stem({ t: 'Een nieuwe zin.', taal: 'nl' }); ok(v.http === 429 && v.fout === 'vol' && OPN.length === 2, 'stem: kostenrem per dag vol, dan geen nieuwe opnames');
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' })).ok, 'stem: bestaande zinnen blijven werken als de rem vol is');
