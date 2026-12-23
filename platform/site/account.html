@@ -123,6 +123,23 @@
         <label class="vink"><input type="checkbox" id="cdAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html#cadeau" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
         <p class="rij"><button class="knop" type="button" id="cdKnop">Cadeau inwisselen</button></p>
       </div>
+      <div id="stapMaand" class="verborgen">
+        <h2>Een maand gratis oefenen</h2>
+        <p>Met deze code oefenen uw kinderen een maand lang met alle vakken van <b>Compleet op Niveau</b>. U betaalt niets en er wordt nooit iets afgeschreven. Na de maand stopt het vanzelf.</p>
+        <ul class="uitleg-inlog">
+          <li><b>Geen e-mailadres, geen wachtwoord en geen bankrekening.</b> U krijgt een accountcode. Daarmee logt u later weer in.</li>
+          <li><b>De maand begint vandaag.</b> Meer kinderen? Die voegt u daarna gratis toe bij "Kinderen".</li>
+          <li><b>Daarna koppelt u het apparaat van uw kind</b> (iPad, tablet, telefoon of laptop) met een QR-code of een koppelcode.</li>
+        </ul>
+        <label class="label" for="mdCode">Code</label>
+        <input type="text" id="mdCode" class="codeveld" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="bijvoorbeeld VRIENDEN" maxlength="20">
+        <div class="kindrij rij">
+          <label class="ruimte"><span class="label">Bijnaam van uw kind</span><input type="text" id="mdBijnaam" maxlength="20" autocomplete="off" placeholder="bijvoorbeeld Vos"></label>
+          <label><span class="label">Groep of klas</span><select id="mdGroep"></select></label></div>
+        <p class="zacht klein">Een bijnaam is genoeg, zoals Vos of Kapitein. Gebruik geen echte naam.</p>
+        <label class="vink"><input type="checkbox" id="mdAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
+        <p class="rij"><button class="knop" type="button" id="mdKnop">Start de gratis maand</button></p>
+      </div>
       <div id="stapBetalen" class="verborgen">
         <h2>Zo werkt uw account</h2>
         <ul class="uitleg-inlog">
@@ -239,8 +256,8 @@
 <script src="js/gedeeld.js?v=2"></script>
 <script src="js/tarieven.js?v=4"></script><script src="js/toon.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=39"></script>
-<script src="js/aanmelden.js?v=4"></script>
+<script src="js/portaal.js?v=40"></script>
+<script src="js/aanmelden.js?v=5"></script>
 <script src="js/prijzen.js?v=9"></script>
 </body>
 </html>
