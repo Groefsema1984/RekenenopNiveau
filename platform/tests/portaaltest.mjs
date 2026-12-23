@@ -195,7 +195,7 @@ try {
   ok((await page.textContent('#gegevensOverzicht')).includes('Mila') && (await page.textContent('#gegevensOverzicht')).includes('niet bewaard') && await page.isVisible('#gegevensPrint'), 'gegevens: leesbaar overzicht met pdf-knop');
   await page.waitForSelector('#abonnement .status.ok');
   await page.waitForSelector('#weekoverzicht h3');
-  ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 min, 40 opgaven, 75% goed') && (await page.textContent('#weekoverzicht')).includes('Zo oefende Mila deze week'), 'weekoverzicht in het portaal');
+  ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 min, 40 opgaven, 75% goed') && (await page.textContent('#weekoverzicht')).includes('Zo oefende Mila de afgelopen 7 dagen') && (await page.textContent('#weekoverzicht')).includes('in de laatste 30 dagen'), 'weekoverzicht in het portaal');
   ok((await page.$$('#weekoverzicht .weekgrafiek')).length >= 1 && (await page.$$('.weekgrafiek rect')).length >= 7, 'weekoverzicht: staafjes per dag');
   ok(!(await page.$('#weekmail')), 'geen weekmail meer');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €63 per jaar voor 2 kinderen'), 'proef, pakket en gezinsprijs getoond');
