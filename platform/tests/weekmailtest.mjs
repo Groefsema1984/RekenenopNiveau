@@ -3,6 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { weekmailHandler, weekCijfers, maakWeekmail, cronSleutel, appsVan } from '../supabase/functions/_shared/weekmail.js';
 import { ouderHandler } from '../supabase/functions/_shared/handlers.js';
+import { snoeiTpa } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -75,6 +76,10 @@ ok(m.html.includes('Niveautoets gehaald'), 'gehaalde toets genoemd');
   ok(c7.minuten === 50, 'twee apparaten op één dag tellen op (30 + 20): ' + c7.minuten);
   const c8 = weekCijfers([], { dag: { [sl(0)]: 1800 }, tpa: { nieuw: { [sl(0)]: 600 } } }, nu, 'rekenen');
   ok(c8.minuten === 30, 'oude tijd van vóór de tijd per apparaat blijft staan: ' + c8.minuten);
+  const sn = snoeiTpa({ tpa: { oud: { '2026-01-01': 60 }, x: { [sl(1)]: 30, '2026-09-01': 10 } } }, +nu);
+  ok(!sn.tpa.oud && sn.tpa.x[sl(1)] === 30 && !sn.tpa.x['2026-09-01'], 'tijd per apparaat: ouder dan 62 dagen eruit');
+  const veel = { tpa: {} }; for (let i = 0; i < 10; i++) veel.tpa['a' + i] = { [sl(i)]: 15 };
+  snoeiTpa(veel, +nu); ok(Object.keys(veel.tpa).length === 8 && veel.tpa.a0 && !veel.tpa.a9, 'hooguit 8 apparaten, de recentste blijven');
   const c4 = weekCijfers(ev, null, nu, 'rekenen');
   ok(c4.minuten === 5, 'zonder staat: alleen de events');
 }
