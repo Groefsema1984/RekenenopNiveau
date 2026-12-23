@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'a439ee8b8a';
+const BOUW = 'd73545f9dc';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1741,7 +1741,7 @@ L({id:'B4.cirkeldiagram',niv:8,dom:'B',sub:'grafieken',naam:'Cirkeldiagram: perc
 L({id:'M4.prijsm2',niv:8,dom:'M',sub:'oppervlak',naam:'Prijs per m²: vloer en snijverlies',rm:true,ctx:true,verwar:['M3.oppeenheden'],
   uitleg:'Reken eerst de oppervlakte uit in m². Komt er snijverlies bij, tel dat percentage erbij. Je koopt hele pakken: rond naar boven af.',
   gen(r){ return {l:r.pick([3,3.5,4,4.5,5]),b:r.pick([2.5,3,3.5,4]),pak:r.pick([2,2.2,2.5]),prijs:r.pick([19.95,24.95,29.95]),sv:10} },
-  vraag:v=>`${bron('🪵 Laminaat Eiken Natuur',`<p>Pak = ${nl(v.pak)} m² · ${eur(v.prijs,true)} per pak</p><p class="bronvoet">Reken op ${v.sv}% snijverlies · Dikte 8 mm · Geschikt voor vloerverwarming</p>`)}Je slaapkamer is ${nl(v.l)} m bij ${nl(v.b)} m. Hoeveel pakken laminaat moet je kopen?`,
+  vraag:v=>`${bron('🏠 Laminaat Eiken Natuur',`<p>Pak = ${nl(v.pak)} m² · ${eur(v.prijs,true)} per pak</p><p class="bronvoet">Reken op ${v.sv}% snijverlies · Dikte 8 mm · Geschikt voor vloerverwarming</p>`)}Je slaapkamer is ${nl(v.l)} m bij ${nl(v.b)} m. Hoeveel pakken laminaat moet je kopen?`,
   antw:v=>Math.ceil(rondaf(v.l*v.b*1.1/v.pak,6)),
   stappen:v=>[st(`Oppervlakte: ${nl(v.l)} × ${nl(v.b)} = ${nl(v.l*v.b)} m²`,rondaf(v.l*v.b,2)),st(`Plus 10%: ${nl(v.l*v.b)} × 1,1 = ${nl(rondaf(v.l*v.b*1.1,3))} m²`,rondaf(v.l*v.b*1.1,3)),st(`${nl(rondaf(v.l*v.b*1.1,3))} : ${nl(v.pak)} ≈ ${nl(rondaf(v.l*v.b*1.1/v.pak,2))}, dus ${Math.ceil(rondaf(v.l*v.b*1.1/v.pak,6))} pakken`,Math.ceil(rondaf(v.l*v.b*1.1/v.pak,6)))],
   fouten:v=>[[Math.ceil(rondaf(v.l*v.b/v.pak,6)),'Je vergat het snijverlies.'],[Math.floor(rondaf(v.l*v.b*1.1/v.pak,6)),'Met naar beneden afronden heb je te weinig.'],[Math.ceil(rondaf(2*(v.l+v.b)/v.pak,6)),'Dat is de omtrek. Voor een vloer heb je de oppervlakte nodig.']],
@@ -3078,7 +3078,7 @@ L({id:'G01.lijn20',niv:1,dom:'G',sub:'getalbegrip',naam:'De getallenlijn tot 20'
 });
 L({id:'M01.zwaar',niv:1,dom:'M',sub:'eenheden',naam:'Wegen: wat is zwaarder?',
   uitleg:'Op een weegschaal zakt de zware kant naar beneden. De lichte kant gaat omhoog.',
-  gen(r){ const ZWAAR=[['🍉','de watermeloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🪶','de veer'],['🎈','de ballon']];
+  gen(r){ const ZWAAR=[['🍉','de watermeloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🍃','het blaadje'],['🎈','de ballon']];
     const z=r.pick(ZWAAR), l=r.pick(LICHT), zl=r.ja(); return {l:zl?z:l,r:zl?l:z,zl,vraagZwaar:r.ja()} },
   vraag:v=>`Kijk naar de weegschaal. Wat is ${v.vraagZwaar?'zwaarder':'lichter'}?`,
   fig:v=>FIG.weegschaal(v.l[0],v.r[0],v.zl),
@@ -4655,7 +4655,7 @@ L({id:'M9.omtrekcirkel',niv:9,dom:'M',sub:'oppervlak',naam:'Omtrek van een cirke
 L({id:'M9.vloer',niv:9,dom:'M',sub:'oppervlak',naam:'Contextopgave: laminaat met extra voor zaagverlies',ctx:true,rm:true,
   uitleg:'Reken de oppervlakte uit. Doe er het percentage extra bij. Deel door wat er in één pak zit en rond naar boven af.',
   gen(r){ let l,b,p,e; do{ l=r.pick([3.2,3.6,4.2,4.5,5.1]); b=r.pick([2.8,3,3.5,3.8]); p=r.pick([1.44,1.8,2.2]); e=r.pick([5,10]) }while(Math.abs(l*b*(1+e/100)/p-Math.round(l*b*(1+e/100)/p))<0.05); return {l,b,p,e} },
-  vraag:v=>`${kaart93('🪵 Nieuwe vloer',[`De kamer is <b>${nl(v.l)} m</b> bij <b>${nl(v.b)} m</b>.`,`Koop <b>${v.e}% extra</b> voor zaagverlies.`,`In één pak zit <b>${nl(v.p)} m²</b>.`])}Hoeveel pakken moet je kopen?`,
+  vraag:v=>`${kaart93('🏠 Nieuwe vloer',[`De kamer is <b>${nl(v.l)} m</b> bij <b>${nl(v.b)} m</b>.`,`Koop <b>${v.e}% extra</b> voor zaagverlies.`,`In één pak zit <b>${nl(v.p)} m²</b>.`])}Hoeveel pakken moet je kopen?`,
   antw:v=>Math.ceil(rondaf(v.l*v.b*(1+v.e/100)/v.p,6)), eenheid:'pakken',
   stappen:v=>{ const o=rondaf(v.l*v.b,2),m=rondaf(o*(1+v.e/100),3); return [st(`Oppervlakte: ${nl(v.l)} × ${nl(v.b)} = ${nl(o)} m²`,o,'m²'),st(`Met ${v.e}% extra: ${nl(o)} × ${nl(1+v.e/100)} = ${nl(m)} m²`,m,'m²'),st(`${nl(m)} : ${nl(v.p)} = ${nl(rondaf(m/v.p,2))}, naar boven: ${Math.ceil(rondaf(m/v.p,6))}`,Math.ceil(rondaf(m/v.p,6)))] },
   fouten:v=>[[Math.ceil(rondaf(v.l*v.b/v.p,6)),`Je vergat de ${v.e}% extra.`],[Math.floor(v.l*v.b*(1+v.e/100)/v.p),'Dan kom je tekort. Rond naar boven af.'],[Math.ceil(rondaf(2*(v.l+v.b)*(1+v.e/100)/v.p,6)),'Je rekende met de omtrek. Een vloer gaat over de oppervlakte.'],[Math.ceil(rondaf(v.l*v.b*(1+v.e/100),6)),'Dat is het aantal m². De vraag is het aantal pakken.']],
@@ -4731,7 +4731,7 @@ L({id:'V11.mengsel',niv:11,dom:'V',sub:'procent',naam:'Contextopgave: limonade a
 L({id:'V11.literprijs',niv:11,dom:'V',sub:'vtabel',naam:'Contextopgave: welke fles is voordeliger per liter?',ctx:true,rm:true,dec:1,
   uitleg:'Reken voor beide flessen de prijs per liter uit: prijs gedeeld door het aantal liter. Vergelijk dan.',
   gen(r){ let a,b,c,d; do{ a=r.pick([1.5,1.25,0.75]); b=r.pick([1.29,1.49,1.69,1.89]); c=r.pick([2,3]); d=r.pick([1.99,2.39,2.79,3.49]) }while(Math.abs(b/a-d/c)<0.03); return {a,b,c,d} },
-  vraag:v=>`${bron('🧃 Sap in de supermarkt',bronTabel(['Fles','Inhoud','Prijs'],[['A',nl(v.a)+' liter',eur(v.b,true)],['B',nl(v.c)+' liter',eur(v.d,true)]]))}Hoeveel cent per liter is de voordeligste fles goedkoper? Rond af op één decimaal.`,
+  vraag:v=>`${bron('🥤 Sap in de supermarkt',bronTabel(['Fles','Inhoud','Prijs'],[['A',nl(v.a)+' liter',eur(v.b,true)],['B',nl(v.c)+' liter',eur(v.d,true)]]))}Hoeveel cent per liter is de voordeligste fles goedkoper? Rond af op één decimaal.`,
   antw:v=>rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1), eenheid:'cent',
   stappen:v=>[st(`A: ${eur(v.b,true)} : ${nl(v.a)} = ${nl(rondaf(v.b/v.a,4))} euro per liter`,rondaf(v.b/v.a,4)),st(`B: ${eur(v.d,true)} : ${nl(v.c)} = ${nl(rondaf(v.d/v.c,4))} euro per liter`,rondaf(v.d/v.c,4)),st(`Verschil: ${nl(rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1))} cent per liter`,rondaf(Math.abs(v.b/v.a-v.d/v.c)*100,1))],
   fouten:v=>[[rondaf(Math.abs(v.b-v.d)*100,1),'Dat is het verschil in prijs per fles. De vraag is per liter.'],[rondaf(Math.abs(v.b*v.a-v.d*v.c)*100,1),'Je deed keer. Prijs per liter is prijs gedeeld door liters.'],[rondaf(Math.abs(v.b/v.a-v.d/v.c),1),'Dat is in euro. De vraag is in cent.']],
@@ -4749,7 +4749,7 @@ L({id:'M11.wiel',niv:11,dom:'M',sub:'oppervlak',naam:'Contextopgave: hoe vaak dr
 L({id:'M11.ladder',niv:11,dom:'M',sub:'meetkunde',naam:'Contextopgave: hoe hoog reikt de ladder?',ctx:true,rm:true,dec:2,verwar:['M6.pythagoras'],
   uitleg:'De ladder, de muur en de grond vormen een rechthoekige driehoek. De ladder is de schuine zijde. Gebruik de stelling van Pythagoras.',
   gen(r){ return {l:r.pick([4,4.5,5,6,7]),a:r.pick([1.2,1.4,1.5,1.8])} },
-  vraag:v=>`${kaart93('🪜 Ladder tegen de muur',[`De ladder is <b>${nl(v.l)} m</b> lang.`,`De voet staat <b>${nl(v.a)} m</b> van de muur.`])}Hoe hoog komt de ladder tegen de muur? Rond af op twee decimalen.`,
+  vraag:v=>`${kaart93('🧱 Ladder tegen de muur',[`De ladder is <b>${nl(v.l)} m</b> lang.`,`De voet staat <b>${nl(v.a)} m</b> van de muur.`])}Hoe hoog komt de ladder tegen de muur? Rond af op twee decimalen.`,
   antw:v=>rondaf(Math.sqrt(v.l**2-v.a**2),2), eenheid:'m',
   stappen:v=>[st(`${nl(v.l)}² − ${nl(v.a)}² = ${nl(rondaf(v.l**2,2))} − ${nl(rondaf(v.a**2,2))} = ${nl(rondaf(v.l**2-v.a**2,2))}`,rondaf(v.l**2-v.a**2,2)),st(`√${nl(rondaf(v.l**2-v.a**2,2))} = ${nl(rondaf(Math.sqrt(v.l**2-v.a**2),2))} m`,rondaf(Math.sqrt(v.l**2-v.a**2),2))],
   fouten:v=>[[rondaf(Math.sqrt(v.l**2+v.a**2),2),'Je telde de kwadraten op. De ladder is de langste zijde, dus trek af.'],[rondaf(v.l-v.a,2),'Je haalde de lengtes van elkaar af. Gebruik de kwadraten.'],[rondaf(v.l**2-v.a**2,2),'Neem nog de wortel.']],
@@ -4854,7 +4854,7 @@ L({id:'X2.snoep',niv:2,dom:'G',sub:'bewerkingen',naam:'Verhaalsom: snoepjes uitd
 });
 L({id:'X2.wielen',niv:2,dom:'V',sub:'vtabel',naam:'Verhaalsom: hoeveel wielen?',ctx:true,
   uitleg:'Elk ding heeft evenveel. Doe het aantal dingen keer het aantal per ding.',
-  gen(r){ const d=r.pick([['fietsen','fiets',2,'🚲'],['auto\'s','auto',4,'🚗'],['stoelen','stoel',4,'🪑']]); return {d,n:r.int(3,9)} },
+  gen(r){ const d=r.pick([['fietsen','fiets',2,'🚲'],['auto\'s','auto',4,'🚗'],['stoelen','stoel',4,'💺']]); return {d,n:r.int(3,9)} },
   vraag:v=>`${kaart94(v.d[3]+' '+v.d[0][0].toUpperCase()+v.d[0].slice(1),[`Er staan <b>${v.n} ${v.d[0]}</b>.`,`Elke ${v.d[1]} heeft <b>${v.d[2]}</b> ${v.d[1]==='stoel'?'poten':'wielen'}.`])}Hoeveel ${v.d[1]==='stoel'?'poten':'wielen'} zijn het samen?`,
   antw:v=>v.n*v.d[2],
   tabel:v=>({kop:[v.d[0],v.d[1]==='stoel'?'poten':'wielen'],rijen:[[1,v.d[2]],[v.n,v.n*v.d[2]]],leeg:[[1,1]]}),
@@ -4940,7 +4940,7 @@ L({id:'G11.valuta',niv:11,dom:'G',sub:'komma',naam:'Contextopgave: geld wisselen
 L({id:'G12.plank',niv:12,dom:'G',sub:'bewerkingen',naam:'Contextopgave: stukken zagen en de rest',ctx:true,rm:true,
   uitleg:'Deel de lengte van de plank door de lengte van een stuk. Alleen hele stukken tellen. Wat overblijft is de rest.',
   gen(r){ let p,s; do{ p=r.pick([180,210,240,270,300]); s=r.pick([35,40,45,55,65]) }while(p%s===0); return {p,s} },
-  vraag:v=>`${kaart94('🪚 Planken zagen',[`Een plank is <b>${nl(v.p/100)} m</b> lang.`,`Je zaagt er zoveel mogelijk stukken van <b>${nl(v.s/100)} m</b> af.`])}Hoeveel centimeter blijft er over?`,
+  vraag:v=>`${kaart94('📏 Planken zagen',[`Een plank is <b>${nl(v.p/100)} m</b> lang.`,`Je zaagt er zoveel mogelijk stukken van <b>${nl(v.s/100)} m</b> af.`])}Hoeveel centimeter blijft er over?`,
   antw:v=>v.p%v.s, eenheid:'cm',
   stappen:v=>[st(`${nl(v.p/100)} : ${nl(v.s/100)} = ${nl(rondaf(v.p/v.s,3))}, dus ${Math.floor(v.p/v.s)} hele stukken`,Math.floor(v.p/v.s),'stukken'),st(`${Math.floor(v.p/v.s)} × ${v.s} cm = ${Math.floor(v.p/v.s)*v.s} cm`,Math.floor(v.p/v.s)*v.s,'cm'),st(`Rest: ${v.p} − ${Math.floor(v.p/v.s)*v.s} = ${v.p%v.s}`,v.p%v.s)],
   fouten:v=>{ const q=v.p/v.s; return [[Math.round((q-Math.floor(q))*100),`De ${Math.round((q-Math.floor(q))*100)} achter de komma is een deel van een stuk, geen centimeters.`],[Math.floor(q),'Dat is het aantal hele stukken. De vraag is de rest.'],[v.s-v.p%v.s,'Dat is wat je tekortkomt voor nog een stuk.']] },
@@ -4981,7 +4981,7 @@ L({id:'X5.tegels',niv:5,dom:'M',sub:'oppervlak',naam:'Contextopgave: tegels voor
 L({id:'X5.skeelers',niv:5,dom:'V',sub:'procent',naam:'Contextopgave: skeelers in de uitverkoop',ctx:true,
   uitleg:'Reken eerst uit hoeveel euro de korting is. Haal dat bedrag van de oude prijs af.',
   gen(r){ const p=r.pick([40,60,80,120,140,160]),k=r.pick([10,20,25,50]); return {p,k} },
-  vraag:v=>`${kaart95('🛼 Uitverkoop',[`Skeelers kosten <b>${eur(v.p)}</b>.`,`Deze week krijg je <b>${v.k}% korting</b>.`])}Hoeveel euro betaal je nu?`,
+  vraag:v=>`${kaart95('🏷️ Uitverkoop',[`Skeelers kosten <b>${eur(v.p)}</b>.`,`Deze week krijg je <b>${v.k}% korting</b>.`])}Hoeveel euro betaal je nu?`,
   antw:v=>v.p*(100-v.k)/100, eenheid:'€',
   stappen:v=>[st(`${v.k}% van ${eur(v.p)} = ${eur(v.p*v.k/100)}`,v.p*v.k/100,'€'),st(`Je betaalt ${eur(v.p)} − ${eur(v.p*v.k/100)} = ${eur(v.p*(100-v.k)/100)}`,v.p*(100-v.k)/100)],
   fouten:v=>[[v.p*v.k/100,'Dat is de korting. De vraag is wat je nog betaalt.'],[v.p-v.k,`Je haalde ${v.k} euro af. Het is ${v.k} procent.`],[v.p+v.p*v.k/100,'Bij korting wordt het goedkoper, niet duurder.']],
@@ -5150,7 +5150,7 @@ L({id:'X3.sporten',niv:3,dom:'B',sub:'tabellen',naam:'Contextopgave: welke sport
 L({id:'X4.sap',niv:4,dom:'V',sub:'vtabel',naam:'Contextopgave: pakjes sap kopen',ctx:true,verwar:['V04.verhouding'],
   uitleg:'Reken eerst uit wat één pakje kost. Doe dat daarna keer het aantal pakjes dat je wilt.',
   gen(r){ const p=r.pick([0.4,0.5,0.6,0.75,0.8]),a=r.pick([2,3,4]); let b; do{ b=r.int(5,9) }while(b===a); return {p,a,b} },
-  vraag:v=>`${kaart96('🧃 Supermarkt',[`<b>${v.a} pakjes</b> sap kosten samen <b>${eur(v.a*v.p,true)}</b>.`])}Hoeveel kosten ${v.b} pakjes sap?`,
+  vraag:v=>`${kaart96('🛒 Supermarkt',[`<b>${v.a} pakjes</b> sap kosten samen <b>${eur(v.a*v.p,true)}</b>.`])}Hoeveel kosten ${v.b} pakjes sap?`,
   antw:v=>rondaf(v.b*v.p,2), eenheid:'€',
   tabel:v=>({kop:['pakjes','euro'],rijen:[[v.a,rondaf(v.a*v.p,2)],[1,v.p],[v.b,rondaf(v.b*v.p,2)]],leeg:[[2,1]]}),
   stappen:v=>[st(`1 pakje: ${eur(v.a*v.p,true)} : ${v.a} = ${eur(v.p,true)}`,v.p),st(`${v.b} pakjes: ${v.b} × ${eur(v.p,true)} = ${eur(v.b*v.p,true)}`,rondaf(v.b*v.p,2))],
