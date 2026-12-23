@@ -47,7 +47,7 @@
       "bijgewerkt": "2026-12-22T08:30"
     },
     "g5-tot-1000": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "te lang (134 s), terug naar Gemini",
       "bijgewerkt": "2026-12-22T09:37"
     },
@@ -222,7 +222,7 @@
       "bijgewerkt": "2026-12-22T13:24"
     },
     "g6-staafgrafiek": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "keuring 16 (20-12) niet groen: opnieuw schrijven met keuring.txt"
     },
     "g6-schatten": {
@@ -251,7 +251,7 @@
       "bijgewerkt": "2026-12-22T10:41"
     },
     "b3-titel-plaatje": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
     },
     "b4-wie-wat-waar": {
@@ -285,11 +285,11 @@
       "bijgewerkt": "2026-12-22T11:42"
     },
     "b8-tekstdoel": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "automatische keuring 20-12 niet goed (leesnorm/quiz): opnieuw schrijven"
     },
     "n3-plant": {
-      "status": "qa_ok",
+      "status": "keuring",
       "notitie": "",
       "bijgewerkt": "2026-12-23T12:57"
     },
@@ -414,16 +414,16 @@
       "bijgewerkt": "2026-12-22T18:44"
     },
     "e3-groeten": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "keuring 16 niet groen 22-12 run6",
       "bijgewerkt": "2026-12-22T19:02"
     },
     "e4-tellen": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
     },
     "e5-kleuren": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
     },
     "e6-a-an": {
@@ -462,12 +462,12 @@
       "bijgewerkt": "2026-12-22T18:58"
     },
     "gs6-steden-staten": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "keuring 16 niet groen 22-12 run6",
       "bijgewerkt": "2026-12-22T19:01"
     },
     "gs6-ontdekkers-hervormers": {
-      "status": "todo",
+      "status": "keuring",
       "notitie": "keuring 16 niet groen 22-12 run4",
       "bijgewerkt": "2026-12-22T15:22"
     },
@@ -507,7 +507,7 @@
       "notitie": ""
     },
     "ty5-thuisrij": {
-      "status": "todo"
+      "status": "keuring"
     },
     "ty6-bovenrij": {
       "status": "keuring",
@@ -515,7 +515,7 @@
       "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_EN_T \"en t\""
     },
     "to5-provincies": {
-      "status": "todo"
+      "status": "keuring"
     },
     "g7-komma-vergelijken": {
       "status": "keuring",
@@ -533,7 +533,7 @@
       "notitie": "1 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"pizzaprijs\""
     },
     "g8-hoeken": {
-      "status": "todo"
+      "status": "keuring"
     },
     "k1-reistijd": {
       "status": "keuring",
@@ -561,12 +561,12 @@
       "notitie": "3 taalmeldingen: JOU_JOUW \"jouw\"; DUBBEL_WOORD \"puntje puntje\"; JOU_JOUW \"jouw\""
     },
     "t7-dubbelop": {
-      "status": "qa_ok",
+      "status": "keuring",
       "bijgewerkt": "2026-12-23T12:59",
       "notitie": ""
     },
     "t7-hij-vindt": {
-      "status": "taal",
+      "status": "keuring",
       "bijgewerkt": "2026-12-23T13:09",
       "notitie": "12 taalmeldingen: STAM_ZONDER_IK \"je vind\"; T \"t\"; DUBBEL_WOORD \"puntje puntje\"; T \"t\""
     },
@@ -576,7 +576,7 @@
       "notitie": "1 taalmeldingen: BETEKENT_HEEFT \"is koopt\""
     },
     "t8-verbrande": {
-      "status": "taal",
+      "status": "keuring",
       "bijgewerkt": "2026-12-23T13:09",
       "notitie": "5 taalmeldingen: T2 \"'t\"; NL_SIMPLE_REPLACE___DE \"+ de\"; DE_ORDENDE \"verbrandde\"; DUBBEL_WOORD \"puntje puntje\""
     },
@@ -586,7 +586,7 @@
       "notitie": ""
     },
     "t8-alinea": {
-      "status": "qa_ok",
+      "status": "keuring",
       "bijgewerkt": "2026-12-23T13:08",
       "notitie": ""
     },

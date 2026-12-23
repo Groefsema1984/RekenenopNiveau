@@ -1,0 +1,159 @@
+{
+  "slug": "g5-tot-1000",
+  "vak": "rekenen",
+  "groep": 5,
+  "titel": "Getallen tot 1000",
+  "leerdoel": "Je leert getallen tot 1000 begrijpen met honderdtallen, tientallen en eenheden.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je getallen tot duizend.",
+      "kop": "Getallen tot 1000",
+      "tekst": "Honderdtallen, tientallen en eenheden",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Kijk. Tien staven van tien maken samen een plak. Dat is honderd.",
+      "kop": "De plak van 100",
+      "tekst": "10 staven van 10 maken 1 plak van 100",
+      "component": {
+        "type": "staven",
+        "honderdtallen": 1,
+        "tientallen": 0,
+        "eenheden": 0,
+        "getal": true
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Kijk. Twee plakken, vier staven en drie losse blokjes. Dat is tweehonderd, veertig en drie.",
+      "kop": "Plakken, staven en blokjes",
+      "tekst": "2 plakken, 4 staven en 3 blokjes",
+      "component": {
+        "type": "staven",
+        "honderdtallen": 2,
+        "tientallen": 4,
+        "eenheden": 3
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "stappen",
+      "stem": "Samen is dat tweehonderddrieënveertig.",
+      "kop": "Samen één getal",
+      "punten": [
+        "200 + 40 + 3",
+        "= 243"
+      ],
+      "component": {
+        "type": "staven",
+        "honderdtallen": 2,
+        "tientallen": 4,
+        "eenheden": 3,
+        "getal": true
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Elk cijfer heeft een eigen plek: honderdtallen, tientallen en eenheden. We schrijven H, T en E.",
+      "kop": "Het H-T-E-schema",
+      "tekst": "Honderdtallen, tientallen en eenheden",
+      "component": {
+        "type": "kolom",
+        "kolommen": [
+          "H",
+          "T",
+          "E"
+        ],
+        "rijen": [
+          "243"
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Kijk naar de getallenlijn. We springen met honderd tegelijk. Na tweehonderd komt driehonderd.",
+      "kop": "Sprongen van 100",
+      "tekst": "Tellen met 100 tegelijk",
+      "component": {
+        "type": "getallenlijn",
+        "van": 100.0,
+        "tot": 500.0,
+        "stap": 100.0,
+        "sprongen": [
+          [
+            100.0,
+            200.0
+          ],
+          [
+            200.0,
+            300.0
+          ],
+          [
+            300.0,
+            400.0
+          ]
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "vergelijk",
+      "stem": "Let op als een plek leeg is. Vier plakken en twee blokjes is vierhonderdtwee. Zonder nul staat er tweeënveertig.",
+      "links": {
+        "kop": "Fout",
+        "tekst": "42 zonder nul",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "402 met een nul voor T",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "quiz",
+      "stem": "Nu jij! Drie plakken, nul staven en vijf losse blokjes. Welk getal is dat? Denk even na.",
+      "vraag": "Welk getal is 3 plakken, 0 staven en 5 blokjes?",
+      "opties": [
+        "35",
+        "305",
+        "350"
+      ],
+      "antwoord": "305",
+      "antwoord_stem": "Driehonderdvijf! Er zijn geen tientallen, dus daar staat een nul.",
+      "sfeer": "licht",
+      "component": {
+        "type": "staven",
+        "honderdtallen": 3,
+        "tientallen": 0,
+        "eenheden": 5
+      }
+    },
+    {
+      "id": 9,
+      "layout": "samenvatting",
+      "stem": "Onthoud dit goed. Tien staven van tien maken honderd. Elk cijfer heeft een vaste plek: H, T en E. Geen tientallen? Schrijf een nul.",
+      "kop": "Dit weet je nu",
+      "punten": [
+        "10 staven van 10 maken 100",
+        "Elk cijfer heeft een vaste plek: H, T en E",
+        "Geen tientallen? Schrijf een nul"
+      ],
+      "sfeer": "licht"
+    }
+  ]
+}

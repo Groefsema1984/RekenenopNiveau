@@ -1,0 +1,142 @@
+{
+  "slug": "g8-hoeken",
+  "vak": "rekenen",
+  "groep": 8,
+  "titel": "Hoeken uitrekenen",
+  "leerdoel": "Onbekende hoeken berekenen met behulp van rechte hoeken en gestrekte hoeken.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je hoeken uitrekenen. Zo vind je ontbrekende hoeken heel snel.",
+      "kop": "Hoeken uitrekenen",
+      "tekst": "Bereken hoeken zonder geodriehoek.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Een rechte hoek is negentig graden. Een rechte lijn is honderdtachtig graden. Een heel rondje is driehonderdzestig graden.",
+      "kop": "Vaste hoekmaten",
+      "tekst": "Belangrijke hoeken om te onthouden",
+      "punten": [
+        "Rechte hoek = 90 graden",
+        "Rechte lijn = 180 graden",
+        "Heel rondje = 360 graden"
+      ],
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Twee hoeken liggen samen op een rechte lijn. De ene is honderdtwintig graden. Hoe groot is de andere?",
+      "kop": "Hoeken op een rechte lijn",
+      "tekst": "Samen vormen ze een rechte lijn van 180 graden.",
+      "sfeer": "licht",
+      "component": {
+        "type": "hoek",
+        "soort": "lijn",
+        "bekend": 120
+      }
+    },
+    {
+      "id": 4,
+      "layout": "stappen",
+      "stem": "Samen is het honderdtachtig graden. Honderdtachtig min honderdtwintig is zestig graden.",
+      "kop": "Berekening rechte lijn",
+      "tekst": "Trek de bekende hoek af van 180 graden.",
+      "punten": [
+        "Rechte lijn = 180 graden",
+        "Bekende hoek = 120 graden",
+        "180 - 120 = 60 graden"
+      ],
+      "sfeer": "licht",
+      "component": {
+        "type": "hoek",
+        "soort": "lijn",
+        "bekend": 120,
+        "toon": true
+      }
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Kijk naar nog een voorbeeld. Een rechte hoek is in twee stukken verdeeld. Het ene stuk is dertig graden. Hoe groot is het andere stuk?",
+      "kop": "Verdeelde rechte hoek",
+      "tekst": "Een rechte hoek is samen 90 graden.",
+      "sfeer": "licht",
+      "component": {
+        "type": "hoek",
+        "soort": "recht",
+        "bekend": 30
+      }
+    },
+    {
+      "id": 6,
+      "layout": "stappen",
+      "stem": "Zestig graden! Negentig min dertig is zestig.",
+      "kop": "Berekening rechte hoek",
+      "tekst": "Trek de bekende hoek af van 90 graden.",
+      "punten": [
+        "Rechte hoek = 90 graden",
+        "Bekend deel = 30 graden",
+        "90 - 30 = 60 graden"
+      ],
+      "sfeer": "licht",
+      "component": {
+        "type": "hoek",
+        "soort": "recht",
+        "bekend": 30,
+        "toon": true
+      }
+    },
+    {
+      "id": 7,
+      "layout": "vergelijk",
+      "stem": "Een veelgemaakte fout is een rechte hoek en een rechte lijn verwarren. Een rechte hoek is negentig graden. Een rechte lijn is honderdtachtig graden.",
+      "kop": "Let op het verschil",
+      "links": {
+        "kop": "Fout",
+        "tekst": "Rechte lijn = 90 graden",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "Rechte lijn = 180 graden",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "quiz",
+      "stem": "Nu jij! Twee hoeken liggen op een rechte lijn. De ene is vijfenveertig graden. Hoe groot is de andere? Denk even na.",
+      "vraag": "Twee hoeken vormen samen een rechte lijn. Eén is 45°. Hoe groot is de andere?",
+      "opties": [
+        "45 graden",
+        "135 graden",
+        "145 graden"
+      ],
+      "antwoord": "135 graden",
+      "antwoord_stem": "Honderdvijfendertig graden! Een rechte lijn is honderdtachtig graden. Honderdtachtig min vijfenveertig is honderdvijfendertig.",
+      "sfeer": "licht",
+      "component": {
+        "type": "hoek",
+        "soort": "lijn",
+        "bekend": 45
+      }
+    },
+    {
+      "id": 9,
+      "layout": "samenvatting",
+      "stem": "Goed gedaan! Een rechte hoek is negentig graden. Een rechte lijn is honderdtachtig graden. Trek de bekende hoek af van het totaal.",
+      "kop": "Samenvatting",
+      "punten": [
+        "Rechte hoek = 90 graden",
+        "Rechte lijn = 180 graden",
+        "Totaal min bekende hoek = rest"
+      ],
+      "sfeer": "licht"
+    }
+  ]
+}

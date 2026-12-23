@@ -1,127 +1,127 @@
 {
- "slug": "gs7-fabrieken",
- "vak": "geschiedenis",
- "groep": 7,
- "titel": "De tijd van fabrieken",
- "leerdoel": "Je leert over de opkomst van de stoommachine, kinderarbeid en het Kinderwetje van Van Houten.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je over de tijd van fabrieken en machines. Je leert wat er veranderde voor werk en kinderen.",
-   "kop": "De tijd van fabrieken",
-   "tekst": "Hoe fabrieken en machines Nederland veranderden",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Kijk naar de tijdbalk. Deze periode hoort bij tijdvak acht. Dat is de negentiende eeuw, van achttienhonderd tot negentienhonderd.",
-   "kop": "Tijdvak 8",
-   "tekst": "Burgers en stoommachines (1800-1900)",
-   "component": {
-    "type": "tijdbalk",
-    "actief": 8,
-    "label": "1800-1900"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "uitleg",
-   "stem": "Eerst maakten mensen bijna alles met de hand. Dat kostte veel tijd en moeite. Toen kwam de stoommachine.",
-   "kop": "Alles met de hand",
-   "tekst": "Vroeger maakten mensen bijna alle spullen thuis met de hand.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "uitleg",
-   "stem": "Kijk bovenaan de keten. Een stoommachine kon veel meer werk doen dan een mens. Er kwamen grote fabrieken en treinen.",
-   "kop": "Nieuwe kracht",
-   "tekst": "Machines maakten snel veel producten mogelijk.",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Stoommachine geeft kracht",
-     "Grote fabrieken ontstaan",
-     "Treinen vervoeren spullen"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "uitleg",
-   "stem": "Ook kinderen werkten in fabrieken, lange dagen. Het werk was gevaarlijk en slecht betaald.",
-   "kop": "Zwaar werk",
-   "tekst": "Kinderen maakten lange werkdagen tussen gevaarlijke machines.",
-   "sfeer": "donker"
-  },
-  {
-   "id": 6,
-   "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is denken dat iedereen het meteen beter kreeg. Veel mensen, ook kinderen, werkten lange dagen in de fabriek.",
-   "kop": "Kreeg iedereen het beter?",
-   "links": {
-    "kop": "Veelgemaakte fout",
-    "tekst": "Iedereen kreeg het meteen beter en rijker",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Werkelijkheid",
-    "tekst": "Veel mensen werkten heel lang en zwaar in de fabriek",
-    "soort": "goed"
-   },
-   "sfeer": "donker"
-  },
-  {
-   "id": 7,
-   "layout": "uitleg",
-   "stem": "In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.",
-   "kop": "Een nieuwe wet",
-   "tekst": "1874: Het Kinderwetje van Van Houten",
-   "component": {
-    "type": "getal",
-    "waarde": 1874.0,
-    "label": "Kinderwetje van Van Houten"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "uitleg",
-   "stem": "Kinderen onder de twaalf jaar mochten daarna niet meer in fabrieken werken. Op de boerderij mocht het werk nog wel.",
-   "kop": "Regels voor kinderen",
-   "tekst": "Kinderen onder de 12 jaar mochten niet meer in fabrieken werken.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 9,
-   "layout": "quiz",
-   "stem": "Nu jij! Welk vervoermiddel reed dankzij de stoommachine over het spoor? Denk even na.",
-   "vraag": "Welk vervoermiddel reed dankzij de stoommachine over het spoor?",
-   "opties": [
-    "De stoomtrein",
-    "De paardenwagen",
-    "De elektrische tram"
-   ],
-   "antwoord": "De stoomtrein",
-   "antwoord_stem": "De stoomtrein! De stoommachine dreef de locomotief aan over de rails.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 10,
-   "layout": "samenvatting",
-   "stem": "Onthoud deze drie punten goed. Stoommachines brachten grote fabrieken en treinen. Mensen en kinderen werkten lange, zware dagen. In achttienhonderdvierenzeventig kwam het Kinderwetje van Van Houten.",
-   "kop": "Dit weet je nu",
-   "punten": [
-    "Stoommachines brachten grote fabrieken en treinen",
-    "Mensen en kinderen werkten lange, zware dagen",
-    "In 1874 kwam het Kinderwetje van Van Houten"
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "gs7-fabrieken",
+  "vak": "geschiedenis",
+  "groep": 7,
+  "titel": "De tijd van fabrieken",
+  "leerdoel": "Je leert over de opkomst van de stoommachine, kinderarbeid en het Kinderwetje van Van Houten.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je over de tijd van fabrieken en machines. Je leert wat er veranderde voor werk en kinderen.",
+      "kop": "De tijd van fabrieken",
+      "tekst": "Hoe fabrieken en machines Nederland veranderden",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Kijk naar de tijdbalk. Deze periode hoort bij tijdvak acht. Dat is de negentiende eeuw, van achttienhonderd tot negentienhonderd.",
+      "kop": "Tijdvak 8",
+      "tekst": "Burgers en stoommachines (1800-1900)",
+      "component": {
+        "type": "tijdbalk",
+        "actief": 8,
+        "label": "1800-1900"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Eerst maakten mensen bijna alles met de hand. Dat kostte veel tijd en moeite. Toen kwam de stoommachine.",
+      "kop": "Alles met de hand",
+      "tekst": "Vroeger maakten mensen bijna alle spullen thuis met de hand.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Kijk bovenaan de keten. Een stoommachine kon veel meer werk doen dan een mens. Er kwamen grote fabrieken en treinen.",
+      "kop": "Nieuwe kracht",
+      "tekst": "Machines maakten snel veel producten mogelijk.",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Stoommachine geeft kracht",
+          "Grote fabrieken ontstaan",
+          "Treinen vervoeren spullen"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Ook kinderen werkten in fabrieken, lange dagen. Het werk was gevaarlijk en slecht betaald.",
+      "kop": "Zwaar werk",
+      "tekst": "Kinderen maakten lange werkdagen tussen gevaarlijke machines.",
+      "sfeer": "donker"
+    },
+    {
+      "id": 6,
+      "layout": "vergelijk",
+      "stem": "Een veelgemaakte fout is denken dat iedereen het meteen beter kreeg. Veel mensen, ook kinderen, werkten lange dagen in de fabriek.",
+      "kop": "Kreeg iedereen het beter?",
+      "links": {
+        "kop": "Veelgemaakte fout",
+        "tekst": "Iedereen kreeg het meteen beter en rijker",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Werkelijkheid",
+        "tekst": "Veel mensen werkten heel lang en zwaar in de fabriek",
+        "soort": "goed"
+      },
+      "sfeer": "donker"
+    },
+    {
+      "id": 7,
+      "layout": "uitleg",
+      "stem": "In achttienhonderdvierenzeventig kwam er een wet: het Kinderwetje van Van Houten.",
+      "kop": "Een nieuwe wet",
+      "tekst": "1874: Het Kinderwetje van Van Houten",
+      "component": {
+        "type": "getal",
+        "waarde": 1874.0,
+        "label": "Kinderwetje van Van Houten"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "uitleg",
+      "stem": "Kinderen onder de twaalf jaar mochten daarna niet meer in fabrieken werken. Op de boerderij mocht het werk nog wel.",
+      "kop": "Regels voor kinderen",
+      "tekst": "Kinderen onder de 12 jaar mochten niet meer in fabrieken werken.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 9,
+      "layout": "quiz",
+      "stem": "Nu jij! Wat regelde het Kinderwetje van achttienhonderdvierenzeventig? Denk even na.",
+      "vraag": "Wat regelde het Kinderwetje van 1874?",
+      "opties": [
+        "Jonge kinderen niet in de fabriek",
+        "Gratis school voor alle kinderen",
+        "Een vrije zaterdag voor arbeiders"
+      ],
+      "antwoord": "Jonge kinderen niet in de fabriek",
+      "antwoord_stem": "Jonge kinderen niet in de fabriek! Kinderen onder de twaalf mochten daar niet meer werken.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 10,
+      "layout": "samenvatting",
+      "stem": "Onthoud deze drie punten goed. Stoommachines brachten grote fabrieken en treinen. Mensen en kinderen werkten lange, zware dagen. In achttienhonderdvierenzeventig kwam het Kinderwetje van Van Houten.",
+      "kop": "Dit weet je nu",
+      "punten": [
+        "Stoommachines brachten grote fabrieken en treinen",
+        "Mensen en kinderen werkten lange, zware dagen",
+        "In 1874 kwam het Kinderwetje van Van Houten"
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

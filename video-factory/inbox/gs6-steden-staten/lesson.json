@@ -1,0 +1,114 @@
+{
+  "slug": "gs6-steden-staten",
+  "vak": "geschiedenis",
+  "groep": 6,
+  "titel": "Steden en staten",
+  "leerdoel": "Je leert over de groei van steden, stadsrechten, gilden en het ontstaan van staten tussen 1000 en 1500.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je over de tijd van steden en staten. Die duurde van duizend tot vijftienhonderd.",
+      "kop": "Steden en staten",
+      "tekst": "De tijd van steden en staten: 1000-1500",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Kijk naar de tijdbalk. De tijd van steden en staten is tijdvak vier.",
+      "kop": "Tijdvak 4: 1000-1500",
+      "tekst": "De tijd van steden en staten duurde van 1000 tot 1500.",
+      "component": {
+        "type": "tijdbalk",
+        "actief": 4,
+        "label": "1000-1500"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Kijk naar de stappen. Handel en ambacht zorgden voor de groei van steden.",
+      "kop": "Groei van steden",
+      "tekst": "Handel en ambacht lieten steden groeien.",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Handel neemt toe",
+          "Ambachten bloeien",
+          "Groei van steden"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Een plaats kreeg of kocht stadsrechten van de heer. Daardoor mocht een stad zelf markt houden en recht spreken. Ook bouwden ze muren om zich te beschermen.",
+      "kop": "Stadsrechten",
+      "tekst": "Met stadsrechten mocht een stad zichzelf besturen en beschermen.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "vergelijk",
+      "stem": "Veel kinderen denken dat elke plaats met een muur een stad was. Dat is een fout. Een plaats werd pas een stad met stadsrechten.",
+      "kop": "Wat maakt een stad?",
+      "links": {
+        "kop": "Fout",
+        "tekst": "Elke plaats met een muur is een stad.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "Pas een stad met stadsrechten.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Ambachtslieden met hetzelfde vak zaten samen in een gilde. Denk aan bakkers of smeden. Het gilde bewaakte de kwaliteit van het werk. Ook hielpen ze zieke leden.",
+      "kop": "Samenwerken in een gilde",
+      "tekst": "Ambachtslieden met hetzelfde vak zaten samen in een gilde.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "uitleg",
+      "stem": "Graven en hertogen kregen macht over grotere gebieden. Zo ontstonden langzaam de eerste staten.",
+      "kop": "Het ontstaan van staten",
+      "tekst": "Graven en hertogen kregen macht over grotere gebieden.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "quiz",
+      "stem": "Nu jij! Wat mocht een stad doen met stadsrechten? Denk even na.",
+      "vraag": "Wat mocht een stad met stadsrechten?",
+      "opties": [
+        "Zelf een markt houden",
+        "Een eigen koning kiezen",
+        "Het leger afschaffen"
+      ],
+      "antwoord": "Zelf een markt houden",
+      "antwoord_stem": "Zelf een markt houden! Met stadsrechten mocht een stad zelf markt houden en recht spreken.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 9,
+      "layout": "samenvatting",
+      "stem": "Onthoud deze drie punten goed. Steden groeiden door handel en ambacht. Een stad kreeg of kocht stadsrechten van de heer. Ambachtslieden zaten samen in een gilde.",
+      "kop": "Dit weet je nu",
+      "punten": [
+        "Steden groeiden door handel en ambacht",
+        "Een stad kreeg of kocht stadsrechten van de heer",
+        "Ambachtslieden zaten samen in een gilde"
+      ],
+      "sfeer": "licht"
+    }
+  ]
+}

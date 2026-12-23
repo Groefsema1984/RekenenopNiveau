@@ -30,7 +30,7 @@ const Kopbalk: React.FC<{ les: LesProps }> = ({ les }) => {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: `0 ${maat.marge}px` }}>
       <Img src={staticFile(`logo/woordmerk-${v.wm}-licht.svg`)} style={{ height: 66 }} />
       <div style={{ fontFamily: font.kop, fontWeight: 700, fontSize: 30, color: kleur.bannerTekst }}>
-        {les.titel} · Groep {les.groep}
+        {les.titel} · {les.groep > 8 ? `Klas ${les.groep - 8}` : `Groep ${les.groep}`}
       </div>
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: -6, height: 6, background: v.banner }} />
     </div>

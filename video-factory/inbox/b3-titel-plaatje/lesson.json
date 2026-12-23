@@ -1,0 +1,131 @@
+{
+  "slug": "b3-titel-plaatje",
+  "vak": "lezen",
+  "groep": 3,
+  "titel": "Kijk eerst naar titel en plaatje",
+  "leerdoel": "Leren voorspellen waar een verhaal over gaat met de titel en het plaatje.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je slim lezen. Wat doe je voor het lezen?",
+      "kop": "Kijk eerst naar titel en plaatje",
+      "tekst": "Wat doe je voor het lezen?",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Kijk eerst naar de titel. Deze titel is: De kat in de boom.",
+      "kop": "De titel",
+      "tekst": "De kat in de boom",
+      "component": {
+        "type": "boekkaft",
+        "titel": "De kat in de boom",
+        "beeld": "kat-boom",
+        "toon": "titel"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Kijk dan naar het plaatje. Je ziet een kat en een boom.",
+      "kop": "Het plaatje",
+      "tekst": "Je ziet een kat en een boom.",
+      "sfeer": "licht",
+      "component": {
+        "type": "boekkaft",
+        "titel": "De kat in de boom",
+        "beeld": "kat-boom",
+        "toon": "plaatje"
+      }
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Denk nu na. Waar gaat het verhaal over? Misschien zit de kat vast in de boom.",
+      "kop": "Denk na",
+      "tekst": "Misschien zit de kat vast in de boom.",
+      "sfeer": "licht",
+      "component": {
+        "type": "boekkaft",
+        "titel": "De kat in de boom",
+        "beeld": "kat-boom"
+      }
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Zo weet je al wat je leest. Dan begrijp je het verhaal beter.",
+      "kop": "Beter begrijpen",
+      "tekst": "Dan begrijp je het verhaal beter.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Bovenaan: lees de titel. In het midden: bekijk het plaatje. Onderaan: bedenk het verhaal.",
+      "kop": "Drie stappen",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Lees de titel",
+          "Bekijk het plaatje",
+          "Bedenk het verhaal"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "vergelijk",
+      "stem": "Lees niet meteen de tekst. Bekijk eerst titel en plaatje.",
+      "links": {
+        "kop": "Meteen lezen",
+        "tekst": "Meteen de tekst lezen.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Eerst kijken",
+        "tekst": "Eerst titel en plaatje bekijken.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "quiz",
+      "stem": "Nu jij! Kijk naar het boek. De titel is: Een dag aan zee. Waar speelt dit verhaal? Denk even na.",
+      "kop": "Waar speelt dit verhaal?",
+      "vraag": "Waar speelt dit verhaal?",
+      "opties": [
+        "Aan zee, op het strand",
+        "In het bos",
+        "In de stad"
+      ],
+      "antwoord": "Aan zee, op het strand",
+      "antwoord_stem": "Aan zee, op het strand! Dat zie je aan de titel en aan het plaatje.",
+      "component": {
+        "type": "boekkaft",
+        "titel": "Een dag aan zee",
+        "beeld": "zee"
+      },
+      "onthul": null,
+      "sfeer": "licht"
+    },
+    {
+      "id": 9,
+      "layout": "samenvatting",
+      "stem": "Lees eerst de titel. Bekijk dan het plaatje. Bedenk waar het over gaat.",
+      "kop": "Dit weet je nu",
+      "punten": [
+        "Lees eerst de titel",
+        "Bekijk dan het plaatje",
+        "Bedenk waar het over gaat"
+      ],
+      "sfeer": "licht"
+    }
+  ]
+}

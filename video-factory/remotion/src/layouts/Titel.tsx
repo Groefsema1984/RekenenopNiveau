@@ -15,7 +15,7 @@ export const Titel: React.FC<LayoutProps> = ({ s, les }) => {
       <div style={{ position: 'absolute', left: 140, top: 250, width: 1150 }}>
         <div style={{ display: 'inline-block', fontFamily: font.kop, fontWeight: 800, fontSize: 34, color: kleur.navy,
           background: v.banner, borderRadius: 999, padding: '10px 30px', opacity: inF(f, 6), transform: `translateY(${schuif(f, 6)}px)` }}>
-          {v.naam} · Groep {les.groep}
+          {v.naam} · {les.groep > 8 ? `Klas ${les.groep - 8}` : `Groep ${les.groep}`}
         </div>
         <div style={{ fontFamily: font.kop, fontWeight: 900, fontSize: 120, lineHeight: 1.04, color: '#fff', marginTop: 40,
           letterSpacing: '-0.02em', opacity: inF(f, 12), transform: `translateY(${schuif(f, 12, 50)}px)` }}>

@@ -8,7 +8,7 @@ import { font, kleur, vakken } from '../brand';
 import { inF, lijn, veer } from '../anim';
 import type { VakProps } from './VakComponent';
 
-type C = { type: 'kaart'; gebied: 'wereld' | 'europa' | 'nederland'; route?: [number, number][]; punten?: { naam: string; lon: number; lat: number }[] };
+type C = { type: 'kaart'; gebied: 'wereld' | 'europa' | 'nederland'; route?: [number, number][]; punten?: { naam: string; lon: number; lat: number }[]; nl?: boolean };
 
 const GEBIED: Record<C['gebied'], [[number, number], [number, number]]> = {
   wereld: [[-170, -50], [180, 75]],
@@ -56,7 +56,7 @@ export const Landkaart: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
   return (
     <svg width={b} height={h} viewBox={`0 0 ${b} ${h}`} style={{ background: '#EAF3F8' }}>
       {paden.map((l: { id: string; d: string }) => (
-        <path key={l.id} d={l.d} fill={l.id === NL ? v.k : '#FFFFFF'} stroke="#C9D3DE" strokeWidth={0.8} opacity={inF(f, 0, 12)} />
+        <path key={l.id} d={l.d} fill={l.id === NL && c.nl !== false ? v.k : '#FFFFFF'} stroke="#C9D3DE" strokeWidth={0.8} opacity={inF(f, 0, 12)} />
       ))}
       {zichtbaar.length > 1 ? (
         <polyline points={zichtbaar.map((q) => q.join(',')).join(' ')} fill="none" stroke={kleur.navy} strokeWidth="5"

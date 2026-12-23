@@ -1,152 +1,152 @@
 {
- "slug": "t8-voorzetsels",
- "vak": "taal",
- "groep": 8,
- "titel": "Voorzetsels",
- "leerdoel": "Voorzetsels van plaats en tijd herkennen in een zin met de doosproef.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je wat een voorzetsel is. Je ontdekt hoe je voorzetsels snel herkent in een zin. Ook leer je een handig trucje.",
-   "kop": "Voorzetsels",
-   "tekst": "Ontdek wat voorzetsels zijn en hoe je ze herkent.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Een voorzetsel vertelt vaak waar iets is. Het geeft een plaats of een richting aan. Denk aan woorden zoals op, in, onder, naast en achter.",
-   "kop": "Voorzetsel van plaats",
-   "tekst": "Geeft een plek of richting aan: op, in, onder, naast, achter.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "uitleg",
-   "stem": "Hier zie je een handige test. Zet het woord voor de doos. Past het woord daar logisch voor? Dan is het woord een voorzetsel.",
-   "kop": "De doosproef",
-   "tekst": "Test of een woord past voor 'de doos'.",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Kies een woord",
-     "Zet voor 'de doos'",
-     "Past het goed?",
-     "Dan is het een voorzetsel"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "uitleg",
-   "stem": "Kijk naar deze voorbeelden. Op de doos kan prima. In de doos kan ook. En onder de doos klopt eveneens.",
-   "kop": "Voorbeelden met de doos",
-   "tekst": "op de doos, in de doos, onder de doos",
-   "component": {
-    "type": "woorden",
-    "zin": "op de doos, in de doos, onder de doos",
-    "markeer": [
-     {
-      "woord": "op",
-      "soort": "accent",
-      "label": "voorzetsel"
-     },
-     {
-      "woord": "in",
-      "soort": "accent",
-      "label": "voorzetsel"
-     },
-     {
-      "woord": "onder",
-      "soort": "accent",
-      "label": "voorzetsel"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "uitleg",
-   "stem": "Er zijn ook voorzetsels voor tijd. Die vertellen wanneer iets gebeurt. Denk aan na school, voor het eten of tijdens de les.",
-   "kop": "Voorzetsels van tijd",
-   "tekst": "Geeft een tijd aan: na school, voor het eten, tijdens de les.",
-   "component": {
-    "type": "woorden",
-    "zin": "We eten na school.",
-    "markeer": [
-     {
-      "woord": "na",
-      "soort": "accent",
-      "label": "tijd"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is de of het een voorzetsel noemen. De en het zijn lidwoorden. Woorden zoals in en op zijn wel voorzetsels.",
-   "kop": "Veelgemaakte fout",
-   "links": {
-    "kop": "Fout",
-    "tekst": "'de' en 'het' zijn voorzetsels",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Goed",
-    "tekst": "'de' en 'het' zijn lidwoorden",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "quiz",
-   "stem": "Nu jij! De hond rent langs het hek. Welk woord is het voorzetsel? Denk even na.",
-   "kop": "Welk woord?",
-   "vraag": "De hond rent langs het hek. Welk woord is het voorzetsel?",
-   "opties": [
-    "rent",
-    "langs",
-    "het",
-    "hek"
-   ],
-   "antwoord": "langs",
-   "antwoord_stem": "Langs! Langs de doos kan prima. Langs geeft hier de plaats aan. Het woord het is een lidwoord.",
-   "component": {
-    "type": "woorden",
-    "zin": "De hond rent langs het hek.",
-    "markeer": []
-   },
-   "onthul": {
-    "type": "woorden",
-    "zin": "De hond rent langs het hek.",
-    "markeer": [
-     {
-      "woord": "langs",
-      "soort": "accent",
-      "label": "voorzetsel"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "samenvatting",
-   "stem": "Dit moet je goed onthouden. Een voorzetsel geeft vaak een plaats of een tijd aan. Een handige proef is: past het voor de doos? En onthoud: de en het zijn lidwoorden, geen voorzetsels.",
-   "kop": "Samenvatting",
-   "punten": [
-    "Geeft vaak een plaats of een tijd aan.",
-    "Handige proef: past het voor 'de doos'?",
-    "De en het zijn lidwoorden, geen voorzetsels."
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "t8-voorzetsels",
+  "vak": "taal",
+  "groep": 8,
+  "titel": "Voorzetsels",
+  "leerdoel": "Voorzetsels van plaats en tijd herkennen in een zin met de doosproef.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je wat een voorzetsel is. Je ontdekt hoe je voorzetsels snel herkent in een zin. Ook leer je een handig trucje.",
+      "kop": "Voorzetsels",
+      "tekst": "Ontdek wat voorzetsels zijn en hoe je ze herkent.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Een voorzetsel vertelt vaak waar iets is. Het geeft een plaats of een richting aan. Denk aan woorden zoals op, in, onder, naast en achter.",
+      "kop": "Voorzetsel van plaats",
+      "tekst": "Geeft een plek of richting aan: op, in, onder, naast, achter.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Hier zie je een handige test voor voorzetsels van plaats. Zet het woord voor de doos. Past het logisch? Dan is het een voorzetsel. Bij tijd werkt deze proef niet.",
+      "kop": "De doosproef",
+      "tekst": "Alleen voor plaats: past het voor 'de doos'?",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Kies een woord",
+          "Zet voor 'de doos'",
+          "Past het goed?",
+          "Dan is het een voorzetsel"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Kijk naar deze voorbeelden. Op de doos kan prima. In de doos kan ook. En onder de doos klopt eveneens.",
+      "kop": "Voorbeelden met de doos",
+      "tekst": "op de doos, in de doos, onder de doos",
+      "component": {
+        "type": "woorden",
+        "zin": "op de doos, in de doos, onder de doos",
+        "markeer": [
+          {
+            "woord": "op",
+            "soort": "accent",
+            "label": "voorzetsel"
+          },
+          {
+            "woord": "in",
+            "soort": "accent",
+            "label": "voorzetsel"
+          },
+          {
+            "woord": "onder",
+            "soort": "accent",
+            "label": "voorzetsel"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Er zijn ook voorzetsels voor tijd. Die vertellen wanneer iets gebeurt. Denk aan na school of tijdens de les. De doosproef werkt hier niet.",
+      "kop": "Voorzetsels van tijd",
+      "tekst": "Geeft een tijd aan: na school, voor het eten, tijdens de les.",
+      "component": {
+        "type": "woorden",
+        "zin": "We eten na school.",
+        "markeer": [
+          {
+            "woord": "na",
+            "soort": "accent",
+            "label": "tijd"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "vergelijk",
+      "stem": "Een veelgemaakte fout is de of het een voorzetsel noemen. De en het zijn lidwoorden. Woorden zoals in en op zijn wel voorzetsels.",
+      "kop": "Veelgemaakte fout",
+      "links": {
+        "kop": "Fout",
+        "tekst": "'de' en 'het' zijn voorzetsels",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "'de' en 'het' zijn lidwoorden",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "quiz",
+      "stem": "Nu jij! De hond rent langs het hek. Welk woord is het voorzetsel? Denk even na.",
+      "kop": "Welk woord?",
+      "vraag": "De hond rent langs het hek. Welk woord is het voorzetsel?",
+      "opties": [
+        "rent",
+        "langs",
+        "het",
+        "hek"
+      ],
+      "antwoord": "langs",
+      "antwoord_stem": "Langs! Langs de doos kan prima. Langs geeft hier de plaats aan. Het woord het is een lidwoord.",
+      "component": {
+        "type": "woorden",
+        "zin": "De hond rent langs het hek.",
+        "markeer": []
+      },
+      "onthul": {
+        "type": "woorden",
+        "zin": "De hond rent langs het hek.",
+        "markeer": [
+          {
+            "woord": "langs",
+            "soort": "accent",
+            "label": "voorzetsel"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "samenvatting",
+      "stem": "Dit moet je goed onthouden. Een voorzetsel geeft vaak een plaats of een tijd aan. Bij plaats helpt de doosproef: past het voor de doos? En onthoud: de en het zijn lidwoorden, geen voorzetsels.",
+      "kop": "Samenvatting",
+      "punten": [
+        "Geeft vaak een plaats of een tijd aan.",
+        "Bij plaats: past het voor 'de doos'?",
+        "De en het zijn lidwoorden, geen voorzetsels."
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

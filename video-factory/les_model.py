@@ -74,6 +74,7 @@ class Kaart(Streng):
     gebied: Literal['wereld', 'europa', 'nederland']
     route: list[tuple[float, float]] = []
     punten: list[Punt] = []
+    nl: Optional[bool] = Field(None, description='false: Nederland niet inkleuren (als de les niet over Nederland gaat)')
 
 
 class Getal(Streng):
@@ -138,6 +139,7 @@ class Tabel(Streng):
 
 class Staven(Streng):
     type: Literal['staven']
+    honderdtallen: Optional[int] = Field(None, ge=0, le=4, description='aantal plakken van honderd')
     tientallen: int = Field(ge=0, le=9, description='aantal staven van tien blokjes')
     eenheden: int = Field(ge=0, le=9, description='aantal losse blokjes')
     getal: Optional[bool] = Field(None, description='true: het getal verschijnt eronder (nooit in de quiz)')
@@ -235,6 +237,43 @@ class Kringloop(Streng):
     labels: Optional[bool] = None
 
 
+class Toetsenbord(Streng):
+    type: Literal['toetsenbord']
+    links: Optional[str] = Field(None, max_length=12, description='toetsen die oplichten voor de linkerhand, bijv. asdf')
+    rechts: Optional[str] = Field(None, max_length=12, description='toetsen voor de rechterhand, bijv. jkl;')
+    duimen: Optional[bool] = None
+    streepjes: Optional[bool] = None
+    vraag: Optional[str] = Field(None, max_length=1, description='deze toets krijgt een vraagteken (quiz)')
+
+
+class Staaf(Streng):
+    naam: str = Field(max_length=14)
+    waarde: int = Field(ge=0, le=100)
+
+
+class Staafgrafiek(Streng):
+    type: Literal['staafgrafiek']
+    staven: list[Staaf] = Field(..., min_length=2, max_length=5)
+    stap: int = Field(..., gt=0, description='afstand tussen de streepjes op de as')
+    markeer: Optional[str] = Field(None, description='naam van de staaf die oplicht')
+    vraag: Optional[str] = Field(None, description='naam van de staaf waarvan het getal verborgen blijft (quiz)')
+    getallen: Optional[bool] = Field(None, description='true: het getal staat boven elke staaf')
+
+
+class Boekkaft(Streng):
+    type: Literal['boekkaft']
+    titel: Optional[str] = Field(None, max_length=30)
+    beeld: Literal['kat-boom', 'zee', 'bos', 'stad']
+    toon: Optional[Literal['titel', 'plaatje', 'beide']] = None
+
+
+class Hoek(Streng):
+    type: Literal['hoek']
+    soort: Literal['lijn', 'recht']
+    bekend: int = Field(..., gt=0, lt=180)
+    toon: Optional[bool] = None
+
+
 class Munten(Streng):
     type: Literal['munten']
     munten: list[float] = Field(..., min_length=1, max_length=6, description='echte euromunten: 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01')
@@ -264,7 +303,7 @@ class DodeHoek(Streng):
     afstand: Optional[bool] = None
 
 
-Component = Annotated[Union[Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
+Component = Annotated[Union[Staafgrafiek, Boekkaft, Toetsenbord, Hoek, Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):

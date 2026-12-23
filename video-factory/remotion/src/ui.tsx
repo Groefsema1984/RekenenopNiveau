@@ -15,7 +15,7 @@ export const Kop: React.FC<{ kleur: string; style?: React.CSSProperties; childre
 );
 
 export const Tekst: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode }> = ({ style, children }) => (
-  <div style={{ fontFamily: font.tekst, fontWeight: 400, fontSize: 46, lineHeight: 1.38, color: kleur.ink, ...style }}>{children}</div>
+  <div style={{ fontFamily: font.tekst, fontWeight: 400, fontSize: 46, lineHeight: 1.38, color: kleur.ink, whiteSpace: 'pre-line', ...style }}>{children}</div>
 );
 
 export const Vink: React.FC<{ maat?: number; kleur?: string; voortgang?: number }> = ({ maat: m = 48, kleur: k = kleur.goed, voortgang = 1 }) => (

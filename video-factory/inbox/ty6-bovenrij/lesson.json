@@ -1,125 +1,150 @@
 {
- "slug": "ty6-bovenrij",
- "vak": "typen",
- "groep": 6,
- "titel": "Naar de bovenrij",
- "leerdoel": "Je leert hoe je met de juiste vingers toetsen op de bovenrij typt vanaf de thuisrij.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je typen op de bovenrij, met de goede vinger. Zo typ je snel en netjes.",
-   "kop": "Naar de bovenrij",
-   "tekst": "Typen met de juiste vinger",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "stappen",
-   "stem": "Je vingers liggen op de thuisrij. Links op a, s, d en f. Rechts op j, k, l en de puntkomma.",
-   "kop": "De thuisrij",
-   "punten": [
-    "Links op a, s, d en f",
-    "Rechts op j, k, l en puntkomma",
-    "Vingers rusten altijd hier"
-   ],
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "stappen",
-   "stem": "Voor de e reikt je linkermiddelvinger van de d schuin omhoog. Daarna gaat hij meteen terug.",
-   "kop": "Middelvinger links",
-   "punten": [
-    "Rust op de d",
-    "Reik schuin omhoog naar de e",
-    "Ga meteen terug naar de d"
-   ],
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "stappen",
-   "stem": "Je wijsvingers doen er elk twee. Links de r en de t. Rechts de u en de y.",
-   "kop": "De wijsvingers",
-   "punten": [
-    "Links typt r en t",
-    "Rechts typt u en y"
-   ],
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "stappen",
-   "stem": "Kijk bovenaan naar de keten. Eerst rust je hand. Dan reikt één vinger. Onderaan ga je meteen terug.",
-   "kop": "Elke letter in drie stappen",
-   "punten": [
-    "Start op de thuisrij.",
-    "Reik naar de bovenrij.",
-    "Keer direct terug."
-   ],
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Start op thuisrij",
-     "Reik en tik letter",
-     "Keer direct terug"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "uitleg",
-   "stem": "Na elke letter gaat je vinger meteen terug naar de thuisrij. Blijf daar niet bovenin wachten.",
-   "kop": "Meteen terug",
-   "tekst": "Na elke letter gaat je vinger meteen terug naar de thuisrij.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "vergelijk",
-   "stem": "Een veelgemaakte fout is je hele hand verplaatsen. Alleen één vinger gaat omhoog. De andere vingers blijven op de thuisrij.",
-   "kop": "Beweeg één vinger",
-   "links": {
-    "kop": "Hele hand verplaatst",
-    "tekst": "Alle vingers gaan van de thuisrij af.",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Eén vinger reikt",
-    "tekst": "Alleen de juiste vinger gaat omhoog.",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "quiz",
-   "stem": "Nu jij! Met welke vinger typ je de i? Denk even na.",
-   "kop": "Naar de bovenrij",
-   "vraag": "Met welke vinger typ je de i?",
-   "opties": [
-    "Rechtermiddelvinger",
-    "Rechterwijsvinger",
-    "Linkermiddelvinger"
-   ],
-   "antwoord": "Rechtermiddelvinger",
-   "antwoord_stem": "Met je rechtermiddelvinger! Die ligt op de k en reikt naar de i.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 9,
-   "layout": "samenvatting",
-   "stem": "Onthoud deze drie punten goed. Je vingers starten op de thuisrij. Beweeg alleen de vinger die typt. Keer na elke letter meteen terug naar de thuisrij.",
-   "kop": "Dit weet je nu",
-   "punten": [
-    "Je vingers starten op de thuisrij.",
-    "Beweeg alleen de vinger die typt.",
-    "Keer na elke letter meteen terug naar de thuisrij."
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "ty6-bovenrij",
+  "vak": "typen",
+  "groep": 6,
+  "titel": "Naar de bovenrij",
+  "leerdoel": "Je leert hoe je met de juiste vingers toetsen op de bovenrij typt vanaf de thuisrij.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je typen op de bovenrij, met de goede vinger. Zo typ je snel en netjes.",
+      "kop": "Naar de bovenrij",
+      "tekst": "Typen met de juiste vinger",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "stappen",
+      "stem": "Je vingers liggen op de thuisrij. Links op a, s, d en f. Rechts op j, k, l en de puntkomma.",
+      "kop": "De thuisrij",
+      "punten": [
+        "Links op a, s, d en f",
+        "Rechts op j, k, l en puntkomma",
+        "Vingers rusten altijd hier"
+      ],
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord",
+        "links": "asdf",
+        "rechts": "jkl;",
+        "streepjes": true
+      }
+    },
+    {
+      "id": 3,
+      "layout": "stappen",
+      "stem": "Voor de e reikt je linkermiddelvinger van de d schuin omhoog. Daarna gaat hij meteen terug.",
+      "kop": "Middelvinger links",
+      "punten": [
+        "Rust op de d",
+        "Reik schuin omhoog naar de e",
+        "Ga meteen terug naar de d"
+      ],
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord",
+        "links": "de"
+      }
+    },
+    {
+      "id": 4,
+      "layout": "stappen",
+      "stem": "Kijk naar de bovenrij. Je wijsvingers doen er elk twee. Links de r en de t. Rechts de u en de y.",
+      "kop": "De wijsvingers",
+      "punten": [
+        "Links typt r en t",
+        "Rechts typt u en y"
+      ],
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord",
+        "links": "rt",
+        "rechts": "uy"
+      }
+    },
+    {
+      "id": 5,
+      "layout": "stappen",
+      "stem": "Kijk bovenaan naar de keten. Eerst rust je hand. Dan reikt één vinger. Onderaan ga je meteen terug.",
+      "kop": "Elke letter in drie stappen",
+      "punten": [
+        "Start op de thuisrij.",
+        "Reik naar de bovenrij.",
+        "Keer direct terug."
+      ],
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Start op thuisrij",
+          "Reik en tik letter",
+          "Keer direct terug"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Kijk naar de bovenrij: Q tot en met P. Na elke letter gaat je vinger meteen terug naar de thuisrij.",
+      "kop": "Meteen terug",
+      "tekst": "Na elke letter gaat je vinger meteen terug naar de thuisrij.",
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord",
+        "links": "qwert",
+        "rechts": "yuiop"
+      }
+    },
+    {
+      "id": 7,
+      "layout": "vergelijk",
+      "stem": "Een veelgemaakte fout is je hele hand verplaatsen. Alleen één vinger gaat omhoog. De andere vingers blijven op de thuisrij.",
+      "kop": "Beweeg één vinger",
+      "links": {
+        "kop": "Hele hand verplaatst",
+        "tekst": "Alle vingers gaan van de thuisrij af.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Eén vinger reikt",
+        "tekst": "Alleen de juiste vinger gaat omhoog.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "quiz",
+      "stem": "Nu jij! Met welke vinger typ je de i? Denk even na.",
+      "kop": "Naar de bovenrij",
+      "vraag": "Met welke vinger typ je de i?",
+      "opties": [
+        "Rechtermiddelvinger",
+        "Rechterwijsvinger",
+        "Linkermiddelvinger"
+      ],
+      "antwoord": "Rechtermiddelvinger",
+      "antwoord_stem": "Met je rechtermiddelvinger! Die ligt op de k en reikt naar de i.",
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord",
+        "rechts": "k",
+        "vraag": "i"
+      }
+    },
+    {
+      "id": 9,
+      "layout": "samenvatting",
+      "stem": "Onthoud deze drie punten goed. Je vingers starten op de thuisrij. Beweeg alleen de vinger die typt. Keer na elke letter meteen terug naar de thuisrij.",
+      "kop": "Dit weet je nu",
+      "punten": [
+        "Je vingers starten op de thuisrij.",
+        "Beweeg alleen de vinger die typt.",
+        "Keer na elke letter meteen terug naar de thuisrij."
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

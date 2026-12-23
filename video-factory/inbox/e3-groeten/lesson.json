@@ -1,0 +1,113 @@
+{
+  "slug": "e3-groeten",
+  "vak": "engels",
+  "groep": 3,
+  "titel": "Hallo en dag in het Engels",
+  "leerdoel": "Je leert groeten en afscheid nemen in het Engels met hello en goodbye.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je groeten in het Engels.",
+      "kop": "Hallo en dag in het Engels",
+      "tekst": "Groeten in het Engels",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Zie je iemand? Dan zeg je hallo. In het Engels is dat {en:hello}.",
+      "kop": "Hallo in het Engels",
+      "tekst": "Elkaar begroeten: Hello!",
+      "component": {
+        "type": "woorden",
+        "zin": "Hello!",
+        "markeer": [
+          {
+            "woord": "Hello",
+            "soort": "accent"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Ga je weg? Dan zeg je dag. In het Engels is dat {en:goodbye}.",
+      "kop": "Dag in het Engels",
+      "tekst": "Weggaan: Goodbye!",
+      "component": {
+        "type": "woorden",
+        "zin": "Goodbye!",
+        "markeer": [
+          {
+            "woord": "Goodbye",
+            "soort": "accent"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "stappen",
+      "stem": "Kijk naar de stappen. Bovenaan zie je elkaar. Onderaan neem je afscheid.",
+      "kop": "Wanneer zeg je wat?",
+      "punten": [
+        "Ontmoeten: Hello!",
+        "Vertrekken: Goodbye!"
+      ],
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Ontmoeten",
+          "Afscheid nemen"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "vergelijk",
+      "stem": "Haal de twee woorden niet door elkaar. Ga je weg? Zeg dan geen {en:hello}.",
+      "kop": "Let op het verschil",
+      "links": {
+        "kop": "Fout",
+        "tekst": "Weggaan en Hello zeggen",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "Weggaan en Goodbye zeggen",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "quiz",
+      "stem": "Nu jij! De school is uit. Je zwaait naar Sam. Zeg je {en:goodbye, Sam}? Of {en:hello, Sam}? Denk even na.",
+      "vraag": "De school is uit. Je zwaait naar Sam. Wat zeg je?",
+      "opties": [
+        "Goodbye, Sam!",
+        "Hello, Sam!"
+      ],
+      "antwoord": "Goodbye, Sam!",
+      "antwoord_stem": "{en:Goodbye, Sam}! Je gaat weg. Dan zeg je {en:goodbye}.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "samenvatting",
+      "stem": "Onthoud dit goed. Zie je iemand? Zeg {en:hello}! Ga je weg? Zeg {en:goodbye}!",
+      "kop": "Samenvatting",
+      "punten": [
+        "Zie je iemand? Zeg Hello!",
+        "Ga je weg? Zeg Goodbye!"
+      ],
+      "sfeer": "licht"
+    }
+  ]
+}

@@ -1,151 +1,151 @@
 {
- "slug": "t7-jou-jouw",
- "vak": "taal",
- "groep": 7,
- "titel": "Jou of jouw",
- "leerdoel": "Weten wanneer je jou schrijft en wanneer jouw met een w aan het eind.",
- "scenes": [
-  {
-   "id": 1,
-   "layout": "titel",
-   "stem": "Hoi! Vandaag leer je wanneer je jou schrijft, en wanneer jouw met een w.",
-   "kop": "Jou of jouw",
-   "tekst": "Wanneer schrijf je een w aan het eind?",
-   "sfeer": "licht"
-  },
-  {
-   "id": 2,
-   "layout": "uitleg",
-   "stem": "Het woord jouw met een w zegt dat iets van iemand is. Er staat een zelfstandig naamwoord achter, zoals jouw fiets of jouw jas.",
-   "kop": "Bezit: jouw met een w",
-   "tekst": "jouw fiets, jouw jas",
-   "component": {
-    "type": "woorden",
-    "zin": "Is dit jouw fiets?",
-    "markeer": [
-     {
-      "woord": "jouw",
-      "soort": "accent",
-      "label": "bezit"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 3,
-   "layout": "uitleg",
-   "stem": "Kijk naar deze zin. Jou zonder w geeft geen bezit aan. Er staat geen ding achter.",
-   "kop": "Geen bezit: jou zonder w",
-   "tekst": "Ik zie jou. Dit cadeau is voor jou.",
-   "component": {
-    "type": "woorden",
-    "zin": "Dit cadeau is voor jou.",
-    "markeer": [
-     {
-      "woord": "jou",
-      "soort": "accent",
-      "label": "geen bezit"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 4,
-   "layout": "uitleg",
-   "stem": "Eerst lees je de zin rustig door. Vervolgens vervang je het woord door mijn. Past dat? Schrijf tot slot jouw met een w.",
-   "kop": "De controletruc",
-   "component": {
-    "type": "keten",
-    "stappen": [
-     "Lees de zin",
-     "Vervang door 'mijn'",
-     "Past het? Schrijf 'jouw'"
-    ],
-    "kring": false
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 5,
-   "layout": "uitleg",
-   "stem": "Kijk hoe we de truc toepassen. Is dit mijn fiets? Dat klinkt logisch en kan prima. Je schrijft dus jouw met een w.",
-   "kop": "Truc testen: het past wel",
-   "tekst": "Is dit mijn fiets? Dat klopt!",
-   "component": {
-    "type": "woorden",
-    "zin": "Is dit mijn fiets?",
-    "markeer": [
-     {
-      "woord": "mijn",
-      "soort": "accent",
-      "label": "past wel"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 6,
-   "layout": "uitleg",
-   "stem": "Kijk naar het andere voorbeeld. Dit cadeau is voor mijn? Nee, dat klinkt vreemd. Mijn past niet, dus je schrijft jou zonder w.",
-   "kop": "Truc testen: het past niet",
-   "tekst": "Dit cadeau is voor mijn? Dat kan niet!",
-   "component": {
-    "type": "woorden",
-    "zin": "Dit cadeau is voor mijn?",
-    "markeer": [
-     {
-      "woord": "mijn",
-      "soort": "accent",
-      "label": "past niet"
-     }
-    ]
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 7,
-   "layout": "vergelijk",
-   "stem": "In een snelle zin klinken jou en jouw vaak precies hetzelfde. Schrijf niet zomaar altijd een w. Kijk eerst of mijn past.",
-   "kop": "Veelgemaakte fout",
-   "links": {
-    "kop": "Fout",
-    "tekst": "Ik help jouw even.",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Goed",
-    "tekst": "Ik help jou even.",
-    "soort": "goed"
-   },
-   "sfeer": "licht"
-  },
-  {
-   "id": 8,
-   "layout": "quiz",
-   "stem": "Nu jij! Ik heb een kaart voor puntje puntje puntje gemaakt. Is het jou of jouw? Denk even na.",
-   "vraag": "Ik heb een kaart voor ... gemaakt.",
-   "opties": [
-    "jou",
-    "jouw"
-   ],
-   "antwoord": "jou",
-   "antwoord_stem": "Jou! Je zegt niet: voor mijn gemaakt. Er staat geen ding achter.",
-   "sfeer": "licht"
-  },
-  {
-   "id": 9,
-   "layout": "samenvatting",
-   "stem": "Dit moet je goed onthouden. Jouw wijst op bezit, zoals jouw jas. Jou gebruik je als het geen bezit is. Vervang bij twijfel door mijn.",
-   "kop": "Samenvatting",
-   "punten": [
-    "Jouw wijst op bezit (jouw jas)",
-    "Jou gebruik je als het geen bezit is",
-    "Vervang bij twijfel door mijn"
-   ],
-   "sfeer": "licht"
-  }
- ]
+  "slug": "t7-jou-jouw",
+  "vak": "taal",
+  "groep": 7,
+  "titel": "Jou of jouw",
+  "leerdoel": "Weten wanneer je jou schrijft en wanneer jouw met een w aan het eind.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je wanneer je jou schrijft, en wanneer jouw met een w.",
+      "kop": "Jou of jouw",
+      "tekst": "Wanneer schrijf je een w aan het eind?",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "uitleg",
+      "stem": "Jouw met een w staat vóór een zelfstandig naamwoord. Denk aan jouw fiets of jouw jas.",
+      "kop": "Jouw: vóór een zelfstandig naamwoord",
+      "tekst": "jouw fiets, jouw jas",
+      "component": {
+        "type": "woorden",
+        "zin": "Is dit jouw fiets?",
+        "markeer": [
+          {
+            "woord": "jouw",
+            "soort": "accent",
+            "label": "bezit"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Kijk naar deze zin. Na jou komt geen zelfstandig naamwoord. Dan schrijf je jou zonder w.",
+      "kop": "Anders: jou zonder w",
+      "tekst": "Ik zie jou. Dit cadeau is voor jou.",
+      "component": {
+        "type": "woorden",
+        "zin": "Dit cadeau is voor jou.",
+        "markeer": [
+          {
+            "woord": "jou",
+            "soort": "accent",
+            "label": "geen bezit"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Eerst lees je de zin rustig door. Vervolgens vervang je het woord door mijn. Past dat? Schrijf tot slot jouw met een w.",
+      "kop": "De controletruc",
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Lees de zin",
+          "Vervang door 'mijn'",
+          "Past het? Schrijf 'jouw'"
+        ],
+        "kring": false
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Kijk hoe we de truc toepassen. Is dit mijn fiets? Dat klinkt logisch en kan prima. Je schrijft dus jouw met een w.",
+      "kop": "Truc testen: het past wel",
+      "tekst": "Is dit mijn fiets? Dat klopt!",
+      "component": {
+        "type": "woorden",
+        "zin": "Is dit mijn fiets?",
+        "markeer": [
+          {
+            "woord": "mijn",
+            "soort": "accent",
+            "label": "past wel"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 6,
+      "layout": "uitleg",
+      "stem": "Kijk naar het andere voorbeeld. Dit cadeau is voor mijn? Nee, dat klinkt vreemd. Mijn past niet, dus je schrijft jou zonder w.",
+      "kop": "Truc testen: het past niet",
+      "tekst": "Dit cadeau is voor mijn? Dat kan niet!",
+      "component": {
+        "type": "woorden",
+        "zin": "Dit cadeau is voor mijn?",
+        "markeer": [
+          {
+            "woord": "mijn",
+            "soort": "accent",
+            "label": "past niet"
+          }
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "vergelijk",
+      "stem": "In een snelle zin klinken jou en jouw vaak precies hetzelfde. Schrijf niet zomaar altijd een w. Kijk eerst of mijn past.",
+      "kop": "Veelgemaakte fout",
+      "links": {
+        "kop": "Fout",
+        "tekst": "Ik help jouw even.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "Ik help jou even.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 8,
+      "layout": "quiz",
+      "stem": "Nu jij! Ik heb een kaart voor puntje puntje puntje gemaakt. Is het jou of jouw? Denk even na.",
+      "vraag": "Ik heb een kaart voor ... gemaakt.",
+      "opties": [
+        "jou",
+        "jouw"
+      ],
+      "antwoord": "jou",
+      "antwoord_stem": "Jou! Na jou komt geen zelfstandig naamwoord. Voor mijn gemaakt kan ook niet.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 9,
+      "layout": "samenvatting",
+      "stem": "Dit moet je goed onthouden. Jouw staat vóór een zelfstandig naamwoord, zoals jouw jas. Anders schrijf je jou. Vervang bij twijfel door mijn.",
+      "kop": "Samenvatting",
+      "punten": [
+        "Jouw staat vóór een zelfstandig naamwoord (jouw jas)",
+        "Anders schrijf je jou",
+        "Vervang bij twijfel door mijn"
+      ],
+      "sfeer": "licht"
+    }
+  ]
 }

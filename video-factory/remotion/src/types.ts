@@ -9,11 +9,15 @@ export type Component =
   | { type: 'kruispunt'; jij: 'fiets' | 'auto' | 'lopen'; anderen: { van: 'links' | 'rechts' | 'boven'; soort: 'auto' | 'fiets' | 'tram' }[]; voor?: 'jij' | 'links' | 'rechts' | 'boven'; haaientanden?: boolean }
   | { type: 'straat'; stap: 'plek' | 'stop' | 'kijk' | 'over'; zebrapad?: boolean; auto?: 'links' | 'rechts'; geparkeerd?: boolean }
   | { type: 'kringloop'; stap?: number; labels?: boolean }
+  | { type: 'toetsenbord'; links?: string; rechts?: string; duimen?: boolean; streepjes?: boolean; vraag?: string }
+  | { type: 'staafgrafiek'; staven: { naam: string; waarde: number }[]; stap: number; markeer?: string; vraag?: string; getallen?: boolean }
+  | { type: 'boekkaft'; titel?: string; beeld: 'kat-boom' | 'zee' | 'bos' | 'stad'; toon?: 'titel' | 'plaatje' | 'beide' }
+  | { type: 'hoek'; soort: 'lijn' | 'recht'; bekend: number; toon?: boolean }
   | { type: 'munten'; munten: number[]; totaal?: boolean }
   | { type: 'stroomkring'; schakelaar: 'open' | 'dicht'; los?: boolean; labels?: boolean }
   | { type: 'dodehoek'; voertuig?: 'vrachtwagen' | 'bus'; zones?: ('rechts' | 'rechtsvoor' | 'voor' | 'achter' | 'links')[]; fiets?: 'rechts' | 'achter-dicht' | 'veilig'; afstand?: boolean }
   | { type: 'tabel'; kop: string[]; kolommen: string[][]; pijlen?: string[] }
-  | { type: 'staven'; tientallen: number; eenheden: number; getal?: boolean }
+  | { type: 'staven'; honderdtallen?: number; tientallen: number; eenheden: number; getal?: boolean }
   | { type: 'klanken'; klanken: string[]; markeer?: number; plak?: boolean }
   | { type: 'kolom'; kolommen: string[]; rijen: string[]; teken?: string; uitkomst?: string; onthouden?: string[] }
   | { type: 'klok'; uur: number; minuut: number; van_uur?: number; van_minuut?: number; digitaal?: boolean }
@@ -21,7 +25,7 @@ export type Component =
   | { type: 'getallenlijn'; van: number; tot: number; stap: number; markeer?: number[]; sprong?: [number, number]; sprongen?: [number, number][] }
   | { type: 'breuk'; teller: number; noemer: number; vorm?: 'cirkel' | 'strook' }
   | { type: 'woorden'; zin: string; markeer?: { woord: string; soort: 'pv' | 'onderwerp' | 'signaal' | 'verwijs' | 'verwezen' | 'accent'; label?: string }[] }
-  | { type: 'kaart'; gebied: 'wereld' | 'europa' | 'nederland'; route?: [number, number][]; punten?: { naam: string; lon: number; lat: number }[] }
+  | { type: 'kaart'; gebied: 'wereld' | 'europa' | 'nederland'; route?: [number, number][]; punten?: { naam: string; lon: number; lat: number }[]; nl?: boolean }
   | { type: 'getal'; waarde: number; voor?: string; na?: string; label?: string }
   | { type: 'keten'; stappen: string[]; kring?: boolean };
 

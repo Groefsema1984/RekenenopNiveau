@@ -1,0 +1,124 @@
+{
+  "slug": "ty5-thuisrij",
+  "vak": "typen",
+  "groep": 5,
+  "titel": "Goed zitten en de thuisrij",
+  "leerdoel": "Je leert de juiste zithouding en de basistoetsen van de thuisrij kennen.",
+  "scenes": [
+    {
+      "id": 1,
+      "layout": "titel",
+      "stem": "Hoi! Vandaag leer je hoe je begint met typen met tien vingers. Met een goede houding typ je fijn en ontspannen.",
+      "kop": "Goed zitten en de thuisrij",
+      "tekst": "Leer typen met tien vingers.",
+      "sfeer": "licht"
+    },
+    {
+      "id": 2,
+      "layout": "stappen",
+      "stem": "Eerst ga je goed zitten. Je voeten staan plat op de grond. Je rug zit recht tegen de leuning. En het scherm staat recht voor je.",
+      "kop": "De juiste zithouding",
+      "punten": [
+        "Voeten plat op de grond",
+        "Rug recht tegen de leuning",
+        "Scherm recht voor je"
+      ],
+      "component": {
+        "type": "keten",
+        "stappen": [
+          "Voeten plat op de grond",
+          "Rug recht tegen de leuning",
+          "Scherm recht voor je"
+        ]
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 3,
+      "layout": "uitleg",
+      "stem": "Nu je vingers. Ze krijgen een vaste plek: de thuisrij. Vanaf deze middelste rij bereik je straks alle toetsen. Je vingers keren telkens terug.",
+      "kop": "Wat is de thuisrij?",
+      "tekst": "De middelste rij is de basis voor je vingers.",
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord",
+        "links": "asdf",
+        "rechts": "jkl;"
+      }
+    },
+    {
+      "id": 4,
+      "layout": "uitleg",
+      "stem": "Je linkerhand ligt op a, s, d en f. Je rechterhand ligt op j, k, l en de puntkomma. Je duimen rusten op de spatiebalk.",
+      "kop": "Plaats van je vingers",
+      "tekst": "Links op A, S, D, F. Rechts op J, K, L, ;. Duimen op de spatiebalk.",
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord",
+        "links": "asdf",
+        "rechts": "jkl;",
+        "duimen": true
+      }
+    },
+    {
+      "id": 5,
+      "layout": "uitleg",
+      "stem": "Voel je de streepjes op de f en de j? Daar horen je wijsvingers. Zo vind je de thuisrij zonder te spieken.",
+      "kop": "Voel de streepjes",
+      "tekst": "Zoek de streepjes met je wijsvingers.",
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord",
+        "links": "f",
+        "rechts": "j",
+        "streepjes": true
+      }
+    },
+    {
+      "id": 6,
+      "layout": "vergelijk",
+      "stem": "Een veelgemaakte fout is staren naar je vingers. Richt je ogen op het beeldscherm. Je vingers leren de weg vanzelf.",
+      "links": {
+        "kop": "Fout",
+        "tekst": "Naar je handen kijken.",
+        "soort": "fout"
+      },
+      "rechts": {
+        "kop": "Goed",
+        "tekst": "Kijk naar het scherm.",
+        "soort": "goed"
+      },
+      "sfeer": "licht"
+    },
+    {
+      "id": 7,
+      "layout": "quiz",
+      "stem": "Nu jij! Welke vinger rust op de letter f? Denk even na.",
+      "kop": "Welke vinger hoort hier?",
+      "vraag": "Welke vinger rust op de letter F?",
+      "opties": [
+        "Je linkerwijsvinger",
+        "Je rechterpink",
+        "Je rechterduim"
+      ],
+      "antwoord": "Je linkerwijsvinger",
+      "antwoord_stem": "Je linkerwijsvinger! Die voelt het streepje op de f.",
+      "sfeer": "licht",
+      "component": {
+        "type": "toetsenbord"
+      }
+    },
+    {
+      "id": 8,
+      "layout": "samenvatting",
+      "stem": "Onthoud deze drie regels goed. Zit rechtop met je voeten plat op de grond. Zet je vingers op de thuisrij. Kijk steeds naar het scherm.",
+      "kop": "Dit weet je nu",
+      "punten": [
+        "Zit rechtop met voeten plat op de grond",
+        "Zet je vingers op de thuisrij",
+        "Kijk steeds naar het scherm"
+      ],
+      "sfeer": "licht"
+    }
+  ]
+}
