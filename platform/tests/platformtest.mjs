@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat } from '../supabase/functions/_shared/regels.js';
+import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -377,11 +377,25 @@ r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: staat1, 
 ok(r.ok && r.toegang.ok, 'sync2 opgeslagen');
 gelijk(r.verwerkt, ['e1', 'e2'], 'events verwerkt');
 let v = (await q('select staat from public.voortgang where kind_id = $1', [kA.id]))[0].staat;
-gelijk([v.naam, v.klas, v.code, v.srv, v.niv], ['Mila', 'groep 5', undefined, undefined, 5], 'naam/groep van de ouder, geen token in de staat');
+gelijk([v.naam, v.klas, v.code, v.srv, v.niv], [undefined, 'groep 5', undefined, undefined, 5], 'groep van de ouder, geen naam en geen token in de staat');
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { niv: 4, tijd: 200, upd: 900, ld: { a: { u: 3, b: 20 }, b: { u: 1, b: 10 } }, ver: 2 }, events: [{ eid: 'e1', t: 'item', tijd: 1 }] });
 v = (await q('select staat from public.voortgang where kind_id = $1', [kA.id]))[0].staat;
 gelijk([v.niv, v.tijd, v.ld.a.b, v.ld.b.b, v.upd], [5, 300, 50, 10, 1000], 'samenvoegen: nieuwste wint, oefentijd max, leerdoelen per u');
 ok(r.staat && r.staat.ld.a.b === 50, 'apparaat met oudere staat krijgt de samengevoegde terug');
+ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder mee in het antwoord (niet bewaard in de staat)');
+{
+  // namen die al op de server stonden: weg na de eerstvolgende sync, ook bij samenvoegen
+  await q("update public.voortgang set staat = staat || '{\"naam\":\"Mila\",\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}},\"profiel\":{\"bijnaam\":\"Mila\"}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);
+  const vo = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { niv: vo.niv, upd: (+vo.upd || 0) + 1 }, events: [] });
+  const vn = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  ok(!JSON.stringify(vn).includes('Mila') && vn.diplomas.A.wpm === 20, 'oude namen in de opgeslagen staat verdwijnen bij de volgende sync');
+  // en de migratie maakt alles wat er al stond in één keer schoon
+  await q("update public.voortgang set staat = staat || '{\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);
+  await q('update public.voortgang set staat = prive.zonder_namen(staat) where staat is distinct from prive.zonder_namen(staat)');
+  const vm = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  ok(!JSON.stringify(vm).includes('Mila') && vm.diplomas.A.wpm === 20, 'migratie prive.zonder_namen wist bestaande namen en laat de rest staan');
+}
 gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 2, 'dubbel event niet opnieuw opgeslagen');
 
 // leerlingdossier: elk vak stuurt een kleine samenvatting met alleen getallen mee; de app kan alle vakken opvragen
@@ -837,5 +851,14 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   const sc = schoonStaat({ niv: 4, naam: 'Mila', code: 'X', diplomas: { A: { naam: 'Mila', datum: '2026-12-20', wpm: 22 } }, lijst: [{ bijnaam: 'Vos', n: 1 }], ld: { 'r1': { naam_ld: 3 } }, lijsten: { l1: { naam: 'Kapitel 3' } } });
   ok(!JSON.stringify(sc).match(/Mila|Vos/) && sc.niv === 4 && sc.diplomas.A.wpm === 22 && sc.diplomas.A.datum === '2026-12-20' && sc.lijst[0].n === 1 && sc.ld.r1.naam_ld === 3 && sc.lijsten.l1.naam === 'Kapitel 3' && !('code' in sc),
     'schoonStaat haalt namen weg, ook genest, en laat de rest staan: ' + JSON.stringify(sc)); }
+{ // vangrail: varianten, dieptegrens, diploma-arrays, events, __proto__
+  let diep = { bijnaam: 'Mila', x: 1 }; for (let i = 0; i < 20; i++) diep = { x: diep };
+  const sc = schoonStaat({ Naam: 'A', name: 'B', 'ｎａａｍ': 'C', ['na\u200bam']: 'D', ' bijnaam': 'E', Diplomas: { A: { Naam: 'F', extra: { naam: 'G' } } }, diploma: [{ naam: 'H', wpm: 3 }], diep, arr: JSON.parse('[[[[[[[[[[[[[[[{"voornaam":"I"}]]]]]]]]]]]]]]]'), ['__proto__']: { p: 1 }, niv: 2 });
+  const tekst = JSON.stringify(sc);
+  ok(!/:"[A-I]"/.test(tekst) && sc.niv === 2 && sc.diploma[0].wpm === 3, 'schoonStaat vangt hoofdletters, name, unicode, diploma-arrays en diepe nesting: ' + tekst);
+  ok(JSON.stringify(schoonEvent({ eid: 'e9', t: 'item', gegeven: 'Mila', extra: { bijnaam: 'Mila' } })) === '{"eid":"e9","t":"item","gegeven":"Mila","extra":{}}', 'events krijgen dezelfde vangrail (vrije tekst blijft)');
+  const sq = (await q(`select prive.zonder_namen($1::jsonb) j`, [JSON.stringify({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] })]))[0].j;
+  const vast = x => x && typeof x === 'object' ? (Array.isArray(x) ? x.map(vast) : Object.fromEntries(Object.keys(x).sort().map(k => [k, vast(x[k])]))) : x;
+  gelijk(JSON.stringify(vast(sq)), JSON.stringify(vast(schoonStaat({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] }))), 'database en server maken een staat op dezelfde manier schoon'); }
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);

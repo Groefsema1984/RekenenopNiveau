@@ -12,7 +12,7 @@
 import {
   PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
-  mergeStaat, schoonStaat, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
+  mergeStaat, schoonStaat, schoonEvent, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
   PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
@@ -1459,8 +1459,10 @@ async function sync(deps, app, d) {
     let terug = null;
     if (d.staat && typeof d.staat === 'object' && !Array.isArray(d.staat)) {
       const binnen = schoonStaat(d.staat);
-      const nieuw = oud ? mergeStaat(oud, binnen) : binnen;
-      Object.assign(nieuw, { id: apparaat.kind_id, naam: kind.naam, klas: kind.groep });   // naam en groep beheert de ouder
+      // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
+      const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
+      // groep beheert de ouder; de bijnaam staat alleen in public.kinderen en gaat mee in het antwoord, niet in de staat
+      Object.assign(nieuw, { id: apparaat.kind_id, klas: kind.groep });
       const tekst = JSON.stringify(nieuw);
       if (tekst.length > MAX_STAAT_BYTES) throw new Fout('De opgeslagen voortgang is te groot.', 413);
       if (!oud || tekst !== JSON.stringify(oud)) {
@@ -1468,7 +1470,8 @@ async function sync(deps, app, d) {
                  on conflict (kind_id, app) do update set staat = excluded.staat, upd = excluded.upd, bijgewerkt = now()`, [apparaat.kind_id, app, tekst, Math.floor(+nieuw.upd || 0)]);
       }
       Object.assign(binnen, { id: apparaat.kind_id, naam: kind.naam, klas: kind.groep, upd: nieuw.upd });
-      if (tekst !== JSON.stringify(binnen)) terug = nieuw;
+      const voorApp = Object.assign({}, nieuw, { naam: kind.naam });
+      if (JSON.stringify(voorApp) !== JSON.stringify(binnen)) terug = voorApp;
     } else if (!oud) {
       return { toegang: t, staat: null, vraagStaat: true, verwerkt: [], steun, sv: 1 };
     }
@@ -1478,7 +1481,7 @@ async function sync(deps, app, d) {
     const verwerkt = [];
     for (const e of events) {
       if (!e || typeof e !== 'object' || typeof e.eid !== 'string' || e.eid.length > 64) continue;
-      const tekst = JSON.stringify(e); if (tekst.length > MAX_EVENT_BYTES) { verwerkt.push(e.eid); continue; }
+      const tekst = JSON.stringify(schoonEvent(e)); if (tekst.length > MAX_EVENT_BYTES) { verwerkt.push(e.eid); continue; }
       await q('insert into public.leer_events(kind_id, app, eid, data) values ($1,$2,$3,$4) on conflict do nothing', [apparaat.kind_id, app, e.eid, tekst]);
       verwerkt.push(e.eid);
     }
