@@ -63,16 +63,19 @@ DUBBEL_WOORD | puntje puntje | Gisteren puntje puntje puntje ik naar school. Den
 DUBBEL_WOORD | puntje puntje | Ken je de tafel? Dan weet je ook de deelsom. Kijk naar twaalf gedeeld door drie. Bedenk dan: drie keer puntje puntje puntje is twaalf. Drie keer vier is twaalf.
 DUBBEL_WOORD | puntje puntje | Nu jij! Een dier kruipt: de sla puntje puntje puntje. Schrijf je ng of nk? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Eén boot, twee puntje puntje puntje. Schrijf je één o of twee? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Eén bus, twee puntje puntje puntje. Hoe schrijf je het meervoud van bus? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Eén bus, twee puntje puntje puntje. Schrijf je één s of twee? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Eén vork. Twee puntje puntje puntje? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Gisteren puntje puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je te of de? Denk even na.
+DUBBEL_WOORD | puntje puntje | Nu jij! Hij is mijn vriend. Welk woord moet er op de puntjes? He puntje puntje puntje my friend. Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Hij puntje puntje puntje naar school. Het werkwoord is fietsen. Hoe schrijf je het? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Ik heb naar school puntje puntje puntje. Het werkwoord is fietsen. Eindigt het op een t of een d? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Ik heb veel puntje puntje puntje. Het werkwoord is praten. Eindigt het op een t of een d? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Puntje puntje puntje jij morgen twaalf? Schrijf je word of wordt? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! She puntje puntje puntje happy. Welk woord past op de puntjes? Denk even na.
 DUBBEL_WOORD | puntje puntje | Nu jij! Wat hoort op de plek van puntje puntje puntje? De hond rent in het park. Denk even na.
+DUBBEL_WOORD | puntje puntje | Waar komt kruipen? Puntje puntje puntje, lopen, fietsen. Denk even na.
 EE | ee | Hoor je aa, ee, oo of uu aan het eind van een klankgroep?
 EE | ee | Kijk naar de stappen. Hak eerst in klankgroepen. Luister naar het eind van de klankgroep. Hoor je aa, ee, oo of uu? Schrijf dan één klinker.
 EEN_LELIJKE_MEISJE | korte | Leer woorden met een korte ei of een lange ij herkennen en spellen.
@@ -220,6 +223,7 @@ MORFOLOGIK_RULE_NL_NL | bijna-dubbelen | Dubbelen en bijna-dubbelen
 MORFOLOGIK_RULE_NL_NL | bought | buy wordt bought
 MORFOLOGIK_RULE_NL_NL | bought | see wordt saw en buy wordt bought.
 MORFOLOGIK_RULE_NL_NL | brother | My brother play tennis.
+MORFOLOGIK_RULE_NL_NL | bu | Bussen, met twee s'en! De klankgroep bu eindigt op een korte u. Daarom schrijf je twee s'en.
 MORFOLOGIK_RULE_NL_NL | bu | Bussen, met twee s'en! Klankgroep bu eindigt op een korte u.
 MORFOLOGIK_RULE_NL_NL | buy | buy wordt bought
 MORFOLOGIK_RULE_NL_NL | buy | see wordt saw en buy wordt bought.
@@ -263,8 +267,11 @@ MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven.
 MORFOLOGIK_RULE_NL_NL | escaperoom-pas | Een escaperoom-pas heeft twee tarieven. Tarief A: € 5,- inschrijving + € 5,- per bezoek. Tarief B: € 11,- inschrijving + € 3,- per bezoek. Bij hoeveel bezoeken 
 MORFOLOGIK_RULE_NL_NL | fietsde | Nu jij! Gisteren puntje puntje ik naar school. Het werkwoord is fietsen. Schrijf je fietste of fietsde? Denk even na.
 MORFOLOGIK_RULE_NL_NL | four | One, two, three, four, five.
+MORFOLOGIK_RULE_NL_NL | friend | Goed gedaan! He is my friend. Het gaat over hij, dus je kiest is.
+MORFOLOGIK_RULE_NL_NL | friend | He ... my friend.
 MORFOLOGIK_RULE_NL_NL | friend | He are my friend.
 MORFOLOGIK_RULE_NL_NL | friend | He is my friend.
+MORFOLOGIK_RULE_NL_NL | friend | Nu jij! Hij is mijn vriend. Welk woord moet er op de puntjes? He puntje puntje puntje my friend. Denk even na.
 MORFOLOGIK_RULE_NL_NL | friend | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | goes | Hoor je het? Bij hij, zij en het krijgt het Engelse werkwoord een s. Soms schrijf je e s, zoals bij goes.
@@ -314,11 +321,13 @@ MORFOLOGIK_RULE_NL_NL | it | Onthoud dit goed. Bij één persoon of ding komt er
 MORFOLOGIK_RULE_NL_NL | it | Vergeet de s niet bij he, she en it
 MORFOLOGIK_RULE_NL_NL | it | Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | ka-ten | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
+MORFOLOGIK_RULE_NL_NL | ka-ten | Verdeel in klankgroepen: ka-ten
 MORFOLOGIK_RULE_NL_NL | katen | Aan het eind van ka hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In ka hoor je een korte a aan het eind. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je de medeklinker dubbel.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t schrijf je katen. Dan lees je een lange a. Daarom schrijf je katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Met één t zou je de a lang lezen. Dan staat er katen. Daarom schrijf je twee t's.
 MORFOLOGIK_RULE_NL_NL | katen | In kat hoor je een korte a. Schrijf je katen met één t, dan lees je ka-ten met een lange a. Daarom schrijf je katten met twee t's.
+MORFOLOGIK_RULE_NL_NL | katen | Na een korte klank schrijf je twee medeklinkers. Met één t zou je katen lezen. Schrijf dus katten met twee t's.
 MORFOLOGIK_RULE_NL_NL | leefte | Eindigt de stam op een f of s? Kijk naar het hele werkwoord min e n. Leven min e n eindigt op een v. De v zit niet in 't kofschip. Dus schrijf je leefde met de.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 20% naar 30%. Een nieuwssite schrijft over een "stijging van 10%". Noor controleert het.
 MORFOLOGIK_RULE_NL_NL | leerlingenraadverkiezing | De opkomst bij de leerlingenraadverkiezing ging van 25% naar 30%. Een nieuwssite schrijft over een "stijging van 5%". Noor controleert het.
@@ -330,8 +339,11 @@ MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Van boven naar bene
 MORFOLOGIK_RULE_NL_NL | meisjesen | Let goed op het meervoud. Zeg nooit twee meisjesen. Schrijf altijd twee meisjes.
 MORFOLOGIK_RULE_NL_NL | meisjesen | Meisjes of meisjesen?
 MORFOLOGIK_RULE_NL_NL | milli | Een pak melk is één liter. Eén liter is precies duizend milliliter. Het woord milli betekent duizendste deel.
+MORFOLOGIK_RULE_NL_NL | my | Goed gedaan! He is my friend. Het gaat over hij, dus je kiest is.
+MORFOLOGIK_RULE_NL_NL | my | He ... my friend.
 MORFOLOGIK_RULE_NL_NL | my | He are my friend.
 MORFOLOGIK_RULE_NL_NL | my | He is my friend.
+MORFOLOGIK_RULE_NL_NL | my | Nu jij! Hij is mijn vriend. Welk woord moet er op de puntjes? He puntje puntje puntje my friend. Denk even na.
 MORFOLOGIK_RULE_NL_NL | my | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | Een veelgemaakte fout is denken dat de Deltawerken voor de oorlog zijn gebouwd. Ze kwamen na de watersnood van negentienhonderddrieënvijftig.
 MORFOLOGIK_RULE_NL_NL | negentienhonderddrieënvijftig | In negentienhonderddrieënvijftig was de watersnood. Daarna werden de Deltawerken gebouwd om Nederland te beschermen tegen de zee.
@@ -426,10 +438,12 @@ MORFOLOGIK_RULE_NL_NL | she | He en she
 MORFOLOGIK_RULE_NL_NL | she | Het goede antwoord is is. Bij she hoort altijd is. Are hoort bij you. En am hoort bij I.
 MORFOLOGIK_RULE_NL_NL | she | Is het he, she of it?
 MORFOLOGIK_RULE_NL_NL | she | Je leert de juiste vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
+MORFOLOGIK_RULE_NL_NL | she | Je leert de vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
 MORFOLOGIK_RULE_NL_NL | she | Kun je het vervangen door he, she of it?
 MORFOLOGIK_RULE_NL_NL | she | Onthoud deze drie regels goed. Bij I gebruik je am. Bij you gebruik je are. En bij he of she gebruik je is.
 MORFOLOGIK_RULE_NL_NL | she | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | she | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
+MORFOLOGIK_RULE_NL_NL | she | Super gedaan! Bij I hoort am. Bij you hoort are. En bij he en she gebruik je is.
 MORFOLOGIK_RULE_NL_NL | she | Vergeet de s niet bij he, she en it
 MORFOLOGIK_RULE_NL_NL | she | Zo pak je het aan in een zin. Kijk eerst wie het doet. Is het he, she of it? Schrijf dan een s achter het werkwoord.
 MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.
@@ -459,6 +473,7 @@ MORFOLOGIK_RULE_NL_NL | veertienhonderddrieënvijftig | Nu jij! In welke eeuw li
 MORFOLOGIK_RULE_NL_NL | verhuiste | verhuiste (kijken naar de s van verhuis)
 MORFOLOGIK_RULE_NL_NL | verhuiste | verhuiste (kijken naar ik verhuis)
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf niet visen met één s. Schrijf vissen met twee s'en.
+MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Na de korte i schrijf je vissen met twee s'en.
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee dezelfde medeklinkers.
 MORFOLOGIK_RULE_NL_NL | visen | Let goed op. Schrijf nooit visen met één s. Schrijf vissen met twee s'en.
 MORFOLOGIK_RULE_NL_NL | watches | Soms wordt het -es, zoals bij goes en watches.
@@ -475,10 +490,12 @@ MORFOLOGIK_RULE_NL_NL | you | Het goede antwoord is is. Bij she hoort altijd is.
 MORFOLOGIK_RULE_NL_NL | you | Hier zie je een Engelse vraag. Luister: Do you like pizza? Je begint met het hulpwoordje do.
 MORFOLOGIK_RULE_NL_NL | you | I en you
 MORFOLOGIK_RULE_NL_NL | you | Je leert de juiste vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
+MORFOLOGIK_RULE_NL_NL | you | Je leert de vormen van het Engelse werkwoord to be gebruiken bij I, you, he en she.
 MORFOLOGIK_RULE_NL_NL | you | Like you pizza?
 MORFOLOGIK_RULE_NL_NL | you | Onthoud deze drie regels goed. Bij I gebruik je am. Bij you gebruik je are. En bij he of she gebruik je is.
 MORFOLOGIK_RULE_NL_NL | you | Onthoud dit goed. Bij één persoon of ding komt er een s achter het werkwoord. Dus ook bij he, she en it. Bij I, you, we en they niet. Soms wordt het e s, zoals 
 MORFOLOGIK_RULE_NL_NL | you | Pas op voor een veelgemaakte fout. Gebruik bij he niet het woord van you. Bij he en she hoort is. He is my friend.
+MORFOLOGIK_RULE_NL_NL | you | Super gedaan! Bij I hoort am. Bij you hoort are. En bij he en she gebruik je is.
 MORFOLOGIK_RULE_NL_NL | you | he is · she is · you are
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
@@ -489,11 +506,14 @@ MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddri
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je elke grote optelsom uit.
 MORFOLOGIK_RULE_NL_NL | zeshonderddrieënveertig | Het antwoord is zeshonderddrieënveertig. Alle cijfers staan op hun plek. Zo reken je grote optelsommen uit.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdeen | Let op bij een rond honderdtal. Het jaar zestienhonderd is het laatste jaar van de zestiende eeuw. Pas bij zestienhonderdeen begint de zeventiende eeuw.
+MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen van de VOC voeren naar Azië. Kooplieden werkten daarin samen.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Schepen voeren naar Azië en haalden specerijen, zoals peper en nootmuskaat.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdtwee | In zestienhonderdtwee werd de VOC opgericht. Veel mensen kochten er een deeltje van. Zo betaalden ze samen de dure schepen.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk bij een jaartal van vier cijfers naar de eerste twee cijfers.
+MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk bij vier cijfers naar de eerste twee cijfers.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Neem het jaar zestienhonderdvijftig. Kijk naar de eerste twee cijfers: zestien.
 MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Tel er één bij op. Zestien plus één is zeventien. Het jaar zestienhonderdvijftig ligt in de zeventiende eeuw.
+MORFOLOGIK_RULE_NL_NL | zestienhonderdvijftig | Veel kinderen zeggen de zestiende eeuw. Het jaartal begint toch met zestien? Maar zestienhonderdvijftig hoort bij de zeventiende eeuw.
 MORFOLOGIK_RULE_NL_NL | zeventienhonderdnegenentachtig | In Frankrijk kwamen burgers in opstand tegen de koning: de Franse Revolutie. Die begon in zeventienhonderdnegenentachtig.
 MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 2,5 × C + 10, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
 MORFOLOGIK_RULE_NL_NL | °F | Voor de temperatuur in °F geldt: F = 3 × C + 15, met C = de temperatuur in °C. Welke formule geeft C als je F weet?
@@ -546,6 +566,7 @@ NL_SIMPLE_REPLACE__U | 5u | Voor een schaatsbaan geldt K = 5u + 5 (K in euro, u 
 NL_SIMPLE_REPLACE___DE | + de | ik-vorm speel + de = speelde
 NL_SIMPLE_REPLACE___DE | + de | speel + de = speelde
 STAM_DING | zet dingen | Een tijdlijn zet dingen op volgorde
+STAM_DING | zet dingen | Goed gedaan! Onthoud deze drie dingen goed. Een tijdlijn zet dingen op volgorde. Links staat wat eerst gebeurde. Rechts staat wat laatst gebeurde.
 STAM_DING | zet dingen | Onthoud dit goed. Een tijdlijn zet dingen op volgorde. Links is vroeger. Rechts is later.
 STAM_DING | zonder ding | Jou gebruik je zonder ding erachter. Ik zie jou. Dit cadeau is voor jou.
 STAM_ZONDER_IK | Achter walk | Goed gekozen! Het is: Yesterday I walked to school. Achter walk komt e en d.
@@ -626,6 +647,7 @@ T | t | Let goed op als het woord jij achter het werkwoord staat. Dan komt er ge
 T | t | Let op! Staan jij of je achter het werkwoord? Dan komt er geen t bij: werk jij thuis? Schrijf dan alleen de stam.
 T | t | Let op! Staat jij achter het werkwoord? Dan komt er geen t bij: werk jij thuis?
 T | t | Medeklinkers: t, k, f, s, ch, p.
+T | t | Na een korte klank schrijf je twee medeklinkers. Met één t zou je katen lezen. Schrijf dus katten met twee t's.
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of met een t? Maak het woord langer.
 T | t | Nu jij! Een hoed. Schrijf je hoed met een d of t? Maak het woord langer.
 T | t | Nu jij! Ik heb naar school puntje puntje puntje. Het werkwoord is fietsen. Eindigt het op een t of een d? Denk even na.
