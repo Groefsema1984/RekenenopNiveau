@@ -1,4 +1,4 @@
-// Weekoverzicht voor ouders: per kind en per programma wat er deze week geoefend is.
+// Weekoverzicht voor ouders: per kind en per programma wat er de afgelopen 7 kalenderdagen geoefend is.
 // © 2026 Op Niveau. Alle rechten voorbehouden.
 // Gewone JavaScript zonder afhankelijkheden: draait in Supabase (Deno) en in de tests (Node).
 //
@@ -52,6 +52,8 @@ export function weekCijfers(events, staat, nu, app) {
   // t:'item' = gemeten vraag; t:'oefen' (sinds 23-12-2026) = vraag die niet gemeten wordt (herhaling, na een hint, Topo,
   // Begrijpend Lezen). Een app stuurt per vraag precies één van de twee, dus samen tellen ze elke vraag één keer.
   // Topo stuurt per antwoord t:'antw' (al sinds de start), dus voor Topo telt dat als vraag.
+  // opgaven en minuten over dezelfde periode: de laatste 7 kalenderdagen in Nederlandse tijd (niet 7 x 24 uur)
+  if (nu) { const k7s = new Set(dagenTerug(nu, 7)); events = events.filter(e => k7s.has(sleutelVan(e.tijd || e._tijd))); }
   const items = events.filter(e => (e.t === 'item' || e.t === 'oefen' || (app === 'topo' && e.t === 'antw')) && !e.skip && e.goed !== null && e.goed !== undefined);
   const goed = items.filter(e => e.goed === true).length;
   const sec = items.reduce((t, e) => t + Math.max(0, Math.min(Number(e.sec) || 0, 1800)), 0);
@@ -90,7 +92,7 @@ export function weekCijfers(events, staat, nu, app) {
 function tipVoor(totaalMin, pGoed) {
   if (!totaalMin) return 'Kies samen een vast moment om te oefenen, bijvoorbeeld een kwartier na het eten. Een vaste gewoonte werkt het best.';
   if (totaalMin < 45) return 'Drie keer per week een kwartier werkt beter dan één keer lang. Een korte, vaste oefenbeurt houdt het onthouden op gang.';
-  if (pGoed !== null && pGoed < 60) return 'Er zat deze week veel nieuwe stof bij. Laat uw kind bij een fout de uitleg rustig lezen; de opgaven komen later vanzelf terug.';
+  if (pGoed !== null && pGoed < 60) return 'Er zat de afgelopen 7 dagen veel nieuwe stof bij. Laat uw kind bij een fout de uitleg rustig lezen; de opgaven komen later vanzelf terug.';
   return 'Mooi bezig! Vraag uw kind eens om één opgave aan u uit te leggen. Uitleggen is de beste manier om iets echt te snappen.';
 }
 
@@ -104,7 +106,7 @@ export function maakWeekmail({ kinderen, portaal, uitLink }) {
     for (const { app, cijfers: c } of k.apps) {
       min += c.minuten; if (!c.woordjes) { opg += c.opgaven; goed += c.goed; }
       const delen = [];
-      if (!c.opgaven) delen.push('deze week niet geoefend');
+      if (!c.opgaven) delen.push('de afgelopen 7 dagen niet geoefend');
       else if (c.woordjes) delen.push(`${c.opgaven} woordjes geoefend` + (c.proefCijfer ? `, laatste proefoverhoring een ${c.proefCijfer}` : ''));
       else {
         delen.push(`${c.minuten} min. op ${c.dagen} ${c.dagen === 1 ? 'dag' : 'dagen'}`, `${c.opgaven} opgaven, ${c.pGoed}% goed`);
@@ -120,7 +122,7 @@ export function maakWeekmail({ kinderen, portaal, uitLink }) {
     }
     totaalAlle += min;
     const pGoed = opg ? Math.round(100 * goed / opg) : null, tip = tipVoor(min, pGoed);
-    const kop = min ? `${k.naam} oefende ${min} minuten` : `${k.naam} heeft deze week niet geoefend`;
+    const kop = min ? `${k.naam} oefende ${min} minuten` : `${k.naam} heeft de afgelopen 7 dagen niet geoefend`;
     blokken.push(`<div style="border:1px solid #e6e1d8;border-radius:12px;padding:16px;margin:16px 0"><h2 style="margin:0 0 8px;font-size:18px">${esc(kop)}</h2>
 <table style="width:100%;border-collapse:collapse;font-size:15px">${rijen.join('')}</table>
 <p style="margin:12px 0 0;background:#f6f2ea;border-radius:8px;padding:10px 12px;font-size:15px"><b>Tip:</b> ${esc(tip)}</p></div>`);
@@ -132,13 +134,13 @@ export function maakWeekmail({ kinderen, portaal, uitLink }) {
   const html = `<!doctype html><html lang="nl"><body style="margin:0;background:#faf8f4;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d1d1f">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px">
 <p style="font-size:13px;color:#777;margin:0">Op Niveau · weekoverzicht</p>
-<h1 style="font-size:22px;margin:6px 0 4px">Zo ging het oefenen deze week</h1>
+<h1 style="font-size:22px;margin:6px 0 4px">Zo ging het oefenen de afgelopen 7 dagen</h1>
 <p style="margin:0 0 8px;color:#444">Een kort overzicht van de afgelopen 7 dagen.</p>
 ${blokken.join('\n')}
 <p><a href="${esc(portaal)}" style="display:inline-block;background:#b5651d;color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px">Meer zien in het ouderportaal</a></p>
 <p style="font-size:12px;color:#888;margin-top:24px">U krijgt deze mail omdat u een abonnement heeft op Op Niveau. Liever geen weekoverzicht? <a href="${esc(uitLink)}" style="color:#888">Afmelden met één klik</a>. Vragen? Mail naar info@op-niveau.nl.</p>
 </div></body></html>`;
-  const txt = `Zo ging het oefenen deze week (afgelopen 7 dagen)\n\n${tekst.join('\n')}\nMeer zien: ${portaal}\n\nGeen weekoverzicht meer? Afmelden: ${uitLink}\n`;
+  const txt = `Zo ging het oefenen de afgelopen 7 dagen\n\n${tekst.join('\n')}\nMeer zien: ${portaal}\n\nGeen weekoverzicht meer? Afmelden: ${uitLink}\n`;
   return { onderwerp, html, tekst: txt };
 }
 

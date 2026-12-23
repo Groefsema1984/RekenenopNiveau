@@ -53,6 +53,15 @@ ok(m.onderwerp.startsWith("Weekoverzicht: Ma'x oefende"), 'onderwerp met naam en
 ok(m.html.includes('https://u/?uit=a.b') && m.tekst.includes('https://u/?uit=a.b'), 'afmeldlink in html en tekst');
 ok(m.html.includes('Niveautoets gehaald'), 'gehaalde toets genoemd');
 
+// ---------- opgaven en minuten over dezelfde 7 kalenderdagen (keuring 23-12, W5) ----------
+{
+  const nu = new Date('2026-12-23T10:00:00Z');   // 11:00 in Nederland
+  const ev = [{ t: 'item', goed: true, sec: 60, tijd: Date.parse('2026-12-16T22:30:00Z') },   // 16-12 23:30 NL: 7 dagen terug, valt buiten de 7 kalenderdagen
+              { t: 'item', goed: false, sec: 60, tijd: Date.parse('2026-12-16T23:30:00Z') },   // 17-12 00:30 NL: eerste van de 7 dagen
+              { t: 'oefen', goed: true, sec: 60, tijd: +nu - 60e3 }];
+  const c = weekCijfers(ev, {}, nu, 'rekenen');
+  ok(c.opgaven === 2 && c.goed === 1 && c.minuten === 2 && c.perDag[0] === 1 && c.perDag[6] === 1, 'opgaven en minuten tellen allebei de 7 kalenderdagen: ' + JSON.stringify([c.opgaven, c.minuten, c.perDag]));
+}
 // ---------- oefentijd uit de staat (23-12-2026): per dag de grootste meting, ook met terugwerkende kracht ----------
 {
   const nu = new Date('2026-12-23T10:00:00Z');
@@ -115,6 +124,15 @@ ok(pg.status === 200 && /ouderportaal/.test(await pg.text()), 'oude afmeldlink g
   const st = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [k]))[0].staat;
   ok(!st.tpa.oud && st.tpa.x[vandaagS] === 30 && !st.tpa.x['2020-02-02'] && st.niv === 4, 'nachtelijke opruiming: tpa ouder dan 62 dagen weg, de rest blijft: ' + JSON.stringify(st));
   await q("update public.voortgang set staat = $2 where kind_id = $1 and app = 'rekenen'", [k, JSON.stringify({ niv: 4 })]);
+  // ook op school (leerling_voortgang) gaat tpa ouder dan 62 dagen eruit
+  const sch = (await q("insert into public.scholen(naam) values ('Testschool') returning id"))[0].id;
+  const kl = (await q("insert into public.klassen(school_id, naam, groep) values ($1, 'G5', 'groep 5') returning id", [sch]))[0].id;
+  const ll = (await q("insert into public.leerlingen(school_id, klas_id, nummer, code_hash) values ($1, $2, 1, 'tpa-test') returning id", [sch, kl]))[0].id;
+  await q("insert into public.leerling_voortgang(leerling_id, app, staat) values ($1, 'rekenen', $2)", [ll, JSON.stringify({ niv: 3, tpa: { oud: { '2020-01-01': 60 }, x: { [vandaagS]: 30, '2020-02-02': 10 } } })]);
+  await q('select prive.opruimen()');
+  const sl2 = (await q("select staat from public.leerling_voortgang where leerling_id = $1", [ll]))[0].staat;
+  ok(!sl2.tpa.oud && sl2.tpa.x[vandaagS] === 30 && !sl2.tpa.x['2020-02-02'] && sl2.niv === 3, 'nachtelijke opruiming op school: tpa ouder dan 62 dagen weg: ' + JSON.stringify(sl2));
+  await q('delete from public.scholen where id = $1', [sch]);
 }
 // ---------- weekoverzicht in het portaal ----------
 tokens.t = { id, email: 'oabc@ouder.op-niveau.nl' };

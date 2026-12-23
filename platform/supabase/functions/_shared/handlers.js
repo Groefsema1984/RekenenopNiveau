@@ -393,7 +393,7 @@ async function beheerCodes(deps, wie, d) {
 }
 // weekoverzicht in het portaal (vervangt de wekelijkse e-mail): per kind en app de cijfers van de afgelopen 7 dagen
 async function weekoverzicht(deps, wie) {
-  const q = deps.db.q, sinds = new Date(+deps.nu() - 7 * 864e5);
+  const q = deps.db.q, sinds = new Date(+deps.nu() - 8 * 864e5);   // ruim genoeg voor 7 kalenderdagen; weekCijfers knipt per dag
   const kinderen = [];
   for (const k of await q('select id, bijnaam, groep from public.kinderen where ouder_id = $1 order by aangemaakt', [wie.id])) {
     const staten = Object.fromEntries((await q('select app, staat from public.voortgang where kind_id = $1', [k.id])).map(r => [r.app, r.staat]));
