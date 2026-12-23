@@ -878,9 +878,10 @@ async function laadWeek() {
     $('#weekoverzicht').innerHTML = j.kinderen.length ? j.kinderen.map(k => {
       const apps = k.apps.filter(a => APPNAAM[a.app]);
       const totaal = apps.reduce((t, a) => t + (a.cijfers.minuten || 0), 0);
+      const maand = apps.reduce((t, a) => t + (a.cijfers.minutenMaand || a.cijfers.minuten || 0), 0);   // laatste 30 dagen (sinds 23-12-2026)
       const perDag = Array.from({ length: 7 }, (_, i) => apps.reduce((t, a) => t + ((a.cijfers.perDag || [])[i] || 0), 0));
       const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app].replace(' op Niveau', '')}:</b> ${c.minuten || c.opgaven ? `${c.minuten} min, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}` : 'deze week niet geoefend'}${c.niveau ? ` · nu niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ' · <b>een niveau omhoog!</b>' : ''}</li>`).join('');
-      return `<div class="weekkind"><h3>Zo oefende ${esc(k.bijnaam)} deze week</h3>${apps.length ? `<p class="weektotaal"><b>${totaal} minuten</b> in totaal</p>${grafiek(perDag, dagNaam)}<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}</div>`;
+      return `<div class="weekkind"><h3>Zo oefende ${esc(k.bijnaam)} deze week</h3>${apps.length ? `<p class="weektotaal"><b>${totaal} minuten</b> deze week · <b>${Math.max(maand, totaal)} minuten</b> in de laatste 30 dagen</p>${grafiek(perDag, dagNaam)}<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}</div>`;
     }).join('') + '<p class="klein zacht">De afgelopen 7 dagen. Meer details ziet u in de app zelf, bij het ouderdeel. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
       : '<p class="zacht klein">Voeg eerst een kind toe.</p>';
   } catch (e) { $('#weekoverzicht').innerHTML = '<p class="zacht klein">Het overzicht laden lukte nu niet.</p>'; }

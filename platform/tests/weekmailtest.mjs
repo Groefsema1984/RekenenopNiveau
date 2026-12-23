@@ -30,6 +30,16 @@ const c = weekCijfers([
 ], { niv: 5 });
 gelijk([c.opgaven, c.goed, c.pGoed, c.dagen, c.fouten, c.niveau, c.gehaald, c.omlaag, c.instap], [3, 2, 67, 2, 1, 5, [5], true, false], 'weekcijfers');
 gelijk(c.minuten, Math.round((30 + 60 + 1800) / 60), 'lange pauze telt hooguit 30 minuten');
+// 23-12-2026: t:'oefen' (herhaling, vraag na een hint, Topo, Begrijpend Lezen) telt mee, precies één keer per vraag
+{ const mix = weekCijfers([
+    { t: 'item', goed: true, sec: 60, tijd: dag(2) }, { t: 'oefen', goed: false, sec: 120, tijd: dag(2) }, { t: 'oefen', goed: true, sec: 60, tijd: dag(5) },
+    { t: 'oefen', skip: true, goed: null, sec: 9, tijd: dag(5) }, { t: 'antw', goed: true, tijd: dag(5) }, { t: 'toets', soort: 'Instaptoets', tijd: dag(5) },
+  ], { niv: 3 });
+  gelijk([mix.opgaven, mix.goed, mix.pGoed, mix.minuten, mix.dagen], [3, 2, 67, 4, 2], 'item + oefen samen: elke vraag één keer, andere events tellen niet');
+  const oud = weekCijfers([{ t: 'item', goed: true, sec: 60, tijd: dag(2) }, { t: 'item', goed: false, sec: 60, tijd: dag(2) }], {});
+  gelijk([oud.opgaven, oud.minuten], [2, 2], 'oude app-versie (alleen item): telt zoals voorheen');
+  const alleenOefen = weekCijfers([{ t: 'oefen', goed: true, sec: 30, tijd: dag(6) }, { t: 'oefen', goed: true, sec: 30, tijd: dag(6) }], {}, new Date(Date.UTC(2026, 11, 6, 20)));
+  gelijk([alleenOefen.opgaven, alleenOefen.minuten, alleenOefen.perDag.at(-1)], [2, 1, 1], 'alleen oefen (Topo, Begrijpend Lezen): telt mee, ook per dag'); }
 const w = weekCijfers([], { week: { '2026-48': { aantal: 12 }, '2026-49': { aantal: 40 } }, proef: [{ cijfer: 7.5 }] });
 gelijk([w.opgaven, w.woordjes, w.proefCijfer], [40, true, '7,5'], 'woordjes: laatste week en cijfer proefoverhoring');
 gelijk(appsVan({ pakket: 'combi', extra: ['engels', 'woordjes'] }).sort(), ['engels', 'rekenen', 'taal', 'woordjes'], 'apps van pakket + extra');
@@ -41,6 +51,33 @@ ok(m.html.includes('Ma&#39;x') && !m.html.includes("Ma'x"), 'naam ontsmet in htm
 ok(m.onderwerp.startsWith("Weekoverzicht: Ma'x oefende"), 'onderwerp met naam en minuten: ' + m.onderwerp);
 ok(m.html.includes('https://u/?uit=a.b') && m.tekst.includes('https://u/?uit=a.b'), 'afmeldlink in html en tekst');
 ok(m.html.includes('Niveautoets gehaald'), 'gehaalde toets genoemd');
+
+// ---------- oefentijd uit de staat (23-12-2026): per dag de grootste meting, ook met terugwerkende kracht ----------
+{
+  const nu = new Date('2026-12-23T10:00:00Z');
+  const sl = i => new Date(+nu - i * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+  const ev = [{ t: 'item', goed: true, sec: 300, tijd: +nu - 3600e3 }];   // 5 minuten aan vragen vandaag
+  const staat = { dag: { [sl(0)]: 900, [sl(2)]: 600, [sl(20)]: 1200, [sl(40)]: 3000 } };   // 15 min vandaag, 10 min eergisteren, 20 min 20 dagen terug
+  const c = weekCijfers(ev, staat, nu, 'rekenen');
+  ok(c.minuten === 25, 'week: per dag de grootste meting, niet opgeteld (15 + 10): ' + c.minuten);
+  ok(c.minutenMaand === 45, 'maand: laatste 30 dagen uit de staat (15 + 10 + 20): ' + c.minutenMaand);
+  ok(c.perDag[6] === 15 && c.perDag[4] === 10, 'perDag neemt de staat-tijd over');
+  const c2 = weekCijfers([], { tijd: { [sl(1)]: 450 } }, nu, 'topo');
+  ok(c2.minuten === 8 && c2.minutenMaand === 8, 'Topo: tijd uit S.tijd: ' + c2.minuten);
+  const c3 = weekCijfers([], { dag: { [sl(1)]: 3 } }, nu, 'verkeer');
+  ok(c3.minuten === 0 && c3.minutenMaand === undefined, 'Verkeer: S.dag zijn rondes, geen tijd');
+  const c5 = weekCijfers([{ t: 'antw', goed: true, tijd: +nu }, { t: 'antw', goed: false, tijd: +nu }], null, nu, 'topo');
+  ok(c5.opgaven === 2 && c5.pGoed === 50, 'Topo: antw telt als vraag');
+  ok(weekCijfers([{ t: 'antw', goed: true, tijd: +nu }], null, nu, 'rekenen').opgaven === 0, 'antw telt alleen bij Topo');
+  const c6 = weekCijfers([{ t: 'oefen', goed: true, tijd: +nu }], { tijd: { [sl(0)]: 120 } }, nu, 'lezen');
+  ok(c6.opgaven === 1 && c6.minuten === 2, 'Begrijpend Lezen: oefen-signaal en B.tijd');
+  const c7 = weekCijfers([], { dag: { [sl(0)]: 1800 }, tpa: { school: { [sl(0)]: 1800 }, thuis: { [sl(0)]: 1200 } } }, nu, 'rekenen');
+  ok(c7.minuten === 50, 'twee apparaten op één dag tellen op (30 + 20): ' + c7.minuten);
+  const c8 = weekCijfers([], { dag: { [sl(0)]: 1800 }, tpa: { nieuw: { [sl(0)]: 600 } } }, nu, 'rekenen');
+  ok(c8.minuten === 30, 'oude tijd van vóór de tijd per apparaat blijft staan: ' + c8.minuten);
+  const c4 = weekCijfers(ev, null, nu, 'rekenen');
+  ok(c4.minuten === 5, 'zonder staat: alleen de events');
+}
 
 // ---------- de weekmail is gestopt: er gaat niets meer uit ----------
 const id = (await q("insert into auth.users(email) values ('oabc@ouder.op-niveau.nl') returning id"))[0].id;

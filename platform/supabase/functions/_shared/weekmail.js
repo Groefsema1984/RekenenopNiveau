@@ -24,8 +24,32 @@ export function appsVan(ab) {
 
 // cijfers van één programma uit de antwoorden van de afgelopen week (events) en de opgeslagen stand (staat)
 // nu: dan ook de minuten per dag van de laatste 7 dagen (oudste eerst), voor het grafiekje in het portaal
-export function weekCijfers(events, staat, nu) {
-  const items = events.filter(e => e.t === 'item' && !e.skip && e.goed !== null && e.goed !== undefined);
+// Oefentijd per dag die de app zelf in de staat bijhoudt (seconden per 'JJJJ-MM-DD', Nederlandse tijd). Die telt ook tijd
+// mee waarvoor geen vraag-event bestaat (herhalen, uitleg lezen, oudere app-versies), dus ook met terugwerkende kracht.
+// Verkeer houdt in S.dag rondes bij: dat is geen tijd. Begrijpend Lezen houdt B.tijd bij sinds 23-12-2026.
+const TIJD_IN_STAAT = { rekenen: 'dag', taal: 'dag', engels: 'dag', geschiedenis: 'dag', natuur: 'dag', burgerschap: 'dag', topo: 'tijd', typen: 'tijd', lezen: 'tijd' };
+const sleutelVan = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });   // JJJJ-MM-DD
+function tijdKaart(staat, app) {
+  const k = TIJD_IN_STAAT[app], m = k && staat && staat[k];
+  if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
+  const o = {}, dag = /^\d{4}-\d{2}-\d{2}$/;
+  for (const [d, v] of Object.entries(m)) { const sec = Number(v); if (dag.test(d) && Number.isFinite(sec) && sec > 0) o[d] = sec; }
+  // sinds 23-12-2026 houden de 6 vakken met de gedeelde motor ook de tijd per apparaat bij (S.tpa): die tellen op,
+  // zodat school + thuis op één dag samen meetellen. Per dag het grootste van de som en S.dag (oudere versies).
+  const tpa = k === 'dag' && staat.tpa && typeof staat.tpa === 'object' ? staat.tpa : null;
+  if (tpa) {
+    const som = {};
+    for (const t of Object.values(tpa)) if (t && typeof t === 'object') for (const [d, v] of Object.entries(t)) { const sec = Number(v); if (dag.test(d) && Number.isFinite(sec) && sec > 0) som[d] = (som[d] || 0) + sec; }
+    for (const [d, sec] of Object.entries(som)) o[d] = Math.max(o[d] || 0, sec);
+  }
+  for (const d of Object.keys(o)) o[d] = Math.min(o[d], 6 * 3600);
+  return o;
+}
+export function weekCijfers(events, staat, nu, app) {
+  // t:'item' = gemeten vraag; t:'oefen' (sinds 23-12-2026) = vraag die niet gemeten wordt (herhaling, na een hint, Topo,
+  // Begrijpend Lezen). Een app stuurt per vraag precies één van de twee, dus samen tellen ze elke vraag één keer.
+  // Topo stuurt per antwoord t:'antw' (al sinds de start), dus voor Topo telt dat als vraag.
+  const items = events.filter(e => (e.t === 'item' || e.t === 'oefen' || (app === 'topo' && e.t === 'antw')) && !e.skip && e.goed !== null && e.goed !== undefined);
   const goed = items.filter(e => e.goed === true).length;
   const sec = items.reduce((t, e) => t + Math.max(0, Math.min(Number(e.sec) || 0, 1800)), 0);
   const dagen = new Set(items.map(e => dagVan(e.tijd || e._tijd))).size;
@@ -37,6 +61,16 @@ export function weekCijfers(events, staat, nu) {
   if (nu) {
     const dag = Array.from({ length: 7 }, (_, i) => dagVan(+nu - (6 - i) * 864e5)), s = dag.map(() => 0);
     for (const e of items) { const i = dag.indexOf(dagVan(e.tijd || e._tijd)); if (i >= 0) s[i] += Math.max(0, Math.min(Number(e.sec) || 0, 1800)); }
+    // per dag de grootste van de twee metingen (vraag-events of de tijd in de staat): zo telt niets dubbel
+    const kaart = tijdKaart(staat, app);
+    if (kaart) {
+      const k7 = Array.from({ length: 7 }, (_, i) => sleutelVan(+nu - (6 - i) * 864e5));
+      k7.forEach((k, i) => { s[i] = Math.max(s[i], kaart[k] || 0); });
+      let maand = 0; for (let i = 0; i < 30; i++) { const k = sleutelVan(+nu - i * 864e5), j = k7.indexOf(k); maand += j >= 0 ? s[j] : (kaart[k] || 0); }
+      c.minuten = Math.round(s.reduce((t, x) => t + x, 0) / 60);
+      c.minutenMaand = Math.round(maand / 60);
+      c.dagen = Math.max(c.dagen, s.filter(x => x >= 60).length);
+    }
     c.perDag = s.map(x => Math.round(x / 60));
   }
   // Woordjes op Niveau houdt zelf per week bij hoeveel woordjes er geoefend zijn

@@ -258,7 +258,7 @@ export function merge(a, b, pad = '') {
     if ('u' in a || 'u' in b) return (a.u || 0) > (b.u || 0) ? a : b;
     const o = {}; for (const k of Object.keys(a).concat(Object.keys(b))) if (!(k in o)) o[k] = merge(a[k], b[k], pad + '.' + k); return o;
   }
-  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || BOVEN_MAX.has(pad) || pad.startsWith('.week.') || pad.startsWith('.dag.')) return Math.max(a, b); }
+  if (typeof a === 'number' && typeof b === 'number') { const v = pad.split('.').pop(); if (MAX_VELDEN.has(v) || BOVEN_MAX.has(pad) || pad.startsWith('.week.') || pad.startsWith('.dag.') || pad.startsWith('.tijd.') || pad.startsWith('.tpa.')) return Math.max(a, b); }   // .tijd.<datum>: oefenseconden per dag (Topo, Typen, Begrijpend Lezen)
   return b;
 }
 export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); return m; }
