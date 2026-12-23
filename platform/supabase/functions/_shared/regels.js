@@ -296,8 +296,24 @@ export function schoonVak(v) {
   }
   return o;
 }
+// Namen horen nooit op de server (anoniem door ontwerp), ook niet genest (23-12-2026). De app zet de naam zelf terug
+// uit wat het apparaat al weet. Overal weg: bijnaam/voornaam/achternaam/eigenNaam. 'naam' alleen bovenaan en in
+// diplomas (Typen staat.diplomas.A.naam); elders is 'naam' de naam van iets anders, zoals een woordenlijst.
+export const NAAM_SLEUTEL = /^(eigenNaam|bijnaam|voornaam|achternaam)$/i;
+function zonderNamen(v, diepte, metNaam) {
+  if (!v || typeof v !== 'object' || diepte > 8) return v;
+  if (Array.isArray(v)) return v.map(x => zonderNamen(x, diepte + 1, false));
+  const o = {};
+  for (const [k, x] of Object.entries(v)) {
+    if (NAAM_SLEUTEL.test(k) || (metNaam && k === 'naam')) continue;
+    o[k] = k === 'diplomas' && x && typeof x === 'object' && !Array.isArray(x)
+      ? Object.fromEntries(Object.entries(x).map(([d, y]) => [d, zonderNamen(y, diepte + 2, true)]))
+      : zonderNamen(x, diepte + 1, false);
+  }
+  return o;
+}
 export function schoonStaat(s) {
-  const o = Object.assign({}, s);
+  const o = zonderNamen(Object.assign({}, s), 0, true);
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
   return o;
 }

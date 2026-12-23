@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat } from '../supabase/functions/_shared/regels.js';
+import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -833,5 +833,9 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok(m.sterren === 30 && m.pt === 400 && m.w.a && m.w.b && m.upd === 20, 'samenvoegen: nieuwer apparaat zet sterren en punten niet terug');
   const m2 = mergeStaat({ upd: 10, sterren: 3 }, { upd: 20, sterren: 9 }); ok(m2.sterren === 9, 'samenvoegen: meer sterren telt gewoon'); }
 
+{ // namen nooit op de server, ook niet genest (Typen staat.diplomas.A.naam)
+  const sc = schoonStaat({ niv: 4, naam: 'Mila', code: 'X', diplomas: { A: { naam: 'Mila', datum: '2026-12-20', wpm: 22 } }, lijst: [{ bijnaam: 'Vos', n: 1 }], ld: { 'r1': { naam_ld: 3 } }, lijsten: { l1: { naam: 'Kapitel 3' } } });
+  ok(!JSON.stringify(sc).match(/Mila|Vos/) && sc.niv === 4 && sc.diplomas.A.wpm === 22 && sc.diplomas.A.datum === '2026-12-20' && sc.lijst[0].n === 1 && sc.ld.r1.naam_ld === 3 && sc.lijsten.l1.naam === 'Kapitel 3' && !('code' in sc),
+    'schoonStaat haalt namen weg, ook genest, en laat de rest staan: ' + JSON.stringify(sc)); }
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);
