@@ -1,0 +1,118 @@
+{
+ "slug": "gs6-middeleeuwen",
+ "vak": "geschiedenis",
+ "groep": 6,
+ "titel": "De middeleeuwen",
+ "leerdoel": "Je leert wanneer de middeleeuwen waren en welke veranderingen er plaatsvonden.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de middeleeuwen. Het was een tijd van ridders, boeren en steden.",
+   "kop": "De middeleeuwen",
+   "tekst": "Vandaag leer je over de middeleeuwen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar het getal op het scherm. De middeleeuwen duurden ongeveer duizend jaar. Deze tijd liep van vijfhonderd tot vijftienhonderd.",
+   "kop": "Duizend jaar geschiedenis",
+   "tekst": "De middeleeuwen liepen van 500 tot 1500.",
+   "component": {
+    "type": "getal",
+    "waarde": 1000.0,
+    "na": "jaar",
+    "label": "Duur van de middeleeuwen"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar de tijdbalk bij tijdvak drie. Mensen woonden vooral op het platteland. Er waren ridders en kastelen.",
+   "kop": "Ridders en kastelen",
+   "tekst": "Veel mensen woonden rond kastelen op het platteland.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 3,
+    "label": "Monniken en ridders"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar de stappen in beeld. Edelen hadden de macht over het land. Boeren bewerkten het land voor hen. In ruil kregen de boeren bescherming.",
+   "kop": "Macht op het platteland",
+   "tekst": "Het bestuur op het platteland",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Edelman bezit het land",
+     "Boeren bewerken de grond",
+     "Edelman biedt bescherming"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Kijk naar tijdvak vier. Later groeiden de steden flink. Daar woonden kooplieden en ambachtslieden. De steden kregen eigen regels en voorrechten.",
+   "kop": "Groeiende steden",
+   "tekst": "Steden kregen speciale privileges om zichzelf te besturen.",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 4,
+    "label": "Steden en staten"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Sommige mensen denken dat er niets veranderde. Dat klopt niet. In duizend jaar veranderde er veel. De steden groeiden bijvoorbeeld flink.",
+   "kop": "Verandering in duizend jaar",
+   "links": {
+    "kop": "Fout",
+    "tekst": "In de middeleeuwen veranderde er niets",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Er veranderde veel, zoals groeiende steden",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Wie hadden op het platteland de macht over de boeren? Denk even na.",
+   "kop": "Machthebbers",
+   "vraag": "Wie hadden op het platteland de macht over de boeren?",
+   "opties": [
+    "De edelen",
+    "De kooplieden",
+    "De ambachtslieden"
+   ],
+   "antwoord": "De edelen",
+   "antwoord_stem": "De edelen! Zij bezaten het land en de kastelen. Boeren werkten voor hen.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie dingen goed. De middeleeuwen duurden van vijfhonderd tot vijftienhonderd. Eerst hadden edelen de macht over de boeren. Later kregen steden eigen stadsrechten.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "De middeleeuwen duurden van 500 tot 1500",
+    "Edelen hadden de macht over het land en de boeren",
+    "Later kregen steden eigen stadsrechten"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

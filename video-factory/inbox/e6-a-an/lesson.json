@@ -1,0 +1,138 @@
+{
+ "slug": "e6-a-an",
+ "vak": "engels",
+ "groep": 6,
+ "titel": "a of an",
+ "leerdoel": "Je leert wanneer je in het Engels a of an gebruikt op basis van de beginklank.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je kiezen tussen {en:a} of {en:an}.",
+   "kop": "a of an",
+   "tekst": "Wanneer zeg je a en wanneer an?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Begint een woord met een medeklinkerklank? Dan zet je er {en:a} voor. Luister maar: {en:a dog}, {en:a cat}.",
+   "kop": "Klank van een medeklinker",
+   "tekst": "Begint het woord met een medeklinkerklank? Dan zeg je a: a dog, a cat.",
+   "component": {
+    "type": "woorden",
+    "zin": "a dog, a cat",
+    "markeer": [
+     {
+      "woord": "a",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Begint een woord met een klinkerklank? Dan zet je er {en:an} voor. Dat spreekt makkelijker. Luister maar: {en:an apple}, {en:an egg}.",
+   "kop": "Klank van een klinker",
+   "tekst": "Begint het woord met een klinkerklank? Dan zeg je an: an apple, an egg.",
+   "component": {
+    "type": "woorden",
+    "zin": "an apple, an egg",
+    "markeer": [
+     {
+      "woord": "an",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Hier zie je het stappenplan. Kijk goed naar het scherm. Bovenaan spreek je het woord uit. Daarna luister je naar de klank. Onderaan kies je {en:a} of {en:an}.",
+   "kop": "Zo kies je",
+   "punten": [
+    "Spreek het woord uit.",
+    "Luister naar de beginklank.",
+    "Kies a of an."
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Spreek uit",
+     "Luister klank",
+     "Kies a of an"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Let op! Het gaat om de beginklank, niet om de letter. Bij {en:hour} hoor je de h niet. Je hoort een klinker. Dus zeg je {en:an hour}. Bij {en:university} hoor je eerst een j-klank. Dat is een medeklinkerklank. Daarom zeg je {en:a university}.",
+   "kop": "Klank tegenover letter",
+   "tekst": "an hour: klinkerklank. a university: j-klank.",
+   "component": {
+    "type": "woorden",
+    "zin": "an hour, a university",
+    "markeer": [
+     {
+      "woord": "an",
+      "soort": "accent"
+     },
+     {
+      "woord": "a",
+      "soort": "accent"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is altijd {en:a} zeggen. {en:Apple} en {en:egg} beginnen met een klinkerklank. Dan wordt het {en:an}.",
+   "kop": "Let op de beginklank",
+   "links": {
+    "kop": "Fout",
+    "tekst": "a apple of a egg",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "an apple of an egg",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Hoe zeg je een olifant in het Engels? Kies je {en:a} of {en:an}? Denk even na.",
+   "vraag": "Hoe zeg je een olifant in het Engels?",
+   "opties": [
+    "an elephant",
+    "a elephant"
+   ],
+   "antwoord": "an elephant",
+   "antwoord_stem": "Goed gedaan! {en:Elephant} begint met een klinkerklank. Daarom zeg je {en:an elephant}.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Begint een woord met een medeklinkerklank? Gebruik {en:a}. Begint het met een klinkerklank? Gebruik {en:an}. Luister altijd goed naar de beginklank.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Begint het met een medeklinkerklank? Gebruik a.",
+    "Begint het met een klinkerklank? Gebruik an.",
+    "Luister altijd goed naar de beginklank."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

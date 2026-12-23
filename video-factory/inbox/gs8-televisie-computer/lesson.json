@@ -1,0 +1,112 @@
+{
+ "slug": "gs8-televisie-computer",
+ "vak": "geschiedenis",
+ "groep": 8,
+ "titel": "Televisie en computer",
+ "leerdoel": "Je leert over de tijd van televisie en computer, van 1950 tot nu.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de tijd van televisie en computer. Dit tijdvak loopt van negentienhonderdvijftig tot nu.",
+   "kop": "Televisie en computer",
+   "tekst": "Van 1950 tot nu: de moderne tijd",
+   "component": {
+    "type": "tijdbalk",
+    "actief": 10,
+    "label": "1950 - nu"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Na de oorlog werd Nederland welvarend. Veel mensen kregen een televisie, een wasmachine en later een auto.",
+   "kop": "Groeiende welvaart",
+   "tekst": "Meer luxe in het dagelijks leven",
+   "punten": [
+    "Welvaart groeit na de oorlog",
+    "Televisie en wasmachine in huis",
+    "Steeds meer mensen kochten een auto"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "In negentienhonderddrieënvijftig was er een grote watersnoodramp. Daarna begon de bouw van de Deltawerken.",
+   "kop": "Watersnood en Deltawerken",
+   "tekst": "Grote ramp in 1953 leidt tot Deltawerken",
+   "sfeer": "donker"
+  },
+  {
+   "id": 4,
+   "layout": "vergelijk",
+   "stem": "Denk niet dat de Deltawerken al voor de oorlog zijn gebouwd. Ze kwamen pas na de watersnood van negentienhonderddrieënvijftig.",
+   "kop": "Wanneer gebouwd?",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Gebouwd vóór de Tweede Wereldoorlog",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Gebouwd na de watersnood van 1953",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Ook de band met koloniën veranderde. Verschillende gebieden kozen voor zelfstandigheid en werden onafhankelijk van Nederland.",
+   "kop": "Zelfstandige landen",
+   "tekst": "Koloniën worden onafhankelijk",
+   "punten": [
+    "Koloniën wilden zelfstandig zijn",
+    "Nieuwe landen ontstonden",
+    "De rol van Nederland veranderde"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Computers en internet veranderden het dagelijks leven ingrijpend. Jij leeft nu zelf ook in dit tiende tijdvak.",
+   "kop": "Computers en internet",
+   "tekst": "Het digitale tijdperk",
+   "punten": [
+    "Opkomst van computer en internet",
+    "Het dagelijks leven verandert snel",
+    "Jij leeft in dit tijdvak"
+   ],
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "quiz",
+   "stem": "Nu jij! Welk land werd in dit tijdvak onafhankelijk van Nederland? Denk even na.",
+   "vraag": "Welk land werd in dit tijdvak onafhankelijk van Nederland?",
+   "opties": [
+    "Suriname",
+    "België",
+    "Duitsland"
+   ],
+   "antwoord": "Suriname",
+   "antwoord_stem": "Suriname! Suriname werd onafhankelijk in negentienhonderdvijfenzeventig. België en Duitsland waren toen al lang zelfstandige landen in Europa.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Onthoud deze drie punten goed. Welvaart groeide na negentienhonderdvijftig. Deltawerken kwamen na de watersnood van negentienhonderddrieënvijftig. Computers en internet veranderden de wereld.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Welvaart groeide na 1950",
+    "Deltawerken na de watersnood van 1953",
+    "Computers en internet veranderden de wereld"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

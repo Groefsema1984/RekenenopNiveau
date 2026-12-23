@@ -1,0 +1,124 @@
+{
+ "slug": "v5-rechts-gaat-voor",
+ "vak": "verkeer",
+ "groep": 5,
+ "titel": "Rechts gaat voor",
+ "leerdoel": "Je leert wie er voorrang heeft op een gelijkwaardig kruispunt.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wie er voorgaat op een kruispunt.",
+   "kop": "Rechts gaat voor",
+   "tekst": "Wie mag er eerst op het kruispunt?",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Soms heeft een kruispunt geen borden. En ook geen haaientanden of verkeerslichten. Dat noem je een gelijkwaardig kruispunt.",
+   "kop": "Gelijkwaardig kruispunt",
+   "tekst": "Geen borden, geen haaientanden en geen verkeerslichten.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Daar geldt een vaste regel voor bestuurders. Bestuurders van rechts gaan voor. Fietsers en auto's zijn bestuurders.",
+   "kop": "De hoofdregel",
+   "tekst": "Bestuurders van rechts gaan voor.",
+   "component": {
+    "type": "woorden",
+    "zin": "Bestuurders van rechts gaan voor.",
+    "markeer": [
+     {
+      "woord": "rechts",
+      "soort": "accent",
+      "label": "regel"
+     }
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "stappen",
+   "stem": "Stel je voor: jij fietst op een kruispunt. Er nadert een auto van rechts. Kijk altijd vanuit jezelf. De auto is rechts, dus die mag eerst.",
+   "kop": "Auto van rechts",
+   "punten": [
+    "Kijk vanuit jezelf naar het kruispunt",
+    "De auto nadert van rechts",
+    "Jij wacht en de auto rijdt eerst"
+   ],
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Kijk vanuit jezelf",
+     "Auto komt van rechts",
+     "Auto gaat voor"
+    ],
+    "kring": false
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Het maakt niet uit hoe groot een voertuig is. Een fietser van rechts gaat ook voor een auto.",
+   "kop": "Groot of klein?",
+   "tekst": "Grootte maakt niets uit: rechts gaat voor.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Zie je haaientanden of een voorrangsbord? Dan geldt een andere regel. Die leer je later.",
+   "kop": "Let op borden",
+   "tekst": "Bij haaientanden en borden geldt een andere regel.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Kom je zelf van rechts? Rijd nooit zomaar door. Kijk altijd of de ander jou echt voor laat gaan.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Zomaar doorrijden van rechts.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Kijken of de ander echt stopt.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Je fietst op een gelijkwaardig kruispunt. Er nadert een fietser van links. Wie mag er eerst? Denk even na.",
+   "kop": "Wie mag eerst?",
+   "vraag": "Er komt een fietser van links. Wie mag er eerst?",
+   "opties": [
+    "Jij mag eerst",
+    "De andere fietser mag eerst",
+    "Wie het snelste fietst"
+   ],
+   "antwoord": "Jij mag eerst",
+   "antwoord_stem": "Jij mag eerst! De andere fietser ziet jou van rechts komen. Jij hebt dus voorrang.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud dit goed. Op een gelijkwaardig kruispunt gaat rechts voor. De grootte van het voertuig maakt niets uit. Kijk altijd of de ander jou echt voor laat.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Op een gelijkwaardig kruispunt gaat rechts voor",
+    "Grootte van het voertuig maakt niets uit",
+    "Kijk altijd of de ander jou echt voor laat"
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

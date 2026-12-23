@@ -1,0 +1,110 @@
+{
+ "slug": "n5-waterkringloop",
+ "vak": "natuur",
+ "groep": 5,
+ "titel": "De kringloop van water",
+ "leerdoel": "Je leert hoe water verdampt, condenseert tot wolken en via neerslag terugkeert naar zee.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe water rondgaat op aarde. Water blijft namelijk altijd bewegen.",
+   "kop": "De kringloop van water",
+   "tekst": "Ontdek de reis van water op aarde",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "De zon verwarmt het water in de zee. Een beetje water wordt waterdamp. Dat heet verdampen. Waterdamp kun je niet zien.",
+   "kop": "Verdampen",
+   "tekst": "De zon verwarmt de zee. Water verandert in onzichtbare waterdamp.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "De warme waterdamp stijgt op. Hoog in de lucht is het koud. Daar koelt de waterdamp snel af.",
+   "kop": "Omhoog in de lucht",
+   "tekst": "Waterdamp stijgt op naar de koude lucht.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Koude waterdamp verandert weer in kleine waterdruppels. Dat heet condenseren. Heel veel druppeltjes samen vormen wolken.",
+   "kop": "Condenseren",
+   "tekst": "Waterdamp koelt af en vormt druppeltjes. Zo ontstaan wolken.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "uitleg",
+   "stem": "Worden de druppels te zwaar? Dan valt het water naar beneden als regen. Regen en sneeuw noemen we neerslag.",
+   "kop": "Neerslag",
+   "tekst": "Zware druppels vallen als regen naar beneden.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Kijk, bovenaan zie je de eerste stap. Het water stroomt via rivieren naar zee. Daarna begint alles weer opnieuw.",
+   "kop": "De kringloop",
+   "tekst": "De reis van het water stopt nooit.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Water verdampt",
+     "Wolken ontstaan",
+     "Regen valt",
+     "Stroom naar zee"
+    ],
+    "kring": true
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "vergelijk",
+   "stem": "Water raakt nooit zomaar op. Het blijft steeds dezelfde reis maken. Het water reist in een cirkel rond.",
+   "kop": "Veelgemaakte fout",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Denken dat regenwater na een bui voor altijd verdwijnt.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Het water stroomt terug naar zee en verdampt later weer.",
+    "soort": "goed"
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Een natte plas op het plein droogt langzaam op door zonlicht. Wat gebeurt er met dat water? Denk even na.",
+   "vraag": "Wat gebeurt er als een plas opdroogt in de zon?",
+   "opties": [
+    "Het water verdampt",
+    "Het water condenseert",
+    "Het water bevriest"
+   ],
+   "antwoord": "Het water verdampt",
+   "antwoord_stem": "Het water verdampt is goed. Door warmte van de zon verandert het water in onzichtbare waterdamp.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Eén: water verdampt door warmte van de zon. Twee: koude lucht laat waterdamp condenseren tot wolken. Drie: zware druppels vallen als neerslag en stromen naar zee.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Water verdampt door warmte van de zon.",
+    "Koude lucht laat waterdamp condenseren tot wolken.",
+    "Zware druppels vallen als neerslag en stromen naar zee."
+   ],
+   "sfeer": "licht"
+  }
+ ]
+}

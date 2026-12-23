@@ -16,7 +16,7 @@
   {
    "id": 2,
    "layout": "uitleg",
-   "stem": "Op internet staat veel nieuws. Niet alles is waar. Nieuws dat expres niet klopt, heet nepnieuws. Makers verzinnen het voor de grap of voor geld. Soms willen makers mensen iets laten geloven.",
+   "stem": "Op internet staat veel nieuws. Niet alles is waar. Nieuws dat expres niet klopt, heet nepnieuws. Makers verzinnen het voor de grap of voor geld. Soms willen ze mensen met opzet misleiden.",
    "kop": "Wat is nepnieuws?",
    "tekst": "Op internet staat veel nieuws. Nieuws dat expres niet klopt, heet nepnieuws.",
    "sfeer": "licht"
@@ -24,8 +24,9 @@
   {
    "id": 3,
    "layout": "stappen",
-   "stem": "Zie je een opvallend bericht? Stel jezelf drie vragen. Wie heeft het gemaakt? Staat het ook op andere betrouwbare sites? En wil het je vooral boos of bang maken?",
+   "stem": "Bovenaan stel je de vraag: wie heeft het gemaakt? Daarna: melden betrouwbare sites dit ook? En onderaan: wil het je bang maken?",
    "kop": "Stel drie vragen",
+   "tekst": "Stel jezelf altijd deze drie vragen:",
    "punten": [
     "Wie heeft het gemaakt?",
     "Staat het ook op andere betrouwbare sites?",
@@ -35,8 +36,8 @@
     "type": "keten",
     "stappen": [
      "Wie maakte het?",
-     "Andere bronnen?",
-     "Boos of bang?"
+     "Andere betrouwbare bronnen?",
+     "Wil het je bang maken?"
     ],
     "kring": false
    },
@@ -45,16 +46,17 @@
   {
    "id": 4,
    "layout": "uitleg",
-   "stem": "Kijk maar naar dit voorbeeld. Er staat: Morgen zijn alle scholen een jaar dicht! Er staat geen schrijver of bron bij. Het bericht wil je vooral bang maken.",
+   "stem": "Hier zie je een voorbeeld. Er staat: Morgen zijn alle scholen een jaar dicht! Er staat geen maker of bron bij. Het bericht wil je vooral bang maken.",
    "kop": "Een voorbeeld",
-   "tekst": "Een spectaculair bericht zonder bron is vaak bedoeld om je bang te maken.",
+   "tekst": "Een opvallend bericht zonder bron is vaak bedoeld om je bang te maken.",
    "component": {
     "type": "woorden",
     "zin": "Morgen zijn alle scholen een jaar dicht!",
     "markeer": [
      {
       "woord": "een jaar dicht!",
-      "soort": "accent"
+      "soort": "accent",
+      "label": "overdreven"
      }
     ]
    },
@@ -63,7 +65,7 @@
   {
    "id": 5,
    "layout": "uitleg",
-   "stem": "Twijfel je? Deel het dan niet. Vraag het aan iemand die je vertrouwt.",
+   "stem": "Twijfel je aan een bericht? Deel het dan niet zomaar. Vraag eerst om hulp aan iemand die je vertrouwt. Denk aan je ouders of je meester of juf.",
    "kop": "Bij twijfel: niet delen",
    "tekst": "Twijfel je? Deel het dan niet. Vraag het aan iemand die je vertrouwt.",
    "sfeer": "licht"
@@ -74,13 +76,13 @@
    "stem": "Een veelgemaakte fout is iets geloven omdat veel mensen het delen. Vaak gedeeld betekent nog niet dat het waar is.",
    "kop": "Veelgemaakte fout",
    "links": {
-    "kop": "Fout",
-    "tekst": "Iets geloven omdat veel mensen het delen",
+    "kop": "Niet waar",
+    "tekst": "Iets is waar omdat veel mensen het delen.",
     "soort": "fout"
    },
    "rechts": {
-    "kop": "Goed",
-    "tekst": "Eerst controleren wie het gemaakt heeft",
+    "kop": "Wel waar",
+    "tekst": "Vaak gedeeld betekent nog niet dat het klopt.",
     "soort": "goed"
    },
    "sfeer": "licht"
@@ -88,21 +90,21 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Nu jij! Er staat niet bij wie het schreef. Wat doe je? Denk even na.",
+   "stem": "Nu jij! Je ziet een vreemd bericht zonder schrijver erbij. Wat doe je? Denk even na.",
    "vraag": "Er staat niet bij wie het schreef. Wat doe je?",
    "opties": [
-    "Niet geloven en niet delen",
-    "Meteen geloven en wel delen",
-    "Direct aan iedereen sturen"
+    "Eerst controleren, niet meteen delen",
+    "Meteen delen, het is vast waar",
+    "Geloven, want het is spannend"
    ],
-   "antwoord": "Niet geloven en niet delen",
+   "antwoord": "Eerst controleren, niet meteen delen",
    "antwoord_stem": "Niet meteen geloven en niet delen! Zoek eerst op of betrouwbare nieuwssites het ook melden.",
    "sfeer": "licht"
   },
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie vragen goed. Wie heeft het bericht gemaakt? Staat het ook op andere betrouwbare sites? Wil het je vooral boos of bang maken?",
+   "stem": "Onthoud deze drie vragen goed. Wie heeft het bericht gemaakt? Staat het ook op andere betrouwbare sites? En wil het je vooral boos of bang maken?",
    "kop": "Dit heb je geleerd",
    "punten": [
     "Wie heeft het gemaakt?",
