@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat } from '../supabase/functions/_shared/regels.js';
+import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, APPS } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -833,5 +833,6 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok(m.sterren === 30 && m.pt === 400 && m.w.a && m.w.b && m.upd === 20, 'samenvoegen: nieuwer apparaat zet sterren en punten niet terug');
   const m2 = mergeStaat({ upd: 10, sterren: 3 }, { upd: 20, sterren: 9 }); ok(m2.sterren === 9, 'samenvoegen: meer sterren telt gewoon'); }
 
+ok(APPS.includes('digitaal') && !deps.cfg.appDigitaal, 'Digitaal op Niveau staat in de vakkenlijst, maar zonder adres blijft het dicht (geen sleutels bij koppelalles/vakkenbij)');
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);
