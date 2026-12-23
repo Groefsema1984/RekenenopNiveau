@@ -3,6 +3,7 @@
 --   vanaf 20 studenten, hooguit één keer per week opnieuw berekend. Een student telt pas mee als zijn token minstens
 --   7 dagen bestaat (sinds). De momentopname bewaart geen gegevens per student meer (vingers blijft leeg) en is hooguit
 --   7 dagen oud (berekend); daarna gooit de nacht hem weg.
+-- * Bewaren (keuring 23-12): gegevens van het groepsoverzicht gaan na 30 dagen zonder update weg (was 180).
 -- * Tellers (B10): bijgewerkt per vraag en per band. Na 5 jaar zonder nieuwe antwoorden gaan ze weg.
 alter table prive.pabo_groepstand add column if not exists sinds date not null default current_date;
 alter table prive.pabo_groepoverzicht add column if not exists berekend date not null default current_date;
@@ -13,7 +14,7 @@ delete from prive.pabo_groepoverzicht;
 
 create or replace function prive.pabo_opruimen() returns void
 language sql security definer set search_path = '' as $$
-  delete from prive.pabo_groepstand where dag < current_date - 180;
+  delete from prive.pabo_groepstand where dag < current_date - 30;
   delete from prive.pabo_groepoverzicht where berekend < current_date - 7;
   update prive.pabo_groepoverzicht o set vingers = (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(o.vingers) as e(k, v)
     where exists (select 1 from prive.pabo_groepstand s where s.groep_id = o.groep_id and s.student = e.k));

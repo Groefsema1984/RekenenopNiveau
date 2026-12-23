@@ -139,6 +139,7 @@ ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TE
   ok((await stand(2, { rwt: { k: 2, i: true } })).http === 400 && (await stand(2, { xx: J })).http === 400 && (await stand(2, { rwt: { i: false } })).http === 400
     && (await stand(2, { rwt: { i: true, sc: [90, 85, 80, 95] } })).http === 400 && (await tel({ actie: 'pabo-groepstand', code: G, st: 'kort', s: { rwt: J } })).http === 400, 'groepstand: alleen "oefent"; kleuren en scores worden geweigerd');
   ok((await tel({ actie: 'pabo-groepstand', code: 'AAAA-BBBB', st: st(3), s: { rwt: J } })).http === 400, 'groepstand: alleen met een bestaande groepscode');
+  ok((await stand(2, { constructor: J })).http === 400 && (await stand(2, { toString: J })).http === 400 && (await stand(2, { __proto__: J })).http === 400, 'groepstand: rare toetsnamen geven een nette 400, geen 500');
   let o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
   ok(o1.ok && o1.toetsen.every(t => !t.genoeg) && o1.min === 20, 'overzicht: onder de 20 studenten geen aantallen');
   ok((await tel({ actie: 'pabo-groepsoverzicht', code: G })).http === 400, 'overzicht: groepscode geeft geen overzicht');
@@ -166,14 +167,14 @@ ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TE
   ok(o1.toetsen.find(t => t.toets === 'rwt').genoeg === false && o1.berekend, 'overzicht: na een week opnieuw berekend; wie 14 dagen niet oefende, telt niet meer als actief');
   dag(200);
   o1 = await tel({ actie: 'pabo-groepsoverzicht', code: D });
-  ok(o1.toetsen.every(t => !t.genoeg), 'overzicht: gegevens ouder dan 180 dagen tellen niet meer mee');
+  ok(o1.toetsen.every(t => !t.genoeg), 'overzicht: gegevens ouder dan 30 dagen tellen niet meer mee');
   dag(-215);
-  await q("update prive.pabo_groepstand set dag = current_date - 200 where student = (select student from prive.pabo_groepstand limit 1)");
+  await q("update prive.pabo_groepstand set dag = current_date - 40 where student = (select student from prive.pabo_groepstand limit 1)");
   await q("update prive.pabo_groepoverzicht set berekend = current_date - 8");
   await q("update prive.pabo_vraagtellingen set bijgewerkt = current_date - 2000 where toets = 'rwt'");
   const voor = (await q('select count(*)::int as n from prive.pabo_groepstand'))[0].n;
   await q('select prive.pabo_opruimen()');
-  ok((await q('select count(*)::int as n from prive.pabo_groepstand'))[0].n < voor, 'opruimen: elke nacht gaat alles ouder dan 180 dagen weg');
+  ok((await q('select count(*)::int as n from prive.pabo_groepstand'))[0].n < voor, 'opruimen: elke nacht gaat alles ouder dan 30 dagen weg');
   ok((await q('select count(*)::int as n from prive.pabo_groepoverzicht'))[0].n === 0, 'opruimen: een momentopname ouder dan 7 dagen gaat weg');
   ok((await q("select count(*)::int as n from prive.pabo_vraagtellingen where toets = 'rwt'"))[0].n === 0 && (await q("select count(*)::int as n from prive.pabo_vraagtellingen where toets = 'ak'"))[0].n > 0, 'opruimen: tellers zonder nieuwe antwoorden in 5 jaar gaan weg (keuring B10)');
   const bg = await ouder('b2', { actie: 'beheer_pabo_groepen' });

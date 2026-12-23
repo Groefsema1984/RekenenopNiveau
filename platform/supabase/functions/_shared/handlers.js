@@ -1878,7 +1878,7 @@ export async function beheerPaboTellingen(deps, wie) {
 // Geen kleur, geen scores, geen proefexamens. De docent ziet per toets alleen hoeveel studenten de laatste 14 dagen
 // oefenden, afgerond op tientallen, pas vanaf 20, en het overzicht wordt hooguit één keer per week opnieuw berekend. Een nieuwe student telt pas na 7 dagen mee. Codes en token staan alleen als HMAC in de database.
 // Het IP-adres slaan we niet op. Limieten voor iedereen samen tellen pas na de controle per netwerk en code (keuring N5).
-export const PABO_GROEP = { MIN: 20, DAGEN_BEWAREN: 180, WACHT_DAGEN: 7, ACTIEF_DAGEN: 14, VERVERS_DAGEN: 7, NIEUW_PER_DAG: 40,
+export const PABO_GROEP = { MIN: 20, DAGEN_BEWAREN: 30, WACHT_DAGEN: 7, ACTIEF_DAGEN: 14, VERVERS_DAGEN: 7, NIEUW_PER_DAG: 40,
   FOUT_PER_ADRES: 30, STAND_PER_ADRES: 300, CHECK_ALLE: 5000, STAND_PER_GROEP: 1500, STAND_ALLE: 30000, OVERZICHT_ALLE: 3000,
   TOETSEN: { rwt: 'Rekentoets (RWT)', ak: 'Aardrijkskunde', gs: 'Geschiedenis', nt: 'Natuur en techniek' } };
 const paboGroepHash = (deps, c) => hmac(deps.cfg.emailSleutel, 'pabo-groep:' + normaliseerKoppelcode(c));
@@ -1905,7 +1905,7 @@ async function paboGroepstand(deps, req, d) {
   const rijen = Object.entries(s);
   if (!rijen.length || rijen.length > 4) throw new Fout('Ongeldige aanvraag');
   for (const [t, x] of rijen) {
-    if (!PABO_GROEP.TOETSEN[t] || !x || x.i !== true || Object.keys(x).length !== 1) throw new Fout('Ongeldige aanvraag');
+    if (!Object.prototype.hasOwnProperty.call(PABO_GROEP.TOETSEN, t) || !x || x.i !== true || Object.keys(x).length !== 1) throw new Fout('Ongeldige aanvraag');
   }
   await rem(q, await paboRem(deps, req, 'pabostand'), PABO_GROEP.STAND_PER_ADRES, 60);
   const g = await paboGroepVan(deps, req, d.code);
