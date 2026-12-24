@@ -80,7 +80,7 @@ jobs:
           node tools/itemtest.js
           node tools/rapporttest.js
           node tools/kerndoelen-per-niveau.js --controle rekenen=.
-          node tools/kerndoelkaart.js --controle rekenen=kerndoelen/koppeling.json
+          node tools/kerndoelkaart.js --live --controle
           node tools/steuntest.js
           node tools/pilotapptest.js
           node tools/demoklastest.js
