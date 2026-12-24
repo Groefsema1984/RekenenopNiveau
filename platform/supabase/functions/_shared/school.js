@@ -369,7 +369,7 @@ async function kerndoelkaart(ctx, d) {
   const rijen = ids.length ? await ctx.q(`select l.id leerling_id, l.klas_id, v.app, v.staat from public.leerlingen l
       left join public.leerling_voortgang v on v.leerling_id = l.id and v.app = any($2::text[])
       where l.klas_id = any($1::uuid[])`, [ids, apps]) : [];
-  return Object.assign(kerndoelTelling(rijen, klassen, ctx.deps.nu()), { school: { naam: school.naam }, schoolApps: school.apps || [] });
+  return Object.assign(kerndoelTelling(rijen, klassen, ctx.deps.nu(), apps), { school: { naam: school.naam }, schoolApps: school.apps || [] });
 }
 async function foutenVan(ctx, ids, alleen) {
   const k = alleen && alleen.length ? alleen : ids; if (!k.length) return [];
