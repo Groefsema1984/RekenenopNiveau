@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'acb67e663b';
+const BOUW = '73904d78fc';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -9188,13 +9188,12 @@ function bordOpgave(ldId,i){
 // Gebruikt alleen esc() van de pagina die dit bestand laadt.
 // Kerndoelenkaart per school (kerndoelen-advies 24-12): per kerndoel en per groep hoeveel leerlingen er dit schooljaar
 // minstens één leerdoel van oefenden, over alle apps. Invoer: het antwoord van de server-actie 'kerndoelkaart'.
-// De server telt alleen per groep en verbergt kleine aantallen: 'w' = minder dan 5, 'b' = bijna allemaal (op minder dan 5 na).
-const KD_VAKNAAM={rekenen:'Rekenen',taal:'Taal',lezen:'Begrijpend Lezen',engels:'Engels',topo:'Topo',typen:'Typen',geschiedenis:'Geschiedenis',natuur:'Natuur & Techniek',verkeer:'Verkeer',burgerschap:'Burgerschap'};
-// Kleine aantallen staan er nooit als getal: 'w' (1-4) = lege cel; 'b' = op minder dan 5 na allemaal (bij een groep van 5-9: "5 of meer").
+// De server telt alleen per groep en verbergt kleine aantallen: 'w' = 1 tot 4, [lo,hi] = vaste klasse van 5 (nooit een exact getal).
+const KD_VAKNAAM={rekenen:'Rekenen',taal:'Taal',lezen:'Begrijpend Lezen',engels:'Engels',topo:'Topo',typen:'Typen',geschiedenis:'Geschiedenis',natuur:'Natuur & Techniek',verkeer:'Verkeer',burgerschap:'Burgerschap',digitaal:'Digitaal op Niveau'};
+// Kleine aantallen staan er nooit als getal: 'w' (1-4) = lege cel; [lo,hi] = vaste klasse (hi niet boven de groepsgrootte tonen).
 function kdCel(v,g){ if(g.klein) return '<td class="zacht">–</td>';
   if(v==='w') return '<td aria-label="minder dan 5"></td>';
-  if(v==='b') return `<td><b>${+g.totaal>=10?'op minder dan 5 na allemaal':'5 of meer'}</b></td>`;
-  if(Array.isArray(v)) return `<td><b>${+v[0]} tot ${+v[1]}</b> van ${+g.totaal}</td>`; // K5: klassen van 5, nooit een exact getal
+  if(Array.isArray(v)) return `<td><b>${+v[0]} tot ${Math.min(+v[1],+g.totaal)}</b> van ${+g.totaal}</td>`; // K5: vaste klassen [5,9], [10,14] …, nooit een exact getal
   return `<td>${+v>0?`<b>${+v}</b> van ${+g.totaal}`:'<span class="zacht">0</span>'}</td>` }
 function kdKaartHtml(k){
   if(!k||!k.kerndoelen||!Array.isArray(k.groepen)||!k.groepen.length) return '';

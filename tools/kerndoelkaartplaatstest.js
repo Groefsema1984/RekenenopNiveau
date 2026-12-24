@@ -17,7 +17,7 @@ let fouten = 0; const ok = (v, t) => { if (!v) { fouten++; console.log('✗ ' + 
     ok(!/-VO-|VO \d/.test(t), 'basisschool: geen vo-kerndoelen');
     ok(!/undefined|NaN|\[object/.test(t) && !/geslaagd|€/.test(t), 'kwaliteitsdashboard: geen rare waarden, geen "geslaagd", geen prijs');
     const cellen = await p.$$eval('#inhoud .kdkaart tbody td:not(:first-child)', e => e.map(x => x.innerText.trim()));
-    ok(cellen.length > 50 && cellen.every(c => /^(|–|0|op minder dan 5 na allemaal|5 of meer|nog niet geteld|\d+ van \d+|\d+ tot \d+ van \d+)$/.test(c)), 'cellen alleen aantallen per groep (' + cellen.length + ')');
+    ok(cellen.length > 50 && cellen.every(c => /^(|–|0|nog niet geteld|\d+ van \d+|\d+ tot \d+ van \d+)$/.test(c)), 'cellen alleen aantallen per groep (' + cellen.length + ')');
     ok(!err.length, 'kwaliteitsdashboard: geen paginafouten ' + err.join(' | ')); await p.close() }
   { const p = await b.newPage(); const err = []; p.on('pageerror', e => err.push(e.message)); const vragen = [];
     await p.route('**/functions/v1/school**', r => { const d = JSON.parse(r.request().postData() || '{}'); vragen.push(d.actie);
@@ -25,7 +25,7 @@ let fouten = 0; const ok = (v, t) => { if (!v) { fouten++; console.log('✗ ' + 
         : d.actie === 'dossier' ? { ok: true, klassen: ['Groep 7A'], leerlingen: [] }
         : d.actie === 'kerndoelkaart' ? { ok: true, sinds: '2026-08-01', min: 5, apps: ['rekenen'], leergebieden: { RW: 'Rekenen en wiskunde', MN: 'Mens en natuur', MM: 'Mens en maatschappij', KC: 'Kunst en cultuur' }, wet: ['RW'],
             geteld: ['rekenen', 'topo'], nietIn: ['KC'], uitleg: { topo: 'Topo: sets ooit geoefend.' }, kerndoelen: { 'RW-PO-10A': { t: 'getallen', ld: 12, apps: ['rekenen'] }, 'MM-PO-28E': { t: 'verkeer', ld: 27, apps: ['verkeer'] }, 'RW-PO-12A': { t: 'meten', ld: 4, apps: ['rekenen'] }, 'RW-PO-13A': { t: 'meetkunde', ld: 4, apps: ['rekenen'] }, 'MN-PO-29A': { t: 'natuur', ld: 0 }, 'RW-VO-11A': { t: 'vo', ld: 3 } },
-            groepen: [{ naam: 'Groep 7A', groep: 'groep 7', totaal: 24, cel: { 'RW-PO-10A': [15, 19], 'RW-PO-12A': 'w', 'RW-PO-13A': 'b' } }] } : { ok: true };
+            groepen: [{ naam: 'Groep 7A', groep: 'groep 7', totaal: 22, cel: { 'RW-PO-10A': [15, 19], 'RW-PO-12A': 'w', 'RW-PO-13A': [20, 24] } }] } : { ok: true };
       r.fulfill({ contentType: 'application/json', body: JSON.stringify(j) }) });
     await p.goto(`http://127.0.0.1:${POORT}/index.html`); await p.waitForTimeout(700);
     await p.evaluate(async () => { DOC.srv = SCHOLENPLATFORM; DOC.code = 'TS-D-TEST'; DOC.klas = ''; DOC.data = { klassen: ['Groep 7A'], leerlingen: [], topfouten: [], klasinst: {} }; go('docent');
@@ -33,8 +33,8 @@ let fouten = 0; const ok = (v, t) => { if (!v) { fouten++; console.log('✗ ' + 
     await p.waitForTimeout(300);
     const t = await p.locator('#dossierKaart').innerText().catch(() => '');
     ok(vragen.includes('kerndoelkaart'), 'docentdashboard: vraagt de kerndoelenkaart op met de docentcode');
-    ok(/Kerndoelenkaart/.test(t) && /15 tot 19 van 24/.test(t) && /nog niet in Op Niveau/.test(t), 'docentdashboard: kaart met "15 tot 19 van 24" (klassen van 5) en grijze rij');
-    ok(/nog niet geteld \(Verkeer\)/.test(t) && /op minder dan 5 na allemaal/.test(t) && !/bijna allemaal|minder dan 5\b(?! na)/.test(t.replace(/Bij minder dan 5 leerlingen/g,'')) && /Geteld: Rekenen, Topo\. Topo: sets ooit geoefend\./.test(t) && /Kunst en cultuur: nog niet in Op Niveau/.test(t), 'docentdashboard: niet-getelde vakken als "nog niet geteld" (nooit 0), labels bij kleine aantallen, Geteld = vakken van de school');
+    ok(/Kerndoelenkaart/.test(t) && /15 tot 19 van 22/.test(t) && /nog niet in Op Niveau/.test(t), 'docentdashboard: kaart met "15 tot 19 van 22" (klassen van 5) en grijze rij');
+    ok(/nog niet geteld \(Verkeer\)/.test(t) && /20 tot 22 van 22/.test(t) && !/bijna allemaal|op minder dan 5 na|minder dan 5\b(?! na)/.test(t.replace(/Bij minder dan 5 leerlingen/g,'')) && /Geteld: Rekenen, Topo\. Topo: sets ooit geoefend\./.test(t) && /Kunst en cultuur: nog niet in Op Niveau/.test(t), 'docentdashboard: niet-getelde vakken als "nog niet geteld" (nooit 0), labels bij kleine aantallen, Geteld = vakken van de school');
     ok(/geen toets en geen oordeel/.test(t) && /Stb\. 2026, 198/.test(t), 'docentdashboard: uitleg en wetsbron in de kaart');
     ok(!/VO 11A/.test(t), 'docentdashboard: basisschoolgroep krijgt geen vo-kerndoel');
     ok(!err.length, 'docentdashboard: geen paginafouten ' + err.join(' | ')); await p.close() }
