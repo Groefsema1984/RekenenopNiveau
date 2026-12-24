@@ -1694,6 +1694,10 @@ export const STEM_ZINNEN_PER_UUR = 600;
 // STEM_ZINNEN_PER_UUR (Supabase, Edge Functions). Zonder secret gelden de gratis waarden hierboven.
 const stemGrens = cfg => +(cfg && cfg.stemPerDag) > 0 ? +cfg.stemPerDag : STEM_TEKENS_PER_DAG;
 const stemPerUur = cfg => +(cfg && cfg.stemPerUur) > 0 ? +cfg.stemPerUur : STEM_ZINNEN_PER_UUR;
+// Ruimte voor de kinderen (23-12-2026): het nachtelijke inlezen (tools/stem-inlezen.mjs, stuurt inlezen:true) stopt zodra er
+// minder dan de helft van de daggrens over is. De totale grens blijft gelijk; wie inlezen:true weglaat, valt gewoon onder
+// de gewone grens, dus het vlaggetje kan alleen minder ruimte geven, nooit meer.
+export const STEM_KIND_DEEL = 0.5;
 export const STEM_MAX_TEKENS = 300;
 export const STEMMEN = { nl: 'nl-NL-Chirp3-HD-Aoede', en: 'en-GB-Chirp3-HD-Aoede' };
 export function schoneZin(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim(); }
@@ -1726,7 +1730,8 @@ export function stemHandler(deps) {
     if ((await q('select 1 from prive.stem where sleutel = $1', [sleutel])).length) return { url: deps.stemUrl(pad) };
     await rem(q, 'stem:' + ip(req), stemPerUur(deps.cfg), 60);   // nieuwe zinnen per apparaat/netwerk per uur
     const r = await q("select coalesce(sum(tekens), 0)::int as n from prive.stem where gemaakt > now() - interval '1 day'");
-    if (r[0].n + t.length > stemGrens(deps.cfg)) throw new Fout('vol', 429);
+    const grens = d.inlezen === true ? Math.floor(stemGrens(deps.cfg) * (1 - STEM_KIND_DEEL)) : stemGrens(deps.cfg);
+    if (r[0].n + t.length > grens) throw new Fout('vol', 429);
     const mp3 = await deps.spreek({ t, taal, stem: STEMMEN[taal] });   // gewoon tempo; de app speelt rustiger af voor jonge kinderen
     await deps.bewaarStem(pad, mp3);
     await q('insert into prive.stem (sleutel, taal, tekens) values ($1, $2, $3) on conflict (sleutel) do nothing', [sleutel, taal, t.length]);

@@ -6,7 +6,7 @@
 // nieuwe zinnen gaan van de gewone daglimiet af (STEM_TEKENS_PER_DAG), dus het blijft binnen het gratis deel van Google.
 // Volgorde: groep 3 alle vakken, groep 4 alle vakken, Taal en Begrijpend Lezen, Engels, de rest (zie FASE_VAK). Stopt bij MAX_TEKENS nieuwe tekens
 // per nacht, of eerder als de server "vol" zegt. Er gaat alleen opgavetekst naar de server, niets over kinderen.
-//   node tools/stem-inlezen.mjs [--max 25000] [--droog] [--dump zinnen.json]
+//   node tools/stem-inlezen.mjs [--max 15000] [--droog] [--dump zinnen.json]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -112,7 +112,7 @@ async function quizZinnen() {
 }
 
 async function vraag(x) {
-  const r = await fetch(STEM, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', Origin: x.origin }, body: JSON.stringify({ t: x.z, taal: x.taal || 'nl' }) });
+  const r = await fetch(STEM, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', Origin: x.origin }, body: JSON.stringify({ t: x.z, taal: x.taal || 'nl', inlezen: true }) });
   let j = null; try { j = await r.json(); } catch (e) { }
   return j || { fout: 'http ' + r.status };
 }
