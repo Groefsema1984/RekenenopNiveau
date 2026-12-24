@@ -57,6 +57,13 @@ check('X5.traktatie',(v,it)=>{ const z=Math.ceil(v.k*v.p/v.z); return z*v.z<v.k*
 check('B05.gemiddelde',(v,it)=>it.antw<1||it.antw>10?'benodigd cijfer '+it.antw:Math.abs((v.w.reduce((a,b)=>a+b,0)+it.antw)/5-v.g)>1e-9?'gemiddelde klopt niet':null);
 check('G05.negatief',(v,it)=>it.antw!==(v.op==='kouder'?-v.a-v.b:v.b-v.a)?'temperatuur klopt niet':null);
 
+// data met een boodschap en strategiekeuze (n88): onafhankelijk narekenen
+check('B05.asnul',v=>(v.b-v.y0)!==2*(v.a-v.y0)?'staaf niet twee keer zo lang':v.y0<=0?'as begint bij 0':null);
+check('B06.periode',v=>{ let n=0; for(let t=0;t<=8;t++) if(v.y[t]<v.y[t+1]&&v.y[t+1]<v.y[t+2]&&v.y[t+2]<v.y[t+3]) n++; return n!==1?n+' stijgende perioden':null });
+check('B06.nietzien',v=>v.w.filter(x=>x===Math.max(...v.w)).length!==1?'geen unieke hoogste dag':v.w.length!==5?'niet vijf schooldagen':null);
+check('G04.aanpak',v=>v.t===3&&(v.k2%10===0||v.k2%25===0||v.k1%10===0||v.k1%100<10||v.k1%100>90)?'getallen te makkelijk voor op papier':null);
+check('G05.kanhet',(v,it)=>{ const s=Math.round(v.a/10)*10*Math.round(v.b/10)*10, u=v.a*v.b*v.f; return Math.abs(v.a*v.b/s-1)>0.35?'schatting wijkt te ver af':null });
+
 // ---------- kwaliteitssignalen (waarschuwing, geen fout) ----------
 // a) meerkeuze zonder echte denkfout: gemiddeld 1 of meer opgevulde afleiders zonder feedback
 const zwak=[]; for(const ld of LDS){ if(!ld.antw||!ld.fouten||ld.opties) continue; let fill=0,n=0; for(let s=1;s<=30;s++){ try{ const it=maakItem(ld.id,{seed:s*97+1,vorm:'mc',trede:3}); fill+=it.opties.filter(o=>!o.goed&&!o.fb).length; n++ }catch(e){} } if(n&&fill/n>=1) zwak.push(ld.id) }

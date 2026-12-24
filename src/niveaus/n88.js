@@ -10,15 +10,15 @@ const MND88 = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov'
 const KOPPEL88 = [['Klas A','Klas B','punten in de quiz'],['Team Rood','Team Blauw','doelpunten dit seizoen'],['Club Noord','Club Zuid','gelezen boeken'],['Kraam 1','Kraam 2','verkochte loten']];
 L({id:'B05.asnul',niv:5,dom:'B',sub:'grafieken',kd:['PO-18A'],naam:'Een grafiek die misleidt: de as begint niet bij 0',
   uitleg:'Kijk altijd waar de as begint. Begint hij niet bij 0, dan lijkt een klein verschil groot.',
-  gen(r){ const d=r.int(2,5), a=r.int(5,9)*10+r.int(0,5); return {a,d,b:a+d,y0:a-d,i:r.int(0,KOPPEL88.length-1)} },
+  gen(r){ const d=r.int(2,5), a=r.int(5,9)*10+r.int(0,5); return {a,d,b:a+d,y0:a-d,i:r.int(0,KOPPEL88.length-1),z:r.int(0,2)} },
   vraag:v=>{ const [x,y]=KOPPEL88[v.i]; return `De staaf van ${y} is twee keer zo lang als die van ${x}. Heeft ${y} twee keer zoveel?` },
   fig:v=>{ const [x,y,e]=KOPPEL88[v.i]; return FIG.staaf([x,y],[v.a,v.b],{ymin:v.y0,ymax:v.b+v.d,ys:v.d,yl:e}) },
-  opties:v=>{ const [x,y]=KOPPEL88[v.i]; return [[`Nee, ${y} heeft er maar ${v.d} meer`,true],['Ja, de staaf is twee keer zo lang',false,`De as begint bij ${v.y0}, niet bij 0. Lees de getallen af: ${v.a} en ${v.b}.`],[`Nee, ${x} heeft er meer`,false,`De staaf van ${y} is hoger. Lees de getallen af: ${v.a} en ${v.b}.`],['Dat kun je niet zien',false,`Je kunt het wel zien. Lees de getallen op de as af: ${v.a} en ${v.b}.`]] },
+  opties:v=>{ const [x,y]=KOPPEL88[v.i]; const goed=[`Nee, ${y} heeft er maar ${v.d} meer`,`Nee, het verschil is maar ${v.d}`,`Nee, ${y} heeft ${v.b} en ${x} heeft ${v.a}`][v.z||0]; return [[goed,true],['Ja, de staaf is twee keer zo lang',false,`De as begint bij ${v.y0}, niet bij 0. Lees de getallen af: ${v.a} en ${v.b}.`],[`Nee, ${x} heeft er meer`,false,`De staaf van ${y} is hoger. Lees de getallen af: ${v.a} en ${v.b}.`],['Dat kun je niet zien',false,`Je kunt het wel zien. Lees de getallen op de as af: ${v.a} en ${v.b}.`]] },
   anders:v=>`Zoek waar de as begint: bij ${v.y0}. Lees daarna van elke staaf het getal af. Wat is het verschil?`
 });
-const KOPTREND88 = [['De bieb','bezoekers'],['Het zwembad','zwemmers'],['De fietsenstalling','fietsen'],['De schoolkantine','verkochte broodjes']];
+const KOPTREND88 = [['De bieb','bezoekers'],['Het zwembad','zwemmers'],['De fietsenstalling','fietsen'],['Het buurthuis','bezoekers']];
 const VORM88 = ['stijgt','daalt','gelijk','piek'];
-const reeks88 = (vorm,r) => { const b=r.int(4,6)*10; return [0,1,2,3,4,5].map(i=> vorm==='stijgt'?b+i*8+r.int(0,2) : vorm==='daalt'?b+48-i*8-r.int(0,2) : vorm==='gelijk'?b+20+[0,2,-1,1,-2,0][i] : b+(i===3?44:[4,8,6,0,10,2][i])) };
+const reeks88 = (vorm,r) => { const b=r.int(4,6)*10, p=r.int(1,4); return [0,1,2,3,4,5].map(i=> vorm==='stijgt'?b+i*8+r.int(0,2) : vorm==='daalt'?b+48-i*8-r.int(0,2) : vorm==='gelijk'?b+20+r.int(-2,2) : b+(i===p?r.int(40,48):r.int(0,10))) };
 L({id:'B04.kopgrafiek',niv:4,dom:'B',sub:'grafieken',kd:['PO-18A'],naam:'Welke kop past bij deze grafiek?',
   uitleg:'Kijk naar de lijn van links naar rechts. Gaat hij omhoog, omlaag of blijft hij gelijk? Is er één hoge piek?',
   gen(r){ const vorm=r.pick(VORM88); return {vorm,i:r.int(0,KOPTREND88.length-1),y:reeks88(vorm,r)} },
@@ -37,12 +37,12 @@ L({id:'B06.nietzien',niv:6,dom:'B',sub:'grafieken',kd:['PO-18A'],naam:'Wat laat 
   uitleg:'Een grafiek laat alleen de getallen zien die erin staan. Waarom iets gebeurt of wie het deed, staat er niet in.',
   gen(r){ const w=[0,1,2,3,4].map(()=>r.int(2,9)*10); let mx; do{ for(let i=0;i<5;i++) w[i]=r.int(2,9)*10; mx=Math.max(...w) }while(w.filter(x=>x===mx).length>1); return {w,i:r.int(0,NIETZIEN88.length-1)} },
   fig:v=>FIG.staaf(['ma','di','wo','do','vr'],v.w,{ymin:0,ymax:100,ys:20,yl:NIETZIEN88[v.i][0]}),
-  vraag:v=>`De grafiek toont de ${NIETZIEN88[v.i][0]} per dag in één week. Wat kun je <b>niet</b> uit de grafiek halen?`,
+  vraag:v=>`De grafiek toont de ${NIETZIEN88[v.i][0]} van maandag tot en met vrijdag. Wat kun je <b>niet</b> uit de grafiek halen?`,
   opties:v=>{ const dag=['maandag','dinsdag','woensdag','donderdag','vrijdag'], top=dag[v.w.indexOf(Math.max(...v.w))];
     return [[NIETZIEN88[v.i][1].replace(/^Je ziet niet /,'').replace(/^./,c=>c.toUpperCase()).replace(/\.$/,''),true],
       [`Op welke dag het meest`,false,`Dat kun je wel zien: de hoogste staaf is ${top}.`],
       [`Hoeveel het er op dinsdag waren`,false,`Dat kun je wel aflezen: op dinsdag ${v.w[1]}.`],
-      [`Hoeveel het er de hele week samen waren`,false,`Dat kun je wel uitrekenen: tel de vijf staven op.`]] },
+      [`Hoeveel het er die vijf dagen samen waren`,false,`Dat kun je wel uitrekenen: tel de vijf staven op.`]] },
   anders:v=>'Bekijk elke keuze. Kun je het antwoord aflezen of uitrekenen met de getallen in de grafiek? Zo niet, dan laat de grafiek het niet zien.'
 });
 L({id:'B06.periode',niv:6,dom:'B',sub:'grafieken',kd:['PO-18A'],naam:'Een gekozen periode: welke maanden pakte de maker?',
@@ -62,19 +62,21 @@ const AANPAK88 = [
   v=>({vraag:`Je wilt precies weten hoeveel ${v.r1} ${v.op} ${v.r2} is. Welke aanpak is het snelst?`,goed:0}),
   v=>({vraag:`Je hebt € 20. Je koopt iets van ${eur(v.p[0])}, iets van ${eur(v.p[1])} en iets van ${eur(v.p[2])}. Je wilt alleen snel weten of € 20 genoeg is. Welke aanpak past het best?`,goed:3}),
   v=>({vraag:`Je wilt precies weten hoeveel ${v.g1} × ${v.g2} is. Een rekenmachine mag. Wat is het snelst en het zekerst?`,goed:2}),
-  v=>({vraag:`Je wilt precies weten hoeveel ${v.k1} × ${v.k2} is. Een rekenmachine mag niet. Welke aanpak kies je?`,goed:1})];
+  v=>({vraag:`Je wilt precies weten hoeveel ${v.k1} × ${v.k2} is. Een rekenmachine mag niet. Welke aanpak past het best?`,goed:1})];
+/* getallen die je echt op papier uitrekent: geen tiental, geen 25 of 50, niet net naast een honderdtal */
+function papier88(r){ let k1,k2; do{ k1=r.int(213,689); k2=r.int(23,67) }while(k2%5===0||k2%11===0||[0,1,9].includes(k1%10)||k1%100<12||k1%100>88); return {k1,k2} }
 const AANPAKNAAM88 = ['Uit je hoofd','Op papier','Rekenmachine','Schatten'];
-L({id:'G04.aanpak',niv:4,dom:'G',sub:'bewerkingen',kd:['PO-11A'],naam:'Welke aanpak kies je: uit je hoofd, op papier, rekenmachine of schatten?',
+L({id:'G04.aanpak',niv:4,dom:'G',sub:'bewerkingen',kd:['PO-15A'],naam:'Welke aanpak kies je: uit je hoofd, op papier, rekenmachine of schatten?',
   uitleg:'Makkelijke getallen reken je uit je hoofd. Moeilijke getallen op papier, of met de rekenmachine als dat mag. Wil je alleen weten of het ongeveer klopt? Dan schat je.',
   gen(r){ const [r1,op,r2]=r.pick([[25,'×',4],[300,'+',500],[1000,'−',1],[50,'×',6],[700,'−',200],[20,'×',30]]);
-    return {t:r.int(0,AANPAK88.length-1),r1,op,r2,p:[r.pick([3.95,4.95,5.10]),r.pick([4.10,5.95,6.20]),r.pick([2.85,3.90,4.15])],g1:r.int(3812,9876),g2:r.int(27,89),k1:r.int(213,689),k2:r.int(23,67)} },
+    return {t:r.int(0,AANPAK88.length-1),r1,op,r2,p:[r.pick([3.95,4.95,5.10]),r.pick([4.10,5.95,6.20]),r.pick([2.85,3.90,4.15])],g1:r.int(3812,9876),g2:r.int(27,89),...papier88(r)} },
   vraag:v=>AANPAK88[v.t](v).vraag,
   opties:v=>{ const g=AANPAK88[v.t](v).goed;
-    const reden={0:'Het zijn ronde getallen. Uit je hoofd gaat het snelst.',1:'Een rekenmachine mag niet en de getallen zijn te moeilijk voor uit je hoofd. Op papier dus.',2:'De getallen zijn groot en een rekenmachine mag. Dat is het snelst en het zekerst.',3:`Je hoeft het niet precies te weten. Rond af: € ${v.p.map(Math.round).join(' + € ')} = € ${v.p.map(Math.round).reduce((x,y)=>x+y,0)}. Dat is minder dan € 20.`}[g];
-    return AANPAKNAAM88.map((n,i)=>i===g?[n,true]:[n,false,reden]) },
+    const reden={0:'Dit kun je makkelijk uit je hoofd. Dat gaat het snelst.',1:'De rekenmachine mag niet. Uit je hoofd is te moeilijk. Dus op papier.',2:'De getallen zijn groot en een rekenmachine mag. Dat is het snelst en het zekerst.',3:`Je hoeft het niet precies te weten. Rond af: € ${v.p.map(Math.round).join(' + € ')} = € ${v.p.map(Math.round).reduce((x,y)=>x+y,0)}. Dat is minder dan € 20.`}[g];
+    return AANPAKNAAM88.map((n,i)=>i===g?[n,true]:[n,false,g===2&&i===1?'Op papier kan ook. Met de rekenmachine gaat het sneller en zekerder.':reden]) },
   anders:v=>'Stel twee vragen. Moet het precies? Zijn de getallen makkelijk? Mag de rekenmachine?'
 });
-L({id:'G05.kanhet',niv:5,dom:'G',sub:'bewerkingen',kd:['PO-11A'],naam:'Kan dat kloppen? Een uitkomst controleren met een schatting',
+L({id:'G05.kanhet',niv:5,dom:'G',sub:'bewerkingen',kd:['PO-15A'],naam:'Kan dat kloppen? Een uitkomst controleren met een schatting',verwar:['G05.klopthet'],
   uitleg:'Rond de getallen af en reken uit je hoofd. Ligt de uitkomst daar dicht bij? Dan kan hij kloppen.',
   gen(r){ let a,b; do{ a=r.int(2,9)*10+r.pick([-1,1,-2,2]); b=r.int(2,9)*10+r.pick([-1,1,2]) }while(a<11||b<11); return {a,b,f:r.pick([1,10,0.1])} },
   vraag:v=>`Tim rekent ${v.a} × ${v.b} uit. Hij krijgt ${nl(rondaf(v.a*v.b*v.f,1))}. Kan dat kloppen? Schat eerst.`,
