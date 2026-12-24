@@ -1084,7 +1084,9 @@ export const EXAMEN_MAX_APM = 400;   // sneller typt geen kind een heel examen l
 // staat.toezicht, dat alleen de server schrijft: het hoogste diploma (C > B > A) met 0 < apm <= EXAMEN_MAX_APM.
 export const TOEZICHT_SLEUTELS = ['Diploma in de klas', 'Diploma in de klas (apm)'];
 export function toezichtSamenvatting(sam, toezicht, app) {
-  const rest = {}; for (const [k, v] of Object.entries(sam || {})) if (!TOEZICHT_SLEUTELS.includes(k)) rest[k] = v;
+  // ook sleutels die erop lijken (hoofdletters, harde spatie, onzichtbare tekens) gaan weg (keuring 16)
+  const lijkt = k => String(k).normalize('NFKC').replace(/[\u200b-\u200d\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim().toLowerCase().startsWith('diploma in de klas');
+  const rest = {}; for (const [k, v] of Object.entries(sam || {})) if (!lijkt(k)) rest[k] = v;
   if (!EXAMEN_APPS.includes(app)) return rest;
   const tz = toezicht && typeof toezicht === 'object' && !Array.isArray(toezicht) ? toezicht : {};
   const kl = ['C', 'B', 'A'].find(k => tz[k] && typeof tz[k] === 'object' && Number.isFinite(+tz[k].apm) && +tz[k].apm > 0 && +tz[k].apm <= EXAMEN_MAX_APM);
