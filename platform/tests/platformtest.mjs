@@ -31,7 +31,14 @@ const GEGEVEN_GEVALLEN = [
   ['ikheetlisadevries', P('ikheetlisadevries')], ["Lisa's", P("Lisa's"), "Lisa's"], ['Dorpsstraat', P('Dorpsstraat')], ['Zwolle', P('Zwolle')], ['Zwolle', P('Zwolle'), '12'],
   ['gepest', P('gepest')], ['mishandeld', P('mishandeld'), 'handel'], ['zin 3: gepest', 'zin 3: ' + P('gepest')], ['06,12,34,56,78', P('06,12,34,56,78')],
   ['06 > 12 > 34 > 56 > 78', P('06 > 12 > 34 > 56 > 78')], ['06;12;34;56;78', P('06;12;34;56;78')], ['zin 3: 06,12,34,56,78', 'zin 3: ' + P('06,12,34,56,78')],
-  ['6,12,34,56,78', P('6,12,34,56,78')], ['06-12', '06-12']];
+  ['6,12,34,56,78', P('6,12,34,56,78')], ['06-12', '06-12'],
+  // GV4-01/04 (keuring 16, ronde 4): korte woorden in 'juist' tellen niet, kleinere marge, stoplijst; spelfouten blijven
+  ['Koen', P('Koen'), 'Grieken en Romeinen'], ['Elin', P('Elin'), 'Grieken en Romeinen'], ['Mila', P('Mila'), '82 min'], ['Mia', P('Mia'), '82 min'],
+  ['Nina', P('Nina'), '82 min'], ['Finn', P('Finn'), '82 min'], ['Daan', P('Daan'), 'Commissaris van de Koning'], ['Jan', P('Jan'), 'Commissaris van de Koning'],
+  ['Can', P('Can'), 'Commissaris van de Koning'], ['Lisa', P('Lisa'), 'Hij liest een boek'], ['Saar', P('Saar'), 'kaas'], ['Lisa', P('Lisa'), 'Lies'],
+  ['gepest', P('gepest'), 'gepast'], ['Gepest', P('Gepest'), 'gepakt'], ['misbruikt', P('misbruikt'), 'misbruik'], ['gepest', P('gepest'), 'gepest'],
+  ['scool', 'scool', 'school'], ['polietie', 'polietie', 'politie'], ['freind', 'freind', 'friend'], ['bycicle', 'bycicle', 'bicycle'],
+  ['gebeurd', 'gebeurd', 'gebeurt'], ['zin 2: loopt', 'zin 2: loopt', 'liep loopt']];
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };

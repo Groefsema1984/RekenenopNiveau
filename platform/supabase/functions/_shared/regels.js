@@ -330,7 +330,7 @@ export function schoonStaat(s) {
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
   return gegevenOveral(o, 0);
 }
-// Getypte tekst ('gegeven', 24-12, keuring 16 GV2/GV3 ronde 4): letterlijk dezelfde regels als in de app (adaptief.js).
+// Getypte tekst ('gegeven', 24-12, keuring 16 GV2/GV3/GV4 ronde 5): letterlijk dezelfde regels als in de app (adaptief.js).
 // Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de
 // staat) gaat daarom alleen een waarde die op één strikte witte lijst staat:
 //   een getal of som met hooguit 6 cijfers, eventueel met een gewone eenheid (geen datum); "zin N" of "stap N" (saboteur)
@@ -338,8 +338,9 @@ export function schoonStaat(s) {
 //   hooguit 8 cijfers en geen voorloopnul); ja, nee, waar, niet waar, goed, fout; het eigen oordeel bij v3
 //   ("Eigen aanpak: goed|bijna|nog niet");
 //   precies één woord (hooguit 20 letters, alleen letters, hooguit één koppelteken, geen hoofdletter midden in het woord),
-//   en dan alleen als het op het goede antwoord ('juist') lijkt: Levenshtein ≤ min(3, max(1, ⌊lengte/2⌋)) met het hele
-//   goede antwoord of een woord daaruit. Zonder 'juist' gaat een woord dus nooit door (een losse naam valt zo weg).
+//   en dan alleen als het op het goede antwoord ('juist') lijkt: op het hele goede antwoord of een woord daaruit van minstens
+//   3 letters, met een lengteverschil van hoogstens 1 (2 bij 8 letters of meer) en Levenshtein 0 (3 letters), ≤ 1 (4), ≤ 2 (5-7)
+//   of ≤ 3 (8+). Zonder 'juist' gaat een woord nooit door (een losse naam valt zo weg); een woord van de stoplijst nooit.
 // Al het andere wordt "[eigen antwoord, N tekens]". Een zin gaat er nooit door. De server (regels.js) en de database
 // (prive.gegeven_veilig) doen precies hetzelfde. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
 export const GEGEVEN_MAX = 40;
@@ -349,6 +350,7 @@ const GEGEVEN_WOORD = new RegExp('^' + GEGEVEN_DEEL + '(-' + GEGEVEN_DEEL + ')?$
 const GEGEVEN_TOKEN = '([A-Ha-h]|[1-9]\\d?|0)';
 const GEGEVEN_RIJTJE = new RegExp('^' + GEGEVEN_TOKEN + '(\\s*[,;→>–-]\\s*' + GEGEVEN_TOKEN + ')+$');
 const GEGEVEN_HOOG = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞ', GEGEVEN_KLEIN = 'abcdefghijklmnopqrstuvwxyzàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþ';
+const GEGEVEN_STOP = ['gepest', 'geslagen', 'mishandeld', 'misbruikt', 'geschopt', 'bedreigd'];
 export function gegevenLengte(t) { return [...String(t)].length; }
 export function gegevenPlek(t) { return '[eigen antwoord, ' + gegevenLengte(t) + ' tekens]'; }
 export function gegevenKlein(t) { return [...String(t)].map(c => { const i = GEGEVEN_HOOG.indexOf(c); return i < 0 ? c : GEGEVEN_KLEIN[i]; }).join(''); }
@@ -362,8 +364,9 @@ export function gegevenAfstand(a, b) {
 // Lijkt één woord op het goede antwoord (of op een woord daaruit)?
 export function gegevenLijkt(w, juist) {
   const j = gegevenKlein(gegevenJuist(juist).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); if (!j) return false;
-  const x = gegevenKlein(w), n = gegevenLengte(w), tol = Math.min(3, Math.max(1, Math.floor(n / 2)));
-  return [j].concat(j.split(/[^a-zß-öø-ÿĀ-ž-]+/)).some(c => c && Math.abs(gegevenLengte(c) - n) <= tol && gegevenAfstand(x, c) <= tol);
+  const x = gegevenKlein(w), n = gegevenLengte(w), tol = n <= 3 ? 0 : n <= 4 ? 1 : n <= 7 ? 2 : 3, lv = n >= 8 ? 2 : 1;
+  if (GEGEVEN_STOP.includes(x)) return false;
+  return [j].concat(j.split(/[^a-zß-öø-ÿĀ-ž-]+/)).some(c => gegevenLengte(c) >= 3 && Math.abs(gegevenLengte(c) - n) <= lv && gegevenAfstand(x, c) <= tol);
 }
 // De bewaarde vorm van een waarde op de witte lijst, of null als de waarde er niet op staat.
 export function gegevenOpLijst(t, juist) {

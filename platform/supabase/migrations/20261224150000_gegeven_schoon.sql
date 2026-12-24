@@ -4,7 +4,8 @@
 -- één letter A-F; een rijtje korte tekens ("A-2, B-1", "1 → 3 → 2"; hooguit 8 cijfers, geen voorloopnul); ja, nee, waar,
 -- niet waar, goed, fout; "Eigen aanpak: goed|bijna|nog niet"; en precies één woord (alleen letters, hooguit één koppelteken,
 -- geen hoofdletter midden in het woord, hooguit 20 letters) dat op het goede antwoord ('juist' naast 'gegeven') lijkt:
--- Levenshtein ≤ min(3, max(1, lengte/2)). Zonder 'juist' gaat een woord nooit door, dus een losse naam valt weg.
+-- het hele goede antwoord of een woord daaruit van minstens 3 letters, lengteverschil ≤ 1 (≤ 2 bij 8+ letters), Levenshtein
+-- 0 (3 letters), ≤ 1 (4), ≤ 2 (5-7) of ≤ 3 (8+). Zonder 'juist' nooit; een woord van de stoplijst nooit (GV4-01/04).
 -- Al het andere wordt "[eigen antwoord, N tekens]".
 -- Alleen maskeren, nooit verwijderen: goed/fout, leerdoel, tijd, scores en alle andere velden blijven zoals ze zijn.
 -- Bewust (GV3-06): oude keuzeteksten van meer dan één woord worden ook gemaskeerd; die oude diagnoses gaan verloren.
@@ -62,9 +63,12 @@ declare j text; x text; n int; tol int;
 begin
   j := btrim(regexp_replace(prive.gegeven_klein(regexp_replace(coalesce(juist, ''), '<[^>]+>', ' ', 'g')), '\s+', ' ', 'g'));
   if j = '' then return false; end if;
-  x := prive.gegeven_klein(w); n := char_length(w); tol := least(3, greatest(1, n / 2));
+  x := prive.gegeven_klein(w); n := char_length(w);
+  tol := case when n <= 3 then 0 when n <= 4 then 1 when n <= 7 then 2 else 3 end;
+  if x = any (array['gepest', 'geslagen', 'mishandeld', 'misbruikt', 'geschopt', 'bedreigd']) then return false; end if;
   return exists (select 1 from (select j as c union all select regexp_split_to_table(j, '[^a-zß-öø-ÿĀ-ž-]+')) s
-                 where s.c <> '' and abs(char_length(s.c) - n) <= tol and prive.gegeven_afstand(x, s.c) <= tol);
+                 where char_length(s.c) >= 3 and abs(char_length(s.c) - n) <= case when n >= 8 then 2 else 1 end
+                   and prive.gegeven_afstand(x, s.c) <= tol);
 end $$;
 
 create or replace function prive.gegeven_op_lijst(t text, juist text default null) returns text
