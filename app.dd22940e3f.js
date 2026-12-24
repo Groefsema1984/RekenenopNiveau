@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '73904d78fc';
+const BOUW = 'dd22940e3f';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -9193,7 +9193,7 @@ const KD_VAKNAAM={rekenen:'Rekenen',taal:'Taal',lezen:'Begrijpend Lezen',engels:
 // Kleine aantallen staan er nooit als getal: 'w' (1-4) = lege cel; [lo,hi] = vaste klasse (hi niet boven de groepsgrootte tonen).
 function kdCel(v,g){ if(g.klein) return '<td class="zacht">–</td>';
   if(v==='w') return '<td aria-label="minder dan 5"></td>';
-  if(Array.isArray(v)) return `<td><b>${+v[0]} tot ${Math.min(+v[1],+g.totaal)}</b> van ${+g.totaal}</td>`; // K5: vaste klassen [5,9], [10,14] …, nooit een exact getal
+  if(Array.isArray(v)){ const lo=+v[0], hi=Math.min(+v[1],+g.totaal); return `<td><b>${hi>lo?`${lo} tot ${hi}`:lo}</b> van ${+g.totaal}</td>` } // K5: vaste klassen [5,9], [10,14] …, nooit een exact getal
   return `<td>${+v>0?`<b>${+v}</b> van ${+g.totaal}`:'<span class="zacht">0</span>'}</td>` }
 function kdKaartHtml(k){
   if(!k||!k.kerndoelen||!Array.isArray(k.groepen)||!k.groepen.length) return '';
@@ -9210,13 +9210,14 @@ function kdKaartHtml(k){
     const st=wet.includes(l)?'wet sinds 1-8-2026':'conceptkerndoelen (SLO 2025), beoogd vanaf 1-8-2027';
     return `<tr class="kdlg"><th colspan="${gr.length+1}">${esc(lg[l])} <span class="klein zacht">${esc(st)}</span></th></tr>`+eigen.map(c=>{ const x=k.kerndoelen[c], code=c.replace(/^[A-Z]{2}-/,'').replace('-',' ');
       if(!x.ld) return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">nog niet in Op Niveau</span></td>${leeg('–')}</tr>`;
-      if(!telt(x)) return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">nog niet geteld (${esc(x.apps.map(a=>KD_VAKNAAM[a]||a).join(', '))})</span></td>${leeg('nog niet geteld')}</tr>`;
+      if(!telt(x)){ const pakket=Array.isArray(k.geteld)&&x.apps.some(a=>(k.apps||[]).includes(a)), w=pakket?'niet in uw pakket':'nog niet geteld';
+        return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">${w} (${esc(x.apps.map(a=>KD_VAKNAAM[a]||a).join(', '))})</span></td>${leeg(w)}</tr>` }
       return `<tr><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein zacht">${+(x.ldGeteld??x.ld)} ${+(x.ldGeteld??x.ld)===1?'leerdoel':'leerdoelen'} in Op Niveau</span></td>${gr.map(g=>kdCel(g.cel&&g.cel[c],g)).join('')}</tr>` }).join('') }).join('');
   const namen=geteld.map(a=>KD_VAKNAAM[a]||a);
   const niet=(k.nietIn||[]).filter(l=>lg[l]).map(l=>lg[l]);
   const topo=k.uitleg&&k.uitleg.topo&&geteld.includes('topo')?' '+esc(k.uitleg.topo):'';
   return `<div class="kaart tabelwrap kdkaart"><h3>Kerndoelenkaart</h3>
-    <p class="klein zacht">Per kerndoel: hoeveel leerlingen van de groep er sinds ${esc(String(k.sinds||'').split('-').reverse().map(x=>String(+x)).join('-'))} minstens één leerdoel van oefenden, in de vakken van Op Niveau samen. Opgeteld per groep, zonder namen. Bij minder dan 5 leerlingen laten we de cel leeg. Dit is een beeld van het oefenen in Op Niveau. Het is geen toets en geen oordeel over de groep.</p>
+    <p class="klein zacht">Per kerndoel: hoeveel leerlingen van de groep er sinds ${esc(String(k.sinds||'').split('-').reverse().map(x=>String(+x)).join('-'))} minstens één leerdoel van oefenden, in de vakken van Op Niveau samen. Opgeteld per groep, zonder namen. Bij minder dan 5 leerlingen laten we de cel leeg. Kleine aantallen tonen we als bereik, zodat niemand herkenbaar is. Dit is een beeld van het oefenen in Op Niveau. Het is geen toets en geen oordeel over de groep.</p>
     <table class="rtabel"><thead>${kop}</thead><tbody>${blok}${niet.length?`<tr class="zacht"><td colspan="${gr.length+1}">${esc(niet.join(' en '))}: nog niet in Op Niveau</td></tr>`:''}</tbody></table>
     <p class="klein zacht">Nederlands en rekenen en wiskunde: Besluit vernieuwde kerndoelen (Stb. 2026, 198), wet sinds 1-8-2026. Andere vakken: conceptkerndoelen (SLO 2025); de nummers volgen de AMvB. Geteld: ${esc(namen.join(', ')||'geen')}.${topo}${Array.isArray(k.geteld)?'':' Verkeer, Begrijpend Lezen en Typen tellen nog niet mee.'}</p></div>` }
 

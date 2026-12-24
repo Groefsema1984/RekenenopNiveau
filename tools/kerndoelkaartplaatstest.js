@@ -23,9 +23,9 @@ let fouten = 0; const ok = (v, t) => { if (!v) { fouten++; console.log('✗ ' + 
     await p.route('**/functions/v1/school**', r => { const d = JSON.parse(r.request().postData() || '{}'); vragen.push(d.actie);
       const j = d.actie === 'ik' ? { ok: true, school: { naam: 'Testschool' }, rol: 'docent', apps: ['rekenen'] }
         : d.actie === 'dossier' ? { ok: true, klassen: ['Groep 7A'], leerlingen: [] }
-        : d.actie === 'kerndoelkaart' ? { ok: true, sinds: '2026-08-01', min: 5, apps: ['rekenen'], leergebieden: { RW: 'Rekenen en wiskunde', MN: 'Mens en natuur', MM: 'Mens en maatschappij', KC: 'Kunst en cultuur' }, wet: ['RW'],
-            geteld: ['rekenen', 'topo'], nietIn: ['KC'], uitleg: { topo: 'Topo: sets ooit geoefend.' }, kerndoelen: { 'RW-PO-10A': { t: 'getallen', ld: 12, apps: ['rekenen'] }, 'MM-PO-28E': { t: 'verkeer', ld: 27, apps: ['verkeer'] }, 'RW-PO-12A': { t: 'meten', ld: 4, apps: ['rekenen'] }, 'RW-PO-13A': { t: 'meetkunde', ld: 4, apps: ['rekenen'] }, 'MN-PO-29A': { t: 'natuur', ld: 0 }, 'RW-VO-11A': { t: 'vo', ld: 3 } },
-            groepen: [{ naam: 'Groep 7A', groep: 'groep 7', totaal: 22, cel: { 'RW-PO-10A': [15, 19], 'RW-PO-12A': 'w', 'RW-PO-13A': [20, 24] } }] } : { ok: true };
+        : d.actie === 'kerndoelkaart' ? { ok: true, sinds: '2026-08-01', min: 5, apps: ['rekenen', 'burgerschap', 'topo'], leergebieden: { RW: 'Rekenen en wiskunde', MN: 'Mens en natuur', MM: 'Mens en maatschappij', KC: 'Kunst en cultuur', BU: 'Burgerschap' }, wet: ['RW'],
+            geteld: ['rekenen', 'topo'], nietIn: ['KC'], uitleg: { topo: 'Topo: sets ooit geoefend.' }, kerndoelen: { 'RW-PO-10A': { t: 'getallen', ld: 12, apps: ['rekenen'] }, 'MM-PO-28E': { t: 'verkeer', ld: 27, apps: ['verkeer'] }, 'RW-PO-12A': { t: 'meten', ld: 4, apps: ['rekenen'] }, 'RW-PO-13A': { t: 'meetkunde', ld: 4, apps: ['rekenen'] }, 'RW-PO-14A': { t: 'verbanden', ld: 2, apps: ['rekenen'] }, 'BU-PO-20A': { t: 'waarden', ld: 9, apps: ['burgerschap'] }, 'MN-PO-29A': { t: 'natuur', ld: 0 }, 'RW-VO-11A': { t: 'vo', ld: 3 } },
+            groepen: [{ naam: 'Groep 7A', groep: 'groep 7', totaal: 22, cel: { 'RW-PO-10A': [15, 19], 'RW-PO-12A': 'w', 'RW-PO-13A': [20, 24], 'RW-PO-14A': [22, 26] } }] } : { ok: true };
       r.fulfill({ contentType: 'application/json', body: JSON.stringify(j) }) });
     await p.goto(`http://127.0.0.1:${POORT}/index.html`); await p.waitForTimeout(700);
     await p.evaluate(async () => { DOC.srv = SCHOLENPLATFORM; DOC.code = 'TS-D-TEST'; DOC.klas = ''; DOC.data = { klassen: ['Groep 7A'], leerlingen: [], topfouten: [], klasinst: {} }; go('docent');
@@ -35,6 +35,7 @@ let fouten = 0; const ok = (v, t) => { if (!v) { fouten++; console.log('✗ ' + 
     ok(vragen.includes('kerndoelkaart'), 'docentdashboard: vraagt de kerndoelenkaart op met de docentcode');
     ok(/Kerndoelenkaart/.test(t) && /15 tot 19 van 22/.test(t) && /nog niet in Op Niveau/.test(t), 'docentdashboard: kaart met "15 tot 19 van 22" (klassen van 5) en grijze rij');
     ok(/nog niet geteld \(Verkeer\)/.test(t) && /20 tot 22 van 22/.test(t) && !/bijna allemaal|op minder dan 5 na|minder dan 5\b(?! na)/.test(t.replace(/Bij minder dan 5 leerlingen/g,'')) && /Geteld: Rekenen, Topo\. Topo: sets ooit geoefend\./.test(t) && /Kunst en cultuur: nog niet in Op Niveau/.test(t), 'docentdashboard: niet-getelde vakken als "nog niet geteld" (nooit 0), labels bij kleine aantallen, Geteld = vakken van de school');
+    ok(/niet in uw pakket \(Burgerschap\)/.test(t) && /als bereik, zodat niemand herkenbaar is/.test(t) && !/22 tot 22/.test(t) && /22 van 22/.test(t), 'docentdashboard: vak buiten het pakket heet "niet in uw pakket", uitleg bereik, geen "20 tot 20"');
     ok(/geen toets en geen oordeel/.test(t) && /Stb\. 2026, 198/.test(t), 'docentdashboard: uitleg en wetsbron in de kaart');
     ok(!/VO 11A/.test(t), 'docentdashboard: basisschoolgroep krijgt geen vo-kerndoel');
     ok(!err.length, 'docentdashboard: geen paginafouten ' + err.join(' | ')); await p.close() }
