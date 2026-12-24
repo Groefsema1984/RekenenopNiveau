@@ -177,18 +177,35 @@ function volgende(ctx){
 // groep 3-4: een nieuw leerdoel met een uitgewerkt voorbeeld (stappen) begint met 2 voorbeeldbeurten. Alleen voor een kind dat zelf op
 // niveau 1-2 zit (bij een ouder kind werken voorbeelden minder goed: expertise-reversal) en alleen als er echt een voorbeeld is.
 const jongVoorbeeld = id => !!(LD[id] && LD[id].niv <= 2 && LD[id].stappen && S && (S.niv || 1) <= 2);
+// ---------- Afwisselregel voor het hele oefenen (24-12) ----------
+// Nooit drie meerkeuzevragen achter elkaar. Elke getoonde oefenvraag telt mee (ook spiegel-, herhaal-, onderhoud-, succes- en
+// wachtrijvragen): vormGetoond() zet hem in SES.vormen. Na twee keer meerkeuze krijgt de volgende vraag eerst een andere vorm
+// van hetzelfde leerdoel (afgewisseld); kan dat leerdoel alleen meerkeuze, dan kiest volgendeItem een ander leerdoel.
+const oefenVormen = () => (typeof SES!=='undefined'&&SES&&SES.soort==='oefen')?(SES.vormen=SES.vormen||[]):null;
+const tweeKeerMc = () => { const h=oefenVormen(); return !!h&&h.length>=2&&h.slice(-2).every(v=>v==='mc') };
+function nietMcVormen(ld){ let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
+  if(typeof sjabloonFilter==='function'&&vs.length) vs=[...new Set(sjabloonFilter(ld,vs))];
+  if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee'].concat(TIKVORMEN).includes(v));
+  return vs }
+function andereVorm(it){
+  const ld=LD[it.ld]; if(!ld) return null; const vs=nietMcVormen(ld);
+  for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen
+    try{ const n=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm}); if(n.vorm!=='mc'){ if(it.leeropdracht) n.leeropdracht=it.leeropdracht; return it.lang?taalladder(n):n } }catch(e){} }
+  return null }
+function afgewisseld(it){ if(!it||it.vorm!=='mc'||!tweeKeerMc()) return it; return andereVorm(it)||it }
+// laatste redmiddel na twee keer meerkeuze: een leerdoel van dit niveau (of één lager) dat echt een andere vorm kan
+function nietMcItem(ctx,gehad){ const niv=ctx.niv||S.niv, recent=ctx.recent||[];
+  const kan=l=>{ const t=ldS(l.id).tr; return t===1||t===2||nietMcVormen(l).length>0 };
+  const kand=shuffle(LDS.filter(l=>l.niv<=niv&&l.niv>=niv-1&&(!ctx.dom||l.dom===ctx.dom)&&(!ctx.sub||l.sub===ctx.sub)&&!l.oefen&&!recent.slice(-2).includes(l.id)&&kan(l)));
+  for(const l of kand.slice(0,8)){ let x=null; try{ x=afgewisseld(itemVoor(l.id)) }catch(e){}
+    if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>(gehad||[]).includes(k))) return x }
+  return null }
+function vormGetoond(it){ const h=oefenVormen(); if(h&&it){ h.push(it.vorm); if(h.length>10) h.shift() } }
 function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?(jongVoorbeeld(id)?1:3):x.tr,bron:x.tr===0?'nieuw':'oefen'};
   let it=maakItem(id,opt);
   // alle niveaus (groep 3 t/m vwo 6): bij een nieuw leerdoel eerst een korte leeropdracht (uitleg met voorbeeld), één keer per leerdoel
   if(x.tr===0&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
-  const h=(typeof SES!=='undefined'&&SES&&SES.soort==='oefen')?(SES.vormen=SES.vormen||[]):null;
-  if(h&&it.vorm==='mc'&&h.length>=2&&h.slice(-2).every(v=>v==='mc')){
-    const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
-    if(typeof sjabloonFilter==='function'&&vs.length) vs=[...new Set(sjabloonFilter(ld,vs))];
-    if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee'].concat(TIKVORMEN).includes(v));
-    zoek: for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen (5 was soms te weinig)
-      try{ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break zoek } }catch(e){} } }
-  if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
+  it=afgewisseld(it);
   return it }
 
 // ---------- niveau omlaag ----------

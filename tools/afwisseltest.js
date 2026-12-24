@@ -13,12 +13,12 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const r=await p.evaluate(()=>{ const uit=[]; let meng=0;
     for(const niv of [...new Set(LDS.map(l=>l.niv))]){
       // alleen leerdoelen die naast meerkeuze nog een vorm hebben; de rest mag (en moet) meerkeuze blijven
-      const lds=LDS.filter(l=>l.niv===niv&&vormen(l).includes('mc')&&vormen(l).some(v=>v!=='mc'));
+      const lds=LDS.filter(l=>l.niv===niv&&vormen(l).includes('mc')&&nietMcVormen(l).length>0);   // na het sjabloonfilter echt een andere vorm
       if(!lds.length) continue; meng+=lds.length; S.niv=niv; SES={soort:'oefen',vormen:[]};
-      for(let i=0;i<150;i++){ const l=lds[i%lds.length]; S.ld[l.id]={n:20,b:60,tr:3,u:Date.now()}; uit.push(itemVoor(l.id).vorm) } uit.push('|') }
+      for(let i=0;i<150;i++){ const l=lds[i%lds.length]; S.ld[l.id]={n:20,b:60,tr:3,u:Date.now()}; const it=itemVoor(l.id); vormGetoond(it); uit.push(it.vorm) } uit.push('|') }
     // jonge leerling (tikfase): ook dan geen drie keer meerkeuze als er een tikvorm is
     const jong=LDS.filter(l=>l.niv<=2&&vormen(l).includes('mc')&&vormen(l).some(v=>['koppel','volgorde','tik','twee'].includes(v)));
-    const tik=[]; SES={soort:'oefen',vormen:[]}; for(let i=0;i<60&&jong.length;i++){ const l=jong[i%jong.length]; S.ld[l.id]={n:0,b:0,tr:3}; tik.push(itemVoor(l.id).vorm) }
+    const tik=[]; SES={soort:'oefen',vormen:[]}; for(let i=0;i<60&&jong.length;i++){ const l=jong[i%jong.length]; S.ld[l.id]={n:0,b:0,tr:3}; const it=itemVoor(l.id); vormGetoond(it); tik.push(it.vorm) }
     return {uit,meng,tik,jong:jong.length} });
   const s=r.uit.join(',');
   ok(r.meng>0,'leerdoelen met meer vormen: '+r.meng);
@@ -36,6 +36,27 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     for(const n of [...new Set(LDS.map(l=>l.niv))]){ startToets(n); const s=SES.items.map(x=>x.vorm).join(','); if(/mc,mc,mc/.test(s)) return 'toets '+n+': '+s }
     S=kopie; bewaar(false); go('home'); return uit });
   ok(reeks&&typeof reeks==='object','instaptoets en niveautoets: nooit drie keer meerkeuze, geen dubbele vraag '+JSON.stringify(reeks).slice(0,300));
+  // echte oefenronde (24-12): elke getoonde vraag telt, ook spiegel-, herhaal-, onderhoud- en succesvragen
+  const ronde=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const fout=[]; let totaal=0, spiegels=0, bronnen={};
+    const nivs=[...new Set(LDS.map(l=>l.niv))];
+    for(const niv of nivs) for(let r=0;r<4;r++){
+      S.niv=niv; S.max=Math.max(S.max||niv,niv); S.ld={}; S.fb={};
+      // wat voorgeschiedenis: beheerste leerdoelen (voor succes en onderhoud) en open fouten (voor herhaal)
+      LDS.filter(l=>l.niv<=niv).forEach((l,i)=>{ if(i%3===0) S.ld[l.id]={n:20,b:90,tr:3,u:Date.now()-20*864e5,l:Date.now()-20*864e5}; else if(i%3===1) S.ld[l.id]={n:6,b:50,tr:3,u:Date.now()} });
+      // uitleg vooraf (intro) overslaan: die is geen vraag
+      const intro=()=>{ try{ if(typeof INTRO_IT!=='undefined'&&INTRO_IT&&!(Q&&Q.klaar===false&&Q.it)){ const x=INTRO_IT; INTRO_IT=null; (typeof _toonItemIntro==='function'?_toonItemIntro:toonItem)(x) } }catch(e){} };
+      Q=null; startOefen({modus:'slim',n:30}); intro(); const v=[]; let stap=0;
+      while(SES&&SES.soort==='oefen'&&Q&&Q.it&&stap<80){ stap++; const it=Q.it; v.push(it.vorm); (window._bv=window._bv||[]).push(it.vorm+':'+it.bron+':'+it.ld+':'+(SES.vormen||[]).slice(-3).join('/')); bronnen[it.bron||'?']=(bronnen[it.bron||'?']||0)+1; if(it.bron==='spiegel') spiegels++;
+        if(it.vorm==='faded1'&&typeof voorbeeldVerder==='function'){ voorbeeldVerder(); intro(); if(Q.it===it) break; continue }
+        Q.klaar=true; const goed=Math.random()<.55, res={goed,zeker:Math.random()<.5,gegeven:'',juist:''};
+        try{ verwerk(it,res) }catch(e){} if(it.bron!=='spiegel'){ SES.res.push(goed); SES.recent.push(it.ld) }
+        toonFeedback(it,res);
+        if(document.querySelector('button[onclick="naarSpiegel()"]')) naarSpiegel(); else naVraag(); intro();
+        if(document.querySelector('#scherm .eind, .eindscherm')||!Q||Q.it===it) break }
+      totaal+=v.length; const s=v.join(','); if(/(^|,)mc,mc,mc(,|$)/.test(s)) fout.push('niveau '+niv+': '+window._bv.slice(-v.length).join(',').replace(/^.*?((?:[^,]*,){3}mc:[^,]*,mc:[^,]*,mc:[^,]*).*$/,'$1')) }
+    S=kopie; bewaar(false); go('home'); return {fout,totaal,spiegels,bronnen} });
+  ok(ronde.totaal>200,'echte oefenrondes gespeeld: '+ronde.totaal+' vragen, '+ronde.spiegels+' spiegelvragen, bronnen '+JSON.stringify(ronde.bronnen));
+  ok(!ronde.fout.length,'echte oefenronde (ook spiegel, herhaal, onderhoud, succes): nooit drie keer meerkeuze '+ronde.fout.slice(0,2).join(' | ').slice(0,400));
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
   await b.close();
   console.log(fouten?`\n${fouten} afwisseltest(s) mislukt`:'\nAfwisselregel werkt'); process.exit(fouten?1:0);
