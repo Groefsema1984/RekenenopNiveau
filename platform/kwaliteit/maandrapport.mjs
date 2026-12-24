@@ -11,8 +11,8 @@ import { dirname } from 'node:path';
 import { APPS } from '../supabase/functions/_shared/regels.js';
 import { ITEM, statsSql, meldSql, vraagSql, keuzeSql, beoordeelSjabloon, verwarrendeAfleiders } from '../supabase/functions/_shared/kwaliteit.js';
 
-const NAAM = { rekenen: 'Rekenen', taal: 'Taal', engels: 'Engels', geschiedenis: 'Geschiedenis', burgerschap: 'Burgerschap', natuur: 'Natuur & Techniek', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', woordjes: 'Woordjes' };
-const REPO = { rekenen: 'rekentrainer', taal: 'taalopniveua', engels: 'engelsopniveau', geschiedenis: 'geschiedenisopniveau', burgerschap: 'burgerschapopniveau', natuur: 'natuurentechniekopniveau', topo: 'topoopniveau', verkeer: 'verkeeropniveau', typen: 'typenopniveau', woordjes: 'woordjesopniveau' };
+const NAAM = { rekenen: 'Rekenen', taal: 'Taal', engels: 'Engels', geschiedenis: 'Geschiedenis', burgerschap: 'Burgerschap', natuur: 'Natuur & Techniek', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', woordjes: 'Woordjes', digitaal: 'Digitaal' };
+const REPO = { rekenen: 'rekentrainer', taal: 'taalopniveua', engels: 'engelsopniveau', geschiedenis: 'geschiedenisopniveau', burgerschap: 'burgerschapopniveau', natuur: 'natuurentechniekopniveau', topo: 'topoopniveau', verkeer: 'verkeeropniveau', typen: 'typenopniveau', woordjes: 'woordjesopniveau', digitaal: 'digitaalopniveau' };
 const REDEN = { r_antwoord: 'goede antwoord klopt niet', r_meer: 'meer goede antwoorden', r_onduidelijk: 'vraag onduidelijk', r_taal: 'taalfout', r_werkt: 'vraag werkt niet', r_anders: 'iets anders (Typen)' };
 const cel = s => String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
