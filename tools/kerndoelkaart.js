@@ -86,8 +86,14 @@ const LIVE = {
 async function haalLive() {
   const uit = [['rekenen', JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kerndoelen', 'koppeling.json'), 'utf8'))]];
   for (const [app, p] of Object.entries(LIVE)) {
-    const r = await fetch('https://raw.githubusercontent.com/Groefsema1984/' + p);
-    if (!r.ok) throw new Error('kan de koppeling van ' + app + ' niet ophalen (' + r.status + ')');
+    // GitHub raw geeft soms even 503: probeer het tot 5 keer, met steeds langer wachten
+    let r, fout;
+    for (let poging = 0; poging < 5; poging++) {
+      if (poging) await new Promise(ok => setTimeout(ok, 2000 * 2 ** (poging - 1)));
+      try { r = await fetch('https://raw.githubusercontent.com/Groefsema1984/' + p); if (r.ok) break; fout = r.status; }
+      catch (e) { r = null; fout = e.message; }
+    }
+    if (!r || !r.ok) throw new Error('kan de koppeling van ' + app + ' niet ophalen (' + fout + ')');
     uit.push([app, await r.json()]);
   }
   return uit;
