@@ -5,7 +5,7 @@
 #   MOLLIE_API_KEY (eerst test_…, bij lancering live_…), EMAIL_HASH_SLEUTEL (lange willekeurige tekst)
 #   GOOGLE_TTS_KEY (optioneel; voorleesstem Aoede via Google Cloud Text-to-Speech)
 #   ANTHROPIC_API_KEY (optioneel; nodig om in Woordjes op Niveau een foto van een woordenlijst te laten lezen)
-# Variabelen (tab Variables) zijn optioneel: SITE_URL, APP_REKENEN_URL, APP_TAAL_URL, APP_WOORDJES_URL, APP_ENGELS_URL, APP_GESCHIEDENIS_URL, APP_TOPO_URL, APP_VERKEER_URL, APP_TYPEN_URL, APP_NATUUR_URL, APP_BURGERSCHAP_URL, APP_LEZEN_URL, WOORDJES_MODEL, TOEGESTANE_ORIGINS
+# Variabelen (tab Variables) zijn optioneel: SITE_URL, APP_REKENEN_URL, APP_TAAL_URL, APP_WOORDJES_URL, APP_ENGELS_URL, APP_GESCHIEDENIS_URL, APP_TOPO_URL, APP_VERKEER_URL, APP_TYPEN_URL, APP_NATUUR_URL, APP_BURGERSCHAP_URL, APP_DIGITAAL_URL, APP_LEZEN_URL, WOORDJES_MODEL, TOEGESTANE_ORIGINS
 # hebben hieronder de eigen domeinen als standaard.
 name: Ouderomgeving live zetten
 on:
@@ -77,6 +77,7 @@ jobs:
           APP_TYPEN_URL: ${{ vars.APP_TYPEN_URL || 'https://typenopniveau.nl' }}
           APP_NATUUR_URL: ${{ vars.APP_NATUUR_URL || 'https://natuurentechniekopniveau.nl' }}
           APP_BURGERSCHAP_URL: ${{ vars.APP_BURGERSCHAP_URL || 'https://burgerschapopniveau.nl' }}
+          APP_DIGITAAL_URL: ${{ vars.APP_DIGITAAL_URL || '' }}   # leeg = Digitaal nog dicht; bij livegang de variabele zetten
           APP_LEZEN_URL: ${{ vars.APP_LEZEN_URL || 'https://op-niveau.nl/begrijpend-lezen/' }}
           TOEGESTANE_ORIGINS: ${{ vars.TOEGESTANE_ORIGINS || 'https://taalenrekenenopniveau.nl,https://www.taalenrekenenopniveau.nl,https://rekenenopniveau.nl,https://www.rekenenopniveau.nl,https://taal-op-niveau.nl,https://www.taal-op-niveau.nl,https://engelsopniveau.nl,https://www.engelsopniveau.nl,https://geschiedenisopniveau.nl,https://www.geschiedenisopniveau.nl,https://topoopniveau.nl,https://www.topoopniveau.nl,https://typenopniveau.nl,https://www.typenopniveau.nl,https://verkeeropniveau.nl,https://www.verkeeropniveau.nl,https://burgerschapopniveau.nl,https://www.burgerschapopniveau.nl,https://natuurentechniekopniveau.nl,https://www.natuurentechniekopniveau.nl,https://woordjesopniveau.nl,https://www.woordjesopniveau.nl,https://op-niveau.nl,https://www.op-niveau.nl,https://groefsema1984.github.io' }}
           STEM_TEKENS_PER_DAG: ${{ github.event.inputs.stem_per_dag }}
@@ -87,6 +88,8 @@ jobs:
           # stemgrens: leeg = laten staan, 0 = de gewone gratis grens uit de code (30000 tekens per 24 uur, 600 zinnen per uur); alleen tijdelijk ophogen voor versneld inlezen
           case "$STEM_TEKENS_PER_DAG$STEM_ZINNEN_PER_UUR" in *[!0-9]*) echo "::error::stemgrens moet een getal zijn"; exit 1;; esac
           # leeg = niet aanraken: een gewone uitrol zet een tijdelijk hogere grens dus niet per ongeluk terug
+          # Digitaal op Niveau: alleen meesturen als de variabele gezet is (leeg = vak nog dicht)
+          if [ -n "$APP_DIGITAAL_URL" ]; then paren+=("APP_DIGITAAL_URL=$APP_DIGITAAL_URL"); fi
           if [ -n "$STEM_TEKENS_PER_DAG" ]; then paren+=("STEM_TEKENS_PER_DAG=$STEM_TEKENS_PER_DAG"); fi
           if [ -n "$STEM_ZINNEN_PER_UUR" ]; then paren+=("STEM_ZINNEN_PER_UUR=$STEM_ZINNEN_PER_UUR"); fi
           # zonder Mollie-sleutel kan de rest al klaarstaan; betalen werkt pas als de sleutel er is

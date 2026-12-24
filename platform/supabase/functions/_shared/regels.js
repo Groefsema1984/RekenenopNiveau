@@ -173,7 +173,8 @@ export const DEMO_DAGEN = 30;              // democode voor scholen (promotiepak
 export const MAX_DEMO_APPARATEN = 500;     // zoveel keer koppelen per democode (een heel team op meerdere apparaten)
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
-export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen'];
+// Digitaal op Niveau (elfde vak, 23-12): klaargezet in het platform, nog niet zichtbaar; geen los pakket tot Sander de prijs kiest.
+export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen', 'digitaal'];
 export const VOORWAARDEN_VERSIE = '2026-12-11-cadeau';   // cadeau-abonnement erbij (Sander 11-12); Compleet of één vak (9-12)
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
