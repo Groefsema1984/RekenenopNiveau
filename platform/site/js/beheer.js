@@ -21,7 +21,7 @@ async function stap() {
   toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); maandcodes(); statistiek(); paboTellingen(); paboGroepen();
 }
 // scholen (functie school; de server eist ook hier tweestapsverificatie)
-const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap'];
+const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap', 'digitaal'];
 async function scholen() {
   let r; try { r = await functie('school?app=rekenen', { actie: 'scholen' }); } catch (e) { return melding('Scholen: ' + e.message, true); }
   $('#scholen').innerHTML = '<tr><th>School</th><th>Letters</th><th>Bestuur</th><th>Apps</th><th>Licentie tot</th><th>Wissen op</th><th>Groepen</th><th>Leerlingen</th></tr>' +

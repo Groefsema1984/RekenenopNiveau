@@ -19,12 +19,13 @@ export const PAKKETTEN = {
   natuur:  { naam: 'Natuur & Techniek op Niveau', apps: ['natuur'] },
   burgerschap: { naam: 'Burgerschap op Niveau', apps: ['burgerschap'] },
   lezen:   { naam: 'Begrijpend Lezen op Niveau', apps: ['lezen'] },
+  digitaal: { naam: 'Digitaal op Niveau', apps: ['digitaal'] },   // Sander 23-12: eigen vak, los en in Compleet
   // Compleet (Sander 3-12): Rekenen, Taal, Topo en Typen, alleen per jaar. Typen gaat sinds 4-12 meteen open (TYPEN_NA_DAGEN = 0).
   // Sander 7-12: Engels zit er ook in (zelfde prijs). Wie al Compleet heeft, krijgt Engels er vanzelf bij.
   // Sander 7-12: Begrijpend Lezen telt als vak in de staffel en in Compleet (prijs: zie STAFFEL).
   // Sander 9-12: aanmelden is nog maar twee keuzes, Compleet of één vak. Compleet = ALLE vakken, ook de vakken die nog komen
   // (de site en het portaal laten alleen de gelanceerde zien), per maand €7,95 of per jaar €49.
-  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen'] },
+  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen', 'digitaal'] },
 };
 // Prijzen per kind (Sander 4-12 16:33): 1 app €3,95/mnd of €29/jr, 2 apps €5,95 of €39, 3 apps €7,45 of €44, Compleet €49/jr.
 // Sander 7-12: 4 apps (met Engels) €8,95 per maand; zie STAFFEL. PRIJZEN geldt voor één app los (en combi).
@@ -41,6 +42,7 @@ export const PRIJZEN = {
   natuur:  { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   burgerschap: { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   lezen:   { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  digitaal: { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   compleet: { maand: '7.95', jaar: '49.00' },      // alle vakken (Sander 9-12: ook per maand)
 };
 // in het pakket Compleet gaat Typen zo veel dagen na het aanmelden open. Sander 4-12: meteen (0), net als de andere apps;
@@ -58,6 +60,7 @@ export const EXTRA = {
   natuur:  { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '3.95', jaar: '29.00' },
   burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '3.95', jaar: '29.00' },
   lezen:   { naam: 'Begrijpend Lezen op Niveau', app: 'lezen', maand: '3.95', jaar: '29.00' },
+  digitaal: { naam: 'Digitaal op Niveau', app: 'digitaal', maand: '3.95', jaar: '29.00' },
 };
 // Losse aankopen (eenmalig, geen abonnement): geldt voor alle kinderen van het account, zo veel maanden vanaf de betaling.
 // De ouder ziet af van de bedenktijd: de cursus start direct na het betalen (Sander, 3-12).
@@ -173,7 +176,8 @@ export const DEMO_DAGEN = 30;              // democode voor scholen (promotiepak
 export const MAX_DEMO_APPARATEN = 500;     // zoveel keer koppelen per democode (een heel team op meerdere apparaten)
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
-export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen'];
+// Digitaal op Niveau (elfde vak, 23-12): klaargezet in het platform, nog niet zichtbaar; geen los pakket tot Sander de prijs kiest.
+export const APPS = ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen', 'digitaal'];
 export const VOORWAARDEN_VERSIE = '2026-12-11-cadeau';   // cadeau-abonnement erbij (Sander 11-12); Compleet of één vak (9-12)
 export const MAX_STAAT_BYTES = 1_500_000;
 export const MAX_EVENTS = 300;
@@ -296,11 +300,38 @@ export function schoonVak(v) {
   }
   return o;
 }
+// Namen horen nooit op de server (anoniem door ontwerp), ook niet genest (23-12-2026). De app zet de naam zelf terug
+// uit wat het apparaat al weet. Overal weg: bijnaam/voornaam/achternaam/eigenNaam. 'naam'/'name' bovenaan en overal
+// onder diplomas/diploma (Typen staat.diplomas.A.naam); elders is 'naam' de naam van iets anders, zoals een woordenlijst.
+// Sleutels eerst gelijkgetrokken (NFKC, onzichtbare tekens en spaties weg, kleine letters), zodat varianten niet doorglippen.
+// Dieper dan STAAT_DIEPTE wordt weggegooid: de vangrail heeft geen gat onderin.
+export const NAAM_SLEUTEL = /^(eigennaam|bijnaam|voornaam|achternaam|roepnaam|kindnaam|leerlingnaam|nickname|firstname|lastname|fullname|displayname|username|childname|studentname)$/;
+export const STAAT_DIEPTE = 12;
+const ONZICHTBAAR = /[\s\u00ad\u180e\u200b-\u200f\u2028-\u202f\u205f-\u206f\ufeff_.-]/g;
+export const sleutelVorm = k => String(k).normalize('NFKC').replace(ONZICHTBAAR, '').toLowerCase();
+const DIPLOMA = new Set(['diplomas', 'diploma', 'user', 'kind', 'leerling', 'child', 'student']);   // hieronder is 'naam' altijd een persoonsnaam
+export function zonderNamen(v, diepte = 0, metNaam = true) {
+  if (!v || typeof v !== 'object') return v;
+  if (diepte > STAAT_DIEPTE) return undefined;
+  if (Array.isArray(v)) { const r = []; for (const x of v) { const y = zonderNamen(x, diepte + 1, metNaam && diepte > 0); if (y !== undefined) r.push(y); } return r; }
+  const o = {};
+  for (const [k, x] of Object.entries(v)) {
+    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+    const kv = sleutelVorm(k);
+    if (NAAM_SLEUTEL.test(kv) || (metNaam && (kv === 'naam' || kv === 'name'))) continue;
+    // onder diploma(s)/user/kind/leerling: overal 'naam' weg, op elke diepte
+    const y = zonderNamen(x, diepte + 1, DIPLOMA.has(kv) || (metNaam && diepte > 0));
+    if (y !== undefined) o[k] = y;
+  }
+  return o;
+}
 export function schoonStaat(s) {
-  const o = Object.assign({}, s);
+  const o = zonderNamen(Object.assign({}, s), 0, true);
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
   return o;
 }
+// Een event krijgt dezelfde vangrail (geen naam-sleutels, ook niet genest); vrije tekst zoals 'gegeven' blijft.
+export const schoonEvent = e => zonderNamen(e, 0, true);
 
 // ---------- ouderaccount zonder e-mailadres: inloggen met een accountcode ----------
 // De accountcode (16 tekens) is het enige wat de ouder nodig heeft. Supabase Auth krijgt een kunstmatig

@@ -138,6 +138,9 @@ export function maakDeps() {
       appNatuur: Deno.env.get('APP_NATUUR_URL') || 'https://natuurentechniekopniveau.nl',   // domein nog niet geregistreerd
       appBurgerschap: Deno.env.get('APP_BURGERSCHAP_URL') || 'https://burgerschapopniveau.nl',   // domein nog niet geregistreerd
       appLezen: Deno.env.get('APP_LEZEN_URL') || 'https://op-niveau.nl/begrijpend-lezen/',
+      // Digitaal op Niveau: leeg = nog dicht. koppelalles en vakkenbij slaan een vak zonder adres over, dus geen sleutels of
+      // apparaatplekken tot de livegang. Live zetten = variabele APP_DIGITAAL_URL op https://op-niveau.nl/digitaal/ zetten (geen eigen domein; origin is op-niveau.nl).
+      appDigitaal: Deno.env.get('APP_DIGITAAL_URL') || '',
       origins: env('TOEGESTANE_ORIGINS').split(',').map(s => s.trim()).filter(Boolean),
       emailSleutel: env('EMAIL_HASH_SLEUTEL'),
     },

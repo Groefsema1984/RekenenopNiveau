@@ -13,7 +13,7 @@
 // de leervoortgang per app en de gebeurtenissen (fouten, toetsen, signalen). Geen e-mail, geen geboortedatum.
 // Alle tabellen zijn dicht voor de API (RLS zonder policies); alleen deze functie komt erbij.
 import { Fout, veilig, leesJson, ip, rem, remVol, noteer } from './handlers.js';
-import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonVak } from './regels.js';
+import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonEvent, schoonVak } from './regels.js';
 
 export const SCHOOL = {
   MAX_PER_KLAS: 40,          // leerlingen per klas (codes in één keer)
@@ -222,7 +222,8 @@ async function syncLeerling(deps, app, d) {
     let terug = null;
     if (d.staat && typeof d.staat === 'object' && !Array.isArray(d.staat)) {
       const binnen = schoonStaat(d.staat);
-      const nieuw = oud ? mergeStaat(oud, binnen) : binnen;
+      // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
+      const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
       // een naam die de leerling zelf intypt blijft op het apparaat; groep beheert de school
       Object.assign(nieuw, { id: a.id, naam: '', klas: a.groep });
       const json = JSON.stringify(nieuw);
@@ -253,7 +254,7 @@ async function syncLeerling(deps, app, d) {
       if (!e || typeof e !== 'object' || typeof e.eid !== 'string' || e.eid.length > 64) continue;
       verwerkt.push(e.eid);
       if (!SOORTEN.has(e.t)) continue;   // bevestigen, niet bewaren
-      const t = JSON.stringify(e); if (t.length > MAX_EVENT_BYTES) continue;
+      const t = JSON.stringify(schoonEvent(e)); if (t.length > MAX_EVENT_BYTES) continue;
       await q('insert into public.leerling_events(leerling_id, app, eid, soort, data, tijd) values ($1,$2,$3,$4,$5, coalesce(to_timestamp($6::double precision / 1000), now())) on conflict do nothing',
         [a.id, app, e.eid, e.t, t, getal(e.tijd) && e.tijd > 1.6e12 && e.tijd < +deps.nu() + 864e5 ? e.tijd : null]);
     }
@@ -764,20 +765,32 @@ async function kwaliteitscodeVervangen(ctx, s, d) {
   await logS(ctx.q, s.id, null, 'kwaliteitscode_vernieuwd', { door: 'schoolleiding' });
   return { kwaliteitscode: code };
 }
+// De docentsignalen in de gedeelde weergave (Alle vakken). Verkeer heeft geen zekerknop: daar komt 'Terugval (open)' als eigen signaal.
+export const SIGNAAL_KOLOMMEN = { 'Vastgelopen': 'v', 'Zeker én fout (open)': 'z', 'Terugval (open)': 't', 'Herhalen te laat': 'h', 'Op examenniveau': 'e', 'Op examenniveau (0/1)': 'e' };
+export function signalenUit(sam) {
+  if (!sam || typeof sam !== 'object' || Array.isArray(sam)) return null;
+  const o = {};
+  for (const [k, kort] of Object.entries(SIGNAAL_KOLOMMEN)) { if (sam[k] === '' || sam[k] == null) continue; const n = getal(sam[k]); if (n !== null && o[kort] === undefined) o[kort] = Math.max(0, Math.min(999, Math.round(n))); }
+  return Object.keys(o).length ? o : null;
+}
+
 // Leerlingdossier voor de leerkracht: per leerling(nummer) alle vakken naast elkaar, uit de kleine samenvatting per vak.
 // Docentcode: alleen de eigen groep. Kwaliteitscode: alle groepen van de school. Geen namen (die staan niet op de server).
 async function dossierKlas(ctx, d) {
   const { school: sch, klassen } = await zichtbareKlassen(ctx, null);
   const gekozen = d.klas ? klassen.filter(k => k.naam === d.klas) : klassen;
   const ids = gekozen.map(k => k.id);
-  const rijen = ids.length ? await ctx.q(`select l.id, l.nummer, l.klas_id, v.app, v.vak, v.bijgewerkt
-      from public.leerlingen l left join public.leerling_voortgang v on v.leerling_id = l.id and v.vak is not null
+  const rijen = ids.length ? await ctx.q(`select l.id, l.nummer, l.klas_id, v.app, v.vak, v.samenvatting, v.bijgewerkt
+      from public.leerlingen l left join public.leerling_voortgang v on v.leerling_id = l.id and (v.vak is not null or v.samenvatting is not null)
       where l.klas_id = any($1::uuid[]) order by l.nummer`, [ids]) : [];
   const klasNaam = Object.fromEntries(klassen.map(k => [k.id, k.naam]));
   const per = new Map();
   for (const r of rijen) {
     if (!per.has(r.id)) per.set(r.id, { nummer: r.nummer, klas: klasNaam[r.klas_id], vakken: {} });
     if (r.app && r.vak) per.get(r.id).vakken[r.app] = Object.assign({}, r.vak, { t: +new Date(r.bijgewerkt) });
+    // docentsignalen uit de samenvatting van dat vak: alleen deze vaste getallen (zelfde kolomnamen in alle vakken)
+    const sig = signalenUit(r.samenvatting);
+    if (r.app && sig) (per.get(r.id).signalen = per.get(r.id).signalen || {})[r.app] = sig;
   }
   const s = (await ctx.q('select ijkmomenten from public.scholen where id = $1', [sch.id]))[0];
   const eigen = schoneIjkmomenten(s && s.ijkmomenten), ijk = eigen.length ? eigen : standaardIjkmomenten(+ctx.deps.nu());

@@ -82,6 +82,7 @@ jobs:
           node tools/steuntest.js
           node tools/pilotapptest.js
           node tools/demoklastest.js
+          node tools/signaaltest.js
           node tools/thematest.js
           node tools/kwaliteittest.js
           node tools/installtest.js
@@ -103,6 +104,7 @@ jobs:
           (cd platform/tests/pgjs && npm ci --no-audit --no-fund && node pgjstest.mjs)
           node platform/tests/schooltest.mjs
           node platform/tests/schoolcodetest.mjs
+          node platform/tests/signalentest.mjs
           node platform/tests/inrichttest.mjs
           node platform/tests/klaslijsttest.mjs
           node platform/tests/tellertest.mjs
