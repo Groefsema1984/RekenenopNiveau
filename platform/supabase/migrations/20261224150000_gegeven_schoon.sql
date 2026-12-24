@@ -176,7 +176,7 @@ revoke all on function prive.gegeven_json(jsonb, text) from anon, authenticated,
 revoke all on function prive.gegeven_schoon(jsonb, int) from anon, authenticated, public;
 revoke all on function prive.gegeven_wissen(boolean) from anon, authenticated, public;
 
-create table if not exists prive.eenmalig (naam text primary key, op timestamptz not null default now());
+create table if not exists prive.eenmalig (sleutel text primary key, op timestamptz not null default now());
 revoke all on table prive.eenmalig from anon, authenticated, public;
 
 -- De nachtelijke opruiming roept prive.namen_wissen() aan; die wist nu ook getypte tekst (opruimen zelf blijft ongewijzigd).
@@ -197,8 +197,8 @@ language sql security definer set search_path = '' as $$
     from (select id, prive.zonder_namen(data) n from public.leerling_events where data::text ~* '(naam|name)' or data::text ~ '[^\x01-\x7e]') s
    where t.id = s.id and t.data is distinct from s.n;
   -- GV3-07: de eerste nacht na de uitrol nog één keer alles, daarna alleen de laatste 2 dagen.
-  select prive.gegeven_wissen(not exists (select 1 from prive.eenmalig where naam = 'gegeven_na_uitrol'));
-  insert into prive.eenmalig (naam) values ('gegeven_na_uitrol') on conflict (naam) do nothing;
+  select prive.gegeven_wissen(not exists (select 1 from prive.eenmalig where sleutel = 'gegeven_na_uitrol'));
+  insert into prive.eenmalig (sleutel) values ('gegeven_na_uitrol') on conflict (sleutel) do nothing;
 $$;
 revoke all on function prive.namen_wissen() from anon, authenticated, public;
 
