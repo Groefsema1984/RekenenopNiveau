@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'badc0ef233';
+const BOUW = '9d2ab33722';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -316,7 +316,7 @@ const VER = 2;                            // versie van de opgeslagen staat (2 =
 // In de ontwikkelaarsmodus gaat er niets naar de server.
 (()=>{ try{ const m=location.search.match(/[?&]proef=(\d+)/); if(!m||!/^(raw\.githack\.com|127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
   localStorage.setItem('rekenkracht-dev','1'); sessionStorage.setItem('proef-groep',m[1]) }catch(e){} })();
-const DEV_VLAG='rekenkracht-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const DEV_VLAG='rekenkracht-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'rekenkracht-dev-staat' : 'rekenvel-v1';
 const OUTBOX = 'rekenvel-outbox';
 const IDLE_MS = 90*1000;

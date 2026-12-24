@@ -6,6 +6,8 @@ const NIEUW=['kleur','tiklijn','kies2','nietbij','vergelijk','cijfer'];
 (async()=>{
   const b=await chromium.launch(); const c=await b.newContext({viewport:{width:820,height:1000}});
   await c.route(/unsplash|script\.google|elevenlabs|supabase|googleapis/,r=>r.abort());
+  // ontwikkelaarsmodus zonder de echte code: alleen in deze test zet de vlag hem aan (de app zelf vraagt de master-code, zie apptest)
+  await c.route(/\/app\.[0-9a-f]+\.js/, async r=>{ const a=await r.fetch(), t=await a.text(); await r.fulfill({response:a, body:t.replace("return gsMaster()&&v!=='0'","return v==='1'")}) });
   await c.addInitScript(()=>{ localStorage.setItem('rekenkracht-dev','1'); try{ window.speechSynthesis&&(window.speechSynthesis.speak=()=>{}) }catch(e){} });
   const p=await c.newPage(); const jsFout=[]; p.on('pageerror',e=>jsFout.push(e.message));
   await p.goto('http://127.0.0.1:8765/index.html?school=geen'); await p.waitForTimeout(1000);
