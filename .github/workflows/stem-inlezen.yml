@@ -1,5 +1,5 @@
 # Stem Aoede 's nachts rustig inlezen (Sander 10-12, 14-12: tot het gratis maximum). Elke nacht om 3:30 (Nederlandse
-# wintertijd, na de herstelrondes van de vakken) neemt tools/stem-inlezen.mjs maximaal 25.000 tekens aan nieuwe zinnen op,
+# wintertijd, na de herstelrondes van de vakken) neemt tools/stem-inlezen.mjs maximaal 15.000 tekens (de helft van de daggrens; de andere helft is voor de kinderen) aan nieuwe zinnen op,
 # in Sanders volgorde: groep 3 alle vakken, groep 4, Taal, Engels, de rest. Dat gaat van de gewone
 # daglimiet van de stemfunctie af (30.000 per dag), dus overdag blijft er genoeg over en het blijft binnen het gratis deel
 # van Google. Wat al gedaan is, onthoudt de cache .stem-bekend.json tussen de nachten.
@@ -11,7 +11,7 @@ on:
     inputs:
       max:
         description: 'Maximaal aantal nieuwe tekens'
-        default: '25000'
+        default: '15000'
       parallel:
         description: 'Zinnen tegelijk (1 = gratis tempo; hoger alleen bij versneld inlezen)'
         default: '1'
@@ -52,7 +52,7 @@ jobs:
       - name: Inlezen
         env:
           STEM_GROEN: ${{ github.event.inputs.vakken || vars.STEM_GROEN || 'alle' }}
-        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '25000' }}" --max-quiz "${{ github.event.inputs.max_quiz || '3000' }}" --parallel "${{ github.event.inputs.parallel || '1' }}" --pauze "${{ github.event.inputs.pauze || '6500' }}"
+        run: node tools/stem-inlezen.mjs --max "${{ github.event.inputs.max || '15000' }}" --max-quiz "${{ github.event.inputs.max_quiz || '3000' }}" --parallel "${{ github.event.inputs.parallel || '1' }}" --pauze "${{ github.event.inputs.pauze || '6500' }}"
       - name: Bekende zinnen bewaren
         if: always()
         uses: actions/cache/save@v4

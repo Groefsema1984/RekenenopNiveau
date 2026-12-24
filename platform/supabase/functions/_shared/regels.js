@@ -297,11 +297,38 @@ export function schoonVak(v) {
   }
   return o;
 }
+// Namen horen nooit op de server (anoniem door ontwerp), ook niet genest (23-12-2026). De app zet de naam zelf terug
+// uit wat het apparaat al weet. Overal weg: bijnaam/voornaam/achternaam/eigenNaam. 'naam'/'name' bovenaan en overal
+// onder diplomas/diploma (Typen staat.diplomas.A.naam); elders is 'naam' de naam van iets anders, zoals een woordenlijst.
+// Sleutels eerst gelijkgetrokken (NFKC, onzichtbare tekens en spaties weg, kleine letters), zodat varianten niet doorglippen.
+// Dieper dan STAAT_DIEPTE wordt weggegooid: de vangrail heeft geen gat onderin.
+export const NAAM_SLEUTEL = /^(eigennaam|bijnaam|voornaam|achternaam|roepnaam|kindnaam|leerlingnaam|nickname|firstname|lastname|fullname|displayname|username|childname|studentname)$/;
+export const STAAT_DIEPTE = 12;
+const ONZICHTBAAR = /[\s\u00ad\u180e\u200b-\u200f\u2028-\u202f\u205f-\u206f\ufeff_.-]/g;
+export const sleutelVorm = k => String(k).normalize('NFKC').replace(ONZICHTBAAR, '').toLowerCase();
+const DIPLOMA = new Set(['diplomas', 'diploma', 'user', 'kind', 'leerling', 'child', 'student']);   // hieronder is 'naam' altijd een persoonsnaam
+export function zonderNamen(v, diepte = 0, metNaam = true) {
+  if (!v || typeof v !== 'object') return v;
+  if (diepte > STAAT_DIEPTE) return undefined;
+  if (Array.isArray(v)) { const r = []; for (const x of v) { const y = zonderNamen(x, diepte + 1, metNaam && diepte > 0); if (y !== undefined) r.push(y); } return r; }
+  const o = {};
+  for (const [k, x] of Object.entries(v)) {
+    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+    const kv = sleutelVorm(k);
+    if (NAAM_SLEUTEL.test(kv) || (metNaam && (kv === 'naam' || kv === 'name'))) continue;
+    // onder diploma(s)/user/kind/leerling: overal 'naam' weg, op elke diepte
+    const y = zonderNamen(x, diepte + 1, DIPLOMA.has(kv) || (metNaam && diepte > 0));
+    if (y !== undefined) o[k] = y;
+  }
+  return o;
+}
 export function schoonStaat(s) {
-  const o = Object.assign({}, s);
+  const o = zonderNamen(Object.assign({}, s), 0, true);
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
   return o;
 }
+// Een event krijgt dezelfde vangrail (geen naam-sleutels, ook niet genest); vrije tekst zoals 'gegeven' blijft.
+export const schoonEvent = e => zonderNamen(e, 0, true);
 
 // ---------- ouderaccount zonder e-mailadres: inloggen met een accountcode ----------
 // De accountcode (16 tekens) is het enige wat de ouder nodig heeft. Supabase Auth krijgt een kunstmatig
