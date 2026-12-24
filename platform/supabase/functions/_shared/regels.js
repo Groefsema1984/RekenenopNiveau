@@ -330,24 +330,43 @@ export function schoonStaat(s) {
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
   return gegevenOveral(o, 0);
 }
-// Getypte tekst ('gegeven', 24-12, keuring 16 GV2 ronde 3): letterlijk dezelfde regels als in de app (adaptief.js).
+// Getypte tekst ('gegeven', 24-12, keuring 16 GV2/GV3 ronde 4): letterlijk dezelfde regels als in de app (adaptief.js).
 // Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de
-// staat) gaat daarom alleen een waarde die op één strikte witte lijst staat. Er wordt alleen naar de waarde zelf gekeken,
-// niet naar de vorm van de vraag:
-//   een getal of som met hooguit 6 cijfers, eventueel met een gewone eenheid (geen datum); precies één woord van hooguit
-//   20 letters zonder cijfers of spaties; "zin N" (saboteur) met daarachter zo'n waarde; één letter A-F (keuze); een rijtje
-//   korte tekens (koppel, volgorde: "A-2, B-1", "1 → 3 → 2"); ja, nee, waar, niet waar, goed, fout; het eigen oordeel bij
-//   v3 ("Eigen aanpak: goed|bijna|nog niet").
-// Al het andere wordt "[eigen antwoord, N tekens]". Een zin gaat er dus nooit door. De server (regels.js) en de database
-// (prive.gegeven_schoon) doen precies hetzelfde. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+// staat) gaat daarom alleen een waarde die op één strikte witte lijst staat:
+//   een getal of som met hooguit 6 cijfers, eventueel met een gewone eenheid (geen datum); "zin N" of "stap N" (saboteur)
+//   met daarachter zo'n waarde; één letter A-F (keuze); een rijtje korte tekens (koppel, volgorde: "A-2, B-1", "1 → 3 → 2";
+//   hooguit 8 cijfers en geen voorloopnul); ja, nee, waar, niet waar, goed, fout; het eigen oordeel bij v3
+//   ("Eigen aanpak: goed|bijna|nog niet");
+//   precies één woord (hooguit 20 letters, alleen letters, hooguit één koppelteken, geen hoofdletter midden in het woord),
+//   en dan alleen als het op het goede antwoord ('juist') lijkt: Levenshtein ≤ min(3, max(1, ⌊lengte/2⌋)) met het hele
+//   goede antwoord of een woord daaruit. Zonder 'juist' gaat een woord dus nooit door (een losse naam valt zo weg).
+// Al het andere wordt "[eigen antwoord, N tekens]". Een zin gaat er nooit door. De server (regels.js) en de database
+// (prive.gegeven_veilig) doen precies hetzelfde. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
 export const GEGEVEN_MAX = 40;
 export const GEGEVEN_EENHEDEN = ['millimeter', 'centimeter', 'kilometer', 'milliliter', 'kilogram', 'seconden', 'procent', 'minuten', 'seconde', 'graden', 'meter', 'liter', 'gram', 'kilo', 'euro', 'cent', 'minuut', 'dagen', 'weken', 'jaar', 'keer', 'stuks', 'g/cm³', 'km/u', 'km/h', 'm/s', 'mm²', 'cm²', 'dm²', 'km²', 'mm³', 'cm³', 'dm³', 'kWh', 'ton', 'sec', 'min', 'uur', 'dag', '°C', 'm²', 'm³', 'mm', 'cm', 'dm', 'km', 'ha', 'ml', 'cl', 'dl', 'mg', 'kg', 'kW', 'kN', 'Pa', 'Hz', 'dB', 'm', 'l', 'g', 's', 'u', 'h', 'N', 'W', 'V', 'J', '€', '%'];
-const GEGEVEN_LETTER = "A-Za-zÀ-ÖØ-öø-ÿĀ-ž";
-const GEGEVEN_WOORD = new RegExp('^[' + GEGEVEN_LETTER + "][" + GEGEVEN_LETTER + "'’-]{0,19}$");
+const GEGEVEN_DEEL = "[A-Za-zÀ-ÖØ-öø-ÿĀ-ž][a-zß-öø-ÿĀ-ž]*";
+const GEGEVEN_WOORD = new RegExp('^' + GEGEVEN_DEEL + '(-' + GEGEVEN_DEEL + ')?$');
+const GEGEVEN_TOKEN = '([A-Ha-h]|[1-9]\\d?|0)';
+const GEGEVEN_RIJTJE = new RegExp('^' + GEGEVEN_TOKEN + '(\\s*[,;→>–-]\\s*' + GEGEVEN_TOKEN + ')+$');
+const GEGEVEN_HOOG = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞ', GEGEVEN_KLEIN = 'abcdefghijklmnopqrstuvwxyzàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþ';
 export function gegevenLengte(t) { return [...String(t)].length; }
 export function gegevenPlek(t) { return '[eigen antwoord, ' + gegevenLengte(t) + ' tekens]'; }
+export function gegevenKlein(t) { return [...String(t)].map(c => { const i = GEGEVEN_HOOG.indexOf(c); return i < 0 ? c : GEGEVEN_KLEIN[i]; }).join(''); }
+// 'juist' als tekst: een rijtje wordt met spaties aan elkaar gezet, een object telt niet.
+export function gegevenJuist(j) { return j == null ? '' : Array.isArray(j) ? j.map(x => x == null || typeof x === 'object' ? '' : String(x)).join(' ') : typeof j === 'object' ? '' : String(j); }
+export function gegevenAfstand(a, b) {
+  a = [...a]; b = [...b]; let v = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const w = [i]; for (let j = 1; j <= b.length; j++) w[j] = Math.min(v[j] + 1, w[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); v = w; }
+  return v[b.length];
+}
+// Lijkt één woord op het goede antwoord (of op een woord daaruit)?
+export function gegevenLijkt(w, juist) {
+  const j = gegevenKlein(gegevenJuist(juist).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); if (!j) return false;
+  const x = gegevenKlein(w), n = gegevenLengte(w), tol = Math.min(3, Math.max(1, Math.floor(n / 2)));
+  return [j].concat(j.split(/[^a-zß-öø-ÿĀ-ž-]+/)).some(c => c && Math.abs(gegevenLengte(c) - n) <= tol && gegevenAfstand(x, c) <= tol);
+}
 // De bewaarde vorm van een waarde op de witte lijst, of null als de waarde er niet op staat.
-export function gegevenOpLijst(t) {
+export function gegevenOpLijst(t, juist) {
   if (/\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}/.test(t)) return null;   // een datum (1-1-2015, 3.3.15) nooit
   if (/^[A-Fa-f]$/.test(t)) return t.toUpperCase();
   if (/^(ja|nee|waar|niet waar|goed|fout)$/i.test(t)) return t.toLowerCase();
@@ -359,27 +378,27 @@ export function gegevenOpLijst(t) {
   }
   k = k.trim(); const cijfers = (k.match(/\d/g) || []).length;
   if (k && /^[-+]?[\d\s.,:/%€()=x×·-]+$/.test(k) && cijfers >= 1 && cijfers <= 6) return (k + e).slice(0, GEGEVEN_MAX);
-  if (/^([A-Ha-h]|\d{1,2})(\s*[,;→>–-]\s*([A-Ha-h]|\d{1,2}))+$/.test(t)) return t.slice(0, GEGEVEN_MAX);
-  if (GEGEVEN_WOORD.test(t)) return t;
+  if (GEGEVEN_RIJTJE.test(t) && (t.match(/\d/g) || []).length <= 8) return t.slice(0, GEGEVEN_MAX);   // geen telefoonnummer als rijtje
+  if (gegevenLengte(t) <= 20 && GEGEVEN_WOORD.test(t) && gegevenLijkt(t, juist)) return t;
   return null;
 }
-export function gegevenSchoon(v) {
+export function gegevenSchoon(v, juist) {
   if (v == null || typeof v === 'number' || typeof v === 'boolean') return v;
-  if (Array.isArray(v)) return v.every(x => typeof x === 'number' || (typeof x === 'string' && /^([A-Ha-h]|\d{1,2})$/.test(x))) ? v : gegevenPlek(v.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(', '));
+  if (Array.isArray(v)) return v.every(x => typeof x === 'number' || (typeof x === 'string' && /^([A-Ha-h]|[1-9]\d?|0)$/.test(x))) ? v : gegevenPlek(v.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(', '));
   if (typeof v === 'object') return '[eigen antwoord]';
   const g = String(v).replace(/\s+/g, ' ').trim(); if (!g) return '';
-  if (/^(zin \d{1,2}: )?(\[eigen antwoord(, \d+ tekens)?\]|\[weggelaten\])$/.test(g) || g === '(niet gemaakt)') return g;   // al schoon
-  const z = /^zin (\d{1,2}):? ?(.*)$/.exec(g);
-  if (z) { const r = z[2].trim(); if (!r) return 'zin ' + z[1]; const w = gegevenOpLijst(r); return 'zin ' + z[1] + ': ' + (w === null ? gegevenPlek(r) : w); }
-  const w = gegevenOpLijst(g); return w === null ? gegevenPlek(g) : w;
+  if (/^((zin|stap) \d{1,2}: )?(\[eigen antwoord(, \d+ tekens)?\]|\[weggelaten\])$/.test(g) || g === '(niet gemaakt)') return g;   // al schoon
+  const z = /^(zin|stap) (\d{1,2}):? ?(.*)$/.exec(g);
+  if (z) { const r = z[3].trim(), kop = z[1] + ' ' + z[2]; if (!r) return kop; const w = gegevenOpLijst(r, juist); return kop + ': ' + (w === null ? gegevenPlek(r) : w); }
+  const w = gegevenOpLijst(g, juist); return w === null ? gegevenPlek(g) : w;
 }
-// Oude naam, voor bestaande aanroepen: vorm en juist doen er niet meer toe.
-export const gegevenVeiligServer = v => gegevenSchoon(v);
+// Oude naam, voor bestaande aanroepen.
+export const gegevenVeiligServer = (v, juist) => gegevenSchoon(v, juist);
 function gegevenOveral(o, diep) {
   if (!o || typeof o !== 'object') return o;
   if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) if (o[i] && typeof o[i] === 'object') { if (diep > 12) o[i] = null; else gegevenOveral(o[i], diep + 1); } return o; }
   for (const k of Object.keys(o)) {
-    if (k === 'gegeven') o[k] = gegevenSchoon(o[k]);
+    if (k === 'gegeven') o[k] = gegevenSchoon(o[k], o.juist);
     else if (o[k] && typeof o[k] === 'object') { if (diep > 12) delete o[k]; else gegevenOveral(o[k], diep + 1); }
   }
   return o;
