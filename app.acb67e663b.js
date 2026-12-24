@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '77c662fff7';
+const BOUW = 'acb67e663b';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -9214,10 +9214,12 @@ function kdKaartHtml(k){
       if(!telt(x)) return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">nog niet geteld (${esc(x.apps.map(a=>KD_VAKNAAM[a]||a).join(', '))})</span></td>${leeg('nog niet geteld')}</tr>`;
       return `<tr><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein zacht">${+(x.ldGeteld??x.ld)} ${+(x.ldGeteld??x.ld)===1?'leerdoel':'leerdoelen'} in Op Niveau</span></td>${gr.map(g=>kdCel(g.cel&&g.cel[c],g)).join('')}</tr>` }).join('') }).join('');
   const namen=geteld.map(a=>KD_VAKNAAM[a]||a);
+  const niet=(k.nietIn||[]).filter(l=>lg[l]).map(l=>lg[l]);
+  const topo=k.uitleg&&k.uitleg.topo&&geteld.includes('topo')?' '+esc(k.uitleg.topo):'';
   return `<div class="kaart tabelwrap kdkaart"><h3>Kerndoelenkaart</h3>
     <p class="klein zacht">Per kerndoel: hoeveel leerlingen van de groep er sinds ${esc(String(k.sinds||'').split('-').reverse().map(x=>String(+x)).join('-'))} minstens één leerdoel van oefenden, in de vakken van Op Niveau samen. Opgeteld per groep, zonder namen. Bij minder dan 5 leerlingen laten we de cel leeg. Dit is een beeld van het oefenen in Op Niveau. Het is geen toets en geen oordeel over de groep.</p>
-    <table class="rtabel"><thead>${kop}</thead><tbody>${blok}</tbody></table>
-    <p class="klein zacht">Nederlands en rekenen en wiskunde: Besluit vernieuwde kerndoelen (Stb. 2026, 198), wet sinds 1-8-2026. Andere vakken: conceptkerndoelen (SLO 2025); de nummers volgen de AMvB. Geteld: ${esc(namen.join(', ')||'geen')}.${Array.isArray(k.geteld)?'':' Verkeer, Begrijpend Lezen en Typen tellen nog niet mee.'}</p></div>` }
+    <table class="rtabel"><thead>${kop}</thead><tbody>${blok}${niet.length?`<tr class="zacht"><td colspan="${gr.length+1}">${esc(niet.join(' en '))}: nog niet in Op Niveau</td></tr>`:''}</tbody></table>
+    <p class="klein zacht">Nederlands en rekenen en wiskunde: Besluit vernieuwde kerndoelen (Stb. 2026, 198), wet sinds 1-8-2026. Andere vakken: conceptkerndoelen (SLO 2025); de nummers volgen de AMvB. Geteld: ${esc(namen.join(', ')||'geen')}.${topo}${Array.isArray(k.geteld)?'':' Verkeer, Begrijpend Lezen en Typen tellen nog niet mee.'}</p></div>` }
 
 // ---------- rapporten: weekrapport voor de leerkracht, vierwekenrapport en ijkmomenten voor de schoolleiding ----------
 // Gebouwd op het leerlingdossier (DOC.dossier) met de wekelijkse momentopnamen van de server (l.hist[maandag][vak] = [niveau, %, oefendagen]).
