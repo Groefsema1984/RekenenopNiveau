@@ -303,7 +303,7 @@ function volgendeItem(){
   if(SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(it)); if(SES.tw.length>20) SES.tw.shift() }   // tweelingvragen: onthoud wat net geweest is
   toonItem(it);
 }
-function toonItem(it){ if(SES&&SES.soort==='oefen'){ it=afgewisseld(it); vormGetoond(it) } Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
+function toonItem(it){ if(SES&&SES.soort==='oefen') vormGetoond(it);   /* wisselen gebeurt in volgendeItem en bij de spiegel; een vraag die hier expliciet komt (dev, na de toets) blijft zoals hij is */ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;

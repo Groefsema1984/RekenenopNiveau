@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'a3a89c5f85';
+const BOUW = 'd6970027fa';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -427,6 +427,7 @@ function laad(){
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
   if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY+'-reserve') }catch(e){} }
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
+  if(S&&!S.gv){ try{ gegevenOpschonen(S); bewaar(false) }catch(e){} }   // getypte tekst van vóór 24-12 (privacy)
 }
 function bewaar(sync=true){
   if(!S) return; S.upd=Date.now();
@@ -1281,22 +1282,34 @@ function aandachtspunten(n,d,max=3){
 }
 
 // ---------- verwerken van een antwoord ----------
-// ---------- Getypte tekst naar de server (24-12, privacy) ----------
-// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding en de foutenbank in de staat)
-// gaat daarom alleen: een keuze uit onze eigen lijst, een getal (hooguit 6 cijfers), een bekende denkfout of één woord.
-// Anders alleen hoe lang het antwoord was. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+// ---------- Getypte tekst naar de server (24-12, privacy; keuring 16 GV-01 t/m GV-09) ----------
+// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de staat)
+// gaat daarom alleen: een keuze uit onze eigen lijst, een kaal getal (hooguit 6 cijfers, eventueel met een eenheid uit de lijst
+// van de vraag) of tekst die bijna gelijk is aan het goede antwoord (een spelfout). Bij de saboteur blijft "zin N: " staan en
+// volgt het getypte deel dezelfde regel. Al het andere wordt "[eigen antwoord, N tekens]". Een bekende denkfout (res.mis) geeft
+// geen vrijbrief meer. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+// De server (regels.js, gegevenVeiligServer) en de database (prive.gegeven_veilig) houden dezelfde regel aan.
 const GEGEVEN_MAX = 40;
 function woordAfstand(a,b){ if(Math.abs(a.length-b.length)>3) return 99; let v=Array.from({length:b.length+1},(_,j)=>j);
   for(let i=1;i<=a.length;i++){ let p=v[0]; v[0]=i; for(let j=1;j<=b.length;j++){ const t=v[j]; v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return v[b.length] }
 function gegevenVeilig(it,res){ const g=String(res&&res.gegeven!=null?res.gegeven:'').replace(/\s+/g,' ').trim(); if(!g) return '';
-  if(it&&it.vorm==='v3') return g.split(' · ')[0].slice(0,GEGEVEN_MAX);   // alleen het eigen oordeel (goed, bijna, nog niet), niet de getypte aanpak
+  if(/^\[eigen antwoord(, \d+ tekens)?\]$/.test(g)) return g;   // al eerder schoongemaakt
+  const anders=t=>'[eigen antwoord, '+t.length+' tekens]';
+  if(it&&it.vorm==='v3'){ const o=g.split(' · ')[0]; return /^Eigen aanpak: (goed|bijna|nog niet)$/.test(o)?o:anders(g) }   // alleen het eigen oordeel, niet de getypte aanpak
   const kaalT=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
   if(it&&Array.isArray(it.opties)&&it.opties.some(o=>kaalT(o.t)===kaalT(g))) return g.slice(0,GEGEVEN_MAX);   // een keuze uit onze eigen lijst
-  if(/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(g)&&(g.match(/\d/g)||[]).length<=6) return g.slice(0,GEGEVEN_MAX);   // een getal of som
-  if(res&&res.mis) return g.slice(0,GEGEVEN_MAX);   // een bekende denkfout
-  const juist=String((res&&res.juist!=null&&res.juist!=='')?res.juist:(it&&it.antw!=null&&typeof it.antw!=='object'?it.antw:'')).trim().toLowerCase();
-  if(/^[\p{L}'’-]{1,20}$/u.test(g)&&juist&&woordAfstand(g.toLowerCase(),juist)<=Math.min(3,Math.max(1,Math.floor(juist.length/2)))) return g;   // één woord dat op het goede antwoord lijkt (spelfout), geen los ander woord zoals een naam
-  return '[eigen antwoord, '+g.length+' tekens]' }
+  let pre='', t=g; const zm=/^(zin \d{1,2}: ?)(.*)$/.exec(g); if(zm){ pre=zm[1]; t=zm[2].trim() }   // saboteur: "zin N: " is van ons
+  let eenh=''; if(it&&Array.isArray(it.eenheden)){ const u=it.eenheden.map(String).find(u=>u&&t.endsWith(' '+u)); if(u){ eenh=' '+u; t=t.slice(0,-eenh.length).trim() } }
+  if(t&&/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(t)&&(t.match(/\d/g)||[]).length<=6) return (pre+t+eenh).slice(0,GEGEVEN_MAX);   // een kaal getal of som
+  const juist=kaalT((res&&res.juist!=null&&res.juist!=='')?res.juist:(it&&it.antw!=null&&typeof it.antw!=='object'?it.antw:''));
+  if(t&&t.length<=60&&juist&&woordAfstand(t.toLowerCase(),juist)<=Math.min(3,Math.max(1,Math.floor(juist.length/2)))) return (pre+t).slice(0,GEGEVEN_MAX);   // bijna het goede antwoord: een spelfout
+  return pre+anders(t) }
+// Oude foutenbank en wachtrij op dit apparaat: één keer opnieuw door dezelfde regel (zonder de vraag erbij: alleen getal of spelfout).
+function gegevenOpschonen(st){ if(!st||typeof st!=='object') return st;
+  const schoon=o=>{ if(o&&typeof o==='object'&&o.gegeven!=null&&o.gegeven!=='') o.gegeven=gegevenVeilig({vorm:o.vorm},{gegeven:o.gegeven,juist:o.juist}) };
+  if(st.fb&&typeof st.fb==='object') for(const k of Object.keys(st.fb)) schoon(st.fb[k]);
+  try{ if(typeof outbox==='function'){ const l=outbox(); if(Array.isArray(l)&&l.some(e=>e&&e.gegeven)){ l.forEach(schoon); zetOutbox(l) } } }catch(e){}
+  st.gv=1; return st }
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
@@ -6858,7 +6871,7 @@ function volgendeItem(){
   if(SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(it)); if(SES.tw.length>20) SES.tw.shift() }   // tweelingvragen: onthoud wat net geweest is
   toonItem(it);
 }
-function toonItem(it){ if(SES&&SES.soort==='oefen'){ it=afgewisseld(it); vormGetoond(it) } Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
+function toonItem(it){ if(SES&&SES.soort==='oefen') vormGetoond(it);   /* wisselen gebeurt in volgendeItem en bij de spiegel; een vraag die hier expliciet komt (dev, na de toets) blijft zoals hij is */ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;
@@ -9902,7 +9915,7 @@ SCHERMEN.contact = function(){
     <form id="contactForm" onsubmit="contactVerstuur(event)" novalidate>
      <label class="label" for="cRol">Ik ben</label>
      <select id="cRol">${opt('','Kies…')}${opt('ouder','Ouder of verzorger')}${opt('leerkracht','Leerkracht of docent')}${opt('schoolleiding','Schoolleiding of bestuur')}${opt('leerling','Leerling')}${opt('anders','Iets anders')}</select>
-     <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="${S&&S.naam?esc(S.naam):''}">
+     <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="">
      ${DATA_ENDPOINT_URL?`<label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">`:''}
      <label class="label" for="cOnderwerp">Onderwerp</label><input type="text" id="cOnderwerp" maxlength="120">
      <label class="label" for="cBericht">Bericht</label><textarea id="cBericht" rows="6" maxlength="3000"></textarea>

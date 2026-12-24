@@ -330,23 +330,50 @@ export function schoonStaat(s) {
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
   return gegevenOveral(o, 0);
 }
-// Getypte tekst ('gegeven', 24-12): de app stuurt al alleen keuzes, getallen, bekende denkfouten of één woord
-// (gegevenVeilig in adaptief.js). Als tweede vangrail kapt de server elk 'gegeven' af op 40 tekens en
-// vervangt hij e-mailadressen, webadressen en lange cijferreeksen (telefoonnummers) door [weggelaten], ook genest.
+// Getypte tekst ('gegeven', 24-12, keuring 16 GV-07): dezelfde witte lijst als de app (gegevenVeilig in adaptief.js).
+// Bij een keuzevorm (mc, koppel, volgorde, tik, twee) is 'gegeven' de tekst van onze eigen keuze: die blijft, kort en zonder
+// contactgegevens. Bij elke andere vorm (open, saboteur, v3, invullen, onbekend) blijft alleen over: een kaal getal (hooguit
+// 6 cijfers, eventueel met een gewone eenheid), tekst die bijna gelijk is aan 'juist' (spelfout), het eigen oordeel bij v3 of
+// "zin N: " plus zo'n deel. Al het andere wordt "[eigen antwoord, N tekens]". De database doet hetzelfde (prive.gegeven_veilig).
 export const GEGEVEN_MAX = 40;
-export function gegevenSchoon(v) {
-  if (v == null || typeof v === 'number' || typeof v === 'boolean') return v;
-  let t = String(v);
-  t = t.replace(/[^\s@]+@[^\s@]+/g, '[weggelaten]')
+export const KEUZEVORMEN = ['mc', 'koppel', 'volgorde', 'tik', 'twee'];
+const EENHEDEN = ['mm', 'cm', 'dm', 'm', 'km', 'mm²', 'cm²', 'dm²', 'm²', 'km²', 'ha', 'mm³', 'cm³', 'dm³', 'm³', 'ml', 'cl', 'dl', 'l', 'mg', 'g', 'kg', 'ton', 's', 'sec', 'min', 'uur', 'u', 'h', '°C', '€', '%', 'km/u', 'km/h', 'm/s'];
+export function woordAfstand(a, b) {
+  if (Math.abs(a.length - b.length) > 3) return 99;
+  const v = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { let p = v[0]; v[0] = i; for (let j = 1; j <= b.length; j++) { const t = v[j]; v[j] = Math.min(v[j] + 1, v[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } }
+  return v[b.length];
+}
+const kaal = t => String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+export function maskeer(t) {
+  return String(t).replace(/[^\s@]*@[^\s@]*/g, '[weggelaten]')
     .replace(/(https?:\/\/|www\.)\S+/gi, '[weggelaten]')
-    .replace(/\b[a-z0-9-]+\.(nl|com|be|org|net|eu|info)\b\S*/gi, '[weggelaten]')
-    .replace(/(\+?\d[\d\s-]{6,}\d)/g, m => (m.match(/\d/g) || []).length >= 8 ? '[weggelaten]' : m);
-  return t.slice(0, GEGEVEN_MAX);
+    .replace(/\b[\w-]+\.[a-z]{2,}\b\S*/gi, '[weggelaten]')
+    .replace(/\b\d{4}\s?[A-Za-z]{2}\b/g, '[weggelaten]')
+    .replace(/\b\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}\b/g, '[weggelaten]')
+    .replace(/\b\d{1,2}\s+(jan|feb|maa|mrt|apr|mei|jun|jul|aug|sep|okt|nov|dec)\w*\s+\d{2,4}\b/gi, '[weggelaten]')
+    .replace(/(\+?\d[\d\s-]{6,}\d)/g, m => (m.match(/\d/g) || []).length >= 8 ? '[weggelaten]' : m)
+    .slice(0, GEGEVEN_MAX);
+}
+export function gegevenVeiligServer(v, vorm, juist) {
+  if (v == null || typeof v === 'number' || typeof v === 'boolean') return v;
+  const g = String(v).replace(/\s+/g, ' ').trim(); if (!g) return '';
+  if (/^\[eigen antwoord(, \d+ tekens)?\]$/.test(g)) return g;
+  if (KEUZEVORMEN.includes(vorm)) return maskeer(g);
+  const anders = t => '[eigen antwoord, ' + t.length + ' tekens]';
+  if (vorm === 'v3') { const o = g.split(' · ')[0]; return /^Eigen aanpak: (goed|bijna|nog niet)$/.test(o) ? o : anders(g); }
+  let pre = '', t = g; const zm = /^(zin \d{1,2}: ?)(.*)$/.exec(g); if (zm) { pre = zm[1]; t = zm[2].trim(); }
+  let eenh = ''; const u = EENHEDEN.find(x => t.endsWith(' ' + x)); if (u) { eenh = ' ' + u; t = t.slice(0, -eenh.length).trim(); }
+  if (t && /^[-+]?[\d\s.,:/%€()=x×·-]+$/.test(t) && (t.match(/\d/g) || []).length <= 6) return maskeer(pre + t + eenh);
+  const j = kaal(juist);
+  if (t && t.length <= 60 && j && woordAfstand(t.toLowerCase(), j) <= Math.min(3, Math.max(1, Math.floor(j.length / 2)))) return maskeer(pre + t);
+  return pre + anders(t);
 }
 function gegevenOveral(o, diep) {
-  if (!o || typeof o !== 'object' || diep > 8) return o;
+  if (!o || typeof o !== 'object' || diep > 12) return o;
+  if (Array.isArray(o)) { o.forEach(x => gegevenOveral(x, diep + 1)); return o; }
   for (const k of Object.keys(o)) {
-    if (k === 'gegeven') o[k] = gegevenSchoon(o[k]);
+    if (k === 'gegeven') o[k] = gegevenVeiligServer(o[k], o.vorm, o.juist);
     else if (o[k] && typeof o[k] === 'object') gegevenOveral(o[k], diep + 1);
   }
   return o;
