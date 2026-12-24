@@ -2,7 +2,7 @@
 // Draaien: npm install --no-save @electric-sql/pglite@0.2.17 && node platform/tests/schooltest.mjs
 import { maakDb } from './testdb.mjs';
 import { sha256 } from '../supabase/functions/_shared/regels.js';
-import { schoolHandler, nieuweInlogcode, schoneSamenvatting, klasInst } from '../supabase/functions/_shared/school.js';
+import { schoolHandler, nieuweInlogcode, schoneSamenvatting, klasInst, toezichtSamenvatting } from '../supabase/functions/_shared/school.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -159,11 +159,24 @@ ok((await roep('taal', { actie: 'sync2', id: ID1, code: T1, events: [] })).http 
   r = await roep('typen', { actie: 'toezicht', id: ID1, code: T1, examencode: ' ' + e.examencode.toLowerCase() + ' ', examen: EX });
   ok(r.ok && r.gehaald && r.toezicht.A.apm === 120 && r.toezicht.A.nk === 96 && r.toezicht.A.t > 0 && !('norm' in r.toezicht.A) && !r.toezicht.B, 'toezicht: met de juiste code en boven de norm wordt het examen bewaard');
   ok((await roep('typen', { actie: 'toezicht', id: ID1, code: T1, examencode: e.examencode, examen: { soort: 'A', apm: 130, nk: 99 } })).http === 409, 'toezicht: hetzelfde examen met dezelfde code maar één keer');
+  // keuring 16 (24-12): de app stuurt 'Diploma in de klas' = 1 zonder examen, de docent ziet niets (0)
+  { const rs = await roep('typen', { actie: 'sync2', id: L2r.id, code: L2r.code, staat: { niv: 2, upd: 3 }, samenvatting: { 'Lessen gehaald': 2, 'Diploma in de klas': 1, 'Diploma in de klas (apm)': 250 }, events: [] });
+    const s2 = (await q("select samenvatting from public.leerling_voortgang where leerling_id = $1 and app = 'typen'", [L2r.id]))[0].samenvatting;
+    ok(rs.ok && s2['Lessen gehaald'] === 2 && !('Diploma in de klas' in s2) && !('Diploma in de klas (apm)' in s2), 'samenvatting: zonder examen negeert de server een zelf ingevuld diploma in de klas (docent ziet 0)'); }
   ok((await roep('typen', { actie: 'toezicht', id: L2r.id, code: L2r.code, examencode: e.examencode, examen: { soort: 'A', apm: 90, nk: 90 } })).ok, 'toezicht: de hele groep kan dezelfde code gebruiken');
   r = await roep('typen', { actie: 'sync2', id: ID1, code: T1, staat: { niv: 4, upd: 6, toezicht: { B: { t: 1, apm: 999, nk: 100 } } }, events: [] });
   let vt = (await q("select staat from public.leerling_voortgang where leerling_id = $1 and app = 'typen'", [ID1]))[0].staat;
   ok(vt.toezicht && vt.toezicht.A.apm === 120 && !vt.toezicht.B, 'een app kan zelf geen toezicht meesturen, en de sync laat het echte toezicht staan');
   ok(r.staat && r.staat.toezicht && r.staat.toezicht.A, 'de app krijgt het toezicht terug bij de sync');
+  // diploma in de klas in de samenvatting (24-12): de server vult de twee velden zelf, uit staat.toezicht
+  let sm = (await q("select samenvatting from public.leerling_voortgang where leerling_id = $1 and app = 'typen'", [ID1]))[0].samenvatting;
+  ok(sm['Diploma in de klas'] === 1 && sm['Diploma in de klas (apm)'] === 120, 'toezicht: het docentendashboard ziet het diploma meteen na het examen');
+  r = await roep('typen', { actie: 'sync2', id: ID1, code: T1, staat: { niv: 4, upd: 7 }, samenvatting: { 'Lessen gehaald': 5, 'Diploma in de klas': 3, 'Diploma in de klas (apm)': 399 }, events: [] });
+  sm = (await q("select samenvatting from public.leerling_voortgang where leerling_id = $1 and app = 'typen'", [ID1]))[0].samenvatting;
+  ok(r.ok && sm['Diploma in de klas'] === 1 && sm['Diploma in de klas (apm)'] === 120 && sm['Lessen gehaald'] === 5, 'samenvatting: een app kan het diploma in de klas niet zelf invullen, de server zet de echte waarde vooraan');
+  ok(JSON.stringify(Object.keys(toezichtSamenvatting({ x: 1 }, { A: { apm: 90 }, B: { apm: 130 }, C: { apm: 401 } }, 'typen'))) === JSON.stringify(['Diploma in de klas', 'Diploma in de klas (apm)', 'x']) && toezichtSamenvatting({}, { A: { apm: 90 }, B: { apm: 130 }, C: { apm: 401 } }, 'typen')['Diploma in de klas (apm)'] === 130, 'samenvatting: hoogste diploma (C > B > A) met 0 < apm <= 400');
+  ok(Object.keys(toezichtSamenvatting({ 'DIPLOMA in de klas (APM)': 300, 'Diploma\u00a0in de klas': 1, 'Diplo\u200bma in de klas': 1, ' diploma in de klas x': 2, 'Lessen': 3 }, {}, 'typen')).join() === 'Lessen', 'samenvatting: sleutels die op het diploma in de klas lijken gaan ook weg');
+  ok(Object.keys(toezichtSamenvatting({ 'Diploma in de klas': 1, 'Diploma in de klas (apm)': 200, y: 2 }, { A: { apm: 90 } }, 'engels')).join() === 'y' && Object.keys(toezichtSamenvatting({ 'Diploma in de klas': 1 }, { A: { apm: 0 } }, 'typen')).length === 0, 'samenvatting: andere vakken en een kind zonder geldig examen krijgen de velden niet');
   const e2 = await roep('typen', { actie: 'examencode', klas: K7 }, { token: juf.t });
   r = await roep('typen', { actie: 'toezicht', id: ID1, code: T1, examencode: e2.examencode, examen: { soort: 'A', apm: 100, nk: 99 } });
   ok(r.ok && r.toezicht.A.apm === 120, 'toezicht: een lagere score overschrijft een eerder examen niet');
