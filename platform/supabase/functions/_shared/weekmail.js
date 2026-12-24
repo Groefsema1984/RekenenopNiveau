@@ -27,7 +27,7 @@ export function appsVan(ab) {
 // Oefentijd per dag die de app zelf in de staat bijhoudt (seconden per 'JJJJ-MM-DD', Nederlandse tijd). Die telt ook tijd
 // mee waarvoor geen vraag-event bestaat (herhalen, uitleg lezen, oudere app-versies), dus ook met terugwerkende kracht.
 // Verkeer houdt in S.dag rondes bij: dat is geen tijd. Begrijpend Lezen houdt B.tijd bij sinds 23-12-2026.
-const TIJD_IN_STAAT = { rekenen: 'dag', taal: 'dag', engels: 'dag', geschiedenis: 'dag', natuur: 'dag', burgerschap: 'dag', topo: 'tijd', typen: 'tijd', lezen: 'tijd' };
+const TIJD_IN_STAAT = { rekenen: 'dag', taal: 'dag', engels: 'dag', geschiedenis: 'dag', natuur: 'dag', burgerschap: 'dag', digitaal: 'dag', topo: 'tijd', typen: 'tijd', lezen: 'tijd' };
 const sleutelVan = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });   // JJJJ-MM-DD
 // n kalenderdagen terug vanaf vandaag (Nederlandse tijd), nieuwste eerst; rekent op datums, niet met 24 uur, i.v.m. zomer-/wintertijd
 function dagenTerug(nu, n) { const [y, m, d] = sleutelVan(nu).split('-').map(Number); return Array.from({ length: n }, (_, i) => new Date(Date.UTC(y, m - 1, d - i)).toISOString().slice(0, 10)); }

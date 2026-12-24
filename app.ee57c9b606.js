@@ -222,43 +222,63 @@ globalThis.OPN_GROEP = (() => { try {
   const open = window.open; window.open = function (u) { return magLink(String(u || '')) ? open.apply(window, arguments) : null; };
 })();
 
-// ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
+// ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand; de code zelf wordt niet bewaard) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
-// - Intypen kan in elk docent-inlogveld. Daarna blijft dit apparaat ontgrendeld (localStorage 'gs-master').
-//   Alle apps op groefsema1984.github.io delen die opslag: één keer inloggen opent ze allemaal.
-// - Leerlinggegevens blijven op de server beveiligd: daar staat dezelfde code als scripteigenschap MASTER_CODE.
-// - Nieuwe code? node tools/masterhash.js "nieuwe code" en vervang GS_MASTER hieronder in elke app.
+// - Intypen kan in elk docent-inlogveld. Daarna blijft dit apparaat ontgrendeld.
+// - De code staat NIET leesbaar in localStorage (keuring 16 P09, 24-12-2026; eerst gebouwd in Digitaal, 64eb26d).
+//   Bewaard wordt een sleutel (CryptoKey, extractable:false) in IndexedDB: de browser kan ermee rekenen, maar niemand kan hem uitlezen.
+//   In localStorage 'opn-master-sleutel' staat alleen 'aan'. Bij ELKE keer laden rekent de app de sleutel na. Klopt hij niet of is hij er niet,
+//   dan gaat alles meteen weer op slot. De vlag in sessionStorage voorkomt alleen dat een goed apparaat steeds twee keer laadt.
+// - Nieuwe code? node tools/masterhash.js "nieuwe code" en vervang GS_MASTER hieronder in elke app (ook Digitaal): apps op hetzelfde adres
+//   met dezelfde opslagnaam moeten dezelfde GS_MASTER hebben, anders vergrendelt de ene app de andere.
 const GS_MASTER = { zout:'53f9cf2edac16f4de9305d71fdc2f092', rondes:310000, hash:'41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
-const GS_MASTER_KEY = 'gs-master';
+const GS_MASTER_KEY = 'opn-master-sleutel', GS_MASTER_OUD = 'gs-master';   // gedeelde naam in alle vakken (en Digitaal); 'gs-master' was de oude, leesbare code
 const gsMasterNorm = c => String(c||'').trim().toLowerCase();
-async function gsMasterCheck(code){
+const gsMasterSleutel = code => crypto.subtle.importKey('raw',new TextEncoder().encode(gsMasterNorm(code)),'PBKDF2',false,['deriveBits']);
+async function gsMasterCheck(code){ try{ return !!gsMasterNorm(code)&&!!(window.crypto&&crypto.subtle)&&await gsSleutelKlopt(await gsMasterSleutel(code)) }catch(e){ return false } }
+async function gsSleutelKlopt(sleutel){
   try{
-    const c=gsMasterNorm(code); if(!c||!(window.crypto&&crypto.subtle)) return false;
     const zout=new Uint8Array(GS_MASTER.zout.match(/../g).map(h=>parseInt(h,16)));
-    const sleutel=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']);
     const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:zout,iterations:GS_MASTER.rondes},sleutel,256);
     return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')===GS_MASTER.hash;
   }catch(e){ return false }
 }
-// code op dit apparaat (alleen gezet na een geslaagde controle)
-const gsMasterCode = () => { try{ return localStorage.getItem(GS_MASTER_KEY)||'' }catch(e){ return '' } };
-const gsMaster = () => !!gsMasterCode();
-// controleert de code; klopt hij, dan wordt dit apparaat ontgrendeld en geeft hij true
+// de sleutel in IndexedDB; lukt dat niet (bijvoorbeeld in een privévenster), dan geldt de inlog alleen voor dit tabblad
+function gsOpslag(doe){ return new Promise((ok,mis)=>{ const r=indexedDB.open('opn-master',1); r.onupgradeneeded=()=>r.result.createObjectStore('s'); r.onerror=()=>mis(r.error);
+  r.onblocked=()=>mis(new Error('bezet')); r.onsuccess=()=>{ const db=r.result; try{ const t=db.transaction('s','readwrite'), q=doe(t.objectStore('s')); t.oncomplete=()=>{ db.close(); ok(q&&q.result) }; t.onerror=()=>{ db.close(); mis(t.error) } }catch(e){ db.close(); mis(e) } } }) }
+const GS_MASTER_OK = 'opn-master-ok';
+const gsLees = (o,k) => { try{ return o().getItem(k)||'' }catch(e){ return '' } };
+const gsMaster = () => gsLees(()=>localStorage,GS_MASTER_KEY)==='aan'&&gsLees(()=>sessionStorage,GS_MASTER_OK)==='1';
+// controleert de code; klopt hij, dan wordt dit apparaat ontgrendeld en geeft hij true. De code staat daarna alleen nog in het geheugen van deze pagina.
+let _gsCode='';
+const gsMasterCode = () => _gsCode;
 async function gsMasterIn(code){
   if(!await gsMasterCheck(code)) return false;
-  try{ localStorage.setItem(GS_MASTER_KEY,gsMasterNorm(code)) }catch(e){}
+  _gsCode=gsMasterNorm(code);
+  try{ const s=await gsMasterSleutel(code); await gsOpslag(o=>o.put(s,'m')) }catch(e){}
+  try{ localStorage.setItem(GS_MASTER_KEY,'aan'); sessionStorage.setItem(GS_MASTER_OK,'1') }catch(e){}
   return true;
 }
-// vergrendelt dit apparaat weer (in alle apps tegelijk)
-function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} }
+// vergrendelt dit apparaat weer
+function gsMasterUit(){ _gsCode=''; try{ localStorage.removeItem(GS_MASTER_KEY); sessionStorage.removeItem(GS_MASTER_OK) }catch(e){} try{ gsOpslag(o=>o.delete('m')).catch(()=>{}) }catch(e){} }
+// Elke keer laden: de sleutel narekenen. Zelf een vlag in de opslag zetten helpt dus niet: zonder geldige sleutel gaat het apparaat op slot.
+// Geen antwoord binnen 5 seconden telt als fout: dan ook op slot.
+const gsNarekenen = () => Promise.race([gsOpslag(o=>o.get('m')).then(s=>!!s&&gsSleutelKlopt(s)).catch(()=>false),new Promise(ok=>setTimeout(()=>ok(false),5000))]);
+{ const oud=gsLees(()=>localStorage,GS_MASTER_OUD);   // een eerdere versie bewaarde de code leesbaar: die verdwijnt
+  if(oud){ try{ localStorage.removeItem(GS_MASTER_OUD) }catch(e){} } }
+if(gsMaster()) gsNarekenen().then(goed=>{ if(!goed){ gsMasterUit(); location.reload() } });
+else if(gsLees(()=>localStorage,GS_MASTER_KEY)){   // nieuw tabblad op een ontgrendeld apparaat: eerst narekenen, dan pas de app starten
+  gsNarekenen().then(goed=>{ if(goed){ try{ sessionStorage.setItem(GS_MASTER_OK,'1') }catch(e){} } else gsMasterUit(); location.reload() });
+  throw new Error('De inlog wordt gecontroleerd');
+}
 // Makerstoegang vanaf het startscherm van de Op Niveau-app: het startscherm opent het vak met #gsm=<code>.
-// De code gaat meteen uit het adres. Is hij nieuw op dit apparaat, dan stopt de app even (de rest van dit script
+// De code gaat meteen uit het adres. Is dit tabblad nog niet ontgrendeld, dan stopt de app even (de rest van dit script
 // draait niet, zodat het vak niet doorstuurt), wordt de code gecontroleerd tegen GS_MASTER en laadt de pagina opnieuw.
 if(/^#gsm=/.test(location.hash)){
   const c=gsMasterNorm(decodeURIComponent(location.hash.slice(5)));
   history.replaceState(null,'',location.pathname+location.search);
-  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
+  if(!gsMaster()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
 }
 
 // Rekentrainer © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
@@ -268,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'c8f987b688';
+const BOUW = 'ee57c9b606';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -296,7 +316,7 @@ const VER = 2;                            // versie van de opgeslagen staat (2 =
 // In de ontwikkelaarsmodus gaat er niets naar de server.
 (()=>{ try{ const m=location.search.match(/[?&]proef=(\d+)/); if(!m||!/^(raw\.githack\.com|127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
   localStorage.setItem('rekenkracht-dev','1'); sessionStorage.setItem('proef-groep',m[1]) }catch(e){} })();
-const DEV_VLAG='rekenkracht-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const DEV_VLAG='rekenkracht-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'rekenkracht-dev-staat' : 'rekenvel-v1';
 const OUTBOX = 'rekenvel-outbox';
 const IDLE_MS = 90*1000;
@@ -2605,7 +2625,8 @@ L({id:'M02.hokjes',niv:2,dom:'M',sub:'oppervlak',naam:'Oppervlakte: hokjes telle
 });
 L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week',
   uitleg:'Een week heeft 7 dagen. Over een week is de datum 7 hoger. Over twee weken 14 hoger.',
-  gen(r){ const w=r.pick([1,1,2]); return {w,d:r.int(1,31-7*w),m:r.pick(MAANDEN.filter((x,i)=>i!==1)),k:kind(r),f:r.pick(['een feestje','zwemles','een schoolreisje','de tandarts'])} },
+  /* hooguit 30: elke maand behalve februari heeft 30 dagen (31 juni bestaat niet) */
+  gen(r){ const w=r.pick([1,1,2]); return {w,d:r.int(1,30-7*w),m:r.pick(MAANDEN.filter((x,i)=>i!==1)),k:kind(r),f:r.pick(['een feestje','zwemles','een schoolreisje','de tandarts'])} },
   vraag:v=>`Het is vandaag ${v.d} ${v.m}. ${v.k} heeft over ${v.w===1?'een week':'twee weken'} ${v.f}. Welke datum is dat?`,
   antw:v=>v.d+7*v.w, toon:(x,v)=>x+' '+v.m,
   stappen:v=>[st(`${v.w===1?'Een week':'Twee weken'} = ${7*v.w} dagen`,7*v.w),st(`${v.d} + ${7*v.w} = ${v.d+7*v.w}`,v.d+7*v.w)],
@@ -8167,6 +8188,102 @@ const MISCONCEPTIES = [
 function misTag(fb){ const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return ''; const m=MISCONCEPTIES.find(x=>x.re.test(t)); return m?m.naam:'Overige denkfout' }
 const misTip = naam => (MISCONCEPTIES.find(m=>m.naam===naam||ontsmet(m.naam)===naam)||{}).tip||'';
 
+// ===== Uitspraak bij het voorlezen: gelijk in alle vakken van Op Niveau =====
+// Dit bestand is in elk vak hetzelfde (Rekenen, Taal, Engels, Topo, Typen, Verkeer, Geschiedenis, N&T, Burgerschap, Begrijpend Lezen).
+// Het verandert alleen wat de stem hoort, nooit wat er op het scherm staat. Alleen voor Nederlandse tekst.
+// Bron van de regels: luistermoment Sander 22-12 (onderwijskwaliteit/luistermoment/uitslag-sander-22-12.md).
+//  - Romeins cijfer na een vorstennaam, ook vlak voor een punt: "Willem V." -> "Willem de Vijfde."
+//  - cijfers in subscript gewoon uitspreken: CO₂ -> CO2, H₂O -> H2O
+//  - eenheden voluit, ook in breuken: g/cm³ -> gram per kubieke centimeter, 10 N/kg -> 10 newton per kilogram
+//  - m²/cm² = vierkante, m³/cm³ = kubieke
+//  - een afkorting tussen haakjes direct na het voluit geschreven woord niet voorlezen: kilowattuur (kWh) -> kilowattuur
+//  - een eenheid los tussen haakjes: (mm) -> in millimeter (een losse hoofdletter niet: "Verbanden (V)" kan een domeincode zijn)
+//  - dubbele punt met spaties tussen getallen = gedeeld door; × (of x tussen getallen) = keer
+//  - ",0" achter een geheel getal voor een eenheid niet uitspreken: 1,0 g/cm³ -> 1 gram per kubieke centimeter
+//  - luisterronde 2: 1,5 -> anderhalf, andere kommagetallen met "komma" (geld niet), = -> is, H₂O -> H twee O,
+//    maat tussen haakjes met een korte pauze, iets dat tussen haakjes herhaald wordt maar één keer
+// Kloktijden (12:30), schaal (1:100 zonder spaties) en losse letters zoals "groep 8A" blijven ongemoeid.
+const UITSPRAAK_EENHEID = {
+  km: 'kilometer', m: 'meter', dm: 'decimeter', cm: 'centimeter', mm: 'millimeter',
+  'km²': 'vierkante kilometer', 'm²': 'vierkante meter', 'dm²': 'vierkante decimeter', 'cm²': 'vierkante centimeter', 'mm²': 'vierkante millimeter',
+  'km³': 'kubieke kilometer', 'm³': 'kubieke meter', 'dm³': 'kubieke decimeter', 'cm³': 'kubieke centimeter', 'mm³': 'kubieke millimeter',
+  kg: 'kilogram', g: 'gram', mg: 'milligram', l: 'liter', dl: 'deciliter', cl: 'centiliter', ml: 'milliliter',
+  h: 'uur', u: 'uur', min: 'minuut', s: 'seconde',
+  N: 'newton', kN: 'kilonewton', J: 'joule', kJ: 'kilojoule', W: 'watt', kW: 'kilowatt', Wh: 'wattuur', kWh: 'kilowattuur',
+  V: 'volt', Pa: 'pascal', hPa: 'hectopascal', kPa: 'kilopascal', Hz: 'hertz', dB: 'decibel', '°C': 'graden Celsius', 'Ω': 'ohm'
+};
+// eenheden die zonder getal ervoor ook herkenbaar zijn (geen losse letters en geen "Pa": die kunnen ook iets anders zijn)
+const UITSPRAAK_LOS = ['km²', 'm²', 'dm²', 'cm²', 'mm²', 'km³', 'm³', 'dm³', 'cm³', 'mm³', 'kWh', 'km', 'cm', 'mm', 'kg', 'mg', 'ml', 'kW', 'Wh', 'hPa', 'kPa', 'Hz', 'dB', '°C'];
+const UITSPRAAK_TEL = ['Eerste', 'Tweede', 'Derde', 'Vierde', 'Vijfde', 'Zesde', 'Zevende', 'Achtste', 'Negende', 'Tiende', 'Elfde', 'Twaalfde', 'Dertiende', 'Veertiende', 'Vijftiende', 'Zestiende', 'Zeventiende', 'Achttiende', 'Negentiende', 'Twintigste'];
+const UITSPRAAK_VORST = 'Willem|Karel|Filips|Hendrik|Lodewijk|Frederik|Floris|Dirk|Jan|Otto|Eduard|Richard|George|Elizabeth|Elisabeth|Jacobus|Jakob|Leopold|Albert|Boudewijn|Maximiliaan|Ferdinand|Napoleon|Alexander|Nicolaas|Peter|Catharina|Gustaaf|Christiaan|Paulus|Pius|Leo|Gregorius|Innocentius|Bonifatius|Johannes|Benedictus|Constantijn|Rudolf|Maria|Henri|Louis|Charles|Henry';
+const UITSPRAAK_GETAL = ['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf'];
+function uitspraakGetal(n) { return UITSPRAAK_GETAL[+n] || n; }
+function uitspraakRomeins(r) {
+  const w = { I: 1, V: 5, X: 10 }; let n = 0;
+  for (let i = 0; i < r.length; i++) { const a = w[r[i]], b = w[r[i + 1]] || 0; n += a < b ? -a : a; }
+  return n;
+}
+// tussen haakjes: geen losse kleine letters, want (m), (v) en (o) zijn ook het geslacht van een woord
+const UITSPRAAK_HAAKJES = () => Object.keys(UITSPRAAK_EENHEID).filter(e => !/^[a-z]$/.test(e)).sort((a, b) => b.length - a.length).map(UITSPRAAK_ESC).join('|');
+const UITSPRAAK_MEER = { s: 'seconden', min: 'minuten' };
+const UITSPRAAK_ESC = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// langste eerst, zodat "kWh" niet als "kW" + "h" gelezen wordt
+const UITSPRAAK_ALLE = Object.keys(UITSPRAAK_EENHEID).sort((a, b) => b.length - a.length).map(UITSPRAAK_ESC).join('|');
+// na een eenheid mag geen letter of cijfer komen (dus "m" in "meter" of "min" in "minder" telt niet)
+const UITSPRAAK_NA = '(?![\\p{L}\\p{N}²³-])';
+// 1,5 wordt alleen "anderhalf" vóór een tijd, maat of aantal (anderhalf uur, anderhalve meter) of na "door" (90 gedeeld door anderhalf);
+// in een vraag over kommagetallen ("Is 1,5 groter dan 1,25?") hoort het kind hetzelfde getal als het ziet
+const UITSPRAAK_HALF_HET = ['uur', 'jaar', 'miljoen', 'miljard', 'kilo', 'gram', 'kilogram', 'procent', 'keer'];
+const UITSPRAAK_HALF_DE = ['meter', 'kilometer', 'centimeter', 'millimeter', 'liter', 'deciliter', 'milliliter', 'minuut', 'seconde', 'dag', 'week', 'maand', 'eeuw'];
+function UITSPRAAK_ANDERHALF(woord, ervoor) {
+  const w = String(woord || '').trim().toLowerCase();
+  if (UITSPRAAK_HALF_HET.includes(w)) return 'anderhalf';
+  if (UITSPRAAK_HALF_DE.includes(w)) return 'anderhalve';
+  if (/\bdoor $/.test(ervoor) && w) return 'anderhalf';
+  return '';
+}
+const UITSPRAAK_REGELS = [
+  // cijfers in subscript: CO₂ -> CO2
+  [/(\p{L})([₀-₉]+)(?=\p{L})/gu, (m, l, c) => l + ' ' + uitspraakGetal([...c].map(x => x.charCodeAt(0) - 0x2080).join('')) + ' '],   // H₂O -> H twee O
+  [/[₀-₉]/g, c => String(c.charCodeAt(0) - 0x2080)],   // CO₂ -> CO2 (zo goedgekeurd)
+  // Romeins cijfer na een vorstennaam vlak voor een leesteken: Willem V. -> Willem de Vijfde.
+  [new RegExp('\\b(' + UITSPRAAK_VORST + ') (X{0,2}(?:IX|IV|V?I{0,3}))(?=[.,;:!?)])', 'g'), (m, naam, r) => { const n = r ? uitspraakRomeins(r) : 0; return n >= 1 && n <= 20 ? naam + ' de ' + UITSPRAAK_TEL[n - 1] : m; }],
+  // ",0" achter een geheel getal vlak voor een eenheid: 1,0 g/cm³ -> 1 g/cm³
+  [new RegExp('(\\d),0 ?(?=(?:' + UITSPRAAK_ALLE + ')' + UITSPRAAK_NA + ')', 'gu'), '$1 '],
+  // breuk van eenheden: g/cm³, km/h, N/kg -> gram per kubieke centimeter, kilometer per uur, newton per kilogram
+  [new RegExp('(^|[^\\p{L}])(' + UITSPRAAK_ALLE + ')\\/(' + UITSPRAAK_ALLE + ')' + UITSPRAAK_NA, 'gu'), (m, voor, a, b) => voor + UITSPRAAK_EENHEID[a] + ' per ' + UITSPRAAK_EENHEID[b]],
+  // afkorting tussen haakjes direct na het voluit geschreven woord: kilowattuur (kWh), pascal (Pa) -> weg
+  [new RegExp('(\\p{L}+) \\((' + UITSPRAAK_HAAKJES() + ')\\)', 'gu'), (m, woord, e) => UITSPRAAK_EENHEID[e].toLowerCase().endsWith(woord.toLowerCase()) ? woord : /^[A-Z]$/.test(e) ? m : woord + ', in ' + (UITSPRAAK_MEER[e] || UITSPRAAK_EENHEID[e]) + ','] ,
+  // eenheid na een getal: 50 mm, 10 N, 3 h -> 50 millimeter, 10 newton, 3 uur (een losse kleine letter alleen met een spatie: 1920s of 18s blijft)
+  [new RegExp('(\\d+(?:,\\d+)?)( ?)(' + UITSPRAAK_ALLE + ')' + UITSPRAAK_NA, 'gu'), (m, d, sp, e, op, str) => !sp && /^[a-z]$/.test(e) ? m : e === 'min' && /^ ?\d/.test(str.slice(op + m.length)) ? m : d + ' ' + (d !== '1' && UITSPRAAK_MEER[e] || UITSPRAAK_EENHEID[e])],   // "10 min 7" is min (minus), geen minuten
+  // losse eenheid die geen gewoon woord kan zijn: per cm³, in kWh -> per kubieke centimeter, in kilowattuur
+  [new RegExp('(^|[^\\p{L}])(' + UITSPRAAK_LOS.sort((a, b) => b.length - a.length).map(UITSPRAAK_ESC).join('|') + ')' + UITSPRAAK_NA, 'gu'), (m, voor, e) => voor + UITSPRAAK_EENHEID[e]],
+  // rekentekens tussen getallen
+  // schaal en verhouding: schaal 1 : 100 -> 1 op 100, verhouding 2 : 3 : 5 -> 2 staat tot 3 staat tot 5 (vóór de deelregel)
+  [/\b(schaal\p{L}*|verhouding\p{L}*)([^.?!:]{0,40}?)(\d+(?:[ .]\d{3})*(?: : \d+(?:[ .]\d{3})*)+)/giu, (m, w, tussen, getal) => w + tussen + getal.replace(/ : /g, /^verhouding/i.test(w) ? ' staat tot ' : ' op ')],
+  [/(\d) : (?=\d)/g, '$1 gedeeld door '],
+  [/ = *(?=[.?!]|$)/g, ' is ' + 'puntje '.repeat(3).trim()],   // open plek na het isteken
+  [/ = /g, ' is '],
+  // kommagetallen: 1,5 voor een woord = anderhalf ("anderhalf uur", "door anderhalf is"), in een som blijft het 1 komma 5; andere kommagetallen met het woord komma (de stem liet de komma soms weg). Geld blijft zoals het is.
+  [/(^|[^\d.,€])(€ ?)?(\d+),(\d+)(?!\d|[.,]\d| ?(?:euro|cent))(?=( \p{L}+)?)/gu, (m, voor, eur, a, b, woord, op, str) => eur ? m : voor + (a === '1' && b === '5' && UITSPRAAK_ANDERHALF(woord, str.slice(Math.max(0, op - 12), op + voor.length)) || (a + ' komma ' + (b[0] === '0' ? b.split('').join(' ') : b)))],
+  [/ × /g, ' keer '],
+  [/(\d) ?[×x] ?(?=\d)/g, '$1 keer '],
+  // staat tussen haakjes nog eens hetzelfde als ervoor (kilometer per uur (km/h)), dan één keer
+  [/([^()]{2,60}) \(([^()]{2,60})\)/g, (m, voor, in_) => voor.toLowerCase().endsWith(in_.toLowerCase()) ? voor : m],
+  // een maat tussen haakjes krijgt een korte pauze: (1 gram per kubieke centimeter) -> , 1 gram per kubieke centimeter,
+  [/ \(((?:\d[\d.]*(?: komma \d+)?|anderhalf) [\p{L} ]+)\)/gu, ', $1,'],
+  [/,(\s*,)+/g, ','], [/,\s*([.?!])/g, '$1'], [/,\s*$/, '']
+];
+// gaat de vraag over hoe je een afkorting of eenheid schrijft (Taal), dan blijven de eenheden zoals ze er staan
+const UITSPRAAK_SCHRIJFVRAAG = /afkort|schrijf je|spelling|een punt\b|zonder punt|geen punt/i;
+function aoedeUitspraak(t) {
+  let x = String(t ?? '');
+  const regels = UITSPRAAK_SCHRIJFVRAAG.test(x) ? UITSPRAAK_REGELS.slice(0, 2) : UITSPRAAK_REGELS;   // alleen subscript en Romeinse cijfers
+  for (const [r, v] of regels) x = x.replace(r, v);
+  return x.replace(/[ \t]{2,}/g, ' ');
+}
+if (typeof module !== 'undefined') module.exports = { aoedeUitspraak };
+
 // Op Niveau · voorleesstem Aoede (Google Chirp 3 HD). Zelfde bestand in alle vakken: bij een wijziging overal bijwerken.
 // De app stuurt alleen de tekst van een zin en de taal naar de server van Op Niveau (functie "stem"), nooit iets over het kind.
 // De server neemt elke zin één keer op en geeft een vast geluidsbestand terug. Lukt dat niet (geen internet, dagrem vol, oude browser),
@@ -8233,10 +8350,10 @@ function aoedeBalkZinKlaar() { ABALK.klaar += ABALK.zin; Object.assign(ABALK, { 
 function aoedeBalkStop(af) { try { cancelAnimationFrame(ABALK.raf); } catch (e) { } if (!ABALK.aan) return; if (af) aoedeBalkZet(1); ABALK.aan = false; setTimeout(() => { if (!ABALK.aan) aoedeBalkZet(af ? 1 : 0); }, af ? 600 : 0); }
 const aoedeZinnen = t => String(t).replace(/([.!?])\s+/g, '$1\n').split('\n').map(z => z.trim()).filter(Boolean);
 function aoedeStop() { AOEDE.beurt++; AOEDE.bezig = false; aoedeBalkStop(false); try { if (AOEDE.el) AOEDE.el.pause(); } catch (e) { } try { if (AOEDE.klaar) AOEDE.klaar(false); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } }
-// stukken: [{taal:'nl'|'en', t:'tekst'}]. o.tempo: tempo voor de apparaatstem; o.aoedeTempo: afspeeltempo van de opname; o.stem(taal): stem van het apparaat
+// stukken: [{taal:'nl'|'en', t:'tekst'}]. Nederlandse tekst gaat eerst langs aoedeUitspraak (uitspraak.js, gelijk in alle vakken). o.tempo: tempo voor de apparaatstem; o.aoedeTempo: afspeeltempo van de opname; o.stem(taal): stem van het apparaat
 async function aoedeLees(stukken, o = {}) {
   aoedeStop(); aoedeOntgrendel(); const beurt = AOEDE.beurt; AOEDE.bezig = true;
-  const rij = []; stukken.forEach(x => aoedeZinnen(x.t).forEach(z => rij.push({ z, taal: x.taal || 'nl' })));
+  const rij = []; stukken.forEach(x => aoedeZinnen((x.taal || 'nl') === 'nl' && typeof aoedeUitspraak === 'function' ? aoedeUitspraak(x.t) : x.t).forEach(z => rij.push({ z, taal: x.taal || 'nl' })));
   rij.slice(0, 3).forEach(x => aoedeUrl(x.z, x.taal));   // alvast ophalen
   aoedeBalkStart(rij.reduce((n, x) => n + x.z.length, 0));
   for (let i = 0; i < rij.length; i++) {
@@ -8644,7 +8761,7 @@ let DOC={code:'',data:null,klas:''};
 function metStaat(st,f){ const oud=S; S=Object.assign(nieuweStaat(),st); try{ return f() } finally { S=oud } }
 
 SCHERMEN.docentLogin=function(){
-  if(gsMaster()&&serverModus()&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
+  if(gsMaster()&&gsMasterCode()&&serverModus()&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
   return `<div class="wrap" style="max-width:520px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Docent</span><h2 style="margin:6px 0 10px">Docentendashboard</h2>
    ${serverModus()?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
    `<p class="zacht">Testmodus: er is nog geen server ingesteld. Je ziet alleen de leerling op dit apparaat.</p><div class="voet"><button class="knop vol" onclick="docentLokaal()">Bekijk leerling op dit apparaat</button></div>
@@ -8802,7 +8919,7 @@ SCHERMEN.docent=function(){
 // ---------- leerlingdossier: alle vakken van Op Niveau per leerlingnummer ----------
 // Elk vak stuurt bij het opslaan een kleine samenvatting mee (alleen getallen). Hier staan die naast elkaar, zodat de
 // leerkracht in één tabel ziet hoe een leerling er in alle vakken voor staat. Geen namen: die staan niet op de server.
-const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap']];
+const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap'],['digitaal','Digitaal']];
 // vak-eigen kolommen (vak.x, alleen getallen): welke sleutels een vak stuurt en hoe ze heten. Ook in het ouderportaal (portaal.js).
 const DOSSIER_X={
   lezen:[['lg','gelezen teksten']],

@@ -327,7 +327,8 @@ export function zonderNamen(v, diepte = 0, metNaam = true) {
 }
 export function schoonStaat(s) {
   const o = zonderNamen(Object.assign({}, s), 0, true);
-  for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
+  // 'toezicht' (examen onder toezicht, Typen) schrijft alleen de server; een app kan het niet zelf meesturen
+  for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam', 'toezicht']) delete o[k];
   return gegevenOveral(o, 0);
 }
 // Getypte tekst ('gegeven', 24-12, keuring 16 GV2/GV3/GV4 ronde 5): letterlijk dezelfde regels als in de app (adaptief.js).
