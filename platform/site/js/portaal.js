@@ -22,7 +22,7 @@ const EXTRA_INFO = {
   typen: { kort: 'Typen', uitleg: 'Blind typen met tien vingers, van de thuisrij tot het typdiploma, van groep 5 tot volwassen', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
   burgerschap: { kort: 'Burgerschap', uitleg: 'Democratie, rechtsstaat, grondrechten, samenleven, geld en mediawijsheid, van groep 5 tot maatschappijleer', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
   lezen: { kort: 'Begrijpend Lezen', uitleg: 'Korte echte teksten per onderwerp, het bewijs zoeken in de tekst en slim herhalen, van groep 3 tot en met 6 vwo, met oefenexamens voor vmbo, havo en vwo', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
-  digitaal: { kort: 'Digitaal', uitleg: 'Digitale geletterdheid: veilig en slim online, media, programmeren en computers, van groep 3 tot klas 3', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
+  digitaal: { kort: 'Digitaal', uitleg: 'Digitale geletterdheid: veilig en slim online, media, programmeren en computers, van groep 3 tot en met 8', bewaard: 'De voortgang blijft bewaard als u het later weer aanzet.' },
 };
 const PER = { maand: 'per maand', jaar: 'per jaar' };
 let ST = null, KIND_BEWERK = null, extraTekstNu = null, HERROEP_BEWIJS = null;
