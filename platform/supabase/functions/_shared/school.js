@@ -1077,6 +1077,7 @@ async function bestuurMaken(ctx, d) {
 export const EXAMENCODE_UREN = 2, EXAMENCODE_LENGTE = 6;
 // normen van de typdiploma's (gelijk aan DIPLOMAS in Typen src/motor.js); de app kan er zelf geen meesturen
 export const EXAMEN_NORMEN = { A: { apm: 75, nk: 90 }, B: { apm: 120, nk: 93 }, C: { apm: 170, nk: 95 } };
+export const EXAMEN_APPS = ['typen'];   // alleen Typen heeft examens in de klas
 export const EXAMEN_MAX_APM = 400;   // sneller typt geen kind een heel examen lang
 const codeHash = (cfg, c) => { if (!cfg.emailSleutel) throw new Error('EMAIL_SLEUTEL ontbreekt'); return hmac(cfg.emailSleutel, 'examencode:' + c); };
 export function nieuweExamencode(rnd = crypto.getRandomValues.bind(crypto)) {
@@ -1086,6 +1087,7 @@ export function nieuweExamencode(rnd = crypto.getRandomValues.bind(crypto)) {
 }
 const schoonExamencode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
 async function examencode(ctx, d, s) {
+  if (!EXAMEN_APPS.includes(ctx.app)) throw new Fout('Deze app heeft geen examen in de klas.');
   let klas, schoolId;
   if (ctx.code) { if (!(s.apps || []).includes(ctx.app)) throw new Fout('Deze school gebruikt deze app (nog) niet.', 403); klas = ctx.code.klas_id; schoolId = s.id; }   // docentcode: altijd de eigen groep
   else {
@@ -1101,13 +1103,14 @@ async function examencode(ctx, d, s) {
   return { examencode: code, verloopt: verloopt.toISOString(), uren: EXAMENCODE_UREN };
 }
 export function schoonExamen(x) {
-  if (!x || typeof x !== 'object' || !Object.prototype.hasOwnProperty.call(EXAMEN_NORMEN, String(x.soort || ''))) return null;
+  if (!x || typeof x !== 'object' || typeof x.soort !== 'string' || !Object.prototype.hasOwnProperty.call(EXAMEN_NORMEN, x.soort)) return null;
   const getal = (v, max) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= max ? Math.round(v * 10) / 10 : null;
   const apm = getal(x.apm, EXAMEN_MAX_APM), nk = getal(x.nk, 100);
   if (apm === null || nk === null) return null;
   return { soort: x.soort, apm, nk };   // een meegestuurde norm negeren we: die ligt op de server vast
 }
 async function examenOnderToezicht(deps, app, d) {
+  if (!EXAMEN_APPS.includes(app)) throw new Fout('Deze app heeft geen examen in de klas.');
   const q = deps.db.q;
   const a = (await q(`select a.token_hash, a.ingetrokken, l.id, l.klas_id, l.school_id, s.apps, s.eind
                       from prive.leerling_apparaten a join public.leerlingen l on l.id = a.leerling_id
@@ -1118,11 +1121,11 @@ async function examenOnderToezicht(deps, app, d) {
   const ex = schoonExamen(d.examen);
   if (!ex) throw new Fout('Dit examen kan ik niet opslaan.');
   await remAtomisch(q, 'examencode:' + a.id, 10, 15);          // per leerling, ook bij verzoeken tegelijk
-  await remAtomisch(q, 'examencode-klas:' + a.klas_id, 100, 15);   // en per groep: raden met meer leerlingnummers tegelijk
+  await remVol(q, 'examencode-klas:' + a.klas_id, 100, 15);   // per groep tellen alleen foute codes: raden met veel leerlingnummers
   const c = schoonExamencode(d.examencode), h = await codeHash(deps.cfg, c);
   const geldig = c.length === EXAMENCODE_LENGTE && (await q('select 1 from prive.examencodes where hash = $1 and klas_id = $2 and app = $3 and verloopt > $4',
     [h, a.klas_id, app, deps.nu().toISOString()]))[0];
-  if (!geldig) throw new Fout('Deze examencode klopt niet of is verlopen. Vraag je leerkracht.', 403);
+  if (!geldig) { await noteer(q, 'examencode-klas:' + a.klas_id); throw new Fout('Deze examencode klopt niet of is verlopen. Vraag je leerkracht.', 403); }
   const norm = EXAMEN_NORMEN[ex.soort];
   if (ex.apm < norm.apm || ex.nk < norm.nk) return { toezicht: null, gehaald: false };   // niet gehaald: niets bewaren, code blijft bruikbaar
   const t = +deps.nu();
@@ -1130,6 +1133,9 @@ async function examenOnderToezicht(deps, app, d) {
     // één keer per leerling per examen per code
     const nieuw = await q('insert into prive.examencode_gebruik(hash, leerling_id, soort) values ($1,$2,$3) on conflict do nothing returning 1', [h, a.id, ex.soort]);
     if (!nieuw.length) throw new Fout('Dit examen heb je met deze examencode al ingeleverd. Vraag je leerkracht om een nieuwe code.', 409);
+    // eerst een rij zeker stellen, dan pas op slot: zo kunnen twee eerste examens tegelijk elkaar niet overschrijven
+    await q(`insert into public.leerling_voortgang(leerling_id, app, staat, upd, bijgewerkt) values ($1,$2,$3,0,now())
+             on conflict (leerling_id, app) do nothing`, [a.id, app, JSON.stringify({ id: a.id, naam: '' })]);
     const rij = (await q('select staat from public.leerling_voortgang where leerling_id = $1 and app = $2 for update', [a.id, app]))[0];
     const staat = rij && rij.staat ? rij.staat : { id: a.id, naam: '' };
     const toezicht = Object.assign({}, staat.toezicht), oud = toezicht[ex.soort];
