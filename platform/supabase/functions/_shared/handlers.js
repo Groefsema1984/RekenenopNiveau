@@ -1756,7 +1756,33 @@ export function stemHandler(deps) {
 // Zonder inloggen en zonder persoonsgegevens: alleen plek-id's, een titel en een datum. Op de server staat alleen de
 // hash van de code. De code heeft 6 tekens zonder 0/O en 1/I/L (31^6 ≈ 887 miljoen mogelijkheden); raden wordt
 // afgeremd per netwerk en in totaal, net als bij de schoolcodes.
-export const KLASLIJST = { DAGEN: 30, MAX_PLEKKEN: 200, MAKEN_PER_ADRES: 10, MAKEN_ALLE: 500, FOUT_PER_ADRES: 40, FOUT_ALLE: 600 };
+export const KLASLIJST = { DAGEN: 30, MAX_PLEKKEN: 200, MAKEN_PER_ADRES: 10, MAKEN_ALLE: 500, FOUT_PER_ADRES: 40, FOUT_ALLE: 600, MASTER_FOUT: 5 };
+// Klastoegang: een klascode die een klas zonder account alleen deze overhoring laat oefenen, tot en met de toetsdag.
+// Alleen te maken (en dicht te zetten) met de master-code van Op Niveau. De server kent die code niet: hij controleert
+// hem tegen dezelfde openbare PBKDF2-hash als master.js in de apps. Foute pogingen worden hard afgeremd.
+export const KL_MASTER = { zout: '53f9cf2edac16f4de9305d71fdc2f092', rondes: 310000, hash: '41f70387e1bb11cb9e56b02b26b86c39e4dff6f9023a4f742132232142dabbea' };
+export async function klMasterKlopt(code, m = KL_MASTER) {
+  const c = String(code || '').trim().toLowerCase(); if (!c || c.length > 200) return false;
+  const zout = new Uint8Array(m.zout.match(/../g).map(h => parseInt(h, 16)));
+  const sleutel = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: zout, iterations: m.rondes }, sleutel, 256);
+  return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join('') === m.hash;
+}
+async function klMasterEis(q, adres, code, deps) {
+  await remVol(q, 'klaslijst-master:' + adres, KLASLIJST.MASTER_FOUT, 60);
+  await remVol(q, 'klaslijst-master:alle', KLASLIJST.MASTER_FOUT * 4, 60);
+  if (await (deps.masterKlopt || klMasterKlopt)(code)) return;
+  await noteer(q, 'klaslijst-master:' + adres); await noteer(q, 'klaslijst-master:alle');
+  throw new Fout('Klastoegang kan alleen met de master-code.', 403);
+}
+// tot en met de toetsdag (Nederlandse tijd, ruim genomen): de dag na de toets om 01:00 UTC
+export function klToegangTot(datum, nu) {
+  const max = nu + KLASLIJST.DAGEN * 864e5;
+  if (!datum) return new Date(max);
+  const t = Date.parse(datum + 'T00:00:00Z') + 864e5 + 3600e3;
+  if (!(t > nu)) throw new Fout('De toetsdatum is al geweest.');
+  return new Date(Math.min(max, t));
+}
 const KL_ALFABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export function nieuweKlascode(rnd = crypto.getRandomValues.bind(crypto)) {
   const b = rnd(new Uint8Array(16)); let s = '';
@@ -1769,16 +1795,17 @@ export function klaslijstHandler(deps) {
     const d = await leesJson(req, 30_000);
     const q = deps.db.q, adres = ip(req), nu = +deps.nu();
     if (d.actie === 'lijst_maken') {
-      const l = schoonOverhoring(d.lijst, KLASLIJST.MAX_PLEKKEN);
+      const l = schoonOverhoring(d.lijst, KLASLIJST.MAX_PLEKKEN), toegang = d.toegang === true;
+      if (toegang) await klMasterEis(q, adres, d.master, deps);
       await rem(q, 'klaslijst-maken:' + adres, KLASLIJST.MAKEN_PER_ADRES, 60);
       await rem(q, 'klaslijst-maken:alle', KLASLIJST.MAKEN_ALLE, 60);
       await q('delete from prive.klaslijsten where verloopt < $1', [new Date(nu).toISOString()]);
-      const verloopt = new Date(nu + KLASLIJST.DAGEN * 864e5);
+      const verloopt = toegang ? klToegangTot(l.datum, nu) : new Date(nu + KLASLIJST.DAGEN * 864e5);
       for (let poging = 0; poging < 5; poging++) {
         const code = nieuweKlascode(deps.rnd);
-        const r = await q(`insert into prive.klaslijsten(hash, titel, datum, gebied, items, verloopt) values ($1,$2,$3,$4,$5,$6)
-                           on conflict (hash) do nothing returning hash`, [await sha256(code), l.naam, l.datum, l.gebied, l.items, verloopt.toISOString()]);
-        if (r.length) return { code, verloopt: verloopt.toISOString() };
+        const r = await q(`insert into prive.klaslijsten(hash, titel, datum, gebied, items, verloopt, toegang) values ($1,$2,$3,$4,$5,$6,$7)
+                           on conflict (hash) do nothing returning hash`, [await sha256(code), l.naam, l.datum, l.gebied, l.items, verloopt.toISOString(), toegang]);
+        if (r.length) return { code, verloopt: verloopt.toISOString(), toegang };
       }
       throw new Error('Geen vrije klascode gevonden');
     }
@@ -1786,12 +1813,19 @@ export function klaslijstHandler(deps) {
       await remVol(q, 'klaslijst-fout:' + adres, KLASLIJST.FOUT_PER_ADRES, 15);
       await remVol(q, 'klaslijst-fout:alle', KLASLIJST.FOUT_ALLE, 15);
       const code = normaliseerKlascode(d.code);
-      const rij = /^[A-Z2-9]{6}$/.test(code) ? (await q('select titel, datum, gebied, items, verloopt from prive.klaslijsten where hash = $1 and verloopt > $2', [await sha256(code), new Date(nu).toISOString()]))[0] : null;
+      const rij = /^[A-Z2-9]{6}$/.test(code) ? (await q('select titel, datum, gebied, items, verloopt, toegang from prive.klaslijsten where hash = $1 and verloopt > $2', [await sha256(code), new Date(nu).toISOString()]))[0] : null;
       if (!rij) {
         await noteer(q, 'klaslijst-fout:' + adres); await noteer(q, 'klaslijst-fout:alle');
         throw new Fout('Deze klascode klopt niet of is verlopen. Vraag je juf of meester om de code.', 404);
       }
-      return { lijst: { code, naam: rij.titel, datum: rij.datum, gebied: rij.gebied, items: rij.items, verloopt: new Date(rij.verloopt).toISOString() } };
+      return { lijst: { code, naam: rij.titel, datum: rij.datum, gebied: rij.gebied, items: rij.items, verloopt: new Date(rij.verloopt).toISOString(), toegang: !!rij.toegang } };
+    }
+    if (d.actie === 'lijst_sluiten') {
+      await klMasterEis(q, adres, d.master, deps);
+      const code = normaliseerKlascode(d.code);
+      const r = /^[A-Z2-9]{6}$/.test(code) ? await q('update prive.klaslijsten set verloopt = $2 where hash = $1 and verloopt > $2 returning hash', [await sha256(code), new Date(nu).toISOString()]) : [];
+      if (!r.length) throw new Fout('Deze klascode bestaat niet of is al dicht.', 404);
+      return { dicht: true };
     }
     throw new Fout('Onbekende actie');
   });
