@@ -327,7 +327,8 @@ export function zonderNamen(v, diepte = 0, metNaam = true) {
 }
 export function schoonStaat(s) {
   const o = zonderNamen(Object.assign({}, s), 0, true);
-  for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
+  // 'toezicht' (examen onder toezicht, Typen) schrijft alleen de server; een app kan het niet zelf meesturen
+  for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam', 'toezicht']) delete o[k];
   return o;
 }
 // Een event krijgt dezelfde vangrail (geen naam-sleutels, ook niet genest); vrije tekst zoals 'gegeven' blijft.
