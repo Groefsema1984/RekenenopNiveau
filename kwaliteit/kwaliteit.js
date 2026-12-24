@@ -397,8 +397,7 @@ function kerndoelen() {
   return kdKop() + (html || '<section class="kaart"><p class="leeg">Nog geen gegevens: zodra leerlingen oefenen, vult de kaart zich.</p></section>');
 }
 function kdKop() {
-  return `<div class="paginakop"><div><h1>Kerndoelen</h1><p>Zie per kerndoel waar uw groepen staan: hoeveel leerlingen van elke groep eraan werkten. Zo ziet u snel waar de leerlingen al veel oefenden en waar nog weinig.</p></div></div>
-  <p class="klein zacht">Opgeteld per groep, zonder namen. Bij minder dan 5 leerlingen laten we het getal weg. Nederlands en rekenen en wiskunde: wettelijke kerndoelen (sinds 1-8-2026). Andere vakken: conceptkerndoelen (SLO 2025), naar verwachting vanaf 2027. Dit is een beeld van het oefenen in Op Niveau. Het is geen toets en geen oordeel over de groep.</p>`;
+  return `<div class="paginakop"><div><h1>Kerndoelen</h1><p>Zie per kerndoel waar uw groepen staan: hoeveel leerlingen van elke groep eraan werkten. Zo ziet u snel waar de leerlingen al veel oefenden en waar nog weinig.</p></div></div>`;
 }
 
 function denkfouten() {

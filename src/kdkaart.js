@@ -3,22 +3,32 @@
 // Kerndoelenkaart per school (kerndoelen-advies 24-12): per kerndoel en per groep hoeveel leerlingen er dit schooljaar
 // minstens één leerdoel van oefenden, over alle apps. Invoer: het antwoord van de server-actie 'kerndoelkaart'.
 // De server telt alleen per groep en verbergt kleine aantallen: 'w' = minder dan 5, 'b' = bijna allemaal (op minder dan 5 na).
+const KD_VAKNAAM={rekenen:'Rekenen',taal:'Taal',lezen:'Begrijpend Lezen',engels:'Engels',topo:'Topo',typen:'Typen',geschiedenis:'Geschiedenis',natuur:'Natuur & Techniek',verkeer:'Verkeer',burgerschap:'Burgerschap'};
+// Kleine aantallen staan er nooit als getal: 'w' (1-4) = lege cel; 'b' = op minder dan 5 na allemaal (bij een groep van 5-9: "5 of meer").
 function kdCel(v,g){ if(g.klein) return '<td class="zacht">–</td>';
-  if(v==='w') return '<td>minder dan 5</td>'; if(v==='b') return '<td><b>bijna allemaal</b></td>';
+  if(v==='w') return '<td aria-label="minder dan 5"></td>';
+  if(v==='b') return `<td><b>${+g.totaal>=10?'op minder dan 5 na allemaal':'5 of meer'}</b></td>`;
+  if(Array.isArray(v)) return `<td><b>${+v[0]} tot ${+v[1]}</b> van ${+g.totaal}</td>`; // K5: klassen van 5, nooit een exact getal
   return `<td>${+v>0?`<b>${+v}</b> van ${+g.totaal}`:'<span class="zacht">0</span>'}</td>` }
 function kdKaartHtml(k){
   if(!k||!k.kerndoelen||!Array.isArray(k.groepen)||!k.groepen.length) return '';
   const lg=k.leergebieden||{}, wet=k.wet||[], gr=k.groepen;
+  // Welke apps tellen bij deze school mee (server: geteld = getelde apps die de school heeft). Een kerndoel met alleen leerdoelen uit apps die niet tellen: "nog niet geteld", nooit 0.
+  const geteld=Array.isArray(k.geteld)?k.geteld:(k.apps||[]);
+  const telt=x=>!Array.isArray(x.apps)||x.apps.some(a=>geteld.includes(a));
   // basisschool: alleen po-kerndoelen; vo-school: alleen vo-kerndoelen; beide soorten groepen: allebei
   const po=gr.some(g=>/^groep\s*\d/i.test(String(g.groep||g.naam||''))), vo=gr.some(g=>!/^groep\s*\d/i.test(String(g.groep||g.naam||'')));
   const codes=Object.keys(k.kerndoelen).filter(c=>(po&&c.includes('-PO-'))||(vo&&c.includes('-VO-')));
   const kop=`<tr><th>Kerndoel</th>${gr.map(g=>`<th>${esc(g.naam)}${g.klein?'<br><span class="klein zacht">minder dan 5 leerlingen</span>':`<br><span class="klein zacht">${+g.totaal} leerlingen</span>`}</th>`).join('')}</tr>`;
+  const leeg=t=>gr.map(()=>`<td class="zacht">${t}</td>`).join('');
   const blok=Object.keys(lg).map(l=>{ const eigen=codes.filter(c=>c.startsWith(l+'-')); if(!eigen.length) return '';
     const st=wet.includes(l)?'wet sinds 1-8-2026':'conceptkerndoelen (SLO 2025), beoogd vanaf 1-8-2027';
     return `<tr class="kdlg"><th colspan="${gr.length+1}">${esc(lg[l])} <span class="klein zacht">${esc(st)}</span></th></tr>`+eigen.map(c=>{ const x=k.kerndoelen[c], code=c.replace(/^[A-Z]{2}-/,'').replace('-',' ');
-      if(!x.ld) return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">nog niet in Op Niveau</span></td>${gr.map(()=>'<td>–</td>').join('')}</tr>`;
-      return `<tr><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein zacht">${+x.ld} ${+x.ld===1?'leerdoel':'leerdoelen'} in Op Niveau</span></td>${gr.map(g=>kdCel(g.cel&&g.cel[c],g)).join('')}</tr>` }).join('') }).join('');
+      if(!x.ld) return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">nog niet in Op Niveau</span></td>${leeg('–')}</tr>`;
+      if(!telt(x)) return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">nog niet geteld (${esc(x.apps.map(a=>KD_VAKNAAM[a]||a).join(', '))})</span></td>${leeg('nog niet geteld')}</tr>`;
+      return `<tr><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein zacht">${+(x.ldGeteld??x.ld)} ${+(x.ldGeteld??x.ld)===1?'leerdoel':'leerdoelen'} in Op Niveau</span></td>${gr.map(g=>kdCel(g.cel&&g.cel[c],g)).join('')}</tr>` }).join('') }).join('');
+  const namen=geteld.map(a=>KD_VAKNAAM[a]||a);
   return `<div class="kaart tabelwrap kdkaart"><h3>Kerndoelenkaart</h3>
-    <p class="klein zacht">Per kerndoel: hoeveel leerlingen van de groep er sinds ${esc(String(k.sinds||'').split('-').reverse().map(x=>String(+x)).join('-'))} minstens één leerdoel van oefenden, in alle vakken van Op Niveau samen. Alleen opgeteld per groep, zonder namen. Kleine aantallen staan er niet als getal.</p>
+    <p class="klein zacht">Per kerndoel: hoeveel leerlingen van de groep er sinds ${esc(String(k.sinds||'').split('-').reverse().map(x=>String(+x)).join('-'))} minstens één leerdoel van oefenden, in de vakken van Op Niveau samen. Opgeteld per groep, zonder namen. Bij minder dan 5 leerlingen laten we de cel leeg. Dit is een beeld van het oefenen in Op Niveau. Het is geen toets en geen oordeel over de groep.</p>
     <table class="rtabel"><thead>${kop}</thead><tbody>${blok}</tbody></table>
-    <p class="klein zacht">Gekoppeld aan de conceptkerndoelen (SLO 2025); de nummers volgen de AMvB. Nederlands en rekenen-wiskunde zijn sinds 1-8-2026 wet. Geteld: ${esc((k.apps||[]).join(', '))}. Verkeer, Begrijpend Lezen en Typen tellen nog niet mee.</p></div>` }
+    <p class="klein zacht">Nederlands en rekenen en wiskunde: Besluit vernieuwde kerndoelen (Stb. 2026, 198), wet sinds 1-8-2026. Andere vakken: conceptkerndoelen (SLO 2025); de nummers volgen de AMvB. Geteld: ${esc(namen.join(', ')||'geen')}.${Array.isArray(k.geteld)?'':' Verkeer, Begrijpend Lezen en Typen tellen nog niet mee.'}</p></div>` }
