@@ -14,6 +14,7 @@
 // Alle tabellen zijn dicht voor de API (RLS zonder policies); alleen deze functie komt erbij.
 import { Fout, veilig, leesJson, ip, rem, remVol, remAtomisch, noteer } from './handlers.js';
 import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, hmac, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonEvent, schoonVak } from './regels.js';
+import { kerndoelTelling, KD_APPS } from './kerndoeltelling.js';
 
 export const SCHOOL = {
   MAX_PER_KLAS: 40,          // leerlingen per klas (codes in één keer)
@@ -137,6 +138,7 @@ export function schoolHandler(deps) {
       case 'examencode':         return examencode(ctx, d, null);
       case 'analyse':            return analyse(ctx, d);
       case 'effect':             return effect(ctx, d);
+      case 'kerndoelkaart':      return kerndoelkaart(ctx, d);
       // schoolbeheer
       case 'school':             return schoolInfo(ctx, d);
       case 'klas_maken':         return klasMaken(ctx, d);
@@ -358,6 +360,16 @@ async function overzicht(ctx, d) {
     topmiscWeken: (() => { const m = maandagNL(ctx.deps.nu()), deze = middernachtNL(m), vorige = deze - 7 * 864e5;
       return { week: m, vorige: topMisc(fouten.filter(f => f.tijd >= vorige && f.tijd < deze)), deze: topMisc(fouten.filter(f => f.tijd >= deze)) }; })(),
     sv: 1 };
+}
+// Kerndoelenkaart (kerndoelen-advies 24-12): per zichtbare groep en per kerndoel hoeveel leerlingen er dit schooljaar
+// minstens één leerdoel van oefenden, over alle apps van de school. Alleen opgeteld per groep (zie kerndoeltelling.js).
+async function kerndoelkaart(ctx, d) {
+  const { school, klassen } = await zichtbareKlassen(ctx, d.school ? uuid(d.school, 'school') : null);
+  const ids = klassen.map(k => k.id), apps = (school.apps || []).filter(a => KD_APPS.includes(a));
+  const rijen = ids.length ? await ctx.q(`select l.id leerling_id, l.klas_id, v.app, v.staat from public.leerlingen l
+      left join public.leerling_voortgang v on v.leerling_id = l.id and v.app = any($2::text[])
+      where l.klas_id = any($1::uuid[])`, [ids, apps]) : [];
+  return Object.assign(kerndoelTelling(rijen, klassen, ctx.deps.nu()), { school: { naam: school.naam }, schoolApps: school.apps || [] });
 }
 async function foutenVan(ctx, ids, alleen) {
   const k = alleen && alleen.length ? alleen : ids; if (!k.length) return [];
@@ -746,6 +758,7 @@ async function codeActie(ctx, d) {
     case 'leerling':     return leerlingDetail(ctx, d);
     case 'analyse':      return analyse(ctx, d);
     case 'effect':       return effect(ctx, d);
+    case 'kerndoelkaart': return kerndoelkaart(ctx, d);
     case 'itemanalyse':  return { sjablonen: [], min: 30 };   // kwaliteitscontrole per sjabloon: alleen op de eigen server van Op Niveau
     case 'dossier':      return dossierKlas(ctx, d);
     case 'kwaliteit':    if (docent) break; return kwaliteit(ctx, s);
