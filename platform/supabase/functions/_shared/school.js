@@ -13,7 +13,7 @@
 // de leervoortgang per app en de gebeurtenissen (fouten, toetsen, signalen). Geen e-mail, geen geboortedatum.
 // Alle tabellen zijn dicht voor de API (RLS zonder policies); alleen deze functie komt erbij.
 import { Fout, veilig, leesJson, ip, rem, remVol, noteer } from './handlers.js';
-import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonVak } from './regels.js';
+import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonEvent, schoonVak } from './regels.js';
 
 export const SCHOOL = {
   MAX_PER_KLAS: 40,          // leerlingen per klas (codes in één keer)
@@ -222,7 +222,8 @@ async function syncLeerling(deps, app, d) {
     let terug = null;
     if (d.staat && typeof d.staat === 'object' && !Array.isArray(d.staat)) {
       const binnen = schoonStaat(d.staat);
-      const nieuw = oud ? mergeStaat(oud, binnen) : binnen;
+      // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
+      const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
       // een naam die de leerling zelf intypt blijft op het apparaat; groep beheert de school
       Object.assign(nieuw, { id: a.id, naam: '', klas: a.groep });
       const json = JSON.stringify(nieuw);
@@ -253,7 +254,7 @@ async function syncLeerling(deps, app, d) {
       if (!e || typeof e !== 'object' || typeof e.eid !== 'string' || e.eid.length > 64) continue;
       verwerkt.push(e.eid);
       if (!SOORTEN.has(e.t)) continue;   // bevestigen, niet bewaren
-      const t = JSON.stringify(e); if (t.length > MAX_EVENT_BYTES) continue;
+      const t = JSON.stringify(schoonEvent(e)); if (t.length > MAX_EVENT_BYTES) continue;
       await q('insert into public.leerling_events(leerling_id, app, eid, soort, data, tijd) values ($1,$2,$3,$4,$5, coalesce(to_timestamp($6::double precision / 1000), now())) on conflict do nothing',
         [a.id, app, e.eid, e.t, t, getal(e.tijd) && e.tijd > 1.6e12 && e.tijd < +deps.nu() + 864e5 ? e.tijd : null]);
     }
