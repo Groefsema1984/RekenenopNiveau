@@ -10,7 +10,7 @@
 // Een code zonder leergebied (PO-10A) krijgt het leergebied van de app. Verkeer gebruikt daarnaast nog de oude
 // kerndoelnummers van 2006 (PO-35): die tellen niet mee, want de kaart volgt de nieuwe nummering.
 const fs = require('fs'), path = require('path');
-const STANDAARD = { rekenen: 'RW', taal: 'NL', lezen: 'NL', natuur: 'MN', topo: 'MM', geschiedenis: 'MM', burgerschap: 'BU', engels: 'EN', verkeer: null };
+const STANDAARD = { digitaal: 'DG', rekenen: 'RW', taal: 'NL', lezen: 'NL', natuur: 'MN', topo: 'MM', geschiedenis: 'MM', burgerschap: 'BU', engels: 'EN', verkeer: null };
 const LEERGEBIED = { NL: 'Nederlands', RW: 'Rekenen en wiskunde', BU: 'Burgerschap', DG: 'Digitale geletterdheid', MM: 'Mens en maatschappij',
   MN: 'Mens en natuur', EN: 'Engels', KC: 'Kunst en cultuur', BS: 'Bewegen en sport' };
 // wet sinds 1-8-2026 (Stb. 2026, 198); de rest zijn conceptkerndoelen (SLO 2025), beoogd vanaf 1-8-2027
@@ -19,18 +19,22 @@ const CODE = /^(?:([A-Z]{2})-)?(PO|VO)-(\d{1,2}[A-Z]?)$/;
 // kerndoelen zonder subdoel (keuring 16, K12): alleen deze mogen zonder letter
 const ZONDER_LETTER = new Set(['RW-VO-16']);
 // normaal(app, c) -> code, of null als de code bewust niet meetelt (oude Verkeer-nummers), of { fout } als hij wegvalt
-function normaal(app, c) {
+function normaal(app, c, alleenTekst = false) {
   const m = CODE.exec(String(c).trim());
   if (!m) return app === 'verkeer' ? null : { fout: 'onbekend codeformaat ' + c };   // Verkeer noemt ook VVN en CBR-AM: geen kerndoelen
   const lg = m[1] || STANDAARD[app];
   if (!m[1] && app === 'verkeer') return null;   // oude nummering (2006): telt bewust niet mee
+  // Digitaal: klas 1-3 is nog dicht in de app (thread 28, 24-12). Die leerdoelen tellen niet, de kerndoelen staan er wel (grijs)
+  if (app === 'digitaal' && m[2] === 'VO' && !alleenTekst) return null;
   if (!lg || !LEERGEBIED[lg]) return { fout: 'onbekend leergebied in ' + c };
   const code = lg + '-' + m[2] + '-' + m[3];
   if (!/[A-Z]$/.test(m[3]) && !ZONDER_LETTER.has(code)) return { fout: 'kerndoel zonder subdoel ' + c + ' (alleen ' + [...ZONDER_LETTER].join(', ') + ' mag zonder letter)' };
   return code;
 }
 // "Burgerschap po 20A: redeneert ..." en "Onderbouw 35B: begrijpt ..." -> alleen de omschrijving
-const schoneTekst = t => String(t || '').replace(/^[^:]{0,60}?\b\d{1,2}[A-Z]\s*:\s*/, '').replace(/\s+/g, ' ').trim();
+// spelling volgens de Woordenlijst (taalcheck), ook als de koppeling van een vak het anders schrijft
+const SPELLING = [[/\bonline identiteit/g, 'online-identiteit']];
+const schoneTekst = t => SPELLING.reduce((x, [r, v]) => x.replace(r, v), String(t || '').replace(/^[^:,]{0,60}?\b\d{1,2}[A-Z]\s*[:,]\s*/, '').replace(/\s+/g, ' ').trim());
 // Kerndoelen die (nog) in geen enkele koppeling staan, zodat de gaten zichtbaar zijn als grijze rij (keuring 16, K11).
 // Korte eigen omschrijving, zoals in het kerndoelen-advies van 24-12; geen letterlijke SLO-tekst.
 const GAT_TEKST = {
@@ -52,7 +56,7 @@ function maak(invoer) {
     if (!(app in STANDAARD)) { fouten.push('onbekende app ' + app); continue; }
     const tekst = Object.assign({}, k.kerndoelen || {}, k.codes || {});
     for (const [c, t] of Object.entries(tekst)) {
-      const n = normaal(app, c); if (n && n.fout) { fouten.push(app + ': ' + n.fout); continue; }
+      const n = normaal(app, c, true); if (n && n.fout) { fouten.push(app + ': ' + n.fout); continue; }
       if (n && !uit.codes[n]) uit.codes[n] = { t: schoneTekst(typeof t === 'string' ? t : t && (t.tekst || t.naam)) };
     }
     const per = {};
@@ -72,7 +76,10 @@ function maak(invoer) {
   uit.codes = Object.fromEntries(Object.entries(uit.codes).sort(([a], [b]) => a.localeCompare(b, 'nl', { numeric: true })));
   return { uit, fouten };
 }
-// de live takken van elke app (rekenen = deze repo)
+// de live takken van elke app (rekenen = deze repo). Bijwerken als de live tak van een vak verandert!
+// Gevolg (bewust, keuring 16): verandert een vak zijn koppeling, dan wordt de CI van Rekenen rood tot de kaart opnieuw
+// gemaakt is. Digitaal op Niveau is privé: daarvan staat een kopie in kerndoelen/digitaal-koppeling.json (thread 28
+// geeft een seintje als die verandert; bron: DigitaalopNiveau, tak claude/project-thread-67un7x).
 const LIVE = {
   taal: 'TaalopNiveau/main/kerndoelen/koppeling.json',
   lezen: 'doorsturen-op-niveau/claude/project-thread-alvmdi/begrijpend-lezen/kerndoelen/koppeling.json',
@@ -84,7 +91,8 @@ const LIVE = {
   verkeer: 'VerkeeropNiveau/main/kerndoelen/koppeling.json',
 };
 async function haalLive() {
-  const uit = [['rekenen', JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kerndoelen', 'koppeling.json'), 'utf8'))]];
+  const lees = b => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kerndoelen', b), 'utf8'));
+  const uit = [['rekenen', lees('koppeling.json')], ['digitaal', lees('digitaal-koppeling.json')]];
   for (const [app, p] of Object.entries(LIVE)) {
     // GitHub raw geeft soms even 503: probeer het tot 5 keer, met steeds langer wachten
     let r, fout;

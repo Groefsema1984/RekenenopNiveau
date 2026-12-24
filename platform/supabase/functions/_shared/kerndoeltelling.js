@@ -3,16 +3,16 @@
 // er gaat niets per leerling naar het scherm.
 //
 // Kleine aantallen (keuring 16): een groep met minder dan MIN leerlingen krijgt een lege kolom, zonder groepstotaal.
-// Een cel is nooit een exact aantal, behalve 0 (keuring 16, K5: anders kun je binnen een kolom terugrekenen via het
-// verschil tussen twee kerndoelen, 12 - 10 = 2). De cel is:
+// Een cel is nooit een exact aantal, behalve 0, en hangt niet af van de groepsgrootte (keuring 16, K5 r2: met een
+// grens die van y afhangt, zoals "op minder dan 5 na allemaal", kun je met drie cellen alsnog een exact aantal
+// terugrekenen). De cel is:
 //   0          niemand
 //   'w'        weinig: 1 tot MIN-1 leerlingen
-//   'b'        op minder dan MIN na allemaal (ook allemaal)
-//   [lo, hi]   een klasse van MIN breed (bijvoorbeeld [10, 14]), voor alles daartussen
+//   [lo, hi]   een vaste klasse van MIN breed: [5, 9], [10, 14], [15, 19] ... (hi kan boven het groepstotaal liggen)
 import KAART from './kerndoelkaart.json' with { type: 'json' };
 export const KD_MIN = 5;
 // apps waarvan de voortgang per leerdoel te lezen is; de rest staat op de kaart als "nog niet geteld"
-export const KD_APPS = ['rekenen', 'taal', 'engels', 'natuur', 'burgerschap', 'geschiedenis', 'topo'];
+export const KD_APPS = ['rekenen', 'taal', 'engels', 'natuur', 'burgerschap', 'geschiedenis', 'topo', 'digitaal'];
 const MOTOR = new Set(['rekenen', 'taal', 'engels', 'natuur', 'burgerschap', 'geschiedenis']);
 // begin van het schooljaar: 1 augustus (Nederlandse tijd is hier niet nodig: het gaat om de dag)
 export function schooljaarStart(nu) { const d = new Date(nu); const j = d.getUTCMonth() >= 7 ? d.getUTCFullYear() : d.getUTCFullYear() - 1; return Date.UTC(j, 7, 1); }
@@ -22,6 +22,9 @@ export function geoefend(app, staat, vanaf) {
   // motor: alleen leerdoelen met een datum (l) in dit schooljaar; zonder datum weten we niet wanneer
   if (MOTOR.has(app)) return Object.entries(staat.ld && typeof staat.ld === 'object' ? staat.ld : {})
     .filter(([, x]) => x && (+x.n || 0) > 0 && +x.l >= vanaf).map(([id]) => id);
+  // Digitaal: zelfde ld als de motor; vragen uit de niveautoets zetten alleen u (thread 28), dan geldt u als datum
+  if (app === 'digitaal') return Object.entries(staat.ld && typeof staat.ld === 'object' ? staat.ld : {})
+    .filter(([, x]) => x && (+x.n || 0) > 0 && (+x.l || +x.u || 0) >= vanaf).map(([id]) => id);
   // Topo bewaart per set geen datum: tel de geoefende sets alleen als de leerling dit schooljaar Topo gebruikte
   if (app === 'topo') {
     const dag = new Date(vanaf).toISOString().slice(0, 10), tijd = staat.tijd && typeof staat.tijd === 'object' ? staat.tijd : {};
@@ -30,12 +33,11 @@ export function geoefend(app, staat, vanaf) {
   }
   return [];
 }
-export function kdCelWaarde(x, y) {
+export function kdCelWaarde(x) {
   if (x === 0) return 0;
   if (x < KD_MIN) return 'w';
-  if (y - x < KD_MIN) return 'b';
   const lo = Math.floor(x / KD_MIN) * KD_MIN;
-  return [lo, Math.min(lo + KD_MIN - 1, y - KD_MIN)];
+  return [lo, lo + KD_MIN - 1];
 }
 // rijen: [{ leerling_id, klas_id, app, staat }], klassen: [{ id, naam, groep }], geteld: apps van de school die meetellen
 export function kerndoelTelling(rijen, klassen, nu, geteld = KD_APPS, kaart = KAART) {
@@ -51,7 +53,7 @@ export function kerndoelTelling(rijen, klassen, nu, geteld = KD_APPS, kaart = KA
     const tel = {};
     for (const s of ll) for (const c of s.codes) tel[c] = (tel[c] || 0) + 1;
     const cel = {};
-    for (const c of Object.keys(kaart.codes)) cel[c] = kdCelWaarde(tel[c] || 0, y);
+    for (const c of Object.keys(kaart.codes)) cel[c] = kdCelWaarde(tel[c] || 0);
     return { naam: kl.naam, groep: kl.groep, totaal: y, cel };
   });
   const lijst = [...tellen];

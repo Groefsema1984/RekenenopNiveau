@@ -28,6 +28,9 @@ ok(geoefend('rekenen', { ld: { [ldR]: { n: 3, l: +NU } } }, VANAF).includes(ldR)
 ok(!geoefend('rekenen', { ld: { [ldR]: { n: 3, l: VANAF - 864e5 } } }, VANAF).length, 'vorig schooljaar telt niet');
 ok(!geoefend('rekenen', { ld: { [ldR]: { n: 0 } } }, VANAF).length, 'leerdoel zonder pogingen telt niet');
 ok(!geoefend('rekenen', { ld: { [ldR]: { n: 3 } } }, VANAF).length, 'leerdoel zonder datum telt niet (K13)');
+const ldD = Object.keys(KAART.app.digitaal)[0];
+ok(geoefend('digitaal', { ld: { [ldD]: { n: 2, u: +NU } } }, VANAF).includes(ldD) && !geoefend('digitaal', { ld: { [ldD]: { n: 2 } } }, VANAF).length, 'Digitaal: u telt als datum als l ontbreekt');
+ok(Object.values(KAART.app.digitaal).every(cs => cs.every(c => c.startsWith('DG-PO-'))) && KAART.codes['DG-VO-22B'] && !KAART.codes['DG-VO-22B'].ld, 'Digitaal: alleen po telt (klas 1-3 nog dicht), vo-kerndoelen staan er wel als rij');
 const setT = Object.keys(KAART.app.topo)[0];
 ok(geoefend('topo', { best: { [setT + ':kaart']: 80 }, tijd: { '2026-12-20': 300 } }, VANAF).includes(setT), 'Topo: geoefende set telt');
 ok(!geoefend('topo', { best: { [setT + ':kaart']: 80 }, tijd: { '2026-06-20': 300 } }, VANAF).length && !geoefend('topo', { best: { [setT + ':kaart']: 80 } }, VANAF).length, 'Topo: niet als de leerling dit schooljaar geen Topo gebruikte (K13)');
@@ -38,24 +41,32 @@ const cel = (y, x) => { const t = kerndoelTelling(maakRijen('k', y, x), [{ id: '
 ok(cel(4, 4).klein && cel(4, 4).cel === undefined && cel(4, 4).totaal === undefined, 'groep van 4: hele kolom leeg en geen groepstotaal');
 ok(cel(5, 0).cel[codeR] === 0 && cel(5, 0).totaal === 5, 'x = 0 staat er gewoon');
 ok(cel(20, 3).cel[codeR] === 'w', '3 van 20: "minder dan 5", geen getal');
-ok(cel(20, 17).cel[codeR] === 'b', '17 van 20: "bijna allemaal", geen getal (20 - 17 = 3 terug te rekenen)');
+ok(JSON.stringify(cel(20, 17).cel[codeR]) === '[15,19]' && JSON.stringify(cel(20, 20).cel[codeR]) === '[20,24]', '17 en 20 van 20: vaste klasse, niet afhankelijk van de groepsgrootte');
 ok(JSON.stringify(cel(20, 10).cel[codeR]) === '[10,14]' && JSON.stringify(cel(20, 12).cel[codeR]) === '[10,14]', '10 en 12 van 20: dezelfde klasse [10,14], geen getal (K5)');
-ok(cel(9, 5).cel[codeR] === 'b', '5 van 9: niet als getal (9 - 5 = 4)');
-// over alle groepsgroottes: wat een cel prijsgeeft (alle x die dezelfde cel geven), en wat het verschil tussen twee cellen
-// in dezelfde kolom prijsgeeft (K5). Geen cel en geen verschil mag precies een klein aantal (1 tot MIN-1) opleveren.
-let lek = 0;
-for (let y = 1; y <= 40; y++) {
-  if (y < KD_MIN) { const g = cel(y, y); if (!g.klein || g.cel) lek++; continue; }
-  const P = new Map();
-  for (let x = 0; x <= y; x++) { const k = JSON.stringify(kdCelWaarde(x, y)); if (!P.has(k)) P.set(k, []); P.get(k).push(x); }
-  for (const xs of P.values()) if (xs.length === 1) { const x = xs[0]; if (x > 0 && x < y && (x < KD_MIN || y - x < KD_MIN)) lek++; }
-  for (const a of P.values()) for (const b of P.values()) {
-    const d = new Set(); for (const x1 of a) for (const x2 of b) if (x1 >= x2) d.add(x1 - x2);
-    if (d.size === 1) { const v = [...d][0]; if (v > 0 && v < KD_MIN) lek++; }
+ok(JSON.stringify(cel(9, 5).cel[codeR]) === '[5,9]', '5 van 9: klasse [5,9]');
+// Aanvallen op de kaart (keuring 16, K5): wat een cel prijsgeeft, het verschil tussen twee cellen (B ⊆ A), en drie
+// cellen waarvan de leerdoelen van C binnen A ∪ B vallen (x_C <= x_A + x_B, of als exacte unie ook x_C >= max).
+// Geen enkele aanval mag een exact klein aantal opleveren (1 tot MIN-1 leerlingen, of op 1 tot MIN-1 na allemaal).
+export function kdAanval(waarde, yMax = 40) {
+  let lek = 0;
+  for (let y = KD_MIN; y <= yMax; y++) {
+    const P = new Map(); for (let x = 0; x <= y; x++) { const k = JSON.stringify(waarde(x, y)); if (!P.has(k)) P.set(k, []); P.get(k).push(x); }
+    const V = [...P.values()], klein = x => x > 0 && x < y && (x < KD_MIN || y - x < KD_MIN);
+    const kijk = t => { if (t.length) for (let i = 0; i < t[0].length; i++) { const s = new Set(t.map(r => r[i])); if (s.size === 1 && klein([...s][0])) lek++; } };
+    for (const A of V) { kijk(A.map(x => [x]));
+      for (const B of V) { const d = []; for (const a of A) for (const b of B) if (b <= a) d.push([a, b, a - b]); kijk(d);
+        for (const C of V) { const t1 = [], t2 = [];
+          for (const a of A) for (const b of B) for (const c of C) { if (c <= a + b) t1.push([a, b, c]); if (c >= Math.max(a, b) && c <= a + b) t2.push([a, b, c]); }
+          kijk(t1); kijk(t2); } } }
   }
-  for (let x = 0; x <= y; x++) if (JSON.stringify(cel(y, x).cel[codeR]) !== JSON.stringify(kdCelWaarde(x, y))) lek++;
+  return lek;
 }
-ok(lek === 0, 'over alle groepsgroottes: geen klein aantal terug te rekenen, ook niet via het verschil tussen kerndoelen (' + lek + ' fout)');
+const oudeRegel = (x, y) => x === 0 ? 0 : x < KD_MIN ? 'w' : y - x < KD_MIN ? 'b' : Math.floor(x / KD_MIN);
+ok(kdAanval(oudeRegel) > 0, 'de test vangt de oude regel ("op minder dan 5 na allemaal"): drie cellen geven een exact aantal');
+ok(kdAanval(x => kdCelWaarde(x)) === 0, 'vaste klassen: geen cel, geen verschil en geen drietal geeft een exact klein aantal (groepen tot 40)');
+let mis = 0;
+for (let y = KD_MIN; y <= 40; y++) for (let x = 0; x <= y; x++) if (JSON.stringify(cel(y, x).cel[codeR]) !== JSON.stringify(kdCelWaarde(x))) mis++;
+ok(mis === 0 && cel(4, 4).klein && !cel(4, 4).cel, 'de telling gebruikt die klassen; groep onder de 5 blijft leeg');
 ok(!JSON.stringify(cel(20, 10)).match(/leerling_id|k0|nummer/), 'geen leerling-id in de uitkomst');
 
 // 2. via de server: kwaliteitscode ziet alle groepen, docentcode alleen de eigen groep
@@ -81,8 +92,8 @@ let r = await roep({ actie: 'kerndoelkaart', kwaliteitscode: codes.kwaliteitscod
 ok(r.ok && r.groepen.length === 2, 'kwaliteitscode: kaart met alle groepen');
 const g5 = r.groepen.find(g => g.naam === 'Groep 5A'), g6 = r.groepen.find(g => g.naam === 'Groep 6A');
 ok(g5 && g5.totaal === 12, 'groep 5A: 12 leerlingen');
-ok(g5.cel[codeR] === 'b', 'rekenen 8 van 12: geen getal (12 - 8 = 4), "bijna allemaal"');
-ok(g5.cel[codeT] === 'b', 'taal 12 van 12: "bijna allemaal"');
+ok(JSON.stringify(g5.cel[codeR]) === '[5,9]', 'rekenen 8 van 12: klasse [5,9]');
+ok(JSON.stringify(g5.cel[codeT]) === '[10,14]', 'taal 12 van 12: klasse [10,14]');
 const codeTopo = KAART.app.topo[setT][0];
 ok(g5.cel[codeTopo] === 'w', 'topo 2 van 12: "minder dan 5"');
 ok(g6.totaal === 12 && Object.values(g6.cel).every(v => v === 0), 'groep 6A: nog niets geoefend');

@@ -1,0 +1,1890 @@
+{
+ "vak": "digitaal",
+ "status": "concept",
+ "bron": [
+  "https://www.eerstekamer.nl/overig/20250901/definitieve_conceptkerndoelen_2/document"
+ ],
+ "toelichting": "Definitieve conceptkerndoelen digitale geletterdheid (DG), SLO, juli 2025. Nummers kunnen bij vaststelling wijzigen. Niveau 1-6 = po-codes, niveau 7-9 = onderbouw-vo-codes. Omschrijvingen in eigen woorden.",
+ "codes": {
+  "DG-PO-22A": "Digitale geletterdheid po 22A, Digitale systemen: apparaten en software gebruiken, bestanden beheren, weten hoe een systeem werkt",
+  "DG-PO-22B": "Digitale geletterdheid po 22B, Media en informatie: gericht zoeken en beoordelen of een bron betrouwbaar is",
+  "DG-PO-22C": "Digitale geletterdheid po 22C, Data: gegevens verzamelen, ordenen en lezen",
+  "DG-PO-22D": "Digitale geletterdheid po 22D, Artificiële intelligentie: AI herkennen en er verantwoord mee omgaan",
+  "DG-PO-23A": "Digitale geletterdheid po 23A, Digitale producten maken: in rondes ontwerpen en rekening houden met makers",
+  "DG-PO-23B": "Digitale geletterdheid po 23B, Programmeren: algoritmes bedenken, testen en verbeteren",
+  "DG-PO-24A": "Digitale geletterdheid po 24A, Veiligheid en privacy: veilig omgaan met systemen en gegevens",
+  "DG-PO-24B": "Digitale geletterdheid po 24B, Jezelf en de ander: respectvol en bewust online",
+  "DG-PO-24C": "Digitale geletterdheid po 24C, Technologie en samenleving: hoe techniek en samenleving elkaar veranderen",
+  "DG-VO-21A": "Digitale geletterdheid onderbouw vo 21A, Digitale systemen: netwerken, slimme apparaten en geavanceerde software",
+  "DG-VO-21B": "Digitale geletterdheid onderbouw vo 21B, Media en informatie: zoekstrategieën combineren en bronnen beoordelen",
+  "DG-VO-21C": "Digitale geletterdheid onderbouw vo 21C, Data: werken met datasets en hun beperkingen",
+  "DG-VO-21D": "Digitale geletterdheid onderbouw vo 21D, Artificiële intelligentie: mogelijkheden en grenzen van AI, regels en leren uit voorbeelden",
+  "DG-VO-22A": "Digitale geletterdheid onderbouw vo 22A, Digitale producten maken: een product ontwerpen dat informeert of overtuigt",
+  "DG-VO-22B": "Digitale geletterdheid onderbouw vo 22B, Programmeren: programma's ontwerpen, testen en uitleggen",
+  "DG-VO-23A": "Digitale geletterdheid onderbouw vo 23A, Veiligheid en privacy: rechten, plichten en risico's bij gegevens",
+  "DG-VO-23B": "Digitale geletterdheid onderbouw vo 23B, Jezelf en de ander: bewuste keuzes, gezondheid en online identiteit",
+  "DG-VO-23C": "Digitale geletterdheid onderbouw vo 23C, Technologie en samenleving: regels, ethische vragen en macht van techbedrijven"
+ },
+ "leerdoelen": {
+  "stappen.1r": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.1k": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.2r": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.2k": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.3r": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.3k": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.4r": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.4k": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.5r": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.5k": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.6r": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.3p": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.4p": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.5p": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.6p": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.7p": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.8p": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.9p": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "data.2g": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.3g": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.4g": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.5g": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.6g": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.7g": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.9g": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.3q": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.4q": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.5q": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.6q": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.7q": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.8q": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "bestanden.6m": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.7m": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.8m": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.9m": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.7n": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.8n": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.9n": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.1": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.1b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.2": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.2b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.3": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.3b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.4": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.4b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.4w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.5": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.5b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.5w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.6": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.6b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.6w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "apparaten.7": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.7b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.7w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.8": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.8b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.8w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.9": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.9b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "apparaten.9w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.1": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.1b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.2": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.2b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.3": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.3b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.4": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.4b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.4w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.5": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.5b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.5w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.6": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.6b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.6w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "bestanden.7": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.7b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.7w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.8": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.8b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.8w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.9": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.9b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "bestanden.9w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.3": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.3b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.4": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.4b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.4w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.5": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.5b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.5w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.6": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.6b": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.6w": {
+   "kd": [
+    "DG-PO-22A"
+   ],
+   "ref": ""
+  },
+  "netwerk.7": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.7b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.7w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.8": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.8b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.8w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.9": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.9b": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "netwerk.9w": {
+   "kd": [
+    "DG-VO-21A"
+   ],
+   "ref": ""
+  },
+  "data.1": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.1b": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.2": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.2b": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.3": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.3b": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.4": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.4b": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.4w": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.5": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.5b": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.5w": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.6": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.6b": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.6w": {
+   "kd": [
+    "DG-PO-22C"
+   ],
+   "ref": ""
+  },
+  "data.7": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.7b": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.7w": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.8": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.8b": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.8w": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.9": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.9b": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "data.9w": {
+   "kd": [
+    "DG-VO-21C"
+   ],
+   "ref": ""
+  },
+  "ai.3": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.3b": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.4": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.4b": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.4w": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.5": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.5b": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.5w": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.6": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.6b": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.6w": {
+   "kd": [
+    "DG-PO-22D"
+   ],
+   "ref": ""
+  },
+  "ai.7": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "ai.7b": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "ai.7w": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "ai.8": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "ai.8b": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "ai.8w": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "ai.9": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "ai.9b": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "ai.9w": {
+   "kd": [
+    "DG-VO-21D"
+   ],
+   "ref": ""
+  },
+  "stappen.1": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.1b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.2": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.2b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.3": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.3b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.4": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.4b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.4w": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.5": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.5b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.5w": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.6": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.6b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.6w": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "stappen.7": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "stappen.7b": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "stappen.7w": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "stappen.8": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "stappen.8b": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "stappen.8w": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "stappen.9": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "stappen.9b": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "stappen.9w": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.3": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.3b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.4": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.4b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.4w": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.5": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.5b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.5w": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.6": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.6b": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.6w": {
+   "kd": [
+    "DG-PO-23B"
+   ],
+   "ref": ""
+  },
+  "code.7": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.7b": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.7w": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.8": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.8b": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.8w": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.9": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.9b": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "code.9w": {
+   "kd": [
+    "DG-VO-22B"
+   ],
+   "ref": ""
+  },
+  "maken.1": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.1b": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.2": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.2b": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.3": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.3b": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.4": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.4b": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.4w": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.5": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.5b": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.5w": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.6": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.6b": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.6w": {
+   "kd": [
+    "DG-PO-23A"
+   ],
+   "ref": ""
+  },
+  "maken.7": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "maken.7b": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "maken.7w": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "maken.8": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "maken.8b": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "maken.8w": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "maken.9": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "maken.9b": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "maken.9w": {
+   "kd": [
+    "DG-VO-22A"
+   ],
+   "ref": ""
+  },
+  "zoeken.1": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.1b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.2": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.2b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.3": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.3b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.4": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.4b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.4w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.5": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.5b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.5w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.6": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.6b": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.6w": {
+   "kd": [
+    "DG-PO-22B"
+   ],
+   "ref": ""
+  },
+  "zoeken.7": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "zoeken.7b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "zoeken.7w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "zoeken.8": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "zoeken.8b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "zoeken.8w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "zoeken.9": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "zoeken.9b": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "zoeken.9w": {
+   "kd": [
+    "DG-VO-21B"
+   ],
+   "ref": ""
+  },
+  "veilig.1": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.1b": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.2": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.2b": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.3": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.3b": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.4": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.4b": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.4w": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.5": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.5b": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.5w": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.6": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.6b": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.6w": {
+   "kd": [
+    "DG-PO-24A"
+   ],
+   "ref": ""
+  },
+  "veilig.7": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "veilig.7b": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "veilig.7w": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "veilig.8": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "veilig.8b": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "veilig.8w": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "veilig.9": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "veilig.9b": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "veilig.9w": {
+   "kd": [
+    "DG-VO-23A"
+   ],
+   "ref": ""
+  },
+  "samen.1": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.1b": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.2": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.2b": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.3": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.3b": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.4": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.4b": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.4w": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.5": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.5b": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.5w": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.6": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.6b": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.6w": {
+   "kd": [
+    "DG-PO-24B"
+   ],
+   "ref": ""
+  },
+  "samen.7": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "samen.7b": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "samen.7w": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "samen.8": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "samen.8b": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "samen.8w": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "samen.9": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "samen.9b": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "samen.9w": {
+   "kd": [
+    "DG-VO-23B"
+   ],
+   "ref": ""
+  },
+  "wereld.3": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.3b": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.4": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.4b": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.4w": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.5": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.5b": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.5w": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.6": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.6b": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.6w": {
+   "kd": [
+    "DG-PO-24C"
+   ],
+   "ref": ""
+  },
+  "wereld.7": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  },
+  "wereld.7b": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  },
+  "wereld.7w": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  },
+  "wereld.8": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  },
+  "wereld.8b": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  },
+  "wereld.8w": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  },
+  "wereld.9": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  },
+  "wereld.9b": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  },
+  "wereld.9w": {
+   "kd": [
+    "DG-VO-23C"
+   ],
+   "ref": ""
+  }
+ }
+}
