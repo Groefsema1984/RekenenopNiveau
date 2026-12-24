@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'a05ed15314';
+const BOUW = '7e3f2b46dd';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -8769,7 +8769,7 @@ SCHERMEN.docent=function(){
 // ---------- leerlingdossier: alle vakken van Op Niveau per leerlingnummer ----------
 // Elk vak stuurt bij het opslaan een kleine samenvatting mee (alleen getallen). Hier staan die naast elkaar, zodat de
 // leerkracht in één tabel ziet hoe een leerling er in alle vakken voor staat. Geen namen: die staan niet op de server.
-const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap']];
+const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap'],['digitaal','Digitaal']];
 // vak-eigen kolommen (vak.x, alleen getallen): welke sleutels een vak stuurt en hoe ze heten. Ook in het ouderportaal (portaal.js).
 const DOSSIER_X={
   lezen:[['lg','gelezen teksten']],

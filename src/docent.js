@@ -172,7 +172,7 @@ SCHERMEN.docent=function(){
 // ---------- leerlingdossier: alle vakken van Op Niveau per leerlingnummer ----------
 // Elk vak stuurt bij het opslaan een kleine samenvatting mee (alleen getallen). Hier staan die naast elkaar, zodat de
 // leerkracht in één tabel ziet hoe een leerling er in alle vakken voor staat. Geen namen: die staan niet op de server.
-const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap']];
+const DOSSIER_VAKKEN=[['rekenen','Rekenen'],['taal','Taal'],['lezen','Begrijpend lezen'],['engels','Engels'],['topo','Topo'],['typen','Typen'],['geschiedenis','Geschiedenis'],['natuur','Natuur & Techniek'],['verkeer','Verkeer'],['burgerschap','Burgerschap'],['digitaal','Digitaal']];
 // vak-eigen kolommen (vak.x, alleen getallen): welke sleutels een vak stuurt en hoe ze heten. Ook in het ouderportaal (portaal.js).
 const DOSSIER_X={
   lezen:[['lg','gelezen teksten']],
