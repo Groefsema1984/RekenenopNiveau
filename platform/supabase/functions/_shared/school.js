@@ -405,7 +405,7 @@ async function leerlingDetail(ctx, d) {
                           order by tijd desc limit 500`, [l.id, ctx.app]);
   const fouten = ev.filter(e => e.soort === 'fout').slice(0, 400).reverse().map(({ tijd, data: e }) => ({
     'Datum/tijd': +new Date(tijd), 'Niveau': getal(e.niveau), 'Domein': tekst(e.domein, 40), 'Leerdoel': tekst(e.leerdoel, 40), 'Opgave': tekst(e.opgave, 120),
-    'Vraagtype': tekst(e.type, 40), 'Trede': getal(e.trede), 'Gegeven antwoord': tekst(e.gegeven, 200), 'Juiste antwoord': tekst(e.juist, 200),
+    'Vraagtype': tekst(e.type, 40), 'Trede': getal(e.trede), 'Gegeven antwoord': tekst(e.gegeven, 200), 'Gekozen optie': tekst(e.kz, 80), 'Juiste antwoord': tekst(e.juist, 200),
     'Zeker/gok': ZEKER(e.zeker), 'Fouttype': tekst(e.fouttype, 60), 'Denkfout': tekst(e.misc, 80) }));
   const SOORT = ['Instaptoets', 'Oefentoets', 'Voormeting', 'Nameting'];
   const toetsen = ev.filter(e => e.soort === 'toets').slice(0, 100).reverse().map(({ tijd, data: e }) => Object.assign({
