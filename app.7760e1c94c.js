@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'bc9b4afa53';
+const BOUW = '7760e1c94c';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1281,6 +1281,19 @@ function aandachtspunten(n,d,max=3){
 }
 
 // ---------- verwerken van een antwoord ----------
+// ---------- Getypte tekst naar de server (24-12, privacy) ----------
+// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding en de foutenbank in de staat)
+// gaat daarom alleen: een keuze uit onze eigen lijst, een getal (hooguit 6 cijfers), een bekende denkfout of één woord.
+// Anders alleen hoe lang het antwoord was. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+const GEGEVEN_MAX = 40;
+function gegevenVeilig(it,res){ const g=String(res&&res.gegeven!=null?res.gegeven:'').replace(/\s+/g,' ').trim(); if(!g) return '';
+  if(it&&it.vorm==='v3') return g.split(' · ')[0].slice(0,GEGEVEN_MAX);   // alleen het eigen oordeel (goed, bijna, nog niet), niet de getypte aanpak
+  const kaalT=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  if(it&&Array.isArray(it.opties)&&it.opties.some(o=>kaalT(o.t)===kaalT(g))) return g.slice(0,GEGEVEN_MAX);   // een keuze uit onze eigen lijst
+  if(/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(g)&&(g.match(/\d/g)||[]).length<=6) return g.slice(0,GEGEVEN_MAX);   // een getal of som
+  if(res&&res.mis) return g.slice(0,GEGEVEN_MAX);   // een bekende denkfout
+  if(/^[\p{L}'’-]{1,20}$/u.test(g)) return g;   // één woord (spelling)
+  return '[eigen antwoord, '+g.length+' tekens]' }
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
@@ -1326,8 +1339,8 @@ function verwerk(it,res){
   werkDomBij(it.niv,it.dom);
   // 5. log voor de Sheet
   if(!res.goed&&it.trede!==1) event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:TREDE_LABEL[it.vorm]||it.vorm,trede:it.trede,
-    gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),rekenmachine:!!it.rmGebruikt,misc:misTag(res.fb)});
-  if(it.bron==='spiegel'&&Q&&Q.vorigeFout) event({t:'fout',eid:Q.vorigeFout+'-sp',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Spiegelvraag',trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,spiegelGoed:res.goed});
+    gegeven:gegevenVeilig(it,res),juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),rekenmachine:!!it.rmGebruikt,misc:misTag(res.fb)});
+  if(it.bron==='spiegel'&&Q&&Q.vorigeFout) event({t:'fout',eid:Q.vorigeFout+'-sp',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Spiegelvraag',trede:3,gegeven:gegevenVeilig(it,res),juist:res.juist,zeker:res.zeker,spiegelGoed:res.goed});
   badgesBijwerken();
   bewaar();
 }
@@ -1348,7 +1361,7 @@ function foutenbank(it,res){
   if(it.bron==='herhaal'&&f&&!f.opgelost){
     const g=Object.assign({},f,{u:nu});
     if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5 } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
-    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=res.gegeven; g.juist=res.juist; g.keer=(g.keer||1)+1 }
+    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=gegevenVeilig(it,res); g.juist=res.juist; g.keer=(g.keer||1)+1 }
     g.geparkeerd=false; S.fb[k]=g; return;
   }
   // Frustratie-noodrem: is na hint en uitleg ook de spiegelvraag fout, dan komt dit leerdoel niet nog eens in deze
@@ -1357,7 +1370,7 @@ function foutenbank(it,res){
   if(res.goed||it.bron==='spiegel') return;
   const zf=res.zeker===true;   // alleen als het kind echt Zeker koos (niet bij zeker=null: uitgewerkt voorbeeld, opdracht)
   const basis=f&&(!f.opgelost||f.na)?f:{keer:0,t0:nu};   // fout bij de week-terugkomst: verder op het oude item (keer, zf)
-  S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,
+  S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:gegevenVeilig(it,res),juist:res.juist,zeker:res.zeker,
     zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
 }
 const NOODREM_DAGEN = 2;
@@ -1440,10 +1453,13 @@ function nietMcVormen(ld){ let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
   return vs }
 function andereVorm(it){
   const ld=LD[it.ld]; if(!ld) return null; const vs=nietMcVormen(ld);
+  const gehad=(typeof SES!=='undefined'&&SES&&SES.tw)?[].concat(...SES.tw.slice(-15)):[];   // geen tweelingvraag van wat net geweest is
   for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen
-    try{ const n=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm}); if(n.vorm!=='mc'){ if(it.leeropdracht) n.leeropdracht=it.leeropdracht; return it.lang?taalladder(n):n } }catch(e){} }
+    try{ const n=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm}); if(n.vorm!=='mc'&&!tweelingSleutels(n).some(x=>gehad.includes(x))){ if(it.leeropdracht) n.leeropdracht=it.leeropdracht; return it.lang?taalladder(n):n } }catch(e){} }
   return null }
-function afgewisseld(it){ if(!it||it.vorm!=='mc'||!tweeKeerMc()) return it; return andereVorm(it)||it }
+function afgewisseld(it){ if(!it||it.vorm!=='mc'||!tweeKeerMc()) return it;
+  if(typeof SES!=='undefined'&&SES&&SES.ctx&&SES.ctx.modus==='denkfout') return it;   // oefen je denkfout: bewust meerkeuze met die denkfout als keuze
+  return andereVorm(it)||it }
 // laatste redmiddel na twee keer meerkeuze: een leerdoel van dit niveau (of één lager) dat echt een andere vorm kan
 function nietMcItem(ctx,gehad){ const niv=ctx.niv||S.niv, recent=ctx.recent||[];
   const kan=l=>{ const t=ldS(l.id).tr; return t===1||t===2||nietMcVormen(l).length>0 };
@@ -6829,7 +6845,7 @@ function volgendeItem(){
       if(tw(it)&&SES.ctx.modus==='ld') it=null }   // één leerdoel en alle vragen al gehad: de ronde is klaar
     // afwisselregel: na twee keer meerkeuze een andere vorm, en kan dit leerdoel alleen meerkeuze, dan een ander leerdoel
     it=afgewisseld(it);
-    if(it&&it.vorm==='mc'&&tweeKeerMc()&&SES.ctx.modus!=='ld'){ const gehad=[].concat(...(SES.tw||[]).slice(-15));
+    if(it&&it.vorm==='mc'&&tweeKeerMc()&&SES.ctx.modus!=='ld'&&SES.ctx.modus!=='denkfout'){ const gehad=[].concat(...(SES.tw||[]).slice(-15));
       for(let p=0;p<6;p++){ let x=null; try{ x=afgewisseld(geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent})),gehad)) }catch(e){}
         if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>gehad.includes(k))){ it=x; break } }
       if(it.vorm==='mc'){ const x=nietMcItem(Object.assign({},SES.ctx,{recent:SES.recent}),gehad); if(x) it=x } }
@@ -7417,7 +7433,7 @@ function meldStuur(){
     vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):''});
   else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
     vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
-    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(res&&res.gegeven,120),goed:!!(res&&res.goed)});
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)});
   if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
   MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
@@ -7771,7 +7787,7 @@ function eindeToets(){
 }
 function verwerkStil(it,res){ // toetsvraag: beheersing en foutenbank bijwerken zonder feedbackscherm
   const x=Object.assign({},ldS(it.ld)); x.b=rondaf(x.b+(res.goed?.15:.25)*((res.goed?100:0)-x.b),1); x.n++; x.u=Date.now(); if(x.tr===0) x.tr=res.goed?3:1; S.ld[it.ld]=x;
-  if(!res.goed){ foutenbank(it,res); event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Toets: '+(TREDE_LABEL[it.vorm]||it.vorm),trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,misc:misTag(res.fb)}) }
+  if(!res.goed){ foutenbank(it,res); event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Toets: '+(TREDE_LABEL[it.vorm]||it.vorm),trede:3,gegeven:gegevenVeilig(it,res),juist:res.juist,zeker:res.zeker,misc:misTag(res.fb)}) }
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
 }
 function toonToetsUitslag(){
@@ -7798,7 +7814,7 @@ function toonReview(){
 }
 function kiesFouttype(f){
   const fout=SES.antw.filter(a=>!a.res.goed); const a=fout[SES.ri]; a.fouttype=f;
-  event({t:'fout',eid:a.it.key+'-ft',niveau:a.it.niv,domein:a.it.dom,leerdoel:a.it.ld,opgave:a.it.key,type:'Fouttypering na toets',trede:3,gegeven:a.res.gegeven,juist:a.res.juist,zeker:a.res.zeker,fouttype:f});
+  event({t:'fout',eid:a.it.key+'-ft',niveau:a.it.niv,domein:a.it.dom,leerdoel:a.it.ld,opgave:a.it.key,type:'Fouttypering na toets',trede:3,gegeven:gegevenVeilig(a.it,a.res),juist:a.res.juist,zeker:a.res.zeker,fouttype:f});
   SES.ri++; toonReview();
 }
 function naReview(){

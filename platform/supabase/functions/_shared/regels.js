@@ -328,10 +328,31 @@ export function zonderNamen(v, diepte = 0, metNaam = true) {
 export function schoonStaat(s) {
   const o = zonderNamen(Object.assign({}, s), 0, true);
   for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam']) delete o[k];
+  return gegevenOveral(o, 0);
+}
+// Getypte tekst ('gegeven', 24-12): de app stuurt al alleen keuzes, getallen, bekende denkfouten of één woord
+// (gegevenVeilig in adaptief.js). Als tweede vangrail kapt de server elk 'gegeven' af op 40 tekens en
+// vervangt hij e-mailadressen, webadressen en lange cijferreeksen (telefoonnummers) door [weggelaten], ook genest.
+export const GEGEVEN_MAX = 40;
+export function gegevenSchoon(v) {
+  if (v == null || typeof v === 'number' || typeof v === 'boolean') return v;
+  let t = String(v);
+  t = t.replace(/[^\s@]+@[^\s@]+/g, '[weggelaten]')
+    .replace(/(https?:\/\/|www\.)\S+/gi, '[weggelaten]')
+    .replace(/\b[a-z0-9-]+\.(nl|com|be|org|net|eu|info)\b\S*/gi, '[weggelaten]')
+    .replace(/(\+?\d[\d\s-]{6,}\d)/g, m => (m.match(/\d/g) || []).length >= 8 ? '[weggelaten]' : m);
+  return t.slice(0, GEGEVEN_MAX);
+}
+function gegevenOveral(o, diep) {
+  if (!o || typeof o !== 'object' || diep > 8) return o;
+  for (const k of Object.keys(o)) {
+    if (k === 'gegeven') o[k] = gegevenSchoon(o[k]);
+    else if (o[k] && typeof o[k] === 'object') gegevenOveral(o[k], diep + 1);
+  }
   return o;
 }
-// Een event krijgt dezelfde vangrail (geen naam-sleutels, ook niet genest); vrije tekst zoals 'gegeven' blijft.
-export const schoonEvent = e => zonderNamen(e, 0, true);
+// Een event krijgt dezelfde vangrail (geen naam-sleutels, ook niet genest) en 'gegeven' wordt kort en zonder contactgegevens.
+export const schoonEvent = e => gegevenOveral(zonderNamen(e, 0, true), 0);
 
 // ---------- ouderaccount zonder e-mailadres: inloggen met een accountcode ----------
 // De accountcode (16 tekens) is het enige wat de ouder nodig heeft. Supabase Auth krijgt een kunstmatig

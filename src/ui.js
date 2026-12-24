@@ -293,7 +293,7 @@ function volgendeItem(){
       if(tw(it)&&SES.ctx.modus==='ld') it=null }   // één leerdoel en alle vragen al gehad: de ronde is klaar
     // afwisselregel: na twee keer meerkeuze een andere vorm, en kan dit leerdoel alleen meerkeuze, dan een ander leerdoel
     it=afgewisseld(it);
-    if(it&&it.vorm==='mc'&&tweeKeerMc()&&SES.ctx.modus!=='ld'){ const gehad=[].concat(...(SES.tw||[]).slice(-15));
+    if(it&&it.vorm==='mc'&&tweeKeerMc()&&SES.ctx.modus!=='ld'&&SES.ctx.modus!=='denkfout'){ const gehad=[].concat(...(SES.tw||[]).slice(-15));
       for(let p=0;p<6;p++){ let x=null; try{ x=afgewisseld(geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent})),gehad)) }catch(e){}
         if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>gehad.includes(k))){ it=x; break } }
       if(it.vorm==='mc'){ const x=nietMcItem(Object.assign({},SES.ctx,{recent:SES.recent}),gehad); if(x) it=x } }

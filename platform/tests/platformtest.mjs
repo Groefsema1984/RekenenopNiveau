@@ -869,6 +869,11 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok(!/:"[A-I]"/.test(tekst) && sc.niv === 2 && sc.diploma[0].wpm === 3, 'schoonStaat vangt hoofdletters, name, unicode, diploma-arrays en diepe nesting: ' + tekst);
   ok(!/Mila/.test(JSON.stringify(schoonStaat({ voor_naam: 'Mila', first_name: 'Mila', kindNaam: 'Mila', displayName: 'Mila', user: { name: 'Mila' }, kind: { naam: 'Mila' } }))), 'ook voor_naam, first_name, kindNaam, displayName en user.name gaan weg');
   ok(JSON.stringify(schoonEvent({ eid: 'e9', t: 'item', gegeven: 'Mila', extra: { bijnaam: 'Mila' } })) === '{"eid":"e9","t":"item","gegeven":"Mila","extra":{}}', 'events krijgen dezelfde vangrail (vrije tekst blijft)');
+  { const ev = schoonEvent({ eid: 'e10', t: 'fout', gegeven: 'mail mij op lauren@voorbeeld.nl of bel 06 1234 5678, zie www.x.nl ok', n: { gegeven: 'https://a.nl/b' } });
+    ok(!/@|1234|www|https/.test(JSON.stringify(ev)) && ev.gegeven.length <= 40 && ev.n.gegeven === '[weggelaten]', 'gegeven: kort, zonder e-mail, telefoon of webadres, ook genest: ' + JSON.stringify(ev));
+    ok(schoonEvent({ gegeven: '12,5' }).gegeven === '12,5' && schoonEvent({ gegeven: 'hont' }).gegeven === 'hont' && schoonEvent({ gegeven: 7 }).gegeven === 7, 'gegeven: getallen en losse woorden blijven');
+    const st = schoonStaat({ fb: { k1: { gegeven: 'x'.repeat(90) + ' a@b.nl' } }, niv: 3 });
+    ok(st.fb.k1.gegeven.length === 40 && st.niv === 3, 'gegeven in de foutenbank van de staat wordt ook afgekapt'); }
   const sq = (await q(`select prive.zonder_namen($1::jsonb) j`, [JSON.stringify({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] })]))[0].j;
   const vast = x => x && typeof x === 'object' ? (Array.isArray(x) ? x.map(vast) : Object.fromEntries(Object.keys(x).sort().map(k => [k, vast(x[k])]))) : x;
   gelijk(JSON.stringify(vast(sq)), JSON.stringify(vast(schoonStaat({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] }))), 'database en server maken een staat op dezelfde manier schoon'); }
