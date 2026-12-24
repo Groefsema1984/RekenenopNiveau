@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '333176441a';
+const BOUW = '4f5c069f5a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -2623,7 +2623,8 @@ L({id:'M02.hokjes',niv:2,dom:'M',sub:'oppervlak',naam:'Oppervlakte: hokjes telle
 });
 L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week',
   uitleg:'Een week heeft 7 dagen. Over een week is de datum 7 hoger. Over twee weken 14 hoger.',
-  gen(r){ const w=r.pick([1,1,2]); return {w,d:r.int(1,31-7*w),m:r.pick(MAANDEN.filter((x,i)=>i!==1)),k:kind(r),f:r.pick(['een feestje','zwemles','een schoolreisje','de tandarts'])} },
+  /* hooguit 30: elke maand behalve februari heeft 30 dagen (31 juni bestaat niet) */
+  gen(r){ const w=r.pick([1,1,2]); return {w,d:r.int(1,30-7*w),m:r.pick(MAANDEN.filter((x,i)=>i!==1)),k:kind(r),f:r.pick(['een feestje','zwemles','een schoolreisje','de tandarts'])} },
   vraag:v=>`Het is vandaag ${v.d} ${v.m}. ${v.k} heeft over ${v.w===1?'een week':'twee weken'} ${v.f}. Welke datum is dat?`,
   antw:v=>v.d+7*v.w, toon:(x,v)=>x+' '+v.m,
   stappen:v=>[st(`${v.w===1?'Een week':'Twee weken'} = ${7*v.w} dagen`,7*v.w),st(`${v.d} + ${7*v.w} = ${v.d+7*v.w}`,v.d+7*v.w)],
