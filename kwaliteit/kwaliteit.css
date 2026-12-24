@@ -153,5 +153,5 @@ input[type=password],input[type=text]{font:inherit;font-size:18px;letter-spacing
 @media print{.bespreekvraag textarea{border:1px solid #999}}
 /* Kerndoelenkaart (src/kdkaart.js) */
 .kdkaart{overflow-x:auto}.kdkaart .rtabel{border-collapse:collapse;min-width:100%;font-size:.9rem}.kdkaart .rtabel td,.kdkaart .rtabel th{padding:6px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top;text-align:left}
-.kdkaart .rtabel td:first-child{min-width:280px}.kdkaart .kdlg th{background:#f5f6f8;padding-top:12px}.kdkaart tr.zacht td{color:#7a8190}
+.kdkaart .rtabel td:first-child{min-width:280px}.kdkaart .kdlg th{background:#f5f6f8;padding-top:12px}.kdkaart tr.zacht td{color:var(--zacht)}
 @media print{.kdkaart .rtabel{font-size:10px}.kdkaart .rtabel td,.kdkaart .rtabel th{padding:3px 5px}}
