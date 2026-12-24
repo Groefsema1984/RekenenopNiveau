@@ -28,12 +28,13 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
       {nummer:1,klas:'Groep 7A',vakken:{rekenen:{n:4,p:30,od:3}},signalen:{rekenen:{v:1,z:2,h:0}}},
       {nummer:2,klas:'Groep 7A',vakken:{},signalen:{verkeer:{t:2,h:0,e:1}}},
       {nummer:3,klas:'Groep 7A',vakken:{rekenen:{n:5,p:10,od:1}},signalen:{rekenen:{v:0,z:0,h:4},verkeer:{t:0,h:0,e:0}}},
-      {nummer:4,klas:'Groep 7A',vakken:{},signalen:{verkeer:{t:0,h:0,e:1}}}]}};
+      {nummer:4,klas:'Groep 7A',vakken:{},signalen:{verkeer:{t:0,h:0,e:1},typen:{d:1}}}]}};
     return dossierHtml(); });
   const t=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
   ok(/Signalen per vak/.test(t),'kopje Signalen per vak');
   ok(/1 leerling\(en\) vastgelopen/.test(t)&&/1 leerling\(en\) zeker-fout/.test(t)&&/1 leerling\(en\) herhalen te laat/.test(t),'telling per signaal');
   ok(/Verkeer: 2 van 3 kent 70% of meer van de examenvragen/.test(t),'Verkeer: x van y kent 70% of meer');
+  ok(/Typen: 1 leerling\(en\) haalde het typediploma in de klas/.test(t),'Typen: diploma in de klas geteld');
   ok(/1 leerling\(en\) terugval/.test(t)&&/Terugval 2/.test(t),'Verkeer: terugval met eigen label');
   ok(!/oefenen zonder vast te lopen/.test(t),'geen te grote belofte');
   ok(!/Nr 4 /.test(t.split('Signalen per vak')[1].split('Meer per vak')[0]),'leerling zonder signaal staat niet in de signalentabel');

@@ -770,7 +770,7 @@ async function kwaliteitscodeVervangen(ctx, s, d) {
   return { kwaliteitscode: code };
 }
 // De docentsignalen in de gedeelde weergave (Alle vakken). Verkeer heeft geen zekerknop: daar komt 'Terugval (open)' als eigen signaal.
-export const SIGNAAL_KOLOMMEN = { 'Vastgelopen': 'v', 'Zeker én fout (open)': 'z', 'Terugval (open)': 't', 'Herhalen te laat': 'h', 'Op examenniveau': 'e', 'Op examenniveau (0/1)': 'e' };
+export const SIGNAAL_KOLOMMEN = { 'Vastgelopen': 'v', 'Zeker én fout (open)': 'z', 'Terugval (open)': 't', 'Herhalen te laat': 'h', 'Op examenniveau': 'e', 'Op examenniveau (0/1)': 'e', 'Diploma in de klas': 'd' };
 export function signalenUit(sam) {
   if (!sam || typeof sam !== 'object' || Array.isArray(sam)) return null;
   const o = {};

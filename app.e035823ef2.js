@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'c1b253bcae';
+const BOUW = 'e035823ef2';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -8704,7 +8704,7 @@ function dossierHtml(){
 }
 // ---------- signalen per vak: de vaste drie (vastgelopen, zeker-fout, herhalen te laat) uit elk vak, alleen getallen ----------
 // v = noodrem ging af (laatste 14 dagen), z = open zeker-fouten, t = Verkeer: terugval (kende een vraag en had hem daarna fout),
-// h = leerdoelen meer dan 7 dagen te laat met herhalen, e = Verkeer: kent 70% of meer van de examenvragen (0/1). Een hulpmiddel voor de leerkracht, geen oordeel: het programma oefent, het toetst niet.
+// h = leerdoelen meer dan 7 dagen te laat met herhalen, e = Verkeer: kent 70% of meer van de examenvragen (0/1), d = Typen: typediploma in de klas gehaald (1). Een hulpmiddel voor de leerkracht, geen oordeel: het programma oefent, het toetst niet.
 const SIGNAAL_SOORT=[['v','Vastgelopen','zit vast op het eigen niveau: even naast het kind zitten of een stap terug'],['z','Zeker-fout','was zeker van een fout antwoord: wijst vaak op een denkfout'],['t','Terugval','kende een vraag eerst en had hem later fout (Verkeer)'],['h','Herhalen te laat','herhaalt al meer dan een week niet: even aansporen']];
 function signalenPerVakHtml(ll){
   const vk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.signalen&&l.signalen[id]));
@@ -8713,10 +8713,11 @@ function signalenPerVakHtml(ll){
   const met=ll.filter(l=>vk.some(([id])=>SIGNAAL_SOORT.some(([k])=>tel(l,id,k)>0)));
   const tot=SIGNAAL_SOORT.map(([k,n])=>[n,ll.filter(l=>vk.some(([id])=>tel(l,id,k)>0)).length]).filter(([,n])=>n);
   const ex=ll.filter(l=>l.signalen&&l.signalen.verkeer&&l.signalen.verkeer.e!=null), exJa=ex.filter(l=>+l.signalen.verkeer.e>0).length;
+  const dipl=ll.filter(l=>l.signalen&&l.signalen.typen&&+l.signalen.typen.d>0).length;
   const cel=(l,id)=>{ const c=SIGNAAL_SOORT.filter(([k])=>tel(l,id,k)>0).map(([k,n])=>`<span class="chip rood" title="${esc(n)}">${esc(n)}${tel(l,id,k)>1?' '+tel(l,id,k):''}</span>`); return c.length?`<td>${c.join(' ')}</td>`:'<td class="zacht">–</td>' };
   return `<h2 class="sectie">Signalen per vak</h2>
     <p class="zacht klein">Hier kijkt u elke week naar. ${SIGNAAL_SOORT.map(([,n,u])=>`<b>${esc(n)}</b>: ${esc(u)}.`).join(' ')} Alleen leerlingen met een signaal staan in de tabel.</p>
-    <div class="kaart melden" style="margin-bottom:12px">${tot.length?tot.map(([n,a])=>`${a} leerling(en) ${esc(n.toLowerCase())}`).join(' · '):'Geen signalen.'}${ex.length?` · Verkeer: ${exJa} van ${ex.length} kent 70% of meer van de examenvragen`:''}</div>
+    <div class="kaart melden" style="margin-bottom:12px">${tot.length?tot.map(([n,a])=>`${a} leerling(en) ${esc(n.toLowerCase())}`).join(' · '):'Geen signalen.'}${ex.length?` · Verkeer: ${exJa} van ${ex.length} kent 70% of meer van de examenvragen`:''}${dipl?` · Typen: ${dipl} leerling(en) haalde het typediploma in de klas`:''}</div>
     ${met.length?`<div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>
     ${met.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l,id)).join('')}</tr>`).join('')}</tbody></table></div>`:''}`;
 }

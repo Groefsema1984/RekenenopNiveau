@@ -13,6 +13,7 @@ const roep = async (body, token, app = 'rekenen') => (await F(new Request('https
 // 1. de filter zelf
 ok(JSON.stringify(signalenUit({ 'Vastgelopen': 1, 'Zeker én fout (open)': 2, 'Herhalen te laat': 3, 'Naam': 'Piet', 'Oefentijd totaal (min)': 40 })) === '{"v":1,"z":2,"h":3}', 'alleen de drie signalen, geen naam of andere kolommen');
 ok(JSON.stringify(signalenUit({ 'Terugval (open)': 4, 'Op examenniveau (0/1)': 1 })) === '{"t":4,"e":1}', 'Verkeer: terugval is een eigen signaal, examenniveau gaat mee');
+ok(JSON.stringify(signalenUit({ 'Diploma in de klas': 1, 'Diploma in de klas (apm)': 182 })) === '{"d":1}', 'Typen: alleen diploma in de klas gaat mee, apm niet');
 ok(signalenUit({ 'Vastgelopen': '' }) === null && signalenUit(null) === null && signalenUit([1]) === null, 'leeg of geen object: geen signalen');
 ok(signalenUit({ 'Herhalen te laat': 1e6 }).h === 999 && signalenUit({ 'Vastgelopen': -3 }).v === 0, 'getallen begrensd 0-999');
 // 2. van sync tot dossier
