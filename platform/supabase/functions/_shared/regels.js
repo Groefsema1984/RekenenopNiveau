@@ -19,12 +19,13 @@ export const PAKKETTEN = {
   natuur:  { naam: 'Natuur & Techniek op Niveau', apps: ['natuur'] },
   burgerschap: { naam: 'Burgerschap op Niveau', apps: ['burgerschap'] },
   lezen:   { naam: 'Begrijpend Lezen op Niveau', apps: ['lezen'] },
+  digitaal: { naam: 'Digitaal op Niveau', apps: ['digitaal'] },   // Sander 23-12: eigen vak, los en in Compleet
   // Compleet (Sander 3-12): Rekenen, Taal, Topo en Typen, alleen per jaar. Typen gaat sinds 4-12 meteen open (TYPEN_NA_DAGEN = 0).
   // Sander 7-12: Engels zit er ook in (zelfde prijs). Wie al Compleet heeft, krijgt Engels er vanzelf bij.
   // Sander 7-12: Begrijpend Lezen telt als vak in de staffel en in Compleet (prijs: zie STAFFEL).
   // Sander 9-12: aanmelden is nog maar twee keuzes, Compleet of één vak. Compleet = ALLE vakken, ook de vakken die nog komen
   // (de site en het portaal laten alleen de gelanceerde zien), per maand €7,95 of per jaar €49.
-  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen'] },
+  compleet: { naam: 'Compleet op Niveau', apps: ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen', 'digitaal'] },
 };
 // Prijzen per kind (Sander 4-12 16:33): 1 app €3,95/mnd of €29/jr, 2 apps €5,95 of €39, 3 apps €7,45 of €44, Compleet €49/jr.
 // Sander 7-12: 4 apps (met Engels) €8,95 per maand; zie STAFFEL. PRIJZEN geldt voor één app los (en combi).
@@ -41,6 +42,7 @@ export const PRIJZEN = {
   natuur:  { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   burgerschap: { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   lezen:   { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
+  digitaal: { maand: '3.95', jaar: '29.00' },   // zelfde prijs als Rekenen of Taal los
   compleet: { maand: '7.95', jaar: '49.00' },      // alle vakken (Sander 9-12: ook per maand)
 };
 // in het pakket Compleet gaat Typen zo veel dagen na het aanmelden open. Sander 4-12: meteen (0), net als de andere apps;
@@ -58,6 +60,7 @@ export const EXTRA = {
   natuur:  { naam: 'Natuur & Techniek op Niveau', app: 'natuur', maand: '3.95', jaar: '29.00' },
   burgerschap: { naam: 'Burgerschap op Niveau', app: 'burgerschap', maand: '3.95', jaar: '29.00' },
   lezen:   { naam: 'Begrijpend Lezen op Niveau', app: 'lezen', maand: '3.95', jaar: '29.00' },
+  digitaal: { naam: 'Digitaal op Niveau', app: 'digitaal', maand: '3.95', jaar: '29.00' },
 };
 // Losse aankopen (eenmalig, geen abonnement): geldt voor alle kinderen van het account, zo veel maanden vanaf de betaling.
 // De ouder ziet af van de bedenktijd: de cursus start direct na het betalen (Sander, 3-12).

@@ -730,6 +730,7 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   const ab = u && (await q('select * from public.abonnementen where ouder_id = $1', [u.id]))[0];
   ok(ab && ab.status === 'actief' && !ab.mollie_abonnement && toegang(ab, new Date(), 'rekenen').ok && toegang(ab, new Date(), 'burgerschap').ok && toegang(ab, new Date(), 'topo').ok && toegang(ab, new Date(), 'lezen').ok && toegang(ab, new Date(), 'natuur').ok && ab.pakket === 'compleet', 'gratis account: Compleet met alle apps (ook Begrijpend Lezen en N&T), zonder Mollie');
   ok(!(await ouder('tS2', { actie: 'beheer_vrij_account', tot: '2020-01-01' })).ok, 'gratis account: geen datum in het verleden');
+  ok(toegang(ab, new Date(), 'digitaal').ok, 'Compleet: Digitaal op Niveau zit erin (Sander 23-12)');
   tokens.tVrij = { id: u.id, email: (await accountInlog(r.accountcode)).email };
   ok((await ouder('tVrij', { actie: 'status' })).gratis === true && !(await ouder('tB', { actie: 'status' })).gratis, 'status meldt een gratis account (en een betaald account niet)');
   const mollieVoor = JSON.stringify([M.abonnementen, M.betalingen]);
