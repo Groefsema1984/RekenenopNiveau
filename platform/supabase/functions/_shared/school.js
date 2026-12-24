@@ -116,6 +116,7 @@ export function schoolHandler(deps) {
     if (d.actie === 'aanmelden') return aanmelden(deps, req, app, d);
     if (d.actie === 'sync2') return syncLeerling(deps, app, d);
     if (d.actie === 'activeer') return activeer(deps, req, app, d);
+    if (d.actie === 'toezicht') return examenOnderToezicht(deps, app, d);
     // leerkracht, directie of bestuur met een code (geen account, geen e-mailadres)
     const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     if (!token && d.bestuurscode !== undefined) return bestuurActie(await bestuurCtx(deps, req, app, d.bestuurscode), d);
@@ -133,6 +134,7 @@ export function schoolHandler(deps) {
       case 'overzicht':          return overzicht(ctx, d);
       case 'leerling':           return leerlingDetail(ctx, d);
       case 'klasinstelling':     return klasinstelling(ctx, d);
+      case 'examencode':         return examencode(ctx, d, null);
       case 'analyse':            return analyse(ctx, d);
       case 'effect':             return effect(ctx, d);
       // schoolbeheer
@@ -226,6 +228,7 @@ async function syncLeerling(deps, app, d) {
       const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
       // een naam die de leerling zelf intypt blijft op het apparaat; groep beheert de school
       Object.assign(nieuw, { id: a.id, naam: '', klas: a.groep });
+      if (oud && oud.toezicht) nieuw.toezicht = oud.toezicht;   // examens onder toezicht: alleen de server schrijft ze
       const json = JSON.stringify(nieuw);
       if (json.length > MAX_STAAT_BYTES) throw new Fout('De opgeslagen voortgang is te groot.', 413);
       const sam = schoneSamenvatting(d.samenvatting);
@@ -750,6 +753,7 @@ async function codeActie(ctx, d) {
     case 'export':       if (docent) break; return exporteer(ctx, d);
     case 'kwaliteitscode_vervangen': if (docent) break; return kwaliteitscodeVervangen(ctx, s, d);
     case 'klasinstelling': if (!docent) break; return klasinstelling(ctx, d);
+    case 'examencode':   if (!docent) break; return examencode(ctx, d, s);
     case 'codes':        if (!docent) break; return codesVanKlas(ctx, s);
     case 'extracode':    if (!docent) break; return extraLeerling(ctx, s);
     case 'vervangcode':  if (!docent) break; return vervangCode(ctx, s, d);
@@ -1059,4 +1063,70 @@ async function bestuurMaken(ctx, d) {
   if (naam.length < 2 || naam.length > 80 || /[<>"&]/.test(naam)) throw new Fout('Geef de naam van het bestuur (2 tot 80 tekens).');
   const b = (await ctx.q('insert into public.besturen(naam, code_hash) values ($1,$2) returning id, naam', [naam, hash]))[0];
   return { bestuur: b, bestuurscode: code };
+}
+
+// ---------------------------------------------------------------------------
+// Examen onder toezicht (Typen, 24-12-2026). De leerkracht maakt in de klas een examencode (6 tekens, 2 uur geldig,
+// alleen voor de eigen groep en dit vak) en zegt of schrijft die op het bord. Een leerling die het examen maakt, tikt de
+// code in; alleen dan schrijft de server het resultaat in staat.toezicht. Een app kan 'toezicht' nooit zelf meesturen
+// (schoonStaat haalt het weg). Bewaard: alleen de hash van de code, de groep, het vak en de tijd; geen namen.
+// ---------------------------------------------------------------------------
+export const EXAMENCODE_UREN = 2, EXAMENCODE_LENGTE = 6;
+const EXAMEN_SOORT = /^[A-Z]$/;
+export function nieuweExamencode(rnd = crypto.getRandomValues.bind(crypto)) {
+  const b = rnd(new Uint8Array(32)); let s = '';
+  for (let i = 0; s.length < EXAMENCODE_LENGTE; i++) { if (i >= b.length) return nieuweExamencode(rnd); if (b[i] < 248) s += ALFABET[b[i] % 31]; }
+  return s;
+}
+const schoonExamencode = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+async function examencode(ctx, d, s) {
+  let klas, schoolId;
+  if (ctx.code) { if (!(s.apps || []).includes(ctx.app)) throw new Fout('Deze school gebruikt deze app (nog) niet.', 403); klas = ctx.code.klas_id; schoolId = s.id; }   // docentcode: altijd de eigen groep
+  else {
+    const z = await zichtbareKlassen(ctx, d.school ? uuid(d.school, 'school') : null);
+    const k = z.klassen.find(k => k.naam === d.klas || k.id === d.klas);
+    if (!k) throw new Fout('Onbekende klas'); klas = k.id; schoolId = z.school.id;
+  }
+  if (!klas) throw new Fout('Kies eerst een groep.');
+  await rem(ctx.q, 'examencode-maken:' + klas, 20, 60);
+  const code = nieuweExamencode(ctx.deps.rnd), verloopt = new Date(+ctx.deps.nu() + EXAMENCODE_UREN * 3600e3);
+  await ctx.q('insert into prive.examencodes(hash, klas_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(code), klas, ctx.app, verloopt.toISOString()]);
+  await logS(ctx.q, schoolId, ctx.wie.id, 'examencode', { app: ctx.app });
+  return { examencode: code, verloopt: verloopt.toISOString(), uren: EXAMENCODE_UREN };
+}
+export function schoonExamen(x) {
+  if (!x || typeof x !== 'object' || !EXAMEN_SOORT.test(String(x.soort || ''))) return null;
+  const getal = (v, max) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= max ? Math.round(v * 10) / 10 : null;
+  const apm = getal(x.apm, 1500), nk = getal(x.nk, 100), norm = x.norm === undefined ? undefined : getal(x.norm, 1500);
+  if (apm === null || nk === null || norm === null) return null;
+  return Object.assign({ soort: x.soort, apm, nk }, norm !== undefined ? { norm } : {});
+}
+async function examenOnderToezicht(deps, app, d) {
+  const q = deps.db.q;
+  const a = (await q(`select a.token_hash, a.ingetrokken, l.id, l.klas_id, l.school_id, s.apps, s.eind
+                      from prive.leerling_apparaten a join public.leerlingen l on l.id = a.leerling_id
+                      join public.scholen s on s.id = l.school_id
+                      where a.token_hash = $1 and a.app = $2`, [await sha256(String(d.code || '')), app]))[0];
+  if (!a || a.id !== d.id || a.ingetrokken) throw new Fout('Je bent niet (meer) ingelogd. Log opnieuw in met je inlogcode.', 401);
+  if (!(a.apps || []).includes(app) || !schoolOpen(a, deps)) throw new Fout('De schoollicentie is afgelopen. Vraag je leerkracht.', 403);
+  const ex = schoonExamen(d.examen);
+  if (!ex) throw new Fout('Dit examen kan ik niet opslaan.');
+  await remVol(q, 'examencode:' + a.id, 10, 15);
+  const c = schoonExamencode(d.examencode);
+  const geldig = c.length === EXAMENCODE_LENGTE && (await q('select 1 from prive.examencodes where hash = $1 and klas_id = $2 and app = $3 and verloopt > $4',
+    [await sha256(c), a.klas_id, app, deps.nu().toISOString()]))[0];
+  if (!geldig) { await noteer(q, 'examencode:' + a.id); throw new Fout('Deze examencode klopt niet of is verlopen. Vraag je leerkracht.', 403); }
+  const t = +deps.nu();
+  return deps.db.tx(async q => {
+    const rij = (await q('select staat from public.leerling_voortgang where leerling_id = $1 and app = $2 for update', [a.id, app]))[0];
+    const staat = rij && rij.staat ? rij.staat : { id: a.id, naam: '' };
+    const toezicht = Object.assign({}, staat.toezicht), oud = toezicht[ex.soort];
+    const { soort, ...uitslag } = ex;
+    if (!oud || uitslag.apm >= oud.apm) toezicht[soort] = Object.assign({ t }, uitslag);
+    staat.toezicht = toezicht;
+    await q(`insert into public.leerling_voortgang(leerling_id, app, staat, upd, bijgewerkt) values ($1,$2,$3,$4,now())
+             on conflict (leerling_id, app) do update set staat = excluded.staat, bijgewerkt = now()`, [a.id, app, JSON.stringify(staat), Math.floor(+staat.upd || 0)]);
+    await logS(q, a.school_id, null, 'examen_onder_toezicht', { app, soort });
+    return { toezicht, sv: 1 };
+  });
 }

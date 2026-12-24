@@ -134,6 +134,29 @@ ok((await roep('engels', { actie: 'sync2', id: ID1, code: 'gz_nep', events: [] }
 const L2r = await roep('engels', { actie: 'aanmelden', code: L2.code }, IP);
 ok((await roep('engels', { actie: 'sync2', id: ID1, code: L2r.code, events: [] })).http === 401, 'token van een andere leerling: geweigerd');
 ok((await roep('taal', { actie: 'sync2', id: ID1, code: T1, events: [] })).http === 401, 'token geldt alleen voor de eigen app');
+// ---------- examen onder toezicht (Typen): examencode van de leerkracht ----------
+{ const EX = { soort: 'A', apm: 120, nk: 96 };
+  ok((await roep('engels', { actie: 'toezicht', id: ID1, code: T1, examencode: 'ABCDEF', examen: EX })).http === 403, 'toezicht: verzonnen examencode geweigerd');
+  let e = await roep('engels', { actie: 'examencode', klas: K7 }, { token: juf.t });
+  ok(e.ok && /^[A-Z2-9]{6}$/.test(e.examencode) && e.uren === 2, 'leerkracht maakt een examencode van 6 tekens, 2 uur geldig');
+  const rijEx = (await q('select * from prive.examencodes'))[0];
+  ok(rijEx && rijEx.hash !== e.examencode && Object.keys(rijEx).sort().join() === 'app,gemaakt,hash,klas_id,verloopt', 'examencode: alleen de hash, groep, vak en tijd bewaard');
+  ok((await roep('engels', { actie: 'examencode', klas: K8 }, { token: juf.t })).http === 400, 'examencode alleen voor een eigen groep');
+  ok((await roep('engels', { actie: 'toezicht', id: ID1, code: T1, examencode: e.examencode, examen: { soort: 'A', apm: 'veel', nk: 96 } })).http === 400, 'toezicht: rare uitslag geweigerd');
+  r = await roep('engels', { actie: 'toezicht', id: ID1, code: T1, examencode: ' ' + e.examencode.toLowerCase() + ' ', examen: EX });
+  ok(r.ok && r.toezicht.A.apm === 120 && r.toezicht.A.nk === 96 && r.toezicht.A.t > 0, 'toezicht: met de juiste code staat het examen onder toezicht');
+  ok((await roep('engels', { actie: 'toezicht', id: L2r.id, code: L2r.code, examencode: e.examencode, examen: { soort: 'A', apm: 90, nk: 90 } })).ok, 'toezicht: de hele groep kan dezelfde code gebruiken');
+  r = await roep('engels', { actie: 'sync2', id: ID1, code: T1, staat: { niv: 4, upd: 6, toezicht: { B: { t: 1, apm: 999, nk: 100 } } }, events: [] });
+  let vt = (await q("select staat from public.leerling_voortgang where leerling_id = $1 and app = 'engels'", [ID1]))[0].staat;
+  ok(vt.toezicht && vt.toezicht.A.apm === 120 && !vt.toezicht.B, 'een app kan zelf geen toezicht meesturen, en de sync laat het echte toezicht staan');
+  ok(r.staat && r.staat.toezicht && r.staat.toezicht.A, 'de app krijgt het toezicht terug bij de sync');
+  r = await roep('engels', { actie: 'toezicht', id: ID1, code: T1, examencode: e.examencode, examen: { soort: 'A', apm: 100, nk: 99 } });
+  ok(r.ok && r.toezicht.A.apm === 120, 'toezicht: een lagere score overschrijft een eerder examen niet');
+  const NU_OUD = NU; NU = new Date(+NU + 2.1 * 3600e3);
+  ok((await roep('engels', { actie: 'toezicht', id: ID1, code: T1, examencode: e.examencode, examen: EX })).http === 403, 'toezicht: na 2 uur is de examencode verlopen');
+  NU = NU_OUD;
+  let n = 0; for (let i = 0; i < 12; i++) if ((await roep('engels', { actie: 'toezicht', id: L2r.id, code: L2r.code, examencode: 'ZZZZZ' + i, examen: EX })).http === 429) n++;
+  ok(n > 0, 'toezicht: raden van examencodes wordt afgeremd'); }
 const L8r = await roep('engels', { actie: 'aanmelden', code: L8.code }, IP);
 await roep('engels', { actie: 'sync2', id: L8r.id, code: L8r.code, staat: { niv: 6, upd: 3 }, samenvatting: { 'Huidig niveau': 6 }, events: [{ eid: 'x1', t: 'fout', opgave: 'G6|mc', leerdoel: 'G6.b' }] });
 
@@ -190,7 +213,7 @@ ok((await roep('engels', { actie: 'klas_verwijderen', klas: K8 }, { token: dir.t
 
 // export
 r = await roep('engels', { actie: 'export', school: SCHOOL }, { token: dir.t });
-ok(r.ok && r.export.leerlingen.length === 5 && r.export.voortgang.length === 2 && r.export.gebeurtenissen.length >= 4 && r.export.logboek.length > 5, 'export van alle schoolgegevens');
+ok(r.ok && r.export.leerlingen.length === 5 && r.export.voortgang.length === 3 && r.export.gebeurtenissen.length >= 4 && r.export.logboek.length > 5, 'export van alle schoolgegevens');
 ok(!JSON.stringify(r.export).includes('code_hash') && !JSON.stringify(r.export).includes('token'), 'export zonder hashes of tokens');
 
 // licentie voorbij
