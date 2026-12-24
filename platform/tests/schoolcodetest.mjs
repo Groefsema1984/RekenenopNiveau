@@ -9,7 +9,7 @@ const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); 
 const { q, db } = await maakDb();
 let NU = new Date('2026-12-08T12:00:00Z');
 const tokens = {};
-const deps = { db, nu: () => NU, async wie(t) { return tokens[t] || null; }, cfg: { origins: ['https://rekenenopniveau.nl'] } };
+const deps = { db, nu: () => NU, async wie(t) { return tokens[t] || null; }, cfg: { origins: ['https://rekenenopniveau.nl'], emailSleutel: 'test-sleutel-1234567890' } };
 const F = schoolHandler(deps);
 async function roep(body, { token, ipadres = '10.2.0.1', app = 'rekenen' } = {}) {
   const h = { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain;charset=utf-8', 'x-forwarded-for': ipadres };

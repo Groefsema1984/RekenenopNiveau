@@ -59,6 +59,14 @@ export async function remVol(q, sleutel, max, minuten) {
   const r = await q("select count(*)::int as n from prive.pogingen where sleutel = $1 and tijd > now() - make_interval(mins => $2)", [sleutel, minuten]);
   if (r[0].n >= max) throw new Fout('Te veel pogingen. Probeer het over een kwartier opnieuw.', 429);
 }
+// rem die ook bij gelijktijdige verzoeken klopt: eerst de poging vastleggen (eigen statement, meteen vastgelegd), dan pas
+// tellen. Wie als k-de zijn poging vastlegt, telt daarna minstens k pogingen, dus er komen er nooit meer dan `max` door.
+// Elke poging telt, ook een geweigerde. Niet binnen een transactie gebruiken.
+export async function remAtomisch(q, sleutel, max, minuten) {
+  await noteer(q, sleutel);
+  const r = await q("select count(*)::int as n from prive.pogingen where sleutel = $1 and tijd > now() - make_interval(mins => $2)", [sleutel, minuten]);
+  if (r[0].n > max) throw new Fout('Te veel pogingen. Probeer het over een kwartier opnieuw.', 429);
+}
 export async function noteer(q, sleutel) { await q('insert into prive.pogingen(sleutel) values ($1)', [sleutel]); }
 export async function veilig(req, deps, fn) {
   const cfg = deps.cfg;

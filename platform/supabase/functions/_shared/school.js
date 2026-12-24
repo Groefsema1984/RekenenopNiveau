@@ -12,8 +12,8 @@
 // Wat er van een leerling op de server staat: nummer in de klas, (alleen als de school dat wil) een naam,
 // de leervoortgang per app en de gebeurtenissen (fouten, toetsen, signalen). Geen e-mail, geen geboortedatum.
 // Alle tabellen zijn dicht voor de API (RLS zonder policies); alleen deze functie komt erbij.
-import { Fout, veilig, leesJson, ip, rem, remVol, noteer } from './handlers.js';
-import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonEvent, schoonVak } from './regels.js';
+import { Fout, veilig, leesJson, ip, rem, remVol, remAtomisch, noteer } from './handlers.js';
+import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, hmac, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonEvent, schoonVak } from './regels.js';
 
 export const SCHOOL = {
   MAX_PER_KLAS: 40,          // leerlingen per klas (codes in één keer)
@@ -1069,10 +1069,16 @@ async function bestuurMaken(ctx, d) {
 // Examen onder toezicht (Typen, 24-12-2026). De leerkracht maakt in de klas een examencode (6 tekens, 2 uur geldig,
 // alleen voor de eigen groep en dit vak) en zegt of schrijft die op het bord. Een leerling die het examen maakt, tikt de
 // code in; alleen dan schrijft de server het resultaat in staat.toezicht. Een app kan 'toezicht' nooit zelf meesturen
-// (schoonStaat haalt het weg). Bewaard: alleen de hash van de code, de groep, het vak en de tijd; geen namen.
+// (schoonStaat haalt het weg). Bewaard: alleen een HMAC van de code (met een servergeheim), de groep, het vak en de tijd,
+// en per code welk leerlingnummer welk examen al heeft ingeleverd; geen namen. Na een dag weg.
+// Let op: de score meet de app zelf. De server kan dus alleen beloven dat het examen in de klas is gemaakt met een
+// examencode van de leerkracht, niet dat er toezicht was. De norm per examen ligt hier vast; onmogelijke scores weigeren we.
 // ---------------------------------------------------------------------------
 export const EXAMENCODE_UREN = 2, EXAMENCODE_LENGTE = 6;
-const EXAMEN_SOORT = /^[A-Z]$/;
+// normen van de typdiploma's (gelijk aan DIPLOMAS in Typen src/motor.js); de app kan er zelf geen meesturen
+export const EXAMEN_NORMEN = { A: { apm: 75, nk: 90 }, B: { apm: 120, nk: 93 }, C: { apm: 170, nk: 95 } };
+export const EXAMEN_MAX_APM = 400;   // sneller typt geen kind een heel examen lang
+const codeHash = (cfg, c) => { if (!cfg.emailSleutel) throw new Error('EMAIL_SLEUTEL ontbreekt'); return hmac(cfg.emailSleutel, 'examencode:' + c); };
 export function nieuweExamencode(rnd = crypto.getRandomValues.bind(crypto)) {
   const b = rnd(new Uint8Array(32)); let s = '';
   for (let i = 0; s.length < EXAMENCODE_LENGTE; i++) { if (i >= b.length) return nieuweExamencode(rnd); if (b[i] < 248) s += ALFABET[b[i] % 31]; }
@@ -1090,16 +1096,16 @@ async function examencode(ctx, d, s) {
   if (!klas) throw new Fout('Kies eerst een groep.');
   await rem(ctx.q, 'examencode-maken:' + klas, 20, 60);
   const code = nieuweExamencode(ctx.deps.rnd), verloopt = new Date(+ctx.deps.nu() + EXAMENCODE_UREN * 3600e3);
-  await ctx.q('insert into prive.examencodes(hash, klas_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(code), klas, ctx.app, verloopt.toISOString()]);
+  await ctx.q('insert into prive.examencodes(hash, klas_id, app, verloopt) values ($1,$2,$3,$4)', [await codeHash(ctx.deps.cfg, code), klas, ctx.app, verloopt.toISOString()]);
   await logS(ctx.q, schoolId, ctx.wie.id, 'examencode', { app: ctx.app });
   return { examencode: code, verloopt: verloopt.toISOString(), uren: EXAMENCODE_UREN };
 }
 export function schoonExamen(x) {
-  if (!x || typeof x !== 'object' || !EXAMEN_SOORT.test(String(x.soort || ''))) return null;
+  if (!x || typeof x !== 'object' || !Object.prototype.hasOwnProperty.call(EXAMEN_NORMEN, String(x.soort || ''))) return null;
   const getal = (v, max) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= max ? Math.round(v * 10) / 10 : null;
-  const apm = getal(x.apm, 1500), nk = getal(x.nk, 100), norm = x.norm === undefined ? undefined : getal(x.norm, 1500);
-  if (apm === null || nk === null || norm === null) return null;
-  return Object.assign({ soort: x.soort, apm, nk }, norm !== undefined ? { norm } : {});
+  const apm = getal(x.apm, EXAMEN_MAX_APM), nk = getal(x.nk, 100);
+  if (apm === null || nk === null) return null;
+  return { soort: x.soort, apm, nk };   // een meegestuurde norm negeren we: die ligt op de server vast
 }
 async function examenOnderToezicht(deps, app, d) {
   const q = deps.db.q;
@@ -1111,13 +1117,19 @@ async function examenOnderToezicht(deps, app, d) {
   if (!(a.apps || []).includes(app) || !schoolOpen(a, deps)) throw new Fout('De schoollicentie is afgelopen. Vraag je leerkracht.', 403);
   const ex = schoonExamen(d.examen);
   if (!ex) throw new Fout('Dit examen kan ik niet opslaan.');
-  await remVol(q, 'examencode:' + a.id, 10, 15);
-  const c = schoonExamencode(d.examencode);
+  await remAtomisch(q, 'examencode:' + a.id, 10, 15);          // per leerling, ook bij verzoeken tegelijk
+  await remAtomisch(q, 'examencode-klas:' + a.klas_id, 100, 15);   // en per groep: raden met meer leerlingnummers tegelijk
+  const c = schoonExamencode(d.examencode), h = await codeHash(deps.cfg, c);
   const geldig = c.length === EXAMENCODE_LENGTE && (await q('select 1 from prive.examencodes where hash = $1 and klas_id = $2 and app = $3 and verloopt > $4',
-    [await sha256(c), a.klas_id, app, deps.nu().toISOString()]))[0];
-  if (!geldig) { await noteer(q, 'examencode:' + a.id); throw new Fout('Deze examencode klopt niet of is verlopen. Vraag je leerkracht.', 403); }
+    [h, a.klas_id, app, deps.nu().toISOString()]))[0];
+  if (!geldig) throw new Fout('Deze examencode klopt niet of is verlopen. Vraag je leerkracht.', 403);
+  const norm = EXAMEN_NORMEN[ex.soort];
+  if (ex.apm < norm.apm || ex.nk < norm.nk) return { toezicht: null, gehaald: false };   // niet gehaald: niets bewaren, code blijft bruikbaar
   const t = +deps.nu();
   return deps.db.tx(async q => {
+    // één keer per leerling per examen per code
+    const nieuw = await q('insert into prive.examencode_gebruik(hash, leerling_id, soort) values ($1,$2,$3) on conflict do nothing returning 1', [h, a.id, ex.soort]);
+    if (!nieuw.length) throw new Fout('Dit examen heb je met deze examencode al ingeleverd. Vraag je leerkracht om een nieuwe code.', 409);
     const rij = (await q('select staat from public.leerling_voortgang where leerling_id = $1 and app = $2 for update', [a.id, app]))[0];
     const staat = rij && rij.staat ? rij.staat : { id: a.id, naam: '' };
     const toezicht = Object.assign({}, staat.toezicht), oud = toezicht[ex.soort];
@@ -1127,6 +1139,6 @@ async function examenOnderToezicht(deps, app, d) {
     await q(`insert into public.leerling_voortgang(leerling_id, app, staat, upd, bijgewerkt) values ($1,$2,$3,$4,now())
              on conflict (leerling_id, app) do update set staat = excluded.staat, bijgewerkt = now()`, [a.id, app, JSON.stringify(staat), Math.floor(+staat.upd || 0)]);
     await logS(q, a.school_id, null, 'examen_onder_toezicht', { app, soort });
-    return { toezicht, sv: 1 };
+    return { toezicht, gehaald: true, sv: 1 };
   });
 }
