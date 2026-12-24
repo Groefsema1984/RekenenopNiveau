@@ -1,110 +1,120 @@
--- Getypte tekst ('gegeven') hoort niet letterlijk op de server (keuring 16 GV-06, 24-12-2026, Rek PR 294).
--- Zelfde witte lijst als gegevenVeiligServer in _shared/regels.js en gegevenVeilig in de app:
--- keuzevorm (mc, koppel, volgorde, tik, twee): onze eigen keuzetekst, kort en zonder contactgegevens;
--- elke andere vorm: alleen een kaal getal (max 6 cijfers, eventueel met een gewone eenheid), tekst die bijna gelijk is aan
--- 'juist' (spelfout), het eigen oordeel bij v3, of "zin N: " plus zo'n deel. De rest wordt "[eigen antwoord, N tekens]".
--- Wat er al staat, wordt in de nachtelijke prive.opruimen() (via prive.namen_wissen) schoongemaakt (alleen rijen waarin "gegeven" voorkomt).
+-- Getypte tekst ('gegeven') hoort niet letterlijk op de server (keuring 16 GV-06 en GV2, 24-12-2026, Rek PR 294).
+-- Letterlijk dezelfde witte lijst als gegevenSchoon in _shared/regels.js en in de app (adaptief.js). Er wordt alleen naar de
+-- waarde zelf gekeken, niet naar 'vorm' of 'juist'. Op de lijst staan: een getal of som met hooguit 6 cijfers, eventueel met
+-- een gewone eenheid (geen datum); precies één woord van hooguit 20 letters; "zin N" met daarachter zo'n waarde; één letter
+-- A-F; een rijtje korte tekens ("A-2, B-1", "1 → 3 → 2"); ja, nee, waar, niet waar, goed, fout; "Eigen aanpak: goed|bijna|nog niet".
+-- Al het andere wordt "[eigen antwoord, N tekens]".
+-- Alleen maskeren, nooit verwijderen: goed/fout, leerdoel, tijd, scores en alle andere velden blijven zoals ze zijn.
+-- De migratie maakt alles wat er al staat meteen schoon; de nachtelijke opruiming daarna alleen wat de laatste 2 dagen veranderde.
 
-create or replace function prive.woord_afstand(a text, b text) returns int
+drop function if exists prive.gegeven_veilig(text, text, text);
+drop function if exists prive.gegeven_maskeer(text);
+drop function if exists prive.woord_afstand(text, text);
+
+create or replace function prive.gegeven_op_lijst(t text) returns text
 language plpgsql immutable set search_path = '' as $$
-declare v int[]; p int; t int; i int; j int; la int := char_length(a); lb int := char_length(b);
+declare k text := t; e text := ''; u text; v3 text[]; cijfers int;
 begin
-  if abs(la - lb) > 3 then return 99; end if;
-  v := array(select generate_series(0, lb));
-  for i in 1..la loop
-    p := v[1]; v[1] := i;
-    for j in 1..lb loop
-      t := v[j + 1];
-      v[j + 1] := least(v[j + 1] + 1, v[j] + 1, p + case when substr(a, i, 1) = substr(b, j, 1) then 0 else 1 end);
-      p := t;
-    end loop;
+  if t ~ '\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}' then return null; end if;
+  if t ~ '^[A-Fa-f]$' then return upper(t); end if;
+  if t ~* '^(ja|nee|waar|niet waar|goed|fout)$' then return lower(t); end if;
+  v3 := regexp_match(t, '^Eigen aanpak: (goed|bijna|nog niet)( · .*)?$');
+  if v3 is not null then return 'Eigen aanpak: ' || v3[1]; end if;
+  foreach u in array array['millimeter','centimeter','kilometer','milliliter','kilogram','seconden','procent','minuten','seconde','graden','meter','liter','gram','kilo','euro','cent','minuut','dagen','weken','jaar','keer','stuks','g/cm³','km/u','km/h','m/s','mm²','cm²','dm²','km²','mm³','cm³','dm³','kWh','ton','sec','min','uur','dag','°C','m²','m³','mm','cm','dm','km','ha','ml','cl','dl','mg','kg','kW','kN','Pa','Hz','dB','m','l','g','s','u','h','N','W','V','J','€','%'] loop
+    if right(k, char_length(u) + 1) = ' ' || u then e := ' ' || u; k := left(k, char_length(k) - char_length(e)); exit; end if;
+    if char_length(k) > char_length(u) and right(k, char_length(u)) = u and left(k, char_length(k) - char_length(u)) ~ '\d$' then
+      e := u; k := left(k, char_length(k) - char_length(u)); exit;
+    end if;
   end loop;
-  return v[lb + 1];
+  k := btrim(k); cijfers := char_length(regexp_replace(k, '\D', '', 'g'));
+  if k <> '' and k ~ '^[-+]?[\d\s.,:/%€()=x×·-]+$' and cijfers between 1 and 6 then return left(k || e, 40); end if;
+  if t ~ '^([A-Ha-h]|\d{1,2})(\s*[,;→>–-]\s*([A-Ha-h]|\d{1,2}))+$' then return left(t, 40); end if;
+  if t ~ '^[A-Za-zÀ-ÖØ-öø-ÿĀ-ž][A-Za-zÀ-ÖØ-öø-ÿĀ-ž''’-]{0,19}$' then return t; end if;
+  return null;
 end $$;
 
-create or replace function prive.gegeven_maskeer(g text) returns text
+create or replace function prive.gegeven_veilig(g0 text) returns text
 language plpgsql immutable set search_path = '' as $$
-declare t text := g; m text[];
-begin
-  t := regexp_replace(t, '[^\s@]*@[^\s@]*', '[weggelaten]', 'g');
-  t := regexp_replace(t, '(https?://|www\.)\S+', '[weggelaten]', 'gi');
-  t := regexp_replace(t, '\y[\w-]+\.[a-z]{2,}\y\S*', '[weggelaten]', 'gi');
-  t := regexp_replace(t, '\y\d{4}\s?[A-Za-z]{2}\y', '[weggelaten]', 'g');
-  t := regexp_replace(t, '\y\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}\y', '[weggelaten]', 'g');
-  t := regexp_replace(t, '\y\d{1,2}\s+(jan|feb|maa|mrt|apr|mei|jun|jul|aug|sep|okt|nov|dec)\w*\s+\d{2,4}\y', '[weggelaten]', 'gi');
-  for m in select regexp_matches(t, '(\+?\d[\d\s-]{6,}\d)', 'g') loop
-    if char_length(regexp_replace(m[1], '\D', '', 'g')) >= 8 then t := replace(t, m[1], '[weggelaten]'); end if;
-  end loop;
-  return left(t, 40);
-end $$;
-
-create or replace function prive.gegeven_veilig(g0 text, vorm text, juist text) returns text
-language plpgsql immutable set search_path = '' as $$
-declare g text; pre text := ''; t text; eenh text := ''; u text; j text; zm text[]; o text;
+declare g text; z text[]; r text; w text;
 begin
   if g0 is null then return null; end if;
   g := btrim(regexp_replace(g0, '\s+', ' ', 'g'));
   if g = '' then return ''; end if;
-  if g ~ '^\[eigen antwoord(, \d+ tekens)?\]$' then return g; end if;
-  if vorm in ('mc', 'koppel', 'volgorde', 'tik', 'twee') then return prive.gegeven_maskeer(g); end if;
-  if vorm = 'v3' then
-    o := split_part(g, ' · ', 1);
-    return case when o ~ '^Eigen aanpak: (goed|bijna|nog niet)$' then o else '[eigen antwoord, ' || char_length(g) || ' tekens]' end;
+  if g ~ '^(zin \d{1,2}: )?(\[eigen antwoord(, \d+ tekens)?\]|\[weggelaten\])$' or g = '(niet gemaakt)' then return g; end if;
+  z := regexp_match(g, '^zin (\d{1,2}):? ?(.*)$');
+  if z is not null then
+    r := btrim(z[2]);
+    if r = '' then return 'zin ' || z[1]; end if;
+    w := prive.gegeven_op_lijst(r);
+    return 'zin ' || z[1] || ': ' || coalesce(w, '[eigen antwoord, ' || char_length(r) || ' tekens]');
   end if;
-  t := g;
-  zm := regexp_match(g, '^(zin \d{1,2}: ?)(.*)$');
-  if zm is not null then pre := zm[1]; t := btrim(zm[2]); end if;
-  foreach u in array array['mm','cm','dm','m','km','mm²','cm²','dm²','m²','km²','ha','mm³','cm³','dm³','m³','ml','cl','dl','l','mg','g','kg','ton','s','sec','min','uur','u','h','°C','€','%','km/u','km/h','m/s'] loop
-    if right(t, char_length(u) + 1) = ' ' || u then eenh := ' ' || u; t := btrim(left(t, char_length(t) - char_length(eenh))); exit; end if;
-  end loop;
-  if t <> '' and t ~ '^[-+]?[\d\s.,:/%€()=x×·-]+$' and char_length(regexp_replace(t, '\D', '', 'g')) <= 6 then
-    return prive.gegeven_maskeer(pre || t || eenh);
-  end if;
-  j := lower(btrim(regexp_replace(regexp_replace(coalesce(juist, ''), '<[^>]+>', ' ', 'g'), '\s+', ' ', 'g')));
-  if t <> '' and char_length(t) <= 60 and j <> ''
-     and prive.woord_afstand(lower(t), j) <= least(3, greatest(1, char_length(j) / 2)) then
-    return prive.gegeven_maskeer(pre || t);
-  end if;
-  return pre || '[eigen antwoord, ' || char_length(t) || ' tekens]';
+  w := prive.gegeven_op_lijst(g);
+  return coalesce(w, '[eigen antwoord, ' || char_length(g) || ' tekens]');
 end $$;
 
+-- 'gegeven' als json: een string door de witte lijst; een rijtje getallen of korte tekens blijft; iets anders wordt een plek.
+create or replace function prive.gegeven_json(v jsonb) returns jsonb
+language plpgsql immutable set search_path = '' as $$
+declare t text;
+begin
+  if v is null or jsonb_typeof(v) in ('null', 'number', 'boolean') then return v; end if;
+  if jsonb_typeof(v) = 'string' then return to_jsonb(prive.gegeven_veilig(v #>> '{}')); end if;
+  if jsonb_typeof(v) = 'array' then
+    if not exists (select 1 from jsonb_array_elements(v) x(e)
+                   where not (jsonb_typeof(x.e) = 'number' or (jsonb_typeof(x.e) = 'string' and (x.e #>> '{}') ~ '^([A-Ha-h]|\d{1,2})$'))) then
+      return v;
+    end if;
+    t := (select string_agg(case when jsonb_typeof(x.e) = 'string' then x.e #>> '{}' else x.e::text end, ', ' order by x.i)
+          from jsonb_array_elements(v) with ordinality x(e, i));
+    return to_jsonb('[eigen antwoord, ' || char_length(coalesce(t, '')) || ' tekens]');
+  end if;
+  return to_jsonb('[eigen antwoord]'::text);
+end $$;
+
+-- Overal waar 'gegeven' staat, ook genest. Dieper dan 12 lagen: de waarde gaat weg (net als op de server).
 create or replace function prive.gegeven_schoon(j jsonb, diepte int default 0) returns jsonb
 language plpgsql immutable set search_path = '' as $$
 begin
-  if j is null or jsonb_typeof(j) not in ('object', 'array') or diepte > 12 then return j; end if;
+  if j is null or jsonb_typeof(j) not in ('object', 'array') then return j; end if;
   if jsonb_typeof(j) = 'array' then
-    return (select coalesce(jsonb_agg(prive.gegeven_schoon(a.v, diepte + 1) order by a.i), '[]'::jsonb)
+    return (select coalesce(jsonb_agg(case when jsonb_typeof(a.v) in ('object', 'array')
+                                            then case when diepte > 12 then 'null'::jsonb else prive.gegeven_schoon(a.v, diepte + 1) end
+                                            else a.v end order by a.i), '[]'::jsonb)
             from jsonb_array_elements(j) with ordinality a(v, i));
   end if;
   return (select coalesce(jsonb_object_agg(e.key,
-            case when e.key = 'gegeven' and jsonb_typeof(e.value) = 'string'
-                   then to_jsonb(prive.gegeven_veilig(e.value #>> '{}', j ->> 'vorm', j ->> 'juist'))
-                 when jsonb_typeof(e.value) in ('object', 'array') then prive.gegeven_schoon(e.value, diepte + 1)
-                 else e.value end), '{}'::jsonb)
-          from jsonb_each(j) e);
+            case when e.key = 'gegeven' then prive.gegeven_json(e.value)
+                 else prive.gegeven_schoon(e.value, diepte + 1) end), '{}'::jsonb)
+          from jsonb_each(j) e
+          where not (diepte > 12 and e.key <> 'gegeven' and jsonb_typeof(e.value) in ('object', 'array')));
 end $$;
 
-create or replace function prive.gegeven_wissen() returns void
+-- alles = true: alle rijen (eenmalig, bij deze migratie). Anders alleen rijen die de laatste 2 dagen veranderden.
+create or replace function prive.gegeven_wissen(alles boolean default false) returns void
 language sql security definer set search_path = '' as $$
   update public.voortgang t set staat = s.n
-    from (select kind_id, app, prive.gegeven_schoon(staat) n from public.voortgang where staat::text like '%"gegeven"%') s
+    from (select kind_id, app, prive.gegeven_schoon(staat) n from public.voortgang
+          where staat::text like '%"gegeven"%' and (alles or bijgewerkt > now() - interval '2 days')) s
    where t.kind_id = s.kind_id and t.app = s.app and t.staat is distinct from s.n;
   update public.leerling_voortgang t set staat = s.n
-    from (select leerling_id, app, prive.gegeven_schoon(staat) n from public.leerling_voortgang where staat::text like '%"gegeven"%') s
+    from (select leerling_id, app, prive.gegeven_schoon(staat) n from public.leerling_voortgang
+          where staat::text like '%"gegeven"%' and (alles or bijgewerkt > now() - interval '2 days')) s
    where t.leerling_id = s.leerling_id and t.app = s.app and t.staat is distinct from s.n;
   update public.leer_events t set data = s.n
-    from (select id, prive.gegeven_schoon(data) n from public.leer_events where data::text like '%"gegeven"%') s
+    from (select id, prive.gegeven_schoon(data) n from public.leer_events
+          where data::text like '%"gegeven"%' and (alles or tijd > now() - interval '2 days')) s
    where t.id = s.id and t.data is distinct from s.n;
   update public.leerling_events t set data = s.n
-    from (select id, prive.gegeven_schoon(data) n from public.leerling_events where data::text like '%"gegeven"%') s
+    from (select id, prive.gegeven_schoon(data) n from public.leerling_events
+          where data::text like '%"gegeven"%' and (alles or tijd > now() - interval '2 days')) s
    where t.id = s.id and t.data is distinct from s.n;
 $$;
 
-revoke all on function prive.woord_afstand(text, text) from anon, authenticated, public;
-revoke all on function prive.gegeven_maskeer(text) from anon, authenticated, public;
-revoke all on function prive.gegeven_veilig(text, text, text) from anon, authenticated, public;
+revoke all on function prive.gegeven_op_lijst(text) from anon, authenticated, public;
+revoke all on function prive.gegeven_veilig(text) from anon, authenticated, public;
+revoke all on function prive.gegeven_json(jsonb) from anon, authenticated, public;
 revoke all on function prive.gegeven_schoon(jsonb, int) from anon, authenticated, public;
-revoke all on function prive.gegeven_wissen() from anon, authenticated, public;
+revoke all on function prive.gegeven_wissen(boolean) from anon, authenticated, public;
 
 -- De nachtelijke opruiming roept prive.namen_wissen() aan; die wist nu ook getypte tekst (opruimen zelf blijft ongewijzigd).
 create or replace function prive.namen_wissen() returns void
@@ -123,6 +133,9 @@ language sql security definer set search_path = '' as $$
   update public.leerling_events t set data = s.n
     from (select id, prive.zonder_namen(data) n from public.leerling_events where data::text ~* '(naam|name)' or data::text ~ '[^\x01-\x7e]') s
    where t.id = s.id and t.data is distinct from s.n;
-  select prive.gegeven_wissen();
+  select prive.gegeven_wissen(false);
 $$;
 revoke all on function prive.namen_wissen() from anon, authenticated, public;
+
+-- Meteen alles wat er al staat (GV2-08), niet pas vannacht.
+select prive.gegeven_wissen(true);

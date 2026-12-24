@@ -3,7 +3,25 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent, gegevenVeiligServer, APPS } from '../supabase/functions/_shared/regels.js';
+import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent, gegevenSchoon, APPS } from '../supabase/functions/_shared/regels.js';
+// Gevallen voor de witte lijst van 'gegeven' (keuring 16 GV en GV2, 24-12): [invoer, verwachte uitkomst].
+const P = t => '[eigen antwoord, ' + [...t].length + ' tekens]';
+const GEGEVEN_GEVALLEN = [
+  ['12,5', '12,5'], ['hont', 'hont'], ['56 cm³', '56 cm³'], ['56cm³', '56cm³'], ['12 meter', '12 meter'], ['€ 5,50', '€ 5,50'], ['3 x 4 = 12', '3 x 4 = 12'],
+  ['B', 'B'], ['b', 'B'], ['A-2, B-1', 'A-2, B-1'], ['1 → 3 → 2', '1 → 3 → 2'], ['ja', 'ja'], ['niet waar', 'niet waar'], ['fout', 'fout'],
+  ['Eigen aanpak: bijna', 'Eigen aanpak: bijna'], ['Eigen aanpak: bijna · ik heet Lisa', 'Eigen aanpak: bijna'], ['(niet gemaakt)', '(niet gemaakt)'],
+  ['zin 2', 'zin 2'], ['zin 3: 12', 'zin 3: 12'], ['zin 3: hont', 'zin 3: hont'], ['[eigen antwoord, 32 tekens]', '[eigen antwoord, 32 tekens]'],
+  ['zin 3: [eigen antwoord, 13 tekens]', 'zin 3: [eigen antwoord, 13 tekens]'], ['[weggelaten]', '[weggelaten]'],
+  ['De Rijn', P('De Rijn')], ['Lisa de Vries', P('Lisa de Vries')], ['ik heet Lisa', P('ik heet Lisa')], ['ik word gepest', P('ik word gepest')],
+  ['mijn moeder slaat me', P('mijn moeder slaat me')], ['14000 ik heet Lisa', P('14000 ik heet Lisa')], ['14 Lisa', P('14 Lisa')], ['56 Lisa de Vries m³', P('56 Lisa de Vries m³')],
+  ['zin 3: Lisa de Vries', 'zin 3: ' + P('Lisa de Vries')], ['zin 3: Lisa wordt morgen tien jaar.', 'zin 3: ' + P('Lisa wordt morgen tien jaar.')],
+  ['zin 2: Lisa loopt naar huis.', 'zin 2: ' + P('Lisa loopt naar huis.')], ['zin 2: Zoë wordt boos.', 'zin 2: ' + P('Zoë wordt boos.')],
+  ['zin 3: Haar opa heeft Sem voor haar gekocht', 'zin 3: ' + P('Haar opa heeft Sem voor haar gekocht')], ['zin 2: Ze word boos.', 'zin 2: ' + P('Ze word boos.')],
+  ['lisa at gmail dot com', P('lisa at gmail dot com')], ['06.1234.5678', P('06.1234.5678')], ['06 1234 5678', P('06 1234 5678')], ['0612345678', P('0612345678')],
+  ['1234AB12', P('1234AB12')], ['1234 AB', P('1234 AB')], ['@lisa_2014', P('@lisa_2014')], ['lisa_2014', P('lisa_2014')], ['a@b.nl', P('a@b.nl')], ['https://a.nl/b', P('https://a.nl/b')],
+  ['1-1-2015', P('1-1-2015')], ['3-3-15', P('3-3-15')], ['3.3.2015', P('3.3.2015')], ['12/03/2015', P('12/03/2015')], ['zin 3: 1-1-2015', 'zin 3: ' + P('1-1-2015')],
+  ['12 maart 2015', P('12 maart 2015')], ['Dorpsstraat 14 Zwolle', P('Dorpsstraat 14 Zwolle')], ['ik heet Sanne Bakker', P('ik heet Sanne Bakker')],
+  ['Eigen aanpak: misschien', P('Eigen aanpak: misschien')], ['lisa2015.de', P('lisa2015.de')], ['1234567', P('1234567')]];
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -399,15 +417,29 @@ ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder me
   await q("update public.voortgang set staat = staat || '{\"fb\":{\"k1\":{\"vorm\":\"open\",\"gegeven\":\"ik heet Lisa de Vries, Dorpsstraat 12\",\"juist\":\"12\"},\"k2\":{\"vorm\":\"open\",\"gegeven\":\"125\",\"juist\":\"12,5\"},\"k3\":{\"vorm\":\"mc\",\"gegeven\":\"De Rijn\"}}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);
   await q('select prive.opruimen()');
   const vg = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
-  ok(!/Lisa|Dorpsstraat/.test(JSON.stringify(vg)) && vg.fb.k2.gegeven === '125' && vg.fb.k3.gegeven === 'De Rijn' && vg.diplomas.A.wpm === 20, 'nachtelijke opruiming wist bestaande getypte tekst en laat getal en keuze staan: ' + JSON.stringify(vg.fb));
-  const gevallen = [['Lisa de Vries', 'open', '12'], ['ik heet Lisa', null, null], ['Dorpsstraat 12, 1234 AB Utrecht', 'open', 'x'], ['14000 ik heet Lisa', 'open', '1400'],
-    ['56 Lisa de Vries m³', 'open', '56'], ['56 m³', 'open', '56'], ['12,5', 'open', '12'], ['hont', 'open', 'hond'], ['Hont', 'faded2', 'hond'], ['zin 3: Lisa de Vries', 'sab', 'Hij loopt.'],
-    ['zin 2: Ze word boos.', 'sab', 'Ze wordt boos.'], ['Eigen aanpak: bijna · ik heet Lisa', 'v3', ''], ['Lisa', 'v3', ''], ['[eigen antwoord, 32 tekens]', 'open', ''],
-    ['De Rijn stroomt naar zee', 'mc', null], ['mail lisa@x.nl of 1234 AB of 12-03-2015 xxxxxxxxxxxxxxx', 'mc', null], ['bel 06 1234 5678', 'tik', null], ['12 maart 2015', 'koppel', null],
-    ['06 1234 5678', 'open', '7'], ['  12   ', 'open', '12'], ['scool', 'open', 'school'], ['Roos', 'open', 'roos'], ['', 'open', 'x']];
+  ok(!/Lisa|Dorpsstraat/.test(JSON.stringify(vg)) && vg.fb.k2.gegeven === '125' && vg.fb.k3.gegeven === '[eigen antwoord, 7 tekens]' && vg.diplomas.A.wpm === 20, 'nachtelijke opruiming wist bestaande getypte tekst (ook een oude keuzetekst), laat getal en de rest staan: ' + JSON.stringify(vg.fb));
+  // database en server: precies dezelfde witte lijst, ook bij de aanvallen uit de keuringen GV en GV2 (24-12)
+  const gevallen = GEGEVEN_GEVALLEN.map(x => x[0]).concat(['', '  12   ', 'zin 4', 'Zoë', 'Jan-Willem', '😀😀', 'x'.repeat(90), 'zin 3: [eigen antwoord, 13 tekens]', '[weggelaten]', 'zin 12: 3 x 4 = 12']);
   const anders = [];
-  for (const [g, vorm, juist] of gevallen) { const db = (await q('select prive.gegeven_veilig($1, $2, $3) r', [g, vorm, juist]))[0].r; const js = gegevenVeiligServer(g, vorm || undefined, juist); if (db !== js) anders.push([g, db, js]); }
+  for (const g of gevallen) { const db = (await q('select prive.gegeven_veilig($1) r', [g]))[0].r; const js = gegevenSchoon(g); if (db !== js) anders.push([g, db, js]); }
   ok(!anders.length, 'database en server maken getypte tekst op dezelfde manier schoon (' + gevallen.length + ' gevallen) ' + JSON.stringify(anders));
+  const jsonGevallen = [['A', 'C'], [1, 3, 2], ['Lisa', 'de Vries'], { naam: 'x' }, 7, true, null];
+  const andersJ = [];
+  for (const v of jsonGevallen) { const db = (await q("select prive.gegeven_schoon(jsonb_build_object('gegeven', $1::jsonb)) -> 'gegeven' r", [JSON.stringify(v)]))[0].r; const js = schoonEvent({ gegeven: v }).gegeven; if (JSON.stringify(db) !== JSON.stringify(js === undefined ? null : js)) andersJ.push([v, db, js]); }
+  ok(!andersJ.length, 'ook een rijtje of een object onder gegeven: database = server ' + JSON.stringify(andersJ));
+  // dieper dan 12 lagen: weg, op de server en in de database
+  let diep = { gegeven: 'Lisa de Vries diep' }; for (let i = 0; i < 14; i++) diep = { a: diep };
+  const dbDiep = (await q('select prive.gegeven_schoon($1::jsonb) r', [JSON.stringify(diep)]))[0].r;
+  ok(!JSON.stringify(dbDiep).includes('Lisa') && !JSON.stringify(schoonEvent(JSON.parse(JSON.stringify(diep)))).includes('Lisa'), 'diep genest: de tekst gaat weg (database en server)');
+  // de migratie maskeert alleen: alle andere velden (goed/fout, leerdoel, tijd, sterren, scores) blijven precies gelijk
+  const voor = { niv: 4, sterren: { a: 3 }, fb: { k1: { ld: 'G1.afronden', vorm: 'mc', gegeven: 'ik heet Lisa de Vries', juist: '12', rij: 2, nodig: 3, zf: true, dueT: 123 } },
+    toetsen: [{ score: 7, antw: [{ goed: false, gegeven: 'mijn moeder slaat me', tijd: 5 }] }], diplomas: { A: { wpm: 20 } } };
+  const na = (await q('select prive.gegeven_schoon($1::jsonb) r', [JSON.stringify(voor)]))[0].r;
+  const zonder = o => JSON.stringify(o, (k, v) => k === 'gegeven' ? undefined : (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(x => [x, v[x]])) : v));
+  ok(zonder(na) === zonder(voor) && !/Lisa|moeder/.test(JSON.stringify(na)), 'migratie: alleen de getypte tekst verandert, voortgang, sterren en scores niet');
+  const ev0 = { t: 'fout', goed: false, leerdoel: 'G1.afronden', type: 'Meerkeuze', gegeven: 'De Rijn', sec: 12 };
+  const ev1 = (await q('select prive.gegeven_schoon($1::jsonb) r', [JSON.stringify(ev0)]))[0].r;
+  ok(zonder(ev1) === zonder(ev0) && ev1.gegeven === '[eigen antwoord, 7 tekens]', 'event zonder vorm: alleen gegeven wordt een plek, het event blijft bestaan');
 }
 gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 2, 'dubbel event niet opnieuw opgeslagen');
 
@@ -881,25 +913,18 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   const tekst = JSON.stringify(sc);
   ok(!/:"[A-I]"/.test(tekst) && sc.niv === 2 && sc.diploma[0].wpm === 3, 'schoonStaat vangt hoofdletters, name, unicode, diploma-arrays en diepe nesting: ' + tekst);
   ok(!/Mila/.test(JSON.stringify(schoonStaat({ voor_naam: 'Mila', first_name: 'Mila', kindNaam: 'Mila', displayName: 'Mila', user: { name: 'Mila' }, kind: { naam: 'Mila' } }))), 'ook voor_naam, first_name, kindNaam, displayName en user.name gaan weg');
-  ok(JSON.stringify(schoonEvent({ eid: 'e9', t: 'item', gegeven: 'Mila', extra: { bijnaam: 'Mila' } })) === '{"eid":"e9","t":"item","gegeven":"[eigen antwoord, 4 tekens]","extra":{}}', 'events krijgen dezelfde vangrail (en een los getypt woord gaat niet mee)');
-  { // getypte tekst ('gegeven'): dezelfde witte lijst als de app (keuring 16 GV-07)
-    const lek = ['Lisa de Vries', 'ik heet Lisa', 'Dorpsstraat 12, 1234 AB Utrecht', '1234 AB 12', '1234AB', '12 maart 2015', '12/03/2015', 'lisa at gmail dot com',
-      'lisa @ ', '@lisa_2015', 'lisa2015.de', 'ik word gepest', '14000 ik heet Lisa', '56 Lisa de Vries m³', 'mail lauren@voorbeeld.nl', '06 1234 5678', 'https://a.nl/b', 'Zwolle', '😀😀'];
-    const fout = lek.filter(g => { const r = schoonEvent({ t: 'fout', vorm: 'open', gegeven: g, juist: '12' }).gegeven; return !/^\[eigen antwoord, \d+ tekens\]$/.test(r) });
-    ok(!fout.length, 'gegeven bij een open vraag: geen namen, adressen, postcodes, datums, mail of telefoon (' + lek.length + ' invoeren) ' + JSON.stringify(fout));
-    const sab = schoonEvent({ t: 'fout', vorm: 'sab', gegeven: 'zin 3: Lisa de Vries', juist: 'Hij loopt.', mis: 'dt' }).gegeven;
-    ok(sab === 'zin 3: [eigen antwoord, 13 tekens]', 'saboteur: alleen "zin N" blijft (' + sab + ')');
-    const blijft = [[{ vorm: 'open', gegeven: '12,5', juist: '12' }, '12,5'], [{ vorm: 'open', gegeven: 'hont', juist: 'hond' }, 'hont'], [{ vorm: 'open', gegeven: '56 cm³', juist: '56' }, '56 cm³'],
-      [{ vorm: 'sab', gegeven: 'zin 2: Ze word boos.', juist: 'Ze wordt boos.' }, 'zin 2: Ze word boos.'], [{ vorm: 'v3', gegeven: 'Eigen aanpak: bijna · ik heet Lisa' }, 'Eigen aanpak: bijna'],
-      [{ vorm: 'mc', gegeven: 'De Rijn stroomt naar zee' }, 'De Rijn stroomt naar zee'], [{ gegeven: 7 }, 7], [{ vorm: 'open', gegeven: '[eigen antwoord, 32 tekens]' }, '[eigen antwoord, 32 tekens]']];
-    const mis = blijft.filter(([e, w]) => schoonEvent(Object.assign({ t: 'fout' }, e)).gegeven !== w);
-    ok(!mis.length, 'gegeven: getal, spelfout, eenheid, saboteur-verbetering, v3-oordeel en eigen keuze blijven ' + JSON.stringify(mis));
-    const mc = schoonEvent({ t: 'fout', vorm: 'mc', gegeven: 'mail lisa@x.nl of 1234 AB of 12-03-2015 ' + 'x'.repeat(30) }).gegeven;
-    ok(!/@|1234 AB|12-03/.test(mc) && mc.length <= 40, 'keuzevorm: kort en zonder contactgegevens (' + mc + ')');
+  ok(JSON.stringify(schoonEvent({ eid: 'e9', t: 'item', gegeven: 'Mila Jansen', extra: { bijnaam: 'Mila' } })) === '{"eid":"e9","t":"item","gegeven":"[eigen antwoord, 11 tekens]","extra":{}}', 'events krijgen dezelfde vangrail (en een getypte naam gaat niet mee)');
+  { // getypte tekst ('gegeven'): één strikte witte lijst, alleen op de waarde (keuring 16 GV2, 24-12)
+    const fout = GEGEVEN_GEVALLEN.filter(([g, w]) => { const r = schoonEvent({ t: 'fout', vorm: 'mc', gegeven: g, juist: g }).gegeven; return r !== w });
+    ok(!fout.length, 'gegeven: ' + GEGEVEN_GEVALLEN.length + ' invoeren geven precies de verwachte uitkomst, ook met vorm mc of juist = gegeven ' + JSON.stringify(fout));
+    const lek = GEGEVEN_GEVALLEN.filter(([g, w]) => /Lisa|Sanne|Sem|Zoë|moeder|gepest|Dorpsstraat|@|gmail|2015|1234|5678/.test(w));
+    ok(!lek.length, 'geen namen in zinnen, adressen, datums, mail of telefoon in de uitkomst ' + JSON.stringify(lek));
+    const twee = GEGEVEN_GEVALLEN.filter(([g]) => { const a = gegevenSchoon(g); return gegevenSchoon(a) !== a });
+    ok(!twee.length, 'twee keer schoonmaken geeft hetzelfde (ook "zin N: [eigen antwoord …]") ' + JSON.stringify(twee));
     const ev = schoonEvent({ eid: 'e10', t: 'fout', gegeven: 'ik heet Lisa', n: { vorm: 'open', gegeven: 'https://a.nl/b' } });
     ok(/^\[eigen antwoord/.test(ev.gegeven) && /^\[eigen antwoord/.test(ev.n.gegeven), 'gegeven ook genest en zonder vorm schoon');
-    const st = schoonStaat({ fb: { k1: { vorm: 'open', gegeven: 'x'.repeat(90) + ' a@b.nl', juist: '3' }, k2: { vorm: 'open', gegeven: '125', juist: '12,5' } }, niv: 3 });
-    ok(/^\[eigen antwoord/.test(st.fb.k1.gegeven) && st.fb.k2.gegeven === '125' && st.niv === 3, 'gegeven in de foutenbank van de staat ook schoon'); }
+    const st = schoonStaat({ fb: { k1: { vorm: 'mc', gegeven: 'ik heet Lisa de Vries', juist: '3' }, k2: { vorm: 'open', gegeven: '125', juist: '12,5' } }, niv: 3 });
+    ok(/^\[eigen antwoord/.test(st.fb.k1.gegeven) && st.fb.k2.gegeven === '125' && st.niv === 3, 'oude foutenbank met vorm mc en ruwe tekst: ook schoon (GV2-01)'); }
   const sq = (await q(`select prive.zonder_namen($1::jsonb) j`, [JSON.stringify({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] })]))[0].j;
   const vast = x => x && typeof x === 'object' ? (Array.isArray(x) ? x.map(vast) : Object.fromEntries(Object.keys(x).sort().map(k => [k, vast(x[k])]))) : x;
   gelijk(JSON.stringify(vast(sq)), JSON.stringify(vast(schoonStaat({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] }))), 'database en server maken een staat op dezelfde manier schoon'); }
