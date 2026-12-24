@@ -9,7 +9,7 @@ const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); 
 const { q, db } = await maakDb();
 let NU = new Date('2026-12-08T12:00:00Z');
 const tokens = {};
-const deps = { db, nu: () => NU, async wie(t) { return tokens[t] || null; }, cfg: { origins: ['https://rekenenopniveau.nl'] } };
+const deps = { db, nu: () => NU, async wie(t) { return tokens[t] || null; }, cfg: { origins: ['https://rekenenopniveau.nl'], emailSleutel: 'test-sleutel-1234567890' } };
 const F = schoolHandler(deps);
 async function roep(body, { token, ipadres = '10.2.0.1', app = 'rekenen' } = {}) {
   const h = { origin: 'https://rekenenopniveau.nl', 'content-type': 'text/plain;charset=utf-8', 'x-forwarded-for': ipadres };
@@ -72,6 +72,13 @@ ok((await roep({ actie: 'leerling', docentcode: G5.docentcode, id: a6.id })).htt
 ok((await roep({ actie: 'kwaliteit', docentcode: G5.docentcode })).http === 403, 'docentcode opent het kwaliteitsdashboard niet');
 r = await roep({ actie: 'klasinstelling', docentcode: G5.docentcode, klas: 'Groep 5A', max: 6 });
 ok(r.ok && r.klasinst.max === 6, 'docent past instelling van de eigen groep aan');
+ok((await roep({ actie: 'examencode', docentcode: G5.docentcode })).http === 400, 'examencode alleen in Typen, niet in Rekenen');
+ok((await roep({ actie: 'examencode', docentcode: G5.docentcode }, { app: 'typen' })).http === 403, 'examencode: school zonder Typen kan er geen maken');
+await db.q("update public.scholen set apps = array_append(apps, 'typen') where naam = 'Kindcentrum Test'");
+r = await roep({ actie: 'examencode', docentcode: G5.docentcode }, { app: 'typen' });
+ok(r.ok && /^[A-Z2-9]{6}$/.test(r.examencode), 'docent maakt met de docentcode een examencode voor de eigen groep');
+await db.q("update public.scholen set apps = array_remove(apps, 'typen') where naam = 'Kindcentrum Test'");
+ok((await roep({ actie: 'examencode', kwaliteitscode: KCODE }, { app: 'typen' })).http === 403, 'met de kwaliteitscode kan geen examencode gemaakt worden');
 r = await roep({ actie: 'extracode', docentcode: G5.docentcode, groep: 5 });
 ok(r.ok && r.nr === 7 && /^KU-/.test(r.code), 'docent maakt een extra kaartje (nummer 7)');
 r = await roep({ actie: 'codes', docentcode: G5.docentcode });
