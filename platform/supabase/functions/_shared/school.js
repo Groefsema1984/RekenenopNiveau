@@ -231,7 +231,7 @@ async function syncLeerling(deps, app, d) {
       if (oud && oud.toezicht) nieuw.toezicht = oud.toezicht;   // examens onder toezicht: alleen de server schrijft ze
       const json = JSON.stringify(nieuw);
       if (json.length > MAX_STAAT_BYTES) throw new Fout('De opgeslagen voortgang is te groot.', 413);
-      const sam = schoneSamenvatting(d.samenvatting);
+      const sam = toezichtSamenvatting(schoneSamenvatting(d.samenvatting), nieuw.toezicht, app);
       if (!oud || json !== JSON.stringify(oud) || d.samenvatting) {
         await q(`insert into public.leerling_voortgang(leerling_id, app, staat, samenvatting, upd, bijgewerkt) values ($1,$2,$3,$4,$5,now())
                  on conflict (leerling_id, app) do update set staat = excluded.staat, upd = excluded.upd, bijgewerkt = now(),
@@ -1079,6 +1079,17 @@ export const EXAMENCODE_UREN = 2, EXAMENCODE_LENGTE = 6;
 export const EXAMEN_NORMEN = { A: { apm: 75, nk: 90 }, B: { apm: 120, nk: 93 }, C: { apm: 170, nk: 95 } };
 export const EXAMEN_APPS = ['typen'];   // alleen Typen heeft examens in de klas
 export const EXAMEN_MAX_APM = 400;   // sneller typt geen kind een heel examen lang
+// Diploma in de klas in de samenvatting voor het docentendashboard (24-12): een app mag deze twee velden nooit zelf
+// vullen (een kind kan S.toezicht op het apparaat aanpassen). De server haalt ze weg en zet ze vooraan opnieuw neer uit
+// staat.toezicht, dat alleen de server schrijft: het hoogste diploma (C > B > A) met 0 < apm <= EXAMEN_MAX_APM.
+export const TOEZICHT_SLEUTELS = ['Diploma in de klas', 'Diploma in de klas (apm)'];
+export function toezichtSamenvatting(sam, toezicht, app) {
+  const rest = {}; for (const [k, v] of Object.entries(sam || {})) if (!TOEZICHT_SLEUTELS.includes(k)) rest[k] = v;
+  if (!EXAMEN_APPS.includes(app)) return rest;
+  const tz = toezicht && typeof toezicht === 'object' && !Array.isArray(toezicht) ? toezicht : {};
+  const kl = ['C', 'B', 'A'].find(k => tz[k] && typeof tz[k] === 'object' && Number.isFinite(+tz[k].apm) && +tz[k].apm > 0 && +tz[k].apm <= EXAMEN_MAX_APM);
+  return kl ? Object.assign({ 'Diploma in de klas': 1, 'Diploma in de klas (apm)': Math.round(+tz[kl].apm * 10) / 10 }, rest) : rest;
+}
 const codeHash = (cfg, c) => { if (!cfg.emailSleutel) throw new Error('EMAIL_SLEUTEL ontbreekt'); return hmac(cfg.emailSleutel, 'examencode:' + c); };
 export function nieuweExamencode(rnd = crypto.getRandomValues.bind(crypto)) {
   const b = rnd(new Uint8Array(32)); let s = '';
@@ -1136,14 +1147,16 @@ async function examenOnderToezicht(deps, app, d) {
     // eerst een rij zeker stellen, dan pas op slot: zo kunnen twee eerste examens tegelijk elkaar niet overschrijven
     await q(`insert into public.leerling_voortgang(leerling_id, app, staat, upd, bijgewerkt) values ($1,$2,$3,0,now())
              on conflict (leerling_id, app) do nothing`, [a.id, app, JSON.stringify({ id: a.id, naam: '' })]);
-    const rij = (await q('select staat from public.leerling_voortgang where leerling_id = $1 and app = $2 for update', [a.id, app]))[0];
+    const rij = (await q('select staat, samenvatting from public.leerling_voortgang where leerling_id = $1 and app = $2 for update', [a.id, app]))[0];
     const staat = rij && rij.staat ? rij.staat : { id: a.id, naam: '' };
     const toezicht = Object.assign({}, staat.toezicht), oud = toezicht[ex.soort];
     const { soort, ...uitslag } = ex;
     if (!oud || uitslag.apm >= oud.apm) toezicht[soort] = Object.assign({ t }, uitslag);
     staat.toezicht = toezicht;
-    await q(`insert into public.leerling_voortgang(leerling_id, app, staat, upd, bijgewerkt) values ($1,$2,$3,$4,now())
-             on conflict (leerling_id, app) do update set staat = excluded.staat, bijgewerkt = now()`, [a.id, app, JSON.stringify(staat), Math.floor(+staat.upd || 0)]);
+    // het docentendashboard ziet het diploma meteen, zonder op de volgende sync van de app te wachten
+    const sam = toezichtSamenvatting(rij && rij.samenvatting, toezicht, app);
+    await q(`insert into public.leerling_voortgang(leerling_id, app, staat, samenvatting, upd, bijgewerkt) values ($1,$2,$3,$5,$4,now())
+             on conflict (leerling_id, app) do update set staat = excluded.staat, samenvatting = excluded.samenvatting, bijgewerkt = now()`, [a.id, app, JSON.stringify(staat), Math.floor(+staat.upd || 0), JSON.stringify(sam)]);
     await logS(q, a.school_id, null, 'examen_onder_toezicht', { app, soort });
     return { toezicht, gehaald: true, sv: 1 };
   });
