@@ -2563,6 +2563,58 @@
     "VO-17A"
    ],
    "ref": "2F"
+  },
+  "B05.asnul": {
+   "kd": [
+    "PO-12A",
+    "PO-16A",
+    "PO-18A"
+   ],
+   "ref": "1F"
+  },
+  "B04.kopgrafiek": {
+   "kd": [
+    "PO-12A",
+    "PO-16A",
+    "PO-18A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "B06.nietzien": {
+   "kd": [
+    "PO-12A",
+    "PO-16A",
+    "PO-18A"
+   ],
+   "ref": "1S"
+  },
+  "B06.periode": {
+   "kd": [
+    "PO-12A",
+    "PO-16A",
+    "PO-18A"
+   ],
+   "ref": "1S"
+  },
+  "G04.aanpak": {
+   "kd": [
+    "PO-10A",
+    "PO-11A"
+   ],
+   "ref": "op weg naar 1F"
+  },
+  "G05.kanhet": {
+   "kd": [
+    "PO-10A",
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "G05.breukdrie": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1F"
   }
  },
  "kerndoelen": {
