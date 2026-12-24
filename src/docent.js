@@ -195,14 +195,14 @@ async function laadDossier(){
   try{ DOC.dossier=await api('dossier',{docentcode:DOC.code,weken:rapportWeken()}) }catch(e){}
   const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml();
 }
-// ---------- Typediploma onder toezicht: de leerkracht maakt in de klas een examencode (6 tekens, 2 uur geldig, eigen groep) ----------
+// ---------- Typediploma in de klas: de leerkracht maakt in de klas een examencode (6 tekens, 2 uur geldig, eigen groep) ----------
 // Typen heeft geen eigen docentenscherm; met dezelfde docentcode vraagt dit dashboard de code op bij de functie school?app=typen.
 const typenUrl=()=>String(DOC.srv||'').replace(/([?&]app=)[a-z]+/,'$1typen');
 function typenExamenHtml(){
   if(!DOC.srv||!(DOC.apps||[]).includes('typen')||DOC.rol!=='docent') return '';
   const c=DOC.examencode, tot=c?new Date(c.verloopt):null, nog=tot&&tot>new Date();
   return `<div class="kaart" id="typenExamen" style="margin:0 0 18px"><h2 class="sectie" style="margin-top:0">Typediploma in de klas</h2>
-    <p class="zacht klein">Laat leerlingen het typediploma onder uw toezicht doen. Maak een examencode en zet die op het bord. De code werkt 2 uur, alleen voor uw groep.</p>
+    <p class="zacht klein">Laat leerlingen het typediploma in de klas doen. Maak een examencode en zet die op het bord. De code werkt 2 uur, alleen voor uw groep.</p>
     ${nog?`<p style="font-size:3rem;font-weight:800;letter-spacing:.15em;margin:8px 0" aria-label="Examencode ${esc(c.examencode.split('').join(' '))}">${esc(c.examencode)}</p><p>Geldig tot <b>${String(tot.getHours()).padStart(2,'0')}:${String(tot.getMinutes()).padStart(2,'0')}</b>. Leerlingen typen deze code in bij Typen op Niveau, bij het diploma.</p>`:''}
     <button class="knop${nog?' zacht':''}" onclick="typenExamencode()">${nog?'Nieuwe code maken':'Examencode maken'}</button></div>`;
 }
