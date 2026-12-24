@@ -53,12 +53,13 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // 6. mastercode zonder oude server: ontwikkelaarsmodus aan, geen oud docentoverzicht
   const MC='test-master-code-1234', mz='00112233445566778899aabbccddeeff';
   const mh=require('crypto').pbkdf2Sync(MC,Buffer.from(mz,'hex'),310000,32,'sha256').toString('hex');
-  const c3=await b.newContext(); let google3=0; await c3.route(/script\.google\.com/,r=>{ google3++; return r.abort() }); await c3.route(/unsplash|supabase/,r=>r.abort());
+  const klaar=async(pg,f)=>{ for(let i=0;i<120;i++){ try{ if(await pg.evaluate(f)) return true }catch(e){} await pg.waitForTimeout(250) } return false };
+  const c3=await b.newContext({serviceWorkers:'block'}); await c3.route(/\/app\.[0-9a-f]+\.js/,async r=>{ const a=await r.fetch(), t=await a.text(); await r.fulfill({response:a,body:t.replace(/(GS_MASTER = \{ zout:')[0-9a-f]+('.*?hash:')[0-9a-f]+'/,(_,x,y)=>x+mz+y+mh+"'")}) }); let google3=0; await c3.route(/script\.google\.com/,r=>{ google3++; return r.abort() }); await c3.route(/unsplash|supabase/,r=>r.abort());
   const p3=await c3.newPage(); p3.on('pageerror',e=>errs.push('master: '+e.message));
   await p3.goto(URL+'#docent'); await p3.waitForTimeout(500);
   await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]);
   await p3.fill('#dCode',MC); await p3.evaluate(()=>docentIn()); await p3.waitForTimeout(3000);
-  await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]); await p3.waitForTimeout(1500);
+  await klaar(p3,()=>typeof DEV!=='undefined'&&gsMaster()&&DEV);
   ok(await p3.evaluate(()=>gsMaster()&&DEV),'master: ontwikkelaarsmodus staat aan');
   ok(await p3.evaluate(()=>scherm!=='docent'),'master: geen oud docentoverzicht van de Google-server');
   ok(google3===0,'master: geen verzoek naar script.google.com');
