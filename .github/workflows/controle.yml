@@ -81,6 +81,7 @@ jobs:
           node tools/pilotapptest.js
           node tools/demoklastest.js
           node tools/signaaltest.js
+          node tools/examencodetest.js
           node tools/thematest.js
           node tools/kwaliteittest.js
           node tools/installtest.js
