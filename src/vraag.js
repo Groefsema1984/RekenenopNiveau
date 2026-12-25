@@ -212,7 +212,7 @@ function itemHtml0(it){
       h=vraag+`<p class="zacht">Tik de stappen aan in de goede volgorde.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
       break;
     case 'koppel':
-      h=`<div class="vraag">${it.kvraag}</div><p class="zacht">Tik links, dan rechts om een paar te maken.</p><div class="koppelgrid"><div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
+      h=`<div class="vraag">${it.kvraag}</div><p class="zacht">${koppelUitleg(koppelKoppen(it))}</p><div class="koppelgrid"><div><div class="kopkop">${koppelKoppen(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${koppelKoppen(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
       break;
     case 'kleur': { const k=it.kleur;
       h=vraag+`<div class="kleurstrook" id="kleurstrook"><div class="strook">${Array.from({length:k.n},(_,i)=>`<button class="svak" data-i="${i}" onclick="tikKleur(${i})" aria-label="Stuk ${i+1}"></button>`).join('')}</div>${k.schaal?`<div class="strookschaal">${k.schaal.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div><p class="zacht klein">Tik op een stuk om het te kleuren. Nog een keer tikken maakt het weer wit.</p>`;
@@ -253,10 +253,23 @@ function tikKop(kant,i){
   for(const k in Q.paar) if(Q.paar[k]===i) delete Q.paar[k];
   Q.paar[Q.links]=i; Q.links=null; tekenKoppel();
 }
+// Koppelvragen (Sander 25-12): op een telefoon staan de twee rijtjes onder elkaar, dus elk rijtje krijgt een kopje
+// ("Oorzaak" / "Gevolg"), gehaald uit de vraag "Koppel elke oorzaak aan het gevolg." Lukt dat niet, dan algemene kopjes.
+function kopUitVraag(v){ const s=String(v||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  /* de laatste zin die met Koppel begint, ook midden in de vraag (keuring 16 SR31) */
+  const m=[...s.matchAll(/(?:^|[.!?] )Koppel (?:elke?|iedere?|het|de|alle) (.+?) aan (?:het |de |een |haar |zijn |hun )?(.+?)(?=[.(?]|$)/gi)].pop(); if(!m) return null;
+  const kort=x=>{ x=x.replace(/^(?:goede|juiste|bijbehorende) /i,'').split(/ (?:die|dat|waar|waarin|over|op|in|van|met|bij|voor|om|en) /)[0].trim();
+    return x&&x.split(' ').length<=3&&!/^(?:wat|wie|hoe|waar|welke?)\b/i.test(x)?x[0].toUpperCase()+x.slice(1):null };
+  const l=kort(m[1]), r=kort(m[2]); return l?[l,r||'Hoort erbij']:null }
+function koppelKoppen(it){ if(it.kop) return it.kop; return (typeof kopTitels==='function'?kopTitels(it):null)||kopUitVraag(it.kvraag)||['Kies eerst','Hoort erbij'] }
+function koppelUitleg(k){ return k[0]==='Kies eerst'?'Tik eerst iets aan. Tik dan wat erbij hoort.':`Tik eerst iets aan bij <b>${k[0]}</b>. Tik dan wat erbij hoort.` }
+// elk paar: eigen kleur én hetzelfde cijfer in beide vakjes (ook voor wie kleuren slecht ziet); geen groen of rood, dat is goed/fout
+const KOPPEL_KLEUR=['#B35F00','#1B6FB0','#6F4FC9','#B0287A','#7A4E22','#0C1D48'];
+function zonderHtmlKp(b){ const c=b.cloneNode(true); c.querySelectorAll('.kb').forEach(x=>x.remove()); return c.textContent.trim() }   /* alleen het paarcijfer weg, niet de getallen van het antwoord (keuring 16 SR30) */
 function tekenKoppel(){
-  const kl=['#f08a09','#1b8fb0','#3f8f3a','#7a5bd6','#d6453d','#c49a00'];
-  $$('.kp').forEach(b=>{b.style.borderColor='';b.classList.remove('kies');b.querySelector('.kb')?.remove()});
-  Object.entries(Q.paar).forEach(([l,r],n)=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}"></i>`)}) });
+  const kl=KOPPEL_KLEUR;
+  $$('.kp').forEach(b=>{b.style.borderColor='';b.classList.remove('kies');b.querySelector('.kb')?.remove();b.removeAttribute('aria-label')});
+  Object.entries(Q.paar).forEach(([l,r],n)=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}" aria-hidden="true">${+l+1}</i>`)}); bl.setAttribute('aria-label',zonderHtmlKp(bl)+', paar '+(+l+1)); br.setAttribute('aria-label',zonderHtmlKp(br)+', paar '+(+l+1)) });
 }
 
 // --- nieuwe vormen: kleuren, tikken op de getallenlijn, twee kiezen, cijferen ---
