@@ -48,7 +48,7 @@ for(let s=1;s<=N;s++){ let it; try{ it=maakItem('G1.cijferen',{seed:s*31+5,vorm:
 for(const ld of LDS){ if(!ld.stappen) continue; for(let s=1;s<=30;s++){ let it; try{ it=maakItem(ld.id,{seed:s*977+3,vorm:'faded1',trede:1}) }catch(e){ meld(ld.id,'faded1: '+e.message); break }
   const o=it.check.opties.map(x=>tekst(x.t)); if(new Set(o).size!==o.length||o.some(x=>!x.trim())||it.check.opties.filter(x=>x.goed).length!==1){ meld(ld.id,'checkvraag: '+tekst(it.check.vraag)+' | '+o.join(' | ')); break } } }
 // invoer
-[['1 1/6',7/6],['12,5',12.5],['12.5',12.5],[' 3 ',3],['€ 4,50',4.5],['1.250',1250],['0,125',.125],['−2',-2],['2 3/4 kg',2.75],['1½',1.5],['1 en 1/2',1.5],['€ 35,-',35],['27.800,-',27800],['58°',58],['−3 °C',-3],['50 m2',50],['2 1/2 m2',2.5]].forEach(([s,w])=>{ const x=parseGetal(s); if(Math.abs(x-w)>1e-9) meld('parseGetal',`"${s}" → ${x}, verwacht ${w}`) });
+[['1 1/6',7/6],['12,5',12.5],['12.5',12.5],[' 3 ',3],['€ 4,50',4.5],['1.250',1250],['0,125',.125],['−2',-2],['2 3/4 kg',2.75],['1½',1.5],['1 en 1/2',1.5],['€ 35,-',35],['27.800,-',27800],['58°',58],['−3 °C',-3],['50 m2',50],['2 1/2 m2',2.5],['1 op 3',1/3],['12 of 3',NaN],['5 op 2',2.5]].forEach(([s,w])=>{ const x=parseGetal(s); if(isNaN(w)?!isNaN(x):!(Math.abs(x-w)<=1e-9)) meld('parseGetal',`"${s}" → ${x}, verwacht ${w}`) });
 // nieuwe leerdoelen niveau 1–5: onafhankelijk narekenen
 check('M04.tijdsduur',(v,it)=>((v.eu*60+v.em)-(v.u*60+v.m))!==it.antw?'tijdsduur klopt niet':v.em>59||v.eu>23?'onmogelijke tijd':null);
 check('V05.schaal',(v,it)=>Math.abs(v.c*v.s/100/1000-it.antw)>1e-9?'schaal klopt niet':it.antw>20?'wandelroute '+it.antw+' km':null);

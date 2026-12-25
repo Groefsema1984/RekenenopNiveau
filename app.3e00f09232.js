@@ -341,7 +341,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '32bd343cd2';
+const BOUW = '3e00f09232';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -453,7 +453,7 @@ function parseGetal(s){
   s=String(s).trim().replace(/[−–](?=\s*\d)/g,'-');
   // schrijfwijzen die kinderen ook gebruiken (keuring 25-12): ½-teken, "1 en 1/2", "€ 35,-", 58°, 22 °C, 50 m2
   s=s.replace(/(\d)\s*([½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g,'$1 $2').replace(/[½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g,c=>({'½':'1/2','¼':'1/4','¾':'3/4','⅓':'1/3','⅔':'2/3','⅕':'1/5','⅖':'2/5','⅗':'3/5','⅘':'4/5','⅙':'1/6','⅚':'5/6','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8'})[c]);
-  s=s.replace(/^(-?\d+)\s+en\s+(\d+\s*\/\s*\d+)/,'$1 $2').replace(/,\s*[-–—]{1,2}$/,'').replace(/\s*°\s*C?$/i,'').replace(/([a-zA-Z])\s*[23²³]$/,'$1').trim();
+  s=s.replace(/^(-?\d+)\s+en\s+(\d+\s*\/\s*\d+)/,'$1 $2').replace(/,\s*[-–—]{1,2}$/,'').replace(/\s*°\s*C?$/i,'').replace(/(\d)\s*((?:[kdcm]?m|m))\s*[23²³]$/,'$1 $2').replace(/^(-?\d+)\s+op\s+(\d+)$/,'$1/$2').trim();   // 50 m2 = 50; '1 op 3' = 1/3; '12 of 3' blijft geen getal
   const gem=s.replace(/[€%]/g,'').trim().match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)\s*[a-zA-Z]*$/); // gemengd getal: 1 1/6
   if(gem) return (gem[1]?-1:1)*(Number(gem[2])+Number(gem[3])/Number(gem[4]));
   s=s.replace(/[€%\s]/g,'').replace(/[a-zA-Z²³\/]+$/,'');
