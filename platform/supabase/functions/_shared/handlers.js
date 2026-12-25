@@ -1478,6 +1478,7 @@ async function sync(deps, app, d) {
     let terug = null;
     if (d.staat && typeof d.staat === 'object' && !Array.isArray(d.staat)) {
       const binnen = schoonStaat(d.staat);
+      const klasApp = binnen.klas;   /* groep die het apparaat nu toont; wijkt die af van de groep die de ouder instelde, dan krijgt de app de staat terug */
       // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
       const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
       // groep beheert de ouder; de bijnaam staat alleen in public.kinderen en gaat mee in het antwoord, niet in de staat
@@ -1490,7 +1491,7 @@ async function sync(deps, app, d) {
       }
       Object.assign(binnen, { id: apparaat.kind_id, naam: kind.naam, klas: kind.groep, upd: nieuw.upd });
       const voorApp = Object.assign({}, nieuw, { naam: kind.naam });
-      if (JSON.stringify(voorApp) !== JSON.stringify(binnen)) terug = voorApp;
+      if (JSON.stringify(voorApp) !== JSON.stringify(binnen) || klasApp !== kind.groep) terug = voorApp;
     } else if (!oud) {
       return { toegang: t, staat: null, vraagStaat: true, verwerkt: [], steun, sv: 1 };
     }
@@ -1504,7 +1505,7 @@ async function sync(deps, app, d) {
       await q('insert into public.leer_events(kind_id, app, eid, data) values ($1,$2,$3,$4) on conflict do nothing', [apparaat.kind_id, app, e.eid, tekst]);
       verwerkt.push(e.eid);
     }
-    return { toegang: t, staat: terug, verwerkt, steun, sv: 1 };
+    return { toegang: t, staat: terug, klas: kind.groep, verwerkt, steun, sv: 1 };   /* klas altijd mee: een groep die de ouder aanpast, staat meteen op het apparaat (melding BL 25-12) */
   });
 }
 

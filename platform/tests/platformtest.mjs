@@ -419,6 +419,15 @@ gelijk([v.niv, v.tijd, v.ld.a.b, v.ld.b.b, v.upd], [5, 300, 50, 10, 1000], 'same
 ok(r.staat && r.staat.ld.a.b === 50, 'apparaat met oudere staat krijgt de samengevoegde terug');
 ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder mee in het antwoord (niet bewaard in de staat)');
 {
+  // de ouder past de groep aan: het apparaat met de oude groep krijgt de nieuwe terug, ook als verder alles gelijk is
+  const vo = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  const gelijkStaat = Object.assign({}, vo, { klas: 'groep 3' }); delete gelijkStaat.id;
+  const rg = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: gelijkStaat, events: [] });
+  ok(rg.ok && rg.klas === 'groep 5' && rg.staat && rg.staat.klas === 'groep 5', 'oude groep op het apparaat: de app krijgt de groep van de ouder terug');
+  const rz = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [] });
+  ok(rz.ok && rz.klas === 'groep 5', 'ook zonder staat in het verzoek gaat de groep mee in het antwoord');
+}
+{
   // namen die al op de server stonden: weg na de eerstvolgende sync, ook bij samenvoegen
   await q("update public.voortgang set staat = staat || '{\"naam\":\"Mila\",\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}},\"profiel\":{\"bijnaam\":\"Mila\"}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);
   const vo = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
