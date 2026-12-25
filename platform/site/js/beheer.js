@@ -128,7 +128,11 @@ async function statistiek() {
 async function meldGetypt() {
   try { const r = await functie('ouder', { actie: 'beheer_meld_getypt' });
     $('#meldGetypt').innerHTML = r.rijen.length ? '<tr><th>Vak</th><th>Vraag</th><th>Getypt</th><th>Meldingen</th><th>Laatste</th><th>Code</th></tr>' +
-      r.rijen.map(x => `<tr><td>${esc(x.app)}</td><td>${esc(x.vraag || '')}</td><td>${esc((x.getypt || []).join(' | '))}</td><td>${x.n}</td><td>${esc(x.laatste)}</td><td>${esc(x.vc)}</td></tr>`).join('') : '<tr><td>Nog geen getypte antwoorden.</td></tr>'; }
+      r.rijen.map(x => {
+        // k-anonimiteit: een antwoord staat er pas als het minstens k keer gemeld is; de rest alleen als aantal
+        const getoond = (x.getypt || []).map((g, i) => `${esc(g)} (${(x.keer || [])[i]}×)`);
+        if (x.anders) getoond.push(`${x.anders} ${x.anders === 1 ? 'ander antwoord' : 'andere antwoorden'} (minder dan ${r.k || 3} keer)`);
+        return `<tr><td>${esc(x.app)}</td><td>${esc(x.vraag || '')}</td><td>${getoond.join(' | ')}</td><td>${x.n}</td><td>${esc(x.laatste)}</td><td>${esc(x.vc)}</td></tr>`; }).join('') : '<tr><td>Nog geen getypte antwoorden.</td></tr>'; }
   catch (x) { /* nog niet ingelogd of geen beheer */ }
 }
 // Pabo op Niveau: anonieme tellingen per vraag en de ijking met echte uitslagen

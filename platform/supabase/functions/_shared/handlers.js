@@ -1911,17 +1911,19 @@ async function meldingAnoniem(deps, req, d) {
   // rem zonder IP-adres: per dag een andere, onleesbare code van het netwerk (keuring 16 MG-08, privacy 19)
   await rem(q, await dagRem(deps, req, 'melding'), MELDING.PER_ADRES, 60);
   await rem(q, 'melding:alle', MELDING.ALLE, 60);
-  // getypt antwoord (25-12-2026): alleen bij "meer goede antwoorden", door de witte lijst (meldGegeven), zonder koppeling.
-  // Een rij met een getypt antwoord krijgt alleen de datum (geen tijdstip), zodat hij niet via de tijd aan iets anders
-  // te koppelen is (privacy 19).
+  // getypt antwoord (25-12-2026): alleen bij "meer goede antwoorden", door de witte lijst van dat vak (meldGegeven),
+  // zonder koppeling. Elke rij heeft alleen de datum (geen tijdstip) en een willekeurig id (geen volgnummer), zodat hij
+  // niet via tijd of volgorde aan iets anders te koppelen is (ronde 3, keuring 16 + privacy 19). kg: de app zegt alleen
+  // dat het van een gekoppeld kind komt (niet welk kind); zo'n melding telt mee voor het uitzetten van een vraag (R2-07).
   const vraag = kortTekst(d.vraag, 400), opties = kortTekst(d.opties, 400);
-  const gegeven = reden === 'meer' && typeof d.gegeven === 'string' ? meldGegeven(d.gegeven, vraag, opties, await meldLijst(), app === 'engels') : null;
-  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, tijd)
-    values ($1,$2,$3,$4,$5,$6,$7,$8,$9, case when $9::text is null then now() else date_trunc('day', now()) end)`,
-    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven]);
+  const gegeven = reden === 'meer' && typeof d.gegeven === 'string' ? meldGegeven(d.gegeven, vraag, opties, await meldLijst(app), app === 'engels') : null;
+  const gekoppeld = !!gegeven && (d.kg === 1 || d.kg === true);
+  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, gekoppeld)
+    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven, gekoppeld]);
   if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) {
-    await q(`delete from prive.meldingen where tijd < now() - ($1::int * interval '1 day')`, [MELDING.DAGEN_BEWAREN]);
-    await q(`update prive.meldingen set gegeven = null where gegeven is not null and tijd < now() - interval '90 days'`);
+    await q(`delete from prive.meldingen where tijd < current_date - $1::int`, [MELDING.DAGEN_BEWAREN]);
+    await q(`update prive.meldingen set gegeven = null where gegeven is not null and tijd < current_date - 90`);
   }
   return {};
 }
@@ -1933,9 +1935,19 @@ async function meldingAnoniem(deps, req, d) {
 export const PABO_TEL = { TOETSEN: ['rwt', 'ak', 'gs', 'nt'], PER_KEER: 40, PER_ADRES: 600, ALLE: 20000, MAX: 10_000_000, IJK_PER_ADRES: 40, IJK_ALLE: 2000, KANS_PER_ADRES: 120,
   MIN_SLAAGKANS: 200, MIN_VENSTER: 20, MIN_BEHEER_BAND: 10 };
 const paboVraag = v => typeof v === 'string' && /^[0-9A-D](\.[0-9]{1,2}){1,2}:[a-z0-9]{1,12}$/.test(v) ? v : null;
-// rem-sleutel zonder IP-adres: per dag een andere, onleesbare code van het netwerk
+// rem-sleutel zonder IP-adres: per dag een andere, onleesbare code van het netwerk. De sleutel daarvoor is een
+// willekeurige dagsleutel die elke dag nieuw is en de volgende dag wordt weggegooid (prive.dagsleutels, ronde 3 privacy 19):
+// zonder die sleutel is een rem-code achteraf niet meer terug te rekenen naar een IP-adres, ook niet met de vaste geheimen.
+async function dagSleutel(deps) {
+  const dag = deps.nu().toISOString().slice(0, 10);
+  const nieuw = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
+  const r = await deps.db.q(`insert into prive.dagsleutels (dag, sleutel) values ($1::date, $2)
+    on conflict (dag) do update set dag = excluded.dag returning sleutel`, [dag, nieuw]);
+  return { dag, sleutel: r[0].sleutel };
+}
 async function dagRem(deps, req, soort) {
-  return soort + ':' + (await hmac(deps.cfg.emailSleutel, 'pabo-rem:' + deps.nu().toISOString().slice(0, 10) + ':' + ip(req))).slice(0, 24);
+  const { dag, sleutel } = await dagSleutel(deps);
+  return soort + ':' + (await hmac(sleutel, 'rem:' + dag + ':' + ip(req))).slice(0, 24);
 }
 async function paboTel(deps, req, d) {
   const q = deps.db.q, toets = String(d.t || '');
@@ -2121,14 +2133,22 @@ async function beheerPaboGroep(deps, wie, d) {
 }
 // beheer: getypte antwoorden bij "Er zijn meer goede antwoorden" (laatste 90 dagen). Alleen hier, achter
 // tweestapsverificatie, en nooit in het openbare maandrapport (keuring 16 MG-02, privacy 19).
+export const MELD_K = 3;
 export async function beheerMeldGetypt(deps, wie) {
   const q = deps.db.q;
   await alleenBeheer(q, wie);
-  const rijen = await q(`select app, vc, max(vraag) as vraag, count(*)::int as n,
-      array_agg(distinct gegeven order by gegeven) as getypt, max(tijd)::date::text as laatste
-    from prive.meldingen where gegeven is not null and tijd > now() - interval '90 days'
-    group by app, vc order by max(tijd) desc limit 300`);
-  return { rijen };
+  // k-anonimiteit (ronde 3, keuring 16 + privacy 19): een getypt antwoord tonen we pas als precies dat antwoord bij die
+  // vraag minstens MELD_K keer los gemeld is; de rest alleen als aantal ("2 andere antwoorden, minder dan 3 keer").
+  const rijen = await q(`with per as (
+      select app, vc, gegeven, count(*)::int as n, max(tijd) as laatste from prive.meldingen
+      where gegeven is not null and tijd > current_date - 90 group by app, vc, gegeven)
+    select app, vc, (select max(m.vraag) from prive.meldingen m where m.app = per.app and m.vc = per.vc and m.gegeven is not null) as vraag,
+      sum(n)::int as n,
+      coalesce(array_agg(gegeven order by n desc, gegeven) filter (where n >= $1), '{}') as getypt,
+      coalesce(array_agg(n order by n desc, gegeven) filter (where n >= $1), '{}') as keer,
+      count(*) filter (where n < $1)::int as anders, max(laatste)::text as laatste
+    from per group by app, vc order by max(laatste) desc, app, vc limit 300`, [MELD_K]);
+  return { rijen, k: MELD_K };
 }
 // beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
 export async function beheerStatistiek(deps, wie, d) {
