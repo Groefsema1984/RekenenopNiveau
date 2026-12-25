@@ -1,10 +1,12 @@
 // Voorleesopnames kleiner opslaan (thread 20, 25-12-2026): de bucket "stem" in Supabase zit boven het gratis deel (1,1 GB).
-// De opnames van Google zijn mp3 32 kbps mono 24 kHz. Voor spraak is 16 kbps genoeg: dat halveert de opslag ongeveer.
+// De opnames van Google zijn mp3 32 kbps mono 24 kHz. Naar 24 kbps scheelt ongeveer een kwart. Niet lager: bij 16 kbps snijdt mp3
+// de hoge tonen af (rond 5,6 kHz), en dat hoor je bij s, f en th in dictee en Engels (keuring 16, 25-12).
 // Werkwijze, in kleine porties, zodat er nooit alles dubbel in Supabase staat:
-//  1. lijst de mp3's in de bucket (nl/ en en/), sla bestanden over die al klein zijn (<= 20 kbps);
+//  1. lijst de mp3's in de bucket (nl/ en en/), sla bestanden over die al klein zijn (<= 28 kbps);
 //  2. per portie: download de originelen, pak ze in (tar.gz) en zet ze als bijlage bij de GitHub-release "stem-origineel"
-//     van deze (privé) repo. Zo kan een portie terug (zie --terug);
-//  3. pas daarna hercoderen met ffmpeg naar 16 kbps en in Supabase overschrijven (zelfde pad, dus de apps merken niets).
+//     van deze repo. Zo kan een portie terug (zie --terug). Deze repo is openbaar, maar dat geeft niets prijs: het zijn
+//     dezelfde mp3's die nu al openbaar in de bucket staan (de app haalt ze zonder inloggen op);
+//  3. pas daarna hercoderen met ffmpeg naar 24 kbps en in Supabase overschrijven (zelfde pad, dus de apps merken niets).
 // Er gaat geen tekst en niets over kinderen heen en weer: alleen de mp3-bestanden zelf.
 //   node tools/stem-verkleinen.mjs --droog                 alleen tellen: hoeveel bestanden, hoe groot, wat het zou schelen
 //   node tools/stem-verkleinen.mjs --porties 5 --portie 400 hercoderen, 5 porties van 400 bestanden
@@ -18,7 +20,7 @@ import os from 'node:os';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const DROOG = process.argv.includes('--droog');
-const PORTIES = +arg('--porties', 1), PORTIE = +arg('--portie', 400), KBPS = +arg('--kbps', 16), TERUG = arg('--terug', '');
+const PORTIES = +arg('--porties', 1), PORTIE = +arg('--portie', 400), KBPS = +arg('--kbps', 24), TERUG = arg('--terug', '');
 const REF = process.env.SUPABASE_PROJECT_REF, TOKEN = process.env.SUPABASE_ACCESS_TOKEN;
 if (!REF || !TOKEN) { console.log('SUPABASE_PROJECT_REF en SUPABASE_ACCESS_TOKEN nodig.'); process.exit(1); }
 const URLB = `https://${REF}.supabase.co`;
@@ -79,7 +81,7 @@ if (DROOG) {
   const st = alles.filter((_, i) => i % Math.max(1, Math.floor(alles.length / 200)) === 0).slice(0, 200);
   let voor = 0, na = 0, groot = 0;
   for (const o of st) { const f = await haal(o); if (!f) continue; const k = kbpsVan(f); voor += fs.statSync(f).size;
-    if (k > 20) { groot++; const g = f + '.k.mp3'; execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', f, '-ac', '1', '-ar', '24000', '-b:a', KBPS + 'k', g]); na += fs.statSync(g).size; } else na += fs.statSync(f).size; }
+    if (k > 28) { groot++; const g = f + '.k.mp3'; execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', f, '-ac', '1', '-ar', '24000', '-b:a', KBPS + 'k', g]); na += fs.statSync(g).size; } else na += fs.statSync(f).size; }
   const factor = voor ? na / voor : 1;
   samenvatting(`- Steekproef ${st.length}: ${groot} nog op 32 kbps. Na hercoderen naar ${KBPS} kbps: ${Math.round(100 * factor)}% van nu.\n- Verwacht na alles: ongeveer ${mb(totaal * factor)} (nu ${mb(totaal)}).`);
   process.exit(0);

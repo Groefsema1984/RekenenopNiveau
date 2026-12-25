@@ -1,11 +1,9 @@
 # Voorleesopnames kleiner opslaan (thread 20, 25-12-2026): de bucket "stem" zit boven het gratis deel van Supabase (1,1 GB).
-# tools/stem-verkleinen.mjs hercodeert de mp3's van 32 naar 16 kbps (spraak, mono), in porties. Elke portie gaat eerst als
-# tar.gz naar de release "stem-origineel" van deze privé-repo, pas daarna wordt hij in Supabase overschreven.
-# Elke ochtend na het inlezen gaan ook de nieuwe opnames van die nacht en van de kinderen omlaag.
+# tools/stem-verkleinen.mjs hercodeert de mp3's van 32 naar 24 kbps (spraak, mono), in porties. Elke portie gaat eerst als
+# tar.gz naar de release "stem-origineel" van deze repo, pas daarna wordt hij in Supabase overschreven.
+# Alleen met de hand starten (keuring 16): eerst een droge run met rapport, pas na akkoord echt hercoderen.
 name: Stem kleiner opslaan
 on:
-  schedule:
-    - cron: '30 7 * * *'
   workflow_dispatch:
     inputs:
       droog:
@@ -17,6 +15,9 @@ on:
       portie:
         description: 'Opnames per portie'
         default: '500'
+      kbps:
+        description: 'Nieuwe bitrate (minstens 24)'
+        default: '24'
 permissions:
   contents: write
 concurrency:
@@ -45,8 +46,9 @@ jobs:
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ "${{ github.event.inputs.droog || 'false' }}" = "true" ]; then node tools/stem-verkleinen.mjs --droog
-          else node tools/stem-verkleinen.mjs --porties "${{ github.event.inputs.porties || '20' }}" --portie "${{ github.event.inputs.portie || '500' }}"; fi
+          K="${{ github.event.inputs.kbps }}"; if [ "${K:-0}" -lt 24 ]; then echo "Minstens 24 kbps (keuring 16)"; exit 1; fi
+          if [ "${{ github.event.inputs.droog }}" != "false" ]; then node tools/stem-verkleinen.mjs --droog --kbps "$K"
+          else node tools/stem-verkleinen.mjs --porties "${{ github.event.inputs.porties }}" --portie "${{ github.event.inputs.portie }}" --kbps "$K"; fi
       - name: Al kleine opnames bewaren
         if: always()
         uses: actions/cache/save@v4
