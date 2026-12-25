@@ -113,6 +113,8 @@ jobs:
           sleep 1
           POORT=8797 node tools/slimbloktest.js
           node tools/koppelkoptest.js
+          # opdracht past bij de vorm (keuring 16, 25-12); lat = bekende gevallen die de vakthread herschrijft, alleen omlaag
+          POORT=8797 node tools/opdrachtvormcheck.js --max 6
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs
