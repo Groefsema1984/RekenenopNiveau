@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Maakt per vak de witte lijst voor het getypte antwoord bij een melding (ronde 3, keuring 16 + privacy 19, 25-12-2026).
+"""Maakt per vak de witte lijst voor het getypte antwoord bij een melding (ronde 4, keuring 16 + privacy 19, 25-12-2026).
+
+Ronde 4: ALLEEN de woorden uit de antwoorden van de vragen van dat vak (antwoorden/<vak>.txt, gemaakt door antwoorden.js).
+De tekst hieronder over ronde 3 (lesstof) geldt niet meer voor de bron van de woorden; de stoplijst en de namenregel wel.
 
 Ronde 3: de witte lijst is ALLEEN de woordenschat van het vak zelf. Een woord mag mee als het in de lesstof van dat vak
 staat (vragen, opties, alternatieven, uitleg, lessen, begrippen), of een gewone vorm daarvan is (meervoud, verkleinwoord,
@@ -79,48 +82,45 @@ PLAATSEN = {w for w in PLAATSEN if WOORD.fullmatch(w)}
 CODE = re.compile(r'\bfunction\b|=>|\)\s*\{|;\s*\n|\b(const|let|var|return)\s|\.replace\(|\bif\s*\(')
 
 
-def lesstof(repo):
-    paden = set()
-    for patroon in LESSTOF:
-        paden |= {p for p in glob.glob(os.path.join(repo, patroon), recursive=True) if os.path.isfile(p)}
-    teksten = []
-    for p in sorted(paden):
-        if NIET.search(os.path.relpath(p, repo).replace(os.sep, '/')):
-            continue
-        with open(p, encoding='utf-8', errors='ignore') as f:
-            inhoud = f.read()
-        if p.endswith('.json'):
-            # elke tekst in de JSON los (anders telt het hele bestand als één zin)
-            teksten += [a.encode('utf-8', 'ignore').decode('unicode_escape', 'ignore') if '\\u' in a else a for a in re.findall(r'"((?:[^"\\\n]|\\.)*)"', inhoud)]
-        else:
-            # een "tekst" die eigenlijk code is (de tekstzoeker raakte de weg kwijt op een vreemd aanhalingsteken) telt niet
-            teksten += [t for t in (a or b or c for a, b, c in TEKST.findall(inhoud)) if not CODE.search(t)]
-    return teksten
+FUNCTIE = set('de het een van der den ten ter te in op aan bij met en of the a an and of to in on at'.split())
+
+
+def antwoordteksten(app):
+    """De antwoorden van de vragen van dit vak (antwoorden/<vak>.txt, gemaakt door antwoorden.js)."""
+    pad = os.path.join(HIER, 'antwoorden', app + '.txt')
+    with open(pad, encoding='utf-8') as f:
+        return [r.rstrip('\n') for r in f if r.strip()]
 
 
 def vaklijst(app, repo):
-    klein, hoofd, inzin = {}, {}, {}
-    for t in lesstof(repo):
-        t = re.sub(r"https?://\S+|www\.\S+|\S+@\S+", ' ', t)   # adressen van bronnen tellen niet als lesstof
-        t = re.sub(r"<[^>]+>|\$\{[^}]*\}|\\[nt]", ' ', t)
+    """Ronde 4 (keuring 16, 25-12): alleen woorden uit de ANTWOORDEN van het vak zelf (goede antwoorden, alternatieven,
+    opties, bekende fouten, invulstappen), niet uit de lesstof of de uitleg. Een naam komt er alleen door als hij zelf een
+    antwoordwoord is en dan klein geschreven (roos de bloem); een voornaam of woonplaats die alleen met een hoofdletter in
+    een antwoord staat (Jeroen Bosch, Willem van Oranje) mag niet."""
+    klein, hoofd, goedklein, naamgebruik = set(), set(), set(), set()
+    for r in antwoordteksten(app):
+        goed, t = r[:2] == '+ ', r[2:]
+        t = re.sub(r"https?://\S+|www\.\S+|\S+@\S+", ' ', t)
         tok = TOKEN.findall(t)
-        if len(tok) >= 3:
-            for k in {x.strip("'-") for x in tok if x == x.lower()}:
-                inzin[k] = inzin.get(k, 0) + 1
-        for x in tok:
-            if x == x.lower():   # helemaal klein: geen naam en geen code (#hId, innerHTML)
-                k = x.strip("'-"); klein[k] = klein.get(k, 0) + 1
-        for x in MIDDEN.findall(t):
-            k = x.lower().strip("'-"); hoofd[k] = hoofd.get(k, 0) + 1
-    basis = {w for w in klein if WOORD.fullmatch(w)}
-    if app in NAMEN_WEG:
-        # een woord dat midden in een zin vaker met een hoofdletter staat dan klein (Willem, Alkmaar), mag niet mee;
-        # volken (Romeinen, Vikingen) wel
-        basis = {w for w in basis if hoofd.get(w, 0) <= klein.get(w, 0)} | {w for w in VOLKEN if w in hoofd}
-    # een voornaam of woonplaats telt alleen als hij klein in echte zinnen staat (niet als los woordje in code: 'daan')
-    # en een woonplaats ook niet als hij vaker met een hoofdletter staat (Alkmaar) dan klein (bergen)
-    basis = {w for w in basis if w not in NAMEN and w not in PLAATSEN or inzin.get(w, 0) >= 1 and (w not in PLAATSEN or hoofd.get(w, 0) <= klein.get(w, 0))}
-    # alleen de woorden zelf: de vormen (meervoud, verkleinwoord, werkwoord) rekent meldGegeven terug naar dit woord
+        for i, x in enumerate(tok):
+            k = x.lower().strip("'-")
+            if not WOORD.fullmatch(k):
+                continue
+            # als naam gebruikt: met een hoofdletter midden in de tekst (Tom zegt...), of vooraan gevolgd door nog een
+            # woord met een hoofdletter (Neil Armstrong, Annie M.G. Schmidt)
+            if x[0].isupper() and (i > 0 or (len(tok) > 1 and tok[1][0].isupper())):
+                naamgebruik.add(k)
+            (klein if x == x.lower() else hoofd).add(k)
+            if goed and x == x.lower():
+                goedklein.add(k)
+    basis = klein | hoofd
+    # voornaam of woonplaats: alleen als hij klein in een GOED antwoord staat (niet uit een foute optie als "Mijn juf heet sanne.")
+    # en nergens in de antwoorden als naam gebruikt (dan is "neil armstrong" klein geschreven nog steeds een naam)
+    # lidwoorden en voorzetsels ('de', 'een', 'van') staan ook in de namenlijsten (plaatsnamen, tussenvoegsels): die tellen gewoon
+    basis = {w for w in basis if w in FUNCTIE or (w not in NAMEN and w not in PLAATSEN) or (w in goedklein and w not in naamgebruik)}
+    # elk ander woord dat in de antwoorden alleen als naam staat (dat Priya ..., Karel de Grote) en nooit klein in een goed
+    # antwoord, mag ook niet: een eigennaam is nooit nodig om een melding te begrijpen. Volken (de Romeinen) wel.
+    basis = {w for w in basis if w in FUNCTIE or w in VOLKEN or w in goedklein or w not in naamgebruik}
     return sorted(basis - set(STOP) - TEL)
 
 
