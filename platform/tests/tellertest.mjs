@@ -33,14 +33,14 @@ const ouder = async (token, body) => {
   ok(ms.length === 1 && ms[0].n === 1 && ms[0].anoniem === 1 && ms[0].kinderen === 0 && ms[0].r_antwoord === 1, 'melding: telt mee in het maandrapport, maar zet de vraag niet vanzelf uit');
   ok((await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:2V1-b-A1(30)', reden: 'werkt' })).ok && (await q("select vc from prive.meldingen where app = 'verkeer'"))[0].vc === 'vk:2v1-b-a1_30_', 'melding: vraagcode van Verkeer (hoofdletters, haakjes) netjes opgeslagen');
   // getypt antwoord bij "meer goede antwoorden" (Sander 25-12-2026; keuring 16 + privacy 19, ronde 3): witte lijst per vak,
-  // nooit een naam of contactgegeven. De invoerset (tools/meldwoorden/invoer-r3.tsv): elk "weg" blijft in elk vak weg.
+  // nooit een naam of contactgegeven. De invoerset (tools/meldwoorden/invoer-r4.tsv; de lijst komt alleen uit de antwoorden van het vak): elk "weg" blijft in elk vak weg.
   const { meldGegeven } = await import('../supabase/functions/_shared/regels.js');
   const { meldLijst } = await import('../supabase/functions/_shared/meldlijst.js');
   const fs = await import('node:fs');
   const VAKKEN = ['burgerschap', 'engels', 'geschiedenis', 'natuur', 'rekenen', 'taal', 'verkeer'], W = {};
   for (const a of VAKKEN) W[a] = await meldLijst(a);
-  ok(VAKKEN.every(a => W[a] && W[a].nl.size > 1000) && await meldLijst('onbekend') === null && await meldLijst('__proto__') === null, 'server: een witte lijst per vak, geen lijst voor een onbekend vak');
-  const invoer = fs.readFileSync(new URL('../../tools/meldwoorden/invoer-r3.tsv', import.meta.url), 'utf8').split('\n').filter(r => r && r[0] !== '#')
+  ok(VAKKEN.every(a => W[a] && W[a].nl.size > 100) && await meldLijst('onbekend') === null && await meldLijst('__proto__') === null, 'server: een witte lijst per vak, geen lijst voor een onbekend vak');
+  const invoer = fs.readFileSync(new URL('../../tools/meldwoorden/invoer-r4.tsv', import.meta.url), 'utf8').split('\n').filter(r => r && r[0] !== '#')
     .map(r => r.split('\t')).map(([vak, g, v]) => [vak, JSON.parse(g), v]);
   const mis = [];
   for (const [vak, g, v] of invoer) for (const a of vak === 'alle' ? VAKKEN : [vak]) if ((meldGegeven(g, '', '', W[a], a === 'engels') !== null) !== (v === 'door')) mis.push(a + ':' + JSON.stringify(g));
