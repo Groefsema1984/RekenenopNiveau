@@ -354,6 +354,41 @@ r = await app('rekenen', { actie: 'koppel', code: r.code }); ok(!r.ok, 'taalcode
   ok(vb3.ok && Object.keys(vb3.sleutels).length === 0, 'vakkenbij: alles al binnen, geen nieuwe apparaatplekken');
   const vb4 = await app('alle', { actie: 'vakkenbij', sleutel: { i: a1.id, t: 'fout' }, heeft: [] }, '10.0.8.1'); ok(!vb4.ok && vb4.http === 401, 'vakkenbij: verkeerde sleutel geweigerd');
   const vb5 = await app('alle', { actie: 'vakkenbij', sleutel: { i: kB.id === a1.id ? 'x' : kB.id, t: a1.sleutels.taal.t }, heeft: [] }, '10.0.8.2'); ok(!vb5.ok && vb5.http === 401, 'vakkenbij: sleutel van een ander kind geweigerd');
+  // groep gaat elk schooljaar vanzelf een groep hoger; na groep 8 kiest het kind één keer vmbo, havo of vwo (Sander 25-12)
+  {
+    const sj = async t => (await q('select prive.schooljaar($1::timestamptz) as j', [t]))[0].j;
+    ok(await sj('2027-07-31T21:59:00Z') === 2026 && await sj('2027-07-31T22:01:00Z') === 2027, 'schooljaar wisselt op 1 augustus 00:00 Nederlandse tijd');
+    const ouderId = (await q('select ouder_id from public.kinderen where id = $1', [a1.id]))[0].ouder_id;
+    const kind = async (groep, jaar) => { const id = (await q('insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, $2, $3) returning id', [ouderId, 'Mila', groep]))[0].id;
+      await q('update public.kinderen set groep_schooljaar = $2 where id = $1', [id, jaar]); return id; };
+    const groepVan = async id => (await q('select groep from public.kinderen where id = $1', [id]))[0].groep;
+    const nu = (await q('select prive.schooljaar(now()) as j'))[0].j;
+    await q('alter table public.kinderen disable trigger kind_controle');   /* alleen hier: meer dan 4 testkinderen bij één ouder */
+    const k5 = await kind('groep 5', nu), k3 = await kind('groep 3', nu - 2), kv = await kind('klas 4 vmbo', nu - 1), kh = await kind('klas 3 havo', nu - 1), k8 = await kind('groep 8', nu - 1), kw = await kind('klas 6 vwo', nu - 1);
+    ok((await q('select groep_schooljaar from public.kinderen where id = $1', [k3]))[0].groep_schooljaar === nu - 2, 'groep_schooljaar zelf zetten blijft staan (trigger overschrijft hem niet)');
+    await q('select prive.groepen_ophogen(now())');
+    gelijk([await groepVan(k5), await groepVan(k3), await groepVan(kv), await groepVan(kh), await groepVan(k8), await groepVan(kw)],
+      ['groep 5', 'groep 5', 'klas 4 vmbo', 'klas 4 havo', 'groep 8', 'klas 6 vwo'], 'ophogen: zelfde jaar niets, twee jaar terug twee groepen, laatste leerjaar blijft, groep 8 wacht op de keuze');
+    await q('select prive.groepen_ophogen(now())');
+    ok(await groepVan(k3) === 'groep 5' && await groepVan(kh) === 'klas 4 havo', 'ophogen twee keer op een dag telt niet dubbel');
+    await q("update public.kinderen set groep = 'groep 4' where id = $1", [k5]);
+    ok((await q('select groep_schooljaar from public.kinderen where id = $1', [k5]))[0].groep_schooljaar === nu, 'ouder past de groep aan: geldt voor dit schooljaar, er komt niets meer bij');
+    // apparaat van een kind in groep 8 uit vorig schooljaar
+    await q("update public.kinderen set groep = 'groep 8' where id = $1", [a1.id]); await q('update public.kinderen set groep_schooljaar = $2 where id = $1', [a1.id, nu - 1]);
+    const vk = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'].concat(bij) }, '10.0.8.3');
+    ok(vk.ok && vk.groep === 'groep 8' && vk.kiesKlas === true, 'vakkenbij: groep 8 uit vorig schooljaar vraagt om vmbo, havo of vwo');
+    const kf = await app('alle', { actie: 'klaskeuze', sleutel: a1.sleutels.taal, keuze: 'gymnasium' }, '10.0.8.3'); ok(!kf.ok, 'klaskeuze: alleen vmbo, havo of vwo');
+    const kk = await app('alle', { actie: 'klaskeuze', sleutel: a1.sleutels.taal, keuze: 'havo' }, '10.0.8.3');
+    ok(kk.ok && kk.groep === 'klas 1 havo' && await groepVan(a1.id) === 'klas 1 havo', 'klaskeuze: groep 8 wordt klas 1 havo');
+    const kk2 = await app('alle', { actie: 'klaskeuze', sleutel: a1.sleutels.taal, keuze: 'vwo' }, '10.0.8.3');
+    ok(kk2.ok && await groepVan(a1.id) === 'klas 1 havo', 'klaskeuze: daarna kan alleen de ouder de groep aanpassen');
+    const vk2 = await app('alle', { actie: 'vakkenbij', sleutel: a1.sleutels.taal, heeft: ['taal'].concat(bij) }, '10.0.8.3');
+    ok(vk2.ok && vk2.groep === 'klas 1 havo' && vk2.kiesKlas === false, 'vakkenbij: na de keuze geen vraag meer');
+    const kx = await app('alle', { actie: 'klaskeuze', sleutel: { i: a1.id, t: 'fout' }, keuze: 'havo' }, '10.0.8.4'); ok(!kx.ok && kx.http === 401, 'klaskeuze: verkeerde sleutel geweigerd');
+    await q('delete from public.kinderen where id = any($1)', [[k5, k3, kv, kh, k8, kw]]);
+    await q('alter table public.kinderen enable trigger kind_controle');
+    await q("update public.kinderen set groep = 'groep 5' where id = $1", [a1.id]);
+  }
   await q("update public.abonnementen set pakket = 'taal' where ouder_id = (select ouder_id from public.kinderen where id = $1)", [a1.id]);
   for (let i = 0; i < 4; i++) await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.' + i);
   const a3 = await app('alle', { actie: 'koppelalles', code: kc }, '10.0.9.9'); ok(!a3.ok, 'koppelcode alle vakken werkt hooguit 5 keer');
@@ -418,6 +453,24 @@ v = (await q('select staat from public.voortgang where kind_id = $1', [kA.id]))[
 gelijk([v.niv, v.tijd, v.ld.a.b, v.ld.b.b, v.upd], [5, 300, 50, 10, 1000], 'samenvoegen: nieuwste wint, oefentijd max, leerdoelen per u');
 ok(r.staat && r.staat.ld.a.b === 50, 'apparaat met oudere staat krijgt de samengevoegde terug');
 ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder mee in het antwoord (niet bewaard in de staat)');
+{
+  // de ouder past de groep aan: het apparaat met de oude groep krijgt de nieuwe terug, ook als verder alles gelijk is
+  const vo = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  const gelijkStaat = Object.assign({}, vo, { klas: 'groep 3' }); delete gelijkStaat.id;
+  const rg = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: gelijkStaat, events: [] });
+  ok(rg.ok && rg.klas === 'groep 5' && rg.staat && rg.staat.klas === 'groep 5', 'oude groep op het apparaat: de app krijgt de groep van de ouder terug');
+  const rz = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [] });
+  ok(rz.ok && rz.klas === 'groep 5', 'ook zonder staat in het verzoek gaat de groep mee in het antwoord');
+}
+{
+  // keuring 16 R6-3: een staat die precies gelijk is aan die van de server (met id en upd) krijgt niets terug;
+  // alleen een andere groep op het apparaat is dan de reden om de staat terug te sturen
+  const vo = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  const zelfde = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, vo), events: [] });
+  ok(zelfde.ok && zelfde.staat === null, 'staat precies gelijk aan die van de server, zelfde groep: geen staat terug');
+  const anders = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, vo, { klas: 'groep 3' }), events: [] });
+  ok(anders.ok && anders.staat && anders.staat.klas === 'groep 5', 'staat gelijk behalve de groep: de app krijgt de staat met de groep van de ouder terug');
+}
 {
   // namen die al op de server stonden: weg na de eerstvolgende sync, ook bij samenvoegen
   await q("update public.voortgang set staat = staat || '{\"naam\":\"Mila\",\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}},\"profiel\":{\"bijnaam\":\"Mila\"}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);
