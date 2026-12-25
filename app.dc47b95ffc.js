@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '40a74499cb';
+const BOUW = 'dc47b95ffc';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1171,6 +1171,13 @@ function onleesbaarTekst(w,it){
   return '';
 }
 /* Waarde van de invoer. Bij een schaalvraag ("Vul in: 1 : …", ld.schaalIn) telt ook "1 : 10000" of "1 op 10000" (keuring 25-12). */
+/* Vraagt de opdracht om één vorm, dan eerst een melding bij de andere vorm (keuring 25-12, R6): "als breuk" -> geen kommagetal, "als kommagetal" -> geen breuk. */
+function vormMelding(w,it){
+  if(!it||it.vorm!=='open') return ''; const q=String(it.vraag||'').replace(/<[^>]+>/g,' '); w=String(w||'').trim();
+  if(/als breuk/i.test(q)&&/[.,]\d/.test(w)&&!/\//.test(w)) return 'Schrijf je antwoord als breuk, met de schuine streep (/).';
+  if(/als kommagetal/i.test(q)&&/\//.test(w)) return 'Schrijf je antwoord als kommagetal, met een komma.';
+  return '';
+}
 /* Opdracht passend bij keuzes: "Schrijf X als kommagetal." wordt "Welk kommagetal is X?", "Vul in: 1 : …" wordt "Kies: 1 : …". */
 function keuzeOpdracht(q){
   return String(q)
@@ -7332,6 +7339,7 @@ function indienen(zeker){
     if(!Q.puntGevraagd&&/^-?\d{1,3}\.\d{3}$/.test(w)&&typeof it.antw==='number'&&!Number.isInteger(it.antw)){ Q.puntGevraagd=true; melding(`Bedoel je <b>${esc(w.replace('.',''))}</b> of <b>${esc(w.replace('.',','))}</b>? Een kommagetal schrijf je met een komma. Pas je antwoord aan of druk nog een keer.`,6000); a.focus(); return } }
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // geen getal (bv. "1/1/2"): niet fout rekenen, eerst laten verbeteren (melding 25-12)
     if(a&&!a.disabled&&w!==''&&isNaN(invoerWaarde(w,it))&&!(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null)&&['open','faded2','sab'].includes(it.vorm)){ melding(onleesbaarTekst(w,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.',6000); a.focus(); return } }
+  { const a=$('#antw'), vm=a&&!a.disabled?vormMelding(a.value,it):''; if(vm){ melding(vm,6000); a.focus(); return } }   // vraag om één vorm: eerst de goede vorm laten typen
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.

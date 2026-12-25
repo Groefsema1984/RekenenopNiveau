@@ -174,6 +174,13 @@ function onleesbaarTekst(w,it){
   return '';
 }
 /* Waarde van de invoer. Bij een schaalvraag ("Vul in: 1 : …", ld.schaalIn) telt ook "1 : 10000" of "1 op 10000" (keuring 25-12). */
+/* Vraagt de opdracht om één vorm, dan eerst een melding bij de andere vorm (keuring 25-12, R6): "als breuk" -> geen kommagetal, "als kommagetal" -> geen breuk. */
+function vormMelding(w,it){
+  if(!it||it.vorm!=='open') return ''; const q=String(it.vraag||'').replace(/<[^>]+>/g,' '); w=String(w||'').trim();
+  if(/als breuk/i.test(q)&&/[.,]\d/.test(w)&&!/\//.test(w)) return 'Schrijf je antwoord als breuk, met de schuine streep (/).';
+  if(/als kommagetal/i.test(q)&&/\//.test(w)) return 'Schrijf je antwoord als kommagetal, met een komma.';
+  return '';
+}
 /* Opdracht passend bij keuzes: "Schrijf X als kommagetal." wordt "Welk kommagetal is X?", "Vul in: 1 : …" wordt "Kies: 1 : …". */
 function keuzeOpdracht(q){
   return String(q)
