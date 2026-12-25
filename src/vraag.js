@@ -159,10 +159,21 @@ function invoerVak(id,e,extra='',neg=false,breukIn=false){
   // negatieve getallen: het cijfertoetsenbord van de iPad heeft geen minteken, dus een eigen knop (blinde controle 16, 14-12)
   const min=neg?`<button type="button" class="minknop" onclick="minTik('${id}')" aria-label="Minteken ervoor of weg" title="Plus of min">+/−</button>`:''; // +/−: een wisselknop, geen vast minteken (checkronde 17-12)
   // breuk als antwoord: het iPad-toetsenbord heeft geen breukstreep
-  const br=breukIn?`<button type="button" class="minknop breukknop" onclick="tekenTik('${id}','/')" aria-label="Breukstreep">/</button>`:'';
-  return `<div class="reken">${min}${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}${br}</div>`;
+  const br=breukIn?`<button type="button" class="minknop breukknop" onclick="tekenTik('${id}','/')" aria-label="Breukstreep">/</button><button type="button" class="minknop spatieknop" onclick="spatieTik('${id}')" aria-label="Spatie">spatie</button>`:''; // telefoon-cijferbord heeft geen spatie (gemengd getal 1 1/2)
+  // hoe typ je een breuk of gemengd getal? (melding Sander 25-12: "1/1/2" werd fout gerekend)
+  const tip=breukIn?'<p class="invoertip">Typ een breuk met de schuine streep (/). Bij een heel getal met een breuk zet je er een spatie tussen.</p>':'';
+  return `<div class="reken">${min}${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}${br}</div>${tip}`;
+}
+/* Onleesbare invoer (geen getal): uitleg hoe het wel moet. indienen() keurt zo'n antwoord niet, de leerling past het aan. */
+function onleesbaarTekst(w,it){
+  w=String(w||'').trim(); const ld=it&&LD[it.ld]; const breuk=ld&&(ld.sub==='breuken'||ld.breukAntw||/\//.test(w));
+  const m=w.match(/^(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)$/);
+  if(m) return `Bedoel je <b>${m[1]} ${m[2]}/${m[3]}</b>? Zet dan een spatie tussen ${m[1]} en ${m[2]}/${m[3]}.`;
+  if(breuk) return 'Typ een breuk met de schuine streep (/), zoals teller/noemer. Bij een heel getal met een breuk zet je er een spatie tussen.';
+  return '';
 }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
+function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 // enkelvoud bij 1: "1 graad", "1 stuk", "er zit er al 1 in" (figuurkeuring 22-12)
 const enkelvoud = h => h.replace(/(^|[^\d.,])([−-]?1) graden\b/g,'$1$2 graad').replace(/(^|[^\d.,])1 stukken\b/g,(m,p)=>p+'1 stuk').replace(/zitten er al 1 in\b/g,'zit er al 1 in');
@@ -290,7 +301,7 @@ function nakijk(){
       const x=parseGetal($('#antw').value); gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
       goed=zelfde(x,it.antw,tol);
       if(goed&&it.eenheden&&$('#eenh').value!==it.eenheid){ goed=false; fb=`Het getal klopt, maar de eenheid niet. Het moet <b>${esc(it.eenheid)}</b> zijn.`; mis='eenheid' }
-      if(!goed&&!fb&&isNaN(x)) fb='Vul een getal in. Je mag een komma of een punt gebruiken.';
+      if(!goed&&!fb&&isNaN(x)) fb=onleesbaarTekst($('#antw').value,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.';
       if(!goed&&!fb&&ld.fouten){ const m=ld.fouten(it.v).find(f=>zelfde(x,f[0],tol)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&ld.afronding&&zelfde(rondaf(x,0),rondaf(it.antw,0),.5)) fb='Je zit er dichtbij. Let op het afronden.';
       break; }

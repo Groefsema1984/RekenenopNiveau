@@ -341,7 +341,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '9897cd22c7';
+const BOUW = 'af5741f483';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1066,10 +1066,21 @@ function invoerVak(id,e,extra='',neg=false,breukIn=false){
   // negatieve getallen: het cijfertoetsenbord van de iPad heeft geen minteken, dus een eigen knop (blinde controle 16, 14-12)
   const min=neg?`<button type="button" class="minknop" onclick="minTik('${id}')" aria-label="Minteken ervoor of weg" title="Plus of min">+/−</button>`:''; // +/−: een wisselknop, geen vast minteken (checkronde 17-12)
   // breuk als antwoord: het iPad-toetsenbord heeft geen breukstreep
-  const br=breukIn?`<button type="button" class="minknop breukknop" onclick="tekenTik('${id}','/')" aria-label="Breukstreep">/</button>`:'';
-  return `<div class="reken">${min}${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}${br}</div>`;
+  const br=breukIn?`<button type="button" class="minknop breukknop" onclick="tekenTik('${id}','/')" aria-label="Breukstreep">/</button><button type="button" class="minknop spatieknop" onclick="spatieTik('${id}')" aria-label="Spatie">spatie</button>`:''; // telefoon-cijferbord heeft geen spatie (gemengd getal 1 1/2)
+  // hoe typ je een breuk of gemengd getal? (melding Sander 25-12: "1/1/2" werd fout gerekend)
+  const tip=breukIn?'<p class="invoertip">Typ een breuk met de schuine streep (/). Bij een heel getal met een breuk zet je er een spatie tussen.</p>':'';
+  return `<div class="reken">${min}${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}${br}</div>${tip}`;
+}
+/* Onleesbare invoer (geen getal): uitleg hoe het wel moet. indienen() keurt zo'n antwoord niet, de leerling past het aan. */
+function onleesbaarTekst(w,it){
+  w=String(w||'').trim(); const ld=it&&LD[it.ld]; const breuk=ld&&(ld.sub==='breuken'||ld.breukAntw||/\//.test(w));
+  const m=w.match(/^(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)$/);
+  if(m) return `Bedoel je <b>${m[1]} ${m[2]}/${m[3]}</b>? Zet dan een spatie tussen ${m[1]} en ${m[2]}/${m[3]}.`;
+  if(breuk) return 'Typ een breuk met de schuine streep (/), zoals teller/noemer. Bij een heel getal met een breuk zet je er een spatie tussen.';
+  return '';
 }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
+function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 // enkelvoud bij 1: "1 graad", "1 stuk", "er zit er al 1 in" (figuurkeuring 22-12)
 const enkelvoud = h => h.replace(/(^|[^\d.,])([−-]?1) graden\b/g,'$1$2 graad').replace(/(^|[^\d.,])1 stukken\b/g,(m,p)=>p+'1 stuk').replace(/zitten er al 1 in\b/g,'zit er al 1 in');
@@ -1197,7 +1208,7 @@ function nakijk(){
       const x=parseGetal($('#antw').value); gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
       goed=zelfde(x,it.antw,tol);
       if(goed&&it.eenheden&&$('#eenh').value!==it.eenheid){ goed=false; fb=`Het getal klopt, maar de eenheid niet. Het moet <b>${esc(it.eenheid)}</b> zijn.`; mis='eenheid' }
-      if(!goed&&!fb&&isNaN(x)) fb='Vul een getal in. Je mag een komma of een punt gebruiken.';
+      if(!goed&&!fb&&isNaN(x)) fb=onleesbaarTekst($('#antw').value,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.';
       if(!goed&&!fb&&ld.fouten){ const m=ld.fouten(it.v).find(f=>zelfde(x,f[0],tol)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&ld.afronding&&zelfde(rondaf(x,0),rondaf(it.antw,0),.5)) fb='Je zit er dichtbij. Let op het afronden.';
       break; }
@@ -4236,7 +4247,7 @@ L({id:'G6.breukrekenen',niv:10,dom:'G',sub:'breuken',naam:'Breuken vermenigvuldi
   antw:v=>v.op==='×'?(v.t1*v.t2)/(v.n1*v.n2):(v.t1*v.n2)/(v.n1*v.t2),
   stappen:v=>v.op==='×'?[st(`Tellers: ${v.t1} × ${v.t2} = ${v.t1*v.t2}`,v.t1*v.t2),st(`Noemers: ${v.n1} × ${v.n2} = ${v.n1*v.n2}`,v.n1*v.n2),...(ggd(v.t1*v.t2,v.n1*v.n2)>1?[st(`${v.t1*v.t2}/${v.n1*v.n2} = ${fr((v.t1*v.t2)/(v.n1*v.n2))}`,(v.t1*v.t2)/(v.n1*v.n2))]:[st(`${v.t1}/${v.n1} × ${v.t2}/${v.n2} = ${fr((v.t1*v.t2)/(v.n1*v.n2))}`,(v.t1*v.t2)/(v.n1*v.n2))])]:[st(`Omgekeerde van ${v.t2}/${v.n2} is ${v.n2}/${v.t2}`),...(ggd(v.t1*v.n2,v.n1*v.t2)>1?[st(`${v.t1}/${v.n1} × ${v.n2}/${v.t2} = ${v.t1*v.n2}/${v.n1*v.t2}`),st(`${v.t1*v.n2}/${v.n1*v.t2} = ${fr((v.t1*v.n2)/(v.n1*v.t2))}`,(v.t1*v.n2)/(v.n1*v.t2))]:[st(`${v.t1}/${v.n1} × ${v.n2}/${v.t2} = ${v.t1*v.n2}/${v.n1*v.t2}`,(v.t1*v.n2)/(v.n1*v.t2))])],
   fouten:v=>v.op==='×'?[[(v.t1+v.t2)/(v.n1+v.n2),'Bij vermenigvuldigen tel je tellers en noemers niet op.'],[(v.t1*v.t2)/v.n1,'Vermenigvuldig ook de noemers.'],[(v.t1*v.n2)/(v.n1*v.t2),'Je deelde. Hier moet je vermenigvuldigen.']]:[[(v.t1*v.t2)/(v.n1*v.n2),'Je vermenigvuldigde. Delen = vermenigvuldigen met het omgekeerde.'],[(v.n1*v.t2)/(v.t1*v.n2),'Je draaide de verkeerde breuk om. Alleen de tweede breuk draai je om.']],
-  anders:v=>v.op==='×'?`"${fr(v.t1/v.n1)} × ${fr(v.t2/v.n2)}" betekent ${fr(v.t1/v.n1)} deel van ${fr(v.t2/v.n2)}. Neem eerst ${fr(v.t2/v.n2)} van een pizza en daarvan weer ${fr(v.t1/v.n1)}: dat stuk is kleiner dan allebei.`:`"${fr(v.t1/v.n1)} : ${fr(v.t2/v.n2)}" betekent: hoe vaak past ${fr(v.t2/v.n2)} in ${fr(v.t1/v.n1)}? Maak eerst dezelfde noemer, dan kun je de tellers delen.`
+  anders:v=>v.op==='×'?`"${fr(v.t1/v.n1)} × ${fr(v.t2/v.n2)}" betekent ${fr(v.t1/v.n1)} deel van ${fr(v.t2/v.n2)}. Neem eerst ${fr(v.t2/v.n2)} van een pizza en daarvan weer ${fr(v.t1/v.n1)}: dat stuk is kleiner dan allebei.`:`"${fr(v.t1/v.n1)} : ${fr(v.t2/v.n2)}" betekent: hoe vaak past ${fr(v.t2/v.n2)} in ${fr(v.t1/v.n1)}? Delen door een breuk is keer het omgekeerde. Draai ${fr(v.t2/v.n2)} om en vermenigvuldig.`
 });
 L({id:'G6.wortelschatten',niv:10,dom:'G',sub:'negatief',naam:'Wortel uitrekenen in een context',rm:true,dec:1,verwar:['G5.wortel'],
   uitleg:'Bij een vierkant is zijde × zijde = oppervlakte. Ken je de oppervlakte, dan is de zijde de wortel: √oppervlakte. Schat eerst tussen welke hele getallen het ligt.',
@@ -7201,6 +7212,8 @@ function indienen(zeker){
   if(!heeftAntwoord()){ melding('Vul eerst je antwoord in.'); return }
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // 2.125: duizendtal of komma bedoeld?
     if(!Q.puntGevraagd&&/^-?\d{1,3}\.\d{3}$/.test(w)&&typeof it.antw==='number'&&!Number.isInteger(it.antw)){ Q.puntGevraagd=true; melding(`Bedoel je <b>${esc(w.replace('.',''))}</b> of <b>${esc(w.replace('.',','))}</b>? Een kommagetal schrijf je met een komma. Pas je antwoord aan of druk nog een keer.`,6000); a.focus(); return } }
+  { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // geen getal (bv. "1/1/2"): niet fout rekenen, eerst laten verbeteren (melding Sander 25-12)
+    if(a&&!a.disabled&&w!==''&&isNaN(parseGetal(w))&&['open','faded2','sab'].includes(it.vorm)){ melding(onleesbaarTekst(w,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.',6000); a.focus(); return } }
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
@@ -8199,7 +8212,7 @@ function schatNaRender(){ if(Q&&Q.schat&&!Q.schat.klaar&&$('#schat')){ const a=$
 // controle achteraf: zit het antwoord er een factor 5 of meer naast?
 function ordegrootteTip(it,res){
   if(it.vorm!=='open'&&it.vorm!=='faded2') return '';
-  const juist=it.vorm==='open'?it.antw:it.stappen[it.leeg][1]; const x=parseGetal(String(res.gegeven).split(' ')[0]);
+  const juist=it.vorm==='open'?it.antw:it.stappen[it.leeg][1]; const x=parseGetal(String(res.gegeven)); // ook gemengd getal (2 1/2) en eenheid erachter
   if(!isFinite(x)||!x||!juist) return ''; const f=x/juist; if(f<5&&f>0.2) return '';
   const k=f>=5?Math.round(f):Math.round(1/f);
   return `<p class="schattip">🔎 <b>Controleer met een schatting:</b> jouw antwoord is ongeveer ${nl(k>=100?eenCijfer(k):k)} keer zo ${f>=5?'groot':'klein'} als het goede antwoord. Kan dat kloppen? Rond de getallen in de vraag af en reken het globaal na.</p>`;
