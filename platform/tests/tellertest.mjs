@@ -25,40 +25,52 @@ const ouder = async (token, body) => {
 { const m = await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', sj: 'V4.x|mc', ld: 'V4.x', niv: 4, reden: 'antwoord', vraag: '<b>7 x 8</b> =', opties: '54 | 56', naam: 'Piet', ip: '1.2.3.4' });
   ok(m.ok, 'melding: anoniem opgeslagen');
   const rij = (await q('select * from prive.meldingen'))[0];
-  ok(rij && Object.keys(rij).sort().join() === 'app,bij,gegeven,id,ld,niv,opties,reden,sj,tijd,vc,vraag' && rij.gegeven === null && rij.vraag === '7 x 8 =', 'melding: alleen vraag, reden en tijd; geen naam, IP of account; html eruit');
+  ok(rij && Object.keys(rij).sort().join() === 'app,gegeven,id,ld,niv,opties,reden,sj,tijd,vc,vraag' && rij.gegeven === null && rij.vraag === '7 x 8 =', 'melding: alleen vraag, reden en tijd; geen naam, IP of account; html eruit');
   ok((await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', reden: 'iets anders' })).http === 400 && (await tel({ actie: 'melding', app: 'rekenen', vc: 'x', reden: 'taal' })).http === 400, 'melding: alleen vaste redenen en een geldige vraagcode');
   ok((await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', reden: 'taal' }, null)).http === 403, 'melding: alleen vanaf de eigen sites');
   const { meldSql } = await import('../supabase/functions/_shared/kwaliteit.js');
   const ms = await q(meldSql("'rekenen'"));
   ok(ms.length === 1 && ms[0].n === 1 && ms[0].anoniem === 1 && ms[0].kinderen === 0 && ms[0].r_antwoord === 1, 'melding: telt mee in het maandrapport, maar zet de vraag niet vanzelf uit');
   ok((await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:2V1-b-A1(30)', reden: 'werkt' })).ok && (await q("select vc from prive.meldingen where app = 'verkeer'"))[0].vc === 'vk:2v1-b-a1_30_', 'melding: vraagcode van Verkeer (hoofdletters, haakjes) netjes opgeslagen');
-  // getypt antwoord bij "meer goede antwoorden" (Sander 25-12-2026): kort, gefilterd, nooit een naam of contactgegeven
+  // getypt antwoord bij "meer goede antwoorden" (Sander 25-12-2026; keuring 16 + privacy 19): witte lijst, nooit een naam
+  // of contactgegeven. De invoerset van 16 (tools/meldwoorden/invoer-16.tsv) letterlijk: 0 keer "weg" bewaard.
   const { meldGegeven } = await import('../supabase/functions/_shared/regels.js');
+  const { meldLijst } = await import('../supabase/functions/_shared/meldlijst.js');
+  const fs = await import('node:fs'), W = await meldLijst();
+  const invoer = fs.readFileSync(new URL('../../tools/meldwoorden/invoer-16.tsv', import.meta.url), 'utf8').split('\n').filter(r => r && r[0] !== '#')
+    .map(r => [r.slice(0, r.lastIndexOf('\t')), r.slice(r.lastIndexOf('\t') + 1)]);
+  const mis = invoer.filter(([g, v]) => (meldGegeven(g, '', '', W, false) !== null) !== (v === 'door'));
+  ok(invoer.length >= 100 && !mis.length, `meldGegeven: invoerset van 16 (${invoer.length} waarden; mis: ${mis.map(x => JSON.stringify(x[0])).join(', ') || 'geen'})`);
   const vr = 'Wat moet er voor en achter op je fiets aan?';
-  for (const [g, moet, t] of [['lampjes aan', 'lampjes aan', 'gewoon antwoord'], ['Lauren', null, 'naam'], ['ik heet Lauren', null, '"ik heet Lauren"'], ['ik heet lauren', null, '"ik heet lauren" (kleine letter)'],
-    ['lauren@gmail.com', null, 'e-mailadres'], ['0612345678', null, 'telefoonnummer'], ['06-12 34 56 78', null, 'telefoonnummer met streepjes'], ['www.lampje.nl', null, 'website'],
-    ['mijn naam is piet', null, '"mijn naam is"'], ['een heel lang antwoord van meer dan dertig tekens', null, 'langer dan 30 tekens'], ['Fiets lampjes', 'Fiets lampjes', 'hoofdletter op een woord uit de vraag mag'],
-    ['Lampje', null, 'hoofdletter op een woord buiten de vraag: weg (kan een naam zijn)']])
-    ok(meldGegeven(g, vr, '') === moet, 'meldGegeven: ' + t);
-  await q('delete from prive.meldingen');
-  for (const [g, t] of [['Lauren', 'naam'], ['ik heet Lauren', 'ik heet Lauren'], ['lauren@gmail.com', 'e-mail'], ['0612345678', 'telefoon'], ['06 12 34 56 78', 'telefoon']]) {
-    await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: g }); }
-  ok((await q('select gegeven from prive.meldingen where gegeven is not null')).length === 0, 'server: naam, e-mail en telefoon worden nooit opgeslagen');
+  ok(meldGegeven('Emma', 'Emma koopt 3 appels. Hoeveel?', '', W, false) === 'emma' && meldGegeven('emma', vr, '', W, false) === null, 'meldGegeven: een naam mag alleen als hij in de vraag staat');
+  ok(meldGegeven('sneaky', '', '', W, true) === 'sneaky' && meldGegeven('sneaky', '', '', W, false) === null, 'meldGegeven: Engelse woorden alleen bij Engels');
+  await q('delete from prive.meldingen'); await q('delete from prive.pogingen');
+  for (const [g] of invoer) { await q('delete from prive.pogingen'); await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: g }); }
+  const bewaard = (await q('select gegeven from prive.meldingen where gegeven is not null')).map(r => r.gegeven);
+  const wegBewaard = invoer.filter(([g, v]) => v === 'weg').filter(([g]) => bewaard.includes(g.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim()));
+  ok(bewaard.length > 0 && !wegBewaard.length && bewaard.every(x => /^[a-zà-öø-ÿ' -]{2,30}$/.test(x)), `server: van de invoerset wordt geen enkel "weg" bewaard (${bewaard.length} bewaard, alles kleine letters)`);
+  ok((await q("select count(*)::int as n from prive.pogingen where sleutel like '%10.0.0.7%'"))[0].n === 0 && (await q("select count(*)::int as n from prive.pogingen where sleutel like 'melding:%'"))[0].n > 0, 'rem: geen IP-adres in prive.pogingen, alleen een dagcode');
+  ok((await q("select count(*)::int as n from prive.meldingen where gegeven is not null and to_char(tijd, 'HH24:MI:SS.US') <> '00:00:00.000000'"))[0].n === 0 && (await q("select count(*)::int as n from prive.meldingen where gegeven is null and reden = 'meer'"))[0].n > 0, 'rij met getypt antwoord: alleen de datum, geen tijdstip');
+  await q('delete from prive.meldingen'); await q('delete from prive.pogingen');
   await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'taal', vraag: vr, gegeven: 'lampje' });
   ok((await q("select gegeven from prive.meldingen where reden = 'taal'"))[0].gegeven === null, 'server: getypt antwoord alleen bij "meer goede antwoorden"');
-  await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: '  lampjes   aan ' });
-  ok((await q("select gegeven from prive.meldingen where gegeven is not null"))[0].gegeven === 'lampjes aan', 'server: kort antwoord bewaard (spaties netjes)');
-  let dbFout = ''; try { await q("insert into prive.meldingen (app, vc, reden, gegeven) values ('verkeer','vk:z2','meer','0612345678')") } catch (e) { dbFout = e.message }
-  ok(/check/i.test(dbFout), 'database weigert zelf een getypt antwoord met cijfers');
-  await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: 'lampjes', bij: 1 });
-  await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: 'Lauren', bij: 1 });
+  await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: '  Lampjes   aan ' });
+  ok((await q("select gegeven from prive.meldingen where gegeven is not null"))[0].gegeven === 'lampjes aan', 'server: kort antwoord in kleine letters bewaard (spaties netjes)');
+  for (const g of ['0612345678', 'Lampje', 'a', 'lauren@x', '０６', 'lamp\u200bje']) {
+    let dbFout = ''; try { await q("insert into prive.meldingen (app, vc, reden, gegeven) values ('verkeer','vk:z2','meer',$1)", [g]) } catch (e) { dbFout = e.message }
+    ok(/check/i.test(dbFout), 'database weigert zelf ' + JSON.stringify(g)); }
   const mv = (await q(meldSql("'verkeer'"))).find(x => x.vc === 'vk:z2');
-  ok(mv && mv.n === 7 && mv.r_meer === 6 && /lampjes aan/.test(mv.gegeven) && /lampjes( |$)/.test(mv.gegeven) && !/Lauren/.test(mv.gegeven), 'maandrapport: getypte antwoorden erbij; een aanvulling bij een gekoppelde melding telt niet dubbel (' + (mv && mv.n) + ')');
-  ok((await q('select count(*)::int as n from prive.meldingen where bij'))[0].n === 1, 'aanvulling zonder bruikbaar antwoord wordt niet bewaard');
-  const bt = (await q("select to_char(tijd, 'HH24:MI:SS.US') as t, (select count(*)::int from prive.meldingen where not bij and to_char(tijd, 'HH24:MI:SS.US') = '00:00:00.000000') as nul from prive.meldingen where bij"))[0];
-  ok(bt && bt.t === '00:00:00.000000', 'aanvulling: tijd afgerond op de dag (niet via het tijdstip aan het meldevent te koppelen)');
+  ok(mv && mv.n === 2 && mv.r_meer === 1 && !('gegeven' in mv), 'maandrapport (openbaar): telt de melding, maar zonder getypt antwoord');
+  const { maakRapport } = await import('../kwaliteit/maandrapport.mjs');
+  ok(!/lampjes aan/.test(JSON.stringify(maakRapport({ verkeer: { meldingen: [Object.assign({ gegeven: 'lampjes aan' }, mv)] } }, '2026-12'))), 'maandrapport: nooit een getypt antwoord, ook niet als het er per ongeluk bij zou staan');
+  { const B = '00000000-0000-4000-8000-0000000000b1';
+    await q('insert into auth.users(id) values ($1) on conflict do nothing', [B]).catch(() => {});
+    await q('insert into public.beheerders(user_id) values ($1) on conflict do nothing', [B]);
+    tokens.mb1 = { id: B, aal: 'aal1' }; tokens.mb2 = { id: B, aal: 'aal2' };
+    const zonder = await ouder('mb1', { actie: 'beheer_meld_getypt' }), met = await ouder('mb2', { actie: 'beheer_meld_getypt' });
+    ok(zonder.http === 403 && met.rijen && met.rijen.length === 1 && met.rijen[0].getypt.includes('lampjes aan'), 'beheer: getypte antwoorden alleen met tweestapsverificatie (' + zonder.http + ')'); }
   await q("update prive.meldingen set tijd = now() - interval '91 days' where gegeven = 'lampjes aan'"); await q('select prive.opruimen()');
-  ok((await q("select count(*)::int as n from prive.meldingen where gegeven = 'lampjes aan'"))[0].n === 0 && (await q("select count(*)::int as n from prive.meldingen where reden = 'meer' and not bij"))[0].n >= 1, 'na 90 dagen: getypt antwoord gewist, de melding zelf blijft');
+  ok((await q("select count(*)::int as n from prive.meldingen where gegeven = 'lampjes aan'"))[0].n === 0 && (await q("select count(*)::int as n from prive.meldingen where reden = 'meer'"))[0].n === 1, 'na 90 dagen: getypt antwoord gewist, de melding zelf blijft');
   let vol = 0; for (let i = 0; i < 31; i++) if ((await tel({ actie: 'melding', app: 'taal', vc: 'vq:x' + i, reden: 'taal' })).http === 429) vol++;
   ok(vol >= 1, 'melding: rem per netwerk'); }
 

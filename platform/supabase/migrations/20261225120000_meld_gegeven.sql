@@ -1,11 +1,11 @@
 -- Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026: "kort en gefilterd";
--- keuring 16 en privacy 19). Alleen in prive.meldingen, zonder koppeling: geen account, kind, IP of browser.
--- De app en de server (meldGegeven in _shared/regels.js) laten het weg bij een cijfer, @, url of een woord met een
--- hoofdletter dat niet in de vraag of de opties staat; hier staat de harde grens erbij. Na 90 dagen wordt het gewist.
--- bij = aanvulling op een melding die al met een gekoppeld account binnenkwam (telt niet dubbel in het maandrapport).
+-- keuring 16 MG-01 t/m MG-14 en privacy 19). Alleen in prive.meldingen, zonder koppeling: geen account, kind, IP of browser,
+-- en alleen de datum (geen tijdstip) bij een rij met een getypt antwoord. De app en de server (meldGegeven in
+-- _shared/regels.js) laten alleen woorden van de witte lijst door; hier staat de harde grens erbij: alleen kleine letters
+-- (a-z en letters met accent), spatie, ' en -, 2 tot 30 tekens. Nooit in het openbare maandrapport, alleen in beheer
+-- (tweestapsverificatie). Na 90 dagen wordt het gewist.
 alter table prive.meldingen add column if not exists gegeven text
-  check (gegeven is null or (char_length(gegeven) between 1 and 30 and gegeven !~ '[0-9@]' and gegeven !~* '(https?:|www\.)'));
-alter table prive.meldingen add column if not exists bij boolean not null default false;
+  check (gegeven is null or gegeven ~ '^[a-zà-öø-ÿ'' -]{2,30}$');
 
 create or replace function prive.opruimen() returns void
 language sql security definer set search_path = '' as $$
@@ -19,6 +19,5 @@ language sql security definer set search_path = '' as $$
   select prive.namen_wissen();
   delete from prive.examencodes where verloopt < now() - interval '1 day';
   update prive.meldingen set gegeven = null where gegeven is not null and tijd < now() - interval '90 days';
-  delete from prive.meldingen where bij and tijd < now() - interval '90 days';
 $$;
 revoke all on function prive.opruimen() from anon, authenticated, public;

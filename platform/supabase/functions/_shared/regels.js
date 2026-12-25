@@ -344,18 +344,36 @@ export function schoonStaat(s) {
 //   of ≤ 3 (8+). Zonder 'juist' gaat een woord nooit door (een losse naam valt zo weg); een woord van de stoplijst nooit.
 // Al het andere wordt "[eigen antwoord, N tekens]". Een zin gaat er nooit door. De server (regels.js) en de database
 // (prive.gegeven_veilig) doen precies hetzelfde. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
-// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026, keuring 16 + 19). Alleen kort en
-// gefilterd, en alleen in prive.meldingen (zonder koppeling). Weg (null) bij: langer dan 30 tekens, een cijfer, @, een url
-// of schuine streep, een woord als heet/naam/woon/adres/mail/telefoon, of een woord met een hoofdletter dat niet in de
-// vraag of de opties staat (dan is het waarschijnlijk een naam). Letterlijk dezelfde regel als meldGegeven in de app.
-export const MELD_GEGEVEN_MAX = 30;
-export function meldGegeven(g, vraag, opties) {
-  const s = String(g == null ? '' : g).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!s || s.length > MELD_GEGEVEN_MAX) return null;
-  if (/[0-9@\/\\]/.test(s) || /https?:|www\.|\.(nl|com|be|org|net|eu|io)\b/i.test(s)) return null;
-  if (/(^|[^\p{L}])(heet|heten|naam|woon|woont|adres|mail|email|telefoon|mobiel)([^\p{L}]|$)/iu.test(s)) return null;
-  const bekend = new Set(String((vraag == null ? '' : vraag) + ' ' + (opties == null ? '' : opties)).replace(/<[^>]+>/g, ' ').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
-  for (const w of s.split(/[^\p{L}]+/u).filter(Boolean)) if (/\p{Lu}/u.test(w) && !bekend.has(w.toLowerCase())) return null;
+// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 MG-01 t/m MG-14 en
+// privacy 19): een WITTE LIJST. Mee gaat alleen een antwoord van hooguit 3 woorden met alleen letters (na NFKC), waarvan
+// elk woord in kleine letters in de woordenlijst staat (OpenTaal, alleen de kleine-letterwoorden; bij Engels ook de
+// Engelse lijst) of in de vraag of de opties. Een woord van de blokkeerlijst (voornamen, woonplaatsen, straatnamen,
+// contact, social, school, familie, 'ik', 'mijn') of een telwoord mag alleen als het in de vraag of de opties staat.
+// Al het andere wordt null. De lijst: tools/meldwoorden/meldwoorden.txt (app: /meldwoorden.txt). Opgeslagen in kleine
+// letters. Letterlijk dezelfde regel in de app (src/kwaliteit.js) en op de server (_shared/regels.js).
+export const MELD_GEGEVEN_MAX=30;
+export const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)$|(een|twee|drie|vier|vijf|zes|zeven|acht|negen)[eë]n(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$|honderd|duizend|miljoen|miljard|hundred|thousand|million/;
+export function meldLijstUitTekst(t){
+  const w={blok:new Set(),nl:new Set(),en:new Set()};let deel=null;
+  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#nl'||r==='#en'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
+  return w;
+}
+export function meldGegeven(g,vraag,opties,w,engels){
+  if(typeof g!=='string'||!w||!w.nl||!w.nl.size) return null;
+  const n=g.normalize('NFKC');
+  if(/[\p{C}\p{N}<>&@]/u.test(n)) return null;
+  const s=n.toLowerCase().replace(/\s+/g,' ').trim();
+  if(s.length<2||s.length>MELD_GEGEVEN_MAX||!/^[a-zà-öø-ÿ' -]+$/.test(s)) return null;
+  const woorden=s.split(' ');
+  if(woorden.length>3) return null;
+  const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).normalize('NFKC').toLowerCase().split(/[^a-zà-öø-ÿ'-]+/));
+  for(const x of woorden){
+    const k=x.replace(/^['-]+|['-]+$/g,'');
+    if(k.length<2) return null;
+    if(bekend.has(k)) continue;
+    if(w.blok.has(k)||MELD_TEL.test(k)) return null;
+    if(!w.nl.has(k)&&!(engels&&w.en.has(k))) return null;
+  }
   return s;
 }
 export const GEGEVEN_MAX = 40;

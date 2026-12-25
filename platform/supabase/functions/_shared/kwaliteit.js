@@ -41,22 +41,21 @@ export const statsSql = p => `
 // zetten een vraag automatisch uit (kinderen); anonieme meldingen tellen mee in n en anoniem, voor de maandcontrole.
 export const meldSql = p => `
   select vc, max(sj) as sj, max(ld) as ld, max(niv) as niv, max(vraag) as vraag, max(opties) as opties, max(juist) as juist,
-    count(distinct kind_id)::int as kinderen, count(*) filter (where not bij)::int as n, count(*) filter (where kind_id is null and not bij)::int as anoniem,
-    count(*) filter (where reden = 'antwoord' and not bij)::int as r_antwoord,
-    count(*) filter (where reden = 'meer' and not bij)::int as r_meer,
-    count(*) filter (where reden = 'onduidelijk' and not bij)::int as r_onduidelijk,
-    count(*) filter (where reden = 'taal' and not bij)::int as r_taal,
-    count(*) filter (where reden = 'werkt' and not bij)::int as r_werkt,
-    count(*) filter (where reden in ('teken', 'uitleg', 'anders') and not bij)::int as r_anders,
-    left(string_agg(distinct gegeven, ' | ') filter (where gegeven is not null), 300) as gegeven,
+    count(distinct kind_id)::int as kinderen, count(*)::int as n, count(*) filter (where kind_id is null)::int as anoniem,
+    count(*) filter (where reden = 'antwoord')::int as r_antwoord,
+    count(*) filter (where reden = 'meer')::int as r_meer,
+    count(*) filter (where reden = 'onduidelijk')::int as r_onduidelijk,
+    count(*) filter (where reden = 'taal')::int as r_taal,
+    count(*) filter (where reden = 'werkt')::int as r_werkt,
+    count(*) filter (where reden in ('teken', 'uitleg', 'anders'))::int as r_anders,
     min(tijd) as eerste, max(tijd) as laatste
   from (
     select data->>'vc' as vc, data->>'sj' as sj, data->>'ld' as ld, data->>'niv' as niv, data->>'vraag' as vraag,
-      data->>'opties' as opties, data->>'juist' as juist, data->>'reden' as reden, kind_id, tijd, null::text as gegeven, false as bij
+      data->>'opties' as opties, data->>'juist' as juist, data->>'reden' as reden, kind_id, tijd
     from public.leer_events
     where app = ${p} and data->>'t' = 'melding' and data->>'vc' ~ '^[a-z]{2}:[0-9a-z._:-]{1,40}$' and tijd > now() - interval '${ITEM.DAGEN} days'
     union all
-    select vc, sj, ld, niv, vraag, opties, null, reden, null::uuid, tijd, gegeven, bij
+    select vc, sj, ld, niv, vraag, opties, null, reden, null::uuid, tijd
     from prive.meldingen
     where app = ${p} and tijd > now() - interval '${ITEM.DAGEN} days'
   ) m

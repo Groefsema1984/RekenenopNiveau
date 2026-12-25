@@ -19,6 +19,7 @@ import {
 import { weekCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
 import { statsSql, meldSql, vraagSql, sjabloonLijst } from './kwaliteit.js';
+import { meldLijst } from './meldlijst.js';
 
 // ---------------------------------------------------------------------------
 // HTTP-hulp
@@ -180,6 +181,7 @@ export function ouderHandler(deps) {
       case 'beheer_maandcode':    return beheerMaandcode(deps, wie, d);
       case 'beheer_maandcodes':   return beheerMaandcodes(deps, wie);
       case 'beheer_statistiek':   return beheerStatistiek(deps, wie, d);
+      case 'beheer_meld_getypt':  return beheerMeldGetypt(deps, wie);
       case 'beheer_pabo_acties':  return beheerPaboActies(deps, wie);
       case 'beheer_pabo_tellingen': return beheerPaboTellingen(deps, wie);
       case 'beheer_pabo_actie':   return beheerPaboActie(deps, wie, d);
@@ -1906,17 +1908,17 @@ async function meldingAnoniem(deps, req, d) {
   const q = deps.db.q;
   const app = String(d.app || ''), vc = String(d.vc || '').toLowerCase().replace(/[^0-9a-z._:-]/g, '_').slice(0, 43), reden = String(d.reden || '');
   if (!/^[a-z-]{3,20}$/.test(app) || !/^[a-z]{2}:[0-9a-z._:-]{1,40}$/.test(vc) || !MELDING.REDENEN.includes(reden)) throw new Fout('Ongeldige melding');
-  await rem(q, 'melding:' + ip(req), MELDING.PER_ADRES, 60);
+  // rem zonder IP-adres: per dag een andere, onleesbare code van het netwerk (keuring 16 MG-08, privacy 19)
+  await rem(q, await dagRem(deps, req, 'melding'), MELDING.PER_ADRES, 60);
   await rem(q, 'melding:alle', MELDING.ALLE, 60);
-  // getypt antwoord (25-12-2026): alleen bij "meer goede antwoorden", kort en gefilterd (meldGegeven), zonder koppeling
+  // getypt antwoord (25-12-2026): alleen bij "meer goede antwoorden", door de witte lijst (meldGegeven), zonder koppeling.
+  // Een rij met een getypt antwoord krijgt alleen de datum (geen tijdstip), zodat hij niet via de tijd aan iets anders
+  // te koppelen is (privacy 19).
   const vraag = kortTekst(d.vraag, 400), opties = kortTekst(d.opties, 400);
-  const gegeven = reden === 'meer' ? meldGegeven(d.gegeven, vraag, opties) : null, bij = d.bij === 1 || d.bij === true;
-  if (bij && !gegeven) return {};   // een aanvulling zonder bruikbaar antwoord heeft geen nut (de melding zelf kwam al binnen)
-  // bij = aanvulling op een gekoppelde melding: tijd afgerond op de dag, zodat de rij niet via vc + tijdstip aan het
-  // meldevent van het account te koppelen is (privacy 19, 25-12-2026)
-  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, bij, tijd)
-    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, case when $10 then date_trunc('day', now()) else now() end)`,
-    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven, bij]);
+  const gegeven = reden === 'meer' && typeof d.gegeven === 'string' ? meldGegeven(d.gegeven, vraag, opties, await meldLijst(), app === 'engels') : null;
+  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, tijd)
+    values ($1,$2,$3,$4,$5,$6,$7,$8,$9, case when $9::text is null then now() else date_trunc('day', now()) end)`,
+    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven]);
   if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) {
     await q(`delete from prive.meldingen where tijd < now() - ($1::int * interval '1 day')`, [MELDING.DAGEN_BEWAREN]);
     await q(`update prive.meldingen set gegeven = null where gegeven is not null and tijd < now() - interval '90 days'`);
@@ -1932,7 +1934,7 @@ export const PABO_TEL = { TOETSEN: ['rwt', 'ak', 'gs', 'nt'], PER_KEER: 40, PER_
   MIN_SLAAGKANS: 200, MIN_VENSTER: 20, MIN_BEHEER_BAND: 10 };
 const paboVraag = v => typeof v === 'string' && /^[0-9A-D](\.[0-9]{1,2}){1,2}:[a-z0-9]{1,12}$/.test(v) ? v : null;
 // rem-sleutel zonder IP-adres: per dag een andere, onleesbare code van het netwerk
-async function paboRem(deps, req, soort) {
+async function dagRem(deps, req, soort) {
   return soort + ':' + (await hmac(deps.cfg.emailSleutel, 'pabo-rem:' + deps.nu().toISOString().slice(0, 10) + ':' + ip(req))).slice(0, 24);
 }
 async function paboTel(deps, req, d) {
@@ -1944,7 +1946,7 @@ async function paboTel(deps, req, d) {
     if (!v || (x[1] !== 0 && x[1] !== 1)) throw new Fout('Ongeldige aanvraag');
     const t = per.get(v) || [0, 0]; t[x[1] ? 0 : 1]++; per.set(v, t);
   }
-  await rem(q, await paboRem(deps, req, 'pabotel'), PABO_TEL.PER_ADRES, 60);
+  await rem(q, await dagRem(deps, req, 'pabotel'), PABO_TEL.PER_ADRES, 60);
   await rem(q, 'pabotel:alle', PABO_TEL.ALLE, 60);
   const vr = [...per.keys()], g = vr.map(v => per.get(v)[0]), f = vr.map(v => per.get(v)[1]);
   await q(`insert into prive.pabo_vraagtellingen(toets, vraag, goed, fout)
@@ -1956,7 +1958,7 @@ async function paboTel(deps, req, d) {
 async function paboIjk(deps, req, d) {
   const q = deps.db.q, toets = String(d.t || ''), band = Number(d.band), uitslag = d.uitslag;
   if (!PABO_TEL.TOETSEN.includes(toets) || !Number.isInteger(band) || band < 0 || band > 100 || band % 5 || !['geslaagd', 'niet'].includes(uitslag)) throw new Fout('Ongeldige aanvraag');
-  await rem(q, await paboRem(deps, req, 'paboijk'), PABO_TEL.IJK_PER_ADRES, 60 * 24);
+  await rem(q, await dagRem(deps, req, 'paboijk'), PABO_TEL.IJK_PER_ADRES, 60 * 24);
   await rem(q, 'paboijk:alle', PABO_TEL.IJK_ALLE, 60 * 24);
   await q(`insert into prive.pabo_ijking(toets, band, uitslag, aantal) values ($1,$2,$3,1)
            on conflict (toets, band, uitslag) do update set aantal = least(prive.pabo_ijking.aantal + 1, $4), bijgewerkt = current_date`, [toets, band, uitslag, PABO_TEL.MAX]);
@@ -1967,7 +1969,7 @@ async function paboIjk(deps, req, d) {
 async function paboSlaagkans(deps, req, d) {
   const toets = String(d.t || '');
   if (!PABO_TEL.TOETSEN.includes(toets)) throw new Fout('Ongeldige aanvraag');
-  await rem(deps.db.q, await paboRem(deps, req, 'pabokans'), PABO_TEL.KANS_PER_ADRES, 60);   // keuring N6
+  await rem(deps.db.q, await dagRem(deps, req, 'pabokans'), PABO_TEL.KANS_PER_ADRES, 60);   // keuring N6
   const r = await deps.db.q(`select band::int as band, sum(case when uitslag = 'geslaagd' then aantal else 0 end)::int as geslaagd, sum(aantal)::int as n
                              from prive.pabo_ijking where toets = $1 group by band order by band`, [toets]);
   const n = r.reduce((s, x) => s + x.n, 0);
@@ -2009,7 +2011,7 @@ const paboDocentHash = (deps, c) => hmac(deps.cfg.emailSleutel, 'pabo-docent:' +
 const paboStudentHash = (deps, st) => hmac(deps.cfg.emailSleutel, 'pabo-student:' + st);
 // Alleen foute codes tellen in de rem per netwerk, zodat een hele klas achter één wifi wel kan meedoen (keuring G4).
 async function paboGroepVan(deps, req, code, ookUit) {
-  const q = deps.db.q, sleutel = await paboRem(deps, req, 'pabogroepfout');
+  const q = deps.db.q, sleutel = await dagRem(deps, req, 'pabogroepfout');
   await remVol(q, sleutel, PABO_GROEP.FOUT_PER_ADRES, 60);
   const g = normaliseerKoppelcode(code).length === 8
     ? (await q(`select id, opleiding, groep, actief from prive.pabo_groepen where groep_hash = $1${ookUit ? '' : ' and actief'}`, [await paboGroepHash(deps, code)]))[0] : null;
@@ -2030,7 +2032,7 @@ async function paboGroepstand(deps, req, d) {
   for (const [t, x] of rijen) {
     if (!Object.prototype.hasOwnProperty.call(PABO_GROEP.TOETSEN, t) || !x || x.i !== true || Object.keys(x).length !== 1) throw new Fout('Ongeldige aanvraag');
   }
-  await rem(q, await paboRem(deps, req, 'pabostand'), PABO_GROEP.STAND_PER_ADRES, 60);
+  await rem(q, await dagRem(deps, req, 'pabostand'), PABO_GROEP.STAND_PER_ADRES, 60);
   const g = await paboGroepVan(deps, req, d.code);
   await rem(q, 'pabostand:groep' + g.id, PABO_GROEP.STAND_PER_GROEP, 60);
   await rem(q, 'pabostand:alle', PABO_GROEP.STAND_ALLE, 60);
@@ -2052,7 +2054,7 @@ async function paboGroepstand(deps, req, d) {
 async function paboGroepWeg(deps, req, d) {
   const q = deps.db.q, st = String(d.st || '');
   if (!/^[A-Za-z0-9_-]{20,40}$/.test(st)) throw new Fout('Ongeldige aanvraag');
-  await rem(q, await paboRem(deps, req, 'pabostand'), PABO_GROEP.STAND_PER_ADRES, 60);
+  await rem(q, await dagRem(deps, req, 'pabostand'), PABO_GROEP.STAND_PER_ADRES, 60);
   const g = await paboGroepVan(deps, req, d.code, true);
   await q('delete from prive.pabo_groepstand where groep_id = $1 and student = $2', [g.id, await paboStudentHash(deps, st)]);
   return { weg: true };
@@ -2070,7 +2072,7 @@ function paboOverzichtVan(alleRijen, dag) {
   return { toetsen, berekend: dag };
 }
 async function paboGroepsoverzicht(deps, req, d) {
-  const q = deps.db.q, sleutel = await paboRem(deps, req, 'pabooverzichtfout');
+  const q = deps.db.q, sleutel = await dagRem(deps, req, 'pabooverzichtfout');
   await remVol(q, sleutel, PABO_GROEP.FOUT_PER_ADRES, 60);
   const g = normaliseerKoppelcode(d.code).length === 8
     ? (await q('select id, opleiding, groep from prive.pabo_groepen where docent_hash = $1 and actief', [await paboDocentHash(deps, d.code)]))[0] : null;
@@ -2116,6 +2118,17 @@ async function beheerPaboGroep(deps, wie, d) {
   await log(q, null, 'beheer_pabo_groep', { door: wie.id, nieuw: true });
   // de codes zijn maar één keer te zien: daarna staan ze alleen als HMAC in de database
   return Object.assign(await beheerPaboGroepen(deps, wie), { nieuw: { groepscode, docentcode } });
+}
+// beheer: getypte antwoorden bij "Er zijn meer goede antwoorden" (laatste 90 dagen). Alleen hier, achter
+// tweestapsverificatie, en nooit in het openbare maandrapport (keuring 16 MG-02, privacy 19).
+export async function beheerMeldGetypt(deps, wie) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const rijen = await q(`select app, vc, max(vraag) as vraag, count(*)::int as n,
+      array_agg(distinct gegeven order by gegeven) as getypt, max(tijd)::date::text as laatste
+    from prive.meldingen where gegeven is not null and tijd > now() - interval '90 days'
+    group by app, vc order by max(tijd) desc limit 300`);
+  return { rijen };
 }
 // beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
 export async function beheerStatistiek(deps, wie, d) {
