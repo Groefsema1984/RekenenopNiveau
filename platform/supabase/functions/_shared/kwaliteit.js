@@ -39,9 +39,12 @@ export const statsSql = p => `
 // Meldingen komen uit twee bronnen: van gekoppelde apps (leer_events, per kind) en anoniem via de meldknop zonder
 // koppeling (prive.meldingen, sinds 14-12-2026, zonder kind). Alleen meldingen van verschillende gekoppelde kinderen
 // zetten een vraag automatisch uit (kinderen); anonieme meldingen tellen mee in n en anoniem, voor de maandcontrole.
+// Een losse melding met een getypt antwoord telt als anoniem, ook van een gekoppeld kind: er gaat geen vlag mee die
+// meldingen aan elkaar koppelt (keuring R5-01).
 export const meldSql = p => `
   select vc, max(sj) as sj, max(ld) as ld, max(niv) as niv, max(vraag) as vraag, max(opties) as opties, max(juist) as juist,
-    count(distinct kind_id)::int as kinderen, count(*)::int as n, count(*) filter (where kind_id is null)::int as anoniem,
+    count(distinct kind_id)::int as kinderen, count(*)::int as n,
+    count(*) filter (where kind_id is null)::int as anoniem,
     count(*) filter (where reden = 'antwoord')::int as r_antwoord,
     count(*) filter (where reden = 'meer')::int as r_meer,
     count(*) filter (where reden = 'onduidelijk')::int as r_onduidelijk,
@@ -55,7 +58,7 @@ export const meldSql = p => `
     from public.leer_events
     where app = ${p} and data->>'t' = 'melding' and data->>'vc' ~ '^[a-z]{2}:[0-9a-z._:-]{1,40}$' and tijd > now() - interval '${ITEM.DAGEN} days'
     union all
-    select vc, sj, ld, niv, vraag, opties, null, reden, null::uuid, tijd
+    select vc, sj, ld, niv, vraag, opties, null, reden, null::uuid, tijd::timestamptz
     from prive.meldingen
     where app = ${p} and tijd > now() - interval '${ITEM.DAGEN} days'
   ) m
