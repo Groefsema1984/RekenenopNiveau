@@ -192,7 +192,8 @@ function opnKnop(scherm, reclame) {
 // Klokje linksonder tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
 // Na de tijd is het klokje alleen klikbaar buiten een vraag (keuring 16 SR20); in een vraag maakt het kind die eerst af.
 let opnSchermNu = '';
-const OPN_SLIM_VRIJ = ['home', 'uitslag', 'welkom', 'voorpagina', 'instapIntro', 'niveaus', 'niveau', 'kaart'];
+const OPN_SLIM_BEZIG = ['quiz', 'oefentoets', 'examen', 'exTaalQ', 'lokaalQuiz', 'begrippenspel', 'spel', 'les', 'instap', 'typen', 'oefen',
+  'herhaal', 'foutloos', 'haas', 'luister', 'paren', 'regen', 'schrijf', 'snel', 'niveautoets', 'opfris', 'echt', 'eigen', 'accent'];   /* alleen op een scherm met een vraag of een opdracht moet het kind eerst afmaken (keuring 16 SR28) */
 function opnSlimBalk() {
   opnSlimBewaar();   /* elke 20 seconden (en bij terugkomen) de rest bewaren */
   const tot = opnSlimTot(); let b = document.getElementById('opnSlim');
@@ -212,7 +213,7 @@ function opnSlimBalk() {
   const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
   if (rest > 0) { b.textContent = '⏱ ' + wat + ' · ' + (tot - Date.now() < 60000 ? 'nog even' : 'nog ' + rest + ' min'); b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
   else {
-    const vrij = OPN_SLIM_VRIJ.includes(opnSchermNu) || !opnSchermNu;
+    const vrij = !OPN_SLIM_BEZIG.includes(opnSchermNu);
     b.textContent = !vrij ? '⏱ Tijd is om · maak dit af' : volgend ? '✓ Klaar! Naar deel 2 →' : '✓ Klaar! Terug naar alle vakken →';   /* kort: 1-2 regels (SR20) */
     if (vrij) { b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1'; } else { b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
     b.style.textAlign = 'center'; b.style.fontSize = '17px'; b.style.padding = '14px 16px';
@@ -260,7 +261,7 @@ function opnSlimNaRonde(el, vorig) {
       const vanzelf = document.createElement('small'); vanzelf.style.cssText = 'display:block;margin-top:8px;font:500 14px/1.3 system-ui,sans-serif';
       /* vanzelf verder pas na 20 s rust: tikken, scrollen of een toets zet de teller terug, en een open feestvenster (nieuwe ster) of
          een tabblad op de achtergrond houdt hem stil (keuring 16 SR21). De tekst telt zichtbaar af. */
-      let n = 20; const zet = () => { vanzelf.textContent = 'Over ' + n + ' seconden ga je vanzelf verder.'; }; zet(); setTimeout(() => knop.appendChild(vanzelf), 0);
+      let n = 20; const zet = () => { vanzelf.textContent = 'Over ' + n + (n === 1 ? ' seconde' : ' seconden') + ' ga je vanzelf verder.'; }; zet(); setTimeout(() => knop.appendChild(vanzelf), 0);
       const rust = () => { n = 20; zet(); }, ev = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'];
       ev.forEach(x => addEventListener(x, rust, { passive: true }));
       const tik = setInterval(() => { if (!document.body.contains(b)) { clearInterval(tik); ev.forEach(x => removeEventListener(x, rust)); return; }
@@ -394,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'b9cf2ccd2f';
+const BOUW = 'c74e5ce9e4';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1203,7 +1204,8 @@ function tikKop(kant,i){
 // Koppelvragen (Sander 25-12): op een telefoon staan de twee rijtjes onder elkaar, dus elk rijtje krijgt een kopje
 // ("Oorzaak" / "Gevolg"), gehaald uit de vraag "Koppel elke oorzaak aan het gevolg." Lukt dat niet, dan algemene kopjes.
 function kopUitVraag(v){ const s=String(v||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-  const m=/^Koppel (?:elke?|iedere?) (.+?) aan (?:het |de |een |haar |zijn |hun )?(.+?)(?:[.(?]|$)/i.exec(s); if(!m) return null;
+  /* de laatste zin die met Koppel begint, ook midden in de vraag (keuring 16 SR31) */
+  const m=[...s.matchAll(/(?:^|[.!?] )Koppel (?:elke?|iedere?|het|de|alle) (.+?) aan (?:het |de |een |haar |zijn |hun )?(.+?)(?=[.(?]|$)/gi)].pop(); if(!m) return null;
   const kort=x=>{ x=x.replace(/^(?:goede|juiste|bijbehorende) /i,'').split(/ (?:die|dat|waar|waarin|over|op|in|van|met|bij|voor|om|en) /)[0].trim();
     return x&&x.split(' ').length<=3&&!/^(?:wat|wie|hoe|waar|welke?)\b/i.test(x)?x[0].toUpperCase()+x.slice(1):null };
   const l=kort(m[1]), r=kort(m[2]); return l?[l,r||'Hoort erbij']:null }
@@ -1211,7 +1213,7 @@ function koppelKoppen(it){ if(it.kop) return it.kop; return (typeof kopTitels===
 function koppelUitleg(k){ return k[0]==='Kies eerst'?'Tik eerst iets aan. Tik dan wat erbij hoort.':`Tik eerst iets aan bij <b>${k[0]}</b>. Tik dan wat erbij hoort.` }
 // elk paar: eigen kleur én hetzelfde cijfer in beide vakjes (ook voor wie kleuren slecht ziet); geen groen of rood, dat is goed/fout
 const KOPPEL_KLEUR=['#B35F00','#1B6FB0','#6F4FC9','#B0287A','#7A4E22','#0C1D48'];
-function zonderHtmlKp(b){ return b.textContent.replace(/^\d+/,'').trim() }
+function zonderHtmlKp(b){ const c=b.cloneNode(true); c.querySelectorAll('.kb').forEach(x=>x.remove()); return c.textContent.trim() }   /* alleen het paarcijfer weg, niet de getallen van het antwoord (keuring 16 SR30) */
 function tekenKoppel(){
   const kl=KOPPEL_KLEUR;
   $$('.kp').forEach(b=>{b.style.borderColor='';b.classList.remove('kies');b.querySelector('.kb')?.remove();b.removeAttribute('aria-label')});
@@ -7938,13 +7940,13 @@ function instapBlok(k){
 // Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
 // antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
 const INSTAP_N = 20;
-// Groep 3-4 (Sander 22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
+// Groep 3-4 (22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
 // van de eigen groep: groep 3 krijgt groep-3-vragen, groep 4 een mix van groep 3 en 4. Pas na drie keer zeker goed achter
 // elkaar gaat de toets één niveau omhoog, hooguit één niveau boven de eigen groep. Pas na twee fouten achter elkaar omlaag.
 const INSTAP_JONG_N = 10;
 const instapJong = klas => /^groep [34]$/.test(String(klas||''));
 const instapLaagste = () => typeof instapMin==='function' ? instapMin() : nivMin();
-// Plafond groep 3-4 (Sander 22-12): groep 3 krijgt alleen groep-3-stof; groep 4 mag door naar groep 5, pas na 4x zeker goed op rij op groep-4-stof.
+// Plafond groep 3-4 (22-12): groep 3 krijgt alleen groep-3-stof; groep 4 mag door naar groep 5, pas na 4x zeker goed op rij op groep-4-stof.
 function instapPlafond(J){ return Math.min(nivMax(),J.klas==='groep 3'?J.eigen:J.eigen+1) }
 // Plaatsing groep 3-4: groep 3 hooguit de eigen groep; groep 4 alleen op groep 5 als alle vragen op groep-5-stof zeker goed waren (minstens 3).
 function instapNiveauJong(niv){
