@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'b8af323c62';
+const BOUW = '0c2403763a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -706,6 +706,39 @@ setInterval(()=>{
   if(S.niv&&S.tijd%60===0&&typeof groeiNu==='function'){ S.gr=S.gr||{}; S.gr[w]={y:groeiNu(),u:Date.now()} }
   if(S.tijd%120===0) bewaar(); else { try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
 },15000);
+
+// ---------- Getallen in woorden (verzoek 25-12) ----------
+// Bij een getalvraag telt "vijf", "de vijf" of "five" net zo goed als 5 (tot ver boven de 100), ook met dezelfde eenheid
+// erachter ("vijf jaar" = "5 jaar"). Niet andersom: is het goede antwoord een woord (Engels five), dan telt 5 niet. Niet bij ld.streng en niet als de vraag om het getal in letters vraagt.
+const GW_NL={nul:0,een:1,'één':1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,dertien:13,veertien:14,vijftien:15,zestien:16,zeventien:17,achttien:18,negentien:19};
+const GW_NL10={twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90};
+const GW_EN={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function getalNl(s){ if(s==='') return 0;
+  let m=/^(.*?)duizend(.*)$/.exec(s); if(m){ const a=m[1]===''?1:getalNl(m[1]), b=getalNl(m[2]); return a==null||b==null||a<1?null:a*1000+b }
+  m=/^(.*?)honderd(.*)$/.exec(s); if(m){ const a=m[1]===''?1:getalNl(m[1]), b=getalNl(m[2]); return a==null||b==null||a<1||a>99||b>99?null:a*100+b }   /* ook twaalfhonderd */
+  if(s in GW_NL) return GW_NL[s]; if(s in GW_NL10) return GW_NL10[s];
+  m=/^(een|één|twee|drie|vier|vijf|zes|zeven|acht|negen)(?:en|ën)(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$/.exec(s);
+  return m?GW_NL[m[1]]+GW_NL10[m[2]]:null }
+function getalEn(w){ let tot=0, nu=0, ok=false;
+  for(const x of w){ if(x==='and') continue; if(x==='a'&&!ok){ nu=1; ok=true; continue }
+    if(x in GW_EN){ const v=GW_EN[x], l=nu%100; if(ok&&l!==0&&!(l>=20&&l%10===0&&v<10)) return null; nu+=v; ok=true }   /* twenty one wel, one one niet */ else if(x==='hundred'&&ok){ nu*=100 } else if(x==='thousand'&&ok){ tot+=nu*1000; nu=0 } else return null }
+  return ok?tot+nu:null }
+// de waarde van een getal in woorden (Nederlands of Engels), of null
+function getalUitWoord(t){ const s=String(t||'').toLowerCase().normalize('NFC').replace(/[‐-]/g,'-').trim(); if(!s||/\d/.test(s)) return null;
+  const nl=getalNl(s.replace(/[\s-]+/g,'')); if(nl!=null) return nl;
+  return getalEn(s.split(/[\s-]+/).filter(Boolean)) }
+const GETAL_IN_LETTERS=/\b(?:in letters|in woorden|in words|voluit|uitschrijven|uit in letters|spell|spelling|schrijf je het getal|hoe schrijf je|in cijfers|in digits)\b/i;
+function getalGelijk(x,goed,ld,vraag){ if(ld&&ld.streng||GETAL_IN_LETTERS.test(String(vraag||'').replace(/<[^>]+>/g,' '))) return false;
+  const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').replace(/^(?:de|het|the)\s+/,'');
+  const delen=t=>{ const w=kaal(t).split(' ');   // [waarde, rest]: het langste begin dat een getal is (5, 5,5 of vijf / twenty one)
+    for(let k=w.length;k>=1;k--){ const kop=w.slice(0,k).join(' '), rest=w.slice(k).join(' ');
+      if(/^-?\d+(?:[.,]\d+)?$/.test(kop)) return [Number(kop.replace(',','.')),rest];
+      const n=getalUitWoord(kop); if(n!=null) return [n,rest] } return null };
+  const a=delen(x); if(!a) return false;
+  return [].concat(goed).some(g=>{ const b=delen(g); return !!b&&b[0]===a[0]&&b[1]===a[1]&&!/\d/.test(kaal(x).split(' ')[0])&&/\d/.test(kaal(g).split(' ')[0]) }) }   // alleen: goed antwoord is een getal, ingetypt in woorden
+// ---------- Kringloop (verzoek 25-12) ----------
+// volgorde met kring:true (waterkringloop, levenscyclus) zonder begin in de vraag: elke draaiing van de goede volgorde telt
+const kringRotaties = n => Array.from({length:n},(_,k)=>Array.from({length:n},(_,i)=>(i+k)%n));
 
 /* Socialemediaknoppen Op Niveau: in de voettekst van elke site en app, in deze vaste volgorde.
    DIT IS DE ENIGE PLEK MET DE PROFIELLINKS. Dit bestand is in elke Op Niveau-repo precies hetzelfde:
@@ -1036,7 +1069,7 @@ function maakItem(ldId,opt={}){
   }
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:ld.rm, r:RNG(seed+99) };
   it.vraag = ld.vraag?ld.vraag(v):'';
-  it.fig = ld.fig?ld.fig(v):'';
+  it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
   // Groep 3 en 4: van concreet naar abstract. Trede 1: alleen het plaatje (zonder som), trede 2: plaatje en som, trede 3: alleen de som.
   if(ld.beeld){ it.beeldStap=opt.beeldStap||beeldStap(ld,it.bron); const b=it.beeldStap<3?ld.beeld(v):'';
     if(b){ it.fig=b+it.fig; if(it.beeldStap===1&&ld.beeldVraag) it.vraag=ld.beeldVraag(v) } else it.beeldStap=3 }
@@ -1277,7 +1310,7 @@ function nakijk(){
   const it=Q.it, ld=LD[it.ld]; const tol=typeof ld.tol==='function'?ld.tol(it.v):(ld.tol||1e-6); let goed=false, gegeven='', fb='', mis='', juistX=null;
   switch(it.vorm){
     case 'open': {
-      const x=invoerWaarde($('#antw').value,it); gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
+      const x=(v=>isNaN(v)&&getalUitWoord($('#antw').value)!=null&&!GETAL_IN_LETTERS.test(String(it.vraag||''))?getalUitWoord($('#antw').value):v)(invoerWaarde($('#antw').value,it)) /* vijf = 5 */; gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
       goed=zelfde(x,it.antw,tol);
       if(goed&&it.eenheden&&$('#eenh').value!==it.eenheid){ goed=false; fb=`Het getal klopt, maar de eenheid niet. Het moet <b>${esc(it.eenheid)}</b> zijn.`; mis='eenheid' }
       if(!goed&&!fb&&isNaN(x)) fb=onleesbaarTekst($('#antw').value,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.';
@@ -1290,11 +1323,11 @@ function nakijk(){
       $$('.optie').forEach((b,i)=>{ const oo=(it.vorm==='mc'?it.opties:it.check.opties)[i]; if(oo.goed) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') });
       break; }
     case 'faded2': {
-      const s=it.stappen[it.leeg]; const x=invoerWaarde($('#antw').value,it); gegeven=$('#antw').value; const laatste=it.leeg===it.stappen.length-1||zelfde(s[1],it.antw); goed=zelfde(x,s[1],laatste?tol:Math.min(tol,Math.max(.0005,Math.abs(s[1])*.001)));
+      const s=it.stappen[it.leeg]; const x=(v=>isNaN(v)&&getalUitWoord($('#antw').value)!=null&&!GETAL_IN_LETTERS.test(String(it.vraag||''))?getalUitWoord($('#antw').value):v)(invoerWaarde($('#antw').value,it)) /* vijf = 5 */; gegeven=$('#antw').value; const laatste=it.leeg===it.stappen.length-1||zelfde(s[1],it.antw); goed=zelfde(x,s[1],laatste?tol:Math.min(tol,Math.max(.0005,Math.abs(s[1])*.001)));
       if(!goed) fb=`In deze stap hoort <b>${nl(s[1])}</b>.`;
       break; }
     case 'sab': {
-      const x=invoerWaarde($('#antw').value,it); const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&zelfde(rondaf(x,dp),it.sab.juist,1e-6)); // exact antwoord telt ook als de afronding klopt
+      const x=(v=>isNaN(v)&&getalUitWoord($('#antw').value)!=null&&!GETAL_IN_LETTERS.test(String(it.vraag||''))?getalUitWoord($('#antw').value):v)(invoerWaarde($('#antw').value,it)) /* vijf = 5 */; const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&zelfde(rondaf(x,dp),it.sab.juist,1e-6)); // exact antwoord telt ook als de afronding klopt
       gegeven='stap '+(Q.sabStap+1)+': '+$('#antw').value; goed=stapGoed&&valGoed;
       $$('.sabstap').forEach((b,i)=>{ if(i===it.sab.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De denkfout zit in stap ${it.sab.fout+1}. ${it.sab.uitleg}`;

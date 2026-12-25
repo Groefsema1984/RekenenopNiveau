@@ -31,6 +31,8 @@ jobs:
         run: node tools/controleer.js
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js
+      - name: Getal in woorden en kringloop
+        run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
         run: node tools/meldgegeventest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
@@ -98,6 +100,7 @@ jobs:
           node tools/voorpaginatest.js
           node tools/googleuittest.js
           node tools/eeninstaptest.js
+          node tools/nakijkvormtest.js
           node tools/vervolgjongtest.js
           node tools/terugtest.js
           node tools/winkelapptest.js
