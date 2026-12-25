@@ -78,7 +78,9 @@ async function zinnenVan(browser, vak) {
     return [...tel.values()].map(o => ({ z: o.z, taal: o.taal, niv: o.niv, n: o.n }));
   }, PER_NIV);
   await p.close();
-  return lijst.map(x => ({ ...x, groep: MOTOR_GROEP(x.niv), vak: vak.naam, origin: new URL(vak.url).origin }));
+  // Opslag (25-12): zinnen die bij niveau 5 en hoger maar één keer voorkwamen (losse sommen met toevallige getallen) niet vooraf
+  // inlezen; een kind dat zo'n zin krijgt, laat hem gewoon opnemen. Alles inlezen kan nog met STEM_ALLES=1.
+  return lijst.filter(x => x.niv <= 4 || x.n >= 2 || process.env.STEM_ALLES).map(x => ({ ...x, groep: MOTOR_GROEP(x.niv), vak: vak.naam, origin: new URL(vak.url).origin }));
 }
 
 // Vakken met een eigen motor: stem-zinnen.json van de live site.
