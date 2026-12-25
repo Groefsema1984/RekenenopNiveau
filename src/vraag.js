@@ -173,6 +173,13 @@ function onleesbaarTekst(w,it){
   return '';
 }
 /* Waarde van de invoer. Bij een schaalvraag ("Vul in: 1 : …", ld.schaalIn) telt ook "1 : 10000" of "1 op 10000" (keuring 25-12). */
+/* Vraagt de opdracht om één vorm, dan eerst een melding bij de andere vorm (keuring 25-12, R6): "als breuk" -> geen kommagetal, "als kommagetal" -> geen breuk. */
+function vormMelding(w,it){
+  if(!it||it.vorm!=='open') return ''; const q=String(it.vraag||'').replace(/<[^>]+>/g,' '); w=String(w||'').trim();
+  if(/als breuk/i.test(q)&&/\d[.,]\d/.test(w)&&!/\//.test(w)) return 'Schrijf je antwoord als breuk, met de schuine streep (/).';
+  if(/als kommagetal/i.test(q)&&/\//.test(w)) return 'Schrijf je antwoord als kommagetal, met een komma.';
+  return '';
+}
 function invoerWaarde(w,it){ const ld=it&&LD[it.ld]; const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
