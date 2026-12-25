@@ -803,7 +803,12 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   ok((await ouder('tVrij', { actie: 'status' })).gratis === true && !(await ouder('tB', { actie: 'status' })).gratis, 'status meldt een gratis account (en een betaald account niet)');
   const mollieVoor = JSON.stringify([M.abonnementen, M.betalingen]);
   for (const naam of ['Vrij1', 'Vrij2']) ok((await ouder('tVrij', { actie: 'kind_toevoegen', bijnaam: naam, groep: 'groep 5' })).ok, 'gratis account: kind toevoegen');
-  ok(JSON.stringify([M.abonnementen, M.betalingen]) === mollieVoor && (await ouder('tVrij', { actie: 'status' })).toegang.ok, 'gratis account: kind erbij brengt niets in rekening bij Mollie'); }
+  ok(JSON.stringify([M.abonnementen, M.betalingen]) === mollieVoor && (await ouder('tVrij', { actie: 'status' })).toegang.ok, 'gratis account: kind erbij brengt niets in rekening bij Mollie');
+  // Sanders eigen gratis account met de keurder (25-12): tot 10 kinderen, gewone accounts blijven op 4
+  const meer = [];
+  for (let i = 3; i <= 10; i++) { const r2 = await ouder('tVrij', { actie: 'kind_toevoegen', bijnaam: 'Vrij' + i, groep: 'groep 5' }); ok(r2.ok, 'gratis account: kind ' + i + ' erbij'); if (r2.ok) meer.push(r2.kind.id); }
+  ok(!(await ouder('tVrij', { actie: 'kind_toevoegen', bijnaam: 'Vrij11', groep: 'groep 5' })).ok, 'gratis account: hooguit 10 kinderen');
+  for (const id of meer) await ouder('tVrij', { actie: 'kind_verwijderen', kind: id }); }
 // maandcode (Sander 23-12): één code voor veel gezinnen, een maand Compleet zonder iDEAL; elk nieuw account één keer
 { ok(!(await ouder('tB', { actie: 'beheer_maandcode', code: 'VRIENDEN', max: 2, tot: '2027-02-01' })).ok, 'maandcode: alleen beheer maakt er een');
   ok(!(await ouder('tS2', { actie: 'beheer_maandcode', code: 'OUD1', max: 5, tot: '2020-01-01' })).ok, 'maandcode: geen einddatum in het verleden');
