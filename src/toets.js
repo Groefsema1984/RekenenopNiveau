@@ -30,13 +30,13 @@ function instapBlok(k){
 // Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
 // antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
 const INSTAP_N = 20;
-// Groep 3-4 (Sander 22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
+// Groep 3-4 (22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
 // van de eigen groep: groep 3 krijgt groep-3-vragen, groep 4 een mix van groep 3 en 4. Pas na drie keer zeker goed achter
 // elkaar gaat de toets één niveau omhoog, hooguit één niveau boven de eigen groep. Pas na twee fouten achter elkaar omlaag.
 const INSTAP_JONG_N = 10;
 const instapJong = klas => /^groep [34]$/.test(String(klas||''));
 const instapLaagste = () => typeof instapMin==='function' ? instapMin() : nivMin();
-// Plafond groep 3-4 (Sander 22-12): groep 3 krijgt alleen groep-3-stof; groep 4 mag door naar groep 5, pas na 4x zeker goed op rij op groep-4-stof.
+// Plafond groep 3-4 (22-12): groep 3 krijgt alleen groep-3-stof; groep 4 mag door naar groep 5, pas na 4x zeker goed op rij op groep-4-stof.
 function instapPlafond(J){ return Math.min(nivMax(),J.klas==='groep 3'?J.eigen:J.eigen+1) }
 // Plaatsing groep 3-4: groep 3 hooguit de eigen groep; groep 4 alleen op groep 5 als alle vragen op groep-5-stof zeker goed waren (minstens 3).
 function instapNiveauJong(niv){
