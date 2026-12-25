@@ -183,7 +183,7 @@ function opnSlimBalk() {
   b.hidden = false;
   const rest = Math.ceil((tot - Date.now()) / 60000);
   const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
-  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · nog ' + rest + ' min'; b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
+  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · ' + (tot - Date.now() < 60000 ? 'nog even' : 'nog ' + rest + ' min'); b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
   else {
     b.textContent = volgend ? '✓ Deel 1 klaar! Door naar deel 2: ' + volgend : deel === 'nieuw' ? '✓ Klaar voor vandaag! Terug naar alle vakken' : '✓ Kwartier geoefend! Terug naar alle vakken';
     b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1';
@@ -214,9 +214,11 @@ function opnSlimNaRonde(el, vorig) {
     const p = document.createElement('p'); p.style.cssText = 'margin:0;font:600 16px/1.35 system-ui,sans-serif';
     if (rest > 0 && typeof OPN_VAK.verder === 'function') {
       const herh = vorig && vorig.ctx && (vorig.ctx.modus === 'herhaal' || vorig.ctx.modus === 'fouten');
-      p.textContent = herh ? 'Goed herhaald! Nu krijg je nieuwe vragen. Nog ' + rest + ' min.' : 'Goed bezig! Nog ' + rest + ' min oefenen.';
+      const nog = tot - Date.now() < 60000 ? 'Nog even' : 'Nog ' + rest + ' min';   /* onder een minuut geen 'Nog 1 min.' (keuring 16 SB2b) */
+      p.textContent = herh ? 'Goed herhaald! Nu krijg je nieuwe vragen. ' + nog + '.' : 'Goed bezig! ' + nog + ' oefenen.';
       b.textContent = 'Verder oefenen →';
-      b.onclick = () => { try { OPN_VAK.verder(vorig); } catch (e) { } };
+      b.onclick = () => { if (Date.now() >= opnSlimTot()) { knop.remove(); opnSlimNaRonde(el, vorig); return; }   /* tijd intussen om: geen nieuwe ronde meer */
+        try { OPN_VAK.verder(vorig); } catch (e) { } };
     } else if (rest <= 0) {
       p.textContent = volgend ? 'Deel 1 is klaar!' : 'Je Slimme Start is klaar!';
       b.textContent = volgend ? 'Door naar deel 2: ' + volgend + ' →' : 'Terug naar alle vakken →';
@@ -226,7 +228,8 @@ function opnSlimNaRonde(el, vorig) {
     knop.appendChild(p); knop.appendChild(b);
     if (rest > 0) {   // stoppen mag altijd; dan begint de Slimme Start de volgende keer opnieuw
       const st = document.createElement('button'); st.type = 'button'; st.textContent = 'Stoppen';
-      st.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;color:#0C1D48;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:40px;padding:6px 12px';
+      st.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;color:#0C1D48;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;min-width:120px;padding:8px 16px;border-radius:10px';
+      st.onfocus = () => { st.style.outline = '3px solid #0C1D48'; st.style.outlineOffset = '2px'; }; st.onblur = () => { st.style.outline = ''; };
       st.onclick = () => { try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => sessionStorage.removeItem(k)); } catch (e) { } location.href = opnStartUrl(); };
       knop.appendChild(st);
     }
@@ -338,7 +341,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '97e1ba37e9';
+const BOUW = '9897cd22c7';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
