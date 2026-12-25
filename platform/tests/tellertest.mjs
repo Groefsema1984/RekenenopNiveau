@@ -55,6 +55,8 @@ const ouder = async (token, body) => {
   const mv = (await q(meldSql("'verkeer'"))).find(x => x.vc === 'vk:z2');
   ok(mv && mv.n === 7 && mv.r_meer === 6 && /lampjes aan/.test(mv.gegeven) && /lampjes( |$)/.test(mv.gegeven) && !/Lauren/.test(mv.gegeven), 'maandrapport: getypte antwoorden erbij; een aanvulling bij een gekoppelde melding telt niet dubbel (' + (mv && mv.n) + ')');
   ok((await q('select count(*)::int as n from prive.meldingen where bij'))[0].n === 1, 'aanvulling zonder bruikbaar antwoord wordt niet bewaard');
+  const bt = (await q("select to_char(tijd, 'HH24:MI:SS.US') as t, (select count(*)::int from prive.meldingen where not bij and to_char(tijd, 'HH24:MI:SS.US') = '00:00:00.000000') as nul from prive.meldingen where bij"))[0];
+  ok(bt && bt.t === '00:00:00.000000', 'aanvulling: tijd afgerond op de dag (niet via het tijdstip aan het meldevent te koppelen)');
   await q("update prive.meldingen set tijd = now() - interval '91 days' where gegeven = 'lampjes aan'"); await q('select prive.opruimen()');
   ok((await q("select count(*)::int as n from prive.meldingen where gegeven = 'lampjes aan'"))[0].n === 0 && (await q("select count(*)::int as n from prive.meldingen where reden = 'meer' and not bij"))[0].n >= 1, 'na 90 dagen: getypt antwoord gewist, de melding zelf blijft');
   let vol = 0; for (let i = 0; i < 31; i++) if ((await tel({ actie: 'melding', app: 'taal', vc: 'vq:x' + i, reden: 'taal' })).http === 429) vol++;

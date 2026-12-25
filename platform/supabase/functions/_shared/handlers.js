@@ -1912,7 +1912,10 @@ async function meldingAnoniem(deps, req, d) {
   const vraag = kortTekst(d.vraag, 400), opties = kortTekst(d.opties, 400);
   const gegeven = reden === 'meer' ? meldGegeven(d.gegeven, vraag, opties) : null, bij = d.bij === 1 || d.bij === true;
   if (bij && !gegeven) return {};   // een aanvulling zonder bruikbaar antwoord heeft geen nut (de melding zelf kwam al binnen)
-  await q('insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, bij) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',
+  // bij = aanvulling op een gekoppelde melding: tijd afgerond op de dag, zodat de rij niet via vc + tijdstip aan het
+  // meldevent van het account te koppelen is (privacy 19, 25-12-2026)
+  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, bij, tijd)
+    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, case when $10 then date_trunc('day', now()) else now() end)`,
     [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven, bij]);
   if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) {
     await q(`delete from prive.meldingen where tijd < now() - ($1::int * interval '1 day')`, [MELDING.DAGEN_BEWAREN]);
