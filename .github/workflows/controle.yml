@@ -98,6 +98,7 @@ jobs:
           node tools/voorpaginatest.js
           node tools/googleuittest.js
           node tools/eeninstaptest.js
+          node tools/nakijkvormtest.js
           node tools/vervolgjongtest.js
           node tools/terugtest.js
           node tools/winkelapptest.js
