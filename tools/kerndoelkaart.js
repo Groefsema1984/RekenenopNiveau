@@ -33,15 +33,15 @@ function normaal(app, c, alleenTekst = false) {
 }
 // "Burgerschap po 20A: redeneert ..." en "Onderbouw 35B: begrijpt ..." -> alleen de omschrijving
 // spelling volgens de Woordenlijst (taalcheck), ook als de koppeling van een vak het anders schrijft
-const SPELLING = [[/\bonline identiteit/g, 'online-identiteit']];
+const SPELLING = [[/\bonline identiteit/g, 'online-identiteit'], [/\s*\(samenvatting van SLO[^)]*\)/g, '']];
 const schoneTekst = t => SPELLING.reduce((x, [r, v]) => x.replace(r, v), String(t || '').replace(/^[^:,]{0,60}?\b\d{1,2}[A-Z]\s*[:,]\s*/, '').replace(/\s+/g, ' ').trim());
 // Kerndoelen die (nog) in geen enkele koppeling staan, zodat de gaten zichtbaar zijn als grijze rij (keuring 16, K11).
 // Korte eigen omschrijving, zoals in het kerndoelen-advies van 24-12; geen letterlijke SLO-tekst.
 const GAT_TEKST = {
-  'MM-PO-25A': 'maatschappelijke vraagstukken onderzoeken', 'MM-PO-25B': 'waarden en belangen bij vraagstukken afwegen',
+  'MM-PO-25A': 'maatschappelijke verschijnselen analyseren, waarden en belangen benoemen', 'MM-PO-25B': 'maatschappelijke vraagstukken onderzoeken',
   'MM-PO-25C': 'de eigen schoolomgeving verkennen vanuit vier invalshoeken', 'MM-PO-28D': 'sociaal-emotionele ontwikkeling',
   'MM-PO-28E': 'veilig en verantwoord deelnemen aan het verkeer',
-  'MM-VO-24A': 'maatschappelijke vraagstukken onderzoeken', 'MM-VO-24B': 'waarden en belangen bij vraagstukken afwegen',
+  'MM-VO-24A': 'maatschappelijke verschijnselen analyseren, waarden en belangen afwegen', 'MM-VO-24B': 'maatschappelijke vraagstukken onderzoeken',
   'MM-VO-24C': 'de eigen schoolomgeving verkennen vanuit vier invalshoeken', 'MM-VO-27A': 'het economisch systeem',
   'MM-VO-27B': 'economische keuzes en hun gevolgen', 'MM-VO-28D': 'sociaal-emotionele ontwikkeling',
   'RW-PO-17A': 'wiskundige attitude (vooral een taak van de school)', 'RW-PO-18B': 'rekenen-wiskunde gebruiken in andere leergebieden',
