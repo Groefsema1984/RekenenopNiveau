@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '107473e3d8';
+const BOUW = '887c350481';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1069,6 +1069,7 @@ function maakItem(ldId,opt={}){
   }
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:ld.rm, r:RNG(seed+99) };
   it.vraag = ld.vraag?ld.vraag(v):'';
+  if(['mc','nietbij','vergelijk','kies2'].includes(vorm)) it.vraag=keuzeOpdracht(it.vraag);   // bij keuzes niet "Schrijf" of "Vul in" (opdrachtscan 25-12)
   it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
   // Groep 3 en 4: van concreet naar abstract. Trede 1: alleen het plaatje (zonder som), trede 2: plaatje en som, trede 3: alleen de som.
   if(ld.beeld){ it.beeldStap=opt.beeldStap||beeldStap(ld,it.bron); const b=it.beeldStap<3?ld.beeld(v):'';
@@ -1170,6 +1171,18 @@ function onleesbaarTekst(w,it){
   return '';
 }
 /* Waarde van de invoer. Bij een schaalvraag ("Vul in: 1 : …", ld.schaalIn) telt ook "1 : 10000" of "1 op 10000" (keuring 25-12). */
+/* Opdracht passend bij keuzes: "Schrijf X als kommagetal." wordt "Welk kommagetal is X?", "Vul in: 1 : …" wordt "Kies: 1 : …". */
+function keuzeOpdracht(q){
+  return String(q)
+    .replace(/Schrijf (.+?) als kommagetal\./,'Welk kommagetal is $1?')
+    .replace(/Schrijf (?:dat|het) als kommagetal\./,'Welk kommagetal is dat?')
+    .replace(/Schrijf (?:dat|het) als gewoon getal\./,'Welk gewoon getal is dat?')
+    .replace(/Schrijf dit getal helemaal uit \(zonder het woord (\w+)\)\./,'Welk getal is dit, helemaal uitgeschreven zonder het woord $1?')
+    .replace(/^Schrijf als één macht van (\d+):/,'Je schrijft dit als één macht van $1:')
+    .replace(/Reken uit en schrijf als breuk:/,'Reken uit en kies de breuk:')
+    .replace(/Reken uit en schrijf in wetenschappelijke notatie:/,'Reken uit in wetenschappelijke notatie:')
+    .replace(/Vul in: /g,'Kies: ');
+}
 function invoerWaarde(w,it){ const ld=it&&LD[it.ld]; const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
