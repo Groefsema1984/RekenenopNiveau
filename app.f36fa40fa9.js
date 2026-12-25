@@ -341,7 +341,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '3e00f09232';
+const BOUW = 'f36fa40fa9';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1082,6 +1082,8 @@ function onleesbaarTekst(w,it){
   if(breuk) return 'Typ een breuk met de schuine streep (/), zoals teller/noemer. Bij een heel getal met een breuk zet je er een spatie tussen.';
   return '';
 }
+/* Waarde van de invoer. Bij een schaalvraag ("Vul in: 1 : …", ld.schaalIn) telt ook "1 : 10000" of "1 op 10000" (keuring 25-12). */
+function invoerWaarde(w,it){ const ld=it&&LD[it.ld]; const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
@@ -1208,7 +1210,7 @@ function nakijk(){
   const it=Q.it, ld=LD[it.ld]; const tol=typeof ld.tol==='function'?ld.tol(it.v):(ld.tol||1e-6); let goed=false, gegeven='', fb='', mis='', juistX=null;
   switch(it.vorm){
     case 'open': {
-      const x=parseGetal($('#antw').value); gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
+      const x=invoerWaarde($('#antw').value,it); gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
       goed=zelfde(x,it.antw,tol);
       if(goed&&it.eenheden&&$('#eenh').value!==it.eenheid){ goed=false; fb=`Het getal klopt, maar de eenheid niet. Het moet <b>${esc(it.eenheid)}</b> zijn.`; mis='eenheid' }
       if(!goed&&!fb&&isNaN(x)) fb=onleesbaarTekst($('#antw').value,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.';
@@ -1221,11 +1223,11 @@ function nakijk(){
       $$('.optie').forEach((b,i)=>{ const oo=(it.vorm==='mc'?it.opties:it.check.opties)[i]; if(oo.goed) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') });
       break; }
     case 'faded2': {
-      const s=it.stappen[it.leeg]; const x=parseGetal($('#antw').value); gegeven=$('#antw').value; const laatste=it.leeg===it.stappen.length-1||zelfde(s[1],it.antw); goed=zelfde(x,s[1],laatste?tol:Math.min(tol,Math.max(.0005,Math.abs(s[1])*.001)));
+      const s=it.stappen[it.leeg]; const x=invoerWaarde($('#antw').value,it); gegeven=$('#antw').value; const laatste=it.leeg===it.stappen.length-1||zelfde(s[1],it.antw); goed=zelfde(x,s[1],laatste?tol:Math.min(tol,Math.max(.0005,Math.abs(s[1])*.001)));
       if(!goed) fb=`In deze stap hoort <b>${nl(s[1])}</b>.`;
       break; }
     case 'sab': {
-      const x=parseGetal($('#antw').value); const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&zelfde(rondaf(x,dp),it.sab.juist,1e-6)); // exact antwoord telt ook als de afronding klopt
+      const x=invoerWaarde($('#antw').value,it); const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&zelfde(rondaf(x,dp),it.sab.juist,1e-6)); // exact antwoord telt ook als de afronding klopt
       gegeven='stap '+(Q.sabStap+1)+': '+$('#antw').value; goed=stapGoed&&valGoed;
       $$('.sabstap').forEach((b,i)=>{ if(i===it.sab.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De denkfout zit in stap ${it.sab.fout+1}. ${it.sab.uitleg}`;
@@ -3769,7 +3771,7 @@ L({id:'V3.hoeveelprocent',niv:7,dom:'V',sub:'procent',naam:'Hoeveel procent is h
   anders:v=>({tekst:'Maak een verhoudingstabel met 100 erin.',tabel:{kop:['Aantal','Procent'],rijen:[[v.y,100],[1,rondaf(100/v.y,4)],[v.x,rondaf(100*v.x/v.y,2)]]}}),
   tabel:v=>({kop:['Aantal','Procent'],rijen:[[v.y,100],[v.x,rondaf(100*v.x/v.y,2)]],leeg:[[1,1]]})
 });
-L({id:'V3.schaal',niv:7,dom:'V',sub:'schaal',naam:'De schaal van een kaart bepalen',
+L({id:'V3.schaal',niv:7,dom:'V',sub:'schaal',naam:'De schaal van een kaart bepalen',schaalIn:true,
   uitleg:'Schaal = kaart : werkelijkheid, allebei in centimeters. Maak de kaartafstand 1 cm, dan staat er 1 : …',
   gen(r){ const s=r.pick([5000,10000,20000,25000,50000,100000]); const cm=r.pick([2,3,4,5,6,8,10,12]); return {s,cm,km:cm*s/100000} },
   vraag:v=>`Een fietspad is in het echt ${nl(v.km)} km lang. Op de kaart is het ${v.cm} cm. Wat is de schaal? Vul in: 1 : …`,
@@ -7216,7 +7218,7 @@ function indienen(zeker){
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // 2.125: duizendtal of komma bedoeld?
     if(!Q.puntGevraagd&&/^-?\d{1,3}\.\d{3}$/.test(w)&&typeof it.antw==='number'&&!Number.isInteger(it.antw)){ Q.puntGevraagd=true; melding(`Bedoel je <b>${esc(w.replace('.',''))}</b> of <b>${esc(w.replace('.',','))}</b>? Een kommagetal schrijf je met een komma. Pas je antwoord aan of druk nog een keer.`,6000); a.focus(); return } }
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // geen getal (bv. "1/1/2"): niet fout rekenen, eerst laten verbeteren (melding 25-12)
-    if(a&&!a.disabled&&w!==''&&isNaN(parseGetal(w))&&!(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null)&&['open','faded2','sab'].includes(it.vorm)){ melding(onleesbaarTekst(w,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.',6000); a.focus(); return } }
+    if(a&&!a.disabled&&w!==''&&isNaN(invoerWaarde(w,it))&&!(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null)&&['open','faded2','sab'].includes(it.vorm)){ melding(onleesbaarTekst(w,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.',6000); a.focus(); return } }
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
