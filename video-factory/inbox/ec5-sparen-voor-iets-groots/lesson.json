@@ -90,7 +90,7 @@
   {
    "layout": "quiz",
    "stem": "Nu jij! Hoeveel weken moet Sem sparen voor het skateboard van dertig euro? Denk even na.",
-   "vraag": "Elke week € 5. Hoeveel weken voor € 30?",
+   "vraag": "Elke week € 5. Hoeveel weken voor € 30?",
    "opties": [
     "3 weken",
     "6 weken",
@@ -106,19 +106,29 @@
     ],
     "kolommen": [
      [
-      "3",
-      "15"
+      "2",
+      "10"
+     ],
+     [
+      "4",
+      "20"
      ],
      [
       "6",
       "30"
      ]
-    ],
-    "pijlen": [
-     "× 2"
     ]
    },
-   "id": 7
+   "id": 7,
+   "component": {
+    "type": "munten",
+    "munten": [
+     2,
+     2,
+     1
+    ],
+    "totaal": true
+   }
   },
   {
    "layout": "samenvatting",

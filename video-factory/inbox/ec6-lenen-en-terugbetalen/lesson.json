@@ -45,20 +45,24 @@
     ],
     "kolommen": [
      [
-      "0",
-      "€ 10"
-     ],
-     [
       "1",
-      "€ 8"
+      "€8"
      ],
      [
       "2",
-      "€ 6"
+      "€6"
+     ],
+     [
+      "3",
+      "€4"
+     ],
+     [
+      "4",
+      "€2"
      ],
      [
       "5",
-      "€ 0"
+      "€0"
      ]
     ]
    },
@@ -90,13 +94,13 @@
   {
    "layout": "quiz",
    "stem": "Nu jij! Je leent twintig euro bij een bank. Wat betaal je terug? Denk even na.",
-   "vraag": "Je leent € 20 bij een bank. Wat betaal je terug?",
+   "vraag": "Je leent € 20 bij een bank. Wat betaal je terug?",
    "opties": [
-    "Minder dan € 20",
-    "Precies € 20",
-    "Meer dan € 20"
+    "Minder dan € 20",
+    "Precies € 20",
+    "Meer dan € 20"
    ],
-   "antwoord": "Meer dan € 20",
+   "antwoord": "Meer dan € 20",
    "antwoord_stem": "Meer dan twintig euro! Je betaalt het geleende geld terug. Daarbij betaal je ook rente aan de bank.",
    "id": 7
   },

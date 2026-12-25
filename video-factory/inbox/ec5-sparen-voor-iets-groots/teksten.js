@@ -23,7 +23,7 @@ const TEKSTEN_LES = [
   "Elke week hetzelfde bedrag",
   "Haal er tussendoor niets uit",
   "Nu jij! Hoeveel weken moet Sem sparen voor het skateboard van dertig euro? Denk even na.",
-  "Elke week € 5. Hoeveel weken voor € 30?",
+  "Elke week € 5. Hoeveel weken voor € 30?",
   "6 weken",
   "Zes weken! Vijf, tien, vijftien, twintig, vijfentwintig, dertig. Dat zijn zes keer vijf euro.",
   "3 weken",

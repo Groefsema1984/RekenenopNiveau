@@ -28,7 +28,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Kijk naar de grafiek. Na een natte zomer zijn er weinig aardbeien. Er is minder aanbod. Daardoor wordt een bakje duurder.",
+   "stem": "Kijk naar de grafiek. Na een natte zomer zijn er minder bakjes aardbeien. Er is minder aanbod. Daardoor wordt een bakje duurder.",
    "kop": "Weinig aanbod",
    "tekst": "Minder aanbod kan de prijs laten stijgen.",
    "component": {
@@ -44,7 +44,8 @@
      }
     ],
     "stap": 20,
-    "markeer": "natte zomer"
+    "markeer": "natte zomer",
+    "titel": "bakjes aardbeien (x 1000)"
    },
    "id": 4
   },

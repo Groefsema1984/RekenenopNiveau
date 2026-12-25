@@ -11,7 +11,7 @@ const TEKSTEN_LES = [
   "Op een hete dag wil iedereen een ijsje. De vraag is groot. De ijskraam kan dan meer vragen per ijsje.",
   "Veel vraag",
   "Meer vraag kan de prijs laten stijgen.",
-  "Kijk naar de grafiek. Na een natte zomer zijn er weinig aardbeien. Er is minder aanbod. Daardoor wordt een bakje duurder.",
+  "Kijk naar de grafiek. Na een natte zomer zijn er minder bakjes aardbeien. Er is minder aanbod. Daardoor wordt een bakje duurder.",
   "Weinig aanbod",
   "Minder aanbod kan de prijs laten stijgen.",
   "Ook de kosten tellen mee. Wordt meel duurder, dan kost het bakken van brood meer. De bakker vraagt dan meer voor brood.",

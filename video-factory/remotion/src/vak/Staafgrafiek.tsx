@@ -4,7 +4,7 @@ import { font, kleur, vakken } from '../brand';
 import { inF } from '../anim';
 import type { VakProps } from './VakComponent';
 
-type C = { type: 'staafgrafiek'; staven: { naam: string; waarde: number }[]; stap: number; markeer?: string; vraag?: string; getallen?: boolean };
+type C = { type: 'staafgrafiek'; staven: { naam: string; waarde: number }[]; stap: number; markeer?: string; vraag?: string; getallen?: boolean; titel?: string };
 
 // Staafgrafiek met een getallenas links (streepjes per stap). De staven groeien op.
 // markeer: die staaf licht op met een stippellijn naar de as. vraag: bij die staaf geen getal (quiz). getallen: waarde boven de staaf.
@@ -13,7 +13,7 @@ export const Staafgrafiek: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) =
   const v = vakken[les.vak];
   const A = s.audioFrames, t = (p: number) => s.spreekStart + Math.round(A * p);
   const max = Math.ceil(Math.max(...c.staven.map((x) => x.waarde)) / c.stap) * c.stap + c.stap;
-  const L = b * 0.17, R = b * 0.95, T = h * 0.1, B = h * 0.82;
+  const L = b * 0.17, R = b * 0.95, T = h * (c.titel ? 0.17 : 0.1), B = h * 0.82;
   const yv = (w: number) => B - ((B - T) * w) / max;
   const n = c.staven.length, sw = ((R - L) / n) * 0.55;
   const fs = Math.min(30, b * 0.05);
@@ -30,6 +30,7 @@ export const Staafgrafiek: React.FC<VakProps<C>> = ({ c, s, les, b, h, quiz }) =
             </g>
           );
         })}
+        {c.titel ? <text x={L} y={h * 0.08} fontFamily={font.kop} fontWeight={800} fontSize={fs * 1.05} fill={kleur.ink}>{c.titel}</text> : null}
         <line x1={L} y1={T - 10} x2={L} y2={B} stroke={kleur.ink} strokeWidth={4} />
         <line x1={L} y1={B} x2={R} y2={B} stroke={kleur.ink} strokeWidth={4} />
         {c.staven.map((st, i) => {

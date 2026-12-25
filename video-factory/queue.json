@@ -596,8 +596,8 @@
    "notitie": "2 taalmeldingen: MORFOLOGIK_RULE_NL_NL \"doos-proef\"; MORFOLOGIK_RULE_NL_NL \"doos-proef\""
   },
   "ec6-limonadekraam": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-25T20:30",
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-25T21:37",
    "notitie": ""
   },
   "ec5-nodig-of-willen": {
@@ -606,18 +606,18 @@
    "notitie": ""
   },
   "ec5-sparen-voor-iets-groots": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-25T20:36",
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-25T21:35",
    "notitie": ""
   },
   "ec6-lenen-en-terugbetalen": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-25T20:38",
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-25T21:39",
    "notitie": ""
   },
   "ec7-waarom-stijgt-een-prijs": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-25T20:41",
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-25T21:41",
    "notitie": ""
   },
   "ec7-van-boon-tot-reep": {
@@ -626,13 +626,13 @@
    "notitie": ""
   },
   "ec7-begroting-maken": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-25T20:46",
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-25T21:43",
    "notitie": ""
   },
   "ec8-achteraf-betalen": {
-   "status": "keuring",
-   "bijgewerkt": "2026-12-25T20:49",
+   "status": "qa_ok",
+   "bijgewerkt": "2026-12-25T21:45",
    "notitie": ""
   },
   "ec8-waar-gaat-belasting-heen": {

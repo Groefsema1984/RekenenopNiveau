@@ -5,7 +5,7 @@ const TEKSTEN_LES = [
   "Hoi! Vandaag leer je wat achteraf betalen is en waar je op moet letten.",
   "Achteraf betalen",
   "Nu kopen, later betalen.",
-  "Bij achteraf betalen krijg je iets nu en betaal je later. Je hebt het product al, maar het is nog niet betaald.",
+  "Bij achteraf betalen krijg je iets nu en betaal je later. Je hebt het product al, maar het is nog niet betaald. Bedrijven laten alleen volwassenen van achttien jaar en ouder achteraf betalen.",
   "Hoe werkt het?",
   "Je koopt nu en betaalt later.",
   "Dat voelt makkelijk. Maar eigenlijk heb je een schuld. Je moet het geld nog betalen, ook als je het product niet meer leuk vindt.",

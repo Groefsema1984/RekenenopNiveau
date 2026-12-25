@@ -89,15 +89,15 @@
   },
   {
    "layout": "quiz",
-   "stem": "Nu jij! Daan krijgt vijftien euro per maand. Hij geeft vier euro uit aan snoep en vijf euro aan een tijdschrift. Hoeveel houdt hij over? Denk even na.",
-   "vraag": "In € 15, uit € 4 en € 5. Hoeveel blijft over?",
+   "stem": "Nu jij! Daan krijgt vijftien euro per maand. Hij geeft vier euro uit aan snoep en zes euro aan een tijdschrift. Hoeveel houdt hij over? Denk even na.",
+   "vraag": "In € 15, uit € 4 en € 6. Hoeveel blijft over?",
    "opties": [
-    "€ 4",
-    "€ 6",
-    "€ 9"
+    "€ 4",
+    "€ 5",
+    "€ 10"
    ],
-   "antwoord": "€ 6",
-   "antwoord_stem": "Zes euro! Vier plus vijf is negen euro uitgaven. Vijftien min negen is zes euro.",
+   "antwoord": "€ 5",
+   "antwoord_stem": "Vijf euro! Vier plus zes is tien euro uitgaven. Vijftien min tien is vijf euro.",
    "id": 7
   },
   {

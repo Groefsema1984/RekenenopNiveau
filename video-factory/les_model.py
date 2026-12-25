@@ -269,6 +269,7 @@ class Staafgrafiek(Streng):
     markeer: Optional[str] = Field(None, description='naam van de staaf die oplicht')
     vraag: Optional[str] = Field(None, description='naam van de staaf waarvan het getal verborgen blijft (quiz)')
     getallen: Optional[bool] = Field(None, description='true: het getal staat boven elke staaf')
+    titel: Optional[str] = Field(None, max_length=34, description='wat de staven tellen, met eenheid (bijv. "bakjes aardbeien (x 1000)")')
 
 
 class Boekkaft(Streng):

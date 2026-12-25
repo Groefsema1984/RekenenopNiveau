@@ -10,7 +10,7 @@ export type Component =
   | { type: 'straat'; stap: 'plek' | 'stop' | 'kijk' | 'over'; zebrapad?: boolean; auto?: 'links' | 'rechts'; geparkeerd?: boolean }
   | { type: 'kringloop'; stap?: number; labels?: boolean }
   | { type: 'toetsenbord'; links?: string; rechts?: string; duimen?: boolean; streepjes?: boolean; vraag?: string }
-  | { type: 'staafgrafiek'; staven: { naam: string; waarde: number }[]; stap: number; markeer?: string; vraag?: string; getallen?: boolean }
+  | { type: 'staafgrafiek'; staven: { naam: string; waarde: number }[]; stap: number; markeer?: string; vraag?: string; getallen?: boolean; titel?: string }
   | { type: 'boekkaft'; titel?: string; beeld: 'kat-boom' | 'zee' | 'bos' | 'stad'; toon?: 'titel' | 'plaatje' | 'beide' }
   | { type: 'hoek'; soort: 'lijn' | 'recht'; bekend: number; toon?: boolean }
   | { type: 'munten'; munten: number[]; totaal?: boolean }
