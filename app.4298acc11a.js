@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '8add757507';
+const BOUW = '4298acc11a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -8956,7 +8956,7 @@ async function docentDemoKlas(code){
       L.push(Object.assign({'Leerling-ID':'DEMO-'+r.nr,'Naam':'Proefleerling '+r.nr,'Klas':'Demoklas','Laatst gezien':S.upd||''},samenvattingRij()));
     }catch(e){} });
     S=oud;
-    DOC.code=''; DOC.srv=''; DOC.klas=''; DOC.dossier=null; DOC.apps=[]; DOC.rol=''; DOC.examencode=null;
+    DOC.code=''; DOC.srv=''; DOC.klas=''; DOC.dossier=null; DOC.apps=[]; DOC.rol=''; DOC.examencode=null; DOC.kd=null;
     DOC.data={klassen:['Demoklas'],leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demoklas:true,demoTot:j.tot||0};
     go('docent');
   }catch(e){ go('docentLogin'); melding(esc(e.message)) }
@@ -9044,6 +9044,7 @@ async function laadDossier(){
   if(!DOC.code||!DOC.data||DOC.data.lokaal||DOC.data.demo||!serverModus()) return;
   try{ const ik=await api('ik',{docentcode:DOC.code}); DOC.apps=ik.apps||[]; DOC.rol=ik.rol||'' }catch(e){ DOC.apps=[]; DOC.rol='' }
   try{ DOC.dossier=await api('dossier',{docentcode:DOC.code,weken:rapportWeken()}) }catch(e){}
+  try{ DOC.kd=await api('kerndoelkaart',{docentcode:DOC.code}) }catch(e){ DOC.kd=null }
   const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml();
 }
 // ---------- Typediploma in de klas: de leerkracht maakt in de klas een examencode (6 tekens, 2 uur geldig, eigen groep) ----------
@@ -9064,13 +9065,13 @@ function dossierHtml(){
   const d=DOC.dossier; if(!d||!Array.isArray(d.leerlingen)) return `<div id="dossierKaart">${typenExamenHtml()}</div>`;
   const ll=d.leerlingen.filter(l=>!DOC.klas||l.klas===DOC.klas).sort((a,b)=>String(a.klas).localeCompare(String(b.klas))||a.nummer-b.nummer);
   const vk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.vakken&&l.vakken[id]));
-  if(!vk.length) return `<div id="dossierKaart">${typenExamenHtml()}${signalenPerVakHtml(ll)}</div>`;
+  if(!vk.length) return `<div id="dossierKaart">${typenExamenHtml()}${signalenPerVakHtml(ll)}${typeof kdKaartHtml==='function'?kdKaartHtml(DOC.kd):''}</div>`;
   const cel=v=>v&&v.n?`<td><b>${v.n}</b> <span class="zacht klein">${v.n<12?(v.p||0)+'%':''}</span></td>`:'<td class="zacht">–</td>';
   return `<div id="dossierKaart">${typenExamenHtml()}${groepsoverzichtHtml(ll)}${rapportenKaartHtml()}<h2 class="sectie">Alle vakken${DOC.klas?' in '+esc(DOC.klas):''}</h2>
     <p class="zacht klein">Per leerling het niveau in elk vak van Op Niveau en hoe ver de leerling op weg is naar het volgende niveau. Een streepje: in dat vak nog niet geoefend.</p>
     <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen</th></tr></thead><tbody>
     ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l.vakken[id])).join('')}<td>${Math.max(0,...Object.values(l.vakken||{}).map(v=>v.od||0))||'–'}</td></tr>`).join('')}
-    </tbody></table></div>${signalenPerVakHtml(ll)}${dossierXHtml(ll,vk)}</div>`;
+    </tbody></table></div>${signalenPerVakHtml(ll)}${typeof kdKaartHtml==='function'?kdKaartHtml(DOC.kd):''}${dossierXHtml(ll,vk)}</div>`;
 }
 // ---------- signalen per vak: de vaste drie (vastgelopen, zeker-fout, herhalen te laat) uit elk vak, alleen getallen ----------
 // v = noodrem ging af (laatste 14 dagen), z = open zeker-fouten, t = Verkeer: terugval (kende een vraag en had hem daarna fout),
@@ -9283,6 +9284,43 @@ function bordOpgave(ldId,i){
     <div class="bordvoet"><button class="knop" onclick="const u=$('#bordUit');u.hidden=!u.hidden;this.textContent=u.hidden?'Toon de uitwerking':'Verberg de uitwerking'">Toon de uitwerking</button><button class="knop zacht" onclick="bordOpgave('${ldId}',${i})">Andere getallen</button><button class="knop zacht" onclick="$('#bord').remove()">Sluiten</button></div></div>`;
   document.body.appendChild(el); try{ toegankelijk(el) }catch(e){}
 }
+
+// Op Niveau © 2026. Gedeeld door de app (docentdashboard, rapport) en het kwaliteitsdashboard (kwaliteit/index.html laadt ../src/kdkaart.js).
+// Gebruikt alleen esc() van de pagina die dit bestand laadt.
+// Kerndoelenkaart per school (kerndoelen-advies 24-12): per kerndoel en per groep hoeveel leerlingen er dit schooljaar
+// minstens één leerdoel van oefenden, over alle apps. Invoer: het antwoord van de server-actie 'kerndoelkaart'.
+// De server telt alleen per groep en verbergt kleine aantallen: 'w' = 1 tot 4, [lo,hi] = vaste klasse van 5 (nooit een exact getal).
+const KD_VAKNAAM={rekenen:'Rekenen',taal:'Taal',lezen:'Begrijpend Lezen',engels:'Engels',topo:'Topo',typen:'Typen',geschiedenis:'Geschiedenis',natuur:'Natuur & Techniek',verkeer:'Verkeer',burgerschap:'Burgerschap',digitaal:'Digitaal op Niveau'};
+// Kleine aantallen staan er nooit als getal: 'w' (1-4) = lege cel; [lo,hi] = vaste klasse (hi niet boven de groepsgrootte tonen).
+function kdCel(v,g){ if(g.klein) return '<td class="zacht">–</td>';
+  if(v==='w') return '<td aria-label="minder dan 5"></td>';
+  if(Array.isArray(v)){ const lo=+v[0], hi=Math.min(+v[1],+g.totaal); return `<td><b>${hi>lo?`${lo} tot ${hi}`:lo}</b> van ${+g.totaal}</td>` } // K5: vaste klassen [5,9], [10,14] …, nooit een exact getal
+  return `<td>${+v>0?`<b>${+v}</b> van ${+g.totaal}`:'<span class="zacht">0</span>'}</td>` }
+function kdKaartHtml(k){
+  if(!k||!k.kerndoelen||!Array.isArray(k.groepen)||!k.groepen.length) return '';
+  const lg=k.leergebieden||{}, wet=k.wet||[], gr=k.groepen;
+  // Welke apps tellen bij deze school mee (server: geteld = getelde apps die de school heeft). Een kerndoel met alleen leerdoelen uit apps die niet tellen: "nog niet geteld", nooit 0.
+  const geteld=Array.isArray(k.geteld)?k.geteld:(k.apps||[]);
+  const telt=x=>!Array.isArray(x.apps)||x.apps.some(a=>geteld.includes(a));
+  // basisschool: alleen po-kerndoelen; vo-school: alleen vo-kerndoelen; beide soorten groepen: allebei
+  const po=gr.some(g=>/^groep\s*\d/i.test(String(g.groep||g.naam||''))), vo=gr.some(g=>!/^groep\s*\d/i.test(String(g.groep||g.naam||'')));
+  const codes=Object.keys(k.kerndoelen).filter(c=>(po&&c.includes('-PO-'))||(vo&&c.includes('-VO-')));
+  const kop=`<tr><th>Kerndoel</th>${gr.map(g=>`<th>${esc(g.naam)}${g.klein?'<br><span class="klein zacht">minder dan 5 leerlingen</span>':`<br><span class="klein zacht">${+g.totaal} leerlingen</span>`}</th>`).join('')}</tr>`;
+  const leeg=t=>gr.map(()=>`<td class="zacht">${t}</td>`).join('');
+  const blok=Object.keys(lg).map(l=>{ const eigen=codes.filter(c=>c.startsWith(l+'-')); if(!eigen.length) return '';
+    const st=wet.includes(l)?'wet sinds 1-8-2026':'conceptkerndoelen (SLO 2025), beoogd vanaf 1-8-2027';
+    return `<tr class="kdlg"><th colspan="${gr.length+1}">${esc(lg[l])} <span class="klein zacht">${esc(st)}</span></th></tr>`+eigen.map(c=>{ const x=k.kerndoelen[c], code=c.replace(/^[A-Z]{2}-/,'').replace('-',' ');
+      if(!x.ld) return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">nog niet in Op Niveau</span></td>${leeg('–')}</tr>`;
+      if(!telt(x)){ const pakket=Array.isArray(k.geteld)&&x.apps.some(a=>(k.apps||[]).includes(a)), w=pakket?'niet in uw pakket':'nog niet geteld';
+        return `<tr class="zacht"><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein">${w} (${esc(x.apps.map(a=>KD_VAKNAAM[a]||a).join(', '))})</span></td>${leeg(w)}</tr>` }
+      return `<tr><td><b>${esc(code)}</b> ${esc(x.t)}<br><span class="klein zacht">${+(x.ldGeteld??x.ld)} ${+(x.ldGeteld??x.ld)===1?'leerdoel':'leerdoelen'} in Op Niveau</span></td>${gr.map(g=>kdCel(g.cel&&g.cel[c],g)).join('')}</tr>` }).join('') }).join('');
+  const namen=geteld.map(a=>KD_VAKNAAM[a]||a);
+  const niet=(k.nietIn||[]).filter(l=>lg[l]).map(l=>lg[l]);
+  const topo=k.uitleg&&k.uitleg.topo&&geteld.includes('topo')?' '+esc(k.uitleg.topo):'';
+  return `<div class="kaart tabelwrap kdkaart"><h3>Kerndoelenkaart</h3>
+    <p class="klein zacht">Per kerndoel: hoeveel leerlingen van de groep er sinds ${esc(String(k.sinds||'').split('-').reverse().map(x=>String(+x)).join('-'))} minstens één leerdoel van oefenden, in de vakken van Op Niveau samen. Opgeteld per groep, zonder namen. Bij minder dan 5 leerlingen laten we de cel leeg. Kleine aantallen tonen we als bereik, zodat niemand herkenbaar is. Dit is een beeld van het oefenen in Op Niveau. Het is geen toets en geen oordeel over de groep.</p>
+    <table class="rtabel"><thead>${kop}</thead><tbody>${blok}${niet.length?`<tr class="zacht"><td colspan="${gr.length+1}">${esc(niet.join(' en '))}: nog niet in Op Niveau</td></tr>`:''}</tbody></table>
+    <p class="klein zacht">Nederlands en rekenen en wiskunde: Besluit vernieuwde kerndoelen (Stb. 2026, 198), wet sinds 1-8-2026. Andere vakken: conceptkerndoelen (SLO 2025); de nummers volgen de AMvB. Geteld: ${esc(namen.join(', ')||'geen')}.${topo}${Array.isArray(k.geteld)?'':' Verkeer, Begrijpend Lezen en Typen tellen nog niet mee.'}</p></div>` }
 
 // ---------- rapporten: weekrapport voor de leerkracht, vierwekenrapport en ijkmomenten voor de schoolleiding ----------
 // Gebouwd op het leerlingdossier (DOC.dossier) met de wekelijkse momentopnamen van de server (l.hist[maandag][vak] = [niveau, %, oefendagen]).

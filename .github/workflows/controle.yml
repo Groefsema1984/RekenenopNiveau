@@ -80,11 +80,13 @@ jobs:
           node tools/itemtest.js
           node tools/rapporttest.js
           node tools/kerndoelen-per-niveau.js --controle rekenen=.
+          node tools/kerndoelkaart.js --live --controle
           node tools/steuntest.js
           node tools/pilotapptest.js
           node tools/demoklastest.js
           node tools/signaaltest.js
           node tools/examencodetest.js
+          node tools/kerndoelkaartplaatstest.js
           node tools/thematest.js
           node tools/kwaliteittest.js
           node tools/installtest.js
@@ -105,6 +107,7 @@ jobs:
           node platform/tests/platformtest.mjs
           (cd platform/tests/pgjs && npm ci --no-audit --no-fund && node pgjstest.mjs)
           node platform/tests/schooltest.mjs
+          node platform/tests/kerndoelkaarttest.mjs
           node platform/tests/schoolcodetest.mjs
           node platform/tests/signalentest.mjs
           node platform/tests/inrichttest.mjs

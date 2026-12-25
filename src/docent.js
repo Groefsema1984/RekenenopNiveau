@@ -105,7 +105,7 @@ async function docentDemoKlas(code){
       L.push(Object.assign({'Leerling-ID':'DEMO-'+r.nr,'Naam':'Proefleerling '+r.nr,'Klas':'Demoklas','Laatst gezien':S.upd||''},samenvattingRij()));
     }catch(e){} });
     S=oud;
-    DOC.code=''; DOC.srv=''; DOC.klas=''; DOC.dossier=null; DOC.apps=[]; DOC.rol=''; DOC.examencode=null;
+    DOC.code=''; DOC.srv=''; DOC.klas=''; DOC.dossier=null; DOC.apps=[]; DOC.rol=''; DOC.examencode=null; DOC.kd=null;
     DOC.data={klassen:['Demoklas'],leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demoklas:true,demoTot:j.tot||0};
     go('docent');
   }catch(e){ go('docentLogin'); melding(esc(e.message)) }
@@ -193,6 +193,7 @@ async function laadDossier(){
   if(!DOC.code||!DOC.data||DOC.data.lokaal||DOC.data.demo||!serverModus()) return;
   try{ const ik=await api('ik',{docentcode:DOC.code}); DOC.apps=ik.apps||[]; DOC.rol=ik.rol||'' }catch(e){ DOC.apps=[]; DOC.rol='' }
   try{ DOC.dossier=await api('dossier',{docentcode:DOC.code,weken:rapportWeken()}) }catch(e){}
+  try{ DOC.kd=await api('kerndoelkaart',{docentcode:DOC.code}) }catch(e){ DOC.kd=null }
   const el=document.getElementById('dossierKaart'); if(el) el.outerHTML=dossierHtml();
 }
 // ---------- Typediploma in de klas: de leerkracht maakt in de klas een examencode (6 tekens, 2 uur geldig, eigen groep) ----------
@@ -213,13 +214,13 @@ function dossierHtml(){
   const d=DOC.dossier; if(!d||!Array.isArray(d.leerlingen)) return `<div id="dossierKaart">${typenExamenHtml()}</div>`;
   const ll=d.leerlingen.filter(l=>!DOC.klas||l.klas===DOC.klas).sort((a,b)=>String(a.klas).localeCompare(String(b.klas))||a.nummer-b.nummer);
   const vk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.vakken&&l.vakken[id]));
-  if(!vk.length) return `<div id="dossierKaart">${typenExamenHtml()}${signalenPerVakHtml(ll)}</div>`;
+  if(!vk.length) return `<div id="dossierKaart">${typenExamenHtml()}${signalenPerVakHtml(ll)}${typeof kdKaartHtml==='function'?kdKaartHtml(DOC.kd):''}</div>`;
   const cel=v=>v&&v.n?`<td><b>${v.n}</b> <span class="zacht klein">${v.n<12?(v.p||0)+'%':''}</span></td>`:'<td class="zacht">–</td>';
   return `<div id="dossierKaart">${typenExamenHtml()}${groepsoverzichtHtml(ll)}${rapportenKaartHtml()}<h2 class="sectie">Alle vakken${DOC.klas?' in '+esc(DOC.klas):''}</h2>
     <p class="zacht klein">Per leerling het niveau in elk vak van Op Niveau en hoe ver de leerling op weg is naar het volgende niveau. Een streepje: in dat vak nog niet geoefend.</p>
     <div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Groep</th>${vk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen</th></tr></thead><tbody>
     ${ll.map(l=>`<tr><td><b>Nr ${esc(l.nummer)}</b></td><td>${esc(l.klas)}</td>${vk.map(([id])=>cel(l.vakken[id])).join('')}<td>${Math.max(0,...Object.values(l.vakken||{}).map(v=>v.od||0))||'–'}</td></tr>`).join('')}
-    </tbody></table></div>${signalenPerVakHtml(ll)}${dossierXHtml(ll,vk)}</div>`;
+    </tbody></table></div>${signalenPerVakHtml(ll)}${typeof kdKaartHtml==='function'?kdKaartHtml(DOC.kd):''}${dossierXHtml(ll,vk)}</div>`;
 }
 // ---------- signalen per vak: de vaste drie (vastgelopen, zeker-fout, herhalen te laat) uit elk vak, alleen getallen ----------
 // v = noodrem ging af (laatste 14 dagen), z = open zeker-fouten, t = Verkeer: terugval (kende een vraag en had hem daarna fout),

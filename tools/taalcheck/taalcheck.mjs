@@ -111,6 +111,11 @@ if (INHOUD) {
   }
   if (TEKSTEN) for (const t of (Array.isArray(TEKSTEN) ? TEKSTEN : Object.values(TEKSTEN))) voegToe(typeof t === 'string' ? t : [t.titel, t.tekst, t.inhoud, t.t].filter(Boolean).join('\n'), `${INHOUD} · leestekst`);
 }
+// JSON-bestanden met schermteksten (taalcheck.json "jsonTeksten": [{ "bestand": ..., "veld": "t" }]): alle waarden van dat veld
+for (const j of cfg.jsonTeksten || []) {
+  const loop = (o, w) => { if (Array.isArray(o)) o.forEach((x, i) => loop(x, w + '[' + i + ']')); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === j.veld && typeof v === 'string') voegToe(v, j.bestand + ' · ' + w); else loop(v, w ? w + '.' + k : k); } };
+  loop(JSON.parse(fs.readFileSync(path.join(ROOT, j.bestand), 'utf8')), '');
+}
 for (const b of bestanden) {
   if (INHOUD && b.startsWith(INHOUD + path.sep)) continue;
   const src = fs.readFileSync(path.join(ROOT, b), 'utf8');

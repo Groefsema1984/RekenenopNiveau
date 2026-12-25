@@ -66,7 +66,7 @@ function start() {
 }
 // ---------- inloggen met de kwaliteitscode (school) of de bestuurscode ----------
 function inlogScherm(fout) {
-  KW.data = null; $('#tabs').classList.add('verborgen'); $('#demoband').classList.add('verborgen');
+  KW.data = null; KW.kd = null; $('#tabs').classList.add('verborgen'); $('#demoband').classList.add('verborgen');
   $('#schoolNaam').textContent = ''; $('#kopSub').textContent = '';
   $('#inhoud').innerHTML = `<section class="kaart smal mt">
     <h1>Kwaliteitsdashboard</h1>
@@ -146,7 +146,7 @@ function wisSeintje() {
 }
 function teken() {
   if (!KW.data) return;
-  const f = { overzicht, groepen, leerlingen, denkfouten, effect, bestuur, downloaden }[KW.tab];
+  const f = { overzicht, groepen, leerlingen, denkfouten, kerndoelen, effect, bestuur, downloaden }[KW.tab];
   $('#inhoud').innerHTML = `<div class="printkop"><h1>${esc(KW.data.school ? KW.data.school.naam : KW.data.bestuur.naam)} · kwaliteitsdashboard rekenen</h1><p>${KW.data.schooljaar ? 'Schooljaar ' + esc(KW.data.schooljaar) + ', ' : ''}peildatum ${datum(KW.data.peildatum)}</p></div>` + wisSeintje() + f();
 }
 
@@ -382,6 +382,24 @@ function leerlingDetail(l) {
 // =====================================================================================
 // Denkfouten
 // =====================================================================================
+// ---------- kerndoelenkaart: per kerndoel en per groep hoeveel leerlingen eraan werkten (opgeteld, zonder namen) ----------
+async function laadKerndoelen() {
+  KW.kd = { laden: true };
+  try { KW.kd = KW.code ? await vraag({ actie: 'kerndoelkaart', kwaliteitscode: KW.code }) : kwDemoKerndoelen(KW.data.groepen || []) }
+  catch (e) { KW.kd = { fout: e.message } }
+  if (KW.tab === 'kerndoelen') teken();
+}
+function kerndoelen() {
+  if (!KW.kd) { laadKerndoelen(); return kdKop() + '<p class="zacht mt">Kerndoelen ophalen…</p>' }
+  if (KW.kd.laden) return kdKop() + '<p class="zacht mt">Kerndoelen ophalen…</p>';
+  if (KW.kd.fout) return kdKop() + `<section class="kaart"><p>De kerndoelenkaart kon niet geladen worden: ${esc(KW.kd.fout)}</p></section>`;
+  const html = typeof kdKaartHtml === 'function' ? kdKaartHtml(KW.kd) : '';
+  return kdKop() + (html || '<section class="kaart"><p class="leeg">Nog geen gegevens: zodra leerlingen oefenen, vult de kaart zich.</p></section>');
+}
+function kdKop() {
+  return `<div class="paginakop"><div><h1>Kerndoelen</h1><p>Zie per kerndoel waar uw groepen staan: hoeveel leerlingen van elke groep eraan werkten. Zo ziet u snel waar de leerlingen al veel oefenden en waar nog weinig.</p></div></div>`;
+}
+
 function denkfouten() {
   const f = KW.data.denkfouten, max = Math.max(1, ...f.map(x => x.aantal));
   return `
