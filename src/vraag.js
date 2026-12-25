@@ -160,7 +160,7 @@ function invoerVak(id,e,extra='',neg=false,breukIn=false){
   const min=neg?`<button type="button" class="minknop" onclick="minTik('${id}')" aria-label="Minteken ervoor of weg" title="Plus of min">+/−</button>`:''; // +/−: een wisselknop, geen vast minteken (checkronde 17-12)
   // breuk als antwoord: het iPad-toetsenbord heeft geen breukstreep
   const br=breukIn?`<button type="button" class="minknop breukknop" onclick="tekenTik('${id}','/')" aria-label="Breukstreep">/</button><button type="button" class="minknop spatieknop" onclick="spatieTik('${id}')" aria-label="Spatie">spatie</button>`:''; // telefoon-cijferbord heeft geen spatie (gemengd getal 1 1/2)
-  // hoe typ je een breuk of gemengd getal? (melding Sander 25-12: "1/1/2" werd fout gerekend)
+  // hoe typ je een breuk of gemengd getal? (melding 25-12: "1/1/2" werd fout gerekend)
   const tip=breukIn?'<p class="invoertip">Typ een breuk met de schuine streep (/). Bij een heel getal met een breuk zet je er een spatie tussen.</p>':'';
   return `<div class="reken">${min}${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}${br}</div>${tip}`;
 }

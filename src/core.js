@@ -114,7 +114,10 @@ const eur = (x,altijdCent=false) => { const c=Math.abs(rondaf(x,2)%1)>1e-9||alti
 const pct = x => nl(x,2)+'%';
 function parseGetal(s){
   if(s==null) return NaN;
-  s=String(s).trim().replace(/[−–]/g,'-');
+  s=String(s).trim().replace(/[−–](?=\s*\d)/g,'-');
+  // schrijfwijzen die kinderen ook gebruiken (keuring 25-12): ½-teken, "1 en 1/2", "€ 35,-", 58°, 22 °C, 50 m2
+  s=s.replace(/(\d)\s*([½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g,'$1 $2').replace(/[½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g,c=>({'½':'1/2','¼':'1/4','¾':'3/4','⅓':'1/3','⅔':'2/3','⅕':'1/5','⅖':'2/5','⅗':'3/5','⅘':'4/5','⅙':'1/6','⅚':'5/6','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8'})[c]);
+  s=s.replace(/^(-?\d+)\s+en\s+(\d+\s*\/\s*\d+)/,'$1 $2').replace(/,\s*[-–—]{1,2}$/,'').replace(/\s*°\s*C?$/i,'').replace(/([a-zA-Z])\s*[23²³]$/,'$1').trim();
   const gem=s.replace(/[€%]/g,'').trim().match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)\s*[a-zA-Z]*$/); // gemengd getal: 1 1/6
   if(gem) return (gem[1]?-1:1)*(Number(gem[2])+Number(gem[3])/Number(gem[4]));
   s=s.replace(/[€%\s]/g,'').replace(/[a-zA-Z²³\/]+$/,'');
