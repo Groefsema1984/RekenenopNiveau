@@ -100,6 +100,8 @@ jobs:
           node tools/schiltest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
+      - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
+        run: node tools/slimbloktest.js
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs
