@@ -18,7 +18,7 @@ async function stap() {
     }
     return toon('#mfa');
   }
-  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); maandcodes(); statistiek(); paboTellingen(); paboGroepen();
+  toon('#dash'); if (await overzicht() === false) return; await scholen(); democodes(); maandcodes(); statistiek(); meldGetypt(); paboTellingen(); paboGroepen();
 }
 // scholen (functie school; de server eist ook hier tweestapsverificatie)
 const SAPPS = ['rekenen', 'taal', 'engels', 'topo', 'geschiedenis', 'woordjes', 'verkeer', 'typen', 'natuur', 'burgerschap', 'digitaal'];
@@ -122,6 +122,17 @@ async function statistiek() {
     $('#statDag').innerHTML = r.perDag.length ? '<tr><th>Dag</th><th>Pagina\'s geopend</th></tr>' + r.perDag.slice().reverse().map(x => `<tr><td>${dag(x.dag)}</td><td>${x.n}</td></tr>`).join('') : '';
     $('#statBron').innerHTML = r.perBron.length ? '<tr><th>Kwam vandaan</th><th>Aantal</th></tr>' + r.perBron.map(x => `<tr><td>${esc(BRONNAAM(x.bron))}</td><td>${x.n}</td></tr>`).join('') : '';
     $('#statPad').innerHTML = r.perPad.length ? '<tr><th>Pagina</th><th>Aantal</th></tr>' + r.perPad.map(x => `<tr><td>${esc(x.pad)}</td><td>${x.n}</td></tr>`).join('') : ''; }
+  catch (x) { /* nog niet ingelogd of geen beheer */ }
+}
+// getypte antwoorden bij "Er zijn meer goede antwoorden" (alleen hier, achter tweestapsverificatie)
+async function meldGetypt() {
+  try { const r = await functie('ouder', { actie: 'beheer_meld_getypt' });
+    $('#meldGetypt').innerHTML = r.rijen.length ? '<tr><th>Vak</th><th>Vraag</th><th>Getypt</th><th>Meldingen</th><th>Laatste</th><th>Code</th></tr>' +
+      r.rijen.map(x => {
+        // k-anonimiteit: een antwoord staat er pas als het minstens k keer gemeld is; de rest alleen als aantal
+        const getoond = (x.getypt || []).map((g, i) => `${esc(g)} (${(x.keer || [])[i]}×)`);
+        if (x.anders) getoond.push(`${x.anders} ${x.anders === 1 ? 'ander antwoord' : 'andere antwoorden'} (minder dan ${r.k || 3} keer)`);
+        return `<tr><td>${esc(x.app)}</td><td>${esc(x.vraag || '')}</td><td>${getoond.join(' | ')}</td><td>${x.n}</td><td>${esc(x.laatste)}</td><td>${esc(x.vc)}</td></tr>`; }).join('') : '<tr><td>Nog geen getypte antwoorden.</td></tr>'; }
   catch (x) { /* nog niet ingelogd of geen beheer */ }
 }
 // Pabo op Niveau: anonieme tellingen per vraag en de ijking met echte uitslagen
