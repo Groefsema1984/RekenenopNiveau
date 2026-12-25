@@ -341,7 +341,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '9897cd22c7';
+const BOUW = '60bb268844';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7703,15 +7703,30 @@ function meldOpen(){
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
 }
 function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
+// Getypt antwoord bij een melding: letterlijk dezelfde regel als meldGegeven op de server (_shared/regels.js).
+// Weg bij meer dan 30 tekens, een cijfer, @, url of schuine streep, woorden als heet/naam/woon/adres/mail/telefoon,
+// of een woord met een hoofdletter dat niet in de vraag of de opties staat (waarschijnlijk een naam).
+const MELD_GEGEVEN_MAX=30;
+function meldGegeven(g,vraag,opties){
+  const s=String(g==null?'':g).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  if(!s||s.length>MELD_GEGEVEN_MAX) return null;
+  if(/[0-9@\/\\]/.test(s)||/https?:|www\.|\.(nl|com|be|org|net|eu|io)\b/i.test(s)) return null;
+  if(/(^|[^\p{L}])(heet|heten|naam|woon|woont|adres|mail|email|telefoon|mobiel)([^\p{L}]|$)/iu.test(s)) return null;
+  const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).replace(/<[^>]+>/g,' ').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
+  for(const w of s.split(/[^\p{L}]+/u).filter(Boolean)) if(/\p{Lu}/u.test(w)&&!bekend.has(w.toLowerCase())) return null;
+  return s;
+}
 const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 function meldStuur(){
   if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
-  const vc=vraagCode(it);
-  if(!S||!S.id||S.demo||demoModus||!serverModus()) meldAnoniem({vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden:r?r.value:'antwoord',
-    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):''});
-  else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
-    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
+  const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(it.vraag,400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
+  // getypt antwoord alleen bij "meer goede antwoorden" en een typvraag, kort en gefilterd (Sander 25-12-2026)
+  const getypt=reden==='meer'&&!it.opties&&res&&!res.goed?meldGegeven(res.gegeven,vraag,opties):null;
+  if(!S||!S.id||S.demo||demoModus||!serverModus()) meldAnoniem(Object.assign({vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties},getypt?{gegeven:getypt}:{}));
+  else { event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden,vraag,opties,
     juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)});
+    // het getypte antwoord gaat NIET mee in het event (dat is aan het account gekoppeld), maar los en zonder koppeling
+    if(getypt) meldAnoniem({vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties,gegeven:getypt,bij:1}); }
   if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
   MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }

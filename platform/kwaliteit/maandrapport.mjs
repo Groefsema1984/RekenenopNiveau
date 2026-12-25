@@ -36,10 +36,10 @@ export function maakRapport(data, maand) {
     totaal += blok.length + meld.length + vBlok.length + afleiders.length;
     uit.push(`## ${NAAM[app] || app} (repo ${REPO[app] || '?'})`, '');
     if (meld.length) {
-      uit.push(`### Gemelde vragen (${meld.length})`, '', '| Status | Kinderen | Meldingen | Redenen | Opgave | Vraag | Goed antwoord in de app | Opties | Code |', '|---|---|---|---|---|---|---|---|---|');
+      uit.push(`### Gemelde vragen (${meld.length})`, '', '| Status | Kinderen | Meldingen | Redenen | Opgave | Vraag | Goed antwoord in de app | Opties | Getypt (meer goede antwoorden) | Code |', '|---|---|---|---|---|---|---|---|---|---|');
       for (const m of meld) {
         const r = Object.keys(REDEN).filter(k => +m[k] > 0).map(k => `${REDEN[k]} ${m[k]}×`).join(', ');
-        uit.push(`| ${m.kinderen >= ITEM.MELD_KINDEREN ? '**uit**' : 'aan'} | ${m.kinderen} | ${m.n}${+m.anoniem ? ` (${m.anoniem} zonder koppeling)` : ''} | ${cel(r)} | ${cel(m.sj)} (niveau ${cel(m.niv)}) | ${cel(m.vraag)} | ${cel(m.juist)} | ${cel(m.opties)} | ${cel(m.vc)} |`);
+        uit.push(`| ${m.kinderen >= ITEM.MELD_KINDEREN ? '**uit**' : 'aan'} | ${m.kinderen} | ${m.n}${+m.anoniem ? ` (${m.anoniem} zonder koppeling)` : ''} | ${cel(r)} | ${cel(m.sj)} (niveau ${cel(m.niv)}) | ${cel(m.vraag)} | ${cel(m.juist)} | ${cel(m.opties)} | ${cel(m.gegeven)} | ${cel(m.vc)} |`);
       }
       uit.push('');
     }

@@ -25,13 +25,38 @@ const ouder = async (token, body) => {
 { const m = await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', sj: 'V4.x|mc', ld: 'V4.x', niv: 4, reden: 'antwoord', vraag: '<b>7 x 8</b> =', opties: '54 | 56', naam: 'Piet', ip: '1.2.3.4' });
   ok(m.ok, 'melding: anoniem opgeslagen');
   const rij = (await q('select * from prive.meldingen'))[0];
-  ok(rij && Object.keys(rij).sort().join() === 'app,id,ld,niv,opties,reden,sj,tijd,vc,vraag' && rij.vraag === '7 x 8 =', 'melding: alleen vraag, reden en tijd; geen naam, IP of account; html eruit');
+  ok(rij && Object.keys(rij).sort().join() === 'app,bij,gegeven,id,ld,niv,opties,reden,sj,tijd,vc,vraag' && rij.gegeven === null && rij.vraag === '7 x 8 =', 'melding: alleen vraag, reden en tijd; geen naam, IP of account; html eruit');
   ok((await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', reden: 'iets anders' })).http === 400 && (await tel({ actie: 'melding', app: 'rekenen', vc: 'x', reden: 'taal' })).http === 400, 'melding: alleen vaste redenen en een geldige vraagcode');
   ok((await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', reden: 'taal' }, null)).http === 403, 'melding: alleen vanaf de eigen sites');
   const { meldSql } = await import('../supabase/functions/_shared/kwaliteit.js');
   const ms = await q(meldSql("'rekenen'"));
   ok(ms.length === 1 && ms[0].n === 1 && ms[0].anoniem === 1 && ms[0].kinderen === 0 && ms[0].r_antwoord === 1, 'melding: telt mee in het maandrapport, maar zet de vraag niet vanzelf uit');
   ok((await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:2V1-b-A1(30)', reden: 'werkt' })).ok && (await q("select vc from prive.meldingen where app = 'verkeer'"))[0].vc === 'vk:2v1-b-a1_30_', 'melding: vraagcode van Verkeer (hoofdletters, haakjes) netjes opgeslagen');
+  // getypt antwoord bij "meer goede antwoorden" (Sander 25-12-2026): kort, gefilterd, nooit een naam of contactgegeven
+  const { meldGegeven } = await import('../supabase/functions/_shared/regels.js');
+  const vr = 'Wat moet er voor en achter op je fiets aan?';
+  for (const [g, moet, t] of [['lampjes aan', 'lampjes aan', 'gewoon antwoord'], ['Lauren', null, 'naam'], ['ik heet Lauren', null, '"ik heet Lauren"'], ['ik heet lauren', null, '"ik heet lauren" (kleine letter)'],
+    ['lauren@gmail.com', null, 'e-mailadres'], ['0612345678', null, 'telefoonnummer'], ['06-12 34 56 78', null, 'telefoonnummer met streepjes'], ['www.lampje.nl', null, 'website'],
+    ['mijn naam is piet', null, '"mijn naam is"'], ['een heel lang antwoord van meer dan dertig tekens', null, 'langer dan 30 tekens'], ['Fiets lampjes', 'Fiets lampjes', 'hoofdletter op een woord uit de vraag mag'],
+    ['Lampje', null, 'hoofdletter op een woord buiten de vraag: weg (kan een naam zijn)']])
+    ok(meldGegeven(g, vr, '') === moet, 'meldGegeven: ' + t);
+  await q('delete from prive.meldingen');
+  for (const [g, t] of [['Lauren', 'naam'], ['ik heet Lauren', 'ik heet Lauren'], ['lauren@gmail.com', 'e-mail'], ['0612345678', 'telefoon'], ['06 12 34 56 78', 'telefoon']]) {
+    await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: g }); }
+  ok((await q('select gegeven from prive.meldingen where gegeven is not null')).length === 0, 'server: naam, e-mail en telefoon worden nooit opgeslagen');
+  await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'taal', vraag: vr, gegeven: 'lampje' });
+  ok((await q("select gegeven from prive.meldingen where reden = 'taal'"))[0].gegeven === null, 'server: getypt antwoord alleen bij "meer goede antwoorden"');
+  await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: '  lampjes   aan ' });
+  ok((await q("select gegeven from prive.meldingen where gegeven is not null"))[0].gegeven === 'lampjes aan', 'server: kort antwoord bewaard (spaties netjes)');
+  let dbFout = ''; try { await q("insert into prive.meldingen (app, vc, reden, gegeven) values ('verkeer','vk:z2','meer','0612345678')") } catch (e) { dbFout = e.message }
+  ok(/check/i.test(dbFout), 'database weigert zelf een getypt antwoord met cijfers');
+  await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: 'lampjes', bij: 1 });
+  await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: 'Lauren', bij: 1 });
+  const mv = (await q(meldSql("'verkeer'"))).find(x => x.vc === 'vk:z2');
+  ok(mv && mv.n === 7 && mv.r_meer === 6 && /lampjes aan/.test(mv.gegeven) && /lampjes( |$)/.test(mv.gegeven) && !/Lauren/.test(mv.gegeven), 'maandrapport: getypte antwoorden erbij; een aanvulling bij een gekoppelde melding telt niet dubbel (' + (mv && mv.n) + ')');
+  ok((await q('select count(*)::int as n from prive.meldingen where bij'))[0].n === 1, 'aanvulling zonder bruikbaar antwoord wordt niet bewaard');
+  await q("update prive.meldingen set tijd = now() - interval '91 days' where gegeven = 'lampjes aan'"); await q('select prive.opruimen()');
+  ok((await q("select count(*)::int as n from prive.meldingen where gegeven = 'lampjes aan'"))[0].n === 0 && (await q("select count(*)::int as n from prive.meldingen where reden = 'meer' and not bij"))[0].n >= 1, 'na 90 dagen: getypt antwoord gewist, de melding zelf blijft');
   let vol = 0; for (let i = 0; i < 31; i++) if ((await tel({ actie: 'melding', app: 'taal', vc: 'vq:x' + i, reden: 'taal' })).http === 429) vol++;
   ok(vol >= 1, 'melding: rem per netwerk'); }
 

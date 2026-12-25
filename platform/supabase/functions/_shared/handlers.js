@@ -12,7 +12,7 @@
 import {
   PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
-  mergeStaat, schoonStaat, schoonEvent, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
+  mergeStaat, schoonStaat, schoonEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
   PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
@@ -1908,9 +1908,16 @@ async function meldingAnoniem(deps, req, d) {
   if (!/^[a-z-]{3,20}$/.test(app) || !/^[a-z]{2}:[0-9a-z._:-]{1,40}$/.test(vc) || !MELDING.REDENEN.includes(reden)) throw new Fout('Ongeldige melding');
   await rem(q, 'melding:' + ip(req), MELDING.PER_ADRES, 60);
   await rem(q, 'melding:alle', MELDING.ALLE, 60);
-  await q('insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties) values ($1,$2,$3,$4,$5,$6,$7,$8)',
-    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, kortTekst(d.vraag, 400), kortTekst(d.opties, 400)]);
-  if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) await q(`delete from prive.meldingen where tijd < now() - ($1::int * interval '1 day')`, [MELDING.DAGEN_BEWAREN]);
+  // getypt antwoord (25-12-2026): alleen bij "meer goede antwoorden", kort en gefilterd (meldGegeven), zonder koppeling
+  const vraag = kortTekst(d.vraag, 400), opties = kortTekst(d.opties, 400);
+  const gegeven = reden === 'meer' ? meldGegeven(d.gegeven, vraag, opties) : null, bij = d.bij === 1 || d.bij === true;
+  if (bij && !gegeven) return {};   // een aanvulling zonder bruikbaar antwoord heeft geen nut (de melding zelf kwam al binnen)
+  await q('insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, bij) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',
+    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven, bij]);
+  if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) {
+    await q(`delete from prive.meldingen where tijd < now() - ($1::int * interval '1 day')`, [MELDING.DAGEN_BEWAREN]);
+    await q(`update prive.meldingen set gegeven = null where gegeven is not null and tijd < now() - interval '90 days'`);
+  }
   return {};
 }
 // Pabo op Niveau (grote ronde 22-12-2026, akkoord Sander): anonieme tellingen per vraag en ijking met echte uitslagen.

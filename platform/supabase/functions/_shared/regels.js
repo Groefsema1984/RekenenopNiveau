@@ -344,6 +344,20 @@ export function schoonStaat(s) {
 //   of ≤ 3 (8+). Zonder 'juist' gaat een woord nooit door (een losse naam valt zo weg); een woord van de stoplijst nooit.
 // Al het andere wordt "[eigen antwoord, N tekens]". Een zin gaat er nooit door. De server (regels.js) en de database
 // (prive.gegeven_veilig) doen precies hetzelfde. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026, keuring 16 + 19). Alleen kort en
+// gefilterd, en alleen in prive.meldingen (zonder koppeling). Weg (null) bij: langer dan 30 tekens, een cijfer, @, een url
+// of schuine streep, een woord als heet/naam/woon/adres/mail/telefoon, of een woord met een hoofdletter dat niet in de
+// vraag of de opties staat (dan is het waarschijnlijk een naam). Letterlijk dezelfde regel als meldGegeven in de app.
+export const MELD_GEGEVEN_MAX = 30;
+export function meldGegeven(g, vraag, opties) {
+  const s = String(g == null ? '' : g).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!s || s.length > MELD_GEGEVEN_MAX) return null;
+  if (/[0-9@\/\\]/.test(s) || /https?:|www\.|\.(nl|com|be|org|net|eu|io)\b/i.test(s)) return null;
+  if (/(^|[^\p{L}])(heet|heten|naam|woon|woont|adres|mail|email|telefoon|mobiel)([^\p{L}]|$)/iu.test(s)) return null;
+  const bekend = new Set(String((vraag == null ? '' : vraag) + ' ' + (opties == null ? '' : opties)).replace(/<[^>]+>/g, ' ').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
+  for (const w of s.split(/[^\p{L}]+/u).filter(Boolean)) if (/\p{Lu}/u.test(w) && !bekend.has(w.toLowerCase())) return null;
+  return s;
+}
 export const GEGEVEN_MAX = 40;
 export const GEGEVEN_EENHEDEN = ['millimeter', 'centimeter', 'kilometer', 'milliliter', 'kilogram', 'seconden', 'procent', 'minuten', 'seconde', 'graden', 'meter', 'liter', 'gram', 'kilo', 'euro', 'cent', 'minuut', 'dagen', 'weken', 'jaar', 'keer', 'stuks', 'g/cm³', 'km/u', 'km/h', 'm/s', 'mm²', 'cm²', 'dm²', 'km²', 'mm³', 'cm³', 'dm³', 'kWh', 'ton', 'sec', 'min', 'uur', 'dag', '°C', 'm²', 'm³', 'mm', 'cm', 'dm', 'km', 'ha', 'ml', 'cl', 'dl', 'mg', 'kg', 'kW', 'kN', 'Pa', 'Hz', 'dB', 'm', 'l', 'g', 's', 'u', 'h', 'N', 'W', 'V', 'J', '€', '%'];
 const GEGEVEN_DEEL = "[A-Za-zÀ-ÖØ-öø-ÿĀ-ž][a-zß-öø-ÿĀ-ž]*";
