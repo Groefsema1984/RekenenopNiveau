@@ -6,7 +6,7 @@ from typing import Annotated, Literal, Optional, Union
 
 from pydantic import field_validator, BaseModel, ConfigDict, Field, model_validator
 
-Vak = Literal['rekenen', 'taal', 'lezen', 'engels', 'topo', 'geschiedenis', 'natuur', 'burgerschap', 'verkeer', 'typen']
+Vak = Literal['rekenen', 'taal', 'lezen', 'engels', 'topo', 'geschiedenis', 'natuur', 'burgerschap', 'verkeer', 'typen', 'economie']
 Layout = Literal['titel', 'uitleg', 'stappen', 'vergelijk', 'quiz', 'samenvatting']
 
 # Vaste regels Op Niveau: nooit "hangen" (altijd "onthouden"), geen emoji. Prijzen van Op Niveau staan in de prompt (euro's in rekensommen mogen wel).

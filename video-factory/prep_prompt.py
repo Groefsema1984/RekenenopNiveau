@@ -21,9 +21,9 @@ from les_model import Les  # noqa: E402
 
 VAKNAAM = {'rekenen': 'Rekenen', 'taal': 'Taal', 'lezen': 'Begrijpend Lezen', 'engels': 'Engels', 'topo': 'Topo',
            'geschiedenis': 'Geschiedenis', 'nt': 'Natuur & Techniek', 'natuur': 'Natuur & Techniek',
-           'burgerschap': 'Burgerschap', 'verkeer': 'Verkeer', 'typen': 'Typen'}
+           'burgerschap': 'Burgerschap', 'verkeer': 'Verkeer', 'typen': 'Typen', 'economie': 'Economie'}
 VAKKLEUR = {'rekenen': '#C8651A', 'taal': '#127F76', 'lezen': '#2F6BC4', 'engels': '#6544B8', 'topo': '#9A6B00',
-            'geschiedenis': '#8A4B2A', 'natuur': '#2F7D45', 'burgerschap': '#B03A48', 'verkeer': '#B73A3A', 'typen': '#B23A6E'}
+            'geschiedenis': '#8A4B2A', 'natuur': '#2F7D45', 'burgerschap': '#B03A48', 'verkeer': '#B73A3A', 'typen': '#B23A6E', 'economie': '#5B6B1E'}
 BOILER = ('Denk even na. Meer tijd nodig?', 'Had jij het ook goed?', 'Oefen dit in de app')
 
 STIJL = """Vlakke, rustige illustratie in de huisstijl van Op Niveau (educatieve app voor kinderen van 6 tot 12 jaar).

@@ -1,0 +1,130 @@
+{
+ "slug": "ec6-limonadekraam",
+ "vak": "economie",
+ "groep": 6,
+ "titel": "Winst met een limonadekraam",
+ "leerdoel": "Je leert wat kosten, opbrengst en winst zijn en hoe je winst uitrekent.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat kosten, opbrengst en winst zijn.",
+   "kop": "Winst met een limonadekraam",
+   "tekst": "Kosten, opbrengst en winst.",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lisa start een limonadekraam. Ze koopt citroenen, suiker en bekers. Dat kost samen zes euro.",
+   "kop": "Eerst de kosten",
+   "tekst": "Kosten: wat je uitgeeft om iets te maken.",
+   "component": {
+    "type": "getal",
+    "waarde": 6,
+    "voor": "€",
+    "label": "kosten"
+   },
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ze verkoopt twintig bekers voor vijftig cent per beker. Dat levert tien euro op. Dat heet de opbrengst.",
+   "kop": "Dan de opbrengst",
+   "tekst": "Opbrengst: het geld dat je krijgt.",
+   "component": {
+    "type": "getal",
+    "waarde": 10,
+    "voor": "€",
+    "label": "opbrengst"
+   },
+   "id": 3
+  },
+  {
+   "layout": "stappen",
+   "stem": "Winst reken je zo uit. Pak de opbrengst van tien euro. Haal de kosten van zes euro eraf. Er blijft vier euro winst over.",
+   "kop": "Winst uitrekenen",
+   "punten": [
+    "Opbrengst: € 10",
+    "Kosten eraf: € 6",
+    "Winst: € 4"
+   ],
+   "id": 4
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de grafiek. De opbrengst is hoger dan de kosten. Het stuk daartussen is de winst.",
+   "kop": "Winst in een grafiek",
+   "tekst": "Winst = opbrengst min kosten.",
+   "component": {
+    "type": "staafgrafiek",
+    "staven": [
+     {
+      "naam": "kosten",
+      "waarde": 6
+     },
+     {
+      "naam": "opbrengst",
+      "waarde": 10
+     }
+    ],
+    "stap": 2,
+    "getallen": true
+   },
+   "id": 5
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de opbrengst winst noemen. Tien euro ontvangen is nog geen tien euro winst.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Winst is al het geld dat je krijgt.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Winst is wat overblijft na de kosten.",
+    "soort": "goed"
+   },
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Tom verkoopt koekjes. De kosten zijn drie euro. De opbrengst is acht euro. Hoeveel winst maakt Tom? Denk even na.",
+   "vraag": "Kosten € 3, opbrengst € 8. Hoeveel winst?",
+   "opties": [
+    "€ 3",
+    "€ 5",
+    "€ 11"
+   ],
+   "antwoord": "€ 5",
+   "antwoord_stem": "Vijf euro! Acht euro opbrengst min drie euro kosten is vijf euro winst.",
+   "onthul": {
+    "type": "staafgrafiek",
+    "staven": [
+     {
+      "naam": "kosten",
+      "waarde": 3
+     },
+     {
+      "naam": "opbrengst",
+      "waarde": 8
+     }
+    ],
+    "stap": 1,
+    "getallen": true
+   },
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Kosten zijn wat je uitgeeft. Opbrengst is wat je ontvangt. Winst is opbrengst min kosten.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Kosten: wat je uitgeeft",
+    "Opbrengst: wat je ontvangt",
+    "Winst = opbrengst min kosten"
+   ],
+   "id": 8
+  }
+ ]
+}

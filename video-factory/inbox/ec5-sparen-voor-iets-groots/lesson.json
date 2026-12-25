@@ -1,0 +1,135 @@
+{
+ "slug": "ec5-sparen-voor-iets-groots",
+ "vak": "economie",
+ "groep": 5,
+ "titel": "Sparen voor iets groots",
+ "leerdoel": "Je leert hoe je spaart en hoe je uitrekent hoe lang sparen duurt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je sparen voor iets groots.",
+   "kop": "Sparen voor iets groots",
+   "tekst": "Hoe lang moet je sparen?",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Sem wil een skateboard van dertig euro. Hij heeft nog geen geld. Hij krijgt elke week zakgeld.",
+   "kop": "Sem wil een skateboard",
+   "tekst": "Het skateboard kost € 30.",
+   "component": {
+    "type": "getal",
+    "waarde": 30,
+    "voor": "€",
+    "label": "skateboard"
+   },
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Sparen betekent: geld opzijleggen en niet uitgeven. Zo wordt je stapeltje steeds groter.",
+   "kop": "Wat is sparen?",
+   "tekst": "Geld opzijleggen en niet uitgeven.",
+   "id": 3
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de munten. Sem legt elke week vijf euro opzij. Twee munten van twee euro en één munt van één euro.",
+   "kop": "Elke week € 5",
+   "tekst": "Sem spaart elke week € 5.",
+   "component": {
+    "type": "munten",
+    "munten": [
+     2,
+     2,
+     1
+    ],
+    "totaal": true
+   },
+   "id": 4
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de tabel. Na één week heeft Sem vijf euro. Na twee weken tien euro. Na drie weken vijftien euro.",
+   "kop": "Week na week",
+   "tekst": "Elke week komt er € 5 bij.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "weken",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "1",
+      "5"
+     ],
+     [
+      "2",
+      "10"
+     ],
+     [
+      "3",
+      "15"
+     ]
+    ]
+   },
+   "id": 5
+  },
+  {
+   "layout": "stappen",
+   "stem": "Sparen lukt beter met een plan. Schrijf je doel op. Leg elke week hetzelfde bedrag weg. Haal er tussendoor niets uit.",
+   "kop": "Zo lukt sparen",
+   "punten": [
+    "Schrijf je doel op",
+    "Elke week hetzelfde bedrag",
+    "Haal er tussendoor niets uit"
+   ],
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Hoeveel weken moet Sem sparen voor het skateboard van dertig euro? Denk even na.",
+   "vraag": "Elke week € 5. Hoeveel weken voor € 30?",
+   "opties": [
+    "3 weken",
+    "6 weken",
+    "30 weken"
+   ],
+   "antwoord": "6 weken",
+   "antwoord_stem": "Zes weken! Vijf, tien, vijftien, twintig, vijfentwintig, dertig. Dat zijn zes keer vijf euro.",
+   "onthul": {
+    "type": "tabel",
+    "kop": [
+     "weken",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "3",
+      "15"
+     ],
+     [
+      "6",
+      "30"
+     ]
+    ],
+    "pijlen": [
+     "× 2"
+    ]
+   },
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Sparen is geld opzijleggen. Leg elke week hetzelfde bedrag weg. Tel per week verder tot je doel.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Sparen: geld opzijleggen",
+    "Elke week hetzelfde bedrag",
+    "Tel per week verder tot je doel"
+   ],
+   "id": 8
+  }
+ ]
+}

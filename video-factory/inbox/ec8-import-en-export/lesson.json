@@ -1,0 +1,120 @@
+{
+ "slug": "ec8-import-en-export",
+ "vak": "economie",
+ "groep": 8,
+ "titel": "Import en export",
+ "leerdoel": "Je leert wat import en export zijn en waarom landen met elkaar handelen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat import en export zijn.",
+   "kop": "Import en export",
+   "tekst": "Handel tussen landen.",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Import betekent: spullen uit een ander land halen. Export betekent: spullen aan een ander land verkopen.",
+   "kop": "Twee woorden",
+   "tekst": "Import: halen. Export: verkopen aan het buitenland.",
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de kaart. Bananen groeien niet in Nederland. Het is hier te koud. Daarom halen we ze uit warme landen, zoals Ecuador.",
+   "kop": "Bananen uit Ecuador",
+   "tekst": "Bananen zijn import.",
+   "component": {
+    "type": "kaart",
+    "gebied": "wereld",
+    "route": [
+     [
+      -78.5,
+      -1.5
+     ],
+     [
+      4.3,
+      51.9
+     ]
+    ],
+    "punten": [
+     {
+      "naam": "Ecuador",
+      "lon": -78.5,
+      "lat": -1.5
+     },
+     {
+      "naam": "Nederland",
+      "lon": 5.3,
+      "lat": 52.1
+     }
+    ]
+   },
+   "id": 3
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nederland verkoopt ook veel aan andere landen. Bijvoorbeeld kaas, bloemen en tomaten. Dat is export.",
+   "kop": "Wat Nederland verkoopt",
+   "tekst": "Kaas, bloemen en tomaten gaan naar het buitenland.",
+   "id": 4
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Veel spullen komen binnen via de haven van Rotterdam. Dat is de grootste haven van Europa. Daar laden en lossen grote schepen.",
+   "kop": "De haven",
+   "tekst": "Rotterdam: de grootste haven van Europa.",
+   "component": {
+    "type": "kaart",
+    "gebied": "europa",
+    "punten": [
+     {
+      "naam": "Rotterdam",
+      "lon": 4.48,
+      "lat": 51.92
+     }
+    ]
+   },
+   "id": 5
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is import en export omdraaien. Export gaat het land uit. Import komt het land in.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Export",
+    "tekst": "Het land uit: verkopen aan het buitenland",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Import",
+    "tekst": "Het land in: halen uit het buitenland",
+    "soort": "neutraal"
+   },
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Een Nederlandse boer verkoopt tulpen aan Duitsland. Is dat import of export? Denk even na.",
+   "vraag": "Tulpen uit Nederland naar Duitsland: import of export?",
+   "opties": [
+    "Import",
+    "Export"
+   ],
+   "antwoord": "Export",
+   "antwoord_stem": "Export! De tulpen gaan het land uit. Nederland verkoopt ze aan Duitsland.",
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Import is spullen uit het buitenland halen. Export is spullen aan het buitenland verkopen. Landen handelen omdat niet alles overal groeit of gemaakt wordt.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Import: uit het buitenland halen",
+    "Export: aan het buitenland verkopen",
+    "Niet alles groeit of wordt overal gemaakt"
+   ],
+   "id": 8
+  }
+ ]
+}

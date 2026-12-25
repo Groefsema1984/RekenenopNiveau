@@ -23,7 +23,7 @@ export const kleur = {
 
 export type Vak =
   | 'rekenen' | 'taal' | 'lezen' | 'engels' | 'topo' | 'geschiedenis'
-  | 'natuur' | 'burgerschap' | 'verkeer' | 'typen';
+  | 'natuur' | 'burgerschap' | 'verkeer' | 'typen' | 'economie';
 
 // k = vakkleur (tekst, accenten), banner = lichtere bannerkleur, bg = zachte vlakkleur, wm = woordmerk-bestand
 export const vakken: Record<Vak, { naam: string; k: string; banner: string; bg: string; wm: string }> = {
@@ -37,6 +37,7 @@ export const vakken: Record<Vak, { naam: string; k: string; banner: string; bg: 
   burgerschap: { naam: 'Burgerschap', k: '#B03A48', banner: '#E8848F', bg: '#F9EBED', wm: 'burgerschap' },
   verkeer: { naam: 'Verkeer', k: '#B73A3A', banner: '#E88A8A', bg: '#F9EBEB', wm: 'verkeer' },
   typen: { naam: 'Typen', k: '#B23A6E', banner: '#E58AB2', bg: '#F9EBF1', wm: 'typen' },
+  economie: { naam: 'Economie', k: '#5B6B1E', banner: '#B5C95A', bg: '#F3F6E4', wm: 'algemeen' },
 };
 
 export const font = {

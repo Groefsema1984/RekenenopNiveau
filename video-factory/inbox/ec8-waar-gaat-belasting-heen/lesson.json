@@ -1,0 +1,97 @@
+{
+ "slug": "ec8-waar-gaat-belasting-heen",
+ "vak": "economie",
+ "groep": 8,
+ "titel": "Waar gaat belasting heen?",
+ "leerdoel": "Je leert wat belasting is en waar de overheid het geld aan uitgeeft.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat belasting is en waar het geld heen gaat.",
+   "kop": "Waar gaat belasting heen?",
+   "tekst": "Samen betalen voor dingen van iedereen.",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Belasting is geld dat mensen en bedrijven aan de overheid betalen. De overheid gebruikt dat geld voor dingen van ons allemaal.",
+   "kop": "Wat is belasting?",
+   "tekst": "Geld voor de overheid, voor dingen van iedereen.",
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wie werkt, betaalt belasting over het loon. En als je iets koopt, zit er vaak ook belasting in de prijs.",
+   "kop": "Wie betaalt?",
+   "tekst": "Over loon en in de prijs van spullen.",
+   "id": 3
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de keten. Mensen betalen belasting. De overheid verzamelt het geld. Daarna betaalt ze voorzieningen voor iedereen.",
+   "kop": "Van jou naar iedereen",
+   "tekst": "Belasting wordt samen gedeeld.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Mensen betalen",
+     "Overheid verzamelt",
+     "Voorzieningen voor iedereen"
+    ],
+    "kring": false
+   },
+   "id": 4
+  },
+  {
+   "layout": "stappen",
+   "stem": "Waar gaat het geld bijvoorbeeld heen? Naar scholen en leraren. Naar wegen en dijken. Naar de politie en de brandweer.",
+   "kop": "Waar gaat het heen?",
+   "punten": [
+    "Scholen en leraren",
+    "Wegen en dijken",
+    "Politie en brandweer"
+   ],
+   "id": 5
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat belasting gewoon weg is. Het geld komt terug in dingen die je elke dag gebruikt.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Belasting verdwijnt en je ziet er niets van.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Je ziet het terug in scholen, wegen en dijken.",
+    "soort": "goed"
+   },
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Welke van deze dingen betaalt de overheid met belastinggeld? Denk even na.",
+   "vraag": "Wat betaalt de overheid met belastinggeld?",
+   "opties": [
+    "Jouw nieuwe fiets",
+    "Een speeltuin in het park",
+    "Het zakgeld van kinderen"
+   ],
+   "antwoord": "Een speeltuin in het park",
+   "antwoord_stem": "Een speeltuin in het park! Die is voor iedereen. Gemeenten betalen zulke dingen met belastinggeld. Je eigen fiets betaal je zelf.",
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Belasting is geld voor de overheid. Iedereen die werkt of iets koopt, betaalt mee. Het geld gaat naar dingen voor iedereen.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Belasting: geld voor de overheid",
+    "Wie werkt of iets koopt, betaalt mee",
+    "Het gaat naar dingen voor iedereen"
+   ],
+   "id": 8
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "ec7-van-boon-tot-reep",
+ "vak": "economie",
+ "groep": 7,
+ "titel": "Van boon tot reep",
+ "leerdoel": "Je leert de keten van grondstof tot winkel en wie er onderweg geld verdient.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag volg je de reis van een cacaoboon tot een chocoladereep.",
+   "kop": "Van boon tot reep",
+   "tekst": "De keten van grondstof tot winkel.",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de kaart. Cacao groeit in warme landen, zoals Ivoorkust en Ghana. Daar plukken boeren de cacaovruchten.",
+   "kop": "De boer",
+   "tekst": "Cacao is een grondstof uit warme landen.",
+   "component": {
+    "type": "kaart",
+    "gebied": "wereld",
+    "route": [
+     [
+      -5.5,
+      7.5
+     ],
+     [
+      4.3,
+      51.9
+     ]
+    ],
+    "punten": [
+     {
+      "naam": "Ivoorkust",
+      "lon": -5.5,
+      "lat": 7.5
+     },
+     {
+      "naam": "Nederland",
+      "lon": 5.3,
+      "lat": 52.1
+     }
+    ]
+   },
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een grondstof is iets uit de natuur waar je iets van maakt. Van cacaobonen maak je chocolade.",
+   "kop": "Wat is een grondstof?",
+   "tekst": "Iets uit de natuur waar je een product van maakt.",
+   "id": 3
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de keten. De boer verkoopt de bonen. Een fabriek maakt er repen van. Een winkel verkoopt de repen aan jou.",
+   "kop": "De keten",
+   "tekst": "Elke stap doet iets met het product.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Boer kweekt cacao",
+     "Fabriek maakt repen",
+     "Winkel verkoopt",
+     "Jij koopt een reep"
+    ],
+    "kring": false
+   },
+   "id": 4
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij elke stap komen er kosten bij. Denk aan vervoer, machines, verpakking en loon. Daarom kost de reep in de winkel meer dan de bonen.",
+   "kop": "Elke stap kost geld",
+   "tekst": "Vervoer, machines, verpakking en loon.",
+   "id": 5
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat de boer het meeste verdient. Vaak krijgt de boer maar een klein deel van de prijs.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "De boer krijgt het grootste deel van de prijs.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "De boer krijgt vaak maar een klein deel.",
+    "soort": "goed"
+   },
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Wat is de grondstof van een chocoladereep? Denk even na.",
+   "vraag": "Wat is de grondstof van chocolade?",
+   "opties": [
+    "De wikkel",
+    "De cacaoboon",
+    "De fabriek"
+   ],
+   "antwoord": "De cacaoboon",
+   "antwoord_stem": "De cacaoboon! Die komt uit de natuur. Van de bonen maakt de fabriek chocolade.",
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Een grondstof komt uit de natuur. Een product gaat via een keten van boer naar winkel. Bij elke stap komen er kosten bij.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Grondstof komt uit de natuur",
+    "Keten: van boer naar winkel",
+    "Bij elke stap komen kosten bij"
+   ],
+   "id": 8
+  }
+ ]
+}

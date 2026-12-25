@@ -1,0 +1,99 @@
+{
+ "slug": "ec7-waarom-stijgt-een-prijs",
+ "vak": "economie",
+ "groep": 7,
+ "titel": "Waarom stijgt een prijs?",
+ "leerdoel": "Je leert hoe vraag, aanbod en kosten de prijs van een product veranderen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je waarom een prijs soms stijgt.",
+   "kop": "Waarom stijgt een prijs?",
+   "tekst": "Vraag, aanbod en kosten.",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vraag is hoeveel mensen iets willen kopen. Aanbod is hoeveel er te koop is. Samen bepalen ze vaak de prijs.",
+   "kop": "Vraag en aanbod",
+   "tekst": "Vraag: wat mensen willen kopen. Aanbod: wat te koop is.",
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op een hete dag wil iedereen een ijsje. De vraag is groot. De ijskraam kan dan meer vragen per ijsje.",
+   "kop": "Veel vraag",
+   "tekst": "Meer vraag kan de prijs laten stijgen.",
+   "id": 3
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de grafiek. Na een natte zomer zijn er weinig aardbeien. Er is minder aanbod. Daardoor wordt een bakje duurder.",
+   "kop": "Weinig aanbod",
+   "tekst": "Minder aanbod kan de prijs laten stijgen.",
+   "component": {
+    "type": "staafgrafiek",
+    "staven": [
+     {
+      "naam": "zonnig jaar",
+      "waarde": 80
+     },
+     {
+      "naam": "natte zomer",
+      "waarde": 30
+     }
+    ],
+    "stap": 20,
+    "markeer": "natte zomer"
+   },
+   "id": 4
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ook de kosten tellen mee. Wordt meel duurder, dan kost het bakken van brood meer. De bakker vraagt dan meer voor brood.",
+   "kop": "Hogere kosten",
+   "tekst": "Duurder maken betekent vaak duurder verkopen.",
+   "id": 5
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat een winkel de prijs zomaar kiest. De prijs volgt vaak de vraag, het aanbod en de kosten.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Een winkel kiest zomaar een prijs.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Vraag, aanbod en kosten bepalen mee.",
+    "soort": "goed"
+   },
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Er is een nieuw spel uit. Iedereen wil het, maar er zijn weinig spellen. Wat gebeurt er waarschijnlijk met de prijs? Denk even na.",
+   "vraag": "Veel vraag en weinig aanbod. Wat doet de prijs?",
+   "opties": [
+    "De prijs daalt",
+    "De prijs blijft gelijk",
+    "De prijs stijgt"
+   ],
+   "antwoord": "De prijs stijgt",
+   "antwoord_stem": "De prijs stijgt! Veel mensen willen het spel. Er zijn er maar weinig. Dan kan de verkoper meer vragen.",
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Veel vraag kan een prijs laten stijgen. Weinig aanbod kan een prijs ook laten stijgen. Hogere kosten maken een product vaak duurder.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Veel vraag: prijs kan stijgen",
+    "Weinig aanbod: prijs kan stijgen",
+    "Hogere kosten: product vaak duurder"
+   ],
+   "id": 8
+  }
+ ]
+}

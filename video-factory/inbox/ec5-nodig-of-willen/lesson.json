@@ -1,0 +1,88 @@
+{
+ "slug": "ec5-nodig-of-willen",
+ "vak": "economie",
+ "groep": 5,
+ "titel": "Nodig of willen?",
+ "leerdoel": "Je leert het verschil tussen wat je nodig hebt en wat je graag wilt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het verschil tussen nodig hebben en graag willen.",
+   "kop": "Nodig of willen?",
+   "tekst": "Wat heb je echt nodig?",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Sommige dingen heb je echt nodig. Zonder eten en drinken kun je niet leven. Je hebt ook kleren en een huis nodig.",
+   "kop": "Dit heb je nodig",
+   "tekst": "Eten, drinken, kleren en een huis.",
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Andere dingen wil je graag hebben. Een nieuw spelletje is leuk. Maar je kunt ook zonder.",
+   "kop": "Dit wil je graag",
+   "tekst": "Leuk om te hebben, maar je kunt zonder.",
+   "id": 3
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Zet ze naast elkaar. Een warme jas in de winter is nodig. Een tweede pet in een andere kleur is een wens.",
+   "kop": "Nodig of een wens?",
+   "links": {
+    "kop": "Nodig",
+    "tekst": "Een warme jas in de winter",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Willen",
+    "tekst": "Een tweede pet in een andere kleur",
+    "soort": "neutraal"
+   },
+   "id": 4
+  },
+  {
+   "layout": "stappen",
+   "stem": "Twijfel je? Stel jezelf dan drie vragen. Kan ik zonder? Heb ik dit al? Kan het ook later?",
+   "kop": "Drie vragen",
+   "punten": [
+    "Kan ik zonder?",
+    "Heb ik dit al?",
+    "Kan het ook later?"
+   ],
+   "id": 5
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt geld maar één keer uitgeven. Koop daarom eerst wat nodig is. Van wat overblijft, koop je iets leuks.",
+   "kop": "Eerst wat nodig is",
+   "tekst": "Daarna pas iets leuks.",
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Welk ding heb je echt nodig? Denk even na.",
+   "vraag": "Wat heb je echt nodig?",
+   "opties": [
+    "Een nieuwe spelcomputer",
+    "Een tandenborstel",
+    "Een extra knuffel"
+   ],
+   "antwoord": "Een tandenborstel",
+   "antwoord_stem": "Een tandenborstel! Daarmee houd je je tanden gezond. Een spelcomputer en een knuffel zijn leuk, maar je kunt zonder.",
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Nodig is wat je echt moet hebben. Willen is wat je leuk vindt. Koop eerst wat nodig is, daarna pas iets leuks.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Nodig: dat moet je echt hebben",
+    "Willen: dat vind je leuk",
+    "Eerst nodig, dan willen"
+   ],
+   "id": 8
+  }
+ ]
+}

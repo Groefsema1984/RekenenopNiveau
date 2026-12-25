@@ -1,0 +1,94 @@
+{
+ "slug": "ec8-achteraf-betalen",
+ "vak": "economie",
+ "groep": 8,
+ "titel": "Achteraf betalen",
+ "leerdoel": "Je leert hoe achteraf betalen werkt en welke risico’s erbij horen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat achteraf betalen is en waar je op moet letten.",
+   "kop": "Achteraf betalen",
+   "tekst": "Nu kopen, later betalen.",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij achteraf betalen krijg je iets nu en betaal je later. Je hebt het product al, maar het is nog niet betaald.",
+   "kop": "Hoe werkt het?",
+   "tekst": "Je koopt nu en betaalt later.",
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Dat voelt makkelijk. Maar eigenlijk heb je een schuld. Je moet het geld nog betalen, ook als je het product niet meer leuk vindt.",
+   "kop": "Eigenlijk een schuld",
+   "tekst": "Een schuld: geld dat je nog moet betalen.",
+   "id": 3
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Betaal je te laat? Dan stuurt het bedrijf een herinnering. Daarna kunnen er extra kosten bij komen. Zo wordt een aankoop duurder.",
+   "kop": "Te laat betalen",
+   "tekst": "Te laat betalen kan extra kosten geven.",
+   "id": 4
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de keten. Je koopt een jas. Je vergeet te betalen. Er komen kosten bij. Je betaalt meer dan de prijs.",
+   "kop": "Zo loopt het mis",
+   "tekst": "Een vergeten rekening wordt duurder.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "Jas gekocht",
+     "Rekening vergeten",
+     "Extra kosten erbij",
+     "Je betaalt meer"
+    ],
+    "kring": false
+   },
+   "id": 5
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat achteraf betalen gratis uitstel is. Een vergeten rekening kan juist extra geld kosten.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Later betalen kost nooit iets extra.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Te laat betalen kan extra kosten geven.",
+    "soort": "goed"
+   },
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Wat kun je het beste doen voordat je achteraf betaalt? Denk even na.",
+   "vraag": "Wat doe je het beste vóór je achteraf betaalt?",
+   "opties": [
+    "Zo veel mogelijk kopen",
+    "Controleren of je het geld op tijd hebt",
+    "De rekening weggooien"
+   ],
+   "antwoord": "Controleren of je het geld op tijd hebt",
+   "antwoord_stem": "Controleren of je het geld op tijd hebt! Dan kun je de rekening betalen. Zo voorkom je extra kosten.",
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Achteraf betalen betekent nu kopen en later betalen. Dan heb je een schuld. Te laat betalen kan extra kosten geven.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Nu kopen, later betalen",
+    "Dan heb je een schuld",
+    "Te laat betalen geeft extra kosten"
+   ],
+   "id": 8
+  }
+ ]
+}

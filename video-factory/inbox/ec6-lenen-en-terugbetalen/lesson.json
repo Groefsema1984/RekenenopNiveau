@@ -1,0 +1,115 @@
+{
+ "slug": "ec6-lenen-en-terugbetalen",
+ "vak": "economie",
+ "groep": 6,
+ "titel": "Lenen en terugbetalen",
+ "leerdoel": "Je leert wat lenen is, wat rente is en waarom je moet nadenken voor je leent.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat lenen is en wat terugbetalen betekent.",
+   "kop": "Lenen en terugbetalen",
+   "tekst": "Geld lenen is geld van een ander.",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij lenen krijg je geld van een ander. Het blijft niet van jou. Je moet het later teruggeven.",
+   "kop": "Wat is lenen?",
+   "tekst": "Geleend geld geef je later terug.",
+   "id": 2
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Noor leent tien euro van haar broer. Ze spreken af dat ze elke week twee euro terugbetaalt.",
+   "kop": "Een afspraak maken",
+   "tekst": "Noor leent € 10 van haar broer.",
+   "component": {
+    "type": "getal",
+    "waarde": 10,
+    "voor": "€",
+    "label": "geleend"
+   },
+   "id": 3
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de tabel. Elke week wordt de schuld twee euro kleiner. Na vijf weken is alles terugbetaald.",
+   "kop": "Week voor week terug",
+   "tekst": "Schuld: geld dat je nog moet terugbetalen.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "week",
+     "schuld"
+    ],
+    "kolommen": [
+     [
+      "0",
+      "€ 10"
+     ],
+     [
+      "1",
+      "€ 8"
+     ],
+     [
+      "2",
+      "€ 6"
+     ],
+     [
+      "5",
+      "€ 0"
+     ]
+    ]
+   },
+   "id": 4
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een bank leent ook geld uit. Dan betaal je meer terug dan je leende. Dat extra geld heet rente.",
+   "kop": "Lenen bij een bank",
+   "tekst": "Rente: wat je extra betaalt voor het lenen.",
+   "id": 5
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is denken dat geleend geld van jou is. Je kunt het uitgeven, maar je moet het terugbetalen.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Geleend geld is gewoon van jou.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Geleend geld moet je teruggeven.",
+    "soort": "goed"
+   },
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Je leent twintig euro bij een bank. Wat betaal je terug? Denk even na.",
+   "vraag": "Je leent € 20 bij een bank. Wat betaal je terug?",
+   "opties": [
+    "Minder dan € 20",
+    "Precies € 20",
+    "Meer dan € 20"
+   ],
+   "antwoord": "Meer dan € 20",
+   "antwoord_stem": "Meer dan twintig euro! Je betaalt het geleende geld terug. Daarbij betaal je ook rente aan de bank.",
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Lenen is geld van een ander gebruiken. Een schuld betaal je stap voor stap terug. Bij een bank betaal je ook rente.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Lenen: geld van een ander",
+    "Schuld stap voor stap terugbetalen",
+    "Bij een bank betaal je ook rente"
+   ],
+   "id": 8
+  }
+ ]
+}

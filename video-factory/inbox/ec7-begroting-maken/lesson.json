@@ -1,0 +1,115 @@
+{
+ "slug": "ec7-begroting-maken",
+ "vak": "economie",
+ "groep": 7,
+ "titel": "Een begroting maken",
+ "leerdoel": "Je leert met een begroting je inkomsten en uitgaven vooraf te plannen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je een begroting maken.",
+   "kop": "Een begroting maken",
+   "tekst": "Plan je geld vooraf.",
+   "id": 1
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een begroting is een plan voor je geld. Je schrijft op wat er binnenkomt en wat eruit gaat.",
+   "kop": "Wat is een begroting?",
+   "tekst": "Een plan voor je geld.",
+   "id": 2
+  },
+  {
+   "layout": "stappen",
+   "stem": "Geld dat binnenkomt heet inkomsten. Denk aan zakgeld of geld voor een klusje. Geld dat je uitgeeft heet uitgaven.",
+   "kop": "Inkomsten en uitgaven",
+   "punten": [
+    "Inkomsten: geld dat binnenkomt",
+    "Zakgeld of geld voor een klusje",
+    "Uitgaven: geld dat je uitgeeft"
+   ],
+   "id": 3
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de tabel. Mila krijgt twintig euro per maand. Ze geeft zes euro uit aan haar sportclub en acht euro aan leuke dingen.",
+   "kop": "Het plan van Mila",
+   "tekst": "Inkomsten € 20 per maand.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "soort",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "in",
+      "20"
+     ],
+     [
+      "club",
+      "6"
+     ],
+     [
+      "leuk",
+      "8"
+     ]
+    ]
+   },
+   "id": 4
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Tel eerst alle uitgaven op. Zes plus acht is veertien euro. Haal dat af van twintig euro. Er blijft zes euro over om te sparen.",
+   "kop": "Rekenen met het plan",
+   "tekst": "Inkomsten min uitgaven = wat overblijft.",
+   "component": {
+    "type": "getal",
+    "waarde": 6,
+    "voor": "€",
+    "label": "over om te sparen"
+   },
+   "id": 5
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is pas achteraf kijken. Dan is het geld al op. Met een begroting kijk je vooraf.",
+   "kop": "Let goed op!",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Eerst uitgeven, dan kijken wat er over is.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Eerst plannen, dan pas uitgeven.",
+    "soort": "goed"
+   },
+   "id": 6
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nu jij! Daan krijgt vijftien euro per maand. Hij geeft vier euro uit aan snoep en vijf euro aan een tijdschrift. Hoeveel houdt hij over? Denk even na.",
+   "vraag": "In € 15, uit € 4 en € 5. Hoeveel blijft over?",
+   "opties": [
+    "€ 4",
+    "€ 6",
+    "€ 9"
+   ],
+   "antwoord": "€ 6",
+   "antwoord_stem": "Zes euro! Vier plus vijf is negen euro uitgaven. Vijftien min negen is zes euro.",
+   "id": 7
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Goed gedaan! Een begroting is een plan voor je geld. Inkomsten komen binnen, uitgaven gaan eruit. Inkomsten min uitgaven is wat overblijft.",
+   "kop": "Samenvatting",
+   "punten": [
+    "Begroting: een plan voor je geld",
+    "Inkomsten binnen, uitgaven eruit",
+    "Inkomsten min uitgaven = over"
+   ],
+   "id": 8
+  }
+ ]
+}
