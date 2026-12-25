@@ -33,6 +33,8 @@ jobs:
         run: node tools/motortest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Alle opgaven (inhoud, realisme en taal)
@@ -110,6 +112,7 @@ jobs:
           python3 -m http.server 8797 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8797 node tools/slimbloktest.js
+          node tools/koppelkoptest.js
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs

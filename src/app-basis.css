@@ -220,6 +220,9 @@ select,input[type=text],input[type=email],input[type=number],input[type=password
 select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
 select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,input.fout{border-color:var(--fout);border-width:2px}
 .reken{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700}
+.invoertip{margin:6px 0 0;font-size:14px;color:var(--grijs,#5b6472)}
+.reken .minknop.spatieknop{font-size:15px;font-weight:700;padding:0 12px;flex:none}
+.reken input{min-width:0}
 .reken input{font-size:22px;max-width:240px}
 .fb{margin-top:18px;padding:14px 18px;border-radius:8px;font-size:16px}
 .fb.goed{background:color-mix(in srgb,var(--goed) 10%,var(--kaart));border-left:5px solid var(--goed)}
