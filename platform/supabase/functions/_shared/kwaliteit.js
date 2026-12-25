@@ -174,6 +174,36 @@ export const effectSql = (p, per) => `
       from laatste l, jsonb_each(l.data->'groepen') x where (x.value->>'n') ~ '^[0-9]+$')
   select d, count(*)::int as kinderen, avg(voor)::float as voor, avg(na - voor)::float as groei from g where n >= 2 group by 1`;
 const r5 = x => Math.round(x / 5) * 5;
+// Werkvormen meten (Sander 25-12, akkoord 16 en 19). Per leerdoel met een proef krijgt een thuisaccount toevallig groep A of B
+// (arm in het item-event; pi = 1 als de vraag zelf de proefvorm was). Uitkomst: het deel goed bij het herhalingsmoment na 2 en na
+// 7 dagen, alleen vragen zonder de proefvorm (pi 0), zodat A en B op dezelfde soort vraag worden vergeleken. Eerst per kind middelen.
+// Een besluit pas vanaf PROEF_MIN kinderen per groep, en alleen als het 95%-interval van het verschil niet door nul gaat.
+// In de uitvoer staat alleen het besluit en het aantal kinderen, afgerond op 5. Nooit de uitkomst van één kind.
+export const PROEF_MIN = 30;
+export const PROEVEN = { natuur: { beeldvragen: { A: 'met beeldvragen', B: 'zonder beeldvragen' } } };
+export const proefSql = (p, per) => `
+  with k as (select data->>'ld' as ld, data->>'arm' as arm, (data->>'h')::int as h, kind_id,
+      avg(case when data->>'goed' = 'true' then 1.0 else 0.0 end) as p
+    from public.leer_events
+    where app = ${p} and data->>'t' = 'item' and data->>'bron' = 'onderhoud' and data->>'h' in ('0','1') and data->>'arm' in ('A','B')
+      and coalesce(data->>'pi','0') = '0' and data->>'goed' in ('true','false') and ${periode(per)}
+    group by 1, 2, 3, 4)
+  select ld, arm, h, count(*)::int as kinderen, avg(p)::float as p, coalesce(var_samp(p), 0)::float as v from k group by 1, 2, 3 order by 1, 3, 2`;
+// rijen uit proefSql -> één besluit per leerdoel en moment
+export function proefBesluit(a, b) {
+  if (!a || !b || +a.kinderen < PROEF_MIN || +b.kinderen < PROEF_MIN) return 'te weinig kinderen';
+  const d = a.p - b.p, se = Math.sqrt(a.v / a.kinderen + b.v / b.kinderen), lo = d - 1.96 * se, hi = d + 1.96 * se;
+  return lo > 0 ? 'A beter' : hi < 0 ? 'B beter' : 'geen verschil aangetoond';
+}
+export function proefRegels(rijen = [], app = '') {
+  const proef = Object.values(PROEVEN[app] || {})[0] || { A: 'groep A', B: 'groep B' };
+  const per = {}; for (const r of rijen) (per[r.ld + '|' + r.h] ||= {})[r.arm] = r;
+  return Object.entries(per).map(([k, x]) => {
+    const [ld, h] = k.split('|'), bes = proefBesluit(x.A, x.B), n = y => (y ? r5(+y.kinderen) : 0);
+    const naam = bes === 'A beter' ? `A (${proef.A}) beter` : bes === 'B beter' ? `B (${proef.B}) beter` : bes;
+    return `${ld} na ${HERHAAL_DAGEN[+h]} dagen: ${naam} (A ${n(x.A)}, B ${n(x.B)} kinderen)`;
+  });
+}
 export function leereffectRegels(onthoud = [], effect = []) {
   const uit = [];
   const rij = onthoud.filter(r => +r.kinderen >= LEEREFFECT_MIN);

@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '887c350481';
+const BOUW = '400e440466';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1068,6 +1068,7 @@ function maakItem(ldId,opt={}){
     else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:ld.rm, r:RNG(seed+99) };
+  if(ld.proef&&typeof proefArm==='function'){ const a=proefArm(ldId); if(a){ it.arm=a; it.pi=v&&v.proefItem&&vorm!=='volgorde'&&vorm!=='koppel'?1:0 } }   /* werkvormen meten; bij volgorde of koppel geen plaatje */
   it.vraag = ld.vraag?ld.vraag(v):'';
   if(['mc','nietbij','vergelijk','kies2'].includes(vorm)) it.vraag=keuzeOpdracht(it.vraag);   // bij keuzes niet "Schrijf" of "Vul in" (opdrachtscan 25-12)
   it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
@@ -7778,7 +7779,16 @@ function itemExtra(it,res,skip){
   const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const x={vc:vraagCode(it)}, vt=kaal(it.vraag); if(vt) x.vt=vt.slice(0,120);
   if(!skip&&res&&!res.goed&&Array.isArray(it.opties)&&it.opties.some(o=>kaal(o.t)===kaal(res.gegeven))) x.kz=kaal(res.gegeven).slice(0,80);
+  if(it.arm==='A'||it.arm==='B'){ x.arm=it.arm; x.pi=it.pi?1:0 }   /* werkvormen meten: groep en of dit de proefvorm was */
   return x;
+}
+// Werkvormen meten (Sander 25-12, akkoord 16 en 19): bij een leerdoel met een proef (ld.proef) krijgt een thuisaccount
+// toevallig groep A of B. Afgeleid van de bestaande apparaatcode, dus er komt niets extra op het apparaat. School- en
+// pilotaccounts doen niet mee: die krijgen altijd de gewone stof (groep A). Beide groepen krijgen volwaardige lesstof.
+function proefArm(ldId){
+  if(!S||!S.gezin||S.pilot||S.demo||demoModus) return '';
+  let h=2166136261; for(const c of apparaatNr()+'|'+ldId){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0 }
+  return h%2?'B':'A';
 }
 
 // ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====

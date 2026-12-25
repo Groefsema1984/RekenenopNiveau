@@ -1,6 +1,6 @@
 // Maandrapport twijfelvragen: zelfde SQL en regels als de server, op een echte (nagebootste) database
 import { maakDb } from './testdb.mjs';
-import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst, kansLijst, onthoudSql, effectSql, leereffectRegels, kwartaal } from '../supabase/functions/_shared/kwaliteit.js';
+import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst, kansLijst, onthoudSql, effectSql, leereffectRegels, kwartaal, proefSql, proefRegels, proefBesluit } from '../supabase/functions/_shared/kwaliteit.js';
 import { maakRapport } from '../kwaliteit/maandrapport.mjs';
 let goed = 0, fout = 0; const ok = (c, t) => { if (c) { goed++; console.log('✓ ' + t); } else { fout++; console.log('✗ ' + t); } };
 const { q } = await maakDb();
@@ -67,6 +67,14 @@ ok(!regels.includes('1-2 keer'), 'groep met minder dan 2 leerdoelen per kind tel
 ok(regels.includes('samenhang, geen bewijs'), 'rapporttekst: samenhang, geen bewijs van effect');
 ok(leereffectRegels(on.map(r => ({ ...r, kinderen: 14 })), ef.map(r => ({ ...r, kinderen: 14 }))).length === 0, 'onder 15 kinderen: geen uitkomst');
 ok(leereffectRegels([{ h: 0, kinderen: 20, p: 0.73 }]).join('').includes('75% goed'), 'afgerond op 5');
+// werkvormen meten
+const pr = (arm, n, p, v = 0.04) => ({ ld: 'D7.licht', arm, h: 0, kinderen: n, p, v });
+ok(proefBesluit(pr('A', 29, 0.9), pr('B', 200, 0.5)) === 'te weinig kinderen', 'proef: onder 30 kinderen in een groep geen besluit');
+ok(proefBesluit(pr('A', 60, 0.80), pr('B', 60, 0.60)) === 'A beter' && proefBesluit(pr('A', 60, 0.60), pr('B', 60, 0.80)) === 'B beter', 'proef: duidelijk verschil geeft een besluit');
+ok(proefBesluit(pr('A', 40, 0.72), pr('B', 40, 0.70)) === 'geen verschil aangetoond', 'proef: klein verschil, interval door nul: geen verschil aangetoond');
+const pRegel = proefRegels([pr('A', 62, 0.8), pr('B', 58, 0.6)], 'natuur').join('');
+ok(/D7\.licht na 2 dagen: A \(met beeldvragen\) beter \(A 60, B 60 kinderen\)/.test(pRegel) && !/0\.8|80%/.test(pRegel), 'proef: alleen besluit en aantallen afgerond op 5 (' + pRegel + ')');
+ok(/coalesce\(data->>'pi','0'\) = '0'/.test(proefSql("'natuur'", kwartaal('2027-1'))) && /data->>'bron' = 'onderhoud'/.test(proefSql("'natuur'", kwartaal('2027-1'))), 'proef: alleen herhalingsmomenten met een vraag zonder proefvorm');
 const rap = maakRapport({ rekenen: { stats: [], meldingen: [], onthoud: on, effect: ef } }, '2026-12').tekst;
 ok(!rap.includes('Leereffect') && !rap.includes(kids[0]), 'leereffect staat niet in het openbare maandrapport');
 console.log(`\nMaandrapport: ${goed} goed, ${fout} fout.`);
