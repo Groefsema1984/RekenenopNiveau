@@ -475,6 +475,12 @@ async function start(deps, wie, d, site = deps.cfg.site) {
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
+const MAX_KINDEREN_GRATIS = 10;
+async function beheerGratis(q, ouder, ab) {
+  if (!ab || ab.mollie_abonnement || ab.status !== 'actief') return false;
+  if ((await q("select 1 from prive.cadeaus where ouder_id = $1 and status in ('ingewisseld', 'teruggeboekt') limit 1", [ouder])).length) return false;
+  return !(await q('select 1 from prive.maandcode_gebruik where ouder_id = $1', [ouder])).length;
+}
 async function aantalKinderen(q, ouder) {
   return (await q('select count(*)::int as n from public.kinderen where ouder_id = $1', [ouder]))[0].n;
 }
@@ -483,7 +489,10 @@ async function kindToevoegen(deps, wie, d) {
   if (!naam || naam.length > 20 || /[<>"&]/.test(naam)) throw new Fout('Vul een bijnaam in van hooguit 20 tekens (zonder tekens als < en >).');
   if (!GROEPEN.includes(groep)) throw new Fout('Kies de groep of klas.');
   await rem(q, 'kind:' + wie.id, 30, 60);
-  if (await aantalKinderen(q, wie.id) >= MAX_KINDEREN) throw new Fout(`U kunt hooguit ${MAX_KINDEREN} kinderen toevoegen.`);
+  // een gratis account dat beheer maakte (geen Mollie, geen cadeau, geen maandcode) mag tot 10 kinderen, zoals Sanders eigen account met de keurder (Sander 25-12)
+  { const ab = await abonnementVan(q, wie.id), n = await aantalKinderen(q, wie.id);
+    const max = (await beheerGratis(q, wie.id, ab)) ? MAX_KINDEREN_GRATIS : MAX_KINDEREN;
+    if (n >= max) throw new Fout(`U kunt hooguit ${max} kinderen toevoegen.`); }
   // een cadeau geldt voor één kind
   { const ab = await abonnementVan(q, wie.id);
     if (ab && !ab.mollie_abonnement && toegang(ab, deps.nu()).ok && (await cadeauVan(q, wie.id, deps.nu())) && await aantalKinderen(q, wie.id) >= CADEAU.kinderen)
