@@ -1922,14 +1922,13 @@ async function meldingAnoniem(deps, req, d) {
   await rem(q, 'melding:alle', MELDING.ALLE, 60);
   // getypt antwoord (25-12-2026): alleen bij "meer goede antwoorden", door de witte lijst van dat vak (meldGegeven),
   // zonder koppeling. Elke rij heeft alleen de datum (geen tijdstip) en een willekeurig id (geen volgnummer), zodat hij
-  // niet via tijd of volgorde aan iets anders te koppelen is (ronde 3, keuring 16 + privacy 19). kg: de app zegt alleen
-  // dat het van een gekoppeld kind komt (niet welk kind); zo'n melding telt mee voor het uitzetten van een vraag (R2-07).
+  // niet via tijd of volgorde aan iets anders te koppelen is (ronde 3, keuring 16 + privacy 19). Ook geen vlag "van een
+  // gekoppeld kind": daarmee waren losse woorden uit meerdere meldingen aan elkaar te koppelen (keuring R5-01).
   const vraag = kortTekst(d.vraag, 400), opties = kortTekst(d.opties, 400);
   const gegeven = reden === 'meer' && app !== 'rekenen' && typeof d.gegeven === 'string' ? meldGegeven(d.gegeven, vraag, opties, await meldLijst(app), app === 'engels') : null;
-  const gekoppeld = !!gegeven && (d.kg === 1 || d.kg === true);
-  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, gekoppeld)
-    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
-    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven, gekoppeld]);
+  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven)
+    values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven]);
   if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) {
     await q(`delete from prive.meldingen where tijd < current_date - $1::int`, [MELDING.DAGEN_BEWAREN]);
     await q(`update prive.meldingen set gegeven = null where gegeven is not null and tijd < current_date - 90`);

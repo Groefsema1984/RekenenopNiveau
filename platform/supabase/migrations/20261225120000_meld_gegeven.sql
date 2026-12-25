@@ -9,8 +9,8 @@ alter table prive.meldingen add column if not exists gegeven text
 
 -- Ronde 3 (keuring 16 + privacy 19): geen volgnummer en geen tijdstip meer bij een melding. Een volgnummer of tijdstip
 -- kan een losse melding (met getypt antwoord) toch aan een gekoppelde gebeurtenis van hetzelfde moment koppelen.
--- id wordt een willekeurige uuid, tijd wordt alleen de datum (voor alle rijen). gekoppeld: de melding kwam van een
--- gekoppeld kind (zonder welk kind), telt mee voor het uitzetten van een vraag (R2-07).
+-- id wordt een willekeurige uuid, tijd wordt alleen de datum (voor alle rijen). Geen vlag "van een gekoppeld kind":
+-- daarmee zijn losse woorden uit meerdere meldingen toch aan elkaar te koppelen (keuring R5-01).
 alter table prive.meldingen drop constraint if exists meldingen_pkey;
 alter table prive.meldingen alter column id drop default;
 alter table prive.meldingen alter column id type uuid using gen_random_uuid();
@@ -20,8 +20,6 @@ drop sequence if exists prive.meldingen_id_seq;
 alter table prive.meldingen alter column tijd drop default;
 alter table prive.meldingen alter column tijd type date using tijd::date;
 alter table prive.meldingen alter column tijd set default current_date;
-alter table prive.meldingen add column if not exists gekoppeld boolean not null default false;
-alter table prive.meldingen add constraint meldingen_gekoppeld_gegeven check (not gekoppeld or gegeven is not null);
 
 -- Dagsleutel voor de rem tegen misbruik (dagRem in handlers.js): elke dag een nieuwe willekeurige sleutel, de dag erna
 -- weggegooid. Zonder die sleutel is een rem-code niet terug te rekenen naar een IP-adres, ook niet met de vaste geheimen.
@@ -43,7 +41,7 @@ language sql security definer set search_path = '' as $$
   select prive.tpa_snoeien();
   select prive.namen_wissen();
   delete from prive.examencodes where verloopt < now() - interval '1 day';
-  update prive.meldingen set gegeven = null, gekoppeld = false where gegeven is not null and tijd < current_date - 90;
+  update prive.meldingen set gegeven = null where gegeven is not null and tijd < current_date - 90;
   delete from prive.dagsleutels where dag < current_date;
 $$;
 revoke all on function prive.opruimen() from anon, authenticated, public;

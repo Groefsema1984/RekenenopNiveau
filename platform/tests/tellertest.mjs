@@ -25,7 +25,7 @@ const ouder = async (token, body) => {
 { const m = await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', sj: 'V4.x|mc', ld: 'V4.x', niv: 4, reden: 'antwoord', vraag: '<b>7 x 8</b> =', opties: '54 | 56', naam: 'Piet', ip: '1.2.3.4' });
   ok(m.ok, 'melding: anoniem opgeslagen');
   const rij = (await q('select * from prive.meldingen'))[0];
-  ok(rij && Object.keys(rij).sort().join() === 'app,gegeven,gekoppeld,id,ld,niv,opties,reden,sj,tijd,vc,vraag' && rij.gegeven === null && rij.gekoppeld === false && rij.vraag === '7 x 8 =', 'melding: alleen vraag, reden en tijd; geen naam, IP of account; html eruit');
+  ok(rij && Object.keys(rij).sort().join() === 'app,gegeven,id,ld,niv,opties,reden,sj,tijd,vc,vraag' && rij.gegeven === null && rij.vraag === '7 x 8 =', 'melding: alleen vraag, reden en tijd; geen naam, IP of account; html eruit');
   ok((await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', reden: 'iets anders' })).http === 400 && (await tel({ actie: 'melding', app: 'rekenen', vc: 'x', reden: 'taal' })).http === 400, 'melding: alleen vaste redenen en een geldige vraagcode');
   ok((await tel({ actie: 'melding', app: 'rekenen', vc: 'vq:abc123', reden: 'taal' }, null)).http === 403, 'melding: alleen vanaf de eigen sites');
   const { meldSql } = await import('../supabase/functions/_shared/kwaliteit.js');
@@ -65,22 +65,22 @@ const ouder = async (token, body) => {
   await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'taal', vraag: vr, gegeven: 'lampje' });
   ok((await q("select gegeven from prive.meldingen where reden = 'taal'"))[0].gegeven === null, 'server: getypt antwoord alleen bij "meer goede antwoorden"');
   await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: '  Licht  ' });
-  ok((await q("select gegeven, gekoppeld from prive.meldingen where gegeven is not null"))[0].gegeven === 'licht', 'server: kort antwoord in kleine letters bewaard (spaties netjes)');
+  ok((await q("select gegeven from prive.meldingen where gegeven is not null"))[0].gegeven === 'licht', 'server: kort antwoord in kleine letters bewaard (spaties netjes)');
   await q('delete from prive.pogingen'); await tel({ actie: 'melding', app: 'rekenen', vc: 'rk:x1', reden: 'meer', vraag: 'Hoeveel?', gegeven: 'helft' });
   ok((await q("select gegeven from prive.meldingen where app = 'rekenen'"))[0].gegeven === null, 'server: Rekenen bewaart nooit een getypt antwoord (ronde 5)');
   for (const g of ['0612345678', 'Lampje', 'a', 'zarnia@x', '０６', 'lamp\u200bje']) {
     let dbFout = ''; try { await q("insert into prive.meldingen (app, vc, reden, gegeven) values ('verkeer','vk:z2','meer',$1)", [g]) } catch (e) { dbFout = e.message }
     ok(/check/i.test(dbFout), 'database weigert zelf ' + JSON.stringify(g)); }
-  { let dbFout = ''; try { await q("insert into prive.meldingen (app, vc, reden, gekoppeld) values ('verkeer','vk:z2','taal',true)") } catch (e) { dbFout = e.message }
-    ok(/check/i.test(dbFout), 'database: de vlag gekoppeld alleen bij een getypt antwoord'); }
+  ok(!(await q("select 1 from information_schema.columns where table_schema = 'prive' and table_name = 'meldingen' and column_name = 'gekoppeld'")).length,
+    'database: geen kolom gekoppeld (keuring R5-01)');
   const mv = (await q(meldSql("'verkeer'"))).find(x => x.vc === 'vk:z2');
   ok(mv && mv.n === 2 && mv.r_meer === 1 && mv.kinderen === 0 && !('gegeven' in mv), 'maandrapport (openbaar): telt de melding, maar zonder getypt antwoord');
-  // R2-07: een gekoppeld kind dat iets typte, telt mee voor het uitzetten (vlag kg, zonder welk kind); hooguit één extra kind
+  // R5-01: een vlag kg van een (oude) app wordt genegeerd; een losse melding met getypt antwoord telt altijd als anoniem
   await q('delete from prive.pogingen'); await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: 'lampje', kg: 1 });
   await q('delete from prive.pogingen'); await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: 'lampjes', kg: 1 });
   await q('delete from prive.pogingen'); await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:z2', reden: 'meer', vraag: vr, gegeven: 'zarnia', kg: 1 });
   const mk = (await q(meldSql("'verkeer'"))).find(x => x.vc === 'vk:z2');
-  ok(mk.kinderen === 1 && mk.anoniem === 3 && (await q('select count(*)::int as n from prive.meldingen where gekoppeld'))[0].n === 2, 'gekoppeld kind met getypt antwoord telt als hooguit één kind; zonder bruikbaar antwoord geen vlag (' + mk.kinderen + '/' + mk.anoniem + ')');
+  ok(mk.kinderen === 0 && mk.anoniem === 5, 'vlag kg genegeerd: losse meldingen tellen als anoniem, niet als kind (' + mk.kinderen + '/' + mk.anoniem + ')');
   const { maakRapport } = await import('../kwaliteit/maandrapport.mjs');
   ok(!/lampjes aan/.test(JSON.stringify(maakRapport({ verkeer: { meldingen: [Object.assign({ gegeven: 'lampjes aan' }, mv)] } }, '2026-12'))), 'maandrapport: nooit een getypt antwoord, ook niet als het er per ongeluk bij zou staan');
   { const B = '00000000-0000-4000-8000-0000000000b1';
