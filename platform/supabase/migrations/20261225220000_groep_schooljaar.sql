@@ -58,5 +58,10 @@ begin
   if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
     create extension if not exists pg_cron;
     perform cron.schedule('opniveau-groepen-ophogen', '7 1 * * *', 'select prive.groepen_ophogen()');
+  elsif exists (select 1 from pg_roles where rolname = 'supabase_admin') then
+    -- op de echte Supabase moet de dagelijkse taak er zijn; anders gaat niemand op 1 augustus een groep hoger (keuring 16)
+    raise exception 'pg_cron ontbreekt: de groepen gaan dan niet vanzelf omhoog. Zet pg_cron aan in Supabase en draai de migratie opnieuw.';
+  else
+    raise notice 'pg_cron ontbreekt (testdatabase): geen dagelijkse taak voor het ophogen van de groepen.';
   end if;
 end $$;
