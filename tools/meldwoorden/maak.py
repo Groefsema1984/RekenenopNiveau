@@ -101,6 +101,8 @@ def vaklijst(app, repo):
     for r in antwoordteksten(app):
         goed, t = r[:2] == '+ ', r[2:]
         t = re.sub(r"https?://\S+|www\.\S+|\S+@\S+", ' ', t)
+        # code en getallen eruit (bord:max30, 0 N): daar komt nooit een woord uit (keuring R4-01 d)
+        t = re.sub(r"\S*[:\d_=/]\S*", ' ', t)
         tok = TOKEN.findall(t)
         for i, x in enumerate(tok):
             k = x.lower().strip("'-")
@@ -124,6 +126,27 @@ def vaklijst(app, repo):
     return sorted(basis - set(STOP) - TEL)
 
 
+LIDWOORD = re.compile(r"^(?:de|het|een|'t|the|an|a) ")
+GROEP = re.compile(r"[a-zà-öø-ÿ'-]+(?: [a-zà-öø-ÿ'-]+){1,3}")
+
+
+def groeplijst(app):
+    """Ronde 5 (keuring 16, 25-12): woordgroepen die letterlijk zo een GOED antwoord van het vak zijn (tweede kamer).
+    Een getypt antwoord van meer woorden mag alleen mee als het precies zo'n woordgroep is (zonder lidwoord vooraan)."""
+    uit = set()
+    for r in antwoordteksten(app):
+        if r[:2] != '+ ':
+            continue
+        t = r[2:].strip()
+        if re.search(r"[:\d_=/@<>]", t):
+            continue
+        t = re.sub(r"\s+", ' ', t.lower()).strip().rstrip('.!?,;')
+        t = LIDWOORD.sub('', t)
+        if len(t) <= 30 and GROEP.fullmatch(t) and not any(w in STOP for w in t.split(' ')):
+            uit.add(t)
+    return sorted(uit)
+
+
 def main():
     vakken = dict(a.split('=', 1) for a in sys.argv[1:] if '=' in a)
     if not vakken:
@@ -133,13 +156,15 @@ def main():
     for app, repo in sorted(vakken.items()):
         woorden = vaklijst(app, repo)
         # #naam: voornamen. Zo'n woord mag alleen mee als het zelf in de lesstof staat, nooit via een vorm (hidde -> hid)
-        namen = sorted((NAMEN | PLAATSEN) - set(woorden))
-        tekst = ('#meldwoorden 2 ' + app + '\n#blok\n' + '\n'.join(sorted(STOP)) + '\n#naam\n' + '\n'.join(namen) +
-                 '\n#nl\n' + '\n'.join(woorden) + '\n')
+        # ronde 5: de hele namenlijst (ook namen die antwoordwoord zijn): zo'n woord mag alleen precies zo mee, nooit als vorm
+        namen = sorted(NAMEN | PLAATSEN)
+        groepen = groeplijst(app)
+        tekst = ('#meldwoorden 3 ' + app + '\n#blok\n' + '\n'.join(sorted(STOP)) + '\n#naam\n' + '\n'.join(namen) +
+                 '\n#nl\n' + '\n'.join(woorden) + '\n#groep\n' + '\n'.join(groepen) + '\n')
         with open(os.path.join(repo, 'meldwoorden.txt'), 'w', encoding='utf-8') as f:
             f.write(tekst)
         gz[app] = base64.b64encode(gzip.compress(tekst.encode('utf-8'), 9, mtime=0)).decode('ascii')
-        print(app, len(woorden), 'woorden,', len(tekst), 'tekens')
+        print(app, len(woorden), 'woorden,', len(groepen), 'woordgroepen,', len(tekst), 'tekens')
     js = ('// GEMAAKT door tools/meldwoorden/maak.py: niet met de hand wijzigen.\n'
           '// Witte lijst per vak voor het getypte antwoord bij een melding (gzip + base64 van meldwoorden.txt van dat vak).\n'
           'export const MELDWOORDEN_GZ = ' + json.dumps(gz, indent=0) + ';\n')

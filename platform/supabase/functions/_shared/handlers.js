@@ -1925,7 +1925,7 @@ async function meldingAnoniem(deps, req, d) {
   // niet via tijd of volgorde aan iets anders te koppelen is (ronde 3, keuring 16 + privacy 19). kg: de app zegt alleen
   // dat het van een gekoppeld kind komt (niet welk kind); zo'n melding telt mee voor het uitzetten van een vraag (R2-07).
   const vraag = kortTekst(d.vraag, 400), opties = kortTekst(d.opties, 400);
-  const gegeven = reden === 'meer' && typeof d.gegeven === 'string' ? meldGegeven(d.gegeven, vraag, opties, await meldLijst(app), app === 'engels') : null;
+  const gegeven = reden === 'meer' && app !== 'rekenen' && typeof d.gegeven === 'string' ? meldGegeven(d.gegeven, vraag, opties, await meldLijst(app), app === 'engels') : null;
   const gekoppeld = !!gegeven && (d.kg === 1 || d.kg === true);
   await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, gekoppeld)
     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
@@ -1956,7 +1956,7 @@ async function dagSleutel(deps) {
 }
 async function dagRem(deps, req, soort) {
   const { dag, sleutel } = await dagSleutel(deps);
-  return soort + ':' + (await hmac(sleutel, 'rem:' + dag + ':' + ip(req))).slice(0, 24);
+  return soort + ':' + (await hmac(sleutel, 'rem:' + soort + ':' + dag + ':' + ip(req))).slice(0, 24);   // soort binnen de HMAC (keuring R4-07)
 }
 async function paboTel(deps, req, d) {
   const q = deps.db.q, toets = String(d.t || '');

@@ -1,4 +1,4 @@
-#meldwoorden 2 rekenen
+#meldwoorden 3 rekenen
 #blok
 account
 adres
@@ -711,6 +711,7 @@ appelscha
 appeltern
 appingedam
 appolonia
+april
 aprilette
 ara
 arabel
@@ -968,6 +969,7 @@ bakhuizen
 bakkeveen
 balgoij
 balinge
+balk
 balkbrug
 balloo
 balloërveld
@@ -2193,6 +2195,7 @@ dax
 dayle
 dayna
 ddene
+de
 dean
 deana
 deane
@@ -2618,6 +2621,7 @@ eelderwolde
 eemdijk
 eemnes
 eemshaven
+een
 een-west
 eenrum
 eenum
@@ -3944,6 +3948,7 @@ hiranur
 hitzum
 hobrede
 hoedekenskerke
+hoek
 hoenderloo
 hoensbroek
 hoenzadriel
@@ -4648,6 +4653,7 @@ jul
 jule
 julee
 jules
+juli
 julia
 julian
 juliana
@@ -6268,6 +6274,7 @@ meghann
 mehdi
 mehetabel
 mehmet
+mei
 meijel
 meike
 mel
@@ -8940,6 +8947,7 @@ valry
 valthe
 valthermond
 valérie
+van
 vanda
 vanessa
 vania
@@ -9665,7 +9673,6 @@ zümra
 ömer
 özge
 #nl
-aanvullen
 aardbei
 appel
 appels
@@ -9776,7 +9783,6 @@ onder
 ongeveer
 onmogelijk
 op
-optellen
 oud
 over
 pakjes
@@ -9786,7 +9792,6 @@ rechte
 rechts
 rekenmachine
 repen
-rijgen
 ruit
 samen
 schatten
@@ -9832,3 +9837,36 @@ zonder
 zwaar
 zwembad
 zwemmers
+#groep
+even grote kans
+grote kans
+kleine kans
+links is groter
+meer appels
+meer ballen
+meer bloemen
+meer eenden
+meer sterren
+meer vissen
+minder appels
+minder ballen
+minder bloemen
+minder eenden
+minder sterren
+minder vissen
+op papier
+rechte hoek
+rechts is groter
+scherpe hoek
+stapel boeken
+steeds meer bezoekers
+steeds meer fietsen
+steeds meer zwemmers
+steeds minder bezoekers
+steeds minder zwemmers
+stompe hoek
+toren a
+toren b
+toren c
+uit je hoofd
+ze zijn even groot
