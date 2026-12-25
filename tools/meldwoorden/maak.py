@@ -23,7 +23,7 @@ Uitvoer:
 
 Gebruik (paden naar de repo's van de vakken):
   python3 tools/meldwoorden/maak.py rekenen=. taal=../taalopniveua engels=../engelsopniveau natuur=../natuurentechniekopniveau \\
-      burgerschap=../burgerschapopniveau geschiedenis=../geschiedenisopniveau verkeer=../verkeeropniveau
+      burgerschap=../burgerschapopniveau geschiedenis=../geschiedenisopniveau verkeer=../verkeeropniveau digitaal=<map>
 """
 import base64, glob, gzip, json, os, re, sys
 

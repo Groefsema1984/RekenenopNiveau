@@ -1,0 +1,3393 @@
++ .nl
++ 1
++ 1 dier
++ 1 dieren
++ 1 kind
++ 1 kinderen
++ 1 naar beneden. 1 naar links.
++ 1 naar beneden. 1 naar links. 1 naar boven.
++ 1 naar beneden. 1 naar links. 2 naar beneden. 1 naar links.
++ 1 naar beneden. 1 naar rechts.
++ 1 naar beneden. 1 naar rechts. 1 naar beneden.
++ 1 naar beneden. 1 naar rechts. 1 naar boven. 1 naar rechts.
++ 1 naar beneden. 1 naar rechts. 1 naar boven. 3 naar links.
++ 1 naar beneden. 1 naar rechts. 2 naar boven.
++ 1 naar beneden. 2 naar links.
++ 1 naar beneden. 2 naar links. 2 naar beneden. 1 naar links.
++ 1 naar beneden. 2 naar links. 2 naar boven.
++ 1 naar beneden. 2 naar rechts. 2 naar beneden. 1 naar rechts.
++ 1 naar beneden. 2 naar rechts. 2 naar boven.
++ 1 naar beneden. 3 naar links. 2 naar boven.
++ 1 naar beneden. 3 naar links. 3 naar beneden. 2 naar rechts.
++ 1 naar beneden. 3 naar rechts. 1 naar beneden. 3 naar links.
++ 1 naar boven. 1 naar links.
++ 1 naar boven. 1 naar links. 1 naar beneden.
++ 1 naar boven. 1 naar links. 1 naar boven.
++ 1 naar boven. 1 naar links. 2 naar beneden.
++ 1 naar boven. 1 naar rechts.
++ 1 naar boven. 1 naar rechts. 1 naar beneden.
++ 1 naar boven. 1 naar rechts. 1 naar boven. 2 naar links.
++ 1 naar boven. 1 naar rechts. 2 naar beneden.
++ 1 naar boven. 1 naar rechts. 2 naar boven. 1 naar links.
++ 1 naar boven. 2 naar rechts.
++ 1 naar boven. 2 naar rechts. 1 naar boven. 1 naar links.
++ 1 naar boven. 2 naar rechts. 1 naar boven. 2 naar rechts.
++ 1 naar boven. 2 naar rechts. 2 naar beneden. 3 naar links.
++ 1 naar boven. 2 naar rechts. 2 naar boven. 1 naar links.
++ 1 naar boven. 2 naar rechts. 3 naar boven. 2 naar links.
++ 1 naar links. 1 naar beneden.
++ 1 naar links. 1 naar boven.
++ 1 naar links. 1 naar boven. 1 naar rechts. 2 naar boven.
++ 1 naar links. 2 naar beneden.
++ 1 naar links. 2 naar beneden. 2 naar links. 2 naar boven.
++ 1 naar links. 2 naar beneden. 2 naar rechts.
++ 1 naar links. 2 naar boven.
++ 1 naar links. 2 naar boven. 1 naar links. 3 naar beneden.
++ 1 naar links. 3 naar beneden. 2 naar rechts. 2 naar boven.
++ 1 naar links. 3 naar boven. 2 naar links. 2 naar beneden.
++ 1 naar links. 3 naar boven. 2 naar rechts.
++ 1 naar links. 3 naar boven. 2 naar rechts. 2 naar beneden.
++ 1 naar links. 3 naar boven. 2 naar rechts. 3 naar beneden.
++ 1 naar rechts. 1 naar beneden.
++ 1 naar rechts. 1 naar beneden. 1 naar links. 3 naar boven.
++ 1 naar rechts. 1 naar beneden. 2 naar links. 2 naar boven.
++ 1 naar rechts. 1 naar boven.
++ 1 naar rechts. 1 naar boven. 2 naar links.
++ 1 naar rechts. 1 naar boven. 2 naar links. 2 naar boven.
++ 1 naar rechts. 2 naar beneden. 1 naar rechts. 1 naar boven.
++ 1 naar rechts. 2 naar beneden. 3 naar links. 1 naar boven.
++ 1 naar rechts. 2 naar boven. 2 naar rechts. 3 naar beneden.
++ 1 rij
++ 1 rijen
++ 1 soort
++ 1 soort dier
++ 1 soorten
++ 1 soorten dieren
++ 1 stap vooruit. Draai naar links. 1 stap vooruit.
++ 1 stap vooruit. Draai naar links. 2 stappen vooruit.
++ 1 stap vooruit. Draai naar links. 3 stappen vooruit.
++ 1 stap vooruit. Draai naar rechts. 1 stap vooruit.
++ 1 stap vooruit. Draai naar rechts. 2 stappen vooruit.
++ 1 stap vooruit. Draai naar rechts. 3 stappen vooruit.
++ 10
++ 10 boek
++ 10 boeken
++ 10 kind
++ 10 kinderen
++ 10 punt
++ 10 punten
++ 10 stap
++ 10 stappen
++ 10boek
++ 10boeken
++ 10kind
++ 10kinderen
++ 10punt
++ 10punten
++ 10stap
++ 10stappen
++ 11
++ 11 boek
++ 11 boeken
++ 11 kind
++ 11 kinderen
++ 11 punt
++ 11 punten
++ 11 stap
++ 11 stappen
++ 11boek
++ 11boeken
++ 11kind
++ 11kinderen
++ 11punt
++ 11punten
++ 11stap
++ 11stappen
++ 12
++ 12 boek
++ 12 boeken
++ 12 kind
++ 12 kinderen
++ 12 punt
++ 12 punten
++ 12 stap
++ 12 stappen
++ 12boek
++ 12boeken
++ 12kind
++ 12kinderen
++ 12punt
++ 12punten
++ 12stap
++ 12stappen
++ 13
++ 13 boek
++ 13 boeken
++ 13 punt
++ 13 punten
++ 13 stap
++ 13 stappen
++ 13boek
++ 13boeken
++ 13punt
++ 13punten
++ 13stap
++ 13stappen
++ 14
++ 14 kind
++ 14 kinderen
++ 14 punt
++ 14 punten
++ 14 stap
++ 14 stappen
++ 14kind
++ 14kinderen
++ 14punt
++ 14punten
++ 14stap
++ 14stappen
++ 15
++ 15 %
++ 15 procent
++ 15 punt
++ 15 punten
++ 15%
++ 15procent
++ 15punt
++ 15punten
++ 16
++ 16 %
++ 16 procent
++ 16 punt
++ 16 punten
++ 16%
++ 16procent
++ 16punt
++ 16punten
++ 17
++ 17 kind
++ 17 kinderen
++ 17 punt
++ 17 punten
++ 17kind
++ 17kinderen
++ 17punt
++ 17punten
++ 18
++ 18 %
++ 18 kind
++ 18 kinderen
++ 18 procent
++ 18 punt
++ 18 punten
++ 18 stap
++ 18 stappen
++ 18%
++ 18kind
++ 18kinderen
++ 18procent
++ 18punt
++ 18punten
++ 18stap
++ 18stappen
++ 19
++ 19 kind
++ 19 kinderen
++ 19 punt
++ 19 punten
++ 19 stap
++ 19 stappen
++ 19kind
++ 19kinderen
++ 19punt
++ 19punten
++ 19stap
++ 19stappen
++ 1dier
++ 1dieren
++ 1kind
++ 1kinderen
++ 1rij
++ 1rijen
++ 1soort
++ 1soort dier
++ 1soorten
++ 1soorten dieren
++ 2
++ 2 000
++ 2 000 MB
++ 2 000 megabyte
++ 2 000MB
++ 2 000megabyte
++ 2 500
++ 2 500 MB
++ 2 500 megabyte
++ 2 500MB
++ 2 500megabyte
++ 2 dier
++ 2 dieren
++ 2 kind
++ 2 kinderen
++ 2 naar beneden. 1 naar links.
++ 2 naar beneden. 1 naar links. 1 naar boven.
++ 2 naar beneden. 1 naar links. 3 naar boven.
++ 2 naar beneden. 1 naar rechts.
++ 2 naar beneden. 1 naar rechts. 1 naar boven.
++ 2 naar beneden. 1 naar rechts. 1 naar boven. 2 naar rechts.
++ 2 naar beneden. 1 naar rechts. 2 naar boven.
++ 2 naar beneden. 2 naar links.
++ 2 naar beneden. 2 naar links. 2 naar boven.
++ 2 naar beneden. 2 naar rechts. 2 naar boven.
++ 2 naar beneden. 3 naar rechts. 1 naar boven. 1 naar links.
++ 2 naar beneden. 3 naar rechts. 1 naar boven. 2 naar links.
++ 2 naar boven. 1 naar links.
++ 2 naar boven. 1 naar rechts.
++ 2 naar boven. 1 naar rechts. 2 naar beneden.
++ 2 naar boven. 2 naar links. 1 naar beneden. 3 naar rechts.
++ 2 naar boven. 2 naar rechts. 1 naar beneden. 1 naar links.
++ 2 naar boven. 2 naar rechts. 2 naar beneden.
++ 2 naar boven. 3 naar links. 1 naar beneden.
++ 2 naar boven. 3 naar rechts. 1 naar beneden. 3 naar links.
++ 2 naar links. 1 naar beneden.
++ 2 naar links. 1 naar beneden. 3 naar rechts. 1 naar boven.
++ 2 naar links. 1 naar boven. 1 naar rechts.
++ 2 naar links. 2 naar beneden. 1 naar rechts. 2 naar boven.
++ 2 naar links. 2 naar beneden. 2 naar rechts.
++ 2 naar links. 2 naar boven.
++ 2 naar links. 2 naar boven. 1 naar rechts.
++ 2 naar links. 2 naar boven. 2 naar rechts.
++ 2 naar rechts
++ 2 naar rechts. 1 naar beneden.
++ 2 naar rechts. 1 naar beneden. 1 naar links.
++ 2 naar rechts. 1 naar beneden. 3 naar links. 1 naar beneden.
++ 2 naar rechts. 1 naar boven.
++ 2 naar rechts. 2 naar boven.
++ 2 naar rechts. 2 naar boven. 1 naar links. 1 naar beneden.
++ 2 naar rechts. 2 naar boven. 2 naar links.
++ 2 rij
++ 2 rijen
++ 2 soort
++ 2 soort dier
++ 2 soorten
++ 2 soorten dieren
++ 2 stappen vooruit. Draai naar links. 1 stap vooruit.
++ 2 stappen vooruit. Draai naar links. 3 stappen vooruit.
++ 2 stappen vooruit. Draai naar rechts. 1 stap vooruit.
++ 2 stappen vooruit. Draai naar rechts. 2 stappen vooruit.
++ 2 stappen vooruit. Draai naar rechts. 3 stappen vooruit.
++ 2, 3 en 4 broden
++ 2.000
++ 2.000 MB
++ 2.000 megabyte
++ 2.000MB
++ 2.000megabyte
++ 2.500
++ 2.500 MB
++ 2.500 megabyte
++ 2.500MB
++ 2.500megabyte
++ 20
++ 20 %
++ 20 kind
++ 20 kinderen
++ 20 procent
++ 20 punt
++ 20 punten
++ 20%
++ 2000
++ 2000 MB
++ 2000 megabyte
++ 2000MB
++ 2000megabyte
++ 20kind
++ 20kinderen
++ 20procent
++ 20punt
++ 20punten
++ 21
++ 21 kind
++ 21 kinderen
++ 21 punt
++ 21 punten
++ 21kind
++ 21kinderen
++ 21punt
++ 21punten
++ 22
++ 22 kind
++ 22 kinderen
++ 22 punt
++ 22 punten
++ 22kind
++ 22kinderen
++ 22punt
++ 22punten
++ 23
++ 23 kind
++ 23 kinderen
++ 23 punt
++ 23 punten
++ 23kind
++ 23kinderen
++ 23punt
++ 23punten
++ 24
++ 24 %
++ 24 kind
++ 24 kinderen
++ 24 procent
++ 24%
++ 24kind
++ 24kinderen
++ 24procent
++ 25
++ 25 %
++ 25 kind
++ 25 kinderen
++ 25 procent
++ 25 punt
++ 25 punten
++ 25%
++ 2500
++ 2500 MB
++ 2500 megabyte
++ 2500MB
++ 2500megabyte
++ 25kind
++ 25kinderen
++ 25procent
++ 25punt
++ 25punten
++ 26
++ 26 kind
++ 26 kinderen
++ 26 punt
++ 26 punten
++ 26kind
++ 26kinderen
++ 26punt
++ 26punten
++ 27
++ 27 kind
++ 27 kinderen
++ 27kind
++ 27kinderen
++ 28
++ 28 %
++ 28 kind
++ 28 kinderen
++ 28 procent
++ 28 punt
++ 28 punten
++ 28%
++ 28kind
++ 28kinderen
++ 28procent
++ 28punt
++ 28punten
++ 29
++ 29 kind
++ 29 kinderen
++ 29 punt
++ 29 punten
++ 29kind
++ 29kinderen
++ 29punt
++ 29punten
++ 2FA
++ 2dier
++ 2dieren
++ 2kind
++ 2kinderen
++ 2rij
++ 2rijen
++ 2soort
++ 2soort dier
++ 2soorten
++ 2soorten dieren
++ 3
++ 3 500
++ 3 500 MB
++ 3 500 megabyte
++ 3 500MB
++ 3 500megabyte
++ 3 dier
++ 3 dieren
++ 3 kind
++ 3 kinderen
++ 3 naar beneden. 2 naar links. 2 naar boven.
++ 3 naar boven. 1 naar links. 1 naar beneden.
++ 3 naar boven. 3 naar links. 2 naar beneden. 2 naar rechts.
++ 3 naar links. 2 naar boven. 2 naar rechts.
++ 3 naar links. 2 naar boven. 2 naar rechts. 3 naar beneden.
++ 3 naar links. 3 naar beneden. 1 naar rechts. 3 naar boven.
++ 3 rij
++ 3 rijen
++ 3 soort
++ 3 soort dier
++ 3 soorten
++ 3 soorten dieren
++ 3 stap
++ 3 stappen
++ 3 stappen vooruit. Draai naar links. 1 stap vooruit.
++ 3 stappen vooruit. Draai naar links. 3 stappen vooruit.
++ 3 stappen vooruit. Draai naar rechts. 1 stap vooruit.
++ 3 stappen vooruit. Draai naar rechts. 2 stappen vooruit.
++ 3 stappen vooruit. Draai naar rechts. 3 stappen vooruit.
++ 3.500
++ 3.500 MB
++ 3.500 megabyte
++ 3.500MB
++ 3.500megabyte
++ 30
++ 30 kind
++ 30 kinderen
++ 30 punt
++ 30 punten
++ 30kind
++ 30kinderen
++ 30punt
++ 30punten
++ 31
++ 31 kind
++ 31 kinderen
++ 31kind
++ 31kinderen
++ 32
++ 32 punt
++ 32 punten
++ 32punt
++ 32punten
++ 33
++ 33 punt
++ 33 punten
++ 33punt
++ 33punten
++ 34
++ 34 punt
++ 34 punten
++ 34punt
++ 34punten
++ 35
++ 35 %
++ 35 procent
++ 35 punt
++ 35 punten
++ 35%
++ 3500
++ 3500 MB
++ 3500 megabyte
++ 3500MB
++ 3500megabyte
++ 35procent
++ 35punt
++ 35punten
++ 36
++ 36 %
++ 36 procent
++ 36%
++ 36procent
++ 3dier
++ 3dieren
++ 3kind
++ 3kinderen
++ 3rij
++ 3rijen
++ 3soort
++ 3soort dier
++ 3soorten
++ 3soorten dieren
++ 3stap
++ 3stappen
++ 4
++ 4 000
++ 4 000 MB
++ 4 000 megabyte
++ 4 000MB
++ 4 000megabyte
++ 4 500
++ 4 500 MB
++ 4 500 megabyte
++ 4 500MB
++ 4 500megabyte
++ 4 dier
++ 4 dieren
++ 4 keer
++ 4 kind
++ 4 kinderen
++ 4 rij
++ 4 rijen
++ 4 soort
++ 4 soort dier
++ 4 soorten
++ 4 soorten dieren
++ 4 stap
++ 4 stappen
++ 4.000
++ 4.000 MB
++ 4.000 megabyte
++ 4.000MB
++ 4.000megabyte
++ 4.500
++ 4.500 MB
++ 4.500 megabyte
++ 4.500MB
++ 4.500megabyte
++ 4000
++ 4000 MB
++ 4000 megabyte
++ 4000MB
++ 4000megabyte
++ 45
++ 45 %
++ 45 procent
++ 45%
++ 4500
++ 4500 MB
++ 4500 megabyte
++ 4500MB
++ 4500megabyte
++ 45procent
++ 46
++ 46 %
++ 46 procent
++ 46%
++ 46procent
++ 48
++ 48 %
++ 48 procent
++ 48%
++ 48procent
++ 4dier
++ 4dieren
++ 4kind
++ 4kinderen
++ 4rij
++ 4rijen
++ 4soort
++ 4soort dier
++ 4soorten
++ 4soorten dieren
++ 4stap
++ 4stappen
++ 5
++ 5 000
++ 5 000 MB
++ 5 000 megabyte
++ 5 000MB
++ 5 000megabyte
++ 5 500
++ 5 500 MB
++ 5 500 megabyte
++ 5 500MB
++ 5 500megabyte
++ 5 kind
++ 5 kinderen
++ 5 punt
++ 5 punten
++ 5 rij
++ 5 rijen
++ 5 stap
++ 5 stappen
++ 5.000
++ 5.000 MB
++ 5.000 megabyte
++ 5.000MB
++ 5.000megabyte
++ 5.500
++ 5.500 MB
++ 5.500 megabyte
++ 5.500MB
++ 5.500megabyte
++ 50
++ 50 %
++ 50 procent
++ 50%
++ 5000
++ 5000 MB
++ 5000 megabyte
++ 5000MB
++ 5000megabyte
++ 50procent
++ 55
++ 55 %
++ 55 procent
++ 55%
++ 5500
++ 5500 MB
++ 5500 megabyte
++ 5500MB
++ 5500megabyte
++ 55procent
++ 56
++ 56 %
++ 56 procent
++ 56%
++ 56procent
++ 5kind
++ 5kinderen
++ 5punt
++ 5punten
++ 5rij
++ 5rijen
++ 5stap
++ 5stappen
++ 6
++ 6 %
++ 6 000
++ 6 000 MB
++ 6 000 megabyte
++ 6 000MB
++ 6 000megabyte
++ 6 keer
++ 6 kind
++ 6 kinderen
++ 6 procent
++ 6 punt
++ 6 punten
++ 6 rij
++ 6 rijen
++ 6 stap
++ 6 stappen
++ 6%
++ 6.000
++ 6.000 MB
++ 6.000 megabyte
++ 6.000MB
++ 6.000megabyte
++ 60
++ 60 %
++ 60 procent
++ 60%
++ 6000
++ 6000 MB
++ 6000 megabyte
++ 6000MB
++ 6000megabyte
++ 60procent
++ 62
++ 62 %
++ 62 procent
++ 62%
++ 62procent
++ 64
++ 64 %
++ 64 procent
++ 64%
++ 64procent
++ 68
++ 68 %
++ 68 procent
++ 68%
++ 68procent
++ 6kind
++ 6kinderen
++ 6procent
++ 6punt
++ 6punten
++ 6rij
++ 6rijen
++ 6stap
++ 6stappen
++ 7
++ 7 000
++ 7 000 MB
++ 7 000 megabyte
++ 7 000MB
++ 7 000megabyte
++ 7 500
++ 7 500 MB
++ 7 500 megabyte
++ 7 500MB
++ 7 500megabyte
++ 7 boek
++ 7 boeken
++ 7 kind
++ 7 kinderen
++ 7 punt
++ 7 punten
++ 7 stap
++ 7 stappen
++ 7.000
++ 7.000 MB
++ 7.000 megabyte
++ 7.000MB
++ 7.000megabyte
++ 7.500
++ 7.500 MB
++ 7.500 megabyte
++ 7.500MB
++ 7.500megabyte
++ 70
++ 70 %
++ 70 procent
++ 70%
++ 7000
++ 7000 MB
++ 7000 megabyte
++ 7000MB
++ 7000megabyte
++ 70procent
++ 7500
++ 7500 MB
++ 7500 megabyte
++ 7500MB
++ 7500megabyte
++ 7boek
++ 7boeken
++ 7kind
++ 7kinderen
++ 7punt
++ 7punten
++ 7stap
++ 7stappen
++ 8
++ 8 %
++ 8 000
++ 8 000 MB
++ 8 000 megabyte
++ 8 000MB
++ 8 000megabyte
++ 8 500
++ 8 500 MB
++ 8 500 megabyte
++ 8 500MB
++ 8 500megabyte
++ 8 boek
++ 8 boeken
++ 8 kind
++ 8 kinderen
++ 8 procent
++ 8 punt
++ 8 punten
++ 8 stap
++ 8 stappen
++ 8%
++ 8.000
++ 8.000 MB
++ 8.000 megabyte
++ 8.000MB
++ 8.000megabyte
++ 8.500
++ 8.500 MB
++ 8.500 megabyte
++ 8.500MB
++ 8.500megabyte
++ 8000
++ 8000 MB
++ 8000 megabyte
++ 8000MB
++ 8000megabyte
++ 82
++ 82 %
++ 82 procent
++ 82%
++ 82procent
++ 8500
++ 8500 MB
++ 8500 megabyte
++ 8500MB
++ 8500megabyte
++ 8boek
++ 8boeken
++ 8kind
++ 8kinderen
++ 8procent
++ 8punt
++ 8punten
++ 8stap
++ 8stappen
++ 9
++ 9 000
++ 9 000 MB
++ 9 000 megabyte
++ 9 000MB
++ 9 000megabyte
++ 9 500
++ 9 500 MB
++ 9 500 megabyte
++ 9 500MB
++ 9 500megabyte
++ 9 boek
++ 9 boeken
++ 9 kind
++ 9 kinderen
++ 9 punt
++ 9 punten
++ 9.000
++ 9.000 MB
++ 9.000 megabyte
++ 9.000MB
++ 9.000megabyte
++ 9.500
++ 9.500 MB
++ 9.500 megabyte
++ 9.500MB
++ 9.500megabyte
++ 90 graden
++ 9000
++ 9000 MB
++ 9000 megabyte
++ 9000MB
++ 9000megabyte
++ 9500
++ 9500 MB
++ 9500 megabyte
++ 9500MB
++ 9500megabyte
++ 9boek
++ 9boeken
++ 9kind
++ 9kinderen
++ 9punt
++ 9punten
++ AI
++ Aan de app laten weten dat iets niet mag
++ Aan mijn juf of vriend
++ Aardig
++ Alle onderdelen die je kunt aanraken
++ Alle sporen die je online achterlaat
++ Alleen als Sem ja zegt
++ Alleen laten zien wat aan een voorwaarde voldoet
++ Alleen wie het van jou mag
++ Alles optellen en delen door het aantal
++ Alles wat je in een computer stopt
++ Als er een eerste versie is
++ Als het steeds weer één kind treft
++ Andere programma's starten
++ Appel
++ Auto's
++ Bedenken wat erop komt
++ Bedenken wat je laat zien
++ Beeld bij een tekst
++ Beeld dat beweegt
++ Beeld dat jij met je hand maakt
++ Beeld op het scherm
++ Beeld van de camera
++ Bestandje waarmee een site jou herkent
++ Bezig op internet
++ Bij de bovenste opdracht
++ Bij de server van die site
++ Bij elke meting de datum
++ Bij het wifikastje
++ Bij je foto's
++ Bij muziek
++ Binnenkomen met je naam en code
++ Blaadjes met tekst om te lezen
++ Blokkeren
++ Boven in de browser typen
++ Buitengesloten
++ Checken of andere bronnen het melden
++ Code van een paar losse woorden
++ Computer die gegevens klaarzet voor andere computers
++ Computer die ziet wie er op een foto staat
++ Computer waarmee je kunt praten door te typen
++ Computers wereldwijd zijn verbonden
++ Dan blijf je langer kijken
++ Dan kan niemand erin kijken
++ Dan kan niemand in jouw werk
++ Dan kan niet iedereen erin
++ Dan klopt het waarschijnlijk
++ Dan kunnen je ogen rusten
++ Dan weet je waar het over gaat
++ Dan weet je welke beelden je nodig hebt
++ Dan werkt hij ook zonder stekker
++ Dan ziet hij er overal hetzelfde uit
++ Dat geeft minder afval
++ Dat je er zelf van leert
++ Dat je klikt
++ Dat weet hij soms niet
++ Dat zijn er te weinig
++ De app kijkt naar wat jij aanklikt
++ De app opnieuw openen
++ De boot
++ De chip die alle opdrachten uitvoert
++ De computer maakt een fout
++ De computer zet ze goed
++ De datum en de tijd
++ De dokter helpen kijken
++ De eerste koptelefoon is het probleem
++ De fabriek wil snoep verkopen
++ De foto bijsnijden
++ De foto omgekeerd zoeken
++ De groep mensen voor wie een boodschap bedoeld is
++ De kant van je linkerhand
++ De knop is niet duidelijk genoeg
++ De lengtes van alle kinderen
++ De letters na de punt in de naam, zoals jpg
++ De makers van de app
++ De manier waarop een bedrijf aan zijn inkomsten komt
++ De microfoon
++ De muren en de afstand
++ De naam van je school
++ De overheid
++ De randen van een foto weghalen
++ De richting
++ De sensor meet beweging
++ De site van het zwembad
++ De site waar je het las
++ De snelheid
++ De sokken
++ De stappen nakijken
++ De tablet weg
++ De vakjes onder elkaar
++ De verbinding is versleuteld
++ De volgorde klopt niet
++ De voorbeelden waren niet eerlijk verdeeld
++ De voorwaarde bij de deur
++ De vraag of opdracht die je aan een chatbot geeft
++ De weg van start naar eind
++ Decompositie
++ Die is snel te veranderen
++ Die ook op een andere plek staan
++ Dingen bij elkaar
++ Dingen in rijen en vakjes
++ Dit is misschien een chatbot
++ Dit typ je bovenin om naar een site te gaan
++ Doet dezelfde opdracht een paar keer
++ Donkere letters
++ Door kabels op de zeebodem
++ Draadloze oortjes gebruiken
++ Echt voelen wat een ander voelt
++ Een AI laten leren van heel veel voorbeelden
++ Een ander woord proberen
++ Een app is gratis, maar verzamelt gegevens over jou
++ Een app klaarzetten om te gebruiken
++ Een appje sturen naar oma
++ Een balie waar iemand helpt
++ Een beker pakken
++ Een bewaarde foto bekijken
++ Een brief schrijven
++ Een browser
++ Een camera
++ Een derde bron zoeken
++ Een ding dat je doet
++ Een film bestaat uit heel veel beelden
++ Een foto
++ Een foto die je hebt bewaard
++ Een foto die je zelf maakte
++ Een foto van een hond
++ Een fout in een programma
++ Een groter aantal
++ Een kaartje kopen met een app
++ Een kapot stukje kan dan opnieuw
++ Een kind zonder laptop kan huiswerk niet maken
++ Een kleiner aantal
++ Een klik van de speler
++ Een kopie op een andere plek
++ Een lamp die je met je telefoon aanzet
++ Een lichtmeter
++ Een lieve tekst voor oma
++ Een lijngrafiek
++ Een machine die iets zelf kan
++ Een paar korte zinnen
++ Een praatje maken
++ Een programma op je tablet
++ Een reactie die je ooit plaatste
++ Een recept voor pannenkoeken
++ Een rij opdrachten voor de computer
++ Een site over dieren
++ Een slimme wasmachine
++ Een stoel
++ Een tekening
++ Een tekenprogramma
++ Een telefoon
++ Een temperatuurmeter
++ Een tweede bewijs dat jij het bent
++ Een vertaalapp
++ Een verzonnen naam
++ Een volwassene roepen
++ Een vraag met ja of nee
++ Een woord dat niemand raadt
++ Een zonnebril
++ Eerst toestemming vragen
++ Eerst vragen
++ Eerste proefversie om uit te proberen
++ Elke dag kijken
++ Er is voor deze plek betaald
++ Er staat een ding dat je kunt kopen
++ Erbij zetten van wie je iets hebt gebruikt
++ Even buiten spelen
++ Even wachten en het wissen
++ Extra controle bij inloggen, bijvoorbeeld met een code op je telefoon
++ Eén gedeeld online document
++ Eén keer geraden is overal geraden
++ Eén pagina van een presentatie
++ Filteren op groep
++ Fleur eerst vragen
++ Foto van wat er op je scherm staat
++ Foto's van dieren
++ Fouten verbeteren in een app
++ Fouten zoeken en oplossen
++ Functionele cookies
++ Gegevens die over jou gaan, zoals naam, adres en foto
++ Geluid
++ Gemaakt door Noor
++ Gesprek op je telefoon met meer mensen tegelijk
++ Goed gespeeld
++ Goud en koper
++ Grafiek met balken
++ Groot
++ Grote letters en duidelijke knoppen
++ Grote plaatjes
++ Grote verzameling gegevens over één onderwerp
++ Haalt een streep weg
++ Haast en een vreemde link
++ Heel lang, ook als je hem wist
++ Heel veel computers die verbonden zijn
++ Hem in een andere kamer leggen
++ Herhaal 10 keer: teken ster
++ Herhaal 5 keer: klap
++ Het aan alle kinderen vragen
++ Het aantal verandert steeds
++ Het adres van je huis
++ Het controleren met een tweede bron
++ Het feest gaat niet door
++ Het gaat vanzelf, zonder dat iemand iets doet
++ Het internet is traag
++ Het is een computer
++ Het is jouw gegeven, dus jij beslist
++ Het is niet actueel
++ Het kleinste blok
++ Het maken van het toestel
++ Het opnieuw opnemen, harder
++ Het opzoeken
++ Het spel weghalen
++ Het stond in het werkgeheugen
++ Het voelt je vinger
++ Het wissen en niet doorsturen
++ Het woord dier erbij typen
++ Het zijn er te weinig
++ Hetzelfde nog een keer doen
++ Hier komt wat je weggooit
++ Hiermee typ je letters
++ Hierop zie je beeld
++ Hij botst
++ Hij herkent de kat niet
++ Hij kent de kleine stapjes niet
++ Hij laat iets anders zien
++ Hij luistert en geeft antwoord
++ Hij meet dat jij er bent
++ Hij verbindt je huis met internet
++ Hij volgt alleen vaste regels
++ Hij voorspelt woorden die goed klinken
++ Hij zet iets op papier
++ Hoe de tekens eruitzien, dik, dun of schuin
++ Hoe lang je bent
++ Hoe lang je kijkt of gamet
++ Hoe oud wordt een kat?
++ Hoeveel dagen per week lees je?
++ Hoeveel huisdieren heb je?
++ Hoeveel je beweegt
++ Hond op het strand
++ Houden voor later
++ Iemand die je niet kent
++ Iemand zegt tegen jou dat het mag
++ Iets nieuws dat iemand heeft bedacht
++ Iets precies hetzelfde nog een keer maken
++ Iets proberen te vinden
++ Iets van internet op je eigen apparaat zetten
++ Iets van je eigen apparaat op internet zetten
++ Iets wat een programma start, zoals een klik
++ Iets wat je stuurt
++ Iets wat niet klopt
++ Iets wat steeds op dezelfde manier terugkomt
++ Ik ga uit mijn spel
++ Ik geef ze een naam
++ Ik gum het weg
++ Ik kijk naar mama
++ Ik laad hem op
++ Ik maak geen foto
++ Ik maak ze groter
++ Ik sla hem nu op
++ Ik sla hem op
++ Ik sluit de app
++ Ik tel ze
++ Ik tik op het plaatje
++ Ik vertel het
++ Ik vertel het de juf
++ Ik vraag een volwassene
++ Ik vraag het thuis
++ Ik vraag of hij wegkijkt
++ Ik zeg het niet
++ Ik zeg sorry
++ Ik zet hem uit
++ Ik zet het zachter
++ In de microfoon
++ In de prullenbak
++ In een boek over dieren
++ Inleveren zonder hem te openen
++ Inloggen bij je bank
++ Invoer
++ Invoer, verwerken, uitvoer
++ Is dit nodig en wie ziet de gegevens?
++ Ja, als ze er allebei komen
++ Je aandacht en gegevens leveren geld op
++ Je account weer dichtdoen
++ Je apparaat op slot zetten als je even weg bent
++ Je bestanden stukmaken
++ Je gaat naar een andere pagina
++ Je gezicht herkennen
++ Je hebt toestemming nodig
++ Je kunt erop rekenen dat het klopt
++ Je mist kinderen die lopen
++ Je stuurt haar een aardig bericht
++ Je titel is goed, je letters zijn klein
++ Je verbinden zonder draad
++ Je vindt de weg, maar leert hem minder kennen
++ Je werk bewaren
++ Je wint nog niet
++ Je ziet de vorige pagina
++ Je ziet een gekozen stukje
++ Je ziet een teken met boogjes
++ Je ziet het gezicht niet
++ Jij zelf
++ Jouw eigen plek waar je inlogt
++ Jouw persoonlijke dingen blijven van jou
++ Jouw sleutel om in te loggen
++ K
++ Kaartje voor kaartje
++ Kaas erop doen
++ Kastje dat apparaten thuis met internet verbindt
++ Kat
++ Kijken hoeveel er zijn
++ Kijken waar je de tijd aan besteedt
++ Kinderen uit alle groepen
++ Klappen
++ Klein deel van een groep dat je onderzoekt
++ Klein gezichtje in een appje
++ Klein stukje van een bericht dat los over internet reist
++ Kleine verschillen lijken enorm
++ Klik hierop en je gaat naar een andere pagina
++ Laat de computer kiezen
++ Laat geluid horen
++ Laat zien hoe iets verandert in de tijd
++ Leg uit hoe eb en vloed ontstaan, voor groep 7
++ Lief zijn voor een ander
++ Lijst met alles wat je na elkaar moet doen
++ Lijst met rijen en kolommen
++ Loop 4 stappen vooruit
++ Luistert naar je stem en geeft antwoord
++ M
++ Maak score 0 bij de start
++ Maakt foto's en filmpjes
++ Machine die doet wat jij zegt
++ Mama op haar oude nummer bellen
++ Mensen
++ Mensen zonder smartphone
++ Met de camera
++ Met de muis
++ Met een afbeelding opsporen waar die eerder stond
++ Met een goede naam in een map
++ Met een rijtje stippen
++ Met het toetsenbord
++ Met je ogen iets zien
++ Met reclame
++ Met videobellen
++ Mijn juf
++ Mijn papa, mama of verzorger
++ Moet waar zijn voordat iets gebeurt
++ Mooiste
++ Muziek die jullie zelf maakten
++ Muziek om te horen
++ Na acht uur niets meer sturen
++ Naam boven je werk
++ Naar een inleverpunt
++ Naar het scherm
++ Naar links
++ Nee
++ Nee, Mila maakte hem
++ Nee, dan gaat hij stuk
++ Nee, de foto is veranderd
++ Nee, die wil iets verkopen
++ Nee, hij heeft geen gevoel
++ Nee, hij is te groot
++ Nee, hij kan fout zijn
++ Niet alleen
++ Niet antwoorden
++ Niet binnenblijven
++ Niet doorsturen en het melden
++ Niet gaan en het thuis vertellen
++ Niet gemeten
++ Niet klikken
++ Niets
++ Nieuwe versie van een app met verbeteringen
++ Nog een keer tellen
++ Olifant
++ Olifant leeftijd
++ Om de beurt spelen
++ Om de tijd en de kracht te regelen
++ Om dingen bij elkaar te bewaren
++ Om reclame bij jou te laten passen
++ Om stroom te geven
++ Om te onthouden hoeveel
++ Om te zien of het goed werkt
++ Oma vragen
++ Onderdeel dat warmte of licht meet
++ Ongeveer een miljoen bytes
++ Ook een rij met twee gelijke getallen
++ Op computers van een bedrijf
++ Op de site van je school kijken
++ Op de vlag klikken
++ Op een server
++ Op maandag was het aantal het grootst
++ Opdrachten uitvoeren
++ Opslag op computers van een bedrijf, via internet
++ Oude apparaten en kapotte elektronica
++ Oude apparaten repareren en doorgeven
++ Oude foto's weghalen
++ P
++ Pagina in de lijst die je na het intypen krijgt
++ Pagina's die je online bekijkt
++ Pagina's met precies die woorden
++ Pakkende kop om je te laten klikken
++ Pan warm, ei erin, ei eruit
++ Pasta op de borstel
++ Persoon die de tekst schreef
++ Persoon die iets bedacht heeft
++ Pesten via internet, apps of sociale media
++ Plan B
++ Plan voor wat je gaat maken
++ Plek om bestanden in te bewaren
++ Praten met een volwassene
++ Precies hetzelfde aantal
++ Precies wat jij zegt
++ Proberen of je programma doet wat je wilt
++ Programma dat je apparaat kwaad doet
++ Programma waarmee je pagina's op het web bekijkt
++ Programma's sluiten
++ Regelt het apparaat en start andere programma's
++ Rood
++ Rood bij rood
++ Rood, geel of blauw
++ S
++ Samen een verhaal maken
++ Schermafbeeldingen
++ Site die pagina's voor je vindt
++ Stap voor stap nalopen
++ Stap, draai, stap, draai
++ Steeds in het midden raden
++ Stoppen en hem zelf bellen
++ Strand is een submap
++ Streepjes zetten bij het tellen
++ Stripverhaal dat laat zien hoe een film gaat lopen
++ Stroom in de accu doen
++ Stuk code dat steeds opnieuw wordt uitgevoerd
++ Tekening van stappen en keuzes met pijlen
++ Tekst onder een filmpje
++ Tip van een app over wat je misschien leuk vindt
++ Toetsenbord en microfoon
++ Trap 10 keer met je voet
++ Tussen twee filmpjes
++ Twee deuren tegelijk gebruiken
++ Twee dezelfde
++ Twee keer
++ Uil eten
++ Uit de luidspreker
++ Uploaden
++ Vak met reclame waar een bedrijf voor betaalt
++ Vakjes naast elkaar in een tabel
++ Vakjes naast en onder elkaar
++ Vakjes onder elkaar in een tabel
++ Van heel veel kattenfoto's
++ Van internet naar je tablet halen
++ Van nu, niet verouderd
++ Van wat je eerder keek
++ Vangt geluid op
++ Verbinding zonder draad met het kastje in huis
++ Verbinding zonder draad over een korte afstand
++ Verbonden apparaten
++ Verdrietig
++ Verschil tussen mensen die wel en niet goed kunnen meedoen online
++ Verwijderen
++ Vis
++ Voor de maker, ook als die een kind is
++ Voor het scherm en de computers van de site
++ Voor iemand die slecht ziet
++ Voor mensen uit de buurt
++ Vragenlijst om te weten wat mensen vinden of doen
++ Waar ik slaap
++ Waar je woont
++ Waar jij woont
++ Wat eerst komt en wat daarna
++ Wat iemand op je vraag zegt
++ Wat je denkt dat er gaat gebeuren
++ Wat je eerst bedenkt
++ Wat je onder een filmpje of foto schrijft
++ Wat je samen hebt beslist
++ Wat je wilt weten
++ Wat jou waarschijnlijk laat doorkijken
++ Water geven
++ Weigeren en het melden
++ Weigeren wat niet nodig is
++ Welke kinderen er gevraagd zijn
++ Wie de maker is en waarom
++ Wifi is alleen de verbinding in de buurt
++ Wil dat je iets koopt
++ Woord dat je intypt om iets te vinden
++ Ze dichten gaten in de beveiliging
++ Zeg hoi
++ Zet de beker onder de ketel
++ Zet iets op papier
++ Zo heet je werk
++ Zo laat jij op internet zien wie je bent
++ Zo test ik snel of het idee werkt
++ Zorgen dat iemand je niets meer kan sturen
++ Zorgt dat iets dicht blijft
++ Zwart op wit
++ aanbeveling
++ aardig
++ account
++ accu
++ actueel
++ advertentie
++ algoritme
++ algoritmes
++ als dan
++ als-dan
++ als...dan
++ alsdan
++ auteur
++ auteursrecht
++ automatisch
++ back up
++ back-up
++ backup
++ bericht
++ bestand
++ besturingssysteem
++ betalen met data
++ betrouwbaar
++ bijsnijden
++ blok
++ blokkeren
++ bluetooth
++ boek
++ bron
++ bronvermelding
++ browser
++ bug
++ camera
++ chatbot
++ clickbait
++ cloud
++ contrast
++ cookie
++ cookies
++ cyberpesten
++ datapakket
++ dataset
++ de cloud
++ debuggen
++ debugging
++ decompositie
++ deepfake
++ delen
++ dia
++ digitale kloof
++ digitale voetafdruk
++ doelgroep
++ downloaden
++ e waste
++ e-waste
++ emoji
++ enquete
++ enquête
++ evenveel
++ ewaste
++ extensie
++ feedback
++ feitencheck
++ fiets-wolk-soep-lamp
++ filmpje
++ filteren
++ foto
++ fout
++ gebeurtenis
++ gegevens
++ geheim
++ gemiddelde
++ generatieve AI
++ gezichtsherkenning
++ groep
++ groepsapp
++ gum
++ hardware
++ herhalen
++ herhaling
++ inloggen
++ installeren
++ internet
++ invoer
++ kijken
++ kilobyte, megabyte, gigabyte
++ kleur
++ kolom
++ kopieren
++ kopiëren
++ lettertype
++ licentie
++ liedje
++ lijngrafiek
++ link
++ links
++ loop
++ luidspreker
++ lus
++ maker
++ map
++ meer
++ megabyte
++ melding
++ microfoon
++ minder
++ muis
++ naam
++ nep
++ netwerk
++ omgekeerd zoeken
++ online
++ online identiteit
++ online pesten
++ online-identiteit
++ ontwerp
++ opdracht
++ opladen
++ paars-kano-9-soep
++ patroon
++ pauze
++ persoonsgegeven
++ persoonsgegevens
++ phishing
++ plaatje
++ plan
++ printer
++ privacy
++ processor
++ programma
++ programmeerfout
++ prompt
++ prototype
++ prullenbak
++ rapporteren
++ reactie
++ reclame
++ reservekopie
++ rij
++ robot
++ rooster
++ route
++ router
++ samen
++ scherm
++ screenshot
++ sensor
++ server
++ slim apparaat
++ slot
++ software
++ sorteren
++ spraakassistent
++ staafdiagram
++ stap
++ stappenplan
++ steekproef
++ storyboard
++ stroomschema
++ tabel
++ tekening
++ tellen
++ testen
++ titel
++ toestemming
++ toetsenbord
++ trainen
++ trainingsdata
++ trefwoord
++ trol
++ turven
++ tweefactorauthenticatie
++ tweestapsinlog
++ tweestapsverificatie
++ uitloggen
++ uitvinding
++ uitvoer
++ update
++ uploaden
++ variabele
++ variabelen
++ verdienmodel
++ vergrendelen
++ virus
++ voetafdruk
++ voorspelling
++ voorwaarde
++ vraag
++ vreemde
++ vulkaan uitbarsting uitleg
++ wachtwoord
++ wachtwoordzin
++ wachtzin
++ webadres
++ website
++ werkgeheugen
++ werkstuk vulkanen groep 6
++ wi-fi
++ wifi
++ zoeken
++ zoekmachine
++ zoekresultaat
++ zoekwoord
++ zoekwoorden
+- 0
+- 0 vogels
+- 1
+- 1 2 3 4
+- 1 brood op drie dagen
+- 1 keer
+- 1 naar beneden.
+- 1 naar beneden. 1 naar links.
+- 1 naar beneden. 1 naar links. 1 naar beneden.
+- 1 naar beneden. 1 naar links. 1 naar boven. 1 naar links.
+- 1 naar beneden. 1 naar links. 1 naar boven. 3 naar rechts.
+- 1 naar beneden. 1 naar links. 2 naar beneden.
+- 1 naar beneden. 1 naar links. 2 naar beneden. 2 naar links.
+- 1 naar beneden. 1 naar links. 2 naar boven.
+- 1 naar beneden. 1 naar links. 3 naar boven.
+- 1 naar beneden. 1 naar rechts.
+- 1 naar beneden. 1 naar rechts. 1 naar boven.
+- 1 naar beneden. 1 naar rechts. 1 naar boven. 2 naar links.
+- 1 naar beneden. 1 naar rechts. 1 naar boven. 2 naar rechts.
+- 1 naar beneden. 1 naar rechts. 2 naar beneden.
+- 1 naar beneden. 1 naar rechts. 2 naar beneden. 1 naar rechts.
+- 1 naar beneden. 1 naar rechts. 3 naar boven.
+- 1 naar beneden. 2 naar links.
+- 1 naar beneden. 2 naar links. 1 naar boven.
+- 1 naar beneden. 2 naar links. 2 naar beneden.
+- 1 naar beneden. 2 naar links. 2 naar beneden. 1 naar links.
+- 1 naar beneden. 2 naar links. 2 naar boven.
+- 1 naar beneden. 2 naar links. 3 naar boven.
+- 1 naar beneden. 2 naar rechts.
+- 1 naar beneden. 2 naar rechts. 1 naar boven.
+- 1 naar beneden. 2 naar rechts. 2 naar beneden.
+- 1 naar beneden. 2 naar rechts. 2 naar beneden. 1 naar rechts.
+- 1 naar beneden. 2 naar rechts. 2 naar beneden. 2 naar rechts.
+- 1 naar beneden. 2 naar rechts. 3 naar boven.
+- 1 naar beneden. 3 naar links.
+- 1 naar beneden. 3 naar links. 1 naar boven.
+- 1 naar beneden. 3 naar links. 3 naar beneden.
+- 1 naar beneden. 3 naar links. 3 naar beneden. 3 naar rechts.
+- 1 naar beneden. 3 naar links. 3 naar boven.
+- 1 naar beneden. 3 naar rechts. 1 naar beneden.
+- 1 naar beneden. 3 naar rechts. 1 naar beneden. 2 naar links.
+- 1 naar beneden. 3 naar rechts. 1 naar beneden. 4 naar links.
+- 1 naar boven.
+- 1 naar boven. 1 naar links.
+- 1 naar boven. 1 naar links. 1 naar beneden.
+- 1 naar boven. 1 naar links. 2 naar boven.
+- 1 naar boven. 1 naar links. 3 naar beneden.
+- 1 naar boven. 1 naar rechts.
+- 1 naar boven. 1 naar rechts. 1 naar beneden.
+- 1 naar boven. 1 naar rechts. 1 naar boven.
+- 1 naar boven. 1 naar rechts. 1 naar boven. 1 naar links.
+- 1 naar boven. 1 naar rechts. 1 naar boven. 3 naar links.
+- 1 naar boven. 1 naar rechts. 2 naar beneden.
+- 1 naar boven. 1 naar rechts. 2 naar boven.
+- 1 naar boven. 1 naar rechts. 2 naar boven. 2 naar links.
+- 1 naar boven. 1 naar rechts. 3 naar beneden.
+- 1 naar boven. 2 naar links.
+- 1 naar boven. 2 naar links. 2 naar beneden. 3 naar rechts.
+- 1 naar boven. 2 naar links. 2 naar boven.
+- 1 naar boven. 2 naar rechts.
+- 1 naar boven. 2 naar rechts. 1 naar boven.
+- 1 naar boven. 2 naar rechts. 1 naar boven. 1 naar rechts.
+- 1 naar boven. 2 naar rechts. 1 naar boven. 2 naar links.
+- 1 naar boven. 2 naar rechts. 2 naar beneden.
+- 1 naar boven. 2 naar rechts. 2 naar beneden. 2 naar links.
+- 1 naar boven. 2 naar rechts. 2 naar boven.
+- 1 naar boven. 2 naar rechts. 2 naar boven. 2 naar links.
+- 1 naar boven. 2 naar rechts. 3 naar boven. 1 naar links.
+- 1 naar boven. 2 naar rechts. 3 naar boven. 3 naar links.
+- 1 naar boven. 3 naar rechts.
+- 1 naar links.
+- 1 naar links. 1 naar beneden.
+- 1 naar links. 1 naar boven.
+- 1 naar links. 1 naar boven. 1 naar rechts.
+- 1 naar links. 1 naar boven. 1 naar rechts. 1 naar boven.
+- 1 naar links. 1 naar boven. 2 naar rechts.
+- 1 naar links. 1 naar boven. 2 naar rechts. 2 naar boven.
+- 1 naar links. 2 naar beneden.
+- 1 naar links. 2 naar beneden. 1 naar links. 1 naar boven.
+- 1 naar links. 2 naar beneden. 2 naar links.
+- 1 naar links. 2 naar beneden. 2 naar links. 1 naar boven.
+- 1 naar links. 2 naar beneden. 3 naar rechts.
+- 1 naar links. 2 naar boven.
+- 1 naar links. 2 naar boven. 1 naar links.
+- 1 naar links. 2 naar boven. 2 naar links. 3 naar beneden.
+- 1 naar links. 3 naar beneden.
+- 1 naar links. 3 naar beneden. 2 naar rechts. 1 naar boven.
+- 1 naar links. 3 naar boven.
+- 1 naar links. 3 naar boven. 2 naar links. 3 naar beneden.
+- 1 naar links. 3 naar boven. 2 naar rechts.
+- 1 naar links. 3 naar boven. 2 naar rechts. 3 naar beneden.
+- 1 naar links. 3 naar boven. 3 naar rechts.
+- 1 naar rechts.
+- 1 naar rechts. 1 naar beneden.
+- 1 naar rechts. 1 naar beneden. 1 naar links.
+- 1 naar rechts. 1 naar beneden. 1 naar links. 2 naar boven.
+- 1 naar rechts. 1 naar beneden. 2 naar links.
+- 1 naar rechts. 1 naar beneden. 2 naar links. 3 naar boven.
+- 1 naar rechts. 1 naar boven.
+- 1 naar rechts. 1 naar boven. 1 naar rechts.
+- 1 naar rechts. 1 naar boven. 2 naar links. 1 naar boven.
+- 1 naar rechts. 1 naar boven. 2 naar rechts.
+- 1 naar rechts. 1 naar boven. 3 naar links.
+- 1 naar rechts. 2 naar beneden.
+- 1 naar rechts. 2 naar beneden. 1 naar rechts. 2 naar boven.
+- 1 naar rechts. 2 naar beneden. 2 naar rechts. 2 naar boven.
+- 1 naar rechts. 2 naar beneden. 3 naar links.
+- 1 naar rechts. 2 naar beneden. 3 naar links. 2 naar boven.
+- 1 naar rechts. 2 naar boven.
+- 1 naar rechts. 2 naar boven. 1 naar links.
+- 1 naar rechts. 2 naar boven. 1 naar rechts. 3 naar beneden.
+- 1 naar rechts. 2 naar boven. 2 naar rechts.
+- 1 naar rechts. 2 naar boven. 2 naar rechts. 4 naar beneden.
+- 1 naar rechts. 3 naar beneden. 2 naar links. 2 naar boven.
+- 1 naar rechts. 3 naar boven. 2 naar links.
+- 1 naar rechts. 3 naar boven. 2 naar links. 3 naar beneden.
+- 1 naar rechts. 3 naar boven. 2 naar rechts. 2 naar beneden.
+- 1 omhoog, 2 naar rechts, 1 omlaag
+- 1 stap vooruit. 1 stap vooruit.
+- 1 stap vooruit. 1 stap vooruit. 1 stap vooruit.
+- 1 stap vooruit. 1 stap vooruit. 2 stappen vooruit.
+- 1 stap vooruit. 2 stappen vooruit.
+- 1 stap vooruit. 2 stappen vooruit. 1 stap vooruit.
+- 1 stap vooruit. 2 stappen vooruit. 2 stappen vooruit.
+- 1 stap vooruit. 3 stappen vooruit.
+- 1 stap vooruit. Draai naar links.
+- 1 stap vooruit. Draai naar links. 1 stap vooruit.
+- 1 stap vooruit. Draai naar links. 1 stap vooruit. Draai naar links.
+- 1 stap vooruit. Draai naar links. 1 stap vooruit. Draai naar rechts.
+- 1 stap vooruit. Draai naar links. 2 stappen vooruit.
+- 1 stap vooruit. Draai naar links. 2 stappen vooruit. Draai naar rechts.
+- 1 stap vooruit. Draai naar links. 3 stappen vooruit.
+- 1 stap vooruit. Draai naar rechts.
+- 1 stap vooruit. Draai naar rechts. 1 stap vooruit.
+- 1 stap vooruit. Draai naar rechts. 1 stap vooruit. Draai naar links.
+- 1 stap vooruit. Draai naar rechts. 1 stap vooruit. Draai naar rechts.
+- 1 stap vooruit. Draai naar rechts. 2 stappen vooruit.
+- 1 stap vooruit. Draai naar rechts. 3 stappen vooruit.
+- 1 stap vooruit. Draai naar rechts. 4 stappen vooruit.
+- 10
+- 11
+- 12
+- 1234567890
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 180 graden
+- 19
+- 1900
+- 2
+- 2 keer
+- 2 naar beneden.
+- 2 naar beneden. 1 naar links.
+- 2 naar beneden. 1 naar links. 1 naar boven.
+- 2 naar beneden. 1 naar links. 1 naar boven. 2 naar links.
+- 2 naar beneden. 1 naar links. 2 naar boven.
+- 2 naar beneden. 1 naar rechts.
+- 2 naar beneden. 1 naar rechts. 1 naar boven.
+- 2 naar beneden. 1 naar rechts. 2 naar boven.
+- 2 naar beneden. 1 naar rechts. 3 naar boven.
+- 2 naar beneden. 2 naar links.
+- 2 naar beneden. 2 naar links. 1 naar boven.
+- 2 naar beneden. 2 naar links. 2 naar boven.
+- 2 naar beneden. 2 naar rechts.
+- 2 naar beneden. 2 naar rechts. 3 naar boven.
+- 2 naar beneden. 3 naar links.
+- 2 naar beneden. 3 naar links. 1 naar boven.
+- 2 naar beneden. 3 naar links. 1 naar boven. 1 naar rechts.
+- 2 naar beneden. 3 naar links. 1 naar boven. 2 naar rechts.
+- 2 naar beneden. 3 naar rechts. 1 naar boven.
+- 2 naar beneden. 3 naar rechts. 1 naar boven. 2 naar links.
+- 2 naar beneden. 3 naar rechts. 1 naar boven. 3 naar links.
+- 2 naar boven.
+- 2 naar boven. 1 naar links.
+- 2 naar boven. 1 naar links. 1 naar beneden.
+- 2 naar boven. 1 naar links. 2 naar beneden.
+- 2 naar boven. 1 naar links. 3 naar beneden.
+- 2 naar boven. 1 naar rechts.
+- 2 naar boven. 1 naar rechts. 1 naar beneden.
+- 2 naar boven. 1 naar rechts. 3 naar beneden.
+- 2 naar boven. 2 naar links.
+- 2 naar boven. 2 naar links. 1 naar beneden.
+- 2 naar boven. 2 naar links. 1 naar beneden. 1 naar rechts.
+- 2 naar boven. 2 naar rechts.
+- 2 naar boven. 2 naar rechts. 1 naar beneden.
+- 2 naar boven. 2 naar rechts. 1 naar beneden. 2 naar links.
+- 2 naar boven. 2 naar rechts. 1 naar beneden. 3 naar links.
+- 2 naar boven. 3 naar links.
+- 2 naar boven. 3 naar links. 2 naar beneden.
+- 2 naar boven. 3 naar rechts. 1 naar beneden.
+- 2 naar boven. 3 naar rechts. 1 naar beneden. 2 naar links.
+- 2 naar boven. 3 naar rechts. 1 naar beneden. 4 naar links.
+- 2 naar links
+- 2 naar links.
+- 2 naar links. 1 naar beneden.
+- 2 naar links. 1 naar beneden. 1 naar rechts.
+- 2 naar links. 1 naar beneden. 3 naar rechts.
+- 2 naar links. 1 naar beneden. 3 naar rechts. 1 naar beneden.
+- 2 naar links. 1 naar beneden. 3 naar rechts. 2 naar boven.
+- 2 naar links. 1 naar boven.
+- 2 naar links. 1 naar boven. 2 naar rechts.
+- 2 naar links. 2 naar beneden.
+- 2 naar links. 2 naar beneden. 1 naar links.
+- 2 naar links. 2 naar beneden. 1 naar rechts.
+- 2 naar links. 2 naar beneden. 1 naar rechts. 1 naar boven.
+- 2 naar links. 2 naar boven.
+- 2 naar links. 2 naar boven. 1 naar rechts.
+- 2 naar links. 2 naar boven. 1 naar rechts. 1 naar beneden.
+- 2 naar links. 2 naar boven. 2 naar rechts.
+- 2 naar links. 2 naar boven. 3 naar rechts.
+- 2 naar rechts.
+- 2 naar rechts. 1 naar beneden.
+- 2 naar rechts. 1 naar beneden. 1 naar links.
+- 2 naar rechts. 1 naar beneden. 2 naar links.
+- 2 naar rechts. 1 naar beneden. 3 naar links.
+- 2 naar rechts. 1 naar beneden. 3 naar links. 1 naar boven.
+- 2 naar rechts. 1 naar beneden. 3 naar links. 2 naar beneden.
+- 2 naar rechts. 1 naar boven.
+- 2 naar rechts. 1 naar boven. 1 naar links.
+- 2 naar rechts. 1 naar boven. 2 naar rechts.
+- 2 naar rechts. 2 naar beneden.
+- 2 naar rechts. 2 naar beneden. 1 naar links. 2 naar boven.
+- 2 naar rechts. 2 naar boven.
+- 2 naar rechts. 2 naar boven. 1 naar links.
+- 2 naar rechts. 2 naar boven. 1 naar links. 2 naar beneden.
+- 2 naar rechts. 2 naar boven. 3 naar links.
+- 2 naar rechts. 3 naar boven. 2 naar links.
+- 2 stappen
+- 2 stappen vooruit. 1 stap vooruit.
+- 2 stappen vooruit. 1 stap vooruit. 1 stap vooruit.
+- 2 stappen vooruit. 1 stap vooruit. 2 stappen vooruit.
+- 2 stappen vooruit. 2 stappen vooruit. 2 stappen vooruit.
+- 2 stappen vooruit. 3 stappen vooruit.
+- 2 stappen vooruit. 3 stappen vooruit. 1 stap vooruit.
+- 2 stappen vooruit. Draai naar links.
+- 2 stappen vooruit. Draai naar links. 1 stap vooruit.
+- 2 stappen vooruit. Draai naar links. 1 stap vooruit. Draai naar links.
+- 2 stappen vooruit. Draai naar links. 1 stap vooruit. Draai naar rechts.
+- 2 stappen vooruit. Draai naar links. 2 stappen vooruit.
+- 2 stappen vooruit. Draai naar links. 2 stappen vooruit. Draai naar links.
+- 2 stappen vooruit. Draai naar links. 4 stappen vooruit.
+- 2 stappen vooruit. Draai naar rechts.
+- 2 stappen vooruit. Draai naar rechts. 1 stap vooruit.
+- 2 stappen vooruit. Draai naar rechts. 1 stap vooruit. Draai naar links.
+- 2 stappen vooruit. Draai naar rechts. 1 stap vooruit. Draai naar rechts.
+- 2 stappen vooruit. Draai naar rechts. 2 stappen vooruit.
+- 2 stappen vooruit. Draai naar rechts. 2 stappen vooruit. Draai naar rechts.
+- 2 stappen vooruit. Draai naar rechts. 3 stappen vooruit.
+- 2 stappen vooruit. Draai naar rechts. 3 stappen vooruit. Draai naar rechts.
+- 2 stappen vooruit. Draai naar rechts. 4 stappen vooruit.
+- 20
+- 200
+- 20000
+- 2050
+- 21
+- 2100
+- 22
+- 2200
+- 23
+- 24
+- 25
+- 250
+- 25000
+- 26
+- 2600
+- 27
+- 2700
+- 28
+- 29
+- 3
+- 3 keer
+- 3 naar beneden. 1 naar rechts. 3 naar boven.
+- 3 naar beneden. 2 naar links. 1 naar boven.
+- 3 naar beneden. 2 naar links. 3 naar boven.
+- 3 naar beneden. 2 naar rechts. 2 naar boven.
+- 3 naar boven. 1 naar links.
+- 3 naar boven. 1 naar links. 2 naar beneden.
+- 3 naar boven. 1 naar rechts. 1 naar beneden.
+- 3 naar boven. 2 naar links. 2 naar beneden.
+- 3 naar boven. 2 naar rechts.
+- 3 naar boven. 2 naar rechts. 2 naar beneden.
+- 3 naar boven. 2 naar rechts. 3 naar beneden.
+- 3 naar boven. 3 naar links. 2 naar beneden.
+- 3 naar boven. 3 naar links. 2 naar beneden. 1 naar rechts.
+- 3 naar links. 2 naar beneden. 2 naar rechts.
+- 3 naar links. 2 naar boven.
+- 3 naar links. 2 naar boven. 1 naar rechts.
+- 3 naar links. 2 naar boven. 2 naar rechts. 2 naar beneden.
+- 3 naar links. 2 naar boven. 2 naar rechts. 4 naar beneden.
+- 3 naar links. 2 naar boven. 3 naar rechts.
+- 3 naar links. 3 naar beneden. 1 naar rechts.
+- 3 naar links. 3 naar beneden. 2 naar rechts.
+- 3 naar rechts, 1 naar links
+- 3 naar rechts. 1 naar beneden. 3 naar links.
+- 3 naar rechts. 1 naar boven. 1 naar links.
+- 3 naar rechts. 2 naar boven. 2 naar links.
+- 3 naar rechts. 2 naar boven. 2 naar links. 3 naar beneden.
+- 3 naar rechts. 3 naar beneden. 1 naar links. 3 naar boven.
+- 3 stappen
+- 3 stappen vooruit. 1 stap vooruit.
+- 3 stappen vooruit. 1 stap vooruit. 1 stap vooruit.
+- 3 stappen vooruit. 1 stap vooruit. 2 stappen vooruit.
+- 3 stappen vooruit. 2 stappen vooruit.
+- 3 stappen vooruit. 2 stappen vooruit. 1 stap vooruit.
+- 3 stappen vooruit. 2 stappen vooruit. 2 stappen vooruit.
+- 3 stappen vooruit. 3 stappen vooruit.
+- 3 stappen vooruit. Draai naar links.
+- 3 stappen vooruit. Draai naar links. 1 stap vooruit.
+- 3 stappen vooruit. Draai naar links. 1 stap vooruit. Draai naar links.
+- 3 stappen vooruit. Draai naar links. 2 stappen vooruit.
+- 3 stappen vooruit. Draai naar links. 3 stappen vooruit.
+- 3 stappen vooruit. Draai naar links. 4 stappen vooruit.
+- 3 stappen vooruit. Draai naar rechts.
+- 3 stappen vooruit. Draai naar rechts. 1 stap vooruit.
+- 3 stappen vooruit. Draai naar rechts. 1 stap vooruit. Draai naar rechts.
+- 3 stappen vooruit. Draai naar rechts. 2 stappen vooruit.
+- 3 stappen vooruit. Draai naar rechts. 2 stappen vooruit. Draai naar rechts.
+- 3 stappen vooruit. Draai naar rechts. 3 stappen vooruit.
+- 3 stappen vooruit. Draai naar rechts. 3 stappen vooruit. Draai naar rechts.
+- 3 taarten
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 35000
+- 36
+- 360 graden
+- 3600
+- 38
+- 39
+- 3900
+- 4
+- 40
+- 400
+- 40000
+- 4050
+- 4100
+- 42
+- 4200
+- 44
+- 45
+- 45 graden
+- 450
+- 45000
+- 4600
+- 47
+- 48
+- 49
+- 5
+- 5 keer
+- 50
+- 50000
+- 5050
+- 5100
+- 52
+- 53
+- 54
+- 55
+- 550
+- 55000
+- 56
+- 5600
+- 57
+- 5700
+- 58
+- 5900
+- 6
+- 6 stappen
+- 60
+- 600
+- 60000
+- 61
+- 6100
+- 62
+- 6200
+- 63
+- 64
+- 65
+- 66
+- 68
+- 69
+- 7
+- 70
+- 700
+- 70000
+- 7050
+- 71
+- 7100
+- 72
+- 7200
+- 75
+- 750
+- 75000
+- 76
+- 7600
+- 78
+- 7900
+- 8
+- 8 keer
+- 80
+- 800
+- 80000
+- 8050
+- 83
+- 84
+- 85
+- 850
+- 85000
+- 8600
+- 8900
+- 9
+- 900
+- 90000
+- 9050
+- 92
+- 950
+- 95000
+- 9600
+- 9700
+- AI
+- Aan de app laten weten dat iets niet mag
+- Aan de deur
+- Aan de tafel
+- Aan mijn schoen
+- Aarde op het zaadje doen
+- Achter de tablet
+- Achter op de tablet schrijven
+- Afdrukken
+- Alle andere leerlingen wissen
+- Alle cookies die er zijn
+- Alle foto's op je tablet wissen
+- Alle kinderen haten dus spruitjes
+- Alle kinderen uit de klas
+- Alle kleuren veranderen
+- Alle koptelefoons zijn stuk
+- Alle onderdelen die je kunt aanraken
+- Alle sporen die je online achterlaat
+- Alle versies in één map zetten en gokken
+- Alle websites staan op jouw tablet
+- Allebei
+- Allebei evenveel
+- Allebei opschrijven als waar
+- Allebei samen
+- Alleen 100 broden
+- Alleen de aardige berichten
+- Alleen de juf
+- Alleen de letter j typen
+- Alleen de rij 1, 2, 3
+- Alleen de warmste dagen
+- Alleen een rij getallen die je mooi vindt
+- Alleen gaan, want hij is aardig
+- Alleen groep 8
+- Alleen het bovenste kaartje
+- Alleen in het geheugen van je muis
+- Alleen in het midden kijken
+- Alleen je beste vrienden
+- Alleen laten zien wat aan een voorwaarde voldoet
+- Alleen losse letters
+- Alleen mannen mogen dokter zijn
+- Alleen naar je vrienden kijken
+- Alleen nog 's nachts sturen
+- Alleen pagina's met foto's van katten
+- Alleen pagina's van vandaag
+- Alleen vandaag kijken
+- Alleen voor beroemde kunstenaars
+- Alleen voor de stoel waar je op zit
+- Alleen voor jou, niet voor iedereen
+- Alleen voor wie ervoor betaalt bij de overheid
+- Alleen zelf spelen
+- Alleen één groot plaatje
+- Alles in de prullenbak
+- Alles onder de kast
+- Alles op één hoop
+- Alles optellen en delen door het aantal
+- Alles toestaan, anders is het onbeleefd
+- Alles wat een computer aan jou teruggeeft
+- Alles wat je in een computer stopt
+- Alles weggooien
+- Als het al in de winkel ligt
+- Als iemand een foutje typt
+- Als iemand niet meteen antwoordt
+- Als ster, dan teken 10
+- Als twee vrienden één keer boos zijn
+- Altijd iedereen beter maken
+- Altijd niets
+- Anders moet je opnieuw leren typen
+- Anders verdwijnt je wachtwoord
+- Anders wordt het scherm kleiner
+- Antwoorden dat je geen pakket hebt
+- Ballen
+- Banaan
+- Bang worden en niet meer zwemmen
+- Beeld bij een tekst
+- Beeld dat beweegt
+- Beeld dat jij met je hand maakt
+- Beeld van de camera
+- Beeldscherm en printer
+- Berg
+- Berichtjes zijn altijd gemeen
+- Bestandje waarmee een site jou herkent
+- Betalen, het is maar 1 euro
+- Bewaart tijdelijk waar je nu mee bezig bent
+- Bewaren om later te gebruiken
+- Beweegt de pijl op het scherm
+- Bezig op internet
+- Bij 1 beginnen en optellen
+- Bij alle zeekabels
+- Bij de klok
+- Bij de lampen
+- Bij de langste opdracht
+- Bij de mooiste opdracht
+- Bij de onderste opdracht
+- Bij de printer
+- Bij de wasmachine
+- Bij elkaar leggen wat hetzelfde is
+- Bij elke dag een mening over het weer
+- Bij elke trilling snel kijken
+- Bij het weer
+- Bij je liedjes
+- Bij jouw toetsenbord
+- Bij jouw wifi
+- Bij sommen
+- Binnenblijven
+- Binnenkomen met je naam en code
+- Blaadjes met tekst om te lezen
+- Blauw
+- Blij
+- Blijven kijken
+- Boos worden op de robot
+- Borden dragen zonder pauze
+- Code van een paar losse woorden
+- Computer die gegevens klaarzet voor andere computers
+- Computer die ziet wie er op een foto staat
+- Computer waarmee je kunt praten door te typen
+- Computers en telefoons die met elkaar praten
+- Computers laten doen wat slim lijkt, zoals leren en herkennen
+- Cookies van andere bedrijven
+- Dag en nacht doorwerken
+- Dan gaat de computer sneller
+- Dan gaat de computer stuk
+- Dan gebruikt de app minder stroom
+- Dan heb je altijd internet
+- Dan heeft hij nooit meer stroom nodig
+- Dan heeft niemand meer een router nodig
+- Dan hoef je niet meer te filmen
+- Dan hoef je niets te schrijven
+- Dan is de telefoon eerder vol
+- Dan is het geluid beter
+- Dan is het papier voller
+- Dan is het scherm blij
+- Dan is het spel vanzelf uit
+- Dan is hij mooier
+- Dan is hij sneller leeg
+- Dan is hij van iemand anders
+- Dan is je werk weg
+- Dan kan de ontvanger maar de helft lezen
+- Dan kan hij foto's afdrukken
+- Dan kan niemand hem ooit kopiëren
+- Dan komt alles per post aan
+- Dan krijg je een prijs
+- Dan krijg je meer internet
+- Dan krijgt de film vanzelf veel meer kijkers
+- Dan laadt hij sneller op
+- Dan leer je sneller lezen
+- Dan maakt hij muziek
+- Dan stop ik met het project
+- Dan verdwijnt het bestand na één keer lezen
+- Dan wordt de spelling vanzelf goed
+- Dan wordt de tablet groter
+- Dan wordt het scherm schoner
+- Dan wordt het scherm veel groter
+- Dan wordt hij twee keer zo groot
+- Dat de zon schijnt
+- Dat de zon warm is
+- Dat een hond blaft
+- Dat er woorden in staan
+- Dat gras groen is
+- Dat het lang genoeg is
+- Dat het netjes getypt is
+- Dat je de hond adopteert
+- Dat je iets leert over honden
+- Dat je juist niet kijkt
+- Dat je van voetbal houdt
+- Dat weet je nooit
+- De accu groter maken
+- De accu van buiten schoonmaken
+- De afzender moet alles overtypen
+- De app aan een vreemde vragen
+- De app kiest elke dag een loterijnummer
+- De auto
+- De batterij
+- De bekendste influencer
+- De beker afwassen
+- De boeken zijn stuk
+- De borstel opbergen
+- De camera
+- De camera nat maken
+- De chatbot
+- De chip die alle opdrachten uitvoert
+- De chip zet zichzelf uit
+- De computer kan helemaal geen vrouwen tekenen
+- De computer maakt een grap
+- De computer uitzetten
+- De deur blauw verven
+- De deur weghalen
+- De eerste foto die je vindt
+- De fiets
+- De film is te grappig
+- De foto een andere naam geven
+- De foto is jarig
+- De foto kopiëren
+- De foto lichter maken
+- De foto sturen
+- De foto weggooien
+- De getallen zijn dan altijd verzonnen
+- De groep mensen voor wie een boodschap bedoeld is
+- De helft is altijd te veel
+- De helft van de tijd binnenblijven
+- De hond is nu een kat
+- De jas
+- De kaas kopen in Spanje
+- De kabel van de oplader
+- De kant van je linkerhand
+- De kleur potlood die je pakt om te schrijven
+- De kleur van de kat
+- De kleur van het scherm
+- De kleur van je werkstuk
+- De knop moet helemaal weg
+- De knop waarmee je de tablet aanzet
+- De kortste tekst geloven
+- De lamp geeft al licht
+- De lamp kiest een kleur
+- De langste rij eerst tellen
+- De letters na de punt in de naam, zoals jpg
+- De letters zijn te klein
+- De levens krijgen dan een kleur
+- De luidspreker
+- De maat van je schoenen
+- De maker bepaalt wat anderen met zijn werk mogen doen
+- De manier waarop een bedrijf aan zijn inkomsten komt
+- De map waarin je het bewaart
+- De melk opdrinken
+- De menukaart lezen
+- De mooiste foto van een site
+- De mooiste site geloven
+- De muis weggooien
+- De naam van de kat
+- De naam van een planeet
+- De naam van een vreemde
+- De naam van het kastje in de gang thuis
+- De naam van het programma
+- De naam van mijn juf
+- De natuur
+- De ontvanger leest alles door elkaar
+- De oplader
+- De oudste heeft gelijk
+- De paraplu tellen
+- De poster op de muur plakken
+- De poster ophalen bij de printer
+- De poster weggooien
+- De printer
+- De programma's die op een apparaat draaien
+- De punten
+- De randen van een foto weghalen
+- De regels van een spel
+- De regen
+- De schoenen
+- De site is alleen voor volwassenen
+- De site is door de politie gekeurd
+- De site vertelt altijd de waarheid
+- De smaak van pannenkoeken
+- De snelste computer
+- De speler is helemaal kapot
+- De speler kan dan niet verliezen
+- De stekker eruit trekken
+- De step
+- De stoel
+- De stoel waar je op zit
+- De stroomkabel van een laptop
+- De tabel afdrukken
+- De tablet afpakken
+- De tablet in bed
+- De tablet is te nieuw
+- De tablet laten vallen
+- De tablet nat maken
+- De tablet opladen
+- De tablet verstoppen
+- De tafel van zes
+- De tafel verven
+- De tekst staat op internet
+- De tekst steeds overtypen in een berichtje
+- De tekst zelf veranderen tot die past
+- De telefoon van je moeder
+- De telefoon verandert de woorden
+- De testers zijn niet slim genoeg
+- De tijd die je nodig had
+- De tijd laten zien
+- De titel boven de tabel
+- De vakjes naast elkaar
+- De voorbeelden waar een AI van leert
+- De vraag of opdracht die je aan een chatbot geeft
+- De website is kapot
+- De weg naar tafel 4 onthouden
+- De weg van start naar eind
+- De wekker zetten
+- De wifi in huis
+- De zolder heeft geen ramen
+- Debuggen
+- Die een mooie naam hebben
+- Die hoef je niet te bekijken
+- Die in een map zitten
+- Die is mooier dan het echte werk
+- Die je het laatst hebt gemaakt
+- Die werkt meteen als app
+- Dier
+- Dieren
+- Dieren in de tuin
+- Dik
+- Ding in huis dat met internet verbonden is
+- Dingen bij elkaar
+- Dingen die je weet of meet, zoals leeftijd of lengte
+- Dit is alleen voor grote mensen
+- Dit is altijd het beste antwoord
+- Dit is door de juf gekozen
+- Dit is zeker de directeur
+- Dit is zeker een klasgenoot
+- Dit is zeker een mens die snel typt
+- Dit typ je bovenin om naar een site te gaan
+- Doe je best en maak iets heel moois
+- Doe wat je denkt dat goed is
+- Doe één keer de deur open
+- Doet dezelfde opdracht een paar keer
+- Donkerblauw op zwart
+- Door alles op één hoop te zetten
+- Door het vijf keer op te slaan
+- Doorsturen met een huilende emoji
+- Doorsturen naar maar één vriend
+- Downloaden
+- Draai naar links. 1 stap vooruit.
+- Draai naar links. 1 stap vooruit. Draai naar links. 1 stap vooruit.
+- Draai naar links. 1 stap vooruit. Draai naar links. 2 stappen vooruit.
+- Draai naar links. 1 stap vooruit. Draai naar rechts. 1 stap vooruit.
+- Draai naar links. 1 stap vooruit. Draai naar rechts. 2 stappen vooruit.
+- Draai naar links. 2 stappen vooruit. Draai naar links. 1 stap vooruit.
+- Draai naar links. 2 stappen vooruit. Draai naar links. 2 stappen vooruit.
+- Draai naar links. 2 stappen vooruit. Draai naar rechts. 1 stap vooruit.
+- Draai naar links. 3 stappen vooruit.
+- Draai naar links. 3 stappen vooruit. Draai naar links. 2 stappen vooruit.
+- Draai naar rechts. 1 stap vooruit.
+- Draai naar rechts. 1 stap vooruit. Draai naar links. 1 stap vooruit.
+- Draai naar rechts. 1 stap vooruit. Draai naar rechts. 1 stap vooruit.
+- Draai naar rechts. 1 stap vooruit. Draai naar rechts. 2 stappen vooruit.
+- Draai naar rechts. 2 stappen vooruit.
+- Draai naar rechts. 2 stappen vooruit. Draai naar rechts. 1 stap vooruit.
+- Draai naar rechts. 3 stappen vooruit.
+- Draai, stap, draai, stap
+- Drie keer
+- Drink de warme thee langzaam op
+- Echte dieren
+- Een AI laten leren van heel veel voorbeelden
+- Een andere achtergrond kiezen
+- Een andere kleur kiezen
+- Een andere toets van je toetsenbord gebruiken
+- Een app die je moet kopen
+- Een app is gratis, maar verzamelt gegevens over jou
+- Een app klaarzetten om te gebruiken
+- Een appel
+- Een back-up
+- Een beeldscherm
+- Een bewaarde foto bekijken
+- Een bewegingsmeter
+- Een blog van vijf jaar geleden
+- Een bord met warme pannenkoeken
+- Een boterham
+- Een brief op papier in je la
+- Een cirkeldiagram
+- Een deel van je wachtwoord geven
+- Een dier van ijzer
+- Een ding dat je doet
+- Een donkere bril
+- Een draadloze muis
+- Een echte taart
+- Een enge film
+- Een extra kleur
+- Een fabriek kan niet schrijven
+- Een fietsenhok is te klein voor onderzoek
+- Een film heeft altijd een langere naam
+- Een film kijk je op een groter scherm
+- Een film maak je met een betere camera
+- Een filmpje online kijken
+- Een filmpje posten
+- Een foto die beweegt
+- Een foto sturen
+- Een foto terugsturen
+- Een foto uit de krant
+- Een foto van de regen
+- Een foto van een brood
+- Een foto van een fiets
+- Een foto van het zwembad
+- Een foto van pannenkoeken
+- Een fout in de code
+- Een gat maken
+- Een geluid bij de deur
+- Een geluidsmeter
+- Een gesprek op het schoolplein
+- Een geur
+- Een gewone wollen sjaal
+- Een grafiek mag geen getallen hebben
+- Een groot probleem in kleine stukken verdelen
+- Een groter aantal
+- Een groter scherm aansluiten
+- Een grotere rand
+- Een hardere bel
+- Een hit van de radio
+- Een hit zonder te vertellen welke
+- Een hit, maar dan zachter
+- Een hoes om je tablet
+- Een hoes voor de computer
+- Een hond
+- Een houten blokkendoos
+- Een houten stoel met zachte kussens erop
+- Een jas
+- Een kaars die je met vuur aansteekt
+- Een kabel aan je tablet
+- Een kabel in de grond
+- Een kabel naar de computer
+- Een kind heeft thuis alleen twee heel oude spelletjes
+- Een kind kiest een andere kleur telefoon
+- Een kind speelt liever buiten
+- Een kind troosten als een mens
+- Een klein dier in de tuin
+- Een kleiner aantal
+- Een knop op het toetsenbord
+- Een koe
+- Een kop warme thee drinken
+- Een kopie in dezelfde map
+- Een koptelefoon
+- Een krant heeft altijd gelijk
+- Een kriebel
+- Een kussen
+- Een lamp met verf
+- Een lang appje sturen
+- Een lange uitleg
+- Een ledlampje
+- Een leeg blad papier
+- Een lege doos
+- Een lijst met namen
+- Een los toetsenbord
+- Een luidspreker
+- Een mail naar Canada sturen
+- Een mail van je juf over de gymles
+- Een map mag nooit in een map
+- Een map met foto's op je tablet
+- Een mens met een pak aan
+- Een moeilijker wachtwoord
+- Een mooie kleur voor de deur
+- Een natte sneeuwpop
+- Een nette groet aan het begin
+- Een nieuw spel kopen
+- Een nieuwe tablet kopen
+- Een nieuwe website met filmpjes openen
+- Een opdracht zonder keuze
+- Een papieren boek
+- Een papieren prentenboek
+- Een paraplu en laarzen
+- Een plaatje van een bloem
+- Een plaatje van een kat
+- Een potlood
+- Een precies stappenplan om iets op te lossen
+- Een precies stappenplan, bijvoorbeeld om te kiezen welke video je ziet
+- Een printer
+- Een programma om te tekenen
+- Een programma sneller typen
+- Een puzzel zonder account spelen
+- Een reactie onder een filmpje
+- Een regenmeter
+- Een rekenmachine
+- Een rij woorden over dieren
+- Een site met een racespel
+- Een site met schoenen
+- Een site over pizza
+- Een smaak
+- Een snelkoppeling op het bureaublad
+- Een snelle computer
+- Een snellere website
+- Een som over vis
+- Een spannend spel
+- Een spel met kaarten
+- Een spelletje of programma op een telefoon
+- Een stoel
+- Een stopwatch
+- Een tafel voor de computer
+- Een tekening van een draak
+- Een tekening van een zon
+- Een tweede account met dezelfde naam
+- Een tweede deur
+- Een tweede kans om je wachtwoord te delen
+- Een tweede scherm naast je computer
+- Een update
+- Een verhaal vertellen
+- Een verhaal zonder getallen
+- Een videogesprek voeren
+- Een vis
+- Een vlek op je tablet
+- Een vreemde
+- Een vriend laten klikken
+- Een vrolijk liedje op de radio
+- Een warme trui
+- Een website in Spanje openen
+- Een website met meer reclame
+- Een zaklamp-app
+- Eerst alle even getallen van 1 tot 100 noemen
+- Eerst je adres geven
+- Eerste proefversie om uit te proberen
+- Ei erin, ei eruit, pan warm
+- Ei eruit, ei erin, pan warm
+- Elk jaar een nieuw model kopen
+- Elkaar wegduwen
+- Elke dag een nieuwe bestandsnaam zonder datum
+- Elke minuut op een scherm is slecht
+- Er 100 van maken
+- Er geld voor vragen
+- Er moet een plaatje bij
+- Er muziek onder zetten
+- Er nog iets gemeens bij typen
+- Er staan te veel woorden in
+- Er staat een som
+- Er staat een vraag van je juf
+- Er staat geen enkel plaatje
+- Erbij zetten van wie je iets hebt gebruikt
+- Even stoppen en uitrusten
+- Extra controle bij inloggen, bijvoorbeeld met een code op je telefoon
+- Eén ding dat de robot moet doen
+- Eén grote computer in de lucht
+- Eén heel snelle computer
+- Eén keer
+- Eén keer gokken
+- Eén pagina van een presentatie
+- Eén stap en één draai
+- Eén, maar kleiner
+- Eén, op een andere plek
+- Fietsers geven altijd foute antwoorden
+- Foto
+- Foto van wat er op je scherm staat
+- Foto's bewaren voor later
+- Foto's kunnen niet bewerkt worden
+- Foto's van auto's
+- Foto's voor altijd bewaren
+- Fout in een programma
+- Fouten opsporen en verbeteren in code
+- Fruit kopen in een grote winkel
+- Ga daar maar heen
+- Gaan met je beste vriend
+- Geel
+- Geel op wit
+- Geen enkele
+- Gegevens die over jou gaan, zoals naam, adres en foto
+- Geluid of tekstje dat zegt dat er iets nieuws is
+- Gemaakt door mij
+- Gemaakt door niemand
+- Gemeen
+- Gesprek op je telefoon met meer mensen tegelijk
+- Gisteren
+- Grafiek met balken
+- Gratis apps zijn altijd verboden
+- Grijs
+- Grijs groot
+- Groen
+- Groep apparaten die gegevens met elkaar kunnen delen
+- Grote verschillen worden onzichtbaar
+- Grote verzameling gegevens over één onderwerp
+- Haalt een streep weg
+- Harder zetten
+- Heel boos
+- Heel hard op het scherm slaan
+- Heel kleine knopjes
+- Heel lang wachten
+- Heel lange teksten
+- Heel rijk
+- Heel slaperig
+- Heel snel duizend sommen maken
+- Heel snel klikken
+- Heel trots
+- Heel veel foto's sorteren
+- Helemaal niets
+- Helemaal niets, nooit
+- Hem aan een vriend geven
+- Hem in een computer op school steken
+- Hem naast je schrift leggen
+- Hem zelf snel doorsturen
+- Herhaal 1 keer: klap
+- Herhaal 10 keer: klap
+- Herhaal de score 10 keer
+- Het aan de rest laten zien
+- Het aan iedereen sturen
+- Het aan één kind vragen
+- Het alleen 's avonds plaatsen
+- Het bedrijf met de meeste gebruikers
+- Het bericht is dan verloren
+- Het bewaren voor een grap later
+- Het einde van het schema
+- Het feest begint later
+- Het feest gaat door
+- Het feest gaat half door
+- Het filmpje korter maken
+- Het filmpje zo laten
+- Het gaat vanzelf, zonder dat iemand iets doet
+- Het geluid
+- Het geluid staat te zacht
+- Het geluid uitzetten
+- Het geluid van de meldingen
+- Het geluid van de speler stond gewoon uit
+- Het glas leegdrinken
+- Het grootste blok
+- Het heeft een schrijver
+- Het hoesje eromheen
+- Het hoogste getal
+- Het hoogste getal van de week
+- Het hoort je vinger
+- Het is een dier
+- Het is een echt kind
+- Het is een echte vriend
+- Het is te lang
+- Het is vast niet waar
+- Het is wel oké, denk ik, of toch niet
+- Het kastje dat wifi geeft
+- Het kastje van de wifi
+- Het licht uitdoen
+- Het lijkt waar, maar het klopt niet
+- Het mag altijd als het kort is
+- Het mag altijd als je er de naam bij zet
+- Het mag altijd als je er niets aan verdient
+- Het meteen doorvertellen
+- Het meteen naar iedereen sturen
+- Het mooiste blok
+- Het naar twee kinderen sturen
+- Het nieuwe nummer meteen opslaan
+- Het nog een keer openen
+- Het nooit meer gebruiken
+- Het opladen thuis
+- Het papier in de printer aanvullen
+- Het rode blok
+- Het ruikt je vinger
+- Het scherm lichter maken
+- Het scherm schoonmaken
+- Het scherm verven
+- Het snel versturen
+- Het spel aan iedereen aanraden
+- Het spel is kapot
+- Het spel laadt dan veel sneller
+- Het staat op een website
+- Het stond al op de harde schijf
+- Het stond in het beeldscherm
+- Het stond in het toetsenbord
+- Het verft je vinger
+- Het wachtwoord van de pester
+- Het wachtwoord van je broer geven
+- Het weer bekijken
+- Het woord wachtwoord
+- Het zaadje in het gat leggen
+- Het zelf bedenken
+- Het zijn er te veel
+- Het zonder controle overnemen
+- Hetzelfde als dinsdag
+- Hetzelfde bestand met een langere naam
+- Hetzelfde nog een keer doen
+- Hetzelfde nog eens zeggen
+- Hetzelfde woord blijven typen
+- Hier komt wat je weggooit
+- Hiermee typ je letters
+- Hierop zie je beeld
+- Hij belt de dierenarts
+- Hij bewaart al je foto's thuis
+- Hij gaat aan
+- Hij gaat altijd stuk
+- Hij gaat elke minuut open
+- Hij gaat stuk
+- Hij had het alleen aan vrienden mogen geven
+- Hij heeft het boek in een winkel gezien
+- Hij heeft het boek zelf geschreven
+- Hij heeft het te warm
+- Hij hoort wat je denkt
+- Hij is boos
+- Hij is veel te klein
+- Hij kan niet praten
+- Hij kent jouw naam
+- Hij klimt eroverheen
+- Hij knippert
+- Hij kookt het eten
+- Hij laadt alle telefoons op
+- Hij laadt de tablet op
+- Hij leert meteen alle kleuren
+- Hij leest wat jij denkt
+- Hij loopt eromheen
+- Hij loopt van tafel
+- Hij maakt alle websites en filmpjes
+- Hij maakt een foto van jou
+- Hij maakt je kamer schoon
+- Hij neemt de egel mee naar huis
+- Hij speelt een liedje
+- Hij verft de kat zwart
+- Hij verft de muur
+- Hij vindt de jas lelijk
+- Hij vindt egels altijd lief
+- Hij weigert nog foto's te zien
+- Hij werkt op een kleine batterij
+- Hij wil je expres voor de gek houden
+- Hij wordt boos op jou
+- Hoe
+- Hoe de reclame gemaakt is
+- Hoe de tekens eruitzien, dik, dun of schuin
+- Hoe heet de kat van jouw buren?
+- Hoe heet mijn beer?
+- Hoe hoog hij in de zoekresultaten staat
+- Hoe je heet
+- Hoe laat de winkel opent
+- Hoe lang je kijkt of gamet
+- Hoe lief je bent
+- Hoeveel 3 plus 4 is
+- Hoeveel kleuren er zijn gebruikt
+- Hoeveel plaatjes erop staan
+- Hoi en doei samen
+- Hond
+- Honderd woorden in kleine letters
+- Hongerig
+- Houden voor later
+- Hout en wol
+- Iedereen die hem heeft
+- Iedereen in de klas
+- Iedereen moet alles meteen lezen
+- Iedereen twee keer naar buiten laten gaan
+- Iemand die je niet kent
+- Iemand die online expres ruzie of verwarring zaait
+- Iemand zegt tegen jou dat het mag
+- Iets nieuws dat iemand heeft bedacht
+- Iets online zetten zodat anderen het zien
+- Iets precies hetzelfde nog een keer maken
+- Iets proberen te vinden
+- Iets van internet op je eigen apparaat zetten
+- Iets van je eigen apparaat op internet zetten
+- Iets wat een programma start, zoals een klik
+- Iets wat je bewaart, zoals een foto of een tekst
+- Iets wat je niet mag doorvertellen
+- Iets wat je stuurt
+- Iets wat niet klopt
+- Iets wat steeds op dezelfde manier terugkomt
+- Ik begin steeds opnieuw
+- Ik blaas op het scherm
+- Ik doe mijn ogen dicht
+- Ik draai de tablet om
+- Ik eet ze op
+- Ik geef hem de telefoon
+- Ik geef het door aan de klas
+- Ik gooi de tablet weg
+- Ik gooi hem in de prullenbak
+- Ik gooi hem op de grond
+- Ik gooi ze allebei weg
+- Ik haal de camera weg
+- Ik haal ze allemaal weg
+- Ik houd het geheim
+- Ik kijk naar het spel
+- Ik kijk verder
+- Ik klik op ja
+- Ik klik tien keer
+- Ik kras op het scherm
+- Ik laat alles openstaan
+- Ik laat hem buiten liggen
+- Ik laat hem vallen
+- Ik lach haar uit
+- Ik lees nooit meer
+- Ik leg hem bij het bad
+- Ik leg hem in de zon
+- Ik loop weg
+- Ik maak hem helemaal wit
+- Ik maak hem nat
+- Ik maak hem snel
+- Ik maak hem stiekem
+- Ik maak het scherm nat
+- Ik maak ze nog kleiner
+- Ik neem hem mee naar huis
+- Ik noem ze allebei foto
+- Ik pak de pinpas
+- Ik roep heel hard
+- Ik ruik eraan
+- Ik schrijf de code op zijn hand
+- Ik schrijf mijn code erop
+- Ik schud hem hard
+- Ik stuur een foto van mijn huis
+- Ik stuur het door
+- Ik stuur het nog eens
+- Ik stuur iets gemeens terug
+- Ik tik nog meer aan
+- Ik trek aan het scherm
+- Ik typ heel zachtjes
+- Ik typ het snel in
+- Ik verf het scherm wit
+- Ik verf ze blauw
+- Ik vind het stom en ik snap het niet
+- Ik wil graag iets weten over iets warms
+- Ik wis hem nu
+- Ik word boos
+- Ik word heel boos
+- Ik zeg dat Lisa stom is
+- Ik zeg de code hardop
+- Ik zeg niets
+- Ik zeg waar mijn school is
+- Ik zet de tablet snel uit
+- Ik zet het geluid harder
+- Ik zet het scherm lichter
+- In de batterij
+- In de camera
+- In de camera praten
+- In de gft-bak
+- In de lucht boven je huis
+- In de luidspreker
+- In de oplader
+- In de printer
+- In de sloot achter het huis
+- In een droom
+- In een lege doos
+- In het bos
+- In het geluid
+- In het toetsenbord
+- In je beeldscherm
+- In je broekzak
+- In je eigen dagboek
+- In je eigen tekening
+- In je router
+- In je toetsenbord
+- Installeren
+- Internet is de naam van je browser
+- Internet werkt alleen met een nieuwe telefoon
+- Invoer, uitvoer, verwerken
+- Ja, als Mila weg is
+- Ja, als Sem slaapt
+- Ja, als er geen spelfouten in staan
+- Ja, als het lang is
+- Ja, als het regent
+- Ja, als hij grappig kijkt
+- Ja, als hij mooi is
+- Ja, als je boos praat
+- Ja, als je hem uitzet
+- Ja, als jij hem vindt
+- Ja, altijd
+- Ja, dan is hij sneller vol
+- Ja, dan wordt hij schoon
+- Ja, een computer weet alles
+- Ja, een laptop heeft dorst
+- Ja, elke foto is echt
+- Ja, er staan foto's van pinguïns op
+- Ja, films nemen geen ruimte in
+- Ja, in de winter
+- Ja, maar dan is er geen schat
+- Ja, met een plaatje
+- Ja, varkens vliegen
+- Ja, want gigabyte is meer dan megabyte
+- Ja, want het woord pinguïn staat erop
+- Ja, want hij stond bovenaan
+- Japan stuurt je de site met de post
+- Je account weer dichtdoen
+- Je apparaat op slot zetten als je even weg bent
+- Je bent nooit te laat, maar altijd te vroeg
+- Je broer heeft ze allemaal al gemaakt
+- Je browser verzint de pagina zelf
+- Je code doorgeven
+- Je computer
+- Je computer schoonmaken
+- Je computer wordt er langzaam van
+- Je contacten zelf doorsturen
+- Je foto's mooier maken
+- Je foto's zijn meteen weg
+- Je had niet moeten testen
+- Je hebt geen fiets nodig, maar wel een stoel
+- Je hele verhaal
+- Je hoort de hele tijd zachte muziek
+- Je jas aandoen
+- Je kamer opruimen
+- Je krijgt te veel antwoorden
+- Je kunt erop rekenen dat het klopt
+- Je kunt straks in een winkel gekocht worden
+- Je lacht mee, want dat is gezellig
+- Je lievelingskleur
+- Je maakt de letters groter
+- Je mag kinderen niets vragen
+- Je moet dan elke dag betalen
+- Je moet zelf producten maken
+- Je mond spoelen
+- Je naam invullen
+- Je nummer werkt nu niet meer
+- Je rijdt sneller dan mag, maar krijgt geen boete
+- Je scherm lichter maken
+- Je score wordt 0
+- Je stoel
+- Je stuurt het door
+- Je tablet gaat altijd uit
+- Je tablet van stroom voorzien
+- Je tafel
+- Je toetsenbord verandert van taal
+- Je vergeet het dan sneller
+- Je voelt dat hij warm wordt
+- Je wachtwoord aan iedereen geven
+- Je wachtwoord doorgeven
+- Je wachtwoord geven en dan veranderen
+- Je werk bewaren
+- Je werk uitprinten
+- Je werk voorlezen
+- Je werk weggooien
+- Je wist alle websites
+- Je zegt dat ze zich aanstelt
+- Je zet de wifi uit
+- Je ziet een lege batterij
+- Je zit te ver van het scherm
+- Jij bent stom
+- Jij hebt de vraag te snel getypt
+- Jij mag nooit meer meedoen
+- Jij moet er ook zo uitzien
+- Jou ziek maken
+- Jouw eigen plek waar je inlogt
+- Jouw persoonlijke dingen blijven van jou
+- Jouw scherm is kleiner
+- Jouw sleutel om in te loggen
+- K
+- Kan het bandje mee onder de douche?
+- Kan ik er muziek mee luisteren?
+- Kastje dat apparaten thuis met internet verbindt
+- Kat
+- Kijken hoeveel er zijn
+- Kijken hoeveel mensen hem deelden
+- Kijken of de foto scherp is
+- Kijken of het filmpje kleuren heeft
+- Kijken of het filmpje veel likes heeft
+- Kilometer
+- Kinderen weten niet wat ze willen
+- Kiwi
+- Klap en stop
+- Klein
+- Klein deel van een groep dat je onderzoekt
+- Klein gezichtje in een appje
+- Klein stukje van een bericht dat los over internet reist
+- Kleine letters en veel beweging
+- Klik hierop en je gaat naar een andere pagina
+- Klikken met de muis
+- Klopt, daarom gooi ik het weg
+- Konijn
+- Koop nieuwe thee
+- Kopie op een andere plek, voor als er iets misgaat
+- Kopiëren
+- Kort woord dat precies zegt waar een tekst over gaat
+- Laat de computer kiezen
+- Laat geluid horen
+- Laat zien hoe iets verandert in de tijd
+- Lees je en sport je graag?
+- Letters zonder kleur
+- Levert stroom als de stekker er niet in zit
+- Lichtgele letters
+- Lichtgrijze tekst op wit
+- Liedje
+- Lief zijn voor een ander
+- Lijst met alles wat je na elkaar moet doen
+- Lijst met rijen en kolommen
+- Loop een klein stukje
+- Luidspreker en beeldscherm
+- Luisteren of het geluid hard staat
+- Luistert naar je stem en geeft antwoord
+- M
+- Maak score 1 meer bij de start
+- Maakt foto's en filmpjes
+- Maakt zelf nieuwe teksten, beelden of muziek
+- Maandag duurde langer dan andere dagen
+- Maandag is de leukste dag
+- Machine die doet wat jij zegt
+- Machine die zelf taken kan doen
+- Meel mag nooit in een kom
+- Mensen die dichtbij wonen
+- Mensen die van lezen houden
+- Mensen met veel boeken thuis
+- Met de lamp
+- Met de luidspreker
+- Met de microfoon
+- Met de oplader
+- Met de printer
+- Met de wasmachine
+- Met de zon
+- Met een afbeelding opsporen waar die eerder stond
+- Met een bal
+- Met een gesloten doos
+- Met een hele korte naam zoals a
+- Met een lege batterij
+- Met een lege muur
+- Met een liedje over eten
+- Met het toetsenbord
+- Met je ogen dicht klikken
+- Met je ogen iets zien
+- Met jouw glimlach
+- Met satellieten boven de aarde
+- Met schepen vol usb-sticks
+- Met wifi over de oceaan
+- Meteen geld overmaken
+- Meteen stoppen
+- Mijn buurjongen
+- Mijn foto
+- Mijn hele naam en adres
+- Mijn knuffel
+- Mijn naam
+- Mijn naam zeggen
+- Mijn wachtwoord
+- Mijn werk is veel mooier
+- Moeilijke sommen
+- Moet waar zijn voordat iets gebeurt
+- Mooi weer
+- Morgen gewoon thuisblijven
+- Muis
+- Muziek om te horen
+- Naam boven je werk
+- Naar bed gaan
+- Naar beneden
+- Naar boven
+- Naar de koptelefoon
+- Naar de oplader
+- Naar de stekker
+- Naar rechts
+- Nederland
+- Nee, de eerste wint altijd
+- Nee, er is altijd één weg
+- Nee, films kunnen nooit op een telefoon
+- Nepvideo of nepfoto gemaakt met kunstmatige intelligentie
+- Nergens voor, want filmpjes komen draadloos binnen
+- Nergens, het is alleen een plaatje
+- Niemand, het is AI
+- Niemand, het was er altijd
+- Niet alleen
+- Niet meer eten
+- Niet meer slapen
+- Niet meer tellen
+- Niets
+- Niets, een nummer is geen geheim
+- Niets, je wist alles meteen
+- Nieuwe versie van een app met verbeteringen
+- Nieuwe websites schrijven
+- Nog sneller lezen
+- Nog veel langer spelen
+- Nooit, want jij kent het al
+- Nu win je
+- Nul keer
+- Of je een goed mens bent
+- Of jouw vriend het spel ook heeft
+- Om de computer wakker te maken
+- Om de muis te vinden
+- Om de tablet mee op te laden
+- Om de tablet vechten
+- Om de vogel te roepen
+- Om de vogel te vangen
+- Om een mooie tekening te maken
+- Om filmpjes van je eten te maken
+- Om foto's mee te maken
+- Om foto's te bewaren
+- Om geluid te maken
+- Om het eten lekkerder te laten ruiken
+- Om het geluid harder te zetten
+- Om het glas van de deur schoon te houden
+- Om het langer te maken
+- Om het spel moeilijker te maken
+- Om je batterij te vullen
+- Om jou eten te brengen
+- Om letters mee te typen
+- Oma laten schrikken
+- Onder in de prullenbak kijken
+- Onderdeel dat warmte of licht meet
+- Onderzoek of een bewering klopt
+- Op de kat blazen
+- Op de link klikken om te kijken
+- Op een witte muur
+- Op elke knop drukken
+- Op het scherm slaan
+- Op maandag was het aantal het kleinst
+- Opdrachten voor een computer achter elkaar
+- Opladen
+- Opslag op computers van een bedrijf, via internet
+- Oude apparaten en kapotte elektronica
+- Oude laders in de vuilnisbak gooien
+- Oude telefoons in een la bewaren
+- P
+- Pagina in de lijst die je na het intypen krijgt
+- Pagina's die je op internet bekijkt
+- Pagina's zonder het woord kat
+- Pakkende kop om je te laten klikken
+- Pan warm, ei eruit, ei erin
+- Papier en karton
+- Papier is altijd beter dan een app
+- Peer
+- Persoon die de tekst schreef
+- Persoon die iets bedacht heeft
+- Pesten via internet, apps of sociale media
+- Plan A
+- Plan voor wat je gaat maken
+- Plek met een naam waarin je een waarde bewaart
+- Plek om bestanden in te bewaren
+- Poppen
+- Praten in de microfoon
+- Praten met een volwassene
+- Precies hetzelfde aantal
+- Precies één dag
+- Printer en luidspreker
+- Proberen of je programma doet wat je wilt
+- Programma dat je apparaat kwaad doet
+- Programma waarmee je pagina's op het web bekijkt
+- Programmeren
+- Reclamecookies
+- Regels waaronder je werk van een ander mag gebruiken
+- Regelt het apparaat en start andere programma's
+- Rekenblad
+- Rood
+- Rood op oranje
+- Rood, geel of blauw
+- Ruim de tafel af
+- S
+- Schoen kopen
+- Site die pagina's voor je vindt
+- Slaperig
+- Snel klikken
+- Snoep is altijd verboden
+- Sommen maken met de rekenmachine
+- Sorteren
+- Sorteren op naam
+- Springen
+- Stampen
+- Stap, stap, draai, draai
+- Steeds een willekeurig getal zeggen
+- Steeds hetzelfde rondje rijden
+- Stiekem
+- Stiekem de app halen
+- Stiekem kijken naar iemands code
+- Strand staat buiten Vakantie
+- Streepjes zetten bij het tellen
+- Stripverhaal dat laat zien hoe een film gaat lopen
+- Stroom in de accu doen
+- Stroom leveren als de stekker eruit is
+- Stuk code dat steeds opnieuw wordt uitgevoerd
+- Stukje code dat je kunt slepen en vastklikken
+- Teken ster en stop
+- Tekening 1
+- Tekening van stappen en keuzes met pijlen
+- Tekst
+- Thuis kijken wat erop staat
+- Tien kaartjes overslaan
+- Tien keer onder elkaar: teken ster
+- Tien keer opnieuw zoeken
+- Tip van een app over wat je misschien leuk vindt
+- Tips en complimenten van een ander over je werk
+- Tot de batterij van je tablet leeg is
+- Tot je jarig bent
+- Trek één keer je jas aan
+- Trillen als hij valt
+- Typen op het toetsenbord
+- Uit de camera
+- Uit de muismat
+- Uit het raam kijken
+- Uit het toetsenbord
+- Uitgaan als hij leeg is
+- Uitvoer
+- Uitvoer, invoer, verwerken
+- Vak met reclame waar een bedrijf voor betaalt
+- Vakantie zit in Strand
+- Vakjes naast elkaar in een tabel
+- Vakjes naast en onder elkaar
+- Vakjes onder elkaar in een tabel
+- Van allebei evenveel
+- Van een kat op schoot
+- Van een kattenliedje
+- Van je lievelingstrui
+- Van je tablet naar de printer sturen
+- Van je tablet naar de prullenbak slepen
+- Van je tablet naar internet sturen
+- Van nu, niet verouderd
+- Van wat je gisteren droomde
+- Van wat je juf zei
+- Van één keer kijken
+- Vangt geluid op
+- Verberg de score bij de start
+- Verbinding zonder draad met het kastje in huis
+- Verbinding zonder draad over een korte afstand
+- Verjaardag van oma
+- Verschil tussen licht en donker, zodat je tekst goed leest
+- Verschil tussen mensen die wel en niet goed kunnen meedoen online
+- Vertel iets wat ik nog niet weet, het maakt niet uit wat
+- Verwerken, uitvoer, invoer
+- Videobellen
+- Vind je lezen niet ook geweldig?
+- Voetbal2015
+- Voor de zon buiten
+- Voor degene die hem het eerst deelt
+- Voor dieren in het bos
+- Voor elke dag een andere eenheid
+- Voor iemand die snel loopt
+- Voor iemand met een kat
+- Voor iemand met een rode jas
+- Voor mensen in een ander land
+- Voor niemand
+- Voordat je iets hebt bedacht
+- Vragen wie er ook thuisblijft
+- Vragenlijst om te weten wat mensen vinden of doen
+- Vulkaan kopen
+- W@chtw00rd
+- Waar informatie vandaan komt
+- Waar woont de maan?
+- Waarom is de lucht blauw?
+- Waarom lees jij zo weinig?
+- Wachten tot het sneeuwt
+- Wat de directeur van je school kiest
+- Wat denk ik nu?
+- Wat droomde ik?
+- Wat een vulkaan is
+- Wat eerst komt en wat daarna
+- Wat er in de krant staat
+- Wat het beste is voor je schoolwerk
+- Wat het oudste filmpje is
+- Wat hij zelf leuk vindt
+- Wat iemand op je vraag zegt
+- Wat je broer op school leert
+- Wat je denkt dat er gaat gebeuren
+- Wat je droomt
+- Wat je eerst bedenkt
+- Wat je onder een filmpje of foto schrijft
+- Wat je samen hebt beslist
+- Wat je vanavond gaat dromen
+- Wat je wilt weten
+- Wat jij alleen denkt
+- Welk dier je zoekt
+- Welke kleur het spel heeft
+- Welke kleur krijgen we?
+- Wie het langst kijkt, wint
+- Wie niet reageert, moet eruit
+- Wifi is hetzelfde, maar dan sneller
+- Wil dat je iets koopt
+- Witte letters
+- Woord dat je intypt om iets te vinden
+- Word één keer wakker
+- Zand en water
+- Zee?
+- Zeg doei
+- Zeg niets
+- Zeggen dat haaien niet bestaan
+- Zeggen dat ze beter moeten luisteren
+- Zeggen waar ik woon
+- Zelf besluiten zonder dokter
+- Zet iets op papier
+- Zijn leven is altijd perfect
+- Zijn nummer aan iedereen doorsturen
+- Zitten
+- Zo heet je werk
+- Zo laat jij op internet zien wie je bent
+- Zo veel mogelijk moeilijke Engelse woorden
+- Zorgen dat iemand je niets meer kan sturen
+- Zorgen voor draadloos internet
+- Zorgt dat iets dicht blijft
+- aanbeveling
+- aardig
+- account
+- accu
+- actueel
+- advertentie
+- afspraak
+- algoritme
+- als-dan
+- antwoord
+- app
+- auteur
+- auteursrecht
+- automatisch
+- back-up
+- bericht
+- bestand
+- besturingssysteem
+- betalen met data
+- betrouwbaar
+- bewaren
+- bijsnijden
+- blok
+- blokkeren
+- bluetooth
+- boek
+- bron
+- bronvermelding
+- browser
+- bug
+- camera
+- chatbot
+- clickbait
+- cloud
+- contrast
+- cookie
+- cyberpesten
+- datapakket
+- dataset
+- debuggen
+- decompositie
+- deepfake
+- delen
+- dia
+- dierenpark
+- digitale kloof
+- digitale voetafdruk
+- document 1
+- doelgroep
+- downloaden
+- e-waste
+- emoji
+- enquête
+- evenveel
+- extensie
+- feedback
+- feitencheck
+- filmpje
+- filteren
+- foto
+- fout
+- gebeurtenis
+- gegevens
+- geheim
+- gemiddelde
+- generatieve AI
+- gezichtsherkenning
+- gigabyte, megabyte, kilobyte
+- groep
+- groepsapp
+- gum
+- hardware
+- herhalen
+- herhaling
+- hulp vragen
+- inloggen
+- installeren
+- internet
+- invoer
+- kijken
+- kilobyte, gigabyte, megabyte
+- kleur
+- kolom
+- kopiëren
+- lettertype
+- licentie
+- liedje
+- lijngrafiek
+- link
+- links
+- luidspreker
+- lus
+- maker
+- map
+- meer
+- megabyte
+- megabyte, kilobyte, gigabyte
+- melding
+- microfoon
+- minder
+- muis
+- naam
+- nep
+- netwerk
+- nieuw nieuw echt
+- omgekeerd zoeken
+- online
+- online identiteit
+- ontwerp
+- opdracht
+- opladen
+- opslaan
+- patroon
+- pauze
+- persoonsgegevens
+- phishing
+- plaatje
+- plaatje van een kat
+- plan
+- printer
+- privacy
+- privé
+- processor
+- programma
+- prompt
+- prototype
+- prullenbak
+- qwertyuiopasdf
+- rapporteren
+- reactie
+- reclame
+- rij
+- robot
+- rooster
+- route
+- router
+- sam
+- samen
+- scherm
+- schermtijd
+- screenshot
+- sensor
+- server
+- slim apparaat
+- slot
+- software
+- sorteren
+- spraakassistent
+- staafdiagram
+- stap
+- stappenplan
+- steekproef
+- storyboard
+- stroomschema
+- tabel
+- tekening
+- tellen
+- testen
+- titel
+- toestemming
+- toetsenbord
+- trainen
+- trainingsdata
+- trefwoord
+- trol
+- turven
+- tweestapsverificatie
+- uitloggen
+- uitvinding
+- uitvoer
+- update
+- uploaden
+- variabele
+- verdienmodel
+- vergrendelen
+- virus
+- volgorde
+- voorspelling
+- voorwaarde
+- vraag
+- vreemde
+- wachtwoord
+- wachtzin
+- webadres
+- website
+- werkgeheugen
+- wifi
+- www
+- zoeken
+- zoekmachine
+- zoekresultaat
+- zoekwoord
