@@ -34,7 +34,7 @@ async function pagina(b,q){ const c=await b.newContext({viewport:{width:1000,hei
         ok(Math.max(...zinnen)<=8,`${k}: intro hooguit 8 woorden per zin (${Math.max(...zinnen)})`) }
       const r=await p.evaluate(async(patroon)=>{ startInstap(); const lo=SES.k, eigen=SES.jong&&SES.jong.eigen, laagste=instapLaagste(), max=nivMax(); const nivs=[];
         for(let i=0;i<40&&scherm!=='uitslag';i++){ nivs.push(SES.k); const a=patroon[i]||'Z'; instapAntwoord({goed:a!=='F',zeker:a==='Z',gegeven:'x',juist:'x'}); await new Promise(r=>setTimeout(r,5)) }
-        return {lo,eigen,laagste,max,nivs,n:nivs.length,niv:S.niv,klaar:scherm,uitslag:document.querySelector('#app').innerText} },patroon);
+        return {lo,eigen,laagste,max,nivs,n:nivs.length,niv:S.niv,klaar:scherm,uitslag:(()=>{ const fl=document.querySelector('.foutenlijst'); if(fl) fl.style.display='none'; const t=document.querySelector('#app').innerText; if(fl) fl.style.display=''; return t })(),kijk:(document.querySelector('.instapjong .foutenlijst h3')||document.querySelector('.foutenlijst h3')||{}).textContent||'',nfout:document.querySelectorAll('.foutenlijst details.fout-open').length} },patroon);
       const nv=r.nivs.join(','), g3=k==='groep 3', top=g3?r.eigen:Math.min(r.max,r.eigen+1);
       ok(r.n===10&&r.klaar==='uitslag',`${k} ${soort}: 10 vragen, dan de uitslag (${r.n}, ${r.klaar})`);
       ok(Math.max(...r.nivs)<=top,`${k} ${soort}: ${g3?'alleen groep-3-stof':'hooguit groep 5'} (${nv})`);
@@ -49,6 +49,7 @@ async function pagina(b,q){ const c=await b.newContext({viewport:{width:1000,hei
       if(soort==='gokbreekt') ok(r.nivs.every(n=>n===r.lo),`${k}: gok-goed breekt de reeks, dus niet omhoog (${nv})`);
       const uz=r.uitslag.replace(/🔊/g,'').split(/[.!?\n]+/).map(z=>z.trim().split(/\s+/).filter(Boolean).length);
       ok(Math.max(...uz)<=8,`${k} ${soort}: uitslag in korte zinnen (max ${Math.max(...uz)} woorden)`);
+      if(soort==='fout') ok(r.kijk==='Kijk nog eens'&&r.nfout>0,`${k} fout: uitslag toont wat fout was en het goede antwoord (${r.nfout} vragen, Sander 25-12)`);
       await c.close() } }
   // 4. de groep uit de app wint van een oude groep in dit vak; het niveau blijft staan
   { const k=groepen.find(x=>x!=='groep 3'&&x!=='groep 4')||groepen[groepen.length-1], g=+k.slice(-1), nieuw=g>5?g-1:g+1;
