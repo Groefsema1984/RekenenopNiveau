@@ -159,10 +159,23 @@ function invoerVak(id,e,extra='',neg=false,breukIn=false){
   // negatieve getallen: het cijfertoetsenbord van de iPad heeft geen minteken, dus een eigen knop (blinde controle 16, 14-12)
   const min=neg?`<button type="button" class="minknop" onclick="minTik('${id}')" aria-label="Minteken ervoor of weg" title="Plus of min">+/−</button>`:''; // +/−: een wisselknop, geen vast minteken (checkronde 17-12)
   // breuk als antwoord: het iPad-toetsenbord heeft geen breukstreep
-  const br=breukIn?`<button type="button" class="minknop breukknop" onclick="tekenTik('${id}','/')" aria-label="Breukstreep">/</button>`:'';
-  return `<div class="reken">${min}${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}${br}</div>`;
+  const br=breukIn?`<button type="button" class="minknop breukknop" onclick="tekenTik('${id}','/')" aria-label="Breukstreep">/</button><button type="button" class="minknop spatieknop" onclick="spatieTik('${id}')" aria-label="Spatie">spatie</button>`:''; // telefoon-cijferbord heeft geen spatie (gemengd getal 1 1/2)
+  // hoe typ je een breuk of gemengd getal? (melding 25-12: "1/1/2" werd fout gerekend)
+  const tip=breukIn?'<p class="invoertip">Typ een breuk met de schuine streep (/). Bij een heel getal met een breuk zet je er een spatie tussen.</p>':'';
+  return `<div class="reken">${min}${pre}<input type="text" id="${id}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Jouw antwoord${e?' in '+esc(e):''}" ${extra}>${post}${br}</div>${tip}`;
 }
+/* Onleesbare invoer (geen getal): uitleg hoe het wel moet. indienen() keurt zo'n antwoord niet, de leerling past het aan. */
+function onleesbaarTekst(w,it){
+  w=String(w||'').trim(); const ld=it&&LD[it.ld]; const breuk=ld&&(ld.sub==='breuken'||ld.breukAntw||/\//.test(w));
+  const m=w.match(/^(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)$/);
+  if(m) return `Bedoel je <b>${m[1]} ${m[2]}/${m[3]}</b>? Zet dan een spatie tussen ${m[1]} en ${m[2]}/${m[3]}.`;
+  if(breuk) return 'Typ een breuk met de schuine streep (/), zoals teller/noemer. Bij een heel getal met een breuk zet je er een spatie tussen.';
+  return '';
+}
+/* Waarde van de invoer. Bij een schaalvraag ("Vul in: 1 : …", ld.schaalIn) telt ook "1 : 10000" of "1 op 10000" (keuring 25-12). */
+function invoerWaarde(w,it){ const ld=it&&LD[it.ld]; const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
+function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 // enkelvoud bij 1: "1 graad", "1 stuk", "er zit er al 1 in" (figuurkeuring 22-12)
 const enkelvoud = h => h.replace(/(^|[^\d.,])([−-]?1) graden\b/g,'$1$2 graad').replace(/(^|[^\d.,])1 stukken\b/g,(m,p)=>p+'1 stuk').replace(/zitten er al 1 in\b/g,'zit er al 1 in');
@@ -300,10 +313,10 @@ function nakijk(){
   const it=Q.it, ld=LD[it.ld]; const tol=typeof ld.tol==='function'?ld.tol(it.v):(ld.tol||1e-6); let goed=false, gegeven='', fb='', mis='', juistX=null;
   switch(it.vorm){
     case 'open': {
-      const x=parseGetal($('#antw').value); gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
+      const x=invoerWaarde($('#antw').value,it); gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
       goed=zelfde(x,it.antw,tol);
       if(goed&&it.eenheden&&$('#eenh').value!==it.eenheid){ goed=false; fb=`Het getal klopt, maar de eenheid niet. Het moet <b>${esc(it.eenheid)}</b> zijn.`; mis='eenheid' }
-      if(!goed&&!fb&&isNaN(x)) fb='Vul een getal in. Je mag een komma of een punt gebruiken.';
+      if(!goed&&!fb&&isNaN(x)) fb=onleesbaarTekst($('#antw').value,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.';
       if(!goed&&!fb&&ld.fouten){ const m=ld.fouten(it.v).find(f=>zelfde(x,f[0],tol)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&ld.afronding&&zelfde(rondaf(x,0),rondaf(it.antw,0),.5)) fb='Je zit er dichtbij. Let op het afronden.';
       break; }
@@ -313,11 +326,11 @@ function nakijk(){
       $$('.optie').forEach((b,i)=>{ const oo=(it.vorm==='mc'?it.opties:it.check.opties)[i]; if(oo.goed) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') });
       break; }
     case 'faded2': {
-      const s=it.stappen[it.leeg]; const x=parseGetal($('#antw').value); gegeven=$('#antw').value; const laatste=it.leeg===it.stappen.length-1||zelfde(s[1],it.antw); goed=zelfde(x,s[1],laatste?tol:Math.min(tol,Math.max(.0005,Math.abs(s[1])*.001)));
+      const s=it.stappen[it.leeg]; const x=invoerWaarde($('#antw').value,it); gegeven=$('#antw').value; const laatste=it.leeg===it.stappen.length-1||zelfde(s[1],it.antw); goed=zelfde(x,s[1],laatste?tol:Math.min(tol,Math.max(.0005,Math.abs(s[1])*.001)));
       if(!goed) fb=`In deze stap hoort <b>${nl(s[1])}</b>.`;
       break; }
     case 'sab': {
-      const x=parseGetal($('#antw').value); const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&zelfde(rondaf(x,dp),it.sab.juist,1e-6)); // exact antwoord telt ook als de afronding klopt
+      const x=invoerWaarde($('#antw').value,it); const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&zelfde(rondaf(x,dp),it.sab.juist,1e-6)); // exact antwoord telt ook als de afronding klopt
       gegeven='stap '+(Q.sabStap+1)+': '+$('#antw').value; goed=stapGoed&&valGoed;
       $$('.sabstap').forEach((b,i)=>{ if(i===it.sab.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De denkfout zit in stap ${it.sab.fout+1}. ${it.sab.uitleg}`;

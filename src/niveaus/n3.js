@@ -67,7 +67,7 @@ L({id:'V3.hoeveelprocent',niv:7,dom:'V',sub:'procent',naam:'Hoeveel procent is h
   anders:v=>({tekst:'Maak een verhoudingstabel met 100 erin.',tabel:{kop:['Aantal','Procent'],rijen:[[v.y,100],[1,rondaf(100/v.y,4)],[v.x,rondaf(100*v.x/v.y,2)]]}}),
   tabel:v=>({kop:['Aantal','Procent'],rijen:[[v.y,100],[v.x,rondaf(100*v.x/v.y,2)]],leeg:[[1,1]]})
 });
-L({id:'V3.schaal',niv:7,dom:'V',sub:'schaal',naam:'De schaal van een kaart bepalen',
+L({id:'V3.schaal',niv:7,dom:'V',sub:'schaal',naam:'De schaal van een kaart bepalen',schaalIn:true,
   uitleg:'Schaal = kaart : werkelijkheid, allebei in centimeters. Maak de kaartafstand 1 cm, dan staat er 1 : …',
   gen(r){ const s=r.pick([5000,10000,20000,25000,50000,100000]); const cm=r.pick([2,3,4,5,6,8,10,12]); return {s,cm,km:cm*s/100000} },
   vraag:v=>`Een fietspad is in het echt ${nl(v.km)} km lang. Op de kaart is het ${v.cm} cm. Wat is de schaal? Vul in: 1 : …`,

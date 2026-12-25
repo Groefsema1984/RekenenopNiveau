@@ -20,7 +20,7 @@ function schatNaRender(){ if(Q&&Q.schat&&!Q.schat.klaar&&$('#schat')){ const a=$
 // controle achteraf: zit het antwoord er een factor 5 of meer naast?
 function ordegrootteTip(it,res){
   if(it.vorm!=='open'&&it.vorm!=='faded2') return '';
-  const juist=it.vorm==='open'?it.antw:it.stappen[it.leeg][1]; const x=parseGetal(String(res.gegeven).split(' ')[0]);
+  const juist=it.vorm==='open'?it.antw:it.stappen[it.leeg][1]; const x=parseGetal(String(res.gegeven)); // ook gemengd getal (2 1/2) en eenheid erachter
   if(!isFinite(x)||!x||!juist) return ''; const f=x/juist; if(f<5&&f>0.2) return '';
   const k=f>=5?Math.round(f):Math.round(1/f);
   return `<p class="schattip">🔎 <b>Controleer met een schatting:</b> jouw antwoord is ongeveer ${nl(k>=100?eenCijfer(k):k)} keer zo ${f>=5?'groot':'klein'} als het goede antwoord. Kan dat kloppen? Rond de getallen in de vraag af en reken het globaal na.</p>`;
