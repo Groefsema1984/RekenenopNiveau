@@ -463,6 +463,15 @@ ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder me
   ok(rz.ok && rz.klas === 'groep 5', 'ook zonder staat in het verzoek gaat de groep mee in het antwoord');
 }
 {
+  // keuring 16 R6-3: een staat die precies gelijk is aan die van de server (met id en upd) krijgt niets terug;
+  // alleen een andere groep op het apparaat is dan de reden om de staat terug te sturen
+  const vo = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  const zelfde = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, vo), events: [] });
+  ok(zelfde.ok && zelfde.staat === null, 'staat precies gelijk aan die van de server, zelfde groep: geen staat terug');
+  const anders = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, vo, { klas: 'groep 3' }), events: [] });
+  ok(anders.ok && anders.staat && anders.staat.klas === 'groep 5', 'staat gelijk behalve de groep: de app krijgt de staat met de groep van de ouder terug');
+}
+{
   // namen die al op de server stonden: weg na de eerstvolgende sync, ook bij samenvoegen
   await q("update public.voortgang set staat = staat || '{\"naam\":\"Mila\",\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}},\"profiel\":{\"bijnaam\":\"Mila\"}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);
   const vo = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
