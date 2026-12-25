@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'f671f6f566';
+const BOUW = '0c2403763a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -8085,6 +8085,7 @@ function instapUitslagJong(niv){
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Klaar!</span><div class="nivbadge">${niv}</div>
    <h2 style="margin:6px 0">Je had er ${g} van de ${n} goed.</h2>
    <ul class="lijst" style="text-align:left"><li>${g*2>=n?'Goed gedaan!':'Fout is niet erg.'}</li><li>Je oefent nu op niveau ${niv}.</li><li>Eerst doen we het samen.</li><li>Daarna doe je het zelf.</li></ul></div>
+   ${foutenLijstHtml(SES.log.filter(x=>!x.goed&&x.it),true)}
    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="go('home')">Verder</button></div></div></div>`});
   setTimeout(()=>{ try{ if(document.querySelector('.instapjong')) voorlezen() }catch(e){} },500);   // groep 3-4: uitslag ook vanzelf voorlezen
 }
@@ -8162,9 +8163,9 @@ function instapAntwoord(res){
 }
 // Leer van je fouten: na de instaptoets kun je elke foute vraag openklikken (zo werkt het in alle vakken van Op Niveau).
 function vraagTekstVan(it){ return it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?(typeof tikVraagMetAantal==='function'?tikVraagMetAantal(it.tik):it.tik.vraag):it.vorm==='volgorde'?it.vvraag:it.vraag }
-function foutenLijstHtml(fout){
+function foutenLijstHtml(fout,jong){   // jong: groep 3-4, korte zinnen (hooguit 8 woorden)
   if(!fout.length) return '';
-  return `<div class="foutenlijst"><h3>Leer van je fouten</h3><p class="zacht klein">Tik op een vraag. Je ziet dan het goede antwoord en waarom het zo is.</p>${fout.map((a,n)=>{ const it=a.it, d=DOM[it.dom]; return `<details class="kaart fout-open" style="--k:${d.k}"><summary><span class="foutnr">${n+1}</span>${esc(d.naam)} · ${esc(LD[it.ld].naam)}</summary>
+  return `<div class="foutenlijst">${jong?'<h3>Kijk nog eens</h3><p class="zacht klein">Tik op een vraag. Dan zie je het goede antwoord.</p>':'<h3>Leer van je fouten</h3><p class="zacht klein">Tik op een vraag. Je ziet dan het goede antwoord en waarom het zo is.</p>'}${fout.map((a,n)=>{ const it=a.it, d=DOM[it.dom]; return `<details class="kaart fout-open" style="--k:${d.k}"><summary><span class="foutnr">${n+1}</span>${esc(d.naam)} · ${esc(LD[it.ld].naam)}</summary>
    ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${vraagTekstVan(it)}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
    <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven||'')}</b></p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Zo zit het</span>${uitwerkingHtml(it)||andersHtml(it)}</div></details>` }).join('')}</div>`;
