@@ -64,6 +64,9 @@ check('B06.nietzien',v=>v.w.filter(x=>x===Math.max(...v.w)).length!==1?'geen uni
 check('G04.aanpak',v=>v.t===3&&(v.k2%10===0||v.k2%25===0||v.k1%10===0||v.k1%100<10||v.k1%100>90)?'getallen te makkelijk voor op papier':null);
 check('G05.kanhet',(v,it)=>{ const s=Math.round(v.a/10)*10*Math.round(v.b/10)*10, u=v.a*v.b*v.f; return Math.abs(v.a*v.b/s-1)>0.35?'schatting wijkt te ver af':null });
 
+// opdracht past bij de vorm: bij keuzes geen "Schrijf", "Typ" of "Vul in" (opdrachtscan 25-12)
+for(const ld of LDS){ for(let s=1;s<=20;s++){ let it; try{ it=maakItem(ld.id,{seed:s*131+7,vorm:'mc',trede:3}) }catch(e){ continue } if(!['mc','nietbij','vergelijk','kies2'].includes(it.vorm)) continue; const t=tekst(it.vraag); if(/\b(schrijf|typ|vul in)\b/i.test(t)){ meld(ld.id,'opdracht "schrijf/typ/vul in" bij keuzes: '+t.slice(0,90)); break } } }
+
 // ---------- kwaliteitssignalen (waarschuwing, geen fout) ----------
 // a) meerkeuze zonder echte denkfout: gemiddeld 1 of meer opgevulde afleiders zonder feedback
 const zwak=[]; for(const ld of LDS){ if(!ld.antw||!ld.fouten||ld.opties) continue; let fill=0,n=0; for(let s=1;s<=30;s++){ try{ const it=maakItem(ld.id,{seed:s*97+1,vorm:'mc',trede:3}); fill+=it.opties.filter(o=>!o.goed&&!o.fb).length; n++ }catch(e){} } if(n&&fill/n>=1) zwak.push(ld.id) }
