@@ -1,6 +1,6 @@
 // Maandrapport twijfelvragen: zelfde SQL en regels als de server, op een echte (nagebootste) database
 import { maakDb } from './testdb.mjs';
-import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst, kansLijst, onthoudSql, effectSql, leereffectRegels, kwartaal, proefSql, proefRegels, proefBesluit } from '../supabase/functions/_shared/kwaliteit.js';
+import { statsSql, meldSql, vraagSql, keuzeSql, sjabloonLijst, kansLijst, onthoudSql, effectSql, leereffectRegels, kwartaal, proefSql, proefKindSql, proefBereikSql, proefRegels, proefBesluit, tKrit, welch } from '../supabase/functions/_shared/kwaliteit.js';
 import { maakRapport } from '../kwaliteit/maandrapport.mjs';
 let goed = 0, fout = 0; const ok = (c, t) => { if (c) { goed++; console.log('✓ ' + t); } else { fout++; console.log('✗ ' + t); } };
 const { q } = await maakDb();
@@ -67,14 +67,51 @@ ok(!regels.includes('1-2 keer'), 'groep met minder dan 2 leerdoelen per kind tel
 ok(regels.includes('samenhang, geen bewijs'), 'rapporttekst: samenhang, geen bewijs van effect');
 ok(leereffectRegels(on.map(r => ({ ...r, kinderen: 14 })), ef.map(r => ({ ...r, kinderen: 14 }))).length === 0, 'onder 15 kinderen: geen uitkomst');
 ok(leereffectRegels([{ h: 0, kinderen: 20, p: 0.73 }]).join('').includes('75% goed'), 'afgerond op 5');
-// werkvormen meten
-const pr = (arm, n, p, v = 0.04) => ({ ld: 'D7.licht', arm, h: 0, kinderen: n, p, v });
-ok(proefBesluit(pr('A', 29, 0.9), pr('B', 200, 0.5)) === 'te weinig kinderen', 'proef: onder 30 kinderen in een groep geen besluit');
-ok(proefBesluit(pr('A', 60, 0.80), pr('B', 60, 0.60)) === 'A beter' && proefBesluit(pr('A', 60, 0.60), pr('B', 60, 0.80)) === 'B beter', 'proef: duidelijk verschil geeft een besluit');
-ok(proefBesluit(pr('A', 40, 0.72), pr('B', 40, 0.70)) === 'geen verschil aangetoond', 'proef: klein verschil, interval door nul: geen verschil aangetoond');
-const pRegel = proefRegels([pr('A', 62, 0.8), pr('B', 58, 0.6)], 'natuur').join('');
-ok(/D7\.licht na 2 dagen: A \(met beeldvragen\) beter \(A 60, B 60 kinderen\)/.test(pRegel) && !/0\.8|80%/.test(pRegel), 'proef: alleen besluit en aantallen afgerond op 5 (' + pRegel + ')');
-ok(/coalesce\(data->>'pi','0'\) = '0'/.test(proefSql("'natuur'", kwartaal('2027-1'))) && /data->>'bron' = 'onderhoud'/.test(proefSql("'natuur'", kwartaal('2027-1'))), 'proef: alleen herhalingsmomenten met een vraag zonder proefvorm');
+// werkvormen meten (r2, keuring 16 26-12): de echte SQL op de testdatabase
+const morgen = new Date(Date.now() + 864e5).toISOString().slice(0, 10), pper = ['2026-01-01', morgen];
+let pTijd = 1798000000000;   /* tijd van het event zoals de app hem meestuurt */
+const pev = (k, eid, data) => q('insert into public.leer_events(kind_id, app, eid, data) values ($1, $2, $3, $4)', [k, 'natuur', eid, JSON.stringify({ tijd: pTijd++, ...data })]);
+let nOuder = 0;   /* hooguit 4 kinderen per ouder: elk proefkind een eigen ouder */
+const nieuwKind = async (naam, demo) => { const o = (await q('insert into auth.users(email) values ($1) returning id', ['p' + (nOuder++) + '@x.nl']))[0].id;
+  await q('insert into public.ouders(id) values ($1) on conflict do nothing', [o]);
+  if (demo) await q("insert into prive.democodes(code_hash, ouder_id, verloopt) values ($1, $2, now() + interval '1 day')", ['h' + nOuder, o]);
+  return (await q("insert into public.kinderen(ouder_id, bijnaam, groep) values ($1, $2, 'groep 6') returning id", [o, naam]))[0].id; };
+const pk = [];
+for (let i = 0; i < 40; i++) pk.push(await nieuwKind('Kim' + i));
+for (let i = 0; i < 40; i++) {
+  const gL1 = i % 2 ? 'o' : 'n', gL2 = i % 2 ? 'n' : 'o', goedN = i % 4 !== 3;   /* met de nieuwe vorm meestal goed, zonder altijd fout */
+  for (const [ld, g] of [['L1', gL1], ['L2', gL2]]) {
+    await pev(pk[i], `p${i}${ld}a`, { t: 'item', bron: 'onderhoud', h: 0, ld, proef: { beeldvragen: g }, pi: 0, goed: g === 'n' ? goedN : false });
+    await pev(pk[i], `p${i}${ld}b`, { t: 'item', bron: 'onderhoud', h: 0, ld, proef: { beeldvragen: g }, pi: 0, goed: g === 'n' ? false : true });   /* tweede poging telt niet */
+    await pev(pk[i], `p${i}${ld}c`, { t: 'item', bron: 'onderhoud', h: 0, ld, proef: { beeldvragen: g }, pi: 1, goed: g !== 'n' });   /* proefvorm zelf telt niet */
+  }
+}
+// kind in beide groepen bij hetzelfde leerdoel: telt niet mee
+const kDub = await nieuwKind('Mila2');
+await pev(kDub, 'dub1', { t: 'item', bron: 'onderhoud', h: 0, ld: 'L1', proef: { beeldvragen: 'n' }, pi: 0, goed: true });
+await pev(kDub, 'dub2', { t: 'item', bron: 'onderhoud', h: 0, ld: 'L1', proef: { beeldvragen: 'o' }, pi: 0, goed: true });
+// kind van een democode: telt niet mee
+const kDemo = await nieuwKind('Demo', true);
+for (const ld of ['L1', 'L2']) await pev(kDemo, 'demo' + ld, { t: 'item', bron: 'onderhoud', h: 0, ld, proef: { beeldvragen: ld === 'L1' ? 'n' : 'o' }, pi: 0, goed: ld === 'L2' });
+// een paar zonder herhalingsmoment (alleen oefenen) voor de bereik-controle
+await pev(pk[0], 'oef1', { t: 'item', bron: 'oefen', ld: 'L3', proef: { beeldvragen: 'n' }, pi: 0, goed: true });
+const pRij = await q(proefSql("'natuur'", pper)), pKind = await q(proefKindSql("'natuur'", pper)), pBer = await q(proefBereikSql("'natuur'", pper));
+const L1n = pRij.find(r => r.ld === 'L1' && r.g === 'n' && +r.h === 0), L1o = pRij.find(r => r.ld === 'L1' && r.g === 'o' && +r.h === 0);
+ok(L1n && +L1n.kinderen === 20 && L1o && +L1o.kinderen === 20, 'proef: elk kind één keer per leerdoel; kind in beide groepen en demokind tellen niet (' + JSON.stringify([L1n && L1n.kinderen, L1o && L1o.kinderen]) + ')');
+const L2n = pRij.find(r => r.ld === 'L2' && r.g === 'n' && +r.h === 0);
+ok(L1n.p === 1 && L1o.p === 0 && L2n && Math.abs(L2n.p - 0.5) < 1e-9, 'proef: alleen de eerste poging, en niet de vraag met de proefvorm zelf (' + [L1n.p, L1o.p, L2n && L2n.p] + ')');
+const kr = pKind.find(r => r.vorm === 'beeldvragen' && +r.h === 0);
+ok(kr && +kr.kinderen === 40 && Math.abs(kr.d - 0.75) < 1e-9, 'proef: per kind het verschil met nieuwe vorm min zonder (' + JSON.stringify(kr) + ')');
+const bn = pBer.find(r => r.g === 'n');
+ok(bn && +bn.paren === 41 && +bn.met_h0 === 40, 'proef: bereik telt ook paren zonder herhalingsmoment (' + JSON.stringify(bn) + ')');
+ok(Math.abs(tKrit(10) - 2.228) < 0.002 && Math.abs(tKrit(30) - 2.042) < 0.002 && Math.abs(tKrit(Infinity) - 1.96) < 0.001, 'proef: t-waarde volgens de tabel (df 10, 30, oneindig)');
+const w = welch({ kinderen: 30, p: 0.8, v: 0.04 }, { kinderen: 40, p: 0.7, v: 0.09 });
+ok(Math.abs(w.df - 67.2) < 0.1 && w.hi - w.d > 1.99 * Math.sqrt(0.04 / 30 + 0.09 / 40), 'proef: Welch-vrijheidsgraden en t in plaats van z (df ' + w.df.toFixed(1) + ')');
+ok(proefBesluit({ kinderen: 29, d: 0.5, v: 0.01 }) === 'te weinig kinderen', 'proef: onder 30 kinderen geen besluit');
+ok(proefBesluit({ kinderen: 60, d: -0.2, v: 0.04 }).startsWith('nieuwe vorm weghalen') && proefBesluit({ kinderen: 60, d: 0.2, v: 0.04 }) === 'nieuwe vorm houden (beter)' && proefBesluit({ kinderen: 60, d: 0.01, v: 0.04 }) === 'nieuwe vorm houden (geen verschil aangetoond)', 'proef: besluit per vorm, weghalen alleen als het interval onder nul ligt');
+const pReg = proefRegels(pRij, pKind, pBer, 'natuur');
+ok(pReg.some(r => /^beeldvragen na 2 dagen: nieuwe vorm houden \(beter\) \(40 kinderen/.test(r)) && pReg.some(r => /L2 na 2 dagen: n 50% \(sd 51, 20 kinderen\), o 0% .*geen besluit/.test(r)), 'proef: regels met besluit per vorm en per leerdoel alleen beschrijving (' + pReg.join(' | ') + ')');
+ok(!proefRegels(pRij.map(r => ({ ...r, kinderen: 14 })), pKind, pBer, 'natuur').some(r => /L1/.test(r)), 'proef: per leerdoel pas vanaf 15 kinderen per groep');
 const rap = maakRapport({ rekenen: { stats: [], meldingen: [], onthoud: on, effect: ef } }, '2026-12').tekst;
 ok(!rap.includes('Leereffect') && !rap.includes(kids[0]), 'leereffect staat niet in het openbare maandrapport');
 console.log(`\nMaandrapport: ${goed} goed, ${fout} fout.`);
