@@ -84,8 +84,13 @@ for (let i = 0; i < 40; i++) {
     await pev(pk[i], `p${i}${ld}a`, { t: 'item', bron: 'onderhoud', h: 0, ld, proef: { beeldvragen: g }, pi: 0, goed: g === 'n' ? goedN : false });
     await pev(pk[i], `p${i}${ld}b`, { t: 'item', bron: 'onderhoud', h: 0, ld, proef: { beeldvragen: g }, pi: 0, goed: g === 'n' ? false : true });   /* tweede poging telt niet */
     await pev(pk[i], `p${i}${ld}c`, { t: 'item', bron: 'onderhoud', h: 0, ld, proef: { beeldvragen: g }, pi: 1, goed: g !== 'n' });   /* proefvorm zelf telt niet */
+    await pev(pk[i], `p${i}${ld}h1`, { t: 'item', bron: 'onderhoud', h: 1, ld, proef: { beeldvragen: g }, pi: 0, goed: g === 'n' ? goedN : false });   /* na 7 dagen: hier valt het besluit */
   }
 }
+// eerste poging was de proefvorm zelf (pi 1): dan telt dit kind bij dit leerdoel niet, ook niet met een latere poging zonder
+await pev(pk[1], 'pi1a', { t: 'item', bron: 'onderhoud', h: 0, ld: 'L4', proef: { beeldvragen: 'n' }, pi: 1, goed: true });
+await pev(pk[1], 'pi1b', { t: 'item', bron: 'onderhoud', h: 0, ld: 'L4', proef: { beeldvragen: 'n' }, pi: 0, goed: false });
+await pev(pk[2], 'pi0a', { t: 'item', bron: 'onderhoud', h: 0, ld: 'L4', proef: { beeldvragen: 'o' }, pi: 0, goed: false });
 // kind in beide groepen bij hetzelfde leerdoel: telt niet mee
 const kDub = await nieuwKind('Mila2');
 await pev(kDub, 'dub1', { t: 'item', bron: 'onderhoud', h: 0, ld: 'L1', proef: { beeldvragen: 'n' }, pi: 0, goed: true });
@@ -100,17 +105,19 @@ const L1n = pRij.find(r => r.ld === 'L1' && r.g === 'n' && +r.h === 0), L1o = pR
 ok(L1n && +L1n.kinderen === 20 && L1o && +L1o.kinderen === 20, 'proef: elk kind één keer per leerdoel; kind in beide groepen en demokind tellen niet (' + JSON.stringify([L1n && L1n.kinderen, L1o && L1o.kinderen]) + ')');
 const L2n = pRij.find(r => r.ld === 'L2' && r.g === 'n' && +r.h === 0);
 ok(L1n.p === 1 && L1o.p === 0 && L2n && Math.abs(L2n.p - 0.5) < 1e-9, 'proef: alleen de eerste poging, en niet de vraag met de proefvorm zelf (' + [L1n.p, L1o.p, L2n && L2n.p] + ')');
+const L4n = pRij.find(r => r.ld === 'L4' && r.g === 'n'), L4o = pRij.find(r => r.ld === 'L4' && r.g === 'o');
+ok(!L4n && L4o && +L4o.kinderen === 1, 'proef: was de eerste poging de proefvorm zelf, dan telt een latere poging niet (' + JSON.stringify([L4n, L4o && L4o.kinderen]) + ')');
 const kr = pKind.find(r => r.vorm === 'beeldvragen' && +r.h === 0);
 ok(kr && +kr.kinderen === 40 && Math.abs(kr.d - 0.75) < 1e-9, 'proef: per kind het verschil met nieuwe vorm min zonder (' + JSON.stringify(kr) + ')');
 const bn = pBer.find(r => r.g === 'n');
-ok(bn && +bn.paren === 41 && +bn.met_h0 === 40, 'proef: bereik telt ook paren zonder herhalingsmoment (' + JSON.stringify(bn) + ')');
+ok(bn && +bn.paren === 42 && +bn.met_h0 === 41, 'proef: bereik telt ook paren zonder herhalingsmoment (' + JSON.stringify(bn) + ')');
 ok(Math.abs(tKrit(10) - 2.228) < 0.002 && Math.abs(tKrit(30) - 2.042) < 0.002 && Math.abs(tKrit(Infinity) - 1.96) < 0.001, 'proef: t-waarde volgens de tabel (df 10, 30, oneindig)');
 const w = welch({ kinderen: 30, p: 0.8, v: 0.04 }, { kinderen: 40, p: 0.7, v: 0.09 });
 ok(Math.abs(w.df - 67.2) < 0.1 && w.hi - w.d > 1.99 * Math.sqrt(0.04 / 30 + 0.09 / 40), 'proef: Welch-vrijheidsgraden en t in plaats van z (df ' + w.df.toFixed(1) + ')');
 ok(proefBesluit({ kinderen: 29, d: 0.5, v: 0.01 }) === 'te weinig kinderen', 'proef: onder 30 kinderen geen besluit');
 ok(proefBesluit({ kinderen: 60, d: -0.2, v: 0.04 }).startsWith('nieuwe vorm weghalen') && proefBesluit({ kinderen: 60, d: 0.2, v: 0.04 }) === 'nieuwe vorm houden (beter)' && proefBesluit({ kinderen: 60, d: 0.01, v: 0.04 }) === 'nieuwe vorm houden (geen verschil aangetoond)', 'proef: besluit per vorm, weghalen alleen als het interval onder nul ligt');
 const pReg = proefRegels(pRij, pKind, pBer, 'natuur');
-ok(pReg.some(r => /^beeldvragen na 2 dagen: nieuwe vorm houden \(beter\) \(40 kinderen/.test(r)) && pReg.some(r => /L2 na 2 dagen: n 50% \(sd 51, 20 kinderen\), o 0% .*geen besluit/.test(r)), 'proef: regels met besluit per vorm en per leerdoel alleen beschrijving (' + pReg.join(' | ') + ')');
+ok(pReg.some(r => /^beeldvragen na 7 dagen: nieuwe vorm houden \(beter\) \(40 kinderen.*verschil met beeldvragen min zonder beeldvragen: 75 procentpunt \[\d+; \d+\]/.test(r)) && pReg.some(r => /^beeldvragen na 2 dagen: informatie, geen besluit \(40 kinderen/.test(r)) && !pReg.some(r => /na 2 dagen: nieuwe vorm/.test(r)) && pReg.findIndex(r => /na 7 dagen: nieuwe/.test(r)) < pReg.findIndex(r => /na 2 dagen: informatie/.test(r)) && pReg.some(r => /L2 na 2 dagen: n 50% \(sd 51, 20 kinderen\), o 0% .*geen besluit/.test(r)), 'proef: besluit alleen na 7 dagen met verschil en interval, na 2 dagen informatie, per leerdoel alleen beschrijving (' + pReg.join(' | ') + ')');
 ok(!proefRegels(pRij.map(r => ({ ...r, kinderen: 14 })), pKind, pBer, 'natuur').some(r => /L1/.test(r)), 'proef: per leerdoel pas vanaf 15 kinderen per groep');
 const rap = maakRapport({ rekenen: { stats: [], meldingen: [], onthoud: on, effect: ef } }, '2026-12').tekst;
 ok(!rap.includes('Leereffect') && !rap.includes(kids[0]), 'leereffect staat niet in het openbare maandrapport');

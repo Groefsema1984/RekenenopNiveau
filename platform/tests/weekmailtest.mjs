@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { weekmailHandler, weekCijfers, maakWeekmail, cronSleutel, appsVan } from '../supabase/functions/_shared/weekmail.js';
 import { ouderHandler } from '../supabase/functions/_shared/handlers.js';
-import { snoeiTpa } from '../supabase/functions/_shared/regels.js';
+import { snoeiTpa, mergeStaat } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -89,6 +89,12 @@ ok(m.html.includes('Niveautoets gehaald'), 'gehaalde toets genoemd');
   ok(!sn.tpa.pabcd1234 && sn.tpa.x[sl(1)] === 30 && !sn.tpa.x['2026-09-01'], 'tijd per apparaat: ouder dan 62 dagen eruit');
   const so = snoeiTpa({ tpa: { k3x9q2ab: { [sl(0)]: 60 }, pk3x9q2ab: { [sl(0)]: 60 }, school: { [sl(0)]: 5 } } }, +nu);
   ok(Object.keys(so.tpa).join() === 'pk3x9q2ab', 'oud gedeeld apparaatnummer gaat eruit, het nieuwe per account blijft: ' + JSON.stringify(so.tpa));
+  /* keuring 16 r2: de server heeft nog het oude gedeelde nummer, de app stuurt dezelfde tijd onder het nieuwe nummer: na de sync geen dubbele minuten */
+  const opServer = { upd: 1, dag: { [sl(0)]: 600 }, tpa: { k3x9q2ab: { [sl(0)]: 600 } } }, vanApp = { upd: 2, dag: { [sl(0)]: 600 }, tpa: { pk3x9q2ab: { [sl(0)]: 600 } } };
+  const samen = mergeStaat(opServer, vanApp), cd = weekCijfers([], samen, nu, 'rekenen');
+  ok(cd.minuten === 10 && Object.keys(samen.tpa).join() === 'pk3x9q2ab', 'oud en nieuw apparaatnummer op dezelfde dag: na de sync 10 minuten, niet 20: ' + cd.minuten + ' ' + JSON.stringify(samen.tpa));
+  const terug = mergeStaat(vanApp, opServer);
+  ok(weekCijfers([], terug, nu, 'rekenen').minuten === 10, 'ook als de oude staat nieuwer is, telt de tijd niet dubbel');
   const veel = { tpa: {} }; for (let i = 0; i < 10; i++) veel.tpa['p000000a' + i] = { [sl(i)]: 15 };
   snoeiTpa(veel, +nu); ok(Object.keys(veel.tpa).length === 8 && veel.tpa.p000000a0 && !veel.tpa.p000000a9, 'hooguit 8 apparaten, de recentste blijven');
   // zomer-/wintertijd: elke kalenderdag precies één keer

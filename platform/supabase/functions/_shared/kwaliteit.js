@@ -178,7 +178,7 @@ const r5 = x => Math.round(x / 5) * 5;
 // Per leerdoel met een proef komt een thuiskind (niet school, pilot of demo) in groep n (met de nieuwe vorm) of o (zonder).
 // De groep komt uit de pseudoniem-id van het kind, dus op elk apparaat dezelfde. Het item-event heeft proef:{vorm:'n'|'o'} en
 // pi = 1 als de vraag zelf de proefvorm was. Uitkomst: per kind en leerdoel de eerste poging bij het herhalingsmoment na 2 dagen
-// (h0) en na 7 dagen (h1), alleen vragen zonder de proefvorm. Kinderen van een democode en kinderen die bij een leerdoel in
+// (h0) en na 7 dagen (h1); was die eerste poging de proefvorm zelf, dan telt het paar niet. Kinderen van een democode en kinderen die bij een leerdoel in
 // beide groepen zitten, tellen niet mee.
 // Per leerdoel alleen beschrijven, vanaf PROEF_TOON kinderen per groep (gemiddelde, sd, Welch-interval). Het besluit valt per
 // vorm over alle leerdoelen samen, met het kind als eenheid: per kind (gemiddeld n) - (gemiddeld o), met een 95%-t-interval,
@@ -195,8 +195,10 @@ const proefBasis = (p, per) => `
   e2 as (select * from e where g in ('n', 'o')),
   dubbel as (select kind_id, ld, vorm from e2 group by 1, 2, 3 having count(distinct g) > 1),
   schoon as (select e2.* from e2 where not exists (select 1 from dubbel d where d.kind_id = e2.kind_id and d.ld = e2.ld and d.vorm = e2.vorm)),
-  eerste as (select distinct on (kind_id, ld, vorm, h) kind_id, ld, vorm, h::int as h, g, goed from schoon
-    where bron = 'onderhoud' and h in ('0', '1') and pi = '0' order by kind_id, ld, vorm, h, tijd)`;
+  /* eerst de echte eerste poging per kind, leerdoel en moment; was dat de proefvorm zelf (pi 1), dan telt dit paar niet */
+  eerste0 as (select distinct on (kind_id, ld, vorm, h) kind_id, ld, vorm, h::int as h, g, goed, pi from schoon
+    where bron = 'onderhoud' and h in ('0', '1') order by kind_id, ld, vorm, h, tijd),
+  eerste as (select kind_id, ld, vorm, h, g, goed from eerste0 where pi = '0')`;
 // per leerdoel, moment en groep (alleen om te beschrijven)
 export const proefSql = (p, per) => `${proefBasis(p, per)}
   select vorm, ld, h, g, count(*)::int as kinderen, avg(goed)::float as p, coalesce(var_samp(goed), 0)::float as v
@@ -223,19 +225,25 @@ export function welch(a, b) {
   const df = se ? (va + vb) ** 2 / ((na > 1 ? va ** 2 / (na - 1) : 0) + (nb > 1 ? vb ** 2 / (nb - 1) : 0) || 1e-12) : Infinity;
   const d = a.p - b.p, t = tKrit(df); return { d, lo: d - t * se, hi: d + t * se, df };
 }
-// besluit per vorm en moment uit proefKindSql
+// interval en besluit per vorm uit proefKindSql (het besluit alleen op h1)
+export function proefInterval(r) {
+  if (!r || !(+r.kinderen > 1)) return null;
+  const n = +r.kinderen, se = Math.sqrt(+r.v / n), t = tKrit(n - 1); return { d: +r.d, lo: +r.d - t * se, hi: +r.d + t * se };
+}
 export function proefBesluit(r) {
   if (!r || +r.kinderen < PROEF_MIN) return 'te weinig kinderen';
-  const n = +r.kinderen, se = Math.sqrt(+r.v / n), t = tKrit(n - 1), lo = +r.d - t * se, hi = +r.d + t * se;
+  const { lo, hi } = proefInterval(r);
   return hi < 0 ? 'nieuwe vorm weghalen (zonder beter)' : lo > 0 ? 'nieuwe vorm houden (beter)' : 'nieuwe vorm houden (geen verschil aangetoond)';
 }
 const pct = x => Math.round(100 * x);
 export function proefRegels(rijen = [], kindRijen = [], bereik = [], app = '') {
   const uit = [];
   for (const [vorm, namen] of Object.entries(PROEVEN[app] || {})) {
-    for (const h of [0, 1]) {
-      const r = kindRijen.find(x => x.vorm === vorm && +x.h === h);
-      uit.push(`${vorm} na ${HERHAAL_DAGEN[h]} dagen: ${proefBesluit(r)} (${r ? r5(+r.kinderen) : 0} kinderen met leerdoelen in beide groepen)`);
+    /* één toets per week: het besluit valt op het moment na 7 dagen (h1); na 2 dagen (h0) is alleen informatie */
+    for (const h of [1, 0]) {
+      const r = kindRijen.find(x => x.vorm === vorm && +x.h === h), iv = proefInterval(r);
+      const kop = h === 1 ? proefBesluit(r) : 'informatie, geen besluit';
+      uit.push(`${vorm} na ${HERHAAL_DAGEN[h]} dagen: ${kop} (${r ? r5(+r.kinderen) : 0} kinderen met leerdoelen in beide groepen${iv && +r.kinderen >= PROEF_TOON ? `; verschil ${namen.n} min ${namen.o}: ${pct(iv.d)} procentpunt [${pct(iv.lo)}; ${pct(iv.hi)}]` : ''})`);
     }
     const b = g => bereik.find(x => x.vorm === vorm && x.g === g);
     const bn = b('n'), bo = b('o');

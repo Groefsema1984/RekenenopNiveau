@@ -12,7 +12,7 @@ async function query(sql) {
 }
 if (!process.env.SUPABASE_ACCESS_TOKEN || !process.env.SUPABASE_PROJECT_REF) { console.error('SUPABASE_ACCESS_TOKEN en SUPABASE_PROJECT_REF ontbreken'); process.exit(1); }
 const start = process.argv[2] || '2026-12-26', morgen = new Date(Date.now() + 864e5).toISOString().slice(0, 10), per = [start, morgen];
-console.log(`Werkvormen meten van ${start} tot vandaag. Besluit per vorm vanaf ${PROEF_MIN} kinderen (kind als eenheid, 95%-t-interval); per leerdoel alleen beschrijven vanaf ${PROEF_TOON} kinderen per groep. Aantallen afgerond op 5.\n`);
+console.log(`Werkvormen meten van ${start} tot vandaag. Besluit per vorm alleen op het moment na 7 dagen, vanaf ${PROEF_MIN} kinderen (kind als eenheid, 95%-t-interval); na 2 dagen alleen informatie; per leerdoel alleen beschrijven vanaf ${PROEF_TOON} kinderen per groep. Aantallen afgerond op 5.\n`);
 for (const app of Object.keys(PROEVEN)) {
   const p = `'${app}'`, r = proefRegels(await query(proefSql(p, per)), await query(proefKindSql(p, per)), await query(proefBereikSql(p, per)), app);
   console.log(`${app}:\n${r.join('\n')}\n`);
