@@ -136,15 +136,10 @@
      {
       "naam": "opbrengst",
       "waarde": 8
-     },
-     {
-      "naam": "winst",
-      "waarde": 5
      }
     ],
     "stap": 2,
     "getallen": true,
-    "vraag": "winst",
     "titel": "euro"
    }
   },
