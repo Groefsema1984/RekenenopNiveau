@@ -1477,10 +1477,11 @@ async function sync(deps, app, d) {
     const oud = rij ? rij.staat : null;
     let terug = null;
     if (d.staat && typeof d.staat === 'object' && !Array.isArray(d.staat)) {
-      const binnen = schoonStaat(d.staat);
+      // oude gedeelde apparaatnummers per account omzetten vóór het samenvoegen (en dus vóór de grens van 8 apparaten)
+      const binnen = await hernoemTpa(schoonStaat(d.staat), apparaat.kind_id, deps.cfg && deps.cfg.emailSleutel);
+      const oudOm = oud ? await hernoemTpa(JSON.parse(JSON.stringify(oud)), apparaat.kind_id, deps.cfg && deps.cfg.emailSleutel) : null;
       // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
-      const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
-      await hernoemTpa(nieuw, apparaat.kind_id);   // oud gedeeld apparaatnummer per account omzetten, ook bij de eerste sync
+      const nieuw = schoonStaat(oudOm ? mergeStaat(oudOm, binnen) : binnen);
       // groep beheert de ouder; de bijnaam staat alleen in public.kinderen en gaat mee in het antwoord, niet in de staat
       Object.assign(nieuw, { id: apparaat.kind_id, klas: kind.groep });
       const tekst = JSON.stringify(nieuw);

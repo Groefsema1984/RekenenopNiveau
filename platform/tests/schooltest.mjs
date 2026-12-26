@@ -1,7 +1,7 @@
 // Test van de scholen-omgeving: echte Postgres (PGlite) met de echte migraties en de echte serverlogica (school.js).
 // Draaien: npm install --no-save @electric-sql/pglite@0.2.17 && node platform/tests/schooltest.mjs
 import { maakDb } from './testdb.mjs';
-import { sha256 } from '../supabase/functions/_shared/regels.js';
+import { sha256, hmac } from '../supabase/functions/_shared/regels.js';
 import { schoolHandler, nieuweInlogcode, schoneSamenvatting, klasInst, toezichtSamenvatting } from '../supabase/functions/_shared/school.js';
 
 let fouten = 0, goed = 0;
@@ -129,6 +129,15 @@ const v = (await q('select staat, samenvatting from public.leerling_voortgang wh
 ok(v && v.staat.niv === 4 && v.staat.naam === '' && !v.staat.code && v.staat.klas === 'groep 7', 'voortgang opgeslagen zonder naam en zonder token');
 ok(v.samenvatting['Huidig niveau'] === 4 && !('Naam' in v.samenvatting), 'samenvatting opgeslagen zonder naam');
 gelijk((await q('select soort from public.leerling_events where leerling_id = $1 order by id', [ID1])).map(x => x.soort), ['fout', 'signaal', 'toets'], 'fout, signaal en toets bewaard, losse antwoorden (item) niet');
+{ /* oud gedeeld apparaatnummer (vóór 26-12) bij de sync per leerling omgezet, ook bij veel oude nummers; tijd blijft */
+  const tpa = { k3x9q2ab: { '2026-12-20': 600 } }; for (let i = 0; i < 6; i++) tpa['oud' + i + 'wxyz'] = { '2026-12-20': 10 };
+  await roep('engels', { actie: 'sync2', id: ID1, code: T1, staat: { niv: 4, upd: 6, tpa }, events: [] });
+  await roep('engels', { actie: 'sync2', id: ID1, code: T1, staat: { niv: 4, upd: 7, tpa: Object.assign({}, tpa, { pnieuw123: { '2026-12-20': 300 } }) }, events: [] });
+  const st = (await q('select staat from public.leerling_voortgang where leerling_id = $1', [ID1]))[0].staat.tpa, ks = Object.keys(st);
+  const oK = 'o' + (await hmac(deps.cfg.emailSleutel, 'tpa:k3x9q2ab|' + ID1)).slice(0, 8);
+  ok(ks.length === 8 && ks.every(x => /^(p[a-z0-9]{8}|o[0-9a-f]{8})$/.test(x)) && st[oK]['2026-12-20'] === 600 && st.pnieuw123['2026-12-20'] === 300 && ks.reduce((t, x) => t + st[x]['2026-12-20'], 0) === 960,
+    'school-sync: oude apparaatnummers per leerling omgezet (HMAC), twee keer meegestuurd telt niet dubbel, alle tijd blijft: ' + JSON.stringify(st));
+}
 r = await roep('engels', { actie: 'sync2', id: ID1, code: T1, events: [{ eid: 'e1', t: 'fout' }] });
 ok(r.ok && (await q('select count(*)::int n from public.leerling_events where leerling_id = $1', [ID1]))[0].n === 3, 'dubbel event niet twee keer');
 ok((await roep('engels', { actie: 'sync2', id: ID1, code: 'gz_nep', events: [] })).http === 401, 'verkeerd token: geweigerd');

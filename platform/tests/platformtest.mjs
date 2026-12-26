@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent, gegevenSchoon, APPS } from '../supabase/functions/_shared/regels.js';
+import { sha256, hmac, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent, gegevenSchoon, APPS } from '../supabase/functions/_shared/regels.js';
 // Gevallen voor de witte lijst van 'gegeven' (keuring 16 GV en GV2, 24-12): [invoer, verwachte uitkomst].
 const P = t => '[eigen antwoord, ' + [...t].length + ' tekens]';
 const GEGEVEN_GEVALLEN = [
@@ -425,6 +425,18 @@ ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder me
   await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { niv: vo.niv, upd: (+vo.upd || 0) + 1 }, events: [] });
   const vn = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
   ok(!JSON.stringify(vn).includes('Mila') && vn.diplomas.A.wpm === 20, 'oude namen in de opgeslagen staat verdwijnen bij de volgende sync');
+  // oud gedeeld apparaatnummer (vóór 26-12) bij de sync per kind omgezet, vóór het samenvoegen; tijd blijft, niets dubbel
+  const bewaarSl = deps.cfg.emailSleutel; deps.cfg.emailSleutel = 'testsleutel-tpa';
+  const tpa = { k3x9q2ab: { '2026-12-20': 600 } }; for (let i = 0; i < 6; i++) tpa['oud' + i + 'wxyz'] = { '2026-12-20': 10 };
+  let vt0 = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { niv: vt0.niv, upd: (+vt0.upd || 0) + 1, tpa }, events: [] });   /* eerste keer: server zet om */
+  vt0 = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { niv: vt0.niv, upd: (+vt0.upd || 0) + 1, tpa: Object.assign({}, tpa, { pnieuw123: { '2026-12-20': 300 } }) }, events: [] });
+  const vt = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat.tpa, vks = Object.keys(vt);
+  const voK = 'o' + (await hmac('testsleutel-tpa', 'tpa:k3x9q2ab|' + kA.id)).slice(0, 8);
+  ok(vks.length === 8 && vks.every(x => /^(p[a-z0-9]{8}|o[0-9a-f]{8})$/.test(x)) && vt[voK]['2026-12-20'] === 600 && vks.reduce((t, x) => t + vt[x]['2026-12-20'], 0) === 960,
+    'sync: oude apparaatnummers per kind omgezet vóór het samenvoegen (ook bij 7 oude), alle tijd blijft, niets dubbel: ' + JSON.stringify(vt));
+  deps.cfg.emailSleutel = bewaarSl;
   // en de migratie maakt alles wat er al stond in één keer schoon
   await q("update public.voortgang set staat = staat || '{\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);
   await q("insert into public.leer_events(kind_id, app, eid, data, tijd) values ($1, 'rekenen', 'oud-gv1', $2, now() - interval '10 days')", [kA.id, JSON.stringify({ t: 'fout', gegeven: 'ik heet Lisa de Vries', juist: '12' })]);   // GV3-07: kwam binnen tussen migratie en uitrol

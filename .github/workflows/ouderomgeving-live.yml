@@ -108,3 +108,8 @@ jobs:
         run: |
           if supabase functions deploy --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
           supabase functions deploy ouder app mollie-webhook woordjes weekmail school stem klaslijst teller "${doel[@]}"
+      - name: Oude apparaatnummers per account omzetten (privacy, eenmalig en daarna zonder effect)
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          EMAIL_HASH_SLEUTEL: ${{ secrets.EMAIL_HASH_SLEUTEL }}
+        run: node tpa-omzetten.mjs
