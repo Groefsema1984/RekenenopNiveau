@@ -1,0 +1,57 @@
+# Voorleesopnames kleiner opslaan (thread 20, 25-12-2026): de bucket "stem" zit boven het gratis deel van Supabase (1,1 GB).
+# tools/stem-verkleinen.mjs hercodeert de mp3's van 32 naar 24 kbps (spraak, mono), in porties. Elke portie gaat eerst als
+# tar.gz naar de release "stem-origineel" van deze repo, pas daarna wordt hij in Supabase overschreven.
+# Alleen met de hand starten (keuring 16): eerst een droge run met rapport, pas na akkoord echt hercoderen.
+name: Stem kleiner opslaan
+on:
+  workflow_dispatch:
+    inputs:
+      droog:
+        description: 'Alleen tellen (true) of echt hercoderen (false)'
+        default: 'true'
+      porties:
+        description: 'Aantal porties'
+        default: '20'
+      portie:
+        description: 'Opnames per portie'
+        default: '500'
+      kbps:
+        description: 'Nieuwe bitrate (minstens 24)'
+        default: '24'
+permissions:
+  contents: write
+concurrency:
+  group: stem-verkleinen
+  cancel-in-progress: false
+jobs:
+  verkleinen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Al kleine opnames ophalen
+        uses: actions/cache/restore@v4
+        with:
+          path: .stem-klein.json
+          key: stem-klein-${{ github.run_id }}
+          restore-keys: stem-klein-
+      - name: Verkleinen
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          K="${{ github.event.inputs.kbps }}"; if ! [[ "$K" =~ ^[0-9]+$ ]] || [ "$K" -lt 24 ]; then echo "kbps moet een heel getal van minstens 24 zijn (keuring 16)"; exit 1; fi
+          if [ "${{ github.event.inputs.droog }}" != "false" ]; then node tools/stem-verkleinen.mjs --droog --kbps "$K"
+          else node tools/stem-verkleinen.mjs --porties "${{ github.event.inputs.porties }}" --portie "${{ github.event.inputs.portie }}" --kbps "$K"; fi
+      - name: Al kleine opnames bewaren
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .stem-klein.json
+          key: stem-klein-${{ github.run_id }}
