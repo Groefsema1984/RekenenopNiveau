@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { weekmailHandler, weekCijfers, maakWeekmail, cronSleutel, appsVan } from '../supabase/functions/_shared/weekmail.js';
 import { ouderHandler } from '../supabase/functions/_shared/handlers.js';
-import { snoeiTpa, mergeStaat } from '../supabase/functions/_shared/regels.js';
+import { snoeiTpa, mergeStaat, hernoemTpa, sha256 } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) goed++; else { fouten++; console.log('✗ ' + t); } };
@@ -87,14 +87,20 @@ ok(m.html.includes('Niveautoets gehaald'), 'gehaalde toets genoemd');
   ok(c8.minuten === 30, 'oude tijd van vóór de tijd per apparaat blijft staan: ' + c8.minuten);
   const sn = snoeiTpa({ tpa: { pabcd1234: { '2026-01-01': 60 }, x: { [sl(1)]: 30, '2026-09-01': 10 } } }, +nu);
   ok(!sn.tpa.pabcd1234 && sn.tpa.x[sl(1)] === 30 && !sn.tpa.x['2026-09-01'], 'tijd per apparaat: ouder dan 62 dagen eruit');
-  const so = snoeiTpa({ tpa: { k3x9q2ab: { [sl(0)]: 60 }, pk3x9q2ab: { [sl(0)]: 60 }, school: { [sl(0)]: 5 } } }, +nu);
-  ok(Object.keys(so.tpa).join() === 'pk3x9q2ab', 'oud gedeeld apparaatnummer gaat eruit, het nieuwe per account blijft: ' + JSON.stringify(so.tpa));
-  /* keuring 16 r2: de server heeft nog het oude gedeelde nummer, de app stuurt dezelfde tijd onder het nieuwe nummer: na de sync geen dubbele minuten */
-  const opServer = { upd: 1, dag: { [sl(0)]: 600 }, tpa: { k3x9q2ab: { [sl(0)]: 600 } } }, vanApp = { upd: 2, dag: { [sl(0)]: 600 }, tpa: { pk3x9q2ab: { [sl(0)]: 600 } } };
-  const samen = mergeStaat(opServer, vanApp), cd = weekCijfers([], samen, nu, 'rekenen');
-  ok(cd.minuten === 10 && Object.keys(samen.tpa).join() === 'pk3x9q2ab', 'oud en nieuw apparaatnummer op dezelfde dag: na de sync 10 minuten, niet 20: ' + cd.minuten + ' ' + JSON.stringify(samen.tpa));
-  const terug = mergeStaat(vanApp, opServer);
-  ok(weekCijfers([], terug, nu, 'rekenen').minuten === 10, 'ook als de oude staat nieuwer is, telt de tijd niet dubbel');
+  /* apparaatnummer per account (keuring 16 r3): oude nummers worden per account omgezet, niet weggegooid; oefentijd zakt niet */
+  const metOud = () => ({ dag: {}, tpa: { k3x9q2ab: { [sl(0)]: 600 }, b7b7b7b7: { [sl(0)]: 300 }, pk3x9q2ab: { [sl(0)]: 120 } } });
+  const thuisT = await hernoemTpa(metOud(), 'kind-1'), schoolT = await hernoemTpa(metOud(), 'leerling-1'), nogEens = await hernoemTpa(await hernoemTpa(metOud(), 'kind-1'), 'kind-1');
+  const oK = Object.keys(thuisT.tpa).filter(k => /^o[0-9a-f]{8}$/.test(k));
+  ok(oK.length === 2 && thuisT.tpa.pk3x9q2ab && !thuisT.tpa.k3x9q2ab && weekCijfers([], thuisT, nu, 'rekenen').minuten === 17, 'oude nummers omgezet naar o + hash, niets weg: ' + JSON.stringify(thuisT.tpa));
+  ok(oK.includes('o' + (await sha256('k3x9q2ab|kind-1')).slice(0, 8)), 'omzetten = o + sha256(nummer|account), gelijk aan de SQL');
+  ok(!Object.keys(schoolT.tpa).some(k => oK.includes(k)), 'thuis en school krijgen voor hetzelfde oude nummer een ander omgezet nummer');
+  ok(JSON.stringify(nogEens) === JSON.stringify(thuisT), 'twee keer omzetten geeft hetzelfde');
+  /* de server heeft het oude nummer al omgezet, de app stuurt het nog één keer mee plus nieuwe tijd: geen dubbele minuten */
+  const opServer = await hernoemTpa({ upd: 1, dag: {}, tpa: { k3x9q2ab: { [sl(0)]: 600 } } }, 'kind-1'), vanApp = { upd: 2, dag: {}, tpa: { k3x9q2ab: { [sl(0)]: 600 }, pk3x9q2ab: { [sl(0)]: 300 } } };
+  const samen = await hernoemTpa(mergeStaat(opServer, vanApp), 'kind-1'), cd = weekCijfers([], samen, nu, 'rekenen');
+  ok(cd.minuten === 15 && Object.keys(samen.tpa).length === 2, 'oud nummer nog eens meegestuurd: 10 + 5 minuten, niet 20 + 5: ' + cd.minuten + ' ' + JSON.stringify(samen.tpa));
+  const terug = await hernoemTpa(mergeStaat(vanApp, opServer), 'kind-1');
+  ok(weekCijfers([], terug, nu, 'rekenen').minuten === 15, 'ook als de oude staat nieuwer is, telt de tijd niet dubbel');
   const veel = { tpa: {} }; for (let i = 0; i < 10; i++) veel.tpa['p000000a' + i] = { [sl(i)]: 15 };
   snoeiTpa(veel, +nu); ok(Object.keys(veel.tpa).length === 8 && veel.tpa.p000000a0 && !veel.tpa.p000000a9, 'hooguit 8 apparaten, de recentste blijven');
   // zomer-/wintertijd: elke kalenderdag precies één keer
@@ -130,7 +136,7 @@ ok(pg.status === 200 && /ouderportaal/.test(await pg.text()), 'oude afmeldlink g
   await q("update public.voortgang set staat = $2 where kind_id = $1 and app = 'rekenen'", [k, JSON.stringify({ niv: 4, tpa: { oud: { '2020-01-01': 60 }, x: { [vandaagS]: 30, '2020-02-02': 10 }, k3x9q2ab: { [vandaagS]: 20 }, pabcdefgh: { [vandaagS]: 10 } } })]);
   await q('select prive.opruimen()');
   const st = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [k]))[0].staat;
-  ok(!st.tpa.oud && st.tpa.x[vandaagS] === 30 && !st.tpa.x['2020-02-02'] && st.niv === 4 && !st.tpa.k3x9q2ab && st.tpa.pabcdefgh[vandaagS] === 10, 'nachtelijke opruiming: tpa ouder dan 62 dagen en het oude gedeelde apparaatnummer weg, de rest blijft: ' + JSON.stringify(st));
+  ok(!st.tpa.oud && st.tpa.x[vandaagS] === 30 && !st.tpa.x['2020-02-02'] && st.niv === 4 && !st.tpa.k3x9q2ab && st.tpa['o' + (await sha256('k3x9q2ab|' + k)).slice(0, 8)][vandaagS] === 20 && st.tpa.pabcdefgh[vandaagS] === 10, 'nachtelijke opruiming: tpa ouder dan 62 dagen weg, oud gedeeld nummer per account omgezet (zelfde hash als de server), de rest blijft: ' + JSON.stringify(st));
   await q("update public.voortgang set staat = $2 where kind_id = $1 and app = 'rekenen'", [k, JSON.stringify({ niv: 4 })]);
   // ook op school (leerling_voortgang) gaat tpa ouder dan 62 dagen eruit
   const sch = (await q("insert into public.scholen(naam) values ('Testschool') returning id"))[0].id;
@@ -139,7 +145,7 @@ ok(pg.status === 200 && /ouderportaal/.test(await pg.text()), 'oude afmeldlink g
   await q("insert into public.leerling_voortgang(leerling_id, app, staat) values ($1, 'rekenen', $2)", [ll, JSON.stringify({ niv: 3, tpa: { oud: { '2020-01-01': 60 }, x: { [vandaagS]: 30, '2020-02-02': 10 }, k3x9q2ab: { [vandaagS]: 20 }, pabcdefgh: { [vandaagS]: 10 } } })]);
   await q('select prive.opruimen()');
   const sl2 = (await q("select staat from public.leerling_voortgang where leerling_id = $1", [ll]))[0].staat;
-  ok(!sl2.tpa.oud && sl2.tpa.x[vandaagS] === 30 && !sl2.tpa.x['2020-02-02'] && sl2.niv === 3 && !sl2.tpa.k3x9q2ab && sl2.tpa.pabcdefgh[vandaagS] === 10, 'nachtelijke opruiming op school: tpa ouder dan 62 dagen en het oude gedeelde apparaatnummer weg: ' + JSON.stringify(sl2));
+  ok(!sl2.tpa.oud && sl2.tpa.x[vandaagS] === 30 && !sl2.tpa.x['2020-02-02'] && sl2.niv === 3 && !sl2.tpa.k3x9q2ab && sl2.tpa['o' + (await sha256('k3x9q2ab|' + ll)).slice(0, 8)][vandaagS] === 20 && sl2.tpa.pabcdefgh[vandaagS] === 10, 'nachtelijke opruiming op school: tpa ouder dan 62 dagen weg, oud nummer per leerling omgezet: ' + JSON.stringify(sl2));
   await q('delete from public.scholen where id = $1', [sch]);
 }
 // ---------- weekoverzicht in het portaal ----------

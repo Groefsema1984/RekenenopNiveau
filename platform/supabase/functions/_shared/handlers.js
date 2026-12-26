@@ -12,7 +12,7 @@
 import {
   PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
-  mergeStaat, schoonStaat, schoonEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
+  mergeStaat, hernoemTpa, schoonStaat, schoonEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
   PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
@@ -1480,6 +1480,7 @@ async function sync(deps, app, d) {
       const binnen = schoonStaat(d.staat);
       // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
       const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
+      await hernoemTpa(nieuw, apparaat.kind_id);   // oud gedeeld apparaatnummer per account omzetten, ook bij de eerste sync
       // groep beheert de ouder; de bijnaam staat alleen in public.kinderen en gaat mee in het antwoord, niet in de staat
       Object.assign(nieuw, { id: apparaat.kind_id, klas: kind.groep });
       const tekst = JSON.stringify(nieuw);

@@ -13,7 +13,7 @@
 // de leervoortgang per app en de gebeurtenissen (fouten, toetsen, signalen). Geen e-mail, geen geboortedatum.
 // Alle tabellen zijn dicht voor de API (RLS zonder policies); alleen deze functie komt erbij.
 import { Fout, veilig, leesJson, ip, rem, remVol, remAtomisch, noteer } from './handlers.js';
-import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, hmac, normaliseerKoppelcode, mergeStaat, schoonStaat, schoonEvent, schoonVak } from './regels.js';
+import { APPS, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES, nieuwToken, sha256, hmac, normaliseerKoppelcode, mergeStaat, hernoemTpa, schoonStaat, schoonEvent, schoonVak } from './regels.js';
 import { kerndoelTelling, KD_APPS } from './kerndoeltelling.js';
 
 export const SCHOOL = {
@@ -228,6 +228,7 @@ async function syncLeerling(deps, app, d) {
       const binnen = schoonStaat(d.staat);
       // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
       const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
+      await hernoemTpa(nieuw, a.id);   // oud gedeeld apparaatnummer per account omzetten, ook bij de eerste sync
       // een naam die de leerling zelf intypt blijft op het apparaat; groep beheert de school
       Object.assign(nieuw, { id: a.id, naam: '', klas: a.groep });
       if (oud && oud.toezicht) nieuw.toezicht = oud.toezicht;   // examens onder toezicht: alleen de server schrijft ze

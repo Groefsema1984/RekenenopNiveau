@@ -208,12 +208,12 @@ export const proefKindSql = (p, per) => `${proefBasis(p, per)},
   pk as (select kind_id, vorm, h, avg(goed) filter (where g = 'n') as pn, avg(goed) filter (where g = 'o') as po from eerste group by 1, 2, 3)
   select vorm, h, count(*)::int as kinderen, avg(pn - po)::float as d, coalesce(var_samp(pn - po), 0)::float as v
   from pk where pn is not null and po is not null group by 1, 2 order by 1, 2`;
-// welk deel van de kind-leerdoelparen in de proef komt bij het eerste herhalingsmoment (controle op selectie na de loting)
+// welk deel van de kind-leerdoelparen in de proef komt bij het herhalingsmoment na 7 dagen, waar het besluit op valt (controle op selectie na de loting)
 export const proefBereikSql = (p, per) => `${proefBasis(p, per)},
   paren as (select distinct kind_id, ld, vorm, g from schoon),
-  h0 as (select distinct kind_id, ld, vorm from schoon where bron = 'onderhoud' and h = '0')
-  select p.vorm, p.g, count(*)::int as paren, count(h0.kind_id)::int as met_h0
-  from paren p left join h0 on h0.kind_id = p.kind_id and h0.ld = p.ld and h0.vorm = p.vorm group by 1, 2 order by 1, 2`;
+  h1 as (select distinct kind_id, ld, vorm from schoon where bron = 'onderhoud' and h = '1')
+  select p.vorm, p.g, count(*)::int as paren, count(h1.kind_id)::int as met_h1
+  from paren p left join h1 on h1.kind_id = p.kind_id and h1.ld = p.ld and h1.vorm = p.vorm group by 1, 2 order by 1, 2`;
 // 97,5%-punt van de t-verdeling (Cornish-Fisher; afwijking < 0,002 vanaf 10 vrijheidsgraden, bij 3 ongeveer 0,02 te klein)
 export function tKrit(df) {
   const z = 1.959964; if (!(df > 0)) return NaN; if (!isFinite(df)) return z;
@@ -248,7 +248,7 @@ export function proefRegels(rijen = [], kindRijen = [], bereik = [], app = '') {
     const b = g => bereik.find(x => x.vorm === vorm && x.g === g);
     const bn = b('n'), bo = b('o');
     if (bn && bo && +bn.paren >= PROEF_TOON && +bo.paren >= PROEF_TOON)
-      uit.push(`${vorm}: herhalingsmoment na 2 dagen gehaald bij ${pct(bn.met_h0 / bn.paren)}% (${namen.n}) en ${pct(bo.met_h0 / bo.paren)}% (${namen.o}) van de leerdoelen`);
+      uit.push(`${vorm}: herhalingsmoment na 7 dagen (waar het besluit op valt) gehaald bij ${pct(bn.met_h1 / bn.paren)}% (${namen.n}) en ${pct(bo.met_h1 / bo.paren)}% (${namen.o}) van de leerdoelen`);
     const per = {}; for (const r of rijen.filter(x => x.vorm === vorm)) (per[r.ld + '|' + r.h] ||= {})[r.g] = r;
     for (const [k, x] of Object.entries(per)) {
       if (!x.n || !x.o || +x.n.kinderen < PROEF_TOON || +x.o.kinderen < PROEF_TOON) continue;

@@ -267,12 +267,24 @@ export function merge(a, b, pad = '') {
 }
 export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); snoeiTpa(m); return m; }
 // Tijd per apparaat (S.tpa) niet langer bewaren dan 62 dagen (afspraak privacy 23-12-2026); lege apparaten eruit, hooguit 8.
-export const TPA_NR = /^(p[a-z0-9]{8}|x)$/;
+// Apparaatnummer per account (privacy 19, keuring 16 r3, 26-12): 'p' + 8 tekens = nummer per account, 'x' = zonder localStorage.
+// Een oud gedeeld nummer van vóór 26-12 zet de server om naar 'o' + de eerste 8 hextekens van sha256(nummer|account-id). Zo staat
+// hetzelfde nummer nooit meer thuis én op school, en gaat er geen oefentijd verloren (per dag het maximum, dus niets dubbel).
+// Ook prive.tpa_snoeien doet dit (zelfde hash in SQL). De app haalt de oude nummers weg na een sync met een omgezet nummer.
+export const TPA_NR = /^(p[a-z0-9]{8}|o[0-9a-f]{8}|x)$/;
+export async function hernoemTpa(m, id) {
+  if (!m || !m.tpa || typeof m.tpa !== 'object' || !id) return m;
+  for (const k of Object.keys(m.tpa)) {
+    if (TPA_NR.test(k)) continue;
+    const v = m.tpa[k]; delete m.tpa[k]; if (!v || typeof v !== 'object') continue;
+    const o = 'o' + (await sha256(k + '|' + id)).slice(0, 8), t = m.tpa[o] = m.tpa[o] && typeof m.tpa[o] === 'object' ? m.tpa[o] : {};
+    for (const [d, x] of Object.entries(v)) if (typeof x === 'number' && isFinite(x)) t[d] = Math.max(+t[d] || 0, x);
+    if (!Object.keys(t).length) delete m.tpa[o];
+  }
+  return m;
+}
 export function snoeiTpa(m, nu = Date.now()) {
   if (!m || !m.tpa || typeof m.tpa !== 'object') return m;
-  // apparaatnummer per account (privacy 19, 26-12): alleen nieuwe nummers ('p' + 8 tekens, of 'x') blijven; het oude gedeelde
-  // nummer van vóór 26-12 gaat eruit, thuis en op school. De app zet de tijd eerst om naar het nieuwe nummer.
-  for (const a of Object.keys(m.tpa)) if (!TPA_NR.test(a)) delete m.tpa[a];
   const grens = new Date(nu - 62 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
   for (const [a, t] of Object.entries(m.tpa)) {
     if (!t || typeof t !== 'object') { delete m.tpa[a]; continue; }

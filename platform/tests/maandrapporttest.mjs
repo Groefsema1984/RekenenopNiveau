@@ -110,7 +110,7 @@ ok(!L4n && L4o && +L4o.kinderen === 1, 'proef: was de eerste poging de proefvorm
 const kr = pKind.find(r => r.vorm === 'beeldvragen' && +r.h === 0);
 ok(kr && +kr.kinderen === 40 && Math.abs(kr.d - 0.75) < 1e-9, 'proef: per kind het verschil met nieuwe vorm min zonder (' + JSON.stringify(kr) + ')');
 const bn = pBer.find(r => r.g === 'n');
-ok(bn && +bn.paren === 42 && +bn.met_h0 === 41, 'proef: bereik telt ook paren zonder herhalingsmoment (' + JSON.stringify(bn) + ')');
+ok(bn && +bn.paren === 42 && +bn.met_h1 === 40, 'proef: bereik na 7 dagen telt ook paren zonder dat moment (' + JSON.stringify(bn) + ')');
 ok(Math.abs(tKrit(10) - 2.228) < 0.002 && Math.abs(tKrit(30) - 2.042) < 0.002 && Math.abs(tKrit(Infinity) - 1.96) < 0.001, 'proef: t-waarde volgens de tabel (df 10, 30, oneindig)');
 const w = welch({ kinderen: 30, p: 0.8, v: 0.04 }, { kinderen: 40, p: 0.7, v: 0.09 });
 ok(Math.abs(w.df - 67.2) < 0.1 && w.hi - w.d > 1.99 * Math.sqrt(0.04 / 30 + 0.09 / 40), 'proef: Welch-vrijheidsgraden en t in plaats van z (df ' + w.df.toFixed(1) + ')');
