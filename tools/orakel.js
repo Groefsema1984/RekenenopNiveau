@@ -7,8 +7,8 @@ const ctx={console,Math,Date,JSON,Number,String,Object,Array,Set,Map,isFinite,is
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{}};
 vm.createContext(ctx);
 const files=['core.js','svg.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(require('./niveaubestanden.js')().map(f=>path.join(src,'niveaus',f)));
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.LD=LD;globalThis.parseGetal=parseGetal;',ctx,{filename:'alles.js'});
-const {LDS,maakItem,LD,parseGetal}=ctx; let fouten=0;
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.LD=LD;globalThis.parseGetal=parseGetal;globalThis.vormMelding=vormMelding;',ctx,{filename:'alles.js'});
+const {LDS,maakItem,LD,parseGetal,vormMelding}=ctx; let fouten=0;
 const meld=(id,m)=>{ if(fouten<80) console.log('✗',id,m); fouten++ };
 const tekst=s=>String(s||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
 const N=300;
@@ -63,6 +63,14 @@ check('B06.periode',v=>{ let n=0; for(let t=0;t<=8;t++) if(v.y[t]<v.y[t+1]&&v.y[
 check('B06.nietzien',v=>v.w.filter(x=>x===Math.max(...v.w)).length!==1?'geen unieke hoogste dag':v.w.length!==5?'niet vijf schooldagen':null);
 check('G04.aanpak',v=>v.t===3&&(v.k2%10===0||v.k2%25===0||v.k1%10===0||v.k1%100<10||v.k1%100>90)?'getallen te makkelijk voor op papier':null);
 check('G05.kanhet',(v,it)=>{ const s=Math.round(v.a/10)*10*Math.round(v.b/10)*10, u=v.a*v.b*v.f; return Math.abs(v.a*v.b/s-1)>0.35?'schatting wijkt te ver af':null });
+
+// opdracht past bij de vorm: bij keuzes geen "Schrijf", "Typ" of "Vul in" (opdrachtscan 25-12)
+for(const ld of LDS){ for(let s=1;s<=20;s++){ let it; try{ it=maakItem(ld.id,{seed:s*131+7,vorm:'mc',trede:3}) }catch(e){ continue } if(!['mc','nietbij','vergelijk','kies2'].includes(it.vorm)) continue; const t=tekst(it.vraag); if(/\b(schrijf|typ|vul in)\b/i.test(t)){ meld(ld.id,'opdracht "schrijf/typ/vul in" bij keuzes: '+t.slice(0,90)); break } } }
+
+// vormMelding: vraag om één vorm (keuring 25-12 R6). Moet melden én mag niet onterecht melden.
+{ const B={vorm:'open',vraag:'Hoe groot is de kans? Geef je antwoord als breuk.'}, K={vorm:'open',vraag:'Schrijf <b>3/4</b> als kommagetal.'}, M={vorm:'mc',vraag:B.vraag}, O={vorm:'open',vraag:'Hoeveel is 3 × 4?'};
+  [[B,'0,75',1],[B,',75',1],[B,'0.75',1],[B,'3/4',0],[B,'1 1/2',0],[B,'1',0],[K,'3/4',1],[K,'0,75',0],[M,'0,75',0],[O,'0,75',0],[O,'3/4',0]]
+    .forEach(([it,w,moet])=>{ const m=!!vormMelding(w,it); if(m!==!!moet) meld('vormMelding',`"${w}" bij "${tekst(it.vraag).slice(0,40)}": ${m?'melding':'geen melding'}, verwacht ${moet?'melding':'geen'}`) }) }
 
 // ---------- kwaliteitssignalen (waarschuwing, geen fout) ----------
 // a) meerkeuze zonder echte denkfout: gemiddeld 1 of meer opgevulde afleiders zonder feedback
