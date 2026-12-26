@@ -85,10 +85,12 @@ ok(m.html.includes('Niveautoets gehaald'), 'gehaalde toets genoemd');
   ok(c7.minuten === 50, 'twee apparaten op één dag tellen op (30 + 20): ' + c7.minuten);
   const c8 = weekCijfers([], { dag: { [sl(0)]: 1800 }, tpa: { nieuw: { [sl(0)]: 600 } } }, nu, 'rekenen');
   ok(c8.minuten === 30, 'oude tijd van vóór de tijd per apparaat blijft staan: ' + c8.minuten);
-  const sn = snoeiTpa({ tpa: { oud: { '2026-01-01': 60 }, x: { [sl(1)]: 30, '2026-09-01': 10 } } }, +nu);
-  ok(!sn.tpa.oud && sn.tpa.x[sl(1)] === 30 && !sn.tpa.x['2026-09-01'], 'tijd per apparaat: ouder dan 62 dagen eruit');
-  const veel = { tpa: {} }; for (let i = 0; i < 10; i++) veel.tpa['a' + i] = { [sl(i)]: 15 };
-  snoeiTpa(veel, +nu); ok(Object.keys(veel.tpa).length === 8 && veel.tpa.a0 && !veel.tpa.a9, 'hooguit 8 apparaten, de recentste blijven');
+  const sn = snoeiTpa({ tpa: { pabcd1234: { '2026-01-01': 60 }, x: { [sl(1)]: 30, '2026-09-01': 10 } } }, +nu);
+  ok(!sn.tpa.pabcd1234 && sn.tpa.x[sl(1)] === 30 && !sn.tpa.x['2026-09-01'], 'tijd per apparaat: ouder dan 62 dagen eruit');
+  const so = snoeiTpa({ tpa: { k3x9q2ab: { [sl(0)]: 60 }, pk3x9q2ab: { [sl(0)]: 60 }, school: { [sl(0)]: 5 } } }, +nu);
+  ok(Object.keys(so.tpa).join() === 'pk3x9q2ab', 'oud gedeeld apparaatnummer gaat eruit, het nieuwe per account blijft: ' + JSON.stringify(so.tpa));
+  const veel = { tpa: {} }; for (let i = 0; i < 10; i++) veel.tpa['p000000a' + i] = { [sl(i)]: 15 };
+  snoeiTpa(veel, +nu); ok(Object.keys(veel.tpa).length === 8 && veel.tpa.p000000a0 && !veel.tpa.p000000a9, 'hooguit 8 apparaten, de recentste blijven');
   // zomer-/wintertijd: elke kalenderdag precies één keer
   for (const [nuT, dagK] of [['2026-10-25T23:30:00Z', '2026-10-25'], ['2026-10-26T08:00:00Z', '2026-10-25'], ['2027-03-28T22:30:00Z', '2027-03-28'], ['2027-03-29T09:00:00Z', '2027-03-28'], ['2027-03-30T00:30:00Z', '2027-03-28']]) {
     const cz = weekCijfers([], { dag: { [dagK]: 1800 } }, new Date(nuT), 'rekenen');
@@ -119,19 +121,19 @@ ok(pg.status === 200 && /ouderportaal/.test(await pg.text()), 'oude afmeldlink g
 // ---------- nachtelijke opruiming: tijd per apparaat ouder dan 62 dagen eruit, ook zonder sync ----------
 {
   const vandaagS = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
-  await q("update public.voortgang set staat = $2 where kind_id = $1 and app = 'rekenen'", [k, JSON.stringify({ niv: 4, tpa: { oud: { '2020-01-01': 60 }, x: { [vandaagS]: 30, '2020-02-02': 10 } } })]);
+  await q("update public.voortgang set staat = $2 where kind_id = $1 and app = 'rekenen'", [k, JSON.stringify({ niv: 4, tpa: { oud: { '2020-01-01': 60 }, x: { [vandaagS]: 30, '2020-02-02': 10 }, k3x9q2ab: { [vandaagS]: 20 }, pabcdefgh: { [vandaagS]: 10 } } })]);
   await q('select prive.opruimen()');
   const st = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [k]))[0].staat;
-  ok(!st.tpa.oud && st.tpa.x[vandaagS] === 30 && !st.tpa.x['2020-02-02'] && st.niv === 4, 'nachtelijke opruiming: tpa ouder dan 62 dagen weg, de rest blijft: ' + JSON.stringify(st));
+  ok(!st.tpa.oud && st.tpa.x[vandaagS] === 30 && !st.tpa.x['2020-02-02'] && st.niv === 4 && !st.tpa.k3x9q2ab && st.tpa.pabcdefgh[vandaagS] === 10, 'nachtelijke opruiming: tpa ouder dan 62 dagen en het oude gedeelde apparaatnummer weg, de rest blijft: ' + JSON.stringify(st));
   await q("update public.voortgang set staat = $2 where kind_id = $1 and app = 'rekenen'", [k, JSON.stringify({ niv: 4 })]);
   // ook op school (leerling_voortgang) gaat tpa ouder dan 62 dagen eruit
   const sch = (await q("insert into public.scholen(naam) values ('Testschool') returning id"))[0].id;
   const kl = (await q("insert into public.klassen(school_id, naam, groep) values ($1, 'G5', 'groep 5') returning id", [sch]))[0].id;
   const ll = (await q("insert into public.leerlingen(school_id, klas_id, nummer, code_hash) values ($1, $2, 1, 'tpa-test') returning id", [sch, kl]))[0].id;
-  await q("insert into public.leerling_voortgang(leerling_id, app, staat) values ($1, 'rekenen', $2)", [ll, JSON.stringify({ niv: 3, tpa: { oud: { '2020-01-01': 60 }, x: { [vandaagS]: 30, '2020-02-02': 10 } } })]);
+  await q("insert into public.leerling_voortgang(leerling_id, app, staat) values ($1, 'rekenen', $2)", [ll, JSON.stringify({ niv: 3, tpa: { oud: { '2020-01-01': 60 }, x: { [vandaagS]: 30, '2020-02-02': 10 }, k3x9q2ab: { [vandaagS]: 20 }, pabcdefgh: { [vandaagS]: 10 } } })]);
   await q('select prive.opruimen()');
   const sl2 = (await q("select staat from public.leerling_voortgang where leerling_id = $1", [ll]))[0].staat;
-  ok(!sl2.tpa.oud && sl2.tpa.x[vandaagS] === 30 && !sl2.tpa.x['2020-02-02'] && sl2.niv === 3, 'nachtelijke opruiming op school: tpa ouder dan 62 dagen weg: ' + JSON.stringify(sl2));
+  ok(!sl2.tpa.oud && sl2.tpa.x[vandaagS] === 30 && !sl2.tpa.x['2020-02-02'] && sl2.niv === 3 && !sl2.tpa.k3x9q2ab && sl2.tpa.pabcdefgh[vandaagS] === 10, 'nachtelijke opruiming op school: tpa ouder dan 62 dagen en het oude gedeelde apparaatnummer weg: ' + JSON.stringify(sl2));
   await q('delete from public.scholen where id = $1', [sch]);
 }
 // ---------- weekoverzicht in het portaal ----------

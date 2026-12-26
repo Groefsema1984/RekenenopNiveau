@@ -267,8 +267,12 @@ export function merge(a, b, pad = '') {
 }
 export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); snoeiTpa(m); return m; }
 // Tijd per apparaat (S.tpa) niet langer bewaren dan 62 dagen (afspraak privacy 23-12-2026); lege apparaten eruit, hooguit 8.
+export const TPA_NR = /^(p[a-z0-9]{8}|x)$/;
 export function snoeiTpa(m, nu = Date.now()) {
   if (!m || !m.tpa || typeof m.tpa !== 'object') return m;
+  // apparaatnummer per account (privacy 19, 26-12): alleen nieuwe nummers ('p' + 8 tekens, of 'x') blijven; het oude gedeelde
+  // nummer van vóór 26-12 gaat eruit, thuis en op school. De app zet de tijd eerst om naar het nieuwe nummer.
+  for (const a of Object.keys(m.tpa)) if (!TPA_NR.test(a)) delete m.tpa[a];
   const grens = new Date(nu - 62 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
   for (const [a, t] of Object.entries(m.tpa)) {
     if (!t || typeof t !== 'object') { delete m.tpa[a]; continue; }
