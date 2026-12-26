@@ -436,6 +436,13 @@ ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder me
   const voK = 'o' + (await hmac('testsleutel-tpa', 'tpa:k3x9q2ab|' + kA.id)).slice(0, 8);
   ok(vks.length === 8 && vks.every(x => /^(p[a-z0-9]{8}|o[0-9a-f]{8})$/.test(x)) && vt[voK]['2026-12-20'] === 600 && vks.reduce((t, x) => t + vt[x]['2026-12-20'], 0) === 960,
     'sync: oude apparaatnummers per kind omgezet vóór het samenvoegen (ook bij 7 oude), alle tijd blijft, niets dubbel: ' + JSON.stringify(vt));
+  { /* opgeslagen staat nog met oude nummers (vóór het omzetscript): ook die wordt omgezet vóór het samenvoegen */
+    await q("update public.voortgang set staat = jsonb_set(staat, '{tpa}', $2::jsonb) where kind_id = $1 and app = 'rekenen'", [kA.id, JSON.stringify(tpa)]);
+    const v1 = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+    await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: { niv: v1.niv, upd: (+v1.upd || 0) + 1, tpa: Object.assign({}, tpa, { pnieuw123: { '2026-12-20': 300 } }) }, events: [] });
+    const v2 = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat.tpa, k2 = Object.keys(v2);
+    ok(k2.length === 8 && k2.every(x => /^(p[a-z0-9]{8}|o[0-9a-f]{8})$/.test(x)) && k2.reduce((t, x) => t + v2[x]['2026-12-20'], 0) === 960, 'sync: ook de opgeslagen staat met oude nummers wordt eerst omgezet: ' + JSON.stringify(v2));
+  }
   deps.cfg.emailSleutel = bewaarSl;
   // en de migratie maakt alles wat er al stond in één keer schoon
   await q("update public.voortgang set staat = staat || '{\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);

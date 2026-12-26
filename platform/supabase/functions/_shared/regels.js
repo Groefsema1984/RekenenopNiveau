@@ -273,6 +273,7 @@ export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ?
 // geheim niet terug te rekenen, en gaat er geen oefentijd verloren (per dag het maximum, dus niets dubbel). Dit gebeurt bij
 // elke sync vóór het samenvoegen (en dus vóór de grens van 8 apparaten), en één keer voor alle rijen met
 // platform/tpa-omzetten.mjs bij het live zetten (ouderomgeving-live.yml). De app haalt de oude nummers weg na een sync met een omgezet nummer.
+// Let op: wie EMAIL_HASH_SLEUTEL wisselt, krijgt voor nog niet omgezette nummers andere 'o'-nummers; al omgezette blijven staan.
 export const TPA_NR = /^(p[a-z0-9]{8}|o[0-9a-f]{8}|x)$/;
 export async function hernoemTpa(m, id, sleutel) {
   if (!m || !m.tpa || typeof m.tpa !== 'object' || !id || !sleutel) return m;

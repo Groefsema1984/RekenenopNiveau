@@ -137,6 +137,10 @@ gelijk((await q('select soort from public.leerling_events where leerling_id = $1
   const oK = 'o' + (await hmac(deps.cfg.emailSleutel, 'tpa:k3x9q2ab|' + ID1)).slice(0, 8);
   ok(ks.length === 8 && ks.every(x => /^(p[a-z0-9]{8}|o[0-9a-f]{8})$/.test(x)) && st[oK]['2026-12-20'] === 600 && st.pnieuw123['2026-12-20'] === 300 && ks.reduce((t, x) => t + st[x]['2026-12-20'], 0) === 960,
     'school-sync: oude apparaatnummers per leerling omgezet (HMAC), twee keer meegestuurd telt niet dubbel, alle tijd blijft: ' + JSON.stringify(st));
+  await q("update public.leerling_voortgang set staat = jsonb_set(staat, '{tpa}', $2::jsonb) where leerling_id = $1", [ID1, JSON.stringify(tpa)]);
+  await roep('engels', { actie: 'sync2', id: ID1, code: T1, staat: { niv: 4, upd: 9, tpa: Object.assign({}, tpa, { pnieuw123: { '2026-12-20': 300 } }) }, events: [] });
+  const s2 = (await q('select staat from public.leerling_voortgang where leerling_id = $1', [ID1]))[0].staat.tpa, k2 = Object.keys(s2);
+  ok(k2.length === 8 && k2.every(x => /^(p[a-z0-9]{8}|o[0-9a-f]{8})$/.test(x)) && k2.reduce((t, x) => t + s2[x]['2026-12-20'], 0) === 960, 'school-sync: ook de opgeslagen staat met oude nummers wordt eerst omgezet: ' + JSON.stringify(s2));
 }
 r = await roep('engels', { actie: 'sync2', id: ID1, code: T1, events: [{ eid: 'e1', t: 'fout' }] });
 ok(r.ok && (await q('select count(*)::int n from public.leerling_events where leerling_id = $1', [ID1]))[0].n === 3, 'dubbel event niet twee keer');

@@ -12,9 +12,13 @@ async function query(sql) {
   if (!r.ok) throw new Error(`Supabase ${r.status}`);
   return r.json();
 }
+let mis = 0;
 for (const tabel of ['voortgang', 'leerling_voortgang']) {
-  const rijen = (await query(TPA_OUD_SQL(tabel))).map(r => ({ ...r, tabel }));
-  const sql = await tpaOmzetSql(rijen, SLEUTEL);
-  for (const s of sql) await query(s);
-  console.log(`${tabel}: ${rijen.length} rijen met een oud apparaatnummer, ${sql.length} omgezet`);
+  let rijen = [], sql = [], gelukt = 0;
+  try { rijen = (await query(TPA_OUD_SQL(tabel))).map(r => ({ ...r, tabel })); sql = await tpaOmzetSql(rijen, SLEUTEL); }
+  catch (e) { mis++; console.log(`${tabel}: ophalen mislukt (${e.message})`); continue; }
+  for (const s of sql) { try { await query(s); gelukt++; } catch (e) { mis++; } }   /* per rij doorgaan; de volgende sync zet die rij alsnog om */
+  console.log(`${tabel}: ${rijen.length} rijen met een oud apparaatnummer, ${gelukt} omgezet, ${sql.length - gelukt} mislukt`);
 }
+console.log(mis ? `Samenvatting: ${mis} mislukt (die rijen zet de eerstvolgende sync om).` : 'Samenvatting: alles omgezet.');
+if (mis) process.exit(1);
