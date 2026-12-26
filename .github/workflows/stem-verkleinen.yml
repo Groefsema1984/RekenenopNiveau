@@ -46,7 +46,7 @@ jobs:
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          K="${{ github.event.inputs.kbps }}"; if [ "${K:-0}" -lt 24 ]; then echo "Minstens 24 kbps (keuring 16)"; exit 1; fi
+          K="${{ github.event.inputs.kbps }}"; if ! [[ "$K" =~ ^[0-9]+$ ]] || [ "$K" -lt 24 ]; then echo "kbps moet een heel getal van minstens 24 zijn (keuring 16)"; exit 1; fi
           if [ "${{ github.event.inputs.droog }}" != "false" ]; then node tools/stem-verkleinen.mjs --droog --kbps "$K"
           else node tools/stem-verkleinen.mjs --porties "${{ github.event.inputs.porties }}" --portie "${{ github.event.inputs.portie }}" --kbps "$K"; fi
       - name: Al kleine opnames bewaren

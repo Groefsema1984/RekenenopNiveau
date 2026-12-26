@@ -21,6 +21,7 @@ import os from 'node:os';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const DROOG = process.argv.includes('--droog');
 const PORTIES = +arg('--porties', 1), PORTIE = +arg('--portie', 400), KBPS = +arg('--kbps', 24), TERUG = arg('--terug', '');
+if (!/^\d+$/.test(String(arg('--kbps', 24))) || KBPS < 24) { console.error('--kbps moet een heel getal van minstens 24 zijn (keuring 16)'); process.exit(1); }
 const REF = process.env.SUPABASE_PROJECT_REF, TOKEN = process.env.SUPABASE_ACCESS_TOKEN;
 if (!REF || !TOKEN) { console.log('SUPABASE_PROJECT_REF en SUPABASE_ACCESS_TOKEN nodig.'); process.exit(1); }
 const URLB = `https://${REF}.supabase.co`;
