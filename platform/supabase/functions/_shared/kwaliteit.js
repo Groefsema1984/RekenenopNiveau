@@ -174,6 +174,90 @@ export const effectSql = (p, per) => `
       from laatste l, jsonb_each(l.data->'groepen') x where (x.value->>'n') ~ '^[0-9]+$')
   select d, count(*)::int as kinderen, avg(voor)::float as voor, avg(na - voor)::float as groei from g where n >= 2 group by 1`;
 const r5 = x => Math.round(x / 5) * 5;
+// Werkvormen meten (besluit 25-12, keuring 16 en 19; r2 na keuring 16 van 26-12).
+// Per leerdoel met een proef komt een thuiskind (niet school, pilot of demo) in groep n (met de nieuwe vorm) of o (zonder).
+// De groep komt uit de pseudoniem-id van het kind, dus op elk apparaat dezelfde. Het item-event heeft proef:{vorm:'n'|'o'} en
+// pi = 1 als de vraag zelf de proefvorm was. Uitkomst: per kind en leerdoel de eerste poging bij het herhalingsmoment na 2 dagen
+// (h0) en na 7 dagen (h1); was die eerste poging de proefvorm zelf, dan telt het paar niet. Kinderen van een democode en kinderen die bij een leerdoel in
+// beide groepen zitten, tellen niet mee.
+// Per leerdoel alleen beschrijven, vanaf PROEF_TOON kinderen per groep (gemiddelde, sd, Welch-interval). Het besluit valt per
+// vorm over alle leerdoelen samen, met het kind als eenheid: per kind (gemiddeld n) - (gemiddeld o), met een 95%-t-interval,
+// pas vanaf PROEF_MIN kinderen. De nieuwe vorm blijft, tenzij het interval helemaal onder nul ligt. Aantallen afgerond op 5.
+export const PROEF_TOON = 15, PROEF_MIN = 30;
+export const PROEVEN = { natuur: { beeldvragen: { n: 'met beeldvragen', o: 'zonder beeldvragen' } } };
+const proefBasis = (p, per) => `
+  with e as (select l.kind_id, case when l.data->>'tijd' ~ '^[0-9]{1,15}$' then (l.data->>'tijd')::numeric else extract(epoch from l.tijd) * 1000 end as tijd, l.data->>'ld' as ld, l.data->>'h' as h, x.key as vorm, x.value #>> '{}' as g,
+      case when l.data->>'goed' = 'true' then 1.0 else 0.0 end as goed, coalesce(l.data->>'pi', '0') as pi, l.data->>'bron' as bron
+    from public.leer_events l,
+      jsonb_each(case when jsonb_typeof(l.data->'proef') = 'object' then l.data->'proef' else '{}'::jsonb end) x
+    where l.app = ${p} and l.data->>'t' = 'item' and l.data->>'goed' in ('true', 'false') and ${periode(per).replace(/tijd/g, 'l.tijd')}
+      and not exists (select 1 from public.kinderen k join prive.democodes d on d.ouder_id = k.ouder_id where k.id = l.kind_id)),
+  e2 as (select * from e where g in ('n', 'o')),
+  dubbel as (select kind_id, ld, vorm from e2 group by 1, 2, 3 having count(distinct g) > 1),
+  schoon as (select e2.* from e2 where not exists (select 1 from dubbel d where d.kind_id = e2.kind_id and d.ld = e2.ld and d.vorm = e2.vorm)),
+  /* eerst de echte eerste poging per kind, leerdoel en moment; was dat de proefvorm zelf (pi 1), dan telt dit paar niet */
+  eerste0 as (select distinct on (kind_id, ld, vorm, h) kind_id, ld, vorm, h::int as h, g, goed, pi from schoon
+    where bron = 'onderhoud' and h in ('0', '1') order by kind_id, ld, vorm, h, tijd),
+  eerste as (select kind_id, ld, vorm, h, g, goed from eerste0 where pi = '0')`;
+// per leerdoel, moment en groep (alleen om te beschrijven)
+export const proefSql = (p, per) => `${proefBasis(p, per)}
+  select vorm, ld, h, g, count(*)::int as kinderen, avg(goed)::float as p, coalesce(var_samp(goed), 0)::float as v
+  from eerste group by 1, 2, 3, 4 order by 1, 2, 3, 4`;
+// per kind het verschil n - o over alle leerdoelen van de proef (het besluit)
+export const proefKindSql = (p, per) => `${proefBasis(p, per)},
+  pk as (select kind_id, vorm, h, avg(goed) filter (where g = 'n') as pn, avg(goed) filter (where g = 'o') as po from eerste group by 1, 2, 3)
+  select vorm, h, count(*)::int as kinderen, avg(pn - po)::float as d, coalesce(var_samp(pn - po), 0)::float as v
+  from pk where pn is not null and po is not null group by 1, 2 order by 1, 2`;
+// welk deel van de kind-leerdoelparen in de proef komt bij het herhalingsmoment na 7 dagen, waar het besluit op valt (controle op selectie na de loting)
+export const proefBereikSql = (p, per) => `${proefBasis(p, per)},
+  paren as (select distinct kind_id, ld, vorm, g from schoon),
+  h1 as (select distinct kind_id, ld, vorm from schoon where bron = 'onderhoud' and h = '1')
+  select p.vorm, p.g, count(*)::int as paren, count(h1.kind_id)::int as met_h1
+  from paren p left join h1 on h1.kind_id = p.kind_id and h1.ld = p.ld and h1.vorm = p.vorm group by 1, 2 order by 1, 2`;
+// 97,5%-punt van de t-verdeling (Cornish-Fisher; afwijking < 0,002 vanaf 10 vrijheidsgraden, bij 3 ongeveer 0,02 te klein)
+export function tKrit(df) {
+  const z = 1.959964; if (!(df > 0)) return NaN; if (!isFinite(df)) return z;
+  return z + (z ** 3 + z) / (4 * df) + (5 * z ** 5 + 16 * z ** 3 + 3 * z) / (96 * df ** 2) + (3 * z ** 7 + 19 * z ** 5 + 17 * z ** 3 - 15 * z) / (384 * df ** 3);
+}
+// Welch: verschil n - o met interval; df volgens Welch-Satterthwaite
+export function welch(a, b) {
+  const na = +a.kinderen, nb = +b.kinderen, va = +a.v / na, vb = +b.v / nb, se = Math.sqrt(va + vb);
+  const df = se ? (va + vb) ** 2 / ((na > 1 ? va ** 2 / (na - 1) : 0) + (nb > 1 ? vb ** 2 / (nb - 1) : 0) || 1e-12) : Infinity;
+  const d = a.p - b.p, t = tKrit(df); return { d, lo: d - t * se, hi: d + t * se, df };
+}
+// interval en besluit per vorm uit proefKindSql (het besluit alleen op h1)
+export function proefInterval(r) {
+  if (!r || !(+r.kinderen > 1)) return null;
+  const n = +r.kinderen, se = Math.sqrt(+r.v / n), t = tKrit(n - 1); return { d: +r.d, lo: +r.d - t * se, hi: +r.d + t * se };
+}
+export function proefBesluit(r) {
+  if (!r || +r.kinderen < PROEF_MIN) return 'te weinig kinderen';
+  const { lo, hi } = proefInterval(r);
+  return hi < 0 ? 'nieuwe vorm weghalen (zonder beter)' : lo > 0 ? 'nieuwe vorm houden (beter)' : 'nieuwe vorm houden (geen verschil aangetoond)';
+}
+const pct = x => Math.round(100 * x);
+export function proefRegels(rijen = [], kindRijen = [], bereik = [], app = '') {
+  const uit = [];
+  for (const [vorm, namen] of Object.entries(PROEVEN[app] || {})) {
+    /* één toets per week: het besluit valt op het moment na 7 dagen (h1); na 2 dagen (h0) is alleen informatie */
+    for (const h of [1, 0]) {
+      const r = kindRijen.find(x => x.vorm === vorm && +x.h === h), iv = proefInterval(r);
+      const kop = h === 1 ? proefBesluit(r) : 'informatie, geen besluit';
+      uit.push(`${vorm} na ${HERHAAL_DAGEN[h]} dagen: ${kop} (${r ? r5(+r.kinderen) : 0} kinderen met leerdoelen in beide groepen${iv && +r.kinderen >= PROEF_TOON ? `; verschil ${namen.n} min ${namen.o}: ${pct(iv.d)} procentpunt [${pct(iv.lo)}; ${pct(iv.hi)}]` : ''})`);
+    }
+    const b = g => bereik.find(x => x.vorm === vorm && x.g === g);
+    const bn = b('n'), bo = b('o');
+    if (bn && bo && +bn.paren >= PROEF_TOON && +bo.paren >= PROEF_TOON)
+      uit.push(`${vorm}: herhalingsmoment na 7 dagen (waar het besluit op valt) gehaald bij ${pct(bn.met_h1 / bn.paren)}% (${namen.n}) en ${pct(bo.met_h1 / bo.paren)}% (${namen.o}) van de leerdoelen`);
+    const per = {}; for (const r of rijen.filter(x => x.vorm === vorm)) (per[r.ld + '|' + r.h] ||= {})[r.g] = r;
+    for (const [k, x] of Object.entries(per)) {
+      if (!x.n || !x.o || +x.n.kinderen < PROEF_TOON || +x.o.kinderen < PROEF_TOON) continue;
+      const [ld, h] = k.split('|'), w = welch(x.n, x.o), sd = y => pct(Math.sqrt(+y.v));
+      uit.push(`  ${ld} na ${HERHAAL_DAGEN[+h]} dagen: n ${pct(x.n.p)}% (sd ${sd(x.n)}, ${r5(+x.n.kinderen)} kinderen), o ${pct(x.o.p)}% (sd ${sd(x.o)}, ${r5(+x.o.kinderen)} kinderen), verschil ${pct(w.d)} [${pct(w.lo)}; ${pct(w.hi)}] (beschrijving, geen besluit)`);
+    }
+  }
+  return uit;
+}
 export function leereffectRegels(onthoud = [], effect = []) {
   const uit = [];
   const rij = onthoud.filter(r => +r.kinderen >= LEEREFFECT_MIN);

@@ -12,7 +12,7 @@
 import {
   PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
-  mergeStaat, schoonStaat, schoonEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
+  mergeStaat, hernoemTpa, schoonStaat, schoonEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
   PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
@@ -1477,9 +1477,11 @@ async function sync(deps, app, d) {
     const oud = rij ? rij.staat : null;
     let terug = null;
     if (d.staat && typeof d.staat === 'object' && !Array.isArray(d.staat)) {
-      const binnen = schoonStaat(d.staat);
+      // oude gedeelde apparaatnummers per account omzetten vóór het samenvoegen (en dus vóór de grens van 8 apparaten)
+      const binnen = await hernoemTpa(schoonStaat(d.staat), apparaat.kind_id, deps.cfg && deps.cfg.emailSleutel);
+      const oudOm = oud ? await hernoemTpa(JSON.parse(JSON.stringify(oud)), apparaat.kind_id, deps.cfg && deps.cfg.emailSleutel) : null;
       // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
-      const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
+      const nieuw = schoonStaat(oudOm ? mergeStaat(oudOm, binnen) : binnen);
       // groep beheert de ouder; de bijnaam staat alleen in public.kinderen en gaat mee in het antwoord, niet in de staat
       Object.assign(nieuw, { id: apparaat.kind_id, klas: kind.groep });
       const tekst = JSON.stringify(nieuw);

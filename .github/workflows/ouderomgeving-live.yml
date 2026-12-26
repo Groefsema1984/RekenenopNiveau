@@ -49,6 +49,11 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Volgorde - eerst de vakken met de nieuwe app (apparaatnummer per account)
+        run: node tpa-volgorde.mjs
       - uses: supabase/setup-cli@v1
         with:
           version: 3.6.0   # Supabase CLI vast (latest liep 10-12 tegen de GitHub-limiet); bijwerken = hier ophogen
@@ -108,3 +113,8 @@ jobs:
         run: |
           if supabase functions deploy --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
           supabase functions deploy ouder app mollie-webhook woordjes weekmail school stem klaslijst teller "${doel[@]}"
+      - name: Oude apparaatnummers per account omzetten (privacy, eenmalig en daarna zonder effect)
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          EMAIL_HASH_SLEUTEL: ${{ secrets.EMAIL_HASH_SLEUTEL }}
+        run: node tpa-omzetten.mjs

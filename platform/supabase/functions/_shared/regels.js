@@ -267,6 +267,40 @@ export function merge(a, b, pad = '') {
 }
 export function mergeStaat(p, q) { const [o, n] = (p.upd || 0) <= (q.upd || 0) ? [p, q] : [q, p]; const m = merge(o, n); m.upd = Math.max(o.upd || 0, n.upd || 0); snoeiTpa(m); return m; }
 // Tijd per apparaat (S.tpa) niet langer bewaren dan 62 dagen (afspraak privacy 23-12-2026); lege apparaten eruit, hooguit 8.
+// Apparaatnummer per account (privacy 19, keuring 16 r3/r4, 26-12): 'p' + 8 tekens = nummer per account, 'x' = zonder localStorage.
+// Een oud gedeeld nummer van vóór 26-12 zet de server om naar 'o' + de eerste 8 hextekens van een HMAC met het servergeheim
+// (EMAIL_HASH_SLEUTEL) over nummer en account-id. Zo staat hetzelfde nummer nooit meer thuis én op school, is het zonder het
+// geheim niet terug te rekenen, en gaat er geen oefentijd verloren (per dag het maximum, dus niets dubbel). Dit gebeurt bij
+// elke sync vóór het samenvoegen (en dus vóór de grens van 8 apparaten), en één keer voor alle rijen met
+// platform/tpa-omzetten.mjs bij het live zetten (ouderomgeving-live.yml). De app haalt de oude nummers weg na een sync met een omgezet nummer.
+// Let op: wie EMAIL_HASH_SLEUTEL wisselt, krijgt voor nog niet omgezette nummers andere 'o'-nummers; al omgezette blijven staan.
+export const TPA_NR = /^(p[a-z0-9]{8}|o[0-9a-f]{8}|x)$/;
+export async function hernoemTpa(m, id, sleutel) {
+  if (!m || !m.tpa || typeof m.tpa !== 'object' || !id || !sleutel) return m;
+  for (const k of Object.keys(m.tpa)) {
+    if (TPA_NR.test(k)) continue;
+    const v = m.tpa[k]; delete m.tpa[k]; if (!v || typeof v !== 'object') continue;
+    const o = 'o' + (await hmac(sleutel, 'tpa:' + k + '|' + id)).slice(0, 8), t = m.tpa[o] = m.tpa[o] && typeof m.tpa[o] === 'object' ? m.tpa[o] : {};
+    for (const [d, x] of Object.entries(v)) if (typeof x === 'number' && isFinite(x)) t[d] = Math.max(+t[d] || 0, x);
+    if (!Object.keys(t).length) delete m.tpa[o];
+  }
+  return m;
+}
+// SQL voor platform/tpa-omzetten.mjs: zet in rijen { tabel, id, app, tpa } de oude nummers om. Alleen bijwerken als tpa intussen
+// niet veranderd is (anders doet de volgende sync het); waarden als JSON-literal met verdubbelde quotes.
+export async function tpaOmzetSql(rijen, sleutel) {
+  const lit = x => "'" + JSON.stringify(x).replace(/'/g, "''") + "'::jsonb", uit = [];
+  for (const r of rijen) {
+    const kol = r.tabel === 'leerling_voortgang' ? 'leerling_id' : 'kind_id';
+    if (!['voortgang', 'leerling_voortgang'].includes(r.tabel) || !/^[0-9a-f-]{36}$/.test(String(r.id)) || !/^[a-z]+$/.test(String(r.app))) continue;
+    const nieuw = await hernoemTpa({ tpa: JSON.parse(JSON.stringify(r.tpa)) }, r.id, sleutel);
+    if (JSON.stringify(nieuw.tpa) === JSON.stringify(r.tpa)) continue;
+    uit.push(`update public.${r.tabel} set staat = jsonb_set(staat, '{tpa}', ${lit(nieuw.tpa)}) where ${kol} = '${r.id}' and app = '${r.app}' and staat -> 'tpa' = ${lit(r.tpa)}`);
+  }
+  return uit;
+}
+export const TPA_OUD_SQL = tabel => `select ${tabel === 'leerling_voortgang' ? 'leerling_id' : 'kind_id'}::text as id, app, staat -> 'tpa' as tpa from public.${tabel}
+  where jsonb_typeof(staat -> 'tpa') = 'object' and exists (select 1 from jsonb_each(staat -> 'tpa') a where a.key !~ '^(p[a-z0-9]{8}|o[0-9a-f]{8}|x)$')`;
 export function snoeiTpa(m, nu = Date.now()) {
   if (!m || !m.tpa || typeof m.tpa !== 'object') return m;
   const grens = new Date(nu - 62 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
