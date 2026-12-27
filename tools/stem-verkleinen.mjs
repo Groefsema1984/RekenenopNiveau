@@ -101,7 +101,8 @@ while (porties < PORTIES && i < teDoen.length) {
   while (stuk.length < PORTIE && i < teDoen.length) { const o = teDoen[i++]; const f = await haal(o); if (!f) { fouten++; continue; } if (kbpsVan(f) > 20) stuk.push({ ...o, f }); else { KLEIN.add(o.pad); fs.rmSync(f); } }
   if (!stuk.length) break;
   // 1. originelen veilig in de release
-  const naam = `stem-origineel-${new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')}-${String(i).padStart(6, '0')}.tar.gz` // tijd tot op de seconde: i begint elke run weer bij 0, tgz = path.join(os.tmpdir(), naam);
+  const naam = `stem-origineel-${new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')}-${String(i).padStart(6, '0')}.tar.gz`; // tijd tot op de seconde: i begint elke run weer bij 0
+  const tgz = path.join(os.tmpdir(), naam);
   execFileSync('tar', ['-czf', tgz, '-C', dir, ...stuk.map(o => o.pad)]);
   const up = await fetch(rel.upload_url.replace(/\{.*\}$/, '') + '?name=' + encodeURIComponent(naam), { method: 'POST', headers: { ...GH, 'Content-Type': 'application/gzip' }, body: fs.readFileSync(tgz) });
   if (!up.ok) { samenvatting('- Back-up mislukt (' + up.status + ' ' + (await up.text()).slice(0, 200) + '), gestopt zonder iets te overschrijven.'); process.exit(1); }
