@@ -43,6 +43,8 @@ jobs:
         run: node tools/rekenmachinetest.js
       - name: Korte opgaven niet in toetsen
         run: node tools/korttoetstest.js
+      - name: Denkfout-vraag toont het goede antwoord
+        run: node tools/sabfeedbacktest.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Schoolpilot (server)
