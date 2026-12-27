@@ -16,7 +16,7 @@ if (fs.existsSync(root + '/platform/supabase/functions/_shared/meldwoorden.js'))
   const b64 = (js.match(new RegExp('"' + APP + '": "([^"]+)"')) || [])[1];
   ok(!!b64 && require('zlib').gunzipSync(Buffer.from(b64, 'base64')).toString('utf8') === lijstTekst, 'server en app hebben precies dezelfde woordenlijst voor ' + APP);
   const vakken = [...js.matchAll(/^"([a-z]+)": "/gm)].map(m => m[1]).sort().join(',');
-  ok(vakken === 'burgerschap,engels,geschiedenis,natuur,rekenen,taal,verkeer', 'de server heeft een lijst per vak (' + vakken + ')');
+  ok(vakken === 'burgerschap,digitaal,engels,geschiedenis,natuur,rekenen,taal,verkeer', 'de server heeft een lijst per vak (' + vakken + ')');
 }
 const verstuurd = [], events = []; let haalOk = true, gehaald = 0;
 const ctx = { console, S: null, demoModus: false, serverModus: () => true, localStorage: { setItem() {}, getItem() { return null } },
