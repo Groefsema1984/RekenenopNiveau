@@ -157,6 +157,11 @@ jobs:
           node platform/tests/agendatest.mjs
           node platform/tests/overhoringportaaltest.mjs
           node platform/tests/schoolportaaltest.mjs
+      - name: Overtikken bij een spelfout, hersteld-balkje en verbetervraag (Sander 27-12)
+        run: |
+          python3 -m http.server 8793 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8793 node tools/overtiktest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
