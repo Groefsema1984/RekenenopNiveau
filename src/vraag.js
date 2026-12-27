@@ -448,6 +448,7 @@ function modelHtml(it){
 function andersHtml(it){
   const ld=LD[it.ld]; if(!ld.anders) return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // de regel staat al boven de vraag: niet twee keer dezelfde tekst (melding Engels 27-12)
   const a=ld.anders(it.v); const o=typeof a==='string'?{tekst:a}:a;
+  if(o.tekst===ld.uitleg&&!o.svg&&!o.tabel) return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // anders = uitleg: zelfde regel als zonder anders (keuring 16 r2)
   return `<p>${o.tekst}</p>${o.svg?`<div class="figuur">${o.svg}</div>`:''}${o.tabel?`<div class="tabelwrap">${vtabelHtml(o.tabel.kop,o.tabel.rijen)}</div>`:''}${o.svg?'':modelHtml(it)}`;
 }
 // Zelfuitleg bij het uitgewerkte voorbeeld: "Een klasgenoot kwam op X. Wat ging er mis?"
