@@ -86,7 +86,7 @@ function maakItem(ldId,opt={}){
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = eenheidVan(ld,v);
   if(vorm==='mc'){
-    if(ld.opties){ it.opties=it.r.shuffle(ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||''}))) }
+    if(ld.opties){ const os=ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||''})); it.opties=ld.vasteVolgorde?os:it.r.shuffle(os) }   // vasteVolgorde: knop A hoort bij plaatje A (ronde 27-12)
     else {
       // geen negatieve afleider als het antwoord positief is en negatieve getallen niet bij het leerdoel horen (−10 minuten, −5,67 uur)
       const f=(ld.fouten(v)||[]).filter(x=>typeof x[0]==='number'&&isFinite(x[0])&&Math.abs(x[0]-it.antw)>1e-9&&!(x[0]<0&&it.antw>0&&!ld.negatief)&&!((ld.kansMax||ld.maxAntw)&&(x[0]<0||x[0]>(ld.kansMax||ld.maxAntw)(v))));
@@ -193,7 +193,9 @@ function keuzeOpdracht(q){
     .replace(/Reken uit en schrijf in wetenschappelijke notatie:/,'Reken uit in wetenschappelijke notatie:')
     .replace(/Vul in: /g,'Kies: ');
 }
-function invoerWaarde(w,it){ const ld=it&&LD[it.ld]; const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
+function invoerWaarde(w,it){ const ld=it&&LD[it.ld];
+  if(ld&&ld.datumMaand){ const d=String(w||'').trim().match(/^(\d{1,2})\s*[\/-]\s*(\d{1,2})$/); if(d) return +d[2]===ld.datumMaand(it.v)?+d[1]:-1 }   /* datum als 21/10 of 21-10 (ronde 27-12) */
+  const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }

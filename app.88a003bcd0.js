@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'b2bba3b906';
+const BOUW = '88a003bcd0';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -524,6 +524,7 @@ function parseGetal(s){
   s=String(s).trim().replace(/[−–](?=\s*\d)/g,'-');
   // schrijfwijzen die kinderen ook gebruiken (keuring 25-12): ½-teken, "1 en 1/2", "€ 35,-", 58°, 22 °C, 50 m2
   s=s.replace(/(\d)\s*([½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g,'$1 $2').replace(/[½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g,c=>({'½':'1/2','¼':'1/4','¾':'3/4','⅓':'1/3','⅔':'2/3','⅕':'1/5','⅖':'2/5','⅗':'3/5','⅘':'4/5','⅙':'1/6','⅚':'5/6','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8'})[c]);
+  { const h=s.match(/^(-?)(\d+)\s+en\s+(een\s+half|een\s+kwart|drie\s*kwart)\b\s*[a-zA-Z]*$/i); if(h) return (h[1]?-1:1)*(Number(h[2])+(/half/i.test(h[3])?.5:/drie/i.test(h[3])?.75:.25)) }   // 4 en een half uur (ronde 27-12)
   s=s.replace(/^(-?\d+)\s+en\s+(\d+\s*\/\s*\d+)/,'$1 $2').replace(/,\s*[-–—]{1,2}$/,'').replace(/\s*°\s*C?$/i,'').replace(/(\d)\s*((?:[kdcm]?m|m))\s*[23²³]$/,'$1 $2').replace(/^(-?\d+)\s+op\s+(\d+)$/,'$1/$2').trim();   // 50 m2 = 50; '1 op 3' = 1/3; '12 of 3' blijft geen getal
   const gem=s.replace(/[€%]/g,'').trim().match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)\s*[a-zA-Z]*$/); // gemengd getal: 1 1/6
   if(gem) return (gem[1]?-1:1)*(Number(gem[2])+Number(gem[3])/Number(gem[4]));
@@ -1100,7 +1101,7 @@ function maakItem(ldId,opt={}){
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = eenheidVan(ld,v);
   if(vorm==='mc'){
-    if(ld.opties){ it.opties=it.r.shuffle(ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||''}))) }
+    if(ld.opties){ const os=ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||''})); it.opties=ld.vasteVolgorde?os:it.r.shuffle(os) }   // vasteVolgorde: knop A hoort bij plaatje A (ronde 27-12)
     else {
       // geen negatieve afleider als het antwoord positief is en negatieve getallen niet bij het leerdoel horen (−10 minuten, −5,67 uur)
       const f=(ld.fouten(v)||[]).filter(x=>typeof x[0]==='number'&&isFinite(x[0])&&Math.abs(x[0]-it.antw)>1e-9&&!(x[0]<0&&it.antw>0&&!ld.negatief)&&!((ld.kansMax||ld.maxAntw)&&(x[0]<0||x[0]>(ld.kansMax||ld.maxAntw)(v))));
@@ -1207,7 +1208,9 @@ function keuzeOpdracht(q){
     .replace(/Reken uit en schrijf in wetenschappelijke notatie:/,'Reken uit in wetenschappelijke notatie:')
     .replace(/Vul in: /g,'Kies: ');
 }
-function invoerWaarde(w,it){ const ld=it&&LD[it.ld]; const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
+function invoerWaarde(w,it){ const ld=it&&LD[it.ld];
+  if(ld&&ld.datumMaand){ const d=String(w||'').trim().match(/^(\d{1,2})\s*[\/-]\s*(\d{1,2})$/); if(d) return +d[2]===ld.datumMaand(it.v)?+d[1]:-1 }   /* datum als 21/10 of 21-10 (ronde 27-12) */
+  const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
@@ -2831,7 +2834,7 @@ L({id:'M02.hokjes',niv:2,dom:'M',sub:'oppervlak',naam:'Oppervlakte: hokjes telle
   fouten:v=>zonderGelijk(v.b*v.h,[[2*v.b+2*v.h-4,'Je telde alleen de hokjes aan de rand. De hokjes in het midden tellen ook.'],[v.b+v.h,'Je telde één rij en één kolom. Tel alle rijen.'],[v.b*(v.h-1),'Je bent een rij vergeten.']]),
   anders:v=>`Tel de bovenste rij: ${v.b}. Hoeveel rijen zijn er? Tel dan steeds ${v.b} erbij.`
 });
-L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week',
+L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week',datumMaand:v=>MAANDEN.indexOf(v.m)+1,
   uitleg:'Een week heeft 7 dagen. Over een week is de datum 7 hoger. Over twee weken 14 hoger.',
   /* hooguit 30: elke maand behalve februari heeft 30 dagen (31 juni bestaat niet) */
   gen(r){ const w=r.pick([1,1,2]); return {w,d:r.int(1,30-7*w),m:r.pick(MAANDEN.filter((x,i)=>i!==1)),k:kind(r),f:r.pick(['een feestje','zwemles','een schoolreisje','de tandarts'])} },
@@ -3632,7 +3635,7 @@ L({id:'V00.eerlijk',niv:1,begin:true,dom:'V',sub:'vtabel',naam:'Eerlijk delen me
   fouten:v=>[[v.n,'Dat zijn ze allemaal. Ze moeten ze samen delen.'],[v.n/2+1,'Dan krijgt de ander er minder. Eerlijk is evenveel.'],[Math.max(1,v.n/2-1),'Dan blijven er nog over. Geef ze allemaal weg.']].filter(x=>x[0]!==v.n/2),
   anders:v=>`Pak ${v.n} blokjes. Leg ze om de beurt neer: één links, één rechts. Hoeveel liggen er links?`
 });
-L({id:'M00.hoogst',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Welke toren is het hoogst of het laagst?',
+L({id:'M00.hoogst',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Welke toren is het hoogst of het laagst?',vasteVolgorde:true,
   uitleg:'Zet de torens in gedachten naast elkaar. De hoogste komt het verst omhoog. De laagste is het kleinst.',
   gen(r){ const hs=r.shuffle([2,3,4,5,6,7,8]).slice(0,3); return {hs,w:r.ja()?'hoogst':'laagst'} },
   vraag:v=>`Welke toren is het ${v.w}?`,
