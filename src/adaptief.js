@@ -164,7 +164,7 @@ function verwerk(it,res){
   onderhoudBij(it,res,x);
   x.l=nu; x.u=nu; S.ld[it.ld]=x;
   // 3. foutenbank
-  if(it.trede===3||it.bron==='spiegel') foutenbank(it,res.metHint&&res.goed?Object.assign({},res,{goed:false,zeker:res.zeker1}):res);
+  if(it.trede===3||it.bron==='spiegel') foutenbank(it,res.metHint&&res.goed&&!res.woordvorm?Object.assign({},res,{goed:false,zeker:res.zeker1}):res);
   // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
