@@ -114,7 +114,7 @@ L({id:'M02.hokjes',niv:2,dom:'M',sub:'oppervlak',naam:'Oppervlakte: hokjes telle
   fouten:v=>zonderGelijk(v.b*v.h,[[2*v.b+2*v.h-4,'Je telde alleen de hokjes aan de rand. De hokjes in het midden tellen ook.'],[v.b+v.h,'Je telde één rij en één kolom. Tel alle rijen.'],[v.b*(v.h-1),'Je bent een rij vergeten.']]),
   anders:v=>`Tel de bovenste rij: ${v.b}. Hoeveel rijen zijn er? Tel dan steeds ${v.b} erbij.`
 });
-L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week',
+L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week',datumMaand:v=>MAANDEN.indexOf(v.m)+1,
   uitleg:'Een week heeft 7 dagen. Over een week is de datum 7 hoger. Over twee weken 14 hoger.',
   /* hooguit 30: elke maand behalve februari heeft 30 dagen (31 juni bestaat niet) */
   gen(r){ const w=r.pick([1,1,2]); return {w,d:r.int(1,30-7*w),m:r.pick(MAANDEN.filter((x,i)=>i!==1)),k:kind(r),f:r.pick(['een feestje','zwemles','een schoolreisje','de tandarts'])} },

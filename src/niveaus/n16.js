@@ -73,7 +73,7 @@ L({id:'V00.eerlijk',niv:1,begin:true,dom:'V',sub:'vtabel',naam:'Eerlijk delen me
   fouten:v=>[[v.n,'Dat zijn ze allemaal. Ze moeten ze samen delen.'],[v.n/2+1,'Dan krijgt de ander er minder. Eerlijk is evenveel.'],[Math.max(1,v.n/2-1),'Dan blijven er nog over. Geef ze allemaal weg.']].filter(x=>x[0]!==v.n/2),
   anders:v=>`Pak ${v.n} blokjes. Leg ze om de beurt neer: één links, één rechts. Hoeveel liggen er links?`
 });
-L({id:'M00.hoogst',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Welke toren is het hoogst of het laagst?',
+L({id:'M00.hoogst',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Welke toren is het hoogst of het laagst?',vasteVolgorde:true,
   uitleg:'Zet de torens in gedachten naast elkaar. De hoogste komt het verst omhoog. De laagste is het kleinst.',
   gen(r){ const hs=r.shuffle([2,3,4,5,6,7,8]).slice(0,3); return {hs,w:r.ja()?'hoogst':'laagst'} },
   vraag:v=>`Welke toren is het ${v.w}?`,
