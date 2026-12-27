@@ -482,6 +482,8 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 .bronkop span{font-weight:400;opacity:.75;font-size:.9em}
 .bron p{margin:10px 14px}
 .brontab{width:100%;border-collapse:collapse}
+.schuifrand{position:relative;max-width:100%}.schuifvak{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.schuifrand.meer::after{content:'›';position:absolute;top:0;right:0;bottom:0;width:28px;display:flex;align-items:center;justify-content:flex-end;padding-right:4px;font:900 22px/1 system-ui;color:var(--acc,#555);background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.95) 60%);pointer-events:none;border-radius:0 8px 8px 0}
 .brontab th,.brontab td{padding:8px 14px;text-align:left;border-bottom:1px solid #eee}
 .brontab th{font-size:.85em;color:#666;font-weight:600;background:#faf9f7}
 .bronvoet{font-size:.88em;color:#555}
@@ -541,7 +543,7 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 /* schema bij verhaalsommen */
 .schema{border:2px solid var(--knop);border-radius:12px;padding:12px 14px;margin:0 0 14px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
 .schema .vtab input{width:84px}
-@media (max-width:520px){ .vtab{font-size:16px} .vtab th,.vtab td{padding:6px 6px;min-width:0} .vtab input,.schema .vtab input{width:58px;padding:6px 4px;font-size:16px} .schema{padding:10px 8px} }   /* telefoon: tabel blijft in de kaart (ronde 27-12) */.schema td.zoek{font:900 20px var(--kop);color:var(--knop)}
+@media (max-width:520px){ .vtab{font-size:14px} .vtab th,.vtab td{padding:4px 3px;min-width:0} .vtab th{font-size:12px;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:manual} .brontab th,.brontab td{padding:6px 8px} .vtab input,.schema .vtab input{width:62px;padding:6px 3px;font-size:16px} .schema{padding:8px 6px} }   /* telefoon: tabel blijft in de kaart (ronde 27-12) */.schema td.zoek{font:900 20px var(--kop);color:var(--knop)}
 .schvak.goed{border-color:var(--goed);background:color-mix(in srgb,var(--goed) 12%,transparent)}.schvak.fout{border-color:var(--fout);background:color-mix(in srgb,var(--fout) 10%,transparent)}
 .pols{animation:pols .5s ease 2}@keyframes pols{50%{transform:scale(1.08);box-shadow:0 0 0 4px var(--acc)}}
 /* ===== vormgeving per fase van de leerlijn: jonger = groter, rustiger en visueler ===== */
@@ -1129,7 +1131,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Rekenen oefenen op het eigen niveau, van groep 3 tot en met 6 vwo</h1><p>Rekenen op Niveau laat uw kind rekenen op het eigen niveau. Dat begint met tellen tot 20 in groep 3 en loopt door tot procenten en Pythagoras op de middelbare school. Elk nieuw onderdeel begint met een voorbeeld dat helemaal is uitgerekend. Daarna vult uw kind zelf een stap in, en pas dan rekent het de som helemaal zelf.</p><h2>Wat oefent uw kind?</h2><ul><li><b>Getallen</b>: tellen, splitsen, optellen en aftrekken, de tafels, delen en kommagetallen.</li><li><b>Verhoudingen</b>: breuken, procenten en verhoudingstabellen.</li><li><b>Meten en meetkunde</b>: klokkijken, geld, lengte, oppervlakte en inhoud.</li><li><b>Verbanden</b>: tabellen, grafieken en formules.</li></ul><h2>Zo werkt het</h2><p>Bij elke fout krijgt uw kind uitleg. Wat het al kan, komt na een paar dagen en weken nog eens terug, zodat uw kind het onthoudt. De vragen wisselen van vorm: tikken op de getallenlijn, koppelen, invullen en kiezen. Er komen nooit drie keuzevragen achter elkaar. Ook voor de doorstroomtoets in groep 8 en de referentieniveaus 2F en 3F kan uw kind gericht oefenen.</p><p><a href="https://rekenenopniveau.nl/uitleg/">Zo werkt Rekenen op Niveau</a> · <a href="https://rekenenopniveau.nl/tafels-oefenen/">Tafels oefenen</a> · <a href="https://rekenenopniveau.nl/breuken-oefenen/">Breuken oefenen</a> · <a href="https://rekenenopniveau.nl/doorstroomtoets-rekenen-oefenen/">Doorstroomtoets rekenen oefenen</a> · <a href="https://rekenenopniveau.nl/rekenen-oefenen-thuis/">Rekenen oefenen thuis</a></p><p>Voorbeeldsommen per groep: <a href="https://op-niveau.nl/rekenen/groep-3/">groep 3</a>, <a href="https://op-niveau.nl/rekenen/groep-4/">groep 4</a>, <a href="https://op-niveau.nl/rekenen/groep-5/">groep 5</a>, <a href="https://op-niveau.nl/rekenen/groep-6/">groep 6</a>, <a href="https://op-niveau.nl/rekenen/groep-7/">groep 7</a>, <a href="https://op-niveau.nl/rekenen/groep-8/">groep 8</a>, <a href="https://op-niveau.nl/rekenen/brugklas/">brugklas</a>.</p><p>Rekenen op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>: oefenen op het eigen niveau, met tien vakken in één account. Probeer het zonder account in de <a href="https://op-niveau.nl/demo/">demo</a>. Gemaakt door een docent en vader. Uw kind blijft anoniem: er wordt geen naam gevraagd.</p></section><!--/vindtekst--></div>
-<script src="app.ee61651c1b.js"></script>
+<script src="app.edb51c195d.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

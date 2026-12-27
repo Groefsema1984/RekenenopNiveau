@@ -330,8 +330,10 @@ function quizHtml(){
 function naRender(){
   if(Q&&!Q.t0) Q.t0=Date.now();
   try{ woordenMarkeren($('#qbody')) }catch(e){}
+  try{ schuifTabellen($('#qbody')) }catch(e){}
   schatNaRender();
   try{ schemaNaRender() }catch(e){ console.warn(e) }
+  try{ schuifTabellen($('#qbody')) }catch(e){}
   const a=$('#antw'); if(a&&!('ontouchstart' in window)) a.focus();
   $$('#qbody input').forEach(x=>x.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); enterGedrukt() } }));
   if(Q.it.vorm==='v3') $('#kCheck').textContent='Verder';

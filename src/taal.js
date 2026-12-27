@@ -61,6 +61,19 @@ const WOORDEN = {
   'klassenmidden':'Het getal precies in het midden van een klasse, bijvoorbeeld 15 bij 10 – < 20.'
 };
 const WOORD_RE = new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
+/* brede tabel op een smal scherm: in een schuifvak, met een rand rechts zolang er meer staat (keuring 27-12) */
+function schuifTabellen(root){
+  if(!root) return;
+  root.querySelectorAll(['.vtab','.brontab'].join()).forEach(t=>{
+    if(t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('schuifvak')) return;
+    const rand=document.createElement('div'); rand.className='schuifrand';
+    const vak=document.createElement('div'); vak.className='schuifvak';
+    t.parentNode.insertBefore(rand,t); rand.appendChild(vak); vak.appendChild(t);
+    const kijk=()=>{ rand.classList.toggle('meer', vak.scrollWidth-vak.clientWidth-vak.scrollLeft>2) };
+    vak.addEventListener('scroll',kijk,{passive:true}); window.addEventListener('resize',kijk);
+    kijk(); requestAnimationFrame(kijk);
+  });
+}
 function woordenMarkeren(root){
   if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('button,abbr,.term,svg,input,select,textarea,script')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
   const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
