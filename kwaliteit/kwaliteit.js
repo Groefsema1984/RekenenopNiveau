@@ -4,8 +4,9 @@
 // Anoniem door ontwerp: een leerling is een nummer in de groep; het bestuur ziet alleen totalen per school.
 'use strict';
 const KW = { data: null, tab: 'overzicht', groep: null, leerling: null, domein: 'alle', code: '' };
-// het scholenplatform van Op Niveau (Supabase in de EU, functie `school`); ?server=… alleen voor de tests
-const SERVER = new URLSearchParams(location.search).get('server') || 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/school?app=rekenen';
+// het scholenplatform van Op Niveau (Supabase in de EU, functie `school`). ?server=… werkt alleen op deze computer
+// (localhost, voor tests): anders kan een gemaakte link de kwaliteitscode van een school naar een vreemde server sturen.
+const SERVER = (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && new URLSearchParams(location.search).get('server')) || 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/school?app=rekenen';
 const CODE_KEY = 'opn-kwaliteitscode';
 const DOMS = [{ id: 'G', naam: 'Getallen' }, { id: 'V', naam: 'Verhoudingen' }, { id: 'M', naam: 'Meten en meetkunde' }, { id: 'B', naam: 'Verbanden' }];
 const MAANDNAAM = { sep: 'september', okt: 'oktober', nov: 'november', dec: 'december', jan: 'januari', feb: 'februari', mrt: 'maart', apr: 'april', mei: 'mei', jun: 'juni', jul: 'juli' };
