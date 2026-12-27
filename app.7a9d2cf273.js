@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'ed8d73f771';
+const BOUW = '7a9d2cf273';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -9630,7 +9630,7 @@ function bordOpgave(ldId,i){
   const el=document.createElement('div'); el.id='bord'; el.className='bord';
   el.innerHTML=`<div class="wrap"><span class="eyebrow">${esc(naam||'Uitlegopgave')} · Niveau ${ld.niv} · ${esc(ld.naam)}</span>
     <div class="vraag" style="margin-top:12px">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-    ${it.vorm==='mc'?`<ol type="${keuzeLabels(it.vraag,it.opties)[0]==='1'?'1':'A'}" class="vraag" style="font-size:clamp(18px,2vw,26px)">${it.opties.map(o=>`<li>${o.t}</li>`).join('')}</ol>`:''}
+    ${it.vorm==='mc'?`<ol type="${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[0]==='1'?'1':'A'}" class="vraag" style="font-size:clamp(18px,2vw,26px)">${it.opties.map(o=>`<li>${o.t}</li>`).join('')}</ol>`:''}
     <div id="bordUit" hidden style="margin-top:18px"><div class="fb goed"><b>Antwoord: ${juist||'zie de uitwerking'}</b></div>${uitwerkingHtml(it)}${contrastHtml(it)}</div>
     <div class="bordvoet"><button class="knop" onclick="const u=$('#bordUit');u.hidden=!u.hidden;this.textContent=u.hidden?'Toon de uitwerking':'Verberg de uitwerking'">Toon de uitwerking</button><button class="knop zacht" onclick="bordOpgave('${ldId}',${i})">Andere getallen</button><button class="knop zacht" onclick="$('#bord').remove()">Sluiten</button></div></div>`;
   document.body.appendChild(el); try{ toegankelijk(el) }catch(e){}
@@ -10018,12 +10018,12 @@ function wbGroepDoelen(lijst,max){ const tel={};
   if(top.length<max){ const n=Math.round(lijst.reduce((s,x)=>s+(x.niv||0),0)/Math.max(1,lijst.filter(x=>x.niv).length))||1; ldsVan(n).filter(wbBruikbaar).forEach(l=>{ if(top.length<max&&!top.some(t=>t.id===l.id)) top.push({id:l.id,soort:'niveau',niv:n}) }) }
   return top }
 function wbItem(id){ const ld=LD[id]; const it=maakItem(id,{trede:3,vorm:ld.opties?'mc':'open',bron:'werkblad'});
-  const juist=it.vorm==='mc'?(()=>{ const i=it.opties.findIndex(o=>o.goed); return keuzeLabels(it.vraag,it.opties)[i]+' ('+String(it.opties[i].t).replace(/<[^>]+>/g,'')+')' })():antwTekst(ld,it.v);
+  const juist=it.vorm==='mc'?(()=>{ const i=it.opties.findIndex(o=>o.goed); return keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[i]+' ('+String(it.opties[i].t).replace(/<[^>]+>/g,'')+')' })():antwTekst(ld,it.v);
   return Object.assign(it,{juist:String(juist).replace(/<[^>]+>/g,'')}) }
 const wbSchoon = h => String(h||'').replace(/\son\w+="[^"]*"/g,'').replace(/<(input|button|select|textarea)\b[^>]*>/g,'_____');
 function wbOpgaveHtml(it,nr){ const e=it.eenheid;
   return `<div class="wb-opg"><span class="wb-nr">${nr}</span><div><div class="wb-vraag">${wbSchoon(it.vraag)}</div>${it.fig?`<div class="figuur wb-fig">${wbSchoon(it.fig)}</div>`:''}
-   ${it.vorm==='mc'?`<ol type="${keuzeLabels(it.vraag,it.opties)[0]==='1'?'1':'A'}" class="wb-mc">${it.opties.map(o=>`<li><span class="wb-hokje"></span>${wbSchoon(o.t)}</li>`).join('')}</ol>`:`<div class="wb-lijn">Antwoord: ${e==='€'?'€ ':''}<span></span>${e&&e!=='€'?' '+esc(e):''}</div>`}</div></div>` }
+   ${it.vorm==='mc'?`<ol type="${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[0]==='1'?'1':'A'}" class="wb-mc">${it.opties.map(o=>`<li><span class="wb-hokje"></span>${wbSchoon(o.t)}</li>`).join('')}</ol>`:`<div class="wb-lijn">Antwoord: ${e==='€'?'€ ':''}<span></span>${e&&e!=='€'?' '+esc(e):''}</div>`}</div></div>` }
 function wbVoorbeeldHtml(it){ let u=''; try{ u=uitwerkingHtml(it) }catch(e){ u='' } if(!u) return '';
   return `<div class="wb-vb"><span class="eyebrow">Voorbeeld</span><div class="wb-vraag">${wbSchoon(it.vraag)}</div>${it.fig?`<div class="figuur wb-fig">${wbSchoon(it.fig)}</div>`:''}${wbSchoon(u)}<p class="klein" style="margin:4px 0 0"><b>Antwoord: ${esc(it.juist)}</b></p></div>` }
 // één werkblad (A4): kop, per leerdoel een voorbeeld en opgaven; geeft ook de antwoorden terug
