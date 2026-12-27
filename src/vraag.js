@@ -87,7 +87,7 @@ function maakItem(ldId,opt={}){
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = eenheidVan(ld,v);
   if(vorm==='mc'){
-    if(ld.opties){ it.opties=it.r.shuffle(ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||''}))) }
+    if(ld.opties){ const os=ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||''})); it.opties=ld.vasteVolgorde?os:it.r.shuffle(os) }   // vasteVolgorde: knop A hoort bij plaatje A (ronde 27-12)
     else {
       // geen negatieve afleider als het antwoord positief is en negatieve getallen niet bij het leerdoel horen (−10 minuten, −5,67 uur)
       const f=(ld.fouten(v)||[]).filter(x=>typeof x[0]==='number'&&isFinite(x[0])&&Math.abs(x[0]-it.antw)>1e-9&&!(x[0]<0&&it.antw>0&&!ld.negatief)&&!((ld.kansMax||ld.maxAntw)&&(x[0]<0||x[0]>(ld.kansMax||ld.maxAntw)(v))));
@@ -194,7 +194,9 @@ function keuzeOpdracht(q){
     .replace(/Reken uit en schrijf in wetenschappelijke notatie:/,'Reken uit in wetenschappelijke notatie:')
     .replace(/Vul in: /g,'Kies: ');
 }
-function invoerWaarde(w,it){ const ld=it&&LD[it.ld]; const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
+function invoerWaarde(w,it){ const ld=it&&LD[it.ld];
+  if(ld&&ld.datumMaand){ const d=String(w||'').trim().match(/^(\d{1,2})\s*[\/-]\s*(\d{1,2})$/); if(d) return +d[2]===ld.datumMaand(it.v)?+d[1]:-1 }   /* datum als 21/10 of 21-10 (ronde 27-12) */
+  const m=ld&&ld.schaalIn&&String(w||'').trim().match(/^1\s*(?::|op)\s*(.+)$/i); return parseGetal(m?m[1]:w) }
 function tekenTik(id,t){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!i.value.includes(t)) i.value+=t; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function spatieTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; if(!/ $/.test(i.value)&&i.value.trim()!=='') i.value=i.value.trim()+' '; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
 function minTik(id){ const i=document.getElementById(id); if(!i||(typeof Q!=='undefined'&&Q.klaar)) return; i.value=/^[−-]/.test(i.value)?i.value.replace(/^[−-]\s*/,''):'−'+i.value; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus() }
@@ -354,8 +356,8 @@ function nakijk(){
       const x=(v=>isNaN(v)&&getalUitWoord($('#antw').value)!=null&&!GETAL_IN_LETTERS.test(String(it.vraag||''))?getalUitWoord($('#antw').value):v)(invoerWaarde($('#antw').value,it)) /* vijf = 5 */; const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&zelfde(rondaf(x,dp),it.sab.juist,1e-6)); // exact antwoord telt ook als de afronding klopt
       gegeven='stap '+(Q.sabStap+1)+': '+$('#antw').value; goed=stapGoed&&valGoed;
       $$('.sabstap').forEach((b,i)=>{ if(i===it.sab.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
-      if(!stapGoed) fb=`De denkfout zit in stap ${it.sab.fout+1}. ${it.sab.uitleg}`;
-      else if(!valGoed) fb=`Goed gezien: stap ${it.sab.fout+1} is fout. ${it.sab.uitleg} Maar je verbetering klopt nog niet.`;
+      if(!stapGoed) fb=`De denkfout zit in stap ${it.sab.fout+1}. ${it.sab.uitleg} Het goede antwoord is <b>${nl(it.sab.juist)}</b>.`;
+      else if(!valGoed) fb=`Goed gezien: stap ${it.sab.fout+1} is fout. ${it.sab.uitleg} Maar je verbetering klopt nog niet. Het goede antwoord is <b>${nl(it.sab.juist)}</b>.`;   /* keuring 16, 25-12 */
       else fb=it.sab.uitleg;
       break; }
     case 'tabel': {
