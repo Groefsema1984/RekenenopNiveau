@@ -727,3 +727,8 @@ body.filmopen{overflow:hidden}
 .filmtegel{cursor:default}
 .filmtegel .filmvideo{border-radius:0}
 .filmtegel span{padding:8px 10px}
+
+/* niveautoets bovenaan bij Jouw groei (27-12) */
+.groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
+.groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
+.groeitoets p{margin:0 0 8px}
