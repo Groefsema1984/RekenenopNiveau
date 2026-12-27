@@ -33,8 +33,6 @@ jobs:
         run: node tools/motortest.js
       - name: Bijna goed bij een andere woordvorm
         run: node tools/woordvormtest.js
-      - name: Dashboard niveautoets
-        run: node tools/dashboardtoetstest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
@@ -112,6 +110,8 @@ jobs:
           node tools/terugtest.js
           node tools/winkelapptest.js
           node tools/schiltest.js
+      - name: Dashboard niveautoets
+        run: node tools/dashboardtoetstest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
