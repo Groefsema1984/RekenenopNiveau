@@ -67,6 +67,7 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
+          node tools/instapplektest.js
           node tools/apptest.js
           node tools/voorleestest.js
           node tools/afwisseltest.js
