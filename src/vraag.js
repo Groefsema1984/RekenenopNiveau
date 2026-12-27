@@ -446,7 +446,7 @@ function modelHtml(it){
   return `<div class="model"><span class="eyebrow">Model: dubbele getallenlijn</span><div class="figuur">${FIG.dubbel(t.kop,kol)}</div><p class="klein zacht">Boven en onder horen bij elkaar. Wat je boven doet (× of :), doe je ook onder.</p></div>`;
 }
 function andersHtml(it){
-  const ld=LD[it.ld]; if(!ld.anders) return `<p>${ld.uitleg}</p>`;
+  const ld=LD[it.ld]; if(!ld.anders) return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // de regel staat al boven de vraag: niet twee keer dezelfde tekst (melding Engels 27-12)
   const a=ld.anders(it.v); const o=typeof a==='string'?{tekst:a}:a;
   return `<p>${o.tekst}</p>${o.svg?`<div class="figuur">${o.svg}</div>`:''}${o.tabel?`<div class="tabelwrap">${vtabelHtml(o.tabel.kop,o.tabel.rijen)}</div>`:''}${o.svg?'':modelHtml(it)}`;
 }

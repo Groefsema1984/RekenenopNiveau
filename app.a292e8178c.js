@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '6bc471e74b';
+const BOUW = 'a292e8178c';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1471,7 +1471,7 @@ function modelHtml(it){
   return `<div class="model"><span class="eyebrow">Model: dubbele getallenlijn</span><div class="figuur">${FIG.dubbel(t.kop,kol)}</div><p class="klein zacht">Boven en onder horen bij elkaar. Wat je boven doet (× of :), doe je ook onder.</p></div>`;
 }
 function andersHtml(it){
-  const ld=LD[it.ld]; if(!ld.anders) return `<p>${ld.uitleg}</p>`;
+  const ld=LD[it.ld]; if(!ld.anders) return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // de regel staat al boven de vraag: niet twee keer dezelfde tekst (melding Engels 27-12)
   const a=ld.anders(it.v); const o=typeof a==='string'?{tekst:a}:a;
   return `<p>${o.tekst}</p>${o.svg?`<div class="figuur">${o.svg}</div>`:''}${o.tabel?`<div class="tabelwrap">${vtabelHtml(o.tabel.kop,o.tabel.rijen)}</div>`:''}${o.svg?'':modelHtml(it)}`;
 }
@@ -7378,7 +7378,7 @@ function indienen(zeker){
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
-  if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
+  if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
   if(it.vorm==='sab'&&res.goed) S.sabGoed=(S.sabGoed||0)+1;
   try{ if(!Q.hint) itemEvent(it,res) }catch(e){}   // na een hint geen tweede event: de eerste poging ging al als item mee (toonHint)
@@ -7408,9 +7408,12 @@ function voorbeeldVerder(){
 // poging. Stap 2 (weer fout): de gewone feedback met model en uitwerking. Goed na een hint telt als invulsom en de
 // opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
 function hintMogelijk(it){ const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+// Bijna goed: het goede woord in een andere vorm (fouten-regel met tag 'woordvorm', bijv. Engels winning/win). Nog één poging,
+// zonder 'bekende denkfout' en niet als zekere fout (melding Engels 27-12).
+function bijnaVorm(it,res){ return !!(res&&res.mis==='woordvorm'&&res.fb&&SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.bron!=='spiegel') }
 function hintTekst(it,res){
   const ld=LD[it.ld];
-  if(res.fb&&res.mis&&res.mis!=='eenheid') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
+  if(res.fb&&res.mis&&res.mis!=='eenheid'&&res.mis!=='woordvorm') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
   if(res.fb) return `<p>${res.fb}</p>`;
   let st=[]; try{ st=ld.stappen(it.v) }catch(e){}
   const eerste=st.find(x=>x&&x[0]); if(!eerste) return '';
@@ -7433,7 +7436,7 @@ function toonFeedback(it,res){
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${it.vorm!=='sab'&&it.vorm!=='faded1'?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${zf}${ordegrootteTip(it,res)}${herhaalInfo(it,res)}</div>
-      <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>${typeof filmNaFout==='function'?filmNaFout(it):''}`;
+      ${andersHtml(it)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
     let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !!sp && !(sp.vorm==='mc'&&tweeKeerMc());
