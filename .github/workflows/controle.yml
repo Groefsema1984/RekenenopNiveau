@@ -69,6 +69,7 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
+          node tools/instapplektest.js
           node tools/apptest.js
           node tools/voorleestest.js
           node tools/afwisseltest.js
@@ -115,6 +116,8 @@ jobs:
           sleep 1
           POORT=8797 node tools/slimbloktest.js
           node tools/koppelkoptest.js
+          # opdracht past bij de vorm (keuring 16, 25-12); lat = bekende gevallen die de vakthread herschrijft, alleen omlaag
+          POORT=8797 node tools/opdrachtvormcheck.js --max 6
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs
