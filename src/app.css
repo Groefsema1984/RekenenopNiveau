@@ -225,7 +225,7 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 /* schema bij verhaalsommen */
 .schema{border:2px solid var(--knop);border-radius:12px;padding:12px 14px;margin:0 0 14px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
 .schema .vtab input{width:84px}
-@media (max-width:520px){ .vtab{font-size:16px} .vtab th,.vtab td{padding:6px 6px;min-width:0} .vtab input,.schema .vtab input{width:58px;padding:6px 4px;font-size:16px} .schema{padding:10px 8px} }   /* telefoon: tabel blijft in de kaart (ronde 27-12) */.schema td.zoek{font:900 20px var(--kop);color:var(--knop)}
+@media (max-width:520px){ .vtab{font-size:14px;display:block;max-width:100%;overflow-x:auto} .vtab th,.vtab td{padding:4px 3px;min-width:0} .vtab th{font-size:12px;white-space:normal;word-break:break-word} .vtab input,.schema .vtab input{width:62px;padding:6px 3px;font-size:16px} .schema{padding:8px 6px} }   /* telefoon: tabel blijft in de kaart (ronde 27-12) */.schema td.zoek{font:900 20px var(--kop);color:var(--knop)}
 .schvak.goed{border-color:var(--goed);background:color-mix(in srgb,var(--goed) 12%,transparent)}.schvak.fout{border-color:var(--fout);background:color-mix(in srgb,var(--fout) 10%,transparent)}
 .pols{animation:pols .5s ease 2}@keyframes pols{50%{transform:scale(1.08);box-shadow:0 0 0 4px var(--acc)}}
 /* ===== vormgeving per fase van de leerlijn: jonger = groter, rustiger en visueler ===== */
