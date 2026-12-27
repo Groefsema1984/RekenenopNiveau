@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'a292e8178c';
+const BOUW = 'c9b697fa72';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1656,7 +1656,7 @@ function verwerk(it,res){
   onderhoudBij(it,res,x);
   x.l=nu; x.u=nu; S.ld[it.ld]=x;
   // 3. foutenbank
-  if(it.trede===3||it.bron==='spiegel') foutenbank(it,res.metHint&&res.goed?Object.assign({},res,{goed:false,zeker:res.zeker1}):res);
+  if(it.trede===3||it.bron==='spiegel') foutenbank(it,res.metHint&&res.goed&&!res.woordvorm?Object.assign({},res,{goed:false,zeker:res.zeker1}):res);
   // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
@@ -7376,7 +7376,7 @@ function indienen(zeker){
     if(a&&!a.disabled&&w!==''&&isNaN(invoerWaarde(w,it))&&!(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null)&&['open','faded2','sab'].includes(it.vorm)){ melding(onleesbaarTekst(w,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.',6000); a.focus(); return } }
   { const a=$('#antw'), vm=a&&!a.disabled?vormMelding(a.value,it):''; if(vm){ melding(vm,6000); a.focus(); return } }   // vraag om één vorm: eerst de goede vorm laten typen
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
-  if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
+  if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker; if(Q.hint.vorm) res.woordvorm=true }   // woordvorm: betekenis was al goed
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
   if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
@@ -7421,16 +7421,16 @@ function hintTekst(it,res){
 }
 function toonHint(it,res){
   try{ itemEvent(it,res) }catch(e){}
-  Q.hint={zeker:res.zeker,gegeven:res.gegeven}; Q.klaar=false;
+  Q.hint={zeker:res.zeker,gegeven:res.gegeven,vorm:res.mis==='woordvorm'}; Q.klaar=false;
   const h=hintTekst(it,res)||'<p>Lees de vraag nog eens rustig. Welke getallen heb je nodig, en welke bewerking?</p>';
-  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Probeer het nog één keer.</b>${h}</div>`;
+  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>${Q.hint.vorm?'Bijna! Probeer het nog één keer.':'Nog niet goed. Probeer het nog één keer.'}</b>${h}</div>`;
   const a=$('#antw'); if(a){ a.value=''; a.focus() }
   try{ woordenMarkeren($('#qfb')) }catch(e){}
 }
 function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
-    const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
+    const extra = res.woordvorm&&res.goed?'Goed! Nu klopt de vorm ook.':res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
     fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&['sab','kleur','kies2','nietbij','vergelijk'].includes(it.vorm)?`<p>${res.fb}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
