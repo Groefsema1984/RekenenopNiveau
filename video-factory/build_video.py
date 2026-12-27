@@ -299,7 +299,10 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
         cmd.append(f'--concurrency={concurrency}')
     if os.environ.get('REMOTION_BROWSER_EXECUTABLE'):
         cmd.append(f'--browser-executable={os.environ["REMOTION_BROWSER_EXECUTABLE"]}')
-    r = subprocess.run(cmd, cwd=REM, capture_output=True, text=True)
+    if os.environ.get('VF_HERGEBRUIK_MP4') and mp4.exists():
+        r = subprocess.CompletedProcess(cmd, 0, '', '')   # alleen ondertitels opnieuw maken bij een bestaande film
+    else:
+        r = subprocess.run(cmd, cwd=REM, capture_output=True, text=True)
     if r.returncode != 0 or not mp4.exists():
         (PREVIEW / f'{slug}-render.log').write_text(r.stdout + r.stderr, 'utf-8')
         raise Fout(f'render mislukt, zie preview/{slug}-render.log')
@@ -309,6 +312,9 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
     for t0, t1, z in vtt:
         regels += [f'{tijd(t0)} --> {tijd(t1)}', z, '']
     (PREVIEW / f'{slug}.vtt').write_text('\n'.join(regels), 'utf-8')
+    # ondertitel per regel op een plek waar hij niets bedekt (tijdbalk, kaart, quiz); zie vtt_plek.py
+    import vtt_plek
+    vtt_plek.verwerk(str(mp4), str(PREVIEW / f'{slug}.vtt'))
 
     # 5 controlebeelden: titel, eerste uitleg, quizvraag, quizantwoord, laatste scène voor de outro
     qa = PREVIEW / f'{slug}_qa'
