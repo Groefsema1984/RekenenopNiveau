@@ -18,3 +18,4 @@ for (const app of APPS) {
   const r = leereffectRegels(await query(onthoudSql(`'${app}'`, per)), await query(effectSql(`'${app}'`, per)));
   console.log(`${app}: ${r.length ? r.join(' ') : 'nog te weinig kinderen'}`);
 }
+// werkvormen meten: zie platform/kwaliteit/werkvormen.mjs (elke week)
