@@ -1274,7 +1274,7 @@ async function verwijder(deps, wie, d) {
 export function appHandler(deps) {
   return req => veilig(req, deps, async () => {
     const app = new URL(req.url).searchParams.get('app');
-    if (app === 'alle') { const d = await leesJson(req, 2000); if (d.actie === 'koppelalles') return koppelAlles(deps, req, d); if (d.actie === 'vakkenbij') return vakkenBij(deps, req, d); throw new Fout('Onbekende actie'); }
+    if (app === 'alle') { const d = await leesJson(req, 2000); if (d.actie === 'koppelalles') return koppelAlles(deps, req, d); if (d.actie === 'vakkenbij') return vakkenBij(deps, req, d); if (d.actie === 'klaskeuze') return klasKeuze(deps, req, d); throw new Fout('Onbekende actie'); }
     if (!APPS.includes(app)) throw new Fout('Onbekende app');
     const d = await leesJson(req, MAX_STAAT_BYTES + MAX_EVENTS * MAX_EVENT_BYTES);
     if (d.actie === 'koppel') return d.token ? koppelMetSleutel(deps, req, app, d) : koppel(deps, req, app, d);
@@ -1391,11 +1391,13 @@ async function vakkenBij(deps, req, d) {
   const s = d.sleutel || {}, heeft = Array.isArray(d.heeft) ? d.heeft.filter(a => APPS.includes(a)) : [];
   const a = (await q('select kind_id, ingetrokken from public.apparaten where token_hash = $1', [await sha256(String(s.t || ''))]))[0];
   if (!a || a.ingetrokken || a.kind_id !== String(s.i || '')) { await noteer(q, 'koppel:' + ip(req)); throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401); }
-  const ouder = (await q('select ouder_id from public.kinderen where id = $1', [a.kind_id]))[0];
+  const ouder = (await q('select ouder_id, groep, groep_schooljaar from public.kinderen where id = $1', [a.kind_id]))[0];
   if (!ouder) throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401);
+  /* de groep gaat altijd mee: het startscherm toont wat de ouder instelde (of wat er op 1 augustus vanzelf bij kwam) */
+  const groep = { groep: ouder.groep, kiesKlas: await moetKlasKiezen(q, deps, ouder) };
   const open = [];
   for (const app of APPS) if (!heeft.includes(app) && appAdres(deps, app) && (await toegangOuder(q, deps, ouder.ouder_id, app)).ok) open.push(app);
-  if (!open.length) return { sleutels: {} };
+  if (!open.length) return { sleutels: {}, ...groep };
   await rem(q, 'vakkenbij:' + a.kind_id, 20, 60);
   const sleutels = {};
   for (const app of open) {
@@ -1405,7 +1407,30 @@ async function vakkenBij(deps, req, d) {
     sleutels[app] = { i: a.kind_id, t: token };
   }
   if (Object.keys(sleutels).length) await log(q, null, 'vakken_bij', { n: Object.keys(sleutels).length });
-  return { sleutels };
+  return { sleutels, ...groep };
+}
+
+// Groep 8 in een vorig schooljaar: het kind gaat naar de middelbare school. De app vraagt dan één keer vmbo, havo of vwo (Sander 25-12).
+async function moetKlasKiezen(q, deps, kind) {
+  if (kind.groep !== 'groep 8') return false;
+  const nu = deps.nu ? deps.nu() : new Date();
+  const sj = (await q('select prive.schooljaar($1::timestamptz) as j', [nu.toISOString()]))[0].j;
+  return Number(kind.groep_schooljaar) < Number(sj);
+}
+async function klasKeuze(deps, req, d) {
+  const q = deps.db.q;
+  await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
+  const s = d.sleutel || {}, keuze = String(d.keuze || '');
+  if (!['vmbo', 'havo', 'vwo'].includes(keuze)) throw new Fout('Kies vmbo, havo of vwo.');
+  const a = (await q('select kind_id, ingetrokken from public.apparaten where token_hash = $1', [await sha256(String(s.t || ''))]))[0];
+  if (!a || a.ingetrokken || a.kind_id !== String(s.i || '')) { await noteer(q, 'koppel:' + ip(req)); throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401); }
+  const kind = (await q('select groep, groep_schooljaar from public.kinderen where id = $1', [a.kind_id]))[0];
+  if (!kind || !(await moetKlasKiezen(q, deps, kind))) return { groep: kind ? kind.groep : '' };   /* alleen de overstap na groep 8; daarna past alleen de ouder de groep aan */
+  const nu = deps.nu ? deps.nu() : new Date();
+  await q(`update public.kinderen set groep = $2, groep_schooljaar = prive.schooljaar($3::timestamptz)
+           where id = $1 and groep = 'groep 8'`, [a.kind_id, 'klas 1 ' + keuze, nu.toISOString()]);
+  await log(q, null, 'klas_gekozen', { keuze });
+  return { groep: 'klas 1 ' + keuze };
 }
 
 // demopagina voor scholen: werkt deze democode nog? Alleen lezen, er wordt niets gekoppeld of geteld.
@@ -1478,6 +1503,7 @@ async function sync(deps, app, d) {
     let terug = null;
     if (d.staat && typeof d.staat === 'object' && !Array.isArray(d.staat)) {
       const binnen = schoonStaat(d.staat);
+      const klasApp = binnen.klas;   /* groep die het apparaat nu toont; wijkt die af van de groep die de ouder instelde, dan krijgt de app de staat terug */
       // ook na het samenvoegen schoonmaken: een naam die al in de oude staat stond, gaat er zo bij de eerste sync uit
       const nieuw = schoonStaat(oud ? mergeStaat(oud, binnen) : binnen);
       // groep beheert de ouder; de bijnaam staat alleen in public.kinderen en gaat mee in het antwoord, niet in de staat
@@ -1490,7 +1516,7 @@ async function sync(deps, app, d) {
       }
       Object.assign(binnen, { id: apparaat.kind_id, naam: kind.naam, klas: kind.groep, upd: nieuw.upd });
       const voorApp = Object.assign({}, nieuw, { naam: kind.naam });
-      if (JSON.stringify(voorApp) !== JSON.stringify(binnen)) terug = voorApp;
+      if (JSON.stringify(voorApp) !== JSON.stringify(binnen) || klasApp !== kind.groep) terug = voorApp;
     } else if (!oud) {
       return { toegang: t, staat: null, vraagStaat: true, verwerkt: [], steun, sv: 1 };
     }
@@ -1504,7 +1530,7 @@ async function sync(deps, app, d) {
       await q('insert into public.leer_events(kind_id, app, eid, data) values ($1,$2,$3,$4) on conflict do nothing', [apparaat.kind_id, app, e.eid, tekst]);
       verwerkt.push(e.eid);
     }
-    return { toegang: t, staat: terug, verwerkt, steun, sv: 1 };
+    return { toegang: t, staat: terug, klas: kind.groep, verwerkt, steun, sv: 1 };   /* klas altijd mee: een groep die de ouder aanpast, staat meteen op het apparaat (melding BL 25-12) */
   });
 }
 
