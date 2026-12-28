@@ -12,7 +12,7 @@
 import {
   PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
-  mergeStaat, hernoemTpa, schoonStaat, schoonEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
+  mergeStaat, hernoemTpa, schoonStaat, schoonEvent, slimEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
   PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
@@ -1567,8 +1567,15 @@ async function sync(deps, app, d) {
     const vak = schoonVak(d.vak);
     if (vak) await q('update public.voortgang set vak = $3 where kind_id = $1 and app = $2', [apparaat.kind_id, app, JSON.stringify(vak)]);
     const verwerkt = [];
-    for (const e of events) {
+    for (let e of events) {
       if (!e || typeof e !== 'object' || typeof e.eid !== 'string' || e.eid.length > 64) continue;
+      /* Slimme Start meten: alleen vier velden, anders niet bewaren (privacy 19). Alleen hier, bij thuisaccounts; scholen bewaren 'slim' niet */
+      if (e.t === 'slim') {
+        /* geen tijdstip bewaren (privacy 19): de eid van de app bevat het moment, dus een hash als sleutel, data zonder eid, en alleen de dag */
+        const s = slimEvent(e); if (s) await q("insert into public.leer_events(kind_id, app, eid, data, tijd) values ($1,$2,$3,$4, date_trunc('day', now())) on conflict do nothing",
+          [apparaat.kind_id, app, 's' + (await sha256(e.eid)).slice(0, 24), JSON.stringify({ t: s.t, vak: s.vak, deel: s.deel, min: s.min })]);
+        verwerkt.push(e.eid); continue;
+      }
       const tekst = JSON.stringify(schoonEvent(e)); if (tekst.length > MAX_EVENT_BYTES) { verwerkt.push(e.eid); continue; }
       await q('insert into public.leer_events(kind_id, app, eid, data) values ($1,$2,$3,$4) on conflict do nothing', [apparaat.kind_id, app, e.eid, tekst]);
       verwerkt.push(e.eid);

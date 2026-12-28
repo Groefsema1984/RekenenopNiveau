@@ -504,6 +504,14 @@ function gegevenOveral(o, diep) {
 }
 // Een event krijgt dezelfde vangrail (geen naam-sleutels, ook niet genest) en 'gegeven' wordt kort en zonder contactgegevens.
 export const schoonEvent = e => gegevenOveral(zonderNamen(e, 0, true), 0);
+// Slimme Start meten (Sander 28-12, privacy 19): van een 'slim'-event blijven alleen eid, t, vak, deel en min (heel getal 0-15) over.
+// Geen tijdstip, volgorde of apparaat. Klopt een veld niet, dan wordt het event niet bewaard (null).
+export function slimEvent(e) {
+  if (!e || e.t !== 'slim') return null;
+  const vak = APPS.concat(['economie']).includes(e.vak) ? e.vak : null, deel = e.deel === 'herhaal' || e.deel === 'nieuw' ? e.deel : null;
+  const min = Number.isInteger(e.min) && e.min >= 0 && e.min <= 15 ? e.min : null;
+  return vak && deel && min !== null ? { eid: e.eid, t: 'slim', vak, deel, min } : null;
+}
 
 // ---------- ouderaccount zonder e-mailadres: inloggen met een accountcode ----------
 // De accountcode (16 tekens) is het enige wat de ouder nodig heeft. Supabase Auth krijgt een kunstmatig
