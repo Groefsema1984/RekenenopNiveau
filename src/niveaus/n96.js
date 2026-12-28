@@ -191,6 +191,7 @@ L({id:'X11.index',niv:11,dom:'V',sub:'pverandering',naam:'Contextopgave: prijsin
 L({id:'X11.pomp',niv:11,dom:'M',sub:'inhoud',naam:'Contextopgave: een zwembad vullen',rm:true,ctx:true,dec:1,verwar:['M8.zwembad'],
   uitleg:'Reken de inhoud uit in m³. 1 m³ = 1000 liter. Deel daarna door wat de pomp per minuut geeft.',
   gen(r){ return {l:r.pick([10,12,15,20]),b:r.pick([5,6,8]),d:r.pick([1.2,1.4,1.5]),p:r.pick([200,250,400,500])} },
+  fig:v=>FIG.doos(v.l,v.b,v.d,v.l+' m',v.b+' m',nl(v.d)+' m'),   /* schets (ronde 28-12) */
   vraag:v=>`${bron('🏊 Buitenbad',`<p>Bassin: ${v.l} m lang, ${v.b} m breed, overal ${nl(v.d)} m diep</p><p>Pomp: ${v.p} liter per minuut</p><p class="bronvoet">Watertemperatuur 24 °C · Open van mei tot september</p>`)}Het bad is leeg. Hoeveel uur duurt het om het helemaal te vullen? Rond af op 1 decimaal.`,
   antw:v=>rondaf(v.l*v.b*v.d*1000/v.p/60,1), eenheid:'uur',
   stappen:v=>[st(`Inhoud: ${v.l} × ${v.b} × ${nl(v.d)} = ${nl(v.l*v.b*v.d)} m³ = ${nl(v.l*v.b*v.d*1000)} liter`,v.l*v.b*v.d*1000,'liter'),st(`${nl(v.l*v.b*v.d*1000)} : ${v.p} = ${nl(rondaf(v.l*v.b*v.d*1000/v.p,1))} minuten`,rondaf(v.l*v.b*v.d*1000/v.p,1),'minuten'),st(`: 60 ≈ ${nl(rondaf(v.l*v.b*v.d*1000/v.p/60,1))} uur`,rondaf(v.l*v.b*v.d*1000/v.p/60,1))],
