@@ -86,7 +86,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const nu = new Date(), vorige = new Date(Date.UTC(nu.getUTCFullYear(), nu.getUTCMonth() - 1, 1));
   const maand = vorige.toISOString().slice(0, 7);
   const data = {};
-  for (const app of APPS) data[app] = { stats: await query(statsSql(`'${app}'`)), meldingen: await query(meldSql(`'${app}'`)),
+  for (const app of [...APPS, 'economie']) data[app] = { stats: await query(statsSql(`'${app}'`)), meldingen: await query(meldSql(`'${app}'`)),
     vragen: await query(vraagSql(`'${app}'`)), keuzes: await query(keuzeSql(`'${app}'`)) };
   const label = process.env.MAAND || maand;
   const { tekst, totaal } = maakRapport(data, label);
@@ -96,6 +96,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // los rapport per vak (voor de vakthreads), ook als er niets te melden is
   if (process.argv[3]) {
     mkdirSync(process.argv[3], { recursive: true });
-    for (const app of APPS) writeFileSync(`${process.argv[3]}/${app}.md`, maakRapport({ [app]: data[app] }, `${label} · ${NAAM[app] || app}`).tekst + '\n');
+    for (const app of Object.keys(data)) writeFileSync(`${process.argv[3]}/${app}.md`, maakRapport({ [app]: data[app] }, `${label} · ${NAAM[app] || app}`).tekst + '\n');
   }
 }
