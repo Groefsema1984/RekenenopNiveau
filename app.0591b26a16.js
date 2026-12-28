@@ -424,7 +424,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'fede4ff2b2';
+const BOUW = '0591b26a16';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1914,7 +1914,9 @@ function plaatjesVraag(ctx,niv,recent,inScope){
   // (N&T: soms maar 1-2 schema's per leerdoel). Groep 'o' krijgt meteen de vraag zonder plaatje. Geen nieuw plaatje te vinden: niet sturen.
   for(const l of kand.sort(()=>Math.random()-0.5)){
     const x=ldS(l.id), opt={trede:x.tr||3,vorm:'mc',bron:x.tr===0?'nieuw':'oefen'};
-    if(zonder(l)){ const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
+    if(zonder(l)){   // groep 'o': alleen sturen als groep 'n' hier ook een nieuw plaatje zou krijgen (keuring 16), zodat beide groepen even vaak gestuurd worden
+      const pg=proefGroep; let kan=false; try{ proefGroep=()=>'n'; for(let p=0;p<8&&!kan;p++) kan=!!nieuwFig(maakItem(l.id,opt)) } finally{ proefGroep=pg }
+      if(!kan) continue; const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
     for(let p=0;p<8;p++){ const it=maakItem(l.id,opt); if(nieuwFig(it)){ it.plaatjesBeurt=true; return it } }
   }
   return null;
