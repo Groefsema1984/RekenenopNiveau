@@ -28,7 +28,7 @@ function instapBlok(k){
 // Twee keer achter elkaar goed op hetzelfde niveau → één niveau hoger. Zo komt de leerling uit op het
 // niveau waar hij ongeveer 70% goed heeft. Domeinen wisselen elke vraag (G, V, M, B), 20 vragen (5 per domein).
 // Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
-// antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
+// antwoord met "Twijfel" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
 const INSTAP_N = 20;
 // Groep 3-4 (22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
 // van de eigen groep: groep 3 krijgt groep-3-vragen, groep 4 een mix van groep 3 en 4. Pas na drie keer zeker goed achter
@@ -58,7 +58,7 @@ function instapUitslagJong(niv){
 }
 function instapIntroJong(){
   return `<div class="wrap smal"><div class="kaart instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Instaptoets</span><h1 style="margin-top:6px">We kijken wat je al kunt.</h1>
-   <ul class="lijst"><li>Je krijgt ${INSTAP_JONG_N} korte vragen.</li><li>Kies eerst een antwoord.</li><li>Weet je het zeker? Tik dan op <b>Zeker</b>.</li><li>Weet je het niet zeker? Tik dan op <b>Gok</b>.</li><li>Fout is niet erg. Zo leer je.</li></ul></div>
+   <ul class="lijst"><li>Je krijgt ${INSTAP_JONG_N} korte vragen.</li><li>Kies eerst een antwoord.</li><li>Weet je het zeker? Tik dan op <b>Zeker</b>.</li><li>Weet je het niet zeker? Tik dan op <b>Twijfel</b>.</li><li>Fout is niet erg. Zo leer je.</li></ul></div>
    <div class="voet"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="stopVoorlezen();startInstap()">Begin</button></div></div></div>`;
 }
 // open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
@@ -253,7 +253,7 @@ function toonReview(){
   go('uitslag',{html:`<div class="wrap" id="qz"><div class="top"><h1>Fout ${SES.ri+1} van ${fout.length}</h1></div><div class="kaart" style="--k:${d.k}">
    <span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(LD[it.ld].naam)}</span>
    <div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (gok)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
+   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (twijfel)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Uitwerking (kijkwijzer)</span>${uitwerkingHtml(it)||andersHtml(it)}</div>
    <label class="label">Wat ging er mis? Kies zelf.</label><div class="segment breed">${['Rekenfout','Begripsfout','Leesfout','Te snel gewerkt'].map(f=>`<button onclick="kiesFouttype('${f}')">${f}</button>`).join('')}</div></div></div>`});
 }

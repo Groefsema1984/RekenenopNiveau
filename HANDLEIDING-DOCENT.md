@@ -9,8 +9,8 @@ De vormgeving past zich aan het niveau aan: op niveau 1–4 grotere tekst en kno
 ## Voor leerlingen
 1. Open de app op de iPad. Tip: Deel › Zet op beginscherm.
 2. Kies "Nieuw account": vul je naam in en kies je groep of klas (vanaf klas 1 met vmbo, havo of vwo). Je krijgt een **leerling-ID** en een **6-cijferige herstelcode**. Schrijf die op.
-3. Daarna maak je de **instaptoets** (20 opgaven, waar mogelijk open vragen; een goed antwoord met *Gok* telt half). Die begint op het niveau van je groep of klas (groep 3 op niveau 1, groep 8 op niveau 6, klas 2 havo op niveau 7, …) en past zich per vraag aan: na een fout een niveau lager, na twee goed achter elkaar een niveau hoger.
-4. Oefen met "Verder oefenen". Bij elk antwoord kies je **Zeker!** of **Gok?**. Een fout antwoord geeft uitleg, een uitwerking en daarna een spiegelvraag.
+3. Daarna maak je de **instaptoets** (20 opgaven, waar mogelijk open vragen; een goed antwoord met *Twijfel* telt half). Die begint op het niveau van je groep of klas (groep 3 op niveau 1, groep 8 op niveau 6, klas 2 havo op niveau 7, …) en past zich per vraag aan: na een fout een niveau lager, na twee goed achter elkaar een niveau hoger.
+4. Oefen met "Verder oefenen". Bij elk antwoord kies je **Zeker!** of **Twijfel?**. Een fout antwoord geeft uitleg, een uitwerking en daarna een spiegelvraag.
 5. Staan alle vier domeinen op 80%, dan gaat de **rekentoets** open (6 opgaven per domein). Per domein is 80% goed gehaald. Zit je in een domein net onder de grens (4 van 6), dan krijg je daar 4 extra opgaven en haal je het met 70% over alle opgaven van dat domein. Haal je alle domeinen, dan ga je naar het volgende niveau.
 6. Van groep of klas gewisseld? Via het account-scherm › *groep of klas wijzigen*.
 7. Op een ander apparaat: kies "Ik heb al een account" en vul je ID en herstelcode in.
