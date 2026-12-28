@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { PAKKETTEN, sha256, hmac, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent, gegevenSchoon, APPS } from '../supabase/functions/_shared/regels.js';
+import { PAKKETTEN, sha256, hmac, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent, slimEvent, gegevenSchoon, APPS } from '../supabase/functions/_shared/regels.js';
 // Gevallen voor de witte lijst van 'gegeven' (keuring 16 GV en GV2, 24-12): [invoer, verwachte uitkomst].
 const P = t => '[eigen antwoord, ' + [...t].length + ' tekens]';
 const GEGEVEN_GEVALLEN = [
@@ -1013,6 +1013,10 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   const tekst = JSON.stringify(sc);
   ok(!/:"[A-I]"/.test(tekst) && sc.niv === 2 && sc.diploma[0].wpm === 3, 'schoonStaat vangt hoofdletters, name, unicode, diploma-arrays en diepe nesting: ' + tekst);
   ok(!/Mila/.test(JSON.stringify(schoonStaat({ voor_naam: 'Mila', first_name: 'Mila', kindNaam: 'Mila', displayName: 'Mila', user: { name: 'Mila' }, kind: { naam: 'Mila' } }))), 'ook voor_naam, first_name, kindNaam, displayName en user.name gaan weg');
+  // Slimme Start meten (privacy 19, 28-12): alleen eid, t, vak, deel en min 0-15; geen tijd, apparaat of extra veld
+  ok(JSON.stringify(slimEvent({ eid: 's1', t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 10, tijd: 1798000000000, apparaat: 'x', naam: 'Mila' })) === '{"eid":"s1","t":"slim","vak":"rekenen","deel":"nieuw","min":10}', 'slim-event: alleen vier velden (tijd, apparaat en naam vallen weg)');
+  ok(slimEvent({ eid: 's2', t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 16 }) === null && slimEvent({ eid: 's3', t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 2.5 }) === null, 'slim-event: min alleen heel getal 0-15');
+  ok(slimEvent({ eid: 's4', t: 'slim', vak: 'Mila', deel: 'nieuw', min: 3 }) === null && slimEvent({ eid: 's5', t: 'slim', vak: 'taal', deel: 'les', min: 3 }) === null, 'slim-event: onbekend vak of deel wordt niet bewaard');
   ok(JSON.stringify(schoonEvent({ eid: 'e9', t: 'item', gegeven: 'Mila Jansen', extra: { bijnaam: 'Mila' } })) === '{"eid":"e9","t":"item","gegeven":"[eigen antwoord, 11 tekens]","extra":{}}', 'events krijgen dezelfde vangrail (en een getypte naam gaat niet mee)');
   { // getypte tekst ('gegeven'): één strikte witte lijst, alleen op de waarde (keuring 16 GV2, 24-12)
     const fout = GEGEVEN_GEVALLEN.filter(x => { const r = schoonEvent({ t: 'fout', vorm: 'mc', gegeven: x[0], juist: (x[2] != null ? x[2] : '7') }).gegeven; return r !== x[1] });
