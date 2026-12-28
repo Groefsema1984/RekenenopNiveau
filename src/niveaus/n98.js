@@ -33,7 +33,7 @@ LD['G2.breukkomma'].model=v=>({svg:FIG.strook(v.t,v.n)+(v.naar==='procent'?FIG.l
 // ---------- 2. kleuren in de strook ----------
 function kleurBreukLD(id,niv,naam,paren,maal){
   L({id,niv,dom:'G',sub:'breuken',naam,verwar:['G03.breuk'],
-    uitleg:'De noemer (onder de streep) zegt in hoeveel gelijke delen je het geheel verdeelt. De teller (boven de streep) zegt hoeveel van die delen je neemt. Heeft de strook meer stukken? Kijk dan eerst hoeveel stukken bij één deel horen.',
+    uitleg:'De noemer staat onder de streep. Die zegt in hoeveel gelijke delen je verdeelt. De teller (boven de streep) zegt hoeveel van die delen je neemt. Heeft de strook meer stukken? Kijk dan eerst hoeveel stukken bij één deel horen.',
     gen(r){ const [t,b]=r.pick(paren); let m=r.pick(maal); while(b*m>12) m--; return {t,b,m,n:b*m,doel:t*m} },
     vraag:v=>`Een strook heeft ${v.n} gelijke stukken. Hoeveel stukken kleur je voor ${breuk(v.t,v.b)} van de strook?`,
     fig:v=>FIG.strook(0,v.n),
@@ -106,7 +106,7 @@ function kies2LD(def,maak){
     antw:v=>rondaf((v.doel-v.a)/v.schaal,4),
     stappen:v=>{ const t=v.sprong, a1=Math.ceil((v.a+1)/t)*t-v.a, rest=v.doel-v.a-a1;
       return [st(`Vul ${v.toon(v.a)} aan tot ${v.toon(v.a+a1)}: dat is ${v.toon(a1)} erbij`,rondaf(a1/v.schaal,4)),st(`Van ${v.toon(v.a+a1)} naar ${v.toon(v.doel)} is ${v.toon(rest)}`,rondaf(rest/v.schaal,4)),st(`Samen erbij: ${v.toon(a1)} + ${v.toon(rest)} = ${v.toon(a1+rest)}`,rondaf((a1+rest)/v.schaal,4))] },
-    fouten:v=>[[rondaf(v.mis/v.schaal,4),`Kijk goed: ${v.toon(v.a)} + ${v.toon(v.mis)} = ${v.toon(v.a+v.mis)}, niet ${v.toon(v.doel)}. Het laatste cijfer (dat geen 0 is) vult aan tot 10, de cijfers ervoor maar tot 9.`],
+    fouten:v=>[[rondaf(v.mis/v.schaal,4),`Kijk goed: ${v.toon(v.a)} + ${v.toon(v.mis)} = ${v.toon(v.a+v.mis)}, niet ${v.toon(v.doel)}. Het laatste cijfer (geen 0) vult aan tot 10. De cijfers ervoor vullen aan tot 9.`],
       [rondaf((v.doel-v.a-v.sprong)/v.schaal,4),`Tel na: ${v.toon(v.a)} + ${v.toon(v.doel-v.a-v.sprong)} = ${v.toon(v.doel-v.sprong)}. Dat is ${v.toon(v.sprong)} te weinig.`],
       [rondaf((v.doel+v.a)/v.schaal,4),`Je hebt ${v.toon(v.a)} bij ${v.toon(v.doel)} opgeteld. Je zoekt wat er nog bij moet: ${v.toon(v.a)} + … = ${v.toon(v.doel)}.`]],
     anders:v=>`Vul eerst aan tot een rond getal: ${v.toon(v.a)} + ${v.toon(Math.ceil((v.a+1)/v.sprong)*v.sprong-v.a)} = ${v.toon(Math.ceil((v.a+1)/v.sprong)*v.sprong)}. Daarna is de rest makkelijk.`,
@@ -146,7 +146,7 @@ function nietBijLD(def,maak){
 }
 const KEER_PAREN={12:[[2,6],[3,4],[1,12]],16:[[2,8],[4,4],[1,16]],18:[[2,9],[3,6],[1,18]],20:[[2,10],[4,5],[1,20]],24:[[3,8],[4,6],[2,12]],30:[[3,10],[5,6],[2,15]],36:[[4,9],[6,6],[3,12]],40:[[4,10],[5,8],[2,20]]};
 nietBijLD({id:'G03.nietbij',niv:3,sub:'bewerkingen',naam:'Denkvraag: welke som hoort er niet bij?',verwar:['G03.keer','G03.splitskeer'],
-  uitleg:'Reken elke som uit, of kijk slim: 3 × 8 en 6 × 4 zijn hetzelfde, want 6 is het dubbele van 3 en 4 de helft van 8.'},
+  uitleg:'Reken elke som uit, of kijk slim: 3 × 8 en 6 × 4 zijn hetzelfde. 6 is het dubbele van 3, en 4 is de helft van 8.'},
   r=>{ const P=+r.pick(Object.keys(KEER_PAREN)); const p=r.shuffle(KEER_PAREN[P]); let x,y; do{ x=r.int(2,9); y=r.int(2,9) }while(x*y===P||Math.abs(x*y-P)>4);
     return {kaarten:p.map(([a,b])=>`${a} × ${b}`).concat([`${x} × ${y}`]),waarden:[P,P,P,x*y],reden:`${x} × ${y} = ${x*y}.`} });
 nietBijLD({id:'G04.nietbij',niv:4,sub:'bewerkingen',naam:'Denkvraag: welke deelsom hoort er niet bij?',verwar:['G04.deelsom'],
@@ -189,9 +189,9 @@ vergelijkLD({id:'G03.vergelijk',niv:3,naam:'Denkvraag: welke som is groter, zond
   r=>{ const a=r.int(21,79),b=r.int(21,79),k=r.int(1,5); const soort=r.pick(['gelijk','meer','min']);
     if(soort==='gelijk') return {l:`${a} + ${b}`,r:`${a+k} + ${b-k}`,wl:a+b,wr:a+b,reden:`${a+k} is ${k} meer dan ${a}, en ${b-k} is ${k} minder dan ${b}. Dat heft elkaar op: ze zijn even groot.`};
     if(soort==='meer') return {l:`${a} + ${b}`,r:`${a} + ${b+k}`,wl:a+b,wr:a+b+k,reden:`Het eerste getal is hetzelfde. ${b+k} is meer dan ${b}, dus ${a} + ${b+k} is groter.`};
-    const g=a+b+20; return {l:`${g} − ${b}`,r:`${g} − ${b+k}`,wl:g-b,wr:g-b-k,reden:`Je begint bij hetzelfde getal. Bij ${g} − ${b+k} haal je er meer af, dus blijft er minder over. ${g} − ${b} is groter.`} });
+    const g=a+b+20; return {l:`${g} − ${b}`,r:`${g} − ${b+k}`,wl:g-b,wr:g-b-k,reden:`Je begint bij hetzelfde getal. Bij ${g} − ${b+k} haal je er meer af. Dan blijft er minder over. ${g} − ${b} is groter.`} });
 vergelijkLD({id:'G04.vergelijk',niv:4,naam:'Denkvraag: keer en delen vergelijken, zonder uitrekenen',verwar:['G04.deelsom'],
-  uitleg:'Bij keer: verdubbel je het ene getal en halveer je het andere, dan blijft de uitkomst hetzelfde. Bij delen: deel je door een groter getal, dan wordt de uitkomst kleiner.'},
+  uitleg:'Bij keer: verdubbel het ene getal en halveer het andere. Dan blijft de uitkomst hetzelfde. Bij delen: deel je door een groter getal, dan wordt de uitkomst kleiner.'},
   r=>{ const soort=r.pick(['dubbel','meer','delen']);
     if(soort==='dubbel'){ const a=r.int(3,15),b=r.int(2,9)*2; return {l:`${a} × ${b}`,r:`${2*a} × ${b/2}`,wl:a*b,wr:a*b,reden:`${2*a} is het dubbele van ${a}, en ${b/2} is de helft van ${b}. Verdubbelen en halveren heft elkaar op: ze zijn even groot.`} }
     if(soort==='meer'){ const a=r.int(11,29),b=r.int(3,9); return {l:`${a} × ${b}`,r:`${a+1} × ${b}`,wl:a*b,wr:(a+1)*b,reden:`${a+1} × ${b} is ${b} meer dan ${a} × ${b}: je hebt één groepje van ${b} extra.`} }
@@ -232,7 +232,7 @@ function onderElkaar(a,b,op){
 }
 function cijferLD(def){ L(Object.assign({dom:'G',sub:'bewerkingen'},def)) }
 cijferLD({id:'G03.cijferplus',niv:3,naam:'Onder elkaar optellen, kolom voor kolom',verwar:['G03.cijferen'],
-  uitleg:'Zet de getallen precies onder elkaar: eenheden onder eenheden. Begin rechts. Is een kolom samen 10 of meer? Schrijf dan alleen het laatste cijfer op en onthoud 1 voor de kolom links ervan.',
+  uitleg:'Zet de getallen precies onder elkaar: eenheden onder eenheden. Begin rechts. Is een kolom samen 10 of meer? Schrijf dan alleen het laatste cijfer op. Onthoud 1 voor de kolom links.',
   gen(r){ let a,b; do{ a=r.int(120,789); b=r.int(110,689) }while(a+b>=1000||((a%10)+(b%10)<10&&(Math.floor(a/10)%10)+(Math.floor(b/10)%10)<10)); return {a,b} },
   vraag:v=>`Reken uit onder elkaar: <b>${v.a} + ${v.b}</b>`,
   antw:v=>v.a+v.b,
@@ -247,7 +247,7 @@ cijferLD({id:'G04.cijfermin',niv:4,naam:'Onder elkaar aftrekken met lenen, kolom
   vraag:v=>`Reken uit onder elkaar: <b>${nl(v.a)} − ${nl(v.b)}</b>`,
   antw:v=>v.a-v.b,
   stappen:v=>onderElkaar(v.a,v.b,'−').velden.map(x=>st(x.uitleg,x.juist)).concat([st(`Uitkomst: ${nl(v.a)} − ${nl(v.b)} = ${nl(v.a-v.b)}`,v.a-v.b)]),
-  fouten:v=>{ const A=String(v.a).split('').reverse(), B=String(v.b).split('').reverse(); const kvg=+A.map((x,i)=>Math.abs(+x-(+B[i]||0))).reverse().join(''); return [[kvg,'Je hebt in een kolom het kleine cijfer van het grote afgehaald. Dat mag niet: het bovenste getal gaat voor. Leen 10 van de kolom ernaast.'],[v.a-v.b+10,'Je bent vergeten dat er na het lenen 1 minder staat in de kolom links.'],[v.a-v.b-10,'Je hebt één keer te veel geleend. Leen alleen als het bovenste cijfer kleiner is.'],[v.a-v.b+100,'Je bent bij de honderdtallen vergeten dat je had geleend.']] },
+  fouten:v=>{ const A=String(v.a).split('').reverse(), B=String(v.b).split('').reverse(); const kvg=+A.map((x,i)=>Math.abs(+x-(+B[i]||0))).reverse().join(''); return [[kvg,'Je hebt in een kolom het kleine cijfer van het grote afgehaald. Dat mag niet: het bovenste getal gaat voor. Leen 10 van de kolom ernaast.'],[v.a-v.b+10,'Na het lenen staat er 1 minder in de kolom links.'],[v.a-v.b-10,'Je hebt één keer te veel geleend. Leen alleen als het bovenste cijfer kleiner is.'],[v.a-v.b+100,'Je bent bij de honderdtallen vergeten dat je had geleend.']] },
   anders:v=>`Rijg: ${nl(v.a)} − ${Math.floor(v.b/100)*100} = ${nl(v.a-Math.floor(v.b/100)*100)}, daarna nog − ${v.b%100} = ${nl(v.a-v.b)}.`,
   cijfer:v=>Object.assign(onderElkaar(v.a,v.b,'−'),{vraag:`Reken uit onder elkaar: <b>${nl(v.a)} − ${nl(v.b)}</b>`})
 });
@@ -295,7 +295,7 @@ function staartLD(def,maak){
   },def));
 }
 staartLD({id:'G05.staart',niv:5,naam:'Staartdeling stap voor stap',verwar:['G04.deelsom','G03.rest'],
-  uitleg:'Bij een staartdeling deel je cijfer voor cijfer. Kijk hoe vaak de deler past, reken uit hoeveel dat is, haal het eraf en haal het volgende cijfer erbij. Past de deler er niet in? Schrijf dan een 0.'},
+  uitleg:'Bij een staartdeling deel je cijfer voor cijfer. Kijk hoe vaak de deler past en reken uit hoeveel dat is. Haal dat eraf en haal het volgende cijfer erbij. Past de deler er niet in? Schrijf dan een 0.'},
   r=>{ const d=r.int(3,9); let q; do{ q=r.int(21,199) }while(q*d<100||q*d>999); return {a:q*d,d} });
 staartLD({id:'G06.staart',niv:6,naam:'Staartdeling door een getal van twee cijfers',verwar:['G05.staart','G2.delenrest'],
   uitleg:'Delen door een getal van twee cijfers gaat net zo. Schat eerst: hoe vaak past 24 in 98? Ongeveer 100 : 25 = 4 keer. Reken het na: 4 × 24 = 96, dat past.'},

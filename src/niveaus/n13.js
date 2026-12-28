@@ -3,7 +3,7 @@
 
 // ================= NIVEAU 6 (groep 8, 1S) =================
 L({id:'G06.midden',niv:6,dom:'G',sub:'getalbegrip',naam:'Welk getal ligt precies in het midden?',
-  uitleg:'Het midden tussen twee getallen vind je door ze op te tellen en te delen door 2. Of: neem de helft van het verschil en tel die bij het kleinste getal op.',
+  uitleg:'Het midden vind je zo: tel de twee getallen op en deel door 2. Of: neem de helft van het verschil en tel die bij het kleinste getal op.',
   gen(r){ const s=r.pick([[1,0.1],[1,0.5],[10,1],[100,10]]); let a,b; do{ a=r.int(2,40)*s[1]; b=a+r.int(1,12)*2*s[1] }while(b===a); return {a:rondaf(a,2),b:rondaf(b,2)} },
   vraag:v=>`Welk getal ligt op de getallenlijn precies in het midden tussen ${nl(v.a)} en ${nl(v.b)}?`,
   fig:v=>FIG.lijn(v.a,v.b,rondaf((v.b-v.a)/2,4),[{x:v.a,label:nl(v.a)},{x:v.b,label:nl(v.b)},{x:(v.a+v.b)/2,label:'?',k:'b'}],100),
@@ -43,7 +43,7 @@ L({id:'M06.hoeken',niv:6,dom:'M',sub:'meetkunde',naam:'Hoeken uitrekenen: recht 
   anders:v=>`Denk aan de klok: een kwartslag is 90°, een halve slag 180°, een hele slag 360°.`
 });
 L({id:'X6.zwemabonnement',niv:6,dom:'G',sub:'bewerkingen',naam:'Toetsopgave: wanneer is een abonnement voordeliger?',ctx:true,
-  uitleg:'Vergelijk de kosten: hoe vaak moet je gaan voordat het abonnement goedkoper is dan losse kaartjes? Deel de prijs van het abonnement door de prijs van één kaartje en kijk dan goed of je naar boven moet afronden.',
+  uitleg:'Vergelijk de kosten: hoe vaak moet je gaan voordat het abonnement goedkoper is dan losse kaartjes? Deel de prijs van het abonnement door de prijs van één kaartje. Kijk dan goed of je naar boven moet afronden.',
   gen(r){ let p,a; do{ p=r.pick([3.5,4,4.5,5,5.5,6.25]); a=r.pick([45,59,75,89,99,120]) }while(Math.abs(a/p-Math.round(a/p))<1e-9); return {p,a,w:r.pick(['zwembad','klimhal','ijsbaan'])} },
   vraag:v=>`${bron('🎟️ Prijzen '+v.w,`<p>Los kaartje: <b>${eur(v.p)}</b></p><p>Seizoensabonnement (onbeperkt): <b>${eur(v.a)}</b></p><p class="bronvoet">Kinderen tot 4 jaar gratis · Groepskorting op aanvraag</p>`)}Vanaf hoeveel keer gaan is het abonnement goedkoper dan losse kaartjes?`,
   antw:v=>Math.floor(v.a/v.p)+1,
@@ -193,6 +193,7 @@ L({id:'B12.gemverandering',niv:12,dom:'B',sub:'grafieken',naam:'Gemiddelde veran
   anders:v=>`Zet twee stippen op de grafiek: bij ${v.i*v.k} en bij ${v.j*v.k}. Hoeveel ben je omhoog of omlaag gegaan, en over hoeveel ${v.c[1]}?`
 });
 L({id:'M12.mantel',niv:12,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een cilinder: hoeveel materiaal?',rm:true,
+  fig:v=>FIG.cilinder(v.d+' '+v.w[1],v.h+' '+v.w[1],{diameter:true}),   /* schets (ronde 28-12) */
   uitleg:'Rol de zijkant (mantel) van een cilinder uit: dat is een rechthoek. De breedte is de omtrek van de cirkel (π × diameter), de hoogte is de hoogte van de cilinder. Boven- en onderkant zijn cirkels: π × r².',
   gen(r){ return {d:r.pick([6,7,8,10,12]),h:r.pick([10,11,12,15,20]),t:r.pick(['mantel','totaal']),w:r.pick([['Een blik tomaten','cm'],['Een koker voor posters','cm'],['Een kaars','cm'],['Een regenton','dm']])} },
   vraag:v=>v.t==='mantel'?`${v.w[0]} is een cilinder met een diameter van ${v.d} ${v.w[1]} en een hoogte van ${v.h} ${v.w[1]}. Hoeveel ${v.w[1]}² materiaal is er nodig voor de zijkant (de mantel)? Rond af op 1 decimaal.`:`${v.w[0]} is een gesloten cilinder met een diameter van ${v.d} ${v.w[1]} en een hoogte van ${v.h} ${v.w[1]}. Wat is de totale oppervlakte, in ${v.w[1]}²? Rond af op 1 decimaal.`,

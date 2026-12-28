@@ -58,7 +58,7 @@ L({id:'B07.kansbreuk',niv:7,dom:'B',sub:'statistiek',kans:true,kansMax:()=>1,bre
 L({id:'B07.kansprocent',niv:7,dom:'B',sub:'statistiek',kans:true,kansMax:()=>100,naam:'Kans in procent',dec:1,verwar:['V1.procent'],
   uitleg:'Reken eerst de kans uit als deel van het geheel. Doe dat keer 100, dan heb je de kans in procent.',
   gen(r){ const t=r.pick([50,80,200,250,400,500]); let p; do{ p=r.int(1,Math.floor(t/4)) }while((p*100/t*10)%5!==0); return {t,p,c:r.pick(['de schoolloterij','de kerstloterij','de tombola'])} },
-  vraag:v=>`Bij ${v.c} zijn ${v.t} loten. Op ${v.p} loten valt een prijs. Je koopt één lot. Hoe groot is de kans op een prijs in procent?`,
+  vraag:v=>`Bij ${v.c} zijn ${v.t} loten. Op ${v.p} ${v.p===1?'lot':'loten'} valt een prijs. Je koopt één lot. Hoe groot is de kans op een prijs in procent?`,
   antw:v=>rondaf(v.p/v.t*100,1), eenheid:'%',
   stappen:v=>[st(`Kans: ${v.p} van de ${v.t} = ${v.p}/${v.t}`),st(`${v.p} : ${v.t} = ${nl(v.p/v.t)}`,v.p/v.t),st(`${nl(v.p/v.t)} × 100 = ${nl(rondaf(v.p/v.t*100,1))}%`,rondaf(v.p/v.t*100,1))],
   fouten:v=>zonderGelijk(rondaf(v.p/v.t*100,1),[[v.p,'Dat is het aantal prijzen. Reken uit welk deel van alle loten dat is.'],[rondaf((v.t-v.p)/v.t*100,1),'Dat is de kans op géén prijs.'],[rondaf(v.p/v.t*10,2),'Je deed keer 10. Voor procent doe je keer 100.'],[rondaf(v.t/v.p,1),'Je deelde andersom. Deel het aantal prijzen door alle loten.'],[rondaf(v.p/(v.t-v.p)*100,1),'Je deelde door de loten zonder prijs. Deel door alle loten.']]),

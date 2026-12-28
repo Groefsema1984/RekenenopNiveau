@@ -9,7 +9,7 @@ L({id:'G02.compenseren',niv:2,dom:'G',sub:'bewerkingen',naam:'Handig rekenen: co
   gen(r){ const k=r.pick([1,2]); const a=r.int(2,6)*10-k; let b; do{ b=r.int(21,49) }while(b%10===0); return {a,b,k,t:a+k} },
   vraag:v=>`Welke som geeft hetzelfde antwoord als <b>${v.a} + ${v.b}</b>?`,
   opties:v=>uniekOpties(`${v.t} + ${v.b} − ${v.k}`,[
-    [`${v.t} + ${v.b} + ${v.k}`,`Je maakte ${v.a} eerst ${v.k} groter. Dan moet je er straks ${v.k} weer afhalen, niet erbij doen.`],
+    [`${v.t} + ${v.b} + ${v.k}`,`Je maakte ${v.a} eerst ${v.k} groter. Dan moet er straks ${v.k} af, niet bij.`],
     [`${v.t} + ${v.b} − ${10-v.k}`,`Je haalde ${10-v.k} eraf. Je had ${v.a} net ${v.k} groter gemaakt. Haal er dus ${v.k} af.`],
     [`${v.t} + ${v.b+v.k}`,`Je deed bij allebei de getallen ${v.k} erbij. Dan wordt het antwoord ${2*v.k} te groot.`]]),
   anders:v=>`Denk aan geld: ${v.a} euro is bijna ${v.t} euro. Je rekent met ${v.t} en geeft daarna ${v.k} euro terug: ${v.t} + ${v.b} = ${v.t+v.b}, en ${v.t+v.b} − ${v.k} = ${v.a+v.b}.`
@@ -19,7 +19,7 @@ L({id:'G03.splitskeer',niv:3,dom:'G',sub:'bewerkingen',naam:'Handig rekenen: kee
   gen(r){ const a=r.int(3,9); const m=r.pick([1,2]); const t=r.int(3,9)*10; return {a,m,t,b:t-m} },
   vraag:v=>`Welke som geeft hetzelfde antwoord als <b>${v.a} × ${v.b}</b>?`,
   opties:v=>uniekOpties(`${v.a} × ${v.t} − ${v.a} × ${v.m}`,[
-    [`${v.a} × ${v.t} − ${v.m}`,`Je haalde maar ${v.m} eraf. Je hebt ${v.a} keer ${v.m} te veel gerekend, dus er moet ${v.a} × ${v.m} af.`],
+    [`${v.a} × ${v.t} − ${v.m}`,`Je haalde maar ${v.m} eraf. Je rekende ${v.a} keer ${v.m} te veel. Er moet dus ${v.a} × ${v.m} af.`],
     [`${v.a} × ${v.t-10} + ${10-v.m}`,`De ${10-v.m} moet ook keer ${v.a}. Je vergat één deel te vermenigvuldigen.`],
     [`${v.a} × ${v.t} + ${v.a} × ${v.m}`,`${v.b} is kleiner dan ${v.t}. Dus moet het stukje eraf, niet erbij.`]]),
   anders:v=>`Teken ${v.a} rijen van ${v.t} stippen. Bij ${v.b} haal je uit elke rij ${v.m} stip(pen) weg: dat zijn ${v.a} × ${v.m} = ${v.a*v.m} stippen. ${v.a} × ${v.t} = ${v.a*v.t}, min ${v.a*v.m} is ${v.a*v.b}.`
@@ -29,8 +29,8 @@ L({id:'G03.aanvullen',niv:3,dom:'G',sub:'bewerkingen',naam:'Handig rekenen: aanv
   gen(r){ const h=r.int(3,9)*100; const k=r.int(1,6), m=r.int(1,6); return {h,k,m,a:h+k,b:h-m} },
   vraag:v=>`Wat is de handigste manier om <b>${v.a} − ${v.b}</b> uit te rekenen?`,
   opties:v=>uniekOpties(`Aanvullen: van ${v.b} naar ${v.a} tellen`,[
-    [`Onder elkaar cijferen met lenen`,`Dat kan, maar met lenen over de nul gaat het vaak mis. De getallen liggen dicht bij elkaar, dus tellen van ${v.b} naar ${v.a} is veel sneller: ${v.k+v.m}.`],
-    [`Rijgen: eerst ${v.h-100} eraf, dan ${100-v.m} eraf`,`Dat kan wel, maar het zijn grote stappen met veel kans op fouten. Aanvullen is hier in één keer klaar: ${v.k+v.m}.`],
+    [`Onder elkaar cijferen met lenen`,`Dat kan, maar met lenen over de nul gaat het vaak mis. De getallen liggen dicht bij elkaar. Tellen van ${v.b} naar ${v.a} is veel sneller: ${v.k+v.m}.`],
+    [`Rijgen: eerst ${v.h-100} eraf, dan ${100-v.m} eraf`,`Dat kan wel. Maar grote stappen geven veel kans op fouten. Aanvullen is hier in één keer klaar: ${v.k+v.m}.`],
     [`Optellen: ${v.a} + ${v.b}`,`Bij min mag je niet optellen. Je zoekt het verschil tussen de twee getallen.`]]),
   anders:v=>({tekst:`Op de getallenlijn: van ${v.b} naar ${v.h} is ${v.m}, van ${v.h} naar ${v.a} is ${v.k}. Het verschil is ${v.m} + ${v.k} = ${v.k+v.m}.`,svg:FIG.lijn(v.h-10,v.h+10,1,[{x:v.b,label:String(v.b)},{x:v.h,label:String(v.h)},{x:v.a,label:String(v.a)}],5)})
 });

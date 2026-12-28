@@ -34,7 +34,7 @@ L({id:'G01.groter',niv:1,dom:'G',sub:'getalbegrip',naam:'Welk getal is het groot
   uitleg:'Kijk eerst naar het tiental. 13 heeft een tiental. 9 heeft geen tiental. Dus 13 is groter.',
   gen(r){ let t; do{ t=r.shuffle([11,12,13,14,15,16,17,18,19,20]).slice(0,2) }while(Math.abs(t[0]-t[1])<2); return {e:r.int(7,9),t,d:r.int(2,6)} },
   vraag:v=>`Welk getal is het grootst?`,
-  opties:v=>{ const g=Math.max(...v.t), k=Math.min(...v.t); return uniekOpties(String(g),[[String(v.e),`${v.e} is een groot cijfer, maar ${g} heeft een tiental. Dat is meer.`],[String(k),`${k} is kleiner dan ${g}. Kijk eerst naar de tientallen.`],[String(v.d),`${v.d} is juist een klein getal.`]]) },
+  opties:v=>{ const g=Math.max(...v.t), k=Math.min(...v.t); return uniekOpties(String(g),[[String(v.e),`${v.e} lijkt groot. Maar ${g} heeft een tiental. Dat is meer.`],[String(k),`${k} is kleiner dan ${g}. Kijk eerst naar de tientallen.`],[String(v.d),`${v.d} is juist een klein getal.`]]) },
   anders:v=>({tekst:'Zoek de getallen op de getallenlijn. Hoe verder naar rechts, hoe groter.',svg:FIG.lijn(0,20,1,[{x:v.e,label:String(v.e)},{x:v.t[0],label:String(v.t[0])},{x:v.t[1],label:String(v.t[1])}],5)})
 });
 L({id:'G01.dubbel',niv:1,dom:'G',sub:'bewerkingen',naam:'Dubbelen en bijna-dubbelen',verwar:['G01.plusmin'],
@@ -47,13 +47,13 @@ L({id:'G01.dubbel',niv:1,dom:'G',sub:'bewerkingen',naam:'Dubbelen en bijna-dubbe
   anders:v=>`Denk aan je handen of een dobbelsteen: ${v.a} en ${v.a} is ${2*v.a}.${v.a!==v.b?' Daarna nog 1 erbij.':''}`
 });
 L({id:'M01.vormen',niv:1,dom:'M',sub:'meetkunde',naam:'Vormen: hoeveel hoeken?',
-  uitleg:'Een hoek is een punt waar twee rechte randen samenkomen. Tel ze rond, en begin bij een hoek die je onthoudt.',
+  uitleg:'Bij een hoek komen twee rechte randen samen. Tel ze rond. Begin bij een hoek die je onthoudt.',
   gen(r){ const [n,naam,recht]=r.pick([[3,'driehoek',false],[4,'vierkant',false],[4,'rechthoek',true],[5,'vijfhoek',false],[6,'zeshoek',false]]); return {n,naam,recht} },
   vraag:v=>`Hoeveel hoeken heeft deze vorm?`,
   fig:v=>FIG.vorm(v.n,v.recht),
   antw:v=>v.n,
   stappen:v=>[st(`Tel de punten rond: ${Array.from({length:v.n},(x,i)=>i+1).join(', ')}`,v.n)],
-  fouten:v=>[[v.n+1,'Je telde de eerste hoek twee keer. Leg je vinger op de hoek waar je begint.'],[v.n-1,'Je bent er één vergeten. Tel rond tot je terug bent.'],[2*v.n,'Je telde de randen en de hoeken samen. Alleen de punten zijn hoeken.']],
+  fouten:v=>[[v.n+1,'Je telde de eerste hoek twee keer. Leg je vinger op de eerste hoek.'],[v.n-1,'Je bent er één vergeten. Tel rond tot je terug bent.'],[2*v.n,'Je telde de randen en de hoeken samen. Alleen de punten zijn hoeken.']],
   anders:v=>`Dit is een ${v.naam}. Zet een stip op elke hoek en tel de stippen.`
 });
 L({id:'B01.kalender',niv:1,dom:'B',sub:'tabellen',naam:'Dagen van de week',
@@ -80,27 +80,27 @@ L({id:'G02.verschil',niv:2,dom:'G',sub:'bewerkingen',naam:'Hoeveel scheelt het?'
   vraag:v=>v.c==='jaar'?`${v.n1} is ${v.a} jaar. ${v.n2[0].toUpperCase()+v.n2.slice(1)} is ${v.b} jaar. Hoeveel jaar scheelt dat?`:`${v.n1} heeft ${v.a} ${v.c}. ${v.n2[0].toUpperCase()+v.n2.slice(1)} heeft er ${v.b}. Hoeveel ${v.c} heeft ${v.n2} meer?`,
   antw:v=>v.d,
   stappen:v=>[st(`Van ${v.a} naar ${v.b}`),st(`${v.b} − ${v.a} = ${v.d}`,v.d)],
-  fouten:v=>[[v.a+v.b,'Je telde ze bij elkaar. De vraag is hoeveel het scheelt.'],[v.d+1,'Je telde het begingetal mee. Spring van '+v.a+' naar '+v.b+' en tel de sprongen.'],[v.d-1,'Eén te weinig. Tel de sprongen nog eens.']],
+  fouten:v=>[[v.a+v.b,'Je telde ze bij elkaar. De vraag is hoeveel het scheelt.'],[v.d+1,'Je telde het begingetal mee. Spring van '+v.a+' naar '+v.b+'. Tel de sprongen.'],[v.d-1,'Eén te weinig. Tel de sprongen nog eens.']],
   anders:v=>({tekst:`Begin bij ${v.a} op de getallenlijn en spring naar ${v.b}. Hoeveel sprongen zijn dat?`,svg:FIG.lijn(0,25,1,[{x:v.a,label:String(v.a)},{x:v.b,label:String(v.b),k:'b'}],5)}),
   sab:v=>({intro:`${v.n1} heeft ${v.a} en ${v.n2} heeft ${v.b}. Bram rekent uit hoeveel het scheelt.`,stappen:[`De getallen zijn ${v.a} en ${v.b}.`,`Ik doe ${v.a} + ${v.b} = ${v.a+v.b}.`,`Het scheelt ${v.a+v.b}.`],fout:1,juist:v.d,check:v.a+v.b,vraag:'Hoeveel scheelt het echt?',uitleg:'Bij hoeveel het scheelt doe je min, of je telt door vanaf het kleine getal.',goed:[`${v.b} − ${v.a} = ${v.d}`]})
 });
 L({id:'M02.vormen3d',niv:2,dom:'M',sub:'meetkunde',naam:'Ruimtefiguren: kubus, bol, cilinder',
-  uitleg:'Een kubus heeft 6 vierkante vlakken (zoals een dobbelsteen). Een bol is overal rond (een bal). Een cilinder heeft twee ronde vlakken (een blik). Een balk heeft rechthoeken (een doos).',
+  uitleg:'Een kubus heeft 6 vierkante vlakken. Een bol is overal rond (een bal). Een cilinder heeft twee ronde vlakken (een blik). Een balk heeft rechthoeken (een doos).',
   gen(r){ return {x:r.pick([['🎲','een dobbelsteen','kubus'],['⚽','een voetbal','bol'],['🥫','een blik soep','cilinder'],['📦','een schoenendoos','balk'],['🍦','een ijshoorntje','kegel']])} },
   vraag:v=>`Welke vorm heeft ${v.x[1]} ${v.x[0]}?`,
-  opties:v=>{ const fb={kubus:'Een kubus heeft zes gelijke vierkanten, zoals een dobbelsteen.',bol:'Een bol is overal rond. Hij heeft geen platte kant.',cilinder:'Een cilinder heeft boven en onder een rondje, zoals een blik.',balk:'Een balk is een doos met rechthoeken. Niet alle kanten zijn even lang.',kegel:'Een kegel heeft een punt en een rond vlak.'};
+  opties:v=>{ const fb={kubus:'Een kubus is zoals een dobbelsteen: zes vierkanten.',bol:'Een bol is overal rond. Hij heeft geen platte kant.',cilinder:'Een cilinder heeft boven en onder een rondje.',balk:'Een balk is een doos met rechthoeken. Niet alle kanten zijn even lang.',kegel:'Een kegel heeft een punt en een rondje.'};
     const verwar={kubus:['balk','cilinder','bol'],bol:['cilinder','kegel','kubus'],cilinder:['bol','balk','kegel'],balk:['kubus','cilinder','kegel'],kegel:['cilinder','bol','kubus']}[v.x[2]];
     return uniekOpties(v.x[2],verwar.map(w=>[w,fb[w]])) },
   anders:v=>`Pak in gedachten ${v.x[1]} vast. Is hij overal rond, heeft hij platte vierkanten of rechthoeken, of een rond vlak?`
 });
 L({id:'M02.kannen',niv:2,dom:'M',sub:'inhoud',naam:'Inhoud: hoeveel bekers?',verwar:['G02.verschil'],
-  uitleg:'Inhoud is hoeveel erin past. Gaan er in één kan 4 bekers, dan gaan er in 3 kannen 4 + 4 + 4 = 12 bekers.',
+  uitleg:'Inhoud is hoeveel erin past. In één kan gaan 4 bekers. 3 kannen is 4 + 4 + 4 = 12 bekers.',
   gen(r){ let a,b; do{ a=r.int(2,5); b=r.int(2,4) }while(a===2&&b===2); return {a,b,w:r.pick(['limonade','water','melk'])} },
   vraag:v=>`Met één kan ${v.w} vul je ${v.a} bekers. Hoeveel bekers vul je met ${v.b} kannen?`,
   fig:v=>FIG.groepjes(v.b,v.a,'🥤'),
   antw:v=>v.a*v.b,
   stappen:v=>[st(Array(v.b).fill(v.a).join(' + ')),st(`= ${v.a*v.b}`,v.a*v.b)],
-  fouten:v=>zonderGelijk(v.a*v.b,[[v.a+v.b,'Je telde de kannen en de bekers bij elkaar. Elke kan geeft '+v.a+' bekers.'],[v.a*(v.b+1),'Je deed één kan te veel.'],[v.a*(v.b-1),'Je vergat één kan.']]),
+  fouten:v=>zonderGelijk(v.a*v.b,[[v.a+v.b,'Je telde kannen en bekers bij elkaar. Elke kan geeft '+v.a+' bekers.'],[v.a*(v.b+1),'Je deed één kan te veel.'],[v.a*(v.b-1),'Je vergat één kan.']]),
   anders:v=>`Teken ${v.b} kannen en zet bij elke kan ${v.a} streepjes. Tel alle streepjes.`,
   sab:v=>({intro:`Met één kan vul je ${v.a} bekers. Noor rekent uit hoeveel bekers ${v.b} kannen zijn.`,stappen:[`Eén kan is ${v.a} bekers.`,`Er zijn ${v.b} kannen, dus ${v.a} + ${v.b} = ${v.a+v.b}.`,`Antwoord: ${v.a+v.b} bekers.`],fout:1,juist:v.a*v.b,check:v.a+v.b,vraag:'Hoeveel bekers zijn het echt?',uitleg:'Elke kan geeft '+v.a+' bekers. Dus tel je '+v.b+' keer '+v.a+'.',goed:[`${Array(v.b).fill(v.a).join(' + ')} = ${v.a*v.b}`]})
 });
@@ -127,7 +127,7 @@ L({id:'B02.kalender',niv:2,dom:'B',sub:'tabellen',naam:'Kalender: over een week'
 
 // ================= NIVEAU 3 =================
 L({id:'G03.plaatswaarde',niv:3,dom:'G',sub:'getalbegrip',naam:'Wat is een cijfer waard?',
-  uitleg:'Hoeveel een cijfer waard is, zie je aan de plek. In 347 is de 3 driehonderd, de 4 veertig en de 7 zeven.',
+  uitleg:'Hoeveel een cijfer waard is, zie je aan de plek. In 347 is de 3 driehonderd. De 4 is veertig en de 7 is zeven.',
   gen(r){ let h,t,e; do{ h=r.int(1,9);t=r.int(1,9);e=r.int(1,9) }while(new Set([h,t,e]).size<3); const p=r.pick(['h','t']); return {h,t,e,p,n:100*h+10*t+e} },
   vraag:v=>`Hoeveel is de ${v.p==='h'?v.h:v.t} waard in het getal ${v.n}?`,
   fig:v=>FIG.blokjes(v.h,v.t,v.e),
@@ -141,7 +141,7 @@ L({id:'G03.breukvergelijk',niv:3,dom:'G',sub:'breuken',naam:'Welk stuk is groter
   gen(r){ let a,b; do{ a=r.pick([2,3,4,5,6,8,10]); b=r.pick([2,3,4,5,6,8,10]) }while(a===b); return {a,b,d:r.pick(['pizza','taart','reep chocola'])} },
   vraag:v=>`Twee kinderen krijgen een stuk van een even grote ${v.d}. De ene krijgt 1/${v.a}, de andere 1/${v.b}. Welk stuk is groter?`,
   fig:v=>FIG.strook(1,v.a)+FIG.strook(1,v.b),
-  opties:v=>{ const g=Math.min(v.a,v.b), k=Math.max(v.a,v.b); return [[`1/${g}`,true],[`1/${k}`,false,`${k} is een groter getal, maar de ${v.d} is in meer stukken gesneden. Dan is elk stuk kleiner.`],['Ze zijn even groot',false,'Het zijn allebei 1 stuk, maar de stukken zijn niet even groot.']] },
+  opties:v=>{ const g=Math.min(v.a,v.b), k=Math.max(v.a,v.b); return [[`1/${g}`,true],[`1/${k}`,false,`${k} is een groter getal. Maar de ${v.d} is in meer stukken gesneden. Dan is elk stuk kleiner.`],['Ze zijn even groot',false,'Het zijn allebei 1 stuk, maar de stukken zijn niet even groot.']] },
   anders:v=>`Vergelijk de stroken. Bij 1/${Math.max(v.a,v.b)} is de ${v.d} in meer stukken verdeeld. Kijk welk gekleurd stuk langer is.`
 });
 L({id:'G03.wisselgeld',niv:3,dom:'G',sub:'komma',naam:'Geld met een komma: wisselgeld',
@@ -155,7 +155,7 @@ L({id:'G03.wisselgeld',niv:3,dom:'G',sub:'komma',naam:'Geld met een komma: wisse
   sab:v=>({intro:`${v.d[0].toUpperCase()+v.d.slice(1)} kost ${eur(v.b)}. Je betaalt met € ${v.a}. Saar rekent het wisselgeld uit.`,stappen:[`Ik haal eerst de euro’s eraf: ${v.a} − ${v.e} = ${v.a-v.e}.`,`De ${v.c} cent tel ik erbij: ${eur(v.a-v.e+v.c/100)}.`,`Ik krijg ${eur(v.a-v.e+v.c/100)} terug.`],fout:1,juist:rondaf(v.a-v.b,2),check:rondaf(v.a-v.e+v.c/100,2),eenheid:'€',vraag:'Hoeveel krijg je echt terug?',uitleg:'De centen horen bij de prijs, dus die moeten er ook af. Tel liever op vanaf de prijs.',goed:[`${eur(v.b)} + ${eur(1-v.c/100)} = € ${v.e+1}`,`€ ${v.e+1} + € ${v.a-v.e-1} = € ${v.a}`,`Terug: ${eur(v.a-v.b)}`]})
 });
 L({id:'V03.kaart',niv:3,dom:'V',sub:'schaal',naam:'Kaart lezen: 1 cm is …',
-  uitleg:'Op een kaart is alles kleiner. Staat er "1 cm = 100 m", dan is elke centimeter op de kaart 100 meter in het echt.',
+  uitleg:'Op een kaart is alles kleiner. Staat er "1 cm = 100 m"? Dan is elke centimeter op de kaart 100 meter echt.',
   gen(r){ const s=r.pick([10,50,100,200,500]); return {s,c:r.int(2,9),w:r.pick(['van school naar de speeltuin','van huis naar de bakker','over het pad in het park','van de camping naar het strand'])} },
   vraag:v=>`Op een kaart is 1 cm in het echt ${v.s} meter. Je meet de weg ${v.w}. Op de kaart is die ${v.c} cm. Hoeveel meter is dat echt?`,
   antw:v=>v.c*v.s, eenheid:'m',
@@ -171,14 +171,14 @@ L({id:'M03.flessen',niv:3,dom:'M',sub:'inhoud',naam:'Liters: halve en kwart lite
   vraag:v=>`${v.d[0].toUpperCase()+v.d.slice(1)} is ${v.l} liter. Je vult ${/je$/.test(v.d)?'het':'die'} met flesjes van ${v.q===2?'een halve liter':'een kwart liter'}. Hoeveel flesjes heb je nodig?`,
   antw:v=>v.l*v.q,
   stappen:v=>[st(`In 1 liter gaan ${v.q} flesjes`,v.q),st(`${v.l} × ${v.q} = ${v.l*v.q}`,v.l*v.q)],
-  fouten:v=>[[v.l/v.q,'Je deelde. Het flesje is kleiner dan een liter, dus je hebt er juist meer nodig.'],[v.l+v.q,'Je telde op. Per liter heb je '+v.q+' flesjes nodig.'],[v.l*(v.q===2?4:2),v.q===2?'Een halve liter: daar gaan er 2 van in een liter, niet 4.':'Een kwart liter: daar gaan er 4 van in een liter, niet 2.']].filter(x=>Number.isFinite(x[0])),
+  fouten:v=>[[v.l/v.q,'Je deelde. Het flesje is kleiner dan een liter. Je hebt er dus meer nodig.'],[v.l+v.q,'Je telde op. Per liter heb je '+v.q+' flesjes nodig.'],[v.l*(v.q===2?4:2),v.q===2?'Een halve liter: daar gaan er 2 van in een liter, niet 4.':'Een kwart liter: daar gaan er 4 van in een liter, niet 2.']].filter(x=>Number.isFinite(x[0])),
   anders:v=>`Teken ${v.l} liters naast elkaar en verdeel elke liter in ${v.q} stukken. Tel alle stukken.`
 });
 L({id:'M03.symmetrie',niv:3,dom:'M',sub:'meetkunde',naam:'Symmetrie: spiegelen',
-  uitleg:'Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.',
+  uitleg:'Kun je een figuur vouwen zodat de helften precies op elkaar passen? Dan is hij symmetrisch. De vouwlijn heet spiegelas.',
   gen(r){ return {g:r.pick(['A','H','M','O','T','U','V','W','X','Y']),f:r.shuffle(['F','G','J','L','N','P','R','S','Z']).slice(0,3)} },
   vraag:v=>`Welke letter is symmetrisch? Je kunt hem dan dubbelvouwen zodat de helften precies op elkaar passen.`,
-  opties:v=>[[v.g,true]].concat(v.f.map(x=>[x,false,['N','S','Z'].includes(x)?`De ${x} ziet er hetzelfde uit als je hem omdraait, maar vouwen lukt niet: de helften passen niet op elkaar.`:`Vouw de ${x} in gedachten dubbel. De twee helften passen niet op elkaar.`])),
+  opties:v=>[[v.g,true]].concat(v.f.map(x=>[x,false,['N','S','Z'].includes(x)?`De ${x} lijkt hetzelfde als je hem omdraait. Maar vouwen lukt niet: de helften passen niet op elkaar.`:`Vouw de ${x} in gedachten dubbel. De twee helften passen niet op elkaar.`])),
   anders:v=>`Zet een spiegeltje midden op de letter ${v.g}. Zie je dan weer de hele letter? Dan is hij symmetrisch.`
 });
 
@@ -221,7 +221,7 @@ L({id:'M04.hoeken',niv:4,dom:'M',sub:'meetkunde',naam:'Hoeken: scherp, recht of 
   anders:v=>`Houd de hoek van een blad papier in de hoek. ${v.g<90?'De hoek is smaller dan het papier.':v.g===90?'Hij past precies.':'De hoek is wijder dan het papier.'}`
 });
 L({id:'B04.taxi',niv:4,dom:'B',sub:'formules',naam:'Rekenregel: vast bedrag plus per stuk',
-  uitleg:'Bij veel prijzen betaal je een vast bedrag en dan nog per kilometer of per uur. Reken eerst het deel per stuk uit en tel dan het vaste bedrag erbij.',
+  uitleg:'Vaak betaal je een vast bedrag. Daarna betaal je per kilometer of per uur. Reken eerst het deel per stuk uit. Tel dan het vaste bedrag erbij.',
   gen(r){ const [w,eh,vast,per]=r.pick([['Een taxirit','km',[3,4,5],[2,3]],['Een fiets huren','uur',[5,6,10],[2,3,4]],['Een feestje in de speeltuin','kind',[10,15,20],[4,5,6]]]); return {w,eh,v:r.pick(vast),p:r.pick(per),n:r.int(3,9)} },
   vraag:v=>`${v.w} kost € ${v.v} vast. Daarbij betaal je € ${v.p} per ${v.eh}. Wat kost het voor ${v.n} ${v.eh==='kind'?'kinderen':v.eh}?`,
   antw:v=>v.v+v.p*v.n, eenheid:'€',

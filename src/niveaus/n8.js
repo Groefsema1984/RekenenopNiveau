@@ -49,7 +49,7 @@ L({id:'V8.reeel',niv:12,dom:'V',sub:'groei',naam:'Reële groei: loon en inflatie
   sab:v=>({intro:`Loon +${v.a}%, prijzen +${v.b}%. Jesse rekent uit hoeveel je er echt op ${v.a>v.b?'vooruit':'achteruit'} gaat.`,stappen:[`Het loon gaat ${v.a}% omhoog.`,`De prijzen ${v.b}% omhoog.`,`${v.a} − ${v.b} = ${v.a-v.b}, dus ${Math.abs(v.a-v.b)}% ${v.a>v.b?'meer':'minder'} koopkracht.`],fout:2,juist:Math.abs(v.x),check:Math.abs(v.a-v.b),eenheid:'%',vraag:`Met hoeveel procent ${v.a>v.b?'stijgt':'daalt'} je koopkracht echt? Rond af op 1 decimaal.`,uitleg:'Percentages van verschillende dingen mag je niet zomaar aftrekken. Deel de groeifactoren.',goed:[`${nl(1+v.a/100)} : ${nl(1+v.b/100)} ≈ ${nl(rondaf((1+v.a/100)/(1+v.b/100),4))}`,`${nl(Math.abs(v.x))}% ${v.a>v.b?'erbij':'eraf'}`]})
 });
 L({id:'V8.halvering',niv:12,dom:'V',sub:'groei',naam:'Halveringstijd',rm:true,verwar:['V7.terugfactor'],
-  uitleg:'Bij een halveringstijd van 6 uur is er na 6 uur de helft over, na 12 uur een kwart, na 18 uur een achtste. Na k halveringstijden: begin × 0,5ᵏ.',
+  uitleg:'Bij een halveringstijd van 6 uur is er na 6 uur de helft over. Na 12 uur is er een kwart over en na 18 uur een achtste. Na k halveringstijden: begin × 0,5ᵏ.',
   gen(r){ const [s,h,e]=r.pick([['cafeïne in je bloed',5,'mg'],['een medicijn in je bloed',6,'mg'],['een radioactieve stof',8,'gram'],['een pijnstiller in je bloed',4,'mg']]); return {s,h,e,b:r.pick([80,160,200,240,400,800]),k:r.int(2,5),t:r.pick(['over','tijd'])} },
   vraag:v=>v.t==='over'?`De halveringstijd van ${v.s} is ${v.h} uur. Je begint met ${v.b} ${v.e}. Hoeveel is er na ${v.h*v.k} uur over?`:`De halveringstijd van ${v.s} is ${v.h} uur. Je begint met ${v.b} ${v.e}. Na hoeveel uur is er nog ${nl(v.b/2**v.k)} ${v.e} over?`,
   antw:v=>v.t==='over'?v.b/2**v.k:v.h*v.k, eenheid:v=>v.t==='over'?v.e:'uur',
@@ -58,7 +58,7 @@ L({id:'V8.halvering',niv:12,dom:'V',sub:'groei',naam:'Halveringstijd',rm:true,ve
   anders:v=>({tekst:'Maak een tabel: elke '+v.h+' uur halveert de hoeveelheid.',tabel:{kop:['uur','over ('+v.e+')'],rijen:Array.from({length:v.k+1},(_,i)=>[i*v.h,nl(v.b/2**i)])}})
 });
 L({id:'V8.indexbasis',niv:12,dom:'V',sub:'procent',naam:'Indexcijfers met een ander basisjaar',rm:true,dec:1,verwar:['V7.index'],
-  uitleg:'Wil je een ander basisjaar, dan deel je alle indexcijfers door het indexcijfer van het nieuwe basisjaar en vermenigvuldig je met 100.',
+  uitleg:'Wil je een ander basisjaar? Deel dan alle indexcijfers door het indexcijfer van het nieuwe basisjaar. Vermenigvuldig daarna met 100.',
   gen(r){ let i1,i2; do{ i1=r.pick([105,110,112,115,120,125,130]); i2=r.pick([120,125,130,140,150,156,160,175]) }while(i2<=i1||rondaf(i2/i1*100,1)===i2-i1+100); return {i1,i2,j:[2015,2020,2025],c:r.pick(['De prijs van een bioscoopkaartje','De huurprijzen','De prijs van een treinkaartje'])} },
   vraag:v=>`${v.c}: indexcijfer ${v.j[0]} = 100, ${v.j[1]} = ${v.i1}, ${v.j[2]} = ${v.i2}. Je neemt ${v.j[1]} als nieuw basisjaar (= 100). Wat is dan het indexcijfer van ${v.j[2]}? Rond af op 1 decimaal.`,
   antw:v=>rondaf(v.i2/v.i1*100,1),
@@ -96,6 +96,7 @@ L({id:'M8.dichtheid',niv:12,dom:'M',sub:'inhoud',naam:'Dichtheid: massa uit volu
   anders:v=>`Elk blokje van 1 cm³ weegt ${nl(v.dh)} g. Hoeveel van die blokjes zitten er in het blok?`
 });
 L({id:'M8.zwembad',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van samengestelde ruimtes',rm:true,verwar:['M6.prisma'],
+  fig:v=>FIG.badZij(v.a,v.b,v.d1,v.d2,v.a+' m',v.b+' m',nl(v.d1)+' m',nl(v.d2)+' m'),   /* schets (ronde 28-12) */
   uitleg:'Splits een ingewikkelde vorm in delen waarvan je de inhoud kunt berekenen, en tel ze op. Let op de eenheid: 1 m³ = 1000 liter.',
   gen(r){ let a,b; do{ a=r.pick([5,8,10,12]); b=r.pick([5,8,10,15]) }while(a===b); return {a,b,w:r.pick([4,5,6,8]),d1:r.pick([0.8,1,1.2]),d2:r.pick([1.8,2,2.5,3])} },
   vraag:v=>`Een zwembad is ${v.w} m breed. Het ondiepe deel is ${v.a} m lang en ${nl(v.d1)} m diep. Het diepe deel is ${v.b} m lang en ${nl(v.d2)} m diep. Beide delen hebben een vlakke bodem. Hoeveel liter water gaat erin?`,
@@ -105,7 +106,7 @@ L({id:'M8.zwembad',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van samengestelde ru
   anders:v=>`Teken het bad van opzij: twee rechthoeken naast elkaar. Elk deel is een balk.`
 });
 L({id:'M8.maquette',niv:12,dom:'M',sub:'meetkunde',naam:'Schaalmodellen: inhoud omrekenen',rm:true,dec:3,verwar:['M7.inhoudk3'],
-  uitleg:'Bij schaal 1 : k is elke lengte in het echt k keer zo groot, dus de inhoud k × k × k = k³ keer zo groot. Reken daarna om: 1 m³ = 1 000 000 cm³.',
+  uitleg:'Bij schaal 1 : k is elke lengte in het echt k keer zo groot. De inhoud is dan k × k × k = k³ keer zo groot. Reken daarna om: 1 m³ = 1 000 000 cm³.',
   gen(r){ return {k:r.pick([10,20,50,100]),V:r.pick([120,240,500,800,1600,2400]),c:r.pick(['een gebouw','een silo','een sporthal','een tribune'])} },
   vraag:v=>`Een maquette van ${v.c} heeft schaal 1 : ${v.k}. De maquette heeft een inhoud van ${nl(v.V)} cm³. Hoeveel m³ is de echte inhoud?`,
   antw:v=>rondaf(v.V*v.k**3/1e6,3), eenheid:m3,

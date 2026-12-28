@@ -103,6 +103,7 @@ MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling k
 MORFOLOGIK_RULE_NL_NL | schoolkantine-bestelling | De schoolkantine-bestelling kost € 10,90 inclusief 9% btw. Wat is de prijs zonder btw?
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | spiegelas | Een figuur is symmetrisch als je hem zo kunt vouwen dat de twee helften precies op elkaar passen. De vouwlijn heet spiegelas.
+MORFOLOGIK_RULE_NL_NL | spiegelas | Kun je een figuur vouwen zodat de helften precies op elkaar passen? Dan is hij symmetrisch. De vouwlijn heet spiegelas.
 MORFOLOGIK_RULE_NL_NL | stapfouten | Tel- en stapfouten
 MORFOLOGIK_RULE_NL_NL | tussengesprek | Vier vragen voor het overleg met de leerkracht, bijvoorbeeld bij het tussengesprek na 6 weken. Zo wordt een cijfer een afspraak.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf rekenen en toon d

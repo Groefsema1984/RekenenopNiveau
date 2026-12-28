@@ -8,25 +8,25 @@ const kaart94 = (titel,regels) => bron(titel,regels.map(x=>`<p>${x}</p>`).join('
 
 // ---------- Niveau 2 (groep 4) ----------
 L({id:'X2.stickers',niv:2,dom:'G',sub:'bewerkingen',naam:'Verhaalsom: stickers erbij',ctx:true,
-  uitleg:'Er komt iets bij, dus je doet plus. Doe eerst de tientallen erbij en dan de losse.',
+  uitleg:'Er komt iets bij, dus je doet plus. Doe eerst de tientallen erbij. Dan de losse.',
   gen(r){ let a,b; do{ a=r.int(21,59); b=r.int(12,38) }while(a%10+b%10<10||a+b>99); return {a,b} },
   vraag:v=>`${kaart94('⭐ Stickers',[`Je hebt <b>${v.a}</b> stickers.`,`Je krijgt er <b>${v.b}</b> bij.`])}Hoeveel stickers heb je nu?`,
   antw:v=>v.a+v.b, eenheid:'stickers',
   stappen:v=>[st(`${v.a} + ${v.b-v.b%10} = ${v.a+v.b-v.b%10}`,v.a+v.b-v.b%10),st(`${v.a+v.b-v.b%10} + ${v.b%10} = ${v.a+v.b}`,v.a+v.b)],
-  fouten:v=>[[v.a+v.b-10,'Over de tien ga je naar het volgende tiental.'],[v.a-v.b,'Je krijgt er stickers bij. Doe plus.'],[v.a+v.b+10,'Tel de tientallen nog eens.']],
+  fouten:v=>[[v.a+v.b-10,'Over de tien: ga naar het volgende tiental.'],[v.a-v.b,'Je krijgt er stickers bij. Doe plus.'],[v.a+v.b+10,'Tel de tientallen nog eens.']],
   anders:v=>`Spring op de getallenlijn: vanaf ${v.a} eerst ${v.b-v.b%10} verder, dan nog ${v.b%10}.`
 });
 L({id:'X2.snoep',niv:2,dom:'G',sub:'bewerkingen',naam:'Verhaalsom: snoepjes uitdelen',ctx:true,
-  uitleg:'Er gaat iets af, dus je doet min. Haal eerst de tientallen eraf en dan de losse.',
+  uitleg:'Er gaat iets af, dus je doet min. Haal eerst de tientallen eraf. Dan de losse.',
   gen(r){ let a,b; do{ a=r.int(41,95); b=r.int(13,38) }while(a%10>=b%10||a-b<10); return {a,b} },
   vraag:v=>`${kaart94('🍬 Trakteren',[`In de zak zitten <b>${v.a}</b> snoepjes.`,`Je deelt er <b>${v.b}</b> uit.`])}Hoeveel snoepjes zitten er nog in de zak?`,
   antw:v=>v.a-v.b, eenheid:'snoepjes',
   stappen:v=>[st(`${v.a} − ${v.b-v.b%10} = ${v.a-v.b+v.b%10}`,v.a-v.b+v.b%10),st(`${v.a-v.b+v.b%10} − ${v.b%10} = ${v.a-v.b}`,v.a-v.b)],
-  fouten:v=>[[v.a-v.b+10,'Onder de tien ga je naar het tiental ervoor.'],[v.a+v.b,'Je deelt snoepjes uit. Er gaan er dus af.'],[v.a-v.b-10,'Tel de tientallen nog eens.']],
+  fouten:v=>[[v.a-v.b+10,'Onder de tien: ga naar het tiental ervoor.'],[v.a+v.b,'Je deelt snoepjes uit. Er gaan er dus af.'],[v.a-v.b-10,'Tel de tientallen nog eens.']],
   anders:v=>`Spring terug op de getallenlijn: vanaf ${v.a} eerst ${v.b-v.b%10} terug, dan nog ${v.b%10}.`
 });
 L({id:'X2.wielen',niv:2,dom:'V',sub:'vtabel',naam:'Verhaalsom: hoeveel wielen?',ctx:true,
-  uitleg:'Elk ding heeft evenveel. Doe het aantal dingen keer het aantal per ding.',
+  uitleg:'Elk ding heeft evenveel. Doe het aantal keer het aantal per ding.',
   gen(r){ const d=r.pick([['fietsen','fiets',2,'🚲'],['auto\'s','auto',4,'🚗'],['stoelen','stoel',4,'💺']]); return {d,n:r.int(3,9)} },
   vraag:v=>`${kaart94(v.d[3]+' '+v.d[0][0].toUpperCase()+v.d[0].slice(1),[`Er staan <b>${v.n} ${v.d[0]}</b>.`,`Elke ${v.d[1]} heeft <b>${v.d[2]}</b> ${v.d[1]==='stoel'?'poten':'wielen'}.`])}Hoeveel ${v.d[1]==='stoel'?'poten':'wielen'} zijn het samen?`,
   antw:v=>v.n*v.d[2],
