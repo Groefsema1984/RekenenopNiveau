@@ -166,6 +166,23 @@ async function paboGroepen() {
       const uit = $('#vUit'); uit.textContent = 'Accountcode: ' + r.accountcode + '  ·  reservecode: ' + r.reservecode + '  ·  geldig tot: ' + (new Date(r.tot).getUTCFullYear() >= 2099 ? 'geen einddatum' : new Date(r.tot).toLocaleDateString('nl-NL')); uit.classList.remove('verborgen'); }
     catch (x) { melding(x.message, true, 8000); }
   });
+  // testvakken: nog niet gelanceerde vakken alvast open voor kinderen in één account (Sander 28-12). De accountcode wordt niet bewaard.
+  const testTonen = r => {
+    $('#tKinderen').innerHTML = r.kinderen.map(k => `<label class="vink"><input type="checkbox" name="tKind" value="${esc(k.id)}"${k.aan ? ' checked' : ''}> ${esc(k.bijnaam)} <span class="zacht klein">${esc(k.groep || '')}</span></label>`).join('');
+    $('#fTestKind').classList.toggle('verborgen', !r.kinderen.length);
+  };
+  $('#fTest').addEventListener('submit', async e => {
+    e.preventDefault(); $('#tUit').textContent = ''; $('#fTestKind').classList.add('verborgen');
+    try { const r = await functie('ouder', { actie: 'beheer_testvakken', accountcode: $('#tCode').value }); testTonen(r); if (!r.kinderen.length) $('#tUit').textContent = 'Er staan nog geen kinderen in dit account.'; }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#fTestKind').addEventListener('submit', async e => {
+    e.preventDefault();
+    try { const r = await functie('ouder', { actie: 'beheer_testvakken', accountcode: $('#tCode').value, kinderen: [...document.querySelectorAll('[name=tKind]:checked')].map(x => x.value) }); testTonen(r);
+      const n = r.kinderen.filter(k => k.aan).length;
+      $('#tUit').textContent = n ? `Bewaard. De testvakken staan open voor ${n} ${n === 1 ? 'kind' : 'kinderen'}. Ze komen vanzelf op het startscherm, meestal binnen 10 minuten.` : 'Bewaard. De testvakken staan voor niemand meer open.'; }
+    catch (x) { melding(x.message, true, 8000); }
+  });
   $('#fStat').addEventListener('submit', e => { e.preventDefault(); statistiek(); });
   $('#fPaboGroep').addEventListener('submit', async e => {
     e.preventDefault();

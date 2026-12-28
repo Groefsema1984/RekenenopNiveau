@@ -176,6 +176,7 @@ export function ouderHandler(deps) {
       case 'nieuwe_codes':  return nieuweCodes(deps, wie);
       case 'beheer_codes':  return beheerCodes(deps, wie, d);
       case 'beheer_vrij_account': return beheerVrijAccount(deps, wie, d);
+      case 'beheer_testvakken':   return beheerTestvakken(deps, wie, d);
       case 'beheer_democode':     return beheerDemocode(deps, wie, d);
       case 'beheer_democodes':    return beheerDemocodes(deps, wie);
       case 'beheer_maandcode':    return beheerMaandcode(deps, wie, d);
@@ -296,6 +297,32 @@ async function beheerVrijAccount(deps, wie, d) {
   await q("insert into public.abonnementen(ouder_id, pakket, plan, status, betaald_tot, extra) values ($1, 'compleet', 'jaar', 'actief', $2, '{}')", [id, tot]);
   await log(q, id, 'beheer_vrij_account', { door: wie.id, tot: +tot });
   return { accountcode: code, reservecode: reserve, tot: +tot };
+}
+// beheer: vakken die nog niet gelanceerd zijn alvast openzetten voor een paar kinderen van één account (Sander 28-12: eerst zelf spelen,
+// dan pas live). Per kind, zodat bijvoorbeeld de keurder van de app-winkel in hetzelfde account niets ziet. Zoeken met de accountcode:
+// die kent alleen de ouder zelf. Zonder 'kinderen' geeft dit alleen de stand; met 'kinderen' (lijst van id's) zijn precies die kinderen aan.
+async function beheerTestvakken(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  await rem(q, 'testvakken:' + wie.id, 30, 60);
+  if (!isAccountcode(d.accountcode)) throw new Fout('Vul de accountcode van het ouderaccount in.');
+  const o = (await q('select o.id from public.ouders o join auth.users u on u.id = o.id where u.email = $1', [(await accountInlog(d.accountcode)).email]))[0];
+  if (!o) throw new Fout('Geen ouderaccount met deze accountcode.', 404);
+  if (Array.isArray(d.kinderen)) {
+    const aan = d.kinderen.map(String);
+    await deps.db.tx(async q => {
+      const eigen = (await q('select id from public.kinderen where ouder_id = $1', [o.id])).map(k => k.id);
+      if (aan.some(k => !eigen.includes(k))) throw new Fout('Dit kind hoort niet bij dit account.', 404);
+      for (const k of eigen) {
+        await q('delete from prive.testvakken where kind_id = $1', [k]);
+        if (aan.includes(k)) for (const app of Object.keys(TESTVAKKEN)) await q('insert into prive.testvakken(kind_id, app) values ($1,$2)', [k, app]);
+      }
+      await log(q, o.id, 'beheer_testvakken', { door: wie.id, n: aan.length });
+    });
+  }
+  const kinderen = await q(`select k.id, k.bijnaam, k.groep, exists (select 1 from prive.testvakken t where t.kind_id = k.id) as aan
+                            from public.kinderen k where k.ouder_id = $1 order by k.aangemaakt`, [o.id]);
+  return { kinderen, vakken: Object.keys(TESTVAKKEN).map(a => APPNAAM_APPARAAT[a]) };
 }
 // beheer: democode voor een school (promotiepakket, Sander 10-12). Werkt 30 dagen als koppelcode in elke app, op elk apparaat.
 // Achter de code: een gratis account zonder betaling; elk gekoppeld apparaat krijgt daarin een eigen proefleerling "Demo".
@@ -1125,17 +1152,17 @@ async function maandcodeInwisselen(deps, req, wie, d) {
 
 async function koppelcode(deps, wie, d) {
   const q = deps.db.q;
-  if (!APPS.includes(d.app)) throw new Fout('Kies een programma.');
+  if (!KOPPEL_APPS.includes(d.app)) throw new Fout('Kies een programma.');
   const kind = (await q('select id from public.kinderen where id = $1 and ouder_id = $2', [String(d.kind || ''), wie.id]).catch(() => []))[0];
   if (!kind) throw new Fout('Dit kind hoort niet bij jouw account.', 404);
-  const t = await toegangOuder(q, deps, wie.id, d.app);
+  const t = await toegangVanKind(q, deps, kind.id, d.app);
   if (t.status === 'typen_na_bedenktijd') throw new Fout(`Typen gaat in het pakket Compleet open op ${new Date(t.vanaf).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', timeZone: 'Europe/Amsterdam' })}, na de bedenktijd van 14 dagen.`, 402);
   if (!t.ok) throw new Fout(t.status === 'niet_in_pakket' ? 'Dit programma zit niet in je pakket.' : 'Start eerst je abonnement of proefperiode.', 402);
   await rem(q, 'koppelcode:' + wie.id, 20, 60);
   if (await aantalApparaten(q, kind.id, d.app) >= MAX_APPARATEN) throw new Fout(`Er zijn al ${MAX_APPARATEN} apparaten gekoppeld voor dit kind. Ontkoppel eerst een apparaat dat niet meer gebruikt wordt.`, 409);
   const code = nieuweKoppelcode(deps.rnd), verloopt = new Date(+deps.nu() + KOPPEL_MINUTEN * 60e3);
   await q('insert into prive.koppelcodes(hash, kind_id, app, verloopt) values ($1,$2,$3,$4)', [await sha256(normaliseerKoppelcode(code)), kind.id, d.app, verloopt.toISOString()]);
-  return { code, verloopt: +verloopt, link: appAdres(deps, d.app) + '?koppel=' + code };
+  return { code, verloopt: +verloopt, link: (appAdres(deps, d.app) || TESTVAKKEN[d.app] || '') + '?koppel=' + code };
 }
 // Topo op Niveau: de ouder zet in het portaal een overhoring van school klaar (of haalt hem weg).
 // De overhoring komt in de Topo-voortgang van het kind; de app haalt hem op bij de volgende keer opslaan.
@@ -1194,6 +1221,18 @@ async function overhoring(deps, wie, d) {
     await log(q, wie.id, wis ? 'overhoring_weg' : 'overhoring', { app: 'topo' });
     return { overhoringen: lijst.filter(x => !x.weg) };
   });
+}
+// Vakken in de testfase, met hun (verborgen) adres. Alleen kinderen met een rij in prive.testvakken krijgen ze te zien.
+// 'economie' staat bewust niet in APPS en PAKKETTEN: het is nog nergens te koop en zit nog niet in Compleet.
+const TESTVAKKEN = { digitaal: 'https://op-niveau.nl/digitaal/', economie: 'https://op-niveau.nl/economie/' };
+const KOPPEL_APPS = [...new Set([...APPS, ...Object.keys(TESTVAKKEN)])];
+async function isTestvak(q, kind, app) {
+  return !!TESTVAKKEN[app] && !!(await q('select 1 from prive.testvakken where kind_id = $1 and app = $2', [kind, app])).length;
+}
+// de vakken die een kind nu op een apparaat krijgt: gelanceerd (met adres) en in het pakket, of als testvak aangezet
+async function openVoorKind(q, deps, kind, app) {
+  if (!appAdres(deps, app) && !(await isTestvak(q, kind, app))) return false;
+  return (await toegangVanKind(q, deps, kind, app)).ok;
 }
 const appAdres = (deps, app) => ({ taal: deps.cfg.appTaal, rekenen: deps.cfg.appRekenen, woordjes: deps.cfg.appWoordjes, engels: deps.cfg.appEngels, geschiedenis: deps.cfg.appGeschiedenis, topo: deps.cfg.appTopo, verkeer: deps.cfg.appVerkeer, typen: deps.cfg.appTypen, natuur: deps.cfg.appNatuur, burgerschap: deps.cfg.appBurgerschap, lezen: deps.cfg.appLezen, digitaal: deps.cfg.appDigitaal }[app]);
 // Per kind in één keer een koppellink voor elke app die nu open is. De ouder deelt die links met één knop.
@@ -1275,7 +1314,7 @@ export function appHandler(deps) {
   return req => veilig(req, deps, async () => {
     const app = new URL(req.url).searchParams.get('app');
     if (app === 'alle') { const d = await leesJson(req, 2000); if (d.actie === 'koppelalles') return koppelAlles(deps, req, d); if (d.actie === 'vakkenbij') return vakkenBij(deps, req, d); if (d.actie === 'klaskeuze') return klasKeuze(deps, req, d); throw new Fout('Onbekende actie'); }
-    if (!APPS.includes(app)) throw new Fout('Onbekende app');
+    if (!KOPPEL_APPS.includes(app)) throw new Fout('Onbekende app');
     const d = await leesJson(req, MAX_STAAT_BYTES + MAX_EVENTS * MAX_EVENT_BYTES);
     if (d.actie === 'koppel') return d.token ? koppelMetSleutel(deps, req, app, d) : koppel(deps, req, app, d);
     if (d.actie === 'sync2') return sync(deps, app, d);
@@ -1289,10 +1328,13 @@ export function appHandler(deps) {
 
 async function toegangVanKind(q, deps, kind, app) {
   const k = (await q('select ouder_id from public.kinderen where id = $1', [kind]))[0];
-  return k ? toegangOuder(q, deps, k.ouder_id, app) : { ok: false, status: 'geen', tot: null };
+  if (!k) return { ok: false, status: 'geen', tot: null };
+  const t = await toegangOuder(q, deps, k.ouder_id, app);
+  // testvak: open zolang het account zelf een lopend abonnement (of gratis toegang) heeft
+  return !t.ok && await isTestvak(q, kind, app) ? toegang(await abonnementVan(q, k.ouder_id), deps.nu()) : t;
 }
 
-const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau', digitaal: 'Digitaal op Niveau' };
+const APPNAAM_APPARAAT = { taal: 'Taal op Niveau', rekenen: 'Rekenen op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau', digitaal: 'Digitaal op Niveau', economie: 'Economie op Niveau' };
 async function aantalApparaten(q, kind, app) {
   return (await q('select count(*)::int n from public.apparaten where kind_id = $1 and omschrijving = $2 and ingetrokken is null', [kind, APPNAAM_APPARAAT[app]]))[0].n;
 }
@@ -1363,10 +1405,9 @@ async function koppelAlles(deps, req, d) {
     const k = (await q(`update prive.koppelcodes set keer = keer + 1, gebruikt = now()
                         where hash = $1 and app = 'alle' and verloopt > now() and keer < $2 returning kind_id`, [await sha256(code), KINDCODE_KEER]))[0];
     if (!k) return null;
-    const ouder = (await q('select ouder_id from public.kinderen where id = $1', [k.kind_id]))[0];
     const sleutels = {};
-    for (const app of APPS) {
-      if (!appAdres(deps, app) || !ouder || !(await toegangOuder(q, deps, ouder.ouder_id, app)).ok) continue;
+    for (const app of KOPPEL_APPS) {
+      if (!(await openVoorKind(q, deps, k.kind_id, app))) continue;
       if (await aantalApparaten(q, k.kind_id, app) >= MAX_APPARATEN) continue;
       const token = nieuwToken(deps.rnd);
       await q('insert into public.apparaten(kind_id, token_hash, omschrijving) values ($1,$2,$3)', [k.kind_id, await sha256(token), APPNAAM_APPARAAT[app]]);
@@ -1388,7 +1429,7 @@ async function koppelAlles(deps, req, d) {
 async function vakkenBij(deps, req, d) {
   const q = deps.db.q;
   await remVol(q, 'koppel:' + ip(req), KOPPEL_REM, 15);
-  const s = d.sleutel || {}, heeft = Array.isArray(d.heeft) ? d.heeft.filter(a => APPS.includes(a)) : [];
+  const s = d.sleutel || {}, heeft = Array.isArray(d.heeft) ? d.heeft.filter(a => KOPPEL_APPS.includes(a)) : [];
   const a = (await q('select kind_id, ingetrokken from public.apparaten where token_hash = $1', [await sha256(String(s.t || ''))]))[0];
   if (!a || a.ingetrokken || a.kind_id !== String(s.i || '')) { await noteer(q, 'koppel:' + ip(req)); throw new Fout('Dit apparaat is niet (meer) gekoppeld.', 401); }
   const ouder = (await q('select ouder_id, groep, groep_schooljaar from public.kinderen where id = $1', [a.kind_id]))[0];
@@ -1396,7 +1437,7 @@ async function vakkenBij(deps, req, d) {
   /* de groep gaat altijd mee: het startscherm toont wat de ouder instelde (of wat er op 1 augustus vanzelf bij kwam) */
   const groep = { groep: ouder.groep, kiesKlas: await moetKlasKiezen(q, deps, ouder) };
   const open = [];
-  for (const app of APPS) if (!heeft.includes(app) && appAdres(deps, app) && (await toegangOuder(q, deps, ouder.ouder_id, app)).ok) open.push(app);
+  for (const app of KOPPEL_APPS) if (!heeft.includes(app) && await openVoorKind(q, deps, a.kind_id, app)) open.push(app);
   if (!open.length) return { sleutels: {}, ...groep };
   await rem(q, 'vakkenbij:' + a.kind_id, 20, 60);
   const sleutels = {};
