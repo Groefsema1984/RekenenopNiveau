@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '0890308f6d';
+const BOUW = '54a3303b23';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1260,7 +1260,7 @@ function staartMelding(w,it){
   if(EENH_SOORT[u]){
     if(woorden.length>1&&!STAART_OK.test(woorden[1])&&!new RegExp('\\b'+woorden[1].slice(0,4),'i').test(q)) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
     const inVraag=[...q.matchAll(/(?:^|[\s(\d])(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
-    const zin=(q.split(/(?<=[.?!:])\s+/).filter(z=>/\?|…/.test(z)).pop()||'');
+    const zin=(q.replace(/([.?!:])\s+/g,'$1\n').split('\n').filter(z=>/\?|…/.test(z)).pop()||'');
     const gevr=[...zin.matchAll(/(?:hoeveel|in|op|per|aantal|=\s*…?)\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const zinEenh=[...zin.matchAll(/(?:…|\.\.\.|\?)\s*(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const doel=(gevr.find(x=>EENH_SOORT[x]===EENH_SOORT[u])||zinEenh.find(x=>EENH_SOORT[x]===EENH_SOORT[u]));
@@ -1796,7 +1796,7 @@ function foutenbank(it,res){
   const zf=res.zeker===true;   // alleen als het kind echt Zeker koos (niet bij zeker=null: uitgewerkt voorbeeld, opdracht)
   const basis=f&&(!f.opgelost||f.na)?f:{keer:0,t0:nu};   // fout bij de week-terugkomst: verder op het oude item (keer, zf)
   S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,
-    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
+    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:(res.vormWeer&&!basis.keer?1:2), vormWeer:!!res.vormWeer, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
 }
 const NOODREM_DAGEN = 2;
 // Na de noodrem: een opgave uit een leerdoel dat de leerling al beheerst (liefst hetzelfde domein), zodat de ronde
@@ -7488,6 +7488,7 @@ function indienen(zeker){
   { const a=$('#antw'), vm=a&&!a.disabled?vormMelding(a.value,it):''; if(vm){ melding(vm,6000); a.focus(); return } }   // vraag om één vorm: eerst de goede vorm laten typen
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker; if(Q.hint.vorm) res.woordvorm=true }   // woordvorm: betekenis was al goed
+  if(Q.hint&&Q.hint.vorm&&!res.goed&&res.mis==='woordvorm'){ res.zeker=null; res.vormWeer=true }   // weer een woordvorm: het woord kent het kind, dus geen zekere fout; de vorm komt nog één keer terug (melding Engels 28-12, keuring 16)
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
   if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
