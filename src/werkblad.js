@@ -126,12 +126,12 @@ function wbGroepDoelen(lijst,max){ const tel={};
   if(top.length<max){ const n=Math.round(lijst.reduce((s,x)=>s+(x.niv||0),0)/Math.max(1,lijst.filter(x=>x.niv).length))||1; ldsVan(n).filter(wbBruikbaar).forEach(l=>{ if(top.length<max&&!top.some(t=>t.id===l.id)) top.push({id:l.id,soort:'niveau',niv:n}) }) }
   return top }
 function wbItem(id){ const ld=LD[id]; const it=maakItem(id,{trede:3,vorm:ld.opties?'mc':'open',bron:'werkblad'});
-  const juist=it.vorm==='mc'?(()=>{ const i=it.opties.findIndex(o=>o.goed); return 'ABCD'[i]+' ('+String(it.opties[i].t).replace(/<[^>]+>/g,'')+')' })():antwTekst(ld,it.v);
+  const juist=it.vorm==='mc'?(()=>{ const i=it.opties.findIndex(o=>o.goed); return keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[i]+' ('+String(it.opties[i].t).replace(/<[^>]+>/g,'')+')' })():antwTekst(ld,it.v);
   return Object.assign(it,{juist:String(juist).replace(/<[^>]+>/g,'')}) }
 const wbSchoon = h => String(h||'').replace(/\son\w+="[^"]*"/g,'').replace(/<(input|button|select|textarea)\b[^>]*>/g,'_____');
 function wbOpgaveHtml(it,nr){ const e=it.eenheid;
   return `<div class="wb-opg"><span class="wb-nr">${nr}</span><div><div class="wb-vraag">${wbSchoon(it.vraag)}</div>${it.fig?`<div class="figuur wb-fig">${wbSchoon(it.fig)}</div>`:''}
-   ${it.vorm==='mc'?`<ol type="A" class="wb-mc">${it.opties.map(o=>`<li><span class="wb-hokje"></span>${wbSchoon(o.t)}</li>`).join('')}</ol>`:`<div class="wb-lijn">Antwoord: ${e==='€'?'€ ':''}<span></span>${e&&e!=='€'?' '+esc(e):''}</div>`}</div></div>` }
+   ${it.vorm==='mc'?`<ol type="${keuzeLabels([it.vraag,it.fig,it.tekst].join(' '),it.opties)[0]==='1'?'1':'A'}" class="wb-mc">${it.opties.map(o=>`<li><span class="wb-hokje"></span>${wbSchoon(o.t)}</li>`).join('')}</ol>`:`<div class="wb-lijn">Antwoord: ${e==='€'?'€ ':''}<span></span>${e&&e!=='€'?' '+esc(e):''}</div>`}</div></div>` }
 function wbVoorbeeldHtml(it){ let u=''; try{ u=uitwerkingHtml(it) }catch(e){ u='' } if(!u) return '';
   return `<div class="wb-vb"><span class="eyebrow">Voorbeeld</span><div class="wb-vraag">${wbSchoon(it.vraag)}</div>${it.fig?`<div class="figuur wb-fig">${wbSchoon(it.fig)}</div>`:''}${wbSchoon(u)}<p class="klein" style="margin:4px 0 0"><b>Antwoord: ${esc(it.juist)}</b></p></div>` }
 // één werkblad (A4): kop, per leerdoel een voorbeeld en opgaven; geeft ook de antwoorden terug
