@@ -21,7 +21,7 @@ const TEKSTEN_LES = [
   "hont",
   "hond",
   "Nu jij! Is het hoed met d of t? Maak het woord langer. Denk even na.",
-  "Schrijf je hoed met d of t?",
+  "Schrijf je het met d of t?",
   "d",
   "Met een d! Twee hoeden. Daar hoor je een d.",
   "d",

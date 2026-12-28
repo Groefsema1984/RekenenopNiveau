@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { font, kleur, maat, vakken } from '../brand';
 import { inF, schuif, uitF, veer } from '../anim';
 import type { LayoutProps } from '../Les';
-import { Kaart, Vink, VLAK } from '../ui';
+import { Kaart, ONDERTITEL_STROOK, Vink, VLAK } from '../ui';
 import { VakComponent } from '../vak/VakComponent';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -29,7 +29,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
   const vraagB = metBeeld ? optB : VLAK.b - 300;
   // keuring 16 (22-12): een lange vraag liep door de denkbalk; kies een lettergrootte waarbij de vraag in 3 regels past
   const vlen = (s.vraag ?? '').length;
-  const vraagFs = [70, 62, 56, 50, 44, 40].find((fs) => fs <= (vlen > (metBeeld ? 40 : 70) ? 56 : 70) && Math.ceil(vlen / (vraagB / (fs * 0.64))) * fs * 1.15 <= 200) ?? 40;
+  const vraagFs = [70, 62, 56, 50, 44, 40].find((fs) => fs <= (vlen > (metBeeld ? 40 : 70) ? 56 : 70) && Math.ceil(vlen / (vraagB / (fs * 0.78))) * fs * 1.15 <= 200) ?? 40;
   return (
     <AbsoluteFill style={{ opacity: uitF(f, s.duur) }}>
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y - 6, display: 'inline-block', fontFamily: font.kop, fontWeight: 800,
@@ -54,18 +54,19 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
       </div>
       {opties.length ? (
         <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 350, width: optB, display: 'grid',
-          gridTemplateColumns: metBeeld ? '1fr' : '1fr 1fr', gap: metBeeld ? 20 : 28 }}>
+          gridTemplateColumns: metBeeld ? '1fr' : '1fr 1fr', gap: metBeeld ? (opties.length >= 3 ? 14 : 20) : 28 }}>
           {opties.map((o, i) => {
+            const klein = metBeeld && opties.length >= 3;
             const t = s.spreekStart + 10 + i * 6;
             const goed = onthuld && i === goedIdx;
             const dim = onthuld && i !== goedIdx;
             return (
-              <Kaart key={i} style={{ display: 'flex', alignItems: 'center', gap: 28, padding: '26px 34px',
+              <Kaart key={i} style={{ display: 'flex', alignItems: 'center', gap: klein ? 20 : 28, padding: klein ? '14px 28px' : '26px 34px',
                 borderColor: goed ? kleur.goed : kleur.lijn, borderWidth: goed ? 5 : 2, background: goed ? kleur.goedBg : kleur.kaart,
                 opacity: inF(f, t) * (dim ? 0.45 : 1), transform: `translateY(${schuif(f, t, 24)}px) scale(${goed ? 1 + 0.03 * veer(f, ant) : 1})` }}>
-                <div style={{ flex: 'none', width: 64, height: 64, borderRadius: 14, background: goed ? kleur.goed : kleur.bg, color: goed ? '#fff' : kleur.zacht,
+                <div style={{ flex: 'none', width: klein ? 52 : 64, height: klein ? 52 : 64, borderRadius: 14, background: goed ? kleur.goed : kleur.bg, color: goed ? '#fff' : kleur.zacht,
                   fontFamily: font.kop, fontWeight: 800, fontSize: 32, display: 'grid', placeItems: 'center' }}>{LETTERS[i]}</div>
-                <div style={{ fontFamily: font.tekst, fontSize: 44, color: kleur.ink }}>{o}</div>
+                <div style={{ fontFamily: font.tekst, fontSize: klein ? 38 : 44, color: kleur.ink }}>{o}</div>
               </Kaart>
             );
           })}
@@ -81,7 +82,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
         </div>
       ) : null}
       {/* antwoord */}
-      <Kaart style={{ position: 'absolute', ...(metBeeld ? { left: beeldX + 24, width: beeldB - 48, top: beeldY + beeldH + 20 } : { left: VLAK.x, right: VLAK.x, bottom: 110 }), padding: '30px 44px', display: 'flex', alignItems: 'center', gap: 30,
+      <Kaart style={{ position: 'absolute', ...(metBeeld ? { left: beeldX + 24, width: beeldB - 48, top: beeldY + beeldH + 20 } : { left: VLAK.x, right: VLAK.x, bottom: ONDERTITEL_STROOK }), padding: '30px 44px', display: 'flex', alignItems: 'center', gap: 30,
         background: kleur.goedBg, borderColor: kleur.goed, borderWidth: 4,
         opacity: onthuld && (metBeeld || goedIdx < 0) ? inF(f, ant, 10) : 0, transform: `translateY(${onthuld ? schuif(f, ant, 30) : 30}px)` }}>
         <Vink maat={72} voortgang={inF(f, ant + 4, 12)} />

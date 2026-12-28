@@ -24,7 +24,10 @@ def lees(vtt):
 def inkt(fr):
     """per beeldrij: deel van de pixels dat afwijkt van de achtergrond (meest voorkomende grijswaarde)"""
     bg = np.bincount(fr.ravel(), minlength=256).argmax()
-    return (np.abs(fr.astype(np.int16) - int(bg)) > 22).mean(axis=1)
+    # keuring 16 (28-12): lichte vakken (keten, lijst, stappenplan) telden niet mee. Nu telt tekst/lijnen
+    # volledig en een licht vak voor een kwart, en alleen het middendeel waar de ondertitel staat.
+    b = fr.shape[1]; d = np.abs(fr[:, b//10: b - b//10].astype(np.int16) - int(bg))
+    return (d > 22).mean(axis=1) + 0.25 * ((d > 6) & (d <= 22)).mean(axis=1)
 def kies(rij, hoog):
     """rij: inkt per beeldrij (max over de cue). hoog: hoogte van de ondertitel in rijen.
     Geeft None (onderaan laten) of de bovenkant in procenten."""

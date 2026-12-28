@@ -233,7 +233,7 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
         sid = s['id']
         dur, cues = scene_audio(s['stem'], pub / f's{sid:02d}.wav')
         a = frames(dur)
-        sc = {k: v for k, v in s.items() if v is not None and k not in ('beeld_prompt', 'antwoord_stem')}
+        sc = {k: v for k, v in s.items() if v is not None and k not in ('beeld_prompt', 'antwoord_stem', 'verberg')}
         sc.update(audio=f'lessons/{slug}/s{sid:02d}.wav', audioFrames=a, start=start, beeld=None)
         lay = s['layout']
         if lay == 'titel':
@@ -241,6 +241,9 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
             duur = max(sp + a + 24, 4 * FPS)
         elif lay == 'quiz':
             sp = 12
+            # keuring 16 (28-12): bij een luisterquiz verklapte de ondertitel het woord; verberg het in de vraagregels
+            for w in s.get('verberg') or []:
+                cues = [(c0, c1, re.sub(r'\.{4,}', '...', re.sub(r'\b' + re.escape(w) + r'\b', '...', z, flags=re.I))) for c0, c1, z in cues]
             ad, acues = scene_audio(s['antwoord_stem'], pub / f's{sid:02d}a.wav')
             sc['denkStart'] = sp + a + 8
             sc['denkFrames'] = denk
@@ -312,9 +315,11 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
     for t0, t1, z in vtt:
         regels += [f'{tijd(t0)} --> {tijd(t1)}', z, '']
     (PREVIEW / f'{slug}.vtt').write_text('\n'.join(regels), 'utf-8')
-    # ondertitel per regel op een plek waar hij niets bedekt (tijdbalk, kaart, quiz); zie vtt_plek.py
-    import vtt_plek
-    vtt_plek.verwerk(str(mp4), str(PREVIEW / f'{slug}.vtt'))
+    # Sinds 28-12 houdt de renderer onderaan een vrije strook vrij (ui.tsx ONDERTITEL_STROOK), dus de
+    # ondertitel blijft gewoon onderaan. vtt_plek.py is alleen nog voor films van vóór die strook.
+    if os.environ.get('VF_VTT_PLEK'):
+        import vtt_plek
+        vtt_plek.verwerk(str(mp4), str(PREVIEW / f'{slug}.vtt'))
 
     # 5 controlebeelden: titel, eerste uitleg, quizvraag, quizantwoord, laatste scène voor de outro
     qa = PREVIEW / f'{slug}_qa'

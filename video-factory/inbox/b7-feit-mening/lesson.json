@@ -53,7 +53,7 @@
    "id": 4,
    "layout": "stappen",
    "stem": "Let op woorden als mooi, leuk, stom, vinden en denken. Die wijzen vaak op een mening.",
-   "kop": "Let op signaalwoorden",
+   "kop": "Let op meningwoorden",
    "punten": [
     "Woorden als mooi, leuk en stom",
     "Werkwoorden zoals vinden en denken"
@@ -124,7 +124,7 @@
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Onthoud deze drie regels goed bij elke tekst die je leest.",
+   "stem": "Onthoud deze drie regels. Een feit kun je opzoeken en controleren. Een mening is wat iemand ergens van vindt. Ook als velen het vinden, blijft het een mening.",
    "kop": "Dit heb je geleerd",
    "punten": [
     "Een feit kun je opzoeken en controleren",

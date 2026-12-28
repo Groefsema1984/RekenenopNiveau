@@ -17,7 +17,7 @@ const TEKSTEN_LES = [
   "Je kunt zeven ook anders splitsen. Bijvoorbeeld in vijf en twee.",
   "Anders splitsen: 5 en 2",
   "Je kunt 7 ook splitsen in 5 en 2.",
-  "Of in zes en één. Zes en één is samen zeven.",
+  "Of in zes en één.",
   "Anders splitsen: 6 en 1",
   "Je kunt 7 ook splitsen in 6 en 1.",
   "Kijk, hier zie je acht bolletjes. Verdeel ze in zes en twee.",

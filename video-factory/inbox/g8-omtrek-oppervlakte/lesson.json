@@ -64,15 +64,15 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Nu ben je zelf aan de beurt met een nieuwe som. Een kamer is vijf meter lang en drie meter breed. Wat is de oppervlakte van deze kamer? Denk even na.",
-   "kop": "Nu jij",
-   "tekst": "Een kamer is 5 meter lang en 3 meter breed.",
+   "stem": "Zo reken je de oppervlakte uit: lengte keer breedte. Dat werkt bij elke rechthoek.",
+   "kop": "Zo reken je het uit",
+   "tekst": "Oppervlakte = lengte × breedte",
    "sfeer": "licht"
   },
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Kies het juiste antwoord uit de opties.",
+   "stem": "Nu jij! Een kamer is vijf meter lang en drie meter breed. Wat is de oppervlakte? Denk even na.",
    "vraag": "Wat is de oppervlakte van een kamer van 5 meter lang en 3 meter breed?",
    "opties": [
     "16 vierkante meter",
@@ -86,12 +86,12 @@
   {
    "id": 8,
    "layout": "samenvatting",
-   "stem": "Dit is wat je vandaag hebt geleerd over omtrek en oppervlakte.",
-   "kop": "Samenvatting",
+   "stem": "Onthoud deze drie punten. Omtrek is de lengte van de rand. Oppervlakte is de ruimte binnenin. Omtrek meet je in meters, oppervlakte in vierkante meters.",
+   "kop": "Dit weet je nu",
    "punten": [
-    "Omtrek is de lengte van de buitenste rand.",
-    "Oppervlakte is de ruimte aan de binnenkant.",
-    "Gebruik meter voor omtrek en m² voor oppervlakte."
+    "Omtrek is de lengte van de rand",
+    "Oppervlakte is de ruimte binnenin",
+    "Omtrek in m, oppervlakte in m²"
    ],
    "sfeer": "licht"
   }

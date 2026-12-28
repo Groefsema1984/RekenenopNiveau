@@ -5,7 +5,7 @@ const TEKSTEN_LES = [
   "Hoi! Vandaag leer je over de Tweede Wereldoorlog in Nederland.",
   "De Tweede Wereldoorlog",
   "De Tweede Wereldoorlog in Nederland",
-  "Kijk naar de tijdbalk. Tijdvak negen is de Tijd van wereldoorlogen. In negentienhonderdveertig viel Duitsland Nederland binnen. Vijf jaar lang was Nederland bezet.",
+  "Kijk naar de tijdbalk. Tijdvak negen is de tijd van wereldoorlogen. In negentienhonderdveertig viel Duitsland Nederland binnen. Vijf jaar lang was Nederland bezet.",
   "Tijd van wereldoorlogen",
   "1940: Duitsland valt Nederland binnen",
   "Joodse mensen werden vervolgd. Veel van hen werden weggevoerd en vermoord. Ook Roma en Sinti werden vervolgd.",

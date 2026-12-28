@@ -21,7 +21,7 @@ const TEKSTEN_LES = [
   "Nog een voorbeeld",
   "De boom was reusachtig. Hij stak boven alle huizen uit.",
   "De boom was reusachtig. Hij stak boven alle huizen uit.",
-  "Hij stak boven alle huizen uit. Dan begrijp je het al. Reusachtig betekent dus ontzettend groot.",
+  "Die tweede zin helpt je. Reusachtig betekent dus ontzettend groot.",
   "Aanwijzing in de tekst",
   "Reusachtig betekent: ontzettend groot.",
   "Wat doe je bij een moeilijk woord? Stop nooit meteen met lezen. Lees juist door. De tekst geeft je vaak een aanwijzing.",

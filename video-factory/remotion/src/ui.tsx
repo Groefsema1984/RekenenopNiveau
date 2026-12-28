@@ -2,7 +2,10 @@ import React from 'react';
 import { Img, staticFile, interpolate } from 'remotion';
 import { font, kleur, maat, schaduw } from './brand';
 
-export const VLAK = { x: maat.marge, y: maat.kopbalk + 6 + 72, b: maat.breed - 2 * maat.marge, h: maat.hoog - (maat.kopbalk + 6 + 72) - 96 };
+// keuring 16 (28-12): ondertitels vielen over vakken en lijsten omdat het beeld tot onderaan vol stond.
+// Onderaan blijft nu een vrije strook van 176 px voor de ondertitel.
+export const ONDERTITEL_STROOK = 176;
+export const VLAK = { x: maat.marge, y: maat.kopbalk + 6 + 72, b: maat.breed - 2 * maat.marge, h: maat.hoog - (maat.kopbalk + 6 + 72) - ONDERTITEL_STROOK };
 
 export const Kaart: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode }> = ({ style, children }) => (
   <div style={{ background: kleur.kaart, border: `2px solid ${kleur.lijn}`, borderRadius: maat.radius, boxShadow: schaduw, ...style }}>

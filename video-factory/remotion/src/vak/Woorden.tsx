@@ -35,6 +35,13 @@ export const Woorden: React.FC<VakProps<C>> = ({ c, s, b, h }) => {
     }
   });
   let labelNr = 0;
+  // keuring 28-12: in een quiz (kleiner vlak) liep een lange zin onder de kaart uit; kies een lettergrootte die past
+  const rijen = (fs: number) => {
+    let r = 1, x = 0; const max = b - 120;
+    woorden.forEach((w) => { const bw = w.length * fs * 0.56 + 50; if (x > 0 && x + 22 + bw > max) { r++; x = bw; } else { x += (x > 0 ? 22 : 0) + bw; } });
+    return r;
+  };
+  const fs = [62, 54, 46, 40, 34].find((z) => rijen(z) * (z * 1.25 + 26 + 64) - 64 <= h - 40) ?? 34;
   return (
     <div style={{ width: b, height: h, display: 'flex', flexWrap: 'wrap', alignContent: 'center', justifyContent: 'center',
       gap: '64px 22px', padding: '0 60px', boxSizing: 'border-box' }}>
@@ -52,7 +59,7 @@ export const Woorden: React.FC<VakProps<C>> = ({ c, s, b, h }) => {
               <div style={{ position: 'absolute', left: '50%', ...(onder ? { bottom: -46 } : { top: -46 }), transform: `translateX(-50%) scale(${veer(f, t)})`, whiteSpace: 'nowrap',
                 fontFamily: font.kop, fontWeight: 700, fontSize: 26, color: st!.rand }}>{m.label || st!.label}</div>
             ) : null}
-            <div style={{ fontFamily: font.tekst, fontSize: 62, padding: '10px 22px', borderRadius: 14, color: kleur.ink,
+            <div style={{ fontFamily: font.tekst, fontSize: fs, padding: '10px 22px', borderRadius: 14, color: kleur.ink,
               background: m ? `color-mix(in srgb, ${st!.bg} ${aan * 100}%, ${kleur.kaart})` : kleur.kaart,
               border: `3px solid ${m && aan > 0.5 ? st!.rand : kleur.lijn}`, fontWeight: m && aan > 0.5 ? 600 : 400 }}>{w}</div>
           </div>

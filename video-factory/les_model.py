@@ -337,6 +337,7 @@ class Scene(Streng):
     opties: Optional[list[Annotated[str, Field(max_length=40)]]] = Field(None, min_length=2, max_length=4)
     antwoord: Optional[str] = Field(None, max_length=60)
     antwoord_stem: Optional[str] = Field(None, max_length=300)
+    verberg: Optional[list[Annotated[str, Field(max_length=30)]]] = Field(None, max_length=4, description='alleen bij quiz: woorden die in de ondertitel van de vraag als ... staan (luisterquiz: het kind moet het woord horen, niet lezen)')
     component: Optional[Component] = None
     onthul: Optional[Component] = Field(None, description='alleen bij quiz: beeld na het antwoord, bijv. de getallenlijn mét sprongen')
     sfeer: Literal['licht', 'donker'] = Field('licht', description="'donker' alleen voor ernstige onderwerpen (bijv. slavernij, oorlog)")

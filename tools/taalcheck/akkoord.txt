@@ -101,8 +101,10 @@ EEN_PAAR_DOET | Een paar sneakers kost | Een paar sneakers kost € 80,-. Op Bla
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 ERG_LANG_WOORD | negentienhonderdnegenentachtig | De VN maakte het verdrag in negentienhonderdnegenentachtig. Nederland doet mee sinds negentienhonderdvijfennegentig.
+ERG_LANG_WOORD | negentienhonderdnegenenveertig | Ook de band met de koloniën veranderde. Indonesië riep in negentienhonderdvijfenveertig de onafhankelijkheid uit. Nederland erkende dat pas in negentienhonderdn
 ERG_LANG_WOORD | negentienhonderdnegenenveertig | Ook de band met de koloniën veranderde. Indonesië werd onafhankelijk in negentienhonderdnegenenveertig. Suriname volgde in negentienhonderdvijfenzeventig.
 ERG_LANG_WOORD | negentienhonderdvijfennegentig | De VN maakte het verdrag in negentienhonderdnegenentachtig. Nederland doet mee sinds negentienhonderdvijfennegentig.
+ERG_LANG_WOORD | negentienhonderdvijfenzeventig | Ook de band met de koloniën veranderde. Indonesië riep in negentienhonderdvijfenveertig de onafhankelijkheid uit. Nederland erkende dat pas in negentienhonderdn
 ERG_LANG_WOORD | negentienhonderdvijfenzeventig | Ook de band met de koloniën veranderde. Indonesië werd onafhankelijk in negentienhonderdnegenenveertig. Suriname volgde in negentienhonderdvijfenzeventig.
 ERG_LANG_WOORD | negentienhonderdvijfenzeventig | Suriname! Suriname werd onafhankelijk in negentienhonderdvijfenzeventig. België en Duitsland waren toen al lang zelfstandige landen in Europa.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
@@ -143,6 +145,7 @@ MORFOLOGIK_RULE_NL_NL | -je | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -je | Doffe e of -je achteraan krijgt -s.
 MORFOLOGIK_RULE_NL_NL | -je | Op -el, -er, -en of -je? Meestal -s.
 MORFOLOGIK_RULE_NL_NL | -je | Op -el, -er, -en of -je? Meestal een -s.
+MORFOLOGIK_RULE_NL_NL | -je | Woorden met -je
 MORFOLOGIK_RULE_NL_NL | -l | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -r | Doffe e met -l, -r of -n? Of -je? Meestal een -s.
 MORFOLOGIK_RULE_NL_NL | -s | Appel eindigt op -el. Dus er komt een -s achter.
@@ -434,6 +437,7 @@ MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Kilometer, hectomet
 MORFOLOGIK_RULE_NL_NL | maatjestrap | Dit is de maatjestrap. Van boven naar beneden zie je kilometer, hectometer, decameter, meter, decimeter, centimeter en millimeter.
 MORFOLOGIK_RULE_NL_NL | meisjesen | Let goed op het meervoud. Zeg nooit twee meisjesen. Schrijf altijd twee meisjes.
 MORFOLOGIK_RULE_NL_NL | meisjesen | Meisjes of meisjesen?
+MORFOLOGIK_RULE_NL_NL | meningwoorden | Let op meningwoorden
 MORFOLOGIK_RULE_NL_NL | milli | Een pak melk is één liter. Eén liter is precies duizend milliliter. Het woord milli betekent duizendste deel.
 MORFOLOGIK_RULE_NL_NL | my | Goed gedaan! He is my friend. Het gaat over hij, dus je kiest is.
 MORFOLOGIK_RULE_NL_NL | my | Goed gedaan! He is my friend. Het onderwerp is he, dus je kiest is.
@@ -857,6 +861,7 @@ T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). La
 T | t | Onthoud de regel goed. Hoor je een t? Maak het woord dan langer. Je hoort dan vanzelf de letter.
 T | t | Onthoud deze regels goed. Vind eerst de stam. Tel er een t bij als het moet. Behalve als jij erachter staat.
 T | t | Regelmatige werkwoorden: d of t?
+T | t | Schrijf je het met d of t?
 T | t | Schrijf je hoed met d of t?
 T | t | Schrijf je hoed met een d of een t?
 T | t | Snijdt met d t! De stam is snijd. Bij Sem komt er een t bij de stam.

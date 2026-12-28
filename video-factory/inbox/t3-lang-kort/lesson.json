@@ -118,7 +118,10 @@
    ],
    "antwoord": "Een lange klank",
    "antwoord_stem": "Een lange klank! Kaas schrijf je met twee keer de a.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "verberg": [
+    "kaas"
+   ]
   },
   {
    "id": 9,

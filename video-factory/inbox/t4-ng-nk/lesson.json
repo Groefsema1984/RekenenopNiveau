@@ -109,7 +109,10 @@
    ],
    "antwoord": "ng",
    "antwoord_stem": "Met ng! In koning hoor je geen k.",
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "verberg": [
+    "koning"
+   ]
   },
   {
    "id": 8,

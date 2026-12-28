@@ -18,6 +18,8 @@ export const Tijdbalk: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
   const tx = lijn(f, zoomStart, zoomStart + 36, 0, b / 2 - cx);
   const tv = tijdvakken[a];
   const kaartIn = zoomStart + 30;
+  // keuring 16 (28-12): op een donkere scène waren de jaartallen donkerblauw op donker, onleesbaar
+  const donker = s.sfeer === 'donker';
   return (
     <div style={{ position: 'relative', width: b, height: h, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', left: 0, top: y, width: b, height: bh, transformOrigin: `${cx}px ${bh / 2}px`,
@@ -35,10 +37,10 @@ export const Tijdbalk: React.FC<VakProps<C>> = ({ c, s, les, b, h }) => {
       </div>
       <div style={{ position: 'absolute', left: 60, right: 60, top: y + bh / 2 + bh * 1.1 + 70, textAlign: 'center',
         opacity: inF(f, kaartIn), transform: `translateY(${schuif(f, kaartIn)}px)` }}>
-        <div style={{ fontFamily: font.kop, fontWeight: 800, fontSize: 52, color: v.k }}>{c.label || tv.naam}</div>
-        <div style={{ fontFamily: font.tekst, fontSize: 44, color: kleur.ink, marginTop: 14 }}>{tv.jaar}</div>
+        <div style={{ fontFamily: font.kop, fontWeight: 800, fontSize: 52, color: donker ? kleur.geel : v.k }}>{c.label || tv.naam}</div>
+        <div style={{ fontFamily: font.tekst, fontSize: 44, color: donker ? '#E8ECF4' : kleur.ink, marginTop: 14 }}>{tv.jaar}</div>
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 40, textAlign: 'center', fontFamily: font.tekst, fontSize: 30, color: kleur.zacht,
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 40, textAlign: 'center', fontFamily: font.tekst, fontSize: 30, color: donker ? '#B8C2D6' : kleur.zacht,
         opacity: inF(f, 2) * (1 - inF(f, zoomStart, 10)) }}>De tien tijdvakken</div>
     </div>
   );

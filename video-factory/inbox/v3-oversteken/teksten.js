@@ -19,7 +19,7 @@ const TEKSTEN_LES = [
   "Kijk eerst naar links",
   "Kijk daarna naar rechts",
   "Kijk nog een keer naar links",
-  "Kijk nog eens naar links. Verkeer van links rijdt het dichtstbij.",
+  "Waarom weer links? Verkeer van links rijdt het dichtstbij.",
   "Waarom nog eens links?",
   "Verkeer van links is het dichtst bij jou.",
   "Is de weg vrij? Steek rustig recht over. Blijf goed kijken.",

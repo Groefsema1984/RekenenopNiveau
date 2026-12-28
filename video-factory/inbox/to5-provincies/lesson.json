@@ -1,169 +1,169 @@
 {
-  "slug": "to5-provincies",
-  "vak": "topo",
-  "groep": 5,
-  "titel": "De twaalf provincies",
-  "leerdoel": "Je leert de twaalf provincies van Nederland vinden op de kaart.",
-  "scenes": [
-    {
-      "id": 1,
-      "layout": "titel",
-      "stem": "Hoi! Vandaag leer je de provincies van Nederland vinden. Nederland heeft twaalf provincies. Boven op de kaart is het noorden.",
-      "kop": "De twaalf provincies",
-      "tekst": "Nederland heeft 12 provincies.",
-      "sfeer": "licht"
-    },
-    {
-      "id": 2,
-      "layout": "uitleg",
-      "stem": "Kijk naar de kaart. We beginnen bovenaan in het noorden. Daar ligt Friesland. Rechts ernaast ligt Groningen. Daaronder vind je Drenthe.",
-      "kop": "In het noorden",
-      "tekst": "In het noorden liggen Friesland, Groningen en Drenthe.",
-      "component": {
-        "type": "provincies",
-        "markeer": [
-          "Friesland",
-          "Groningen",
-          "Drenthe"
-        ]
-      },
-      "sfeer": "licht"
-    },
-    {
-      "id": 3,
-      "layout": "uitleg",
-      "stem": "Kijk naar Flevoland. Flevoland is nieuw land. Het is gemaakt uit water. Ernaast zie je het IJsselmeer.",
-      "kop": "Nieuw land",
-      "tekst": "Flevoland is gemaakt uit water van het IJsselmeer.",
-      "component": {
-        "type": "provincies",
-        "markeer": [
-          "Flevoland"
-        ]
-      },
-      "sfeer": "licht"
-    },
-    {
-      "id": 4,
-      "layout": "uitleg",
-      "stem": "Kijk naar het westen. Daar liggen Noord-Holland en Zuid-Holland. Zeeland ligt linksonder, tussen veel water.",
-      "kop": "In het westen",
-      "tekst": "Noord-Holland, Zuid-Holland en Zeeland liggen in het westen.",
-      "component": {
-        "type": "provincies",
-        "markeer": [
-          "Noord-Holland",
-          "Zuid-Holland",
-          "Zeeland"
-        ]
-      },
-      "sfeer": "licht"
-    },
-    {
-      "id": 5,
-      "layout": "vergelijk",
-      "stem": "Verwissel Zeeland en Zuid-Holland niet met elkaar. Zuid-Holland ligt erboven, aan de zee. Zeeland ligt eronder tussen eilanden.",
-      "kop": "Let goed op de kaart",
-      "links": {
-        "kop": "Fout",
-        "tekst": "Zeeland en Zuid-Holland verwisselen.",
-        "soort": "fout"
-      },
-      "rechts": {
-        "kop": "Goed",
-        "tekst": "Zuid-Holland ligt erboven, aan de zee.",
-        "soort": "goed"
-      },
-      "sfeer": "licht",
-      "component": {
-        "type": "provincies",
-        "markeer": [
-          "Zuid-Holland",
-          "Zeeland"
-        ]
-      }
-    },
-    {
-      "id": 6,
-      "layout": "uitleg",
-      "stem": "Kijk naar het midden en zuiden. Hier liggen Overijssel, Gelderland, Utrecht en Noord-Brabant.",
-      "kop": "Midden en zuiden",
-      "tekst": "Hier liggen Overijssel, Gelderland, Utrecht en Noord-Brabant.",
-      "component": {
-        "type": "provincies",
-        "markeer": [
-          "Overijssel",
-          "Gelderland",
-          "Utrecht",
-          "Noord-Brabant"
-        ]
-      },
-      "sfeer": "licht"
-    },
-    {
-      "id": 7,
-      "layout": "uitleg",
-      "stem": "Er is nog één provincie over: Limburg. Limburg is lang en smal. Je vindt het onderaan de kaart.",
-      "kop": "Limburg",
-      "tekst": "Limburg is lang en smal. Het ligt onderaan de kaart.",
-      "component": {
-        "type": "provincies",
-        "markeer": [
-          "Limburg"
-        ]
-      },
-      "sfeer": "licht"
-    },
-    {
-      "id": 8,
-      "layout": "quiz",
-      "stem": "Nu jij! Kijk naar de kaart. In welk deel van Nederland ligt Limburg? Denk even na.",
-      "kop": "Waar ligt Limburg?",
-      "vraag": "Kijk naar de kaart. In welk deel van Nederland ligt Limburg?",
-      "opties": [
-        "In het zuiden",
-        "In het noorden",
-        "In het westen"
-      ],
-      "antwoord": "In het zuiden",
-      "antwoord_stem": "In het zuiden! Onderaan op de kaart is het zuiden.",
-      "component": {
-        "type": "provincies",
-        "markeer": [
-          "Limburg"
-        ]
-      },
-      "sfeer": "licht"
-    },
-    {
-      "id": 9,
-      "layout": "samenvatting",
-      "stem": "Onthoud deze drie punten goed. Nederland heeft twaalf provincies. Boven op de kaart is het noorden. Limburg ligt helemaal in het zuiden.",
-      "kop": "Dit weet je nu",
-      "punten": [
-        "Nederland heeft 12 provincies",
-        "Boven op de kaart is het noorden",
-        "Limburg ligt helemaal in het zuiden"
-      ],
-      "sfeer": "licht",
-      "component": {
-        "type": "provincies",
-        "markeer": [
-          "Groningen",
-          "Friesland",
-          "Drenthe",
-          "Overijssel",
-          "Flevoland",
-          "Gelderland",
-          "Utrecht",
-          "Noord-Holland",
-          "Zuid-Holland",
-          "Zeeland",
-          "Noord-Brabant",
-          "Limburg"
-        ],
-        "namen": false
-      }
-    }
-  ]
+ "slug": "to5-provincies",
+ "vak": "topo",
+ "groep": 5,
+ "titel": "De twaalf provincies",
+ "leerdoel": "Je leert de twaalf provincies van Nederland vinden op de kaart.",
+ "scenes": [
+  {
+   "id": 1,
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je de provincies van Nederland vinden. Nederland heeft twaalf provincies. Boven op de kaart is het noorden.",
+   "kop": "De twaalf provincies",
+   "tekst": "Nederland heeft 12 provincies.",
+   "sfeer": "licht"
+  },
+  {
+   "id": 2,
+   "layout": "uitleg",
+   "stem": "Kijk naar de kaart. We beginnen bovenaan in het noorden. Daar ligt Friesland. Rechts ernaast ligt Groningen. Daaronder vind je Drenthe.",
+   "kop": "In het noorden",
+   "tekst": "In het noorden liggen Friesland, Groningen en Drenthe.",
+   "component": {
+    "type": "provincies",
+    "markeer": [
+     "Friesland",
+     "Groningen",
+     "Drenthe"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 3,
+   "layout": "uitleg",
+   "stem": "Kijk naar Flevoland. Flevoland is nieuw land. Het is gemaakt uit water. Ernaast zie je het IJsselmeer.",
+   "kop": "Nieuw land",
+   "tekst": "Flevoland is gemaakt uit water van het IJsselmeer.",
+   "component": {
+    "type": "provincies",
+    "markeer": [
+     "Flevoland"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 4,
+   "layout": "uitleg",
+   "stem": "Kijk naar het westen. Daar liggen Noord-Holland en Zuid-Holland. Zeeland ligt linksonder, tussen veel water.",
+   "kop": "In het westen",
+   "tekst": "Noord-Holland, Zuid-Holland en Zeeland liggen in het westen.",
+   "component": {
+    "type": "provincies",
+    "markeer": [
+     "Noord-Holland",
+     "Zuid-Holland",
+     "Zeeland"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 5,
+   "layout": "vergelijk",
+   "stem": "Verwissel Zeeland en Zuid-Holland niet met elkaar. Zuid-Holland ligt erboven, aan de zee. Zeeland ligt eronder, met veel eilanden en water.",
+   "kop": "Let goed op de kaart",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Zeeland en Zuid-Holland verwisselen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Zuid-Holland ligt erboven, aan de zee.",
+    "soort": "goed"
+   },
+   "sfeer": "licht",
+   "component": {
+    "type": "provincies",
+    "markeer": [
+     "Zuid-Holland",
+     "Zeeland"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "layout": "uitleg",
+   "stem": "Overijssel en Gelderland liggen in het oosten. Utrecht ligt in het midden. Noord-Brabant ligt daaronder.",
+   "kop": "Oosten en midden",
+   "tekst": "Oosten: Overijssel en Gelderland. Midden: Utrecht. Daaronder: Noord-Brabant.",
+   "component": {
+    "type": "provincies",
+    "markeer": [
+     "Overijssel",
+     "Gelderland",
+     "Utrecht",
+     "Noord-Brabant"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 7,
+   "layout": "uitleg",
+   "stem": "Er is nog één provincie over: Limburg. Limburg is lang en smal. Je vindt het onderaan de kaart.",
+   "kop": "Limburg",
+   "tekst": "Limburg is lang en smal. Het ligt onderaan de kaart.",
+   "component": {
+    "type": "provincies",
+    "markeer": [
+     "Limburg"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 8,
+   "layout": "quiz",
+   "stem": "Nu jij! Kijk naar de kaart. In welk deel van Nederland ligt Limburg? Denk even na.",
+   "kop": "Waar ligt Limburg?",
+   "vraag": "Kijk naar de kaart. In welk deel van Nederland ligt Limburg?",
+   "opties": [
+    "In het zuiden",
+    "In het noorden",
+    "In het westen"
+   ],
+   "antwoord": "In het zuiden",
+   "antwoord_stem": "In het zuiden! Onderaan op de kaart is het zuiden.",
+   "component": {
+    "type": "provincies",
+    "markeer": [
+     "Limburg"
+    ]
+   },
+   "sfeer": "licht"
+  },
+  {
+   "id": 9,
+   "layout": "samenvatting",
+   "stem": "Onthoud deze drie punten goed. Nederland heeft twaalf provincies. Boven op de kaart is het noorden. Limburg ligt helemaal in het zuiden.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Nederland heeft 12 provincies",
+    "Boven op de kaart is het noorden",
+    "Limburg ligt helemaal in het zuiden"
+   ],
+   "sfeer": "licht",
+   "component": {
+    "type": "provincies",
+    "markeer": [
+     "Groningen",
+     "Friesland",
+     "Drenthe",
+     "Overijssel",
+     "Flevoland",
+     "Gelderland",
+     "Utrecht",
+     "Noord-Holland",
+     "Zuid-Holland",
+     "Zeeland",
+     "Noord-Brabant",
+     "Limburg"
+    ],
+    "namen": false
+   }
+  }
+ ]
 }

@@ -122,7 +122,10 @@
     "markeer": 1,
     "plak": true
    },
-   "sfeer": "licht"
+   "sfeer": "licht",
+   "verberg": [
+    "buik"
+   ]
   },
   {
    "id": 8,
