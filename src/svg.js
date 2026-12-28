@@ -69,8 +69,8 @@ const FIG = {
   // cirkel of bol met de middellijn getekend (ronde 28-12 deel 2): label boven de middellijn
   middellijn(label,bol){
     const cx=130,cy=110,r=86; let o=`<circle cx="${cx}" cy="${cy}" r="${r}" class="vlak a"/>`;
-    if(bol) o+=`<path d="M${cx-r} ${cy} a${r} 24 0 0 0 ${2*r} 0" class="lijn"/><path d="M${cx-r} ${cy} a${r} 24 0 0 1 ${2*r} 0" class="lijn" stroke-dasharray="6 5"/>`;
-    o+=`<line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" class="lijn"/><circle cx="${cx-r}" cy="${cy}" r="3.5" class="pt"/><circle cx="${cx+r}" cy="${cy}" r="3.5" class="pt"/>`+FIG.t(cx,bol?cy-36:cy-10,label);
+    if(bol) o+=`<path d="M${cx-r} ${cy} a${r} 32 0 0 0 ${2*r} 0" class="lijn"/><path d="M${cx-r} ${cy} a${r} 32 0 0 1 ${2*r} 0" class="lijn" stroke-dasharray="6 5"/>`;
+    o+=`<line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" class="lijn"/><circle cx="${cx-r}" cy="${cy}" r="3.5" class="pt"/><circle cx="${cx+r}" cy="${cy}" r="3.5" class="pt"/>`+FIG.t(cx,bol?cy-7:cy-10,label);
     return FIG.wrap(o,260,220);
   },
   // piramide met vierkant grondvlak: zijde onder, hoogte als stippellijn
