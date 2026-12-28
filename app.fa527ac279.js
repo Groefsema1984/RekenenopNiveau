@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '5d97687cf5';
+const BOUW = 'fa527ac279';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -8108,9 +8108,10 @@ const klaarVoorToets = (n=S.niv) => !!n && toetsDomeinen(n).every(d=>domB(n,d.id
 const nogOnderdelen = (n=S.niv) => toetsDomeinen(n).filter(d=>domB(n,d.id)<DREMPEL).length;
 // keuring 16: zet de leerkracht de toets op slot, dan zegt het dashboard dat ook (zoals toetsOpen)
 const toetsOpSlot = () => !!(S.klasinst&&S.klasinst.toetsVrij===false);
-const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n), kop=(typeof instapJong==='function'&&instapJong(S.klas))?'Dit gaat goed!':'Dit beheers je goed.', nog=k===1?'1 onderdeel':k+' onderdelen';   // Sander 28-12: groep 3-4 "Dit gaat goed!", vanaf groep 5 "Dit beheers je goed."
-  if(toetsOpSlot()) return k?`${kop} Nog ${nog}, dan zet je juf of meester de toets open.`:`${kop} Je juf of meester zet de toets open.`;
-  return k?`${kop} Nog ${nog} tot de toets.`:`${kop} Je kunt de toets maken.` };
+const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n), jong=typeof instapJong==='function'&&instapJong(S.klas), kop=jong?'Dit gaat goed!':'Dit beheers je goed.', nog=k===1?'1 onderdeel':k+' onderdelen';   // Sander 28-12: groep 3-4 "Dit gaat goed!", vanaf groep 5 "Dit beheers je goed."
+  if(toetsOpSlot()) return k?(jong?`${kop} Nog ${nog}. Daarna opent je juf of meester de toets.`:`${kop} Nog ${nog}, dan zet je juf of meester de toets open.`):`${kop} Je juf of meester zet de toets open.`;   // groep 3-4: zinnen van hooguit 8 woorden (keuring 16)
+  if(k) return `${kop} Nog ${nog} tot de toets.`;
+  return (typeof klaarVoorToets!=='function'||klaarVoorToets(n))?`${kop} Je kunt de toets maken.`:kop };
 // Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
 function groeiWeek(){
   const w=weekId(), p=opWeg();
