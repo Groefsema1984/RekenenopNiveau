@@ -58,7 +58,7 @@ check('B05.gemiddelde',(v,it)=>it.antw<1||it.antw>10?'benodigd cijfer '+it.antw:
 check('G05.negatief',(v,it)=>it.antw!==(v.op==='kouder'?-v.a-v.b:v.b-v.a)?'temperatuur klopt niet':null);
 
 // data met een boodschap en strategiekeuze (n88): onafhankelijk narekenen
-check('B2.lijngrafiek',v=>{ const m=Math.max(...v.w), k=v.w.indexOf(m); return v.w.filter(x=>x===m).length!==1?'geen unieke warmste tijd':(k<4||k>5)?'warmst om '+v.t[k]+':00, niet rond 14:00-16:00':(v.w[0]>=m-3||v.w[7]>=m-1)?'ochtend of avond niet koeler':null });
+check('B2.lijngrafiek',v=>{ const m=Math.max(...v.w), k=v.w.indexOf(m); return v.w.filter(x=>x===m).length!==1?'geen unieke warmste tijd':(k<4||k>5)?'warmst om '+v.t[k]+':00, niet rond 14:00-16:00':(v.w[0]>=m-3||v.w[7]>=m-1)?'ochtend of avond niet koeler':v.w.some(x=>!Number.isInteger(x))?'waarde niet op een lijn of halverwege (raster 2)':/ys:2,/.test(String(LD['B2.lijngrafiek'].fig))?null:'raster niet 2' });
 check('B05.asnul',v=>(v.b-v.y0)!==2*(v.a-v.y0)?'staaf niet twee keer zo lang':v.y0<=0?'as begint bij 0':null);
 check('B06.periode',v=>{ let n=0; for(let t=0;t<=8;t++) if(v.y[t]<v.y[t+1]&&v.y[t+1]<v.y[t+2]&&v.y[t+2]<v.y[t+3]) n++; return n!==1?n+' stijgende perioden':null });
 check('B06.nietzien',v=>v.w.filter(x=>x===Math.max(...v.w)).length!==1?'geen unieke hoogste dag':v.w.length!==5?'niet vijf schooldagen':null);
