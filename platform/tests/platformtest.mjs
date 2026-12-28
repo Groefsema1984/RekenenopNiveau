@@ -499,6 +499,9 @@ ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder me
   ok(laatsteInstap({ instap: { t: tl } }).t === tl && laatsteInstap({ instap: { t: new Date(tl).toISOString() } }).t === tl, 'laatsteInstap: instap.t als getal of datum');
   ok(laatsteInstap({ start: { nl: { tijd: tl - 5, omhoog: false }, eu: { tijd: tl, omhoog: true } } }).omhoog === true && instapWacht({ start: { nl: { tijd: tl } } }, Date.now()) === tl + 30 * 864e5, 'laatsteInstap: Topo per kaart, de nieuwste telt');
   ok(laatsteInstap({ start: { nl: { datum: '2026-12-20' } } }).t === Date.parse('2026-12-20'), 'laatsteInstap: oude Topo-plaatsing met alleen een datum');
+  ok(laatsteInstap({ instap: { d: '2026-12-21' } }).t === Date.parse('2026-12-21'), 'laatsteInstap: oude BL-uitslag met alleen instap.d');
+  ok(laatsteInstap({ instap: { t: '2026-12-22' } }).t === Date.parse('2026-12-22') && laatsteInstap({ instap: { t: tl } }).t === tl, 'laatsteInstap: Verkeer/Typen instap.t als datum of getal');
+  ok(laatsteInstap({ plaatsing: { niv: 4, tijd: tl } }).t === tl, 'laatsteInstap: motorvakken plaatsing.tijd');
   ok(instapWacht({ instap: { t: tl }, instapVrij: tl + 1 }, Date.now()) === 0 && instapWacht({}, Date.now()) === 0, 'instapWacht: toestemming na de toets, of nog geen toets: niet wachten');
   // nieuwe instaptoets gemaakt: de toestemming vervalt
   x = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, st, { instapVrij: undefined, plaatsing: { niv: 5, tijd: Date.now() + 1000 }, upd: +st.upd + 10 }), events: [] });
