@@ -3,9 +3,12 @@
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
-const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', verkeer: 'Verkeer op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau', digitaal: 'Digitaal op Niveau' };
+// volgorde = volgorde op het scherm (Sander 28-12); de pakketlogica gebruikt APP_VOLGORDE
+const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', lezen: 'Begrijpend Lezen op Niveau', engels: 'Engels op Niveau', natuur: 'Natuur & Techniek op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', burgerschap: 'Burgerschap op Niveau', verkeer: 'Verkeer op Niveau', economie: 'Economie op Niveau', digitaal: 'Digitaal op Niveau', typen: 'Typen op Niveau', woordjes: 'Woordjes op Niveau' };
 // Alleen gelanceerde vakken laten zien (ook bij een gratis account met alle apps). Erbij: OPNIVEAU.vakken in config.js.
 const VAK_LIVE = (window.OPNIVEAU || {}).vakken;   // zonder lijst: alle apps (zoals bij toon)
+const schermPlek = a => { const n = Object.keys(APPNAAM_ALLE).indexOf(a); return n < 0 ? 99 : n };
+const opSchermVolgorde = l => l.slice().sort((a, b) => schermPlek(a) - schermPlek(b));
 const APPNAAM = Array.isArray(VAK_LIVE) ? Object.fromEntries(Object.entries(APPNAAM_ALLE).filter(([a]) => VAK_LIVE.includes(a))) : APPNAAM_ALLE;
 const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, verkeer: { naam: 'Alleen Verkeer', apps: ['verkeer'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, lezen: { naam: 'Alleen Begrijpend Lezen', apps: ['lezen'] }, digitaal: { naam: 'Alleen Digitaal', apps: ['digitaal'] }, compleet: { naam: 'Compleet (alle vakken)', apps: ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen', 'digitaal'] } };
 // Sander 9-12: kiezen is nog maar Compleet (alle vakken, per maand of per jaar) of één vak. Typen los is de typcursus.
@@ -712,7 +715,7 @@ function koppelBlok(k) {
     return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht">${vol ? 'Er zijn al 3 apparaten gekoppeld. Wilt u een nieuw apparaat koppelen? Klik dan eerst bij een oud apparaat op "Ontkoppelen".' : 'Er staat nu geen app open om te koppelen.'}</p></div>`;
   }
   let qr = ''; try { const c = qrcode(0, 'M'); c.addData(url); c.make(); qr = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
-  return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
+  return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${opSchermVolgorde(k.links.map(l => l.app)).map(a => esc(APPNAAM[a] || a)).join(', ')}</p>
     <p class="klein m0 mt"><b>Tablet of telefoon:</b> scan deze QR-code met de camera van het apparaat van ${esc(k.bijnaam)}.</p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
     ${k.code ? `<p class="klein m0"><b>Laptop of computer:</b> ga naar op-niveau.nl/app, klik rechtsboven op <b>Koppelen</b> en typ deze code: <b class="koppelcode">${esc(k.code)}</b> <span class="zacht">(geldt voor alle vakken, 7 dagen)</span></p>` : ''}
     <p class="klein zacht m0">Scan de QR-code niet met uw eigen telefoon. Anders wordt uw telefoon gekoppeld. Oefent uw kind op dit apparaat? Kies dan hierboven <b>Dit apparaat</b>.</p></div></div>`;
@@ -882,7 +885,7 @@ async function laadWeek() {
     const tot = j.tot ? new Date(j.tot) : new Date();
     const dagNaam = i => new Date(+tot - (6 - i) * 864e5).toLocaleDateString('nl-NL', { weekday: 'short' }).replace('.', '');
     $('#weekoverzicht').innerHTML = j.kinderen.length ? j.kinderen.map(k => {
-      const apps = k.apps.filter(a => APPNAAM[a.app]);
+      const apps = k.apps.filter(a => APPNAAM[a.app]).sort((a, b) => schermPlek(a.app) - schermPlek(b.app));
       const totaal = apps.reduce((t, a) => t + (a.cijfers.minuten || 0), 0);
       // laatste 30 dagen (sinds 23-12-2026): alleen als minstens één vak die tijd echt bijhoudt, anders een streepje
       const maandApps = apps.filter(a => typeof a.cijfers.minutenMaand === 'number'), maand = maandApps.length ? apps.reduce((t, a) => t + (typeof a.cijfers.minutenMaand === 'number' ? a.cijfers.minutenMaand : (a.cijfers.minuten || 0)), 0) : null;
