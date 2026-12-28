@@ -37,7 +37,7 @@ L({id:'X4.webshop',niv:8,dom:'V',sub:'procent',naam:'Toetsopgave: actie "2e halv
 });
 L({id:'X5.webshop',niv:9,dom:'V',sub:'pverandering',naam:'Toetsopgave: kortingscode en btw',rm:true,ctx:true,verwar:['V6.btwexcl','V5.tweekortingen'],
   uitleg:'In webshops staan prijzen inclusief btw. Een zakelijke klant (bijvoorbeeld de school) wil de prijs zonder btw weten: deel door 1,21.',
-  gen(r){ const w=winkel(r); return {w,k:r.pick([10,15,20]),n:r.pick([5,10,12,15])} },
+  gen(r){ let w,k,n; do{ w=winkel(r); k=r.pick([10,15,20]); n=r.pick([5,10,12,15]) }while(n*w[1].p*(100-k)/100<100); /* altijd gratis verzending (keuring 16, 28-12) */ return {w,k,n} },
   vraag:v=>`${winkelBron(v.w,`Kortingscode SCHOOL${v.k}: ${v.k}% op je hele bestelling`,100)}De sportsectie bestelt ${v.n} keer een ${v.w[1].n} met de kortingscode. Alle prijzen zijn inclusief 21% btw. Hoeveel is de bestelling <b>zonder</b> btw? Rond af op centen.`,
   antw:v=>rondaf(v.n*v.w[1].p*(100-v.k)/100/1.21,2), eenheid:'€',
   stappen:v=>{ const t=v.n*v.w[1].p, k=t*(100-v.k)/100; return [st(`${v.n} × ${v.w[1].p} = ${t}`,t),st(`Na ${v.k}% korting: ${nl((100-v.k)/100)} × ${t} = ${nl(k)} (incl. btw, gratis verzending)`,rondaf(k,2)),st(`Zonder btw: ${nl(k)} : 1,21 ≈ ${eur(k/1.21,true)}`,rondaf(k/1.21,2))] },
