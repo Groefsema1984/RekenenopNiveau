@@ -424,7 +424,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '3ccc509c1c';
+const BOUW = '144acbb189';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -990,6 +990,13 @@ const FIG = {
     o+=opt.diameter?`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" class="lijn"/>`+FIG.t(x+w/2,y-ry-8,lr):`<line x1="${x+w/2}" y1="${y}" x2="${x+w}" y2="${y}" class="lijn"/><circle cx="${x+w/2}" cy="${y}" r="3.5" class="pt"/>`+FIG.t(x+w*.75,y-ry-8,lr);
     o+=`<path d="M${x-14} ${y} v${h}" class="lijn"/><path d="M${x-19} ${y} h10 M${x-19} ${y+h} h10" class="lijn"/>`+FIG.t(x-24,y+h/2+6,lh,{a:'end'});
     return FIG.wrap(o,x+w+40,y+h+ry+16);
+  },
+  // cirkel of bol met de middellijn getekend (ronde 28-12 deel 2): label boven de middellijn
+  middellijn(label,bol){
+    const cx=130,cy=110,r=86; let o=`<circle cx="${cx}" cy="${cy}" r="${r}" class="vlak a"/>`;
+    if(bol) o+=`<path d="M${cx-r} ${cy} a${r} 24 0 0 0 ${2*r} 0" class="lijn"/><path d="M${cx-r} ${cy} a${r} 24 0 0 1 ${2*r} 0" class="lijn" stroke-dasharray="6 5"/>`;
+    o+=`<line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" class="lijn"/><circle cx="${cx-r}" cy="${cy}" r="3.5" class="pt"/><circle cx="${cx+r}" cy="${cy}" r="3.5" class="pt"/>`+FIG.t(cx,bol?cy-36:cy-10,label);
+    return FIG.wrap(o,260,220);
   },
   // piramide met vierkant grondvlak: zijde onder, hoogte als stippellijn
   piramide(la,lh){
@@ -4957,6 +4964,7 @@ L({id:'M8.verbruik',niv:12,dom:'M',sub:'eenheden',naam:'Brandstofverbruik en kos
 L({id:'M8.dichtheid',niv:12,dom:'M',sub:'inhoud',naam:'Dichtheid: massa uit volume',rm:true,dec:3,verwar:['M2.inhoud'],
   uitleg:'Dichtheid zegt hoeveel gram 1 cm³ van een stof weegt. Massa = dichtheid × volume. 1 kg = 1000 g.',
   gen(r){ const [s,dh]=r.pick([['aluminium',2.7],['ijzer',7.9],['eikenhout',0.7],['ijs',0.92],['beton',2.4]]); return {s,dh,l:r.pick([5,10,20,25]),b:r.pick([4,5,10]),h:r.pick([2,4,5,10])} },
+  fig:v=>FIG.doos(v.l,v.b,v.h,v.l+' cm',v.b+' cm',v.h+' cm'),   /* schets (ronde 28-12) */
   vraag:v=>`Een blok ${v.s} is ${v.l} cm lang, ${v.b} cm breed en ${v.h} cm hoog. De dichtheid van ${v.s} is ${nl(v.dh)} g/cm³. Hoeveel kg weegt het blok?`,
   antw:v=>rondaf(v.dh*v.l*v.b*v.h/1000,3), eenheid:'kg',
   stappen:v=>[st(`Volume: ${v.l} × ${v.b} × ${v.h} = ${v.l*v.b*v.h} cm³`,v.l*v.b*v.h),st(`Massa: ${nl(v.dh)} × ${v.l*v.b*v.h} = ${nl(v.dh*v.l*v.b*v.h)} g`,rondaf(v.dh*v.l*v.b*v.h,2)),st(`= ${nl(v.dh*v.l*v.b*v.h/1000)} kg`,rondaf(v.dh*v.l*v.b*v.h/1000,3))],
@@ -5198,6 +5206,7 @@ L({id:'B9.mediaan',niv:9,dom:'B',sub:'statistiek',naam:'De mediaan van een rij g
 L({id:'M9.omtrekcirkel',niv:9,dom:'M',sub:'oppervlak',naam:'Omtrek van een cirkel in een context',ctx:true,rm:true,dec:1,
   uitleg:'De omtrek van een cirkel is π keer de middellijn (diameter). '+PI_TXT,
   gen(r){ return {d:r.pick([2.5,3,4,4.5,6,7.5,8]),w:r.pick([['Rond zwembad','Het zwembad'],['Rond bloemperk','Het bloemperk'],['Ronde vijver','De vijver']])} },
+  fig:v=>FIG.middellijn(nl(v.d)+' m'),   /* schets (ronde 28-12) */
   vraag:v=>`${kaart93('⭕ '+v.w[0],[`${v.w[1]} heeft een middellijn van <b>${nl(v.d)} m</b>.`,'Er komt een rand omheen.'])}Hoeveel meter is de rand? Rond af op één decimaal.`,
   antw:v=>rondaf(Math.PI*v.d,1), eenheid:'m',
   stappen:v=>[st(`Omtrek = π × middellijn`),st(`π × ${nl(v.d)} = ${nl(rondaf(Math.PI*v.d,3))}`,rondaf(Math.PI*v.d,3)),st(`Afgerond: ${nl(rondaf(Math.PI*v.d,1))} m`,rondaf(Math.PI*v.d,1))],
@@ -5207,6 +5216,7 @@ L({id:'M9.omtrekcirkel',niv:9,dom:'M',sub:'oppervlak',naam:'Omtrek van een cirke
 L({id:'M9.vloer',niv:9,dom:'M',sub:'oppervlak',naam:'Contextopgave: laminaat met extra voor zaagverlies',ctx:true,rm:true,
   uitleg:'Reken de oppervlakte uit. Doe er het percentage extra bij. Deel door wat er in één pak zit en rond naar boven af.',
   gen(r){ let l,b,p,e; do{ l=r.pick([3.2,3.6,4.2,4.5,5.1]); b=r.pick([2.8,3,3.5,3.8]); p=r.pick([1.44,1.8,2.2]); e=r.pick([5,10]) }while(Math.abs(l*b*(1+e/100)/p-Math.round(l*b*(1+e/100)/p))<0.05); return {l,b,p,e} },
+  fig:v=>FIG.rechthoek(v.l,v.b,nl(v.l)+' m',nl(v.b)+' m'),   /* schets (ronde 28-12) */
   vraag:v=>`${kaart93('🏠 Nieuwe vloer',[`De kamer is <b>${nl(v.l)} m</b> bij <b>${nl(v.b)} m</b>.`,`Koop <b>${v.e}% extra</b> voor zaagverlies.`,`In één pak zit <b>${nl(v.p)} m²</b>.`])}Hoeveel pakken moet je kopen?`,
   antw:v=>Math.ceil(rondaf(v.l*v.b*(1+v.e/100)/v.p,6)), eenheid:'pakken',
   stappen:v=>{ const o=rondaf(v.l*v.b,2),m=rondaf(o*(1+v.e/100),3); return [st(`Oppervlakte: ${nl(v.l)} × ${nl(v.b)} = ${nl(o)} m²`,o,'m²'),st(`Met ${v.e}% extra: ${nl(o)} × ${nl(1+v.e/100)} = ${nl(m)} m²`,m,'m²'),st(`${nl(m)} : ${nl(v.p)} = ${nl(rondaf(m/v.p,2))}, naar boven: ${Math.ceil(rondaf(m/v.p,6))}`,Math.ceil(rondaf(m/v.p,6)))] },
@@ -5227,6 +5237,7 @@ L({id:'B10.nieuwgemiddelde',niv:10,dom:'B',sub:'statistiek',naam:'Het gemiddelde
 L({id:'M10.oppcirkel',niv:10,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een cirkel in een context',ctx:true,rm:true,dec:2,
   uitleg:'De oppervlakte van een cirkel is π × straal × straal. De straal is de helft van de middellijn. '+PI_TXT,
   gen(r){ return {d:r.pick([0.8,1,1.2,1.4,1.6,1.8,2.4])} },
+  fig:v=>FIG.middellijn(nl(v.d)+' m'),   /* schets (ronde 28-12) */
   vraag:v=>`${kaart93('🍽️ Ronde tafel',[`Het tafelblad heeft een middellijn van <b>${nl(v.d)} m</b>.`])}Hoeveel m² is het tafelblad? Rond af op twee decimalen.`,
   antw:v=>rondaf(Math.PI*(v.d/2)**2,2), eenheid:'m²',
   stappen:v=>[st(`Straal = ${nl(v.d)} : 2 = ${nl(v.d/2)} m`,v.d/2,'m'),st(`π × ${nl(v.d/2)} × ${nl(v.d/2)} = ${nl(rondaf(Math.PI*(v.d/2)**2,4))}`,rondaf(Math.PI*(v.d/2)**2,4)),st(`Afgerond: ${nl(rondaf(Math.PI*(v.d/2)**2,2))} m²`,rondaf(Math.PI*(v.d/2)**2,2))],
@@ -5236,6 +5247,7 @@ L({id:'M10.oppcirkel',niv:10,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een c
 L({id:'M10.vijver',niv:10,dom:'M',sub:'inhoud',naam:'Contextopgave: hoeveel liter in de vijver?',ctx:true,rm:true,
   uitleg:'Reken de inhoud uit in m³: lengte × breedte × diepte. 1 m³ is 1000 liter.',
   gen(r){ return {l:r.pick([2.5,3,3.5,4]),b:r.pick([1.5,2,2.4]),d:r.pick([0.6,0.8,0.75,1.2])} },
+  fig:v=>FIG.doos(v.l,v.b,v.d,nl(v.l)+' m',nl(v.b)+' m',nl(v.d*100)+' cm'),   /* schets (ronde 28-12) */
   vraag:v=>`${kaart93('🐟 Vijver',[`De vijver is een rechthoekige bak van <b>${nl(v.l)} m</b> bij <b>${nl(v.b)} m</b>.`,`Hij is <b>${nl(v.d*100)} cm</b> diep.`])}Hoeveel liter water past erin?`,
   antw:v=>Math.round(v.l*v.b*v.d*1000), eenheid:'liter',
   stappen:v=>[st(`Diepte: ${nl(v.d*100)} cm = ${nl(v.d)} m`,v.d,'m'),st(`${nl(v.l)} × ${nl(v.b)} × ${nl(v.d)} = ${nl(rondaf(v.l*v.b*v.d,3))} m³`,rondaf(v.l*v.b*v.d,3),'m³'),st(`× 1000 = ${Math.round(v.l*v.b*v.d*1000)} liter`,Math.round(v.l*v.b*v.d*1000))],
@@ -5292,6 +5304,7 @@ L({id:'V11.literprijs',niv:11,dom:'V',sub:'vtabel',naam:'Contextopgave: welke fl
 L({id:'M11.wiel',niv:11,dom:'M',sub:'oppervlak',naam:'Contextopgave: hoe vaak draait het wiel rond?',ctx:true,rm:true,
   uitleg:'Bij één keer rond legt het wiel zijn omtrek af: π × middellijn. Deel de afstand door de omtrek. Let op dezelfde eenheid.',
   gen(r){ return {d:r.pick([50,55,60,66,70,71]),k:r.pick([1,2,5])} },
+  fig:v=>FIG.middellijn(v.d+' cm'),   /* schets (ronde 28-12) */
   vraag:v=>`${kaart93('🚲 Fietswiel',[`Het wiel heeft een middellijn van <b>${v.d} cm</b>.`,`Je fietst <b>${v.k} km</b>.`])}Hoeveel keer draait het wiel helemaal om? Rond af op een heel getal.`,
   antw:v=>Math.round(v.k*100000/(Math.PI*v.d)), eenheid:'keer',
   stappen:v=>[st(`Omtrek: π × ${v.d} = ${nl(rondaf(Math.PI*v.d,2))} cm`,rondaf(Math.PI*v.d,2),'cm'),st(`${v.k} km = ${duiz(String(v.k*100000))} cm`,v.k*100000,'cm'),st(`${duiz(String(v.k*100000))} : ${nl(rondaf(Math.PI*v.d,2))} ≈ ${Math.round(v.k*100000/(Math.PI*v.d))}`,Math.round(v.k*100000/(Math.PI*v.d)))],
@@ -5349,6 +5362,7 @@ L({id:'V12.inhalen',niv:12,dom:'V',sub:'schaal',naam:'Contextopgave: wanneer haa
 L({id:'M12.bol',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van een bol',ctx:true,rm:true,dec:1,
   uitleg:'Inhoud van een bol = 4/3 × π × straal × straal × straal. Gebruik de straal in cm, dan krijg je cm³. 1000 cm³ = 1 liter.',
   gen(r){ const c=r.pick([['🏐 Bal','Een volleybal',[20,21,22]],['🏀 Basketbal','Een basketbal',[23,24,25]],['🌍 Globe','Een globe',[30,32,40]],['🤸 Skippybal','Een skippybal',[45,55,65]]]); return {c,d:r.pick(c[2])} },
+  fig:v=>FIG.middellijn(v.d+' cm',true),   /* schets (ronde 28-12) */
   vraag:v=>`${kaart93(v.c[0],[`${v.c[1]} heeft een middellijn van <b>${v.d} cm</b>.`])}Hoeveel liter is de inhoud? Rond af op één decimaal.`,
   antw:v=>rondaf(4/3*Math.PI*(v.d/2)**3/1000,1), eenheid:'liter',
   stappen:v=>[st(`Straal: ${nl(v.d/2)} cm`,v.d/2,'cm'),st(`4/3 × π × ${nl(v.d/2)}³ = ${nl(rondaf(4/3*Math.PI*(v.d/2)**3,0))} cm³`,rondaf(4/3*Math.PI*(v.d/2)**3,0),'cm³'),st(`: 1000 = ${nl(rondaf(4/3*Math.PI*(v.d/2)**3/1000,1))} liter`,rondaf(4/3*Math.PI*(v.d/2)**3/1000,1))],
@@ -5826,6 +5840,7 @@ L({id:'X11.index',niv:11,dom:'V',sub:'pverandering',naam:'Contextopgave: prijsin
 L({id:'X11.pomp',niv:11,dom:'M',sub:'inhoud',naam:'Contextopgave: een zwembad vullen',rm:true,ctx:true,dec:1,verwar:['M8.zwembad'],
   uitleg:'Reken de inhoud uit in m³. 1 m³ = 1000 liter. Deel daarna door wat de pomp per minuut geeft.',
   gen(r){ return {l:r.pick([10,12,15,20]),b:r.pick([5,6,8]),d:r.pick([1.2,1.4,1.5]),p:r.pick([200,250,400,500])} },
+  fig:v=>FIG.doos(v.l,v.b,v.d,v.l+' m',v.b+' m',nl(v.d)+' m'),   /* schets (ronde 28-12) */
   vraag:v=>`${bron('🏊 Buitenbad',`<p>Bassin: ${v.l} m lang, ${v.b} m breed, overal ${nl(v.d)} m diep</p><p>Pomp: ${v.p} liter per minuut</p><p class="bronvoet">Watertemperatuur 24 °C · Open van mei tot september</p>`)}Het bad is leeg. Hoeveel uur duurt het om het helemaal te vullen? Rond af op 1 decimaal.`,
   antw:v=>rondaf(v.l*v.b*v.d*1000/v.p/60,1), eenheid:'uur',
   stappen:v=>[st(`Inhoud: ${v.l} × ${v.b} × ${nl(v.d)} = ${nl(v.l*v.b*v.d)} m³ = ${nl(v.l*v.b*v.d*1000)} liter`,v.l*v.b*v.d*1000,'liter'),st(`${nl(v.l*v.b*v.d*1000)} : ${v.p} = ${nl(rondaf(v.l*v.b*v.d*1000/v.p,1))} minuten`,rondaf(v.l*v.b*v.d*1000/v.p,1),'minuten'),st(`: 60 ≈ ${nl(rondaf(v.l*v.b*v.d*1000/v.p/60,1))} uur`,rondaf(v.l*v.b*v.d*1000/v.p/60,1))],
