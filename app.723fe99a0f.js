@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '3484f7e158';
+const BOUW = '723fe99a0f';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -5011,7 +5011,7 @@ const bron = (titel,inhoud,sub) => `<div class="bron"><div class="bronkop">${tit
 const bronTabel = (kop,rijen) => `<table class="brontab"><thead><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${rijen.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const sterren = n => '★'.repeat(n)+'☆'.repeat(5-n);
 function winkel(r){ const p=r.shuffle(CTX.product.filter(x=>x[0]!=='fiets')).slice(0,3).map(x=>({n:x[0],p:r.pick(x[1]),s:r.int(3,5),lev:r.pick(['morgen in huis','2–3 werkdagen','op voorraad'])})); return p }
-const winkelBron = (w,actie,gratis) => bron('🛒 Webshop SportZone',bronTabel(['Artikel','Prijs','Beoordeling','Levering'],w.map(x=>[x.n,eur(x.p),sterren(x.s),x.lev]))+`<p class="bronvoet">Verzendkosten € 4,95 · <b>gratis vanaf ${eur(gratis)}</b>${actie?` · <span class="actie">${actie}</span>`:''}</p>`);
+const winkelBron = (w,actie,gratis) => bron('🛒 Webshop SportZone',bronTabel(['Artikel','Prijs met btw','Beoordeling','Levering'],w.map(x=>[x.n,eur(x.p),sterren(x.s),x.lev]))+`<p class="bronvoet">Verzendkosten € 4,95 · <b>gratis vanaf ${eur(gratis)}</b>${actie?` · <span class="actie">${actie}</span>`:''}</p>`);
 
 // ---------- Webshop: N2 t/m N5 ----------
 L({id:'X2.webshop',niv:6,dom:'G',sub:'bewerkingen',naam:'Toetsopgave: bestellen in een webshop',ctx:true,
@@ -5043,7 +5043,7 @@ L({id:'X4.webshop',niv:8,dom:'V',sub:'procent',naam:'Toetsopgave: actie "2e halv
 });
 L({id:'X5.webshop',niv:9,dom:'V',sub:'pverandering',naam:'Toetsopgave: kortingscode en btw',rm:true,ctx:true,verwar:['V6.btwexcl','V5.tweekortingen'],
   uitleg:'In webshops staan prijzen inclusief btw. Een zakelijke klant (bijvoorbeeld de school) wil de prijs zonder btw weten: deel door 1,21.',
-  gen(r){ const w=winkel(r); return {w,k:r.pick([10,15,20]),n:r.pick([5,10,12,15])} },
+  gen(r){ let w,k,n; do{ w=winkel(r); k=r.pick([10,15,20]); n=r.pick([5,10,12,15]) }while(n*w[1].p*(100-k)/100<100); /* altijd gratis verzending (keuring 16, 28-12) */ return {w,k,n} },
   vraag:v=>`${winkelBron(v.w,`Kortingscode SCHOOL${v.k}: ${v.k}% op je hele bestelling`,100)}De sportsectie bestelt ${v.n} keer een ${v.w[1].n} met de kortingscode. Alle prijzen zijn inclusief 21% btw. Hoeveel is de bestelling <b>zonder</b> btw? Rond af op centen.`,
   antw:v=>rondaf(v.n*v.w[1].p*(100-v.k)/100/1.21,2), eenheid:'€',
   stappen:v=>{ const t=v.n*v.w[1].p, k=t*(100-v.k)/100; return [st(`${v.n} × ${v.w[1].p} = ${t}`,t),st(`Na ${v.k}% korting: ${nl((100-v.k)/100)} × ${t} = ${nl(k)} (incl. btw, gratis verzending)`,rondaf(k,2)),st(`Zonder btw: ${nl(k)} : 1,21 ≈ ${eur(k/1.21,true)}`,rondaf(k/1.21,2))] },
