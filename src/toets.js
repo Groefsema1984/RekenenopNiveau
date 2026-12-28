@@ -119,7 +119,7 @@ function instapAntwoord(res){
   const it=Q.it; SES.log.push({niv:it.instapK!=null?it.instapK:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
   if(SES.jong){ const J=SES.jong;
     // groep 3-4: omhoog na 3x zeker goed op rij (4x op rij als het naar boven de eigen groep gaat), nooit boven het plafond;
-    // omlaag na 2 fouten op rij. Gok-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
+    // omlaag na 2 fouten op rij. Twijfel-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
     if(res.goed&&res.zeker!==false){ J.fout=0; SES.reeks++; const nodig=SES.k>=J.eigen?4:3; if(SES.reeks>=nodig&&SES.k<instapPlafond(J)){ SES.k++; SES.reeks=0 } }
     else if(!res.goed){ SES.reeks=0; J.fout++; if(J.fout>=2&&SES.k>instapLaagste()){ SES.k--; J.fout=0 } }
     else { SES.reeks=0; J.fout=0 } }

@@ -365,7 +365,7 @@ function opgaveOverslaan(){
   if(SES.soort==='instap') SES.blok[SES.bi]=nieuw; else if(SES.items) SES.items[SES.i]=nieuw;
   setTimeout(()=>toonItem(nieuw),0);
 }
-// Enter is geen keuze: de leerling kiest zelf Zeker of Gok (anders klopt "Zeker én fout" niet)
+// Enter is geen keuze: de leerling kiest zelf Zeker of Twijfel (anders klopt "Zeker én fout" niet)
 function enterGedrukt(){
   if(!Q||Q.klaar) return; if(Q.it.vorm==='faded1'||Q.it.vorm==='v3') return indienen(null);
   const k=$$('.zekerknop,.gokknop'); k.forEach(b=>{ b.classList.toggle('pols',false); void b.offsetWidth; b.classList.add('pols') }); if(k[0]) k[0].focus();
@@ -539,6 +539,9 @@ function start(){
 // Rustige modus (dyscalculie, dyslexie, prikkelgevoelig): meer ruimte, rustiger beeld, geen bewegingen, 50% extra tijd bij oefentoetsen.
 function zetRustig(aan){ S.rustig=aan; bewaar(false); hulpstandToepassen(); melding(aan?'Rustige modus staat aan.':'Rustige modus staat uit.'); if(scherm==='account') go('account') }
 // Zeker en Twijfel (Sander 28-12): bij de allereerste vraag met deze knoppen staat één keer de uitleg erbij. Daarna hoort het kind hem bij voorlezen.
-function twijfelUitleg(it){ if(it.vorm==='faded1'||it.vorm==='v3'||S.twijfelUitleg) return ''; S.twijfelUitleg=1;
+function twijfelUitleg(it){ if(it.vorm==='faded1'||it.vorm==='v3'||S.twijfelUitleg) return '';
+  // pas onthouden als de knoppen echt in beeld staan; anders de uitleg weer weghalen (keuring 16)
+  setTimeout(()=>{ const g=document.querySelector('.gokknop'); if(g&&g.offsetParent!==null){ S.twijfelUitleg=1; try{ bewaar() }catch(e){} } else { const p=document.querySelector('.twijfeluitleg'); if(p) p.remove() } },60);
   return '<p class="zacht klein nietlezen nietvoorlezen twijfeluitleg" style="margin-top:12px">Weet je het niet zeker? Kies dan <b>? Twijfel</b>.</p>' }
-function twijfelVoorlees(){ return document.querySelector('.gokknop:not([disabled])')?' Weet je het niet zeker? Kies dan Twijfel.':'' }
+// alleen bij de eerste 3 vragen van een ronde, anders wordt het voorlezen lang en saai (keuring 16)
+function twijfelVoorlees(){ return document.querySelector('.gokknop:not([disabled])')&&typeof SES!=='undefined'&&SES&&(SES.i||0)<3?' Weet je het niet zeker? Kies dan Twijfel.':'' }

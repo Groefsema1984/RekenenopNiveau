@@ -59,14 +59,14 @@ Klik rechtsboven op **Docent** en vul je docentcode in (Apps Script › Projecti
 ## Google Sheet
 - **Leerlingen**: één rij per leerling, met de herstelcode (handig als iemand die kwijt is).
 - **Voortgang**: beheersing per niveau en domein.
-- **Foutenlog**: elke fout, met zeker/gok en fouttype.
+- **Foutenlog**: elke fout, met zeker/twijfel en fouttype.
 - **Toetsen**: instaptoetsen en rekentoetsen.
 - **Logboek**: nieuwe accounts, herstelpogingen, niveauwissels en signalen.
 
 Na een wijziging in Code.gs: Implementeren › Implementaties beheren › bewerken › Nieuwe versie (de URL blijft dan hetzelfde).
 
 ## Automatische kwaliteitscontrole van de opgaven
-Na elke gemaakte opgave stuurt de app een klein gegeven naar de Sheet: welk opgavesjabloon (leerdoel + vraagvorm), goed of fout, Zeker of Gok, hoe lang het duurde, of de leerling afhaakte, en of de leerling op dat onderdeel sterk is. In het tabblad **Sjablonen** telt Code.gs dit op.
+Na elke gemaakte opgave stuurt de app een klein gegeven naar de Sheet: welk opgavesjabloon (leerdoel + vraagvorm), goed of fout, Zeker of Twijfel, hoe lang het duurde, of de leerling afhaakte, en of de leerling op dat onderdeel sterk is. In het tabblad **Sjablonen** telt Code.gs dit op.
 
 Vanaf 30 pogingen beoordeelt het systeem elk sjabloon. Automatisch blokkeren staat uit (`CFG.ITEM_AUTOBLOK: false`): een sjabloon dat slecht lijkt te werken krijgt de status **Verdacht** en wordt nog wel aangeboden. Bekijk hem zelf of laat een vakgenoot kijken, en kies **Blokkeer** als hij echt niet deugt. Reden: in een pilot zijn de aantallen klein, en 'sterk' wordt gemeten met de app zelf.
 - **Verdacht** als bijna iedereen hem fout maakt (minder dan 15% goed), als meer dan 25% afhaakt, als het gemiddeld langer dan 5 minuten duurt, als ook sterke leerlingen hem vaak fout maken, of als sterke leerlingen het slechter doen dan zwakke. De app biedt een geblokkeerd sjabloon dan niet meer aan (een leerdoel blijft altijd bereikbaar via de andere vormen).
@@ -74,7 +74,7 @@ Vanaf 30 pogingen beoordeelt het systeem elk sjabloon. Automatisch blokkeren sta
 
 In het docentscherm › *Analyse van de vragen* zie je de lijst met reden. Met **Herstel** geef je een sjabloon weer vrij, met **Blokkeer** zet je hem zelf uit. De grenzen staan bovenaan in Code.gs (CFG.ITEM_…) en kun je daar aanpassen.
 
-Ook nieuw: Enter in het antwoordvak telt niet meer als "Zeker". De leerling kiest altijd zelf Zeker of Gok, zodat "Zeker én fout" betrouwbaar is.
+Ook nieuw: Enter in het antwoordvak telt niet meer als "Zeker". De leerling kiest altijd zelf Zeker of Twijfel, zodat "Zeker én fout" betrouwbaar is.
 
 ## Ontwikkelaarsmodus
 Voor de maker en docent: alle 12 niveaus open en elke opgave direct bekijken.
