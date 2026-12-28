@@ -1570,7 +1570,12 @@ async function sync(deps, app, d) {
     for (let e of events) {
       if (!e || typeof e !== 'object' || typeof e.eid !== 'string' || e.eid.length > 64) continue;
       /* Slimme Start meten: alleen vier velden, anders niet bewaren (privacy 19). Alleen hier, bij thuisaccounts; scholen bewaren 'slim' niet */
-      if (e.t === 'slim') { const s = slimEvent(e); if (!s) { verwerkt.push(e.eid); continue; } e = s; }
+      if (e.t === 'slim') {
+        /* geen tijdstip bewaren (privacy 19): de eid van de app bevat het moment, dus een hash als sleutel, data zonder eid, en alleen de dag */
+        const s = slimEvent(e); if (s) await q("insert into public.leer_events(kind_id, app, eid, data, tijd) values ($1,$2,$3,$4, date_trunc('day', now())) on conflict do nothing",
+          [apparaat.kind_id, app, 's' + (await sha256(e.eid)).slice(0, 24), JSON.stringify({ t: s.t, vak: s.vak, deel: s.deel, min: s.min })]);
+        verwerkt.push(e.eid); continue;
+      }
       const tekst = JSON.stringify(schoonEvent(e)); if (tekst.length > MAX_EVENT_BYTES) { verwerkt.push(e.eid); continue; }
       await q('insert into public.leer_events(kind_id, app, eid, data) values ($1,$2,$3,$4) on conflict do nothing', [apparaat.kind_id, app, e.eid, tekst]);
       verwerkt.push(e.eid);

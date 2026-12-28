@@ -537,6 +537,18 @@ ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder me
   ok(zonder(ev1) === zonder(ev0) && ev1.gegeven === '[eigen antwoord, 7 tekens]', 'event zonder vorm: alleen gegeven wordt een plek, het event blijft bestaan');
 }
 gelijk((await q('select count(*)::int n from public.leer_events'))[0].n, 2, 'dubbel event niet opnieuw opgeslagen');
+// Slimme Start meten (privacy 19): geen tijdstip, ook niet verstopt in de eid of de kolom tijd
+{ const eid = Date.now().toString(36) + 'ab12';
+  r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [{ eid, t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 10, tijd: Date.now() }] });
+  ok(r.ok && r.verwerkt.includes(eid), 'slim-event: de app krijgt zijn eigen eid terug als verwerkt');
+  const rij = (await q("select eid, data, to_char(tijd at time zone 'UTC', 'HH24:MI:SS') t from public.leer_events where data->>'t' = 'slim'"));
+  gelijk(rij.length, 1, 'slim-event: één rij bewaard');
+  ok(rij[0].eid !== eid && /^s[0-9a-f]{24}$/.test(rij[0].eid), 'slim-event: de sleutel is een hash, niet de eid van de app (daarin zit het tijdstip)');
+  gelijk(Object.keys(rij[0].data).sort(), ['deel', 'min', 't', 'vak'], 'slim-event: data zonder eid of tijd');
+  ok(rij[0].t === '00:00:00' || (await q("select date_trunc('day', tijd) = tijd as d from public.leer_events where data->>'t' = 'slim'"))[0].d, 'slim-event: tijd is alleen de dag');
+  await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, events: [{ eid, t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 10 }] });
+  gelijk((await q("select count(*)::int n from public.leer_events where data->>'t' = 'slim'"))[0].n, 1, 'slim-event: dubbel versturen geeft geen tweede rij');
+  await q("delete from public.leer_events where data->>'t' = 'slim'"); }
 
 // leerlingdossier: elk vak stuurt een kleine samenvatting met alleen getallen mee; de app kan alle vakken opvragen
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p: 42.4, d: [50, 40, '30', 999], h: 3, od: 12, naam: 'Mila', x: { lt: 1500, gs: '4', naam: 'Mila', Gs: 3, tekst: 'hoi', l: { a: 1 } } } });
