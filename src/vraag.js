@@ -191,7 +191,7 @@ function staartMelding(w,it){
   if(EENH_SOORT[u]){
     if(woorden.length>1&&!STAART_OK.test(woorden[1])&&!new RegExp('\\b'+woorden[1].slice(0,4),'i').test(q)) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
     const inVraag=[...q.matchAll(/(?:^|[\s(\d])(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
-    const zin=(q.split(/(?<=[.?!:])\s+/).filter(z=>/\?|…/.test(z)).pop()||'');
+    const zin=(q.replace(/([.?!:])\s+/g,'$1\n').split('\n').filter(z=>/\?|…/.test(z)).pop()||'');
     const gevr=[...zin.matchAll(/(?:hoeveel|in|op|per|aantal|=\s*…?)\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const zinEenh=[...zin.matchAll(/(?:…|\.\.\.|\?)\s*(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const doel=(gevr.find(x=>EENH_SOORT[x]===EENH_SOORT[u])||zinEenh.find(x=>EENH_SOORT[x]===EENH_SOORT[u]));
