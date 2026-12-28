@@ -5,7 +5,7 @@ const bron = (titel,inhoud,sub) => `<div class="bron"><div class="bronkop">${tit
 const bronTabel = (kop,rijen) => `<table class="brontab"><thead><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${rijen.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const sterren = n => '★'.repeat(n)+'☆'.repeat(5-n);
 function winkel(r){ const p=r.shuffle(CTX.product.filter(x=>x[0]!=='fiets')).slice(0,3).map(x=>({n:x[0],p:r.pick(x[1]),s:r.int(3,5),lev:r.pick(['morgen in huis','2–3 werkdagen','op voorraad'])})); return p }
-const winkelBron = (w,actie,gratis) => bron('🛒 Webshop SportZone',bronTabel(['Artikel','Prijs','Beoordeling','Levering'],w.map(x=>[x.n,eur(x.p),sterren(x.s),x.lev]))+`<p class="bronvoet">Verzendkosten € 4,95 · <b>gratis vanaf ${eur(gratis)}</b>${actie?` · <span class="actie">${actie}</span>`:''}</p>`);
+const winkelBron = (w,actie,gratis) => bron('🛒 Webshop SportZone',bronTabel(['Artikel','Prijs met btw','Beoordeling','Levering'],w.map(x=>[x.n,eur(x.p),sterren(x.s),x.lev]))+`<p class="bronvoet">Verzendkosten € 4,95 · <b>gratis vanaf ${eur(gratis)}</b>${actie?` · <span class="actie">${actie}</span>`:''}</p>`);
 
 // ---------- Webshop: N2 t/m N5 ----------
 L({id:'X2.webshop',niv:6,dom:'G',sub:'bewerkingen',naam:'Toetsopgave: bestellen in een webshop',ctx:true,
