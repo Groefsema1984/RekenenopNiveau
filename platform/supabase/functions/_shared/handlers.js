@@ -19,6 +19,7 @@ import {
 import { weekCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
 import { statsSql, meldSql, vraagSql, sjabloonLijst } from './kwaliteit.js';
+import { instapWacht, instapToegestaan, laatsteInstap } from './regels.js';
 import { meldLijst } from './meldlijst.js';
 
 // ---------------------------------------------------------------------------
@@ -166,6 +167,7 @@ export function ouderHandler(deps) {
       case 'koppelcode': return koppelcode(deps, wie, d);
       case 'koppellinks': return koppellinks(deps, wie, d);
       case 'overhoring': return overhoring(deps, wie, d);
+      case 'instap_vrij': return instapVrij(deps, wie, d);
       case 'kopen':      return kopen(deps, wie, d, terugSite(req, deps.cfg));
       case 'cadeau_inwisselen': return cadeauInwisselen(deps, req, wie, d);
       case 'maandcode_inwisselen': return maandcodeInwisselen(deps, req, wie, d);
@@ -436,7 +438,7 @@ async function weekoverzicht(deps, wie) {
     const staten = Object.fromEntries((await q('select app, staat from public.voortgang where kind_id = $1', [k.id])).map(r => [r.app, r.staat]));
     const ev = await q('select app, data, tijd from public.leer_events where kind_id = $1 and tijd > $2 order by tijd', [k.id, sinds]);
     const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
-    kinderen.push({ id: k.id, bijnaam: k.bijnaam, apps: apps.map(app => ({ app,
+    kinderen.push({ id: k.id, bijnaam: k.bijnaam, apps: apps.map(app => ({ app, instapWacht: instapWacht(staten[app], +deps.nu()), instapVrij: instapToegestaan(staten[app]),
       cijfers: weekCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], deps.nu(), app) })) });
   }
   return { kinderen, van: +sinds, tot: +deps.nu() };
@@ -1222,6 +1224,28 @@ async function overhoring(deps, wie, d) {
     return { overhoringen: lijst.filter(x => !x.weg) };
   });
 }
+// Instaptoets opnieuw toestaan (Sander 28-12, privacy 19 groen): de ouder laat het kind de instaptoets van één vak
+// eerder opnieuw maken. Eén veld in de staat (instapVrij = tijdstip), steeds overschreven, geen lijst; de app telt hem
+// alleen als hij na de laatste toets kwam, en bij het samenvoegen valt hij weg zodra er een nieuwe toets is.
+// upd blijft gelijk, zodat deze staat niet wint van wat het kind net oefende. Logboek: alleen kind en vak.
+async function instapVrij(deps, wie, d) {
+  const q = deps.db.q, app = String(d.app || '');
+  if (!APPS.includes(app)) throw new Fout('Dit vak bestaat niet.', 404);
+  const kind = (await q('select id from public.kinderen where id = $1 and ouder_id = $2', [String(d.kind || ''), wie.id]).catch(() => []))[0];
+  if (!kind) throw new Fout('Dit kind hoort niet bij jouw account.', 404);
+  await rem(q, 'instapvrij:' + wie.id, 30, 60);
+  return deps.db.tx(async q => {
+    const rij = (await q('select staat from public.voortgang where kind_id = $1 and app = $2 for update', [kind.id, app]))[0];
+    const staat = rij && rij.staat && typeof rij.staat === 'object' ? rij.staat : null;
+    const l = laatsteInstap(staat);
+    if (!l) throw new Fout('Uw kind heeft in dit vak nog geen instaptoets gemaakt. Die mag het altijd doen.', 409);
+    staat.instapVrij = Math.max(+deps.nu(), l.t + 1);   // altijd een getal in ms, ook als het vak de toets als datum bewaart
+    await q('update public.voortgang set staat = $3, bijgewerkt = now() where kind_id = $1 and app = $2', [kind.id, app, JSON.stringify(staat)]);
+    await log(q, wie.id, 'instap_vrij', { kind: kind.id, app });
+    return { ok: true };
+  });
+}
+
 // Vakken in de testfase, met hun (verborgen) adres. Alleen kinderen met een rij in prive.testvakken krijgen ze te zien.
 // 'economie' staat bewust niet in APPS en PAKKETTEN: het is nog nergens te koop en zit nog niet in Compleet.
 const TESTVAKKEN = { digitaal: 'https://op-niveau.nl/digitaal/', economie: 'https://op-niveau.nl/economie/' };
@@ -1551,6 +1575,8 @@ async function sync(deps, app, d) {
       const nieuw = schoonStaat(oudOm ? mergeStaat(oudOm, binnen) : binnen);
       // groep beheert de ouder; de bijnaam staat alleen in public.kinderen en gaat mee in het antwoord, niet in de staat
       Object.assign(nieuw, { id: apparaat.kind_id, klas: kind.groep });
+      // toestemming van de ouder voor een nieuwe instaptoets: alleen de server schrijft hem, en hij vervalt met de volgende toets
+      if (oud && oud.instapVrij && instapToegestaan(Object.assign({}, nieuw, { instapVrij: oud.instapVrij }))) nieuw.instapVrij = +oud.instapVrij;
       const tekst = JSON.stringify(nieuw);
       if (tekst.length > MAX_STAAT_BYTES) throw new Fout('De opgeslagen voortgang is te groot.', 413);
       if (!oud || tekst !== JSON.stringify(oud)) {

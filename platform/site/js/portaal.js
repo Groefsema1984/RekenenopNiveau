@@ -879,6 +879,20 @@ function grafiek(min, dagNaam) {
     return `<g><title>${dagNaam(i)}: ${m} min</title><rect class="staaf${i === 6 ? ' vandaag' : ''}" x="${x}" y="${H - h + 14}" width="${B}" height="${h}" rx="4"></rect>${m ? `<text x="${x + B / 2}" y="${H - h + 10}" text-anchor="middle">${m}</text>` : ''}<text x="${x + B / 2}" y="${H + 30}" text-anchor="middle">${dagNaam(i)}</text></g>`; };
   return `<svg class="weekgrafiek" viewBox="0 0 ${7 * B + 6 * G} ${H + 34}" role="img" aria-label="Minuten geoefend per dag: ${min.map((m, i) => `${dagNaam(i)} ${m}`).join(', ')}">${min.map(staaf).join('')}</svg>`;
 }
+// Instaptoets opnieuw (Sander 28-12): met een account één keer per maand; de ouder kan het eerder toestaan.
+const a0 = (apps, app) => apps.find(x => x.app === app) || {};
+function instapRegel(kind, app, a) {
+  if (a.instapVrij) return '<br><span class="klein zacht">De instaptoets mag uw kind nu opnieuw maken.</span>';
+  if (!a.instapWacht) return '';
+  const dag = new Date(a.instapWacht).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' });
+  return `<br><span class="klein zacht">De instaptoets kan weer vanaf ${dag}.</span> <button type="button" class="knop zacht klein" data-instapvrij="${esc(kind)}|${esc(app)}">Nu al toestaan</button>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-instapvrij]'); if (!b) return;
+  const [kind, app] = b.dataset.instapvrij.split('|'); b.disabled = true;
+  try { await functie('ouder', { actie: 'instap_vrij', kind, app }); melding('Uw kind kan de instaptoets nu opnieuw maken. Het ziet de knop na het openen van het vak.'); laadWeek(); }
+  catch (er) { b.disabled = false; melding(er.message, true); }
+});
 async function laadWeek() {
   try {
     const j = await functie('ouder', { actie: 'weekoverzicht' });
@@ -890,7 +904,7 @@ async function laadWeek() {
       // laatste 30 dagen (sinds 23-12-2026): alleen als minstens één vak die tijd echt bijhoudt, anders een streepje
       const maandApps = apps.filter(a => typeof a.cijfers.minutenMaand === 'number'), maand = maandApps.length ? apps.reduce((t, a) => t + (typeof a.cijfers.minutenMaand === 'number' ? a.cijfers.minutenMaand : (a.cijfers.minuten || 0)), 0) : null;
       const perDag = Array.from({ length: 7 }, (_, i) => apps.reduce((t, a) => t + ((a.cijfers.perDag || [])[i] || 0), 0));
-      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app].replace(' op Niveau', '')}:</b> ${c.minuten || c.opgaven ? `${c.minuten} min, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}` : 'de afgelopen 7 dagen niet geoefend'}${c.niveau ? ` · nu niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ' · <b>een niveau omhoog!</b>' : ''}</li>`).join('');
+      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app].replace(' op Niveau', '')}:</b> ${c.minuten || c.opgaven ? `${c.minuten} min, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}` : 'de afgelopen 7 dagen niet geoefend'}${c.niveau ? ` · nu niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ' · <b>een niveau omhoog!</b>' : ''}${instapRegel(k.id, app, a0(apps, app))}</li>`).join('');
       return `<div class="weekkind"><h3>Zo oefende ${esc(k.bijnaam)} de afgelopen 7 dagen</h3>${apps.length ? `<p class="weektotaal"><b>${totaal} minuten</b> in de laatste 7 dagen · ${maand === null ? '<b>–</b>' : `<b>${Math.max(maand, totaal)} minuten</b>`} in de laatste 30 dagen</p>${grafiek(perDag, dagNaam)}<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}</div>`;
     }).join('') + '<p class="klein zacht">De afgelopen 7 dagen. Meer details ziet u in de app zelf, bij het ouderdeel. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
       : '<p class="zacht klein">Voeg eerst een kind toe.</p>';

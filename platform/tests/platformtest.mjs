@@ -471,6 +471,44 @@ ok(r.staat && r.staat.naam === 'Mila', 'de app krijgt de bijnaam van de ouder me
   const anders = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, vo, { klas: 'groep 3' }), events: [] });
   ok(anders.ok && anders.staat && anders.staat.klas === 'groep 5', 'staat gelijk behalve de groep: de app krijgt de staat met de groep van de ouder terug');
 }
+// ---------- Instaptoets opnieuw toestaan door de ouder (Sander 28-12, privacy 19) ----------
+{ const { instapWacht } = await import('../supabase/functions/_shared/regels.js');
+  const vo = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  const tl = Date.now() - 3 * 864e5;
+  if (!vo.plaatsing) gelijk((await ouder('tA', { actie: 'instap_vrij', kind: kA.id, app: 'rekenen' })).http, 409, 'instap_vrij: zonder instaptoets is er niets toe te staan');
+  // de app stuurt een plaatsing van 3 dagen geleden en probeert zelf instapVrij te zetten: dat haalt de server weg
+  let x = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, vo, { plaatsing: { niv: 5, tijd: tl }, instapVrij: Date.now(), upd: (+vo.upd || 0) + 10 }), events: [] });
+  let st = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  ok(x.ok && st.instapVrij === undefined, 'instapVrij: een app kan hem niet zelf zetten (alleen de server)');
+  ok(instapWacht(st, Date.now()) === tl + 30 * 864e5, 'instapWacht: na een instaptoets 30 dagen wachten');
+  gelijk((await ouder('tA', { actie: 'instap_vrij', kind: kA.id, app: 'mars' })).http, 404, 'instap_vrij: onbekend vak geweigerd');
+  gelijk((await ouder('tB', { actie: 'instap_vrij', kind: kA.id, app: 'rekenen' })).http, 404, 'instap_vrij: niet bij het kind van een ander');
+  x = await ouder('tA', { actie: 'instap_vrij', kind: kA.id, app: 'rekenen' });
+  st = (await q("select staat, upd from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0];
+  ok(x.ok && st.staat.instapVrij > tl && instapWacht(st.staat, Date.now()) === 0 && +st.upd === Math.floor(+st.staat.upd), 'instap_vrij: één veld met het tijdstip, upd blijft gelijk');
+  const lg = (await q("select details from public.logboek where soort = 'instap_vrij' order by tijd desc limit 1"))[0].details;
+  gelijk(Object.keys(typeof lg === 'string' ? JSON.parse(lg) : lg).sort(), ['app', 'kind'], 'instap_vrij: in het logboek alleen kind en vak');
+  // de app synct (zonder instapVrij): de toestemming blijft en gaat mee terug naar het apparaat
+  x = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, st.staat, { instapVrij: undefined, upd: +st.staat.upd + 10 }), events: [] });
+  st = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  ok(st.instapVrij && x.staat && x.staat.instapVrij === st.instapVrij, 'instapVrij: blijft bij het samenvoegen en gaat terug naar de app');
+  const w = await ouder('tA', { actie: 'weekoverzicht' }); const wa = w.kinderen.find(k => k.id === kA.id).apps.find(a => a.app === 'rekenen');
+  ok(wa && wa.instapVrij === true && wa.instapWacht === 0, 'weekoverzicht: het portaal ziet dat de instaptoets is toegestaan');
+  // andere vakken bewaren de laatste toets anders: Verkeer/Typen/BL in instap.t (soms een datum), Topo per kaart in start
+  const { laatsteInstap } = await import('../supabase/functions/_shared/regels.js');
+  ok(laatsteInstap({ instap: { t: tl } }).t === tl && laatsteInstap({ instap: { t: new Date(tl).toISOString() } }).t === tl, 'laatsteInstap: instap.t als getal of datum');
+  ok(laatsteInstap({ start: { nl: { tijd: tl - 5, omhoog: false }, eu: { tijd: tl, omhoog: true } } }).omhoog === true && instapWacht({ start: { nl: { tijd: tl } } }, Date.now()) === tl + 30 * 864e5, 'laatsteInstap: Topo per kaart, de nieuwste telt');
+  ok(laatsteInstap({ start: { nl: { datum: '2026-12-20' } } }).t === Date.parse('2026-12-20'), 'laatsteInstap: oude Topo-plaatsing met alleen een datum');
+  ok(laatsteInstap({ instap: { d: '2026-12-21' } }).t === Date.parse('2026-12-21'), 'laatsteInstap: oude BL-uitslag met alleen instap.d');
+  ok(laatsteInstap({ instap: { t: '2026-12-22' } }).t === Date.parse('2026-12-22') && laatsteInstap({ instap: { t: tl } }).t === tl, 'laatsteInstap: Verkeer/Typen instap.t als datum of getal');
+  ok(laatsteInstap({ plaatsing: { niv: 4, tijd: tl } }).t === tl, 'laatsteInstap: motorvakken plaatsing.tijd');
+  ok(instapWacht({ instap: { t: tl }, instapVrij: tl + 1 }, Date.now()) === 0 && instapWacht({}, Date.now()) === 0, 'instapWacht: toestemming na de toets, of nog geen toets: niet wachten');
+  // nieuwe instaptoets gemaakt: de toestemming vervalt
+  x = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, staat: Object.assign({}, st, { instapVrij: undefined, plaatsing: { niv: 5, tijd: Date.now() + 1000 }, upd: +st.upd + 10 }), events: [] });
+  st = (await q("select staat from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].staat;
+  ok(st.instapVrij === undefined && instapWacht(st, Date.now()) > Date.now(), 'instapVrij: vervalt met de volgende instaptoets, daarna weer een maand');
+}
+
 {
   // namen die al op de server stonden: weg na de eerstvolgende sync, ook bij samenvoegen
   await q("update public.voortgang set staat = staat || '{\"naam\":\"Mila\",\"diplomas\":{\"A\":{\"naam\":\"Mila\",\"wpm\":20}},\"profiel\":{\"bijnaam\":\"Mila\"}}'::jsonb where kind_id = $1 and app = 'rekenen'", [kA.id]);

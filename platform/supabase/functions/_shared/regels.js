@@ -359,10 +359,32 @@ export function zonderNamen(v, diepte = 0, metNaam = true) {
   }
   return o;
 }
+// Instaptoets opnieuw (Sander 28-12, zelfde regel als instapMag() in de apps): met een account één keer per maand;
+// ging het niveau de vorige keer omhoog, dan meteen weer; een toestemming van de ouder geldt als die na de laatste toets kwam.
+export const INSTAP_WACHT = 30 * 864e5;
+// De vakken bewaren de laatste instaptoets verschillend: S.plaatsing.tijd (motorvakken, Economie, Digitaal), S.instap.t
+// (Verkeer, Typen, Begrijpend Lezen; soms een ISO-datum) en S.start[kaart].tijd (Topo). Neem de nieuwste.
+const msVan = x => typeof x === 'number' ? x : (typeof x === 'string' ? (Date.parse(x) || 0) : 0);
+export function laatsteInstap(s) {
+  if (!s || typeof s !== 'object') return null;
+  const kand = [];
+  if (s.plaatsing && typeof s.plaatsing === 'object') kand.push({ t: msVan(s.plaatsing.tijd), omhoog: !!s.plaatsing.omhoog });
+  if (s.instap && typeof s.instap === 'object') kand.push({ t: msVan(s.instap.t) || msVan(s.instap.d), omhoog: !!s.instap.omhoog });   // BL: oude uitslagen alleen instap.d (datum)
+  if (s.start && typeof s.start === 'object') for (const g of Object.values(s.start)) if (g && typeof g === 'object') kand.push({ t: msVan(g.tijd) || msVan(g.datum), omhoog: !!g.omhoog });   // oude Topo-plaatsing: alleen een datum (keuring 16)
+  const goed = kand.filter(k => k.t > 0).sort((a, b) => b.t - a.t);
+  return goed[0] || null;
+}
+export const instapToegestaan = s => { const l = laatsteInstap(s); return !!(l && msVan(s.instapVrij) > l.t); };
+// tot wanneer het kind moet wachten (ms), of 0 als het nu mag of nog geen instaptoets maakte
+export function instapWacht(s, nu) {
+  const l = laatsteInstap(s); if (!l || l.omhoog || instapToegestaan(s)) return 0;
+  const t = l.t + INSTAP_WACHT; return t > nu ? t : 0;
+}
 export function schoonStaat(s) {
   const o = zonderNamen(Object.assign({}, s), 0, true);
   // 'toezicht' (examen onder toezicht, Typen) schrijft alleen de server; een app kan het niet zelf meesturen
-  for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam', 'toezicht']) delete o[k];
+  // 'instapVrij' (ouder staat de instaptoets eerder toe, 28-12) schrijft ook alleen de server (privacy 19)
+  for (const k of ['code', 'srv', 'klasinst', 'gezin', 'toegang', 'pilot', 'school', 'eigenNaam', 'toezicht', 'instapVrij']) delete o[k];
   return gegevenOveral(o, 0);
 }
 // Getypte tekst ('gegeven', 24-12, keuring 16 GV2/GV3/GV4 ronde 5): letterlijk dezelfde regels als in de app (adaptief.js).
