@@ -3,7 +3,7 @@
 import { maakDb } from './testdb.mjs';
 import { mollieClient } from '../supabase/functions/_shared/mollie.js';
 import { ouderHandler, appHandler, webhookHandler, woordjesHandler, LEES_PER_DAG, stemHandler, STEM_TEKENS_PER_DAG } from '../supabase/functions/_shared/handlers.js';
-import { sha256, hmac, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent, gegevenSchoon, APPS } from '../supabase/functions/_shared/regels.js';
+import { PAKKETTEN, sha256, hmac, toegang, plusMaanden, nieuweKoppelcode, normaliseerKoppelcode, datumNL, VOORWAARDEN_VERSIE, tarief, pakketUitApps, schoonExtra, mogelijkeBedragen, accountInlog, normaliseerAccountcode, mergeStaat, schoonStaat, schoonEvent, gegevenSchoon, APPS } from '../supabase/functions/_shared/regels.js';
 // Gevallen voor de witte lijst van 'gegeven' (keuring 16 GV en GV2, 24-12): [invoer, verwachte uitkomst].
 const P = t => '[eigen antwoord, ' + [...t].length + ' tekens]';
 const GEGEVEN_GEVALLEN = [
@@ -1030,6 +1030,39 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   const sq = (await q(`select prive.zonder_namen($1::jsonb) j`, [JSON.stringify({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] })]))[0].j;
   const vast = x => x && typeof x === 'object' ? (Array.isArray(x) ? x.map(vast) : Object.fromEntries(Object.keys(x).sort().map(k => [k, vast(x[k])]))) : x;
   gelijk(JSON.stringify(vast(sq)), JSON.stringify(vast(schoonStaat({ Naam: 'A', diep, lijsten: { l1: { naam: 'Kapitel 3' } }, diploma: [{ naam: 'H', wpm: 3 }] }))), 'database en server maken een staat op dezelfde manier schoon'); }
+// testvakken (Sander 28-12): Digitaal en Economie alvast open voor aangevinkte kinderen in één account, verder voor niemand
+{ const acc = (await ouder('tS2', { actie: 'beheer_vrij_account' })).accountcode, u = (await q('select id, email from auth.users where email = $1', [(await accountInlog(acc)).email]))[0];
+  tokens.tTest = { id: u.id, email: u.email };
+  const kind = async (t, naam) => (await ouder(t, { actie: 'kind_toevoegen', bijnaam: naam, groep: 'groep 6' })).kind.id;
+  const K1 = await kind('tTest', 'Test1'), K2 = await kind('tTest', 'Test2'), K3 = await kind('tTest', 'Winkel');
+  const vreemd = (await q('select id from public.kinderen where ouder_id <> $1 limit 1', [u.id]))[0].id;
+  const kindcode = async k => (await ouder('tTest', { actie: 'koppellinks', kind: k })).kinderen.find(x => x.id === k).code;
+  const alles = async k => (await app('alle', { actie: 'koppelalles', code: await kindcode(k) })).sleutels;
+  const voor = await alles(K1);
+  ok(voor.rekenen && !voor.digitaal && !voor.economie, 'testvakken: staan standaard dicht, ook in een gratis Compleet-account');
+  ok(!(await ouder('tTest', { actie: 'koppelcode', kind: K1, app: 'economie' })).ok, 'testvakken: geen koppelcode voor Economie zonder testtoegang');
+  for (const t of ['tS1', 'tTest', 'tB']) ok(!(await ouder(t, { actie: 'beheer_testvakken', accountcode: acc, kinderen: [K1] })).ok, 'testvakken: alleen beheer met 2FA zet ze aan (' + t + ')');
+  ok(!(await ouder('tS2', { actie: 'beheer_testvakken', accountcode: 'AAAA-AAAA-AAAA-AAAA' })).ok, 'testvakken: onbekende accountcode wordt geweigerd');
+  ok(!(await ouder('tS2', { actie: 'beheer_testvakken', accountcode: acc, kinderen: [K1, vreemd] })).ok && !(await q('select 1 from prive.testvakken')).length, 'testvakken: een kind van een ander account kan niet, en dan verandert er niets');
+  let t = await ouder('tS2', { actie: 'beheer_testvakken', accountcode: acc });
+  ok(t.ok && t.kinderen.length === 3 && t.kinderen.every(k => !k.aan), 'testvakken: eerst zien wie er in het account zit, alles uit');
+  t = await ouder('tS2', { actie: 'beheer_testvakken', accountcode: acc, kinderen: [K1, K2] });
+  ok(t.ok && t.kinderen.filter(k => k.aan).length === 2 && !t.kinderen.find(k => k.id === K3).aan, 'testvakken: precies de aangevinkte kinderen staan aan');
+  const bij = await app('alle', { actie: 'vakkenbij', sleutel: voor.rekenen, heeft: Object.keys(voor) });
+  gelijk(Object.keys(bij.sleutels).sort(), ['digitaal', 'economie'], 'testvakken: een al gekoppeld apparaat krijgt ze er vanzelf bij');
+  const winkel = await alles(K3), tweede = await alles(K2);
+  ok(winkel.rekenen && !winkel.digitaal && !winkel.economie, 'testvakken: een niet aangevinkt kind in hetzelfde account (keurder) krijgt ze niet via de kindcode');
+  gelijk(Object.keys((await app('alle', { actie: 'vakkenbij', sleutel: winkel.rekenen, heeft: Object.keys(winkel) })).sleutels), [], 'testvakken: en ook niet via vakkenbij');
+  ok(tweede.digitaal && tweede.economie, 'testvakken: een aangevinkt kind krijgt ze ook bij een nieuwe koppeling');
+  for (const vak of ['digitaal', 'economie']) {
+    const s = bij.sleutels[vak], k = await app(vak, { actie: 'koppel', id: s.i, token: s.t });
+    ok(k.ok && k.toegang.ok && k.staat === null, vak + ': koppelen met de sleutel van het startscherm');
+    const z = await app(vak, { actie: 'sync2', id: s.i, code: s.t, staat: { niv: 3, upd: 1000 }, events: [] });
+    ok(z.ok && z.toegang.ok && (await app(vak, { actie: 'koppel', id: s.i, token: s.t })).staat.niv === 3, vak + ': voortgang wordt bewaard en komt terug'); }
+  ok(!Object.values(PAKKETTEN).some(p => p.apps.includes('economie')) && !pakketUitApps(['economie']) && !APPS.includes('economie'), 'Economie is nergens te koop en zit niet in Compleet');
+  await ouder('tS2', { actie: 'beheer_testvakken', accountcode: acc, kinderen: [] });
+  const s = bij.sleutels.economie, dicht = await app('economie', { actie: 'sync2', id: s.i, code: s.t, staat: { niv: 1, upd: 2000 }, events: [] });
+  ok(!dicht.toegang.ok && (await q("select staat from public.voortgang where kind_id = $1 and app = 'economie'", [K1]))[0].staat.niv === 3, 'testvakken: uitgezet, dan gaat het vak dicht en blijft de voortgang bewaard'); }
 ok(APPS.includes('digitaal') && !deps.cfg.appDigitaal, 'Digitaal op Niveau staat in de vakkenlijst, maar zonder adres blijft het dicht (geen sleutels bij koppelalles/vakkenbij)');
 console.log(`\nOuderomgeving: ${goed} controles goed, ${fouten} fout.`);
 process.exit(fouten ? 1 : 0);
