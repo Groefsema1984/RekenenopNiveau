@@ -19,7 +19,7 @@ function kiesSchat(el,ok){
 function schatNaRender(){ if(Q&&Q.schat&&!Q.schat.klaar&&$('#schat')){ const a=$('#antw'); if(a){ a.disabled=true; let c=a; while(c.parentElement&&c.parentElement.id!=='qbody') c=c.parentElement; if(c.parentElement) c.parentElement.insertBefore($('#schat'),c) } } }
 // controle achteraf: zit het antwoord er een factor 5 of meer naast?
 function ordegrootteTip(it,res){
-  if(it.vorm!=='open'&&it.vorm!=='faded2') return ''; if(LD[it.ld]&&LD[it.ld].datumMaand) return '';   // datum: geen ordegrootte (keuring 27-12)
+  if(it.vorm!=='open'&&it.vorm!=='faded2') return ''; if(LD[it.ld]&&LD[it.ld].datumMaand) return ''; if((it.niv!=null?it.niv:(LD[it.ld]||{}).niv)<=2) return '';   /* groep 3-4: geen schattip (ronde 28-12) */   // datum: geen ordegrootte (keuring 27-12)
   const juist=it.vorm==='open'?it.antw:it.stappen[it.leeg][1]; const x=parseGetal(String(res.gegeven)); // ook gemengd getal (2 1/2) en eenheid erachter
   if(!isFinite(x)||!x||!juist) return ''; const f=x/juist; if(f<5&&f>0.2) return '';
   const k=f>=5?Math.round(f):Math.round(1/f);

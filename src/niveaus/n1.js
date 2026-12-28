@@ -85,7 +85,7 @@ L({id:'V1.verdelen',niv:5,dom:'V',sub:'vtabel',naam:'Eerlijk verdelen in een ver
 // ---------- Meten en meetkunde ----------
 const EENH1=[['km','m',1000,'Een wandelroute is','lang'],['m','cm',100,'Een springtouw is','lang'],['cm','mm',10,'Een gum is','lang'],['kg','g',1000,'Een zak meel weegt',''],['l','ml',1000,'Een fles water bevat','']];
 L({id:'M1.eenheden',niv:5,dom:'M',sub:'eenheden',naam:'Lengte, gewicht en inhoud omrekenen',
-  uitleg:'Van een grote naar een kleine eenheid: het getal wordt groter (vermenigvuldigen). Van klein naar groot: het getal wordt kleiner (delen). 1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm, 1 kg = 1000 g, 1 l = 1000 ml.',
+  uitleg:'Van een grote naar een kleine eenheid: het getal wordt groter (vermenigvuldigen). Van klein naar groot: het getal wordt kleiner (delen). 1 km = 1000 m, 1 m = 100 cm en 1 cm = 10 mm. Verder is 1 kg = 1000 g en 1 l = 1000 ml.',
   gen(r){ const e=r.pick(EENH1); const naarKlein=r.ja(.6); const x=naarKlein?r.int(2,9):r.int(2,9)*e[2]; return {e,naarKlein,x} },
   vraag:v=>v.naarKlein?`${[v.e[3],v.x,v.e[0],v.e[4]].filter(Boolean).join(' ')}. Hoeveel ${v.e[1]} is dat?`:`${[v.e[3],nl(v.x),v.e[1],v.e[4]].filter(Boolean).join(' ')}. Hoeveel ${v.e[0]} is dat?`,
   antw:v=>v.naarKlein?v.x*v.e[2]:v.x/v.e[2], eenheid:v=>v.naarKlein?v.e[1]:v.e[0],

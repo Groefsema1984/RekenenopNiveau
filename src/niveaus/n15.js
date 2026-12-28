@@ -72,7 +72,7 @@ L({id:'G01.eraf10',niv:1,dom:'G',sub:'bewerkingen',naam:'Erafsommen tot 10 met p
   uitleg:'Bij een erafsom gaat er iets af. Streep weg wat eraf gaat. Tel wat er overblijft.',
   gen(r){ const a=r.int(3,10), b=r.int(1,a-1); const [e,m,i]=r.pick(DINGEN); return {a,b,e,m,i} },
   beeld:v=>FIG.rij(v.a,v.i,v.b),
-  beeldVraag:v=>`Er waren ${v.a} ${v.m}. ${v.b===1?`De doorgestreepte ${v.e} is weg.`:`De doorgestreepte ${v.m} zijn weg.`} Hoeveel ${v.m} zijn er over?`,
+  beeldVraag:v=>`Er waren ${v.a} ${v.m}. ${v.b===1?`${v.e==='kuiken'?'Het':'De'} doorgestreepte ${v.e} is weg.`:`De doorgestreepte ${v.m} zijn weg.`} Hoeveel ${v.m} zijn er over?`,
   vraag:v=>`${v.a} − ${v.b} = ?`,
   antw:v=>v.a-v.b,
   stappen:v=>[st(`Begin bij ${v.a}`,v.a),st(`Tel ${v.b} terug: ${Array.from({length:v.b},(_,i)=>v.a-i-1).join(', ')}`,v.a-v.b)],
@@ -80,7 +80,7 @@ L({id:'G01.eraf10',niv:1,dom:'G',sub:'bewerkingen',naam:'Erafsommen tot 10 met p
   anders:v=>({tekst:`Spring op de getallenlijn. Begin bij ${v.a} en spring ${v.b} keer terug.`,svg:FIG.lijn(0,10,1,[{x:v.a,label:String(v.a)}],1)})
 });
 L({id:'G01.bus',niv:1,dom:'G',sub:'bewerkingen',naam:'Bussommen: wie stapt er in en uit?',
-  uitleg:'Kijk eerst hoeveel kinderen er al in de bus zitten. Stappen er kinderen in? Dan komen er kinderen bij. Stappen er kinderen uit? Dan gaan er kinderen af.',
+  uitleg:'Hoeveel kinderen zitten al in de bus? Stappen er kinderen in? Dan komen er kinderen bij. Stappen er kinderen uit? Dan gaan er kinderen af.',
   gen(r){ const in_=r.ja(.55); const a=r.int(2,8); const b=in_?r.int(1,Math.min(6,12-a)):r.int(1,a-1); return {a,b,in_} },
   beeld:v=>FIG.bus(v.a,v.in_?v.b:-v.b),
   beeldVraag:v=>v.in_?`Er stappen kinderen in de bus. Hoeveel kinderen zitten er nu in de bus?`:`Er stappen kinderen uit de bus. Hoeveel kinderen zitten nog in de bus?`,
@@ -91,7 +91,7 @@ L({id:'G01.bus',niv:1,dom:'G',sub:'bewerkingen',naam:'Bussommen: wie stapt er in
   anders:v=>`Speel het na met blokjes: zet er ${v.a} neer. ${v.in_?'Leg er '+v.b+' bij.':'Haal er '+v.b+' weg.'} Hoeveel blokjes staan er nu?`
 });
 L({id:'G01.vlek',niv:1,dom:'G',sub:'getalbegrip',naam:'Vleksommen: wat zit onder de vlek?',verwar:['G01.splitsen'],
-  uitleg:'Je weet hoeveel het samen is. Een deel zie je, een deel zit onder de vlek. Tel vanaf wat je ziet door tot het totaal.',
+  uitleg:'Je weet hoeveel het samen is. Een deel zie je. De rest zit onder de vlek. Tel door vanaf wat je ziet.',
   gen(r){ const t=r.int(4,10), a=r.int(1,t-1); const [e,m,i]=r.pick(DINGEN); return {t,a,m,i} },
   beeld:v=>FIG.vlek(v.a,v.i),
   beeldVraag:v=>`Samen zijn het ${v.t} ${v.m}. Hoeveel ${v.m} liggen er onder de vlek?`,
@@ -102,7 +102,7 @@ L({id:'G01.vlek',niv:1,dom:'G',sub:'getalbegrip',naam:'Vleksommen: wat zit onder
   anders:v=>`Steek ${v.t} vingers op. Doe er ${v.a} naar beneden. Hoeveel staan er nog?`
 });
 L({id:'G01.huisje',niv:1,dom:'G',sub:'getalbegrip',naam:'Splitshuisjes tot 10',verwar:['G01.vlek'],
-  uitleg:'In het dak staat het hele getal. Onderin staan de twee stukken. Samen zijn de twee stukken het getal in het dak.',
+  uitleg:'In het dak staat het hele getal. Onderin staan de twee stukken. Samen zijn ze het getal in het dak.',
   gen(r){ const t=r.int(4,10), a=r.int(1,t-1), links=r.ja(); return {t,a,links} },
   vraag:v=>`Welk getal hoort in het lege kamertje?`,
   fig:v=>FIG.huisje(v.t,v.links?null:v.a,v.links?v.a:null),
@@ -112,7 +112,7 @@ L({id:'G01.huisje',niv:1,dom:'G',sub:'getalbegrip',naam:'Splitshuisjes tot 10',v
   anders:v=>({tekst:`Leg ${v.t} kralen neer. Schuif er ${v.a} opzij. Hoeveel liggen er nog?`,svg:FIG.rekenrek(v.a,null)})
 });
 L({id:'G01.dobbel',niv:1,dom:'G',sub:'getalbegrip',naam:'Dobbelstenen: hoeveel ogen samen?',verwar:['G01.dubbel'],
-  uitleg:'Op een dobbelsteen zie je de ogen in een vast patroon. Vijf ogen ken je in één keer, zonder tellen. Begin bij de grootste en tel de andere erbij.',
+  uitleg:'De ogen staan altijd in hetzelfde patroon. Vijf ogen zie je meteen, zonder tellen. Begin bij de grootste. Tel de andere erbij.',
   gen(r){ return {a:r.int(1,6),b:r.int(1,6)} },
   vraag:v=>`Hoeveel ogen zie je samen?`,
   fig:v=>FIG.dobbel(v.a,v.b),
@@ -128,11 +128,11 @@ L({id:'G01.lijn20',niv:1,dom:'G',sub:'getalbegrip',naam:'De getallenlijn tot 20'
   fig:v=>FIG.lijn(0,20,1,[{x:v.x,label:'?'}],5),
   antw:v=>v.x,
   stappen:v=>{ const b=v.x<5?0:v.x<10?5:v.x<15?10:15; return [st(`Links van de stip staat het getal ${b}`,b),st(`Tel ${v.x-b} streepje${v.x-b===1?'':'s'} verder: ${v.x}`,v.x)] },
-  fouten:v=>zonderGelijk(v.x,[[v.x+1,'Je telde het streepje waar je begon ook mee.'],[v.x-1,'Eén streepje te weinig. Tel elk streepje na het getal.'],[20-v.x,'Je telde vanaf de rechterkant. De getallen beginnen links bij 0.']]),
+  fouten:v=>zonderGelijk(v.x,[[v.x+1,'Je telde het eerste streepje ook mee.'],[v.x-1,'Eén streepje te weinig. Tel elk streepje na het getal.'],[20-v.x,'Je telde vanaf de rechterkant. De getallen beginnen links bij 0.']]),
   anders:v=>`Zet je vinger op 0 en tel de streepjes: 1, 2, 3, … tot je bij de stip bent.`
 });
 L({id:'M01.zwaar',niv:1,dom:'M',sub:'eenheden',naam:'Wegen: wat is zwaarder?',
-  uitleg:'Op een weegschaal zakt de zware kant naar beneden. De lichte kant gaat omhoog.',
+  uitleg:'De zware kant van de weegschaal zakt. De lichte kant gaat omhoog.',
   gen(r){ const ZWAAR=[['🍉','de watermeloen'],['🐘','de olifant'],['📚','de stapel boeken'],['🎳','de bowlingbal']], LICHT=[['🍓','de aardbei'],['🐭','de muis'],['🍃','het blaadje'],['🎈','de ballon']];
     const z=r.pick(ZWAAR), l=r.pick(LICHT), zl=r.ja(); return {l:zl?z:l,r:zl?l:z,zl,vraagZwaar:r.ja()} },
   vraag:v=>`Kijk naar de weegschaal. Wat is ${v.vraagZwaar?'zwaarder':'lichter'}?`,
@@ -162,11 +162,11 @@ L({id:'G02.onder10',niv:2,dom:'G',sub:'bewerkingen',naam:'Min onder de 10: eerst
   vraag:v=>`${v.a} − ${v.b} = ?`,
   antw:v=>v.a-v.b,
   stappen:v=>[st(`Splits ${v.b} in ${v.a-10} en ${v.b-(v.a-10)}`),st(`${v.a} − ${v.a-10} = 10`,10),st(`10 − ${v.b-(v.a-10)} = ${v.a-v.b}`,v.a-v.b)],
-  fouten:v=>zonderGelijk(v.a-v.b,[[10,'Je stopte bij 10. Daarna gaat er nog '+(v.b-(v.a-10))+' af.'],[10+v.b-v.a%10,'Je haalde het kleine cijfer van het grote af. Ga eerst terug naar 10.'],[v.a-v.b+1,'Eén te veel. Tel nog eens terug.']]),
+  fouten:v=>zonderGelijk(v.a-v.b,[[10,'Je stopte bij 10. Daarna gaat er nog '+(v.b-(v.a-10))+' af.'],[10+v.b-v.a%10,'Je deed groot min klein. Ga eerst terug naar 10.'],[v.a-v.b+1,'Eén te veel. Tel nog eens terug.']]),
   anders:v=>({tekst:`Spring eerst terug naar 10, dan verder.`,svg:FIG.lijn(0,20,1,[{x:v.a,label:String(v.a)},{x:10,label:'10',k:'b'}],5)})
 });
 L({id:'G02.blokjes',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus tot 100 met tientallen en losse',verwar:['G02.tot100'],
-  uitleg:'Een staaf is 10. Tel eerst de staven bij elkaar (tientallen), dan de losse blokjes (eenheden).',
+  uitleg:'Een staaf is 10. Tel eerst de staven (tientallen). Dan de losse blokjes (eenheden).',
   gen(r){ const t1=r.int(1,5), e1=r.int(0,5), t2=r.int(1,9-t1), e2=r.int(1,9-e1); return {a:10*t1+e1,b:10*t2+e2,t1,e1,t2,e2} },
   beeld:v=>`<div style="display:flex;gap:12px;align-items:center;max-width:460px;margin:auto">${FIG.blokjes(0,v.t1,v.e1)}<b style="font-size:28px">+</b>${FIG.blokjes(0,v.t2,v.e2)}</div>`,
   beeldVraag:v=>`Hoeveel blokjes zijn het samen? Een staaf is 10.`,
@@ -177,7 +177,7 @@ L({id:'G02.blokjes',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus tot 100 met tient
   anders:v=>`Zeg het hardop: ${10*v.t1} + ${10*v.t2} is ${10*(v.t1+v.t2)}. Dan nog ${v.e1+v.e2} erbij.`
 });
 L({id:'G02.vlek100',niv:2,dom:'G',sub:'getalbegrip',naam:'Aanvullen tot het volgende tiental',
-  uitleg:'Hoeveel moet erbij om bij het volgende tiental te komen? Bij 36 naar 40: 4. Kijk naar het laatste cijfer: 6 en 4 zijn samen 10.',
+  uitleg:'Hoeveel moet erbij tot het volgende tiental? Bij 36 naar 40: 4. Kijk naar het laatste cijfer: 6 en 4 zijn samen 10.',
   gen(r){ const t=r.int(1,9)*10, e=r.int(1,9); return {a:t-10+e,t} },
   vraag:v=>`${v.a} + ? = ${v.t}`,
   antw:v=>v.t-v.a,
@@ -186,7 +186,7 @@ L({id:'G02.vlek100',niv:2,dom:'G',sub:'getalbegrip',naam:'Aanvullen tot het volg
   anders:v=>({tekst:`Tel door op de getallenlijn tot ${v.t}.`,svg:FIG.lijn(v.t-10,v.t,1,[{x:v.a,label:String(v.a)},{x:v.t,label:String(v.t),k:'b'}],1)})
 });
 L({id:'G02.honderdveld',niv:2,dom:'G',sub:'getalbegrip',naam:'Het honderdveld',
-  uitleg:'In het honderdveld staan de getallen van 1 tot en met 100. Eén vakje naar rechts is 1 meer. Eén vakje naar beneden is 10 meer.',
+  uitleg:'Het honderdveld loopt van 1 tot 100. Eén vakje naar rechts is 1 meer. Eén vakje naar beneden is 10 meer.',
   gen(r){ let d; do{ d=r.int(12,89) }while(d%10===0||d%10===1); return {d,buur:d+r.pick([-1,1,-10,10])} },
   vraag:v=>`Welk getal hoort in het gekleurde vakje?`,
   fig:v=>FIG.honderdveld(v.d,[v.buur,10,20,30,40,50,60,70,80,90,100]),
@@ -207,7 +207,7 @@ L({id:'V02.groepjeskeer',niv:2,dom:'V',sub:'vtabel',naam:'Keersommen met groepje
   anders:v=>({tekst:`Teken ${v.g} rondjes en zet in elk rondje ${v.n} stippen. Tel ze.`,svg:FIG.groepjes(v.g,v.n,'⚫')})
 });
 L({id:'M02.digitaal',niv:2,dom:'M',sub:'tijd',naam:'Digitale klok: hele en halve uren',verwar:['M02.klok'],
-  uitleg:'Op een digitale klok staan eerst de uren, dan de minuten. :00 is een heel uur. :30 is half: 7:30 is half 8.',
+  uitleg:'Op een digitale klok staan eerst de uren. Dan de minuten. :00 is een heel uur. :30 is half: 7:30 is half 8.',
   gen(r){ return {u:r.int(1,11),m:r.pick([0,30])} },
   vraag:v=>`Hoe laat is het?`,
   fig:v=>FIG.digitaal(v.u,v.m),

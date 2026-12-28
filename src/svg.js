@@ -58,6 +58,50 @@ const FIG = {
     o+=FIG.t(x+w/2,y+hh+26,ll)+FIG.t(x+w+d/2+12,y+hh-6,lb,{a:'start'})+FIG.t(x-10,y+hh/2+6,lh,{a:'end'});
     return FIG.wrap(o,x+w+d+110,y+hh+40);
   },
+  // ===== schetsen bij VO-meetkunde (ronde 28-12): alleen gegeven maten, het gevraagde is een '?' =====
+  // cilinder: diameter- of straallabel boven, hoogte links
+  cilinder(lr,lh,opt={}){
+    const x=110,w=200,y=54,h=150,ry=22; let o=`<path d="M${x} ${y} v${h} a${w/2} ${ry} 0 0 0 ${w} 0 v-${h}" class="vlak a"/><ellipse cx="${x+w/2}" cy="${y}" rx="${w/2}" ry="${ry}" class="vlak b"/>`;
+    o+=opt.diameter?`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" class="lijn"/>`+FIG.t(x+w/2,y-ry-8,lr):`<line x1="${x+w/2}" y1="${y}" x2="${x+w}" y2="${y}" class="lijn"/><circle cx="${x+w/2}" cy="${y}" r="3.5" class="pt"/>`+FIG.t(x+w*.75,y-ry-8,lr);
+    o+=`<path d="M${x-14} ${y} v${h}" class="lijn"/><path d="M${x-19} ${y} h10 M${x-19} ${y+h} h10" class="lijn"/>`+FIG.t(x-24,y+h/2+6,lh,{a:'end'});
+    return FIG.wrap(o,x+w+40,y+h+ry+16);
+  },
+  // piramide met vierkant grondvlak: zijde onder, hoogte als stippellijn
+  piramide(la,lh){
+    const x=90,y=200,w=220,d=60,tx=x+w/2+d/2,ty=40, cx=x+w/2+d/2, cy=y-d/2;
+    let o=`<path d="M${x} ${y} h${w} l${d} -${d} h-${w} Z" class="vlak leeg"/><path d="M${x} ${y} L${tx} ${ty} L${x+w} ${y} Z" class="vlak a"/><path d="M${x+w} ${y} L${tx} ${ty} L${x+w+d} ${y-d} Z" class="vlak c"/>`;
+    o+=`<line x1="${tx}" y1="${ty}" x2="${cx}" y2="${cy}" class="lijn" stroke-dasharray="6 5"/><path d="M${cx} ${cy-12} h12 v12" class="lijn"/>`+FIG.t(cx-8,(ty+cy)/2+20,lh,{a:'end',c:'op'});
+    o+=FIG.t(x+w/2,y+26,la)+FIG.t(x+w+d/2+10,y-d/2+20,la,{a:'start'});
+    return FIG.wrap(o,x+w+d+90,y+40);
+  },
+  // driehoekig prisma: driehoek voor (basis, hoogte), lengte naar achter
+  prisma(lb,lh,ll){
+    const x=70,y=190,b=150,h=120,d=150,e=60;
+    let o=`<path d="M${x+b/2} ${y-h} l${d} -${e} L${x+b+d} ${y-e} L${x+b} ${y} Z" class="vlak c"/><path d="M${x} ${y} L${x+b/2} ${y-h} L${x+b} ${y} Z" class="vlak a"/>`;
+    o+=`<line x1="${x+b/2}" y1="${y-h}" x2="${x+b/2}" y2="${y}" class="lijn" stroke-dasharray="6 5"/><path d="M${x+b/2} ${y-12} h12 v12" class="lijn"/>`;
+    o+=FIG.t(x+b/2,y+26,lb)+FIG.t(x+b/2-8,y-h/2+6,lh,{a:'end'})+FIG.t(x+b+d/2+12,y-e/2+16,ll,{a:'start'});
+    return FIG.wrap(o,x+b+d+100,y+40);
+  },
+  // zijaanzicht van een bad met een ondiep en een diep deel (vlakke bodems)
+  badZij(a,b,d1,d2,la,lb,ld1,ld2){
+    const sx=Math.min(380/(a+b),40), sy=Math.min(120/d2,60), x=60, y=30, wa=a*sx, wb=b*sx, h1=d1*sy, h2=d2*sy;
+    let o=`<path d="M${x} ${y} h${wa+wb} v${h2} h-${wb} V${y+h1} H${x} Z" class="vlak b"/><line x1="${x+wa}" y1="${y}" x2="${x+wa}" y2="${y+h1}" class="lijn" stroke-dasharray="5 5"/>`;
+    o+=FIG.t(x+wa/2,y-8,la)+FIG.t(x+wa+wb/2,y-8,lb)+FIG.t(x-8,y+h1/2+6,ld1,{a:'end'})+FIG.t(x+wa+wb+8,y+h2/2+6,ld2,{a:'start'});
+    return FIG.wrap(o,x+wa+wb+80,y+h2+24);
+  },
+  // rechthoek met aan beide korte kanten een halve cirkel
+  stadion(ll,ld){
+    const x=110,y=30,w=260,h=120,r=h/2;
+    let o=`<path d="M${x} ${y} h${w} a${r} ${r} 0 0 1 0 ${h} h-${w} a${r} ${r} 0 0 1 0 -${h} Z" class="vlak c"/><path d="M${x} ${y} v${h} M${x+w} ${y} v${h}" class="lijn" stroke-dasharray="5 5"/>`;
+    o+=`<path d="M${x} ${y+h+14} h${w}" class="lijn"/>`+FIG.t(x+w/2,y+h+36,ll)+FIG.t(x+w+r+10,y+h/2+6,ld,{a:'start'})+`<path d="M${x+w+r-4} ${y} v${h}" class="lijn" stroke-dasharray="2 4"/>`;
+    return FIG.wrap(o,x+w+r+110,y+h+48);
+  },
+  // twee gelijkvormige driehoeken (paal en schaduw), niet op schaal
+  schaduw(lh1,ls1,lh2,ls2,naam2){
+    const tri=(x,y,w,h,lh,ls,nm)=>`<path d="M${x} ${y} v-${h}" class="dik"/><path d="M${x} ${y-h} L${x+w} ${y}" class="lijn" stroke-dasharray="6 5"/><rect x="${x}" y="${y-3}" width="${w}" height="6" class="vlak zacht"/><path d="M${x} ${y-12} h12 v12" class="lijn"/>`+FIG.t(x-8,y-h/2+6,lh,{a:'end'})+FIG.t(x+w/2,y+26,ls)+FIG.t(x,y-h-10,nm);
+    const o=tri(70,150,70,55,lh1,ls1,'paal')+tri(290,150,180,130,lh2,ls2,naam2)+FIG.t(470,190,'(niet op schaal)',{c:'zacht',fs:13,a:'end'});
+    return FIG.wrap(o,490,200);
+  },
   // lijngrafiek: series [{punten:[[x,y]...],naam,k}], as {xmax,ymax,xs,ys,xl,yl}
   grafiek(series,as){
     const W=560,H=320,L=60,R=20,T=20,B=50, X=v=>L+(v-(as.xmin||0))/(as.xmax-(as.xmin||0))*(W-L-R), Y=v=>H-B-(v-(as.ymin||0))/(as.ymax-(as.ymin||0))*(H-T-B);

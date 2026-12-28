@@ -124,7 +124,7 @@ L({id:'M2.uurloon',niv:6,dom:'M',sub:'tijd',naam:'Rekenen met tijd en geld',
 });
 // ---------- Verbanden ----------
 L({id:'B2.lijngrafiek',niv:6,dom:'B',sub:'grafieken',naam:'Lijngrafiek aflezen',
-  uitleg:'Zoek op de horizontale as het tijdstip, ga recht omhoog naar de lijn en lees links de waarde af. Let op hoeveel één hokje is.',
+  uitleg:'Zoek het tijdstip op de horizontale as. Ga recht omhoog naar de lijn en lees links de waarde af. Let op hoeveel één hokje is.',
   gen(r){ const t=[6,8,10,12,14,16,18,20]; let y=r.int(4,10); const w=t.map(()=>{ y+=r.int(-1,4); return Math.max(0,y)}); const wat=r.pick(['af','verschil']); const i=r.int(1,6); return {t,w,wat,i} },
   vraag:v=>v.wat==='af'?`De grafiek laat de temperatuur op een zomerdag zien. Hoe warm was het om ${v.t[v.i]}:00 uur?`:`De grafiek laat de temperatuur op een zomerdag zien. Hoeveel graden scheelt het tussen de hoogste en de laagste temperatuur?`,
   fig:v=>FIG.grafiek([{punten:v.t.map((x,k)=>[x,v.w[k]])}],{xmin:6,xmax:20,xs:2,ymax:Math.ceil((Math.max(...v.w)+2)/5)*5,ys:Math.max(...v.w)>20?5:2,xl:'tijd (uur)',yl:'temperatuur (°C)',xlab:x=>x+':00'}),
@@ -158,7 +158,7 @@ L({id:'B2.woordformule',niv:6,dom:'B',sub:'formules',naam:'Rekenen met een woord
   tabel:v=>({kop:['Aantal','Kosten (€)'],rijen:[[0,v.a],[1,rondaf(v.a+v.b,2)],[2,rondaf(v.a+2*v.b,2)],[v.h,rondaf(v.a+v.b*v.h,2)]],leeg:[[1,1],[3,1]]})
 });
 L({id:'B2.dienstregeling',niv:6,dom:'B',sub:'tabellen',naam:'Dienstregeling lezen',
-  uitleg:'In een dienstregeling staat elke rit in een eigen kolom. Lees de tijd bij de halte waar je instapt en de halte waar je uitstapt, en reken het verschil uit.',
+  uitleg:'In een dienstregeling staat elke rit in een eigen kolom. Lees de tijd bij de halte waar je instapt en waar je uitstapt. Reken dan het verschil uit.',
   gen(r){ const h=['Station','Centrum','Sporthal','School','Zwembad']; const start=r.int(7,8)*60+r.pick([2,12,22,32]); const d=[0,r.int(4,9),r.int(4,9),r.int(3,8),r.int(4,9)]; const cum=d.map((x,i)=>d.slice(0,i+1).reduce((a,b)=>a+b,0)); const ritten=[0,15,30].map(o=>cum.map(c=>start+o+c)); let a=r.int(0,2),b=r.int(a+2,4); return {h,ritten,a,b,rit:r.int(0,2)} },
   vraag:v=>`Hier zie je de dienstregeling van een buslijn.<div class="vtabel">${vtabelHtml(['Halte','Rit 1','Rit 2','Rit 3'],v.h.map((x,i)=>[x,...v.ritten.map(rt=>tijdStr(rt[i]))]))}</div>Je neemt rit ${v.rit+1} van ${v.h[v.a]} naar ${v.h[v.b]}. Hoeveel minuten zit je in de bus?`,
   antw:v=>v.ritten[v.rit][v.b]-v.ritten[v.rit][v.a], eenheid:'min',

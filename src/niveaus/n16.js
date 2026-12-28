@@ -16,7 +16,7 @@ FIG.torens=hs=>{ let o=''; hs.forEach((h,i)=>{ const x=30+i*90; for(let k=0;k<h;
   return FIG.wrap(o,30+hs.length*90,232,'style="max-width:320px"') };
 
 L({id:'G00.hoeveel',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Hoeveel zie je? Tellen tot 10',
-  uitleg:'Wijs elk plaatje één keer aan en tel hardop mee. Het laatste getal dat je zegt, is hoeveel het er zijn. Een rijtje van vijf zie je in één keer.',
+  uitleg:'Wijs elk plaatje één keer aan. Tel hardop mee. Het laatste getal is hoeveel het er zijn. Vijf op een rij zie je meteen.',
   gen(r){ const [e,m,i]=r.pick(BEGIN_DING); return {n:r.int(3,10),m,i} },
   vraag:v=>`Hoeveel ${v.m} zie je?`,
   fig:v=>FIG.rij(v.n,v.i),
@@ -26,7 +26,7 @@ L({id:'G00.hoeveel',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Hoeveel zie
   anders:v=>`Leg je vinger op het eerste plaatje. Zeg "een". Schuif door naar het volgende en zeg "twee". Ga zo door tot het laatste plaatje.`
 });
 L({id:'G00.dobbel',niv:1,begin:true,dom:'G',sub:'getalbegrip',naam:'Dobbelsteen: zie je het meteen?',verwar:['G00.hoeveel'],
-  uitleg:'De ogen op een dobbelsteen staan altijd op dezelfde plek. Vijf is een kruisje met een stip in het midden. Als je de plaatjes kent, hoef je niet te tellen.',
+  uitleg:'De ogen staan altijd op dezelfde plek. Vijf is een kruisje met een stip erin. Ken je de plaatjes? Dan hoef je niet te tellen.',
   gen(r){ return {a:r.int(1,6)} },
   vraag:v=>`Hoeveel ogen gooide je?`,
   fig:v=>FIG.dobbel(v.a),
@@ -82,7 +82,7 @@ L({id:'M00.hoogst',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Welke toren is
   anders:v=>`Tel de blokken van elke toren: ${v.hs.map((h,i)=>'ABC'[i]+' heeft '+h).join(', ')}.`
 });
 L({id:'M00.vormen',niv:1,begin:true,dom:'M',sub:'meetkunde',naam:'Rondjes, vierkanten en driehoeken',
-  uitleg:'Een rondje is helemaal rond. Een vierkant heeft vier rechte kanten die even lang zijn. Een driehoek heeft drie punten.',
+  uitleg:'Een rondje is helemaal rond. Een vierkant heeft vier even lange kanten. Een driehoek heeft drie punten.',
   gen(r){ const soort=r.pick(['rondje','vierkant','driehoek']); const n=r.int(2,5); const rest=r.int(3,6); const lijst=r.shuffle(Array(n).fill(soort).concat(Array.from({length:rest},()=>r.pick(['rondje','vierkant','driehoek'].filter(x=>x!==soort))))); return {soort,n,lijst} },
   vraag:v=>`Hoeveel ${({rondje:'rondjes',vierkant:'vierkanten',driehoek:'driehoeken'})[v.soort]} zie je?`,
   fig:v=>FIG.vormen(v.lijst),

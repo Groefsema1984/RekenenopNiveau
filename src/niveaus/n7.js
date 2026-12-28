@@ -70,7 +70,7 @@ L({id:'V7.procentpunt',niv:11,dom:'V',sub:'pverandering',naam:'Procent of procen
   sab:v=>({intro:`${v.c} ging van ${v.a}% naar ${v.b}%. Een nieuwssite schrijft over een "stijging van ${v.d}%". Noor controleert het.`,stappen:[`Het oude percentage is ${v.a}%, het nieuwe ${v.b}%.`,`${v.b} − ${v.a} = ${v.d}, dus het steeg met ${v.d}%.`,`De nieuwssite heeft gelijk.`],fout:1,juist:rondaf(v.d/v.a*100,1),check:v.d,eenheid:'%',vraag:'Met hoeveel procent steeg het echt (1 decimaal)?',uitleg:'Het verschil tussen twee percentages heet procentpunt. De procentuele stijging reken je uit ten opzichte van de oude waarde.',goed:[`${v.d} procentpunt`,`${v.d} : ${v.a} × 100 = ${nl(rondaf(v.d/v.a*100,1))}%`]})
 });
 L({id:'V7.terugfactor',niv:11,dom:'V',sub:'groei',naam:'Terugrekenen bij groei over jaren',rm:true,verwar:['V4.terugrekenen','V6.groeinperioden'],
-  uitleg:'Ken je de waarde ná een aantal jaren groei, dan deel je door de groeifactor tot de macht het aantal jaren. Let op: delen door 1,04 is iets anders dan keer 0,96.',
+  uitleg:'Ken je de waarde ná een aantal jaren groei? Dan deel je door de groeifactor tot de macht het aantal jaren. Let op: delen door 1,04 is iets anders dan keer 0,96.',
   gen(r){ const t=r.pick(['huis','sparen','fiets']); const D={huis:{b:r.pick([200000,250000,300000,350000]),p:r.pick([3,4,5,6]),up:true,n:r.int(3,6),zin:'Een huis is nu {W} waard. De waarde steeg {n} jaar lang met {p}% per jaar. Wat was het huis {n} jaar geleden waard (op hele euro’s)?',d:0},
     sparen:{b:r.pick([800,1000,1500,2000]),p:r.pick([2,2.5,3,4]),up:true,n:r.int(3,8),zin:'Na {n} jaar met {p}% rente per jaar (rente op rente) staat er {W} op je rekening. Hoeveel heb je erop gezet?',d:2},
     fiets:{b:r.pick([1200,1500,2000,2500]),p:r.pick([10,15,20]),up:false,n:r.int(2,4),zin:'Een e-bike is nu {W} waard. De waarde daalde {n} jaar lang met {p}% per jaar. Wat kostte hij nieuw?',d:2}}[t];
@@ -84,6 +84,7 @@ L({id:'V7.terugfactor',niv:11,dom:'V',sub:'groei',naam:'Terugrekenen bij groei o
 });
 // ---------- Meten en meetkunde ----------
 L({id:'M7.gelijkvormig',niv:11,dom:'M',sub:'meetkunde',naam:'Gelijkvormigheid: schaduwen en foto’s',rm:true,verwar:['V3.schaal'],
+  fig:v=>FIG.schaduw(nl(v.h1)+' m',nl(v.s1)+' m','?',nl(v.s2)+' m',v.c.replace(/^(een|de) /,'')),   /* schets (ronde 28-12) */
   uitleg:'Bij gelijkvormige figuren worden alle lengtes met dezelfde factor vermenigvuldigd. Een paal van 2 m met een schaduw van 3 m: een boom met een schaduw van 18 m (6 keer zo lang) is ook 6 keer zo hoog.',
   gen(r){ const h1=r.pick([1.5,1.8,2]),s1=r.pick([1,1.2,2,2.5,3]),k=r.pick([4,5,6,8,10,12]); return {h1,s1,k,s2:rondaf(s1*k,2),h2:rondaf(h1*k,2),c:r.pick(['een boom','een flatgebouw','een lichtmast','de klimtoren'])} },
   vraag:v=>`Op dezelfde zonnige middag heeft een paal van ${nl(v.h1)} m een schaduw van ${nl(v.s1)} m. De schaduw van ${v.c} is ${nl(v.s2)} m. Hoe hoog is ${v.c.replace(/^een /,'de ').replace('de flatgebouw','het flatgebouw')}?`,
@@ -94,7 +95,7 @@ L({id:'M7.gelijkvormig',niv:11,dom:'M',sub:'meetkunde',naam:'Gelijkvormigheid: s
   tabel:v=>({kop:['Schaduw (m)','Hoogte (m)'],rijen:[[v.s1,v.h1],[v.s2,v.h2]],leeg:[[1,1]]})
 });
 L({id:'M7.inhoudk3',niv:11,dom:'M',sub:'inhoud',naam:'Vergroten: wat gebeurt er met de inhoud?',dec:4,verwar:['M5.vergroten'],
-  uitleg:'Worden alle lengtes k keer zo groot, dan wordt de oppervlakte k² keer zo groot en de inhoud k³ keer zo groot. Twee keer zo lang, breed en hoog = 2 × 2 × 2 = 8 keer zoveel inhoud.',
+  uitleg:'Worden alle lengtes k keer zo groot? Dan wordt de oppervlakte k² keer zo groot en de inhoud k³ keer zo groot. Twee keer zo lang, breed en hoog = 2 × 2 × 2 = 8 keer zoveel inhoud.',
   gen(r){ const k=r.pick([2,3,4,1.5,0.5,10]); return {k,V:r.pick([20,40,50,100,250]),type:r.pick(['factor','inhoud']),c:r.pick(['Een beeldje','Een sieradendoosje','Een kaars','Een schaalmodel van een stadion'])} },
   vraag:v=>v.type==='factor'?`${v.c} wordt nagemaakt, maar alle lengtes worden ${nl(v.k)} keer zo groot. Hoeveel keer zo groot wordt de inhoud?`:`${v.c} heeft een inhoud van ${v.V} cm³. Er komt een versie waarbij alle lengtes ${nl(v.k)} keer zo groot zijn. Wat is de inhoud daarvan?`,
   antw:v=>v.type==='factor'?rondaf(v.k**3,4):rondaf(v.V*v.k**3,4), eenheid:v=>v.type==='factor'?'':cm3,
@@ -104,6 +105,7 @@ L({id:'M7.inhoudk3',niv:11,dom:'M',sub:'inhoud',naam:'Vergroten: wat gebeurt er 
   koppel:(v,r)=>({vraag:'Koppel elke vergroting aan wat er gebeurt.',paren:r.shuffle([['lengtes × 2: oppervlakte','× 4'],['lengtes × 2: inhoud','× 8'],['lengtes × 3: oppervlakte','× 9'],['lengtes × 3: inhoud','× 27'],['lengtes × 10: inhoud','× 1000'],['lengtes × 10: oppervlakte','× 100']]).slice(0,4)})
 });
 L({id:'M7.piramide',niv:11,dom:'M',sub:'inhoud',naam:'Inhoud van een piramide',rm:true,verwar:['M6.prisma'],
+  fig:v=>FIG.piramide(v.a+' '+v.c[1],v.h+' '+v.c[1]),   /* schets (ronde 28-12) */
   uitleg:'Inhoud piramide = ⅓ × oppervlakte grondvlak × hoogte. Een piramide past precies 3 keer in een balk met hetzelfde grondvlak en dezelfde hoogte.',
   gen(r){ let a,h; do{ a=r.pick([3,4,6,9,10,12]); h=r.pick([3,4,5,6,9,10,12]) }while((a*a*h)%3); return {a,h,c:r.pick([['Een glazen piramide bij een museum','m',m3],['Een tent in piramidevorm','m',m3],['Een kaars in de vorm van een piramide','cm',cm3],['Een doosje bonbons in piramidevorm','cm',cm3]])} },
   vraag:v=>`${v.c[0]} heeft een vierkant grondvlak met zijden van ${v.a} ${v.c[1]} en is ${v.h} ${v.c[1]} hoog. Wat is de inhoud?`,
@@ -114,6 +116,7 @@ L({id:'M7.piramide',niv:11,dom:'M',sub:'inhoud',naam:'Inhoud van een piramide',r
   sab:v=>({intro:`${v.c[0]}: grondvlak ${v.a} bij ${v.a}, hoogte ${v.h}. Sanne rekent de inhoud uit.`,stappen:[`Inhoud = grondvlak × hoogte.`,`Grondvlak: ${v.a} × ${v.a} = ${v.a*v.a}`,`Inhoud: ${v.a*v.a} × ${v.h} = ${v.a*v.a*v.h} ${v.c[2]}`],fout:0,juist:v.a*v.a*v.h/3,check:v.a*v.a*v.h,eenheid:v.c[2],vraag:'Wat is de inhoud echt?',uitleg:'Grondvlak × hoogte geldt voor een balk of prisma. Een piramide loopt spits toe: daar komt ⅓ bij.',goed:[`⅓ × ${v.a*v.a} × ${v.h}`,`= ${v.a*v.a*v.h/3} ${v.c[2]}`]})
 });
 L({id:'M7.atletiekbaan',niv:11,dom:'M',sub:'oppervlak',naam:'Samengestelde figuren met cirkels',rm:true,dec:1,verwar:['M4.cirkel'],
+  fig:v=>FIG.stadion(v.l+' m',v.d+' m'),   /* schets (ronde 28-12) */
   tol:v=>v.type==='opp'?Math.max(1,v.l*v.d*.004):.3,
   uitleg:'Een sportveld met twee halve cirkels aan de korte kanten = een rechthoek + één hele cirkel. Oppervlakte cirkel = π × r × r. Omtrek cirkel = π × diameter.',
   gen(r){ return {l:r.pick([80,84,100,110]),d:r.pick([40,50,60,70]),type:r.pick(['opp','omtrek']),c:r.pick(['Een atletiekveld','Een ijsbaan','Een skatepark','Een schoolplein'])} },
@@ -141,7 +144,7 @@ L({id:'B7.expformule',niv:11,dom:'B',sub:'formules',naam:'Exponentiële formules
     kijkwijzer:['Wordt het getal vóór × uitgelegd als beginwaarde bij t = 0?','Wordt de groeifactor uitgelegd als "keer zo veel per tijdstap"?','Wordt de groeifactor omgezet naar een percentage?']})
 });
 L({id:'B7.kwartielen',niv:11,dom:'B',sub:'statistiek',naam:'Kwartielen en spreiding',verwar:['B3.mediaan'],
-  uitleg:'Zet de getallen op volgorde. De mediaan ligt in het midden. Het eerste kwartiel (Q1) is de mediaan van de onderste helft, het derde kwartiel (Q3) de mediaan van de bovenste helft. Kwartielafstand = Q3 − Q1.',
+  uitleg:'Zet de getallen op volgorde. De mediaan ligt in het midden. Het eerste kwartiel (Q1) is de mediaan van de onderste helft. Het derde kwartiel (Q3) is de mediaan van de bovenste helft. Kwartielafstand = Q3 − Q1.',
   gen(r){ const n=r.pick([7,11]); let x; do{ x=Array.from({length:n},()=>r.int(1,30)*5) }while(new Set(x).size<n-2); const s=[...x].sort((a,b)=>a-b); const h=(n-1)/2; const q1=s[(h-1)/2],q3=s[h+1+(h-1)/2]; return {n,x,s,med:s[h],q1,q3,type:r.pick(['iqr','q1','q3']),c:r.pick(['minuten dat leerlingen per dag gamen','minuten reistijd naar school','minuten dat leerlingen per dag sporten'])} },
   vraag:v=>`Bij ${v.n} leerlingen is het aantal ${v.c} gemeten: <b>${v.x.join(', ')}</b>. ${v.type==='iqr'?'Wat is de kwartielafstand?':v.type==='q1'?'Wat is het eerste kwartiel (Q1)?':'Wat is het derde kwartiel (Q3)?'}`,
   antw:v=>v.type==='iqr'?v.q3-v.q1:v.type==='q1'?v.q1:v.q3, eenheid:'minuten',

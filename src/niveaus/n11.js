@@ -47,7 +47,7 @@ const uurTekst = (u,m) => { const uu=x=>((x-1)%12+12)%12+1; if(m===0) return uu(
 
 // ================= NIVEAU 1 (rekenen tot 20, eerste stappen tot 100) =================
 L({id:'G01.tellen',niv:1,dom:'G',sub:'getalbegrip',naam:'Hoeveel kralen? Tellen met het rekenrek',
-  uitleg:'Tel niet één voor één. Kijk naar de kleuren: een rij van vijf zie je in één keer. Vijf en nog twee is zeven.',
+  uitleg:'Tel niet één voor één. Kijk naar de kleuren: vijf op een rij zie je meteen. Vijf en nog twee is zeven.',
   gen(r){ const a=r.int(3,10),b=r.ja(.5)?r.int(0,10):0; return {a,b} },
   vraag:v=>v.b?`Hoeveel kralen zijn naar links geschoven? Tel boven en onder samen.`:`Hoeveel kralen zijn naar links geschoven?`,
   fig:v=>FIG.rekenrek(v.a,v.b),
@@ -57,7 +57,7 @@ L({id:'G01.tellen',niv:1,dom:'G',sub:'getalbegrip',naam:'Hoeveel kralen? Tellen 
   anders:v=>`Een rij van 5 oranje kralen ken je meteen. Daarna komen de blauwe kralen. Boven: ${v.a}${v.b?', onder: '+v.b:''}.`
 });
 L({id:'G01.plusmin',niv:1,dom:'G',sub:'bewerkingen',naam:'Plus en min tot 20',verwar:['G01.splitsen'],
-  uitleg:'Bij plus komt er iets bij, bij min gaat er iets af. Over de 10? Maak eerst 10 vol en doe dan de rest.',
+  uitleg:'Bij plus komt er iets bij. Bij min gaat er iets af. Over de 10? Maak eerst 10 vol. Doe dan de rest.',
   gen(r){ const op=r.ja()?'+':'−'; let a,b; if(op==='+'){ a=r.int(3,12); b=r.int(2,20-a) } else { a=r.int(8,20); b=r.int(2,Math.min(9,a-1)) } const [e,m,i]=r.pick(SNOEP); return {op,a,b,e,m,i,k:kind(r)} },
   vraag:v=>v.op==='+'?`${v.k} heeft ${v.a} ${v.m}. ${v.k} krijgt er ${v.b} bij. Hoeveel ${v.m} zijn het nu?`:`${v.k} heeft ${v.a} ${v.m}. ${v.k} geeft er ${v.b} weg. Hoeveel ${v.m} zijn er over?`,
   antw:v=>v.op==='+'?v.a+v.b:v.a-v.b,
@@ -66,7 +66,7 @@ L({id:'G01.plusmin',niv:1,dom:'G',sub:'bewerkingen',naam:'Plus en min tot 20',ve
   anders:v=>({tekst:`Spring op de getallenlijn. Begin bij ${v.a} en spring ${v.b} ${v.op==='+'?'vooruit':'terug'}.`,svg:FIG.lijn(0,20,1,[{x:v.a,label:String(v.a)},{x:v.op==='+'?v.a+v.b:v.a-v.b,label:'?',k:'b'}],2)})
 });
 L({id:'G01.splitsen',niv:1,dom:'G',sub:'getalbegrip',naam:'Splitsen en aanvullen',verwar:['G01.plusmin'],
-  uitleg:'Splitsen betekent: een getal in twee stukken verdelen. 10 = 6 en 4. Ken je de "vriendjes van 10", dan reken je veel sneller.',
+  uitleg:'Splitsen betekent: een getal in twee stukken verdelen. 10 = 6 en 4. Ken je de "vriendjes van 10"? Dan reken je sneller.',
   gen(r){ const t=r.pick([10,10,10,8,9,12,15,20]); const a=r.int(1,t-1); const [e,m,i]=r.pick(SNOEP); return {t,a,m,i,k:kind(r)} },
   vraag:v=>`In de doos passen ${v.t} ${v.m}. Er zitten er al ${v.a} in. Hoeveel ${v.m} passen er nog bij?`,
   fig:v=>v.t<=10?FIG.rekenrek(v.a,null):FIG.rekenrek(Math.min(10,v.a),Math.max(0,v.a-10)),
@@ -76,7 +76,7 @@ L({id:'G01.splitsen',niv:1,dom:'G',sub:'getalbegrip',naam:'Splitsen en aanvullen
   anders:v=>`Tel vanaf ${v.a} door tot ${v.t} op je vingers: ${Array.from({length:Math.min(6,v.t-v.a)},(_,i)=>v.a+i+1).join(', ')}${v.t-v.a>6?' …':''}. Hoeveel vingers heb je gebruikt?`
 });
 L({id:'G01.buren',niv:1,dom:'G',sub:'getalbegrip',naam:'Getallen tot 100: buren en tientallen',
-  uitleg:'Elk getal heeft een buurman ervoor (1 minder) en erna (1 meer). Bij tientallen tel je met sprongen van 10.',
+  uitleg:'Elk getal heeft twee buren. Ervoor is 1 minder, erna 1 meer. Bij tientallen tel je met sprongen van 10.',
   gen(r){ const t=r.pick(['na','voor','plus10','min10']); return {x:t==='plus10'?r.int(11,89):t==='min10'?r.int(20,98):r.int(11,98),t} }, // groep 3: blijf onder de 100
   vraag:v=>v.t==='na'?`Welk getal komt direct na ${v.x}?`:v.t==='voor'?`Welk getal komt direct vóór ${v.x}?`:v.t==='plus10'?`Je springt 10 verder dan ${v.x}. Waar kom je uit?`:`Je springt 10 terug vanaf ${v.x}. Waar kom je uit?`,
   antw:v=>v.t==='na'?v.x+1:v.t==='voor'?v.x-1:v.t==='plus10'?v.x+10:v.x-10,
@@ -95,7 +95,7 @@ L({id:'V01.dubbel',niv:1,dom:'V',sub:'vtabel',naam:'Dubbel en de helft',
   anders:v=>`Leg de ${v.m} in twee rijtjes naast elkaar, steeds één links en één rechts. In elk rijtje zitten er ${v.x}.`
 });
 L({id:'V01.eerlijk',niv:1,dom:'V',sub:'vtabel',naam:'Eerlijk verdelen',
-  uitleg:'Eerlijk verdelen: iedereen krijgt evenveel. Deel uit, steeds één per kind, tot alles op is.',
+  uitleg:'Eerlijk verdelen: iedereen krijgt evenveel. Geef elk kind steeds één. Ga door tot alles op is.',
   gen(r){ const g=r.int(2,4),n=r.int(2,5); const [e,m,i]=r.pick(SNOEP); return {g,n,tot:g*n,m,i} },
   vraag:v=>`Er zijn ${v.tot} ${v.m}. ${v.g} kinderen verdelen ze eerlijk. Hoeveel ${v.m} krijgt elk kind?`,
   fig:v=>FIG.stapel(v.tot,v.i),
@@ -124,7 +124,7 @@ L({id:'M01.geld',niv:1,dom:'M',sub:'tijd',naam:'Geld tellen tot 20 euro',
   anders:v=>`Wijs ze één voor één aan en tel door: ${v.l.map((x,i)=>v.l.slice(0,i+1).reduce((a,b)=>a+b,0)).join(', ')}.`
 });
 L({id:'B01.patroon',niv:1,dom:'B',sub:'formules',naam:'Rijtjes en patronen',
-  uitleg:'Kijk hoe je van het ene getal naar het volgende komt. Komt er steeds hetzelfde bij? Doe dat dan nog een keer.',
+  uitleg:'Hoe kom je bij het volgende getal? Komt er steeds hetzelfde bij? Doe dat dan nog een keer.',
   gen(r){ const s=r.pick([1,2,2,5,10]),a=r.int(0,10),op=r.ja(.75)?1:-1; const b=op>0?a:a+6*s; return {s,a:b,op} },
   vraag:v=>`Welk getal komt hierna? ${[0,1,2,3].map(i=>v.a+v.op*i*v.s).join(' · ')} · …`,
   antw:v=>v.a+v.op*4*v.s,
@@ -138,7 +138,7 @@ const turfSvg = n => { const g=Math.floor(n/5), r=n%5, w=g*30+r*7+4; let s='';
   for(let k=0;k<r;k++){ const x=4+g*30+k*7; s+=`<line x1="${x}" y1="3" x2="${x}" y2="23"/>` }
   return `<svg class="turf" width="${w}" height="26" viewBox="0 0 ${w} 26" aria-hidden="true" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${s}</svg>` };
 L({id:'B01.turven',niv:1,dom:'B',sub:'tabellen',naam:'Turven en een tabel lezen',
-  uitleg:'Bij turven zet je voor elk ding een streepje. Vier streepjes en een streep erdoor is 5.',
+  uitleg:'Bij turven is elk ding één streepje. Vier streepjes en een streep erdoor is 5.',
   gen(r){ const d=r.shuffle(DIEREN).slice(0,3).map(x=>[x[1],r.int(2,12)]); return {d,i:r.int(0,2),t:r.pick(['hoeveel','samen'])} },
   vraag:v=>v.t==='hoeveel'?`In de kinderboerderij tellen de kinderen de dieren. Hoeveel ${v.d[v.i][0]} zijn er?`:`Hoeveel dieren zijn er samen?`,
   fig:v=>`<table class="vtab"><tbody>${v.d.map(x=>`<tr><th>${esc(x[0])}</th><td style="text-align:left;letter-spacing:2px;font-weight:700">${turfSvg(x[1])}</td></tr>`).join('')}</tbody></table>`,
@@ -150,7 +150,7 @@ L({id:'B01.turven',niv:1,dom:'B',sub:'tabellen',naam:'Turven en een tabel lezen'
 
 // ================= NIVEAU 2 (tafels, getallen tot 1000) =================
 L({id:'G02.tafels',niv:2,dom:'G',sub:'bewerkingen',naam:'De tafels van 1 tot en met 10',
-  uitleg:'Keer is herhaald optellen: 4 × 5 = 5 + 5 + 5 + 5. Ken je 5 × 5, dan weet je 6 × 5 ook: er komt er één groepje bij.',
+  uitleg:'Keer is herhaald optellen: 4 × 5 = 5 + 5 + 5 + 5. Ken je 5 × 5? Dan weet je 6 × 5 ook: er komt één groepje bij.',
   gen(r){ const a=r.int(2,10),b=r.pick([2,3,4,5,10,r.int(2,10)]); const [e,m,i]=r.pick(SNOEP); return {a,b,m,i} },
   vraag:v=>`Er zijn ${v.a} zakjes. In elk zakje zitten ${v.b} ${v.m}. Hoeveel ${v.m} zijn het samen?`,
   fig:v=>v.a<=5&&v.b<=6?FIG.groepjes(v.a,v.b,v.i):'',
@@ -169,7 +169,7 @@ L({id:'G02.tot100',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus en min tot 100',
   anders:v=>({tekst:`Spring op de lege getallenlijn: eerst ${Math.floor(v.b/10)*10}, dan ${v.b%10}.`,svg:FIG.lijn(Math.floor(Math.min(v.a,v.op==='+'?v.a:v.a-v.b)/10)*10,Math.ceil(Math.max(v.a,v.op==='+'?v.a+v.b:v.a)/10)*10,10,[{x:v.a,label:String(v.a)},{x:v.op==='+'?v.a+v.b:v.a-v.b,label:'?',k:'b'}])})
 });
 L({id:'G02.tot1000',niv:2,dom:'G',sub:'getalbegrip',naam:'Getallen tot 1000: honderdtallen, tientallen, eenheden',
-  uitleg:'Een plak is 100, een staaf is 10, een blokje is 1. 3 plakken, 4 staven en 2 blokjes = 342.',
+  uitleg:'Een plak is 100. Een staaf is 10. Een blokje is 1. 3 plakken, 4 staven en 2 blokjes = 342.',
   gen(r){ return {h:r.int(1,4),t:r.int(0,9),e:r.int(0,9)} },
   vraag:v=>`Welk getal zie je? Een plak is 100. Een staaf is 10. Een blokje is 1.`,
   fig:v=>FIG.blokjes(v.h,v.t,v.e),
@@ -189,7 +189,7 @@ L({id:'V02.keerverdelen',niv:2,dom:'V',sub:'vtabel',naam:'Verdelen met de tafels
   anders:v=>`Welke tafel van ${v.g} geeft ${v.tot}? Tel met sprongen van ${v.g} tot ${v.tot} en tel hoeveel sprongen je maakt.`
 });
 L({id:'V02.prijs',niv:2,dom:'V',sub:'vtabel',naam:'Hoeveel kost het samen?',
-  uitleg:'Weet je wat één ding kost, dan doe je keer het aantal. Een tabel helpt: 1 → 3 euro, 4 → 12 euro.',
+  uitleg:'Weet je wat één ding kost? Doe dat keer het aantal. Een tabel helpt: 1 → 3 euro, 4 → 12 euro.',
   gen(r){ const p=r.int(2,9),n=r.int(2,6); return {p,n,d:r.pick(['ijsje','kaartje voor de kinderboerderij','ballon','stickervel'])} },
   vraag:v=>`Eén ${v.d} kost € ${v.p}. Je koopt er ${v.n}. Hoeveel euro betaal je?`,
   antw:v=>v.p*v.n, eenheid:'€',
@@ -199,26 +199,26 @@ L({id:'V02.prijs',niv:2,dom:'V',sub:'vtabel',naam:'Hoeveel kost het samen?',
   anders:v=>`Tel door met € ${v.p} per stuk: ${Array.from({length:v.n},(_,i)=>(i+1)*v.p).join(', ')}.`
 });
 L({id:'M02.klok',niv:2,dom:'M',sub:'tijd',naam:'Klokkijken: kwartieren',
-  uitleg:'Op de 3 is het kwart over, op de 6 half, op de 9 kwart voor het volgende uur.',
+  uitleg:'Op de 3 is het kwart over. Op de 6 is het half. Op de 9 is het kwart voor.',
   gen(r){ return {u:r.int(1,12),m:r.pick([0,15,30,45])} },
   vraag:v=>`Hoe laat is het op de klok?`,
   fig:v=>FIG.klok(v.u,v.m),
-  opties:v=>{ const goed=uurTekst(v.u,v.m); const f=[[uurTekst(v.u,(v.m+30)%60),'Kijk precies waar de grote wijzer staat.'],[v.m===45?'kwart voor '+v.u:v.m===30?'half '+v.u:uurTekst(v.u+1,v.m),'Bij kwart voor en half kijk je naar het volgende uur.'],[uurTekst(v.u,v.m===15?45:15),'Kwart over is op de 3, kwart voor op de 9.'],[uurTekst(v.u+1,0),'De grote wijzer staat niet op de 12.']];
+  opties:v=>{ const goed=uurTekst(v.u,v.m); const f=[[uurTekst(v.u,(v.m+30)%60),'Kijk precies waar de grote wijzer staat.'],[v.m===45?'kwart voor '+v.u:v.m===30?'half '+v.u:uurTekst(v.u+1,v.m),'Bij kwart voor en half: kijk naar het volgende uur.'],[uurTekst(v.u,v.m===15?45:15),'Kwart over is op de 3. Kwart voor op de 9.'],[uurTekst(v.u+1,0),'De grote wijzer staat niet op de 12.']];
     const u=[]; f.forEach(x=>{ if(x[0]!==goed&&!u.some(y=>y[0]===x[0])) u.push(x) }); return [[goed,true]].concat(u.slice(0,3).map(x=>[x[0],false,x[1]])) },
   anders:v=>`Verdeel de klok in vier stukken, zoals een taart. De grote wijzer staat op ${v.m===0?'de 12: heel uur':v.m===15?'de 3: kwart over':v.m===30?'de 6: half':'de 9: kwart voor'}.`
 });
 L({id:'M02.meten',niv:2,dom:'M',sub:'eenheden',naam:'Meten met de liniaal: centimeters',
-  uitleg:'Leg het begin van het ding precies bij de 0 van de liniaal. Lees af waar het eindigt.',
+  uitleg:'Leg het begin precies bij de 0. Lees af waar het eindigt.',
   gen(r){ return {a:r.int(0,4),l:r.int(3,12),d:r.pick(['potlood','gum','sleutel','schelp','veer'])} },
   vraag:v=>v.a?`${v.d==='potlood'?'Het':'De'} ${v.d} begint niet bij de 0. Lees af op de liniaal. Hoe lang is ${v.d==='potlood'?'het':'hij'}?`:`Hoe lang is ${v.d==='potlood'?'het':'de'} ${v.d}? Lees af op de liniaal.`,
   fig:v=>FIG.lijn(0,16,1,[{x:v.a,label:'begin'},{x:v.a+v.l,label:'eind',k:'b'}],2),
   antw:v=>v.l, eenheid:'cm',
   stappen:v=>[st(`Eind ${v.a+v.l}, begin ${v.a}`),st(`${v.a+v.l} − ${v.a} = ${v.l}`,v.l)],
-  fouten:v=>[[v.a+v.l,'Dat is waar het eindigt. Het begint niet bij 0.'],[v.l+1,'Je telde de streepjes in plaats van de stukjes ertussen.']],
+  fouten:v=>[[v.a+v.l,'Dat is waar het eindigt. Het begint niet bij 0.'],[v.l+1,'Tel de stukjes, niet de streepjes.']],
   anders:v=>`Tel de stukjes tussen begin en eind, niet de streepjes. Van ${v.a} naar ${v.a+v.l} zijn ${v.l} stukjes.`
 });
 L({id:'M02.wisselgeld',niv:2,dom:'M',sub:'tijd',naam:'Betalen en wisselgeld',
-  uitleg:'Wisselgeld: hoeveel krijg je terug? Tel door van de prijs naar het bedrag dat je gaf.',
+  uitleg:'Wisselgeld: hoeveel krijg je terug? Tel door van de prijs tot je geld.',
   gen(r){ const g=r.pick([5,10,20]); const p=r.int(1,g-1); return {g,p,d:r.pick(['een boek','een bal','een knuffel','een puzzel','een springtouw'])} },
   vraag:v=>`Je koopt ${v.d} van € ${v.p}. Je betaalt met een briefje van € ${v.g}. Hoeveel euro krijg je terug?`,
   fig:v=>FIG.munten([v.g]),
@@ -228,7 +228,7 @@ L({id:'M02.wisselgeld',niv:2,dom:'M',sub:'tijd',naam:'Betalen en wisselgeld',
   anders:v=>`Tel door zoals in de winkel: € ${v.p} … tot € ${v.g}. Hoeveel euro heb je erbij geteld?`
 });
 L({id:'B02.tabel',niv:2,dom:'B',sub:'tabellen',naam:'Een tabel aflezen',
-  uitleg:'Zoek eerst de goede rij, dan de goede kolom. Waar ze elkaar raken, staat het antwoord.',
+  uitleg:'Zoek eerst de goede rij. Dan de kolom. Waar ze elkaar raken, staat het antwoord.',
   gen(r){ const dagen=['ma','di','wo','do','vr']; const w=dagen.map(()=>r.int(3,25)); if(new Set(w).size<2) w[0]++; let i=r.int(0,4),j; do{ j=r.int(0,4) }while(j===i||w[i]===w[j]); return {dagen,w,i,j,t:r.pick(['dag','verschil'])} },
   vraag:v=>v.t==='dag'?`In de tabel zie je hoeveel kinderen zwemmen. Hoeveel kinderen zwemmen er op ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.i]]}?`:`Kijk naar ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.i]]} en ${({ma:'maandag',di:'dinsdag',wo:'woensdag',do:'donderdag',vr:'vrijdag'})[v.dagen[v.j]]}. Hoeveel kinderen is het verschil?`,
   fig:v=>vtabelHtml(['dag','kinderen'],v.dagen.map((d,i)=>[d,v.w[i]])),
@@ -243,7 +243,7 @@ L({id:'B02.patroon',niv:2,dom:'B',sub:'formules',naam:'Getallenrijen met spronge
   vraag:v=>`Welk getal komt hierna? ${[0,1,2,3].map(i=>v.t==='keer'?v.a*2**i:v.a+i*v.s).join(' · ')} · …`,
   antw:v=>v.t==='keer'?v.a*16:v.a+4*v.s,
   stappen:v=>[st(v.t==='keer'?'Steeds × 2 (verdubbelen)':`Steeds + ${v.s}`),st(`${v.t==='keer'?v.a*8+' × 2':(v.a+3*v.s)+' + '+v.s} = ${v.t==='keer'?v.a*16:v.a+4*v.s}`,v.t==='keer'?v.a*16:v.a+4*v.s)],
-  fouten:v=>v.t==='keer'?[[v.a*8+v.a*4,'De sprongen worden steeds groter: het is steeds × 2.'],[v.a*8+2,'Er komt niet steeds 2 bij, het wordt steeds het dubbele.']]:[[v.a+3*v.s+1,'De sprong is '+v.s+', niet 1.'],[v.a+5*v.s,'Je sloeg er één over.']],
+  fouten:v=>v.t==='keer'?[[v.a*8+v.a*4,'De sprongen worden steeds groter: het is steeds × 2.'],[v.a*8+2,'Er komt niet steeds 2 bij. Het wordt steeds het dubbele.']]:[[v.a+3*v.s+1,'De sprong is '+v.s+', niet 1.'],[v.a+5*v.s,'Je sloeg er één over.']],
   anders:v=>`Schrijf onder elk paar getallen het verschil. Is dat steeds hetzelfde? Dan is het plus. Wordt het steeds groter? Kijk dan of het steeds het dubbele is.`
 });
 
@@ -277,7 +277,7 @@ L({id:'G03.rest',niv:3,dom:'G',sub:'bewerkingen',naam:'Delen met rest',
   anders:v=>`Welke tafel van ${v.d} komt het dichtst onder ${v.n}? ${v.d} × ${v.q} = ${v.d*v.q}. Wat is het verschil met ${v.n}?`
 });
 L({id:'G03.breuk',niv:3,dom:'G',sub:'breuken',naam:'Breuken: de helft, een kwart, een derde',
-  uitleg:'Een breuk is een stuk van iets heels. Bij 1/4 verdeel je het geheel in 4 gelijke stukken en neem je er 1.',
+  uitleg:'Een breuk is een stuk van iets heels. Bij 1/4 verdeel je het geheel in 4 gelijke stukken. Je neemt er 1.',
   gen(r){ const [t,n]=r.pick([[1,2],[1,4],[3,4],[1,3],[2,3],[1,5],[2,5],[1,8],[3,8]]); return {t,n} },
   vraag:v=>`Welk deel van de strook is gekleurd?`,
   fig:v=>FIG.strook(v.t,v.n),
@@ -296,7 +296,7 @@ L({id:'V03.tabel',niv:3,dom:'V',sub:'vtabel',naam:'Verhoudingstabel: hoeveel voo
   anders:v=>`Reken eerst uit wat 1 kost: € ${v.a*v.p} : ${v.a} = € ${v.p}. Doe dan keer ${v.b}.`
 });
 L({id:'V03.recept',niv:3,dom:'V',sub:'vtabel',naam:'Een recept voor meer kinderen',
-  uitleg:'Maak je een recept voor twee keer zoveel kinderen, dan heb je van alles twee keer zoveel nodig.',
+  uitleg:'Kook je voor twee keer zoveel kinderen? Dan heb je van alles twee keer zoveel nodig.',
   gen(r){ const k=r.pick([2,4]),f=r.pick([2,3]); const [d,h,e]=r.pick([['eieren',r.int(2,4),''],['bloem',r.pick([100,150,200,250]),'gram'],['melk',r.pick([200,250,300]),'ml'],['suiker',r.pick([50,75,100]),'gram']]); return {k,f,d,h,e} },
   vraag:v=>`Voor pannenkoeken voor ${v.k} kinderen heb je ${v.h}${v.e?' '+v.e:''} ${v.d} nodig. Hoeveel${v.e?' '+v.e:''} ${v.d} heb je nodig voor ${v.k*v.f} kinderen?`,
   antw:v=>v.h*v.f, eenheid:v=>v.e,
@@ -316,7 +316,7 @@ L({id:'M03.omtrek',niv:3,dom:'M',sub:'oppervlak',naam:'Omtrek en oppervlakte in 
   anders:v=>v.t==='omtrek'?`Loop met je vinger langs de rand en tel elk stukje: boven ${v.b}, rechts ${v.h}, onder ${v.b}, links ${v.h}.`:`Tel één rij: ${v.b} hokjes. Er zijn ${v.h} rijen.`
 });
 L({id:'M03.tijdsduur',niv:3,dom:'M',sub:'tijd',naam:'Hoe lang duurt het?',
-  uitleg:'Tel eerst door naar het hele uur, dan de hele uren, dan de rest. Een uur is 60 minuten.',
+  uitleg:'Tel eerst door naar het hele uur. Dan de hele uren en dan de rest. Een uur is 60 minuten.',
   gen(r){ const s=r.int(8,16)*60+r.pick([0,15,30,45]); const d=r.pick([30,45,60,75,90,105,120]); const [c1,c2]=r.pick([['De zwemles begint om','is afgelopen om'],['De film begint om','is afgelopen om'],['De voetbaltraining begint om','is klaar om'],['Het feestje begint om','is afgelopen om']]); return {s,d,c1,c2} },
   vraag:v=>`${v.c1} ${tijdStr(v.s)} en ${v.c2} ${tijdStr(v.s+v.d)}. Hoeveel minuten duurt het?`,
   antw:v=>v.d, eenheid:'min',
@@ -375,7 +375,7 @@ L({id:'G04.breukvan',niv:4,dom:'G',sub:'breuken',naam:'Een breuk van een aantal'
   anders:v=>`Teken ${v.n} vakjes. Verdeel de ${v.tot} ${v.m} eerlijk: ${v.tot/v.n} per vakje. Kleur ${v.t} vakje${v.t>1?'s':''}.`
 });
 L({id:'V04.schaal',niv:4,dom:'V',sub:'schaal',naam:'Plattegrond: 1 cm is ... meter',
-  uitleg:'Op een plattegrond is alles kleiner. Staat er "1 cm is 5 m", dan is 3 cm op de kaart 3 × 5 = 15 meter echt.',
+  uitleg:'Op een plattegrond is alles kleiner. Staat er "1 cm is 5 m"? Dan is 3 cm op de kaart 3 × 5 = 15 meter echt.',
   gen(r){ return {s:r.pick([2,5,10,20,50]),cm:r.int(2,9),d:r.pick(['de speeltuin','het voetbalveld','het schoolplein','de camping'])} },
   vraag:v=>`Dit is een plattegrond van ${v.d}. 1 cm is in het echt ${v.s} meter. De glijbaan staat ${v.cm} cm van de ingang. Hoeveel meter is dat echt?`,
   antw:v=>v.s*v.cm, eenheid:'m',
@@ -423,7 +423,7 @@ L({id:'M04.liter',niv:4,dom:'M',sub:'inhoud',naam:'Liters en bekers',
   anders:v=>`1 liter = 1000 ml. Hoe vaak past ${v.b} in 1000? Doe dat ${nl(v.l)} keer.`
 });
 L({id:'B04.lijn',niv:4,dom:'B',sub:'grafieken',naam:'Een lijngrafiek aflezen',
-  uitleg:'Een lijngrafiek laat zien hoe iets verandert. Zoek het tijdstip op de onderste as en ga recht omhoog naar de lijn.',
+  uitleg:'Een lijngrafiek laat zien hoe iets verandert. Zoek het tijdstip op de onderste as. Ga recht omhoog naar de lijn.',
   gen(r){ const t=[8,10,12,14,16]; let w=[r.pick([14,16,18])]; for(let i=1;i<5;i++) w.push(w[i-1]+r.pick([-2,0,2,2,4])); if(new Set(w).size<2) w[4]+=2; let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[i]===w[j]); return {t,w,i,j,s:r.pick(['een','verschil'])} },
   vraag:v=>v.s==='een'?`De grafiek laat de temperatuur op een zomerdag in de speeltuin zien. Hoe warm was het om ${v.t[v.i]}:00 uur?`:`Hoeveel graden scheelde het tussen ${v.t[Math.min(v.i,v.j)]}:00 en ${v.t[Math.max(v.i,v.j)]}:00?`,
   fig:v=>FIG.grafiek([{punten:v.t.map((x,k)=>[x,v.w[k]])}],{xmin:8,xmax:16,xs:2,ymin:10,ymax:Math.max(...v.w)+2,ys:2,xl:'uur',yl:'°C'}),
@@ -462,7 +462,7 @@ L({id:'V01.groepjes',niv:1,dom:'V',sub:'vtabel',naam:'Groepjes van evenveel',
   anders:v=>`Wijs elk groepje aan en zeg hardop: ${Array.from({length:v.g},(_,k)=>(k+1)*v.n).join(', ')}.`
 });
 L({id:'M01.lengte',niv:1,dom:'M',sub:'eenheden',naam:'Lengtes vergelijken met blokjes',
-  uitleg:'Je meet een lengte door blokjes op een rij te leggen. Meer blokjes is langer. Het verschil zie je aan de blokjes die over zijn.',
+  uitleg:'Meten doe je met blokjes op een rij. Meer blokjes is langer. Het verschil zijn de blokjes die over zijn.',
   gen(r){ const d=r.shuffle([['potlood','gum'],['slang','worm'],['trein','auto'],['sjaal','sok']]).pop(); const a=r.int(5,10),b=r.int(2,a-1); return {d,a,b} },
   vraag:v=>{ const L=w=>w==='potlood'?'het':'de', H=w=>w==='potlood'?'Het':'De'; return `${H(v.d[0])} ${v.d[0]} is ${v.a} blokjes lang. ${H(v.d[1])} ${v.d[1]} is ${v.b} blokjes lang. Hoeveel blokjes is ${L(v.d[0])} ${v.d[0]} langer?` },
   fig:v=>FIG.lengtes([[v.d[0],v.a],[v.d[1],v.b]]),
@@ -482,7 +482,7 @@ L({id:'B01.picto',niv:1,dom:'B',sub:'grafieken',naam:'Een beeldgrafiek lezen',
   anders:v=>`Zet je vinger op het eerste plaatje van de rij en tel tot het laatste.`
 });
 L({id:'V02.keerzoveel',niv:2,dom:'V',sub:'vtabel',naam:'Twee keer, drie keer zoveel',
-  uitleg:'Drie keer zoveel betekent: drie keer hetzelfde aantal. Noor heeft 4, dan is drie keer zoveel 4 + 4 + 4 = 12.',
+  uitleg:'Drie keer zoveel betekent: drie keer hetzelfde aantal. Noor heeft 4. Drie keer zoveel is 4 + 4 + 4 = 12.',
   gen(r){ const f=r.int(2,5),n=r.int(2,10); const [e,m]=r.pick(SNOEP); const a=kind(r); let b; do{b=kind(r)}while(b===a); return {f,n,m,a,b} },
   vraag:v=>`${v.b} heeft ${v.n} ${v.m}. ${v.a} heeft er ${['','','twee','drie','vier','vijf'][v.f]} keer zoveel. Hoeveel ${v.m} is dat?`,
   antw:v=>v.f*v.n,
@@ -491,7 +491,7 @@ L({id:'V02.keerzoveel',niv:2,dom:'V',sub:'vtabel',naam:'Twee keer, drie keer zov
   anders:v=>`Teken ${v.f} rijtjes van ${v.n} streepjes. Tel alle streepjes.`
 });
 L({id:'B02.staaf',niv:2,dom:'B',sub:'grafieken',naam:'Een staaf aflezen',
-  uitleg:'Ga met je vinger naar de bovenkant van de staaf. Ga dan recht naar links. Daar lees je het getal.',
+  uitleg:'Ga met je vinger naar de bovenkant. Ga dan recht naar links. Daar lees je het getal.',
   gen(r){ const d=r.shuffle(['voetbal','zwemmen','dansen','judo','tennis']).slice(0,4); const w=d.map(()=>r.int(1,10)); return {d,w,i:r.int(0,3)} },
   vraag:v=>`De kinderen van een klas kiezen hun lievelingssport. Hoeveel kinderen kiezen ${v.d[v.i]}?`,
   fig:v=>FIG.staaf(v.d,v.w,{ymax:10,ys:1,yl:'aantal kinderen'}),
@@ -528,7 +528,7 @@ L({id:'B03.reeks',niv:3,dom:'B',sub:'formules',naam:'Getallenrijen voortzetten',
   anders:v=>`Schrijf de rij verder op, tot je ${v.k} getallen hebt: ${[0,1,2,3].map(i=>v.s+i*v.d).join(', ')}, …`
 });
 L({id:'V04.korting',niv:4,dom:'V',sub:'procent',naam:'De helft of een kwart korting',
-  uitleg:'Bij de helft korting betaal je de andere helft. Bij een kwart korting deel je eerst door 4 en haal je dat van de prijs af.',
+  uitleg:'Bij de helft korting betaal je de andere helft. Bij een kwart korting deel je eerst door 4. Haal dat van de prijs af.',
   gen(r){ const k=r.pick(['helft','kwart']); const p=k==='helft'?r.int(3,25)*2:r.int(2,15)*4; return {k,p,d:r.pick(['spel','skateboard','boek','voetbal','knuffel'])} },
   vraag:v=>`Een ${v.d} kost € ${v.p}. Je krijgt ${v.k==='helft'?'de helft':'een kwart'} korting. Hoeveel euro betaal je?`,
   antw:v=>v.k==='helft'?v.p/2:v.p*3/4, eenheid:'€',
