@@ -86,6 +86,8 @@ function instapVraag(){
   for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
   // klein leerdoel (bijv. groep 3 met maar een paar plaatjes): dan een ander leerdoel van dit domein, ook in een andere vorm (maar geen derde meerkeuze)
   for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<40;poging++){ const x=l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,bron:'instap'}); const mc3=n.vorm==='mc'&&(SES.vormen||[]).slice(-2).length===2&&(SES.vormen||[]).slice(-2).every(v=>v==='mc'); if(['open','mc'].includes(n.vorm)&&!mc3&&!sleutel(n).some(k=>gehad.includes(k))) it=n }catch(e){} }
+  // nog steeds een herhaling (kleine leerdoelen bij groep 3, melding Sander 28-12): een vraag uit een ander domein van dit niveau
+  if(sleutel(it).some(k=>gehad.includes(k))){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>instapLds(SES.k,dd.id)))]); for(let poging=0;poging<60&&sleutel(it).some(k=>gehad.includes(k));poging++){ const x=alle[poging%alle.length]; try{ const mc2=vormen.slice(-2).length===2&&vormen.slice(-2).every(v=>v==='mc'); const n=mc2?maakNietMc(x,'instap'):maakItem(x.id,{trede:3,bron:'instap'}); if(n&&(typeof TOETS_VORMEN!=='undefined'?TOETS_VORMEN:['open','mc']).concat(mc2?[n.vorm]:[]).includes(n.vorm)&&!(mc2&&n.vorm==='mc')&&!sleutel(n).some(k=>gehad.includes(k))){ it=n; SES.gebruikt.push(x.id) } }catch(e){} } }
   gehad.push(...sleutel(it)); vormen.push(it.vorm); it.instapK=SES.k;
   SES.blok=[it]; SES.bi=0;
 }
