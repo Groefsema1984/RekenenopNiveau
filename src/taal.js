@@ -136,7 +136,7 @@ function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
-  const t=voorleesTekst(); if(!t) return;
+  const t0=voorleesTekst(); if(!t0) return; const t=t0+twijfelVoorlees();   // Zeker/Twijfel uitleggen (Sander 28-12)
   // stem Aoede (aoede.js); nooit de computerstem (vaste regel Sander 12-12)
   aoedeLees([{taal:'nl',t}],{tempo:leesTempo(),aoedeTempo:roosTempo(),stem:()=>_stem||besteStem()});
 }

@@ -340,7 +340,7 @@ function tikKies2(i){ if(Q.klaar) return; Q.k2=Q.k2||[]; if(Q.k2.includes(i)) Q.
 function cvak(i,breed=false){ return `<input type="text" class="cvak${breed?' breed':''}" data-i="${i}" inputmode="numeric" autocomplete="off" ${breed?'':'maxlength="1"'} aria-label="Vakje ${i+1}" oninput="cvakVerder(this)">` }
 function cvakVerder(el){ if(el.classList.contains('breed')||el.value.length<1) return; const n=$(`.cvak[data-i="${+el.dataset.i+1}"]`); if(n&&!n.value) n.focus() }
 
-// is er iets ingevuld? (voordat Zeker/Gok werkt)
+// is er iets ingevuld? (voordat Zeker/Twijfel werkt)
 function heeftAntwoord(){
   const it=Q.it;
   switch(it.vorm){

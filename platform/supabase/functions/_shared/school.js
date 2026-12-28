@@ -411,7 +411,7 @@ async function leerlingVanDocent(ctx, id) {
   if (!k) throw new Fout('Deze leerling zit niet in een van jouw klassen.', 403);
   return Object.assign(l, { klasnaam: k.naam });
 }
-const ZEKER = z => z === true ? 'Zeker (!)' : z === false ? 'Gok (?)' : '';
+const ZEKER = z => z === true ? 'Zeker (!)' : z === false ? 'Twijfel (?)' : '';
 async function leerlingDetail(ctx, d) {
   const l = await leerlingVanDocent(ctx, d.id);
   const v = (await ctx.q('select staat from public.leerling_voortgang where leerling_id = $1 and app = $2', [l.id, ctx.app]))[0];

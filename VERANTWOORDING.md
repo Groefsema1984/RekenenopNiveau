@@ -22,7 +22,7 @@ genormeerde toets en geen vervanging van het leerlingvolgsysteem of de methodeto
 ## Plaatsen: de instaptoets
 - 20 opgaven, 5 per domein, waar mogelijk open vragen. Start op het niveau van de groep of klas.
 - Trap: na een fout één niveau lager, na twee goede antwoorden op rij één niveau hoger.
-- Een niveau telt pas mee met minstens 3 opgaven op dat niveau en 60% goed. Een goed antwoord met *Gok* telt half.
+- Een niveau telt pas mee met minstens 3 opgaven op dat niveau en 60% goed. Een goed antwoord met *Twijfel* telt half.
   Bij twijfel kiest de app het lagere niveau: omhoog gaat vanzelf, omlaag voelt als falen.
 - Per domein een indicatie van het niveau. Een zwakker domein krijgt in het begin vaker opgaven van een lager niveau.
 - In een simulatie met een leerling die echt op niveau 6 zit, plaatste de oude regel (16 vragen, 2 van 2 goed was

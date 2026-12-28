@@ -490,7 +490,7 @@ function verwerkEvents_(r, events) {
     if (ev.t === 'fout') {
       fRij.push([eid, tijd, r.id, r.naam, r.klas, num_(ev.niveau), DOMEINEN[ev.domein] || tekst_(ev.domein), tekst_(ev.leerdoel),
         tekst_(ev.opgave), tekst_(ev.type), num_(ev.trede), tekst_(ev.gegeven), tekst_(ev.juist),
-        ev.zeker === true ? 'Zeker (!)' : ev.zeker === false ? 'Gok (?)' : '', tekst_(ev.fouttype),
+        ev.zeker === true ? 'Zeker (!)' : ev.zeker === false ? 'Twijfel (?)' : '', tekst_(ev.fouttype),
         ev.rekenmachine ? 'ja' : 'nee', ev.spiegelGoed === true ? 'ja' : ev.spiegelGoed === false ? 'nee' : '', tekst_(ev.misc)]);
       ok.push(eid);
     } else if (ev.t === 'toets') {
