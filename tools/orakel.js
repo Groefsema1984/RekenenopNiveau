@@ -76,10 +76,12 @@ for(const ld of LDS){ for(let s=1;s<=20;s++){ let it; try{ it=maakItem(ld.id,{se
     .forEach(([it,w,moet])=>{ const m=!!vormMelding(w,it); if(m!==!!moet) meld('vormMelding',`"${w}" bij "${tekst(it.vraag).slice(0,40)}": ${m?'melding':'geen melding'}, verwacht ${moet?'melding':'geen'}`) }) }
 
 // uitwerking hoort bij de vraag: de laatste stap geeft het antwoord (melding 14/16, 28-12, B05.gemiddelde)
-for(const ld of LDS){ if(!ld.stappen||!ld.antw) continue;
+{ let ok=0; const niet=[]; for(const ld of LDS){ if(!ld.stappen||!ld.antw) continue; let getest=false;
   for(let s=1;s<=40;s++){ let it,S,a; try{ it=maakItem(ld.id,{seed:s*613+7,vorm:'open',trede:3}); if(it.vorm==='sab') continue; a=ld.antw(it.v); S=ld.stappen(it.v) }catch(e){ continue }
-    if(typeof a!=='number'||!Array.isArray(S)||!S.length) continue; const w=S[S.length-1][1]; if(typeof w!=='number') continue;
-    if(Math.abs(w-a)>1e-6*Math.max(1,Math.abs(a))){ meld(ld.id,'laatste stap ('+w+') is niet het antwoord ('+a+')'); break } } }
+    if(typeof a!=='number'||!Array.isArray(S)||!S.length) continue; const w=S[S.length-1][1]; if(typeof w!=='number') continue; getest=true;
+    if(Math.abs(w-a)>1e-6*Math.max(1,Math.abs(a))){ meld(ld.id,'laatste stap ('+w+') is niet het antwoord ('+a+')'); break } }
+  if(getest) ok++; else niet.push(ld.id) }
+  console.log(`Uitwerking = antwoord: ${ok} leerdoelen gecontroleerd, ${niet.length} niet (laatste stap geen getal of geen getal-antwoord)${niet.length?': '+niet.slice(0,15).join(', ')+(niet.length>15?' …':''):''}`) }
 
 // ---------- kwaliteitssignalen (waarschuwing, geen fout) ----------
 // a) meerkeuze zonder echte denkfout: gemiddeld 1 of meer opgevulde afleiders zonder feedback
