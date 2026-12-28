@@ -89,6 +89,7 @@ L({id:'M8.verbruik',niv:12,dom:'M',sub:'eenheden',naam:'Brandstofverbruik en kos
 L({id:'M8.dichtheid',niv:12,dom:'M',sub:'inhoud',naam:'Dichtheid: massa uit volume',rm:true,dec:3,verwar:['M2.inhoud'],
   uitleg:'Dichtheid zegt hoeveel gram 1 cm³ van een stof weegt. Massa = dichtheid × volume. 1 kg = 1000 g.',
   gen(r){ const [s,dh]=r.pick([['aluminium',2.7],['ijzer',7.9],['eikenhout',0.7],['ijs',0.92],['beton',2.4]]); return {s,dh,l:r.pick([5,10,20,25]),b:r.pick([4,5,10]),h:r.pick([2,4,5,10])} },
+  fig:v=>FIG.doos(v.l,v.b,v.h,v.l+' cm',v.b+' cm',v.h+' cm'),   /* schets (ronde 28-12) */
   vraag:v=>`Een blok ${v.s} is ${v.l} cm lang, ${v.b} cm breed en ${v.h} cm hoog. De dichtheid van ${v.s} is ${nl(v.dh)} g/cm³. Hoeveel kg weegt het blok?`,
   antw:v=>rondaf(v.dh*v.l*v.b*v.h/1000,3), eenheid:'kg',
   stappen:v=>[st(`Volume: ${v.l} × ${v.b} × ${v.h} = ${v.l*v.b*v.h} cm³`,v.l*v.b*v.h),st(`Massa: ${nl(v.dh)} × ${v.l*v.b*v.h} = ${nl(v.dh*v.l*v.b*v.h)} g`,rondaf(v.dh*v.l*v.b*v.h,2)),st(`= ${nl(v.dh*v.l*v.b*v.h/1000)} kg`,rondaf(v.dh*v.l*v.b*v.h/1000,3))],
