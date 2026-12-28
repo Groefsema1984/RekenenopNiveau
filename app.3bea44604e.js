@@ -424,7 +424,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '0591b26a16';
+const BOUW = '3bea44604e';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -3203,7 +3203,7 @@ L({id:'B05.gemiddelde',niv:5,dom:'B',sub:'statistiek',naam:'Gemiddelde, en een g
 });
 L({id:'X5.traktatie',niv:5,dom:'G',sub:'bewerkingen',naam:'Toetsopgave: genoeg kopen voor een traktatie',ctx:true,
   uitleg:'In toetsopgaven moet je vaak naar boven afronden: je kunt geen halve zak kopen. Reken uit hoeveel je nodig hebt en kijk dan hoeveel verpakkingen dat worden.',
-  gen(r){ let k,p,z; do{ k=r.int(22,31); p=r.pick([2,3]); z=r.pick([10,12,15,20]) }while((k*p)%z===0); return {k,p,z,pr:r.pick([1.49,1.79,1.89,2.25,2.49]),n:kind(r),d:r.pick(['mini-koekjes','zuurtjes','minirozijntjes','snoepjes'])} },
+  gen(r){ let k,p,z; do{ k=r.int(22,31); p=r.pick([2,3]); z=r.pick([10,12,15,20]) }while((k*p)%z===0); return {k,p,z,pr:r.pick([1.49,1.79,1.89,2.25,2.49]),n:kind(r),d:r.pick(['minikoekjes','zuurtjes','minirozijntjes','snoepjes'])} },
   vraag:v=>`${v.n} trakteert in de klas. Er zijn ${v.k} kinderen en iedereen krijgt ${v.p} ${v.d}. In een zak zitten ${v.z} ${v.d} en een zak kost ${eur(v.pr)}. Hoeveel moet ${v.n} minstens betalen?`,
   antw:v=>rondaf(Math.ceil(v.k*v.p/v.z)*v.pr,2), eenheid:'€',
   stappen:v=>[st(`${v.k} × ${v.p} = ${v.k*v.p} ${v.d}`,v.k*v.p),st(`${v.k*v.p} : ${v.z} = ${nl(rondaf(v.k*v.p/v.z,2))}, dus ${Math.ceil(v.k*v.p/v.z)} zakken`,Math.ceil(v.k*v.p/v.z)),st(`${Math.ceil(v.k*v.p/v.z)} × ${eur(v.pr)} = ${eur(Math.ceil(v.k*v.p/v.z)*v.pr)}`,rondaf(Math.ceil(v.k*v.p/v.z)*v.pr,2))],
