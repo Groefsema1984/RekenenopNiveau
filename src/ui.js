@@ -389,9 +389,9 @@ function indienen(zeker){
     if(a&&!a.disabled&&w!==''&&isNaN(invoerWaarde(w,it))&&!(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null)&&['open','faded2','sab'].includes(it.vorm)){ melding(onleesbaarTekst(w,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.',6000); a.focus(); return } }
   { const a=$('#antw'), vm=a&&!a.disabled?vormMelding(a.value,it):''; if(vm){ melding(vm,6000); a.focus(); return } }   // vraag om één vorm: eerst de goede vorm laten typen
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
-  if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
+  if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker; if(Q.hint.vorm) res.woordvorm=true }   // woordvorm: betekenis was al goed
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
-  if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
+  if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
   if(it.vorm==='sab'&&res.goed) S.sabGoed=(S.sabGoed||0)+1;
   try{ if(!Q.hint) itemEvent(it,res) }catch(e){}   // na een hint geen tweede event: de eerste poging ging al als item mee (toonHint)
@@ -421,9 +421,12 @@ function voorbeeldVerder(){
 // poging. Stap 2 (weer fout): de gewone feedback met model en uitwerking. Goed na een hint telt als invulsom en de
 // opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
 function hintMogelijk(it){ const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+// Bijna goed: het goede woord in een andere vorm (fouten-regel met tag 'woordvorm', bijv. Engels winning/win). Nog één poging,
+// zonder 'bekende denkfout' en niet als zekere fout (melding Engels 27-12).
+function bijnaVorm(it,res){ return !!(res&&res.mis==='woordvorm'&&res.fb&&SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.bron!=='spiegel') }
 function hintTekst(it,res){
   const ld=LD[it.ld];
-  if(res.fb&&res.mis&&res.mis!=='eenheid') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
+  if(res.fb&&res.mis&&res.mis!=='eenheid'&&res.mis!=='woordvorm') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
   if(res.fb) return `<p>${res.fb}</p>`;
   let st=[]; try{ st=ld.stappen(it.v) }catch(e){}
   const eerste=st.find(x=>x&&x[0]); if(!eerste) return '';
@@ -431,22 +434,22 @@ function hintTekst(it,res){
 }
 function toonHint(it,res){
   try{ itemEvent(it,res) }catch(e){}
-  Q.hint={zeker:res.zeker,gegeven:res.gegeven}; Q.klaar=false;
+  Q.hint={zeker:res.zeker,gegeven:res.gegeven,vorm:res.mis==='woordvorm'}; Q.klaar=false;
   const h=hintTekst(it,res)||'<p>Lees de vraag nog eens rustig. Welke getallen heb je nodig, en welke bewerking?</p>';
-  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Probeer het nog één keer.</b>${h}</div>`;
+  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>${Q.hint.vorm?'Bijna! Probeer het nog één keer.':'Nog niet goed. Probeer het nog één keer.'}</b>${h}</div>`;
   const a=$('#antw'); if(a){ a.value=''; a.focus() }
   try{ woordenMarkeren($('#qfb')) }catch(e){}
 }
 function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
-    const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
+    const extra = res.woordvorm&&res.goed?'Goed! Nu klopt de vorm ook.':res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
     fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&['sab','kleur','kies2','nietbij','vergelijk'].includes(it.vorm)?`<p>${res.fb}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${it.vorm!=='sab'&&it.vorm!=='faded1'?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${zf}${ordegrootteTip(it,res)}${herhaalInfo(it,res)}</div>
-      <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>${typeof filmNaFout==='function'?filmNaFout(it):''}`;
+      ${andersHtml(it)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
     let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !!sp && !(sp.vorm==='mc'&&tweeKeerMc());
