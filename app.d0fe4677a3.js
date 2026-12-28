@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '1a612d1dde';
+const BOUW = 'd0fe4677a3';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -3942,7 +3942,7 @@ L({id:'M2.uurloon',niv:6,dom:'M',sub:'tijd',naam:'Rekenen met tijd en geld',
 // ---------- Verbanden ----------
 L({id:'B2.lijngrafiek',niv:6,dom:'B',sub:'grafieken',naam:'Lijngrafiek aflezen',
   uitleg:'Zoek het tijdstip op de horizontale as. Ga recht omhoog naar de lijn en lees links de waarde af. Let op hoeveel één hokje is.',
-  gen(r){ const t=[6,8,10,12,14,16,18,20]; let y=r.int(4,10); const w=t.map(()=>{ y+=r.int(-1,4); return Math.max(0,y)}); const wat=r.pick(['af','verschil']); const i=r.int(1,6); return {t,w,wat,i} },
+  gen(r){ /* zomerdag: koel in de ochtend, warmst om 14:00 of 16:00, daarna koeler (melding Sander 28-12) */ const t=[6,8,10,12,14,16,18,20], p=r.pick([4,5]); let y=r.int(12,16); const w=t.map((x,k)=>{ if(k>0) y+=k<=p?r.int(1,3):-r.int(1,3); return y }); const wat=r.pick(['af','verschil']); const i=r.int(1,6); return {t,w,wat,i} },
   vraag:v=>v.wat==='af'?`De grafiek laat de temperatuur op een zomerdag zien. Hoe warm was het om ${v.t[v.i]}:00 uur?`:`De grafiek laat de temperatuur op een zomerdag zien. Hoeveel graden scheelt het tussen de hoogste en de laagste temperatuur?`,
   fig:v=>FIG.grafiek([{punten:v.t.map((x,k)=>[x,v.w[k]])}],{xmin:6,xmax:20,xs:2,ymax:Math.ceil((Math.max(...v.w)+2)/5)*5,ys:Math.max(...v.w)>20?5:2,xl:'tijd (uur)',yl:'temperatuur (°C)',xlab:x=>x+':00'}),
   antw:v=>v.wat==='af'?v.w[v.i]:Math.max(...v.w)-Math.min(...v.w), eenheid:'°C',
