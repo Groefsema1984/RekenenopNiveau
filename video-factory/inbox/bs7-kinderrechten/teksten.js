@@ -14,7 +14,7 @@ const TEKSTEN_LES = [
   "1995: Het verdrag geldt ook in Nederland",
   "Het verdrag geldt voor alle kinderen tot achttien jaar. Bijna alle landen ter wereld doen mee.",
   "Voor wie geldt het?",
-  "Het verdrag geldt voor ieder kind tot 18 jaar. Bijna alle landen hebben het ondertekend.",
+  "Het verdrag geldt voor ieder kind tot 18 jaar. Bijna alle landen doen mee.",
   "Kinderrechten gaan over bescherming, zorg en meedoen. Elk kind heeft bijvoorbeeld recht op onderwijs en bescherming.",
   "Drie belangrijke onderdelen",
   "Bescherming tegen gevaar en geweld",

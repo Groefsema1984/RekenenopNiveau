@@ -64,7 +64,8 @@
     "markeer": [
      {
       "woord": "vind",
-      "soort": "signaal"
+      "soort": "signaal",
+      "label": "meningwoord"
      },
      {
       "woord": "leuk",

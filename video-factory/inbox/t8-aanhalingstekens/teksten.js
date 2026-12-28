@@ -5,7 +5,7 @@ const TEKSTEN_LES = [
   "Hoi! Vandaag leer je hoe je opschrijft wat iemand zegt. Dat noem je de directe rede. Je leert precies welke leestekens je gebruikt.",
   "Schrijven wat iemand zegt",
   "Zo gebruik je aanhalingstekens en andere leestekens.",
-  "Kijk naar deze zin op het scherm. Sam zegt: Ik heb honger. Staat het stukje met zegt vooraan? Dan zet je daarachter een dubbele punt.",
+  "Kijk naar deze zin op het scherm. Sam zegt: 'Ik heb honger.' Staat het stukje met zegt vooraan? Dan zet je daarachter een dubbele punt.",
   "Aankondiging vooraan",
   "Sam zegt: 'Ik heb honger.'",
   "Sam zegt: 'Ik heb honger.'",
