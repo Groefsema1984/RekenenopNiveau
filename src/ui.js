@@ -390,7 +390,7 @@ function indienen(zeker){
   { const a=$('#antw'), vm=a&&!a.disabled?vormMelding(a.value,it):''; if(vm){ melding(vm,6000); a.focus(); return } }   // vraag om één vorm: eerst de goede vorm laten typen
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker; if(Q.hint.vorm) res.woordvorm=true }   // woordvorm: betekenis was al goed
-  if(Q.hint&&Q.hint.vorm&&!res.goed&&res.mis==='woordvorm'){ res.zeker=null; res.vormWeer=true }   // weer een woordvorm: het woord kent het kind, dus geen zekere fout en niet in de foutenbank (melding Engels 28-12)
+  if(Q.hint&&Q.hint.vorm&&!res.goed&&res.mis==='woordvorm'){ res.zeker=null; res.vormWeer=true }   // weer een woordvorm: het woord kent het kind, dus geen zekere fout; de vorm komt nog één keer terug (melding Engels 28-12, keuring 16)
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
   if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
