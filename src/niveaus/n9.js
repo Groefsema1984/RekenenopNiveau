@@ -9,7 +9,7 @@ const winkelBron = (w,actie,gratis) => bron('🛒 Webshop SportZone',bronTabel([
 
 // ---------- Webshop: N2 t/m N5 ----------
 L({id:'X2.webshop',niv:6,dom:'G',sub:'bewerkingen',naam:'Toetsopgave: bestellen in een webshop',ctx:true,
-  uitleg:'Lees eerst wat er gevraagd wordt en zoek dan alleen de informatie die je nodig hebt. Let op voorwaarden zoals "gratis verzending vanaf".',
+  uitleg:'Lees eerst wat er gevraagd wordt. Zoek dan alleen de informatie die je nodig hebt. Let op voorwaarden zoals "gratis verzending vanaf".',
   gen(r){ const w=winkel(r); return {w,g:r.pick([50,75,100])} },
   vraag:v=>`${winkelBron(v.w,'',v.g)}Je bestelt één ${v.w[0].n} en één ${v.w[1].n}. Wat betaal je in totaal, inclusief eventuele verzendkosten?`,
   antw:v=>{ const t=v.w[0].p+v.w[1].p; return rondaf(t+(t>=v.g?0:4.95),2) }, eenheid:'€',

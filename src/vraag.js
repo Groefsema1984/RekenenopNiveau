@@ -176,8 +176,38 @@ function onleesbaarTekst(w,it){
 }
 /* Waarde van de invoer. Bij een schaalvraag ("Vul in: 1 : …", ld.schaalIn) telt ook "1 : 10000" of "1 op 10000" (keuring 25-12). */
 /* Vraagt de opdracht om één vorm, dan eerst een melding bij de andere vorm (keuring 25-12, R6): "als breuk" -> geen kommagetal, "als kommagetal" -> geen breuk. */
+/* Woord of eenheid achter het getal (ronde 28-12): "7 m" bij een vraag in cm en "12 niet" mogen niet stil goed tellen. */
+const EENH_SOORT={mm:'l',cm:'l',dm:'l',m:'l',dam:'l',hm:'l',km:'l',mg:'g',g:'g',kg:'g',ton:'g',ml:'v',cl:'v',dl:'v',l:'v',hl:'v','mm²':'a','cm²':'a','dm²':'a','m²':'a','km²':'a',ha:'a',are:'a','mm³':'i','cm³':'i','dm³':'i','m³':'i',sec:'t',min:'t',uur:'t',dag:'t',week:'t',maand:'t',jaar:'t',euro:'e',cent:'e','km/u':'s','m/s':'s'};
+const EENH_WOORD={meter:'m',millimeter:'mm',centimeter:'cm',decimeter:'dm',kilometer:'km',gram:'g',kilo:'kg',kilogram:'kg',milligram:'mg',liter:'l',milliliter:'ml',centiliter:'cl',deciliter:'dl',hectoliter:'hl',seconde:'sec',seconden:'sec',s:'sec',minuut:'min',minuten:'min',uren:'uur',u:'uur',dagen:'dag',weken:'week',maanden:'maand',jaren:'jaar',hectare:'ha','€':'euro',eur:'euro',euros:'euro',centen:'cent'};
+const eenhNorm=u=>{ u=String(u||'').toLowerCase().replace(/2$/,'²').replace(/3$/,'³').replace(/'s$/,'s'); return EENH_WOORD[u]||u };
+const STAART_OK=/^(stuks?|keer|x|procent|graden|punten?|personen|mensen|kinderen|leerlingen|euro's)$/i;
+function staartMelding(w,it){
+  w=String(w||'').trim(); const m=w.match(/^[€\s-]*[\d.,\s\/½¼¾]*\d\s*([a-zA-Z²³µ][a-zA-Z²³\/'0-9]*(?:\s+[a-zA-Z][a-zA-Z']*)*)\s*$/); if(!m) return '';
+  const staart=m[1].trim(), woorden=staart.toLowerCase().split(/\s+/);
+  if(woorden.some(x=>/^(niet|geen|nee|ja|ok[eé]?|of|en|ongeveer|denk|weet)$/.test(x))) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
+  const q=String((it&&it.vraag)||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');
+  if(woorden.length>2) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
+  const u=eenhNorm(woorden[0]);
+  if(EENH_SOORT[u]){
+    if(woorden.length>1&&!STAART_OK.test(woorden[1])&&!new RegExp('\\b'+woorden[1].slice(0,4),'i').test(q)) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
+    const inVraag=[...q.matchAll(/(?:^|[\s(\d])(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
+    const zin=(q.split(/(?<=[.?!:])\s+/).filter(z=>/\?|…/.test(z)).pop()||'');
+    const gevr=[...zin.matchAll(/(?:hoeveel|in|op|per|aantal|=\s*…?)\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
+    const zinEenh=[...zin.matchAll(/(?:…|\.\.\.|\?)\s*(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
+    const doel=(gevr.find(x=>EENH_SOORT[x]===EENH_SOORT[u])||zinEenh.find(x=>EENH_SOORT[x]===EENH_SOORT[u]));
+    if(doel&&doel!==u&&!(doel==='euro'&&u==='euro')) return `Je typte <b>${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(doel==='euro'?'euro':doel==='sec'?'seconden':doel==='min'?'minuten':doel)}</b>. Reken om, of typ alleen het getal.`;
+    const hv=[...zin.matchAll(/hoeveel\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
+    if(!doel&&hv.length&&!hv.includes(u)) return `Je typte <b>${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(hv[0]==='sec'?'seconden':hv[0]==='min'?'minuten':hv[0])}</b>. Typ alleen het getal.`;
+    if(!doel&&!inVraag.includes(u)&&inVraag.some(x=>EENH_SOORT[x]===EENH_SOORT[u])) return `Je typte <b>${esc(woorden[0])}</b>. Die eenheid staat niet in de vraag. Kijk welke eenheid er gevraagd wordt, of typ alleen het getal.`;
+    return '';
+  }
+  if(woorden.every(x=>STAART_OK.test(x)||(x.length>=3&&new RegExp('\\b'+x.slice(0,Math.min(4,x.length)),'i').test(q)))) return '';
+  if(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null) return '';
+  return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
+}
 function vormMelding(w,it){
-  if(!it||it.vorm!=='open') return ''; const q=String(it.vraag||'').replace(/<[^>]+>/g,' '); w=String(w||'').trim();
+  if(!it) return ''; if(['open','faded2','sab'].includes(it.vorm)){ const sm=staartMelding(w,it); if(sm) return sm }
+  if(it.vorm!=='open') return ''; const q=String(it.vraag||'').replace(/<[^>]+>/g,' '); w=String(w||'').trim();
   if(/als breuk/i.test(q)&&/[.,]\d/.test(w)&&!/\//.test(w)) return 'Schrijf je antwoord als breuk, met de schuine streep (/).';
   if(/als kommagetal/i.test(q)&&/\//.test(w)) return 'Schrijf je antwoord als kommagetal, met een komma.';
   return '';
@@ -213,7 +243,7 @@ function itemHtml0(it){
       else h+=invoerVak('antw',it.eenheid,'',neg,breukIn(it.antw));
       break;
     case 'mc':
-      h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${keuzeLabels(vraag,it.opties)[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+      h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${rekenLabels(vraag,it.opties)[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
       break;
     case 'faded1':
       h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p>${modelHtml(it)||vormModel(it)}</div>`+vraag+
@@ -353,7 +383,7 @@ function nakijk(){
       if(!goed) fb=`In deze stap hoort <b>${nl(s[1])}</b>.`;
       break; }
     case 'sab': {
-      const x=(v=>isNaN(v)&&getalUitWoord($('#antw').value)!=null&&!GETAL_IN_LETTERS.test(String(it.vraag||''))?getalUitWoord($('#antw').value):v)(invoerWaarde($('#antw').value,it)) /* vijf = 5 */; const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&zelfde(rondaf(x,dp),it.sab.juist,1e-6)); // exact antwoord telt ook als de afronding klopt
+      const x=(v=>isNaN(v)&&getalUitWoord($('#antw').value)!=null&&!GETAL_IN_LETTERS.test(String(it.vraag||''))?getalUitWoord($('#antw').value):v)(invoerWaarde($('#antw').value,it)) /* vijf = 5 */; const stapGoed=Q.sabStap===it.sab.fout; const dp=(String(it.sab.juist).split('.')[1]||'').length, dpX=(String(x).split('.')[1]||'').length; const valGoed=zelfde(x,it.sab.juist,tol)||(x!==null&&dp<=2&&dpX>=dp+2&&!/€|euro/i.test(JSON.stringify(it.sab)+String(it.vraag||''))&&zelfde(rondaf(x,dp),it.sab.juist,1e-6));   /* afronden telt alleen bij een lang exact antwoord, nooit bij geld (ronde 28-12) */ // exact antwoord telt ook als de afronding klopt
       gegeven='stap '+(Q.sabStap+1)+': '+$('#antw').value; goed=stapGoed&&valGoed;
       $$('.sabstap').forEach((b,i)=>{ if(i===it.sab.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De denkfout zit in stap ${it.sab.fout+1}. ${it.sab.uitleg} Het goede antwoord is <b>${nl(it.sab.juist)}</b>.`;
@@ -482,4 +512,12 @@ function keuzeLabels(html, opties){
   const tekst=kaal(h); if(naamLetter.test(tekst)||dubbelpunt.test(tekst)) return '123456';
   if(Array.isArray(opties)&&opties.some(o=>{ const t=kaal(o&&o.t!==undefined?o.t:o); return los.test(t)||losInZin.test(t)||naamLetter.test(t)||dubbelpunt.test(t) })) return '123456';
   return 'ABCDEF';
+}
+function rekenLabels(html,opties){
+  /* Rekenen: botsen de keuzeletters en zijn de keuzes zelf getallen, dan P-U in plaats van cijfers (ronde 28-12: knop 3 met antwoord 6) */
+  const l=keuzeLabels(html,opties); if(l!=='123456') return l;
+  const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');
+  const getalKeus=Array.isArray(opties)&&opties.length&&opties.every(o=>/^[\s€−\-\d.,\/:%²³a-z]*\d[\s€\d.,\/:%²³a-z]*$/.test(kaal(o&&o.t!==undefined?o.t:o).trim()));
+  const PU=/<text[^>]*>\s*[P-U]\s*<\/text>|<t[dh][^>]*>\s*(?:[\p{L}]+\s+)?[P-U]\s*<\/t[dh]>|(?:^|[^\p{L}])[\p{L}]{3,}\s+[P-U](?![\p{L}\p{N}])/u;
+  return getalKeus&&!PU.test(String(html||''))&&!PU.test(kaal(html))?'PQRSTU':l;
 }

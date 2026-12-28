@@ -129,6 +129,7 @@ L({id:'M11.wiel',niv:11,dom:'M',sub:'oppervlak',naam:'Contextopgave: hoe vaak dr
   anders:v=>`Eén rondje is ongeveer 3 × ${v.d} cm = ${3*v.d} cm. Hoeveel van die stukken passen in ${v.k} km?`
 });
 L({id:'M11.ladder',niv:11,dom:'M',sub:'meetkunde',naam:'Contextopgave: hoe hoog reikt de ladder?',ctx:true,rm:true,dec:2,verwar:['M6.pythagoras'],
+  fig:v=>FIG.driehoek(v.a,Math.sqrt(v.l*v.l-v.a*v.a),nl(v.a)+' m','?',nl(v.l)+' m'),   /* schets (ronde 28-12) */
   uitleg:'De ladder, de muur en de grond vormen een rechthoekige driehoek. De ladder is de schuine zijde. Gebruik de stelling van Pythagoras.',
   gen(r){ return {l:r.pick([4,4.5,5,6,7]),a:r.pick([1.2,1.4,1.5,1.8])} },
   vraag:v=>`${kaart93('🧱 Ladder tegen de muur',[`De ladder is <b>${nl(v.l)} m</b> lang.`,`De voet staat <b>${nl(v.a)} m</b> van de muur.`])}Hoe hoog komt de ladder tegen de muur? Rond af op twee decimalen.`,
@@ -185,6 +186,7 @@ L({id:'M12.bol',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van een bol',ctx:true,r
   anders:v=>`Een kubus van ${v.d} cm is ${duiz(String(v.d**3))} cm³. Een bol die erin past is ongeveer de helft daarvan (0,52 keer).`
 });
 L({id:'M12.helling',niv:12,dom:'M',sub:'meetkunde',naam:'Hellingspercentage van een weg',ctx:true,rm:true,dec:1,
+  fig:v=>FIG.driehoek(v.a,v.a*.22,v.a+' m',v.h+' m','weg'),   /* schets (ronde 28-12) */
   uitleg:'Hellingspercentage = hoogteverschil gedeeld door de horizontale afstand, keer 100.',
   gen(r){ return {h:r.pick([24,30,36,45,54,60]),a:r.pick([400,500,600,800])} },
   vraag:v=>`${kaart93('⛰️ Bergweg',[`Een weg stijgt <b>${v.h} meter</b>.`,`Dat gebeurt over <b>${v.a} meter</b> horizontale afstand.`])}Wat is het hellingspercentage? Rond af op één decimaal.`,
