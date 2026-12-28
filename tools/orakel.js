@@ -75,6 +75,12 @@ for(const ld of LDS){ for(let s=1;s<=20;s++){ let it; try{ it=maakItem(ld.id,{se
   [[B,'0,75',1],[B,',75',1],[B,'0.75',1],[B,'3/4',0],[B,'1 1/2',0],[B,'1',0],[K,'3/4',1],[K,'0,75',0],[M,'0,75',0],[O,'0,75',0],[O,'3/4',0],[E,'7 m',1],[E,'7 cm',0],[E,'7',0],[E,'7 centimeter',0],[E,'7 niet',1],[E,'7 huis',1],[O,'12 niet',1],[O,'12',0],[E2,'8 m',1],[E2,'8 km',0],[A,'5 m',1],[A,'5 m2',0],[A,'5 m²',0],[P,'5 bekers',0],[P,'5 stuks',0],[P,'5 glazen',1],[G,'5 euro',0],[G,'€ 5',0],[G,'5 cent',1]]
     .forEach(([it,w,moet])=>{ const m=!!vormMelding(w,it); if(m!==!!moet) meld('vormMelding',`"${w}" bij "${tekst(it.vraag).slice(0,40)}": ${m?'melding':'geen melding'}, verwacht ${moet?'melding':'geen'}`) }) }
 
+// uitwerking hoort bij de vraag: de laatste stap geeft het antwoord (melding 14/16, 28-12, B05.gemiddelde)
+for(const ld of LDS){ if(!ld.stappen||!ld.antw) continue;
+  for(let s=1;s<=40;s++){ let it,S,a; try{ it=maakItem(ld.id,{seed:s*613+7,vorm:'open',trede:3}); if(it.vorm==='sab') continue; a=ld.antw(it.v); S=ld.stappen(it.v) }catch(e){ continue }
+    if(typeof a!=='number'||!Array.isArray(S)||!S.length) continue; const w=S[S.length-1][1]; if(typeof w!=='number') continue;
+    if(Math.abs(w-a)>1e-6*Math.max(1,Math.abs(a))){ meld(ld.id,'laatste stap ('+w+') is niet het antwoord ('+a+')'); break } } }
+
 // ---------- kwaliteitssignalen (waarschuwing, geen fout) ----------
 // a) meerkeuze zonder echte denkfout: gemiddeld 1 of meer opgevulde afleiders zonder feedback
 const zwak=[]; for(const ld of LDS){ if(!ld.antw||!ld.fouten||ld.opties) continue; let fill=0,n=0; for(let s=1;s<=30;s++){ try{ const it=maakItem(ld.id,{seed:s*97+1,vorm:'mc',trede:3}); fill+=it.opties.filter(o=>!o.goed&&!o.fb).length; n++ }catch(e){} } if(n&&fill/n>=1) zwak.push(ld.id) }
