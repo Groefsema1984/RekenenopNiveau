@@ -424,7 +424,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'd71b1f29de';
+const BOUW = '6036ea3475';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -597,7 +597,7 @@ function bewaar(sync=true){
 }
 
 // ---------- samenvoegen (zelfde regels als server/Code.gs) ----------
-const MAX_VELDEN = new Set(['tijd','aantal','goed','max']);
+const MAX_VELDEN = new Set(['tijd','aantal','goed','max','instapVrij']);   // instapVrij: de nieuwste toestemming van de ouder wint (Economie 28-12)
 function merge(a,b,pad=''){
   if(a===undefined||a===null) return b; if(b===undefined||b===null) return a;
   if(Array.isArray(a)&&Array.isArray(b)){
@@ -7313,7 +7313,7 @@ instapIntro(){
    <div class="wrap smal"><div class="kaart">
    <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de vier domeinen: <b>Getallen</b>, <b>Verhoudingen</b>, <b>Meten en meetkunde</b> en <b>Verbanden</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
    <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Twijfel (?)</b>. Wees eerlijk: een goed antwoord met twijfel telt maar half, zo kom je niet te hoog uit.</li><li>Pak kladpapier. Een rekenmachine mag alleen als het icoontje 🧮 aan staat.</li></ul>
-   ${opnieuw?`<p class="zacht">${(S.gezin||S.pilot)?'Je niveau gaat hierdoor nooit omlaag. Kom je hoger uit, dan ga je omhoog en mag je de toets meteen nog eens doen. Anders kan het weer over een maand.':'Je huidige niveau wordt vervangen door de uitslag van deze toets.'} Wat je al geoefend hebt, blijft bewaard.</p>`:''}
+   ${opnieuw?`<p class="zacht">${(S.gezin||S.pilot)?'Je niveau gaat hierdoor nooit omlaag. Kom je hoger uit? Dan ga je omhoog. Je mag de toets dan meteen nog eens doen. Anders kan het weer over een maand.':'Je huidige niveau wordt vervangen door de uitslag van deze toets.'} Wat je al geoefend hebt, blijft bewaard.</p>`:''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
 },
 home(){

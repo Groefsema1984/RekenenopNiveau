@@ -3,9 +3,12 @@
 const GROEPEN = ['groep 3', 'groep 4', 'groep 5', 'groep 6', 'groep 7', 'groep 8',
   'klas 1 vmbo', 'klas 2 vmbo', 'klas 3 vmbo', 'klas 4 vmbo', 'klas 1 havo', 'klas 2 havo', 'klas 3 havo', 'klas 4 havo', 'klas 5 havo',
   'klas 1 vwo', 'klas 2 vwo', 'klas 3 vwo', 'klas 4 vwo', 'klas 5 vwo', 'klas 6 vwo'];
-const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', typen: 'Typen op Niveau', verkeer: 'Verkeer op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau', digitaal: 'Digitaal op Niveau' };
+// volgorde = volgorde op het scherm (Sander 28-12); de pakketlogica gebruikt APP_VOLGORDE
+const APPNAAM_ALLE = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', lezen: 'Begrijpend Lezen op Niveau', engels: 'Engels op Niveau', natuur: 'Natuur & Techniek op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', burgerschap: 'Burgerschap op Niveau', verkeer: 'Verkeer op Niveau', economie: 'Economie op Niveau', digitaal: 'Digitaal op Niveau', typen: 'Typen op Niveau', woordjes: 'Woordjes op Niveau' };
 // Alleen gelanceerde vakken laten zien (ook bij een gratis account met alle apps). Erbij: OPNIVEAU.vakken in config.js.
 const VAK_LIVE = (window.OPNIVEAU || {}).vakken;   // zonder lijst: alle apps (zoals bij toon)
+const schermPlek = a => { const n = Object.keys(APPNAAM_ALLE).indexOf(a); return n < 0 ? 99 : n };
+const opSchermVolgorde = l => l.slice().sort((a, b) => schermPlek(a) - schermPlek(b));
 const APPNAAM = Array.isArray(VAK_LIVE) ? Object.fromEntries(Object.entries(APPNAAM_ALLE).filter(([a]) => VAK_LIVE.includes(a))) : APPNAAM_ALLE;
 const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, verkeer: { naam: 'Alleen Verkeer', apps: ['verkeer'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, lezen: { naam: 'Alleen Begrijpend Lezen', apps: ['lezen'] }, digitaal: { naam: 'Alleen Digitaal', apps: ['digitaal'] }, compleet: { naam: 'Compleet (alle vakken)', apps: ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen', 'digitaal'] } };
 // Sander 9-12: kiezen is nog maar Compleet (alle vakken, per maand of per jaar) of één vak. Typen los is de typcursus.
@@ -712,7 +715,7 @@ function koppelBlok(k) {
     return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht">${vol ? 'Er zijn al 3 apparaten gekoppeld. Wilt u een nieuw apparaat koppelen? Klik dan eerst bij een oud apparaat op "Ontkoppelen".' : 'Er staat nu geen app open om te koppelen.'}</p></div>`;
   }
   let qr = ''; try { const c = qrcode(0, 'M'); c.addData(url); c.make(); qr = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) {}
-  return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${k.links.map(l => esc(APPNAAM[l.app] || l.app)).join(', ')}</p>
+  return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${opSchermVolgorde(k.links.map(l => l.app)).map(a => esc(APPNAAM[a] || a)).join(', ')}</p>
     <p class="klein m0 mt"><b>Tablet of telefoon:</b> scan deze QR-code met de camera van het apparaat van ${esc(k.bijnaam)}.</p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
     ${k.code ? `<p class="klein m0"><b>Laptop of computer:</b> ga naar op-niveau.nl/app, klik rechtsboven op <b>Koppelen</b> en typ deze code: <b class="koppelcode">${esc(k.code)}</b> <span class="zacht">(geldt voor alle vakken, 7 dagen)</span></p>` : ''}
     <p class="klein zacht m0">Scan de QR-code niet met uw eigen telefoon. Anders wordt uw telefoon gekoppeld. Oefent uw kind op dit apparaat? Kies dan hierboven <b>Dit apparaat</b>.</p></div></div>`;
@@ -876,18 +879,32 @@ function grafiek(min, dagNaam) {
     return `<g><title>${dagNaam(i)}: ${m} min</title><rect class="staaf${i === 6 ? ' vandaag' : ''}" x="${x}" y="${H - h + 14}" width="${B}" height="${h}" rx="4"></rect>${m ? `<text x="${x + B / 2}" y="${H - h + 10}" text-anchor="middle">${m}</text>` : ''}<text x="${x + B / 2}" y="${H + 30}" text-anchor="middle">${dagNaam(i)}</text></g>`; };
   return `<svg class="weekgrafiek" viewBox="0 0 ${7 * B + 6 * G} ${H + 34}" role="img" aria-label="Minuten geoefend per dag: ${min.map((m, i) => `${dagNaam(i)} ${m}`).join(', ')}">${min.map(staaf).join('')}</svg>`;
 }
+// Instaptoets opnieuw (Sander 28-12): met een account één keer per maand; de ouder kan het eerder toestaan.
+const a0 = (apps, app) => apps.find(x => x.app === app) || {};
+function instapRegel(kind, app, a) {
+  if (a.instapVrij) return '<br><span class="klein zacht">De instaptoets mag uw kind nu opnieuw maken.</span>';
+  if (!a.instapWacht) return '';
+  const dag = new Date(a.instapWacht).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' });
+  return `<br><span class="klein zacht">De instaptoets kan weer vanaf ${dag}.</span> <button type="button" class="knop zacht klein" data-instapvrij="${esc(kind)}|${esc(app)}">Nu al toestaan</button>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-instapvrij]'); if (!b) return;
+  const [kind, app] = b.dataset.instapvrij.split('|'); b.disabled = true;
+  try { await functie('ouder', { actie: 'instap_vrij', kind, app }); melding('Uw kind kan de instaptoets nu opnieuw maken. Het ziet de knop na het openen van het vak.'); laadWeek(); }
+  catch (er) { b.disabled = false; melding(er.message, true); }
+});
 async function laadWeek() {
   try {
     const j = await functie('ouder', { actie: 'weekoverzicht' });
     const tot = j.tot ? new Date(j.tot) : new Date();
     const dagNaam = i => new Date(+tot - (6 - i) * 864e5).toLocaleDateString('nl-NL', { weekday: 'short' }).replace('.', '');
     $('#weekoverzicht').innerHTML = j.kinderen.length ? j.kinderen.map(k => {
-      const apps = k.apps.filter(a => APPNAAM[a.app]);
+      const apps = k.apps.filter(a => APPNAAM[a.app]).sort((a, b) => schermPlek(a.app) - schermPlek(b.app));
       const totaal = apps.reduce((t, a) => t + (a.cijfers.minuten || 0), 0);
       // laatste 30 dagen (sinds 23-12-2026): alleen als minstens één vak die tijd echt bijhoudt, anders een streepje
       const maandApps = apps.filter(a => typeof a.cijfers.minutenMaand === 'number'), maand = maandApps.length ? apps.reduce((t, a) => t + (typeof a.cijfers.minutenMaand === 'number' ? a.cijfers.minutenMaand : (a.cijfers.minuten || 0)), 0) : null;
       const perDag = Array.from({ length: 7 }, (_, i) => apps.reduce((t, a) => t + ((a.cijfers.perDag || [])[i] || 0), 0));
-      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app].replace(' op Niveau', '')}:</b> ${c.minuten || c.opgaven ? `${c.minuten} min, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}` : 'de afgelopen 7 dagen niet geoefend'}${c.niveau ? ` · nu niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ' · <b>een niveau omhoog!</b>' : ''}</li>`).join('');
+      const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app].replace(' op Niveau', '')}:</b> ${c.minuten || c.opgaven ? `${c.minuten} min, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}` : 'de afgelopen 7 dagen niet geoefend'}${c.niveau ? ` · nu niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ' · <b>een niveau omhoog!</b>' : ''}${instapRegel(k.id, app, a0(apps, app))}</li>`).join('');
       return `<div class="weekkind"><h3>Zo oefende ${esc(k.bijnaam)} de afgelopen 7 dagen</h3>${apps.length ? `<p class="weektotaal"><b>${totaal} minuten</b> in de laatste 7 dagen · ${maand === null ? '<b>–</b>' : `<b>${Math.max(maand, totaal)} minuten</b>`} in de laatste 30 dagen</p>${grafiek(perDag, dagNaam)}<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}</div>`;
     }).join('') + '<p class="klein zacht">De afgelopen 7 dagen. Meer details ziet u in de app zelf, bij het ouderdeel. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
       : '<p class="zacht klein">Voeg eerst een kind toe.</p>';
