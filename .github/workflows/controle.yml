@@ -173,6 +173,7 @@ jobs:
           sleep 1
           POORT=8793 node tools/overtiktest.js
           POORT=8793 node tools/toetsdubbeltest.js 20
+          POORT=8793 node tools/lagerniveautest.js
           POORT=8793 node tools/toetsbalktest.js
       - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
         run: node tools/meldvraagtest.js
