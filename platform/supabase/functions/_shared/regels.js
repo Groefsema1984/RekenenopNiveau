@@ -370,7 +370,7 @@ export function laatsteInstap(s) {
   const kand = [];
   if (s.plaatsing && typeof s.plaatsing === 'object') kand.push({ t: msVan(s.plaatsing.tijd), omhoog: !!s.plaatsing.omhoog });
   if (s.instap && typeof s.instap === 'object') kand.push({ t: msVan(s.instap.t), omhoog: !!s.instap.omhoog });
-  if (s.start && typeof s.start === 'object') for (const g of Object.values(s.start)) if (g && typeof g === 'object') kand.push({ t: msVan(g.tijd), omhoog: !!g.omhoog });
+  if (s.start && typeof s.start === 'object') for (const g of Object.values(s.start)) if (g && typeof g === 'object') kand.push({ t: msVan(g.tijd) || msVan(g.datum), omhoog: !!g.omhoog });   // oude Topo-plaatsing: alleen een datum (keuring 16)
   const goed = kand.filter(k => k.t > 0).sort((a, b) => b.t - a.t);
   return goed[0] || null;
 }
