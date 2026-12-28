@@ -277,10 +277,14 @@ uitslag(p){ return p.html },
 // Oefensessies, instaptoets en rekentoets (één quizscherm)
 // ===================================================================
 let SES=null;
+// Over de rondegrens (melding Engels 28-12): na "Nog een ronde" of na de instaptoets tellen de laatste vormen en de tweelingvragen door.
+function vorigeVormen(){ if(typeof SES==='undefined'||!SES) return []; if(SES.vormen&&SES.soort==='oefen') return SES.vormen;
+  if(SES.soort==='instap'&&SES.log) return SES.log.map(x=>x.it&&x.it.vorm).filter(Boolean); return [] }
+function vorigeTw(){ return (typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&SES.tw)?SES.tw.slice(-RONDE_TW):[] }
 function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vorige ronde (Slimme Start: nooit 3x meerkeuze over de rondegrens)
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
   const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
-  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||(rekenSteun()?6:10),i:0,res:[],recent:[],vormen:(vormenVan||[]).slice(-2),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
+  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||(rekenSteun()?6:10),i:0,res:[],recent:[],vormen:(vormenVan||vorigeVormen()).slice(-2),tw:vorigeTw(),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
 function volgendeItem(){
@@ -313,7 +317,7 @@ function quizHtml(){
   const herst = i => !!(SES.herst&&SES.herst.includes(i));   // gestreept groen: fout, daarna de spiegelvraag goed (strepen, dus ook zonder kleur te zien)
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':herst(i)?'h':'f'):i===SES.i?'nu':''}"${i<SES.res.length?` title="${SES.res[i]?'goed':herst(i)?'hersteld':'nog fout'}"`:''}></i>`).join('')}</div>`
     + (SES.soort==='oefen'&&SES.res.some(x=>!x)?`<div class="voortgang-uitleg" aria-hidden="true"><span><i class="g"></i>goed</span><span><i class="h"></i>hersteld</span><span><i class="f"></i>nog fout</span></div>`:'');
-  const label = it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde denkstap, andere getallen':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='film'?'Na het filmpje · probeer het zelf':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
+  const label = it.vooruit&&it.bron!=='spiegel'?'Vooruit · alvast een stapje verder':it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde denkstap, andere getallen':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='film'?'Na het filmpje · probeer het zelf':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const rm = it.rm?`<button class="rmknop" onclick="toonRekenmachine()" title="Rekenmachine">🧮 Rekenmachine</button>`:`<span class="rmknop dicht" title="Rekenmachine niet toegestaan">🧮 Uit het hoofd of op kladpapier</span>`;
   const tk = tafelkaartKnop(it);
@@ -448,7 +452,7 @@ function toonFeedback(it,res){
     fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&['sab','kleur','kies2','nietbij','vergelijk'].includes(it.vorm)?`<p>${res.fb}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
-    const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
+    const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">${kortZin()?'Je was zeker, maar het was fout. Deze komt vaker terug.':'Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.'}</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${it.vorm!=='sab'&&it.vorm!=='faded1'?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${zf}${ordegrootteTip(it,res)}${herhaalInfo(it,res)}</div>
       ${andersHtml(it)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
@@ -458,7 +462,7 @@ function toonFeedback(it,res){
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel'){   // frustratie-noodrem: niet nog een keer dezelfde denkstap, eerst weer succes
       const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld;
-      fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`) }
+      fb.insertAdjacentHTML('beforeend',(kortZin()?`<p class="noodrem">Deze is nog lastig. Dat is normaal. ${f&&f.geparkeerd?'Over 2 dagen komt hij terug.':'Je oefent hem later nog eens.'} Nu eerst iets wat je al kunt.</p>`:`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`)) }
   }
   // uitgestelde spiegelvraag: na een vraag met een andere vorm alsnog aanbieden (keuring 16)
   if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
@@ -485,6 +489,8 @@ function eindeSessie(){
     ${SES.alGehad?'<p class="zacht">Je hebt alle vragen van dit onderdeel gehad. Kies een ander onderdeel of oefen later nog eens.</p>':''}
     ${rijen?`<div style="text-align:left;margin:18px 0">${rijen}</div>`:''}
     ${ditKunJeNuHtml()}
+    ${(()=>{ const t=new Date(); t.setHours(0,0,0,0); const h=Object.values(S.fb||{}).filter(f=>f.opgelost&&f.opgelostOp>=+t).length; return h?`<p class="zacht">🌱 Vandaag ${h===1?'1 fout':h+' fouten'} hersteld.</p>`:'' })()}
+    ${S.plaatsVoorstel===S.niv+1&&S.niv<nivMax()?`<div class="kaart melden"><b>Dit gaat heel goed!</b> Je had bijna alles goed. Wil je naar Niveau ${S.niv+1}?<div class="voet" style="justify-content:center"><button class="knop zacht" onclick="plaatsNee()">Nee, hier blijven</button><button class="knop" onclick="plaatsOmhoog()">Ja, naar Niveau ${S.niv+1}</button></div></div>`:''}
     ${open?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de rekentoets van Niveau ${S.niv} maken.</div>`:''}
     <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de rekentoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde</button>`}</div></div></div>`});
 }
@@ -538,3 +544,6 @@ function start(){
 
 // Rustige modus (dyscalculie, dyslexie, prikkelgevoelig): meer ruimte, rustiger beeld, geen bewegingen, 50% extra tijd bij oefentoetsen.
 function zetRustig(aan){ S.rustig=aan; bewaar(false); hulpstandToepassen(); melding(aan?'Rustige modus staat aan.':'Rustige modus staat uit.'); if(scherm==='account') go('account') }
+// Invulvak in beeld houden als het schermtoetsenbord opent (melding Engels 28-12)
+document.addEventListener('focusin',e=>{ const t=e.target; if(!t||!t.matches||!t.matches('#qbody input, #qbody textarea')) return;
+  setTimeout(()=>{ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(x){} },350) });
