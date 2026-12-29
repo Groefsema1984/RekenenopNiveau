@@ -1,0 +1,147 @@
+{
+ "slug": "g5-tijdsduur",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Hoe lang duurt het?",
+ "leerdoel": "Je leert uitrekenen hoe lang iets duurt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag reken je met tijd.",
+   "kop": "Hoe lang duurt het?",
+   "tekst": "Van begin tot eind.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het feest begint om twee uur. Het is klaar om vijf uur. Hoe lang duurt het?",
+   "kop": "Begin en eind",
+   "tekst": "Van 2 uur tot 5 uur.",
+   "component": {
+    "type": "klok",
+    "uur": 5,
+    "minuut": 0,
+    "van_uur": 2,
+    "van_minuut": 0
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Tel de uren vanaf het begin.",
+   "kop": "Uren tellen",
+   "punten": [
+    "Van 2 naar 3: één uur",
+    "Van 3 naar 4: twee uur",
+    "Van 4 naar 5: drie uur"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Met halve uren gaat het net zo. Van drie uur tot half vijf is anderhalf uur.",
+   "kop": "Ook met halve uren",
+   "tekst": "Van 3 uur tot half 5: anderhalf uur.",
+   "component": {
+    "type": "klok",
+    "uur": 4,
+    "minuut": 30,
+    "van_uur": 3,
+    "van_minuut": 0
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Een handige manier is in stapjes. Eerst naar het hele uur. Dan de rest erbij.",
+   "kop": "In stapjes",
+   "punten": [
+    "Van tien over 2 naar 3 uur: 50 minuten",
+    "Van 3 uur naar 4 uur: 1 uur",
+    "Samen: 1 uur en 50 minuten"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook vooruit rekenen. Een film begint om zeven uur. Hij duurt twee uur. Dan is hij om negen uur klaar.",
+   "kop": "Wanneer is het klaar?",
+   "tekst": "7 uur en 2 uur erbij: 9 uur.",
+   "component": {
+    "type": "klok",
+    "uur": 9,
+    "minuut": 0,
+    "van_uur": 7,
+    "van_minuut": 0
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Bij elke som met tijd stel je jezelf drie vragen.",
+   "kop": "Drie vragen",
+   "punten": [
+    "Hoe laat begint het?",
+    "Hoe laat is het klaar?",
+    "Hoeveel tijd zit ertussen?"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let goed op of het uren of minuten zijn.",
+   "links": {
+    "kop": "Uren",
+    "tekst": "Een uur heeft 60 minuten.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Minuten",
+    "tekst": "Een half uur is 30 minuten.",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "De gym begint om kwart voor tien. Hij stopt om half elf. Hoe lang duurt de gym? Denk even na.",
+   "vraag": "Van kwart voor 10 tot half 11. Hoe lang duurt het?",
+   "opties": [
+    "30 minuten",
+    "1 uur",
+    "45 minuten"
+   ],
+   "antwoord": "45 minuten",
+   "antwoord_stem": "Vijfenveertig minuten. Tot tien uur is een kwartier. Daarna nog een half uur.",
+   "component": {
+    "type": "klok",
+    "uur": 10,
+    "minuut": 30,
+    "van_uur": 9,
+    "van_minuut": 45
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Let op het begin en het eind. Tel eerst de hele uren. Tel daarna de minuten erbij.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Let op het begin en het eind",
+    "Tel eerst de hele uren",
+    "Tel daarna de minuten erbij"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

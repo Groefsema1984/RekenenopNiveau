@@ -1,0 +1,119 @@
+{
+ "slug": "n5-diergroepen",
+ "vak": "natuur",
+ "groep": 5,
+ "titel": "Groepen dieren",
+ "leerdoel": "Je leert vijf groepen gewervelde dieren.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je dat dieren in groepen horen. We kijken naar vijf groepen.",
+   "kop": "Groepen dieren",
+   "tekst": "Vijf groepen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Dieren met een skelet van botten noemen we gewervelde dieren. Die verdelen we in vijf groepen.",
+   "kop": "Vijf groepen",
+   "tekst": "Gewervelde dieren: 5 groepen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zoogdieren hebben haar of vacht. De meeste krijgen levende jongen. De jongen drinken melk bij hun moeder.",
+   "kop": "Zoogdieren",
+   "tekst": "Haar, levende jongen, melk.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vogels hebben veren en een snavel. Ze leggen eieren met een harde schaal.",
+   "kop": "Vogels",
+   "tekst": "Veren, snavel, eieren.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vissen leven in het water. Ze ademen met kieuwen en hebben vaak schubben.",
+   "kop": "Vissen",
+   "tekst": "Kieuwen en schubben.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Reptielen hebben een droge huid met schubben. Denk aan een slang of een hagedis.",
+   "kop": "Reptielen",
+   "tekst": "Droge huid met schubben.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Amfibieën hebben een gladde, natte huid. Een kikker begint als kikkervisje in het water. Later leeft hij ook op het land.",
+   "kop": "Amfibieën",
+   "tekst": "Gladde huid, water en land.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Leven in het water maakt nog geen vis.",
+   "links": {
+    "kop": "Pinguïn",
+    "tekst": "Zwemt goed, maar heeft veren: een vogel.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Zalm",
+    "tekst": "Kieuwen en schubben: een vis.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Twijfel je? Stel jezelf dan deze vragen.",
+   "kop": "Drie vragen",
+   "punten": [
+    "Heeft het haar, veren of schubben?",
+    "Hoe ademt het?",
+    "Hoe krijgt het jongen?"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een dolfijn zwemt in zee. Hij ademt met longen en drinkt melk als jong. Bij welke groep hoort hij? Denk even na.",
+   "vraag": "Een dolfijn ademt met longen en drinkt melk. Welke groep?",
+   "opties": [
+    "Een vis",
+    "Een zoogdier",
+    "Een amfibie"
+   ],
+   "antwoord": "Een zoogdier",
+   "antwoord_stem": "Een zoogdier. Een dolfijn ademt met longen en drinkt melk bij zijn moeder.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Zoogdieren en vogels zijn twee groepen. Vissen, reptielen en amfibieën zijn er ook. Let op huid, ademen en jongen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Zoogdieren en vogels zijn twee groepen",
+    "Vissen, reptielen en amfibieën zijn er ook",
+    "Let op huid, ademen en jongen"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

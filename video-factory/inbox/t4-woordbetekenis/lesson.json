@@ -1,0 +1,119 @@
+{
+ "slug": "t4-woordbetekenis",
+ "vak": "taal",
+ "groep": 4,
+ "titel": "Wat betekent dat woord?",
+ "leerdoel": "Je leert de betekenis van een woord vinden.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag zoek je wat een woord betekent.",
+   "kop": "Wat betekent dat woord?",
+   "tekst": "Lees de zin goed.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms ken je een woord niet. Dat is niet erg.",
+   "kop": "Een nieuw woord",
+   "tekst": "Je kent het woord nog niet.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lees de zin. Daar staat vaak een hint in.",
+   "kop": "Lees de hele zin",
+   "tekst": "De zin helpt je.",
+   "component": {
+    "type": "woorden",
+    "zin": "De pup is een jonge hond.",
+    "markeer": [
+     {
+      "woord": "pup",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een pup is een jonge hond. Dat staat erachter.",
+   "kop": "Wat is een pup?",
+   "tekst": "Een pup is een jonge hond.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nog een zin. Het ijs is glad. Je glijdt bijna uit.",
+   "kop": "Nog een zin",
+   "tekst": "Het ijs is glad. Je glijdt uit.",
+   "component": {
+    "type": "woorden",
+    "zin": "Het ijs is glad. Je glijdt bijna uit.",
+    "markeer": [
+     {
+      "woord": "glad",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je glijdt uit op glad ijs. Glad is dus heel glibberig.",
+   "kop": "Wat is glad?",
+   "tekst": "Glad betekent: glibberig.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Stop niet bij een moeilijk woord.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Stoppen met lezen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Verder lezen en een hint zoeken.",
+    "soort": "goed"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Lees: De man is heel oud. Hij is een grijsaard. Wat is een grijsaard? Denk even na.",
+   "vraag": "De man is heel oud. Hij is een grijsaard. Wat is een grijsaard?",
+   "opties": [
+    "Een kleine jongen",
+    "Een heel oude man",
+    "Een grijze hond"
+   ],
+   "antwoord": "Een heel oude man",
+   "antwoord_stem": "Een heel oude man. Dat staat in de zin ervoor.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Je kent een woord niet? Lees verder. De zin geeft vaak een hint. Vraag het of zoek het op.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Je kent een woord niet? Lees verder",
+    "De zin geeft vaak een hint",
+    "Vraag het of zoek het op"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}

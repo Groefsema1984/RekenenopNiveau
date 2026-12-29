@@ -38,6 +38,7 @@ export type Scene = {
   stem: string;
   kop?: string;
   tekst?: string;
+  credit?: string;
   punten?: string[];
   links?: Kant;
   rechts?: Kant;

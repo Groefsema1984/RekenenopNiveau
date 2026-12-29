@@ -1,0 +1,95 @@
+{
+ "slug": "n3-weer",
+ "vak": "natuur",
+ "groep": 3,
+ "titel": "Het weer",
+ "leerdoel": "Je leert over zon, regen, wind en wolken.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag gaat het over het weer.",
+   "kop": "Het weer",
+   "tekst": "Wat voor weer is het?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ga eens naar buiten. Het weer is elke dag anders.",
+   "kop": "Elke dag anders",
+   "tekst": "Zon, regen, wind of wolken.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Er zijn veel soorten weer.",
+   "kop": "Soorten weer",
+   "punten": [
+    "De zon schijnt",
+    "Het regent",
+    "Het waait hard"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Grijze wolken brengen vaak regen. Neem dan een jas mee.",
+   "kop": "Grijze wolken",
+   "tekst": "Grijs is vaak regen.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Waait het hard? Dan bewegen de bomen. Dat is wind.",
+   "kop": "De wind",
+   "tekst": "Bomen bewegen door de wind.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Wat trek je aan?",
+   "links": {
+    "kop": "Zon en warm",
+    "tekst": "Een korte broek en een pet.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Koud en nat",
+    "tekst": "Een jas en laarzen.",
+    "soort": "neutraal"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Het regent buiten. Wat neem je mee? Denk even na.",
+   "vraag": "Het regent. Wat neem je mee?",
+   "opties": [
+    "Een paraplu",
+    "Een zonnebril",
+    "Een zwembroek"
+   ],
+   "antwoord": "Een paraplu",
+   "antwoord_stem": "Een paraplu. Dan blijf je droog.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Het weer is elke dag anders. Grijze wolken brengen vaak regen. Trek kleren aan die passen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Het weer is elke dag anders",
+    "Grijze wolken brengen vaak regen",
+    "Trek kleren aan die passen"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

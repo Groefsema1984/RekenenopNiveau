@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { kleur, vakken } from '../brand';
+import { font, kleur, vakken } from '../brand';
 import { inF, schuif, uitF } from '../anim';
 import type { LayoutProps } from '../Les';
 import { KenBurns, Kaart, Kop, Tekst, VLAK } from '../ui';
@@ -40,7 +40,15 @@ export const Uitleg: React.FC<LayoutProps> = ({ s, les }) => {
     <AbsoluteFill style={{ opacity: o }}>
       <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y, width: linksB, height: VLAK.h, opacity: inF(f, 0, 12) }}>
         {s.beeld ? (
-          <KenBurns src={s.beeld} f={f} duur={s.duur} richting={s.id} style={{ width: '100%', height: '100%' }} />
+          <>
+            <KenBurns src={s.beeld} f={f} duur={s.duur} richting={s.id} style={{ width: '100%', height: '100%' }} />
+            {s.credit ? (
+              <div style={{ position: 'absolute', left: 0, bottom: 0, maxWidth: '100%', padding: '8px 16px', boxSizing: 'border-box',
+                background: 'rgba(14,22,40,0.62)', color: '#FFFFFF', fontFamily: font.tekst, fontSize: 20, lineHeight: 1.3, borderTopRightRadius: 12 }}>
+                Foto: {s.credit}
+              </div>
+            ) : null}
+          </>
         ) : (
           <Kaart style={{ width: '100%', height: '100%', overflow: 'hidden', ...kaartDonker }}>
             <VakComponent c={s.component!} s={s} les={les} b={linksB} h={VLAK.h} />

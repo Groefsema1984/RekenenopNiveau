@@ -1,0 +1,170 @@
+{
+ "slug": "g4-tabel-lezen",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Een tabel lezen",
+ "leerdoel": "Je leert iets opzoeken in een tabel.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je een tabel lezen.",
+   "kop": "Een tabel lezen",
+   "tekst": "Zoek het op.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een tabel zet dingen netjes op een rij. Zo kun je snel iets vinden.",
+   "kop": "Wat is een tabel?",
+   "tekst": "Alles netjes op een rij.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar deze tabel. Boven staan de dagen. Onder staat hoeveel boeken er gelezen zijn.",
+   "kop": "Boeken per dag",
+   "tekst": "Boven de dag, onder het aantal.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "dag",
+     "boeken"
+    ],
+    "kolommen": [
+     [
+      "ma",
+      "4"
+     ],
+     [
+      "di",
+      "7"
+     ],
+     [
+      "wo",
+      "2"
+     ],
+     [
+      "do",
+      "5"
+     ]
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo zoek je iets op.",
+   "kop": "Stap voor stap",
+   "punten": [
+    "Zoek bovenaan de dag",
+    "Ga recht naar beneden",
+    "Lees het getal"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op dinsdag zijn er zeven boeken gelezen. Dat is de meeste.",
+   "kop": "Wat is het meest?",
+   "tekst": "Dinsdag: 7 boeken.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "dag",
+     "boeken"
+    ],
+    "kolommen": [
+     [
+      "ma",
+      "4"
+     ],
+     [
+      "di",
+      "7"
+     ],
+     [
+      "wo",
+      "2"
+     ],
+     [
+      "do",
+      "5"
+     ]
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Blijf in dezelfde kolom.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Schuin naar een ander getal kijken.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Recht naar beneden kijken.",
+    "soort": "goed"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Hoeveel boeken zijn er op donderdag gelezen? Denk even na.",
+   "vraag": "Hoeveel boeken op donderdag?",
+   "opties": [
+    "2",
+    "4",
+    "5"
+   ],
+   "antwoord": "5",
+   "antwoord_stem": "Vijf. Zoek donderdag en ga recht naar beneden.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "dag",
+     "boeken"
+    ],
+    "kolommen": [
+     [
+      "ma",
+      "4"
+     ],
+     [
+      "di",
+      "7"
+     ],
+     [
+      "wo",
+      "2"
+     ],
+     [
+      "do",
+      "5"
+     ]
+    ]
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een tabel zet alles op een rij. Zoek eerst bovenaan. Ga dan recht naar beneden.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een tabel zet alles op een rij",
+    "Zoek eerst bovenaan",
+    "Ga dan recht naar beneden"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

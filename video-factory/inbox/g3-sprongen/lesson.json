@@ -1,0 +1,132 @@
+{
+ "slug": "g3-sprongen",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Sprongen op de getallenlijn",
+ "leerdoel": "Je leert springen met sprongen van 2, 5 en 10.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag maak je sprongen.",
+   "kop": "Sprongen",
+   "tekst": "Op de getallenlijn.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Dit is een getallenlijn. Elk streepje is één verder.",
+   "kop": "De getallenlijn",
+   "tekst": "Van 0 tot 20.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 20,
+    "stap": 1
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook grote sprongen maken. Kijk, een sprong van twee.",
+   "kop": "Sprong van 2",
+   "tekst": "Van 4 naar 6.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 20,
+    "stap": 1,
+    "sprong": [
+     4,
+     6
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Spring steeds twee verder. Zo tel je per twee.",
+   "kop": "Tellen per 2",
+   "punten": [
+    "2, 4, 6, 8",
+    "10, 12, 14",
+    "Steeds twee erbij"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een sprong van vijf gaat sneller. Van vijf naar tien.",
+   "kop": "Sprong van 5",
+   "tekst": "Van 5 naar 10.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 20,
+    "stap": 1,
+    "sprong": [
+     5,
+     10
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een sprong van tien is heel groot. Van drie naar dertien.",
+   "kop": "Sprong van 10",
+   "tekst": "Van 3 naar 13.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 20,
+    "stap": 1,
+    "sprong": [
+     3,
+     13
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je staat op acht. Je springt twee verder. Waar kom je? Denk even na.",
+   "vraag": "Je staat op 8. Je springt 2 verder. Waar kom je?",
+   "opties": [
+    "9",
+    "10",
+    "12"
+   ],
+   "antwoord": "10",
+   "antwoord_stem": "Op tien. Acht en twee is tien.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 20,
+    "stap": 1,
+    "markeer": [
+     8
+    ]
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een sprong van 2 is steeds twee verder. Een sprong van 5 gaat sneller. Een sprong van 10 is heel groot.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een sprong van 2 is steeds twee verder",
+    "Een sprong van 5 gaat sneller",
+    "Een sprong van 10 is heel groot"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

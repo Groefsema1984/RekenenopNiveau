@@ -1,0 +1,162 @@
+{
+ "slug": "g5-prijs-per-stuk",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Prijs per stuk",
+ "leerdoel": "Je leert uitrekenen wat één ding kost.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag reken je de prijs per stuk uit. Zo weet je wat één ding kost.",
+   "kop": "Prijs per stuk",
+   "tekst": "Wat kost er één?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een zak met vier broodjes kost twee euro. Wat kost één broodje?",
+   "kop": "Vier broodjes",
+   "tekst": "4 broodjes kosten € 2.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zet het in een tabel. Boven staan de broodjes. Onder staan de euro's.",
+   "kop": "In een tabel",
+   "tekst": "Boven broodjes, onder euro's.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "broodjes",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "4",
+      "2"
+     ],
+     [
+      "1",
+      "?"
+     ]
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Reken terug naar één. Boven deel je door vier. Onder deel je ook door vier.",
+   "kop": "Terug naar één",
+   "tekst": "Boven en onder gedeeld door 4.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Twee euro gedeeld door vier is vijftig cent. Eén broodje kost dus vijftig cent.",
+   "kop": "De prijs per stuk",
+   "tekst": "1 broodje kost € 0,50.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "broodjes",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "4",
+      "2"
+     ],
+     [
+      "1",
+      "0,50"
+     ]
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nu kun je verder rekenen. Zes broodjes kosten zes keer vijftig cent. Dat is drie euro.",
+   "kop": "Verder rekenen",
+   "tekst": "6 broodjes kosten € 3.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo vind je de prijs per stuk.",
+   "kop": "Stappenplan",
+   "punten": [
+    "Zet het in een tabel",
+    "Deel boven en onder door hetzelfde getal",
+    "Kom uit bij één stuk"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Deel altijd boven én onder.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Alleen boven delen door 4.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Boven en onder delen door 4.",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Twee pakken melk kosten acht euro. Wat kost één pak? Denk even na.",
+   "vraag": "2 pakken kosten € 8. Wat kost 1 pak?",
+   "opties": [
+    "€ 16",
+    "€ 4",
+    "€ 6"
+   ],
+   "antwoord": "€ 4",
+   "antwoord_stem": "Vier euro. Acht gedeeld door twee is vier.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "pakken",
+     "euro"
+    ],
+    "kolommen": [
+     [
+      "2",
+      "8"
+     ],
+     [
+      "1",
+      "?"
+     ]
+    ]
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Prijs per stuk is wat één ding kost. Deel de prijs door het aantal. Wat je boven doet, doe je onder.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Prijs per stuk is wat één ding kost",
+    "Deel de prijs door het aantal",
+    "Wat je boven doet, doe je onder"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

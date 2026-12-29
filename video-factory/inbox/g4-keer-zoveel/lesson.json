@@ -1,0 +1,115 @@
+{
+ "slug": "g4-keer-zoveel",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Keer zoveel",
+ "leerdoel": "Je leert rekenen met twee of drie keer zoveel.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je keer zoveel.",
+   "kop": "Keer zoveel",
+   "tekst": "Twee keer zoveel.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Tim heeft drie knikkers. Kijk naar zijn groepje.",
+   "kop": "Tim heeft er drie",
+   "tekst": "Tim heeft 3 knikkers.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     3
+    ],
+    "label": "Tim"
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Sara heeft twee keer zoveel. Dat zijn twee groepjes van drie.",
+   "kop": "Twee keer zoveel",
+   "tekst": "Twee groepjes van 3.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     3,
+     3
+    ],
+    "label": "Sara"
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Twee keer drie is zes. Sara heeft dus zes knikkers.",
+   "kop": "Reken het uit",
+   "tekst": "2 × 3 = 6",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Drie keer zoveel? Dan maak je drie groepjes van drie.",
+   "kop": "Drie keer zoveel",
+   "tekst": "3 × 3 = 9",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     3,
+     3,
+     3
+    ],
+    "label": "drie keer zoveel"
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Keer zoveel is geen plus.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Twee keer zoveel als 3 is 5.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Twee keer zoveel als 3 is 6.",
+    "soort": "goed"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Noor heeft vier stickers. Max heeft twee keer zoveel. Hoeveel heeft Max? Denk even na.",
+   "vraag": "Noor heeft 4. Max twee keer zoveel. Hoeveel?",
+   "opties": [
+    "6",
+    "8",
+    "2"
+   ],
+   "antwoord": "8",
+   "antwoord_stem": "Acht. Twee keer vier is acht.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Keer zoveel betekent groepjes maken. Twee keer zoveel is twee groepjes. Reken het uit met een keersom.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Keer zoveel betekent groepjes maken",
+    "Twee keer zoveel is twee groepjes",
+    "Reken het uit met een keersom"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+exec(open('/tmp/ow/helpers.py').read())
+les('g3-sprongen','rekenen',3,'Sprongen op de getallenlijn','Je leert springen met sprongen van 2, 5 en 10.',[
+ T('Hoi! Vandaag maak je sprongen.','Sprongen','Op de getallenlijn.'),
+ U('Dit is een getallenlijn. Elk streepje is één verder.','De getallenlijn','Van 0 tot 20.',{'type':'getallenlijn','van':0,'tot':20,'stap':1}),
+ U('Je kunt ook grote sprongen maken. Kijk, een sprong van twee.','Sprong van 2','Van 4 naar 6.',{'type':'getallenlijn','van':0,'tot':20,'stap':1,'sprong':[4,6]}),
+ S('Spring steeds twee verder. Zo tel je per twee.','Tellen per 2',['2, 4, 6, 8','10, 12, 14','Steeds twee erbij']),
+ U('Een sprong van vijf gaat sneller. Van vijf naar tien.','Sprong van 5','Van 5 naar 10.',{'type':'getallenlijn','van':0,'tot':20,'stap':1,'sprong':[5,10]}),
+ U('Een sprong van tien is heel groot. Van drie naar dertien.','Sprong van 10','Van 3 naar 13.',{'type':'getallenlijn','van':0,'tot':20,'stap':1,'sprong':[3,13]}),
+ Q('Je staat op acht. Je springt twee verder. Waar kom je? Denk even na.','Je staat op 8. Je springt 2 verder. Waar kom je?',['9','10','12'],'10','Op tien. Acht en twee is tien.',{'type':'getallenlijn','van':0,'tot':20,'stap':1,'markeer':[8]}),
+ Z('',['Een sprong van 2 is steeds twee verder','Een sprong van 5 gaat sneller','Een sprong van 10 is heel groot']),
+])
+les('g3-groter-kleiner','rekenen',3,'Groter en kleiner','Je leert getallen tot 20 vergelijken.',[
+ T('Hoi! Vandaag vergelijk je getallen.','Groter en kleiner','Welk getal is meer?'),
+ U('Kijk naar deze twee groepjes. Welke heeft er meer?','Meer of minder','Tel de rondjes.',{'type':'groepjes','groepen':[6,4],'label':'Welke heeft er meer?'}),
+ U('Zes is meer dan vier. Zes is dus groter. Vier is kleiner.','Groter en kleiner','6 is groter dan 4.'),
+ U('Op de getallenlijn zie je het ook. Hoe verder naar rechts, hoe groter.','Naar rechts is groter','12 is groter dan 9.',{'type':'getallenlijn','van':0,'tot':20,'stap':1,'markeer':[9,12]}),
+ V('Twee getallen kunnen ook gelijk zijn.',K('Groter','8 is groter dan 5.','goed'),K('Gelijk','7 is evenveel als 7.','goed')),
+ Q('Welk getal is het grootst? Denk even na.','Welk getal is het grootst?',['19','15','11'],'19','Negentien. Dat staat het verst naar rechts.'),
+ Z('',['Meer is groter, minder is kleiner','Naar rechts op de lijn is groter','Getallen kunnen ook gelijk zijn']),
+])
+les('g5-tijdsduur','rekenen',5,'Hoe lang duurt het?','Je leert uitrekenen hoe lang iets duurt.',[
+ T('Hoi! Vandaag reken je met tijd.','Hoe lang duurt het?','Van begin tot eind.'),
+ U('Het feest begint om twee uur. Het is klaar om vijf uur. Hoe lang duurt het?','Begin en eind','Van 2 uur tot 5 uur.',{'type':'klok','uur':5,'minuut':0,'van_uur':2,'van_minuut':0}),
+ S('Tel de uren vanaf het begin.','Uren tellen',['Van 2 naar 3: één uur','Van 3 naar 4: twee uur','Van 4 naar 5: drie uur']),
+ U('Met halve uren gaat het net zo. Van drie uur tot half vijf is anderhalf uur.','Ook met halve uren','Van 3 uur tot half 5: anderhalf uur.',{'type':'klok','uur':4,'minuut':30,'van_uur':3,'van_minuut':0}),
+ S('Een handige manier is in stapjes. Eerst naar het hele uur. Dan de rest erbij.','In stapjes',['Van tien over 2 naar 3 uur: 50 minuten','Van 3 uur naar 4 uur: 1 uur','Samen: 1 uur en 50 minuten']),
+ U('Je kunt ook vooruit rekenen. Een film begint om zeven uur. Hij duurt twee uur. Dan is hij om negen uur klaar.','Wanneer is het klaar?','7 uur en 2 uur erbij: 9 uur.',{'type':'klok','uur':9,'minuut':0,'van_uur':7,'van_minuut':0}),
+ S('Bij elke som met tijd stel je jezelf drie vragen.','Drie vragen',['Hoe laat begint het?','Hoe laat is het klaar?','Hoeveel tijd zit ertussen?']),
+ V('Let goed op of het uren of minuten zijn.',K('Uren','Een uur heeft 60 minuten.','goed'),K('Minuten','Een half uur is 30 minuten.','goed')),
+ Q('De gym begint om kwart voor tien. Hij stopt om half elf. Hoe lang duurt de gym? Denk even na.','Van kwart voor 10 tot half 11. Hoe lang duurt het?',['30 minuten','1 uur','45 minuten'],'45 minuten','Vijfenveertig minuten. Tot tien uur is een kwartier. Daarna nog een half uur.',{'type':'klok','uur':10,'minuut':30,'van_uur':9,'van_minuut':45}),
+ Z('',['Let op het begin en het eind','Tel eerst de hele uren','Tel daarna de minuten erbij']),
+])
+les('g6-hoeken','rekenen',6,'Hoeken: recht, scherp en stomp','Je leert rechte, scherpe en stompe hoeken herkennen.',[
+ T('Hoi! Vandaag leer je soorten hoeken.','Soorten hoeken','Recht, scherp en stomp.'),
+ U('Een hoek ontstaat waar twee lijnen elkaar raken. Een hoek van een blad papier is een rechte hoek.','De rechte hoek','Zoals de hoek van een blad papier.'),
+ U('Een rechte hoek is negentig graden. Je tekent hem vaak met een klein vierkantje.','Negentig graden','Een rechte hoek is 90 graden.'),
+ V('Een hoek kan kleiner of groter zijn dan een rechte hoek.',K('Scherpe hoek','Kleiner dan een rechte hoek.','goed'),K('Stompe hoek','Groter dan een rechte hoek.','goed')),
+ S('Zo bepaal je wat voor hoek het is.','Stap voor stap',['Leg de hoek van een blad papier erop','Past hij precies? Dan is hij recht','Kleiner is scherp, groter is stomp']),
+ U('Je ziet overal hoeken. Een geopende schaar maakt een scherpe hoek. Een opengeklapt boek kan een stompe hoek maken.','Hoeken om je heen','Schaar, boek en deur.'),
+ U('Ook de wijzers van een klok maken een hoek. Om drie uur staan ze precies in een rechte hoek.','Hoeken op de klok','Om 3 uur: een rechte hoek.',{'type':'klok','uur':3,'minuut':0}),
+ U('Om vijf uur staan de wijzers verder uit elkaar. Die hoek is groter dan een rechte hoek. Het is een stompe hoek.','Verder uit elkaar','Om 5 uur: een stompe hoek.',{'type':'klok','uur':5,'minuut':0}),
+ Q('De wijzers staan op één uur. Wat voor hoek maken ze? Denk even na.','De klok staat op 1 uur. Welke hoek maken de wijzers?',['Stomp','Scherp','Recht'],'Scherp','Scherp. De wijzers staan dicht bij elkaar. Die hoek is kleiner dan negentig graden.',{'type':'klok','uur':1,'minuut':0}),
+ Z('',['Een rechte hoek is 90 graden','Een scherpe hoek is kleiner','Een stompe hoek is groter']),
+])
+les('t5-toonloze-e','taal',5,'De toonloze e','Je leert de toonloze e horen en schrijven.',[
+ T('Hoi! Vandaag gaat het over de toonloze e.','De toonloze e','Je hoort hem bijna niet.'),
+ U('Zeg het woord lopen maar eens. De laatste klank klinkt zacht. Dat is de toonloze e.','Een zachte klank','In lopen hoor je een zachte e.',{'type':'woorden','zin':'wij lopen','markeer':[{'woord':'lopen','soort':'accent'}]}),
+ U('Die klank schrijf je bijna altijd met een e. Ook al klinkt hij een beetje anders.','Schrijf een e','lopen, gebak, de',{'type':'woorden','zin':'de jongen eet gebak','markeer':[{'woord':'jongen','soort':'accent'},{'woord':'gebak','soort':'accent'}]}),
+ S('Je vindt hem op veel plekken in een woord.','Waar zit hij?',['Aan het eind: lopen, fietsen','Vooraan: gebak, betalen','Kort woordje: de, je, me']),
+ U('Klap het woord in stukjes: lo-pen. In het laatste stukje hoor je de zachte klank. Die klank is kort en zwak.','Klap het woord','lo-pen, fiet-sen, be-ta-len'),
+ U('Twijfel je? Zeg het woord dan heel langzaam en duidelijk. Dan hoor je vaak de e. Zo schrijf je hem goed.','Zeg het langzaam','be-ta-len: je hoort een e.',{'type':'woorden','zin':'wij betalen bij de kassa','markeer':[{'woord':'betalen','soort':'accent'}]}),
+ U('Let op: in woorden op -lijk schrijf je ij. In woorden op -ig schrijf je i.','Twee uitzonderingen','vrolijk en gezellig',{'type':'woorden','zin':'een vrolijk lied','markeer':[{'woord':'vrolijk','soort':'accent'}]}),
+ V('Let goed op het verschil.',K('e','lopen, gebak, de','goed'),K('-lijk en -ig','vrolijk, gezellig','goed')),
+ Q('Welk woord is goed geschreven? Denk even na.','Welk woord is goed geschreven?',['gubeurt','gebeurt','gibeurt'],'gebeurt','Gebeurt, met een e. Dat is de toonloze e.'),
+ Z('',['De toonloze e klinkt zacht','Je schrijft hem bijna altijd met een e','Bij -lijk schrijf je ij, bij -ig een i']),
+])
+les('t5-figuurlijk','taal',5,'Figuurlijke taal','Je leert wat een uitdrukking echt betekent.',[
+ T('Hoi! Vandaag leer je over uitdrukkingen.','Figuurlijke taal','Het betekent iets anders.'),
+ U('Iemand zegt: ik heb twee linkerhanden. Heeft die persoon echt twee linkerhanden? Nee!','Niet echt zo bedoeld','Twee linkerhanden hebben.',{'type':'woorden','zin':'Ik heb twee linkerhanden.','markeer':[{'woord':'linkerhanden','soort':'accent'}]}),
+ U('Het betekent: ik ben niet handig. Zo een zin heet een uitdrukking. Je bedoelt iets anders dan je zegt.','Een uitdrukking','Je bedoelt iets anders dan je zegt.'),
+ V('Dat heet figuurlijk. Bedoel je het precies zo? Dan heet het letterlijk.',K('Letterlijk','Het regent hard.','goed'),K('Figuurlijk','Het regent pijpenstelen.','goed')),
+ S('Zo kom je achter de betekenis.','Stap voor stap',['Kan het echt? Nee? Dan is het figuurlijk','Kijk naar de rest van het verhaal','Bedenk wat de persoon wil zeggen']),
+ U('Lees dit verhaal. Sam heeft de hele dag gerend. Hij zegt: ik ben kapot. Is Sam echt stuk? Nee, hij is heel moe.','In een verhaal','Ik ben kapot = ik ben heel moe.',{'type':'woorden','zin':'Sam zegt: ik ben kapot.','markeer':[{'woord':'kapot','soort':'accent'}]}),
+ U('In strips en boeken staan veel uitdrukkingen. Ook in het nieuws hoor je ze vaak. Als je ze begrijpt, snap je het verhaal beter.','Overal uitdrukkingen','In boeken, strips en het nieuws.'),
+ S('Nog een paar uitdrukkingen.','Meer uitdrukkingen',['Iets uit je duim zuigen: iets verzinnen','Een appeltje te schillen hebben: iets uitpraten','Op je tenen lopen: heel erg je best doen']),
+ Q('Iemand zegt: hij valt met de deur in huis. Wat betekent dat? Denk even na.','Hij valt met de deur in huis. Wat betekent dat?',['Hij struikelt bij de deur','Hij zegt meteen wat hij wil','Hij doet de deur dicht'],'Hij zegt meteen wat hij wil','Hij zegt meteen wat hij wil. Hij valt niet echt.'),
+ Z('',['Figuurlijk: je bedoelt iets anders','Letterlijk: je bedoelt het precies zo','Het verhaal helpt je bij de betekenis']),
+])
+les('n3-zintuigen','natuur',3,'Je vijf zintuigen','Je leert je vijf zintuigen.',[
+ T('Hoi! Vandaag leer je over je zintuigen.','Je vijf zintuigen','Zo ontdek je de wereld.'),
+ U('Met je zintuigen ontdek je de wereld. Je hebt er vijf.','Vijf zintuigen','Zien, horen, ruiken, proeven, voelen.'),
+ S('Elk zintuig heeft een eigen plek.','Welk deel?',['Zien met je ogen','Horen met je oren','Ruiken met je neus']),
+ S('Er zijn er nog twee.','En nog twee',['Proeven met je tong','Voelen met je huid']),
+ U('Vaak werken ze samen. Je ruikt en proeft je eten tegelijk.','Samen sterk','Je ruikt en proeft tegelijk.'),
+ Q('Je hoort een vogel fluiten. Welk deel gebruik je? Denk even na.','Je hoort een vogel. Welk deel gebruik je?',['Je neus','Je oren','Je tong'],'Je oren','Je oren. Met je oren hoor je.'),
+ Z('',['Je hebt vijf zintuigen','Zien, horen en ruiken','Proeven en voelen']),
+])
+les('e6-de-weg','engels',6,'De weg vragen','Je leert in het Engels de weg vragen en uitleggen.',[
+ T('Hoi! Vandaag vraag je de weg in het Engels.','De weg vragen','In het Engels.'),
+ U('Je bent op vakantie. Je zoekt het station. Je vraagt het netjes: Excuse me, where is the station?','Netjes vragen','Excuse me, where is the station?',{'type':'woorden','zin':'Excuse me, where is the station?','markeer':[{'woord':'Excuse','soort':'accent'},{'woord':'where','soort':'accent'}]}),
+ S('De ander legt de weg uit. Deze woorden hoor je vaak.','Belangrijke woorden',['Turn left: ga naar links','Turn right: ga naar rechts','Go straight on: ga rechtdoor']),
+ S('Soms hoor je ook waar het precies is.','Waar is het?',['It is next to the bank: naast de bank','It is opposite the park: tegenover het park','It is on the corner: op de hoek']),
+ U('Snap je het niet? Vraag het dan nog een keer. Zeg: Sorry, can you say that again?','Nog een keer','Sorry, can you say that again?',{'type':'woorden','zin':'Sorry, can you say that again?','markeer':[{'woord':'again','soort':'accent'}]}),
+ U('Luister naar dit gesprek. Excuse me, where is the park? Go straight on and turn left. Thank you!','Een kort gesprek','Rechtdoor en dan naar links.',{'type':'woorden','zin':'Go straight on and turn left.','markeer':[{'woord':'straight','soort':'accent'},{'woord':'left','soort':'accent'}]}),
+ V('Let op het verschil tussen left en right.',K('left','links','neutraal'),K('right','rechts','neutraal')),
+ U('Vergeet niet te bedanken. Zeg: Thank you!','Bedanken','Thank you!'),
+ Q('Iemand zegt: turn right. Wat doe je? Denk even na.','Turn right. Wat doe je?',['Naar links gaan','Rechtdoor gaan','Naar rechts gaan'],'Naar rechts gaan','Naar rechts gaan. Right is rechts.'),
+ Z('',['Vraag: Excuse me, where is ...?','Left is links, right is rechts','Go straight on is rechtdoor']),
+])
+les('bs6-duurzaam','burgerschap',6,'Zuinig op de aarde','Je leert wat je zelf kunt doen om zuinig te zijn op de aarde.',[
+ T('Hoi! Vandaag gaat het over zuinig zijn op de aarde.','Zuinig op de aarde','Wat kun jij doen?'),
+ U('Alles wat we maken, kost grondstoffen en energie. Denk aan plastic, papier en stroom. Daar is niet oneindig veel van.','Niet oneindig veel','Grondstoffen en energie raken op.'),
+ S('Je kunt afval scheiden. Dan kan het opnieuw gebruikt worden.','Afval scheiden',['Papier bij het oud papier','Glas in de glasbak','Plastic bij het plastic afval']),
+ U('Opnieuw gebruiken heet recyclen. Van oud papier maken ze nieuw papier.','Recyclen','Van oud papier wordt nieuw papier.',{'type':'keten','stappen':['oud papier','fabriek','nieuw papier'],'kring':True}),
+ S('Nog beter is minder weggooien.','Minder weggooien',['Neem een eigen fles mee','Repareer iets als het kapot is','Koop alleen wat je nodig hebt']),
+ U('Energie besparen helpt ook. Doe het licht uit als je weggaat. Douche niet te lang.','Energie besparen','Licht uit en korter douchen.'),
+ V('Spullen kun je vaak langer gebruiken.',K('Weggooien','Een fiets met een lekke band weggooien.','fout'),K('Repareren','De band plakken en verder fietsen.','goed')),
+ U('Je hoeft het niet alleen te doen. Op school kun je samen afval scheiden. Ook de gemeente helpt, met bakken voor glas en papier.','Samen doen','Thuis, op school en in de buurt.'),
+ Q('Wat helpt het meest om minder afval te maken? Denk even na.','Wat helpt het meest om minder afval te maken?',['Alles in één bak gooien','Minder spullen weggooien','Meer plastic tasjes kopen'],'Minder spullen weggooien','Minder spullen weggooien. Wat je niet weggooit, wordt geen afval.'),
+ Z('',['Scheid je afval','Gooi minder weg en repareer','Bespaar energie']),
+])
+les('n4-gezond','natuur',4,'Gezond leven','Je leert wat je lichaam nodig heeft om gezond te blijven.',[
+ T('Hoi! Vandaag gaat het over gezond leven.','Gezond leven','Wat heeft je lijf nodig?'),
+ U('Je lichaam heeft drie dingen nodig. Goed eten, bewegen en slapen.','Drie dingen','Eten, bewegen en slapen.'),
+ S('Gezond eten geeft je energie. Eet veel groente en fruit. Drink vooral water. En snoep maar een beetje.','Goed eten',['Eet groente en fruit','Drink vooral water','Snoep maar een beetje']),
+ U('Bewegen maakt je spieren en hart sterk. Speel buiten of fiets naar school.','Bewegen','Elke dag een uur bewegen.'),
+ U('Slapen is ook heel belangrijk. In je slaap rust je lichaam uit. Kinderen hebben ongeveer tien uur slaap nodig.','Slapen','Ongeveer tien uur per nacht.'),
+ Q('Je hebt lang stilgezeten. Wat is nu gezond om te doen? Denk even na.','Je zat lang stil. Wat is nu gezond?',['Buiten spelen','Nog langer tv kijken','Een zak chips eten'],'Buiten spelen','Buiten spelen. Bewegen maakt je sterk.'),
+ Z('',['Eet groente en fruit','Beweeg elke dag','Slaap genoeg']),
+])

@@ -330,6 +330,7 @@ class Scene(Streng):
     stem: str = Field(min_length=3, max_length=600, description='wat Aoede zegt; getallen en jaartallen voluit in woorden')
     kop: Optional[str] = Field(None, max_length=40)
     tekst: Optional[str] = Field(None, max_length=110)
+    credit: Optional[str] = Field(None, max_length=140, description='bij een foto van Wikimedia Commons e.d.: maker en licentie, klein op het beeld')
     punten: Optional[list[Annotated[str, Field(max_length=60)]]] = Field(None, max_length=4)
     links: Optional[Kant] = None
     rechts: Optional[Kant] = None
@@ -367,7 +368,8 @@ class Les(Streng):
     groep: int = Field(ge=1, le=17)
     titel: str = Field(max_length=40)
     leerdoel: Optional[str] = Field(None, max_length=200)
-    scenes: list[Scene] = Field(min_length=3, max_length=16)
+    soort: Literal['uitleg', 'kijk'] = Field('uitleg', description='kijk = kort kijkfilmpje (20-40 s) zonder quiz; de app stelt de vraag erna')
+    scenes: list[Scene] = Field(min_length=2, max_length=16)
 
     @model_validator(mode='after')
     def _geheel(self):
@@ -376,8 +378,14 @@ class Les(Streng):
             raise ValueError('scène-id\'s moeten 1, 2, 3 ... zijn, op volgorde')
         if self.scenes[0].layout != 'titel':
             raise ValueError('scène 1 moet layout "titel" hebben')
-        if sum(s.layout == 'quiz' for s in self.scenes) < 1:
-            raise ValueError('er moet minstens één quizscène zijn')
+        if self.soort == 'kijk':
+            if any(s.layout in ('quiz', 'samenvatting') for s in self.scenes):
+                raise ValueError('een kijkfilm heeft geen quiz of samenvatting: de app stelt de vraag erna')
+        else:
+            if len(self.scenes) < 3:
+                raise ValueError('een uitlegfilm heeft minstens 3 scènes')
+            if sum(s.layout == 'quiz' for s in self.scenes) < 1:
+                raise ValueError('er moet minstens één quizscène zijn')
         if any(s.layout == 'titel' for s in self.scenes[1:]):
             raise ValueError('alleen scène 1 is een titel')
         for s in self.scenes:

@@ -1,0 +1,155 @@
+{
+ "slug": "t5-toonloze-e",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "De toonloze e",
+ "leerdoel": "Je leert de toonloze e horen en schrijven.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag gaat het over de toonloze e.",
+   "kop": "De toonloze e",
+   "tekst": "Je hoort hem bijna niet.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zeg het woord lopen maar eens. De laatste klank klinkt zacht. Dat is de toonloze e.",
+   "kop": "Een zachte klank",
+   "tekst": "In lopen hoor je een zachte e.",
+   "component": {
+    "type": "woorden",
+    "zin": "wij lopen",
+    "markeer": [
+     {
+      "woord": "lopen",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Die klank schrijf je bijna altijd met een e. Ook al klinkt hij een beetje anders.",
+   "kop": "Schrijf een e",
+   "tekst": "lopen, gebak, de",
+   "component": {
+    "type": "woorden",
+    "zin": "de jongen eet gebak",
+    "markeer": [
+     {
+      "woord": "jongen",
+      "soort": "accent"
+     },
+     {
+      "woord": "gebak",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Je vindt hem op veel plekken in een woord.",
+   "kop": "Waar zit hij?",
+   "punten": [
+    "Aan het eind: lopen, fietsen",
+    "Vooraan: gebak, betalen",
+    "Kort woordje: de, je, me"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Klap het woord in stukjes: lo-pen. In het laatste stukje hoor je de zachte klank. Die klank is kort en zwak.",
+   "kop": "Klap het woord",
+   "tekst": "lo-pen, fiet-sen, be-ta-len",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Twijfel je? Zeg het woord dan heel langzaam en duidelijk. Dan hoor je vaak de e. Zo schrijf je hem goed.",
+   "kop": "Zeg het langzaam",
+   "tekst": "be-ta-len: je hoort een e.",
+   "component": {
+    "type": "woorden",
+    "zin": "wij betalen bij de kassa",
+    "markeer": [
+     {
+      "woord": "betalen",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Let op: in woorden op -lijk schrijf je ij. In woorden op -ig schrijf je i.",
+   "kop": "Twee uitzonderingen",
+   "tekst": "vrolijk en gezellig",
+   "component": {
+    "type": "woorden",
+    "zin": "een vrolijk lied",
+    "markeer": [
+     {
+      "woord": "vrolijk",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil.",
+   "links": {
+    "kop": "e",
+    "tekst": "lopen, gebak, de",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "-lijk en -ig",
+    "tekst": "vrolijk, gezellig",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welk woord is goed geschreven? Denk even na.",
+   "vraag": "Welk woord is goed geschreven?",
+   "opties": [
+    "gubeurt",
+    "gebeurt",
+    "gibeurt"
+   ],
+   "antwoord": "gebeurt",
+   "antwoord_stem": "Gebeurt, met een e. Dat is de toonloze e.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "De toonloze e klinkt zacht. Je schrijft hem bijna altijd met een e. Bij -lijk schrijf je ij, bij -ig een i.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "De toonloze e klinkt zacht",
+    "Je schrijft hem bijna altijd met een e",
+    "Bij -lijk schrijf je ij, bij -ig een i"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "slug": "v4-gordel",
+ "vak": "verkeer",
+ "groep": 4,
+ "titel": "Meerijden in de auto",
+ "leerdoel": "Je leert veilig meerijden in de auto.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je veilig meerijden in de auto.",
+   "kop": "Meerijden in de auto",
+   "tekst": "Altijd je gordel om.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Stap je in de auto? Doe dan meteen je gordel om. Ook bij een kort ritje.",
+   "kop": "De gordel om",
+   "tekst": "Altijd, ook bij een kort ritje.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ben je nog klein? Dan zit je op een zitverhoger. Dan zit de gordel goed.",
+   "kop": "Een stoeltje",
+   "tekst": "Klein? Op een stoeltje.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo zit de gordel goed.",
+   "kop": "Goed vast",
+   "punten": [
+    "Over je schouder, niet langs je nek",
+    "Laag over je heupen",
+    "Strak, niet los"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Achterin zit je het veiligst. Blijf rustig zitten tijdens de rit.",
+   "kop": "Achterin zitten",
+   "tekst": "Achterin is het veiligst.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Uitstappen doe je aan de goede kant.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Uitstappen aan de kant van de weg.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Uitstappen aan de kant van de stoep.",
+    "soort": "goed"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Jullie rijden maar heel even naar de winkel. Wat doe je? Denk even na.",
+   "vraag": "Een kort ritje. Wat doe je?",
+   "opties": [
+    "Ik doe hem niet om",
+    "Ik doe mijn gordel om",
+    "Ik doe hem half om"
+   ],
+   "antwoord": "Ik doe mijn gordel om",
+   "antwoord_stem": "Je doet je gordel om. Ook bij een kort ritje.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Doe altijd je gordel om. Klein? Dan zit je op een stoeltje. Stap uit aan de kant van de stoep.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Doe altijd je gordel om",
+    "Klein? Dan zit je op een stoeltje",
+    "Stap uit aan de kant van de stoep"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

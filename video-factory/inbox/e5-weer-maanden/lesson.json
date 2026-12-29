@@ -1,0 +1,147 @@
+{
+ "slug": "e5-weer-maanden",
+ "vak": "engels",
+ "groep": 5,
+ "titel": "Het weer en de maanden",
+ "leerdoel": "Je leert het weer en de maanden in het Engels.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het weer en de maanden in het Engels.",
+   "kop": "Weer en maanden",
+   "tekst": "Weather and months",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo zeg je het weer in het Engels.",
+   "kop": "Het weer",
+   "punten": [
+    "sunny: zonnig",
+    "rainy: regenachtig",
+    "windy: winderig"
+   ],
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Er zijn nog meer woorden voor het weer.",
+   "kop": "Nog meer weer",
+   "punten": [
+    "cloudy: bewolkt",
+    "snowy: het sneeuwt",
+    "cold en hot: koud en heet"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je zegt het weer met it is. Bijvoorbeeld: it is sunny. Dat betekent: het is zonnig.",
+   "kop": "It is ...",
+   "tekst": "It is sunny = het is zonnig.",
+   "component": {
+    "type": "woorden",
+    "zin": "It is sunny today.",
+    "markeer": [
+     {
+      "woord": "sunny",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een jaar heeft twaalf maanden. In het Engels lijken ze vaak op het Nederlands. January, February, March.",
+   "kop": "De maanden",
+   "tekst": "January, February, March ...",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In het Engels schrijf je een maand altijd met een hoofdletter. In het Nederlands niet.",
+   "kop": "Hoofdletter!",
+   "tekst": "Engels: May. Nederlands: mei.",
+   "component": {
+    "type": "woorden",
+    "zin": "My birthday is in May.",
+    "markeer": [
+     {
+      "woord": "May",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil.",
+   "links": {
+    "kop": "Engels",
+    "tekst": "in July",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Nederlands",
+    "tekst": "in juli",
+    "soort": "goed"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ze samen gebruiken. In January it is often cold. In juli is het vaak warm.",
+   "kop": "Samen gebruiken",
+   "tekst": "In January it is cold.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Sommige maanden lijken minder op het Nederlands.",
+   "kop": "Let op deze",
+   "punten": [
+    "May: mei",
+    "June: juni",
+    "August: augustus"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Het sneeuwt buiten. Wat zeg je in het Engels? Denk even na.",
+   "vraag": "Het sneeuwt. Wat zeg je?",
+   "opties": [
+    "It is sunny",
+    "It is windy",
+    "It is snowy"
+   ],
+   "antwoord": "It is snowy",
+   "antwoord_stem": "It is snowy. Snowy betekent dat het sneeuwt.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Het weer zeg je met it is. Engelse maanden krijgen een hoofdletter. Sunny is zonnig, rainy is regenachtig.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Het weer zeg je met it is",
+    "Engelse maanden krijgen een hoofdletter",
+    "Sunny is zonnig, rainy is regenachtig"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

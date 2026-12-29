@@ -1,0 +1,150 @@
+{
+ "slug": "g6-verhoudingen",
+ "vak": "rekenen",
+ "groep": 6,
+ "titel": "Verhoudingen",
+ "leerdoel": "Je leert rekenen met verhoudingen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over verhoudingen. Je ziet hoe twee dingen bij elkaar horen.",
+   "kop": "Verhoudingen",
+   "tekst": "Hoe horen getallen bij elkaar?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Voor limonade doe je één deel siroop en vier delen water. Dat is de verhouding.",
+   "kop": "Siroop en water",
+   "tekst": "1 deel siroop op 4 delen water.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wil je meer limonade? Dan doe je van allebei meer. De verhouding blijft gelijk.",
+   "kop": "Meer limonade",
+   "tekst": "Van allebei meer, in dezelfde verhouding.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de tabel. Bij twee bekers siroop horen acht bekers water.",
+   "kop": "In een tabel",
+   "tekst": "Keer 2: boven en onder.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "siroop",
+     "water"
+    ],
+    "kolommen": [
+     [
+      "1",
+      "4"
+     ],
+     [
+      "2",
+      "8"
+     ],
+     [
+      "3",
+      "12"
+     ]
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij drie bekers siroop horen twaalf bekers water. Je doet steeds keer hetzelfde getal.",
+   "kop": "Steeds keer hetzelfde",
+   "tekst": "3 siroop hoort bij 12 water.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Je doet niet plus, maar keer.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "1 en 4 wordt 2 en 5: plus 1.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "1 en 4 wordt 2 en 8: keer 2.",
+    "soort": "goed"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Andersom kan ook. Je hebt twintig bekers water. Twintig is vijf keer vier. Dus heb je vijf bekers siroop nodig.",
+   "kop": "Andersom rekenen",
+   "tekst": "20 water hoort bij 5 siroop.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo reken je met een verhouding.",
+   "kop": "Stappenplan",
+   "punten": [
+    "Schrijf de verhouding in een tabel",
+    "Zoek het keergetal",
+    "Doe boven en onder keer dat getal"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "In een klas zijn er 2 jongens op 3 meisjes. Er zijn 6 jongens. Hoeveel meisjes zijn er? Denk even na.",
+   "vraag": "2 jongens op 3 meisjes. Er zijn 6 jongens. Hoeveel meisjes?",
+   "opties": [
+    "7",
+    "9",
+    "6",
+    "12"
+   ],
+   "antwoord": "9",
+   "antwoord_stem": "Negen. Van twee naar zes is keer drie. Drie keer drie is negen.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "jongens",
+     "meisjes"
+    ],
+    "kolommen": [
+     [
+      "2",
+      "3"
+     ],
+     [
+      "6",
+      "?"
+     ]
+    ]
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een verhouding laat zien hoe getallen bij elkaar horen. Doe boven en onder keer hetzelfde getal. Plus werkt niet bij een verhouding.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een verhouding laat zien hoe getallen bij elkaar horen",
+    "Doe boven en onder keer hetzelfde getal",
+    "Plus werkt niet bij een verhouding"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

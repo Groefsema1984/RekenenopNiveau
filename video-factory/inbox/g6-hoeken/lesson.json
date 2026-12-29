@@ -1,0 +1,126 @@
+{
+ "slug": "g6-hoeken",
+ "vak": "rekenen",
+ "groep": 6,
+ "titel": "Hoeken: recht, scherp en stomp",
+ "leerdoel": "Je leert rechte, scherpe en stompe hoeken herkennen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je soorten hoeken.",
+   "kop": "Soorten hoeken",
+   "tekst": "Recht, scherp en stomp.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een hoek ontstaat waar twee lijnen elkaar raken. Een hoek van een blad papier is een rechte hoek.",
+   "kop": "De rechte hoek",
+   "tekst": "Zoals de hoek van een blad papier.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een rechte hoek is negentig graden. Je tekent hem vaak met een klein vierkantje.",
+   "kop": "Negentig graden",
+   "tekst": "Een rechte hoek is 90 graden.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een hoek kan kleiner of groter zijn dan een rechte hoek.",
+   "links": {
+    "kop": "Scherpe hoek",
+    "tekst": "Kleiner dan een rechte hoek.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Stompe hoek",
+    "tekst": "Groter dan een rechte hoek.",
+    "soort": "goed"
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo bepaal je wat voor hoek het is.",
+   "kop": "Stap voor stap",
+   "punten": [
+    "Leg de hoek van een blad papier erop",
+    "Past hij precies? Dan is hij recht",
+    "Kleiner is scherp, groter is stomp"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je ziet overal hoeken. Een geopende schaar maakt een scherpe hoek. Een opengeklapt boek kan een stompe hoek maken.",
+   "kop": "Hoeken om je heen",
+   "tekst": "Schaar, boek en deur.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ook de wijzers van een klok maken een hoek. Om drie uur staan ze precies in een rechte hoek.",
+   "kop": "Hoeken op de klok",
+   "tekst": "Om 3 uur: een rechte hoek.",
+   "component": {
+    "type": "klok",
+    "uur": 3,
+    "minuut": 0
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Om vijf uur staan de wijzers verder uit elkaar. Die hoek is groter dan een rechte hoek. Het is een stompe hoek.",
+   "kop": "Verder uit elkaar",
+   "tekst": "Om 5 uur: een stompe hoek.",
+   "component": {
+    "type": "klok",
+    "uur": 5,
+    "minuut": 0
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "De wijzers staan op één uur. Wat voor hoek maken ze? Denk even na.",
+   "vraag": "De klok staat op 1 uur. Welke hoek maken de wijzers?",
+   "opties": [
+    "Stomp",
+    "Scherp",
+    "Recht"
+   ],
+   "antwoord": "Scherp",
+   "antwoord_stem": "Scherp. De wijzers staan dicht bij elkaar. Die hoek is kleiner dan negentig graden.",
+   "component": {
+    "type": "klok",
+    "uur": 1,
+    "minuut": 0
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een rechte hoek is 90 graden. Een scherpe hoek is kleiner. Een stompe hoek is groter.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een rechte hoek is 90 graden",
+    "Een scherpe hoek is kleiner",
+    "Een stompe hoek is groter"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

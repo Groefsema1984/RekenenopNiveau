@@ -226,7 +226,8 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
     def frames(sec: float) -> int:
         return int(math.ceil(sec * FPS))
 
-    alle = [s.model_dump() for s in les.scenes] + [{'id': len(les.scenes) + 1, 'layout': 'outro', 'stem': SLOTZIN, 'kop': SLOTZIN}]
+    kijk = les.soort == 'kijk'
+    alle = [s.model_dump() for s in les.scenes] + ([] if kijk else [{'id': len(les.scenes) + 1, 'layout': 'outro', 'stem': SLOTZIN, 'kop': SLOTZIN}])
     for s in alle:
         if isinstance(s.get('component'), dict):  # lege velden weg: null is in TypeScript niet 'ontbreekt' (klok sprong naar 12:00)
             s['component'] = {k: v for k, v in s['component'].items() if v is not None}
@@ -288,7 +289,7 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
     ppad.write_text(json.dumps(props, ensure_ascii=False), 'utf-8')
 
     sec = start / FPS
-    band = (55, 90) if les.groep <= 4 else (80, 125)
+    band = (18, 45) if kijk else (55, 90) if les.groep <= 4 else (80, 125)
     if not band[0] <= sec <= band[1]:
         waarsch.append(f'lengte {sec:.0f} s valt buiten {band[0]}-{band[1]} s voor groep {les.groep}')
 
@@ -331,10 +332,14 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
     momenten.append(('1-titel', tit['start'] + tit['duur'] // 2))
     uitleg = next((s for s in scenes if s['layout'] in ('uitleg', 'stappen')), scenes[1])
     momenten.append(('2-uitleg', uitleg['start'] + uitleg['duur'] - 15))
-    quiz = next(s for s in scenes if s['layout'] == 'quiz')
-    momenten.append(('3-quizvraag', quiz['start'] + quiz['denkStart'] + quiz['denkFrames'] // 2))
-    momenten.append(('4-antwoord', quiz['start'] + quiz['antwoordStart'] + 25))
-    laatste = scenes[-2]
+    quiz = next((s for s in scenes if s['layout'] == 'quiz'), None)
+    if quiz:
+        momenten.append(('3-quizvraag', quiz['start'] + quiz['denkStart'] + quiz['denkFrames'] // 2))
+        momenten.append(('4-antwoord', quiz['start'] + quiz['antwoordStart'] + 25))
+    else:
+        for i, m in enumerate(scenes[2:-1][:2]):
+            momenten.append((f'{3 + i}-beeld', m['start'] + m['duur'] // 2))
+    laatste = scenes[-1] if kijk else scenes[-2]
     momenten.append(('5-slot', laatste['start'] + laatste['duur'] - 15))
     for naam, fr in momenten:
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{fr / FPS:.3f}', '-i', str(mp4), '-frames:v', '1', str(qa / f'{naam}.png')], check=True)

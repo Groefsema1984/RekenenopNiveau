@@ -1,0 +1,152 @@
+{
+ "slug": "g5-gewicht",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Gram en kilogram",
+ "leerdoel": "Je leert rekenen met gram en kilogram.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over gram en kilogram. Daarmee weeg je hoe zwaar iets is.",
+   "kop": "Gram en kilogram",
+   "tekst": "Hoe zwaar is het?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lichte dingen weeg je in gram. Een paperclip weegt ongeveer één gram.",
+   "kop": "Gram",
+   "tekst": "Een paperclip weegt ongeveer 1 gram.",
+   "component": {
+    "type": "getal",
+    "waarde": 1,
+    "na": "gram",
+    "label": "een paperclip"
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zware dingen weeg je in kilogram. Een pak suiker weegt één kilogram.",
+   "kop": "Kilogram",
+   "tekst": "Een pak suiker weegt 1 kilogram.",
+   "component": {
+    "type": "getal",
+    "waarde": 1,
+    "na": "kg",
+    "label": "een pak suiker"
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Eén kilogram is duizend gram. Kilo betekent duizend.",
+   "kop": "Duizend gram",
+   "tekst": "1 kilogram = 1000 gram",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar de tabel. Twee kilogram is tweeduizend gram. Drie kilogram is drieduizend gram.",
+   "kop": "In een tabel",
+   "tekst": "Steeds 1000 gram erbij.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "kilogram",
+     "gram"
+    ],
+    "kolommen": [
+     [
+      "1",
+      "1000"
+     ],
+     [
+      "2",
+      "2000"
+     ],
+     [
+      "3",
+      "3000"
+     ]
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een halve kilo is de helft van duizend gram. Dat is vijfhonderd gram.",
+   "kop": "Een halve kilo",
+   "tekst": "Een halve kilo = 500 gram",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Van kilogram naar gram doe je keer duizend. Van gram naar kilogram doe je gedeeld door duizend.",
+   "kop": "Omrekenen",
+   "punten": [
+    "Kilogram naar gram: × 1000",
+    "Gram naar kilogram: : 1000",
+    "Kilo betekent duizend"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let goed op het aantal nullen.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "1 kilogram = 100 gram",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "1 kilogram = 1000 gram",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een appel weegt ongeveer tweehonderd gram. Vijf appels wegen dan ongeveer één kilogram.",
+   "kop": "Vijf appels",
+   "tekst": "5 × 200 gram = 1000 gram",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een zak aardappels weegt vier kilogram. Hoeveel gram is dat? Denk even na.",
+   "vraag": "4 kilogram. Hoeveel gram is dat?",
+   "opties": [
+    "400 gram",
+    "40 gram",
+    "4000 gram"
+   ],
+   "antwoord": "4000 gram",
+   "antwoord_stem": "Vierduizend gram. Vier keer duizend is vierduizend.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Lichte dingen weeg je in gram. Eén kilogram is duizend gram. Een halve kilo is vijfhonderd gram.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Lichte dingen weeg je in gram",
+    "Eén kilogram is duizend gram",
+    "Een halve kilo is vijfhonderd gram"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "slug": "bs6-duurzaam",
+ "vak": "burgerschap",
+ "groep": 6,
+ "titel": "Zuinig op de aarde",
+ "leerdoel": "Je leert wat je zelf kunt doen om zuinig te zijn op de aarde.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag gaat het over zuinig zijn op de aarde.",
+   "kop": "Zuinig op de aarde",
+   "tekst": "Wat kun jij doen?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Alles wat we maken, kost grondstoffen en energie. Denk aan plastic, papier en stroom. Daar is niet oneindig veel van.",
+   "kop": "Niet oneindig veel",
+   "tekst": "Grondstoffen en energie raken op.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Je kunt afval scheiden. Dan kan het opnieuw gebruikt worden.",
+   "kop": "Afval scheiden",
+   "punten": [
+    "Papier bij het oud papier",
+    "Glas in de glasbak",
+    "Plastic bij het plastic afval"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Opnieuw gebruiken heet recyclen. Van oud papier maken ze nieuw papier.",
+   "kop": "Recyclen",
+   "tekst": "Van oud papier wordt nieuw papier.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "oud papier",
+     "fabriek",
+     "nieuw papier"
+    ],
+    "kring": true
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Nog beter is minder weggooien.",
+   "kop": "Minder weggooien",
+   "punten": [
+    "Neem een eigen fles mee",
+    "Repareer iets als het kapot is",
+    "Koop alleen wat je nodig hebt"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Energie besparen helpt ook. Doe het licht uit als je weggaat. Douche niet te lang.",
+   "kop": "Energie besparen",
+   "tekst": "Licht uit en korter douchen.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Spullen kun je vaak langer gebruiken.",
+   "links": {
+    "kop": "Weggooien",
+    "tekst": "Een fiets met een lekke band weggooien.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Repareren",
+    "tekst": "De band plakken en verder fietsen.",
+    "soort": "goed"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je hoeft het niet alleen te doen. Op school kun je samen afval scheiden. Ook de gemeente helpt, met bakken voor glas en papier.",
+   "kop": "Samen doen",
+   "tekst": "Thuis, op school en in de buurt.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Wat helpt het meest om minder afval te maken? Denk even na.",
+   "vraag": "Wat helpt het meest om minder afval te maken?",
+   "opties": [
+    "Alles in één bak gooien",
+    "Minder spullen weggooien",
+    "Meer plastic tasjes kopen"
+   ],
+   "antwoord": "Minder spullen weggooien",
+   "antwoord_stem": "Minder spullen weggooien. Wat je niet weggooit, wordt geen afval.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Scheid je afval. Gooi minder weg en repareer. Bespaar energie.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Scheid je afval",
+    "Gooi minder weg en repareer",
+    "Bespaar energie"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

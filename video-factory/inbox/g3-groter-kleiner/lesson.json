@@ -1,0 +1,101 @@
+{
+ "slug": "g3-groter-kleiner",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Groter en kleiner",
+ "leerdoel": "Je leert getallen tot 20 vergelijken.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag vergelijk je getallen.",
+   "kop": "Groter en kleiner",
+   "tekst": "Welk getal is meer?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar deze twee groepjes. Welke heeft er meer?",
+   "kop": "Meer of minder",
+   "tekst": "Tel de rondjes.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     6,
+     4
+    ],
+    "label": "Welke heeft er meer?"
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zes is meer dan vier. Zes is dus groter. Vier is kleiner.",
+   "kop": "Groter en kleiner",
+   "tekst": "6 is groter dan 4.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op de getallenlijn zie je het ook. Hoe verder naar rechts, hoe groter.",
+   "kop": "Naar rechts is groter",
+   "tekst": "12 is groter dan 9.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 20,
+    "stap": 1,
+    "markeer": [
+     9,
+     12
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Twee getallen kunnen ook gelijk zijn.",
+   "links": {
+    "kop": "Groter",
+    "tekst": "8 is groter dan 5.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Gelijk",
+    "tekst": "7 is evenveel als 7.",
+    "soort": "goed"
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welk getal is het grootst? Denk even na.",
+   "vraag": "Welk getal is het grootst?",
+   "opties": [
+    "19",
+    "15",
+    "11"
+   ],
+   "antwoord": "19",
+   "antwoord_stem": "Negentien. Dat staat het verst naar rechts.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Meer is groter, minder is kleiner. Naar rechts op de lijn is groter. Getallen kunnen ook gelijk zijn.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Meer is groter, minder is kleiner",
+    "Naar rechts op de lijn is groter",
+    "Getallen kunnen ook gelijk zijn"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  }
+ ]
+}

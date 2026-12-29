@@ -1,0 +1,79 @@
+{
+ "slug": "n4-gezond",
+ "vak": "natuur",
+ "groep": 4,
+ "titel": "Gezond leven",
+ "leerdoel": "Je leert wat je lichaam nodig heeft om gezond te blijven.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag gaat het over gezond leven.",
+   "kop": "Gezond leven",
+   "tekst": "Wat heeft je lijf nodig?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je lichaam heeft drie dingen nodig. Goed eten, bewegen en slapen.",
+   "kop": "Drie dingen",
+   "tekst": "Eten, bewegen en slapen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Gezond eten geeft je energie. Eet veel groente en fruit. Drink vooral water. En snoep maar een beetje.",
+   "kop": "Goed eten",
+   "punten": [
+    "Eet groente en fruit",
+    "Drink vooral water",
+    "Snoep maar een beetje"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bewegen maakt je spieren en hart sterk. Speel buiten of fiets naar school.",
+   "kop": "Bewegen",
+   "tekst": "Elke dag een uur bewegen.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Slapen is ook heel belangrijk. In je slaap rust je lichaam uit. Kinderen hebben ongeveer tien uur slaap nodig.",
+   "kop": "Slapen",
+   "tekst": "Ongeveer tien uur per nacht.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je hebt lang stilgezeten. Wat is nu gezond om te doen? Denk even na.",
+   "vraag": "Je zat lang stil. Wat is nu gezond?",
+   "opties": [
+    "Buiten spelen",
+    "Nog langer tv kijken",
+    "Een zak chips eten"
+   ],
+   "antwoord": "Buiten spelen",
+   "antwoord_stem": "Buiten spelen. Bewegen maakt je sterk.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Eet groente en fruit. Beweeg elke dag. Slaap genoeg.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Eet groente en fruit",
+    "Beweeg elke dag",
+    "Slaap genoeg"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  }
+ ]
+}

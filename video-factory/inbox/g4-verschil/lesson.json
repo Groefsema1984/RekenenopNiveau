@@ -1,0 +1,119 @@
+{
+ "slug": "g4-verschil",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Het verschil uitrekenen",
+ "leerdoel": "Je leert het verschil tussen twee getallen uitrekenen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag reken je het verschil uit.",
+   "kop": "Het verschil",
+   "tekst": "Hoeveel meer is het?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lisa heeft twaalf knikkers. Tim heeft er acht.",
+   "kop": "Twaalf en acht",
+   "tekst": "Wie heeft er meer?",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het verschil is hoeveel meer Lisa heeft. Dat reken je uit.",
+   "kop": "Wat is het verschil?",
+   "tekst": "Hoeveel meer heeft Lisa?",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Spring op de lijn van acht naar twaalf. Dat zijn vier stappen.",
+   "kop": "Springen op de lijn",
+   "tekst": "Van 8 naar 12 is 4.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 20,
+    "stap": 1,
+    "sprong": [
+     8,
+     12
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook min doen. Twaalf min acht is vier.",
+   "kop": "Met een minsom",
+   "tekst": "12 − 8 = 4",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Het verschil is altijd tussen de twee getallen.",
+   "links": {
+    "kop": "Optellen",
+    "tekst": "12 + 8 = 20. Dat is samen.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Verschil",
+    "tekst": "12 − 8 = 4. Dat is het verschil.",
+    "soort": "goed"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nog een keer. Van vijftien naar twintig is vijf.",
+   "kop": "Nog een voorbeeld",
+   "tekst": "Het verschil tussen 15 en 20 is 5.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 10,
+    "tot": 20,
+    "stap": 1,
+    "sprong": [
+     15,
+     20
+    ]
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Sem is zeven jaar. Zijn zus is tien. Wat is het verschil? Denk even na.",
+   "vraag": "Sem is 7, zijn zus is 10. Wat is het verschil?",
+   "opties": [
+    "17",
+    "3",
+    "4"
+   ],
+   "antwoord": "3",
+   "antwoord_stem": "Drie. Van zeven naar tien zijn drie stappen.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Het verschil is hoeveel meer iets is. Spring van het kleine naar het grote getal. Of reken groot min klein.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Het verschil is hoeveel meer iets is",
+    "Spring van het kleine naar het grote getal",
+    "Of reken groot min klein"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}

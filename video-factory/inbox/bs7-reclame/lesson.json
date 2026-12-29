@@ -1,0 +1,115 @@
+{
+ "slug": "bs7-reclame",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "Reclame herkennen",
+ "leerdoel": "Je leert reclame herkennen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je reclame herkennen. Reclame zie je bijna overal.",
+   "kop": "Reclame herkennen",
+   "tekst": "Wat wil de maker?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Reclame wil dat je iets koopt of doet. De maker wil je overhalen.",
+   "kop": "Wat is reclame?",
+   "tekst": "Reclame wil dat je iets koopt of doet.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je ziet reclame op tv, op straat en in apps. Ook bij filmpjes van influencers.",
+   "kop": "Waar zie je het?",
+   "tekst": "Op tv, op straat, in apps en online.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Reclame gebruikt slimme trucs om je over te halen.",
+   "kop": "Trucs van reclame",
+   "punten": [
+    "Blije mensen en mooie kleuren",
+    "Een bekend persoon die het gebruikt",
+    "Woorden als nu, gratis of het beste"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Online staat er soms een klein woord bij, zoals advertentie of gesponsord. Dan is het reclame.",
+   "kop": "Let op het woordje",
+   "tekst": "Advertentie of gesponsord betekent reclame.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een influencer krijgt soms geld of spullen om iets te laten zien. Dan moet erbij staan dat het reclame is.",
+   "kop": "Influencers",
+   "tekst": "Betaald? Dan moet het erbij staan.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Reclame laat vooral de goede kant zien.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Wat in de reclame staat, is altijd de hele waarheid.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Reclame laat vooral zien wat de maker wil.",
+    "soort": "goed"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Twijfel je? Stel dan deze vragen.",
+   "kop": "Drie vragen",
+   "punten": [
+    "Wie heeft dit gemaakt?",
+    "Wil iemand dat ik iets koop?",
+    "Wat laten ze niet zien?"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een vlogger zegt: deze schoenen zijn super! Er staat gesponsord bij. Wat betekent dat? Denk even na.",
+   "vraag": "Er staat gesponsord bij een filmpje. Wat betekent dat?",
+   "opties": [
+    "De vlogger kocht de schoenen zelf",
+    "Het is reclame",
+    "Iedereen vindt de schoenen goed"
+   ],
+   "antwoord": "Het is reclame",
+   "antwoord_stem": "Het is reclame. De vlogger krijgt er iets voor.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Reclame wil dat je iets koopt of doet. Let op woorden als advertentie of gesponsord. Reclame laat vooral de goede kant zien.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Reclame wil dat je iets koopt of doet",
+    "Let op woorden als advertentie of gesponsord",
+    "Reclame laat vooral de goede kant zien"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

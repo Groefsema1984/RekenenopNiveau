@@ -1,0 +1,82 @@
+{
+ "slug": "n3-zintuigen",
+ "vak": "natuur",
+ "groep": 3,
+ "titel": "Je vijf zintuigen",
+ "leerdoel": "Je leert je vijf zintuigen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over je zintuigen.",
+   "kop": "Je vijf zintuigen",
+   "tekst": "Zo ontdek je de wereld.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Met je zintuigen ontdek je de wereld. Je hebt er vijf.",
+   "kop": "Vijf zintuigen",
+   "tekst": "Zien, horen, ruiken, proeven, voelen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Elk zintuig heeft een eigen plek.",
+   "kop": "Welk deel?",
+   "punten": [
+    "Zien met je ogen",
+    "Horen met je oren",
+    "Ruiken met je neus"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Er zijn er nog twee.",
+   "kop": "En nog twee",
+   "punten": [
+    "Proeven met je tong",
+    "Voelen met je huid"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vaak werken ze samen. Je ruikt en proeft je eten tegelijk.",
+   "kop": "Samen sterk",
+   "tekst": "Je ruikt en proeft tegelijk.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je hoort een vogel fluiten. Welk deel gebruik je? Denk even na.",
+   "vraag": "Je hoort een vogel. Welk deel gebruik je?",
+   "opties": [
+    "Je neus",
+    "Je oren",
+    "Je tong"
+   ],
+   "antwoord": "Je oren",
+   "antwoord_stem": "Je oren. Met je oren hoor je.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Je hebt vijf zintuigen. Zien, horen en ruiken. Proeven en voelen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Je hebt vijf zintuigen",
+    "Zien, horen en ruiken",
+    "Proeven en voelen"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  }
+ ]
+}

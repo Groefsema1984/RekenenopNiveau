@@ -1,0 +1,108 @@
+{
+ "slug": "g3-lengte",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Langer en korter",
+ "leerdoel": "Je leert lengtes vergelijken.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag vergelijk je lengtes.",
+   "kop": "Langer en korter",
+   "tekst": "Wat is het langst?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Hier zijn twee potloden. Eén is lang. Eén is kort.",
+   "kop": "Twee potloden",
+   "tekst": "Het rode potlood is langer.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Leg ze naast elkaar. Begin ze op dezelfde plek.",
+   "kop": "Naast elkaar leggen",
+   "tekst": "Begin bij hetzelfde streepje.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk waar ze stoppen. Het rode potlood steekt verder uit. Dat is langer.",
+   "kop": "Wie steekt uit?",
+   "tekst": "Verder uitsteken is langer.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Begin altijd op dezelfde plek.",
+   "links": {
+    "kop": "Scheef begonnen",
+    "tekst": "Dan kun je het niet zien.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Recht begonnen",
+    "tekst": "Nu zie je wat langer is.",
+    "soort": "goed"
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook meten met blokjes. Tel de blokjes ernaast.",
+   "kop": "Meten met blokjes",
+   "tekst": "Het potlood is zes blokjes lang.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 10,
+    "stap": 1,
+    "markeer": [
+     6
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een gum is drie blokjes lang. Zes is meer dan drie. Het potlood is langer.",
+   "kop": "Vergelijk de blokjes",
+   "tekst": "6 blokjes is langer dan 3.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een lint is acht blokjes. Een touw is vijf blokjes. Wat is korter? Denk even na.",
+   "vraag": "Lint 8 blokjes, touw 5 blokjes. Wat is korter?",
+   "opties": [
+    "Het lint",
+    "Het touw",
+    "Ze zijn even lang"
+   ],
+   "antwoord": "Het touw",
+   "antwoord_stem": "Het touw. Vijf blokjes is minder dan acht.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Leg dingen naast elkaar. Begin op dezelfde plek. Meer blokjes is langer.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Leg dingen naast elkaar",
+    "Begin op dezelfde plek",
+    "Meer blokjes is langer"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}

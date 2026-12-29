@@ -1,0 +1,135 @@
+{
+ "slug": "t5-figuurlijk",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "Figuurlijke taal",
+ "leerdoel": "Je leert wat een uitdrukking echt betekent.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over uitdrukkingen.",
+   "kop": "Figuurlijke taal",
+   "tekst": "Het betekent iets anders.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Iemand zegt: ik heb twee linkerhanden. Heeft die persoon echt twee linkerhanden? Nee!",
+   "kop": "Niet echt zo bedoeld",
+   "tekst": "Twee linkerhanden hebben.",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik heb twee linkerhanden.",
+    "markeer": [
+     {
+      "woord": "linkerhanden",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het betekent: ik ben niet handig. Zo een zin heet een uitdrukking. Je bedoelt iets anders dan je zegt.",
+   "kop": "Een uitdrukking",
+   "tekst": "Je bedoelt iets anders dan je zegt.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Dat heet figuurlijk. Bedoel je het precies zo? Dan heet het letterlijk.",
+   "links": {
+    "kop": "Letterlijk",
+    "tekst": "Het regent hard.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Figuurlijk",
+    "tekst": "Het regent pijpenstelen.",
+    "soort": "goed"
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo kom je achter de betekenis.",
+   "kop": "Stap voor stap",
+   "punten": [
+    "Kan het echt? Nee? Dan is het figuurlijk",
+    "Kijk naar de rest van het verhaal",
+    "Bedenk wat de persoon wil zeggen"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lees dit verhaal. Sam heeft de hele dag gerend. Hij zegt: ik ben kapot. Is Sam echt stuk? Nee, hij is heel moe.",
+   "kop": "In een verhaal",
+   "tekst": "Ik ben kapot = ik ben heel moe.",
+   "component": {
+    "type": "woorden",
+    "zin": "Sam zegt: ik ben kapot.",
+    "markeer": [
+     {
+      "woord": "kapot",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In strips en boeken staan veel uitdrukkingen. Ook in het nieuws hoor je ze vaak. Als je ze begrijpt, snap je het verhaal beter.",
+   "kop": "Overal uitdrukkingen",
+   "tekst": "In boeken, strips en het nieuws.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Nog een paar uitdrukkingen.",
+   "kop": "Meer uitdrukkingen",
+   "punten": [
+    "Iets uit je duim zuigen: iets verzinnen",
+    "Een appeltje te schillen hebben: iets uitpraten",
+    "Op je tenen lopen: heel erg je best doen"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Iemand zegt: hij valt met de deur in huis. Wat betekent dat? Denk even na.",
+   "vraag": "Hij valt met de deur in huis. Wat betekent dat?",
+   "opties": [
+    "Hij struikelt bij de deur",
+    "Hij zegt meteen wat hij wil",
+    "Hij doet de deur dicht"
+   ],
+   "antwoord": "Hij zegt meteen wat hij wil",
+   "antwoord_stem": "Hij zegt meteen wat hij wil. Hij valt niet echt.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Figuurlijk: je bedoelt iets anders. Letterlijk: je bedoelt het precies zo. Het verhaal helpt je bij de betekenis.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Figuurlijk: je bedoelt iets anders",
+    "Letterlijk: je bedoelt het precies zo",
+    "Het verhaal helpt je bij de betekenis"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

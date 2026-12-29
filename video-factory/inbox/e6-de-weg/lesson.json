@@ -1,0 +1,153 @@
+{
+ "slug": "e6-de-weg",
+ "vak": "engels",
+ "groep": 6,
+ "titel": "De weg vragen",
+ "leerdoel": "Je leert in het Engels de weg vragen en uitleggen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag vraag je de weg in het Engels.",
+   "kop": "De weg vragen",
+   "tekst": "In het Engels.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je bent op vakantie. Je zoekt het station. Je vraagt het netjes: Excuse me, where is the station?",
+   "kop": "Netjes vragen",
+   "tekst": "Excuse me, where is the station?",
+   "component": {
+    "type": "woorden",
+    "zin": "Excuse me, where is the station?",
+    "markeer": [
+     {
+      "woord": "Excuse",
+      "soort": "accent"
+     },
+     {
+      "woord": "where",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "De ander legt de weg uit. Deze woorden hoor je vaak.",
+   "kop": "Belangrijke woorden",
+   "punten": [
+    "Turn left: ga naar links",
+    "Turn right: ga naar rechts",
+    "Go straight on: ga rechtdoor"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Soms hoor je ook waar het precies is.",
+   "kop": "Waar is het?",
+   "punten": [
+    "It is next to the bank: naast de bank",
+    "It is opposite the park: tegenover het park",
+    "It is on the corner: op de hoek"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Snap je het niet? Vraag het dan nog een keer. Zeg: Sorry, can you say that again?",
+   "kop": "Nog een keer",
+   "tekst": "Sorry, can you say that again?",
+   "component": {
+    "type": "woorden",
+    "zin": "Sorry, can you say that again?",
+    "markeer": [
+     {
+      "woord": "again",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Luister naar dit gesprek. Excuse me, where is the park? Go straight on and turn left. Thank you!",
+   "kop": "Een kort gesprek",
+   "tekst": "Rechtdoor en dan naar links.",
+   "component": {
+    "type": "woorden",
+    "zin": "Go straight on and turn left.",
+    "markeer": [
+     {
+      "woord": "straight",
+      "soort": "accent"
+     },
+     {
+      "woord": "left",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let op het verschil tussen left en right.",
+   "links": {
+    "kop": "left",
+    "tekst": "links",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "right",
+    "tekst": "rechts",
+    "soort": "neutraal"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vergeet niet te bedanken. Zeg: Thank you!",
+   "kop": "Bedanken",
+   "tekst": "Thank you!",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Iemand zegt: turn right. Wat doe je? Denk even na.",
+   "vraag": "Turn right. Wat doe je?",
+   "opties": [
+    "Naar links gaan",
+    "Rechtdoor gaan",
+    "Naar rechts gaan"
+   ],
+   "antwoord": "Naar rechts gaan",
+   "antwoord_stem": "Naar rechts gaan. Right is rechts.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Vraag: Excuse me, where is ...? Left is links, right is rechts. Go straight on is rechtdoor.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Vraag: Excuse me, where is ...?",
+    "Left is links, right is rechts",
+    "Go straight on is rechtdoor"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}
