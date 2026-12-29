@@ -23,15 +23,15 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Ben je nog klein? Dan zit je op een zitverhoger. Dan zit de gordel goed.",
-   "kop": "Een stoeltje",
-   "tekst": "Klein? Op een stoeltje.",
+   "stem": "Ben je kleiner dan één meter vijfendertig? Dan zit je in een autostoeltje. Of op een zitverhoger. Dan zit de gordel goed.",
+   "kop": "Stoeltje of zitverhoger",
+   "tekst": "Kleiner dan 1,35 m? Autostoeltje of zitverhoger.",
    "id": 3,
    "sfeer": "licht"
   },
   {
    "layout": "stappen",
-   "stem": "Zo zit de gordel goed.",
+   "stem": "Zo zit de gordel goed. Over je schouder, niet langs je nek. Laag over je heupen. Strak, niet los.",
    "kop": "Goed vast",
    "punten": [
     "Over je schouder, niet langs je nek",
@@ -70,8 +70,8 @@
    "stem": "Jullie rijden maar heel even naar de winkel. Wat doe je? Denk even na.",
    "vraag": "Een kort ritje. Wat doe je?",
    "opties": [
-    "Ik doe hem niet om",
     "Ik doe mijn gordel om",
+    "Ik doe hem niet om",
     "Ik doe hem half om"
    ],
    "antwoord": "Ik doe mijn gordel om",
@@ -81,11 +81,11 @@
   },
   {
    "layout": "samenvatting",
-   "stem": "Doe altijd je gordel om. Klein? Dan zit je op een stoeltje. Stap uit aan de kant van de stoep.",
+   "stem": "Doe altijd je gordel om. Klein? Gebruik een autostoeltje of zitverhoger. Stap uit aan de kant van de stoep.",
    "kop": "Dit weet je nu",
    "punten": [
     "Doe altijd je gordel om",
-    "Klein? Dan zit je op een stoeltje",
+    "Klein? Gebruik een autostoeltje of zitverhoger",
     "Stap uit aan de kant van de stoep"
    ],
    "id": 8,

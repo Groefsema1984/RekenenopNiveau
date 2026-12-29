@@ -1,0 +1,224 @@
+{
+ "slug": "g5-recept",
+ "vak": "rekenen",
+ "groep": 5,
+ "titel": "Een recept omrekenen",
+ "leerdoel": "Je leert een recept omrekenen voor meer personen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag reken je een recept om. Zo kook je voor meer mensen.",
+   "kop": "Een recept omrekenen",
+   "tekst": "Voor meer personen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een recept voor pannenkoeken is voor twee personen. Je hebt dan honderd gram meel nodig.",
+   "kop": "Het recept",
+   "tekst": "Voor 2 personen: 100 gram meel.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Maar je eet met vier personen. Dan heb je meer meel nodig. Hoeveel?",
+   "kop": "Meer mensen",
+   "tekst": "Voor 4 personen: ? gram meel.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zet het in een tabel. Boven staan de personen. Onder staat het meel.",
+   "kop": "In een tabel",
+   "tekst": "Boven personen, onder meel.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "pers.",
+     "meel"
+    ],
+    "kolommen": [
+     [
+      "2",
+      "100"
+     ],
+     [
+      "4",
+      "?"
+     ]
+    ],
+    "pijlen": [
+     "× 2"
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Van twee naar vier personen is keer twee. Dus doe je het meel ook keer twee. Dat is tweehonderd gram.",
+   "kop": "Keer hetzelfde getal",
+   "tekst": "4 personen: 200 gram meel.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "pers.",
+     "meel"
+    ],
+    "kolommen": [
+     [
+      "2",
+      "100"
+     ],
+     [
+      "4",
+      "200"
+     ]
+    ],
+    "pijlen": [
+     "× 2"
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij zes personen is het keer drie. Honderd keer drie is driehonderd gram meel.",
+   "kop": "Zes personen",
+   "tekst": "6 personen: 300 gram meel.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "pers.",
+     "meel"
+    ],
+    "kolommen": [
+     [
+      "2",
+      "100"
+     ],
+     [
+      "6",
+      "300"
+     ]
+    ],
+    "pijlen": [
+     "× 3"
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo reken je een recept om.",
+   "kop": "Stappenplan",
+   "punten": [
+    "Zet het recept in een tabel",
+    "Zoek het keergetal bij de personen",
+    "Doe alles in het recept keer dat getal"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let op: doe niet zomaar iets erbij.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "2 personen meer, dus 2 gram meel erbij.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Twee keer zoveel personen, dus twee keer zoveel meel.",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook kleiner rekenen. Kook je voor één persoon? Dan deel je alles door twee.",
+   "kop": "Voor één persoon",
+   "tekst": "1 persoon: 50 gram meel.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vergeet de andere dingen niet. Staat er twee eieren in het recept? Bij vier personen worden het vier eieren.",
+   "kop": "Alles omrekenen",
+   "tekst": "Ook de eieren en de melk.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een recept is voor 2 personen. Je hebt 3 appels nodig. Hoeveel appels voor 8 personen? Denk even na.",
+   "vraag": "2 personen: 3 appels. Hoeveel voor 8 personen?",
+   "opties": [
+    "12",
+    "11",
+    "9"
+   ],
+   "antwoord": "12",
+   "antwoord_stem": "Twaalf. Van twee naar acht is keer vier. Drie keer vier is twaalf.",
+   "component": {
+    "type": "tabel",
+    "kop": [
+     "pers.",
+     "appels"
+    ],
+    "kolommen": [
+     [
+      "2",
+      "3"
+     ],
+     [
+      "8",
+      "?"
+     ]
+    ]
+   },
+   "onthul": {
+    "type": "tabel",
+    "kop": [
+     "pers.",
+     "appels"
+    ],
+    "kolommen": [
+     [
+      "2",
+      "3"
+     ],
+     [
+      "8",
+      "12"
+     ]
+    ],
+    "pijlen": [
+     "× 4"
+    ]
+   },
+   "id": 11,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Zet het recept in een tabel. Zoek het keergetal. Doe alles keer hetzelfde getal.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Zet het recept in een tabel",
+    "Zoek het keergetal",
+    "Doe alles keer hetzelfde getal"
+   ],
+   "id": 12,
+   "sfeer": "licht"
+  }
+ ]
+}

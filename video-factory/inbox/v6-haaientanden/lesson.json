@@ -54,9 +54,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "De andere weg is dan een voorrangsweg. Daar staat een bord met een gele ruit. Wie daar rijdt, mag eerst.",
-   "kop": "De voorrangsweg",
-   "tekst": "Gele ruit: jij hebt voorrang.",
+   "stem": "Het verkeer op de andere weg gaat voor. Soms staat daar een bord met een gele ruit. Dat is een voorrangsweg.",
+   "kop": "De andere weg gaat voor",
+   "tekst": "Gele ruit: dat is een voorrangsweg.",
    "id": 5,
    "sfeer": "licht"
   },
@@ -78,7 +78,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Zo steek je veilig over bij haaientanden.",
+   "stem": "Zo steek je veilig over bij haaientanden. Rem af en stop als het nodig is. Kijk links en rechts. Ga pas als de weg vrij is.",
    "kop": "Stap voor stap",
    "punten": [
     "Rem af en stop als het nodig is",
@@ -102,8 +102,8 @@
    "vraag": "Jij hebt haaientanden. Fietser van links. Wie eerst?",
    "opties": [
     "Jij",
-    "De fietser van links",
-    "Wie het snelst is"
+    "Wie het snelst is",
+    "De fietser van links"
    ],
    "antwoord": "De fietser van links",
    "antwoord_stem": "De fietser van links. Bij haaientanden laat jij iedereen op de andere weg voor.",

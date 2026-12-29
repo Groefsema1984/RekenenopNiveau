@@ -1,0 +1,139 @@
+{
+ "slug": "t5-verdubbelen",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "Medeklinker verdubbelen",
+ "leerdoel": "Je leert wanneer je twee dezelfde medeklinkers schrijft.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wanneer je twee dezelfde medeklinkers schrijft.",
+   "kop": "Medeklinker verdubbelen",
+   "tekst": "Zoals in bakker.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zeg het woord bakker. Je hoort een korte a. Toch schrijf je twee k's.",
+   "kop": "Twee k's",
+   "tekst": "bakker",
+   "component": {
+    "type": "woorden",
+    "zin": "De bakker bakt brood.",
+    "markeer": [
+     {
+      "woord": "bakker",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Hak het woord in klankgroepen: bak-ker. Het eerste stukje eindigt op een korte klank.",
+   "kop": "Klankgroepen",
+   "tekst": "bak-ker",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Na een korte klank wil de klank niet open eindigen. Daarom schrijf je de medeklinker twee keer.",
+   "kop": "Korte klank",
+   "tekst": "Korte klank: twee medeklinkers.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo werkt het.",
+   "kop": "Stap voor stap",
+   "punten": [
+    "Hak het woord in klankgroepen",
+    "Hoor je een korte klank aan het eind?",
+    "Schrijf dan de medeklinker dubbel"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar zak. Meer dan één zak? Dat worden zakken. Bij zak-ken hoor je een korte a.",
+   "kop": "Eén zak, twee zakken",
+   "tekst": "zak en zakken",
+   "component": {
+    "type": "woorden",
+    "zin": "Ik heb twee zakken snoep.",
+    "markeer": [
+     {
+      "woord": "zakken",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let op het verschil tussen een korte en een lange klank.",
+   "links": {
+    "kop": "Kort",
+    "tekst": "bom, bommen: twee m's",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Lang",
+    "tekst": "boom, bomen: één m",
+    "soort": "goed"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zeg bomen langzaam: bo-men. Het eerste stukje eindigt op een lange o. Dan schrijf je maar één m.",
+   "kop": "Lange klank",
+   "tekst": "bo-men: één m.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Twijfel je? Zeg het woord dan heel langzaam. Luister goed naar het eerste stukje.",
+   "kop": "Twijfel je?",
+   "tekst": "Zeg het woord langzaam.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Eén kip, twee ...? Hoe schrijf je het? Denk even na.",
+   "vraag": "Eén kip, twee ...?",
+   "opties": [
+    "kippen",
+    "kipen",
+    "kiepen"
+   ],
+   "antwoord": "kippen",
+   "antwoord_stem": "Kippen. Kip-pen: je hoort een korte i. Dus schrijf je twee p's.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Hak het woord in klankgroepen. Korte klank aan het eind? Schrijf de medeklinker dubbel. Lange klank? Dan schrijf je er één.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Hak het woord in klankgroepen",
+    "Korte klank aan het eind? Schrijf de medeklinker dubbel",
+    "Lange klank? Dan schrijf je er één"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

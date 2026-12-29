@@ -1,0 +1,130 @@
+{
+ "slug": "t6-woordrelaties",
+ "vak": "taal",
+ "groep": 6,
+ "titel": "Woorden die bij elkaar horen",
+ "leerdoel": "Je leert hoe woorden bij elkaar horen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe woorden bij elkaar horen.",
+   "kop": "Woorden die bij elkaar horen",
+   "tekst": "Hetzelfde, het tegendeel of een groep.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Sommige woorden betekenen bijna hetzelfde. Blij en vrolijk zijn zulke woorden. Dat heet een synoniem.",
+   "kop": "Een synoniem",
+   "tekst": "blij en vrolijk",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Nog een paar synoniemen.",
+   "kop": "Bijna hetzelfde",
+   "punten": [
+    "groot en enorm",
+    "snel en vlug",
+    "mooi en prachtig"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Andere woorden betekenen juist het omgekeerde. Warm en koud zijn zulke woorden. Dat heet een tegenstelling.",
+   "kop": "Een tegenstelling",
+   "tekst": "warm en koud",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Nog een paar tegenstellingen.",
+   "kop": "Het omgekeerde",
+   "punten": [
+    "licht en donker",
+    "open en dicht",
+    "vroeg en laat"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms hoort een woord bij een groep. Appel, peer en banaan zijn allemaal fruit. Fruit is het overkoepelende woord.",
+   "kop": "Een overkoepelend woord",
+   "tekst": "appel, peer, banaan: fruit",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het overkoepelende woord is als een paraplu. Alle andere woorden passen eronder.",
+   "kop": "Als een paraplu",
+   "tekst": "Fruit: appel, peer en banaan.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "fruit",
+     "appel, peer, banaan"
+    ]
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let goed op het verschil.",
+   "links": {
+    "kop": "Synoniem",
+    "tekst": "snel en vlug: bijna hetzelfde",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Tegenstelling",
+    "tekst": "snel en langzaam: het omgekeerde",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Met synoniemen maak je je tekst mooier. Dan schrijf je niet steeds hetzelfde woord.",
+   "kop": "Waarom handig?",
+   "tekst": "Afwisselen maakt je tekst mooier.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welk woord past als overkoepelend woord bij hamer, zaag en schroevendraaier? Denk even na.",
+   "vraag": "Hamer, zaag, schroevendraaier. Welk overkoepelend woord past?",
+   "opties": [
+    "gereedschap",
+    "keuken",
+    "speelgoed"
+   ],
+   "antwoord": "gereedschap",
+   "antwoord_stem": "Gereedschap. Hamer, zaag en schroevendraaier zijn allemaal gereedschap.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Synoniem: bijna hetzelfde. Tegenstelling: het omgekeerde. Overkoepelend woord: de groep.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Synoniem: bijna hetzelfde",
+    "Tegenstelling: het omgekeerde",
+    "Overkoepelend woord: de groep"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

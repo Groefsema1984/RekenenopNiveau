@@ -81,23 +81,23 @@ les('e5-weer-maanden','engels',5,'Het weer en de maanden','Je leert het weer en 
 les('v4-gordel','verkeer',4,'Meerijden in de auto','Je leert veilig meerijden in de auto.',[
  T('Hoi! Vandaag leer je veilig meerijden in de auto.','Meerijden in de auto','Altijd je gordel om.'),
  U('Stap je in de auto? Doe dan meteen je gordel om. Ook bij een kort ritje.','De gordel om','Altijd, ook bij een kort ritje.'),
- U('Ben je nog klein? Dan zit je op een zitverhoger. Dan zit de gordel goed.','Een stoeltje','Klein? Op een stoeltje.'),
- S('Zo zit de gordel goed.','Goed vast',['Over je schouder, niet langs je nek','Laag over je heupen','Strak, niet los']),
+ U('Ben je kleiner dan één meter vijfendertig? Dan zit je in een autostoeltje. Of op een zitverhoger. Dan zit de gordel goed.','Stoeltje of zitverhoger','Kleiner dan 1,35 m? Autostoeltje of zitverhoger.'),
+ S('Zo zit de gordel goed. Over je schouder, niet langs je nek. Laag over je heupen. Strak, niet los.','Goed vast',['Over je schouder, niet langs je nek','Laag over je heupen','Strak, niet los']),
  U('Achterin zit je het veiligst. Blijf rustig zitten tijdens de rit.','Achterin zitten','Achterin is het veiligst.'),
  V('Uitstappen doe je aan de goede kant.',K('Fout','Uitstappen aan de kant van de weg.','fout'),K('Goed','Uitstappen aan de kant van de stoep.','goed')),
- Q('Jullie rijden maar heel even naar de winkel. Wat doe je? Denk even na.','Een kort ritje. Wat doe je?',['Ik doe hem niet om','Ik doe mijn gordel om','Ik doe hem half om'],'Ik doe mijn gordel om','Je doet je gordel om. Ook bij een kort ritje.'),
- Z('',['Doe altijd je gordel om','Klein? Dan zit je op een stoeltje','Stap uit aan de kant van de stoep']),
+ Q('Jullie rijden maar heel even naar de winkel. Wat doe je? Denk even na.','Een kort ritje. Wat doe je?',['Ik doe mijn gordel om','Ik doe hem niet om','Ik doe hem half om'],'Ik doe mijn gordel om','Je doet je gordel om. Ook bij een kort ritje.'),
+ Z('',['Doe altijd je gordel om','Klein? Gebruik een autostoeltje of zitverhoger','Stap uit aan de kant van de stoep']),
 ])
 les('v6-haaientanden','verkeer',6,'Haaientanden en voorrangsweg','Je leert wat haaientanden en het voorrangsbord betekenen.',[
  T('Hoi! Vandaag leer je wat haaientanden betekenen. En wat een voorrangsweg is.','Haaientanden','Wie gaat er voor?'),
  U('Haaientanden zijn witte driehoekjes op de weg. De punten wijzen naar jou toe.','Witte driehoekjes','De punten wijzen naar jou.'),
  U('Zie je haaientanden voor je? Dan moet jij voorrang verlenen. Je laat het verkeer op de andere weg eerst gaan. Dat geldt van links en van rechts.','Jij laat gaan','Van links én van rechts.',{'type':'kruispunt','jij':'fiets','anderen':[{'van':'links','soort':'auto'},{'van':'rechts','soort':'fiets'}],'haaientanden':True}),
  U('Vaak staat er ook een bord bij. Een driehoek met de punt naar beneden. Dat betekent ook: voorrang verlenen.','Het bord erbij','Driehoek met de punt omlaag.'),
- U('De andere weg is dan een voorrangsweg. Daar staat een bord met een gele ruit. Wie daar rijdt, mag eerst.','De voorrangsweg','Gele ruit: jij hebt voorrang.'),
+ U('Het verkeer op de andere weg gaat voor. Soms staat daar een bord met een gele ruit. Dat is een voorrangsweg.','De andere weg gaat voor','Gele ruit: dat is een voorrangsweg.'),
  V('Haaientanden gaan voor rechts gaat voor.',K('Zonder borden','Rechts gaat voor.','neutraal'),K('Met haaientanden','Iedereen op de andere weg gaat voor.','neutraal')),
- S('Zo steek je veilig over bij haaientanden.','Stap voor stap',['Rem af en stop als het nodig is','Kijk links en rechts','Ga pas als de weg vrij is']),
+ S('Zo steek je veilig over bij haaientanden. Rem af en stop als het nodig is. Kijk links en rechts. Ga pas als de weg vrij is.','Stap voor stap',['Rem af en stop als het nodig is','Kijk links en rechts','Ga pas als de weg vrij is']),
  U('Rijd jij op de voorrangsweg? Kijk toch goed uit. Niet iedereen laat jou altijd gaan.','Toch goed opletten','Voorrang krijg je, je neemt het niet.'),
- Q('Je fietst naar haaientanden. Een fietser komt van links op de andere weg. Wie gaat er eerst? Denk even na.','Jij hebt haaientanden. Fietser van links. Wie eerst?',['Jij','De fietser van links','Wie het snelst is'],'De fietser van links','De fietser van links. Bij haaientanden laat jij iedereen op de andere weg voor.',{'type':'kruispunt','jij':'fiets','anderen':[{'van':'links','soort':'fiets'}],'haaientanden':True}),
+ Q('Je fietst naar haaientanden. Een fietser komt van links op de andere weg. Wie gaat er eerst? Denk even na.','Jij hebt haaientanden. Fietser van links. Wie eerst?',['Jij','Wie het snelst is','De fietser van links'],'De fietser van links','De fietser van links. Bij haaientanden laat jij iedereen op de andere weg voor.',{'type':'kruispunt','jij':'fiets','anderen':[{'van':'links','soort':'fiets'}],'haaientanden':True}),
  Z('',['Haaientanden: jij laat het andere verkeer gaan','Een gele ruit is een voorrangsweg','Kijk altijd goed, ook met voorrang']),
 ])
 les('bs6-discriminatie','burgerschap',6,'Wat is discriminatie?','Je leert wat discriminatie is en wat je ertegen kunt doen.',[

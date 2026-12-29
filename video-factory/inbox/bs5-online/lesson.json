@@ -58,22 +58,22 @@
    "sfeer": "licht"
   },
   {
-   "layout": "uitleg",
-   "stem": "Een onbekende vraagt online om af te spreken. Wat doe je dan? Ga nooit. Vertel het meteen thuis.",
-   "kop": "Afspreken?",
-   "tekst": "Ga nooit. Vertel het meteen thuis.",
+   "layout": "stappen",
+   "stem": "Twijfel je over een bericht? Stel jezelf drie vragen. Weet ik zeker wie dit is? Mag iedereen dit zien? Zou ik dit ook zeggen in het echt?",
+   "kop": "Drie vragen",
+   "punten": [
+    "Weet ik zeker wie dit is?",
+    "Mag iedereen dit zien?",
+    "Zou ik dit ook zeggen in het echt?"
+   ],
    "id": 7,
    "sfeer": "licht"
   },
   {
-   "layout": "stappen",
-   "stem": "Twijfel je? Stel jezelf dan deze vragen.",
-   "kop": "Drie vragen",
-   "punten": [
-    "Ken ik deze persoon echt?",
-    "Mag iedereen dit zien?",
-    "Zou ik dit ook zeggen in het echt?"
-   ],
+   "layout": "uitleg",
+   "stem": "Een onbekende vraagt online om af te spreken. Wat doe je dan? Ga nooit. Vertel het meteen thuis.",
+   "kop": "Afspreken?",
+   "tekst": "Ga nooit. Vertel het meteen thuis.",
    "id": 8,
    "sfeer": "licht"
   },

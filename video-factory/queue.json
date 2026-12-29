@@ -1,6 +1,26 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "bs5-online": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T13:05"
+  },
+  "g3-lengte": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T13:06"
+  },
+  "v4-gordel": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T13:08"
+  },
+  "v6-haaientanden": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T13:10"
+  },
   "g3-splitsen": {
    "status": "approved",
    "notitie": "1 taalmeldingen: DUBBEL_WOORD \"puntje puntje\"",
@@ -660,11 +680,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T11:35"
   },
-  "g3-lengte": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-29T12:34"
-  },
   "g3-zwaar-licht": {
    "status": "qa_ok",
    "notitie": "",
@@ -716,8 +731,9 @@
    "bijgewerkt": "2026-12-29T12:23"
   },
   "g5-recept": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:51"
   },
   "g5-prijs-per-stuk": {
    "status": "qa_ok",
@@ -778,8 +794,9 @@
    "bijgewerkt": "2026-12-29T10:17"
   },
   "t5-verdubbelen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:54"
   },
   "t5-verlengen": {
    "status": "approved",
@@ -797,16 +814,19 @@
    "bijgewerkt": "2026-12-29T12:39"
   },
   "t5-woordvorming": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:56"
   },
   "t5-hoofdzaak": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T13:00"
   },
   "t6-woordrelaties": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T13:03"
   },
   "t6-verwarren": {
    "status": "todo",
@@ -843,11 +863,6 @@
   "bs5-wie-ben-ik": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
-  },
-  "bs5-online": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-29T12:41"
   },
   "bs6-geloven": {
    "status": "todo",
@@ -1002,11 +1017,6 @@
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
-  "v4-gordel": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-29T12:00"
-  },
   "v4-fiets-in-orde": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
@@ -1031,11 +1041,6 @@
    "status": "qa_ok",
    "notitie": "dubbel met live film v5-rechts-gaat-voor (2V1): niet plaatsen",
    "bijgewerkt": "2026-12-29T10:19"
-  },
-  "v6-haaientanden": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-29T12:03"
   },
   "v6-fietsen-groep": {
    "status": "todo",

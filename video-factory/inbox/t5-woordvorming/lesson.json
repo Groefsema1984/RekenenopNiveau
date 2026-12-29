@@ -1,0 +1,123 @@
+{
+ "slug": "t5-woordvorming",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "Nieuwe woorden maken",
+ "leerdoel": "Je leert nieuwe woorden maken van andere woorden.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag maak je nieuwe woorden.",
+   "kop": "Nieuwe woorden maken",
+   "tekst": "Van twee woorden één.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt twee woorden aan elkaar plakken. Voet en bal wordt voetbal. Dat heet een samenstelling.",
+   "kop": "Een samenstelling",
+   "tekst": "voet + bal = voetbal",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een samenstelling schrijf je aan elkaar. Je schrijft dus voetbal, niet voet bal.",
+   "kop": "Aan elkaar",
+   "tekst": "voetbal, niet voet bal",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Nog een paar samenstellingen.",
+   "kop": "Woorden plakken",
+   "punten": [
+    "school + tas = schooltas",
+    "fiets + bel = fietsbel",
+    "zon + bloem = zonnebloem"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het laatste woord zegt wat het is. Een schooltas is een tas. Een fietsbel is een bel.",
+   "kop": "Het laatste woord",
+   "tekst": "Een schooltas is een soort tas.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook een stukje achter een woord zetten. Achter ziek zet je -te. Dan krijg je ziekte.",
+   "kop": "Een stukje erachter",
+   "tekst": "ziek + te = ziekte",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Deze stukjes zie je vaak.",
+   "kop": "Achter het woord",
+   "punten": [
+    "vrij + heid = vrijheid",
+    "wandel + ing = wandeling",
+    "groot + te = grootte"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook iets voor een woord zetten. Met on- krijg je het tegenovergestelde. Eerlijk wordt oneerlijk.",
+   "kop": "Een stukje ervoor",
+   "tekst": "on + eerlijk = oneerlijk",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let op bij aan elkaar schrijven.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Ik heb een nieuwe school tas.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Ik heb een nieuwe schooltas.",
+    "soort": "goed"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welk woord betekent: niet aardig? Denk even na.",
+   "vraag": "Welk woord betekent: niet aardig?",
+   "opties": [
+    "onaardig",
+    "aardigheid",
+    "aardiger"
+   ],
+   "antwoord": "onaardig",
+   "antwoord_stem": "Onaardig. Met on- ervoor krijg je het tegenovergestelde.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Plak twee woorden aan elkaar: een samenstelling. Met -heid, -ing of -te maak je nieuwe woorden. Met on- ervoor krijg je het tegenovergestelde.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Plak twee woorden aan elkaar: een samenstelling",
+    "Met -heid, -ing of -te maak je nieuwe woorden",
+    "Met on- ervoor krijg je het tegenovergestelde"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -84,31 +84,15 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Je kunt ook meten met blokjes. Tel de blokjes ernaast. Dit potlood is zes blokjes lang.",
+   "stem": "Je kunt ook meten met blokjes. Leg blokjes naast het potlood. Tel ze. Het potlood is zes blokjes lang.",
    "kop": "Meten met blokjes",
    "tekst": "Het potlood is zes blokjes lang.",
-   "component": {
-    "type": "staafgrafiek",
-    "staven": [
-     {
-      "naam": "potlood",
-      "waarde": 6
-     },
-     {
-      "naam": "gum",
-      "waarde": 3
-     }
-    ],
-    "stap": 1,
-    "getallen": true,
-    "titel": "lengte in blokjes"
-   },
    "id": 6,
    "sfeer": "licht"
   },
   {
    "layout": "uitleg",
-   "stem": "Een gum is drie blokjes lang. Zes is meer dan drie. Het potlood is langer.",
+   "stem": "Leg nu blokjes naast de gum. Die is drie blokjes lang. Zes is meer dan drie. Het potlood is langer.",
    "kop": "Vergelijk de blokjes",
    "tekst": "6 blokjes is langer dan 3.",
    "id": 7,
