@@ -30,20 +30,14 @@
    "sfeer": "licht"
   },
   {
-   "layout": "uitleg",
-   "stem": "Lees deze tekst. Egels slapen in de winter. Ze zoeken een warm hoopje bladeren. Een egel heeft wel vijfduizend stekels.",
+   "layout": "stappen",
+   "stem": "Lees deze tekst over egels. Egels slapen in de winter. Ze zoeken een warm hoopje bladeren. Een egel heeft wel vijfduizend stekels.",
    "kop": "Een tekst over egels",
-   "tekst": "Egels slapen in de winter.",
-   "component": {
-    "type": "woorden",
-    "zin": "Egels slapen in de winter.",
-    "markeer": [
-     {
-      "woord": "slapen",
-      "soort": "accent"
-     }
-    ]
-   },
+   "punten": [
+    "Egels slapen in de winter.",
+    "Ze zoeken een warm hoopje bladeren.",
+    "Een egel heeft wel vijfduizend stekels."
+   ],
    "id": 4,
    "sfeer": "licht"
   },
@@ -101,15 +95,15 @@
   },
   {
    "layout": "quiz",
-   "stem": "Lees: Bijen maken honing. Ze halen nectar uit bloemen. Een bij heeft vier vleugels. Wat is een bijzaak? Denk even na.",
-   "vraag": "Bijen maken honing van nectar. Een bij heeft vier vleugels. Wat is een bijzaak?",
+   "stem": "Lees: Bijen maken honing. Een bij heeft vier vleugels. Wat is de bijzaak? Denk even na.",
+   "vraag": "Bijen maken honing. Een bij heeft vier vleugels. Wat is de bijzaak?",
    "opties": [
-    "Een bij heeft vier vleugels",
     "Bijen maken honing",
-    "Bijen halen nectar uit bloemen"
+    "Een bij heeft vier vleugels",
+    "Er is geen bijzaak"
    ],
    "antwoord": "Een bij heeft vier vleugels",
-   "antwoord_stem": "De vleugels. De tekst gaat vooral over het maken van honing.",
+   "antwoord_stem": "De vleugels. Het gaat vooral over honing maken. Dat is de hoofdzaak.",
    "id": 10,
    "sfeer": "licht"
   },

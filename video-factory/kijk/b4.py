@@ -81,9 +81,9 @@ les('e5-weer-maanden','engels',5,'Het weer en de maanden','Je leert het weer en 
 les('v4-gordel','verkeer',4,'Meerijden in de auto','Je leert veilig meerijden in de auto.',[
  T('Hoi! Vandaag leer je veilig meerijden in de auto.','Meerijden in de auto','Altijd je gordel om.'),
  U('Stap je in de auto? Doe dan meteen je gordel om. Ook bij een kort ritje.','De gordel om','Altijd, ook bij een kort ritje.'),
- U('Ben je kleiner dan één meter vijfendertig? Dan zit je in een autostoeltje. Of op een zitverhoger. Dan zit de gordel goed.','Stoeltje of zitverhoger','Kleiner dan 1,35 m? Autostoeltje of zitverhoger.'),
+ U('Ben je kleiner dan één meter vijfendertig? Dan zit je in een autostoeltje. Of op een zitverhoger. Dan zit de gordel goed.','Autostoeltje','Kleiner dan 1,35 m? Autostoeltje of zitverhoger.'),
  S('Zo zit de gordel goed. Over je schouder, niet langs je nek. Laag over je heupen. Strak, niet los.','Goed vast',['Over je schouder, niet langs je nek','Laag over je heupen','Strak, niet los']),
- U('Achterin zit je het veiligst. Blijf rustig zitten tijdens de rit.','Achterin zitten','Achterin is het veiligst.'),
+ U('Achterin zit je het veiligst. Ook achterin doe je je gordel om. Blijf rustig zitten tijdens de rit.','Achterin zitten','Achterin is het veiligst.'),
  V('Uitstappen doe je aan de goede kant.',K('Fout','Uitstappen aan de kant van de weg.','fout'),K('Goed','Uitstappen aan de kant van de stoep.','goed')),
  Q('Jullie rijden maar heel even naar de winkel. Wat doe je? Denk even na.','Een kort ritje. Wat doe je?',['Ik doe mijn gordel om','Ik doe hem niet om','Ik doe hem half om'],'Ik doe mijn gordel om','Je doet je gordel om. Ook bij een kort ritje.'),
  Z('',['Doe altijd je gordel om','Klein? Gebruik een autostoeltje of zitverhoger','Stap uit aan de kant van de stoep']),

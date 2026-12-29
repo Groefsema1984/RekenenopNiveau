@@ -13,11 +13,11 @@ const TEKSTEN_LES = [
   "Wel in 't kofschip: te",
   "ik-vorm werk + te = werkte",
   "Gisteren werkte ik.",
-  "Kijk naar het werkwoord spelen. Haal -en eraf: spel. De l zit niet in 't kofschip. Schrijf de ik-vorm speel plus de: speelde.",
+  "Kijk naar het werkwoord spelen. Haal -en eraf. Je houdt een l over. De l zit niet in 't kofschip. Dus schrijf de ik-vorm speel plus de: speelde.",
   "Niet in 't kofschip: de",
   "ik-vorm speel + de = speelde",
   "Gisteren speelde ik.",
-  "Let op bij werkwoorden met een v of z. Je schrijft de ik-vorm: verhuis. Maar voor te of de kijk je naar de z van verhuizen: verhuisde.",
+  "Let op bij werkwoorden met een v of z. De ik-vorm van verhuizen is verhuis, met een s. Haal je -en van verhuizen af? Dan houd je een z over. De z zit niet in 't kofschip. Dus schrijf je verhuisde.",
   "Veelgemaakte fout bij v en z",
   "verhuiste (kijken naar de s van verhuis)",
   "verhuisde (kijken naar de z van verhuizen)",
@@ -27,9 +27,9 @@ const TEKSTEN_LES = [
   "Fietste! Haal -en van fietsen af: je houdt de s over. De letter s zit in 't kofschip.",
   "fietste",
   "fietsde",
-  "Dit moet je goed onthouden. Haal -en van het hele werkwoord af. Controleer 't kofschip. Schrijf de ik-vorm met te of de.",
+  "Dit moet je goed onthouden. Haal -en van het hele werkwoord af. Zit de laatste letter in 't kofschip? Dan schrijf je -te of -ten. Zit hij er niet in? Dan schrijf je -de of -den.",
   "Samenvatting",
   "Haal -en van het hele werkwoord af",
-  "Zit die letter in 't kofschip? Kies te of de",
-  "Schrijf de ik-vorm + te(n) of de(n)"
+  "Letter in 't kofschip? Dan -te of -ten",
+  "Niet in 't kofschip? Dan -de of -den"
 ];

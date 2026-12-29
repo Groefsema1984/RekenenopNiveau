@@ -151,7 +151,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Vergeet de andere dingen niet. Staat er twee eieren in het recept? Bij vier personen worden het vier eieren.",
+   "stem": "Vergeet de andere dingen niet. Staan er twee eieren in het recept? Bij vier personen worden het vier eieren.",
    "kop": "Alles omrekenen",
    "tekst": "Ook de eieren en de melk.",
    "id": 10,
@@ -162,9 +162,9 @@
    "stem": "Een recept is voor 2 personen. Je hebt 3 appels nodig. Hoeveel appels voor 8 personen? Denk even na.",
    "vraag": "2 personen: 3 appels. Hoeveel voor 8 personen?",
    "opties": [
+    "9",
     "12",
-    "11",
-    "9"
+    "11"
    ],
    "antwoord": "12",
    "antwoord_stem": "Twaalf. Van twee naar acht is keer vier. Drie keer vier is twaalf.",

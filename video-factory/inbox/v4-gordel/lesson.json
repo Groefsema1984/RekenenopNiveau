@@ -24,7 +24,7 @@
   {
    "layout": "uitleg",
    "stem": "Ben je kleiner dan één meter vijfendertig? Dan zit je in een autostoeltje. Of op een zitverhoger. Dan zit de gordel goed.",
-   "kop": "Stoeltje of zitverhoger",
+   "kop": "Autostoeltje",
    "tekst": "Kleiner dan 1,35 m? Autostoeltje of zitverhoger.",
    "id": 3,
    "sfeer": "licht"
@@ -43,7 +43,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Achterin zit je het veiligst. Blijf rustig zitten tijdens de rit.",
+   "stem": "Achterin zit je het veiligst. Ook achterin doe je je gordel om. Blijf rustig zitten tijdens de rit.",
    "kop": "Achterin zitten",
    "tekst": "Achterin is het veiligst.",
    "id": 5,

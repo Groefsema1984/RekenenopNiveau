@@ -15,23 +15,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Hier zijn twee potloden. Eén is lang. Eén is kort.",
+   "stem": "Hier zijn twee potloden. Een oranje en een blauwe. Welke is langer?",
    "kop": "Twee potloden",
    "tekst": "Welke is langer?",
-   "component": {
-    "type": "staafgrafiek",
-    "staven": [
-     {
-      "naam": "potlood 1",
-      "waarde": 9
-     },
-     {
-      "naam": "potlood 2",
-      "waarde": 5
-     }
-    ],
-    "stap": 1
-   },
    "id": 2,
    "sfeer": "licht"
   },
@@ -45,24 +31,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Kijk waar ze stoppen. Potlood één steekt verder uit. Dat is langer.",
+   "stem": "Zie je waar ze stoppen? Het oranje potlood steekt verder uit. Dat is langer.",
    "kop": "Wie steekt uit?",
    "tekst": "Verder uitsteken is langer.",
-   "component": {
-    "type": "staafgrafiek",
-    "staven": [
-     {
-      "naam": "potlood 1",
-      "waarde": 9
-     },
-     {
-      "naam": "potlood 2",
-      "waarde": 5
-     }
-    ],
-    "stap": 1,
-    "markeer": "potlood 1"
-   },
    "id": 4,
    "sfeer": "licht"
   },
@@ -86,7 +57,7 @@
    "layout": "uitleg",
    "stem": "Je kunt ook meten met blokjes. Leg blokjes naast het potlood. Tel ze. Het potlood is zes blokjes lang.",
    "kop": "Meten met blokjes",
-   "tekst": "Het potlood is zes blokjes lang.",
+   "tekst": "Tel de blokjes.",
    "id": 6,
    "sfeer": "licht"
   },
@@ -94,7 +65,7 @@
    "layout": "uitleg",
    "stem": "Leg nu blokjes naast de gum. Die is drie blokjes lang. Zes is meer dan drie. Het potlood is langer.",
    "kop": "Vergelijk de blokjes",
-   "tekst": "6 blokjes is langer dan 3.",
+   "tekst": "Potlood of gum?",
    "id": 7,
    "sfeer": "licht"
   },

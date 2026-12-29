@@ -15,7 +15,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Zeg het woord bakker. Je hoort een korte a. Toch schrijf je twee k's.",
+   "stem": "Zeg het woord bakker. Je hoort een korte a. Daarom schrijf je twee k's.",
    "kop": "Twee k's",
    "tekst": "bakker",
    "component": {
@@ -41,9 +41,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Na een korte klank wil de klank niet open eindigen. Daarom schrijf je de medeklinker twee keer.",
+   "stem": "Het gaat om de medeklinker tussen twee klinkers. Na een korte klank schrijf je die medeklinker twee keer.",
    "kop": "Korte klank",
-   "tekst": "Korte klank: twee medeklinkers.",
+   "tekst": "Bak-ker: korte klank, dus twee k's.",
    "id": 4,
    "sfeer": "licht"
   },
@@ -114,8 +114,8 @@
    "stem": "Eén kip, twee ...? Hoe schrijf je het? Denk even na.",
    "vraag": "Eén kip, twee ...?",
    "opties": [
-    "kippen",
     "kipen",
+    "kippen",
     "kiepen"
    ],
    "antwoord": "kippen",
