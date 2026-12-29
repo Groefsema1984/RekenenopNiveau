@@ -16,7 +16,7 @@ import {
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
   PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
-import { weekCijfers } from './weekmail.js';
+import { weekCijfers, periodeCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
 import { statsSql, meldSql, vraagSql, sjabloonLijst } from './kwaliteit.js';
 import { instapWacht, instapToegestaan, laatsteInstap } from './regels.js';
@@ -175,6 +175,7 @@ export function ouderHandler(deps) {
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
       case 'export':     return exporteer(deps, wie);
       case 'weekoverzicht': return weekoverzicht(deps, wie);
+      case 'maand_terugblik': return maandTerugblik(deps, wie);
       case 'nieuwe_codes':  return nieuweCodes(deps, wie);
       case 'beheer_codes':  return beheerCodes(deps, wie, d);
       case 'beheer_vrij_account': return beheerVrijAccount(deps, wie, d);
@@ -222,6 +223,8 @@ async function status(deps, wie) {
     cadeauGeweest: metCadeau,
     // gratis maand met een maandcode (vrienden, of de ouders van een school): na de maand stopt het vanzelf
     maandcode: !!(ab && !ab.mollie_abonnement && (await q('select 1 from prive.maandcode_gebruik where ouder_id = $1', [wie.id])).length),
+    // laatste dagen van de gratis maand: de ouder kan nu al kiezen; het betaalde abonnement sluit aan op het einde van de maand
+    maandVerder: await maandVerderVanaf(q, deps, wie.id, ab),
     herroepenTot: ab && ['proef', 'actief', 'achterstand', 'opgezegd'].includes(ab.status) ? await herroepenTot(q, deps, wie.id) : null,
     // ontvangstbewijs van een herroeping: blijft zichtbaar zolang het account bestaat
     herroepen: await (async () => { const r = (await q("select tijd, details from public.logboek where ouder_id = $1 and soort = 'herroepen' order by tijd desc limit 1", [wie.id]))[0]; return r ? { op: new Date(r.tijd).toISOString(), terugbetaald: String((r.details && r.details.terug) || '0.00') } : null; })(),
@@ -444,6 +447,33 @@ async function weekoverzicht(deps, wie) {
   return { kinderen, van: +sinds, tot: +deps.nu() };
 }
 
+// Gratis maand met een maandcode (wens 27, 29-12): in de laatste MAAND_VERDER_DAGEN dagen mag de ouder al een abonnement kiezen.
+// De gratis maand loopt dan gewoon door; eersteBetaling laat de betaalde periode aansluiten op betaald_tot (er komt geen extra gratis week:
+// proef_gebruikt staat al aan). Geeft het einde van de gratis maand terug, of null.
+const MAAND_VERDER_DAGEN = 7;
+async function maandVerderVanaf(q, deps, ouder, ab) {
+  if (!ab || ab.mollie_abonnement || ab.status !== 'actief' || !ab.betaald_tot) return null;
+  const tot = +new Date(ab.betaald_tot), nu = +deps.nu();
+  if (tot <= nu || tot - nu > MAAND_VERDER_DAGEN * 864e5) return null;
+  if (!(await q('select 1 from prive.maandcode_gebruik where ouder_id = $1', [ouder])).length) return null;
+  return new Date(tot).toISOString();
+}
+// terugblik op de gratis maand per kind (alleen wat er al is: voortgang en oefen-events; niets nieuws bewaard)
+async function maandTerugblik(deps, wie) {
+  const q = deps.db.q, g = (await q('select op from prive.maandcode_gebruik where ouder_id = $1', [wie.id]))[0];
+  if (!g) throw new Fout('Er is geen gratis maand voor dit account.', 404);
+  const nu = deps.nu(), dagen = Math.max(1, Math.min(31, Math.ceil((+nu - +new Date(g.op)) / 864e5) + 1));
+  const sinds = new Date(+nu - (dagen + 1) * 864e5), kinderen = [];
+  for (const k of await q('select id, bijnaam from public.kinderen where ouder_id = $1 order by aangemaakt', [wie.id])) {
+    const staten = Object.fromEntries((await q('select app, staat from public.voortgang where kind_id = $1', [k.id])).map(r => [r.app, r.staat]));
+    const ev = await q('select app, data, tijd from public.leer_events where kind_id = $1 and tijd > $2 order by tijd', [k.id, sinds]);
+    const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
+    kinderen.push({ id: k.id, bijnaam: k.bijnaam, apps: apps.map(app => ({ app,
+      cijfers: periodeCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], nu, app, dagen) })) });
+  }
+  return { dagen, van: new Date(g.op).toISOString(), kinderen };
+}
+
 // Na de iDEAL-betaling terug naar de site waar de ouder zich aanmeldde: taalenrekenenopniveau.nl of op-niveau.nl
 const PORTAALSITES = ['https://op-niveau.nl', 'https://www.op-niveau.nl'];
 function terugSite(req, cfg) {
@@ -459,7 +489,8 @@ async function start(deps, wie, d, site = deps.cfg.site) {
   await rem(q, 'start:' + wie.id, 10, 60);
   const ab = await abonnementVan(q, wie.id), t = toegang(ab, deps.nu());
   // bij een achterstand (mislukte of teruggeboekte incasso) mag de ouder zelf opnieuw betalen met iDEAL
-  if (ab && ['proef', 'actief'].includes(ab.status) && t.ok) throw new Fout('Je hebt al een lopend abonnement.');
+  const naMaand = await maandVerderVanaf(q, deps, wie.id, ab);
+  if (ab && ['proef', 'actief'].includes(ab.status) && t.ok && !naMaand) throw new Fout('Je hebt al een lopend abonnement.');
   const metProef = !(await proefAlGehad(q, deps, wie.id, wie.email));
   let klant = (await q('select mollie_klant from public.ouders where id = $1', [wie.id]))[0].mollie_klant;
   if (!klant) {
@@ -488,11 +519,11 @@ async function start(deps, wie, d, site = deps.cfg.site) {
     // pakket en termijn gaan pas over als de betaling binnen is (zie eersteBetaling); een opgezegd abonnement houdt tot dan het oude pakket
     await q(`insert into public.abonnementen(ouder_id, pakket, plan, status) values ($1,$3,$2,'wacht_op_betaling')
              on conflict (ouder_id) do update set bijgewerkt = now(),
-               pakket = case when public.abonnementen.status in ('opgezegd','achterstand') then public.abonnementen.pakket else excluded.pakket end,
-               plan = case when public.abonnementen.status in ('opgezegd','achterstand') then public.abonnementen.plan else excluded.plan end,
-               status = case when public.abonnementen.status in ('opgezegd','achterstand') then public.abonnementen.status else 'wacht_op_betaling' end`, [wie.id, d.plan, d.pakket]);
+               pakket = case when public.abonnementen.status in ('opgezegd','achterstand') or $4 then public.abonnementen.pakket else excluded.pakket end,
+               plan = case when public.abonnementen.status in ('opgezegd','achterstand') or $4 then public.abonnementen.plan else excluded.plan end,
+               status = case when public.abonnementen.status in ('opgezegd','achterstand') or $4 then public.abonnementen.status else 'wacht_op_betaling' end`, [wie.id, d.plan, d.pakket, !!naMaand]);
     await q('update public.ouders set voorwaarden_versie = $2, voorwaarden_akkoord = now() where id = $1', [wie.id, VOORWAARDEN_VERSIE]);
-    await log(q, wie.id, 'start', { pakket: d.pakket, extra: plan.extra, plan: d.plan, soort, betaling: betaling.id });
+    await log(q, wie.id, 'start', { pakket: d.pakket, extra: plan.extra, plan: d.plan, soort, betaling: betaling.id, naMaand: !!naMaand });
   });
   const url = betaling._links && betaling._links.checkout && betaling._links.checkout.href;
   // Mollie geeft de betaallink zelf (via de API met onze sleutel); bij iDEAL 2.0 kan dat ook een adres buiten mollie.com zijn (de iDEAL-omgeving van de bank)

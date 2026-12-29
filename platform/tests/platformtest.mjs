@@ -954,7 +954,41 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   m = await ouder('tS2', { actie: 'beheer_maandcode', code: 'VRIENDEN', actief: false });
   ok(m.ok && m.maandcodes[0].actief === false && m.maandcodes[0].gebruikt === 2, 'maandcode: beheer ziet het gebruik en zet de code uit');
   const na = new Date(+NU + 40 * 864e5), ab = (await q('select * from public.abonnementen where ouder_id = $1', [tokens[a].id]))[0];
-  ok(!toegang(ab, na, 'rekenen').ok, 'maandcode: na de maand (en de paar dagen coulance) geen toegang meer (stopt vanzelf)'); }
+  ok(!toegang(ab, na, 'rekenen').ok, 'maandcode: na de maand (en de paar dagen coulance) geen toegang meer (stopt vanzelf)');
+  // verder na de gratis maand (wens 27, 29-12): kiezen kan in de laatste 7 dagen, de betaalde periode sluit aan, geen extra gratis week
+  const NU0 = NU, abB = (await q('select * from public.abonnementen where ouder_id = $1', [tokens[b].id]))[0], eindB = +new Date(abB.betaald_tot);
+  const kb = (await ouder(b, { actie: 'kind_toevoegen', naam: 'Fien', groep: 'groep 6' })).kind;
+  ok((await ouder(b, { actie: 'status' })).maandVerder === null, 'maand verder: met nog 30 dagen te gaan nog niet');
+  ok((await ouder(b, { actie: 'start', pakket: 'compleet', plan: 'jaar', akkoord: VOORWAARDEN_VERSIE, directStarten: true })).http >= 400, 'maand verder: eerder kiezen geweigerd (lopende gratis maand)');
+  NU = new Date(eindB - 3 * 864e5);
+  let sb = await ouder(b, { actie: 'status' });
+  ok(sb.maandVerder && +new Date(sb.maandVerder) === eindB && !sb.proefMogelijk, 'maand verder: in de laatste 7 dagen kan het, zonder gratis week');
+  // terugblik op de maand: alleen wat er al is
+  await q("insert into public.leer_events(kind_id, app, eid, data, tijd) select $1, 'rekenen', 'mt' || i, jsonb_build_object('t','item','goed', i % 4 <> 0,'sec',30,'ld','x'), $2::timestamptz - (i || ' minutes')::interval from generate_series(1, 24) i", [kb.id, new Date(eindB - 5 * 864e5).toISOString()]);
+  const tb = await ouder(b, { actie: 'maand_terugblik' });
+  const rk = tb.ok && tb.kinderen[0].apps.find(x => x.app === 'rekenen');
+  ok(rk && rk.cijfers.opgaven === 24 && rk.cijfers.pGoed === 75 && rk.cijfers.minuten === 12 && rk.cijfers.dagen === 1, 'maand terugblik: opgaven, procent goed, minuten en oefendagen over de maand');
+  ok((await ouder('tB', { actie: 'maand_terugblik' })).http === 404, 'maand terugblik: alleen voor een account met een gratis maand');
+  // afgebroken betaling: de gratis maand loopt gewoon door
+  r = await ouder(b, { actie: 'start', pakket: 'compleet', plan: 'jaar', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+  let pb = Object.values(M.betalingen).at(-1);
+  ok(r.ok && pb.amount.value !== '0.01' && pb.sequenceType === 'first', 'maand verder: meteen de eerste betaling (geen €0,01-proef)');
+  sb = await ouder(b, { actie: 'status' });
+  ok(sb.toegang.ok && sb.abonnement.status === 'actief' && sb.maandcode, 'maand verder: tijdens het betalen blijft de gratis maand open');
+  M.betalingen[pb.id].status = 'canceled'; await hook(pb.id);
+  sb = await ouder(b, { actie: 'status' });
+  ok(sb.toegang.ok && sb.abonnement.status === 'actief' && sb.maandcode, 'maand verder: afgebroken betaling, gratis maand loopt door');
+  // nu betaald: het jaar begint op het einde van de gratis maand
+  r = await ouder(b, { actie: 'start', pakket: 'compleet', plan: 'jaar', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+  pb = Object.values(M.betalingen).at(-1); M.betalingen[pb.id].status = 'paid'; M.betalingen[pb.id].paidAt = NU.toISOString(); await hook(pb.id);
+  const abB2 = (await q('select * from public.abonnementen where ouder_id = $1', [tokens[b].id]))[0];
+  const verwachtTot = new Date(eindB); verwachtTot.setMonth(verwachtTot.getMonth() + 12);
+  ok(abB2.status === 'actief' && abB2.mollie_abonnement && Math.abs(+new Date(abB2.betaald_tot) - +verwachtTot) < 2 * 864e5, 'maand verder: betaald jaar sluit aan op het einde van de gratis maand');
+  const mab = Object.values(M.abonnementen).at(-1);
+  ok(mab && Math.abs(Date.parse(mab.startDate) - +verwachtTot) < 2 * 864e5, 'maand verder: eerste incasso pas na dat jaar');
+  sb = await ouder(b, { actie: 'status' });
+  ok(!sb.maandcode && !sb.gratis && sb.maandVerder === null, 'maand verder: daarna gewoon een betaald abonnement');
+  NU = NU0; }
 // één proefweek per bankrekening: een tweede account met dezelfde rekening krijgt geen proef
 let laatsteP = '';
 async function proefMet(rekening) {
