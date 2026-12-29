@@ -116,12 +116,17 @@ async function maandcodes() {
 // bezoekers op op-niveau.nl: alleen tellers per dag, pagina en bron
 const BRONNAAM = b => b === 'direct' ? 'Direct of onbekend' : b === 'site:overig' ? 'Overige sites (minder dan 3 bezoeken)' : b.startsWith('van:') ? 'Link uit ' + b.slice(4) : b.slice(5);
 async function statistiek() {
-  try { const r = await functie('ouder', { actie: 'beheer_statistiek', dagen: +$('#statDagen').value });
+  const keuze = $('#statDagen').value, vraag = keuze.startsWith('w') ? { week: +keuze.slice(1) } : { dagen: +keuze };
+  try { const r = await functie('ouder', { actie: 'beheer_statistiek', ...vraag });
     const dag = t => new Date(t + 'T12:00:00Z').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
-    $('#statTotaal').textContent = `${r.totaal} keer een pagina geopend in de laatste ${r.dagen} dagen.`;
+    $('#statTotaal').textContent = r.week !== null && r.week !== undefined
+      ? `${r.totaal} keer een pagina geopend van ${dag(r.van)} tot en met ${dag(r.tot)}.`
+      : `${r.totaal} keer een pagina geopend in de laatste ${r.dagen} dagen.`;
     $('#statDag').innerHTML = r.perDag.length ? '<tr><th>Dag</th><th>Pagina\'s geopend</th></tr>' + r.perDag.slice().reverse().map(x => `<tr><td>${dag(x.dag)}</td><td>${x.n}</td></tr>`).join('') : '';
     $('#statBron').innerHTML = r.perBron.length ? '<tr><th>Kwam vandaan</th><th>Aantal</th></tr>' + r.perBron.map(x => `<tr><td>${esc(BRONNAAM(x.bron))}</td><td>${x.n}</td></tr>`).join('') : '';
-    $('#statPad').innerHTML = r.perPad.length ? '<tr><th>Pagina</th><th>Aantal</th></tr>' + r.perPad.map(x => `<tr><td>${esc(x.pad)}</td><td>${x.n}</td></tr>`).join('') : ''; }
+    $('#statPad').innerHTML = r.perPad.length ? '<tr><th>Pagina</th><th>Aantal</th></tr>' + r.perPad.map(x => `<tr><td>${esc(x.pad)}</td><td>${x.n}</td></tr>`).join('') : '';
+    const klik = r.perKlik || [];
+    $('#statKlik').innerHTML = klik.length ? '<tr><th>Stap</th><th>Aantal</th></tr>' + klik.map(x => `<tr><td>${esc(x.pad.slice(6))}</td><td>${x.n}</td></tr>`).join('') : '<tr><td class="zacht">Nog geen stappen geteld in deze periode.</td></tr>'; }
   catch (x) { /* nog niet ingelogd of geen beheer */ }
 }
 // getypte antwoorden bij "Er zijn meer goede antwoorden" (alleen hier, achter tweestapsverificatie)

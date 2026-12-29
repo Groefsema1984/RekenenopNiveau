@@ -146,6 +146,21 @@ ok(s.perBron[0].bron === 'site:google' && s.perBron[0].n === 3, 'overzicht: groo
 const s2 = await ouder('b2', { actie: 'beheer_statistiek', dagen: 1 });
 ok(s2.totaal === 2, 'overzicht: periode van 1 dag telt alleen vandaag');
 ok((await ouder('b2', { actie: 'beheer_statistiek', dagen: 9999 })).dagen === TELLER.DAGEN_OVERZICHT, 'overzicht: hooguit 90 dagen');
+// klikken en stappen (/klik/...): eigen lijst, tellen niet als pagina; periode per kalenderweek (15-12-2026 is een dinsdag)
+await tel({ actie: 'tel', p: '/klik/aanmelden-open', b: 'direct' });
+{ const k = await ouder('b2', { actie: 'beheer_statistiek', dagen: 30 });
+  ok(k.totaal === 7 && !k.perPad.some(x => x.pad.startsWith('/klik/')), 'overzicht: klik telt niet als pagina');
+  ok(k.perKlik.length === 1 && k.perKlik[0].pad === '/klik/aanmelden-open' && k.perKlik[0].n === 1, 'overzicht: klik staat in eigen lijst, ook bij 1 keer');
+  for (let i = 0; i < 31; i++) await q("insert into prive.bezoeken(dag, pad, bron, aantal) values ('2026-12-15', $1, 'direct', 5)", ['/p' + i + '.html']);
+  await tel({ actie: 'tel', p: '/klik/zeldzaam', b: 'direct' });
+  const k2 = await ouder('b2', { actie: 'beheer_statistiek', dagen: 30 });
+  ok(k2.perPad.length === 30 && k2.perKlik.some(x => x.pad === '/klik/zeldzaam'), 'overzicht: klikken vallen niet weg buiten de 30 paginas');
+  const w0 = await ouder('b2', { actie: 'beheer_statistiek', week: 0 });
+  ok(w0.van === '2026-12-14' && w0.tot === '2026-12-20' && w0.week === 0, 'overzicht: deze week loopt van maandag tot en met zondag');
+  const w1 = await ouder('b2', { actie: 'beheer_statistiek', week: 1 });
+  ok(w1.van === '2026-12-07' && w1.tot === '2026-12-13', 'overzicht: vorige week');
+  ok(w0.totaal + w1.totaal <= k2.totaal && w0.perKlik.length === 2, 'overzicht: weektotalen passen in het totaal, klikken ook per week');
+  ok((await ouder('b2', { actie: 'beheer_statistiek', week: 99 })).week === 12, 'overzicht: hooguit 12 weken terug'); }
 
 // Pabo op Niveau (22-12-2026): anonieme tellingen per vraag en ijking met echte uitslagen
 { const r = await tel({ actie: 'pabo-tel', t: 'ak', r: [['B.8.2:k3f9a', 1], ['B.8.2:k3f9a', 0], ['A.1:x1', 1]], naam: 'Piet', apparaat: 'abc' });
