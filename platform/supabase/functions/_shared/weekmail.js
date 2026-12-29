@@ -98,10 +98,10 @@ export function periodeCijfers(events, staat, nu, app, dagen) {
   const goed = items.filter(e => e.goed === true).length, s = Object.fromEntries(kd.map(k => [k, 0]));
   for (const e of items) { const k = sleutelVan(e.tijd || e._tijd); s[k] += Math.max(0, Math.min(Number(e.sec) || 0, 1800)); }
   const kaart = tijdKaart(staat, app);
-  let sec = 0, oefendagen = 0;
-  for (const k of kd) { const x = Math.min(Math.max(s[k], kaart ? kaart[k] || 0 : 0), DAG_MAX); sec += x; if (x >= 60) oefendagen++; }
+  let sec = 0; const oefendagen = [];
+  for (const k of kd) { const x = Math.min(Math.max(s[k], kaart ? kaart[k] || 0 : 0), DAG_MAX); sec += x; if (x >= 60) oefendagen.push(k); }
   const gehaald = events.filter(e => e.t === 'toets' && e.geslaagd && e.soort !== 'Instaptoets').map(e => e.naar || e.niveau).filter(Boolean);
-  return { opgaven: items.length, pGoed: items.length >= 20 ? Math.round(100 * goed / items.length) : null, minuten: Math.round(sec / 60), dagen: oefendagen, gehaald, niveau: staat && staat.niv || null };
+  return { opgaven: items.length, pGoed: items.length >= 20 ? Math.round(100 * goed / items.length) : null, minuten: Math.round(sec / 60), dagen: oefendagen.length, oefendagen, gehaald, niveau: staat && staat.niv || null };
 }
 
 function tipVoor(totaalMin, pGoed) {

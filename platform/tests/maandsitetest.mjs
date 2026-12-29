@@ -37,9 +37,9 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'cadeau_inwisselen') { st.inwissel = d; st.cadeau = { tot: '2027-12-11T05:00:00Z', kinderen: 1 }; return json({ ok: true, cadeau: st.cadeau }); }
     if (d.actie === 'status') return json(status());
     if (d.actie === 'weekoverzicht') return json({ ok: true, kinderen: [] });
-    if (d.actie === 'maand_terugblik') return json({ ok: true, dagen: 27, kinderen: [{ id: 'k0', bijnaam: 'Vos', apps: [
-      { app: 'rekenen', cijfers: { opgaven: 210, pGoed: 84, minuten: 190, dagen: 14, gehaald: [] } }, { app: 'taal', cijfers: { opgaven: 95, pGoed: 61, minuten: 80, dagen: 9, gehaald: [] } },
-      { app: 'topo', cijfers: { opgaven: 12, pGoed: null, minuten: 6, dagen: 2, gehaald: [] } }] }, { id: 'k1', bijnaam: 'Uil', apps: [] }] });
+    if (d.actie === 'maand_terugblik') return json({ ok: true, dagen: 27, kinderen: [{ id: 'k0', bijnaam: 'Vos', dagen: 16, apps: [
+      { app: 'rekenen', cijfers: { opgaven: 210, pGoed: 84, minuten: 190, dagen: 14, gehaald: [5, 6] } }, { app: 'taal', cijfers: { opgaven: 95, pGoed: 45, minuten: 80, dagen: 9, gehaald: [] } },
+      { app: 'topo', cijfers: { opgaven: 12, pGoed: null, minuten: 6, dagen: 2, gehaald: [] } }] } ] });
     if (d.actie === 'start') { st.start = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/verder' }); }
     if (d.actie === 'koppellinks') return json({ ok: true, verloopt: Date.now() + 6048e5, kinderen: [] });
     return json({ ok: false, fout: 'onbekend' }, 400);
@@ -65,7 +65,7 @@ try {
   await page.check('#cBewaard'); await page.click('#cVerder');
   await page.waitForSelector('#abonnement .status');
   const ab = (await page.textContent('#abonnement')).replace(/\s+/g, ' ');
-  ok(ab.includes('Gratis maand') && ab.includes('22 januari 2027') && ab.includes('nooit iets afgeschreven') && !/€/.test(ab), 'portaal: gratis maand tot en met 22 januari 2027, geen bedrag');
+  ok(ab.includes('Gratis maand') && ab.includes('22 januari 2027') && ab.includes('wordt er niets afgeschreven') && !/€/.test(ab), 'portaal: gratis maand tot en met 22 januari 2027, geen bedrag');
   await foto('maand-2-portaal', '#abonnement');
   // einde van de gratis maand (wens 27, 29-12): agendaknop bij de start, in de laatste 7 dagen terugblik en zelf kiezen
   ok(await page.isVisible('#agendaKnop') && ab.includes('5 dagen vóór het einde van de gratis maand') && ab.includes('Verder oefenen na de gratis maand is betaald'), 'gratis maand: herinnering 5 dagen vooraf en vanaf het begin duidelijk dat verder betaald is');
@@ -74,10 +74,17 @@ try {
   st.maand.tot = eind; st.maandVerder = eind;
   await page.reload(); await page.waitForSelector('#maandTerugblik .weekkind', { timeout: 10000 });
   const tb = (await page.textContent('#maandTerugblik')).replace(/\s+/g, ' ');
-  ok(tb.includes('Zo ging uw gratis maand') && tb.includes('Vos oefende op 14 dagen, samen 276 minuten en 317 opgaven, in 3 vakken') && tb.includes('Gaat goed: Rekenen (84% goed)') && tb.includes('Vraagt nog oefening: Taal (61% goed)') && tb.includes('Uil heeft in de gratis maand nog niet geoefend'), 'laatste week: terugblik per kind (geoefend, gaat goed, vraagt nog oefening)');
+  ok(tb.includes('Zo ging uw gratis maand') && tb.includes('Vos oefende op 16 dagen, samen 276 minuten en 317 opgaven') && tb.includes('Oefentijd per vak: Rekenen 190 min, Taal 80 min, Topo 6 min') && tb.includes('Een niveau omhoog: Rekenen (2 keer)') && tb.includes('Vraagt nog oefening: Taal'), 'laatste week: terugblik per kind (dagen over alle vakken, oefentijd, niveaus omhoog, oefening pas onder 50%)');
   const ab2 = (await page.textContent('#abonnement')).replace(/\s+/g, ' ');
-  ok(ab2.includes('Verder na uw gratis maand?') && ab2.includes('geen extra gratis week') && ab2.includes('stopt het vanzelf') && await page.isChecked('input[name=pakket][value=compleet]') && await page.isChecked('input[name=plan][value=jaar]'), 'laatste week: kiezen met Compleet per jaar voorgekozen, geen extra gratis week');
+  ok(ab2.includes('Verder na uw gratis maand?') && ab2.includes('geen extra gratis week') && ab2.includes('stopt het vanzelf') && await page.isChecked('input[name=pakket][value=compleet]') && !(await page.isChecked('input[name=plan][value=jaar]')) && !(await page.isChecked('input[name=plan][value=maand]')), 'laatste week: kiezen, geen termijn vooraf aangevinkt, geen extra gratis week');
   ok((await page.textContent('#startKnop')).includes('Verder na mijn gratis maand') && await page.isHidden('#agendaKnop'), 'laatste week: knop "Verder na mijn gratis maand"');
+  ok((await page.textContent('#verderBedrag')).includes('Kies per maand of per jaar'), 'laatste week: eerst kiezen, dan bedrag');
+  await page.click('label:has(input[name=plan][value=jaar])');
+  const vb = (await page.textContent('#verderBedrag')).replace(/\s+/g, ' ');
+  ok(vb.includes('U betaalt nu €49 per jaar voor 1 kind') && vb.includes('De betaalde periode begint op'), 'laatste week: bedrag van nu en begindatum bij de knop');
+  await page.click('label:has(input[name=plan][value=maand])');
+  ok((await page.textContent('#verderBedrag')).includes('€7,95 per maand'), 'laatste week: bedrag past zich aan bij per maand');
+  await page.click('label:has(input[name=plan][value=jaar])');
   await foto('maand-3-laatste-week', '#abonnement');
   await page.check('#vAkkoord'); await page.check('#vDirect'); await page.click('#startKnop');
   await page.waitForURL('https://www.mollie.com/**', { timeout: 10000 });

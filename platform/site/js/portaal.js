@@ -113,7 +113,7 @@ function tekenAbonnement() {
     h += `<p class="rij"><span class="status uit">Voorbij</span><span><b>Uw gratis periode is voorbij.</b></span></p><p>Er is niets afgeschreven. De voortgang van uw kinderen is bewaard. Wilt u verder? Kies hieronder een abonnement.</p>`;
   } else if (ab && st.gratis && st.maandcode) {
     h += `<p class="rij"><span class="status ok">Gratis</span><span><b>Gratis maand</b>: Compleet op Niveau voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>
-      <p>Alle vakken staan open tot en met <b>${datum(ab.betaald_tot)}</b>. U betaalt niets en er wordt nooit iets afgeschreven. Daarna stopt het vanzelf. Verder oefenen na de gratis maand is betaald: dat kiest u alleen als u dat zelf wilt, hier in het portaal. Een kind erbij kost niets.</p>`
+      <p>Alle vakken staan open tot en met <b>${datum(ab.betaald_tot)}</b>. Tijdens de gratis maand betaalt u niets en wordt er niets afgeschreven. Daarna stopt het vanzelf. Verder oefenen na de gratis maand is betaald: dat kiest u alleen als u dat zelf wilt, hier in het portaal. Een kind erbij kost niets.</p>`
       + (st.maandVerder ? '<div id="maandTerugblik" class="maandterugblik" aria-live="polite"><p class="zacht klein">Uw maand wordt opgehaald…</p></div>' : agendaKnop('maand', ab.betaald_tot, ''));
   } else if (ab && st.gratis) {
     const eind = ab.betaald_tot && new Date(ab.betaald_tot).getFullYear() < 2100 ? `Het account is geldig tot en met <b>${datum(ab.betaald_tot)}</b>.` : 'Er is geen einddatum.';
@@ -150,7 +150,7 @@ function tekenAbonnement() {
   }
   if (!loopt || ab.status === 'achterstand' || st.maandVerder) {
     const naMaand = !!st.maandVerder, proef = st.proefMogelijk && !naMaand, geenKind = !ST.kinderen.length;
-    const kPakket = [(ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'compleet'].map(x => (KEUZES.includes(x) && zichtbaar(x)) || (ab && ab.status === 'achterstand') ? x : 'compleet')[0], kPlan = naMaand ? 'jaar' : (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';
+    const kPakket = [(ab && ab.status === 'achterstand' && ab.pakket) || KEUZE.pakket || 'compleet'].map(x => (KEUZES.includes(x) && zichtbaar(x)) || (ab && ab.status === 'achterstand') ? x : 'compleet')[0], kPlan = naMaand ? '' : (ab && ab.status === 'achterstand' && ab.plan) || KEUZE.plan || 'maand';   // na de gratis maand niets vooraf aangevinkt (keuring 16)
     const prijsVan = (id, plan) => euroC(gezinsprijs(id, plan, n, p).totaal);
     // prijs van een extra bij het gekozen pakket (Topo is goedkoper bij Rekenen of Taal: staffel)
     const extraTekst = (x, pk) => PAKKET[pk] && PAKKET[pk].alleenJaar ? `${euroC(gezinsprijs(pk, 'jaar', n, p, [x]).totaal - gezinsprijs(pk, 'jaar', n, p).totaal)} per jaar extra.` : `${euroC(gezinsprijs(pk, 'maand', n, p, [x]).totaal - gezinsprijs(pk, 'maand', n, p).totaal)} per maand of ${euroC(gezinsprijs(pk, 'jaar', n, p, [x]).totaal - gezinsprijs(pk, 'jaar', n, p).totaal)} per jaar extra.`;
@@ -167,7 +167,8 @@ function tekenAbonnement() {
       <label class="vink"><input type="radio" name="plan" value="maand" ${kPlan === 'maand' ? 'checked' : ''}> <span><b>Per maand</b>, elke maand opzegbaar</span></label>
       <label class="vink"><input type="radio" name="plan" value="jaar" ${kPlan === 'jaar' ? 'checked' : ''}> <span><b>Per jaar</b>, voordeliger. Opzeggen kan altijd. Na de bedenktijd van 14 dagen krijgt u het eerste jaar niet terug.</span></label>
       <label class="vink"><input type="checkbox" id="vAkkoord"> <span>Ik ga akkoord met de <a href="voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
-      <label class="vink"><input type="checkbox" id="vDirect"> <span>${naMaand ? 'Mijn abonnement sluit aan op mijn gratis maand.' : 'Ik wil direct beginnen.'} Bedenk ik me binnen 14 dagen, dan betaal ik alleen voor de dagen die ik al gebruikte${proef ? ' na de gratis proefweek. Ik weet dat na de proefweek automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg' : ''}.</span></label>
+      <label class="vink"><input type="checkbox" id="vDirect"> <span>${naMaand ? 'Mijn abonnement sluit aan op mijn gratis maand. Bedenk ik me binnen 14 dagen, dan betaal ik alleen voor de betaalde dagen die al voorbij zijn' : 'Ik wil direct beginnen. Bedenk ik me binnen 14 dagen, dan betaal ik alleen voor de dagen die ik al gebruikte'}${proef ? ' na de gratis proefweek. Ik weet dat na de proefweek automatisch het gekozen bedrag wordt afgeschreven tot ik opzeg' : ''}.</span></label>
+      ${naMaand ? '<p class="concept" id="verderBedrag" aria-live="polite"></p>' : ''}
       <p><button class="knop" id="startKnop" ${geenKind ? 'disabled' : ''}>${proef ? `Start ${p.proef.dagen} dagen gratis` : naMaand ? 'Verder na mijn gratis maand: betaal met iDEAL' : 'Betaal met iDEAL'}</button></p>
       <p class="klein zacht">${proef ? 'U gaat naar iDEAL en betaalt eenmalig €0,01. Daarmee bevestigt u uw bankrekening en geeft u toestemming voor de automatische incasso na de proefweek.' : 'U betaalt via Mollie met iDEAL. Daarmee geeft u ook toestemming voor de automatische incasso van de volgende periodes.'}</p>`;
   }
@@ -188,6 +189,14 @@ function tekenAbonnement() {
   const planVoor = pk => { const m = el.querySelector('input[name=plan][value=maand]'), j = el.querySelector('input[name=plan][value=jaar]'); if (!m || !j) return; m.disabled = !!(PAKKET[pk] && PAKKET[pk].alleenJaar); if (m.disabled) j.checked = true; };
   for (const r of el.querySelectorAll('input[name=pakket]')) r.onchange = () => { for (const x of el.querySelectorAll('.extraRij')) x.classList.toggle('verborgen', PAKKET[r.value].apps.includes(x.dataset.module)); if (extraTekstNu) for (const x of el.querySelectorAll('.extraPrijs')) x.textContent = extraTekstNu(x.dataset.module, r.value); planVoor(r.value); };
   const gekozenPk = el.querySelector('input[name=pakket]:checked'); if (gekozenPk) planVoor(gekozenPk.value);
+  // na de gratis maand: het totaalbedrag van nu (met gezinskorting) en de dag waarop de betaalde periode begint, vóór het betalen
+  const vb = $('#verderBedrag');
+  if (vb) { const toonVerder = () => { const pk = el.querySelector('input[name=pakket]:checked'), pl = el.querySelector('input[name=plan]:checked'); if (!pk) return;
+      const n = Math.max(1, ST.kinderen.length), begin = new Date(+new Date(st.maandVerder) + 864e5);
+      if (!pl) { vb.innerHTML = `Kies per maand of per jaar. Daarna ziet u hier het bedrag. De betaalde periode begint op <b>${datum(begin)}</b>.`; return; }
+      vb.innerHTML = `U betaalt nu <b>${euroC(gezinsprijs(pk.value, pl.value, n, p).totaal)}</b> ${PER[pl.value]} voor ${kinderTekst(n)}${n > 1 ? ' (met gezinskorting)' : ''}. De betaalde periode begint op <b>${datum(begin)}</b>${pl.value === 'jaar' ? '' : '; daarna wordt elke maand automatisch afgeschreven tot u opzegt'}.`; };
+    for (const r of [...el.querySelectorAll('input[name=pakket]'), ...el.querySelectorAll('input[name=plan]')]) r.addEventListener('change', toonVerder);
+    toonVerder(); }
   const o = $('#opzeggen'); if (o) o.onclick = opzeggen;
   const hr = $('#herroepen'); if (hr) hr.onclick = herroepen;
   const v = $('#vernieuw'); if (v) v.onclick = laad;
@@ -254,6 +263,7 @@ async function cadeauInwisselen(e) {
   } catch (err) { e.target.disabled = false; melding(err.message, true, 9000); }
 }
 async function start(e) {
+  if (!document.querySelector('input[name=plan]:checked')) return melding('Kies eerst per maand of per jaar.', true);
   if (!$('#vAkkoord').checked || !$('#vDirect').checked) return melding('Zet eerst beide vinkjes.', true);
   e.target.disabled = true;
   try {
@@ -892,11 +902,12 @@ async function laadMaandTerugblik() {
     el.innerHTML = '<h3>Zo ging uw gratis maand</h3>' + (j.kinderen.length ? j.kinderen.map(k => {
       const apps = k.apps.filter(a => APPNAAM[a.app] && a.cijfers.opgaven).sort((a, b) => schermPlek(a.app) - schermPlek(b.app));
       if (!apps.length) return `<div class="weekkind"><p><b>${esc(k.bijnaam)}</b> heeft in de gratis maand nog niet geoefend.</p></div>`;
-      const min = apps.reduce((t, a) => t + a.cijfers.minuten, 0), opg = apps.reduce((t, a) => t + a.cijfers.opgaven, 0), dagen = Math.max(...apps.map(a => a.cijfers.dagen));
-      const gemeten = apps.filter(a => a.cijfers.pGoed !== null).sort((a, b) => b.cijfers.pGoed - a.cijfers.pGoed);
-      const goed = gemeten.filter(a => a.cijfers.pGoed >= 70).slice(0, 2), oefen = gemeten.filter(a => a.cijfers.pGoed < 70).slice(-2).reverse();
-      return `<div class="weekkind"><p><b>${esc(k.bijnaam)}</b> oefende ${dagen ? `op ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}, ` : ''}samen <b>${min} minuten</b> en ${opg} opgaven, in ${apps.length === 1 ? '1 vak' : apps.length + ' vakken'}.</p>
-        <ul>${goed.length ? `<li><b>Gaat goed:</b> ${goed.map(a => `${vak(a.app)} (${a.cijfers.pGoed}% goed)`).join(', ')}</li>` : ''}${oefen.length ? `<li><b>Vraagt nog oefening:</b> ${oefen.map(a => `${vak(a.app)} (${a.cijfers.pGoed}% goed)`).join(', ')}</li>` : ''}${!gemeten.length ? '<li>Nog te weinig opgaven om te zeggen wat goed gaat.</li>' : ''}</ul></div>`;
+      const min = apps.reduce((t, a) => t + a.cijfers.minuten, 0), opg = apps.reduce((t, a) => t + a.cijfers.opgaven, 0), dagen = k.dagen || 0;
+      // per vak oefentijd en niveaus omhoog; 'vraagt nog oefening' pas onder 50% goed (60-75% is normaal in onze motor, keuring 16)
+      const omhoog = apps.filter(a => (a.cijfers.gehaald || []).length), oefen = apps.filter(a => a.cijfers.pGoed !== null && a.cijfers.pGoed < 50);
+      const perVak = apps.slice().sort((a, b) => b.cijfers.minuten - a.cijfers.minuten).map(a => `${vak(a.app)} ${a.cijfers.minuten} min`).join(', ');
+      return `<div class="weekkind"><p><b>${esc(k.bijnaam)}</b> oefende ${dagen ? `op ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}, ` : ''}samen <b>${min} minuten</b> en ${opg} opgaven.</p>
+        <ul><li><b>Oefentijd per vak:</b> ${perVak}</li>${omhoog.length ? `<li><b>Een niveau omhoog:</b> ${omhoog.map(a => `${vak(a.app)}${a.cijfers.gehaald.length > 1 ? ` (${a.cijfers.gehaald.length} keer)` : ''}`).join(', ')}</li>` : ''}${oefen.length ? `<li><b>Vraagt nog oefening:</b> ${oefen.map(a => vak(a.app)).join(', ')}</li>` : ''}</ul></div>`;
     }).join('') : '<p class="zacht klein">Voeg eerst een kind toe.</p>') + '<p class="klein zacht">Over de dagen van uw gratis maand. Meer details ziet u in de app zelf, bij het ouderdeel.</p>';
   } catch (e) { el.innerHTML = ''; }
 }

@@ -967,7 +967,7 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   await q("insert into public.leer_events(kind_id, app, eid, data, tijd) select $1, 'rekenen', 'mt' || i, jsonb_build_object('t','item','goed', i % 4 <> 0,'sec',30,'ld','x'), $2::timestamptz - (i || ' minutes')::interval from generate_series(1, 24) i", [kb.id, new Date(eindB - 5 * 864e5).toISOString()]);
   const tb = await ouder(b, { actie: 'maand_terugblik' });
   const rk = tb.ok && tb.kinderen[0].apps.find(x => x.app === 'rekenen');
-  ok(rk && rk.cijfers.opgaven === 24 && rk.cijfers.pGoed === 75 && rk.cijfers.minuten === 12 && rk.cijfers.dagen === 1, 'maand terugblik: opgaven, procent goed, minuten en oefendagen over de maand');
+  ok(rk && rk.cijfers.opgaven === 24 && rk.cijfers.pGoed === 75 && rk.cijfers.minuten === 12 && rk.cijfers.dagen === 1 && tb.kinderen[0].dagen === 1, 'maand terugblik: opgaven, procent goed, minuten en oefendagen over de maand');
   ok((await ouder('tB', { actie: 'maand_terugblik' })).http === 404, 'maand terugblik: alleen voor een account met een gratis maand');
   // afgebroken betaling: de gratis maand loopt gewoon door
   r = await ouder(b, { actie: 'start', pakket: 'compleet', plan: 'jaar', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
@@ -988,6 +988,15 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   ok(mab && Math.abs(Date.parse(mab.startDate) - +verwachtTot) < 2 * 864e5, 'maand verder: eerste incasso pas na dat jaar');
   sb = await ouder(b, { actie: 'status' });
   ok(!sb.maandcode && !sb.gratis && sb.maandVerder === null, 'maand verder: daarna gewoon een betaald abonnement');
+  // herroepen (keuring 19): vóór het einde van de gratis maand alles terug en de gratis maand loopt door
+  await q('update public.betalingen set aangemaakt = $2 where ouder_id = $1', [tokens[b].id, new Date(eindB - 3 * 864e5).toISOString()]);   // de testdatabank zet now(), de test loopt vooruit
+  NU = new Date(eindB - 864e5);
+  const hr = await ouder(b, { actie: 'herroepen', bevestig: true });
+  const abB3 = (await q('select * from public.abonnementen where ouder_id = $1', [tokens[b].id]))[0];
+  ok(hr.ok && Number(hr.terugbetaald) === Number(pb.amount.value) && hr.gratisMaandTot, 'herroepen in de gratis maand: alles terug (' + hr.terugbetaald + ')');
+  ok(abB3.status === 'actief' && !abB3.mollie_abonnement && Math.abs(+new Date(abB3.betaald_tot) - eindB) < 864e5, 'herroepen in de gratis maand: gratis maand loopt door tot het einde');
+  sb = await ouder(b, { actie: 'status' });
+  ok(sb.toegang.ok && sb.maandcode && sb.gratis, 'herroepen in de gratis maand: weer een gewone gratis maand');
   NU = NU0; }
 // één proefweek per bankrekening: een tweede account met dezelfde rekening krijgt geen proef
 let laatsteP = '';

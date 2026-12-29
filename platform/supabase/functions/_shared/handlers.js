@@ -468,8 +468,12 @@ async function maandTerugblik(deps, wie) {
     const staten = Object.fromEntries((await q('select app, staat from public.voortgang where kind_id = $1', [k.id])).map(r => [r.app, r.staat]));
     const ev = await q('select app, data, tijd from public.leer_events where kind_id = $1 and tijd > $2 order by tijd', [k.id, sinds]);
     const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
-    kinderen.push({ id: k.id, bijnaam: k.bijnaam, apps: apps.map(app => ({ app,
-      cijfers: periodeCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], nu, app, dagen) })) });
+    const perApp = apps.map(app => ({ app,
+      cijfers: periodeCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], nu, app, dagen) }));
+    // oefendagen: unieke dagen over alle vakken samen (keuring 16)
+    const unieke = new Set(perApp.flatMap(a => a.cijfers.oefendagen));
+    for (const a of perApp) delete a.cijfers.oefendagen;
+    kinderen.push({ id: k.id, bijnaam: k.bijnaam, dagen: unieke.size, apps: perApp });
   }
   return { dagen, van: new Date(g.op).toISOString(), kinderen };
 }
@@ -624,20 +628,30 @@ async function herroepen(deps, wie, d) {
   await rem(q, 'herroep:' + wie.id, 5, 60);
   const klant = (await q('select mollie_klant from public.ouders where id = $1', [wie.id]))[0].mollie_klant;
   if (klant && ab.mollie_abonnement) { try { await deps.mollie.stopAbonnement(klant, ab.mollie_abonnement); } catch (e) { if (e.status !== 404 && e.status !== 422) throw e; } }
+  // gekozen in de laatste week van een gratis maand (maandcode): de betaalde periode begint pas na die maand (keuring 19, 29-12).
+  // Herroepen vóór dat einde: alles terug en de gratis maand loopt gewoon door tot het einde; daarna naar rato vanaf het begin van de betaalde periode.
+  const mc = (await q("select details->>'tot' as tot from public.logboek where ouder_id = $1 and soort = 'maandcode_ingewisseld' order by tijd desc limit 1", [wie.id]))[0];
+  const maandTot = mc && mc.tot && !isNaN(Date.parse(mc.tot)) ? new Date(mc.tot) : null;
+  if (maandTot && +maandTot > +nu) {
+    await q(`update public.abonnementen set status = 'actief', pakket = 'compleet', plan = 'maand', extra = '{}', bedrag = null, mollie_abonnement = null, wijziging = null,
+             opgezegd_op = null, proef_eind = null, betaald_tot = $2, bijgewerkt = now() where ouder_id = $1`, [wie.id, maandTot.toISOString()]);
+  } else
   // eerst de toegang dicht, dan terugbetalen: mislukt het terugbetalen, dan probeert de ouder het opnieuw zonder dat er iets openstaat
   await q("update public.abonnementen set status = 'beeindigd', wijziging = null, opgezegd_op = coalesce(opgezegd_op, now()), betaald_tot = least(coalesce(betaald_tot, now()), now()), bijgewerkt = now() where ouder_id = $1", [wie.id]);
   let terug = 0;
   const betaald = await q("select * from public.betalingen where ouder_id = $1 and soort in ('eerste','termijn') and status = 'paid' and betaald_op is not null order by betaald_op", [wie.id]);
   for (const rij of await q("select * from public.betalingen where ouder_id = $1 and soort = 'proef' and status = 'paid'", [wie.id])) terug += await betaalTerug(deps, q, rij, centen(rij.bedrag), 'herroeping binnen de bedenktijd');
   for (const rij of betaald) {
-    const van = new Date(rij.betaald_op);
-    terug += await betaalTerug(deps, q, rij, restDeel(rij, van, periodeEind(rij, rij.plan), nu), 'herroeping binnen de bedenktijd');
+    // de eerste betaling na een gratis maand geldt pas vanaf het einde van die maand
+    const van = rij.soort === 'eerste' && maandTot && +maandTot > +new Date(rij.betaald_op) ? maandTot : new Date(rij.betaald_op);
+    terug += await betaalTerug(deps, q, rij, restDeel(rij, van, plusMaanden(van, rij.plan === 'jaar' ? 12 : 1), nu), 'herroeping binnen de bedenktijd');
   }
   // bijbetalingen (app erbij midden in het jaar) gelden tot het einde van dat jaar
   if (ab.betaald_tot) for (const rij of await q("select * from public.betalingen where ouder_id = $1 and soort = 'bijbetaling' and status = 'paid' and betaald_op is not null", [wie.id]))
     terug += await betaalTerug(deps, q, rij, restDeel(rij, new Date(rij.betaald_op), new Date(ab.betaald_tot), nu), 'herroeping binnen de bedenktijd');
-  await log(q, wie.id, 'herroepen', { was: ab.status, terug: euro(terug) });
-  return { abonnement: { status: 'beeindigd' }, terugbetaald: euro(terug) };
+  const gratisDoor = !!(maandTot && +maandTot > +nu);
+  await log(q, wie.id, 'herroepen', { was: ab.status, terug: euro(terug), gratisMaandDoor: gratisDoor });
+  return { abonnement: { status: gratisDoor ? 'actief' : 'beeindigd' }, gratisMaandTot: gratisDoor ? maandTot.toISOString() : null, terugbetaald: euro(terug) };
 }
 
 // ---------- abonnement wijzigen: apps erbij of eraf, per maand of per jaar ----------
