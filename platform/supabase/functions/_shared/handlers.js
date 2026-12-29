@@ -2260,20 +2260,31 @@ export async function beheerMeldGetypt(deps, wie) {
     from per group by app, vc order by max(laatste) desc, app, vc limit 300`, [MELD_K]);
   return { rijen, k: MELD_K };
 }
-// beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron)
+// beheer: overzicht van de laatste 90 dagen (per dag, per pagina, per bron), of van één kalenderweek (maandag t/m zondag).
+// Paden die met /klik/ beginnen zijn geen pagina's maar stappen en klikken (bijvoorbeeld /klik/aanmelden-open): die staan
+// altijd allemaal in een eigen lijst en tellen niet mee als "pagina geopend" (wens 27, 29-12).
 export async function beheerStatistiek(deps, wie, d) {
   const q = deps.db.q;
   await alleenBeheer(q, wie);
-  const dagen = Math.min(TELLER.DAGEN_OVERZICHT, Math.max(1, parseInt(d.dagen, 10) || 30));
-  const tot = deps.nu().toISOString().slice(0, 10);
-  const waar = `dag > $1::date - $2::int`;
-  const [perDag, perPad, perBron] = await Promise.all([
-    q(`select dag::text as dag, sum(aantal)::int as n from prive.bezoeken where ${waar} group by dag order by dag`, [tot, dagen]),
-    q(`select pad, sum(aantal)::int as n from prive.bezoeken where ${waar} group by pad order by n desc limit 30`, [tot, dagen]),
+  const vandaag = deps.nu().toISOString().slice(0, 10);
+  let van, tot, dagen = null, week = null;
+  if (d.week !== undefined && d.week !== null && d.week !== '') {
+    week = Math.min(12, Math.max(0, parseInt(d.week, 10) || 0));
+    const nu = new Date(vandaag + 'T00:00:00Z'), ma = new Date(+nu - (((nu.getUTCDay() + 6) % 7) + 7 * week) * 864e5);
+    van = ma.toISOString().slice(0, 10); tot = new Date(+ma + 6 * 864e5).toISOString().slice(0, 10);
+  } else {
+    dagen = Math.min(TELLER.DAGEN_OVERZICHT, Math.max(1, parseInt(d.dagen, 10) || 30));
+    tot = vandaag; van = new Date(Date.parse(vandaag + 'T00:00:00Z') - (dagen - 1) * 864e5).toISOString().slice(0, 10);
+  }
+  const waar = `dag between $1::date and $2::date`, pagina = `pad not like '/klik/%'`;
+  const [perDag, perPad, perBron, perKlik] = await Promise.all([
+    q(`select dag::text as dag, sum(aantal)::int as n from prive.bezoeken where ${waar} and ${pagina} group by dag order by dag`, [van, tot]),
+    q(`select pad, sum(aantal)::int as n from prive.bezoeken where ${waar} and ${pagina} group by pad order by n desc limit 30`, [van, tot]),
     // een site die in de hele bewaartermijn minder dan 3 keer voorkomt, tonen we als overig (een privésite valt dan niet op)
     q(`with zeldzaam as (select bron from prive.bezoeken where bron like 'site:%' group by bron having sum(aantal) < 3)
        select case when bron in (select bron from zeldzaam) then 'site:overig' else bron end as bron, sum(aantal)::int as n
-       from prive.bezoeken where ${waar} group by 1 order by n desc limit 30`, [tot, dagen]),
+       from prive.bezoeken where ${waar} and ${pagina} group by 1 order by n desc limit 30`, [van, tot]),
+    q(`select pad, sum(aantal)::int as n from prive.bezoeken where ${waar} and pad like '/klik/%' group by pad order by pad limit 500`, [van, tot]),
   ]);
-  return { dagen, totaal: perDag.reduce((s, r) => s + r.n, 0), perDag, perPad, perBron };
+  return { dagen, week, van, tot, totaal: perDag.reduce((s, r) => s + r.n, 0), perDag, perPad, perBron, perKlik };
 }
