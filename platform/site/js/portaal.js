@@ -785,19 +785,21 @@ async function maakKoppellinks(kind) {
 // al minstens 14 dagen gekoppeld is. Alleen winkels waar de app echt te zien is (OP_NIVEAU_WINKELS). Geen sterren vooraf,
 // geen beloning, niets naar de server: weggeklikt of aangeklikt wordt alleen op dit apparaat onthouden.
 const REVIEW_KEY = 'opniveau-review';
+const APPLE = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
 const REVIEW_WINKELS = [['android', 'Google Play'], ['ios', 'de App Store']];
 function tekenReview() {
   const el = $('#reviewKaart'); if (!el) return;
   const { st, apparaten } = ST, ab = st.abonnement;
   let weg = false; try { weg = !!localStorage.getItem(REVIEW_KEY); } catch (_) { weg = true; }
   const w = typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS : {};
-  const winkels = REVIEW_WINKELS.filter(([k]) => /^https:\/\//.test(w[k] || ''));
+  const winkels = REVIEW_WINKELS.filter(([k]) => /^https:\/\//.test(w[k] || ''))
+    .sort((a, b) => ((a[0] === 'ios') === APPLE ? -1 : 1) - ((b[0] === 'ios') === APPLE ? -1 : 1));   // de winkel van dit apparaat eerst
   const lang = (apparaten || []).some(a => !a.ingetrokken && Date.now() - new Date(a.aangemaakt) >= 14 * 864e5);
   const betalend = !!(ab && ab.status === 'actief' && st.toegang.ok && !st.gratis && !st.cadeau);
   if (weg || !winkels.length || !lang || !betalend) { toon('#reviewKaart', false); return; }
   el.innerHTML = `<div class="rij"><h2 class="ruimte m0">Tevreden over Op Niveau?</h2><button class="knop zacht klein" data-review="weg">Nu niet</button></div>
     <p>Een korte review helpt andere ouders kiezen. Het kost u een minuut.</p>
-    <p class="rij">${winkels.map(([k, naam]) => `<a class="knop" data-review="ja" href="${esc(w[k])}" target="_blank" rel="noopener">Schrijf een review in ${naam}</a>`).join('')}</p>`;
+    <p class="rij">${winkels.map(([k, naam]) => `<a class="knop" data-review="ja" href="${esc(k === 'ios' ? w[k] + '?action=write-review' : w[k])}" target="_blank" rel="noopener">Schrijf een review in ${naam}</a>`).join('')}</p>`;
   toon('#reviewKaart');
 }
 document.addEventListener('click', e => {
