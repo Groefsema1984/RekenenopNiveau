@@ -35,7 +35,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Waarom links? Dan zie je de auto's aankomen. Zij zien jou ook.",
+   "stem": "Waarom links? Dan zie je de auto's aankomen. Dan kun je op tijd opzij gaan.",
    "kop": "Waarom links?",
    "tekst": "Je ziet het verkeer aankomen.",
    "id": 4,
@@ -43,7 +43,7 @@
   },
   {
    "layout": "vergelijk",
-   "stem": "Spelen doe je niet op straat. Speel op het plein of in de speeltuin.",
+   "stem": "Speel liever niet op straat. Speel in de speeltuin. Dat is veiliger.",
    "links": {
     "kop": "Op straat",
     "tekst": "Daar rijden auto's. Dat is gevaarlijk.",
@@ -58,37 +58,29 @@
    "sfeer": "licht"
   },
   {
-   "layout": "uitleg",
-   "stem": "Er is één plek waar spelen wel mag. Dat is een woonerf. Daar rijden auto's heel langzaam.",
-   "kop": "Het woonerf",
-   "tekst": "In een woonerf mag je spelen.",
-   "id": 6,
-   "sfeer": "licht"
-  },
-  {
    "layout": "quiz",
    "stem": "Je loopt op een weg zonder stoep. Waar loop je het liefst? Denk even na.",
    "vraag": "Er is geen stoep. Waar loop je het liefst?",
    "opties": [
-    "Links aan de kant",
     "In het midden",
-    "Rechts op de weg"
+    "Rechts op de weg",
+    "Links aan de kant"
    ],
    "antwoord": "Links aan de kant",
    "antwoord_stem": "Links aan de kant. Dan zie je de auto's aankomen.",
-   "id": 7,
+   "id": 6,
    "sfeer": "licht"
   },
   {
    "layout": "samenvatting",
-   "stem": "Loop op de stoep. Geen stoep: loop links aan de kant. Speel in de speeltuin, niet op straat.",
+   "stem": "Loop op de stoep. Geen stoep: loop links aan de kant. Speel liever in de speeltuin.",
    "kop": "Dit weet je nu",
    "punten": [
     "Loop op de stoep",
     "Geen stoep: loop links aan de kant",
-    "Speel in de speeltuin, niet op straat"
+    "Speel liever in de speeltuin"
    ],
-   "id": 8,
+   "id": 7,
    "sfeer": "licht"
   }
  ]

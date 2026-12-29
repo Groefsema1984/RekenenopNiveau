@@ -42,8 +42,8 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Dat geldt voor iedereen. Een fietser van rechts gaat ook voor een auto.",
-   "kop": "Ook voor een auto",
+   "stem": "Ook een fietser van rechts gaat voor een auto. Let op: een tram gaat altijd voor.",
+   "kop": "Ook een fietser",
    "tekst": "Fietser van rechts gaat voor.",
    "component": {
     "type": "kruispunt",
@@ -80,7 +80,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Zo herken je een gelijkwaardig kruispunt. Je ziet vaak een woonwijk.",
+   "stem": "Zo herken je een gelijkwaardig kruispunt.",
    "kop": "Herken het kruispunt",
    "punten": [
     "Geen haaientanden op de weg",
@@ -130,8 +130,8 @@
    "stem": "Jij fietst. Een auto komt van rechts. Er zijn geen borden. Wie mag eerst? Denk even na.",
    "vraag": "Een auto komt van rechts. Wie mag eerst?",
    "opties": [
-    "De auto",
     "Jij op de fiets",
+    "De auto",
     "Wie het eerst er is"
    ],
    "antwoord": "De auto",

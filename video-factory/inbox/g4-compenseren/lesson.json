@@ -81,7 +81,7 @@
   },
   {
    "layout": "vergelijk",
-   "stem": "Let goed op de laatste stap. Bij plus ga je terug. Bij min ga je verder.",
+   "stem": "Let goed op de laatste stap. Bij plus negen haal je er één af. Bij min negen doe je er één bij.",
    "links": {
     "kop": "Plus 9",
     "tekst": "Plus 10, dan 1 terug.",
@@ -100,8 +100,8 @@
    "stem": "Hoeveel is zesentwintig plus negen? Denk even na.",
    "vraag": "Hoeveel is 26 + 9?",
    "opties": [
-    "35",
     "36",
+    "35",
     "37"
    ],
    "antwoord": "35",

@@ -57,7 +57,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Er is wel een trucje. Ei heet de korte ei. IJ heet de lange ij. Kijk maar: de ij heeft een staart.",
+   "stem": "Zo noem je ze. Ei heet de korte ei. IJ heet de lange ij. Kijk maar: de ij heeft een staart.",
    "kop": "Korte ei en lange ij",
    "tekst": "De ij heeft een lange staart.",
    "component": {
@@ -133,8 +133,8 @@
    "stem": "Hoe schrijf je het koude toetje? Denk even na.",
    "vraag": "Hoe schrijf je het koude toetje?",
    "opties": [
-    "ijsje",
     "eisje",
+    "ijsje",
     "ijssje"
    ],
    "antwoord": "ijsje",

@@ -43,7 +43,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Water wordt heel warm. Het verdampt en wordt waterdamp. Dat heet verdampen.",
+   "stem": "Water wordt waterdamp. Dat heet verdampen. Dat gebeurt ook zonder koken. Een plas droogt zo op.",
    "kop": "Verdampen",
    "tekst": "Vloeibaar wordt gas.",
    "component": {
@@ -94,8 +94,8 @@
    "stem": "Je doucht warm. Daarna is de spiegel nat. Wat gebeurt er met de waterdamp? Denk even na.",
    "vraag": "De spiegel wordt nat na het douchen. Wat gebeurt er met de waterdamp?",
    "opties": [
-    "Hij koelt af",
     "Hij wordt warmer",
+    "Hij koelt af",
     "Hij wordt ijs"
    ],
    "antwoord": "Hij koelt af",

@@ -15,9 +15,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Dit is een zebrapad. Het heeft witte strepen. Auto's moeten hier stoppen.",
+   "stem": "Dit is een zebrapad. Het heeft witte strepen. Wil jij oversteken? Dan moeten auto's je voor laten gaan.",
    "kop": "Witte strepen",
-   "tekst": "Auto's en fietsers moeten stoppen.",
+   "tekst": "Auto's en fietsers laten je voorgaan.",
    "component": {
     "type": "straat",
     "stap": "plek",
@@ -42,7 +42,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Soms staat er een licht voor voetgangers. Luister dan naar het licht.",
+   "stem": "Soms staat er een licht voor voetgangers. Kijk dan naar het licht.",
    "kop": "Het voetgangerslicht",
    "punten": [
     "Rood: je wacht",
@@ -65,8 +65,8 @@
    "stem": "Je staat bij een zebrapad. Er komt een auto aan. Wat doe je eerst? Denk even na.",
    "vraag": "Er komt een auto aan. Wat doe je eerst?",
    "opties": [
-    "Kijken of hij stopt",
     "Meteen oversteken",
+    "Kijken of hij stopt",
     "Hard rennen"
    ],
    "antwoord": "Kijken of hij stopt",
@@ -82,10 +82,10 @@
   },
   {
    "layout": "samenvatting",
-   "stem": "Zebrapad: auto's moeten stoppen. Kijk of de auto echt stopt. Rood: wacht. Groen: kijk en ga.",
+   "stem": "Zebrapad: auto's laten je voorgaan. Kijk of de auto echt stopt. Rood: wacht. Groen: kijk en ga.",
    "kop": "Dit weet je nu",
    "punten": [
-    "Zebrapad: auto's moeten stoppen",
+    "Zebrapad: auto's laten je voorgaan",
     "Kijk of de auto echt stopt",
     "Rood: wacht. Groen: kijk en ga"
    ],

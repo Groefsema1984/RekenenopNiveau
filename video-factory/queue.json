@@ -646,9 +646,9 @@
    "notitie": ""
   },
   "g3-dubbelen": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:31"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "g3-sprongen": {
    "status": "todo",
@@ -671,18 +671,18 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "g4-halveren": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:33"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "g4-verschil": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
   "g4-compenseren": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:36"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "g4-keer-zoveel": {
    "status": "todo",
@@ -757,18 +757,18 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "t5-ei-ij": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:58"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "t5-verdubbelen": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
   "t5-verlengen": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:53"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "t5-toonloze-e": {
    "status": "todo",
@@ -863,9 +863,9 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "bs8-machten": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T10:00"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "bs8-europa": {
    "status": "todo",
@@ -912,9 +912,9 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "n6-vast-vloeibaar-gas": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:44"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "n6-zintuigen-werken": {
    "status": "todo",
@@ -961,14 +961,14 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "v3-stoep": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:46"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "v3-zebrapad": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:48"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "v4-gezien-worden": {
    "status": "todo",
@@ -999,9 +999,9 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "v6-rechts-voor": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T09:56"
+   "bijgewerkt": "2026-12-29T10:14"
   },
   "v6-haaientanden": {
    "status": "todo",
