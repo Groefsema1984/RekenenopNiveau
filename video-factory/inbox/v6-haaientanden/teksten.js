@@ -17,7 +17,7 @@ const TEKSTEN_LES = [
   "Het verkeer op de andere weg gaat voor. Soms staat daar een bord met een gele ruit. Dat is een voorrangsweg.",
   "De andere weg gaat voor",
   "Gele ruit: dat is een voorrangsweg.",
-  "Haaientanden gaan voor rechts gaat voor.",
+  "Bij haaientanden geldt rechts gaat voor niet. Jij laat het andere verkeer voorgaan.",
   "Rechts gaat voor.",
   "Iedereen op de andere weg gaat voor.",
   "Zo steek je veilig over bij haaientanden. Rem af en stop als het nodig is. Kijk links en rechts. Ga pas als de weg vrij is.",

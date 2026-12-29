@@ -51,7 +51,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Zo vind je de hoofdzaak.",
+   "stem": "Zo vind je de hoofdzaak. Lees de hele tekst. Vraag je af: waar gaat het vooral over? Kijk welke zinnen daarover gaan.",
    "kop": "Stap voor stap",
    "punten": [
     "Lees de hele tekst",
@@ -94,17 +94,30 @@
    "sfeer": "licht"
   },
   {
-   "layout": "quiz",
-   "stem": "Lees: Bijen maken honing. Een bij heeft vier vleugels. Wat is de bijzaak? Denk even na.",
-   "vraag": "Bijen maken honing. Een bij heeft vier vleugels. Wat is de bijzaak?",
-   "opties": [
-    "Bijen maken honing",
-    "Een bij heeft vier vleugels",
-    "Er is geen bijzaak"
+   "layout": "stappen",
+   "stem": "Lees nu deze tekst over bijen. Bijen maken honing. Ze halen nectar uit bloemen. In de korf maken ze er honing van. Een bij heeft vier vleugels.",
+   "kop": "Een tekst over bijen",
+   "punten": [
+    "Bijen maken honing.",
+    "Ze halen nectar uit bloemen.",
+    "In de korf maken ze er honing van.",
+    "Een bij heeft vier vleugels."
    ],
-   "antwoord": "Een bij heeft vier vleugels",
-   "antwoord_stem": "De vleugels. Het gaat vooral over honing maken. Dat is de hoofdzaak.",
    "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welke zin uit de bijentekst is een bijzaak? Denk even na.",
+   "vraag": "Welke zin uit de bijentekst is een bijzaak?",
+   "opties": [
+    "De zin over de korf",
+    "De zin over de vleugels",
+    "De zin over de bloemen"
+   ],
+   "antwoord": "De zin over de vleugels",
+   "antwoord_stem": "De vleugels. Drie zinnen gaan over honing maken. Dat is de hoofdzaak.",
+   "id": 11,
    "sfeer": "licht"
   },
   {
@@ -116,7 +129,7 @@
     "Bijzaken zijn kleine dingen die erbij horen",
     "De titel geeft vaak een hint"
    ],
-   "id": 11,
+   "id": 12,
    "sfeer": "licht"
   }
  ]

@@ -45,11 +45,12 @@ les('t5-hoofdzaak','taal',5,'Waar gaat de tekst over?','Je leert hoofdzaken en b
  U('Een tekst vertelt ook kleine dingen. Die zijn leuk, maar niet het belangrijkst. Dat zijn bijzaken.','Bijzaken','Kleine dingen die erbij horen.'),
  S('Lees deze tekst over egels. Egels slapen in de winter. Ze zoeken een warm hoopje bladeren. Een egel heeft wel vijfduizend stekels.','Een tekst over egels',['Egels slapen in de winter.','Ze zoeken een warm hoopje bladeren.','Een egel heeft wel vijfduizend stekels.']),
  U('De tekst gaat vooral over de winterslaap. Dat is de hoofdzaak. De stekels zijn een bijzaak.','Wat is de hoofdzaak?','Hoofdzaak: de winterslaap.'),
- S('Zo vind je de hoofdzaak.','Stap voor stap',['Lees de hele tekst','Vraag je af: waar gaat het vooral over?','Kijk welke zinnen daarover gaan']),
+ S('Zo vind je de hoofdzaak. Lees de hele tekst. Vraag je af: waar gaat het vooral over? Kijk welke zinnen daarover gaan.','Stap voor stap',['Lees de hele tekst','Vraag je af: waar gaat het vooral over?','Kijk welke zinnen daarover gaan']),
  U('Kijk ook naar de titel. De titel zegt vaak al waar de tekst over gaat.','De titel helpt','De titel geeft een hint.'),
  V('Een leuk weetje is niet altijd de hoofdzaak.',K('Bijzaak','Een egel heeft vijfduizend stekels.','fout'),K('Hoofdzaak','Egels slapen in de winter.','goed')),
  U('Vertel je de tekst na? Begin dan met de hoofdzaak. Bijzaken kun je vaak weglaten.','Navertellen','Eerst de hoofdzaak vertellen.'),
- Q('Lees: Bijen maken honing. Een bij heeft vier vleugels. Wat is de bijzaak? Denk even na.','Bijen maken honing. Een bij heeft vier vleugels. Wat is de bijzaak?',['Bijen maken honing','Een bij heeft vier vleugels','Er is geen bijzaak'],'Een bij heeft vier vleugels','De vleugels. Het gaat vooral over honing maken. Dat is de hoofdzaak.'),
+ S('Lees nu deze tekst over bijen. Bijen maken honing. Ze halen nectar uit bloemen. In de korf maken ze er honing van. Een bij heeft vier vleugels.','Een tekst over bijen',['Bijen maken honing.','Ze halen nectar uit bloemen.','In de korf maken ze er honing van.','Een bij heeft vier vleugels.']),
+ Q('Welke zin uit de bijentekst is een bijzaak? Denk even na.','Welke zin uit de bijentekst is een bijzaak?',['De zin over de korf','De zin over de vleugels','De zin over de bloemen'],'De zin over de vleugels','De vleugels. Drie zinnen gaan over honing maken. Dat is de hoofdzaak.'),
  Z('',['De hoofdzaak is het belangrijkste van de tekst','Bijzaken zijn kleine dingen die erbij horen','De titel geeft vaak een hint']),
 ])
 les('t6-woordrelaties','taal',6,'Woorden die bij elkaar horen','Je leert hoe woorden bij elkaar horen.',[
