@@ -2,74 +2,74 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "bs4-normen": {
-   "status": "qa_ok",
+   "status": "approved",
    "notitie": "",
-   "bijgewerkt": "2026-12-29T17:11"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "v5-verkeerslichten": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T17:03"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "v4-fiets-in-orde": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T17:04"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "e4-familie": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T17:08"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "n3-licht": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T17:08"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "t5-hoofdzaak": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "v6-haaientanden": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "g5-recept": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "t5-verdubbelen": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "t5-woordvorming": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "t6-woordrelaties": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "bs5-online": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "g3-lengte": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "v4-gordel": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-29T13:47"
+   "bijgewerkt": "2026-12-29T17:25"
   },
   "g3-splitsen": {
    "status": "approved",
