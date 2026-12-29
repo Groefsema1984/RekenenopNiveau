@@ -1,0 +1,106 @@
+{
+ "slug": "v4-fiets-in-orde",
+ "vak": "verkeer",
+ "groep": 4,
+ "titel": "Je fiets in orde",
+ "leerdoel": "Je leert wat er op een veilige fiets zit.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over een veilige fiets.",
+   "kop": "Je fiets in orde",
+   "tekst": "Is jouw fiets veilig?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een veilige fiets heeft een bel. Met de bel waarschuw je anderen.",
+   "kop": "De bel",
+   "tekst": "Met de bel waarschuw je.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je fiets heeft goede remmen nodig. Dan kun je op tijd stoppen.",
+   "kop": "De remmen",
+   "tekst": "Goede remmen: op tijd stoppen.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "In het donker heb je licht nodig. Voor zit een wit of geel licht. Achter zit een rood licht.",
+   "kop": "Licht",
+   "punten": [
+    "Voor: wit of geel licht",
+    "Achter: rood licht"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Je fiets heeft ook reflectoren. Achter zit een rode. Op je trappers zitten gele. In je wielen zitten ze ook.",
+   "kop": "Reflectoren",
+   "punten": [
+    "Achter: rood",
+    "Op de trappers: geel",
+    "In de wielen"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Reflectoren geven geen licht. Ze kaatsen licht terug. Zo zien auto's je beter.",
+   "kop": "Wat doen reflectoren?",
+   "tekst": "Ze kaatsen licht terug.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Doet je licht het niet? Dan zien anderen je slecht.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "In het donker fietsen zonder licht.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Licht aan als het donker wordt.",
+    "soort": "goed"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Het wordt donker. Je fiets heeft geen licht. Wat doe je? Denk even na.",
+   "vraag": "Het wordt donker. Je hebt geen licht. Wat doe je?",
+   "opties": [
+    "Je fietst snel naar huis",
+    "Je laat je licht eerst maken",
+    "Je fietst op de stoep"
+   ],
+   "antwoord": "Je laat je licht eerst maken",
+   "antwoord_stem": "Je laat je licht maken. Zonder licht zien anderen je niet goed.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een bel en goede remmen. Voor wit of geel licht, achter rood. Reflectoren: achter, trappers en wielen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een bel en goede remmen",
+    "Voor wit of geel licht, achter rood",
+    "Reflectoren: achter, trappers en wielen"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}

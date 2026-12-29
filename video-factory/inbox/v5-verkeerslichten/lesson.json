@@ -1,0 +1,119 @@
+{
+ "slug": "v5-verkeerslichten",
+ "vak": "verkeer",
+ "groep": 5,
+ "titel": "Verkeerslichten",
+ "leerdoel": "Je leert wat de kleuren van een verkeerslicht betekenen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat de kleuren van een verkeerslicht betekenen.",
+   "kop": "Verkeerslichten",
+   "tekst": "Rood, oranje en groen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een verkeerslicht regelt wie er mag rijden. Dan hoeft niet iedereen tegelijk.",
+   "kop": "Wat doet het?",
+   "tekst": "Het licht regelt wie mag rijden.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Elke kleur betekent iets anders. Rood: je stopt. Oranje: je stopt als dat nog veilig kan. Groen: je mag rijden.",
+   "kop": "Drie kleuren",
+   "punten": [
+    "Rood: stoppen",
+    "Oranje: stoppen als het nog veilig kan",
+    "Groen: rijden als het veilig is"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij rood stop je altijd voor de streep. Ook als er niemand aankomt.",
+   "kop": "Rood",
+   "tekst": "Altijd stoppen voor de streep.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Oranje betekent: het licht wordt zo rood. Kun je nog veilig stoppen? Dan stop je.",
+   "kop": "Oranje",
+   "tekst": "Stop als het nog veilig kan.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij groen mag je rijden. Kijk toch goed uit. Soms rijdt iemand nog door rood.",
+   "kop": "Groen",
+   "tekst": "Rijden, maar blijf opletten.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms is er een apart licht voor fietsers. Daar staat een fietsje op. Dat licht geldt voor jou.",
+   "kop": "Het fietslicht",
+   "tekst": "Een fietsje op het licht: voor jou.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let op welk licht voor jou is.",
+   "links": {
+    "kop": "Fietslicht",
+    "tekst": "Een licht met een fietsje: dat volg jij.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Autolicht",
+    "tekst": "Er is ook een fietslicht? Dan volg je dat.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Knippert het licht oranje? Of is het uit? Dan gelden de gewone voorrangsregels.",
+   "kop": "Knipperend oranje",
+   "tekst": "Gewone voorrangsregels, extra opletten.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je fietst naar het licht. Het springt net op oranje. Je kunt niet meer veilig stoppen. Wat doe je? Denk even na.",
+   "vraag": "Het licht springt op oranje. Veilig stoppen lukt niet meer. Wat doe je?",
+   "opties": [
+    "Je stopt heel hard",
+    "Je rijdt rustig door",
+    "Je keert om"
+   ],
+   "antwoord": "Je rijdt rustig door",
+   "antwoord_stem": "Je rijdt rustig door. Bij oranje stop je alleen als dat nog veilig kan.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Rood: altijd stoppen voor de streep. Oranje: stoppen als het nog veilig kan. Groen: rijden, maar blijf opletten.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Rood: altijd stoppen voor de streep",
+    "Oranje: stoppen als het nog veilig kan",
+    "Groen: rijden, maar blijf opletten"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

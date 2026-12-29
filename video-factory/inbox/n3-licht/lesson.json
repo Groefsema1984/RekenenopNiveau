@@ -1,0 +1,95 @@
+{
+ "slug": "n3-licht",
+ "vak": "natuur",
+ "groep": 3,
+ "titel": "Licht en donker",
+ "leerdoel": "Je leert waar licht vandaan komt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over licht en donker.",
+   "kop": "Licht en donker",
+   "tekst": "Waar komt licht vandaan?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Overdag is het licht. Dat licht komt van de zon.",
+   "kop": "De zon",
+   "tekst": "Het licht komt van de zon.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Licht kan ook ergens anders vandaan komen. Van een lamp. Van een kaars. Van een zaklamp.",
+   "kop": "Ook licht",
+   "punten": [
+    "Een lamp",
+    "Een kaars",
+    "Een zaklamp"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zonder licht is het donker. Dan zie je bijna niets.",
+   "kop": "Donker",
+   "tekst": "Zonder licht zie je weinig.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Schijn met een zaklamp op je hand. Achter je hand wordt het donker. Dat is een schaduw.",
+   "kop": "Een schaduw",
+   "tekst": "Je hand houdt het licht tegen.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een schaduw komt als iets het licht tegenhoudt. Buiten heb je ook een schaduw.",
+   "kop": "Hoe komt het?",
+   "tekst": "Iets houdt het licht tegen.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk nooit recht in de zon. Dat is slecht voor je ogen.",
+   "kop": "Pas op",
+   "tekst": "Nooit recht in de zon kijken.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je staat buiten in de zon. Waar komt jouw schaduw? Denk even na.",
+   "vraag": "Je staat in de zon. Waar is je schaduw?",
+   "opties": [
+    "Tussen jou en de zon",
+    "Aan de kant weg van de zon",
+    "Er is geen schaduw"
+   ],
+   "antwoord": "Aan de kant weg van de zon",
+   "antwoord_stem": "Aan de kant weg van de zon. Jij houdt het zonlicht tegen.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Licht komt van de zon of een lamp. Zonder licht is het donker. Een schaduw komt als iets het licht tegenhoudt.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Licht komt van de zon of een lamp",
+    "Zonder licht is het donker",
+    "Een schaduw komt als iets het licht tegenhoudt"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}
