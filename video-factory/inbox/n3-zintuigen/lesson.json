@@ -23,7 +23,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Elk zintuig heeft een eigen plek.",
+   "stem": "Elk zintuig heeft een eigen plek. Je ziet met je ogen. Je hoort met je oren. Je ruikt met je neus.",
    "kop": "Welk deel?",
    "punten": [
     "Zien met je ogen",
@@ -35,7 +35,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Er zijn er nog twee.",
+   "stem": "Er zijn er nog twee. Je proeft met je tong. Je voelt met je huid.",
    "kop": "En nog twee",
    "punten": [
     "Proeven met je tong",
@@ -53,17 +53,25 @@
    "sfeer": "licht"
   },
   {
-   "layout": "quiz",
-   "stem": "Je hoort een vogel fluiten. Welk deel gebruik je? Denk even na.",
-   "vraag": "Je hoort een vogel. Welk deel gebruik je?",
-   "opties": [
-    "Je neus",
-    "Je oren",
-    "Je tong"
-   ],
-   "antwoord": "Je oren",
-   "antwoord_stem": "Je oren. Met je oren hoor je.",
+   "layout": "uitleg",
+   "stem": "Pas op met je zintuigen. Kijk nooit recht in de zon. Zet de muziek niet te hard.",
+   "kop": "Zuinig zijn",
+   "tekst": "Zorg goed voor je ogen en oren.",
    "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je aait een kat. Waarmee voel je hoe zacht hij is? Denk even na.",
+   "vraag": "Je aait een kat. Waarmee voel je hoe zacht hij is?",
+   "opties": [
+    "Je vingers",
+    "Je oren",
+    "Je neus"
+   ],
+   "antwoord": "Je vingers",
+   "antwoord_stem": "Met je vingers. De huid van je vingers voelt het.",
+   "id": 7,
    "sfeer": "licht"
   },
   {
@@ -75,7 +83,7 @@
     "Zien, horen en ruiken",
     "Proeven en voelen"
    ],
-   "id": 7,
+   "id": 8,
    "sfeer": "licht"
   }
  ]

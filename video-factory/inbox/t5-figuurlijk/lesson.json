@@ -35,13 +35,13 @@
    "layout": "uitleg",
    "stem": "Het betekent: ik ben niet handig. Zo een zin heet een uitdrukking. Je bedoelt iets anders dan je zegt.",
    "kop": "Een uitdrukking",
-   "tekst": "Je bedoelt iets anders dan je zegt.",
+   "tekst": "Twee linkerhanden = niet handig.",
    "id": 3,
    "sfeer": "licht"
   },
   {
    "layout": "vergelijk",
-   "stem": "Dat heet figuurlijk. Bedoel je het precies zo? Dan heet het letterlijk.",
+   "stem": "Bedoel je het precies zo? Dan is het letterlijk. Bedoel je iets anders? Dan is het figuurlijk.",
    "links": {
     "kop": "Letterlijk",
     "tekst": "Het regent hard.",
@@ -74,7 +74,7 @@
    "tekst": "Ik ben kapot = ik ben heel moe.",
    "component": {
     "type": "woorden",
-    "zin": "Sam zegt: ik ben kapot.",
+    "zin": "Sam heeft de hele dag gerend. Hij zegt: ik ben kapot.",
     "markeer": [
      {
       "woord": "kapot",
@@ -95,12 +95,12 @@
   },
   {
    "layout": "stappen",
-   "stem": "Nog een paar uitdrukkingen.",
+   "stem": "Nog een paar uitdrukkingen. Iets uit je duim zuigen is iets verzinnen. Een oogje in het zeil houden is goed opletten. Iemand een hart onder de riem steken is iemand moed geven.",
    "kop": "Meer uitdrukkingen",
    "punten": [
     "Iets uit je duim zuigen: iets verzinnen",
-    "Een appeltje te schillen hebben: iets uitpraten",
-    "Op je tenen lopen: heel erg je best doen"
+    "Een oogje in het zeil houden: goed opletten",
+    "Een hart onder de riem steken: moed geven"
    ],
    "id": 8,
    "sfeer": "licht"

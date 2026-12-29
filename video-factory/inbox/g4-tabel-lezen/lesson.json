@@ -68,7 +68,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Op dinsdag zijn er zeven boeken gelezen. Dat is de meeste.",
+   "stem": "Op dinsdag zijn er zeven boeken gelezen. Op die dag zijn de meeste boeken gelezen.",
    "kop": "Wat is het meest?",
    "tekst": "Dinsdag: 7 boeken.",
    "component": {
@@ -117,15 +117,15 @@
   },
   {
    "layout": "quiz",
-   "stem": "Hoeveel boeken zijn er op donderdag gelezen? Denk even na.",
-   "vraag": "Hoeveel boeken op donderdag?",
+   "stem": "Hoeveel boeken zijn er op woensdag gelezen? Denk even na.",
+   "vraag": "Hoeveel boeken op woensdag?",
    "opties": [
     "2",
     "4",
-    "5"
+    "7"
    ],
-   "antwoord": "5",
-   "antwoord_stem": "Vijf. Zoek donderdag en ga recht naar beneden.",
+   "antwoord": "2",
+   "antwoord_stem": "Twee. Zoek woensdag en ga recht naar beneden.",
    "component": {
     "type": "tabel",
     "kop": [
@@ -144,10 +144,6 @@
      [
       "wo",
       "2"
-     ],
-     [
-      "do",
-      "5"
      ]
     ]
    },

@@ -57,7 +57,7 @@
   },
   {
    "layout": "vergelijk",
-   "stem": "Het verschil is altijd tussen de twee getallen.",
+   "stem": "Let op: het verschil is niet samen. Twaalf plus acht is twintig. Dat is samen. Twaalf min acht is vier. Dat is het verschil.",
    "links": {
     "kop": "Optellen",
     "tekst": "12 + 8 = 20. Dat is samen.",
@@ -95,8 +95,8 @@
    "vraag": "Sem is 7, zijn zus is 10. Wat is het verschil?",
    "opties": [
     "17",
-    "3",
-    "4"
+    "4",
+    "3"
    ],
    "antwoord": "3",
    "antwoord_stem": "Drie. Van zeven naar tien zijn drie stappen.",

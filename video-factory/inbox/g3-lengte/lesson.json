@@ -17,7 +17,21 @@
    "layout": "uitleg",
    "stem": "Hier zijn twee potloden. Eén is lang. Eén is kort.",
    "kop": "Twee potloden",
-   "tekst": "Het rode potlood is langer.",
+   "tekst": "Welke is langer?",
+   "component": {
+    "type": "staafgrafiek",
+    "staven": [
+     {
+      "naam": "potlood 1",
+      "waarde": 9
+     },
+     {
+      "naam": "potlood 2",
+      "waarde": 5
+     }
+    ],
+    "stap": 1
+   },
    "id": 2,
    "sfeer": "licht"
   },
@@ -31,9 +45,24 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Kijk waar ze stoppen. Het rode potlood steekt verder uit. Dat is langer.",
+   "stem": "Kijk waar ze stoppen. Potlood één steekt verder uit. Dat is langer.",
    "kop": "Wie steekt uit?",
    "tekst": "Verder uitsteken is langer.",
+   "component": {
+    "type": "staafgrafiek",
+    "staven": [
+     {
+      "naam": "potlood 1",
+      "waarde": 9
+     },
+     {
+      "naam": "potlood 2",
+      "waarde": 5
+     }
+    ],
+    "stap": 1,
+    "markeer": "potlood 1"
+   },
    "id": 4,
    "sfeer": "licht"
   },
@@ -55,17 +84,24 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Je kunt ook meten met blokjes. Tel de blokjes ernaast.",
+   "stem": "Je kunt ook meten met blokjes. Tel de blokjes ernaast. Dit potlood is zes blokjes lang.",
    "kop": "Meten met blokjes",
    "tekst": "Het potlood is zes blokjes lang.",
    "component": {
-    "type": "getallenlijn",
-    "van": 0,
-    "tot": 10,
+    "type": "staafgrafiek",
+    "staven": [
+     {
+      "naam": "potlood",
+      "waarde": 6
+     },
+     {
+      "naam": "gum",
+      "waarde": 3
+     }
+    ],
     "stap": 1,
-    "markeer": [
-     6
-    ]
+    "getallen": true,
+    "titel": "lengte in blokjes"
    },
    "id": 6,
    "sfeer": "licht"
@@ -83,9 +119,9 @@
    "stem": "Een lint is acht blokjes. Een touw is vijf blokjes. Wat is korter? Denk even na.",
    "vraag": "Lint 8 blokjes, touw 5 blokjes. Wat is korter?",
    "opties": [
+    "Ze zijn even lang",
     "Het lint",
-    "Het touw",
-    "Ze zijn even lang"
+    "Het touw"
    ],
    "antwoord": "Het touw",
    "antwoord_stem": "Het touw. Vijf blokjes is minder dan acht.",

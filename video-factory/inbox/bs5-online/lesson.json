@@ -58,18 +58,10 @@
    "sfeer": "licht"
   },
   {
-   "layout": "vergelijk",
-   "stem": "Een onbekende vraagt om af te spreken.",
-   "links": {
-    "kop": "Fout",
-    "tekst": "Stiekem gaan zonder iets te zeggen.",
-    "soort": "fout"
-   },
-   "rechts": {
-    "kop": "Goed",
-    "tekst": "Niet gaan en het aan je ouders vertellen.",
-    "soort": "goed"
-   },
+   "layout": "uitleg",
+   "stem": "Een onbekende vraagt online om af te spreken. Wat doe je dan? Ga nooit. Vertel het meteen thuis.",
+   "kop": "Afspreken?",
+   "tekst": "Ga nooit. Vertel het meteen thuis.",
    "id": 7,
    "sfeer": "licht"
   },
@@ -90,8 +82,8 @@
    "stem": "Iemand in een spel vraagt naar je wachtwoord. Wat doe je? Denk even na.",
    "vraag": "Iemand vraagt je wachtwoord. Wat doe je?",
    "opties": [
-    "Je geeft het, want hij is aardig",
     "Je geeft het niet en vertelt het thuis",
+    "Je geeft het, want hij is aardig",
     "Je geeft alleen de helft"
    ],
    "antwoord": "Je geeft het niet en vertelt het thuis",

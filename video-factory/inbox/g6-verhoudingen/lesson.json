@@ -68,15 +68,15 @@
   },
   {
    "layout": "vergelijk",
-   "stem": "Je doet niet plus, maar keer.",
+   "stem": "Let op: tel niet bij allebei hetzelfde getal op. Doe allebei keer hetzelfde getal.",
    "links": {
     "kop": "Fout",
-    "tekst": "1 en 4 wordt 2 en 5: plus 1.",
+    "tekst": "1 en 4 wordt 2 en 5: allebei plus 1.",
     "soort": "fout"
    },
    "rechts": {
     "kop": "Goed",
-    "tekst": "1 en 4 wordt 2 en 8: keer 2.",
+    "tekst": "1 en 4 wordt 2 en 8: allebei keer 2.",
     "soort": "goed"
    },
    "id": 6,
@@ -107,8 +107,8 @@
    "stem": "In een klas zijn er 2 jongens op 3 meisjes. Er zijn 6 jongens. Hoeveel meisjes zijn er? Denk even na.",
    "vraag": "2 jongens op 3 meisjes. Er zijn 6 jongens. Hoeveel meisjes?",
    "opties": [
-    "7",
     "9",
+    "7",
     "6",
     "12"
    ],
@@ -136,12 +136,12 @@
   },
   {
    "layout": "samenvatting",
-   "stem": "Een verhouding laat zien hoe getallen bij elkaar horen. Doe boven en onder keer hetzelfde getal. Plus werkt niet bij een verhouding.",
+   "stem": "Een verhouding laat zien hoe getallen bij elkaar horen. Doe boven en onder keer hetzelfde getal. Tel niet bij allebei hetzelfde op.",
    "kop": "Dit weet je nu",
    "punten": [
     "Een verhouding laat zien hoe getallen bij elkaar horen",
     "Doe boven en onder keer hetzelfde getal",
-    "Plus werkt niet bij een verhouding"
+    "Tel niet bij allebei hetzelfde op"
    ],
    "id": 10,
    "sfeer": "licht"

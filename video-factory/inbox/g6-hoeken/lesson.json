@@ -15,32 +15,34 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Een hoek ontstaat waar twee lijnen elkaar raken. Een hoek van een blad papier is een rechte hoek.",
+   "stem": "Een hoek ontstaat waar twee lijnen elkaar raken. Kijk naar de wijzers. Om negen uur maken ze een rechte hoek. Net als de hoek van een blad papier.",
    "kop": "De rechte hoek",
    "tekst": "Zoals de hoek van een blad papier.",
+   "component": {
+    "type": "klok",
+    "uur": 9,
+    "minuut": 0
+   },
    "id": 2,
    "sfeer": "licht"
   },
   {
    "layout": "uitleg",
-   "stem": "Een rechte hoek is negentig graden. Je tekent hem vaak met een klein vierkantje.",
+   "stem": "Een rechte hoek is negentig graden. Dat is precies een kwart van een rondje.",
    "kop": "Negentig graden",
    "tekst": "Een rechte hoek is 90 graden.",
    "id": 3,
    "sfeer": "licht"
   },
   {
-   "layout": "vergelijk",
-   "stem": "Een hoek kan kleiner of groter zijn dan een rechte hoek.",
-   "links": {
-    "kop": "Scherpe hoek",
-    "tekst": "Kleiner dan een rechte hoek.",
-    "soort": "goed"
-   },
-   "rechts": {
-    "kop": "Stompe hoek",
-    "tekst": "Groter dan een rechte hoek.",
-    "soort": "goed"
+   "layout": "uitleg",
+   "stem": "Een hoek kan ook kleiner zijn dan een rechte hoek. Dan heet hij scherp. Om twee uur zie je een scherpe hoek.",
+   "kop": "De scherpe hoek",
+   "tekst": "Kleiner dan een rechte hoek.",
+   "component": {
+    "type": "klok",
+    "uur": 2,
+    "minuut": 0
    },
    "id": 4,
    "sfeer": "licht"
@@ -93,18 +95,18 @@
   },
   {
    "layout": "quiz",
-   "stem": "De wijzers staan op één uur. Wat voor hoek maken ze? Denk even na.",
-   "vraag": "De klok staat op 1 uur. Welke hoek maken de wijzers?",
+   "stem": "De wijzers staan op tien uur. Wat voor hoek maken ze? Denk even na.",
+   "vraag": "De klok staat op 10 uur. Welke hoek maken de wijzers?",
    "opties": [
-    "Stomp",
     "Scherp",
+    "Stomp",
     "Recht"
    ],
    "antwoord": "Scherp",
    "antwoord_stem": "Scherp. De wijzers staan dicht bij elkaar. Die hoek is kleiner dan negentig graden.",
    "component": {
     "type": "klok",
-    "uur": 1,
+    "uur": 10,
     "minuut": 0
    },
    "id": 9,

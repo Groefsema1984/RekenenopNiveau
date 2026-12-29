@@ -30,12 +30,12 @@
   },
   {
    "layout": "stappen",
-   "stem": "Tel de uren vanaf het begin.",
+   "stem": "Tel de uren vanaf het begin. Van twee naar drie is één uur. Van drie naar vier is nog een uur. Van vier naar vijf is nog een uur. Samen is dat drie uur.",
    "kop": "Uren tellen",
    "punten": [
     "Van 2 naar 3: één uur",
-    "Van 3 naar 4: twee uur",
-    "Van 4 naar 5: drie uur"
+    "Van 3 naar 4: nog een uur",
+    "Van 4 naar 5: nog een uur. Samen drie uur"
    ],
    "id": 3,
    "sfeer": "licht"
@@ -57,7 +57,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Een handige manier is in stapjes. Eerst naar het hele uur. Dan de rest erbij.",
+   "stem": "Een handige manier is in stapjes. Iets duurt van tien over twee tot vier uur. Van tien over twee naar drie uur is vijftig minuten. Van drie naar vier uur is één uur. Samen is dat één uur en vijftig minuten.",
    "kop": "In stapjes",
    "punten": [
     "Van tien over 2 naar 3 uur: 50 minuten",
@@ -133,12 +133,12 @@
   },
   {
    "layout": "samenvatting",
-   "stem": "Let op het begin en het eind. Tel eerst de hele uren. Tel daarna de minuten erbij.",
+   "stem": "Let op het begin en het eind. Reken eerst naar het hele uur. Tel daarna de uren en minuten erbij.",
    "kop": "Dit weet je nu",
    "punten": [
     "Let op het begin en het eind",
-    "Tel eerst de hele uren",
-    "Tel daarna de minuten erbij"
+    "Reken eerst naar het hele uur",
+    "Tel daarna de uren en minuten erbij"
    ],
    "id": 10,
    "sfeer": "licht"

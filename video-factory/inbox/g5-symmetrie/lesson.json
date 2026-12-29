@@ -15,7 +15,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Vouw een vlinder van papier dubbel. De twee helften passen precies op elkaar. Dan is de vlinder symmetrisch.",
+   "stem": "Hier zie je een vlinder. Vouw hem in gedachten dubbel. De twee helften passen precies op elkaar. Dan is de vlinder symmetrisch.",
    "kop": "Precies gelijk",
    "tekst": "Twee helften passen op elkaar.",
    "id": 2,
@@ -58,18 +58,10 @@
    "sfeer": "licht"
   },
   {
-   "layout": "vergelijk",
-   "stem": "Niet elke vorm is symmetrisch.",
-   "links": {
-    "kop": "Symmetrisch",
-    "tekst": "Een hart, een vierkant, de letter T.",
-    "soort": "goed"
-   },
-   "rechts": {
-    "kop": "Niet symmetrisch",
-    "tekst": "De letters F en G.",
-    "soort": "fout"
-   },
+   "layout": "uitleg",
+   "stem": "Niet elke vorm is symmetrisch. De T heeft een spiegelas. De F en de G hebben er geen.",
+   "kop": "Niet altijd",
+   "tekst": "De T wel, de F en G niet.",
    "id": 7,
    "sfeer": "licht"
   },

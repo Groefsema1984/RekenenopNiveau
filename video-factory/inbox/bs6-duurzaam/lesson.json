@@ -23,7 +23,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Je kunt afval scheiden. Dan kan het opnieuw gebruikt worden.",
+   "stem": "Je kunt afval scheiden. Dan maken ze er iets nieuws van.",
    "kop": "Afval scheiden",
    "punten": [
     "Papier bij het oud papier",
@@ -35,7 +35,7 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Opnieuw gebruiken heet recyclen. Van oud papier maken ze nieuw papier.",
+   "stem": "Van oud materiaal iets nieuws maken heet recyclen. Van oud papier maken ze nieuw papier.",
    "kop": "Recyclen",
    "tekst": "Van oud papier wordt nieuw papier.",
    "component": {

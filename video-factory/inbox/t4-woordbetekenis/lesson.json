@@ -67,9 +67,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Je glijdt uit op glad ijs. Glad is dus heel glibberig.",
+   "stem": "Je glijdt uit op glad ijs. Op glad ijs glij je makkelijk uit.",
    "kop": "Wat is glad?",
-   "tekst": "Glad betekent: glibberig.",
+   "tekst": "Glad: je glijdt er makkelijk op uit.",
    "id": 6,
    "sfeer": "licht"
   },
@@ -94,8 +94,8 @@
    "stem": "Lees: De man is heel oud. Hij is een grijsaard. Wat is een grijsaard? Denk even na.",
    "vraag": "De man is heel oud. Hij is een grijsaard. Wat is een grijsaard?",
    "opties": [
-    "Een kleine jongen",
     "Een heel oude man",
+    "Een kleine jongen",
     "Een grijze hond"
    ],
    "antwoord": "Een heel oude man",

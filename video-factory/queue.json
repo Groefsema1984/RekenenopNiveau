@@ -182,9 +182,9 @@
    "bijgewerkt": "2026-12-22T13:43"
   },
   "t7-kofschip": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12 run5",
-   "bijgewerkt": "2026-12-22T16:49"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:33"
   },
   "t7-voltooid-deelwoord": {
    "status": "approved",
@@ -651,24 +651,29 @@
    "bijgewerkt": "2026-12-29T10:14"
   },
   "g3-sprongen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T10:40"
   },
   "g3-groter-kleiner": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:35"
   },
   "g3-lengte": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:34"
   },
   "g3-zwaar-licht": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:37"
   },
   "g3-kalender": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:04"
   },
   "g4-halveren": {
    "status": "approved",
@@ -676,8 +681,9 @@
    "bijgewerkt": "2026-12-29T10:14"
   },
   "g4-verschil": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:05"
   },
   "g4-compenseren": {
    "status": "approved",
@@ -685,36 +691,43 @@
    "bijgewerkt": "2026-12-29T10:14"
   },
   "g4-keer-zoveel": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:38"
   },
   "g4-tabel-lezen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:21"
   },
   "g5-tijdsduur": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:36"
   },
   "g5-gewicht": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:11"
   },
   "g5-symmetrie": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:23"
   },
   "g5-recept": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
   "g5-prijs-per-stuk": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:13"
   },
   "g6-hoeken": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:38"
   },
   "g6-spiegelen": {
    "status": "todo",
@@ -725,8 +738,9 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "g6-verhoudingen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:11"
   },
   "g7-bouwsels": {
    "status": "todo",
@@ -737,8 +751,9 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "g7-kans": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:21"
   },
   "g8-coordinaten": {
    "status": "todo",
@@ -753,8 +768,9 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "t4-woordbetekenis": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:12"
   },
   "t5-ei-ij": {
    "status": "approved",
@@ -771,12 +787,14 @@
    "bijgewerkt": "2026-12-29T10:14"
   },
   "t5-toonloze-e": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:14"
   },
   "t5-figuurlijk": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:39"
   },
   "t5-woordvorming": {
    "status": "todo",
@@ -827,28 +845,32 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "bs5-online": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:41"
   },
   "bs6-geloven": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
   "bs6-discriminatie": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:25"
   },
   "bs6-duurzaam": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:42"
   },
   "bs6-wat-is-nieuws": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
   "bs7-reclame": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:33"
   },
   "bs7-dilemma": {
    "status": "todo",
@@ -884,28 +906,32 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "n3-zintuigen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:44"
   },
   "n3-weer": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:50"
   },
   "n3-licht": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
   "n4-gezond": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:52"
   },
   "n4-onderzoeken": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
   "n5-diergroepen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:27"
   },
   "n5-techniek": {
    "status": "todo",
@@ -945,16 +971,18 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "e5-weer-maanden": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:57"
   },
   "e6-winkel": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
   "e6-de-weg": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T11:58"
   },
   "e7-gevoelens": {
    "status": "todo",
@@ -975,8 +1003,9 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "v4-gordel": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:00"
   },
   "v4-fiets-in-orde": {
    "status": "todo",
@@ -1004,8 +1033,9 @@
    "bijgewerkt": "2026-12-29T10:19"
   },
   "v6-haaientanden": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T12:03"
   },
   "v6-fietsen-groep": {
    "status": "todo",

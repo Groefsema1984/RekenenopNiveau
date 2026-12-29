@@ -1,13 +1,13 @@
 exec(open('/tmp/ow/helpers.py').read())
 les('g3-lengte','rekenen',3,'Langer en korter','Je leert lengtes vergelijken.',[
  T('Hoi! Vandaag vergelijk je lengtes.','Langer en korter','Wat is het langst?'),
- U('Hier zijn twee potloden. Eén is lang. Eén is kort.','Twee potloden','Het rode potlood is langer.'),
+ U('Hier zijn twee potloden. Eén is lang. Eén is kort.','Twee potloden','Welke is langer?',{'type':'staafgrafiek','staven':[{'naam':'potlood 1','waarde':9},{'naam':'potlood 2','waarde':5}],'stap':1}),
  U('Leg ze naast elkaar. Begin ze op dezelfde plek.','Naast elkaar leggen','Begin bij hetzelfde streepje.'),
- U('Kijk waar ze stoppen. Het rode potlood steekt verder uit. Dat is langer.','Wie steekt uit?','Verder uitsteken is langer.'),
+ U('Kijk waar ze stoppen. Potlood één steekt verder uit. Dat is langer.','Wie steekt uit?','Verder uitsteken is langer.',{'type':'staafgrafiek','staven':[{'naam':'potlood 1','waarde':9},{'naam':'potlood 2','waarde':5}],'stap':1,'markeer':'potlood 1'}),
  V('Begin altijd op dezelfde plek.',K('Scheef begonnen','Dan kun je het niet zien.','fout'),K('Recht begonnen','Nu zie je wat langer is.','goed')),
- U('Je kunt ook meten met blokjes. Tel de blokjes ernaast.','Meten met blokjes','Het potlood is zes blokjes lang.',{'type':'getallenlijn','van':0,'tot':10,'stap':1,'markeer':[6]}),
+ U('Je kunt ook meten met blokjes. Tel de blokjes ernaast. Dit potlood is zes blokjes lang.','Meten met blokjes','Het potlood is zes blokjes lang.',{'type':'staafgrafiek','staven':[{'naam':'potlood','waarde':6},{'naam':'gum','waarde':3}],'stap':1,'getallen':True,'titel':'lengte in blokjes'}),
  U('Een gum is drie blokjes lang. Zes is meer dan drie. Het potlood is langer.','Vergelijk de blokjes','6 blokjes is langer dan 3.'),
- Q('Een lint is acht blokjes. Een touw is vijf blokjes. Wat is korter? Denk even na.','Lint 8 blokjes, touw 5 blokjes. Wat is korter?',['Het lint','Het touw','Ze zijn even lang'],'Het touw','Het touw. Vijf blokjes is minder dan acht.'),
+ Q('Een lint is acht blokjes. Een touw is vijf blokjes. Wat is korter? Denk even na.','Lint 8 blokjes, touw 5 blokjes. Wat is korter?',['Ze zijn even lang','Het lint','Het touw'],'Het touw','Het touw. Vijf blokjes is minder dan acht.'),
  Z('',['Leg dingen naast elkaar','Begin op dezelfde plek','Meer blokjes is langer']),
 ])
 les('g3-kalender','rekenen',3,'Dagen van de week','Je leert de dagen van de week op volgorde.',[
@@ -27,9 +27,9 @@ les('g4-verschil','rekenen',4,'Het verschil uitrekenen','Je leert het verschil t
  U('Het verschil is hoeveel meer Lisa heeft. Dat reken je uit.','Wat is het verschil?','Hoeveel meer heeft Lisa?'),
  U('Spring op de lijn van acht naar twaalf. Dat zijn vier stappen.','Springen op de lijn','Van 8 naar 12 is 4.',{'type':'getallenlijn','van':0,'tot':20,'stap':1,'sprong':[8,12]}),
  U('Je kunt ook min doen. Twaalf min acht is vier.','Met een minsom','12 − 8 = 4'),
- V('Het verschil is altijd tussen de twee getallen.',K('Optellen','12 + 8 = 20. Dat is samen.','fout'),K('Verschil','12 − 8 = 4. Dat is het verschil.','goed')),
+ V('Let op: het verschil is niet samen. Twaalf plus acht is twintig. Dat is samen. Twaalf min acht is vier. Dat is het verschil.',K('Optellen','12 + 8 = 20. Dat is samen.','fout'),K('Verschil','12 − 8 = 4. Dat is het verschil.','goed')),
  U('Nog een keer. Van vijftien naar twintig is vijf.','Nog een voorbeeld','Het verschil tussen 15 en 20 is 5.',{'type':'getallenlijn','van':10,'tot':20,'stap':1,'sprong':[15,20]}),
- Q('Sem is zeven jaar. Zijn zus is tien. Wat is het verschil? Denk even na.','Sem is 7, zijn zus is 10. Wat is het verschil?',['17','3','4'],'3','Drie. Van zeven naar tien zijn drie stappen.'),
+ Q('Sem is zeven jaar. Zijn zus is tien. Wat is het verschil? Denk even na.','Sem is 7, zijn zus is 10. Wat is het verschil?',['17','4','3'],'3','Drie. Van zeven naar tien zijn drie stappen.'),
  Z('',['Het verschil is hoeveel meer iets is','Spring van het kleine naar het grote getal','Of reken groot min klein']),
 ])
 les('g5-gewicht','rekenen',5,'Gram en kilogram','Je leert rekenen met gram en kilogram.',[
@@ -63,11 +63,11 @@ les('g6-verhoudingen','rekenen',6,'Verhoudingen','Je leert rekenen met verhoudin
  U('Wil je meer limonade? Dan doe je van allebei meer. De verhouding blijft gelijk.','Meer limonade','Van allebei meer, in dezelfde verhouding.'),
  U('Kijk naar de tabel. Bij twee bekers siroop horen acht bekers water.','In een tabel','Keer 2: boven en onder.',{'type':'tabel','kop':['siroop','water'],'kolommen':[['1','4'],['2','8'],['3','12']]}),
  U('Bij drie bekers siroop horen twaalf bekers water. Je doet steeds keer hetzelfde getal.','Steeds keer hetzelfde','3 siroop hoort bij 12 water.'),
- V('Je doet niet plus, maar keer.',K('Fout','1 en 4 wordt 2 en 5: plus 1.','fout'),K('Goed','1 en 4 wordt 2 en 8: keer 2.','goed')),
+ V('Let op: tel niet bij allebei hetzelfde getal op. Doe allebei keer hetzelfde getal.',K('Fout','1 en 4 wordt 2 en 5: allebei plus 1.','fout'),K('Goed','1 en 4 wordt 2 en 8: allebei keer 2.','goed')),
  U('Andersom kan ook. Je hebt twintig bekers water. Twintig is vijf keer vier. Dus heb je vijf bekers siroop nodig.','Andersom rekenen','20 water hoort bij 5 siroop.'),
  S('Zo reken je met een verhouding.','Stappenplan',['Schrijf de verhouding in een tabel','Zoek het keergetal','Doe boven en onder keer dat getal']),
- Q('In een klas zijn er 2 jongens op 3 meisjes. Er zijn 6 jongens. Hoeveel meisjes zijn er? Denk even na.','2 jongens op 3 meisjes. Er zijn 6 jongens. Hoeveel meisjes?',['7','9','6','12'],'9','Negen. Van twee naar zes is keer drie. Drie keer drie is negen.',{'type':'tabel','kop':['jongens','meisjes'],'kolommen':[['2','3'],['6','?']]}),
- Z('',['Een verhouding laat zien hoe getallen bij elkaar horen','Doe boven en onder keer hetzelfde getal','Plus werkt niet bij een verhouding']),
+ Q('In een klas zijn er 2 jongens op 3 meisjes. Er zijn 6 jongens. Hoeveel meisjes zijn er? Denk even na.','2 jongens op 3 meisjes. Er zijn 6 jongens. Hoeveel meisjes?',['9','7','6','12'],'9','Negen. Van twee naar zes is keer drie. Drie keer drie is negen.',{'type':'tabel','kop':['jongens','meisjes'],'kolommen':[['2','3'],['6','?']]}),
+ Z('',['Een verhouding laat zien hoe getallen bij elkaar horen','Doe boven en onder keer hetzelfde getal','Tel niet bij allebei hetzelfde op']),
 ])
 les('g7-kans','rekenen',7,'Kans: zeker, mogelijk, onmogelijk','Je leert kanswoorden gebruiken.',[
  T('Hoi! Vandaag leer je over kans. Je leert de woorden zeker, mogelijk en onmogelijk.','Kans','Zeker, mogelijk of onmogelijk?'),
@@ -87,9 +87,9 @@ les('t4-woordbetekenis','taal',4,'Wat betekent dat woord?','Je leert de betekeni
  U('Lees de zin. Daar staat vaak een hint in.','Lees de hele zin','De zin helpt je.',{'type':'woorden','zin':'De pup is een jonge hond.','markeer':[{'woord':'pup','soort':'accent'}]}),
  U('Een pup is een jonge hond. Dat staat erachter.','Wat is een pup?','Een pup is een jonge hond.'),
  U('Nog een zin. Het ijs is glad. Je glijdt bijna uit.','Nog een zin','Het ijs is glad. Je glijdt uit.',{'type':'woorden','zin':'Het ijs is glad. Je glijdt bijna uit.','markeer':[{'woord':'glad','soort':'accent'}]}),
- U('Je glijdt uit op glad ijs. Glad is dus heel glibberig.','Wat is glad?','Glad betekent: glibberig.'),
+ U('Je glijdt uit op glad ijs. Op glad ijs glij je makkelijk uit.','Wat is glad?','Glad: je glijdt er makkelijk op uit.'),
  V('Stop niet bij een moeilijk woord.',K('Fout','Stoppen met lezen.','fout'),K('Goed','Verder lezen en een hint zoeken.','goed')),
- Q('Lees: De man is heel oud. Hij is een grijsaard. Wat is een grijsaard? Denk even na.','De man is heel oud. Hij is een grijsaard. Wat is een grijsaard?',['Een kleine jongen','Een heel oude man','Een grijze hond'],'Een heel oude man','Een heel oude man. Dat staat in de zin ervoor.'),
+ Q('Lees: De man is heel oud. Hij is een grijsaard. Wat is een grijsaard? Denk even na.','De man is heel oud. Hij is een grijsaard. Wat is een grijsaard?',['Een heel oude man','Een kleine jongen','Een grijze hond'],'Een heel oude man','Een heel oude man. Dat staat in de zin ervoor.'),
  Z('',['Je kent een woord niet? Lees verder','De zin geeft vaak een hint','Vraag het of zoek het op']),
 ])
 les('bs5-online','burgerschap',5,'Veilig online','Je leert hoe je veilig online bent.',[
@@ -99,9 +99,9 @@ les('bs5-online','burgerschap',5,'Veilig online','Je leert hoe je veilig online 
  S('Deze dingen deel je niet met onbekenden.','Niet delen',['Je adres en je school','Je telefoonnummer','Je wachtwoord']),
  U('Denk na voor je een foto deelt. Een foto kan heel lang online blijven. Ook als je hem weghaalt.','Foto\'s delen','Een foto kan lang online blijven.'),
  U('Krijg je een bericht dat je bang of boos maakt? Praat er dan over met een volwassene die je vertrouwt.','Iets vervelends?','Vertel het aan iemand die je vertrouwt.'),
- V('Een onbekende vraagt om af te spreken.',K('Fout','Stiekem gaan zonder iets te zeggen.','fout'),K('Goed','Niet gaan en het aan je ouders vertellen.','goed')),
+ U('Een onbekende vraagt online om af te spreken. Wat doe je dan? Ga nooit. Vertel het meteen thuis.','Afspreken?','Ga nooit. Vertel het meteen thuis.'),
  S('Twijfel je? Stel jezelf dan deze vragen.','Drie vragen',['Ken ik deze persoon echt?','Mag iedereen dit zien?','Zou ik dit ook zeggen in het echt?']),
- Q('Iemand in een spel vraagt naar je wachtwoord. Wat doe je? Denk even na.','Iemand vraagt je wachtwoord. Wat doe je?',['Je geeft het, want hij is aardig','Je geeft het niet en vertelt het thuis','Je geeft alleen de helft'],'Je geeft het niet en vertelt het thuis','Je geeft het niet. Een wachtwoord is alleen van jou. Vertel het thuis.'),
+ Q('Iemand in een spel vraagt naar je wachtwoord. Wat doe je? Denk even na.','Iemand vraagt je wachtwoord. Wat doe je?',['Je geeft het niet en vertelt het thuis','Je geeft het, want hij is aardig','Je geeft alleen de helft'],'Je geeft het niet en vertelt het thuis','Je geeft het niet. Een wachtwoord is alleen van jou. Vertel het thuis.'),
  Z('',['Deel geen adres, telefoonnummer of wachtwoord','Denk na voor je een foto deelt','Praat over iets vervelends met iemand die je vertrouwt']),
 ])
 les('bs7-reclame','burgerschap',7,'Reclame herkennen','Je leert reclame herkennen.',[
