@@ -57,8 +57,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(na.lokaal.b&&na.lokaal.b['g6-test']===1,'bekeken staat alleen op dit apparaat');
   ok(!/g6-test|opn-films/.test(na.staat),'niets over filmpjes in de staat die naar de server gaat');
   const beh=await p.evaluate(ld=>{ document.getElementById('filmLaag')&&filmSluit(); const bew=localStorage.getItem('opn-films-rekenen'); localStorage.removeItem('opn-films-rekenen'); SES.ldFout={}; const was=S.ld[ld]; S.ld[ld]=Object.assign({},ldS(ld),{hd:Date.now()+864e5});
-    const it=maakItem(ld,{trede:3,bron:'oefen'}); const k=filmNaFout(it)+filmNaFout(it); const it2=maakItem(ld,{trede:3,bron:'onderhoud'}); S.ld[ld]=was; SES.ldFout={}; const k2=filmNaFout(it2)+filmNaFout(it2); localStorage.setItem('opn-films-rekenen',bew); return !k&&!k2 },leerdoel);
-  ok(beh,'geen filmkaartje bij een leerdoel dat al eens beheerst was of bij een herhaalvraag (expertise-omkering)');
+    const it=maakItem(ld,{trede:3,bron:'oefen'}); const k=filmNaFout(it)+filmNaFout(it); const it2=maakItem(ld,{trede:3,bron:'onderhoud'}); S.ld[ld]=was; SES.ldFout={}; const k2=filmNaFout(it2)+filmNaFout(it2); localStorage.setItem('opn-films-rekenen',bew); return !k&&/<details/.test(k2)&&/Hulp: bekijk/.test(k2) },leerdoel);
+  ok(beh,'geen filmkaartje bij een leerdoel dat al eens beheerst was (expertise-omkering); bij een fout in de herhaling het filmpje achter een hulpknop (Sander 29-12)');
   // nieuw leerdoel: knop bij de leeropdracht
   const nieuw=await p.evaluate(ld=>{ const it=maakItem(ld,{trede:3,bron:'nieuw'}); it.leeropdracht=true; return leeropdrachtHtml(it) },leerdoel);
   ok(/<video class="filmvideo"/.test(nieuw)&&!/Bekijk ook/.test(nieuw),'bij een nieuw leerdoel: filmpje meteen als beeld bij de leeropdracht');
