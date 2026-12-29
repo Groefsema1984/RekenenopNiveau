@@ -1,0 +1,95 @@
+{
+ "slug": "v3-stoep",
+ "vak": "verkeer",
+ "groep": 3,
+ "titel": "Stoep en straat",
+ "leerdoel": "Je leert waar je loopt en speelt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over de stoep.",
+   "kop": "Stoep en straat",
+   "tekst": "Waar loop je?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lopen doe je op de stoep. De straat is voor auto's en fietsen.",
+   "kop": "De stoep is voor jou",
+   "tekst": "Loop op de stoep.",
+   "component": {
+    "type": "straat",
+    "stap": "plek"
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Is er geen stoep? Loop dan aan de kant van de weg. Loop het liefst links.",
+   "kop": "Geen stoep?",
+   "tekst": "Loop aan de kant van de weg.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Waarom links? Dan zie je de auto's aankomen. Zij zien jou ook.",
+   "kop": "Waarom links?",
+   "tekst": "Je ziet het verkeer aankomen.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Spelen doe je niet op straat. Speel op het plein of in de speeltuin.",
+   "links": {
+    "kop": "Op straat",
+    "tekst": "Daar rijden auto's. Dat is gevaarlijk.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Speeltuin",
+    "tekst": "Daar kun je veilig spelen.",
+    "soort": "goed"
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Er is één plek waar spelen wel mag. Dat is een woonerf. Daar rijden auto's heel langzaam.",
+   "kop": "Het woonerf",
+   "tekst": "In een woonerf mag je spelen.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je loopt op een weg zonder stoep. Waar loop je het liefst? Denk even na.",
+   "vraag": "Er is geen stoep. Waar loop je het liefst?",
+   "opties": [
+    "Links aan de kant",
+    "In het midden",
+    "Rechts op de weg"
+   ],
+   "antwoord": "Links aan de kant",
+   "antwoord_stem": "Links aan de kant. Dan zie je de auto's aankomen.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Loop op de stoep. Geen stoep: loop links aan de kant. Speel in de speeltuin, niet op straat.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Loop op de stoep",
+    "Geen stoep: loop links aan de kant",
+    "Speel in de speeltuin, niet op straat"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

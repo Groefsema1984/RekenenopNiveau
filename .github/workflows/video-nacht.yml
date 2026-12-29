@@ -1,5 +1,5 @@
 # Uitlegvideo's 's nachts automatisch omzetten naar de nieuwe huisstijl (video-factory).
-# Gratis: lessen schrijven met het gratis niveau van Gemini (alleen als het geheim GEMINI_API_KEY bestaat),
+# Lessen schrijft Claude (vanaf 29-12, alleen gratis); Gemini alleen met de hand en gemini=ja,
 # stem Aoede via de stemserver van Op Niveau, render met Remotion. Niets gaat live: de video's komen
 # als download (artifact) bij deze run, en de wachtrij staat in video-factory/queue.json.
 name: Video nacht
@@ -13,6 +13,9 @@ on:
       aantal:
         description: 'Hoeveel video''s deze nacht'
         default: '10'
+      gemini:
+        description: 'Gemini laten schrijven (kost geld: de sleutel heeft betalen aan). Alleen met akkoord Sander: ja'
+        default: 'nee'
 permissions:
   contents: write
 concurrency: video-nacht
@@ -50,7 +53,8 @@ jobs:
           pip install -q 'pydantic>=2.8,<3'
           cd video-factory/remotion && npm ci --no-audit --no-fund
       - name: Lessen schrijven (Gemini, gratis niveau)
-        if: env.GEMINI_API_KEY != ''
+        # Sander 29-12: alleen gratis. De Gemini-sleutel heeft betalen aan, dus alleen met de hand en gemini=ja.
+        if: env.GEMINI_API_KEY != '' && github.event.inputs.gemini == 'ja'
         timeout-minutes: 110
         run: python3 video-factory/schrijf_les.py --batch "$AANTAL" || true
       - name: Video's bouwen

@@ -1,0 +1,119 @@
+{
+ "slug": "n6-vast-vloeibaar-gas",
+ "vak": "natuur",
+ "groep": 6,
+ "titel": "Vast, vloeibaar en gas",
+ "leerdoel": "Je leert hoe een stof van vorm verandert door warmte.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag gaat het over vast, vloeibaar en gas.",
+   "kop": "Vast, vloeibaar en gas",
+   "tekst": "Water kan alle drie.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Een stof kan vast zijn, vloeibaar of een gas. Water kan het allemaal.",
+   "kop": "Drie vormen van water",
+   "punten": [
+    "Vast: ijs",
+    "Vloeibaar: water",
+    "Gas: waterdamp"
+   ],
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "IJs wordt warm. Het smelt en wordt water. Dat heet smelten.",
+   "kop": "Smelten",
+   "tekst": "Vast wordt vloeibaar.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "ijs",
+     "smelten",
+     "water"
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Water wordt heel warm. Het verdampt en wordt waterdamp. Dat heet verdampen.",
+   "kop": "Verdampen",
+   "tekst": "Vloeibaar wordt gas.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "water",
+     "verdampen",
+     "waterdamp"
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het kan ook terug. Waterdamp koelt af en wordt weer druppels. Dat heet condenseren.",
+   "kop": "Condenseren",
+   "tekst": "Gas wordt vloeibaar.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "waterdamp",
+     "condenseren",
+     "druppels"
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Water koelt heel ver af. Het bevriest en wordt ijs. Dat heet stollen.",
+   "kop": "Stollen",
+   "tekst": "Vloeibaar wordt vast.",
+   "component": {
+    "type": "keten",
+    "stappen": [
+     "water",
+     "stollen",
+     "ijs"
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je doucht warm. Daarna is de spiegel nat. Wat gebeurt er met de waterdamp? Denk even na.",
+   "vraag": "De spiegel wordt nat na het douchen. Wat gebeurt er met de waterdamp?",
+   "opties": [
+    "Hij koelt af",
+    "Hij wordt warmer",
+    "Hij wordt ijs"
+   ],
+   "antwoord": "Hij koelt af",
+   "antwoord_stem": "Hij koelt af. Tegen de koude spiegel wordt waterdamp weer druppels. Dat is condenseren.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Vast, vloeibaar en gas. Warmer: smelten en verdampen. Kouder: condenseren en stollen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Vast, vloeibaar en gas",
+    "Warmer: smelten en verdampen",
+    "Kouder: condenseren en stollen"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

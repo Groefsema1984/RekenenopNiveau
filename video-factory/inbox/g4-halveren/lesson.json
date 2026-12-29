@@ -1,0 +1,96 @@
+{
+ "slug": "g4-halveren",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Halveren",
+ "leerdoel": "Je leert de helft nemen van een getal.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je halveren.",
+   "kop": "Halveren",
+   "tekst": "De helft van een getal.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Halveren is eerlijk in twee delen. Elk deel is even groot.",
+   "kop": "Wat is halveren?",
+   "tekst": "Verdeel in twee gelijke delen.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     5,
+     5
+    ],
+    "label": "de helft van 10"
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De helft van tien is vijf. Want vijf plus vijf is tien.",
+   "kop": "Halveren en dubbelen",
+   "tekst": "Halveren is het omgekeerde van dubbelen.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Een groot getal halveer je in stukjes. Neem eerst de helft van de tientallen. Dan de helft van de eenheden.",
+   "kop": "De helft van 48",
+   "punten": [
+    "De helft van 40 is 20",
+    "De helft van 8 is 4",
+    "20 en 4 is 24"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk op de getallenlijn. Vierentwintig ligt precies in het midden.",
+   "kop": "In het midden",
+   "tekst": "De helft van 48 is 24.",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 48,
+    "stap": 4,
+    "markeer": [
+     24
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Wat is de helft van zesentachtig? Denk even na.",
+   "vraag": "Wat is de helft van 86?",
+   "opties": [
+    "43",
+    "34",
+    "48"
+   ],
+   "antwoord": "43",
+   "antwoord_stem": "Drieënveertig. De helft van tachtig is veertig. De helft van zes is drie.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Halveren: twee gelijke delen. Het omgekeerde van dubbelen. Eerst tientallen, dan eenheden.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Halveren: twee gelijke delen",
+    "Het omgekeerde van dubbelen",
+    "Eerst tientallen, dan eenheden"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "g3-dubbelen",
+ "vak": "rekenen",
+ "groep": 3,
+ "titel": "Dubbelen tot 20",
+ "leerdoel": "Je leert dubbelen herkennen en gebruiken.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je dubbelen.",
+   "kop": "Dubbelen",
+   "tekst": "Twee keer hetzelfde getal.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk naar deze twee groepjes. Er zijn er twee keer vier.",
+   "kop": "Twee keer vier",
+   "tekst": "Vier en vier is acht.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     4,
+     4
+    ],
+    "label": "4 + 4"
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Twee keer hetzelfde getal heet een dubbel. Vier plus vier is een dubbel.",
+   "kop": "Wat is een dubbel?",
+   "tekst": "Twee keer hetzelfde getal.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zes plus zes is ook een dubbel. Dat is twaalf.",
+   "kop": "Zes en zes",
+   "tekst": "6 + 6 = 12",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     6,
+     6
+    ],
+    "label": "6 + 6"
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Dubbelen helpen je rekenen. Weet je vijf plus vijf? Dan weet je ook vijf plus zes.",
+   "kop": "Dubbel plus één",
+   "punten": [
+    "5 + 5 = 10",
+    "5 + 6 is één meer",
+    "5 + 6 = 11"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op de getallenlijn zie je het ook. Van vijf naar elf is zes erbij.",
+   "kop": "Op de getallenlijn",
+   "tekst": "5 + 6 = 11",
+   "component": {
+    "type": "getallenlijn",
+    "van": 0,
+    "tot": 12,
+    "stap": 1,
+    "sprong": [
+     5,
+     11
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Hoeveel is zeven plus zeven? Denk even na.",
+   "vraag": "Hoeveel is 7 + 7?",
+   "opties": [
+    "14",
+    "12",
+    "15"
+   ],
+   "antwoord": "14",
+   "antwoord_stem": "Veertien. Zeven plus zeven is veertien.",
+   "component": {
+    "type": "groepjes",
+    "groepen": [
+     7,
+     7
+    ]
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Dubbel: twee keer hetzelfde getal. 4 + 4 = 8 en 6 + 6 = 12. Dubbel plus één helpt je rekenen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Dubbel: twee keer hetzelfde getal",
+    "4 + 4 = 8 en 6 + 6 = 12",
+    "Dubbel plus één helpt je rekenen"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

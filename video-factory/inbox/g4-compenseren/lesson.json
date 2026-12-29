@@ -1,0 +1,125 @@
+{
+ "slug": "g4-compenseren",
+ "vak": "rekenen",
+ "groep": 4,
+ "titel": "Handig rekenen met 9",
+ "leerdoel": "Je leert handig plus en min negen rekenen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag reken je handig met negen.",
+   "kop": "Handig met 9",
+   "tekst": "Een slimme manier.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Plus tien is makkelijk. Van vierendertig naar vierenveertig.",
+   "kop": "Plus 10 is makkelijk",
+   "tekst": "34 + 10 = 44",
+   "component": {
+    "type": "getallenlijn",
+    "van": 30,
+    "tot": 50,
+    "stap": 1,
+    "sprong": [
+     34,
+     44
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Plus negen doe je zo. Eerst plus tien. Dan één terug.",
+   "kop": "34 + 9",
+   "punten": [
+    "34 + 10 = 44",
+    "Eén terug: 44 - 1",
+    "34 + 9 = 43"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op de getallenlijn zie je twee sprongen. Een grote naar voren. Een kleine terug.",
+   "kop": "Twee sprongen",
+   "tekst": "34 + 10 - 1 = 43",
+   "component": {
+    "type": "getallenlijn",
+    "van": 30,
+    "tot": 50,
+    "stap": 1,
+    "sprongen": [
+     [
+      34,
+      44
+     ],
+     [
+      44,
+      43
+     ]
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Min negen gaat net andersom. Eerst min tien. Dan één erbij.",
+   "kop": "52 - 9",
+   "punten": [
+    "52 - 10 = 42",
+    "Eén erbij: 42 + 1",
+    "52 - 9 = 43"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let goed op de laatste stap. Bij plus ga je terug. Bij min ga je verder.",
+   "links": {
+    "kop": "Plus 9",
+    "tekst": "Plus 10, dan 1 terug.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Min 9",
+    "tekst": "Min 10, dan 1 erbij.",
+    "soort": "goed"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Hoeveel is zesentwintig plus negen? Denk even na.",
+   "vraag": "Hoeveel is 26 + 9?",
+   "opties": [
+    "35",
+    "36",
+    "37"
+   ],
+   "antwoord": "35",
+   "antwoord_stem": "Vijfendertig. Plus tien is zesendertig. Eén terug is vijfendertig.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Plus 9: plus 10, één terug. Min 9: min 10, één erbij. Zo reken je snel en handig.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Plus 9: plus 10, één terug",
+    "Min 9: min 10, één erbij",
+    "Zo reken je snel en handig"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  }
+ ]
+}

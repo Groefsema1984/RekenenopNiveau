@@ -1,0 +1,940 @@
+{
+ "uitleg": "Onderwerpen voor nieuwe uitlegvideo's (vanaf 29-12): leerdoelen die nog geen film hebben. Claude schrijft de les (gratis binnen het abonnement), geen betaalde Gemini. Vul aan voordat de todo-lijst op is.",
+ "onderwerpen": [
+  {
+   "slug": "g3-dubbelen",
+   "vak": "rekenen",
+   "groep": 3,
+   "titel": "Dubbelen tot 20",
+   "leerdoelen": [
+    "G01.dubbel"
+   ],
+   "kern": "dubbelen als 4+4 en 6+6 zien en gebruiken"
+  },
+  {
+   "slug": "g3-sprongen",
+   "vak": "rekenen",
+   "groep": 3,
+   "titel": "Sprongen op de getallenlijn",
+   "leerdoelen": [
+    "G01.sprongen"
+   ],
+   "kern": "springen per 2, 5 en 10 op de getallenlijn"
+  },
+  {
+   "slug": "g3-groter-kleiner",
+   "vak": "rekenen",
+   "groep": 3,
+   "titel": "Groter en kleiner",
+   "leerdoelen": [
+    "G01.groter"
+   ],
+   "kern": "getallen tot 20 vergelijken, meer en minder"
+  },
+  {
+   "slug": "g3-lengte",
+   "vak": "rekenen",
+   "groep": 3,
+   "titel": "Langer en korter",
+   "leerdoelen": [
+    "M01.lengte"
+   ],
+   "kern": "lengte vergelijken en meten met een liniaal of stappen"
+  },
+  {
+   "slug": "g3-zwaar-licht",
+   "vak": "rekenen",
+   "groep": 3,
+   "titel": "Zwaar en licht",
+   "leerdoelen": [
+    "M01.zwaar"
+   ],
+   "kern": "gewicht vergelijken met een weegschaal"
+  },
+  {
+   "slug": "g3-kalender",
+   "vak": "rekenen",
+   "groep": 3,
+   "titel": "Dagen van de week",
+   "leerdoelen": [
+    "B01.kalender"
+   ],
+   "kern": "dagen en maanden in de goede volgorde, de kalender lezen"
+  },
+  {
+   "slug": "g4-halveren",
+   "vak": "rekenen",
+   "groep": 4,
+   "titel": "Halveren",
+   "leerdoelen": [
+    "G02.halveren"
+   ],
+   "kern": "de helft nemen van getallen tot 100"
+  },
+  {
+   "slug": "g4-verschil",
+   "vak": "rekenen",
+   "groep": 4,
+   "titel": "Het verschil uitrekenen",
+   "leerdoelen": [
+    "G02.verschil"
+   ],
+   "kern": "verschil tussen twee getallen met de getallenlijn"
+  },
+  {
+   "slug": "g4-compenseren",
+   "vak": "rekenen",
+   "groep": 4,
+   "titel": "Handig rekenen met 9",
+   "leerdoelen": [
+    "G02.compenseren"
+   ],
+   "kern": "+9 als +10-1 en -9 als -10+1"
+  },
+  {
+   "slug": "g4-keer-zoveel",
+   "vak": "rekenen",
+   "groep": 4,
+   "titel": "Keer zoveel",
+   "leerdoelen": [
+    "V02.keerzoveel"
+   ],
+   "kern": "twee keer zoveel, drie keer zoveel"
+  },
+  {
+   "slug": "g4-tabel-lezen",
+   "vak": "rekenen",
+   "groep": 4,
+   "titel": "Een tabel lezen",
+   "leerdoelen": [
+    "B02.tabel"
+   ],
+   "kern": "gegevens opzoeken in een eenvoudige tabel"
+  },
+  {
+   "slug": "g5-tijdsduur",
+   "vak": "rekenen",
+   "groep": 5,
+   "titel": "Hoe lang duurt het?",
+   "leerdoelen": [
+    "M03.tijdsduur"
+   ],
+   "kern": "tijdsduur uitrekenen van begintijd tot eindtijd"
+  },
+  {
+   "slug": "g5-gewicht",
+   "vak": "rekenen",
+   "groep": 5,
+   "titel": "Gram en kilogram",
+   "leerdoelen": [
+    "M03.gewicht"
+   ],
+   "kern": "gram en kilogram, 1 kg is 1000 gram"
+  },
+  {
+   "slug": "g5-symmetrie",
+   "vak": "rekenen",
+   "groep": 5,
+   "titel": "Symmetrie",
+   "leerdoelen": [
+    "M03.symmetrie"
+   ],
+   "kern": "spiegelas vinden en een figuur symmetrisch maken"
+  },
+  {
+   "slug": "g5-recept",
+   "vak": "rekenen",
+   "groep": 5,
+   "titel": "Een recept omrekenen",
+   "leerdoelen": [
+    "V03.recept"
+   ],
+   "kern": "recept voor meer personen met een verhoudingstabel"
+  },
+  {
+   "slug": "g5-prijs-per-stuk",
+   "vak": "rekenen",
+   "groep": 5,
+   "titel": "Prijs per stuk",
+   "leerdoelen": [
+    "V03.perstuk"
+   ],
+   "kern": "van totaalprijs naar prijs per stuk"
+  },
+  {
+   "slug": "g6-hoeken",
+   "vak": "rekenen",
+   "groep": 6,
+   "titel": "Hoeken: recht, scherp en stomp",
+   "leerdoelen": [
+    "M04.hoeken"
+   ],
+   "kern": "rechte, scherpe en stompe hoek herkennen"
+  },
+  {
+   "slug": "g6-spiegelen",
+   "vak": "rekenen",
+   "groep": 6,
+   "titel": "Spiegelen",
+   "leerdoelen": [
+    "M04.spiegel"
+   ],
+   "kern": "een figuur spiegelen in een spiegellijn"
+  },
+  {
+   "slug": "g6-lijngrafiek",
+   "vak": "rekenen",
+   "groep": 6,
+   "titel": "Een lijngrafiek lezen",
+   "leerdoelen": [
+    "B04.lijn"
+   ],
+   "kern": "waarden aflezen en een stijging zien in een lijngrafiek"
+  },
+  {
+   "slug": "g6-verhoudingen",
+   "vak": "rekenen",
+   "groep": 6,
+   "titel": "Verhoudingen",
+   "leerdoelen": [
+    "V04.verhouding"
+   ],
+   "kern": "verhoudingen als 1 op 3 begrijpen en vergelijken"
+  },
+  {
+   "slug": "g7-bouwsels",
+   "vak": "rekenen",
+   "groep": 7,
+   "titel": "Bouwsels van blokjes",
+   "leerdoelen": [
+    "M05.bouwsel"
+   ],
+   "kern": "blokjes tellen in een bouwsel, ook de verstopte"
+  },
+  {
+   "slug": "g7-vooraanzicht",
+   "vak": "rekenen",
+   "groep": 7,
+   "titel": "Voor, zij en boven",
+   "leerdoelen": [
+    "M05.vooraanzicht"
+   ],
+   "kern": "vooraanzicht, zijaanzicht en bovenaanzicht van een bouwsel"
+  },
+  {
+   "slug": "g7-kans",
+   "vak": "rekenen",
+   "groep": 7,
+   "titel": "Kans: zeker, mogelijk, onmogelijk",
+   "leerdoelen": [
+    "B06.kanswoorden"
+   ],
+   "kern": "kanswoorden gebruiken bij dobbelstenen en zakjes"
+  },
+  {
+   "slug": "g8-coordinaten",
+   "vak": "rekenen",
+   "groep": 8,
+   "titel": "Coördinaten",
+   "leerdoelen": [
+    "M06.coordinaten"
+   ],
+   "kern": "een punt vinden met coördinaten in een rooster"
+  },
+  {
+   "slug": "g8-bouwplaat",
+   "vak": "rekenen",
+   "groep": 8,
+   "titel": "Een bouwplaat",
+   "leerdoelen": [
+    "M06.bouwplaat"
+   ],
+   "kern": "welke bouwplaat hoort bij een kubus of doos"
+  },
+  {
+   "slug": "g8-midden",
+   "vak": "rekenen",
+   "groep": 8,
+   "titel": "Het getal in het midden",
+   "leerdoelen": [
+    "G06.midden"
+   ],
+   "kern": "het getal precies in het midden van twee getallen"
+  },
+  {
+   "slug": "t4-woordbetekenis",
+   "vak": "taal",
+   "groep": 4,
+   "titel": "Wat betekent dat woord?",
+   "leerdoelen": [
+    "W2.betekenis",
+    "W2.context"
+   ],
+   "kern": "betekenis van een woord afleiden uit de zin"
+  },
+  {
+   "slug": "t5-ei-ij",
+   "vak": "taal",
+   "groep": 5,
+   "titel": "Ei of ij?",
+   "leerdoelen": [
+    "S3.ei-ij"
+   ],
+   "kern": "ei en ij: woorden onthouden en het ezelsbruggetje opzoeken"
+  },
+  {
+   "slug": "t5-verdubbelen",
+   "vak": "taal",
+   "groep": 5,
+   "titel": "Medeklinker verdubbelen",
+   "leerdoelen": [
+    "S3.verdubbelen"
+   ],
+   "kern": "bakker, zakken: korte klank en dubbele medeklinker"
+  },
+  {
+   "slug": "t5-verlengen",
+   "vak": "taal",
+   "groep": 5,
+   "titel": "Verlengen: d of t aan het eind",
+   "leerdoelen": [
+    "S3.verlengen"
+   ],
+   "kern": "hond, honden: verlengen om de laatste letter te horen"
+  },
+  {
+   "slug": "t5-toonloze-e",
+   "vak": "taal",
+   "groep": 5,
+   "titel": "De toonloze e",
+   "leerdoelen": [
+    "S3.toonloos"
+   ],
+   "kern": "de stomme e in woorden als lopen en gebak"
+  },
+  {
+   "slug": "t5-figuurlijk",
+   "vak": "taal",
+   "groep": 5,
+   "titel": "Figuurlijke taal",
+   "leerdoelen": [
+    "W3.figuurlijk"
+   ],
+   "kern": "uitdrukkingen als twee linkerhanden hebben"
+  },
+  {
+   "slug": "t5-woordvorming",
+   "vak": "taal",
+   "groep": 5,
+   "titel": "Nieuwe woorden maken",
+   "leerdoelen": [
+    "W3.vorming"
+   ],
+   "kern": "samenstellingen en woorden met -heid, -ing, on-"
+  },
+  {
+   "slug": "t5-hoofdzaak",
+   "vak": "taal",
+   "groep": 5,
+   "titel": "Waar gaat de tekst over?",
+   "leerdoelen": [
+    "L3.hoofdzaak"
+   ],
+   "kern": "hoofdzaak en bijzaak in een korte tekst"
+  },
+  {
+   "slug": "t6-woordrelaties",
+   "vak": "taal",
+   "groep": 6,
+   "titel": "Woorden die bij elkaar horen",
+   "leerdoelen": [
+    "W4.relaties"
+   ],
+   "kern": "synoniem, tegenstelling en overkoepelend woord"
+  },
+  {
+   "slug": "t6-verwarren",
+   "vak": "taal",
+   "groep": 6,
+   "titel": "Woorden die je verwart",
+   "leerdoelen": [
+    "W4.verwar"
+   ],
+   "kern": "woorden die op elkaar lijken, zoals lenen en lenen"
+  },
+  {
+   "slug": "t6-verbanden",
+   "vak": "taal",
+   "groep": 6,
+   "titel": "Signaal van een verband",
+   "leerdoelen": [
+    "L4.verbanden"
+   ],
+   "kern": "oorzaak, gevolg en tegenstelling in een tekst"
+  },
+  {
+   "slug": "t6-kritisch-lezen",
+   "vak": "taal",
+   "groep": 6,
+   "titel": "Kritisch lezen",
+   "leerdoelen": [
+    "L4.kritisch"
+   ],
+   "kern": "klopt dit? feit, mening en wie de tekst schreef"
+  },
+  {
+   "slug": "t7-schema",
+   "vak": "taal",
+   "groep": 7,
+   "titel": "Een tekst in een schema",
+   "leerdoelen": [
+    "L5.schema"
+   ],
+   "kern": "de inhoud van een tekst in een schema zetten"
+  },
+  {
+   "slug": "t8-bewijs",
+   "vak": "taal",
+   "groep": 8,
+   "titel": "Bewijs in de tekst",
+   "leerdoelen": [
+    "L6.bewijs"
+   ],
+   "kern": "het antwoord onderbouwen met een zin uit de tekst"
+  },
+  {
+   "slug": "bs4-normen",
+   "vak": "burgerschap",
+   "groep": 4,
+   "titel": "Regels en afspraken",
+   "leerdoelen": [
+    "normen.2",
+    "basiswaarden.2"
+   ],
+   "kern": "waarom we afspraken maken en wat er gebeurt als iemand ze breekt"
+  },
+  {
+   "slug": "bs4-meedoen",
+   "vak": "burgerschap",
+   "groep": 4,
+   "titel": "Meedoen in de klas",
+   "leerdoelen": [
+    "meedoen.2"
+   ],
+   "kern": "je helpen en meedoen in de klas en de buurt"
+  },
+  {
+   "slug": "bs5-samen-praten",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Samen praten, ook als je het oneens bent",
+   "leerdoelen": [
+    "dialoog.3"
+   ],
+   "kern": "luisteren, je mening zeggen en de ander laten uitpraten"
+  },
+  {
+   "slug": "bs5-wie-ben-ik",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Wie ben ik?",
+   "leerdoelen": [
+    "identiteit.3"
+   ],
+   "kern": "wat jou jou maakt: je familie, je hobby's en je groepen"
+  },
+  {
+   "slug": "bs5-online",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Veilig online",
+   "leerdoelen": [
+    "online.3"
+   ],
+   "kern": "wat je wel en niet deelt online en wat je doet bij iets naars"
+  },
+  {
+   "slug": "bs6-geloven",
+   "vak": "burgerschap",
+   "groep": 6,
+   "titel": "Verschillende geloven",
+   "leerdoelen": [
+    "levensbeschouwing.4"
+   ],
+   "kern": "verschillende geloven en levensovertuigingen in Nederland, met respect"
+  },
+  {
+   "slug": "bs6-discriminatie",
+   "vak": "burgerschap",
+   "groep": 6,
+   "titel": "Wat is discriminatie?",
+   "leerdoelen": [
+    "discriminatie.4"
+   ],
+   "kern": "anders behandelen om wie je bent, en wat je ertegen doet"
+  },
+  {
+   "slug": "bs6-duurzaam",
+   "vak": "burgerschap",
+   "groep": 6,
+   "titel": "Zuinig op de aarde",
+   "leerdoelen": [
+    "duurzaam.4"
+   ],
+   "kern": "afval scheiden, minder weggooien en energie besparen"
+  },
+  {
+   "slug": "bs6-wat-is-nieuws",
+   "vak": "burgerschap",
+   "groep": 6,
+   "titel": "Wat is nieuws?",
+   "leerdoelen": [
+    "nieuws.4"
+   ],
+   "kern": "wat nieuws maakt en waar je het kunt vinden"
+  },
+  {
+   "slug": "bs7-reclame",
+   "vak": "burgerschap",
+   "groep": 7,
+   "titel": "Reclame herkennen",
+   "leerdoelen": [
+    "beinvloeding.5"
+   ],
+   "kern": "hoe reclame en influencers je proberen over te halen"
+  },
+  {
+   "slug": "bs7-dilemma",
+   "vak": "burgerschap",
+   "groep": 7,
+   "titel": "Een dilemma",
+   "leerdoelen": [
+    "dilemma.5"
+   ],
+   "kern": "twee goede keuzes die botsen, en hoe je kiest"
+  },
+  {
+   "slug": "bs7-recht",
+   "vak": "burgerschap",
+   "groep": 7,
+   "titel": "Wat doet een rechter?",
+   "leerdoelen": [
+    "recht.5"
+   ],
+   "kern": "wetten, de rechter en eerlijk straffen"
+  },
+  {
+   "slug": "bs7-diversiteit",
+   "vak": "burgerschap",
+   "groep": 7,
+   "titel": "Iedereen is anders",
+   "leerdoelen": [
+    "diversiteit.5"
+   ],
+   "kern": "verschillen tussen mensen en samenleven met respect"
+  },
+  {
+   "slug": "bs8-machten",
+   "vak": "burgerschap",
+   "groep": 8,
+   "titel": "Wie maakt de wetten?",
+   "leerdoelen": [
+    "machten.6"
+   ],
+   "kern": "de drie machten: wetten maken, uitvoeren en rechtspreken"
+  },
+  {
+   "slug": "bs8-europa",
+   "vak": "burgerschap",
+   "groep": 8,
+   "titel": "Nederland in de Europese Unie",
+   "leerdoelen": [
+    "europa.6"
+   ],
+   "kern": "wat de EU is en wat landen samen afspreken"
+  },
+  {
+   "slug": "bs8-migratie",
+   "vak": "burgerschap",
+   "groep": 8,
+   "titel": "Waarom mensen verhuizen naar een ander land",
+   "leerdoelen": [
+    "migratie.6"
+   ],
+   "kern": "redenen voor migratie: werk, familie, oorlog"
+  },
+  {
+   "slug": "bs8-verzorgingsstaat",
+   "vak": "burgerschap",
+   "groep": 8,
+   "titel": "Samen zorgen voor elkaar",
+   "leerdoelen": [
+    "verzorgingsstaat.6"
+   ],
+   "kern": "belasting betalen voor zorg, school en een uitkering"
+  },
+  {
+   "slug": "n3-lichaam",
+   "vak": "natuur",
+   "groep": 3,
+   "titel": "Je lichaam",
+   "leerdoelen": [
+    "M1.lichaam"
+   ],
+   "kern": "de delen van je lichaam en wat ze doen"
+  },
+  {
+   "slug": "n3-zintuigen",
+   "vak": "natuur",
+   "groep": 3,
+   "titel": "Je vijf zintuigen",
+   "leerdoelen": [
+    "M1.zintuig"
+   ],
+   "kern": "zien, horen, ruiken, proeven en voelen"
+  },
+  {
+   "slug": "n3-weer",
+   "vak": "natuur",
+   "groep": 3,
+   "titel": "Het weer",
+   "leerdoelen": [
+    "A1.weer"
+   ],
+   "kern": "zon, regen, wind en wolken, en wat je aantrekt"
+  },
+  {
+   "slug": "n3-licht",
+   "vak": "natuur",
+   "groep": 3,
+   "titel": "Licht en donker",
+   "leerdoelen": [
+    "K1.licht"
+   ],
+   "kern": "waar licht vandaan komt en hoe een schaduw ontstaat"
+  },
+  {
+   "slug": "n4-gezond",
+   "vak": "natuur",
+   "groep": 4,
+   "titel": "Gezond leven",
+   "leerdoelen": [
+    "M2.gezond"
+   ],
+   "kern": "gezond eten, bewegen en genoeg slapen"
+  },
+  {
+   "slug": "n4-onderzoeken",
+   "vak": "natuur",
+   "groep": 4,
+   "titel": "Zelf onderzoeken",
+   "leerdoelen": [
+    "T2.onderzoek"
+   ],
+   "kern": "een vraag, een voorspelling, testen en kijken wat er gebeurt"
+  },
+  {
+   "slug": "n5-diergroepen",
+   "vak": "natuur",
+   "groep": 5,
+   "titel": "Groepen dieren",
+   "leerdoelen": [
+    "D3.dier"
+   ],
+   "kern": "zoogdieren, vogels, vissen, reptielen en amfibieën"
+  },
+  {
+   "slug": "n5-techniek",
+   "vak": "natuur",
+   "groep": 5,
+   "titel": "Techniek om je heen",
+   "leerdoelen": [
+    "T3.techniek"
+   ],
+   "kern": "hefboom, katrol en tandwiel in dingen die je kent"
+  },
+  {
+   "slug": "n6-vast-vloeibaar-gas",
+   "vak": "natuur",
+   "groep": 6,
+   "titel": "Vast, vloeibaar en gas",
+   "leerdoelen": [
+    "S4.fase"
+   ],
+   "kern": "smelten, stollen, verdampen en condenseren"
+  },
+  {
+   "slug": "n6-zintuigen-werken",
+   "vak": "natuur",
+   "groep": 6,
+   "titel": "Hoe je oog werkt",
+   "leerdoelen": [
+    "M4.zintuig"
+   ],
+   "kern": "licht valt in je oog, je hersenen maken er een beeld van"
+  },
+  {
+   "slug": "n7-krachten",
+   "vak": "natuur",
+   "groep": 7,
+   "titel": "Krachten",
+   "leerdoelen": [
+    "K5.kracht"
+   ],
+   "kern": "duwen, trekken, zwaartekracht en wrijving"
+  },
+  {
+   "slug": "n7-ontwerpen",
+   "vak": "natuur",
+   "groep": 7,
+   "titel": "Een ontwerp maken",
+   "leerdoelen": [
+    "T5.ontwerp"
+   ],
+   "kern": "probleem, ontwerp, testen en verbeteren"
+  },
+  {
+   "slug": "n8-energie",
+   "vak": "natuur",
+   "groep": 8,
+   "titel": "Energie omzetten",
+   "leerdoelen": [
+    "K6.energie"
+   ],
+   "kern": "energie verandert van vorm: beweging, warmte, licht"
+  },
+  {
+   "slug": "n8-reactie",
+   "vak": "natuur",
+   "groep": 8,
+   "titel": "Stoffen veranderen",
+   "leerdoelen": [
+    "S6.reactie"
+   ],
+   "kern": "verbranden en roesten: er ontstaat een nieuwe stof"
+  },
+  {
+   "slug": "e4-school",
+   "vak": "engels",
+   "groep": 4,
+   "titel": "School in het Engels",
+   "leerdoelen": [
+    "W2.school.horen",
+    "W2.school.zin"
+   ],
+   "kern": "pen, book, teacher en andere schoolwoorden"
+  },
+  {
+   "slug": "e4-familie",
+   "vak": "engels",
+   "groep": 4,
+   "titel": "Familie in het Engels",
+   "leerdoelen": [
+    "W2.familie.horen",
+    "W2.familie.zin"
+   ],
+   "kern": "mother, father, sister, brother"
+  },
+  {
+   "slug": "e5-weer-maanden",
+   "vak": "engels",
+   "groep": 5,
+   "titel": "Het weer en de maanden",
+   "leerdoelen": [
+    "W3.weer.betekenis",
+    "W3.maanden.betekenis"
+   ],
+   "kern": "sunny, rainy en de maanden van het jaar"
+  },
+  {
+   "slug": "e6-winkel",
+   "vak": "engels",
+   "groep": 6,
+   "titel": "In de winkel",
+   "leerdoelen": [
+    "M4.winkel"
+   ],
+   "kern": "iets vragen en betalen in een winkel in het Engels"
+  },
+  {
+   "slug": "e6-de-weg",
+   "vak": "engels",
+   "groep": 6,
+   "titel": "De weg vragen",
+   "leerdoelen": [
+    "M4.weg"
+   ],
+   "kern": "left, right, straight on: de weg vragen en uitleggen"
+  },
+  {
+   "slug": "e7-gevoelens",
+   "vak": "engels",
+   "groep": 7,
+   "titel": "Gevoelens in het Engels",
+   "leerdoelen": [
+    "W5.gevoel.betekenis"
+   ],
+   "kern": "happy, sad, angry, nervous en wanneer je ze zegt"
+  },
+  {
+   "slug": "v3-stoep",
+   "vak": "verkeer",
+   "groep": 3,
+   "titel": "Stoep en straat",
+   "leerdoelen": [
+    "1L1"
+   ],
+   "kern": "lopen op de stoep, en wat als er geen stoep is"
+  },
+  {
+   "slug": "v3-zebrapad",
+   "vak": "verkeer",
+   "groep": 3,
+   "titel": "Zebrapad en voetgangerslicht",
+   "leerdoelen": [
+    "1L3"
+   ],
+   "kern": "veilig oversteken bij een zebrapad en een voetgangerslicht"
+  },
+  {
+   "slug": "v4-gezien-worden",
+   "vak": "verkeer",
+   "groep": 4,
+   "titel": "Zien en gezien worden",
+   "leerdoelen": [
+    "1S1"
+   ],
+   "kern": "lichte kleren en reflectoren in het donker"
+  },
+  {
+   "slug": "v4-gordel",
+   "vak": "verkeer",
+   "groep": 4,
+   "titel": "Meerijden in de auto",
+   "leerdoelen": [
+    "1S2"
+   ],
+   "kern": "gordel om, achterin zitten en veilig uitstappen"
+  },
+  {
+   "slug": "v4-fiets-in-orde",
+   "vak": "verkeer",
+   "groep": 4,
+   "titel": "Je fiets in orde",
+   "leerdoelen": [
+    "1F1"
+   ],
+   "kern": "bel, remmen, licht en reflectoren"
+  },
+  {
+   "slug": "v4-eerste-borden",
+   "vak": "verkeer",
+   "groep": 4,
+   "titel": "Je eerste verkeersborden",
+   "leerdoelen": [
+    "1B1"
+   ],
+   "kern": "rond met rode rand, rond en blauw, driehoek"
+  },
+  {
+   "slug": "v5-waar-fiets-je",
+   "vak": "verkeer",
+   "groep": 5,
+   "titel": "Waar fiets je?",
+   "leerdoelen": [
+    "2F1"
+   ],
+   "kern": "fietspad, en anders rechts op de rijbaan"
+  },
+  {
+   "slug": "v5-afslaan",
+   "vak": "verkeer",
+   "groep": 5,
+   "titel": "Richting aangeven en afslaan",
+   "leerdoelen": [
+    "2F2"
+   ],
+   "kern": "hand uitsteken, achterom kijken en afslaan"
+  },
+  {
+   "slug": "v5-verkeerslichten",
+   "vak": "verkeer",
+   "groep": 5,
+   "titel": "Verkeerslichten",
+   "leerdoelen": [
+    "2B2"
+   ],
+   "kern": "rood, oranje en groen, en de fietslichten"
+  },
+  {
+   "slug": "v6-rechts-voor",
+   "vak": "verkeer",
+   "groep": 6,
+   "titel": "Rechts gaat voor",
+   "leerdoelen": [
+    "2V1"
+   ],
+   "kern": "gelijkwaardig kruispunt: verkeer van rechts gaat voor"
+  },
+  {
+   "slug": "v6-haaientanden",
+   "vak": "verkeer",
+   "groep": 6,
+   "titel": "Haaientanden en voorrangsweg",
+   "leerdoelen": [
+    "2V2"
+   ],
+   "kern": "haaientanden en het voorrangsbord"
+  },
+  {
+   "slug": "v6-fietsen-groep",
+   "vak": "verkeer",
+   "groep": 6,
+   "titel": "Fietsen met de klas",
+   "leerdoelen": [
+    "2S1"
+   ],
+   "kern": "twee naast elkaar, afstand houden en samen oversteken"
+  },
+  {
+   "slug": "v7-rotonde",
+   "vak": "verkeer",
+   "groep": 7,
+   "titel": "De rotonde",
+   "leerdoelen": [
+    "3V2"
+   ],
+   "kern": "voorrang op de rotonde en een uitrit"
+  },
+  {
+   "slug": "v8-wie-bepaalt",
+   "vak": "verkeer",
+   "groep": 8,
+   "titel": "Wie bepaalt wat je doet?",
+   "leerdoelen": [
+    "3S2"
+   ],
+   "kern": "agent, verkeerslicht, bord en dan de regels"
+  },
+  {
+   "slug": "v8-inhalen",
+   "vak": "verkeer",
+   "groep": 8,
+   "titel": "Inhalen",
+   "leerdoelen": [
+    "3F1"
+   ],
+   "kern": "links inhalen: achterom kijken, richting aangeven, ruimte"
+  },
+  {
+   "slug": "gs3-canon",
+   "vak": "geschiedenis",
+   "groep": 3,
+   "titel": "Wat is de canon?",
+   "leerdoelen": [
+    "C1.canon"
+   ],
+   "kern": "de canon als lijst met belangrijke verhalen uit het verleden"
+  }
+ ]
+}

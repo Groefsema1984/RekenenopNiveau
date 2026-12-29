@@ -644,6 +644,388 @@
    "status": "keuring",
    "bijgewerkt": "2026-12-25T20:54",
    "notitie": ""
+  },
+  "g3-dubbelen": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:31"
+  },
+  "g3-sprongen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g3-groter-kleiner": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g3-lengte": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g3-zwaar-licht": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g3-kalender": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g4-halveren": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:33"
+  },
+  "g4-verschil": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g4-compenseren": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:36"
+  },
+  "g4-keer-zoveel": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g4-tabel-lezen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g5-tijdsduur": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g5-gewicht": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g5-symmetrie": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g5-recept": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g5-prijs-per-stuk": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g6-hoeken": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g6-spiegelen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g6-lijngrafiek": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g6-verhoudingen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g7-bouwsels": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g7-vooraanzicht": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g7-kans": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g8-coordinaten": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g8-bouwplaat": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "g8-midden": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t4-woordbetekenis": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t5-ei-ij": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:58"
+  },
+  "t5-verdubbelen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t5-verlengen": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:53"
+  },
+  "t5-toonloze-e": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t5-figuurlijk": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t5-woordvorming": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t5-hoofdzaak": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t6-woordrelaties": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t6-verwarren": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t6-verbanden": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t6-kritisch-lezen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t7-schema": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "t8-bewijs": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs4-normen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs4-meedoen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs5-samen-praten": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs5-wie-ben-ik": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs5-online": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs6-geloven": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs6-discriminatie": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs6-duurzaam": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs6-wat-is-nieuws": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs7-reclame": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs7-dilemma": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs7-recht": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs7-diversiteit": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs8-machten": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T10:00"
+  },
+  "bs8-europa": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs8-migratie": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "bs8-verzorgingsstaat": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n3-lichaam": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n3-zintuigen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n3-weer": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n3-licht": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n4-gezond": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n4-onderzoeken": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n5-diergroepen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n5-techniek": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n6-vast-vloeibaar-gas": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:44"
+  },
+  "n6-zintuigen-werken": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n7-krachten": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n7-ontwerpen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n8-energie": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "n8-reactie": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "e4-school": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "e4-familie": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "e5-weer-maanden": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "e6-winkel": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "e6-de-weg": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "e7-gevoelens": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v3-stoep": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:46"
+  },
+  "v3-zebrapad": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:48"
+  },
+  "v4-gezien-worden": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v4-gordel": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v4-fiets-in-orde": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v4-eerste-borden": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v5-waar-fiets-je": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v5-afslaan": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v5-verkeerslichten": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v6-rechts-voor": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-29T09:56"
+  },
+  "v6-haaientanden": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v6-fietsen-groep": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v7-rotonde": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v8-wie-bepaalt": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "v8-inhalen": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
+  },
+  "gs3-canon": {
+   "status": "todo",
+   "notitie": "nieuw onderwerp 29-12"
   }
  }
 }

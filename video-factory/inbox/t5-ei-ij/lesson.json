@@ -1,0 +1,158 @@
+{
+ "slug": "t5-ei-ij",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "Ei of ij?",
+ "leerdoel": "Je leert hoe je ei en ij onthoudt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag gaat het over ei en ij.",
+   "kop": "Ei of ij?",
+   "tekst": "Ze klinken hetzelfde.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Luister naar trein en pijl. Je hoort dezelfde klank. Toch schrijf je ze anders.",
+   "kop": "Dezelfde klank",
+   "tekst": "trein met ei, pijl met ij",
+   "component": {
+    "type": "woorden",
+    "zin": "de trein en de pijl",
+    "markeer": [
+     {
+      "woord": "trein",
+      "soort": "accent"
+     },
+     {
+      "woord": "pijl",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Er is geen regel voor. Je moet het woord onthouden. Dat heet een weetwoord.",
+   "kop": "Een weetwoord",
+   "tekst": "Onthoud hoe je het schrijft.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo onthoud je het het best.",
+   "kop": "Zo leer je het",
+   "punten": [
+    "Kijk goed hoe het woord eruitziet",
+    "Schrijf het een paar keer op",
+    "Twijfel je? Zoek het op"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Er is wel een trucje. Ei heet de korte ei. IJ heet de lange ij. Kijk maar: de ij heeft een staart.",
+   "kop": "Korte ei en lange ij",
+   "tekst": "De ij heeft een lange staart.",
+   "component": {
+    "type": "woorden",
+    "zin": "ei - ij",
+    "markeer": [
+     {
+      "woord": "ij",
+      "soort": "accent",
+      "label": "lange ij"
+     }
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Veel woorden met de lange ij ken je al. Ook veel woorden met de korte ei.",
+   "kop": "Woorden om te onthouden",
+   "punten": [
+    "Lange ij: tijd, wij, kijken",
+    "Korte ei: klein, trein, geit",
+    "Leer ze samen met een plaatje in je hoofd"
+   ],
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lees deze zin maar eens. Er staan drie woorden met de lange ij in.",
+   "kop": "Drie keer ij",
+   "tekst": "Wij kijken naar het ijs.",
+   "component": {
+    "type": "woorden",
+    "zin": "Wij kijken naar het ijs.",
+    "markeer": [
+     {
+      "woord": "Wij",
+      "soort": "accent"
+     },
+     {
+      "woord": "kijken",
+      "soort": "accent"
+     },
+     {
+      "woord": "ijs",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Soms helpt de betekenis. Deze twee woorden klinken hetzelfde.",
+   "links": {
+    "kop": "leiden",
+    "tekst": "Je leidt de groep naar buiten.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "lijden",
+    "tekst": "Je lijdt pijn.",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Hoe schrijf je het koude toetje? Denk even na.",
+   "vraag": "Hoe schrijf je het koude toetje?",
+   "opties": [
+    "ijsje",
+    "eisje",
+    "ijssje"
+   ],
+   "antwoord": "ijsje",
+   "antwoord_stem": "IJsje, met de lange ij. Dat woord moet je onthouden.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Ei en ij klinken hetzelfde. Het zijn weetwoorden. Twijfel je? Zoek het op.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Ei en ij klinken hetzelfde",
+    "Het zijn weetwoorden",
+    "Twijfel je? Zoek het op"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

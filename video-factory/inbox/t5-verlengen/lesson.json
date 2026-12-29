@@ -1,0 +1,140 @@
+{
+ "slug": "t5-verlengen",
+ "vak": "taal",
+ "groep": 5,
+ "titel": "Verlengen: d of t aan het eind",
+ "leerdoel": "Je leert met verlengen horen of een woord eindigt op d of t.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je verlengen.",
+   "kop": "Verlengen",
+   "tekst": "Hoor je d of t?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zeg het woord hond maar eens. Aan het eind hoor je een t. Toch schrijf je een d.",
+   "kop": "Je hoort een t",
+   "tekst": "Hond schrijf je met een d.",
+   "component": {
+    "type": "woorden",
+    "zin": "de hond",
+    "markeer": [
+     {
+      "woord": "hond",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Hoe weet je dat? Maak het woord langer. Hond wordt honden. Nu hoor je de d goed.",
+   "kop": "Maak het woord langer",
+   "tekst": "hond wordt honden",
+   "component": {
+    "type": "woorden",
+    "zin": "twee honden",
+    "markeer": [
+     {
+      "woord": "honden",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo doe je dat bij elk woord. Hoor je een t aan het eind?",
+   "kop": "Stap voor stap",
+   "punten": [
+    "Hoor je een t aan het eind?",
+    "Maak het woord langer",
+    "Hoor je d? Schrijf een d"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Neem deze twee woorden. Ze klinken aan het eind hetzelfde.",
+   "links": {
+    "kop": "bed",
+    "tekst": "Verleng: bedden. Je hoort een d.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "pet",
+    "tekst": "Verleng: petten. Je hoort een t.",
+    "soort": "goed"
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Bij b en p werkt het net zo. Je hoort een p aan het eind.",
+   "links": {
+    "kop": "web",
+    "tekst": "Verleng: webben. Je hoort een b.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "kip",
+    "tekst": "Verleng: kippen. Je hoort een p.",
+    "soort": "goed"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook verlengen met een ander woord. Rond wordt ronde. Dus rond met een d.",
+   "kop": "Ook bij andere woorden",
+   "tekst": "rond wordt een ronde bal",
+   "component": {
+    "type": "woorden",
+    "zin": "een ronde bal",
+    "markeer": [
+     {
+      "woord": "ronde",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een groot dier dat hinnikt. Eindigt dat woord op een d of een t? Verleng het woord. Denk even na.",
+   "vraag": "Een groot dier dat hinnikt. Eindigt het op d of t?",
+   "opties": [
+    "d",
+    "t"
+   ],
+   "antwoord": "d",
+   "antwoord_stem": "Op een d. Paard wordt paarden. Je hoort een d.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Je hoort een t aan het eind. Maak het woord langer. Hoor je d? Schrijf een d.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Je hoort een t aan het eind",
+    "Maak het woord langer",
+    "Hoor je d? Schrijf een d"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}

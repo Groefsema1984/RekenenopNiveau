@@ -1,0 +1,96 @@
+{
+ "slug": "v3-zebrapad",
+ "vak": "verkeer",
+ "groep": 3,
+ "titel": "Zebrapad en voetgangerslicht",
+ "leerdoel": "Je leert veilig oversteken bij een zebrapad en een verkeerslicht.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over het zebrapad.",
+   "kop": "Het zebrapad",
+   "tekst": "Veilig oversteken.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Dit is een zebrapad. Het heeft witte strepen. Auto's moeten hier stoppen.",
+   "kop": "Witte strepen",
+   "tekst": "Auto's en fietsers moeten stoppen.",
+   "component": {
+    "type": "straat",
+    "stap": "plek",
+    "zebrapad": true
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Let op! Niet elke auto stopt. Kijk dus eerst of hij echt stopt.",
+   "kop": "Kijk eerst goed",
+   "tekst": "Stopt de auto echt?",
+   "component": {
+    "type": "straat",
+    "stap": "kijk",
+    "zebrapad": true,
+    "auto": "links"
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Soms staat er een licht voor voetgangers. Luister dan naar het licht.",
+   "kop": "Het voetgangerslicht",
+   "punten": [
+    "Rood: je wacht",
+    "Groen: je mag oversteken",
+    "Kijk ook bij groen goed"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ook bij groen kijk je goed. Een auto die afslaat moet jou laten gaan. Doet hij dat ook?",
+   "kop": "Ook bij groen",
+   "tekst": "Let op auto's die afslaan.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je staat bij een zebrapad. Er komt een auto aan. Wat doe je eerst? Denk even na.",
+   "vraag": "Er komt een auto aan. Wat doe je eerst?",
+   "opties": [
+    "Kijken of hij stopt",
+    "Meteen oversteken",
+    "Hard rennen"
+   ],
+   "antwoord": "Kijken of hij stopt",
+   "antwoord_stem": "Eerst kijken of hij stopt. Niet elke auto stopt.",
+   "component": {
+    "type": "straat",
+    "stap": "stop",
+    "zebrapad": true,
+    "auto": "links"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Zebrapad: auto's moeten stoppen. Kijk of de auto echt stopt. Rood: wacht. Groen: kijk en ga.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Zebrapad: auto's moeten stoppen",
+    "Kijk of de auto echt stopt",
+    "Rood: wacht. Groen: kijk en ga"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  }
+ ]
+}
