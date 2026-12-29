@@ -78,15 +78,15 @@
   },
   {
    "layout": "quiz",
-   "stem": "Het wordt donker. Je fiets heeft geen licht. Wat doe je? Denk even na.",
-   "vraag": "Het wordt donker. Je hebt geen licht. Wat doe je?",
+   "stem": "Het wordt donker. Je lampje is kapot. Wat doe je? Denk even na.",
+   "vraag": "Het wordt donker. Je lampje is kapot. Wat doe je?",
    "opties": [
+    "Je loopt naast je fiets",
     "Je fietst snel naar huis",
-    "Je laat je licht eerst maken",
     "Je fietst op de stoep"
    ],
-   "antwoord": "Je laat je licht eerst maken",
-   "antwoord_stem": "Je laat je licht maken. Zonder licht zien anderen je niet goed.",
+   "antwoord": "Je loopt naast je fiets",
+   "antwoord_stem": "Je loopt naast je fiets. Zonder licht zien anderen je niet goed.",
    "id": 8,
    "sfeer": "licht"
   },

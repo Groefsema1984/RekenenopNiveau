@@ -3,7 +3,7 @@
  "vak": "burgerschap",
  "groep": 4,
  "titel": "Regels en afspraken",
- "leerdoel": "Je leert waarom we afspraken maken.",
+ "leerdoel": "Je leert waarom we regels en afspraken hebben.",
  "scenes": [
   {
    "layout": "titel",
@@ -35,35 +35,15 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Afspraken helpen. Dan kan iedereen fijn spelen en leren.",
-   "kop": "Waarom?",
-   "tekst": "Zo is het fijn voor iedereen.",
+   "stem": "Zulke regels heten ook normen. Ze zeggen hoe we met elkaar omgaan. Zo is het fijn voor iedereen.",
+   "kop": "Normen",
+   "tekst": "Een norm: zo gaan we met elkaar om.",
    "id": 4,
    "sfeer": "licht"
   },
   {
-   "layout": "uitleg",
-   "stem": "Soms houdt iemand zich niet aan een afspraak. Dat kan gebeuren.",
-   "kop": "Een afspraak breken",
-   "tekst": "Iedereen vergist zich weleens.",
-   "id": 5,
-   "sfeer": "licht"
-  },
-  {
-   "layout": "stappen",
-   "stem": "Dan kun je dit doen. Praat erover. Zeg sorry. Maak het weer goed.",
-   "kop": "Wat doe je dan?",
-   "punten": [
-    "Praat erover",
-    "Zeg sorry",
-    "Maak het weer goed"
-   ],
-   "id": 6,
-   "sfeer": "licht"
-  },
-  {
    "layout": "vergelijk",
-   "stem": "Er zijn ook regels buiten de klas.",
+   "stem": "Er zijn ook normen buiten de klas.",
    "links": {
     "kop": "Thuis",
     "tekst": "Je ruimt je eigen spullen op.",
@@ -71,34 +51,54 @@
    },
    "rechts": {
     "kop": "Op straat",
-    "tekst": "Je wacht bij een rood licht.",
+    "tekst": "Je groet de buren.",
     "soort": "goed"
    },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms houdt iemand zich niet aan een afspraak. Soms per ongeluk. Soms ook expres.",
+   "kop": "Het gaat mis",
+   "tekst": "Per ongeluk of expres.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Dan kun je dit doen. Praat erover. Deed je iets fout? Zeg dan sorry. Maak het weer goed.",
+   "kop": "Wat doe je dan?",
+   "punten": [
+    "Praat erover",
+    "Deed je iets fout? Zeg sorry",
+    "Maak het weer goed"
+   ],
    "id": 7,
    "sfeer": "licht"
   },
   {
    "layout": "quiz",
-   "stem": "Tim pakt de bal af van Sara. Dat mag niet. Wat kan Tim nu het beste doen? Denk even na.",
+   "stem": "Tim pakt de bal af van Sara. Wat doet Tim nu het best? Denk even na.",
    "vraag": "Tim pakte de bal af. Wat doet Tim nu het best?",
    "opties": [
     "Hij lacht erom",
-    "Hij geeft de bal terug",
-    "Hij rent weg"
+    "Hij rent weg",
+    "Hij geeft de bal terug"
    ],
    "antwoord": "Hij geeft de bal terug",
-   "antwoord_stem": "Hij geeft de bal terug en zegt sorry. Zo maakt hij het weer goed.",
+   "antwoord_stem": "Hij geeft de bal terug. Zo maakt hij het weer goed.",
    "id": 8,
    "sfeer": "licht"
   },
   {
    "layout": "samenvatting",
-   "stem": "Afspraken zorgen dat het fijn is. Brak je een afspraak? Zeg sorry. Maak het daarna weer goed.",
+   "stem": "Regels en afspraken heten ook normen. Normen zorgen dat het fijn is. Ging het mis? Praat erover en maak het goed.",
    "kop": "Dit weet je nu",
    "punten": [
-    "Afspraken zorgen dat het fijn is",
-    "Brak je een afspraak? Zeg sorry",
-    "Maak het daarna weer goed"
+    "Regels en afspraken heten ook normen",
+    "Normen zorgen dat het fijn is",
+    "Ging het mis? Praat erover en maak het goed"
    ],
    "id": 9,
    "sfeer": "licht"

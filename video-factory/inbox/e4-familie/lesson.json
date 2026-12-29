@@ -23,11 +23,12 @@
   },
   {
    "layout": "stappen",
-   "stem": "Zo zeg je mama en papa. Mother is moeder. Father is vader.",
+   "stem": "Zo zeg je mama en papa. Mother is moeder. Father is vader. Bij th zit je tong tussen je tanden.",
    "kop": "Ouders",
    "punten": [
     "mother: moeder",
-    "father: vader"
+    "father: vader",
+    "th: tong tussen je tanden"
    ],
    "id": 3,
    "sfeer": "licht"
@@ -71,7 +72,7 @@
   },
   {
    "layout": "vergelijk",
-   "stem": "Let goed op het verschil.",
+   "stem": "Brother en sister lijken op elkaar. Brother is een jongen, je broer. Sister is een meisje, je zus.",
    "links": {
     "kop": "brother",
     "tekst": "broer: een jongen",

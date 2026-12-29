@@ -35,9 +35,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Bij rood stop je altijd voor de streep. Ook als er niemand aankomt.",
+   "stem": "Bij rood stop je voor de streep. Ook als er niemand aankomt. Staat er een bordje: rechtsaf voor fietsers vrij? Dan mag je wel rechtsaf.",
    "kop": "Rood",
-   "tekst": "Altijd stoppen voor de streep.",
+   "tekst": "Stoppen voor de streep.",
    "id": 4,
    "sfeer": "licht"
   },
@@ -74,8 +74,8 @@
     "soort": "goed"
    },
    "rechts": {
-    "kop": "Autolicht",
-    "tekst": "Er is ook een fietslicht? Dan volg je dat.",
+    "kop": "Geen fietslicht",
+    "tekst": "Dan volg je het gewone licht.",
     "soort": "neutraal"
    },
    "id": 8,
@@ -105,10 +105,10 @@
   },
   {
    "layout": "samenvatting",
-   "stem": "Rood: altijd stoppen voor de streep. Oranje: stoppen als het nog veilig kan. Groen: rijden, maar blijf opletten.",
+   "stem": "Rood: stoppen voor de streep. Oranje: stoppen als het nog veilig kan. Groen: rijden, maar blijf opletten.",
    "kop": "Dit weet je nu",
    "punten": [
-    "Rood: altijd stoppen voor de streep",
+    "Rood: stoppen voor de streep",
     "Oranje: stoppen als het nog veilig kan",
     "Groen: rijden, maar blijf opletten"
    ],
