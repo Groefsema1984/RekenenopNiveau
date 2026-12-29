@@ -681,7 +681,7 @@
   },
   "g4-compenseren": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16 (29-12); wacht op tik Sander voor live",
    "bijgewerkt": "2026-12-29T10:14"
   },
   "g4-keer-zoveel": {
@@ -758,8 +758,8 @@
   },
   "t5-ei-ij": {
    "status": "keuring",
-   "notitie": "",
-   "bijgewerkt": "2026-12-29T10:14"
+   "notitie": "groen door 16 (29-12); wacht op tik Sander voor live",
+   "bijgewerkt": "2026-12-29T10:17"
   },
   "t5-verdubbelen": {
    "status": "todo",
@@ -913,7 +913,7 @@
   },
   "n6-vast-vloeibaar-gas": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16 (29-12); wacht op tik Sander voor live",
    "bijgewerkt": "2026-12-29T10:14"
   },
   "n6-zintuigen-werken": {
@@ -962,12 +962,12 @@
   },
   "v3-stoep": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16 (29-12); wacht op tik Sander voor live",
    "bijgewerkt": "2026-12-29T10:14"
   },
   "v3-zebrapad": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16 (29-12); wacht op tik Sander voor live",
    "bijgewerkt": "2026-12-29T10:14"
   },
   "v4-gezien-worden": {
@@ -999,9 +999,9 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "v6-rechts-voor": {
-   "status": "keuring",
-   "notitie": "",
-   "bijgewerkt": "2026-12-29T10:14"
+   "status": "qa_ok",
+   "notitie": "dubbel met live film v5-rechts-gaat-voor (2V1): niet plaatsen",
+   "bijgewerkt": "2026-12-29T10:19"
   },
   "v6-haaientanden": {
    "status": "todo",

@@ -874,7 +874,8 @@
    "leerdoelen": [
     "2V1"
    ],
-   "kern": "gelijkwaardig kruispunt: verkeer van rechts gaat voor"
+   "kern": "gelijkwaardig kruispunt: verkeer van rechts gaat voor",
+   "notitie": "dubbel: v5-rechts-gaat-voor bestaat al"
   },
   {
    "slug": "v6-haaientanden",

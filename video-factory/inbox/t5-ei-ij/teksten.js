@@ -12,7 +12,7 @@ const TEKSTEN_LES = [
   "Er is geen regel voor. Je moet het woord onthouden. Dat heet een weetwoord.",
   "Een weetwoord",
   "Onthoud hoe je het schrijft.",
-  "Zo onthoud je het het best.",
+  "Oefen ze vaak, dan onthoud je ze.",
   "Zo leer je het",
   "Kijk goed hoe het woord eruitziet",
   "Schrijf het een paar keer op",

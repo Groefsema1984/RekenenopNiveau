@@ -25,7 +25,7 @@ const TEKSTEN_LES = [
   "Komt er iemand van rechts en iemand van links? Dan wacht jij op rechts. Links wacht op jou.",
   "Van twee kanten",
   "Eerst rechts, dan jij, dan links.",
-  "Zo pak je het aan bij elk kruispunt.",
+  "Zo pak je het aan bij elk gelijkwaardig kruispunt.",
   "Stap voor stap",
   "Kijk: zijn er borden of haaientanden?",
   "Niets? Dan gaat rechts voor",
