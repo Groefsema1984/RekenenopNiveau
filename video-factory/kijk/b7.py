@@ -7,7 +7,7 @@ les('t6-verwarren','taal',6,'Woorden die je verwart','Je leert het verschil tuss
  V('Zo zie je het verschil.',K('Liggen','Het boek ligt op tafel.','neutraal'),K('Leggen','Ik leg het boek op tafel.','neutraal')),
  U('Bij zitten en zetten werkt het net zo. Ik zit op de stoel. Ik zet de beker op tafel.','Zitten en zetten','Zitten doe je zelf, zetten doe je met iets.'),
  U('Kennen en kunnen verwar je ook snel. Ik ken dat liedje. Ik kan goed zwemmen.','Kennen en kunnen','Kennen: weten wie of wat. Kunnen: iets kunnen doen.'),
- U('Bij een verschil gebruik je dan. Mijn broer is groter dan ik. Is het even groot? Dan zeg je: even groot als.','Groter dan','Verschil: groter dan. Hetzelfde: even groot als.'),
+ U('Bij een verschil gebruik je het woord dan. Mijn broer is groter dan ik. Is het even groot? Dan zeg je: even groot als.','Groter dan','Verschil: groter dan. Hetzelfde: even groot als.'),
  S('Twijfel je? Stel dan deze vraag. Doet het ding het zelf? Dan is het liggen of zitten. Doe jij iets met een ding? Dan is het leggen of zetten.','Zo kies je',['Doet het ding het zelf? Liggen, zitten','Doe jij iets met een ding? Leggen, zetten']),
  Q('Je jas is op de grond gevallen. Welke zin is goed? Denk even na.','Je jas is op de grond gevallen. Welke zin is goed?',['Mijn jas legt op de grond','Mijn jas ligt op de grond','Mijn jas leggen op de grond'],'Mijn jas ligt op de grond','Mijn jas ligt op de grond. De jas doet het zelf, dus het is liggen.'),
  Z('',['Liggen en zitten doe je zelf','Leggen en zetten doe je met iets','Kennen is weten, kunnen is iets doen','Groter dan, maar even groot als']),

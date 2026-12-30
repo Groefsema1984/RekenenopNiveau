@@ -2,23 +2,23 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "t6-verwarren": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T06:02"
   },
   "t6-verbanden": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T06:03"
   },
   "bs6-wat-is-nieuws": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T06:05"
   },
   "bs4-meedoen": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T06:06"
   },
   "bs5-samen-praten": {
