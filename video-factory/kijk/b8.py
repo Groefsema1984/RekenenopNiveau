@@ -4,7 +4,7 @@ les('t6-kritisch-lezen','taal',6,'Kritisch lezen','Je leert nagaan of een tekst 
  U('Niet alles wat je leest, klopt. Daarom lees je kritisch. Je denkt na over wat er staat.','Kritisch lezen','Je denkt na: klopt dit?'),
  U('Een feit kun je nakijken. Een fiets heeft twee wielen.','Een feit','Een feit kun je nakijken.'),
  U('Een mening is wat iemand vindt. Een ander kan het anders vinden. Fietsen is het leukst.','Een mening','Wat iemand vindt.'),
- V('Zo zie je het verschil bij Amsterdam.',K('Feit','Amsterdam is de hoofdstad van Nederland.','neutraal'),K('Mening','Amsterdam is de mooiste stad.','neutraal')),
+ V('Hier zie je twee zinnen over Amsterdam. De eerste is een feit, de tweede een mening.',K('Feit','Amsterdam is de hoofdstad van Nederland.','neutraal'),K('Mening','Amsterdam is de mooiste stad.','neutraal')),
  U('Woorden als mooi, leuk en beste wijzen vaak op een mening.','Let op deze woorden','Mooi, leuk, beste: vaak een mening.'),
  U('Kijk ook wie de tekst schreef. Een winkel wil dat je iets koopt. Die schrijft vooral over de goede kanten.','Wie schreef het?','Wat wil de schrijver?'),
  S('Stel jezelf drie vragen bij een tekst. Is dit een feit of een mening? Wie schreef het, en waarom? Kan ik het ergens anders nakijken?','Drie vragen',['Feit of mening?','Wie schreef het, en waarom?','Kan ik het nakijken?']),

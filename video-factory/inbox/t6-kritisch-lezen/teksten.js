@@ -14,7 +14,7 @@ const TEKSTEN_LES = [
   "Een mening is wat iemand vindt. Een ander kan het anders vinden. Fietsen is het leukst.",
   "Een mening",
   "Wat iemand vindt.",
-  "Zo zie je het verschil bij Amsterdam.",
+  "Hier zie je twee zinnen over Amsterdam. De eerste is een feit, de tweede een mening.",
   "Amsterdam is de hoofdstad van Nederland.",
   "Amsterdam is de mooiste stad.",
   "Woorden als mooi, leuk en beste wijzen vaak op een mening.",

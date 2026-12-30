@@ -2,23 +2,23 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "t6-kritisch-lezen": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-30T12:01"
+   "status": "keuring",
+   "notitie": "groen door 16",
+   "bijgewerkt": "2026-12-30T12:10"
   },
   "n4-onderzoeken": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T12:03"
   },
   "n7-krachten": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T12:04"
   },
   "e7-gevoelens": {
-   "status": "qa_ok",
-   "notitie": "",
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T12:05"
   },
   "v4-gezien-worden": {
