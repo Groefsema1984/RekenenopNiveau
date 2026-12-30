@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "t6-kritisch-lezen": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T11:45"
+  },
+  "n4-onderzoeken": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T11:47"
+  },
+  "v4-gezien-worden": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T11:49"
+  },
+  "n7-krachten": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T11:53"
+  },
+  "e7-gevoelens": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T11:56"
+  },
   "t6-verwarren": {
    "status": "keuring",
    "notitie": "groen door 16",
@@ -878,10 +903,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "t6-kritisch-lezen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "t7-schema": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
@@ -961,10 +982,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "n4-onderzoeken": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "n5-diergroepen": {
    "status": "approved",
    "notitie": "",
@@ -980,10 +997,6 @@
    "bijgewerkt": "2026-12-29T10:14"
   },
   "n6-zintuigen-werken": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "n7-krachten": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
@@ -1017,10 +1030,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "e7-gevoelens": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "v3-stoep": {
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
@@ -1030,10 +1039,6 @@
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
    "bijgewerkt": "2026-12-29T10:14"
-  },
-  "v4-gezien-worden": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
   },
   "v4-eerste-borden": {
    "status": "todo",

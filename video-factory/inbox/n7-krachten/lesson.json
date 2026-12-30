@@ -1,0 +1,127 @@
+{
+ "slug": "n7-krachten",
+ "vak": "natuur",
+ "groep": 7,
+ "titel": "Krachten",
+ "leerdoel": "Je leert over duwen, trekken, zwaartekracht en wrijving.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over krachten.",
+   "kop": "Krachten",
+   "tekst": "Duwen, trekken en meer.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een kracht kan iets laten bewegen. Of iets laten stoppen. Of iets van vorm veranderen.",
+   "kop": "Wat is een kracht?",
+   "tekst": "Bewegen, stoppen of van vorm veranderen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Je kunt duwen of trekken. Allebei zijn het krachten.",
+   "links": {
+    "kop": "Duwen",
+    "tekst": "Je duwt een kar vooruit.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Trekken",
+    "tekst": "Je trekt een slee achter je aan.",
+    "soort": "neutraal"
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De aarde trekt alles naar beneden. Dat heet zwaartekracht. Daarom valt een bal op de grond.",
+   "kop": "Zwaartekracht",
+   "tekst": "De aarde trekt alles naar beneden.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zwaartekracht zie je niet. Toch werkt hij altijd. Ook als je springt, kom je weer neer.",
+   "kop": "Altijd aan het werk",
+   "tekst": "Je ziet hem niet, maar hij werkt.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wrijving is een kracht die afremt. Die ontstaat als twee dingen langs elkaar schuren.",
+   "kop": "Wrijving",
+   "tekst": "Een kracht die afremt.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Hoe ruwer het vlak, hoe meer wrijving.",
+   "links": {
+    "kop": "Ruw",
+    "tekst": "Op zand rem je snel af.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Glad",
+    "tekst": "Op ijs glijd je ver door.",
+    "soort": "neutraal"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wrijving is vaak handig. Door wrijving kun je remmen op je fiets. Zonder wrijving glijd je overal uit.",
+   "kop": "Handig",
+   "tekst": "Remmen kan door wrijving.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Krachten in het kort. Duwen en trekken doe je zelf. Zwaartekracht trekt naar beneden. Wrijving remt af.",
+   "kop": "Vier krachten",
+   "punten": [
+    "Duwen en trekken",
+    "Zwaartekracht: naar beneden",
+    "Wrijving: remt af"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je zet je fiets op een helling en laat hem los. Hij rolt vanzelf naar beneden. Waardoor komt dat? Denk even na.",
+   "vraag": "Je fiets rolt vanzelf de helling af. Waardoor?",
+   "opties": [
+    "Jij duwt hem vooruit",
+    "De aarde trekt hem omlaag",
+    "Het zand remt hem af"
+   ],
+   "antwoord": "De aarde trekt hem omlaag",
+   "antwoord_stem": "De aarde trekt de fiets omlaag. Dat is zwaartekracht.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een kracht laat iets bewegen, stoppen of vervormen. Zwaartekracht trekt alles naar beneden. Wrijving remt af.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een kracht laat iets bewegen, stoppen of vervormen",
+    "Zwaartekracht trekt alles naar beneden",
+    "Wrijving remt af"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

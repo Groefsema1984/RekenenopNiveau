@@ -1,0 +1,112 @@
+{
+ "slug": "e7-gevoelens",
+ "vak": "engels",
+ "groep": 7,
+ "titel": "Gevoelens in het Engels",
+ "leerdoel": "Je leert gevoelens benoemen in het Engels.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je gevoelens in het Engels.",
+   "kop": "Gevoelens",
+   "tekst": "How do you feel?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In het Engels vraag je: how do you feel? Dat betekent: hoe voel je je?",
+   "kop": "How do you feel?",
+   "tekst": "Hoe voel je je?",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Dit zijn vier gevoelens. Happy is blij. Sad is verdrietig. Angry is boos. Nervous is zenuwachtig.",
+   "kop": "Vier gevoelens",
+   "punten": [
+    "happy: blij",
+    "sad: verdrietig",
+    "angry: boos",
+    "nervous: zenuwachtig"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je zegt het met I feel. I feel happy betekent: ik voel me blij.",
+   "kop": "I feel …",
+   "tekst": "I feel happy: ik voel me blij.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt ook I am zeggen. I am sad betekent: ik ben verdrietig.",
+   "kop": "I am …",
+   "tekst": "I am sad: ik ben verdrietig.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Sad en angry verwar je snel.",
+   "links": {
+    "kop": "sad",
+    "tekst": "Verdrietig. Je moet bijna huilen.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "angry",
+    "tekst": "Boos. Iets is oneerlijk.",
+    "soort": "neutraal"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nervous voel je vaak voor iets spannends. Zoals een toets of een wedstrijd.",
+   "kop": "Nervous",
+   "tekst": "Voor iets spannends.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wil je zeggen waarom? Gebruik dan because. I feel happy because it is my birthday.",
+   "kop": "Because",
+   "tekst": "Because betekent: omdat.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je moet zo een spreekbeurt houden. Je buik kriebelt. Wat zeg je in het Engels? Denk even na.",
+   "vraag": "Je moet zo een spreekbeurt houden. Wat zeg je?",
+   "opties": [
+    "I am angry",
+    "I am happy",
+    "I am nervous"
+   ],
+   "antwoord": "I am nervous",
+   "antwoord_stem": "Je zegt I am nervous. Je bent zenuwachtig voor iets spannends.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "happy: blij, sad: verdrietig. angry: boos, nervous: zenuwachtig. I feel … of I am …, en waarom met because.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "happy: blij, sad: verdrietig",
+    "angry: boos, nervous: zenuwachtig",
+    "I feel … of I am …, en waarom met because"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}
