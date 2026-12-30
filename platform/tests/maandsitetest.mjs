@@ -19,7 +19,8 @@ page.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.
 page.on('console', m => { if (m.type() === 'error' && /Content Security Policy/.test(m.text())) { fouten++; console.log('✗ CSP: ' + m.text()); } });
 page.on('dialog', d => d.accept());
 await page.route('https://www.mollie.com/**', r => r.fulfill({ contentType: 'text/html', body: 'Mollie' }));
-await page.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{},toon:['rekenen','taal','topo','engels','lezen','compleet']};` }));
+let ACTIE = '';   // nieuwjaarsactie: config.js actie (onderaan getest)
+await page.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{},toon:['rekenen','taal','topo','engels','lezen','compleet']${ACTIE}};` }));
 await page.route(SB + '/**', async r => {
   const u = new URL(r.request().url()), body = r.request().postData();
   const json = (b, s = 200) => r.fulfill({ status: s, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(b) });
@@ -89,6 +90,24 @@ try {
   await page.check('#vAkkoord'); await page.check('#vDirect'); await page.click('#startKnop');
   await page.waitForURL('https://www.mollie.com/**', { timeout: 10000 });
   ok(st.start && st.start.pakket === 'compleet' && st.start.plan === 'jaar', 'laatste week: naar iDEAL met Compleet per jaar');
+} catch (e) { fouten++; console.log('✗ ' + e.message); }
+// nieuwjaarsactie (Sander 30-12): elke gewone aanmelding krijgt de gratis maand, zonder code te zien
+try {
+  const ctx2 = await browser.newContext({ viewport: { width: 420, height: 900 } }), p2 = await ctx2.newPage();
+  p2.on('pageerror', e => { fouten++; console.log('✗ fout in de pagina: ' + e.message); });
+  await p2.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: `window.OPNIVEAU={supabaseUrl:'${SB}',supabaseAnonKey:'anon-test',apps:{},toon:['rekenen','taal','topo','engels','lezen','compleet']${ACTIE}};` }));
+  ACTIE = ",actie:{code:'NIEUWJAAR',tot:'2099-01-31',kop:'Nieuwjaarsactie: de eerste maand gratis',tekst:'Meld u aan en oefen een maand gratis.'}";
+  await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1');
+  ok(await p2.isVisible('#stapMaand') && await p2.isHidden('#kiesStap') && await p2.isHidden('#mdCode') && (await p2.inputValue('#mdCode')) === 'NIEUWJAAR', 'actie: gewone aanmelding toont de gratis maand, zonder codeveld');
+  ok((await p2.textContent('#stapMaand h2')) === 'Nieuwjaarsactie: de eerste maand gratis' && (await p2.textContent('#stapMaand h2 + p')).startsWith('Meld u aan'), 'actie: eigen kop en tekst');
+  await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1&maand=vrienden');
+  ok((await p2.inputValue('#mdCode')) === 'VRIENDEN' && await p2.isVisible('#mdCode'), 'actie: een eigen maandcode (VRIENDEN) blijft gewoon werken');
+  await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1&kopen=typen');
+  ok(await p2.isHidden('#stapMaand'), 'actie: de typcursus kopen gaat gewoon door');
+  ACTIE = ",actie:{code:'NIEUWJAAR',tot:'2020-01-31'}";
+  await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1');
+  ok(await p2.isHidden('#stapMaand') && await p2.isVisible('#kiesStap'), 'actie voorbij: de gewone aanmelding');
+  await ctx2.close();
 } catch (e) { fouten++; console.log('✗ ' + e.message); }
 await browser.close();
 console.log(`\nMaandcode op de site: ${goed} goed, ${fouten} fout.`);
