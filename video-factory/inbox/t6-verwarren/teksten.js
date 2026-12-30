@@ -23,9 +23,9 @@ const TEKSTEN_LES = [
   "Kennen en kunnen verwar je ook snel. Ik ken dat liedje. Ik kan goed zwemmen.",
   "Kennen en kunnen",
   "Kennen: weten wie of wat. Kunnen: iets kunnen doen.",
-  "Bij vergelijken gebruik je dan. Mijn broer is groter dan ik.",
+  "Bij een verschil gebruik je dan. Mijn broer is groter dan ik. Is het even groot? Dan zeg je: even groot als.",
   "Groter dan",
-  "Na groter, kleiner of meer komt dan.",
+  "Verschil: groter dan. Hetzelfde: even groot als.",
   "Twijfel je? Stel dan deze vraag. Doet het ding het zelf? Dan is het liggen of zitten. Doe jij iets met een ding? Dan is het leggen of zetten.",
   "Zo kies je",
   "Doet het ding het zelf? Liggen, zitten",
@@ -37,10 +37,10 @@ const TEKSTEN_LES = [
   "Mijn jas legt op de grond",
   "Mijn jas ligt op de grond",
   "Mijn jas leggen op de grond",
-  "Liggen en zitten doe je zelf. Leggen en zetten doe je met iets. Kennen is weten, kunnen is iets doen. Groter dan, kleiner dan.",
+  "Liggen en zitten doe je zelf. Leggen en zetten doe je met iets. Kennen is weten, kunnen is iets doen. Groter dan, maar even groot als.",
   "Dit weet je nu",
   "Liggen en zitten doe je zelf",
   "Leggen en zetten doe je met iets",
   "Kennen is weten, kunnen is iets doen",
-  "Groter dan, kleiner dan"
+  "Groter dan, maar even groot als"
 ];

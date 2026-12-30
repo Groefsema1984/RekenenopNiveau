@@ -70,26 +70,21 @@
    "sfeer": "licht"
   },
   {
-   "layout": "vergelijk",
-   "stem": "Niet alles online is nieuws.",
-   "links": {
-    "kop": "Nieuws",
-    "tekst": "Een journalist heeft het nagezocht.",
-    "soort": "goed"
-   },
-   "rechts": {
-    "kop": "Geen nieuws",
-    "tekst": "Een filmpje van iemand die iets roept.",
-    "soort": "fout"
-   },
+   "layout": "uitleg",
+   "stem": "Soms is een bericht niet waar. Dat heet nepnieuws. Het lijkt op nieuws, maar het klopt niet.",
+   "kop": "Nepnieuws",
+   "tekst": "Lijkt op nieuws, maar klopt niet.",
    "id": 8,
    "sfeer": "licht"
   },
   {
-   "layout": "uitleg",
-   "stem": "Lees je iets vreemds? Kijk dan of het ook op een bekende nieuwssite staat.",
+   "layout": "stappen",
+   "stem": "Twijfel je of iets waar is? Check dan twee dingen. Wie zegt het? Melden andere nieuwssites het ook?",
    "kop": "Check het",
-   "tekst": "Staat het ook op een bekende nieuwssite?",
+   "punten": [
+    "Wie zegt het?",
+    "Melden andere nieuwssites het ook?"
+   ],
    "id": 9,
    "sfeer": "licht"
   },

@@ -4,27 +4,27 @@
   "t6-verwarren": {
    "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-30T05:47"
+   "bijgewerkt": "2026-12-30T06:02"
   },
   "t6-verbanden": {
    "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-30T05:49"
-  },
-  "bs5-samen-praten": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-30T05:51"
+   "bijgewerkt": "2026-12-30T06:03"
   },
   "bs6-wat-is-nieuws": {
    "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-30T05:54"
+   "bijgewerkt": "2026-12-30T06:05"
   },
   "bs4-meedoen": {
    "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-30T05:56"
+   "bijgewerkt": "2026-12-30T06:06"
+  },
+  "bs5-samen-praten": {
+   "status": "keuring",
+   "notitie": "groen door 16",
+   "bijgewerkt": "2026-12-30T05:51"
   },
   "bs4-normen": {
    "status": "approved",

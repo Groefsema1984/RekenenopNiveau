@@ -31,9 +31,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Een gevolg zegt wat er daarna gebeurt. Je ziet dan vaak dus of daardoor.",
+   "stem": "Een gevolg zegt wat er door iets komt. Je ziet dan vaak dus of daardoor.",
    "kop": "Gevolg",
-   "tekst": "Wat gebeurt er daarna? Dus, daardoor.",
+   "tekst": "Wat komt ervan? Dus, daardoor.",
    "id": 4,
    "sfeer": "licht"
   },
@@ -47,7 +47,7 @@
   },
   {
    "layout": "stappen",
-   "stem": "Lees deze drie zinnen. Het regent, dus ik neem een jas. Ik blijf binnen omdat het regent. Het regent, maar ik ga toch fietsen.",
+   "stem": "Lees deze drie zinnen. Het regent, dus de straat is nat. De straat is nat omdat het regent. Het regent, maar ik ga toch fietsen.",
    "kop": "Drie verbanden",
    "punten": [
     "Dus: een gevolg",
@@ -62,12 +62,12 @@
    "stem": "Omdat en dus lijken op elkaar. Ze kijken alleen de andere kant op.",
    "links": {
     "kop": "Omdat",
-    "tekst": "Ik ben moe omdat ik laat sliep.",
+    "tekst": "Ik ben moe omdat ik laat naar bed ging.",
     "soort": "neutraal"
    },
    "rechts": {
     "kop": "Dus",
-    "tekst": "Ik sliep laat, dus ik ben moe.",
+    "tekst": "Ik ging laat naar bed, dus ik ben moe.",
     "soort": "neutraal"
    },
    "id": 7,
@@ -87,7 +87,7 @@
    "vraag": "Welke zin laat een tegenstelling zien?",
    "opties": [
     "Ik had honger, dus ik at een appel",
-    "Ik at een appel omdat ik honger had",
+    "Het gras is nat omdat het regende",
     "Ik had honger, maar ik at niets"
    ],
    "antwoord": "Ik had honger, maar ik at niets",

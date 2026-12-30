@@ -71,9 +71,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "Bij vergelijken gebruik je dan. Mijn broer is groter dan ik.",
+   "stem": "Bij een verschil gebruik je dan. Mijn broer is groter dan ik. Is het even groot? Dan zeg je: even groot als.",
    "kop": "Groter dan",
-   "tekst": "Na groter, kleiner of meer komt dan.",
+   "tekst": "Verschil: groter dan. Hetzelfde: even groot als.",
    "id": 8,
    "sfeer": "licht"
   },
@@ -104,13 +104,13 @@
   },
   {
    "layout": "samenvatting",
-   "stem": "Liggen en zitten doe je zelf. Leggen en zetten doe je met iets. Kennen is weten, kunnen is iets doen. Groter dan, kleiner dan.",
+   "stem": "Liggen en zitten doe je zelf. Leggen en zetten doe je met iets. Kennen is weten, kunnen is iets doen. Groter dan, maar even groot als.",
    "kop": "Dit weet je nu",
    "punten": [
     "Liggen en zitten doe je zelf",
     "Leggen en zetten doe je met iets",
     "Kennen is weten, kunnen is iets doen",
-    "Groter dan, kleiner dan"
+    "Groter dan, maar even groot als"
    ],
    "id": 11,
    "sfeer": "licht"
