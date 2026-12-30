@@ -89,6 +89,21 @@ export function weekCijfers(events, staat, nu, app) {
   return c;
 }
 
+// Terugblik over een langere periode (gratis maand, 29-12): opgaven, % goed, minuten en oefendagen over de laatste `dagen`
+// kalenderdagen in Nederlandse tijd. Zelfde tellen als weekCijfers. % goed pas vanaf 20 opgaven, anders zegt het te weinig.
+export function periodeCijfers(events, staat, nu, app, dagen) {
+  const kd = dagenTerug(nu, dagen), ks = new Set(kd);
+  events = events.filter(e => ks.has(sleutelVan(e.tijd || e._tijd)));
+  const items = events.filter(e => (e.t === 'item' || e.t === 'oefen' || (app === 'topo' && e.t === 'antw')) && !e.skip && e.goed !== null && e.goed !== undefined);
+  const goed = items.filter(e => e.goed === true).length, s = Object.fromEntries(kd.map(k => [k, 0]));
+  for (const e of items) { const k = sleutelVan(e.tijd || e._tijd); s[k] += Math.max(0, Math.min(Number(e.sec) || 0, 1800)); }
+  const kaart = tijdKaart(staat, app);
+  let sec = 0; const oefendagen = [], secPerDag = {};
+  for (const k of kd) { const x = Math.min(Math.max(s[k], kaart ? kaart[k] || 0 : 0), DAG_MAX); sec += x; if (x > 0) secPerDag[k] = x; if (x >= 60) oefendagen.push(k); }
+  const gehaald = events.filter(e => e.t === 'toets' && e.geslaagd && e.soort !== 'Instaptoets').map(e => e.naar || e.niveau).filter(Boolean);
+  return { opgaven: items.length, pGoed: items.length >= 20 ? Math.round(100 * goed / items.length) : null, minuten: Math.round(sec / 60), dagen: oefendagen.length, oefendagen, secPerDag, gehaald, niveau: staat && staat.niv || null };
+}
+
 function tipVoor(totaalMin, pGoed) {
   if (!totaalMin) return 'Kies samen een vast moment om te oefenen, bijvoorbeeld een kwartier na het eten. Een vaste gewoonte werkt het best.';
   if (totaalMin < 45) return 'Drie keer per week een kwartier werkt beter dan één keer lang. Een korte, vaste oefenbeurt houdt het onthouden op gang.';

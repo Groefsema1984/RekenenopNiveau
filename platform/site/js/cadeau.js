@@ -4,7 +4,7 @@
 'use strict';
 (function () {
   if (!LIVE) { toon('#nietLive'); toon('#kopen', false); return; }
-  const SLEUTEL = 'opniveau-cadeaus', VOORWAARDEN = '2026-12-11-cadeau';
+  const SLEUTEL = 'opniveau-cadeaus', VOORWAARDEN = '2026-12-30-gratis-maand';
   const lees = () => { try { const l = JSON.parse(localStorage.getItem(SLEUTEL) || '[]'); return Array.isArray(l) ? l.filter(x => x && /^gz_/.test(x.g)) : []; } catch (_) { return []; } };
   const bewaar = l => { try { localStorage.setItem(SLEUTEL, JSON.stringify(l.slice(-20))); } catch (_) {} };
   const inwisselLink = code => 'https://op-niveau.nl/account.html?aanmelden=1&cadeau=1#c=' + encodeURIComponent(code);

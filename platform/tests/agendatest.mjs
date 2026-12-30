@@ -10,7 +10,7 @@ const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456
 const st = { acties: [], kinderen: [{ id: 'k0', bijnaam: 'Vos', groep: 'groep 5', aangemaakt: '2026-12-11' }], ab: null };
 const prijzen = { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { compleet: { maand: '7.95', jaar: '49.00' }, rekenen: { maand: '3.95', jaar: '29.00' } }, extra: {}, korting: [0, 0.2, 0.3, 0.4], aankopen: {} };
 const status = () => ({ ok: true, abonnement: st.ab, toegang: { ok: true, tot: +new Date(st.ab.betaald_tot) + 7 * 864e5 },
-  proefMogelijk: false, gratis: false, cadeau: null, cadeauGeweest: false, kinderen: st.kinderen.length, prijzen, aankopen: [], voorwaarden: '2026-12-11-cadeau' });
+  proefMogelijk: false, gratis: false, cadeau: null, cadeauGeweest: false, kinderen: st.kinderen.length, prijzen, aankopen: [], voorwaarden: '2026-12-30-gratis-maand' });
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ acceptDownloads: true, viewport: { width: 420, height: 900 }, deviceScaleFactor: FOTO ? 2 : 1 });
