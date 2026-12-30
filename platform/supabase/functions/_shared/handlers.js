@@ -1996,7 +1996,9 @@ export function klaslijstHandler(deps) {
 // ---------------------------------------------------------------------------
 export const TELLER = { KANALEN: ['insta', 'instagram', 'tiktok', 'fb', 'facebook', 'linkedin', 'youtube', 'whatsapp', 'mail', 'google', 'kerst', 'nieuwjaar', 'school', 'flyer', 'app',
   // Pabo op Niveau (Sander 21-12): kanalen vergelijken, zoals verenigingen, opleidingen, roc's, Facebookgroepen en advertenties
-  'pabo', 'vereniging', 'opleiding', 'roc', 'fbgroep', 'advertentie', 'uitslag'], MAX_PER_RIJ: 1_000_000, DAGEN_BEWAREN: 400, DAGEN_OVERZICHT: 90 };
+  'pabo', 'vereniging', 'opleiding', 'roc', 'fbgroep', 'advertentie', 'uitslag',
+  // nieuwjaarsactie (30-12): aanmeldingen uit de instaptoets en de gratis-boodschap apart tellen
+  'instaptoets', 'gratis'], MAX_PER_RIJ: 1_000_000, DAGEN_BEWAREN: 400, DAGEN_OVERZICHT: 90 };
 export function tellerPad(p) {
   let s = String(p || '/').split(/[?#]/)[0].toLowerCase().replace(/\/index\.html$/, '/');
   if (!s.startsWith('/')) s = '/' + s;
