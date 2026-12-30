@@ -24,6 +24,9 @@ Uitvoer:
 Gebruik (paden naar de repo's van de vakken):
   python3 tools/meldwoorden/maak.py rekenen=. taal=../taalopniveua engels=../engelsopniveau natuur=../natuurentechniekopniveau \\
       burgerschap=../burgerschapopniveau geschiedenis=../geschiedenisopniveau verkeer=../verkeeropniveau
+
+  vak=@pad/meldwoorden.txt  neemt een lijst over die het vak zelf al heeft gemaakt (Digitaal).
+  --bijvoegen               laat de vakken die niet genoemd zijn op de server staan zoals ze waren.
 """
 import base64, glob, gzip, json, os, re, sys
 
@@ -153,7 +156,19 @@ def main():
         print(__doc__)
         sys.exit(1)
     gz = {}
+    uit = os.path.join(ROOT, 'platform', 'supabase', 'functions', '_shared', 'meldwoorden.js')
+    if '--bijvoegen' in sys.argv and os.path.exists(uit):
+        with open(uit, encoding='utf-8') as f:
+            gz = json.loads(re.search(r'MELDWOORDEN_GZ = (\{.*\});', f.read(), re.S).group(1))
     for app, repo in sorted(vakken.items()):
+        if repo.startswith('@'):
+            with open(repo[1:], encoding='utf-8') as f:
+                tekst = f.read()
+            if not tekst.startswith('#meldwoorden') or app not in tekst.split('\n', 1)[0]:
+                sys.exit(repo + ': geen meldwoordenlijst van ' + app)
+            gz[app] = base64.b64encode(gzip.compress(tekst.encode('utf-8'), 9, mtime=0)).decode('ascii')
+            print(app, 'overgenomen,', len(tekst), 'tekens')
+            continue
         woorden = vaklijst(app, repo)
         # #naam: voornamen. Zo'n woord mag alleen mee als het zelf in de lesstof staat, nooit via een vorm (hidde -> hid)
         # ronde 5: de hele namenlijst (ook namen die antwoordwoord zijn): zo'n woord mag alleen precies zo mee, nooit als vorm
@@ -167,8 +182,8 @@ def main():
         print(app, len(woorden), 'woorden,', len(groepen), 'woordgroepen,', len(tekst), 'tekens')
     js = ('// GEMAAKT door tools/meldwoorden/maak.py: niet met de hand wijzigen.\n'
           '// Witte lijst per vak voor het getypte antwoord bij een melding (gzip + base64 van meldwoorden.txt van dat vak).\n'
-          'export const MELDWOORDEN_GZ = ' + json.dumps(gz, indent=0) + ';\n')
-    with open(os.path.join(ROOT, 'platform', 'supabase', 'functions', '_shared', 'meldwoorden.js'), 'w') as f:
+          'export const MELDWOORDEN_GZ = ' + json.dumps(dict(sorted(gz.items())), indent=0) + ';\n')
+    with open(uit, 'w') as f:
         f.write(js)
 
 
