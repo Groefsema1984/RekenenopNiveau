@@ -49,19 +49,19 @@
    "layout": "uitleg",
    "stem": "Klopte je voorspelling? Dat is niet erg als het anders is. Je hebt toch iets geleerd.",
    "kop": "Klopte het?",
-   "tekst": "Ook dan leer je iets.",
+   "tekst": "Klopte het niet? Ook dan leer je iets.",
    "id": 6,
    "sfeer": "licht"
   },
   {
    "layout": "stappen",
-   "stem": "Zo doe je een onderzoek. Een vraag. Een voorspelling. Testen. Kijken en opschrijven.",
+   "stem": "Zo doe je een onderzoek. Een vraag en een voorspelling. Testen. Kijken en opschrijven. Wat leer je ervan?",
    "kop": "De stappen",
    "punten": [
-    "Een vraag",
-    "Een voorspelling",
+    "Een vraag en een voorspelling",
     "Testen",
-    "Kijken en opschrijven"
+    "Kijken en opschrijven",
+    "Wat leer je ervan?"
    ],
    "id": 7,
    "sfeer": "licht"
@@ -82,12 +82,12 @@
   },
   {
    "layout": "samenvatting",
-   "stem": "Je begint met een vraag. Je voorspelt en je test. Je kijkt en schrijft het op.",
+   "stem": "Je begint met een vraag. Je voorspelt en je test. Je kijkt, schrijft op en leert ervan.",
    "kop": "Dit weet je nu",
    "punten": [
     "Je begint met een vraag",
     "Je voorspelt en je test",
-    "Je kijkt en schrijft het op"
+    "Je kijkt, schrijft op en leert ervan"
    ],
    "id": 9,
    "sfeer": "licht"

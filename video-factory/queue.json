@@ -4,27 +4,27 @@
   "t6-kritisch-lezen": {
    "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-30T11:45"
+   "bijgewerkt": "2026-12-30T12:01"
   },
   "n4-onderzoeken": {
    "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-30T11:47"
-  },
-  "v4-gezien-worden": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2026-12-30T11:49"
+   "bijgewerkt": "2026-12-30T12:03"
   },
   "n7-krachten": {
    "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-30T11:53"
+   "bijgewerkt": "2026-12-30T12:04"
   },
   "e7-gevoelens": {
    "status": "qa_ok",
    "notitie": "",
-   "bijgewerkt": "2026-12-30T11:56"
+   "bijgewerkt": "2026-12-30T12:05"
+  },
+  "v4-gezien-worden": {
+   "status": "keuring",
+   "notitie": "groen door 16",
+   "bijgewerkt": "2026-12-30T11:49"
   },
   "t6-verwarren": {
    "status": "keuring",

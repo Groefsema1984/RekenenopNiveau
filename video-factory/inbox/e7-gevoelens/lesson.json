@@ -52,7 +52,7 @@
   },
   {
    "layout": "vergelijk",
-   "stem": "Sad en angry verwar je snel.",
+   "stem": "Sad en angry zijn allebei geen fijne gevoelens. Toch zijn ze anders.",
    "links": {
     "kop": "sad",
     "tekst": "Verdrietig. Je moet bijna huilen.",
@@ -85,7 +85,7 @@
   {
    "layout": "quiz",
    "stem": "Je moet zo een spreekbeurt houden. Je buik kriebelt. Wat zeg je in het Engels? Denk even na.",
-   "vraag": "Je moet zo een spreekbeurt houden. Wat zeg je?",
+   "vraag": "Zo houd je een spreekbeurt. Je buik kriebelt. Wat zeg je?",
    "opties": [
     "I am angry",
     "I am happy",

@@ -27,7 +27,7 @@ const TEKSTEN_LES = [
   "Handig",
   "Remmen kan door wrijving.",
   "Krachten in het kort. Duwen en trekken doe je zelf. Zwaartekracht trekt naar beneden. Wrijving remt af.",
-  "Vier krachten",
+  "De krachten",
   "Duwen en trekken",
   "Zwaartekracht: naar beneden",
   "Wrijving: remt af",

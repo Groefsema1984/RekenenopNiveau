@@ -1,10 +1,10 @@
 F4=[
 ('kf-v4-gordel-goed','v4-gordel','verkeer',4,'Kijk: zo zit je gordel goed',2,5,[
  'Hoe zit de gordel goed?|Over je schouder, niet langs je nek|Onder je arm door|Achter je rug langs|S4|De gordel gaat over je schouder, niet langs je nek. En laag over je heupen.',
- 'Wanneer zit je op een zitverhoger?|Als je kleiner bent dan 1,35 meter|Alleen bij een lange rit|Alleen als je voorin zit|S3|Ben je kleiner dan 1,35 meter? Dan zit je in een autostoeltje of op een zitverhoger.']),
+ 'Tot welke lengte zit je in een autostoeltje of op een zitverhoger?|Tot 1,35 meter|Tot 1 meter|Tot 1,60 meter|S3|Ben je kleiner dan 1,35 meter? Dan zit je in een autostoeltje of op een zitverhoger.']),
 ('kf-n3-wind-en-wolken','n3-weer','nt',3,'Kijk: wind en wolken',2,6,[
- 'Hoe zie je dat het hard waait?|De bomen bewegen|De lucht is blauw|Het wordt donker|S5|Waait het hard? Dan bewegen de bomen.',
- 'Wat neem je mee bij grijze wolken?|Een jas|Een zonnebril|Een zwembroek|S4|Grijze wolken brengen vaak regen. Neem dan een jas mee.']),
+ 'Hoe zie je dat het hard waait?|De bomen bewegen|De wolken worden grijs|De zon gaat schijnen|S5|Waait het hard? Dan bewegen de bomen.',
+ 'Wat neem je mee bij grijze wolken?|Een jas|Een zonnepet|Een korte broek|S4|Grijze wolken brengen vaak regen. Neem dan een jas mee.']),
 ('kf-bs8-wie-doet-wat','bs8-machten','burgerschap',8,'Kijk: wie doet wat?',3,6,[
  'Wie maken samen de wetten?|De regering en het parlement|De rechters en de politie|De koning en de burgemeester|S3|De regering en het parlement maken samen de wetten.',
  'Wat doet de uitvoerende macht?|Zorgen dat de wetten gebeuren|Recht spreken in een rechtszaak|Stemmen over een nieuwe wet|S4|De uitvoerende macht zorgt dat de wetten gebeuren. Dat is de regering, met de ministers.']),
