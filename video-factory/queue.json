@@ -2,54 +2,54 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "t6-kritisch-lezen": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T12:10"
+   "bijgewerkt": "2026-12-30T14:51"
   },
   "n4-onderzoeken": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T12:03"
+   "bijgewerkt": "2026-12-30T14:51"
   },
   "n7-krachten": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T12:04"
+   "bijgewerkt": "2026-12-30T14:52"
   },
   "e7-gevoelens": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T12:05"
+   "bijgewerkt": "2026-12-30T14:52"
   },
   "v4-gezien-worden": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T11:49"
+   "bijgewerkt": "2026-12-30T14:52"
   },
   "t6-verwarren": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T06:02"
+   "bijgewerkt": "2026-12-30T14:51"
   },
   "t6-verbanden": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T06:03"
+   "bijgewerkt": "2026-12-30T14:51"
   },
   "bs6-wat-is-nieuws": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T06:05"
+   "bijgewerkt": "2026-12-30T14:51"
   },
   "bs4-meedoen": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T06:06"
+   "bijgewerkt": "2026-12-30T14:51"
   },
   "bs5-samen-praten": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
-   "bijgewerkt": "2026-12-30T05:51"
+   "bijgewerkt": "2026-12-30T14:51"
   },
   "bs4-normen": {
    "status": "approved",
