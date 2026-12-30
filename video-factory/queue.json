@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "v5-afslaan": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T22:11"
+  },
+  "e6-winkel": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T22:11"
+  },
+  "g8-midden": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T22:11"
+  },
+  "bs7-recht": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T22:11"
+  },
+  "n5-techniek": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T22:11"
+  },
   "n8-energie": {
    "status": "keuring",
    "notitie": "groen door 16",
@@ -899,10 +924,6 @@
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
-  "g8-midden": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "t4-woordbetekenis": {
    "status": "approved",
    "notitie": "",
@@ -955,10 +976,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "bs7-recht": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "bs7-diversiteit": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
@@ -1000,10 +1017,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "n5-techniek": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "n6-vast-vloeibaar-gas": {
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
@@ -1030,10 +1043,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "e6-winkel": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "e6-de-weg": {
    "status": "approved",
    "notitie": "",
@@ -1054,10 +1063,6 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "v5-waar-fiets-je": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "v5-afslaan": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },

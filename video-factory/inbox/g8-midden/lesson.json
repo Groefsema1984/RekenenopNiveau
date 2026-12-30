@@ -1,0 +1,107 @@
+{
+ "slug": "g8-midden",
+ "vak": "rekenen",
+ "groep": 8,
+ "titel": "Het getal in het midden",
+ "leerdoel": "Je leert het getal precies in het midden van twee getallen vinden.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het getal in het midden vinden.",
+   "kop": "Het getal in het midden",
+   "tekst": "Precies ertussen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Welk getal ligt precies tussen twintig en dertig? Dat is vijfentwintig. Het is even ver van allebei.",
+   "kop": "Precies ertussen",
+   "tekst": "Even ver van allebei.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je vindt het midden op een handige manier. Tel de twee getallen op. Deel dan door twee.",
+   "kop": "Optellen en delen",
+   "tekst": "Optellen, dan delen door twee.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een voorbeeld: tussen veertig en zestig. Veertig plus zestig is honderd. Honderd gedeeld door twee is vijftig.",
+   "kop": "Een voorbeeld",
+   "tekst": "40 + 60 = 100 en 100 : 2 = 50",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het kan ook anders. Bereken het verschil. Neem de helft. Tel die op bij het kleinste getal.",
+   "kop": "Een andere manier",
+   "tekst": "Verschil, helft, erbij.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Tussen veertig en zestig is het verschil twintig. De helft is tien. Veertig plus tien is vijftig.",
+   "kop": "Hetzelfde antwoord",
+   "tekst": "60 − 40 = 20, de helft is 10 en 40 + 10 = 50",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het midden kan ook een kommagetal zijn. Tussen drie en vier ligt drie komma vijf.",
+   "kop": "Een kommagetal",
+   "tekst": "Tussen 3 en 4 ligt 3,5.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Een veelgemaakte fout is de helft nemen van het grootste getal. Tussen zestig en honderd ligt niet vijftig, maar tachtig.",
+   "links": {
+    "kop": "Fout",
+    "tekst": "Tussen 60 en 100: de helft van 100 is 50.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "60 + 100 = 160 en 160 : 2 = 80.",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welk getal ligt precies in het midden van tweehonderd en driehonderdtwintig? Denk even na.",
+   "vraag": "Welk getal ligt precies in het midden van 200 en 320?",
+   "opties": [
+    "240",
+    "250",
+    "260"
+   ],
+   "antwoord": "260",
+   "antwoord_stem": "Tweehonderd plus driehonderdtwintig is vijfhonderdtwintig. De helft is tweehonderdzestig.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Het midden ligt even ver van allebei de getallen. Tel op en deel door twee. Of neem de helft van het verschil en tel die erbij.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Het midden ligt even ver van allebei de getallen",
+    "Tel op en deel door twee",
+    "Of neem de helft van het verschil en tel die erbij"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

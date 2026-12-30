@@ -1,0 +1,99 @@
+{
+ "slug": "n5-techniek",
+ "vak": "natuur",
+ "groep": 5,
+ "titel": "Techniek om je heen",
+ "leerdoel": "Je leert hoe een hefboom, een katrol en een tandwiel werken.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over techniek om je heen.",
+   "kop": "Techniek om je heen",
+   "tekst": "Slimme hulpjes.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Techniek helpt je om iets makkelijker te doen. Vaak zit er een slim onderdeel in.",
+   "kop": "Techniek",
+   "tekst": "Iets makkelijker maken.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een hefboom is een stok die draait om één punt. Met een lange arm til je iets zwaars met weinig kracht.",
+   "kop": "De hefboom",
+   "tekst": "Een stok die draait om een punt.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een wip is een hefboom. Ook een flesopener en een schaar werken als hefboom.",
+   "kop": "Hefbomen thuis",
+   "tekst": "Wip, flesopener en schaar.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een katrol is een wiel met een touw erover. Je trekt omlaag, en het ding gaat omhoog.",
+   "kop": "De katrol",
+   "tekst": "Omlaag trekken, omhoog tillen.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een katrol zie je bij een vlaggenmast. Ook een bouwkraan gebruikt katrollen.",
+   "kop": "Katrollen",
+   "tekst": "Vlaggenmast en bouwkraan.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een tandwiel is een wiel met tanden. Twee tandwielen grijpen in elkaar en draaien samen.",
+   "kop": "Het tandwiel",
+   "tekst": "Tanden die in elkaar grijpen.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Tandwielen draaien tegen elkaar in. Draait het ene wiel rechtsom? Dan draait het andere linksom.",
+   "kop": "Tegen elkaar in",
+   "tekst": "Rechtsom en linksom.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Met een notenkraker kraak je een harde noot. Hoe werkt een notenkraker? Denk even na.",
+   "vraag": "Hoe werkt een notenkraker?",
+   "opties": [
+    "Met een katrol",
+    "Met tandwielen",
+    "Met een hefboom"
+   ],
+   "antwoord": "Met een hefboom",
+   "antwoord_stem": "Met een hefboom. De armen draaien om één punt. Zo kraak je de noot makkelijk.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een hefboom draait om één punt. Met een katrol trek je iets omhoog. Tandwielen grijpen in elkaar en draaien samen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een hefboom draait om één punt",
+    "Met een katrol trek je iets omhoog",
+    "Tandwielen grijpen in elkaar en draaien samen"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "slug": "v5-afslaan",
+ "vak": "verkeer",
+ "groep": 5,
+ "titel": "Richting aangeven en afslaan",
+ "leerdoel": "Je leert hoe je veilig afslaat op de fiets.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je veilig afslaan op de fiets.",
+   "kop": "Afslaan",
+   "tekst": "Laat zien waar je heen gaat.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wil je afslaan? Dan laat je dat eerst aan anderen zien. Dat heet richting aangeven.",
+   "kop": "Richting aangeven",
+   "tekst": "Laat zien waar je heen gaat.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je steekt je arm uit naar de kant waar je heen gaat. Rechtsaf: rechterarm. Linksaf: linkerarm.",
+   "kop": "Je arm uit",
+   "tekst": "Rechts of links.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo sla je af. Kijk achterom. Steek je arm uit. Kijk nog een keer goed. Sla rustig af.",
+   "kop": "Zo sla je af",
+   "punten": [
+    "Kijk achterom",
+    "Steek je arm uit",
+    "Kijk nog een keer",
+    "Sla rustig af"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Waarom kijk je achterom? Er kan iemand achter je fietsen of rijden. Die wil je niet laten schrikken.",
+   "kop": "Achterom kijken",
+   "tekst": "Wie komt er achter je?",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Rechtsaf is vaak makkelijk. Je blijft rechts en gaat de hoek om.",
+   "kop": "Rechtsaf",
+   "tekst": "Rechts blijven en de hoek om.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Linksaf is lastiger. Kan het veilig? Dan ga je naar het midden van de weg.",
+   "kop": "Linksaf",
+   "tekst": "Naar het midden van de weg.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Komt er iemand van voren? Dan laat je die eerst gaan. Pas daarna sla je linksaf.",
+   "kop": "Verkeer van voren",
+   "tekst": "Eerst het verkeer van voren.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Houd je arm niet te lang uit. In de bocht heb je twee handen aan het stuur nodig.",
+   "kop": "Twee handen",
+   "tekst": "In de bocht: twee handen aan het stuur.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je fietst en wilt linksaf. Er rijdt een auto achter je. Wat doe je eerst? Denk even na.",
+   "vraag": "Je wilt linksaf. Er rijdt een auto achter je. Wat eerst?",
+   "opties": [
+    "Je kijkt achterom",
+    "Je slaat meteen af",
+    "Je remt heel hard"
+   ],
+   "antwoord": "Je kijkt achterom",
+   "antwoord_stem": "Je kijkt eerst achterom. Dan steek je je arm uit. Zo weet de auto wat je doet.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Steek je arm uit naar de kant waar je heen gaat. Kijk achterom voor je afslaat. Bij linksaf laat je verkeer van voren eerst gaan.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Steek je arm uit naar de kant waar je heen gaat",
+    "Kijk achterom voor je afslaat",
+    "Bij linksaf laat je verkeer van voren eerst gaan"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

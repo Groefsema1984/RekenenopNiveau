@@ -1,0 +1,112 @@
+{
+ "slug": "e6-winkel",
+ "vak": "engels",
+ "groep": 6,
+ "titel": "In de winkel",
+ "leerdoel": "Je leert iets vragen en betalen in een winkel in het Engels.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat je zegt in een winkel in het Engels.",
+   "kop": "In de winkel",
+   "tekst": "In the shop.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je komt binnen en groet. Je zegt: hello! De verkoper zegt misschien: can I help you?",
+   "kop": "Binnenkomen",
+   "tekst": "Can I help you? Kan ik je helpen?",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wil je iets kopen? Dan zeg je: I would like an apple, please. Dat betekent: ik wil graag een appel.",
+   "kop": "Iets vragen",
+   "tekst": "I would like …, please.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wil je weten wat het kost? Dan vraag je: how much is it? Dat betekent: hoeveel kost het?",
+   "kop": "De prijs",
+   "tekst": "How much is it?",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De verkoper zegt dan bijvoorbeeld: it is two pounds. In Engeland betaal je met pounds.",
+   "kop": "Betalen",
+   "tekst": "It is two pounds.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Vier handige zinnen in de winkel. Can I help you? I would like, please. How much is it? Thank you!",
+   "kop": "Handige zinnen",
+   "punten": [
+    "Can I help you?",
+    "I would like …, please",
+    "How much is it?",
+    "Thank you!"
+   ],
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Please en thank you zijn allebei beleefd. Je gebruikt ze op een ander moment.",
+   "links": {
+    "kop": "please",
+    "tekst": "Als je iets vraagt.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "thank you",
+    "tekst": "Als je iets krijgt.",
+    "soort": "neutraal"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je gaat weg en zegt: goodbye! Of kort: bye!",
+   "kop": "Weggaan",
+   "tekst": "Goodbye of bye.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "De verkoper geeft je de appel. Wat zeg je dan? Denk even na.",
+   "vraag": "De verkoper geeft je de appel. Wat zeg je dan?",
+   "opties": [
+    "Thank you very much",
+    "Can I help you?",
+    "I would like a bag"
+   ],
+   "antwoord": "Thank you very much",
+   "antwoord_stem": "Je zegt thank you very much. Je krijgt iets, dus je bedankt.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Iets vragen doe je met I would like, please. De prijs vraag je met how much is it? Zeg thank you als je iets krijgt.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Iets vragen doe je met I would like, please",
+    "De prijs vraag je met how much is it?",
+    "Zeg thank you als je iets krijgt"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

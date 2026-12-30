@@ -1,0 +1,111 @@
+{
+ "slug": "bs7-recht",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "Wat doet een rechter?",
+ "leerdoel": "Je leert wat wetten zijn en hoe een rechter eerlijk straft.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een rechter doet.",
+   "kop": "Wat doet een rechter?",
+   "tekst": "Wetten en eerlijk straffen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In Nederland gelden wetten. Een wet is een regel voor iedereen in het land.",
+   "kop": "Wetten",
+   "tekst": "Regels voor iedereen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Overtreedt iemand een wet? Dan kan die persoon voor de rechter komen. De rechter beslist of iemand schuldig is.",
+   "kop": "De rechter",
+   "tekst": "Schuldig of niet?",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De rechter luistert naar twee kanten. De officier van justitie vertelt wat er gebeurd is. De advocaat helpt de verdachte.",
+   "kop": "Twee kanten",
+   "tekst": "De officier en de advocaat.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Iemand is onschuldig tot de rechter iets anders beslist. Daarvoor moet er bewijs zijn.",
+   "kop": "Eerst bewijs",
+   "tekst": "Zonder bewijs geen straf.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Een straf moet eerlijk zijn. De rechter kijkt wat er gebeurd is. Hoe erg het was. En of het vaker gebeurde.",
+   "kop": "Een eerlijke straf",
+   "punten": [
+    "Wat is er gebeurd?",
+    "Hoe erg was het?",
+    "Gebeurde het vaker?"
+   ],
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Er zijn lichte en zware straffen.",
+   "links": {
+    "kop": "Lichte straf",
+    "tekst": "Een boete of een taakstraf.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Zware straf",
+    "tekst": "Een tijd in de gevangenis.",
+    "soort": "neutraal"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De rechter is onafhankelijk. De regering mag niet zeggen wat de rechter moet beslissen.",
+   "kop": "Onafhankelijk",
+   "tekst": "Niemand bepaalt wat de rechter beslist.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Er is geen bewijs dat Tim de fiets heeft gestolen. Wat beslist de rechter dan? Denk even na.",
+   "vraag": "Er is geen bewijs dat Tim de fiets stal. Wat beslist de rechter?",
+   "opties": [
+    "Tim krijgt toch een boete",
+    "Tim krijgt geen straf",
+    "Tim moet de gevangenis in"
+   ],
+   "antwoord": "Tim krijgt geen straf",
+   "antwoord_stem": "Tim krijgt geen straf. Zonder bewijs is hij niet schuldig.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een wet is een regel voor iedereen. De rechter beslist over schuld en een eerlijke straf. Zonder bewijs geen straf.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een wet is een regel voor iedereen",
+    "De rechter beslist over schuld en een eerlijke straf",
+    "Zonder bewijs geen straf"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}
