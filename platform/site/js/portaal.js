@@ -737,7 +737,8 @@ function koppelBlok(k) {
   return `<div class="koppelblok"><h3 class="m0">${esc(k.bijnaam)}</h3><p class="klein zacht m0">${opSchermVolgorde(k.links.map(l => l.app)).map(a => esc(APPNAAM[a] || a)).join(', ')}</p>
     <p class="klein m0 mt"><b>Tablet of telefoon:</b> scan deze QR-code met de camera van het apparaat van ${esc(k.bijnaam)}.</p><div class="qr" aria-label="QR-code voor ${esc(k.bijnaam)}">${qr}</div><div>
     ${k.code ? `<p class="klein m0"><b>Laptop of computer:</b> ga naar op-niveau.nl/app, klik rechtsboven op <b>Koppelen</b> en typ deze code: <b class="koppelcode">${esc(k.code)}</b> <span class="zacht">(geldt voor alle vakken, 7 dagen)</span></p>` : ''}
-    <p class="klein zacht m0">Scan de QR-code niet met uw eigen telefoon. Anders wordt uw telefoon gekoppeld. Oefent uw kind op dit apparaat? Kies dan hierboven <b>Dit apparaat</b>.</p></div></div>`;
+    <p class="klein zacht m0">Scan de QR-code niet met uw eigen telefoon. Anders wordt uw telefoon gekoppeld. Oefent uw kind op dit apparaat? Kies dan hierboven <b>Dit apparaat</b>.</p>
+    ${MOBIEL ? `<p class="m0 mt"><a class="knop" href="${esc(url)}">Koppel dit apparaat voor ${esc(k.bijnaam)}</a></p><p class="klein zacht m0">Alleen als ${esc(k.bijnaam)} op deze telefoon of tablet oefent.</p>` : ''}</div></div>`;
 }
 // welk apparaat gebruikt het kind? Per apparaat de stappen om te koppelen en de app op het beginscherm te zetten
 const APPARAAT_KEY = 'opniveau-apparaat';
@@ -764,6 +765,17 @@ const APPARAAT_STAPPEN = {
     `Zet de app op het beginscherm. Op een iPad of iPhone: tik op het knopje met de streepjes ${MENU_IOS}, kies <b>Deel</b> en dan <b>Zet op beginscherm</b>. Op Android: tik op <b>⋮</b> en kies <b>Toevoegen aan startscherm</b>. Op een computer is een bladwijzer genoeg.`,
     'Open de app met het nieuwe icoon. Tik rechtsboven op <b>Koppelen</b>, kies <b>Ik heb een koppelcode</b>, typ de code en tik op <b>Koppel</b>. Alle vakken staan dan open.']],
 };
+// telefoon of tablet: het kind kan op dit apparaat oefenen, zonder een QR-code van het eigen scherm te scannen (actie 30-12)
+const MOBIEL = /iPad|iPhone|iPod|Android/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function appHier() {
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const w = APP_WINKEL[ios ? 'ios' : 'android'], url = MOBIEL && w && typeof OP_NIVEAU_WINKELS === 'object' ? OP_NIVEAU_WINKELS[w[0]] : '';
+  if (!url || !/^https:\/\//.test(url)) return '';
+  return `<ol class="klein apparaatlijst">
+    <li>Zet de gratis app <b>Op Niveau</b> op deze ${ios ? 'iPhone of iPad' : 'telefoon of tablet'}.<br><a class="on-winkel" href="${esc(url)}" target="_blank" rel="noopener"><small>${w[1]}</small><b>${w[2]}</b></a></li>
+    <li>Kom daarna terug naar deze pagina en tik hieronder bij uw kind op <b>Koppel dit apparaat</b>.</li>
+    <li>Tik op <b>Open in de app</b>. De app koppelt alle vakken in één keer.</li></ol>`;
+}
 function apparaatGekozen() { try { const a = localStorage.getItem(APPARAAT_KEY); return APPARAAT_STAPPEN[a] ? a : ''; } catch (e) { return ''; } }
 // Staat de Op Niveau-app in de winkel (adres in OP_NIVEAU_WINKELS, js/sociaal.js)? Dan eerst de app, het beginscherm als tweede keuze.
 const APP_WINKEL = { ios: ['ios', 'Download in de', 'App Store', 'iPad of iPhone'], android: ['android', 'Ontdek het op', 'Google Play', 'tablet of telefoon'] };
@@ -778,7 +790,7 @@ function appStappen(a) {
 function apparaatStappen(a) {
   const s = APPARAAT_STAPPEN[a];
   if (!s) return '<p class="klein zacht m0">Kies hierboven het apparaat. Dan ziet u precies wat u moet doen.</p>';
-  const oud = `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>`, app = appStappen(a);
+  const oud = `<ol class="klein apparaatlijst">${s[1].map(t => `<li>${t}</li>`).join('')}</ol>`, app = a === 'dit' ? appHier() : appStappen(a);
   return app ? app + `<details class="klein"><summary>Liever zonder app? Zet de website op het beginscherm</summary>${oud}</details>` : oud;
 }
 function apparaatKeuze() {
