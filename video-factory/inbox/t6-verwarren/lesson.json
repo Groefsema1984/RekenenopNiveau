@@ -1,0 +1,119 @@
+{
+ "slug": "t6-verwarren",
+ "vak": "taal",
+ "groep": 6,
+ "titel": "Woorden die je verwart",
+ "leerdoel": "Je leert het verschil tussen woorden die op elkaar lijken.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je woorden die je snel verwart.",
+   "kop": "Woorden die je verwart",
+   "tekst": "Liggen of leggen?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Sommige woorden lijken veel op elkaar. Toch betekenen ze iets anders.",
+   "kop": "Bijna hetzelfde",
+   "tekst": "Ze lijken op elkaar, maar verschillen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Liggen doe je zelf. De kat ligt op de bank.",
+   "kop": "Liggen",
+   "tekst": "Iets of iemand ligt ergens.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Leggen doe je met iets anders. Ik leg het boek op tafel.",
+   "kop": "Leggen",
+   "tekst": "Je legt iets ergens neer.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Zo zie je het verschil.",
+   "links": {
+    "kop": "Liggen",
+    "tekst": "Het boek ligt op tafel.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Leggen",
+    "tekst": "Ik leg het boek op tafel.",
+    "soort": "neutraal"
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij zitten en zetten werkt het net zo. Ik zit op de stoel. Ik zet de beker op tafel.",
+   "kop": "Zitten en zetten",
+   "tekst": "Zitten doe je zelf, zetten doe je met iets.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kennen en kunnen verwar je ook snel. Ik ken dat liedje. Ik kan goed zwemmen.",
+   "kop": "Kennen en kunnen",
+   "tekst": "Kennen: weten wie of wat. Kunnen: iets kunnen doen.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij vergelijken gebruik je dan. Mijn broer is groter dan ik.",
+   "kop": "Groter dan",
+   "tekst": "Na groter, kleiner of meer komt dan.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Twijfel je? Stel dan deze vraag. Doet het ding het zelf? Dan is het liggen of zitten. Doe jij iets met een ding? Dan is het leggen of zetten.",
+   "kop": "Zo kies je",
+   "punten": [
+    "Doet het ding het zelf? Liggen, zitten",
+    "Doe jij iets met een ding? Leggen, zetten"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je jas is op de grond gevallen. Welke zin is goed? Denk even na.",
+   "vraag": "Je jas is op de grond gevallen. Welke zin is goed?",
+   "opties": [
+    "Mijn jas legt op de grond",
+    "Mijn jas ligt op de grond",
+    "Mijn jas leggen op de grond"
+   ],
+   "antwoord": "Mijn jas ligt op de grond",
+   "antwoord_stem": "Mijn jas ligt op de grond. De jas doet het zelf, dus het is liggen.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Liggen en zitten doe je zelf. Leggen en zetten doe je met iets. Kennen is weten, kunnen is iets doen. Groter dan, kleiner dan.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Liggen en zitten doe je zelf",
+    "Leggen en zetten doe je met iets",
+    "Kennen is weten, kunnen is iets doen",
+    "Groter dan, kleiner dan"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

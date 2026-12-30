@@ -1,0 +1,111 @@
+{
+ "slug": "bs5-samen-praten",
+ "vak": "burgerschap",
+ "groep": 5,
+ "titel": "Samen praten, ook als je het oneens bent",
+ "leerdoel": "Je leert hoe je goed praat met iemand die het anders ziet.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je samen praten, ook als je het oneens bent.",
+   "kop": "Samen praten",
+   "tekst": "Ook als je het oneens bent.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Iedereen heeft een eigen mening. Soms ben je het niet eens.",
+   "kop": "Een eigen mening",
+   "tekst": "Mensen denken niet altijd hetzelfde.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Dat is niet erg. Door te praten leer je van elkaar.",
+   "kop": "Niet erg",
+   "tekst": "Praten helpt je om elkaar te snappen.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo praat je goed met elkaar. Je luistert naar de ander. Je laat de ander uitpraten. Daarna zeg jij wat je denkt.",
+   "kop": "Zo doe je het",
+   "punten": [
+    "Luister naar de ander",
+    "Laat de ander uitpraten",
+    "Zeg daarna wat jij denkt"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zeg ook waarom je iets vindt. Dan snapt de ander je beter.",
+   "kop": "Zeg waarom",
+   "tekst": "Ik vind dit, omdat ...",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Het gaat om de mening, niet om de persoon.",
+   "links": {
+    "kop": "Goed",
+    "tekst": "Ik ben het niet met je eens.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Niet goed",
+    "tekst": "Jij bent dom.",
+    "soort": "fout"
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je mag van mening veranderen. Soms heeft de ander een goed punt.",
+   "kop": "Van mening veranderen",
+   "tekst": "Een goed punt mag je overnemen.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms blijf je het oneens. Dat mag. Je kunt toch vrienden blijven.",
+   "kop": "Het blijft oneens",
+   "tekst": "Oneens zijn en toch vrienden.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Lisa zegt dat voetbal de leukste sport is. Jij vindt van niet. Wat doe je het best? Denk even na.",
+   "vraag": "Lisa vindt voetbal het leukst. Jij niet. Wat doe je het best?",
+   "opties": [
+    "Je zegt rustig wat jij leuker vindt",
+    "Je gaat harder praten dan Lisa",
+    "Je loopt boos weg"
+   ],
+   "antwoord": "Je zegt rustig wat jij leuker vindt",
+   "antwoord_stem": "Je zegt rustig wat jij vindt, en waarom. Zo praat je goed samen.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Luister en laat de ander uitpraten. Zeg wat je denkt, en waarom. Praat over de mening, niet over de persoon.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Luister en laat de ander uitpraten",
+    "Zeg wat je denkt, en waarom",
+    "Praat over de mening, niet over de persoon"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

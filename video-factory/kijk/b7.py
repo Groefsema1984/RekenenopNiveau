@@ -1,0 +1,61 @@
+exec(open('/tmp/ow/helpers.py').read())
+les('t6-verwarren','taal',6,'Woorden die je verwart','Je leert het verschil tussen woorden die op elkaar lijken.',[
+ T('Hoi! Vandaag leer je woorden die je snel verwart.','Woorden die je verwart','Liggen of leggen?'),
+ U('Sommige woorden lijken veel op elkaar. Toch betekenen ze iets anders.','Bijna hetzelfde','Ze lijken op elkaar, maar verschillen.'),
+ U('Liggen doe je zelf. De kat ligt op de bank.','Liggen','Iets of iemand ligt ergens.'),
+ U('Leggen doe je met iets anders. Ik leg het boek op tafel.','Leggen','Je legt iets ergens neer.'),
+ V('Zo zie je het verschil.',K('Liggen','Het boek ligt op tafel.','neutraal'),K('Leggen','Ik leg het boek op tafel.','neutraal')),
+ U('Bij zitten en zetten werkt het net zo. Ik zit op de stoel. Ik zet de beker op tafel.','Zitten en zetten','Zitten doe je zelf, zetten doe je met iets.'),
+ U('Kennen en kunnen verwar je ook snel. Ik ken dat liedje. Ik kan goed zwemmen.','Kennen en kunnen','Kennen: weten wie of wat. Kunnen: iets kunnen doen.'),
+ U('Bij vergelijken gebruik je dan. Mijn broer is groter dan ik.','Groter dan','Na groter, kleiner of meer komt dan.'),
+ S('Twijfel je? Stel dan deze vraag. Doet het ding het zelf? Dan is het liggen of zitten. Doe jij iets met een ding? Dan is het leggen of zetten.','Zo kies je',['Doet het ding het zelf? Liggen, zitten','Doe jij iets met een ding? Leggen, zetten']),
+ Q('Je jas is op de grond gevallen. Welke zin is goed? Denk even na.','Je jas is op de grond gevallen. Welke zin is goed?',['Mijn jas legt op de grond','Mijn jas ligt op de grond','Mijn jas leggen op de grond'],'Mijn jas ligt op de grond','Mijn jas ligt op de grond. De jas doet het zelf, dus het is liggen.'),
+ Z('',['Liggen en zitten doe je zelf','Leggen en zetten doe je met iets','Kennen is weten, kunnen is iets doen','Groter dan, kleiner dan']),
+])
+les('t6-verbanden','taal',6,'Signaal van een verband','Je leert signaalwoorden voor oorzaak, gevolg en tegenstelling.',[
+ T('Hoi! Vandaag leer je hoe zinnen met elkaar te maken hebben.','Verbanden in een tekst','Waarom, dus en maar.'),
+ U('Zinnen in een tekst horen bij elkaar. Dat heet een verband.','Een verband','Zinnen hebben iets met elkaar te maken.'),
+ U('Een oorzaak zegt waarom iets gebeurt. Je ziet dan vaak omdat of doordat.','Oorzaak','Waarom gebeurt het? Omdat, doordat.'),
+ U('Een gevolg zegt wat er daarna gebeurt. Je ziet dan vaak dus of daardoor.','Gevolg','Wat gebeurt er daarna? Dus, daardoor.'),
+ U('Bij een tegenstelling verandert de richting. Je ziet dan vaak maar of toch.','Tegenstelling','De tekst draait om: maar, toch.'),
+ S('Lees deze drie zinnen. Het regent, dus ik neem een jas. Ik blijf binnen omdat het regent. Het regent, maar ik ga toch fietsen.','Drie verbanden',['Dus: een gevolg','Omdat: een oorzaak','Maar: een tegenstelling']),
+ V('Omdat en dus lijken op elkaar. Ze kijken alleen de andere kant op.',K('Omdat','Ik ben moe omdat ik laat sliep.','neutraal'),K('Dus','Ik sliep laat, dus ik ben moe.','neutraal')),
+ U('Signaalwoorden helpen je bij het lezen. Je snapt dan sneller wat de schrijver bedoelt.','Waarom handig?','Je begrijpt de tekst beter.'),
+ Q('Welke zin laat een tegenstelling zien? Denk even na.','Welke zin laat een tegenstelling zien?',['Ik had honger, dus ik at een appel','Ik at een appel omdat ik honger had','Ik had honger, maar ik at niets'],'Ik had honger, maar ik at niets','Ik had honger, maar ik at niets. Maar laat zien dat het anders gaat dan je denkt.'),
+ Z('',['Oorzaak: omdat, doordat','Gevolg: dus, daardoor','Tegenstelling: maar, toch']),
+])
+les('bs5-samen-praten','burgerschap',5,'Samen praten, ook als je het oneens bent','Je leert hoe je goed praat met iemand die het anders ziet.',[
+ T('Hoi! Vandaag leer je samen praten, ook als je het oneens bent.','Samen praten','Ook als je het oneens bent.'),
+ U('Iedereen heeft een eigen mening. Soms ben je het niet eens.','Een eigen mening','Mensen denken niet altijd hetzelfde.'),
+ U('Dat is niet erg. Door te praten leer je van elkaar.','Niet erg','Praten helpt je om elkaar te snappen.'),
+ S('Zo praat je goed met elkaar. Je luistert naar de ander. Je laat de ander uitpraten. Daarna zeg jij wat je denkt.','Zo doe je het',['Luister naar de ander','Laat de ander uitpraten','Zeg daarna wat jij denkt']),
+ U('Zeg ook waarom je iets vindt. Dan snapt de ander je beter.','Zeg waarom','Ik vind dit, omdat ...'),
+ V('Het gaat om de mening, niet om de persoon.',K('Goed','Ik ben het niet met je eens.','goed'),K('Niet goed','Jij bent dom.','fout')),
+ U('Je mag van mening veranderen. Soms heeft de ander een goed punt.','Van mening veranderen','Een goed punt mag je overnemen.'),
+ U('Soms blijf je het oneens. Dat mag. Je kunt toch vrienden blijven.','Het blijft oneens','Oneens zijn en toch vrienden.'),
+ Q('Lisa zegt dat voetbal de leukste sport is. Jij vindt van niet. Wat doe je het best? Denk even na.','Lisa vindt voetbal het leukst. Jij niet. Wat doe je het best?',['Je zegt rustig wat jij leuker vindt','Je gaat harder praten dan Lisa','Je loopt boos weg'],'Je zegt rustig wat jij leuker vindt','Je zegt rustig wat jij vindt, en waarom. Zo praat je goed samen.'),
+ Z('',['Luister en laat de ander uitpraten','Zeg wat je denkt, en waarom','Praat over de mening, niet over de persoon']),
+])
+les('bs6-wat-is-nieuws','burgerschap',6,'Wat is nieuws?','Je leert wat nieuws is en waar je het kunt vinden.',[
+ T('Hoi! Vandaag leer je wat nieuws is.','Wat is nieuws?','En waar vind je het?'),
+ U('Nieuws gaat over iets wat net gebeurd is. Het is belangrijk of bijzonder voor veel mensen.','Nieuws','Net gebeurd en belangrijk voor veel mensen.'),
+ S('Een bericht is nieuws als het zo is. Het is nieuw. Het gaat veel mensen aan. Het is belangrijk of bijzonder.','Wanneer is het nieuws?',['Het is nieuw','Het gaat veel mensen aan','Het is belangrijk of bijzonder']),
+ U('Je verjaardag is fijn voor jou. Toch staat die niet in de krant. Hij gaat niet veel mensen aan.','Geen nieuws','Fijn voor jou, maar geen nieuws.'),
+ S('Nieuws vind je op veel plekken. In de krant. Op de radio en de tv. Op websites en apps.','Waar vind je nieuws?',['In de krant','Op radio en tv','Op websites en apps']),
+ U('Er is ook nieuws speciaal voor kinderen. Dan leggen ze moeilijke dingen goed uit.','Nieuws voor kinderen','Moeilijke dingen goed uitgelegd.'),
+ U('Journalisten maken het nieuws. Ze zoeken uit wat er echt gebeurd is.','Journalisten','Zij zoeken uit wat er gebeurd is.'),
+ V('Niet alles online is nieuws.',K('Nieuws','Een journalist heeft het nagezocht.','goed'),K('Geen nieuws','Een filmpje van iemand die iets roept.','fout')),
+ U('Lees je iets vreemds? Kijk dan of het ook op een bekende nieuwssite staat.','Check het','Staat het ook op een bekende nieuwssite?'),
+ Q('Welk bericht is nieuws? Denk even na.','Welk bericht is nieuws?',['Een storm heeft veel bomen omgeblazen','Mijn kat heeft vandaag gegeten','Ik vind pizza lekker'],'Een storm heeft veel bomen omgeblazen','De storm is nieuws. Het is net gebeurd en het gaat veel mensen aan.'),
+ Z('',['Nieuws is net gebeurd en gaat veel mensen aan','Je vindt het in krant, radio, tv en online','Journalisten zoeken uit wat er echt gebeurd is']),
+])
+les('bs4-meedoen','burgerschap',4,'Meedoen in de klas','Je leert hoe iedereen in de klas mee kan doen.',[
+ T('Hoi! Vandaag leer je over meedoen.','Meedoen','Iedereen hoort erbij.'),
+ U('In de klas zit iedereen samen. Iedereen mag meedoen.','Samen in de klas','Iedereen mag meedoen.'),
+ S('Zo help je mee. Je vraagt iemand mee te spelen. Je luistert naar elkaar. Je helpt als iemand iets niet snapt.','Zo help je mee',['Vraag iemand mee te spelen','Luister naar elkaar','Help als iemand iets niet snapt']),
+ U('Staat iemand alleen op het plein? Vraag of hij meedoet.','Alleen op het plein','Vraag of hij meedoet.'),
+ U('Iedereen is anders. Dat is juist leuk. Je kunt veel van elkaar leren.','Iedereen is anders','Anders zijn is goed.'),
+ V('Zo voelt meedoen.',K('Meedoen','Je hoort erbij. Dat voelt fijn.','goed'),K('Buitensluiten','Je mag niet meedoen. Dat doet pijn.','fout')),
+ Q('Bram staat alleen bij het hek. Jullie spelen tikkertje. Wat doe je het best? Denk even na.','Bram staat alleen. Jullie spelen tikkertje. Wat doe je?',['Je kijkt niet naar hem','Je vraagt hem mee te spelen','Je lacht om hem'],'Je vraagt hem mee te spelen','Je vraagt Bram mee te spelen. Zo hoort hij er ook bij.'),
+ Z('',['Iedereen mag meedoen','Vraag iemand mee te spelen','Anders zijn is goed']),
+])

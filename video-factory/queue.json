@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "t6-verwarren": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T05:47"
+  },
+  "t6-verbanden": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T05:49"
+  },
+  "bs5-samen-praten": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T05:51"
+  },
+  "bs6-wat-is-nieuws": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T05:54"
+  },
+  "bs4-meedoen": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T05:56"
+  },
   "bs4-normen": {
    "status": "approved",
    "notitie": "",
@@ -853,14 +878,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "t6-verwarren": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "t6-verbanden": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "t6-kritisch-lezen": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
@@ -870,14 +887,6 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "t8-bewijs": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "bs4-meedoen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "bs5-samen-praten": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
@@ -898,10 +907,6 @@
    "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
-  },
-  "bs6-wat-is-nieuws": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
   },
   "bs7-reclame": {
    "status": "approved",
