@@ -470,10 +470,10 @@ async function maandTerugblik(deps, wie) {
     const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
     const perApp = apps.map(app => ({ app,
       cijfers: periodeCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], nu, app, dagen) }));
-    // oefendagen: unieke dagen over alle vakken samen (keuring 16)
-    const unieke = new Set(perApp.flatMap(a => a.cijfers.oefendagen));
-    for (const a of perApp) delete a.cijfers.oefendagen;
-    kinderen.push({ id: k.id, bijnaam: k.bijnaam, dagen: unieke.size, apps: perApp });
+    // oefendagen: dagen met samen minstens 1 minuut over alle vakken (keuring 16)
+    const perDag = {};
+    for (const a of perApp) { for (const [d, x] of Object.entries(a.cijfers.secPerDag)) perDag[d] = (perDag[d] || 0) + x; delete a.cijfers.oefendagen; delete a.cijfers.secPerDag; }
+    kinderen.push({ id: k.id, bijnaam: k.bijnaam, dagen: Object.values(perDag).filter(x => x >= 60).length, apps: perApp });
   }
   return { dagen, van: new Date(g.op).toISOString(), kinderen };
 }

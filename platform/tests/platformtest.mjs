@@ -968,6 +968,10 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   const tb = await ouder(b, { actie: 'maand_terugblik' });
   const rk = tb.ok && tb.kinderen[0].apps.find(x => x.app === 'rekenen');
   ok(rk && rk.cijfers.opgaven === 24 && rk.cijfers.pGoed === 75 && rk.cijfers.minuten === 12 && rk.cijfers.dagen === 1 && tb.kinderen[0].dagen === 1, 'maand terugblik: opgaven, procent goed, minuten en oefendagen over de maand');
+  // twee vakken op één dag met elk 40 seconden: samen een oefendag (keuring 16)
+  await q("insert into public.leer_events(kind_id, app, eid, data, tijd) select $1, x.app, 'md' || x.app, jsonb_build_object('t','item','goed',true,'sec',40,'ld','x'), $2::timestamptz from (values ('taal'), ('topo')) x(app)", [kb.id, new Date(eindB - 8 * 864e5).toISOString()]);
+  const tb2 = await ouder(b, { actie: 'maand_terugblik' });
+  ok(tb2.ok && tb2.kinderen[0].dagen === 2 && !('secPerDag' in tb2.kinderen[0].apps[0].cijfers), 'maand terugblik: minuten in verschillende vakken op één dag tellen samen als oefendag');
   ok((await ouder('tB', { actie: 'maand_terugblik' })).http === 404, 'maand terugblik: alleen voor een account met een gratis maand');
   // afgebroken betaling: de gratis maand loopt gewoon door
   r = await ouder(b, { actie: 'start', pakket: 'compleet', plan: 'jaar', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
