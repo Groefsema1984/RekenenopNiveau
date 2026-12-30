@@ -10,7 +10,7 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, COULANCE_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, hernoemTpa, schoonStaat, schoonEvent, slimEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
@@ -454,9 +454,10 @@ const MAAND_VERDER_DAGEN = 7;
 async function maandVerderVanaf(q, deps, ouder, ab) {
   if (!ab || ab.mollie_abonnement || ab.status !== 'actief' || !ab.betaald_tot) return null;
   const tot = +new Date(ab.betaald_tot), nu = +deps.nu();
-  if (tot <= nu || tot - nu > MAAND_VERDER_DAGEN * 864e5) return null;
+  // ook in de coulancedagen na de maand (de app staat dan nog open): verder gaan kan, de betaalde periode begint dan meteen
+  if (tot + COULANCE_DAGEN * 864e5 <= nu || tot - nu > MAAND_VERDER_DAGEN * 864e5) return null;
   if (!(await q('select 1 from prive.maandcode_gebruik where ouder_id = $1', [ouder])).length) return null;
-  return new Date(tot).toISOString();
+  return new Date(Math.max(tot, nu)).toISOString();
 }
 // terugblik op de gratis maand per kind (alleen wat er al is: voortgang en oefen-events; niets nieuws bewaard)
 async function maandTerugblik(deps, wie) {

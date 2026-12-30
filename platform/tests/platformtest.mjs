@@ -1001,6 +1001,14 @@ r = await ouder('tS2', { actie: 'beheer_vrij_account' });
   ok(abB3.status === 'actief' && !abB3.mollie_abonnement && Math.abs(+new Date(abB3.betaald_tot) - eindB) < 864e5, 'herroepen in de gratis maand: gratis maand loopt door tot het einde');
   sb = await ouder(b, { actie: 'status' });
   ok(sb.toegang.ok && sb.maandcode && sb.gratis, 'herroepen in de gratis maand: weer een gewone gratis maand');
+  // na de maand, in de coulancedagen: verder gaan kan nog, de betaalde periode begint dan meteen
+  NU = new Date(eindB + 3 * 864e5); sb = await ouder(b, { actie: 'status' });
+  ok(sb.toegang.ok && sb.maandVerder && Math.abs(+new Date(sb.maandVerder) - +NU) < 864e5, 'maand verder: ook vlak na de maand (coulance), begint dan meteen');
+  // daarna: geen toegang meer, en een gewoon abonnement starten kan (zonder proefweek)
+  NU = new Date(eindB + 10 * 864e5); sb = await ouder(b, { actie: 'status' });
+  ok(!sb.toegang.ok && sb.maandVerder === null && !sb.proefMogelijk, 'na de gratis maand: dicht, geen proefweek');
+  r = await ouder(b, { actie: 'start', pakket: 'compleet', plan: 'maand', akkoord: VOORWAARDEN_VERSIE, directStarten: true });
+  ok(r.ok && /^https:/.test(r.betaalUrl || ''), 'na de gratis maand: gewoon een abonnement starten met iDEAL' + (r.ok ? '' : ' ' + JSON.stringify(r)));
   NU = NU0; }
 // één proefweek per bankrekening: een tweede account met dezelfde rekening krijgt geen proef
 let laatsteP = '';
