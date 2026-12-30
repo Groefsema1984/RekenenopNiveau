@@ -120,11 +120,23 @@
       } catch (err) { knop.disabled = false; knop.textContent = 'Cadeau inwisselen'; melding(err.message, true, 9000); }
     };
   }
-  // een maand gratis met een maandcode (account.html?aanmelden=1&maand=CODE): account maken met één kind, geen betaling
-  if (new URLSearchParams(location.search).has('maand')) {
+  // een maand gratis met een maandcode (account.html?aanmelden=1&maand=CODE): account maken met één kind, geen betaling.
+  // Actie (config.js actie: { code, tot, kop, tekst }): tot en met de datum 'tot' krijgt elke gewone aanmelding die maand, zonder dat de ouder een code ziet
+  const ZOEK = new URLSearchParams(location.search), ACTIE = (() => {
+    const a = (window.OPNIVEAU || {}).actie;
+    return a && /^[A-Z0-9]{4,16}$/.test(a.code || '') && /^\d{4}-\d{2}-\d{2}$/.test(a.tot || '') && Date.now() <= +new Date(a.tot + 'T23:59:59+01:00') ? a : null;
+  })();
+  const metActie = !ZOEK.has('maand') && !ZOEK.has('cadeau') && !ZOEK.has('kopen') && !!ACTIE;
+  if (ZOEK.has('maand') || metActie) {
     toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapMaand');
     $('#mdGroep').innerHTML = opties;
-    $('#mdCode').value = (new URLSearchParams(location.search).get('maand') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+    $('#mdCode').value = (metActie ? ACTIE.code : ZOEK.get('maand') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+    if (metActie) {
+      // de ouder hoeft geen code te zien of te typen
+      toon('#mdCode', false); toon('label[for="mdCode"]', false);
+      if (ACTIE.kop) $('#stapMaand h2').textContent = ACTIE.kop;
+      if (ACTIE.tekst) $('#stapMaand h2 + p').textContent = ACTIE.tekst;
+    }
     $('#mdKnop').onclick = async e => {
       const code = $('#mdCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (code.length < 4 || code.length > 16) return toonFout(veldFout($('#mdCode'), 'Vul de code in die u heeft gekregen.'));
