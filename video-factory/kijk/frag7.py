@@ -1,7 +1,7 @@
 F4=[
 ('kf-bs7-reclame-herkennen','bs7-reclame','burgerschap',7,'Kijk: reclame herkennen',2,7,[
  'Wat wil de maker van reclame?|Dat je iets koopt of doet|Dat je leert hoe iets werkt|Dat je lacht om een grap|S2|De maker wil je overhalen. Je moet iets kopen of doen.',
- 'Waar zie je volgens het filmpje reclame?|Op tv, op straat en in apps|Alleen in de krant|Alleen in de supermarkt|S3|Je ziet reclame op tv, op straat en in apps. Ook bij filmpjes van influencers.']),
+ 'Hoe zie je online dat iets reclame is?|Er staat advertentie of gesponsord bij|Het filmpje is heel kort|Er is muziek bij|S5|Online staat er soms een klein woord bij, zoals advertentie of gesponsord. Dan is het reclame.']),
 ('kf-bs6-wat-is-discriminatie','bs6-discriminatie','burgerschap',6,'Kijk: wat is discriminatie?',2,5,[
  'Wat is discriminatie volgens het filmpje?|Iemand oneerlijk behandelen om wie hij is|Iemand helpen die het moeilijk heeft|Iemand straffen die iets fout deed|S2|Discriminatie is iemand oneerlijk behandelen om wie hij is.',
  'Waarom mocht het kind in het voorbeeld niet meevoetballen?|Omdat het een meisje is|Omdat het te laat kwam|Omdat het geen schoenen had|S3|Het kind mocht niet meedoen, alleen omdat het een meisje is. Dat is oneerlijk.']),
@@ -13,5 +13,5 @@ F4=[
  'Na hoeveel weken heeft Noor alles terugbetaald?|Na vijf weken|Na twee weken|Na tien weken|S4|Elke week wordt de schuld twee euro kleiner. Na vijf weken is alles terugbetaald.']),
 ('kf-v5-stoppen-bij-rood','v5-verkeerslichten','verkeer',5,'Kijk: stoppen bij rood',3,5,[
  'Waar stop je bij een rood licht?|Voor de streep|Net na de streep|Midden op het kruispunt|S4|Bij rood stop je voor de streep.',
- 'Wanneer mag je bij rood toch rechtsaf?|Als een bordje het zegt|Als er niemand aankomt|Als het al lang rood is|S4|Staat er een bordje: rechtsaf voor fietsers vrij? Dan mag je rechtsaf. Zonder bordje stop je, ook als er niemand aankomt.']),
+ 'Wanneer mag je op de fiets bij rood toch rechtsaf?|Als een bordje het zegt|Als er niemand aankomt|Als het al lang rood is|S4|Staat er een bordje: rechtsaf voor fietsers vrij? Dan mag je rechtsaf. Zonder bordje stop je, ook als er niemand aankomt.']),
 ]

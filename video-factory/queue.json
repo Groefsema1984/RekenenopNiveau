@@ -1,29 +1,29 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
-  "bs7-dilemma": {
+  "n8-energie": {
    "status": "keuring",
    "notitie": "",
+   "bijgewerkt": "2026-12-30T17:05"
+  },
+  "bs7-dilemma": {
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T16:59"
   },
   "bs8-europa": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T16:59"
   },
   "v7-rotonde": {
    "status": "keuring",
-   "notitie": "",
-   "bijgewerkt": "2026-12-30T16:59"
-  },
-  "n8-energie": {
-   "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T16:59"
   },
   "t8-bewijs": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T16:59"
   },
   "t6-kritisch-lezen": {

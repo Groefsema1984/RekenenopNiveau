@@ -43,7 +43,7 @@ les('n8-energie','natuur',8,'Energie omzetten','Je leert hoe energie van vorm ve
  U('Een lamp zet elektrische energie om in licht. Maar een lamp wordt ook een beetje warm.','Een lamp','Elektrisch wordt licht en warmte.'),
  U('Een windmolen zet de beweging van de wind om in elektrische energie.','Een windmolen','Beweging wordt elektrisch.'),
  U('Wrijf je je handen snel tegen elkaar? Dan worden ze warm. Beweging wordt dan warmte.','Je handen','Beweging wordt warmte.'),
- V('Bij omzetten ontstaat vaak warmte die je niet nodig hebt. Twee lampen geven hetzelfde licht.',K('Gloeilamp','Veel warmte, weinig licht.','neutraal'),K('Ledlamp','Weinig warmte, veel licht.','neutraal')),
+ V('Bij omzetten ontstaat vaak warmte die je niet nodig hebt. Een gloeilamp wordt heel warm, een ledlamp bijna niet. Ze geven hetzelfde licht.',K('Gloeilamp','Veel warmte, evenveel licht.','neutraal'),K('Ledlamp','Weinig warmte, evenveel licht.','neutraal')),
  U('Een ledlamp is dus zuiniger. Hij heeft minder elektrische energie nodig voor hetzelfde licht.','Zuinig','Minder energie, evenveel licht.'),
  Q('Welk apparaat zet elektrische energie vooral om in beweging? Denk even na.','Welk apparaat zet elektrische energie vooral om in beweging?',['Een kachel','Een ventilator','Een zaklamp'],'Een ventilator','Een ventilator. De motor zet elektrische energie om in draaiende bladen.'),
  Z('',['Energie heeft vormen: beweging, warmte, licht en elektrisch','Energie verandert van vorm, maar verdwijnt niet','Een zuinig apparaat maakt weinig onnodige warmte']),

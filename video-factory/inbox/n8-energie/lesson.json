@@ -68,15 +68,15 @@
   },
   {
    "layout": "vergelijk",
-   "stem": "Bij omzetten ontstaat vaak warmte die je niet nodig hebt. Twee lampen geven hetzelfde licht.",
+   "stem": "Bij omzetten ontstaat vaak warmte die je niet nodig hebt. Een gloeilamp wordt heel warm, een ledlamp bijna niet. Ze geven hetzelfde licht.",
    "links": {
     "kop": "Gloeilamp",
-    "tekst": "Veel warmte, weinig licht.",
+    "tekst": "Veel warmte, evenveel licht.",
     "soort": "neutraal"
    },
    "rechts": {
     "kop": "Ledlamp",
-    "tekst": "Weinig warmte, veel licht.",
+    "tekst": "Weinig warmte, evenveel licht.",
     "soort": "neutraal"
    },
    "id": 8,
