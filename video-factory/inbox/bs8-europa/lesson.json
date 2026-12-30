@@ -1,0 +1,111 @@
+{
+ "slug": "bs8-europa",
+ "vak": "burgerschap",
+ "groep": 8,
+ "titel": "Nederland in de Europese Unie",
+ "leerdoel": "Je leert wat de Europese Unie is en wat landen samen afspreken.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over Nederland in de Europese Unie.",
+   "kop": "De Europese Unie",
+   "tekst": "Landen die samenwerken.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De Europese Unie is een groep van zevenentwintig landen in Europa. Kort zeggen we: de EU.",
+   "kop": "De EU",
+   "tekst": "Zevenentwintig landen werken samen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nederland is er vanaf het begin bij. Het begon na de Tweede Wereldoorlog. De landen wilden nooit meer oorlog met elkaar.",
+   "kop": "Hoe het begon",
+   "tekst": "Samenwerken voor vrede.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De landen maken samen afspraken. Bijvoorbeeld over handel, over het milieu en over veilig speelgoed.",
+   "kop": "Samen afspreken",
+   "tekst": "Handel, milieu en veilig speelgoed.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Wat merk jij van de EU? Je reist vaak zonder controle aan de grens. In veel landen betaal je met de euro. En je koopt makkelijk spullen uit andere EU-landen.",
+   "kop": "Wat merk jij ervan?",
+   "punten": [
+    "Reizen zonder grenscontrole",
+    "In veel landen de euro",
+    "Makkelijk spullen kopen"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De inwoners van de EU kiezen samen het Europees Parlement. Dat gebeurt elke vijf jaar.",
+   "kop": "Het Europees Parlement",
+   "tekst": "Elke vijf jaar verkiezingen.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het Europees Parlement beslist samen met ministers van de landen over nieuwe Europese regels.",
+   "kop": "Europese regels",
+   "tekst": "Die gelden in alle EU-landen.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "De EU beslist niet over alles. Veel regels maakt Nederland zelf.",
+   "links": {
+    "kop": "Samen in de EU",
+    "tekst": "Afspraken over handel en het milieu.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Nederland zelf",
+    "tekst": "Regels over school en de zorg.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Nederland en Duitsland willen allebei schonere lucht. Waarom spreken ze dat samen af? Denk even na.",
+   "vraag": "Waarom maken landen samen afspraken over schone lucht?",
+   "opties": [
+    "Vuile lucht stopt niet bij de grens",
+    "Ze hebben samen één koning",
+    "Ze spreken allebei dezelfde taal"
+   ],
+   "antwoord": "Vuile lucht stopt niet bij de grens",
+   "antwoord_stem": "Vuile lucht stopt niet bij de grens. Daarom werken landen samen.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "De EU is een groep van zevenentwintig landen. De landen maken samen afspraken. De inwoners kiezen het Europees Parlement.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "De EU is een groep van zevenentwintig landen",
+    "De landen maken samen afspraken",
+    "De inwoners kiezen het Europees Parlement"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

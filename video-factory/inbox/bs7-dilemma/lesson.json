@@ -1,0 +1,112 @@
+{
+ "slug": "bs7-dilemma",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "Een dilemma",
+ "leerdoel": "Je leert wat een dilemma is en hoe je kiest.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat een dilemma is.",
+   "kop": "Een dilemma",
+   "tekst": "Twee goede keuzes die botsen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een dilemma is een lastige keuze. Je kiest tussen twee dingen die allebei belangrijk zijn.",
+   "kop": "Een dilemma",
+   "tekst": "Twee belangrijke dingen botsen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een voorbeeld. Je vriendin laat haar tekening van een paard zien. Ze vraagt of je hem mooi vindt. Jij vindt hem niet zo mooi.",
+   "kop": "Een voorbeeld",
+   "tekst": "Wat zeg je tegen je vriendin?",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Eerlijk zijn is belangrijk. Maar je wilt je vriendin ook niet verdrietig maken.",
+   "links": {
+    "kop": "Eerlijk zijn",
+    "tekst": "Je zegt wat je echt vindt.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Aardig zijn",
+    "tekst": "Je wilt haar niet kwetsen.",
+    "soort": "neutraal"
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij een dilemma is er niet één goed antwoord. Elke keuze heeft een goede en een minder goede kant.",
+   "kop": "Geen vast antwoord",
+   "tekst": "Elke keuze heeft twee kanten.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo pak je een dilemma aan. Wat zijn de keuzes? Wat gebeurt er bij elke keuze? Wat vind jij het belangrijkst? Kun je van allebei een beetje doen?",
+   "kop": "Zo pak je het aan",
+   "punten": [
+    "Wat zijn de keuzes?",
+    "Wat gebeurt er bij elke keuze?",
+    "Wat vind jij het belangrijkst?",
+    "Kan het van allebei een beetje?"
+   ],
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms vind je een middenweg. Je zegt: de kleuren vind ik mooi, maar het paard kan nog beter.",
+   "kop": "Een middenweg",
+   "tekst": "Eerlijk en ook aardig.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een ander kan een andere keuze maken. Dat mag. Luister dan naar elkaars redenen.",
+   "kop": "Andere keuzes",
+   "tekst": "Luister naar elkaars redenen.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welke keuze is een dilemma? Denk even na.",
+   "vraag": "Welke keuze is een dilemma?",
+   "opties": [
+    "Appelsap of water bij het eten?",
+    "Je vriend spiekt. Verklappen of niet?",
+    "Een blauwe of een rode pen?"
+   ],
+   "antwoord": "Je vriend spiekt. Verklappen of niet?",
+   "antwoord_stem": "Dat is een dilemma. Eerlijk zijn en trouw zijn aan je vriend botsen hier.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een dilemma is een keuze tussen twee belangrijke dingen. Er is niet één goed antwoord. Denk na over wat er gebeurt en wat jij belangrijk vindt.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een dilemma is een keuze tussen twee belangrijke dingen",
+    "Er is niet één goed antwoord",
+    "Denk na over wat er gebeurt en wat jij belangrijk vindt"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

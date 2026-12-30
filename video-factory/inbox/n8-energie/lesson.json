@@ -1,0 +1,120 @@
+{
+ "slug": "n8-energie",
+ "vak": "natuur",
+ "groep": 8,
+ "titel": "Energie omzetten",
+ "leerdoel": "Je leert hoe energie van vorm verandert.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe energie van vorm verandert.",
+   "kop": "Energie omzetten",
+   "tekst": "Energie verdwijnt niet.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Met energie laat je iets bewegen, warm worden of licht geven.",
+   "kop": "Wat is energie?",
+   "tekst": "Energie laat iets gebeuren.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Energie heeft verschillende vormen. Bewegingsenergie. Warmte. Licht. En elektrische energie.",
+   "kop": "Vormen van energie",
+   "punten": [
+    "Bewegingsenergie",
+    "Warmte",
+    "Licht",
+    "Elektrische energie"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Energie kan van vorm veranderen. Dat heet energie omzetten. De energie verdwijnt daarbij niet.",
+   "kop": "Omzetten",
+   "tekst": "Van de ene vorm naar de andere.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een lamp zet elektrische energie om in licht. Maar een lamp wordt ook een beetje warm.",
+   "kop": "Een lamp",
+   "tekst": "Elektrisch wordt licht en warmte.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een windmolen zet de beweging van de wind om in elektrische energie.",
+   "kop": "Een windmolen",
+   "tekst": "Beweging wordt elektrisch.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wrijf je je handen snel tegen elkaar? Dan worden ze warm. Beweging wordt dan warmte.",
+   "kop": "Je handen",
+   "tekst": "Beweging wordt warmte.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Bij omzetten ontstaat vaak warmte die je niet nodig hebt. Twee lampen geven hetzelfde licht.",
+   "links": {
+    "kop": "Gloeilamp",
+    "tekst": "Veel warmte, weinig licht.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Ledlamp",
+    "tekst": "Weinig warmte, veel licht.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een ledlamp is dus zuiniger. Hij heeft minder elektrische energie nodig voor hetzelfde licht.",
+   "kop": "Zuinig",
+   "tekst": "Minder energie, evenveel licht.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welk apparaat zet elektrische energie vooral om in beweging? Denk even na.",
+   "vraag": "Welk apparaat zet elektrische energie vooral om in beweging?",
+   "opties": [
+    "Een kachel",
+    "Een ventilator",
+    "Een zaklamp"
+   ],
+   "antwoord": "Een ventilator",
+   "antwoord_stem": "Een ventilator. De motor zet elektrische energie om in draaiende bladen.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Energie heeft vormen: beweging, warmte, licht en elektrisch. Energie verandert van vorm, maar verdwijnt niet. Een zuinig apparaat maakt weinig onnodige warmte.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Energie heeft vormen: beweging, warmte, licht en elektrisch",
+    "Energie verandert van vorm, maar verdwijnt niet",
+    "Een zuinig apparaat maakt weinig onnodige warmte"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "bs7-dilemma": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T16:59"
+  },
+  "bs8-europa": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T16:59"
+  },
+  "v7-rotonde": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T16:59"
+  },
+  "n8-energie": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T16:59"
+  },
+  "t8-bewijs": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-30T16:59"
+  },
   "t6-kritisch-lezen": {
    "status": "approved",
    "notitie": "groen door 16",
@@ -907,10 +932,6 @@
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
-  "t8-bewijs": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "bs5-wie-ben-ik": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
@@ -934,10 +955,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "bs7-dilemma": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "bs7-recht": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
@@ -950,10 +967,6 @@
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
    "bijgewerkt": "2026-12-29T10:14"
-  },
-  "bs8-europa": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
   },
   "bs8-migratie": {
    "status": "todo",
@@ -1001,10 +1014,6 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "n7-ontwerpen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "n8-energie": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
@@ -1058,10 +1067,6 @@
    "bijgewerkt": "2026-12-29T10:19"
   },
   "v6-fietsen-groep": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "v7-rotonde": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },

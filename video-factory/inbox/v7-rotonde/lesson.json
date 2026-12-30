@@ -1,0 +1,103 @@
+{
+ "slug": "v7-rotonde",
+ "vak": "verkeer",
+ "groep": 7,
+ "titel": "De rotonde",
+ "leerdoel": "Je leert hoe je veilig over een rotonde gaat.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe je over een rotonde gaat.",
+   "kop": "De rotonde",
+   "tekst": "Rond en veilig.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een rotonde is een rond kruispunt. In het midden ligt vaak een eiland met gras.",
+   "kop": "Een rond kruispunt",
+   "tekst": "Met een eiland in het midden.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op een rotonde gaat het verkeer tegen de klok in. Je slaat dus rechtsaf de rotonde op.",
+   "kop": "Tegen de klok in",
+   "tekst": "Je slaat rechtsaf de rotonde op.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij de meeste rotondes staan haaientanden en een voorrangsbord. Dan heeft het verkeer op de rotonde voorrang.",
+   "kop": "Wie gaat voor?",
+   "tekst": "Het verkeer op de rotonde.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je wacht dan bij de haaientanden. Is de rotonde vrij? Dan mag je erop.",
+   "kop": "Wachten",
+   "tekst": "Eerst kijken, dan erop.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ligt er een fietspad rond de rotonde? Dan fiets je daar. De haaientanden laten zien wie er voorrang heeft.",
+   "kop": "Een fietspad eromheen",
+   "tekst": "Kijk waar de haaientanden staan.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Heb je zelf voorrang? Kijk toch of de auto echt voor je stopt. Zoek oogcontact met de bestuurder.",
+   "kop": "Toch opletten",
+   "tekst": "Stopt de auto echt?",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo ga je de rotonde af. Steek op tijd je rechterhand uit. Houd daarna weer twee handen aan het stuur. Sla rechtsaf de uitrit in.",
+   "kop": "De rotonde af",
+   "punten": [
+    "Steek op tijd je rechterhand uit",
+    "Twee handen aan het stuur",
+    "Sla rechtsaf de uitrit in"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je fietst naar een rotonde. Voor jou staan haaientanden. Er komt een auto over de rotonde aan. Wat doe je? Denk even na.",
+   "vraag": "Haaientanden voor jou, en een auto op de rotonde. Wat doe je?",
+   "opties": [
+    "Je fietst snel nog door",
+    "Je belt hard met je bel",
+    "Je laat de auto eerst gaan"
+   ],
+   "antwoord": "Je laat de auto eerst gaan",
+   "antwoord_stem": "Je laat de auto eerst gaan. Het verkeer op de rotonde heeft voorrang.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Op een rotonde gaat het verkeer tegen de klok in. Haaientanden voor jou: je geeft voorrang. Steek je hand uit als je de rotonde afgaat.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Op een rotonde gaat het verkeer tegen de klok in",
+    "Haaientanden voor jou: je geeft voorrang",
+    "Steek je hand uit als je de rotonde afgaat"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

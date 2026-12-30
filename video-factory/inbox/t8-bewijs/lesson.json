@@ -1,0 +1,119 @@
+{
+ "slug": "t8-bewijs",
+ "vak": "taal",
+ "groep": 8,
+ "titel": "Bewijs in de tekst",
+ "leerdoel": "Je leert je antwoord onderbouwen met een zin uit de tekst.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je je antwoord bewijzen met de tekst.",
+   "kop": "Bewijs in de tekst",
+   "tekst": "Waar staat het?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij een leesvraag is zeggen wat je denkt niet genoeg. Je laat ook zien waar het staat.",
+   "kop": "Bewijzen",
+   "tekst": "Laat zien waar het staat.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het bewijs is een zin uit de tekst. Die zin past precies bij je antwoord.",
+   "kop": "Een zin als bewijs",
+   "tekst": "Een zin die je antwoord laat zien.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een voorbeeld. In een tekst staat: Bram pakt zijn jas. Hij zegt dat hij het koud heeft.",
+   "kop": "Een voorbeeld",
+   "tekst": "Bram pakt zijn jas.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De vraag is: waarom pakt Bram zijn jas? Je antwoord: hij heeft het koud. Je bewijs: hij zegt dat hij het koud heeft.",
+   "kop": "Vraag, antwoord, bewijs",
+   "tekst": "Waarom pakt Bram zijn jas?",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo vind je het bewijs. Lees de vraag goed. Zoek de alinea waar het over gaat. Kies de zin die je antwoord laat zien.",
+   "kop": "Zo vind je het bewijs",
+   "punten": [
+    "Lees de vraag goed",
+    "Zoek de goede alinea",
+    "Kies de zin die past"
+   ],
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let op. Een zin met dezelfde woorden als de vraag is niet altijd bewijs.",
+   "links": {
+    "kop": "Wel bewijs",
+    "tekst": "De zin laat je antwoord echt zien.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Geen bewijs",
+    "tekst": "Er staan alleen dezelfde woorden in.",
+    "soort": "fout"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Staat het antwoord er niet letterlijk? Dan zoek je een zin waaruit je het kunt afleiden.",
+   "kop": "Afleiden",
+   "tekst": "Het staat er niet letterlijk.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lees nu deze tekst. Lisa zet haar wekker vroeg. Ze eet snel een boterham. Morgen gaat ze op schoolreis.",
+   "kop": "De tekst over Lisa",
+   "tekst": "Lisa zet haar wekker vroeg. Ze eet snel een boterham. Morgen gaat ze op schoolreis.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Waarom zet Lisa haar wekker vroeg? Welke zin is het bewijs? Denk even na.",
+   "vraag": "Waarom zet Lisa haar wekker vroeg? Welke zin is het bewijs?",
+   "opties": [
+    "De zin over de boterham",
+    "De zin over de wekker",
+    "De zin over de schoolreis"
+   ],
+   "antwoord": "De zin over de schoolreis",
+   "antwoord_stem": "De zin over de schoolreis. Die vertelt waarom ze vroeg op moet.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Je bewijs is een zin uit de tekst. Die zin laat je antwoord echt zien. Staat het er niet letterlijk? Leid het dan af.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Je bewijs is een zin uit de tekst",
+    "Die zin laat je antwoord echt zien",
+    "Staat het er niet letterlijk? Leid het dan af"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}
