@@ -80,7 +80,7 @@ jobs:
           APP_TOPO_URL: ${{ vars.APP_TOPO_URL || 'https://topoopniveau.nl' }}
           APP_VERKEER_URL: ${{ vars.APP_VERKEER_URL || 'https://verkeeropniveau.nl' }}
           APP_TYPEN_URL: ${{ vars.APP_TYPEN_URL || 'https://typenopniveau.nl' }}
-          APP_NATUUR_URL: ${{ vars.APP_NATUUR_URL || 'https://natuurentechniekopniveau.nl' }}
+          APP_NATUUR_URL: ${{ vars.APP_NATUUR_URL || 'https://op-niveau.nl/natuur-en-techniek/' }}   # verhuisd 30-12 (thread 14)
           APP_BURGERSCHAP_URL: ${{ vars.APP_BURGERSCHAP_URL || 'https://op-niveau.nl/burgerschap/' }}   # verhuisd 29-12 (doorsturen PR 317)
           APP_DIGITAAL_URL: ${{ vars.APP_DIGITAAL_URL || '' }}   # leeg = Digitaal nog dicht (koppelalles/vakkenbij slaan het over); bij livegang: https://op-niveau.nl/digitaal/
           APP_LEZEN_URL: ${{ vars.APP_LEZEN_URL || 'https://op-niveau.nl/begrijpend-lezen/' }}
