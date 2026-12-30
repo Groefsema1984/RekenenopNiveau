@@ -10,7 +10,7 @@ const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456
 const st = { acties: [], kinderen: [], cadeau: null, betaald: false };
 const prijzen = { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { compleet: { maand: '7.95', jaar: '49.00' }, rekenen: { maand: '3.95', jaar: '29.00' } }, extra: {}, korting: [0, 0.2, 0.3, 0.4], aankopen: {} };
 const status = () => ({ ok: true, abonnement: st.cadeau ? { pakket: 'compleet', extra: [], plan: 'jaar', status: 'actief', betaald_tot: st.cadeau.tot, bedrag: null } : null, toegang: { ok: !!st.cadeau, tot: st.cadeau && +new Date(st.cadeau.tot) },
-  proefMogelijk: !st.cadeau, gratis: false, cadeau: st.cadeau, cadeauGeweest: !!st.cadeau, kinderen: st.kinderen.length, prijzen, aankopen: [], voorwaarden: '2026-12-30-gratis-maand' });
+  proefMogelijk: !st.cadeau, gratis: false, cadeau: st.cadeau, cadeauGeweest: !!st.cadeau, kinderen: st.kinderen.length, prijzen, aankopen: [], voorwaarden: '2026-12-31-nieuwjaar' });
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 420, height: 900 }, deviceScaleFactor: FOTO ? 2 : 1 });
@@ -53,7 +53,7 @@ try {
   ok(!st.koop, 'zonder vinkje bij de voorwaarden: niet kopen');
   await page.check('#kAkkoord'); await page.click('#koopKnop');
   await page.waitForURL('https://www.mollie.com/**');
-  ok(st.koop && st.koop.akkoord === '2026-12-30-gratis-maand' && st.zonderInlog, 'kopen: zonder account, met de voorwaardenversie, naar iDEAL');
+  ok(st.koop && st.koop.akkoord === '2026-12-31-nieuwjaar' && st.zonderInlog, 'kopen: zonder account, met de voorwaardenversie, naar iDEAL');
   // 2. terug van iDEAL: eerst nog open, dan betaald → de cadeaukaart
   setTimeout(() => { st.betaald = true; }, 1500);
   await page.goto('http://127.0.0.1:8766/cadeau.html?betaling=terug');
