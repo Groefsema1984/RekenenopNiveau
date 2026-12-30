@@ -88,6 +88,7 @@ jobs:
           node tools/tweelingtest.js 8765
           node tools/filmtest.js
           POORT=8765 node tools/kijkvraagtest.js
+          node tools/vraagcodetest.js
           node tools/afleidertest.js
           node tools/lengtetest.js
           node tools/verbodencheck.js
