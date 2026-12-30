@@ -186,7 +186,8 @@ const r5 = x => Math.round(x / 5) * 5;
 export const PROEF_TOON = 15, PROEF_MIN = 30;
 // filmmeting (Sander 29-12): na 2 fouten op een leerdoel groep n het filmpje met kijkvraag, groep o alleen de uitleg (app: src/kijkvraag.js)
 export const PROEVEN = { natuur: { beeldvragen: { n: 'met beeldvragen', o: 'zonder beeldvragen' }, film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } },
-  rekenen: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } }, taal: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } }, engels: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } }, burgerschap: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } }, geschiedenis: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } } };
+  rekenen: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } }, taal: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } }, engels: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } }, burgerschap: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } }, geschiedenis: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } },
+  economie: { film: { n: 'filmpje met kijkvraag', o: 'alleen uitleg' } } };
 const proefBasis = (p, per) => `
   with e as (select l.kind_id, case when l.data->>'tijd' ~ '^[0-9]{1,15}$' then (l.data->>'tijd')::numeric else extract(epoch from l.tijd) * 1000 end as tijd, l.data->>'ld' as ld, l.data->>'h' as h, x.key as vorm, x.value #>> '{}' as g,
       case when l.data->>'goed' = 'true' then 1.0 else 0.0 end as goed, coalesce(l.data->>'pi', '0') as pi, l.data->>'bron' as bron
