@@ -41,6 +41,20 @@ const VAKKEN = (process.env.STEM_VAKKEN ? JSON.parse(process.env.STEM_VAKKEN) : 
   { naam: 'Typen', lijst: 'https://typenopniveau.nl/stem-zinnen.json' },
   // Begrijpend Lezen: alles heeft al een vaste opname (tools/bl-stem in doorsturen-op-niveau, thread 6), dus niet hier.
 ]);
+// Verhuisde vakken (thread 14, 31-12): doorsturen tools/verhuizen/vakken.json zegt welk vak al op op-niveau.nl/<map>/ staat
+// (live:true). Een adres op het oude domein wordt dan vanzelf het nieuwe, zodat een verhuizing het inlezen niet meer breekt.
+const VERHUIS = process.env.VERHUIS_URL || 'https://raw.githubusercontent.com/Groefsema1984/doorsturen-op-niveau/claude/project-thread-alvmdi/tools/verhuizen/vakken.json';
+try {
+  const r = await fetch(VERHUIS); if (!r.ok) throw new Error('http ' + r.status);
+  const vh = await r.json();
+  for (const v of VAKKEN) for (const [k, x] of Object.entries(vh)) {
+    if (k.startsWith('_') || !x || !x.live || !x.oud || !x.map) continue;
+    for (const veld of ['url', 'lijst']) {
+      if (!v[veld]) continue; const u = new URL(v[veld]);
+      if (u.hostname === x.oud || u.hostname === 'www.' + x.oud) { v[veld] = 'https://op-niveau.nl/' + x.map + '/' + u.pathname.replace(/^\//, ''); console.log(`${v.naam}: verhuisd, nu ${v[veld]}`); }
+    }
+  }
+} catch (e) { console.log('Verhuislijst niet gelezen (' + (e.message || e) + '): de vaste adressen gelden.'); }
 // Alleen vakken die thread 16 na de dubbele check en de nameting definitief groen meldt (Sander 14-12): STEM_GROEN is een
 // komma-lijst met vaknamen (repository-variabele of invoer 'vakken'). Leeg of 'geen' = niets inlezen. 'alle' = alles.
 const GROEN = String(process.env.STEM_GROEN ?? 'alle').split(',').map(s => s.trim()).filter(Boolean);
