@@ -133,7 +133,7 @@ export function maakDeps() {
       appEngels: Deno.env.get('APP_ENGELS_URL') || 'https://engelsopniveau.nl',
       appGeschiedenis: Deno.env.get('APP_GESCHIEDENIS_URL') || 'https://geschiedenisopniveau.nl',
       appTopo: Deno.env.get('APP_TOPO_URL') || 'https://topoopniveau.nl',
-      appVerkeer: Deno.env.get('APP_VERKEER_URL') || 'https://verkeeropniveau.nl',   // domein nog niet gekozen of geregistreerd
+      appVerkeer: Deno.env.get('APP_VERKEER_URL') || 'https://op-niveau.nl/verkeer/',   // verhuisd 31-12
       appTypen: Deno.env.get('APP_TYPEN_URL') || 'https://typenopniveau.nl',   // domein nog niet geregistreerd
       appNatuur: Deno.env.get('APP_NATUUR_URL') || 'https://op-niveau.nl/natuur-en-techniek/',   // verhuisd 30-12
       appBurgerschap: Deno.env.get('APP_BURGERSCHAP_URL') || 'https://burgerschapopniveau.nl',   // domein nog niet geregistreerd
