@@ -1,29 +1,29 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "bs8-verzorgingsstaat": {
+   "status": "keuring",
+   "notitie": "groen door 16",
+   "bijgewerkt": "2026-12-31T12:04"
+  },
   "bs5-afval-scheiden": {
    "status": "keuring",
    "bijgewerkt": "2026-12-31T12:00",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "bs5-wie-ben-ik": {
    "status": "keuring",
-   "notitie": "",
-   "bijgewerkt": "2026-12-31T12:00"
-  },
-  "bs8-verzorgingsstaat": {
-   "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T12:00"
   },
   "n6-zintuigen-werken": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T12:00"
   },
   "n7-ontwerpen": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T12:00"
   },
   "bs6-geloven": {

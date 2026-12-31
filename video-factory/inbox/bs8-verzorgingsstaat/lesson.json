@@ -84,8 +84,8 @@
   },
   {
    "layout": "quiz",
-   "stem": "Meneer Bakker is ziek en kan lang niet werken. Hoe krijgt hij toch geld? Denk even na.",
-   "vraag": "Meneer Bakker kan door ziekte niet werken. Hoe krijgt hij geld?",
+   "stem": "Meneer Bakker kan door ziekte al jaren niet werken. Hoe krijgt hij toch geld? Denk even na.",
+   "vraag": "Meneer Bakker kan door ziekte al jaren niet werken. Hoe krijgt hij geld?",
    "opties": [
     "Hij krijgt AOW",
     "Hij krijgt een zorgverzekering",
