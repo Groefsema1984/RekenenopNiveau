@@ -936,6 +936,146 @@
     "C1.canon"
    ],
    "kern": "de canon als lijst met belangrijke verhalen uit het verleden"
+  },
+  {
+   "slug": "v6-borden-moet-mag-niet",
+   "vak": "verkeer",
+   "groep": 6,
+   "titel": "Borden: wat mag niet en wat moet?",
+   "leerdoelen": [
+    "2B1"
+   ],
+   "kern": "verbodsborden rond met rode rand, gebodsborden rond en blauw, eenrichtingsweg"
+  },
+  {
+   "slug": "v8-borden-examen",
+   "vak": "verkeer",
+   "groep": 8,
+   "titel": "Borden voor het verkeersexamen",
+   "leerdoelen": [
+    "3B1"
+   ],
+   "kern": "waarschuwingsborden driehoekig, voorrang verlenen en stop, blauwe informatieborden"
+  },
+  {
+   "slug": "v8-kruispunt-drie",
+   "vak": "verkeer",
+   "groep": 8,
+   "titel": "Kruispunten met drie weggebruikers",
+   "leerdoelen": [
+    "3V1"
+   ],
+   "kern": "eerst kijken wat voor kruispunt, rechts voor, rechtdoor voor linksaf, tram"
+  },
+  {
+   "slug": "bs3-iedereen-anders",
+   "vak": "burgerschap",
+   "groep": 3,
+   "titel": "Iedereen is anders",
+   "leerdoelen": [
+    "diversiteit.1"
+   ],
+   "kern": "kinderen verschillen van elkaar, en dat is goed"
+  },
+  {
+   "slug": "bs4-mijn-groepen",
+   "vak": "burgerschap",
+   "groep": 4,
+   "titel": "Groepen waar je bij hoort",
+   "leerdoelen": [
+    "identiteit.2"
+   ],
+   "kern": "je gezin, je klas, je club: groepen waar je bij hoort"
+  },
+  {
+   "slug": "bs4-geld-kiezen",
+   "vak": "burgerschap",
+   "groep": 4,
+   "titel": "Kiezen wat je koopt",
+   "leerdoelen": [
+    "geld.2"
+   ],
+   "kern": "je kunt niet alles kopen, dus je kiest"
+  },
+  {
+   "slug": "bs5-mensenrechten",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Wat zijn mensenrechten?",
+   "leerdoelen": [
+    "mensenrechten.3"
+   ],
+   "kern": "rechten die voor alle mensen gelden, zoals vrijheid en veiligheid"
+  },
+  {
+   "slug": "bs5-afval-scheiden",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Afval scheiden",
+   "leerdoelen": [
+    "duurzaam.3"
+   ],
+   "kern": "plastic, papier, gft en restafval apart, zodat het opnieuw gebruikt wordt"
+  },
+  {
+   "slug": "bs5-nieuws-maken",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Hoe nieuws gemaakt wordt",
+   "leerdoelen": [
+    "nieuws.3"
+   ],
+   "kern": "journalisten zoeken informatie, controleren die en vertellen het"
+  },
+  {
+   "slug": "bs6-regels",
+   "vak": "burgerschap",
+   "groep": 6,
+   "titel": "Waarom zijn er regels?",
+   "leerdoelen": [
+    "regels.4"
+   ],
+   "kern": "regels thuis, op school en in het land, en waarom ze helpen"
+  },
+  {
+   "slug": "bs6-online-prive",
+   "vak": "burgerschap",
+   "groep": 6,
+   "titel": "Wat deel je online?",
+   "leerdoelen": [
+    "online.4"
+   ],
+   "kern": "wat privé blijft: adres, wachtwoord, foto's van anderen"
+  },
+  {
+   "slug": "bs6-overtuigen",
+   "vak": "burgerschap",
+   "groep": 6,
+   "titel": "Iemand overtuigen",
+   "leerdoelen": [
+    "beinvloeding.4"
+   ],
+   "kern": "met argumenten iemand overtuigen, en merken wanneer jij overgehaald wordt"
+  },
+  {
+   "slug": "bs8-goed-gesprek",
+   "vak": "burgerschap",
+   "groep": 8,
+   "titel": "Een goed gesprek bij een meningsverschil",
+   "leerdoelen": [
+    "dialoog.6"
+   ],
+   "kern": "luisteren, doorvragen en met argumenten praten"
+  },
+  {
+   "slug": "bs8-basiswaarden",
+   "vak": "burgerschap",
+   "groep": 8,
+   "titel": "Basiswaarden van Nederland",
+   "leerdoelen": [
+    "basiswaarden.6"
+   ],
+   "kern": "vrijheid, gelijkwaardigheid en solidariteit"
   }
  ]
 }
