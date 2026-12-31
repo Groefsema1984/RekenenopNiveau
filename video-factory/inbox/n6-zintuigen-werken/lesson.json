@@ -1,0 +1,99 @@
+{
+ "slug": "n6-zintuigen-werken",
+ "vak": "natuur",
+ "groep": 6,
+ "titel": "Hoe je oog werkt",
+ "leerdoel": "Je leert hoe je oog en je hersenen samen zien.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe je oog werkt.",
+   "kop": "Hoe je oog werkt",
+   "tekst": "Zien doe je met licht.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je kunt alleen zien als er licht is. In een donkere kamer zie je niets.",
+   "kop": "Licht nodig",
+   "tekst": "Zonder licht zie je niets.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Licht valt op een ding en kaatst terug. Dat licht komt in je oog.",
+   "kop": "Licht kaatst terug",
+   "tekst": "Zo komt het in je oog.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het licht gaat door de pupil. Dat is het zwarte gaatje midden in je oog.",
+   "kop": "De pupil",
+   "tekst": "Het zwarte gaatje.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij weinig licht wordt je pupil groot. Bij fel licht wordt hij klein. Zo komt er genoeg licht in.",
+   "kop": "Groot en klein",
+   "tekst": "De pupil past zich aan.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Achter de pupil zit de lens. De lens maakt het beeld scherp op de achterkant van je oog.",
+   "kop": "De lens",
+   "tekst": "Maakt het beeld scherp.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Achter in je oog zit het netvlies. Dat stuurt een seintje via een zenuw naar je hersenen.",
+   "kop": "Het netvlies",
+   "tekst": "Stuurt een seintje.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je hersenen maken van dat seintje een beeld. Pas dan weet je wat je ziet.",
+   "kop": "Je hersenen",
+   "tekst": "Maken het beeld.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je loopt van buiten in de zon een donkere kamer in. Wat doet je pupil? Denk even na.",
+   "vraag": "Je komt uit de zon in een donkere kamer. Wat doet je pupil?",
+   "opties": [
+    "Hij wordt kleiner",
+    "Hij wordt groter",
+    "Hij gaat dicht"
+   ],
+   "antwoord": "Hij wordt groter",
+   "antwoord_stem": "Hij wordt groter. Dan komt er meer licht in je oog.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Licht kaatst van een ding in je oog. De pupil laat licht door en de lens maakt het scherp. Het netvlies stuurt een seintje naar je hersenen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Licht kaatst van een ding in je oog",
+    "De pupil laat licht door en de lens maakt het scherp",
+    "Het netvlies stuurt een seintje naar je hersenen"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

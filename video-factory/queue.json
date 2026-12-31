@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "bs5-afval-scheiden": {
+   "status": "keuring",
+   "bijgewerkt": "2026-12-31T12:00",
+   "notitie": ""
+  },
+  "bs5-wie-ben-ik": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T12:00"
+  },
+  "bs8-verzorgingsstaat": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T12:00"
+  },
+  "n6-zintuigen-werken": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T12:00"
+  },
+  "n7-ontwerpen": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T12:00"
+  },
   "bs6-geloven": {
    "status": "keuring",
    "notitie": "groen door 16",
@@ -974,10 +999,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "bs5-wie-ben-ik": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "bs6-discriminatie": {
    "status": "approved",
    "notitie": "",
@@ -1001,10 +1022,6 @@
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
    "bijgewerkt": "2026-12-29T10:14"
-  },
-  "bs8-verzorgingsstaat": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
   },
   "n3-lichaam": {
    "status": "todo",
@@ -1034,14 +1051,6 @@
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
    "bijgewerkt": "2026-12-29T10:14"
-  },
-  "n6-zintuigen-werken": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "n7-ontwerpen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
   },
   "e4-school": {
    "status": "todo",

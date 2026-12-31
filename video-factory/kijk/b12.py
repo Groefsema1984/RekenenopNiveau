@@ -1,0 +1,61 @@
+exec(open('/tmp/ow/helpers.py').read())
+les('bs5-wie-ben-ik','burgerschap',5,'Wie ben ik?','Je leert wat jou jou maakt.',[
+ T('Hoi! Vandaag leer je wat jou jou maakt.','Wie ben ik?','Iedereen is uniek.'),
+ U('Iedereen is anders. Jij bent ook uniek. Er is maar één jij.','Uniek','Er is maar één jij.'),
+ U('Wie jij bent, heet je identiteit. Daar horen veel dingen bij.','Je identiteit','Alles wat bij jou hoort.'),
+ S('Dit hoort bij jouw identiteit. Je familie. Je hobby\'s. Wat je mooi vindt. En de groepen waar je bij hoort.','Wat hoort erbij?',['Je familie','Je hobby\'s','Wat je mooi vindt','Je groepen']),
+ U('Je hoort bij veel groepen. Je gezin, je klas en misschien een sportclub.','Groepen','Gezin, klas, club.'),
+ U('In elke groep ben je een beetje anders. Thuis ben je misschien rustig. Op voetbal ben je fanatiek.','Overal een beetje anders','Thuis of op de club.'),
+ U('Je identiteit verandert ook. Je krijgt nieuwe hobby\'s en nieuwe vrienden. Zo groei je.','Je verandert','Je groeit.'),
+ V('Je lijkt soms op anderen. Toch ben je anders.',K('Hetzelfde','Jij en je vriend houden allebei van tekenen.','neutraal'),K('Anders','Jij tekent dieren, hij tekent auto\'s.','neutraal')),
+ Q('Lisa zit op judo en op de muziekschool. Wat zegt dat over haar? Denk even na.','Lisa zit op judo en op de muziekschool. Wat zegt dat?',['Ze hoort bij twee clubs','Ze heeft geen vrienden','Ze is nog maar net geboren'],'Ze hoort bij twee clubs','Ze hoort bij twee clubs. Die groepen horen bij haar identiteit.'),
+ Z('',['Iedereen is uniek','Je familie, hobby\'s en groepen horen bij je identiteit','Je identiteit verandert als je groeit']),
+])
+les('bs8-verzorgingsstaat','burgerschap',8,'Samen zorgen voor elkaar','Je leert hoe we in Nederland samen voor elkaar zorgen.',[
+ T('Hoi! Vandaag leer je hoe we in Nederland samen voor elkaar zorgen.','Samen zorgen','Iedereen betaalt mee.'),
+ U('Mensen die werken, betalen belasting aan de overheid. Ook winkels en bedrijven betalen belasting.','Belasting','Iedereen betaalt mee.'),
+ S('Van dat geld betaalt de overheid veel dingen. Scholen. Wegen. De politie. En hulp voor mensen die het nodig hebben.','Waar gaat het heen?',['Scholen','Wegen','De politie','Hulp voor wie het nodig heeft']),
+ U('Kan iemand niet werken, bijvoorbeeld door ziekte? Dan kan die een uitkering krijgen. Dat is geld om van te leven.','Een uitkering','Geld als je niet kunt werken.'),
+ U('Ben je oud? Dan krijg je AOW. Dat is een pensioen van de overheid voor iedereen vanaf een bepaalde leeftijd.','AOW','Geld voor ouderen.'),
+ U('Ook zorg wordt samen betaald. Iedereen in Nederland moet een zorgverzekering hebben. Zo kan iedereen naar de dokter.','Zorg','Iedereen naar de dokter.'),
+ U('Een land dat zo voor zijn inwoners zorgt, heet een verzorgingsstaat. Nederland is een verzorgingsstaat.','Verzorgingsstaat','Samen zorgen voor elkaar.'),
+ V('Mensen denken er verschillend over.',K('Sommigen zeggen','Meer hulp is eerlijk voor iedereen.','neutraal'),K('Anderen zeggen','Minder belasting laat mensen meer zelf kiezen.','neutraal')),
+ Q('Meneer Bakker is ziek en kan lang niet werken. Hoe krijgt hij toch geld? Denk even na.','Meneer Bakker kan door ziekte niet werken. Hoe krijgt hij geld?',['Hij krijgt AOW','Hij krijgt een zorgverzekering','Hij krijgt een uitkering'],'Hij krijgt een uitkering','Hij krijgt een uitkering. Die is voor mensen die niet kunnen werken. AOW is voor ouderen.'),
+ Z('',['Van belastinggeld betaalt de overheid scholen, wegen en hulp','Wie niet kan werken, kan een uitkering krijgen','Samen zorgen voor elkaar heet een verzorgingsstaat']),
+])
+les('n6-zintuigen-werken','natuur',6,'Hoe je oog werkt','Je leert hoe je oog en je hersenen samen zien.',[
+ T('Hoi! Vandaag leer je hoe je oog werkt.','Hoe je oog werkt','Zien doe je met licht.'),
+ U('Je kunt alleen zien als er licht is. In een donkere kamer zie je niets.','Licht nodig','Zonder licht zie je niets.'),
+ U('Licht valt op een ding en kaatst terug. Dat licht komt in je oog.','Licht kaatst terug','Zo komt het in je oog.'),
+ U('Het licht gaat door de pupil. Dat is het zwarte gaatje midden in je oog.','De pupil','Het zwarte gaatje.'),
+ U('Bij weinig licht wordt je pupil groot. Bij fel licht wordt hij klein. Zo komt er genoeg licht in.','Groot en klein','De pupil past zich aan.'),
+ U('Achter de pupil zit de lens. De lens maakt het beeld scherp op de achterkant van je oog.','De lens','Maakt het beeld scherp.'),
+ U('Achter in je oog zit het netvlies. Dat stuurt een seintje via een zenuw naar je hersenen.','Het netvlies','Stuurt een seintje.'),
+ U('Je hersenen maken van dat seintje een beeld. Pas dan weet je wat je ziet.','Je hersenen','Maken het beeld.'),
+ Q('Je loopt van buiten in de zon een donkere kamer in. Wat doet je pupil? Denk even na.','Je komt uit de zon in een donkere kamer. Wat doet je pupil?',['Hij wordt kleiner','Hij wordt groter','Hij gaat dicht'],'Hij wordt groter','Hij wordt groter. Dan komt er meer licht in je oog.'),
+ Z('',['Licht kaatst van een ding in je oog','De pupil laat licht door en de lens maakt het scherp','Het netvlies stuurt een seintje naar je hersenen']),
+])
+les('n7-ontwerpen','natuur',7,'Een ontwerp maken','Je leert hoe je een ontwerp maakt, test en verbetert.',[
+ T('Hoi! Vandaag leer je hoe je een ontwerp maakt.','Een ontwerp maken','Bedenken, maken, testen.'),
+ U('Een ontwerper bedenkt een oplossing voor een probleem. Dat gaat in stappen.','Een ontwerper','Lost een probleem op.'),
+ S('Dit zijn de stappen. Probleem. Ideeën bedenken. Maken. Testen. Verbeteren.','De stappen',['Het probleem','Ideeën bedenken','Maken en testen','Verbeteren']),
+ U('Een voorbeeld. Probleem: je plant gaat dood als je op vakantie bent. Niemand geeft water.','Het probleem','De plant krijgt geen water.'),
+ U('Bedenk eerst veel ideeën. Een fles op zijn kop. Een touwtje van een bak water naar de pot.','Ideeën','Eerst veel ideeën.'),
+ U('Kies het beste idee en maak een proefmodel. Dat heet een prototype.','Een prototype','Een eerste versie.'),
+ U('Test het. Krijgt de plant een week lang genoeg water? Meet het en schrijf het op.','Testen','Werkt het?'),
+ U('Werkt het niet goed? Verbeter dan je ontwerp en test opnieuw. Dat mag vaak.','Verbeteren','Opnieuw testen.'),
+ Q('Je test je ontwerp. De plant krijgt te weinig water. Wat is de volgende stap? Denk even na.','De plant krijgt te weinig water. Wat is de volgende stap?',['Je bent klaar','Je gooit alles weg','Je past het ontwerp aan'],'Je past het ontwerp aan','Je past het ontwerp aan. Daarna test je het opnieuw.'),
+ Z('',['Een ontwerp begint met een probleem','Bedenk ideeën en maak een prototype','Test en verbeter tot het werkt']),
+])
+les('bs5-afval-scheiden','burgerschap',5,'Afval scheiden','Je leert waarom je afval scheidt.',[
+ T('Hoi! Vandaag leer je waarom je afval scheidt.','Afval scheiden','Elk soort afval apart.'),
+ U('Afval scheiden betekent: elk soort afval apart weggooien. Niet alles in één zak.','Wat is scheiden?','Niet alles in één zak.'),
+ U('Waarom doe je dat? Van gescheiden afval maken fabrieken nieuwe spullen. Dat heet recyclen.','Recyclen','Van oud iets nieuws.'),
+ S('Dit gooi je vaak apart weg. Papier. Glas. Plastic en blik. Groente- en fruitafval.','Apart weggooien',['Papier','Glas','Plastic en blik','Groente- en fruitafval']),
+ U('Van oud papier maken ze nieuw papier. Zo hoeven er minder bomen gekapt te worden.','Papier','Minder bomen kappen.'),
+ U('Glas breng je naar de glasbak. Van oud glas maken ze nieuwe flessen en potten.','Glas','Naar de glasbak.'),
+ U('Groente- en fruitafval wordt compost. Dat is goede aarde voor planten.','Groente en fruit','Wordt compost.'),
+ U('Lege batterijen gooi je nooit bij het gewone afval. Breng ze terug naar de winkel. Daar staat een bak voor.','Batterijen','Terug naar de winkel.'),
+ Q('Waarom is het goed om oud papier apart te houden? Denk even na.','Waarom is het goed om oud papier apart te houden?',['Het spaart bomen','Het ruikt lekkerder','Het afval wordt lichter'],'Het spaart bomen','Het spaart bomen. Van oud papier maken ze nieuw papier.'),
+ Z('',['Afval scheiden is elk soort apart weggooien','Van gescheiden afval maken ze nieuwe spullen','Batterijen breng je terug naar de winkel']),
+])

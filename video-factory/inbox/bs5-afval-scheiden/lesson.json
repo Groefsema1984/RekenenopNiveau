@@ -1,0 +1,104 @@
+{
+ "slug": "bs5-afval-scheiden",
+ "vak": "burgerschap",
+ "groep": 5,
+ "titel": "Afval scheiden",
+ "leerdoel": "Je leert waarom je afval scheidt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je waarom je afval scheidt.",
+   "kop": "Afval scheiden",
+   "tekst": "Elk soort afval apart.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Afval scheiden betekent: elk soort afval apart weggooien. Niet alles in één zak.",
+   "kop": "Wat is scheiden?",
+   "tekst": "Niet alles in één zak.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Waarom doe je dat? Van gescheiden afval maken fabrieken nieuwe spullen. Dat heet recyclen.",
+   "kop": "Recyclen",
+   "tekst": "Van oud iets nieuws.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Dit gooi je vaak apart weg. Papier. Glas. Plastic en blik. Groente- en fruitafval.",
+   "kop": "Apart weggooien",
+   "punten": [
+    "Papier",
+    "Glas",
+    "Plastic en blik",
+    "Groente- en fruitafval"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Van oud papier maken ze nieuw papier. Zo hoeven er minder bomen gekapt te worden.",
+   "kop": "Papier",
+   "tekst": "Minder bomen kappen.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Glas breng je naar de glasbak. Van oud glas maken ze nieuwe flessen en potten.",
+   "kop": "Glas",
+   "tekst": "Naar de glasbak.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Groente- en fruitafval wordt compost. Dat is goede aarde voor planten.",
+   "kop": "Groente en fruit",
+   "tekst": "Wordt compost.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Lege batterijen gooi je nooit bij het gewone afval. Breng ze terug naar de winkel. Daar staat een bak voor.",
+   "kop": "Batterijen",
+   "tekst": "Terug naar de winkel.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Waarom is het goed om oud papier apart te houden? Denk even na.",
+   "vraag": "Waarom is het goed om oud papier apart te houden?",
+   "opties": [
+    "Het spaart bomen",
+    "Het ruikt lekkerder",
+    "Het afval wordt lichter"
+   ],
+   "antwoord": "Het spaart bomen",
+   "antwoord_stem": "Het spaart bomen. Van oud papier maken ze nieuw papier.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Afval scheiden is elk soort apart weggooien. Van gescheiden afval maken ze nieuwe spullen. Batterijen breng je terug naar de winkel.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Afval scheiden is elk soort apart weggooien",
+    "Van gescheiden afval maken ze nieuwe spullen",
+    "Batterijen breng je terug naar de winkel"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

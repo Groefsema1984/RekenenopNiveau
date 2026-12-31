@@ -1,0 +1,112 @@
+{
+ "slug": "bs8-verzorgingsstaat",
+ "vak": "burgerschap",
+ "groep": 8,
+ "titel": "Samen zorgen voor elkaar",
+ "leerdoel": "Je leert hoe we in Nederland samen voor elkaar zorgen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe we in Nederland samen voor elkaar zorgen.",
+   "kop": "Samen zorgen",
+   "tekst": "Iedereen betaalt mee.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Mensen die werken, betalen belasting aan de overheid. Ook winkels en bedrijven betalen belasting.",
+   "kop": "Belasting",
+   "tekst": "Iedereen betaalt mee.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Van dat geld betaalt de overheid veel dingen. Scholen. Wegen. De politie. En hulp voor mensen die het nodig hebben.",
+   "kop": "Waar gaat het heen?",
+   "punten": [
+    "Scholen",
+    "Wegen",
+    "De politie",
+    "Hulp voor wie het nodig heeft"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kan iemand niet werken, bijvoorbeeld door ziekte? Dan kan die een uitkering krijgen. Dat is geld om van te leven.",
+   "kop": "Een uitkering",
+   "tekst": "Geld als je niet kunt werken.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ben je oud? Dan krijg je AOW. Dat is een pensioen van de overheid voor iedereen vanaf een bepaalde leeftijd.",
+   "kop": "AOW",
+   "tekst": "Geld voor ouderen.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ook zorg wordt samen betaald. Iedereen in Nederland moet een zorgverzekering hebben. Zo kan iedereen naar de dokter.",
+   "kop": "Zorg",
+   "tekst": "Iedereen naar de dokter.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een land dat zo voor zijn inwoners zorgt, heet een verzorgingsstaat. Nederland is een verzorgingsstaat.",
+   "kop": "Verzorgingsstaat",
+   "tekst": "Samen zorgen voor elkaar.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Mensen denken er verschillend over.",
+   "links": {
+    "kop": "Sommigen zeggen",
+    "tekst": "Meer hulp is eerlijk voor iedereen.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Anderen zeggen",
+    "tekst": "Minder belasting laat mensen meer zelf kiezen.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Meneer Bakker is ziek en kan lang niet werken. Hoe krijgt hij toch geld? Denk even na.",
+   "vraag": "Meneer Bakker kan door ziekte niet werken. Hoe krijgt hij geld?",
+   "opties": [
+    "Hij krijgt AOW",
+    "Hij krijgt een zorgverzekering",
+    "Hij krijgt een uitkering"
+   ],
+   "antwoord": "Hij krijgt een uitkering",
+   "antwoord_stem": "Hij krijgt een uitkering. Die is voor mensen die niet kunnen werken. AOW is voor ouderen.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Van belastinggeld betaalt de overheid scholen, wegen en hulp. Wie niet kan werken, kan een uitkering krijgen. Samen zorgen voor elkaar heet een verzorgingsstaat.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Van belastinggeld betaalt de overheid scholen, wegen en hulp",
+    "Wie niet kan werken, kan een uitkering krijgen",
+    "Samen zorgen voor elkaar heet een verzorgingsstaat"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}
