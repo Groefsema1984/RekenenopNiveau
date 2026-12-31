@@ -1,29 +1,54 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
-  "v5-afslaan": {
+  "bs6-geloven": {
    "status": "keuring",
    "notitie": "",
+   "bijgewerkt": "2026-12-31T05:57"
+  },
+  "bs8-migratie": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T05:57"
+  },
+  "v8-inhalen": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T05:57"
+  },
+  "n8-reactie": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T05:57"
+  },
+  "t7-schema": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T05:57"
+  },
+  "bs7-recht": {
+   "status": "keuring",
+   "notitie": "groen door 16",
+   "bijgewerkt": "2026-12-30T22:16"
+  },
+  "v5-afslaan": {
+   "status": "keuring",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T22:11"
   },
   "e6-winkel": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T22:11"
   },
   "g8-midden": {
    "status": "keuring",
-   "notitie": "",
-   "bijgewerkt": "2026-12-30T22:11"
-  },
-  "bs7-recht": {
-   "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T22:11"
   },
   "n5-techniek": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2026-12-30T22:11"
   },
   "n8-energie": {
@@ -949,15 +974,7 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "t7-schema": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "bs5-wie-ben-ik": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "bs6-geloven": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
@@ -984,10 +1001,6 @@
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
    "bijgewerkt": "2026-12-29T10:14"
-  },
-  "bs8-migratie": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
   },
   "bs8-verzorgingsstaat": {
    "status": "todo",
@@ -1027,10 +1040,6 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "n7-ontwerpen": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "n8-reactie": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
@@ -1076,10 +1085,6 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "v8-wie-bepaalt": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "v8-inhalen": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },

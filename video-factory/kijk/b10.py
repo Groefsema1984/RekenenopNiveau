@@ -3,7 +3,7 @@ les('bs7-recht','burgerschap',7,'Wat doet een rechter?','Je leert wat wetten zij
  T('Hoi! Vandaag leer je wat een rechter doet.','Wat doet een rechter?','Wetten en eerlijk straffen.'),
  U('In Nederland gelden wetten. Een wet is een regel voor iedereen in het land.','Wetten','Regels voor iedereen.'),
  U('Overtreedt iemand een wet? Dan kan die persoon voor de rechter komen. De rechter beslist of iemand schuldig is.','De rechter','Schuldig of niet?'),
- U('De rechter luistert naar twee kanten. De officier van justitie vertelt wat er gebeurd is. De advocaat helpt de verdachte.','Twee kanten','De officier en de advocaat.'),
+ U('De rechter luistert naar twee kanten. De officier van justitie zegt wat de verdachte fout zou hebben gedaan. De advocaat helpt de verdachte.','Twee kanten','De officier en de advocaat.'),
  U('Iemand is onschuldig tot de rechter iets anders beslist. Daarvoor moet er bewijs zijn.','Eerst bewijs','Zonder bewijs geen straf.'),
  S('Een straf moet eerlijk zijn. De rechter kijkt wat er gebeurd is. Hoe erg het was. En of het vaker gebeurde.','Een eerlijke straf',['Wat is er gebeurd?','Hoe erg was het?','Gebeurde het vaker?']),
  V('Er zijn lichte en zware straffen.',K('Lichte straf','Een boete of een taakstraf.','neutraal'),K('Zware straf','Een tijd in de gevangenis.','neutraal')),

@@ -1,0 +1,111 @@
+{
+ "slug": "t7-schema",
+ "vak": "taal",
+ "groep": 7,
+ "titel": "Een tekst in een schema",
+ "leerdoel": "Je leert de inhoud van een tekst in een schema zetten.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je een tekst in een schema zetten.",
+   "kop": "Een tekst in een schema",
+   "tekst": "Overzicht in één blik.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een schema laat in één blik zien wat er in een tekst staat. Zo onthoud je het beter.",
+   "kop": "Een schema",
+   "tekst": "Alles in één blik.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bovenaan zet je het onderwerp. Waar gaat de hele tekst over?",
+   "kop": "Het onderwerp",
+   "tekst": "Bovenaan.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Daaronder zet je de belangrijkste dingen. Vaak heeft elke alinea één hoofdgedachte.",
+   "kop": "De hoofdgedachten",
+   "tekst": "Eén per alinea.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij elke hoofdgedachte zet je een paar details. Gebruik korte woorden, geen hele zinnen.",
+   "kop": "Details",
+   "tekst": "Korte woorden.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Een voorbeeld over de egel. Onderwerp: de egel. Wat eet hij? Slakken en insecten. Waar slaapt hij in de winter? In een hoop bladeren.",
+   "kop": "Voorbeeld: de egel",
+   "punten": [
+    "Onderwerp: de egel",
+    "Eten: slakken en insecten",
+    "Winterslaap: in een hoop bladeren"
+   ],
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Er zijn verschillende soorten schema's.",
+   "links": {
+    "kop": "Woordweb",
+    "tekst": "Onderwerp in het midden, lijnen eromheen.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Stappenschema",
+    "tekst": "Stap 1, stap 2, stap 3.",
+    "soort": "neutraal"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een woordweb past bij een beschrijving. Een stappenschema past bij een tekst over hoe je iets maakt.",
+   "kop": "Welk schema?",
+   "tekst": "Kies wat past bij de tekst.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je leest een recept voor pannenkoeken. Welk schema past het best? Denk even na.",
+   "vraag": "Je leest een recept voor pannenkoeken. Welk schema past het best?",
+   "opties": [
+    "Een schema met stappen",
+    "Een tijdlijn met jaartallen",
+    "Een kaart met plaatsen"
+   ],
+   "antwoord": "Een schema met stappen",
+   "antwoord_stem": "Een schema met stappen. Een recept vertelt hoe je iets maakt, stap voor stap.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Bovenaan zet je het onderwerp. Daaronder de hoofdgedachten met korte details. Kies een schema dat past bij de tekst.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Bovenaan zet je het onderwerp",
+    "Daaronder de hoofdgedachten met korte details",
+    "Kies een schema dat past bij de tekst"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "slug": "bs8-migratie",
+ "vak": "burgerschap",
+ "groep": 8,
+ "titel": "Verhuizen naar een ander land",
+ "leerdoel": "Je leert waarom mensen naar een ander land verhuizen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je waarom mensen naar een ander land verhuizen.",
+   "kop": "Migratie",
+   "tekst": "Verhuizen naar een ander land.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Verhuist iemand naar een ander land? Dat heet migratie. Iemand die dat doet, heet een migrant.",
+   "kop": "Migratie",
+   "tekst": "Een migrant verhuist naar een ander land.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Mensen verhuizen om verschillende redenen. Voor werk of studie. Om bij familie te wonen. Of omdat het in hun land niet veilig is.",
+   "kop": "Redenen",
+   "punten": [
+    "Voor werk of studie",
+    "Om bij familie te wonen",
+    "Omdat het niet veilig is"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Iemand die vlucht voor oorlog of gevaar, heet een vluchteling. Die vraagt in een nieuw land om bescherming.",
+   "kop": "Een vluchteling",
+   "tekst": "Vlucht voor oorlog of gevaar.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Die vraag om bescherming heet asiel aanvragen. In Nederland beslist de overheid of iemand mag blijven.",
+   "kop": "Asiel",
+   "tekst": "Een vraag om bescherming.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Migratie gaat twee kanten op. Er komen mensen naar Nederland. Er vertrekken ook Nederlanders naar een ander land.",
+   "kop": "Twee kanten op",
+   "tekst": "Komen en vertrekken.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Migratie is van alle tijden. In de Gouden Eeuw kwamen er ook al veel mensen naar ons land.",
+   "kop": "Van alle tijden",
+   "tekst": "Ook vroeger al.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Elke vluchteling is een migrant. Maar niet elke migrant is een vluchteling.",
+   "links": {
+    "kop": "Migrant",
+    "tekst": "Verhuist naar een ander land, om welke reden ook.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Vluchteling",
+    "tekst": "Vlucht voor oorlog of gevaar.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Meneer Jansen verhuist naar Duitsland. Hij heeft daar een nieuwe baan gekregen. Waarom verhuist hij? Denk even na.",
+   "vraag": "Meneer Jansen krijgt een nieuwe baan in Duitsland. Waarom verhuist hij?",
+   "opties": [
+    "Om bij familie te wonen",
+    "Om te vluchten voor oorlog",
+    "Voor zijn nieuwe baan"
+   ],
+   "antwoord": "Voor zijn nieuwe baan",
+   "antwoord_stem": "Voor zijn nieuwe baan. Hij verhuist voor werk. Dan is hij een migrant, geen vluchteling.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Migratie is verhuizen naar een ander land. Mensen verhuizen voor werk, familie of veiligheid. Een vluchteling vlucht voor oorlog of gevaar.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Migratie is verhuizen naar een ander land",
+    "Mensen verhuizen voor werk, familie of veiligheid",
+    "Een vluchteling vlucht voor oorlog of gevaar"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

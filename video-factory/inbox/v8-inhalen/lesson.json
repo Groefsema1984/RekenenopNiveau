@@ -1,0 +1,112 @@
+{
+ "slug": "v8-inhalen",
+ "vak": "verkeer",
+ "groep": 8,
+ "titel": "Inhalen",
+ "leerdoel": "Je leert veilig een andere fietser inhalen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je veilig inhalen op de fiets.",
+   "kop": "Inhalen",
+   "tekst": "Links erlangs.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Inhalen is iemand voorbijgaan die langzamer gaat. Op de fiets haal je een andere fietser links in.",
+   "kop": "Inhalen",
+   "tekst": "Links voorbij.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo haal je veilig in. Kijk achterom. Steek je linkerhand uit. Houd genoeg ruimte. Ga daarna weer rechts rijden.",
+   "kop": "Zo haal je in",
+   "punten": [
+    "Kijk achterom",
+    "Steek je linkerhand uit",
+    "Houd genoeg ruimte",
+    "Ga weer rechts rijden"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Waarom kijk je achterom? Misschien wil iemand achter jou ook inhalen. Of er komt een scooter aan.",
+   "kop": "Achterom kijken",
+   "tekst": "Komt er iemand aan?",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Kijk ook goed naar voren. Komt er iemand van voren? Wacht dan tot er plek is.",
+   "kop": "Naar voren kijken",
+   "tekst": "Is er plek?",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Hoort de fietser voor je je niet? Bel dan even. Zo schrikt die niet.",
+   "kop": "Even bellen",
+   "tekst": "Zo schrikt niemand.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Haal niet in vlak voor een bocht of een kruispunt. Daar zie je te weinig.",
+   "kop": "Niet overal",
+   "tekst": "Niet vlak voor een bocht.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Houd genoeg ruimte tussen jou en de fietser die je inhaalt.",
+   "links": {
+    "kop": "Te dichtbij",
+    "tekst": "Jullie sturen raken elkaar bijna.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Goed",
+    "tekst": "Ruim afstand, niemand schrikt.",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je wilt een langzame fietser inhalen. Er komt een bocht aan. Wat doe je? Denk even na.",
+   "vraag": "Je wilt inhalen. Er komt een bocht aan. Wat doe je?",
+   "opties": [
+    "Je wacht tot na de bocht",
+    "Je haalt snel nog in",
+    "Je haalt rechts in"
+   ],
+   "antwoord": "Je wacht tot na de bocht",
+   "antwoord_stem": "Je wacht tot na de bocht. Voor een bocht zie je niet wie eraan komt.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Je haalt links in. Kijk achterom en steek je linkerhand uit. Haal niet in vlak voor een bocht of kruispunt.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Je haalt links in",
+    "Kijk achterom en steek je linkerhand uit",
+    "Haal niet in vlak voor een bocht of kruispunt"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

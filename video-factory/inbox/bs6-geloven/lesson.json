@@ -1,0 +1,112 @@
+{
+ "slug": "bs6-geloven",
+ "vak": "burgerschap",
+ "groep": 6,
+ "titel": "Verschillende geloven",
+ "leerdoel": "Je leert over verschillende geloven in Nederland en over respect.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over verschillende geloven in Nederland.",
+   "kop": "Verschillende geloven",
+   "tekst": "Iedereen mag zelf kiezen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In Nederland wonen mensen met verschillende geloven. Er zijn ook veel mensen die niet in een god geloven.",
+   "kop": "Veel verschillen",
+   "tekst": "Wel of niet gelovig.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Dit zijn een paar geloven. Het christendom. De islam. Het jodendom. En het hindoeïsme.",
+   "kop": "Een paar geloven",
+   "punten": [
+    "Het christendom",
+    "De islam",
+    "Het jodendom",
+    "Het hindoeïsme"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Elk geloof heeft een eigen gebedshuis. Christenen gaan naar de kerk. Moslims gaan naar de moskee.",
+   "kop": "Gebedshuizen",
+   "tekst": "Kerk en moskee.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Joodse mensen bidden in een synagoge. Hindoes bidden in een tempel.",
+   "kop": "Nog meer gebedshuizen",
+   "tekst": "Synagoge en tempel.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Elk geloof heeft eigen feesten. Christenen vieren kerst. Moslims vieren het Suikerfeest. Hindoes vieren Divali.",
+   "kop": "Feesten",
+   "tekst": "Kerst, Suikerfeest en Divali.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In de Grondwet staat: iedereen mag zelf kiezen wat hij gelooft. Dat heet vrijheid van godsdienst.",
+   "kop": "Vrijheid van godsdienst",
+   "tekst": "Je mag zelf kiezen.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Je hoeft het niet eens te zijn met een ander geloof. Wel heb je respect voor elkaar.",
+   "links": {
+    "kop": "Wel doen",
+    "tekst": "Vragen stellen en luisteren.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Niet doen",
+    "tekst": "Iemand uitlachen om zijn geloof.",
+    "soort": "fout"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Sem gaat elke zaterdag met zijn vader naar de synagoge. Welk geloof hebben ze? Denk even na.",
+   "vraag": "Sem gaat op zaterdag naar de synagoge. Welk geloof heeft hij?",
+   "opties": [
+    "Hij is christen",
+    "Hij is joods",
+    "Hij is moslim"
+   ],
+   "antwoord": "Hij is joods",
+   "antwoord_stem": "Hij is joods. Joodse mensen bidden in een synagoge.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "In Nederland wonen mensen met verschillende geloven. Elk geloof heeft eigen gebedshuizen en feesten. Iedereen mag zelf kiezen wat hij gelooft.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "In Nederland wonen mensen met verschillende geloven",
+    "Elk geloof heeft eigen gebedshuizen en feesten",
+    "Iedereen mag zelf kiezen wat hij gelooft"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}
