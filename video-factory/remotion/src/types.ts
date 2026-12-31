@@ -15,6 +15,7 @@ export type Component =
   | { type: 'hoek'; soort: 'lijn' | 'recht'; bekend: number; toon?: boolean }
   | { type: 'munten'; munten: number[]; totaal?: boolean }
   | { type: 'stroomkring'; schakelaar: 'open' | 'dicht'; los?: boolean; labels?: boolean }
+  | { type: 'bord'; borden: ('verbod' | 'verbod-fiets' | 'max30' | 'max50' | 'inrijverbod' | 'gebod-rechtdoor' | 'fietspad')[]; labels?: boolean }
   | { type: 'dodehoek'; voertuig?: 'vrachtwagen' | 'bus'; zones?: ('rechts' | 'rechtsvoor' | 'voor' | 'achter' | 'links')[]; fiets?: 'rechts' | 'achter-dicht' | 'veilig'; afstand?: boolean }
   | { type: 'tabel'; kop: string[]; kolommen: string[][]; pijlen?: string[] }
   | { type: 'staven'; honderdtallen?: number; tientallen: number; eenheden: number; getal?: boolean }

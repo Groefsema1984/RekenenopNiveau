@@ -23,6 +23,7 @@ import { Kringloop } from './Kringloop';
 import { Munten } from './Munten';
 import { Stroomkring } from './Stroomkring';
 import { DodeHoek } from './DodeHoek';
+import { Bord } from './Bord';
 import { Toetsenbord } from './Toetsenbord';
 import { Hoek } from './Hoek';
 import { Boekkaft } from './Boekkaft';
@@ -58,6 +59,7 @@ export const VakComponent: React.FC<VakProps<Component>> = (p) => {
     case 'munten': return <Munten {...p} c={c} />;
     case 'stroomkring': return <Stroomkring {...p} c={c} />;
     case 'dodehoek': return <DodeHoek {...p} c={c} />;
+    case 'bord': return <Bord {...p} c={c} />;
     case 'toetsenbord': return <Toetsenbord {...p} c={c} />;
     case 'hoek': return <Hoek {...p} c={c} />;
     case 'boekkaft': return <Boekkaft {...p} c={c} />;

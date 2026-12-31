@@ -11,7 +11,7 @@ const TEKSTEN_LES = [
   "Overtreedt iemand een wet? Dan kan die persoon voor de rechter komen. De rechter beslist of iemand schuldig is.",
   "De rechter",
   "Schuldig of niet?",
-  "De rechter luistert naar twee kanten. De officier van justitie vertelt wat er gebeurd is. De advocaat helpt de verdachte.",
+  "De rechter luistert naar twee kanten. De officier van justitie zegt wat de verdachte fout zou hebben gedaan. De advocaat helpt de verdachte.",
   "Twee kanten",
   "De officier en de advocaat.",
   "Iemand is onschuldig tot de rechter iets anders beslist. Daarvoor moet er bewijs zijn.",

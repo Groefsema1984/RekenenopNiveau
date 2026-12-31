@@ -315,7 +315,13 @@ class DodeHoek(Streng):
     afstand: Optional[bool] = None
 
 
-Component = Annotated[Union[Provincies, Staafgrafiek, Boekkaft, Toetsenbord, Hoek, Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
+class Bord(Streng):
+    type: Literal['bord']
+    borden: list[Literal['verbod', 'verbod-fiets', 'max30', 'max50', 'inrijverbod', 'gebod-rechtdoor', 'fietspad']] = Field(..., min_length=1, max_length=3)
+    labels: Optional[bool] = None
+
+
+Component = Annotated[Union[Bord, Provincies, Staafgrafiek, Boekkaft, Toetsenbord, Hoek, Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):

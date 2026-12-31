@@ -14,7 +14,7 @@ const TEKSTEN_LES = [
   "Regels zorgen ook dat het eerlijk is. Bij een spel houdt iedereen zich aan dezelfde regels.",
   "Eerlijk",
   "Voor iedereen hetzelfde.",
-  "Regels van het land heten wetten. Die maakt de regering samen met de Tweede Kamer.",
+  "Regels van het land heten wetten. Die maakt de regering samen met de Tweede en de Eerste Kamer.",
   "Wetten",
   "Regels van het land.",
   "Houd je je niet aan de wet? Dan kun je een straf krijgen. Bijvoorbeeld een boete.",

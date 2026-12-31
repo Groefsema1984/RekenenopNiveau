@@ -26,6 +26,12 @@
    "stem": "Een rond bord met een rode rand is een verbodsbord. Het vertelt wat niet mag.",
    "kop": "Verbodsbord",
    "tekst": "Rond met een rode rand.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "verbod"
+    ]
+   },
    "id": 3,
    "sfeer": "licht"
   },
@@ -34,6 +40,13 @@
    "stem": "Staat er een fiets op zo'n bord? Dan mag je daar niet fietsen.",
    "kop": "Een fiets erop",
    "tekst": "Hier mag je niet fietsen.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "verbod-fiets"
+    ],
+    "labels": true
+   },
    "id": 4,
    "sfeer": "licht"
   },
@@ -42,6 +55,13 @@
    "stem": "Staat er een getal op? Dat is de hoogste snelheid die mag. Bijvoorbeeld dertig kilometer per uur.",
    "kop": "Een getal erop",
    "tekst": "Niet harder dan dat.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "max30"
+    ],
+    "labels": true
+   },
    "id": 5,
    "sfeer": "licht"
   },
@@ -50,6 +70,13 @@
    "stem": "Een rond rood bord met een witte streep? Dan mag je er niet in. Vaak staat het aan het einde van een eenrichtingsweg.",
    "kop": "Niet inrijden",
    "tekst": "Rood met een witte streep.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "inrijverbod"
+    ],
+    "labels": true
+   },
    "id": 6,
    "sfeer": "licht"
   },
@@ -58,6 +85,13 @@
    "stem": "Een rond blauw bord is een gebodsbord. Dat vertelt wat moet.",
    "kop": "Gebodsbord",
    "tekst": "Rond en blauw.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "gebod-rechtdoor"
+    ],
+    "labels": true
+   },
    "id": 7,
    "sfeer": "licht"
   },
@@ -66,6 +100,13 @@
    "stem": "Staat er een witte fiets op een rond blauw bord? Dan is het een verplicht fietspad. Daar moet je fietsen.",
    "kop": "Verplicht fietspad",
    "tekst": "Hier moet je fietsen.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "fietspad"
+    ],
+    "labels": true
+   },
    "id": 8,
    "sfeer": "licht"
   },
@@ -96,6 +137,12 @@
    ],
    "antwoord": "Rijd niet harder dan 50",
    "antwoord_stem": "Rijd niet harder dan vijftig kilometer per uur. Dat is de hoogste snelheid die mag.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "max50"
+    ]
+   },
    "id": 10,
    "sfeer": "licht"
   },
