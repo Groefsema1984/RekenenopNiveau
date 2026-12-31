@@ -78,7 +78,7 @@ jobs:
           APP_ENGELS_URL: ${{ vars.APP_ENGELS_URL || 'https://engelsopniveau.nl' }}
           APP_GESCHIEDENIS_URL: ${{ vars.APP_GESCHIEDENIS_URL || 'https://geschiedenisopniveau.nl' }}
           APP_TOPO_URL: ${{ vars.APP_TOPO_URL || 'https://topoopniveau.nl' }}
-          APP_VERKEER_URL: ${{ vars.APP_VERKEER_URL || 'https://verkeeropniveau.nl' }}
+          APP_VERKEER_URL: ${{ vars.APP_VERKEER_URL || 'https://op-niveau.nl/verkeer/' }}   # verhuisd 31-12 (thread 14)
           APP_TYPEN_URL: ${{ vars.APP_TYPEN_URL || 'https://typenopniveau.nl' }}
           APP_NATUUR_URL: ${{ vars.APP_NATUUR_URL || 'https://op-niveau.nl/natuur-en-techniek/' }}   # verhuisd 30-12 (thread 14)
           APP_BURGERSCHAP_URL: ${{ vars.APP_BURGERSCHAP_URL || 'https://op-niveau.nl/burgerschap/' }}   # verhuisd 29-12 (doorsturen PR 317)
