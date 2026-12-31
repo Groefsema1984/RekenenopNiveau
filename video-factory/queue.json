@@ -2,52 +2,52 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "bs8-verzorgingsstaat": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T12:04"
   },
   "bs5-afval-scheiden": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2026-12-31T12:00",
    "notitie": "groen door 16"
   },
   "bs5-wie-ben-ik": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T12:00"
   },
   "n6-zintuigen-werken": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T12:00"
   },
   "n7-ontwerpen": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T12:00"
   },
   "bs6-geloven": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T05:57"
   },
   "bs8-migratie": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T05:57"
   },
   "v8-inhalen": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T05:57"
   },
   "n8-reactie": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T05:57"
   },
   "t7-schema": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T05:57"
   },
