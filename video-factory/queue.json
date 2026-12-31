@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "n3-lichaam": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T16:56"
+  },
+  "bs7-diversiteit": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2026-12-31T16:56"
+  },
+  "bs5-mensenrechten": {
+   "status": "keuring",
+   "bijgewerkt": "2026-12-31T16:56",
+   "notitie": ""
+  },
+  "bs6-regels": {
+   "status": "keuring",
+   "bijgewerkt": "2026-12-31T16:56",
+   "notitie": ""
+  },
+  "v6-borden-moet-mag-niet": {
+   "status": "keuring",
+   "bijgewerkt": "2026-12-31T16:56",
+   "notitie": ""
+  },
   "bs8-verzorgingsstaat": {
    "status": "approved",
    "notitie": "groen door 16",
@@ -1014,18 +1039,10 @@
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
   },
-  "bs7-diversiteit": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "bs8-machten": {
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
    "bijgewerkt": "2026-12-29T10:14"
-  },
-  "n3-lichaam": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
   },
   "n3-zintuigen": {
    "status": "approved",

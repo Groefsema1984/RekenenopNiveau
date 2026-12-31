@@ -1,0 +1,62 @@
+exec(open('/tmp/ow/helpers.py').read())
+les('n3-lichaam','natuur',3,'Je lichaam','Je leert de delen van je lichaam.',[
+ T('Hoi! Vandaag leer je over je lichaam.','Je lichaam','Wat kan het allemaal?'),
+ U('Je lichaam heeft veel delen. Elk deel doet iets.','Veel delen','Elk deel doet iets.'),
+ S('Dit zijn een paar delen. Je hoofd. Je armen. Je benen. Je romp.','Delen',['Je hoofd','Je armen','Je benen','Je romp']),
+ U('Met je benen loop en spring je. Met je voeten sta je stevig.','Benen en voeten','Lopen en springen.'),
+ U('Met je vingers pak je iets vast. Ze kunnen ook goed tekenen.','Vingers','Pakken en tekenen.'),
+ U('In je hoofd zitten je hersenen. Daarmee denk je.','Je hoofd','Hier denk je mee.'),
+ U('In je borst klopt je hart. Het pompt bloed rond.','Je hart','Het klopt de hele dag.'),
+ Q('Je wilt een bal vangen. Wat gebruik je? Denk even na.','Je wilt een bal vangen. Wat gebruik je?',['Je oren','Je handen','Je knieën'],'Je handen','Je handen. Daarmee pak je iets vast.'),
+ Z('',['Je lichaam heeft veel delen','Met je benen loop je','Met je handen pak je iets']),
+])
+les('bs7-diversiteit','burgerschap',7,'Iedereen is anders','Je leert over verschillen tussen mensen en samenleven met respect.',[
+ T('Hoi! Vandaag leer je over verschillen tussen mensen.','Iedereen is anders','Samen leven met respect.'),
+ U('In Nederland wonen veel verschillende mensen. Dat heet diversiteit.','Diversiteit','Veel verschillende mensen.'),
+ S('Mensen verschillen op veel manieren. Ze hebben een ander geloof of een andere afkomst. Ze hebben andere gewoontes. Of ze houden van iemand van hetzelfde geslacht.','Verschillen',['Geloof','Afkomst','Gewoontes','Van wie je houdt']),
+ U('Ook in je klas is iedereen anders. Iemand eet geen vlees. Een ander viert andere feesten.','In de klas','Iedereen is anders.'),
+ U('Verschillen kunnen fijn zijn. Je leert van elkaar. Je proeft nieuw eten of hoort nieuwe verhalen.','Van elkaar leren','Nieuwe dingen ontdekken.'),
+ U('Soms botsen verschillen. Dan helpt het om te luisteren en vragen te stellen.','Als het botst','Luisteren en vragen.'),
+ U('Een vooroordeel is een mening over een groep, terwijl je de mensen niet kent. Vaak klopt die niet.','Een vooroordeel','Een mening zonder het te weten.'),
+ U('In Nederland mag niemand iemand anders achterstellen om zo\'n verschil. Dat staat in de Grondwet.','De Grondwet','Iedereen gelijk behandelen.'),
+ V('Respect is niet hetzelfde als het altijd eens zijn.',K('Respect','Je laat de ander in zijn waarde.','goed'),K('Geen respect','Je lacht iemand uit om wie hij is.','fout')),
+ Q('Een nieuwe jongen in je klas viert het Suikerfeest. Wat laat respect zien? Denk even na.','Een nieuwe jongen viert het Suikerfeest. Wat laat respect zien?',['Zeggen dat het raar is','Vragen hoe hij het viert','Hem niet laten meedoen'],'Vragen hoe hij het viert','Vragen hoe hij het viert. Zo leer je van elkaar.'),
+ Z('',['In Nederland wonen veel verschillende mensen','Een vooroordeel klopt vaak niet','Respect: luisteren en elkaar in zijn waarde laten']),
+])
+les('bs5-mensenrechten','burgerschap',5,'Wat zijn mensenrechten?','Je leert wat mensenrechten zijn.',[
+ T('Hoi! Vandaag leer je wat mensenrechten zijn.','Mensenrechten','Voor alle mensen.'),
+ U('Mensenrechten zijn rechten voor alle mensen op de wereld. Het maakt niet uit wie je bent.','Voor iedereen','Waar je ook woont.'),
+ U('Na de Tweede Wereldoorlog schreven landen ze samen op. Dat was in 1948.','Opgeschreven','In 1948.'),
+ S('Dit zijn een paar mensenrechten. Vrij zijn. Veilig zijn. Zeggen wat je denkt. En eerlijk behandeld worden.','Een paar rechten',['Vrij zijn','Veilig zijn','Zeggen wat je denkt','Eerlijk behandeld worden']),
+ U('Kinderen hebben ook eigen rechten. Bijvoorbeeld het recht om naar school te gaan.','Kinderrechten','Ook voor kinderen.'),
+ U('Landen hebben beloofd zich aan de mensenrechten te houden. Toch gaat het niet overal goed.','Niet overal goed','Soms worden ze geschonden.'),
+ U('Met een recht hoort ook respect. Jij mag zeggen wat je denkt. Een ander ook.','Rechten en respect','Voor jou en voor een ander.'),
+ V('Een recht geldt voor iedereen, niet alleen voor jou.',K('Goed','Jij en je klasgenoot mogen allebei je mening geven.','goed'),K('Niet goed','Alleen jij mag praten, de rest niet.','fout')),
+ Q('Mina woont in een ander land dan jij. Heeft zij ook mensenrechten? Denk even na.','Mina woont in een ander land. Heeft zij ook mensenrechten?',['Nee, alleen in Nederland','Alleen als ze volwassen is','Ja, die gelden overal'],'Ja, die gelden overal','Ja, die gelden overal. Mensenrechten zijn voor alle mensen.'),
+ Z('',['Mensenrechten gelden voor alle mensen','Ze zijn in 1948 opgeschreven','Een recht geldt ook voor een ander']),
+])
+les('bs6-regels','burgerschap',6,'Waarom zijn er regels?','Je leert waarom regels nodig zijn.',[
+ T('Hoi! Vandaag leer je waarom er regels zijn.','Waarom regels?','Zo gaat het eerlijk en veilig.'),
+ U('Overal zijn regels. Thuis, op school en in het verkeer.','Overal regels','Thuis, op school, buiten.'),
+ U('Regels zorgen dat het veilig is. In het verkeer weet iedereen wie voorgaat.','Veilig','Iedereen weet wat hij moet doen.'),
+ U('Regels zorgen ook dat het eerlijk is. Bij een spel houdt iedereen zich aan dezelfde regels.','Eerlijk','Voor iedereen hetzelfde.'),
+ U('Regels van het land heten wetten. Die maakt de regering samen met de Tweede Kamer.','Wetten','Regels van het land.'),
+ U('Houd je je niet aan de wet? Dan kun je een straf krijgen. Bijvoorbeeld een boete.','Een straf','Bijvoorbeeld een boete.'),
+ U('Een regel kan ook veranderen. Vindt de klas een regel niet goed? Dan kun je erover praten.','Regels veranderen','Samen overleggen.'),
+ V('Een afspraak maak je samen. Een wet geldt voor het hele land.',K('Afspraak','We ruimen samen de klas op.','neutraal'),K('Wet','Niet door rood fietsen.','neutraal')),
+ Q('Bij voetbal mag niemand de bal met de hand pakken. Waarom is die regel er? Denk even na.','Waarom mag niemand bij voetbal de bal pakken?',['Zodat het spel eerlijk is','Zodat de bal schoon blijft','Zodat de keeper slaapt'],'Zodat het spel eerlijk is','Zodat het spel eerlijk is. Iedereen speelt met dezelfde regels.'),
+ Z('',['Regels zorgen voor veiligheid','Regels zorgen dat het eerlijk is','Regels van het land heten wetten']),
+])
+les('v6-borden-moet-mag-niet','verkeer',6,'Borden: wat mag niet en wat moet?','Je leert verbodsborden en gebodsborden herkennen.',[
+ T('Hoi! Vandaag leer je wat borden betekenen.','Verkeersborden','Wat mag niet en wat moet?'),
+ U('Langs de weg staan veel borden. Aan de vorm en de kleur zie je wat ze betekenen.','Vorm en kleur','Daar herken je ze aan.'),
+ U('Een rond bord met een rode rand is een verbodsbord. Het vertelt wat niet mag.','Verbodsbord','Rond met een rode rand.'),
+ U('Staat er een fiets op zo\'n bord? Dan mag je daar niet fietsen.','Een fiets erop','Hier mag je niet fietsen.'),
+ U('Staat er een getal op? Dat is de hoogste snelheid die mag. Bijvoorbeeld dertig kilometer per uur.','Een getal erop','Niet harder dan dat.'),
+ U('Een rond rood bord met een witte streep? Dan mag je er niet in. Vaak staat het aan het einde van een eenrichtingsweg.','Niet inrijden','Rood met een witte streep.'),
+ U('Een rond blauw bord is een gebodsbord. Dat vertelt wat moet.','Gebodsbord','Rond en blauw.'),
+ U('Staat er een witte fiets op een rond blauw bord? Dan is het een verplicht fietspad. Daar moet je fietsen.','Verplicht fietspad','Hier moet je fietsen.'),
+ V('Let op de kleur.',K('Rode rand','Dit mag niet.','fout'),K('Blauw','Dit moet.','goed')),
+ Q('Je ziet een rond bord met een rode rand. Er staat vijftig op. Wat betekent het? Denk even na.','Een rond bord met een rode rand, met 50 erop. Wat betekent het?',['Rijd niet harder dan 50','Rijd minstens 50','Hier wonen 50 mensen'],'Rijd niet harder dan 50','Rijd niet harder dan vijftig kilometer per uur. Dat is de hoogste snelheid die mag.'),
+ Z('',['Rond met een rode rand: dit mag niet','Rond en blauw: dit moet','Een getal is de hoogste snelheid']),
+])

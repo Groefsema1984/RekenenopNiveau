@@ -1,0 +1,115 @@
+{
+ "slug": "v6-borden-moet-mag-niet",
+ "vak": "verkeer",
+ "groep": 6,
+ "titel": "Borden: wat mag niet en wat moet?",
+ "leerdoel": "Je leert verbodsborden en gebodsborden herkennen.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat borden betekenen.",
+   "kop": "Verkeersborden",
+   "tekst": "Wat mag niet en wat moet?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Langs de weg staan veel borden. Aan de vorm en de kleur zie je wat ze betekenen.",
+   "kop": "Vorm en kleur",
+   "tekst": "Daar herken je ze aan.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een rond bord met een rode rand is een verbodsbord. Het vertelt wat niet mag.",
+   "kop": "Verbodsbord",
+   "tekst": "Rond met een rode rand.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Staat er een fiets op zo'n bord? Dan mag je daar niet fietsen.",
+   "kop": "Een fiets erop",
+   "tekst": "Hier mag je niet fietsen.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Staat er een getal op? Dat is de hoogste snelheid die mag. Bijvoorbeeld dertig kilometer per uur.",
+   "kop": "Een getal erop",
+   "tekst": "Niet harder dan dat.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een rond rood bord met een witte streep? Dan mag je er niet in. Vaak staat het aan het einde van een eenrichtingsweg.",
+   "kop": "Niet inrijden",
+   "tekst": "Rood met een witte streep.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een rond blauw bord is een gebodsbord. Dat vertelt wat moet.",
+   "kop": "Gebodsbord",
+   "tekst": "Rond en blauw.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Staat er een witte fiets op een rond blauw bord? Dan is het een verplicht fietspad. Daar moet je fietsen.",
+   "kop": "Verplicht fietspad",
+   "tekst": "Hier moet je fietsen.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Let op de kleur.",
+   "links": {
+    "kop": "Rode rand",
+    "tekst": "Dit mag niet.",
+    "soort": "fout"
+   },
+   "rechts": {
+    "kop": "Blauw",
+    "tekst": "Dit moet.",
+    "soort": "goed"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je ziet een rond bord met een rode rand. Er staat vijftig op. Wat betekent het? Denk even na.",
+   "vraag": "Een rond bord met een rode rand, met 50 erop. Wat betekent het?",
+   "opties": [
+    "Rijd niet harder dan 50",
+    "Rijd minstens 50",
+    "Hier wonen 50 mensen"
+   ],
+   "antwoord": "Rijd niet harder dan 50",
+   "antwoord_stem": "Rijd niet harder dan vijftig kilometer per uur. Dat is de hoogste snelheid die mag.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Rond met een rode rand: dit mag niet. Rond en blauw: dit moet. Een getal is de hoogste snelheid.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Rond met een rode rand: dit mag niet",
+    "Rond en blauw: dit moet",
+    "Een getal is de hoogste snelheid"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "slug": "n3-lichaam",
+ "vak": "natuur",
+ "groep": 3,
+ "titel": "Je lichaam",
+ "leerdoel": "Je leert de delen van je lichaam.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over je lichaam.",
+   "kop": "Je lichaam",
+   "tekst": "Wat kan het allemaal?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je lichaam heeft veel delen. Elk deel doet iets.",
+   "kop": "Veel delen",
+   "tekst": "Elk deel doet iets.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Dit zijn een paar delen. Je hoofd. Je armen. Je benen. Je romp.",
+   "kop": "Delen",
+   "punten": [
+    "Je hoofd",
+    "Je armen",
+    "Je benen",
+    "Je romp"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Met je benen loop en spring je. Met je voeten sta je stevig.",
+   "kop": "Benen en voeten",
+   "tekst": "Lopen en springen.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Met je vingers pak je iets vast. Ze kunnen ook goed tekenen.",
+   "kop": "Vingers",
+   "tekst": "Pakken en tekenen.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In je hoofd zitten je hersenen. Daarmee denk je.",
+   "kop": "Je hoofd",
+   "tekst": "Hier denk je mee.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In je borst klopt je hart. Het pompt bloed rond.",
+   "kop": "Je hart",
+   "tekst": "Het klopt de hele dag.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je wilt een bal vangen. Wat gebruik je? Denk even na.",
+   "vraag": "Je wilt een bal vangen. Wat gebruik je?",
+   "opties": [
+    "Je oren",
+    "Je handen",
+    "Je knieën"
+   ],
+   "antwoord": "Je handen",
+   "antwoord_stem": "Je handen. Daarmee pak je iets vast.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Je lichaam heeft veel delen. Met je benen loop je. Met je handen pak je iets.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Je lichaam heeft veel delen",
+    "Met je benen loop je",
+    "Met je handen pak je iets"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "bs7-diversiteit",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "Iedereen is anders",
+ "leerdoel": "Je leert over verschillen tussen mensen en samenleven met respect.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over verschillen tussen mensen.",
+   "kop": "Iedereen is anders",
+   "tekst": "Samen leven met respect.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In Nederland wonen veel verschillende mensen. Dat heet diversiteit.",
+   "kop": "Diversiteit",
+   "tekst": "Veel verschillende mensen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Mensen verschillen op veel manieren. Ze hebben een ander geloof of een andere afkomst. Ze hebben andere gewoontes. Of ze houden van iemand van hetzelfde geslacht.",
+   "kop": "Verschillen",
+   "punten": [
+    "Geloof",
+    "Afkomst",
+    "Gewoontes",
+    "Van wie je houdt"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ook in je klas is iedereen anders. Iemand eet geen vlees. Een ander viert andere feesten.",
+   "kop": "In de klas",
+   "tekst": "Iedereen is anders.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Verschillen kunnen fijn zijn. Je leert van elkaar. Je proeft nieuw eten of hoort nieuwe verhalen.",
+   "kop": "Van elkaar leren",
+   "tekst": "Nieuwe dingen ontdekken.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms botsen verschillen. Dan helpt het om te luisteren en vragen te stellen.",
+   "kop": "Als het botst",
+   "tekst": "Luisteren en vragen.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een vooroordeel is een mening over een groep, terwijl je de mensen niet kent. Vaak klopt die niet.",
+   "kop": "Een vooroordeel",
+   "tekst": "Een mening zonder het te weten.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In Nederland mag niemand iemand anders achterstellen om zo'n verschil. Dat staat in de Grondwet.",
+   "kop": "De Grondwet",
+   "tekst": "Iedereen gelijk behandelen.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Respect is niet hetzelfde als het altijd eens zijn.",
+   "links": {
+    "kop": "Respect",
+    "tekst": "Je laat de ander in zijn waarde.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Geen respect",
+    "tekst": "Je lacht iemand uit om wie hij is.",
+    "soort": "fout"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een nieuwe jongen in je klas viert het Suikerfeest. Wat laat respect zien? Denk even na.",
+   "vraag": "Een nieuwe jongen viert het Suikerfeest. Wat laat respect zien?",
+   "opties": [
+    "Zeggen dat het raar is",
+    "Vragen hoe hij het viert",
+    "Hem niet laten meedoen"
+   ],
+   "antwoord": "Vragen hoe hij het viert",
+   "antwoord_stem": "Vragen hoe hij het viert. Zo leer je van elkaar.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "In Nederland wonen veel verschillende mensen. Een vooroordeel klopt vaak niet. Respect: luisteren en elkaar in zijn waarde laten.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "In Nederland wonen veel verschillende mensen",
+    "Een vooroordeel klopt vaak niet",
+    "Respect: luisteren en elkaar in zijn waarde laten"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}
