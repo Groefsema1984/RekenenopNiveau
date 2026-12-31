@@ -31,12 +31,12 @@ const MOTOR_GROEP = n => n + 2;
 const VAKKEN = (process.env.STEM_VAKKEN ? JSON.parse(process.env.STEM_VAKKEN) : [
   { naam: 'Rekenen', url: 'https://rekenenopniveau.nl/' },
   { naam: 'Taal', url: 'https://taal-op-niveau.nl/' },
-  { naam: 'Natuur en Techniek', url: 'https://natuurentechniekopniveau.nl/' },
+  { naam: 'Natuur en Techniek', url: 'https://op-niveau.nl/natuur-en-techniek/' },   // verhuisd 30-12 (thread 14)
   { naam: 'Geschiedenis', url: 'https://geschiedenisopniveau.nl/' },
-  { naam: 'Burgerschap', url: 'https://burgerschapopniveau.nl/' },
+  { naam: 'Burgerschap', url: 'https://op-niveau.nl/burgerschap/' },   // verhuisd 30-12 (thread 14)
   { naam: 'Engels', url: 'https://engelsopniveau.nl/' },
   // eigen motor: lijst uit de app zelf (tools/stem-zinnen.js in die repo)
-  { naam: 'Verkeer', lijst: 'https://verkeeropniveau.nl/stem-zinnen.json', groepen: [0, 3, 5, 7, 8, 9, 11] },   // niveau 1 = groep 3 en 4
+  { naam: 'Verkeer', lijst: 'https://op-niveau.nl/verkeer/stem-zinnen.json', groepen: [0, 3, 5, 7, 8, 9, 11] },   // niveau 1 = groep 3 en 4
   { naam: 'Topo', lijst: 'https://topoopniveau.nl/stem-zinnen.json' },
   { naam: 'Typen', lijst: 'https://typenopniveau.nl/stem-zinnen.json' },
   // Begrijpend Lezen: alles heeft al een vaste opname (tools/bl-stem in doorsturen-op-niveau, thread 6), dus niet hier.
@@ -121,7 +121,9 @@ async function vraag(x) {
 
 const browser = await chromium.launch();
 let alle = [];
-for (const v of VAKKEN) { const l = v.lijst ? await lijstVan(v) : await zinnenVan(browser, v); console.log(`${v.naam}: ${l.length} zinnen, ${l.reduce((n, x) => n + x.z.length, 0)} tekens`); alle = alle.concat(l); }
+// Eén vak dat faalt (bijv. verhuisd naar op-niveau.nl/<vak>/) mag de nacht van de andere vakken niet stoppen (31-12).
+const mislukt = [];
+for (const v of VAKKEN) { let l; try { l = v.lijst ? await lijstVan(v) : await zinnenVan(browser, v); } catch (e) { console.log(`${v.naam}: OVERGESLAGEN (${String(e.message || e).split('\n')[0]})`); mislukt.push(v.naam); continue; } console.log(`${v.naam}: ${l.length} zinnen, ${l.reduce((n, x) => n + x.z.length, 0)} tekens`); alle = alle.concat(l); }
 await browser.close();
 // Volgorde (Sander 14-12 20:12): eerst groep 3 van ALLE vakken, dan groep 4 van alle vakken, dan de rest van Taal en
 // Begrijpend Lezen, dan Engels, daarna langzaam de rest. Binnen een fase: laagste niveau eerst, vaak gebruikte zinnen eerst.
@@ -180,3 +182,6 @@ const nogTe = V.nogTe;
 const sq = Q ? `\nQuiz (kerst en nieuwjaar): ${Q.nieuw + Q.bekend} zinnen (${Q.tekens} tekens), ${Q.nieuw} nieuw, nog ongeveer ${Q.nogTe} te doen.` : '';
 console.log(`Nog te doen: ongeveer ${nogTe} zinnen.` + sq);
 if (process.env.GITHUB_STEP_SUMMARY) { fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, s + `\nNog te doen: ongeveer ${nogTe} zinnen.\n` + sq + '\n'); }
+
+// vak overgeslagen: run wel afmaken, maar rood melden zodat het opvalt
+if (mislukt.length) { console.log('Overgeslagen vakken: ' + mislukt.join(', ')); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\n**Overgeslagen vakken:** ' + mislukt.join(', ') + '\n'); process.exitCode = 1; }
