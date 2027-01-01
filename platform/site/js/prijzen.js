@@ -75,7 +75,7 @@
     if (pakket === 'compleet') document.getElementById('planUitleg').textContent += ' Alle vakken, ook Typen, gaan meteen open.';
     if (typeof KEUZE !== 'undefined') { Object.assign(KEUZE, { pakket, plan, n, extra }); try { sessionStorage.setItem('opniveau-keuze', JSON.stringify(KEUZE)); } catch (e) {} }
     // alleen op het aanmeldscherm de keuze in het adres zetten (niet bij inloggen of terugkomen van iDEAL: dan leest het portaal het adres nog)
-    if (q.has('aanmelden')) try { history.replaceState(null, '', `account.html?aanmelden=1&pakket=${pakket}&plan=${plan}&n=${n}${extra.length ? '&extra=' + extra.join(',') : ''}${q.get('kopen') === 'typen' ? '&kopen=typen' : ''}`); } catch (e) {}
+    if (q.has('aanmelden')) try { history.replaceState(null, '', `account.html?aanmelden=1&pakket=${pakket}&plan=${plan}&n=${n}${extra.length ? '&extra=' + extra.join(',') : ''}${q.get('kopen') === 'typen' ? '&kopen=typen' : ''}${/^[a-z0-9-]{2,30}$/.test(q.get('van') || '') ? '&van=' + q.get('van') : ''}`); } catch (e) {} // van= laten staan: teller.js telt het daarna en haalt het zelf weg
   }
   f.addEventListener('change', teken);
   f.addEventListener('submit', e => e.preventDefault());
