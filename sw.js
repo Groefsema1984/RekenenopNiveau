@@ -46,7 +46,8 @@ self.addEventListener('fetch', e => {
     e.respondWith(new Promise(klaar => {
       let gedaan = false; const geef = x => { if (!gedaan && x) { gedaan = true; klaar(x); } };
       const tijd = setTimeout(() => caches.match(sleutel).then(geef), WACHT_MS);   // traag netwerk: bewaarde versie
-      net.then(res => { clearTimeout(tijd); geef(res); }, () => {
+      net.then(res => { clearTimeout(tijd); if (!res.ok && r.mode === 'navigate') return caches.match(sleutel).then(x => geef(x || res));   // storing bij de host (503): de bewaarde app
+        geef(res); }, () => {
         clearTimeout(tijd);
         caches.match(sleutel).then(x => x || caches.match('./index.html')).then(x => { if (!gedaan) { gedaan = true; klaar(x || Response.error()); } });
       });

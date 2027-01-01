@@ -184,10 +184,10 @@ function toetsHerkDoms(n){ // domeinen die na een niet-gehaalde toets nog moeten
   return laatste.terug&&laatste.terug.length?laatste.terug:null;
 }
 SCHERMEN.toetsIntro=function(p){
-  const n=p.niv, herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6;
-  return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Formatieve rekentoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
+  const n=p.niv, herk=toetsHerkDoms(n); const alle=DOMEINEN.map(d=>d.id); const doms=herk||alle; const per=herk?Math.min(8,Math.floor(6*alle.length/herk.length)):6;
+  return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Niveautoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:'Een gemengde toets over alle vier de domeinen, met open en gesloten vragen en minstens één Saboteur.'}</p>
+   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:'Een gemengde toets over alle vier de domeinen, met open en gesloten vragen.'}</p>
    <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als je per domein minstens 80% goed hebt. Zit je in een domein net onder die grens, dan krijg je daar 4 extra vragen. Met 70% van alle vragen in dat domein goed haal je het dan alsnog.${n<nivMax()?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Rekenmachine alleen bij opgaven met 🧮. Pak kladpapier.</li></ul>
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
@@ -197,7 +197,7 @@ function jongVorm(it,ld,kans=0.4){ if(!it||it.vorm!=='mc'||typeof invoerStap!=='
   const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v==='tik'||v==='koppel');
   for(const vorm of shuffle(vs)){ try{ const n=maakItem(ld.id,{trede:3,vorm,bron:it.bron}); if(n&&n.vorm===vorm) return n }catch(e){} } return it }
 function startToets(n){
-  const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[];
+  const herk=toetsHerkDoms(n); const alle=DOMEINEN.map(d=>d.id); const doms=herk||alle; const per=herk?Math.min(8,Math.floor(6*alle.length/herk.length)):6; const items=[];
   doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3'||DENKVORMEN.includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld); items.push(it) } });
   // minstens 3 contextopgaven in rekentoetsstijl (als het niveau ze heeft)
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&!l.kort&&doms.includes(l.dom)));
@@ -260,7 +260,7 @@ function toonToetsUitslag(){
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(t.perDomein).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(t.perDomein[d],DOM[d].k)}<b>${t.perDomein[d]}%</b></div>`).join('')}</div>
    ${(t.verlengd||[]).length?`<p class="zacht klein">Extra vragen gehad in ${t.verlengd.map(d=>DOM[d].naam).join(', ')}. Daar telde 70% over alle vragen van dat domein.</p>`:''}
    ${t.geslaagd?'':`<p>Je gaat terug naar <b>${t.terug.map(d=>DOM[d].naam).join(', ')}</b>. Staat dat weer op 80%, dan maak je een herkansing met alleen die domeinen.</p>`}
-   ${fout?`<p>Je had ${fout} vragen fout. Bekijk ze nu: per vraag zie je de uitwerking en kies je zelf wat er misging.</p>`:''}
+   ${fout?`<p>Je had ${fout} ${fout===1?'vraag':'vragen'} fout. Bekijk ze nu: per vraag zie je de uitwerking en kies je zelf wat er misging.</p>`:''}
    <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:`<button class="knop" onclick="go('home')">Naar dashboard</button>`}</div></div></div>`});
 }
 // na de toets: per foute vraag de uitwerking, zelf het fouttype kiezen, daarna 2 spiegelopgaven uit het zwakste onderdeel
@@ -290,7 +290,7 @@ function naReview(){
   const lijst=(SESTOETS.antw||[]).filter(a=>!a.res.goed&&LD[a.it.ld]).sort((a,b)=>(b.res.zeker===true)-(a.res.zeker===true));
   const gezien=new Set(); const spiegels=[]; for(const a of lijst){ if(spiegels.length>=2) break; if(gezien.has(a.it.ld)) continue; gezien.add(a.it.ld); spiegels.push(spiegelVan(a.it,'herhaal')) }
   if(spiegels.length){ SES.titel='Spiegelopgaven bij je toets'; SES.n=spiegels.length; SES.wachtrij=spiegels.slice(1); melding('Nu '+(spiegels.length===2?'2 spiegelopgaven':'een spiegelopgave')+': dezelfde denkstap als je foute toetsvragen, met andere getallen.'); toonItem(spiegels[0]); return }
-  melding('Nu 2 gerichte opgaven uit je zwakste onderdeel.');
+  melding('Nu 2 opgaven uit het onderdeel dat nog lastig is.');
   toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].opties?'mc':'open',bron:'oefen'}));
 }
 // toets: na de laatste vraag naar de uitslag
