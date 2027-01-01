@@ -2,24 +2,24 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "gs6-gouden-eeuw": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-01T15:50",
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T15:55",
    "notitie": ""
   },
   "t4-d-of-t": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2027-01-01T15:51"
+   "bijgewerkt": "2027-01-01T15:55"
   },
   "bs7-grondwet": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2027-01-01T15:53"
+   "bijgewerkt": "2027-01-01T15:55"
   },
   "bs8-machten": {
-   "status": "qa_ok",
+   "status": "keuring",
    "notitie": "",
-   "bijgewerkt": "2027-01-01T15:54"
+   "bijgewerkt": "2027-01-01T15:55"
   },
   "e4-school": {
    "status": "keuring",
