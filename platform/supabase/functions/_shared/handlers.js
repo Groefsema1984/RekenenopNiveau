@@ -10,7 +10,7 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, COULANCE_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, COULANCE_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, KEURDER_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, hernoemTpa, schoonStaat, schoonEvent, slimEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
@@ -183,6 +183,7 @@ export function ouderHandler(deps) {
       case 'beheer_testvakken':   return beheerTestvakken(deps, wie, d);
       case 'beheer_democode':     return beheerDemocode(deps, wie, d);
       case 'beheer_democodes':    return beheerDemocodes(deps, wie);
+      case 'beheer_democode_intrekken': return beheerDemocodeIntrekken(deps, wie, d);
       case 'beheer_maandcode':    return beheerMaandcode(deps, wie, d);
       case 'beheer_maandcodes':   return beheerMaandcodes(deps, wie);
       case 'beheer_statistiek':   return beheerStatistiek(deps, wie, d);
@@ -343,10 +344,12 @@ async function beheerDemocode(deps, wie, d) {
   const q = deps.db.q;
   await alleenBeheer(q, wie);
   await rem(q, 'democode:' + wie.id, 30, 60);
-  const omschrijving = String(d.omschrijving || '').trim().slice(0, 40);
+  // soort 'keurder': dezelfde code, maar een jaar geldig, voor de keurder van Apple en Google (thread 12, 1-1-2027)
+  const keurder = d.soort === 'keurder';
+  const omschrijving = String(d.omschrijving || '').trim().slice(0, 40) || (keurder ? 'Keurder app-winkel' : '');
   if (/[<>"&]/.test(omschrijving)) throw new Fout('Gebruik in de omschrijving geen < > " of &.');
   await demoOpruimen(deps);
-  const tot = plusDagen(deps.nu(), DEMO_DAGEN);
+  const tot = plusDagen(deps.nu(), keurder ? KEURDER_DAGEN : DEMO_DAGEN);
   const id = await deps.maakGebruiker(await accountInlog(nieuweAccountcode(deps.rnd)));   // niemand logt hiermee in: de accountcode wordt niet bewaard of getoond
   await q('insert into public.ouders(id, proef_gebruikt) values ($1, true) on conflict do nothing', [id]);
   // status opgezegd: de toegang stopt precies op de einddatum, zonder de gewone coulance van 7 dagen
@@ -358,20 +361,32 @@ async function beheerDemocode(deps, wie, d) {
     if (!bezet) break;
   }
   await q('insert into prive.democodes(code_hash, ouder_id, omschrijving, verloopt) values ($1,$2,$3,$4)', [hash, id, omschrijving, tot.toISOString()]);
-  await log(q, id, 'beheer_democode', { door: wie.id, tot: +tot });
-  return { democode: code, tot: +tot, omschrijving };
+  await log(q, id, 'beheer_democode', { door: wie.id, tot: +tot, keurder });
+  return { democode: code, tot: +tot, omschrijving, keurder };
+}
+// beheer: een democode meteen intrekken. Het demo-account met alles erin wordt gewist, de code werkt dan nergens meer.
+async function beheerDemocodeIntrekken(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const id = String(d.id || '');
+  if (!/^[0-9a-f-]{36}$/.test(id)) throw new Fout('Onbekende democode.');
+  const r = await q('update prive.democodes set verloopt = $2 where ouder_id = $1 returning ouder_id', [id, new Date(+deps.nu() - 1000).toISOString()]);
+  if (!r.length) throw new Fout('Onbekende democode.', 404);
+  await log(q, null, 'beheer_democode_ingetrokken', { door: wie.id });
+  await demoOpruimen(deps);
+  return beheerDemocodes(deps, wie);
 }
 async function beheerDemocodes(deps, wie) {
   const q = deps.db.q;
   await alleenBeheer(q, wie);
   const gewist = await demoOpruimen(deps);
   // per code ook wanneer er voor het laatst mee geoefend is en in welke vakken: alleen tijden en appnamen, geen leerlinggegevens
-  const rijen = await q(`select d.omschrijving, d.verloopt, d.gebruikt, d.aangemaakt,
+  const rijen = await q(`select d.ouder_id, d.omschrijving, d.verloopt, d.gebruikt, d.aangemaakt,
         (select max(coalesce(a.laatst_gezien, a.aangemaakt)) from public.apparaten a join public.kinderen k on k.id = a.kind_id where k.ouder_id = d.ouder_id) as laatst,
         (select coalesce(array_agg(distinct a.omschrijving), '{}') from public.apparaten a join public.kinderen k on k.id = a.kind_id where k.ouder_id = d.ouder_id) as vakken
       from prive.democodes d order by d.aangemaakt desc limit 200`);
   const nu = deps.nu();
-  return { gewist, codes: rijen.map(r => ({ omschrijving: r.omschrijving, tot: +new Date(r.verloopt), gebruikt: r.gebruikt, aangemaakt: +new Date(r.aangemaakt),
+  return { gewist, codes: rijen.map(r => ({ id: r.ouder_id, keurder: new Date(r.verloopt) - new Date(r.aangemaakt) > 60 * 864e5, omschrijving: r.omschrijving, tot: +new Date(r.verloopt), gebruikt: r.gebruikt, aangemaakt: +new Date(r.aangemaakt),
     laatst: r.laatst ? +new Date(r.laatst) : null, vakken: (r.vakken || []).map(v => String(v).replace(/ op Niveau$/, '')).sort(),
     stap: demoStap(new Date(r.aangemaakt), r.gebruikt, nu) })) };
 }
@@ -1929,6 +1944,11 @@ export function schoneZin(t) { return String(t == null ? '' : t).replace(/\s+/g,
 export async function stemSleutel(taal, t) { return (await sha256(taal + '|' + STEMMEN[taal] + '|' + t)).slice(0, 32); }
 // testlinks van de apps (raw.githack.com) mogen de stem ook gebruiken: daar luistert Sander vóór iets live gaat
 export const STEM_TEST_ORIGINS = ['https://raw.githack.com'];
+// Voorleesopnames op GitHub Pages (Sander 31-12 en 1-1): een site mag hooguit 1 GB zijn, dus twee sites, verdeeld op het
+// eerste teken van de sleutel. Moet gelijk blijven aan SITES in tools/stem-github.mjs. prive.stem.gh = staat al op GitHub.
+export const STEM_SITES = [{ host: 'stem.op-niveau.nl', van: '0', tot: '7' }, { host: 'stem2.op-niveau.nl', van: '8', tot: 'f' }];
+export function stemGhUrl(pad) { const k = String(pad).split('/').pop()[0]; const s = STEM_SITES.find(x => k >= x.van && k <= x.tot); return s ? 'https://' + s.host + '/' + pad : null; }
+function naarBase64(b) { let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
 export function stemHandler(deps) {
   const d2 = Object.assign({}, deps, { cfg: Object.assign({}, deps.cfg, { origins: (deps.cfg.origins || []).concat(STEM_TEST_ORIGINS) }) });
   return req => veilig(req, d2, async () => {
@@ -1951,13 +1971,29 @@ export function stemHandler(deps) {
     const t = schoneZin(d.t);
     if (!taal || !t || t.length > STEM_MAX_TEKENS || !/[\p{L}\p{N}]/u.test(t)) throw new Fout('Deze tekst lees ik niet voor.');
     const q = deps.db.q;
-    const sleutel = await stemSleutel(taal, t), pad = taal + '/' + sleutel + '.mp3';
-    if ((await q('select 1 from prive.stem where sleutel = $1', [sleutel])).length) return { url: deps.stemUrl(pad) };
+    // vluchtig (thread 19, 1-1-2027): tekst die een school of gebruiker zelf invult (nu de Woordjes van school in Engels).
+    // Wel Aoede, maar niets bewaren: geen bestand, geen rij in prive.stem, geen tekst of sleutel in een log. Alleen het aantal
+    // tekens telt mee voor de dagrem (prive.stem_vluchtig: dag + tekens). De opname gaat als data-url terug naar het apparaat.
+    const vluchtig = d.vluchtig === true;
+    const sleutel = vluchtig ? '' : await stemSleutel(taal, t), pad = vluchtig ? '' : taal + '/' + sleutel + '.mp3';
+    if (!vluchtig) {
+      const al = await q('select gh from prive.stem where sleutel = $1', [sleutel]);
+      // op GitHub: de app krijgt ook de Supabase-url als reserve, voor als stem of stem2 niet laadt (keuring 16, 1-1-2027)
+      // alleen een client die zegt dat hij met reserve omgaat (gh: 1) krijgt de GitHub-url; andere houden Supabase (keuring 16)
+      if (al.length) return al[0].gh && d.gh === 1 && stemGhUrl(pad) ? { url: stemGhUrl(pad), reserve: deps.stemUrl(pad) } : { url: deps.stemUrl(pad) };
+    }
     await rem(q, 'stem:' + ip(req), stemPerUur(deps.cfg), 60);   // nieuwe zinnen per apparaat/netwerk per uur
-    const r = await q("select coalesce(sum(tekens), 0)::int as n from prive.stem where gemaakt > now() - interval '1 day'");
+    const r = await q(`select (select coalesce(sum(tekens), 0) from prive.stem where gemaakt > now() - interval '1 day')
+      + (select coalesce(sum(tekens), 0) from prive.stem_vluchtig where dag >= (now() - interval '1 day')::date) as n`);
+    r[0].n = +r[0].n;
     const grens = d.inlezen === true ? Math.floor(stemGrens(deps.cfg) * (1 - STEM_KIND_DEEL)) : stemGrens(deps.cfg);
     if (r[0].n + t.length > grens) throw new Fout('vol', 429);
     const mp3 = await deps.spreek({ t, taal, stem: STEMMEN[taal] });   // gewoon tempo; de app speelt rustiger af voor jonge kinderen
+    if (vluchtig) {
+      await q(`insert into prive.stem_vluchtig (dag, tekens) values (current_date, $1)
+        on conflict (dag) do update set tekens = prive.stem_vluchtig.tekens + excluded.tekens`, [t.length]);
+      return { audio: 'data:audio/mpeg;base64,' + naarBase64(mp3) };
+    }
     await deps.bewaarStem(pad, mp3);
     await q('insert into prive.stem (sleutel, taal, tekens) values ($1, $2, $3) on conflict (sleutel) do nothing', [sleutel, taal, t.length]);
     return { url: deps.stemUrl(pad) };

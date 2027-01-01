@@ -183,7 +183,7 @@ function invoerVak(id,e,extra='',neg=false,breukIn=false){
 function onleesbaarTekst(w,it){
   w=String(w||'').trim(); const ld=it&&LD[it.ld]; const breuk=ld&&(ld.sub==='breuken'||ld.breukAntw||/\//.test(w));
   const m=w.match(/^(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)$/);
-  if(m) return `Bedoel je <b>${m[1]} ${m[2]}/${m[3]}</b>? Zet dan een spatie tussen ${m[1]} en ${m[2]}/${m[3]}.`;
+  if(m) return `Bedoel je <b class="vrij">${m[1]} ${m[2]}/${m[3]}</b>? Zet dan een spatie tussen ${m[1]} en ${m[2]}/${m[3]}.`;
   if(breuk) return 'Typ een breuk met de schuine streep (/), zoals teller/noemer. Bij een heel getal met een breuk zet je er een spatie tussen.';
   return '';
 }
@@ -212,10 +212,10 @@ function staartMelding(w,it){
     const gevr=[...zin.matchAll(/(?:hoeveel|in|op|per|aantal|=\s*…?)\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const zinEenh=[...zin.matchAll(/(?:…|\.\.\.|\?)\s*(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const doel=(gevr.find(x=>EENH_SOORT[x]===EENH_SOORT[u])||zinEenh.find(x=>EENH_SOORT[x]===EENH_SOORT[u]));
-    if(doel&&doel!==u&&!(doel==='euro'&&u==='euro')) return `Je typte <b>${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(doel==='euro'?'euro':doel==='sec'?'seconden':doel==='min'?'minuten':doel)}</b>. Reken om, of typ alleen het getal.`;
+    if(doel&&doel!==u&&!(doel==='euro'&&u==='euro')) return `Je typte <b class="vrij">${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(doel==='euro'?'euro':doel==='sec'?'seconden':doel==='min'?'minuten':doel)}</b>. Reken om, of typ alleen het getal.`;
     const hv=[...zin.matchAll(/hoeveel\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
-    if(!doel&&hv.length&&!hv.includes(u)) return `Je typte <b>${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(hv[0]==='sec'?'seconden':hv[0]==='min'?'minuten':hv[0])}</b>. Typ alleen het getal.`;
-    if(!doel&&!inVraag.includes(u)&&inVraag.some(x=>EENH_SOORT[x]===EENH_SOORT[u])) return `Je typte <b>${esc(woorden[0])}</b>. Die eenheid staat niet in de vraag. Kijk welke eenheid er gevraagd wordt, of typ alleen het getal.`;
+    if(!doel&&hv.length&&!hv.includes(u)) return `Je typte <b class="vrij">${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(hv[0]==='sec'?'seconden':hv[0]==='min'?'minuten':hv[0])}</b>. Typ alleen het getal.`;
+    if(!doel&&!inVraag.includes(u)&&inVraag.some(x=>EENH_SOORT[x]===EENH_SOORT[u])) return `Je typte <b class="vrij">${esc(woorden[0])}</b>. Die eenheid staat niet in de vraag. Kijk welke eenheid er gevraagd wordt, of typ alleen het getal.`;
     return '';
   }
   if(woorden.every(x=>STAART_OK.test(x)||(x.length>=3&&new RegExp('\\b'+x.slice(0,Math.min(4,x.length)),'i').test(q)))) return '';

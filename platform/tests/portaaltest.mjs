@@ -207,9 +207,9 @@ try {
   await page.waitForSelector('#resultaten .rs-plan');
   { const t = await page.textContent('#resultaten');
     ok(t.includes('Deze week') && t.includes('Mila · groep 5Tim') && t.includes('30minuten, op 3 dagen') && t.includes('45opgaven78%goed') && t.includes('4xSlimme Start') && t.includes('12 keer in totaal'), 'resultaten: deze week met minuten, opgaven, % goed en Slimme Start');
-    ok(t.includes('Uw ouderplan voor deze week') && t.includes('Meten en meetkunde bij Rekenen samen oefenen') && t.includes('Tellers en noemers optellen') && t.includes('Meer dagen, korter') && t.includes('Een compliment voor Rekenen'), 'resultaten: ouderplan bij de Slimme Start');
+    ok(t.includes('Uw ouderplan voor deze week') && t.includes('Meten en meetkunde bij Rekenen samen oefenen') && t.includes('Tellers en noemers optellen') && t.includes('Het ritme vasthouden') && t.includes('Let ook op: bij Rekenen komt een denkfout') && t.includes('Een compliment voor Rekenen'), 'resultaten: ouderplan bij de Slimme Start');
     ok(t.includes('Niveautoets gehaald, door naar niveau 6') && t.includes('Van 60% naar 78% goed') && t.includes('Getallen zit stevig'), 'resultaten: wat goed gaat, per vak');
-    ok(t.includes('Meten en meetkunde: nog in opbouw (41%)') && t.includes('Thuis: Meet samen in huis') && t.includes('De afgelopen 7 dagen niet geoefend'), 'resultaten: aandachtspunten met tip, per vak');
+    ok(t.includes('Meten en meetkunde: nog in opbouw (41%)') && t.includes('Thuis: Meet samen in huis') && t.includes('Nog geen oefenmoment deze week') && t.includes('niet als rapport of straf'), 'resultaten: aandachtspunten met tip, per vak, en geen rapport of straf');
     ok(t.includes('Diepere analyse van de fouten') && t.includes('Zelf doen') && t.includes('12 (50%)') && t.includes('Fout, maar Mila was zeker') && t.includes('Bij 2 van de 24 fouten was de rekenmachine gebruikt'), 'resultaten: foutenanalyse per soort vraag, zeker en rekenmachine');
     ok(t.includes('3 fouten in de laatste 30 dagen: te weinig voor een analyse'), 'resultaten: geen analyse bij te weinig fouten');
     ok(t.includes('Begonnen op') && t.includes('niveau 5, bij de instaptoets') && t.includes('3 deze week, 8 in totaal'), 'resultaten: per vak startniveau en Slimme Start');
@@ -217,7 +217,14 @@ try {
     ok(tegels.length === 10 && tegels[0][0].includes('rs-t-rekenen') && tegels[0][1] === 4 && tegels[0][2] === 3 && tegels.filter(x => x[0].includes('rust')).length === 8, 'resultaten: tien vaktegels met ringen zoals in de app, niet-geoefende vakken rustig');
     ok(!t.includes('Economie'), 'resultaten: een vak dat niet op het startscherm staat, krijgt geen tegel');
     ok((await page.$$('#resultaten .weekgrafiek rect')).length >= 3 && (await page.$$('#resultaten svg.rs-balk')).length >= 3, 'resultaten: staafjes per dag en balkjes in de analyse');
+    { const volg = await page.$eval('#resultaten', r => [...r.children].map(x => x.className || x.tagName).join(' '));
+      const lis = await page.$$eval('#resultaten .rs-plan li', l => l.map(x => x.textContent));
+      ok(volg.indexOf('rs-plan') < volg.indexOf('rs-alle') && volg.indexOf('rs-alle') < volg.indexOf('rs-tegels') && lis[0].startsWith('Een compliment'), 'resultaten: eerst het plan met het compliment vooraan, dan de cijfers om open te tikken, dan de vakken');
+      ok(!(await page.$eval('#rsAlle', d => d.open)), 'resultaten: de cijfers staan ingeklapt'); }
+    await foto('resultaten-ingeklapt', '#resultatenKaart');
+    await page.click('#rsAlle > summary');
     await page.click('#resultaten [data-rsper="jaar"]');
+    ok(await page.$eval('#rsAlle', d => d.open), 'resultaten: de cijfers blijven open na een andere periode');
     ok((await page.$$('#resultaten svg.rs-lijn rect.rs-staaf')).length >= 6 && (await page.$$('#resultaten svg.rs-lijn polyline')).length === 1 && await page.$eval('#resultaten [data-rsper="jaar"]', b => b.getAttribute('aria-pressed')) === 'true', 'resultaten: jaar toont opgaven per week en de niveaulijn');
     await page.click('#resultaten [data-rsper="maand"]');
     ok((await page.$$('#resultaten svg.rs-lijn rect.rs-staaf')).length === 5, 'resultaten: maand toont 5 weken');
@@ -341,6 +348,13 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(st.acties.includes('nieuwe_codes') && await page.isHidden('#portaal'), 'oud account: eerst overstappen op een accountcode');
   await page.check('#cBewaard'); await page.click('#cVerder'); await page.waitForSelector('#portaal:not(.verborgen)');
   ok(/@ouder\.op-niveau\.nl$/.test(gebruiker.email), 'daarna ingelogd met de nieuwe accountcode');
+  // codes nog niet bewaard en de pagina ververst (keuring 31, 1-1-2027): de codes komen terug tot het vinkje, ook zonder ?betaling=terug
+  await page.evaluate(c => localStorage.setItem('opniveau-nieuw', JSON.stringify(c)), CODES);
+  await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#codesKaart:not(.verborgen)');
+  ok((await page.textContent('#cAccount')) === CODES.accountcode && await page.isHidden('#portaal'), 'na verversen: de codes staan weer in beeld');
+  await page.check('#cBewaard'); await page.click('#cVerder'); await page.waitForSelector('#portaal:not(.verborgen)');
+  ok(await page.evaluate(() => !localStorage.getItem('opniveau-nieuw')), 'na het vinkje: de codes zijn weg uit de browser');
+  ok((await page.textContent('#codesKaart')).includes('Hebt u nog niets betaald') && (await page.textContent('#fHerstel')).includes('Hebt u nog niets betaald'), 'codes kwijt: eerlijk over de gratis maand (geen betaling om op te zoeken)');
   // reviewkaartje: alleen een betalende ouder met een apparaat dat 14+ dagen gekoppeld is, alleen winkels met een adres, één keer
   await page.route('**/js/sociaal.js*', r => r.fulfill({ contentType: 'text/javascript', body: "var OP_NIVEAU_SOCIAAL = []; var OP_NIVEAU_WINKELS = { ios: '', android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app' };" }));
   const oudAp = { id: 'oud', kind_id: 'k0', omschrijving: 'Rekenen op Niveau', aangemaakt: new Date(Date.now() - 20 * 864e5).toISOString(), laatst_gezien: null, ingetrokken: null };
