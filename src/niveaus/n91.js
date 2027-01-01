@@ -83,7 +83,7 @@ const bouwplaat91 = v => { const s=46,L=12,T=12; let g=''; const vak=(x,y,n,k)=>
   for(let x=0;x<4;x++) g+=vak(x,1,v.n[x],v.n[x]===v.x?'a':'leeg'); g+=vak(v.i,0,v.n[4],v.n[4]===v.x?'a':'leeg')+vak(v.j,2,v.n[5],v.n[5]===v.x?'a':'leeg');
   return FIG.wrap(g,L*2+4*s,T*2+3*s,'style="max-width:300px"') };
 L({id:'M06.bouwplaat',niv:6,dom:'M',sub:'meetkunde',naam:'Bouwplaat van een kubus: wat komt tegenover elkaar?',verwar:['M05.vooraanzicht'],
-  uitleg:'In een rij van vier komen vlak 1 en 3 tegenover elkaar. Vlak 2 en 4 ook. Het vlak erboven komt tegenover het vlak eronder.',
+  uitleg:'Kijk naar de rij van vier vlakken. Het eerste en het derde vlak van die rij komen tegenover elkaar. Het tweede en het vierde ook. Het vlak erboven komt tegenover het vlak eronder.',
   gen(r){ const n=r.shuffle([1,2,3,4,5,6]); const i=r.int(0,3), j=r.int(0,3); const x=r.pick(n); return {n,i,j,x} },
   vraag:v=>`Je vouwt deze bouwplaat tot een kubus. Welk getal komt tegenover ${v.x}?`,
   fig:v=>bouwplaat91(v),
