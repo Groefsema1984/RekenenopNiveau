@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '29d0361b21';
+const BOUW = 'd555825714';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -2355,7 +2355,7 @@ L({id:'M4.prijsm2',niv:8,dom:'M',sub:'oppervlak',naam:'Prijs per m²: vloer en s
 L({id:'M5.tijdzone',niv:9,dom:'M',sub:'tijd',naam:'Tijdzones en vliegtijd',
   uitleg:'Reken eerst de aankomsttijd uit in de tijd van vertrek (vertrek + vliegduur). Tel daarna het tijdsverschil erbij op of trek het eraf.',
   gen(r){ const [stad,dt,d1,d2]=r.pick([['New York',-6,30,36],['Curaçao',-5,38,44],['Dubai',3,24,30],['Bangkok',6,42,48],['Lissabon',-1,11,13],['Tokio',8,48,56]]); let v,d; do{ v=r.int(16,44)*15; d=r.int(d1,d2)*15 }   /* echte vliegtijd per stad, in kwartieren (ronde 1-1) */while(new Set([v+d+dt*60,v+d,v+d-dt*60,v+dt*60].map(tijdStr)).size<4); return {stad,dt,v,d} },
-  vraag:v=>`Je vliegt van Amsterdam naar ${v.stad}. Vertrek ${tijdStr(v.v)} (Nederlandse tijd), vliegtijd ${Math.floor(v.d/60)} uur${v.d%60?' en '+v.d%60+' minuten':''}. In ${v.stad} is het ${Math.abs(v.dt)} uur ${v.dt<0?'vroeger':'later'} dan in Nederland. Hoe laat is het in ${v.stad} als je landt? (24-uursklok; het kan al de volgende dag zijn)`,
+  vraag:v=>`Je vliegt van Amsterdam naar ${v.stad}. Vertrek ${tijdStr(v.v)} (Nederlandse tijd), vliegtijd ${Math.floor(v.d/60)} uur${v.d%60?' en '+v.d%60+' minuten':''}. In ${v.stad} is het ${Math.abs(v.dt)} uur ${v.dt<0?'vroeger':'later'} dan in Nederland (in de winter). Hoe laat is het in ${v.stad} als je landt? (24-uursklok; het kan al de volgende dag zijn)`,
   opties:v=>{ const nl_=v.v+v.d,juist=nl_+v.dt*60; return [[tijdStr(juist),true],[tijdStr(nl_),false,'Dat is de Nederlandse tijd. Reken nog om naar de lokale tijd.'],[tijdStr(nl_-v.dt*60),false,`In ${v.stad} is het ${v.dt<0?'vroeger':'later'}: je moet ${v.dt<0?'eraf halen':'erbij tellen'}.`],[tijdStr(v.v+v.dt*60),false,'Vergeet de vliegtijd niet.']] },
   stappen:v=>[st(`Landen in Nederlandse tijd: ${tijdStr(v.v)} + ${Math.floor(v.d/60)}:${String(v.d%60).padStart(2,'0')} = ${tijdStr(v.v+v.d)}`),st(`Tijdsverschil ${v.dt>0?'+':'−'}${Math.abs(v.dt)} uur: ${tijdStr(v.v+v.d)} ${v.dt>0?'+':'−'} ${Math.abs(v.dt)} uur = ${tijdStr(v.v+v.d+v.dt*60)}`,Math.floor((((v.v+v.d+v.dt*60)%1440+1440)%1440)/60))], // geen stap 'minuten na middernacht' meer (checkronde 17-12)
   anders:v=>`Doe het in twee stappen op een tijdlijn: eerst vliegen (Nederlandse klok), dan de klok verzetten.`
