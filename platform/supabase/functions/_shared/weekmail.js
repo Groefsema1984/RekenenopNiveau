@@ -13,7 +13,13 @@ const DAG_MS = 864e5;
 export const VOORBEELD_ADRES = 'info@op-niveau.nl';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const dagVan = t => new Date(t).toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam' });
+// datum in Nederlandse tijd, onthouden per uur: toLocaleDateString met een tijdzone is traag en het ouderplatform rekent
+// met tienduizenden events (Sanders gezin, 1-1-2027). Nederland wisselt alleen op hele uren van tijd, dus per uur klopt het.
+function perUur(fmt) {
+  const m = new Map();
+  return t => { const u = Math.floor(+new Date(t) / 36e5); let k = m.get(u); if (k === undefined) { if (m.size > 50000) m.clear(); k = fmt(new Date(u * 36e5)); m.set(u, k); } return k; };
+}
+const dagVan = perUur(d => d.toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam' }));
 const lijst = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' en ' + a.at(-1);
 
 // apps waar het kind toegang toe heeft (pakket + extra's)
@@ -28,7 +34,7 @@ export function appsVan(ab) {
 // mee waarvoor geen vraag-event bestaat (herhalen, uitleg lezen, oudere app-versies), dus ook met terugwerkende kracht.
 // Verkeer houdt in S.dag rondes bij: dat is geen tijd. Begrijpend Lezen houdt B.tijd bij sinds 23-12-2026.
 const TIJD_IN_STAAT = { rekenen: 'dag', taal: 'dag', engels: 'dag', geschiedenis: 'dag', natuur: 'dag', burgerschap: 'dag', digitaal: 'dag', topo: 'tijd', typen: 'tijd', lezen: 'tijd' };
-const sleutelVan = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });   // JJJJ-MM-DD
+const sleutelVan = perUur(d => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' }));   // JJJJ-MM-DD
 // n kalenderdagen terug vanaf vandaag (Nederlandse tijd), nieuwste eerst; rekent op datums, niet met 24 uur, i.v.m. zomer-/wintertijd
 function dagenTerug(nu, n) { const [y, m, d] = sleutelVan(nu).split('-').map(Number); return Array.from({ length: n }, (_, i) => new Date(Date.UTC(y, m - 1, d - i)).toISOString().slice(0, 10)); }
 const DAG_MAX = 4 * 3600;   // plafond: hooguit 4 uur oefentijd per vak per dag (een vergeten open scherm telt niet door)

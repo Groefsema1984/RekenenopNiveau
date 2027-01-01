@@ -620,6 +620,15 @@ gelijk((await app('taal', { actie: 'dossier', id: kA.id, code: 'gz_fout' })).htt
   gelijk(kr && [kr.slim.totaal, kr.slim.week, ra.slim.totaal, ra.slim.week, (kr.apps.find(a => a.app === 'taal') || {}).slim], [2, 1, 2, 1, undefined], 'resultaten: Slimme Start = dagen met een nieuw-blok; blokken per vak');
   gelijk((await ouder('tB', { actie: 'resultaten' })).kinderen.some(k => k.id === kA.id), false, 'resultaten: een andere ouder ziet dit kind niet');
   await q("delete from public.leer_events where eid like 'r-%' or eid in ('s1','s2','s3')"); }
+// Resultaten bij een gezin dat veel oefent (Sanders gezin, 1-1-2027: de kaart bleef leeg): 20.000 events in 30 dagen
+{ await q(`insert into public.leer_events(kind_id, app, eid, data, tijd) select $1, 'rekenen', 'bulk' || i,
+    jsonb_build_object('t', case when i % 7 = 0 then 'fout' else 'item' end, 'goed', i % 3 > 0, 'sec', 20, 'ld', 'G5.x', 'vt', repeat('x', 120), 'type', 'Zelf doen', 'domein', 'G', 'gegeven', 'Pinguin123'),
+    now() - (i % 30) * interval '1 day' - (i % 24) * interval '1 hour' from generate_series(1, 20000) i`, [kA.id]);
+  const t0 = performance.now(); r = await ouder('tA', { actie: 'resultaten' }); const ms = performance.now() - t0;
+  const ra = r.ok && r.kinderen.find(k => k.id === kA.id).apps.find(a => a.app === 'rekenen');
+  ok(ra && ra.fouten.n > 2000 && ra.opgaven30 > 15000 && !JSON.stringify(r).includes('Pinguin123'), 'resultaten met 20.000 events: klopt en zonder antwoorden');
+  console.log('  (resultaten met 20.000 events: ' + Math.round(ms) + ' ms)');
+  await q("delete from public.leer_events where eid like 'bulk%'"); }
 gelijk((await app('rekenen', { actie: 'dossier', id: kB.id, code: tok })).http, 401, 'dossier van ander kind: 401');
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: 'gz_fout', staat: staat1 }); gelijk(r.http, 401, 'verkeerd token: 401');
 r = await app('rekenen', { actie: 'sync2', id: kB.id, code: tok, staat: staat1 }); gelijk(r.http, 401, 'token van ander kind: 401');

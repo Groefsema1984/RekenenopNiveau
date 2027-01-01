@@ -450,12 +450,22 @@ async function weekoverzicht(deps, wie) {
 
 // Resultaten en ouderplan in het portaal (Sander 1-1-2027): per kind en vak het niveau (nu en bij de instaptoets), de stand per
 // domein uit het dossier van de app, Slimme Start, en een foutenanalyse over 30 dagen. Alleen gegevens die er al zijn.
+const RS_VELDEN = ['t', 'goed', 'sec', 'skip', 'type', 'domein', 'misc', 'fouttype', 'zeker', 'rekenmachine', 'soort', 'geslaagd', 'naar', 'niveau', 'van'];
 async function resultaten(deps, wie) {
   const q = deps.db.q, nu = deps.nu(), sinds = new Date(+nu - 31 * 864e5), week = new Date(+nu - 7 * 864e5);
   const kinderen = [];
   for (const k of await q('select id, bijnaam, groep from public.kinderen where ouder_id = $1 order by aangemaakt', [wie.id])) {
+    try { kinderen.push(await resultatenKind(q, nu, week, sinds, k)); }
+    catch (e) { console.error('resultaten kind', e && e.message); kinderen.push({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, fout: true, slim: { totaal: 0, week: 0 }, apps: [] }); }
+  }
+  return { kinderen, tot: +nu };
+}
+async function resultatenKind(q, nu, week, sinds, k) {
+  {
     const rijen = await q('select app, staat, vak from public.voortgang where kind_id = $1', [k.id]);
-    const ev = (await q("select app, data, tijd from public.leer_events where kind_id = $1 and tijd > $2 and data->>'t' <> 'slim' order by tijd", [k.id, sinds]))
+    // alleen de velden die het overzicht gebruikt (geen vraagteksten of antwoorden): scheelt veel bij een gezin dat veel oefent
+    const ev = (await q(`select app, tijd, jsonb_build_object(${RS_VELDEN.map(v => `'${v}', data->'${v}'`).join(', ')}) as data from public.leer_events
+      where kind_id = $1 and tijd > $2 and data->>'t' in ('item', 'oefen', 'antw', 'fout', 'toets', 'niveau') order by tijd`, [k.id, sinds]))
       .map(e => Object.assign({ app: e.app, _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data));
     // eerste instaptoets per vak (ook ouder dan 30 dagen): daar begon het kind
     const instap = Object.fromEntries((await q("select distinct on (app) app, data->>'niveau' as niveau from public.leer_events where kind_id = $1 and data->>'t' = 'toets' and data->>'soort' = 'Instaptoets' order by app, tijd", [k.id]))
@@ -469,7 +479,7 @@ async function resultaten(deps, wie) {
     }
     const staten = Object.fromEntries(rijen.map(r => [r.app, r.staat])), vakken = Object.fromEntries(rijen.map(r => [r.app, r.vak]));
     const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
-    kinderen.push({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, slim: { totaal: startDagen.size, week: startWeek.size },
+    return { id: k.id, bijnaam: k.bijnaam, groep: k.groep, slim: { totaal: startDagen.size, week: startWeek.size },
       apps: apps.map(app => {
         const eigen = ev.filter(e => e.app === app), st = staten[app];
         const v = vakken[app] && typeof vakken[app] === 'object' ? vakken[app] : null;
@@ -477,9 +487,8 @@ async function resultaten(deps, wie) {
           niveau: st && Number(st.niv) >= 1 && Number(st.niv) <= 12 ? Number(st.niv) : null, start: instap[app] ?? null,
           dossier: v ? { p: v.p ?? null, d: Array.isArray(v.d) ? v.d : null, h: v.h ?? null } : null,
           slim: slimVak[app] || { totaal: 0, week: 0 } };
-      }) });
+      }) };
   }
-  return { kinderen, tot: +nu };
 }
 
 // Gratis maand met een maandcode (wens 27, 29-12): in de laatste MAAND_VERDER_DAGEN dagen mag de ouder al een abonnement kiezen.
