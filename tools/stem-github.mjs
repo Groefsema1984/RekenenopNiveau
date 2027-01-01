@@ -102,17 +102,25 @@ async function main() {
   if (OPRUIM) {
     if (zinnen.length < 50000) { console.log(`Zinnenlijst te kort (${zinnen.length}): een vak is mislukt, dus ik ruim niets op.`); process.exit(1); }
     fs.mkdirSync(path.join(OPRUIM, 'opnames'), { recursive: true });
-    let gehaald = 0;
-    for (const f of v.weg) {
-      const r = await fetch(`${URLB}/storage/v1/object/public/stem/${f.taal}/${f.sleutel}.mp3`);
-      if (!r.ok) continue;
+    // 8 tegelijk, met een tijdslimiet per opname en 3 pogingen (1-1-2027: één voor één en zonder limiet liep de run na 3 uur af).
+    // Alleen wat echt in de reservekopie zit, gaat weg: een opname die niet op te halen is, blijft staan.
+    const gehaaldL = []; let volgende = 0, mis = 0;
+    const haal = async f => { for (let p = 0; p < 3; p++) { try {
+      const r = await fetch(`${URLB}/storage/v1/object/public/stem/${f.taal}/${f.sleutel}.mp3`, { signal: AbortSignal.timeout(30000) });
+      if (r.status === 404) return false; if (!r.ok) throw new Error('http ' + r.status);
+      const b = Buffer.from(await r.arrayBuffer()); if (!b.length) throw new Error('leeg');
       fs.mkdirSync(path.join(OPRUIM, 'opnames', f.taal), { recursive: true });
-      fs.writeFileSync(path.join(OPRUIM, 'opnames', f.taal, f.sleutel + '.mp3'), Buffer.from(await r.arrayBuffer())); gehaald++;
-    }
-    const sleutelsWeg = v.weg.map(f => f.sleutel).filter(k => /^[0-9a-f]{32}$/.test(k));
-    fs.writeFileSync(path.join(OPRUIM, 'weg.json'), JSON.stringify(v.weg.map(f => f.taal + '/' + f.sleutel + '.mp3')));
+      fs.writeFileSync(path.join(OPRUIM, 'opnames', f.taal, f.sleutel + '.mp3'), b); return true;
+    } catch (e) { await new Promise(z => setTimeout(z, 1000 * (p + 1))) } } return false; };
+    await Promise.all(Array.from({ length: 8 }, async () => { while (volgende < v.weg.length) { const f = v.weg[volgende++];
+      if (await haal(f)) gehaaldL.push(f); else mis++;
+      const k = gehaaldL.length + mis; if (k % 1000 === 0) console.log(`reservekopie: ${k} van ${v.weg.length} (${mis} niet op te halen)`); } }));
+    const gehaald = gehaaldL.length;
+    if (mis > v.weg.length * 0.01) { console.log(`${mis} van ${v.weg.length} opnames niet op te halen (meer dan 1%): mogelijk een storing bij de opslag, dus ik ruim niets op.`); process.exit(1); }
+    const sleutelsWeg = gehaaldL.map(f => f.sleutel).filter(k => /^[0-9a-f]{32}$/.test(k));
+    fs.writeFileSync(path.join(OPRUIM, 'weg.json'), JSON.stringify(gehaaldL.map(f => f.taal + '/' + f.sleutel + '.mp3')));
     fs.writeFileSync(path.join(OPRUIM, 'weg.sql'), sleutelsWeg.length ? `delete from prive.stem where gh = false and sleutel in (${sleutelsWeg.map(k => "'" + k + "'").join(',')});\n` : 'select 1;\n');
-    samenvatting(`- Klaar om op te ruimen: ${v.weg.length} opnames (${mb(weg.b)}), ${gehaald} opgehaald voor de versleutelde reservekopie`);
+    samenvatting(`- Klaar om op te ruimen: ${v.weg.length} opnames (${mb(weg.b)}), ${gehaald} opgehaald voor de versleutelde reservekopie (alleen die gaan weg; ${mis} blijven staan)`);
   }
   const totaal = bestanden.reduce((n, f) => n + f.grootte, 0);
   samenvatting(`## Voorleesopnames tellen (er is niets veranderd)\n`);

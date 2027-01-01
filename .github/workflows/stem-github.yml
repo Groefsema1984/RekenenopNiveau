@@ -89,6 +89,7 @@ jobs:
           [ "${{ github.event.inputs.bevestig }}" = "OPRUIMEN" ] || { echo "Typ OPRUIMEN bij bevestig om echt op te ruimen."; exit 1; }
           S="${{ github.event.inputs.sparen }}"; if ! [[ "$S" =~ ^[0-9]+$ ]] || [ "$S" -lt 14 ]; then echo "sparen moet een heel getal van minstens 14 zijn"; exit 1; fi
           O="$RUNNER_TEMP/op"; node tools/stem-github.mjs --zinnen zinnen.json --sparen "$S" --opruim "$O"
+          echo "- In de versleutelde kopie: $(find "$O/opnames" -type f | wc -l) bestanden" >> "$GITHUB_STEP_SUMMARY"
           tar -czf "$RUNNER_TEMP/opnames.tgz" -C "$O" opnames weg.json
           openssl rand -out "$RUNNER_TEMP/sleutel.bin" 32
           openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/opnames.tgz" -out "$RUNNER_TEMP/stem-opgeruimd-${{ github.run_id }}.enc" -pass "file:$RUNNER_TEMP/sleutel.bin"
