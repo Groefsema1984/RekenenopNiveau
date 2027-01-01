@@ -12,6 +12,6 @@ F4=[
  'Wat is een uitkering?|Geld voor wie niet kan werken|Geld dat je aan de overheid betaalt|Extra loon van je baas|S4|Kan iemand niet werken, bijvoorbeeld door ziekte? Dan kan die een uitkering krijgen. Dat is geld om van te leven.',
  'Waarom kan iedereen naar de dokter?|Iedereen moet een zorgverzekering hebben|De dokter werkt voor iedereen gratis|Alleen kinderen gaan naar de dokter|S6|Iedereen in Nederland moet een zorgverzekering hebben. Zo kan iedereen naar de dokter.']),
 ('kf-bs4-nodig-of-leuk','bs4-geld-kiezen','burgerschap',4,'Kijk: kiezen met je geld',2,7,[
- 'Waarom kun je niet alles kopen?|Je geld is een keer op|Winkels hebben niet alles|Je mag maar één ding|S2|Geld is op een keer op. Daarom kun je niet alles kopen.',
+ 'Waarom kun je niet alles kopen?|Je geld is een keer op|Winkels hebben niet alles|Je mag maar één ding|S2|Je geld is een keer op. Daarom kun je niet alles kopen.',
  'Je wilt iets duurs. Wat kun je doen?|Sparen, elke week wat geld|Het meteen kopen|Het aan de winkel vragen|S7|Wil je iets duurs? Dan kun je sparen. Je legt elke week wat geld opzij.']),
 ]

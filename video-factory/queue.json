@@ -4,27 +4,27 @@
   "bs3-luisteren": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "bs4-mijn-groepen": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "bs5-normen-waarden": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "bs5-wie-wil-wat": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "bs6-klopt-dit-bericht": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "t4-d-of-t": {
    "status": "approved",
@@ -82,9 +82,9 @@
    "bijgewerkt": "2027-01-01T05:55"
   },
   "bs4-geld-kiezen": {
-   "status": "approved",
-   "bijgewerkt": "2027-01-01T05:55",
-   "notitie": "groen door 16"
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T17:07",
+   "notitie": "taalfix na keuring 16 (Je geld is een keer op)"
   },
   "bs6-online-prive": {
    "status": "approved",

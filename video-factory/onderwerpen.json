@@ -1196,6 +1196,150 @@
     "bestuur.2"
    ],
    "kern": "de gemeente zorgt voor speeltuinen, straten en het ophalen van afval"
+  },
+  {
+   "slug": "t6-g-of-ch",
+   "vak": "taal",
+   "groep": 6,
+   "titel": "G of ch?",
+   "leerdoelen": [
+    "S4.g-ch"
+   ],
+   "kern": "g of ch in een woord, en woorden op -cht zoals lucht en nacht"
+  },
+  {
+   "slug": "t7-meervoud-s-en",
+   "vak": "taal",
+   "groep": 7,
+   "titel": "Meervoud: -s, -'s of -en",
+   "leerdoelen": [
+    "S5.meervoud"
+   ],
+   "kern": "wanneer -en, -s of -'s: boeken, tafels, auto's"
+  },
+  {
+   "slug": "t6-vergelijken",
+   "vak": "taal",
+   "groep": 6,
+   "titel": "Groot, groter, grootst",
+   "leerdoelen": [
+    "Z4.vergelijken"
+   ],
+   "kern": "trappen van vergelijking: -er en -st, en meer en meest"
+  },
+  {
+   "slug": "t7-gevoelswoorden",
+   "vak": "taal",
+   "groep": 7,
+   "titel": "Woorden voor gevoel",
+   "leerdoelen": [
+    "W5.gevoel"
+   ],
+   "kern": "precieze woorden voor gevoel en karakter: blij, opgelucht, zenuwachtig"
+  },
+  {
+   "slug": "t7-verhaalopbouw",
+   "vak": "taal",
+   "groep": 7,
+   "titel": "Hoe is een verhaal opgebouwd?",
+   "leerdoelen": [
+    "L5.fictie"
+   ],
+   "kern": "begin, probleem en oplossing in een verhaal herkennen"
+  },
+  {
+   "slug": "t5-nu-vroeger-later",
+   "vak": "taal",
+   "groep": 5,
+   "titel": "Nu, vroeger of later?",
+   "leerdoelen": [
+    "Z3.tijd"
+   ],
+   "kern": "aan het werkwoord en woorden als gisteren en morgen zien wanneer iets gebeurt"
+  },
+  {
+   "slug": "e6-can",
+   "vak": "engels",
+   "groep": 6,
+   "titel": "Can en can't",
+   "leerdoelen": [
+    "G4.can"
+   ],
+   "kern": "I can swim, I can't fly: kunnen en niet kunnen"
+  },
+  {
+   "slug": "e7-continuous",
+   "vak": "engels",
+   "groep": 7,
+   "titel": "Wat gebeurt er nu?",
+   "leerdoelen": [
+    "G5.continuous"
+   ],
+   "kern": "present continuous: I am reading, she is playing"
+  },
+  {
+   "slug": "e8-vergelijken",
+   "vak": "engels",
+   "groep": 8,
+   "titel": "Bigger en the biggest",
+   "leerdoelen": [
+    "G6.vergelijken"
+   ],
+   "kern": "vergelijken met -er en -est, en more en most bij lange woorden"
+  },
+  {
+   "slug": "e6-engelstalige-landen",
+   "vak": "engels",
+   "groep": 6,
+   "titel": "Waar spreken ze Engels?",
+   "leerdoelen": [
+    "M4.cultuur"
+   ],
+   "kern": "Engeland, Schotland, Ierland, Amerika en Australië: Engels in veel landen"
+  },
+  {
+   "slug": "n6-licht-en-geluid",
+   "vak": "natuur",
+   "groep": 6,
+   "titel": "Licht en geluid",
+   "leerdoelen": [
+    "K4.licht",
+    "K4.licht.in"
+   ],
+   "kern": "licht gaat recht en kaatst terug; geluid is trilling en gaat door lucht"
+  },
+  {
+   "slug": "n5-magneten",
+   "vak": "natuur",
+   "groep": 5,
+   "titel": "Magneten",
+   "leerdoelen": [
+    "K3.kracht",
+    "K3.kracht.in"
+   ],
+   "kern": "een magneet trekt ijzer aan; noordpool en zuidpool trekken aan of stoten af"
+  },
+  {
+   "slug": "n7-planten-groeien",
+   "vak": "natuur",
+   "groep": 7,
+   "titel": "Hoe groeit een plant?",
+   "leerdoelen": [
+    "D5.plant",
+    "D5.plant.in"
+   ],
+   "kern": "zaad, kiemen, wortels, bladeren; een plant heeft licht, water en lucht nodig"
+  },
+  {
+   "slug": "n8-gezond-leven",
+   "vak": "natuur",
+   "groep": 8,
+   "titel": "Gezond leven",
+   "leerdoelen": [
+    "M6.gezond",
+    "M6.gezond.in"
+   ],
+   "kern": "gezond eten, bewegen, slapen; wat doet ongezond gedrag met je lichaam"
   }
  ]
 }

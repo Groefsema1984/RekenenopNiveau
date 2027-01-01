@@ -5,7 +5,7 @@ const TEKSTEN_LES = [
   "Hoi! Vandaag leer je kiezen wat je koopt.",
   "Kiezen wat je koopt",
   "Je kunt niet alles kopen.",
-  "Geld is op een keer op. Daarom kun je niet alles kopen.",
+  "Je geld is een keer op. Daarom kun je niet alles kopen.",
   "Geld is op",
   "Niet alles kan.",
   "Dus moet je kiezen. Wat wil je het liefst?",

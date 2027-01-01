@@ -28,7 +28,7 @@ les('v8-wie-bepaalt','verkeer',8,'Wie bepaalt wat je doet?','Je leert wat voorga
 ])
 les('bs4-geld-kiezen','burgerschap',4,'Kiezen wat je koopt','Je leert dat je moet kiezen wat je koopt.',[
  T('Hoi! Vandaag leer je kiezen wat je koopt.','Kiezen wat je koopt','Je kunt niet alles kopen.'),
- U('Geld is op een keer op. Daarom kun je niet alles kopen.','Geld is op','Niet alles kan.'),
+ U('Je geld is een keer op. Daarom kun je niet alles kopen.','Geld is op','Niet alles kan.'),
  U('Dus moet je kiezen. Wat wil je het liefst?','Kiezen','Wat wil je het liefst?'),
  U('Sommige dingen heb je echt nodig. Zoals eten en een jas.','Nodig','Eten en een jas.'),
  U('Andere dingen wil je graag. Zoals een snoepje of een spel.','Graag willen','Leuk, maar niet nodig.'),
