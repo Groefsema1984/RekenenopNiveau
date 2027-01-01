@@ -116,6 +116,7 @@ async function main() {
       if (await haal(f)) gehaaldL.push(f); else mis++;
       const k = gehaaldL.length + mis; if (k % 1000 === 0) console.log(`reservekopie: ${k} van ${v.weg.length} (${mis} niet op te halen)`); } }));
     const gehaald = gehaaldL.length;
+    if (mis > v.weg.length * 0.01) { console.log(`${mis} van ${v.weg.length} opnames niet op te halen (meer dan 1%): mogelijk een storing bij de opslag, dus ik ruim niets op.`); process.exit(1); }
     const sleutelsWeg = gehaaldL.map(f => f.sleutel).filter(k => /^[0-9a-f]{32}$/.test(k));
     fs.writeFileSync(path.join(OPRUIM, 'weg.json'), JSON.stringify(gehaaldL.map(f => f.taal + '/' + f.sleutel + '.mp3')));
     fs.writeFileSync(path.join(OPRUIM, 'weg.sql'), sleutelsWeg.length ? `delete from prive.stem where gh = false and sleutel in (${sleutelsWeg.map(k => "'" + k + "'").join(',')});\n` : 'select 1;\n');
