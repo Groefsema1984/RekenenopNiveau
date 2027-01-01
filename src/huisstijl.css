@@ -19,6 +19,7 @@ html,body{font-family:var(--tekst)}
 .topnav .logo .vak{color:var(--bannertekst);border-left-color:rgba(255,255,255,.25)}
 .topnav .logo .lw b{color:#fff}
 .topnav .logo .lw b i{color:var(--vakbanner)}
+body.schoolthema .topnav .logo .lw b i{color:var(--knop)}
 .topnav .logo .lw small{color:var(--bannertekst)}
 .topnav .rij2{border-top:1px solid rgba(255,255,255,.12)}
 .menu button{color:#DCE3F5;font-family:var(--kop);font-weight:700;font-size:15px}
