@@ -34,6 +34,13 @@ await page.route(SB + '/**', async r => {
     if (d.actie === 'account_maken') { st.zonderInlog = !r.request().headers().authorization; return json(Object.assign({ ok: true }, CODES)); }
     if (d.actie === 'nieuwe_codes') return json(Object.assign({ ok: true }, CODES));
     if (d.actie === 'weekoverzicht') return json({ ok: true, kinderen: st.kinderen.map(k => ({ id: k.id, bijnaam: k.bijnaam, apps: [{ app: 'rekenen', cijfers: { opgaven: 40, goed: 30, pGoed: 75, perDag: [0, 10, 0, 5, 0, 10, 0], minuten: 25, dagen: 3, niveau: 6, gehaald: [] } }] })) });
+    if (d.actie === 'resultaten') return json({ ok: true, tot: Date.now(), kinderen: st.kinderen.map(k => ({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, slim: { totaal: 12, week: 4 }, apps: [
+      { app: 'rekenen', week: { opgaven: 40, goed: 30, pGoed: 75, perDag: [0, 10, 0, 5, 0, 10, 0], minuten: 25, minutenMaand: 90, dagen: 3, niveau: 6, gehaald: [] }, niveau: 6, start: 5, gehaald: [6], groei: { van: 60, naar: 78 },
+        dossier: { p: 40, d: [85, 62, 41, 0], h: 6 }, slim: { totaal: 8, week: 3 }, opgaven30: 160, pGoed30: 70, instapWacht: 0, instapVrij: false,
+        fouten: { n: 24, type: [['Zelf doen', 12], ['Kies het goede antwoord', 8], ['Tik op de getallenlijn', 4]], domein: [['G', 6], ['M', 14], ['V', 4]], denk: [['Tellers en noemers optellen', 5]], zeker: 9, twijfel: 15, rm: 2 } },
+      { app: 'taal', week: { opgaven: 0, goed: 0, pGoed: null, perDag: [0, 0, 0, 0, 0, 0, 0], minuten: 0, dagen: 0, niveau: 4, gehaald: [] }, niveau: 4, start: null, gehaald: [], groei: null,
+        dossier: { p: 37, d: [40, 30, 40, 38], h: 2 }, slim: { totaal: 0, week: 0 }, opgaven30: 30, pGoed30: 65, instapWacht: 0, instapVrij: true, fouten: { n: 3, type: [], domein: [], denk: [], zeker: 1, twijfel: 2, rm: null } },
+      { app: 'economie', week: { opgaven: 5, goed: 5, pGoed: 100, perDag: [0, 0, 0, 0, 0, 0, 5], minuten: 5, dagen: 1, gehaald: [] }, niveau: 2, start: null, gehaald: [], groei: null, dossier: null, slim: { totaal: 0, week: 0 }, opgaven30: 5, pGoed30: null, fouten: { n: 0, type: [], domein: [], denk: [], zeker: 0, twijfel: 0, rm: null } }] })) });
     if (d.actie === 'status') return json(status());
     if (d.actie === 'export') return json({ ok: true, export: { gemaakt: new Date().toISOString(), account: { aangemaakt: '2026-12-04', voorwaarden_akkoord: '2026-12-04', proef_gebruikt: true, mollie_klant: 'cst_test' }, abonnement: st.abonnement, betalingen: [{ bedrag: '0.01', status: 'paid', aangemaakt: '2026-12-04', betaald_op: '2026-12-04' }], kinderen: st.kinderen.map(k => ({ ...k, voortgang: [{ app: 'rekenen', bijgewerkt: '2026-12-04' }], apparaten: [], aantal_antwoorden: 12 })) } });
     if (d.actie === 'kopen') { st.koop = d; return json({ ok: true, betaalUrl: 'https://www.mollie.com/checkout/koop' }); }
@@ -194,9 +201,20 @@ try {
   await page.click('summary:has-text("bekijk welke gegevens")'); await page.click('#export'); await page.waitForSelector('#gegevensOverzicht');
   ok((await page.textContent('#gegevensOverzicht')).includes('Mila') && (await page.textContent('#gegevensOverzicht')).includes('niet bewaard') && await page.isVisible('#gegevensPrint'), 'gegevens: leesbaar overzicht met pdf-knop');
   await page.waitForSelector('#abonnement .status.ok');
-  await page.waitForSelector('#weekoverzicht h3');
-  ok((await page.textContent('#weekoverzicht')).includes('Mila') && (await page.textContent('#weekoverzicht')).includes('25 min, 40 opgaven, 75% goed') && (await page.textContent('#weekoverzicht')).includes('Zo oefende Mila de afgelopen 7 dagen') && (await page.textContent('#weekoverzicht')).includes('in de laatste 30 dagen'), 'weekoverzicht in het portaal');
-  ok((await page.$$('#weekoverzicht .weekgrafiek')).length >= 1 && (await page.$$('.weekgrafiek rect')).length >= 7, 'weekoverzicht: staafjes per dag');
+  await page.waitForSelector('#resultaten .rs-plan');
+  { const t = await page.textContent('#resultaten');
+    ok(t.includes('Mila in het kort') && t.includes('25 min') && t.includes('75% goed') && t.includes('4 keer') && t.includes('(12 in totaal)'), 'resultaten: in het kort met minuten, opgaven, % goed en Slimme Start');
+    ok(t.includes('Ouderplan voor deze week') && t.includes('Meten en meetkunde bij Rekenen samen oefenen') && t.includes('Tellers en noemers optellen') && t.includes('Meer dagen, korter') && t.includes('Een compliment voor Rekenen'), 'resultaten: ouderplan met zwakste onderdeel, denkfout, ritme en compliment');
+    ok(t.includes('niveautoets gehaald, door naar niveau 6') && t.includes('van 60% naar 78% goed') && t.includes('Getallen zit stevig'), 'resultaten: vooruitgang (toets, % goed, stevige onderdelen)');
+    ok(t.includes('Meten en meetkunde:') && t.includes('de afgelopen 7 dagen niet geoefend') && t.includes('6 opgaven staan in de herhaling'), 'resultaten: nog winst');
+    ok(t.includes('Rekenen, Meten en meetkunde:') && (t.match(/Taal, /g) || []).length === 2, 'resultaten: per vak hooguit twee onderdelen bij nog winst');
+    ok(t.includes('Diepere analyse van de fouten') && t.includes('Zelf doen') && t.includes('12 (50%)') && t.includes('Fout, maar Mila was zeker') && t.includes('Bij 2 van de 24 fouten was de rekenmachine gebruikt'), 'resultaten: foutenanalyse per soort vraag, zeker/twijfel en rekenmachine');
+    ok(t.includes('3 fouten in de laatste 30 dagen: te weinig voor een analyse'), 'resultaten: geen analyse bij te weinig fouten');
+    ok(t.includes('Begonnen op') && t.includes('niveau 5, bij de instaptoets') && t.includes('3 deze week, 8 in totaal'), 'resultaten: per vak startniveau en Slimme Start');
+    ok((await page.$$('#resultaten .weekgrafiek rect')).length >= 3 && (await page.$$('#resultaten svg.rs-balk')).length >= 8, 'resultaten: staafjes per dag en balkjes per onderdeel');
+    ok(!(await page.$('#resultaten [style]')), 'resultaten: geen style-attributen (CSP)');
+    ok(!(await page.$('#weekoverzicht')), 'het oude weekoverzicht is opgegaan in resultaten'); }
+  await foto('resultaten', '#resultatenKaart');
   ok(!(await page.$('#weekmail')), 'geen weekmail meer');
   ok((await page.textContent('#abonnement')).includes('Rekenen + Taal · €63 per jaar voor 2 kinderen'), 'proef, pakket en gezinsprijs getoond');
   ok((await page.textContent('#kinderen')).includes('niveau 6 · 120 opgaven · 30 min.'), 'voortgang samengevat');

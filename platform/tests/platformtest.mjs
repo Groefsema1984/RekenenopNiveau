@@ -598,6 +598,28 @@ gelijk((await q("select vak->>'n' n from public.voortgang where kind_id = $1 and
 r = await app('rekenen', { actie: 'dossier', id: kA.id, code: tok });
 ok(r.ok && r.vakken.rekenen && r.vakken.rekenen.n === 5 && r.vakken.rekenen.p === 42 && r.vakken.rekenen.t > 0 && !JSON.stringify(r).includes('Mila'), 'dossier: alle vakken van het kind, zonder naam');
 gelijk((await app('taal', { actie: 'dossier', id: kA.id, code: 'gz_fout' })).http, 401, 'dossier met verkeerd token: 401');
+// Resultaten en ouderplan (Sander 1-1-2027): niveau bij de instaptoets, foutenanalyse, beter of slechter, Slimme Start
+{ const d = n => new Date(Date.now() - n * 864e5).toISOString(), zet = (eid, data, dagen) => q('insert into public.leer_events(kind_id, app, eid, data, tijd) values ($1, $2, $3, $4, $5)', [kA.id, 'rekenen', eid, JSON.stringify(data), d(dagen)]);
+  await zet('r-in', { t: 'toets', soort: 'Instaptoets', niveau: 4, geslaagd: true }, 60);
+  await zet('r-ts', { t: 'toets', soort: 'Niveautoets', naar: 5, geslaagd: true }, 3);
+  for (let i = 0; i < 20; i++) await zet('r-a' + i, { t: 'item', ld: 'x', goed: i < 10, sec: 20 }, 20);
+  for (let i = 0; i < 20; i++) await zet('r-b' + i, { t: 'item', ld: 'x', goed: i < 18, sec: 20 }, 2);
+  await zet('r-f1', { t: 'fout', domein: 'G', type: 'Zelf doen', misc: 'Tellers en noemers optellen', zeker: true, rekenmachine: true, gegeven: 'Pinguin123' }, 5);
+  await zet('r-f2', { t: 'fout', domein: 'G', type: 'Zelf doen', misc: 'Overige denkfout', zeker: false, gegeven: '7' }, 4);
+  await zet('r-f3', { t: 'fout', domein: 'x<', type: '<b>Koppel</b>', fouttype: 'Misconceptie: Langste getal is grootst', zeker: false }, 40);
+  await q("insert into public.leer_events(kind_id, app, eid, data, tijd) values ($1,'rekenen','s1',$2,$3),($1,'rekenen','s2',$4,$3),($1,'rekenen','s3',$2,$5)",
+    [kA.id, JSON.stringify({ t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 10 }), d(1), JSON.stringify({ t: 'slim', vak: 'taal', deel: 'herhaal', min: 10 }), d(12)]);
+  r = await ouder('tA', { actie: 'resultaten' });
+  const kr = r.ok && r.kinderen.find(k => k.id === kA.id), ra = kr && kr.apps.find(a => a.app === 'rekenen');
+  ok(ra && ra.start === 4 && ra.dossier && ra.dossier.p === 42 && Array.isArray(ra.dossier.d), 'resultaten: niveau bij de instaptoets (ook ouder dan 30 dagen) en de stand uit het dossier');
+  gelijk(ra && ra.groei, { van: 50, naar: 90 }, 'resultaten: % goed eerste 15 dagen tegenover de laatste 15');
+  gelijk(ra && ra.gehaald, [5], 'resultaten: gehaalde niveautoets, zonder de instaptoets');
+  gelijk(ra && [ra.fouten.n, ra.fouten.zeker, ra.fouten.twijfel, ra.fouten.rm], [2, 1, 1, 1], 'resultaten: alleen fouten van de laatste 30 dagen, zeker/twijfel/rekenmachine');
+  gelijk(ra && [ra.fouten.type, ra.fouten.domein, ra.fouten.denk], [[['Zelf doen', 2]], [['G', 2]], [['Tellers en noemers optellen', 1]]], 'resultaten: fouten per soort vraag en domein; "Overige denkfout" telt niet als denkfout');
+  ok(!JSON.stringify(r).includes('Pinguin123') && !JSON.stringify(r).includes('"ld"'), 'resultaten: geen getypte antwoorden of leerdoel-codes naar het portaal');
+  gelijk(kr && [kr.slim.totaal, kr.slim.week, ra.slim.totaal, ra.slim.week, (kr.apps.find(a => a.app === 'taal') || {}).slim], [2, 1, 2, 1, undefined], 'resultaten: Slimme Start = dagen met een nieuw-blok; blokken per vak');
+  gelijk((await ouder('tB', { actie: 'resultaten' })).kinderen.some(k => k.id === kA.id), false, 'resultaten: een andere ouder ziet dit kind niet');
+  await q("delete from public.leer_events where eid like 'r-%' or eid in ('s1','s2','s3')"); }
 gelijk((await app('rekenen', { actie: 'dossier', id: kB.id, code: tok })).http, 401, 'dossier van ander kind: 401');
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: 'gz_fout', staat: staat1 }); gelijk(r.http, 401, 'verkeerd token: 401');
 r = await app('rekenen', { actie: 'sync2', id: kB.id, code: tok, staat: staat1 }); gelijk(r.http, 401, 'token van ander kind: 401');
