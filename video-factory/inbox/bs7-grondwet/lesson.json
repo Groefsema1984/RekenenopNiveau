@@ -51,7 +51,7 @@
   {
    "id": 5,
    "layout": "stappen",
-   "stem": "Het maakt niet uit wat je gelooft. Het maakt ook niet uit waar je vandaan komt. Of dat je een jongen of meisje bent.",
+   "stem": "Het maakt niet uit wat je gelooft. Het maakt ook niet uit waar je vandaan komt. Of je een jongen of een meisje bent.",
    "kop": "Geen onderscheid",
    "punten": [
     "Geloof of levensovertuiging",
@@ -63,7 +63,7 @@
   {
    "id": 6,
    "layout": "uitleg",
-   "stem": "Iemand buitensluiten of oneerlijk behandelen om zulke kenmerken heet discriminatie. Dat verbiedt de wet dus streng.",
+   "stem": "Iemand buitensluiten of oneerlijk behandelen om zulke kenmerken heet discriminatie. Dat verbiedt de wet.",
    "kop": "Verbod op discriminatie",
    "tekst": "Discriminatie wegens godsdienst, herkomst of geslacht is verboden.",
    "sfeer": "licht"
@@ -71,7 +71,7 @@
   {
    "id": 7,
    "layout": "vergelijk",
-   "stem": "Sommige mensen denken dat artikel één alleen voor volwassenen geldt. Dat is een fout. Het geldt voor iedereen, ook voor kinderen.",
+   "stem": "Sommige mensen denken dat artikel één alleen voor volwassenen geldt. Dat klopt niet. Het geldt voor iedereen, ook voor kinderen.",
    "links": {
     "kop": "Alleen volwassenen",
     "tekst": "Denken dat grondrechten niet gelden voor kinderen",
@@ -100,7 +100,7 @@
   {
    "id": 9,
    "layout": "samenvatting",
-   "stem": "Onthoud deze punten goed. Zo weet je precies wat artikel één betekent.",
+   "stem": "Onthoud deze punten goed. De Grondwet is de belangrijkste wet. Iedereen wordt gelijk behandeld. Artikel één geldt voor iedereen, ook kinderen.",
    "kop": "Dit heb je geleerd",
    "punten": [
     "De Grondwet is de belangrijkste wet",

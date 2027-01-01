@@ -109,7 +109,7 @@
   {
    "id": 7,
    "layout": "uitleg",
-   "stem": "Kijk bovenaan de keten. De schepen kochten specerijen zoals peper. Die brachten ze naar Europa. Onderaan zie je de verkoop met winst.",
+   "stem": "Kijk bovenaan de keten. De schepen kochten specerijen zoals peper en nootmuskaat. Die brachten ze naar Europa. Onderaan zie je de verkoop met winst.",
    "kop": "Handel in specerijen",
    "tekst": "Handel bracht grote winsten naar Nederland.",
    "component": {
@@ -134,15 +134,15 @@
   {
    "id": 9,
    "layout": "quiz",
-   "stem": "Nu jij! Welk product haalden VOC-schepen vooral uit Azië? Denk even na.",
-   "vraag": "Welk product haalden VOC-schepen vooral uit Azië?",
+   "stem": "Nu jij! Wat haalden VOC-schepen vooral uit Azië? Denk even na.",
+   "vraag": "Wat haalden VOC-schepen vooral uit Azië?",
    "opties": [
-    "Aardappels",
-    "Nootmuskaat",
-    "Graan"
+    "Graan voor brood",
+    "Dure kruiden voor het eten",
+    "Hout voor schepen"
    ],
-   "antwoord": "Nootmuskaat",
-   "antwoord_stem": "Nootmuskaat! Dat was een hele dure specerij uit Azië.",
+   "antwoord": "Dure kruiden voor het eten",
+   "antwoord_stem": "Dure kruiden! Zoals peper en nootmuskaat. Die heten specerijen.",
    "sfeer": "licht"
   },
   {

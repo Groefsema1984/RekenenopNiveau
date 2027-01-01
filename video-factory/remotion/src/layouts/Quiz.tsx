@@ -50,7 +50,7 @@ export const Quiz: React.FC<LayoutProps> = ({ s, les }) => {
             strokeDasharray={omtrek} strokeDashoffset={omtrek * (1 - rest)} transform="rotate(-90 90 90)" />
           <text x="90" y="106" textAnchor="middle" fontFamily="Montserrat" fontWeight="800" fontSize="52" fill={kleur.ink}>{sec}</text>
         </svg>
-        <div style={{ fontFamily: font.tekst, fontSize: 24, color: kleur.zacht, marginTop: 6 }}>Meer tijd? Zet op pauze.</div>
+        <div style={{ fontFamily: font.tekst, fontSize: 30, lineHeight: 1.25, color: kleur.zacht, marginTop: 8, whiteSpace: 'nowrap', marginLeft: -40, marginRight: -40 }}>Meer tijd?<br />Zet op pauze.</div>
       </div>
       {opties.length ? (
         <div style={{ position: 'absolute', left: VLAK.x, top: VLAK.y + 350, width: optB, display: 'grid',

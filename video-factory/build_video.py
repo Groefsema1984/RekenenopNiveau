@@ -75,6 +75,32 @@ def zinnen(tekst: str) -> list[tuple[str, str]]:
     return [(t, z) for t, z in delen if re.search(r'\w', z)]
 
 
+def zinnen_toon(tekst: str) -> list[tuple[str, str, str]]:
+    """Zoals zinnen(), met per zin ook de ondertiteltekst. Leestekens direct na {en:...} (de komma of punt
+    die niet apart wordt voorgelezen) komen in de ondertitel achter het Engelse stuk (kwaliteitscontrole 1-1)."""
+    uit: list[list[str]] = []
+    vorige_en = False
+    for m in re.finditer(r'\{en:(.*?)\}|([^{}]+)', tekst):
+        if m.group(1):
+            for t, z in zinnen('{en:' + m.group(1) + '}'):
+                uit.append([t, z, z])
+            vorige_en = bool(uit) and uit[-1][0] == 'en'
+            continue
+        rest = m.group(2) or ''
+        lt = re.match(r'\s*([,.;:!?…]+)', rest) if vorige_en and uit else None
+        if lt:
+            uit[-1][2] += lt.group(1)
+        vorige_en = False
+        for j, (t, z) in enumerate(zinnen(rest)):  # de stem leest precies wat zinnen() geeft (zelfde opnames)
+            toon = re.sub(r'^[,.;:!?…]+\s*', '', z) if (lt and j == 0) else z
+            uit.append([t, z, toon])
+    # een Engels stuk zonder leesteken aan het eind van een zin krijgt in de ondertitel een punt
+    for i, x in enumerate(uit):
+        if x[0] == 'en' and not re.search(r'[,.;:!?…]$', x[2]) and (i + 1 == len(uit) or uit[i + 1][2][:1].isupper()):
+            x[2] += '.'
+    return [tuple(x) for x in uit]  # type: ignore[misc]
+
+
 def stem_mp3(zin: str, taal: str) -> pathlib.Path:
     """mp3 van één zin; hergebruikt de opnames van de oude films (zelfde sleutel als films/opname.js)."""
     sleutel_tekst = ('en:' + zin) if taal == 'en' else zin
@@ -123,7 +149,7 @@ def scene_audio(tekst: str, uit: pathlib.Path) -> tuple[float, list[tuple[float,
     """Leest alle zinnen in, plakt ze met korte pauzes aan elkaar; geeft duur (s) en zin-tijden voor ondertitels."""
     stilte = b'\x00\x00' * int(RATE * PAUZE_ZIN)
     stukken, cues, t = [], [], 0.0
-    for i, (taal, z) in enumerate(zinnen(tekst)):
+    for i, (taal, z, toon) in enumerate(zinnen_toon(tekst)):
         if i:
             stukken.append(stilte)
             t += PAUZE_ZIN
@@ -133,7 +159,7 @@ def scene_audio(tekst: str, uit: pathlib.Path) -> tuple[float, list[tuple[float,
             data = pcm(stem_mp3(z, taal))
         d = len(data) / 2 / RATE
         stukken.append(data)
-        cues.append((t, t + d, z))
+        cues.append((t, t + d, toon))
         t += d
     uit.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(uit), 'wb') as w:

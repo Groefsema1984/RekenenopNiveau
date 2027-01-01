@@ -1,6 +1,26 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "gs6-gouden-eeuw": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-01T15:50",
+   "notitie": ""
+  },
+  "t4-d-of-t": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2027-01-01T15:51"
+  },
+  "bs7-grondwet": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2027-01-01T15:53"
+  },
+  "bs8-machten": {
+   "status": "qa_ok",
+   "notitie": "",
+   "bijgewerkt": "2027-01-01T15:54"
+  },
   "e4-school": {
    "status": "keuring",
    "notitie": "groen door 16",
@@ -436,11 +456,6 @@
    "notitie": "lengte 92 s valt buiten 55-90 s voor groep 3",
    "bijgewerkt": "2026-12-21T17:28"
   },
-  "t4-d-of-t": {
-   "status": "approved",
-   "notitie": "7 taalmeldingen: T \"t\"; MORFOLOGIK_RULE_NL_NL \"hont\"; MORFOLOGIK_RULE_NL_NL \"hont\"; T \"t\"",
-   "bijgewerkt": "2026-12-21T18:36"
-  },
   "t4-ei-ij": {
    "status": "approved",
    "notitie": "2 taalmeldingen: EEN_LELIJKE_MEISJE \"korte\"; EEN_LELIJKE_MEISJE \"korte\"",
@@ -653,11 +668,6 @@
    "notitie": "",
    "bijgewerkt": "2026-12-23T08:50"
   },
-  "gs6-gouden-eeuw": {
-   "status": "approved",
-   "bijgewerkt": "2026-12-23T03:56",
-   "notitie": "keuring 16 groen 23-12"
-  },
   "gs7-fabrieken": {
    "status": "approved",
    "bijgewerkt": "2026-12-23T12:39",
@@ -687,11 +697,6 @@
    "status": "approved",
    "notitie": "keuring 16 groen 22-12 run6",
    "bijgewerkt": "2026-12-22T18:38"
-  },
-  "bs7-grondwet": {
-   "status": "approved",
-   "notitie": "keuring 16 groen 22-12",
-   "bijgewerkt": "2026-12-22T13:42"
   },
   "bs7-kinderrechten": {
    "status": "approved",
@@ -1088,11 +1093,6 @@
    "status": "approved",
    "notitie": "",
    "bijgewerkt": "2026-12-29T13:29"
-  },
-  "bs8-machten": {
-   "status": "approved",
-   "notitie": "live 29-12 (PR 307, tik Sander)",
-   "bijgewerkt": "2026-12-29T10:14"
   },
   "n3-zintuigen": {
    "status": "approved",

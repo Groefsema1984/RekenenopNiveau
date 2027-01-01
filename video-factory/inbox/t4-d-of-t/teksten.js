@@ -20,15 +20,15 @@ const TEKSTEN_LES = [
   "Hond of hont?",
   "hont",
   "hond",
-  "Nu jij! Is het hoed met d of t? Maak het woord langer. Denk even na.",
-  "Schrijf je het met d of t?",
+  "Nu jij! Hoe schrijf je hoed? Met een d of een t? Maak het woord langer. Denk even na.",
+  "Het woord is hoe… Met d of t?",
   "d",
   "Met een d! Twee hoeden. Daar hoor je een d.",
   "d",
   "t",
-  "Onthoud de regel goed. Hoor je een t? Maak het woord dan langer. Je hoort dan vanzelf de letter.",
+  "Onthoud de regel goed. Je hoort een t aan het eind. Maak het woord langer. Schrijf de letter die je dan hoort.",
   "Dit weet je nu",
-  "Aan het eind hoor je een t",
+  "Je hoort een t aan het eind",
   "Maak het woord langer",
-  "Kies de letter die je in het lange woord hoort"
+  "Schrijf de letter die je dan hoort"
 ];

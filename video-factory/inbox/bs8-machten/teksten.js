@@ -11,7 +11,7 @@ const TEKSTEN_LES = [
   "De wetgevende macht maakt de wetten. Dat zijn de regering en het parlement samen. Het parlement is de Tweede en de Eerste Kamer.",
   "Wetten maken",
   "Regering en parlement samen.",
-  "De uitvoerende macht zorgt dat de wetten gebeuren. Dat is de regering, met de ministers.",
+  "De uitvoerende macht voert de wetten uit. Dat is de regering, met de ministers.",
   "Wetten uitvoeren",
   "De regering met de ministers.",
   "De rechterlijke macht spreekt recht. Een rechter beslist of iemand een wet heeft overtreden.",
