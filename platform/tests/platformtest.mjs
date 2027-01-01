@@ -1070,7 +1070,7 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok((await stem({ t: 'x'.repeat(301), taal: 'nl' })).http === 400 && (await stem({ t: 'hoi', taal: 'de' })).http === 400 && (await stem({ t: '   ', taal: 'nl' })).http === 400, 'stem: te lange tekst, andere taal of lege tekst geweigerd');
   ok((await stem({ t: 'hoi', taal: 'nl' }, '10.0.3.9', 'https://kwaadaardig.example')).http === 403, 'stem: alleen vanaf de eigen sites');
   ok((await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' }, '10.0.3.9', 'https://raw.githack.com')).ok, 'stem: ook vanaf de testlinks');
-  const rij = await q('select * from prive.stem'); ok(rij.length === 2 && Object.keys(rij[0]).sort().join() === 'gemaakt,sleutel,taal,tekens', 'stem: alleen sleutel, taal, aantal tekens en tijd bewaard (geen tekst, niets over het kind)');
+  const rij = await q('select * from prive.stem'); ok(rij.length === 2 && Object.keys(rij[0]).sort().join() === 'gemaakt,gh,sleutel,taal,tekens', 'stem: alleen sleutel, taal, aantal tekens, tijd en of hij op GitHub staat bewaard (geen tekst, niets over het kind)');
   { // ruimte voor de kinderen: het inlezen stopt bij de helft van de daggrens, een kind kan dan nog verder
     const onder = await stem({ t: 'Een zin onder de helft.', taal: 'nl', inlezen: true });
     ok(onder.ok && OPN.length === 3, 'stem: nachtelijk inlezen lukt wel zolang de helft van de daggrens niet op is');
@@ -1094,6 +1094,16 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
     const k1 = await stemSleutel('nl', 'Hoeveel is 7 keer 8?'), k2 = await stemSleutel('nl', 'Nog nooit gehoord.');
     const bk = await stem({ actie: 'bekend', s: [k1, k2, 'geen-sleutel'] });
     ok(bk.ok && bk.bekend.length === 1 && bk.bekend[0] === k1 && OPN.length === 2, 'stem: dekking meten zegt welke zinnen er al zijn en neemt zelf niets op'); }
+  { // op GitHub (Sander 31-12): staat gh aan, dan de url van stem of stem2 (op het eerste teken), anders Supabase
+    const { stemSleutel } = await import('../supabase/functions/_shared/handlers.js');
+    const k = await stemSleutel('nl', 'Hoeveel is 7 keer 8?');
+    await q('update prive.stem set gh = true where sleutel = $1', [k]);
+    const g = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' });
+    const host = k[0] <= '7' ? 'stem.op-niveau.nl' : 'stem2.op-niveau.nl';
+    ok(g.ok && g.url === 'https://' + host + '/nl/' + k + '.mp3' && OPN.length === 2, 'stem: opname op GitHub krijgt de url van ' + host);
+    const s2 = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'en' });
+    ok(s2.ok && /supabase\.co\/storage/.test(s2.url), 'stem: opname die nog niet op GitHub staat, blijft uit Supabase komen');
+    await q('update prive.stem set gh = false where sleutel = $1', [k]); }
   await q("delete from prive.stem where sleutel = 'vol'"); }
 
 // ---------- Topo: overhoring van school klaarzetten in het portaal ----------

@@ -1,4 +1,5 @@
 // Voorleesopnames van Supabase naar GitHub (Sander 31-12-2026: "Stem naar GitHub verhuizen", gratis en blijvend).
+// Alleen zinnen uit de vaste teksten van de apps gaan naar GitHub (witte lijst, thread 19).
 // Stap 1, alleen tellen: welke opnames in de bucket "stem" gebruiken de apps nog, en hoe groot wordt dat per site?
 // Een GitHub-site mag hooguit 1 GB zijn, daarom verdelen we de opnames op de eerste letter van de sleutel over SITES.
 // Er verandert niets: dit script leest alleen de lijst van de bucket en een lijst zinnen uit de apps.
@@ -51,14 +52,17 @@ async function main() {
   for (const f of bestanden) {
     const inGebruik = gebruikt.has(f.taal + '/' + f.sleutel), isJong = f.gemaakt > grens;
     if (inGebruik) inLijst++;
-    if (inGebruik || isJong) { const t = tel[siteVan(f.sleutel)]; t.n++; t.b += f.grootte; if (!inGebruik) { jong.n++; jong.b += f.grootte; } }
+    // witte lijst (thread 19, 1-1): alleen opnames van zinnen die letterlijk in de vaste teksten van de apps staan gaan
+    // naar GitHub. Een jonge opname die niet in de lijst staat blijft in Supabase (kan vrije tekst zijn, Digitaal, quiz).
+    if (inGebruik) { const t = tel[siteVan(f.sleutel)]; t.n++; t.b += f.grootte; }
+    else if (isJong) { jong.n++; jong.b += f.grootte; }
     else { weg.n++; weg.b += f.grootte; }
   }
   const totaal = bestanden.reduce((n, f) => n + f.grootte, 0);
   samenvatting(`## Voorleesopnames tellen (er is niets veranderd)\n`);
   samenvatting(`- In de bucket: ${bestanden.length} opnames, ${mb(totaal)}`);
   samenvatting(`- Zinnen in de apps: ${gebruikt.size}, waarvan ${inLijst} met een opname`);
-  samenvatting(`- Jonger dan ${SPAREN} dagen en niet in de lijst (gespaard): ${jong.n}, ${mb(jong.b)}`);
+  samenvatting(`- Jonger dan ${SPAREN} dagen en niet in de lijst (blijft in Supabase, gaat niet naar GitHub): ${jong.n}, ${mb(jong.b)}`);
   samenvatting(`- Niet meer gebruikt: ${weg.n}, ${mb(weg.b)}`);
   for (const s of SITES) samenvatting(`- Naar ${s.naam}.op-niveau.nl (sleutel ${s.van}-${s.tot}): ${tel[s.naam].n} opnames, ${mb(tel[s.naam].b)} (grens 1 GB)`);
 }
