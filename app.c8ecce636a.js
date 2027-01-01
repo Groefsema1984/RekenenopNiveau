@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '64bb7f4ca2';
+const BOUW = 'c8ecce636a';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -786,6 +786,10 @@ function getalGelijk(x,goed,ld,vraag){ if(ld&&ld.streng||GETAL_IN_LETTERS.test(S
       if(/^-?\d+(?:[.,]\d+)?$/.test(kop)) return [Number(kop.replace(',','.')),rest];
       const n=getalUitWoord(kop); if(n!=null) return [n,rest] } return null };
   const a=delen(x); if(!a) return false;
+  // Kwaliteitscontrole 1-1-2027: "160 kilometer" bij "Hoeveel kilometer ...?" telt goed als het goede antwoord het kale getal is.
+  // De eenheid loopt tot de spatie (niet tot een schuine streep), dus "50 km" bij km/h blijft fout; een andere eenheid ook.
+  const eh=String(vraag||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').match(/\bhoeveel\s+([^\s?]+(?:\s+per\s+[^\s?]+)?)/i);
+  if(eh&&a[1]===eh[1].toLowerCase()&&[].concat(goed).some(g=>{ const b=delen(g); return !!b&&b[0]===a[0]&&b[1]==='' })) return true;
   return [].concat(goed).some(g=>{ const b=delen(g); return !!b&&b[0]===a[0]&&b[1]===a[1]&&!/\d/.test(kaal(x).split(' ')[0])&&/\d/.test(kaal(g).split(' ')[0]) }) }   // alleen: goed antwoord is een getal, ingetypt in woorden
 // ---------- Kringloop (verzoek 25-12) ----------
 // volgorde met kring:true (waterkringloop, levenscyclus) zonder begin in de vraag: elke draaiing van de goede volgorde telt
@@ -1277,7 +1281,7 @@ function invoerVak(id,e,extra='',neg=false,breukIn=false){
 function onleesbaarTekst(w,it){
   w=String(w||'').trim(); const ld=it&&LD[it.ld]; const breuk=ld&&(ld.sub==='breuken'||ld.breukAntw||/\//.test(w));
   const m=w.match(/^(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)$/);
-  if(m) return `Bedoel je <b>${m[1]} ${m[2]}/${m[3]}</b>? Zet dan een spatie tussen ${m[1]} en ${m[2]}/${m[3]}.`;
+  if(m) return `Bedoel je <b class="vrij">${m[1]} ${m[2]}/${m[3]}</b>? Zet dan een spatie tussen ${m[1]} en ${m[2]}/${m[3]}.`;
   if(breuk) return 'Typ een breuk met de schuine streep (/), zoals teller/noemer. Bij een heel getal met een breuk zet je er een spatie tussen.';
   return '';
 }
@@ -1306,10 +1310,10 @@ function staartMelding(w,it){
     const gevr=[...zin.matchAll(/(?:hoeveel|in|op|per|aantal|=\s*…?)\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const zinEenh=[...zin.matchAll(/(?:…|\.\.\.|\?)\s*(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const doel=(gevr.find(x=>EENH_SOORT[x]===EENH_SOORT[u])||zinEenh.find(x=>EENH_SOORT[x]===EENH_SOORT[u]));
-    if(doel&&doel!==u&&!(doel==='euro'&&u==='euro')) return `Je typte <b>${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(doel==='euro'?'euro':doel==='sec'?'seconden':doel==='min'?'minuten':doel)}</b>. Reken om, of typ alleen het getal.`;
+    if(doel&&doel!==u&&!(doel==='euro'&&u==='euro')) return `Je typte <b class="vrij">${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(doel==='euro'?'euro':doel==='sec'?'seconden':doel==='min'?'minuten':doel)}</b>. Reken om, of typ alleen het getal.`;
     const hv=[...zin.matchAll(/hoeveel\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
-    if(!doel&&hv.length&&!hv.includes(u)) return `Je typte <b>${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(hv[0]==='sec'?'seconden':hv[0]==='min'?'minuten':hv[0])}</b>. Typ alleen het getal.`;
-    if(!doel&&!inVraag.includes(u)&&inVraag.some(x=>EENH_SOORT[x]===EENH_SOORT[u])) return `Je typte <b>${esc(woorden[0])}</b>. Die eenheid staat niet in de vraag. Kijk welke eenheid er gevraagd wordt, of typ alleen het getal.`;
+    if(!doel&&hv.length&&!hv.includes(u)) return `Je typte <b class="vrij">${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(hv[0]==='sec'?'seconden':hv[0]==='min'?'minuten':hv[0])}</b>. Typ alleen het getal.`;
+    if(!doel&&!inVraag.includes(u)&&inVraag.some(x=>EENH_SOORT[x]===EENH_SOORT[u])) return `Je typte <b class="vrij">${esc(woorden[0])}</b>. Die eenheid staat niet in de vraag. Kijk welke eenheid er gevraagd wordt, of typ alleen het getal.`;
     return '';
   }
   if(woorden.every(x=>STAART_OK.test(x)||(x.length>=3&&new RegExp('\\b'+x.slice(0,Math.min(4,x.length)),'i').test(q)))) return '';
@@ -7362,6 +7366,7 @@ const voetSociaal=()=>(SCHOOL||(S&&S.pilot)||(typeof schoolthema==='function'&&s
 
 let scherm='welkom', param={};
 function go(naam,p={}){
+  if(naam!=='quiz'){ if(!TOETS_HERVAT.gevraagd){ TOETS_HERVAT.gevraagd=true; if(typeof toetsHervat==='function'&&toetsHervat()) return } toetsWis() }   // toets hervatten na herladen (toets.js)
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
   if(typeof schilEerst==='function') naam=schilEerst(naam);   // schoolomgeving: eerst het startscherm met alle vakken (schil.js)
   if(typeof metingEerst==='function') naam=metingEerst(naam);   // schoolpilot: eerst de startmeting of de eindmeting (meting.js)
@@ -7638,6 +7643,7 @@ function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vor
 }
 function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
+  toetsBewaar();   // toets hervatten na herladen (toets.js)
   if(SES.soort==='oefen'&&typeof opnSlimVoorbij==='function'&&opnSlimVoorbij(SES)) return eindeSessie();   /* Slimme Start: tijd om, de ronde stopt na de vraag van nu */
   let it;
   if(SES.soort==='oefen'&&SES.wachtrij&&SES.wachtrij.length) it=SES.wachtrij.shift();
@@ -7740,7 +7746,7 @@ function indienen(zeker){
   if(it.vorm==='v3') return v3Stap();
   if(!heeftAntwoord()){ melding('Vul eerst je antwoord in.'); return }
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // 2.125: duizendtal of komma bedoeld?
-    if(!Q.puntGevraagd&&/^-?\d{1,3}\.\d{3}$/.test(w)&&typeof it.antw==='number'&&!Number.isInteger(it.antw)){ Q.puntGevraagd=true; melding(`Bedoel je <b>${esc(w.replace('.',''))}</b> of <b>${esc(w.replace('.',','))}</b>? Een kommagetal schrijf je met een komma. Pas je antwoord aan of druk nog een keer.`,6000); a.focus(); return } }
+    if(!Q.puntGevraagd&&/^-?\d{1,3}\.\d{3}$/.test(w)&&typeof it.antw==='number'&&!Number.isInteger(it.antw)){ Q.puntGevraagd=true; melding(`Bedoel je <b class="vrij">${esc(w.replace('.',''))}</b> of <b class="vrij">${esc(w.replace('.',','))}</b>? Een kommagetal schrijf je met een komma. Pas je antwoord aan of druk nog een keer.`,6000); a.focus(); return } }
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // geen getal (bv. "1/1/2"): niet fout rekenen, eerst laten verbeteren (melding 25-12)
     if(a&&!a.disabled&&w!==''&&isNaN(invoerWaarde(w,it))&&!(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null)&&['open','faded2','sab'].includes(it.vorm)){ melding(onleesbaarTekst(w,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.',6000); a.focus(); return } }
   { const a=$('#antw'), vm=a&&!a.disabled?vormMelding(a.value,it):''; if(vm){ melding(vm,6000); a.focus(); return } }   // vraag om één vorm: eerst de goede vorm laten typen
@@ -8664,7 +8670,7 @@ function foutenLijstHtml(fout,jong){   // jong: groep 3-4, korte zinnen (hooguit
   if(!fout.length) return '';
   return `<div class="foutenlijst">${jong?'<h3>Kijk nog eens</h3><p class="zacht klein">Tik op een vraag. Dan zie je het goede antwoord.</p>':'<h3>Leer van je fouten</h3><p class="zacht klein">Tik op een vraag. Je ziet dan het goede antwoord en waarom het zo is.</p>'}${fout.map((a,n)=>{ const it=a.it, d=DOM[it.dom]; return `<details class="kaart fout-open" style="--k:${d.k}"><summary><span class="foutnr">${n+1}</span>${esc(d.naam)} · ${esc(LD[it.ld].naam)}</summary>
    ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${vraagTekstVan(it)}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven||'')}</b></p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
+   <div class="fb fout"><p>Jouw antwoord: <b class="vrij">${esc(a.res.gegeven||'')}</b></p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Zo zit het</span>${uitwerkingHtml(it)||andersHtml(it)}</div></details>` }).join('')}</div>`;
 }
 // Instaptoets opnieuw (Sander 28-12, gelijk in alle vakken): met een account één keer per maand. Ging het niveau
@@ -8796,7 +8802,7 @@ function toonReview(){
   go('uitslag',{html:`<div class="wrap" id="qz"><div class="top"><h1>Fout ${SES.ri+1} van ${fout.length}</h1></div><div class="kaart" style="--k:${d.k}">
    <span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(LD[it.ld].naam)}</span>
    <div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (twijfel)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
+   <div class="fb fout"><p>Jouw antwoord: <b class="vrij">${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (twijfel)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Uitwerking (kijkwijzer)</span>${uitwerkingHtml(it)||andersHtml(it)}</div>
    <label class="label">Wat ging er mis? Kies zelf.</label><div class="segment breed">${['Rekenfout','Begripsfout','Leesfout','Te snel gewerkt'].map(f=>`<button onclick="kiesFouttype('${f}')">${f}</button>`).join('')}</div></div></div>`});
 }
@@ -8832,6 +8838,21 @@ function instapNivKaart(){
   const d=new Date(p.tijd), dat=d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear();
   return `<div class="kaart instapniv" style="margin-bottom:18px"><span class="eyebrow" style="color:var(--knop)">Instaptoets ✓</span><h3 style="margin:6px 0">Je startte op ${esc(instapNivNaam(p.niv))}</h3><p class="zacht">Gemaakt op ${dat}. Je had ${p.goed} van de ${p.vragen} goed. Omhoog? Haal de toets van je niveau.</p></div>`;
 }
+// ---------- Toets hervatten na herladen (kwaliteitscontrole 1-1-2027, keuze Sander) ----------
+// Een niveautoets, oefentoets of instaptoets wordt na elke vraag op dit toestel bewaard (localStorage, sleutel opn-toets-<vak>),
+// hoogstens één dag, zonder naam of getypte tekst buiten de toets zelf. Na herladen vraagt de app één keer of het kind verder wil.
+// Weg bij de uitslag, bij Stoppen of bij elk ander scherm. De tijd van een oefentoets loopt niet door terwijl de app dicht is.
+const TOETS_HERVAT={gevraagd:false};
+const toetsSleutel=()=>'opn-toets-'+((typeof OPN_VAK!=='undefined'&&OPN_VAK.id)||'vak');
+function toetsWis(){ try{ localStorage.removeItem(toetsSleutel()) }catch(e){} }
+function toetsBewaar(){ if(!SES||!['toets','instap'].includes(SES.soort)||SES.meting||!S) return;
+  try{ localStorage.setItem(toetsSleutel(),JSON.stringify({v:1,t:Date.now(),id:S.id||'',niv:S.niv||0,nT:(S.toetsen||[]).length,rest:SES.eind?Math.max(0,SES.eind-Date.now()):0,ses:SES})) }catch(e){} }
+function toetsHervat(){ let x=null; try{ x=JSON.parse(localStorage.getItem(toetsSleutel())||'null') }catch(e){}
+  if(!x) return false;
+  const geldig=x.v===1&&x.ses&&S&&Date.now()-x.t<864e5&&(x.id||'')===(S.id||'')&&(x.niv||0)===(S.niv||0)&&x.nT===(S.toetsen||[]).length&&['toets','instap'].includes(x.ses.soort)&&x.ses.i<x.ses.n;
+  if(!geldig||!confirm('Je was bezig met de '+String(x.ses.titel||'toets').replace(/^./,c=>c.toLowerCase())+'. Wil je verder gaan waar je was?')){ toetsWis(); return false }
+  SES=x.ses; if(SES.eind) SES.eind=Date.now()+Math.max(60000,x.rest||0);
+  volgendeItem(); if(SES.eind&&typeof toetsKlokStart==='function') toetsKlokStart(); return true }
 
 // ===== Rekenfit: automatiseringsronde van 2 minuten (kale sommen, vlot en foutloos) =====
 // Vlot hoofdrekenen (tafels, ×10, breuk–komma–procent) maakt werkgeheugen vrij voor de denkstappen.
@@ -9159,7 +9180,7 @@ if (typeof module !== 'undefined') module.exports = { aoedeUitspraak };
 // dan proberen we het nog een keer. Lukt het dan nog niet, dan stopt het voorlezen met een korte melding.
 // Vaste regel Sander (12-12): alleen Aoede, NOOIT de computerstem als terugval (aoedeApparaat wordt niet meer gebruikt).
 // Is de dagrem vol, dan blijven zinnen die al zijn opgenomen gewoon werken: de server geeft die eerst, vóór de dagrem (14-12).
-const AOEDE = { url: 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem', uit: false, vol: false, urls: new Map(), el: null, beurt: 0, klaar: null, bezig: false };
+const AOEDE = { url: 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem', uit: false, vol: false, urls: new Map(), reserve: new Map(), el: null, beurt: 0, klaar: null, bezig: false };
 function aoedeOntgrendel() {   // iPhone/iPad: geluid mag pas na een tik; tijdens de tik het audio-element even stil laten spelen
   try { if (AOEDE.el || typeof Audio === 'undefined') return; const a = new Audio(); AOEDE.el = a;
     a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA'; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { }
@@ -9170,8 +9191,8 @@ function aoedeUrl(t, taal) {
   if (AOEDE.uit || !t || t.length > 300 || !/[A-Za-zÀ-ÿ0-9]/.test(t) || typeof fetch !== 'function') return Promise.resolve(null);
   const p = new Promise(ok => {
     const stop = typeof AbortController === 'function' ? new AbortController() : null; const tijd = setTimeout(() => { try { stop && stop.abort(); } catch (e) { } AOEDE.urls.delete(k); ok(null); }, 12000);
-    fetch(AOEDE.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t, taal }), signal: stop ? stop.signal : undefined })
-      .then(r => r.json()).then(j => { clearTimeout(tijd); if (j && j.ok && j.url) return ok(j.url); if (j && j.fout === 'vol') AOEDE.vol = true; AOEDE.urls.delete(k); ok(null); })
+    fetch(AOEDE.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t, taal, gh: 1 }),   /* gh: 1 = deze app speelt de reserve af als stem(2).op-niveau.nl niet laadt */ signal: stop ? stop.signal : undefined })
+      .then(r => r.json()).then(j => { clearTimeout(tijd); if (j && j.ok && j.url) { if (j.reserve) AOEDE.reserve.set(j.url, j.reserve); return ok(j.url); } if (j && j.fout === 'vol') AOEDE.vol = true; AOEDE.urls.delete(k); ok(null); })
       .catch(() => { clearTimeout(tijd); AOEDE.urls.delete(k); ok(null); });
   });
   AOEDE.urls.set(k, p); return p;
@@ -9234,6 +9255,9 @@ async function aoedeLees(stukken, o = {}) {
     aoedeBalkZin(z.length, !!url);
     if (url && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }
     if (url && beurt === AOEDE.beurt && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }   // afspelen geweigerd (bijv. nog geen tik gehad): nog één keer
+    // laadt stem.op-niveau.nl of stem2.op-niveau.nl niet (404, netwerk, CSP)? Dan dezelfde opname van Supabase (keuring 16, 1-1-2027)
+    const res = url && AOEDE.reserve.get(url);
+    if (res && beurt === AOEDE.beurt && await aoedeSpeel(res, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }
     if (beurt !== AOEDE.beurt) return;
     if (!url && !AOEDE.vol) { await new Promise(r => setTimeout(r, 1500)); if (beurt !== AOEDE.beurt) return; url = await aoedeUrl(z, taal);   // derde poging na een korte pauze
       if (url && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; } }
@@ -9351,6 +9375,7 @@ function voorleesTekst(){
   // Standaard voor alle vakken (onderwijskwaliteit/ronde/VOORLEZEN-STANDAARD.md): wat het kind ziet, één keer, in losse stukjes.
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true);
+  kloon.querySelectorAll('.vrij').forEach(x=>x.remove());   // wat het kind zelf typte nooit naar de voorleesstem (openbare opname; thread 19, 1-1-2027)
   // geen plaatjes, invoer, verborgen tekst, eenheid naast het invulvak (staat al in de vraag) of tekst die het kind zelf moet lezen (.zelflezen)
   // lege invulstap: op de plek van het vakje "hoeveel" zeggen, anders hoort het kind "12 plus is 20" (blinde controle 16, 14-12)
   kloon.querySelectorAll('.leegstap').forEach(li=>{ const tn=[...li.childNodes].filter(n=>n.nodeType===3); const m=tn.find(n=>n.nodeValue.includes('…'));

@@ -87,16 +87,16 @@ function rsPlan(k, apps) {
   const foutIn = (a, id) => ((a.fouten.domein.find(([x]) => x === id) || [])[1] || 0);
   const zwak = apps.flatMap(a => rsDomeinen(a).filter(d => d.b > 0 && d.b < 80).map(d => ({ a, d, f: foutIn(a, d.id) }))).sort((x, y) => y.f - x.f || x.d.b - y.d.b)[0];
   if (zwak) {
-    const denk = zwak.a.fouten.denk.find(([, n]) => n >= 2);
-    plan.push(`<b>${esc(zwak.d.naam)} bij ${rsNaam(zwak.a.app)} samen oefenen.</b> Dat onderdeel is nog ${rsStand(zwak.d.b)}.${denk ? ` Bij ${rsNaam(zwak.a.app)} komt ook ${zwak.a.app === 'verkeer' ? 'deze regel' : 'een denkfout'} vaak terug: <i>${esc(denk[0])}</i> (${denk[1]} keer).` : ''} ${esc((RS_TIP[zwak.a.app] || {})[zwak.d.id] || '')}`);
+    const denk = zwak.a.fouten.denk.find(([m, n]) => n >= 2 && m !== 'Geen antwoord');
+    plan.push(`<b>${esc(zwak.d.naam)} bij ${rsNaam(zwak.a.app)} samen oefenen.</b> Dat onderdeel is nog ${rsStand(zwak.d.b)}. ${esc((RS_TIP[zwak.a.app] || {})[zwak.d.id] || '')}${denk ? ` Let ook op: bij ${rsNaam(zwak.a.app)} komt ${zwak.a.app === 'verkeer' ? 'deze regel' : zwak.a.app === 'topo' ? 'deze fout' : 'een denkfout'} vaak terug: <i>${esc(denk[0])}</i> (${denk[1]} keer).` : ''}`);
   } else {
     const a = apps.filter(x => x.fouten.n >= 5).sort((x, y) => y.fouten.n - x.fouten.n)[0];
     if (a && a.fouten.type.length) plan.push(`<b>Let op de ${esc(a.fouten.type[0][0].toLowerCase())}-vragen bij ${rsNaam(a.app)}.</b> Daar gingen de meeste fouten mis (${a.fouten.type[0][1]} van de ${a.fouten.n}). Vraag ${naam} om bij zo'n vraag hardop te vertellen hoe het de vraag aanpakt.`);
   }
   const dagen = Math.max(0, ...apps.map(a => a.week.dagen || 0)), min = apps.reduce((t, a) => t + (a.week.minuten || 0), 0);
-  if (!min) plan.push(`<b>Een vast oefenmoment kiezen.</b> ${naam} oefende de afgelopen 7 dagen niet. Een kwartier na het eten, drie keer per week, is een goed begin.`);
-  else if (dagen < 4) plan.push(`<b>Meer dagen, korter.</b> ${naam} oefende op ${rsMeer(dagen, 'dag', 'dagen')} deze week. Drie tot vijf korte keren per week werkt beter dan één keer lang.`);
-  else plan.push(`<b>Het ritme vasthouden.</b> ${naam} oefende op ${dagen} dagen deze week. Dat is precies goed: zo blijft wat het leert ook zitten.`);
+  if (!min) plan.push(`<b>Een vast oefenmoment kiezen.</b> Nog geen oefenmoment deze week. Kies samen een vast moment: tien minuten, drie tot vijf dagen per week.`);
+  else if (dagen < 3) plan.push(`<b>Meer dagen, korter.</b> ${naam} oefende op ${rsMeer(dagen, 'dag', 'dagen')} deze week. Tien minuten op drie tot vijf dagen per week werkt beter dan één keer lang.`);
+  else plan.push(`<b>Het ritme vasthouden.</b> ${naam} oefende op ${dagen} dagen deze week. Dat is precies goed: tien minuten op drie tot vijf dagen per week, zo onthoudt ${naam} wat het leert.`);
   const zeker = apps.reduce((t, a) => t + a.fouten.zeker, 0), alle = apps.reduce((t, a) => t + a.fouten.n, 0);
   const beter = apps.filter(a => a.groei && a.groei.naar - a.groei.van >= 5).sort((x, y) => (y.groei.naar - y.groei.van) - (x.groei.naar - x.groei.van))[0];
   const hoger = apps.find(a => a.gehaald.length) || apps.find(a => a.start && a.niveau > a.start);
@@ -104,6 +104,9 @@ function rsPlan(k, apps) {
   else if (hoger) plan.push(`<b>Een compliment voor ${rsNaam(hoger.app)}.</b> ${hoger.gehaald.length ? `${naam} haalde de niveautoets en gaat door naar niveau ${Math.max(...hoger.gehaald)}.` : `${naam} begon op niveau ${hoger.start} en zit nu op niveau ${hoger.niveau}.`}`);
   else if (alle >= 10 && zeker >= alle / 3) plan.push(`<b>Samen naar de uitleg kijken.</b> Bij ${zeker} van de ${alle} fouten was ${naam} zeker van het antwoord. Dat zijn misverstanden. Laat ${naam} na zo'n fout de uitleg hardop voorlezen.`);
   else if (min) plan.push(`<b>Vragen wat het leerde.</b> Laat ${naam} één opgave aan u uitleggen. Uitleggen is de beste manier om iets echt te snappen.`);
+  // eerst het compliment (kwaliteitscontrole 31, keuze Sander 1-1): wat goed gaat vooraan, dan wat u samen kunt doen
+  const lof = plan.findIndex(p => p.startsWith('<b>Een compliment'));
+  if (lof > 0) plan.unshift(plan.splice(lof, 1)[0]);
   return plan.slice(0, 3);
 }
 
@@ -148,13 +151,13 @@ const RS_TEGELS = [['rekenen', ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'
   ['verkeer', ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer']], ['typen', ['Toetsen', 'Vlot typen', 'Voor school']]];
 const RS_KLEUR = { rekenen: '#C8651A', taal: '#127F76', lezen: '#2F6BC4', engels: '#6544B8', natuur: '#2F7D45', geschiedenis: '#8A4B2A', topo: '#9A6B00', burgerschap: '#B03A48', verkeer: '#B73A3A', typen: '#B23A6E', woordjes: '#5B6478' };
 const RS_RINGKLEUR = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948'];
-let RS_PER = 'week';
+let RS_PER = 'week', RS_OPEN = false;
 function rsRing(naam, i, pct) {
   const W = 52, c = W / 2, r = c - 6, k = RS_RINGKLEUR[i % 4], om = 2 * Math.PI * r, heeft = typeof pct === 'number' && pct > 0, p = heeft ? Math.max(0, Math.min(100, Math.round(pct))) : 0;
   const boog = heeft ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${k}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(om * p / 100).toFixed(1)} ${om.toFixed(1)}" transform="rotate(-90 ${c} ${c})"></circle>` : '';
   return `<figure class="rs-ring"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${esc(naam)}: ${heeft ? p + ' procent' : 'nog niet geoefend'}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${heeft ? k : 'currentColor'}" stroke-opacity="${heeft ? .3 : .15}" stroke-width="7"></circle>${boog}${heeft ? `<text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central">${p}%</text>` : ''}</svg><figcaption>${esc(naam)}</figcaption></figure>`;
 }
-const rsDenkKop = app => app === 'verkeer' ? 'Regel om te oefenen' : 'Denkfouten die terugkomen';
+const rsDenkKop = app => app === 'verkeer' ? 'Regel om te oefenen' : app === 'topo' ? 'Soort fout die terugkomt' : 'Denkfouten die terugkomen';
 function rsCijferRijen(a) {
   const w = a.week, s = [], rij = (l, v) => `<span>${l}</span><b>${v}</b>`;
   if (a.start) s.push(rij('Begonnen op', `niveau ${a.start}, bij de instaptoets`));
@@ -181,7 +184,7 @@ function rsTegel(id, delen, a) {
   const zwak = doms.filter(x => x.b > 0 && x.b < 80).sort((x, y) => foutIn(y) - foutIn(x) || x.b - y.b)[0];
   if (zwak) let_.push([`${zwak.naam}: nog ${rsStand(zwak.b)} (${Math.round(zwak.b)}%)`, (RS_TIP[id] || {})[zwak.id] ? 'Thuis: ' + RS_TIP[id][zwak.id] : '']);
   if (a.groei && a.groei.van - a.groei.naar >= 10) let_.push([`De laatste 15 dagen ging het minder goed (${a.groei.naar}% goed, was ${a.groei.van}%)`, 'Vaak zit er nieuwe stof bij. Dat komt vanzelf terug in de herhaling.']);
-  if (!a.week.opgaven && !a.week.minuten) let_.push(['De afgelopen 7 dagen niet geoefend', 'Een korte Slimme Start neemt dit vak vanzelf mee.']);
+  if (!a.week.opgaven && !a.week.minuten) let_.push(['Nog geen oefenmoment deze week', 'Kies samen een vast moment. Een korte Slimme Start neemt dit vak vanzelf mee.']);
   if (!op.length && !let_.length && a.week.minuten) op.push(`${a.week.minuten} minuten geoefend deze week.`);
   const punten = op.slice(0, 3).map(t => `<div class="rs-punt op"><span class="m" aria-hidden="true">✓</span><span>${esc(t)}</span></div>`).join('')
     + let_.slice(0, 2).map(([t, tip]) => `<div class="rs-punt let"><span class="m" aria-hidden="true">!</span><span><b>${esc(t)}</b>${tip ? `<small>${esc(tip)}</small>` : ''}</span></div>`).join('');
@@ -235,19 +238,22 @@ function rsKind(el, k, knoppen) {
   const vooruit = RS_PER === 'week' ? `${grafiek(perDag, dagNaam)}<p class="klein zacht m0">Minuten per dag, de laatste 7 dagen.</p>` : rsLijnen(apps, RS_PER === 'maand' ? 5 : 52);
   const tegels = RS_TEGELS.filter(([id]) => APPNAAM[id]).map(([id, delen]) => rsTegel(id, delen, alle.find(a => a.app === id)));
   const w = alle.find(a => a.app === 'woordjes'); if (w && APPNAAM.woordjes && rsGeoefend(w)) tegels.push(rsTegel('woordjes', [], w));
-  el.innerHTML = `${knoppen}
-    <h3>Deze week</h3>
+  const cijfers = `<h3>Deze week</h3>
     <div class="rs-cijfers"><div><b>${min}</b><span>minuten, op ${rsMeer(dagen, 'dag', 'dagen')}</span></div>
       <div><b>${opg}</b><span>opgaven</span></div><div><b>${opg ? Math.round(100 * goed / opg) + '%' : '-'}</b><span>goed</span></div>
       <div><b>${k.slim.week}x</b><span>Slimme Start</span></div></div>
+    <h3>Vooruitgang</h3><div class="rs-per" role="group" aria-label="Kies een periode">${perKnop}</div>${vooruit}`;
+  // eerst het plan (met het compliment vooraan), dan de vakken; de cijfers openen met één tik (keuze Sander 1-1)
+  el.innerHTML = `${knoppen}
+    ${plan.length ? `<div class="rs-plan"><h3>Uw ouderplan voor deze week</h3><ol>${plan.map(p => `<li>${p}</li>`).join('')}</ol></div>`
+      : `<div class="rs-plan"><p class="m0">${esc(k.bijnaam)} heeft nog niet geoefend. Na de eerste oefenbeurt staat hier uw ouderplan.</p></div>`}
     <div class="rs-slim"><h3><span aria-hidden="true">⚡</span> Slimme Start</h3>
-      <p class="rs-tel"><span>${rsMeer(k.slim.totaal, 'keer', 'keer')} in totaal</span><span>${rsMeer(k.slim.week, 'keer', 'keer')} deze week</span><span>10 min herhalen + 10 min nieuw</span></p>
-      ${plan.length ? `<div class="rs-plan"><h3>Uw ouderplan voor deze week</h3><ol>${plan.map(p => `<li>${p}</li>`).join('')}</ol></div>`
-        : `<div class="rs-plan"><p class="m0">${esc(k.bijnaam)} heeft nog niet geoefend. Na de eerste oefenbeurt staat hier uw ouderplan.</p></div>`}</div>
-    <h3>Vooruitgang</h3><div class="rs-per" role="group" aria-label="Kies een periode">${perKnop}</div>${vooruit}
+      <p class="rs-tel"><span>${rsMeer(k.slim.totaal, 'keer', 'keer')} in totaal</span><span>${rsMeer(k.slim.week, 'keer', 'keer')} deze week</span><span>10 min herhalen + 10 min nieuw</span></p></div>
+    <details class="rs-alle" id="rsAlle"${RS_OPEN ? ' open' : ''}><summary>Bekijk de cijfers: minuten, opgaven en vooruitgang</summary>${cijfers}</details>
     <h3>Per vak</h3><div class="rs-tegels">${tegels.join('')}</div>
-    <p class="klein zacht">Gebruikte uw kind bij een vraag een hint, dan telt die vraag als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. Vragen en antwoorden zelf bewaren we niet, alleen de soort fout.</p>`;
+    <p class="klein zacht">In de meeste vakken telt een vraag waarbij uw kind een hint gebruikte als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. Vragen en antwoorden zelf bewaren we niet, alleen de soort fout. Gebruik dit overzicht om samen te oefenen, niet als rapport of straf.</p>`;
 }
+document.addEventListener('toggle', e => { if (e.target && e.target.id === 'rsAlle') RS_OPEN = e.target.open; }, true);
 document.addEventListener('click', e => {
   const p = e.target.closest && e.target.closest('[data-rsper]'); if (p && RS) { RS_PER = p.dataset.rsper; rsTeken(); }
 });
