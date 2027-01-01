@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'e10bee5510';
+const BOUW = 'c1c0dd1afd';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -6921,11 +6921,11 @@ const NIEUW_REF87 = LDS.length;
 
 /* ---------- 1. de rest van een deling als kommagetal of als breuk ---------- */
 const VERDEEL87 = [['meter lint','kinderen','meter','kind'],['kilo zand','zakken','kilo','zak'],['liter sap','kannen','liter','kan'],['euro','kinderen','euro','kind']];
-L({id:'G05.restkomma',niv:5,dom:'G',sub:'komma',naam:'Delen met rest: de rest als kommagetal',dec:3,
+L({id:'G05.restkomma',niv:5,dom:'G',sub:'komma',naam:'Delen met rest: de rest als kommagetal',dec:2,
   uitleg:'Moet alles eerlijk verdeeld worden, dan deel je de rest ook. Deel de rest door het deelgetal en zet het achter de komma.',
-  gen(r){ let a,b,i; do{ b=r.pick([2,4,5,8]); a=r.int(101,499); i=r.int(0,VERDEEL87.length-1) }while(a%b===0||VERDEEL87[i][0]==='euro'&&b===8); return {a,b,i} },
+  gen(r){ let a,b,i; do{ b=r.pick([2,4,5]); a=r.int(101,499); i=r.int(0,VERDEEL87.length-1) }while(a%b===0); /* niveau 5 (1F): hooguit 2 decimalen (keuring 16) */ return {a,b,i} },
   vraag:v=>{ const [w,d]=VERDEEL87[v.i]; return `Je verdeelt ${v.a} ${w} eerlijk over ${v.b} ${d}. Er mag niets overblijven. Hoeveel ${VERDEEL87[v.i][2]} is dat per ${VERDEEL87[v.i][3]}?` },
-  antw:v=>rondaf(v.a/v.b,3), eenheid:v=>VERDEEL87[v.i][0]==='euro'?'€':VERDEEL87[v.i][2],
+  antw:v=>rondaf(v.a/v.b,2), eenheid:v=>VERDEEL87[v.i][0]==='euro'?'€':VERDEEL87[v.i][2],
   stappen:v=>{ const q=Math.floor(v.a/v.b), r=v.a%v.b; return [st(`${v.a} : ${v.b} = ${q} rest ${r}`,q),st(`De rest ook verdelen: ${r} : ${v.b} = ${nl(rondaf(r/v.b,3))}`,rondaf(r/v.b,3)),st(`Samen: ${q} + ${nl(rondaf(r/v.b,3))} = ${nl(rondaf(v.a/v.b,3))}`,rondaf(v.a/v.b,3))] },
   fouten:v=>{ const q=Math.floor(v.a/v.b), r=v.a%v.b; return zonderGelijk(rondaf(v.a/v.b,3),[[q,'Dan blijft de rest over. Hier moet alles verdeeld worden.'],[rondaf(q+r/10,3),`De rest is ${r}, maar dat is niet ${nl(rondaf(r/10,1))}. Deel de rest nog door ${v.b}.`],[q+1,'Naar boven afronden hoeft niet: je kunt de rest precies verdelen.']]) },
   anders:v=>`Deel eerst zonder komma: ${v.a} : ${v.b}. Hoeveel blijft er over? Verdeel die rest ook over ${v.b}.`
@@ -6955,8 +6955,8 @@ L({id:'B06.procgrafiek',niv:6,dom:'B',sub:'grafieken',naam:'Procentuele stijging
 /* ---------- 3. miljoenen en centen ---------- */
 L({id:'G05.centen',niv:5,dom:'G',sub:'komma',naam:'Centen en euro’s omrekenen',dec:2,
   uitleg:'100 cent is 1 euro. Van cent naar euro deel je door 100: de komma gaat twee plaatsen naar links. Van euro naar cent doe je keer 100.',
-  gen(r){ const wat=r.pick(['naarEuro','naarCent']); return wat==='naarEuro'?{wat,c:r.int(105,9990)}:{wat,e:rondaf(r.int(102,2490)/100,2)} },
-  vraag:v=>v.wat==='naarEuro'?`In de spaarpot zit ${nl(v.c)} cent. Hoeveel euro is dat?`:`Een schrift kost ${eur(v.e)}. Hoeveel cent is dat?`,
+  gen(r){ const wat=r.pick(['naarEuro','naarCent']); return wat==='naarEuro'?{wat,c:r.int(105,9990)}:{wat,e:rondaf(r.int(102,490)/100,2),d:r.pick(['Een schrift','Een pen','Een gum','Een pakje stickers'])} },
+  vraag:v=>v.wat==='naarEuro'?`In de spaarpot zit ${nl(v.c)} cent. Hoeveel euro is dat?`:`${v.d} kost ${eur(v.e)}. Hoeveel cent is dat?`,
   antw:v=>v.wat==='naarEuro'?rondaf(v.c/100,2):Math.round(v.e*100), eenheid:v=>v.wat==='naarEuro'?'€':'cent',
   stappen:v=>v.wat==='naarEuro'?[st(`100 cent = € 1`),st(`${nl(v.c)} : 100 = ${nl(rondaf(v.c/100,2))}`,rondaf(v.c/100,2))]:[st(`€ 1 = 100 cent`),st(`${nl(v.e)} × 100 = ${Math.round(v.e*100)}`,Math.round(v.e*100))],
   fouten:v=>v.wat==='naarEuro'?zonderGelijk(rondaf(v.c/100,2),[[rondaf(v.c/10,1),'Je deelde door 10. Er gaan 100 cent in een euro.'],[rondaf(v.c/1000,3),'Je deelde door 1000. Er gaan 100 cent in een euro.']]):zonderGelijk(Math.round(v.e*100),[[Math.round(v.e*10),'Je deed keer 10. Er gaan 100 cent in een euro.'],[Math.round(v.e*1000),'Je deed keer 1000. Er gaan 100 cent in een euro.']]),
@@ -6969,11 +6969,11 @@ L({id:'G06.miljoen',niv:6,dom:'G',sub:'getalbegrip',naam:'Rekenen met miljoenen'
     if(wat==='cijfers') return {wat,m:rondaf(r.int(11,49)/10,1),i:r.int(0,MLJ87.length-1)};
     if(wat==='miljoen') return {wat,x:r.int(102,990)*10000,i:r.int(0,MLJ87.length-1)};
     if(wat==='delen'){ const n=r.pick([4,5,8]); return {wat,n,m:n*r.pick([0.25,0.5,0.75,1.5])} }
-    return {wat,m:r.pick([1,2,5,10])} },
+    return {wat,m:r.pick([1,2,3,5])} },
   vraag:v=>({cijfers:()=>`${MLJ87[v.i][0]} ${nl(v.m)} miljoen ${MLJ87[v.i][1]}. Hoeveel is dat, helemaal in cijfers?`,
     miljoen:()=>`${MLJ87[v.i][0]} ${nl(v.x)} ${MLJ87[v.i][1]}. Hoeveel miljoen is dat?`,
     delen:()=>`Een gemeente verdeelt ${nl(v.m)} miljoen euro eerlijk over ${v.n} scholen. Hoeveel euro krijgt elke school?`,
-    cent:()=>`Iemand spaart ${v.m} miljoen cent. Hoeveel euro is dat?`})[v.wat](),
+    cent:()=>`Een inzamelactie haalt ${v.m} miljoen cent op. Hoeveel euro is dat?`})[v.wat](),
   antw:v=>({cijfers:Math.round(v.m*1e6),miljoen:rondaf(v.x/1e6,2),delen:v.m*1e6/v.n,cent:v.m*1e6/100})[v.wat], eenheid:v=>v.wat==='delen'||v.wat==='cent'?'€':'',
   stappen:v=>({cijfers:[st('1 miljoen = 1.000.000'),st(`${nl(v.m)} × 1.000.000 = ${nl(Math.round(v.m*1e6))}`,Math.round(v.m*1e6))],
     miljoen:[st('Deel door 1.000.000'),st(`${nl(v.x)} : 1.000.000 = ${nl(rondaf(v.x/1e6,2))}`,rondaf(v.x/1e6,2))],
