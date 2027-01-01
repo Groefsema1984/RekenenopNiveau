@@ -10,7 +10,7 @@
 //   deps.db.q(sql, params) → rijen;  deps.db.tx(async q => …)
 //   deps.mollie (zie mollie.js), deps.wie(token) → {id, email} of null, deps.nu() → Date, deps.cfg
 import {
-  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, COULANCE_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
+  PROEF, PLANNEN, PAKKETTEN, PRIJZEN, EXTRA, STAFFEL, schoonExtra, pakketUitApps, AANKOPEN, TYPEN_NA_DAGEN, COULANCE_DAGEN, GEZINSKORTING, MAX_KINDEREN, MAX_APPARATEN, tarief, mogelijkeBedragen, KOPPEL_MINUTEN, APPS, DEMO_DAGEN, KEURDER_DAGEN, MAX_DEMO_APPARATEN, VOORWAARDEN_VERSIE, MAX_STAAT_BYTES, MAX_EVENTS, MAX_EVENT_BYTES,
   plusDagen, plusMaanden, datumNL, toegang, nieuweKoppelcode, normaliseerKoppelcode, nieuwToken, sha256, hmac,
   mergeStaat, hernoemTpa, schoonStaat, schoonEvent, slimEvent, meldGegeven, schoonVak, nieuweAccountcode, normaliseerAccountcode, isAccountcode, accountInlog, isAccountAdres,
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
@@ -183,6 +183,7 @@ export function ouderHandler(deps) {
       case 'beheer_testvakken':   return beheerTestvakken(deps, wie, d);
       case 'beheer_democode':     return beheerDemocode(deps, wie, d);
       case 'beheer_democodes':    return beheerDemocodes(deps, wie);
+      case 'beheer_democode_intrekken': return beheerDemocodeIntrekken(deps, wie, d);
       case 'beheer_maandcode':    return beheerMaandcode(deps, wie, d);
       case 'beheer_maandcodes':   return beheerMaandcodes(deps, wie);
       case 'beheer_statistiek':   return beheerStatistiek(deps, wie, d);
@@ -343,10 +344,12 @@ async function beheerDemocode(deps, wie, d) {
   const q = deps.db.q;
   await alleenBeheer(q, wie);
   await rem(q, 'democode:' + wie.id, 30, 60);
-  const omschrijving = String(d.omschrijving || '').trim().slice(0, 40);
+  // soort 'keurder': dezelfde code, maar een jaar geldig, voor de keurder van Apple en Google (thread 12, 1-1-2027)
+  const keurder = d.soort === 'keurder';
+  const omschrijving = String(d.omschrijving || '').trim().slice(0, 40) || (keurder ? 'Keurder app-winkel' : '');
   if (/[<>"&]/.test(omschrijving)) throw new Fout('Gebruik in de omschrijving geen < > " of &.');
   await demoOpruimen(deps);
-  const tot = plusDagen(deps.nu(), DEMO_DAGEN);
+  const tot = plusDagen(deps.nu(), keurder ? KEURDER_DAGEN : DEMO_DAGEN);
   const id = await deps.maakGebruiker(await accountInlog(nieuweAccountcode(deps.rnd)));   // niemand logt hiermee in: de accountcode wordt niet bewaard of getoond
   await q('insert into public.ouders(id, proef_gebruikt) values ($1, true) on conflict do nothing', [id]);
   // status opgezegd: de toegang stopt precies op de einddatum, zonder de gewone coulance van 7 dagen
@@ -358,20 +361,32 @@ async function beheerDemocode(deps, wie, d) {
     if (!bezet) break;
   }
   await q('insert into prive.democodes(code_hash, ouder_id, omschrijving, verloopt) values ($1,$2,$3,$4)', [hash, id, omschrijving, tot.toISOString()]);
-  await log(q, id, 'beheer_democode', { door: wie.id, tot: +tot });
-  return { democode: code, tot: +tot, omschrijving };
+  await log(q, id, 'beheer_democode', { door: wie.id, tot: +tot, keurder });
+  return { democode: code, tot: +tot, omschrijving, keurder };
+}
+// beheer: een democode meteen intrekken. Het demo-account met alles erin wordt gewist, de code werkt dan nergens meer.
+async function beheerDemocodeIntrekken(deps, wie, d) {
+  const q = deps.db.q;
+  await alleenBeheer(q, wie);
+  const id = String(d.id || '');
+  if (!/^[0-9a-f-]{36}$/.test(id)) throw new Fout('Onbekende democode.');
+  const r = await q('update prive.democodes set verloopt = $2 where ouder_id = $1 returning ouder_id', [id, new Date(+deps.nu() - 1000).toISOString()]);
+  if (!r.length) throw new Fout('Onbekende democode.', 404);
+  await log(q, null, 'beheer_democode_ingetrokken', { door: wie.id });
+  await demoOpruimen(deps);
+  return beheerDemocodes(deps, wie);
 }
 async function beheerDemocodes(deps, wie) {
   const q = deps.db.q;
   await alleenBeheer(q, wie);
   const gewist = await demoOpruimen(deps);
   // per code ook wanneer er voor het laatst mee geoefend is en in welke vakken: alleen tijden en appnamen, geen leerlinggegevens
-  const rijen = await q(`select d.omschrijving, d.verloopt, d.gebruikt, d.aangemaakt,
+  const rijen = await q(`select d.ouder_id, d.omschrijving, d.verloopt, d.gebruikt, d.aangemaakt,
         (select max(coalesce(a.laatst_gezien, a.aangemaakt)) from public.apparaten a join public.kinderen k on k.id = a.kind_id where k.ouder_id = d.ouder_id) as laatst,
         (select coalesce(array_agg(distinct a.omschrijving), '{}') from public.apparaten a join public.kinderen k on k.id = a.kind_id where k.ouder_id = d.ouder_id) as vakken
       from prive.democodes d order by d.aangemaakt desc limit 200`);
   const nu = deps.nu();
-  return { gewist, codes: rijen.map(r => ({ omschrijving: r.omschrijving, tot: +new Date(r.verloopt), gebruikt: r.gebruikt, aangemaakt: +new Date(r.aangemaakt),
+  return { gewist, codes: rijen.map(r => ({ id: r.ouder_id, keurder: new Date(r.verloopt) - new Date(r.aangemaakt) > 60 * 864e5, omschrijving: r.omschrijving, tot: +new Date(r.verloopt), gebruikt: r.gebruikt, aangemaakt: +new Date(r.aangemaakt),
     laatst: r.laatst ? +new Date(r.laatst) : null, vakken: (r.vakken || []).map(v => String(v).replace(/ op Niveau$/, '')).sort(),
     stap: demoStap(new Date(r.aangemaakt), r.gebruikt, nu) })) };
 }

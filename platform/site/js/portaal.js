@@ -12,7 +12,7 @@ const opSchermVolgorde = l => l.slice().sort((a, b) => schermPlek(a) - schermPle
 const APPNAAM = Array.isArray(VAK_LIVE) ? Object.fromEntries(Object.entries(APPNAAM_ALLE).filter(([a]) => VAK_LIVE.includes(a))) : APPNAAM_ALLE;
 const PAKKET = { combi: { naam: 'Rekenen + Taal', apps: ['rekenen', 'taal'] }, rekenen: { naam: 'Alleen Rekenen', apps: ['rekenen'] }, taal: { naam: 'Alleen Taal', apps: ['taal'] }, woordjes: { naam: 'Alleen Woordjes', apps: ['woordjes'] }, engels: { naam: 'Alleen Engels', apps: ['engels'] }, geschiedenis: { naam: 'Alleen Geschiedenis', apps: ['geschiedenis'] }, topo: { naam: 'Alleen Topo', apps: ['topo'] }, verkeer: { naam: 'Alleen Verkeer', apps: ['verkeer'] }, typen: { naam: 'Alleen Typen', apps: ['typen'] }, natuur: { naam: 'Alleen Natuur & Techniek', apps: ['natuur'] }, burgerschap: { naam: 'Alleen Burgerschap', apps: ['burgerschap'] }, lezen: { naam: 'Alleen Begrijpend Lezen', apps: ['lezen'] }, digitaal: { naam: 'Alleen Digitaal', apps: ['digitaal'] }, compleet: { naam: 'Compleet (alle vakken)', apps: ['rekenen', 'taal', 'woordjes', 'engels', 'geschiedenis', 'topo', 'verkeer', 'typen', 'natuur', 'burgerschap', 'lezen', 'digitaal'] } };
 // Sander 9-12: kiezen is nog maar Compleet (alle vakken, per maand of per jaar) of één vak. Typen los is de typcursus.
-const KEUZES = ['compleet', 'rekenen', 'taal', 'topo', 'engels', 'lezen'];
+const KEUZES = ['compleet', 'rekenen', 'taal', 'topo', 'engels', 'lezen', 'natuur', 'burgerschap', 'geschiedenis', 'verkeer'];   // elk vak dat prijzen.html los aanbiedt (keuring 31, 1-1-2027)
 // extra modules bij een pakket (de prijs komt van de server)
 const EXTRA_NAAM = { woordjes: 'Woordjes op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau', digitaal: 'Digitaal op Niveau' };
 const EXTRA_INFO = {
@@ -80,7 +80,7 @@ function tekenStappen() {
   const stappen = [
     ['Account gemaakt', true, 'U bent ingelogd.'],
     ['Kind toevoegen', kinderen.length > 0, 'Klik bij "Kinderen" op "Kind toevoegen". Alleen een bijnaam en de groep of klas.'],
-    ['Gratis proefweek starten', !!loopt || !!(st.aankopen || []).length, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
+    st.maandcode ? ['Gratis maand gestart', true, ''] : ['Gratis proefweek starten', !!loopt || !!(st.aankopen || []).length, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
     ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Kies bij "Koppel het apparaat van uw kind" welk apparaat uw kind gebruikt en volg de stappen.'],
   ];
   const nu = stappen.findIndex(s => !s[1]);
@@ -113,7 +113,7 @@ function tekenAbonnement() {
     h += `<p class="rij"><span class="status uit">Voorbij</span><span><b>Uw gratis periode is voorbij.</b></span></p><p>Er is niets afgeschreven. De voortgang van uw kinderen is bewaard. Wilt u verder? Kies hieronder een abonnement.</p>`;
   } else if (ab && st.gratis && st.maandcode) {
     h += `<p class="rij"><span class="status ok">Gratis</span><span><b>Gratis maand</b>: Compleet op Niveau voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>
-      <p>Alle vakken staan open tot en met <b>${datum(ab.betaald_tot)}</b>. Tijdens de gratis maand betaalt u niets en wordt er niets afgeschreven. Daarna stopt het vanzelf. Verder oefenen na de gratis maand is betaald: dat kiest u alleen als u dat zelf wilt, hier in het portaal. Een kind erbij kost niets.</p>`
+      <p>${+new Date(ab.betaald_tot) < Date.now() ? `Uw gratis maand is voorbij. De vakken blijven nog open tot en met <b>${datum(+new Date(ab.betaald_tot) + 7 * 864e5)}</b>.` : `Alle vakken staan open tot en met <b>${datum(ab.betaald_tot)}</b>.`} Tijdens de gratis maand betaalt u niets en wordt er niets afgeschreven. Daarna stopt het vanzelf. Verder oefenen na de gratis maand is betaald: dat kiest u alleen als u dat zelf wilt, hier in het portaal. Een kind erbij kost niets.</p>`
       + (st.maandVerder ? '<div id="maandTerugblik" class="maandterugblik" aria-live="polite"><p class="zacht klein">Uw maand wordt opgehaald…</p></div>' : agendaKnop('maand', ab.betaald_tot, ''));
   } else if (ab && st.gratis) {
     const eind = ab.betaald_tot && new Date(ab.betaald_tot).getFullYear() < 2100 ? `Het account is geldig tot en met <b>${datum(ab.betaald_tot)}</b>.` : 'Er is geen einddatum.';
@@ -129,7 +129,7 @@ function tekenAbonnement() {
     if (w) h += `<p class="concept">Vanaf <b>${datum(ab.betaald_tot)}</b>: ${esc(keuzeNaam(w))} · ${bedrag} ${PER[w.plan]}. Tot die datum blijft alles zoals het nu is.</p>`;
     if (ab.status === 'proef') h += `<p>Uw gratis proefweek loopt tot en met <b>${datum(ab.proef_eind)}</b>. Daarna wordt ${bedrag} ${per} automatisch afgeschreven. Zegt u voor die datum op, dan betaalt u niets.</p>`;
     if (ab.status === 'proef') h += agendaKnop('proef', ab.proef_eind, `${bedrag} ${per}`);
-    if (ab.status === 'actief' && st.proefGeweigerd) h += `<p class="concept"><b>Uw bankrekening had al eens een gratis week.</b> Daarom is uw abonnement meteen gestart, zonder gratis week. Het eerste bedrag (${bedrag}) wordt binnen een paar dagen afgeschreven. Wilt u dat niet? Kies dan hieronder "Meteen stoppen en geld terug": u krijgt alles terug.</p>`;
+    if (ab.status === 'actief' && st.proefGeweigerd) h += `<p class="concept"><b>Uw bankrekening had al eens een gratis week.</b> Daarom is uw abonnement meteen gestart, zonder gratis week. Het eerste bedrag (${bedrag}) wordt binnen een paar dagen afgeschreven. Wilt u dat niet? Kies dan hieronder "Overeenkomst herroepen": u krijgt alles terug.</p>`;
     if (ab.status === 'actief' && !st.proefGeweigerd) h += `<p>Betaald tot ${datum(ab.betaald_tot)}. Daarna wordt het automatisch verlengd${w ? '.' : CADEAU_AAN ? `. <b>Volgende afschrijving: ${bedrag}</b> rond ${datum(ab.betaald_tot)}.` : ` (${bedrag} ${per}).`}</p>`;
     if (ab.status === 'actief' && !st.proefGeweigerd && (w ? w.plan : ab.plan) === 'jaar') h += agendaKnop('jaar', ab.betaald_tot, w ? '' : `${bedrag} ${per}`);
     if (ab.status === 'achterstand') h += st.toegang.ok
@@ -156,7 +156,7 @@ function tekenAbonnement() {
     const extraTekst = (x, pk) => PAKKET[pk] && PAKKET[pk].alleenJaar ? `${euroC(gezinsprijs(pk, 'jaar', n, p, [x]).totaal - gezinsprijs(pk, 'jaar', n, p).totaal)} per jaar extra.` : `${euroC(gezinsprijs(pk, 'maand', n, p, [x]).totaal - gezinsprijs(pk, 'maand', n, p).totaal)} per maand of ${euroC(gezinsprijs(pk, 'jaar', n, p, [x]).totaal - gezinsprijs(pk, 'jaar', n, p).totaal)} per jaar extra.`;
     extraTekstNu = extraTekst;
     h += naMaand ? `<h3>Verder na uw gratis maand?</h3>
-      <p>Uw gratis maand loopt gewoon door tot en met <b>${datum(st.maandVerder)}</b>. Kiest u nu een abonnement, dan gaat het daarna verder zonder onderbreking. U betaalt nu met iDEAL het eerste bedrag; de betaalde periode begint pas na uw gratis maand. Er komt geen extra gratis week bij. Kiest u niets, dan stopt het vanzelf en wordt er niets afgeschreven.</p>`
+      <p>${+new Date(ab.betaald_tot) < Date.now() ? 'Uw gratis maand is voorbij. Kiest u nu een abonnement, dan gaat het meteen verder, zonder onderbreking. U betaalt nu met iDEAL het eerste bedrag; de betaalde periode begint vandaag.' : `Uw gratis maand loopt door tot en met <b>${datum(ab.betaald_tot)}</b>. Kiest u nu een abonnement, dan gaat het daarna verder zonder onderbreking. U betaalt nu met iDEAL het eerste bedrag; de betaalde periode begint pas na uw gratis maand.`} Er komt geen extra gratis week bij. Kiest u niets, dan stopt het vanzelf en wordt er niets afgeschreven.</p>`
       : `<p>${proef ? `<b>Probeer het ${p.proef.dagen} dagen gratis.</b> Kies wat er daarna gebeurt:` : 'Kies uw abonnement:'}</p>`;
     h += `
       ${geenKind ? '<p class="concept">Voeg eerst hieronder bij "Kinderen" uw kind toe. Daarna kunt u starten.</p>' : ''}
@@ -194,7 +194,7 @@ function tekenAbonnement() {
   if (vb) { const toonVerder = () => { const pk = el.querySelector('input[name=pakket]:checked'), pl = el.querySelector('input[name=plan]:checked'); if (!pk) return;
       const n = Math.max(1, ST.kinderen.length), begin = new Date(+new Date(st.maandVerder) + 864e5);
       if (!pl) { vb.innerHTML = `Kies per maand of per jaar. Daarna ziet u hier het bedrag. De betaalde periode begint op <b>${datum(begin)}</b>.`; return; }
-      vb.innerHTML = `U betaalt nu <b>${euroC(gezinsprijs(pk.value, pl.value, n, p).totaal)}</b> ${PER[pl.value]} voor ${kinderTekst(n)}${n > 1 ? ' (met gezinskorting)' : ''}. De betaalde periode begint op <b>${datum(begin)}</b>${pl.value === 'jaar' ? '' : '; daarna wordt elke maand automatisch afgeschreven tot u opzegt'}.`; };
+      vb.innerHTML = `U betaalt nu <b>${euroC(gezinsprijs(pk.value, pl.value, n, p).totaal)}</b> ${PER[pl.value]} voor ${kinderTekst(n)}${n > 1 ? ' (met gezinskorting)' : ''}. De betaalde periode begint op <b>${datum(begin)}</b>${pl.value === 'jaar' ? '; na dat jaar wordt het automatisch met een jaar verlengd, tot u opzegt. Opzeggen kan altijd, hier in uw account' : '; daarna wordt elke maand automatisch afgeschreven tot u opzegt'}.`; };
     for (const r of [...el.querySelectorAll('input[name=pakket]'), ...el.querySelectorAll('input[name=plan]')]) r.addEventListener('change', toonVerder);
     toonVerder(); }
   const o = $('#opzeggen'); if (o) o.onclick = opzeggen;
@@ -986,6 +986,8 @@ async function overstappen() {
     toon('#portaal', false); melding(e.message, true, 15000);
   }
 }
+// codes nog niet bewaard: waarschuwen voordat de ouder de pagina verlaat of ververst
+addEventListener('beforeunload', e => { if (window.CODES_OPEN) { e.preventDefault(); e.returnValue = ''; } });
 async function nieuweCodes() {
   if (!confirm('Nieuwe codes maken? De oude accountcode en reservecode werken daarna niet meer.')) return;
   try {
@@ -1043,8 +1045,10 @@ async function verwijder() {
   let nieuw = null; try { nieuw = JSON.parse(localStorage.getItem('opniveau-nieuw') || 'null'); } catch (_) {}
   // al vóór iDEAL bewaard (aanmelden.js): niet nog eens tonen
   if (nieuw && nieuw.getoond && ST) { try { localStorage.removeItem('opniveau-nieuw'); } catch (_) {} nieuw = null; }
-  if (nieuw && ST && START.get('betaling') === 'terug') {
+  // ook na verversen: de codes blijven in beeld tot de ouder heeft aangevinkt dat ze bewaard zijn (keuring 31, 1-1-2027)
+  if (nieuw && ST) {
     window.CODES_OPEN = true; toon('#portaal', false);
+    if (/FBAN|FBAV|Instagram|musical_ly|BytedanceWebview/i.test(navigator.userAgent || '')) toon('#cInApp');
     toonCodes(nieuw, async () => { window.CODES_OPEN = false; try { localStorage.removeItem('opniveau-nieuw'); } catch (_) {} toon('#portaal'); const k = $('#koppelNu'); if (k && !k.classList.contains('verborgen')) k.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
   // terug van Mollie: de webhook is meestal binnen een paar seconden verwerkt

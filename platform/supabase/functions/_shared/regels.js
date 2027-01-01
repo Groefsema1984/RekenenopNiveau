@@ -173,6 +173,7 @@ export function mogelijkeBedragen(pakket, plan) {
   return [...uit];
 }
 export const DEMO_DAGEN = 30;              // democode voor scholen (promotiepakket): zo lang werkt hij
+export const KEURDER_DAGEN = 365;          // democode voor de keurder van de app-winkels (Apple, Google): een jaar, in te trekken in beheer
 export const MAX_DEMO_APPARATEN = 500;     // zoveel keer koppelen per democode (een heel team op meerdere apparaten)
 export const COULANCE_DAGEN = 7;          // zo lang blijft de app open na de vervaldatum: een incasso duurt een paar dagen, en na een mislukte incasso krijgt de ouder tijd
 export const KOPPEL_MINUTEN = 7 * 24 * 60; // zo lang is een koppelcode (link) geldig: 7 dagen, zodat de ouder hem rustig kan delen; hij werkt één keer
