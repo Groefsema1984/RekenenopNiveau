@@ -140,8 +140,13 @@ function rsTeken() {
   const el = $('#resultaten'); if (!el || !RS) return;
   if (!RS.kinderen.length) { el.innerHTML = '<p class="zacht klein">Voeg eerst een kind toe.</p>'; return; }
   const k = RS_KIND = RS.kinderen.find(x => x.id === (RS_KIND && RS_KIND.id)) || RS.kinderen[0];
+  const knoppen0 = RS.kinderen.length > 1 ? `<div class="rs-kinderen" role="group" aria-label="Kies een kind">${RS.kinderen.map(x => `<button type="button" data-rskind="${esc(x.id)}" aria-pressed="${x.id === k.id}">${esc(x.bijnaam)}</button>`).join('')}</div>` : '';
+  if (k.fout) { el.innerHTML = knoppen0 + `<p class="klein zacht">De resultaten van ${esc(k.bijnaam)} laden lukte nu niet. Probeer het later nog eens.</p>`; return; }
+  try { rsKind(el, k, knoppen0); }
+  catch (e) { console.error('resultaten', e); el.innerHTML = knoppen0 + `<p class="klein zacht">De resultaten van ${esc(k.bijnaam)} tonen lukte nu niet.</p>`; }
+}
+function rsKind(el, k, knoppen) {
   const apps = k.apps.filter(a => APPNAAM[a.app] && rsGeoefend(a)).sort((a, b) => schermPlek(a.app) - schermPlek(b.app));
-  const knoppen = RS.kinderen.length > 1 ? `<div class="rs-kinderen" role="group" aria-label="Kies een kind">${RS.kinderen.map(x => `<button type="button" data-rskind="${esc(x.id)}" aria-pressed="${x.id === k.id}">${esc(x.bijnaam)}</button>`).join('')}</div>` : '';
   if (!apps.length) { el.innerHTML = knoppen + `<p class="klein zacht">${esc(k.bijnaam)} heeft nog niet geoefend. Na de eerste oefenbeurt staan hier de resultaten.</p>`; return; }
   const min = apps.reduce((t, a) => t + (a.week.minuten || 0), 0), opg = apps.reduce((t, a) => t + (a.week.woordjes ? 0 : a.week.opgaven || 0), 0);
   const goed = apps.reduce((t, a) => t + (a.week.woordjes ? 0 : a.week.goed || 0), 0), dagen = Math.max(0, ...apps.map(a => a.week.dagen || 0));
@@ -169,5 +174,5 @@ document.addEventListener('click', e => {
 async function laadResultaten() {
   const el = $('#resultaten'); if (!el) return;
   try { RS = await functie('ouder', { actie: 'resultaten' }); rsTeken(); }
-  catch (e) { el.innerHTML = '<p class="zacht klein">De resultaten laden lukte nu niet.</p>'; }
+  catch (e) { console.error('resultaten', e); el.innerHTML = `<p class="zacht klein">De resultaten laden lukte nu niet${e && e.message ? ` (${esc(e.message)})` : ''}. Probeer het over een paar minuten nog eens.</p>`; }
 }
