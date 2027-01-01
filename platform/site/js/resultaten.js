@@ -94,9 +94,9 @@ function rsPlan(k, apps) {
     if (a && a.fouten.type.length) plan.push(`<b>Let op de ${esc(a.fouten.type[0][0].toLowerCase())}-vragen bij ${rsNaam(a.app)}.</b> Daar gingen de meeste fouten mis (${a.fouten.type[0][1]} van de ${a.fouten.n}). Vraag ${naam} om bij zo'n vraag hardop te vertellen hoe het de vraag aanpakt.`);
   }
   const dagen = Math.max(0, ...apps.map(a => a.week.dagen || 0)), min = apps.reduce((t, a) => t + (a.week.minuten || 0), 0);
-  if (!min) plan.push(`<b>Een vast oefenmoment kiezen.</b> ${naam} oefende de afgelopen 7 dagen niet. Een kwartier na het eten, drie keer per week, is een goed begin.`);
-  else if (dagen < 4) plan.push(`<b>Meer dagen, korter.</b> ${naam} oefende op ${rsMeer(dagen, 'dag', 'dagen')} deze week. Drie tot vijf korte keren per week werkt beter dan één keer lang.`);
-  else plan.push(`<b>Het ritme vasthouden.</b> ${naam} oefende op ${dagen} dagen deze week. Dat is precies goed: zo blijft wat het leert ook zitten.`);
+  if (!min) plan.push(`<b>Een vast oefenmoment kiezen.</b> Nog geen oefenmoment deze week. Kies samen een vast moment: tien minuten, drie tot vijf dagen per week.`);
+  else if (dagen < 4) plan.push(`<b>Meer dagen, korter.</b> ${naam} oefende op ${rsMeer(dagen, 'dag', 'dagen')} deze week. Tien minuten op drie tot vijf dagen per week werkt beter dan één keer lang.`);
+  else plan.push(`<b>Het ritme vasthouden.</b> ${naam} oefende op ${dagen} dagen deze week. Dat is precies goed: tien minuten op drie tot vijf dagen per week, zo blijft wat het leert ook zitten.`);
   const zeker = apps.reduce((t, a) => t + a.fouten.zeker, 0), alle = apps.reduce((t, a) => t + a.fouten.n, 0);
   const beter = apps.filter(a => a.groei && a.groei.naar - a.groei.van >= 5).sort((x, y) => (y.groei.naar - y.groei.van) - (x.groei.naar - x.groei.van))[0];
   const hoger = apps.find(a => a.gehaald.length) || apps.find(a => a.start && a.niveau > a.start);
@@ -181,7 +181,7 @@ function rsTegel(id, delen, a) {
   const zwak = doms.filter(x => x.b > 0 && x.b < 80).sort((x, y) => foutIn(y) - foutIn(x) || x.b - y.b)[0];
   if (zwak) let_.push([`${zwak.naam}: nog ${rsStand(zwak.b)} (${Math.round(zwak.b)}%)`, (RS_TIP[id] || {})[zwak.id] ? 'Thuis: ' + RS_TIP[id][zwak.id] : '']);
   if (a.groei && a.groei.van - a.groei.naar >= 10) let_.push([`De laatste 15 dagen ging het minder goed (${a.groei.naar}% goed, was ${a.groei.van}%)`, 'Vaak zit er nieuwe stof bij. Dat komt vanzelf terug in de herhaling.']);
-  if (!a.week.opgaven && !a.week.minuten) let_.push(['De afgelopen 7 dagen niet geoefend', 'Een korte Slimme Start neemt dit vak vanzelf mee.']);
+  if (!a.week.opgaven && !a.week.minuten) let_.push(['Nog geen oefenmoment deze week', 'Kies samen een vast moment. Een korte Slimme Start neemt dit vak vanzelf mee.']);
   if (!op.length && !let_.length && a.week.minuten) op.push(`${a.week.minuten} minuten geoefend deze week.`);
   const punten = op.slice(0, 3).map(t => `<div class="rs-punt op"><span class="m" aria-hidden="true">✓</span><span>${esc(t)}</span></div>`).join('')
     + let_.slice(0, 2).map(([t, tip]) => `<div class="rs-punt let"><span class="m" aria-hidden="true">!</span><span><b>${esc(t)}</b>${tip ? `<small>${esc(tip)}</small>` : ''}</span></div>`).join('');
@@ -246,7 +246,7 @@ function rsKind(el, k, knoppen) {
         : `<div class="rs-plan"><p class="m0">${esc(k.bijnaam)} heeft nog niet geoefend. Na de eerste oefenbeurt staat hier uw ouderplan.</p></div>`}</div>
     <h3>Vooruitgang</h3><div class="rs-per" role="group" aria-label="Kies een periode">${perKnop}</div>${vooruit}
     <h3>Per vak</h3><div class="rs-tegels">${tegels.join('')}</div>
-    <p class="klein zacht">Gebruikte uw kind bij een vraag een hint, dan telt die vraag als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. Vragen en antwoorden zelf bewaren we niet, alleen de soort fout.</p>`;
+    <p class="klein zacht">Gebruikte uw kind bij een vraag een hint, dan telt die vraag als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. Vragen en antwoorden zelf bewaren we niet, alleen de soort fout. Gebruik dit overzicht om samen te oefenen, niet als rapport of straf.</p>`;
 }
 document.addEventListener('click', e => {
   const p = e.target.closest && e.target.closest('[data-rsper]'); if (p && RS) { RS_PER = p.dataset.rsper; rsTeken(); }
