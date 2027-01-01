@@ -46,7 +46,7 @@ L({id:'X5.webshop',niv:9,dom:'V',sub:'pverandering',naam:'Toetsopgave: kortingsc
 });
 // ---------- Reizen: N2 en N4 ----------
 L({id:'X2.bus',niv:6,dom:'M',sub:'tijd',naam:'Toetsopgave: welke bus moet je nemen?',ctx:true,
-  uitleg:'Reken terug vanaf de tijd dat je er moet zijn. Tel alle stukken op: lopen, de rit en weer lopen.',
+  uitleg:'Reken terug vanaf de tijd dat je er moet zijn. Tel alle stukken op: de rit en het lopen.',
   gen(r){ const s=r.pick([7*60+32,7*60+37,7*60+42]),q=15; const ritten=[0,1,2,3].map(i=>s+i*q); const rit=r.pick([14,18,22,25]),loop=r.pick([4,6,8]); const begin=8*60+30; const ok=ritten.filter(t=>t+rit+loop<begin); return {ritten,rit,loop,begin,laatste:ok[ok.length-1],lijn:r.pick([5,12,73,105])} },
   vraag:v=>`${bron('🚌 Lijn '+v.lijn+' · richting Centrum',bronTabel(['Halte','Vertrek'],[['Dorpsplein',v.ritten.map(tijdStr).join(' · ')]])+`<p class="bronvoet">Reistijd Dorpsplein → halte School: ${v.rit} minuten · wifi aan boord · Ritprijs € 1,20</p>`)}Van halte School loop je nog ${v.loop} minuten naar school. Je moet vóór ${tijdStr(v.begin)} op school zijn. Welke bus is de laatste waarmee dat lukt?`,
   opties:v=>v.ritten.slice().reverse().map(t=>[tijdStr(t),t===v.laatste,t>v.laatste?`Met deze bus ben je pas om ${tijdStr(t+v.rit+v.loop)} op school. Dat is niet vóór ${tijdStr(v.begin)}.`:'Die is op tijd, maar er is een latere bus die ook op tijd is.']),
@@ -117,7 +117,7 @@ L({id:'X6.energie',niv:10,dom:'M',sub:'eenheden',naam:'Toetsopgave: energiekoste
 });
 L({id:'X8.terugverdien',niv:12,dom:'B',sub:'formules',naam:'Toetsopgave: terugverdientijd',rm:true,ctx:true,dec:1,verwar:['B8.breakeven'],
   uitleg:'Terugverdientijd = extra aanschafprijs : besparing per jaar. Reken de besparing eerst uit in euro per jaar.',
-  gen(r){ const w1=r.pick([100,150,200]),w2=r.pick([20,30,40]),u=r.pick([3,4,5,6]),p=r.pick([0.3,0.35,0.4]),x=r.pick([60,80,100,120]); const b=rondaf((w1-w2)/1000*u*365*p,2); return {w1,w2,u,p,x,b,c:r.pick([['oude koelkast','zuinige koelkast'],['oude tv','nieuwe led-tv'],['oude pc','zuinige laptop']])} },
+  gen(r){ const w1=r.pick([100,150,200]),w2=r.pick([20,30,40]),u=r.pick([3,4,5,6]),p=r.pick([0.3,0.35,0.4]),x=r.pick([60,80,100,120]); const b=rondaf((w1-w2)/1000*u*365*p,2); return {w1,w2,u,p,x,b,c:r.pick([['oude tv','nieuwe led-tv'],['oude pc','zuinige laptop']])} },
   vraag:v=>`${bron('💡 Vergelijking',bronTabel(['','Vermogen','Aanschaf','Garantie'],[[v.c[0],v.w1+' W','al in huis','verlopen'],[v.c[1],v.w2+' W',eur(v.x),'5 jaar']])+`<p class="bronvoet">Stroomprijs ${eur(v.p,true)} per kWh · Gebruik: ${v.u} uur per dag, 365 dagen per jaar</p>`)}Na hoeveel jaar heb je de aanschaf van de ${v.c[1]} terugverdiend door de lagere stroomkosten? Rond af op 1 decimaal.`,
   antw:v=>rondaf(v.x/v.b,1), eenheid:'jaar',
   stappen:v=>[st(`Verschil: ${v.w1} − ${v.w2} = ${v.w1-v.w2} W = ${nl((v.w1-v.w2)/1000)} kW`,(v.w1-v.w2)/1000),st(`Per jaar: ${nl((v.w1-v.w2)/1000)} × ${v.u} × 365 = ${nl(rondaf((v.w1-v.w2)/1000*v.u*365,3))} kWh`,rondaf((v.w1-v.w2)/1000*v.u*365,3)),st(`Besparing: × ${nl(v.p)} = ${eur(v.b,true)} per jaar`,v.b),st(`${v.x} : ${nl(v.b)} ≈ ${nl(rondaf(v.x/v.b,1))} jaar`,rondaf(v.x/v.b,1))],

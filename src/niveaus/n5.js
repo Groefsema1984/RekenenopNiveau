@@ -19,7 +19,7 @@ L({id:'G5.breukdelen',niv:9,dom:'G',sub:'breuken',naam:'Delen door een breuk',de
   anders:v=>({tekst:`Teken ${Math.ceil(v.a)} stroken en verdeel elke strook in stukjes van ${fr(v.t/v.n)}. Tel de stukjes.`,svg:FIG.strook(v.n,v.n,`1 geheel = ${nl(v.n/v.t)} stukjes van ${fr(v.t/v.n)}`)})
 });
 L({id:'G5.schatten',niv:9,dom:'G',sub:'getalbegrip',naam:'Schatten en ordegrootte',
-  uitleg:'Rond de getallen af op één cijfer (plus nullen) en reken daarmee. 398 × 52 ≈ 400 × 50 = 20 000.',
+  uitleg:'Rond de getallen af op één cijfer (plus nullen) en reken daarmee. 398 × 52 ≈ 400 × 50 = 20.000.',
   gen(r){ const a=r.int(2,9)*10**r.int(1,3)+r.int(-9,9),b=r.int(2,9)*10**r.int(1,2)+r.int(-4,4); return {a,b,op:r.pick(['×',':'])} },
   vraag:v=>v.op==='×'?`Welke schatting past het best bij <b>${nl(v.a)} × ${nl(v.b)}</b>?`:`Welke schatting past het best bij <b>${nl(v.a*v.b)} : ${nl(v.b)}</b>?`,
   opties:v=>{ const rd=n=>{const o=10**Math.floor(Math.log10(n));return Math.round(n/o)*o}; const g=v.op==='×'?rd(rd(v.a)*rd(v.b)):rd(v.a); return [[nl(g),true],[nl(g/10),false,'Tel de nullen: je zit een factor 10 te laag.'],[nl(g*10),false,'Tel de nullen: je zit een factor 10 te hoog.'],[nl(g*100),false,'Dit is veel te groot. Rond af en tel de nullen.']] },
@@ -86,7 +86,7 @@ L({id:'M5.kmums',niv:9,dom:'M',sub:'eenheden',naam:'Snelheid omrekenen: km/u en 
   anders:v=>({tekst:'Verhoudingstabel van meters per seconde naar per uur:',tabel:{kop:['Tijd','Afstand'],rijen:[['1 s',nl(v.ms)+' m'],['3600 s',nl(v.ms*3600)+' m'],['1 uur',nl(v.kmu)+' km']]}})
 });
 L({id:'M5.cilinder',niv:9,dom:'M',sub:'inhoud',naam:'Inhoud van een cilinder',rm:true,dec:1,tol:v=>Math.max(.06,Math.PI*v.r*v.r*v.h/1000*.0015),
-  fig:v=>FIG.cilinder('r = '+v.r+' cm',v.h+' cm'),   /* schets (ronde 28-12) */
+  fig:v=>FIG.cilinder('r = '+v.r+' cm',v.h+' cm',{verh:v.h/(2*v.r)}),   /* schets (ronde 28-12) */
   uitleg:'Inhoud cilinder = oppervlakte grondvlak × hoogte = π × r × r × h. In cm krijg je cm³; 1000 cm³ = 1 liter.',
   gen(r){ const [c,rs,hs]=r.pick([['Een blik',[3,4,5],[10,12,15]],['Een regenton',[25,30],[80,90,100]],['Een vaas',[5,6,8],[20,25,30]],['Een emmer',[12,15],[25,30]],['Een drinkfles',[3,4],[20,25]]]); return {r:r.pick(rs),h:r.pick(hs),c} }, // realistische maten
   vraag:v=>`${v.c} is een cilinder met een straal van ${v.r} cm en een hoogte van ${v.h} cm. Hoeveel liter past erin? Rond af op 1 decimaal.`,

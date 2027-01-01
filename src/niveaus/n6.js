@@ -3,14 +3,14 @@ const SUP = n => String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['01
 const wn = (m,n) => `${nl(m)} × 10${SUP(n)}`;           // wetenschappelijke notatie als tekst
 // ---------- Getallen ----------
 L({id:'G6.wetnot',niv:10,dom:'G',sub:'getalbegrip',naam:'Wetenschappelijke notatie',
-  uitleg:'Grote getallen schrijf je kort als getal × macht van 10. 4 500 000 = 4,5 × 10⁶: de komma schuift 6 plaatsen. Het eerste getal ligt altijd tussen 1 en 10.',
+  uitleg:'Grote getallen schrijf je kort als getal × macht van 10. 4.500.000 = 4,5 × 10⁶: de komma schuift 6 plaatsen. Het eerste getal ligt altijd tussen 1 en 10.',
   gen(r){ const m=r.pick([1.2,2.5,3.2,4.5,6,7.8,9.1,1.05,8.4]),n=r.int(3,9); return {m,n,x:rondaf(m*10**n,0),type:r.pick(['getal','exp']),c:r.pick(['Een land heeft','Een filmpje heeft','Een game is','De zon staat op'])} },
   vraag:v=>v.type==='getal'?`Een getal is in wetenschappelijke notatie <b>${wn(v.m,v.n)}</b>. Schrijf het als gewoon getal.`:`Je schrijft <b>${nl(v.x)}</b> in wetenschappelijke notatie als ${nl(v.m)} × 10<sup>?</sup>. Wat is de exponent?`,
   antw:v=>v.type==='getal'?v.x:v.n,
   stappen:v=>v.type==='getal'?[st(`10${SUP(v.n)} = een 1 met ${v.n} nullen = ${nl(10**v.n)}`,10**v.n),st(`${nl(v.m)} × ${nl(10**v.n)} = ${nl(v.x)}`,v.x)]:[st(`Zet de komma achter het eerste cijfer: ${nl(v.m)}`,v.m),st(`De komma schuift ${v.n} plaatsen, dus de exponent is ${v.n}`,v.n)],
   fouten:v=>v.type==='getal'?[[rondaf(v.m*10**(v.n-1),0),`Keer 10${SUP(v.n)} schuift de komma ${v.n} plaatsen naar rechts. Tel opnieuw.`],[rondaf(v.m*10**(v.n+1),0),`Je schoof de komma één plaats te ver. Het zijn ${v.n} plaatsen.`],[rondaf(v.m*v.n*10,1),'10 tot de macht '+v.n+' is niet 10 × '+v.n+'.']]:[[v.n+1,'Je telde alle cijfers. De exponent is het aantal plaatsen dat de komma schuift.'],[v.n-1,'Tel de plaatsen nog eens vanaf de komma achter het eerste cijfer.']],
   anders:v=>`Elke keer × 10 schuift de komma één plaats. ${nl(v.m)} → ${[1,2,3].map(i=>nl(rondaf(v.m*10**i,2))).join(' → ')} → … Na ${v.n} keer heb je ${nl(v.x)}.`,
-  koppel:(v,r)=>({vraag:'Koppel de getallen die even groot zijn.',paren:r.shuffle([['3 × 10³','3000'],['3 × 10⁴','30 000'],['3,5 × 10³','3500'],['3,5 × 10⁴','35 000'],['3 × 10⁶','3 000 000'],['3,5 × 10⁶','3 500 000']]).slice(0,4)})
+  koppel:(v,r)=>({vraag:'Koppel de getallen die even groot zijn.',paren:r.shuffle([['3 × 10³','3000'],['3 × 10⁴','30.000'],['3,5 × 10³','3500'],['3,5 × 10⁴','35.000'],['3 × 10⁶','3.000.000'],['3,5 × 10⁶','3.500.000']]).slice(0,4)})
 });
 L({id:'G6.rekenvolgorde',niv:10,dom:'G',sub:'bewerkingen',naam:'Rekenvolgorde met machten',verwar:['G3.volgorde'],
   uitleg:'Volgorde: eerst haakjes, dan machten, dan × en :, dan + en −. 3 + 2 × 4² = 3 + 2 × 16 = 35.',
@@ -51,7 +51,7 @@ L({id:'V6.groeinperioden',niv:10,dom:'V',sub:'groei',naam:'Groei over meerdere p
   antw:v=>rondaf(v.b*v.g**v.n,v.d), eenheid:v=>v.eh,
   stappen:v=>[st(`Groeifactor per ${v.per}: ${nl(v.g)}`,v.g),st(`Na ${v.n} keer: ${nl(v.b)} × ${nl(v.g)}${SUP(v.n)}`),st(`= ${nl(rondaf(v.b*v.g**v.n,v.d))}`,rondaf(v.b*v.g**v.n,v.d))],
   fouten:v=>[[rondaf(v.b*(1+(v.up?1:-1)*v.n*v.p/100),v.d),'Je nam '+(v.per==='jaar'?'elk':'elke')+' '+v.per+' hetzelfde bedrag. Maar het percentage gaat steeds over de nieuwe waarde.'],[rondaf(v.b*v.g*v.n,v.d),'Je vermenigvuldigde met '+v.n+'. Je moet '+v.n+' keer met '+nl(v.g)+' vermenigvuldigen: tot de macht '+v.n+'.'],[rondaf(v.b*v.g**(v.n-1),v.d),'Tel de perioden: het zijn er '+v.n+'.']],
-  anders:v=>({tekst:'Maak een tabel per '+v.per+'. Elke stap is × '+nl(v.g)+'.',tabel:{kop:[v.per,'waarde'],rijen:[0,1,2,3].map(i=>[i,nl(rondaf(v.b*v.g**i,2))]).concat([[v.n,nl(rondaf(v.b*v.g**v.n,v.d))]])}}),
+  anders:v=>({tekst:'Maak een tabel per '+v.per+'. Elke stap is × '+nl(v.g)+'.',tabel:{kop:[v.per,'waarde'],rijen:[0,1,2,3].filter(i=>i<v.n).map(i=>[i,nl(rondaf(v.b*v.g**i,2))]).concat([[v.n,nl(rondaf(v.b*v.g**v.n,v.d))]])}}),
   sab:v=>({intro:`Beginwaarde ${nl(v.b)}, ${v.per==='jaar'?'elk':'elke'} ${v.per} ${nl(v.p)}% ${v.up?'erbij':'eraf'}. Sem rekent de waarde na ${v.n} keer uit.`,stappen:[`${nl(v.p)}% van ${nl(v.b)} is ${nl(v.b*v.p/100)}.`,`Na ${v.n} keer is dat ${v.n} × ${nl(v.b*v.p/100)} = ${nl(v.n*v.b*v.p/100)} ${v.up?'erbij':'eraf'}.`,`Antwoord: ${nl(rondaf(v.b*(1+(v.up?1:-1)*v.n*v.p/100),v.d))}`],fout:1,juist:rondaf(v.b*v.g**v.n,v.d),check:rondaf(v.b*(1+(v.up?1:-1)*v.n*v.p/100),v.d),eenheid:v.eh,vraag:'Wat is de waarde echt?'+(v.d===0?' (rond af op een heel getal)':v.d===2?' (rond af op 2 decimalen)':''),uitleg:'Het percentage gaat '+(v.per==='jaar'?'elk':'elke')+' '+v.per+' over de nieuwe waarde. Daarom vermenigvuldig je met de groeifactor tot de macht '+v.n+'.',goed:[`Groeifactor ${nl(v.g)}`,`${nl(v.b)} × ${nl(v.g)}${SUP(v.n)} = ${nl(rondaf(v.b*v.g**v.n,v.d))}`]})
 });
 L({id:'V6.btwexcl',niv:10,dom:'V',sub:'procent',naam:'Prijs zonder btw terugrekenen',rm:true,verwar:['V4.terugrekenen','V4.btw'],
@@ -66,7 +66,7 @@ L({id:'V6.btwexcl',niv:10,dom:'V',sub:'procent',naam:'Prijs zonder btw terugreke
   sab:v=>({intro:`De ${v.d} kost ${eur(v.inc)} inclusief ${v.b}% btw. Lars rekent de prijs zonder btw uit.`,stappen:[`De btw is ${v.b}% van ${eur(v.inc)}.`,`${nl(v.b/100)} × ${nl(v.inc)} = ${nl(rondaf(v.inc*v.b/100,2))}`,`Zonder btw: ${eur(rondaf(v.inc*(100-v.b)/100,2))}`],fout:0,juist:v.ex,check:rondaf(v.inc*(100-v.b)/100,2),eenheid:'€',vraag:'Wat is de prijs zonder btw echt?',uitleg:'De btw is '+v.b+'% van de prijs zonder btw, niet van de prijs met btw. Deel door '+nl((100+v.b)/100)+'.',goed:[`${eur(v.inc)} = ${100+v.b}%`,`${nl(v.inc)} : ${nl((100+v.b)/100)} = ${eur(v.ex)}`]})
 });
 L({id:'V6.wisselkoers',niv:10,dom:'V',sub:'vtabel',naam:'Wisselkoersen',rm:true,dec:2,
-  uitleg:'Een wisselkoers is een verhouding: 1 euro = 1,08 dollar. Van euro naar dollar: keer 1,08. Van dollar naar euro: delen door 1,08. Controleer: in de munt met het kleinere bedrag per eenheid krijg je meer.',
+  uitleg:'Een wisselkoers is een verhouding: 1 euro = 1,08 dollar. Van euro naar dollar: keer 1,08. Van dollar naar euro: delen door 1,08. Controleer: is 1 euro meer waard dan 1 dollar? Dan krijg je minder euro\'s dan dollars.',
   gen(r){ const [munt,k]=r.pick([['Amerikaanse dollar',1.08],['Britse pond',0.85],['Zwitserse frank',0.95],['Turkse lira',35],['Japanse yen',160],['Zweedse kroon',11.5]]); return {munt,k,naarEur:r.ja(),b:r.pick([20,50,75,120,250,400]),c:r.pick(['voor een concertkaartje','voor je vakantie','voor een game in een buitenlandse webshop','voor souvenirs'])} },
   vraag:v=>v.naarEur?`Je betaalt ${nl(v.b)} ${v.munt} ${v.c}. De koers is 1 euro = ${nl(v.k)} ${v.munt}. Hoeveel euro is dat (op 2 decimalen)?`:`Je wisselt ${eur(v.b)} ${v.c}. De koers is 1 euro = ${nl(v.k)} ${v.munt}. Hoeveel ${v.munt} krijg je?`,
   antw:v=>v.naarEur?rondaf(v.b/v.k,2):rondaf(v.b*v.k,2), eenheid:v=>v.naarEur?'€':v.munt,
@@ -109,14 +109,14 @@ L({id:'M6.prisma',niv:10,dom:'M',sub:'inhoud',naam:'Inhoud van een prisma',rm:tr
   anders:v=>`Een prisma is een stapel gelijke plakjes. Eén plakje van 1 ${v.eh===cm3?'cm':'m'} dik heeft de vorm van de driehoek (½ × ${nl(v.b)} × ${nl(v.h)}). Er liggen ${nl(v.l)} plakjes achter elkaar.`
 });
 L({id:'M6.inhoudeenheden',niv:10,dom:'M',sub:'eenheden',naam:'Inhoudsmaten in grote stappen',rm:true,dec:4,verwar:['M4.inhoudmaten'],
-  uitleg:'Bij kubieke maten (m³, dm³, cm³) is elke stap × 1000: 1 m³ = 1000 dm³ = 1 000 000 cm³. Bij liters (l, dl, cl, ml) is elke stap × 10. 1 dm³ = 1 liter en 1 cm³ = 1 ml.',
+  uitleg:'Bij kubieke maten (m³, dm³, cm³) is elke stap × 1000: 1 m³ = 1000 dm³ = 1.000.000 cm³. Bij liters (l, dl, cl, ml) is elke stap × 10. 1 dm³ = 1 liter en 1 cm³ = 1 ml.',
   gen(r){ const [u1,u2,f]=r.pick([['m³','liter',1000],['m³','cm³',1000000],['dm³','cm³',1000],['liter','ml',1000],['liter','cl',100],['m³','dl',10000],['cl','ml',10]]); const y=r.pick([0.25,0.5,1.2,2.5,3.75,4.5,0.08,6]); const omlaag=r.ja(); return omlaag?{van:u1,naar:u2,x:y,y:rondaf(y*f,6),f,omlaag}:{van:u2,naar:u1,x:rondaf(y*f,6),y,f,omlaag} },
   vraag:v=>`Reken om: ${nl(v.x)} ${v.van} = … ${v.naar}`,
   antw:v=>v.y, eenheid:v=>v.naar,
   stappen:v=>v.omlaag?[st(`1 ${v.van} = ${nl(v.f)} ${v.naar}`,v.f),st(`${nl(v.x)} × ${nl(v.f)} = ${nl(v.y)} ${v.naar}`,v.y)]:[st(`1 ${v.naar} = ${nl(v.f)} ${v.van}`,v.f),st(`${nl(v.x)} : ${nl(v.f)} = ${nl(v.y)} ${v.naar}`,v.y)],
   fouten:v=>v.omlaag?[[rondaf(v.x/v.f,8),'Naar een kleinere eenheid krijg je een groter getal: vermenigvuldigen.'],[rondaf(v.x*v.f/10,6),'De stap is te klein. 1 '+v.van+' = '+nl(v.f)+' '+v.naar+'.'],[rondaf(v.x*v.f*10,6),'De stap is te groot. 1 '+v.van+' = '+nl(v.f)+' '+v.naar+'.']]:[[rondaf(v.x*v.f,6),'Naar een grotere eenheid krijg je een kleiner getal: delen.'],[rondaf(v.x/v.f*10,6),'De stap is te klein. 1 '+v.naar+' = '+nl(v.f)+' '+v.van+'.'],[rondaf(v.x/v.f/10,8),'De stap is te groot. 1 '+v.naar+' = '+nl(v.f)+' '+v.van+'.']],
-  anders:v=>({tekst:'Gebruik het inhoudstrapje. Elke trede is × 1000 (bij liters en ml: dl en cl tussendoor, elk × 10).',tabel:{kop:['m³','dm³ = liter','cm³ = ml'],rijen:[['1','1000','1 000 000']]}}),
-  koppel:(v,r)=>({vraag:'Koppel de inhouden die even groot zijn.',paren:r.shuffle([['2,5 m³','2500 liter'],['0,5 m³','500 000 cm³'],['3 liter','300 cl'],['75 cl','0,75 liter'],['4 dm³','4000 ml'],['0,2 m³','2000 dl']]).slice(0,4)})
+  anders:v=>({tekst:'Gebruik het inhoudstrapje. Elke trede is × 1000 (bij liters en ml: dl en cl tussendoor, elk × 10).',tabel:{kop:['m³','dm³ = liter','cm³ = ml'],rijen:[['1','1000','1.000.000']]}}),
+  koppel:(v,r)=>({vraag:'Koppel de inhouden die even groot zijn.',paren:r.shuffle([['2,5 m³','2500 liter'],['0,5 m³','500.000 cm³'],['3 liter','300 cl'],['75 cl','0,75 liter'],['4 dm³','4000 ml'],['0,2 m³','2000 dl']]).slice(0,4)})
 });
 L({id:'M6.schaalopp',niv:10,dom:'M',sub:'oppervlak',naam:'Oppervlakte op een kaart met schaal',rm:true,dec:4,verwar:['M5.vergroten','V3.schaal'],
   uitleg:'Reken eerst de lengtes om naar echte lengtes in km. Vermenigvuldig dan pas. Doe je het andersom, dan moet je de schaal twee keer gebruiken (in de lengte én in de breedte).',
@@ -124,7 +124,7 @@ L({id:'M6.schaalopp',niv:10,dom:'M',sub:'oppervlak',naam:'Oppervlakte op een kaa
   vraag:v=>`Op een kaart met schaal 1 : ${nl(v.s)} is een ${v.c} een rechthoek van ${v.a} cm bij ${v.b} cm. Hoeveel km² is het in het echt?`,
   antw:v=>rondaf(v.a*v.b*(v.s/100000)**2,4), eenheid:km2,
   stappen:v=>[st(`Lengte: ${v.a} × ${nl(v.s)} = ${nl(v.a*v.s)} cm = ${nl(v.a*v.s/100000)} km`,rondaf(v.a*v.s/100000,4)),st(`Breedte: ${v.b} × ${nl(v.s)} = ${nl(v.b*v.s)} cm = ${nl(v.b*v.s/100000)} km`,rondaf(v.b*v.s/100000,4)),st(`Oppervlakte: ${nl(v.a*v.s/100000)} × ${nl(v.b*v.s/100000)} = ${nl(v.a*v.b*(v.s/100000)**2)} km²`,rondaf(v.a*v.b*(v.s/100000)**2,4))],
-  fouten:v=>[[rondaf(v.a*v.b*v.s/100000,4),'Je gebruikte de schaal maar één keer. Het gebied wordt in de lengte én in de breedte groter.'],[rondaf(v.a*v.b*(v.s/100000)**2*100,4),'Let op: 1 km = 100 000 cm.'],[rondaf((v.a+v.b)*v.s/100000,4),'Dat lijkt op een omtrek. Voor oppervlakte vermenigvuldig je lengte en breedte.']],
+  fouten:v=>[[rondaf(v.a*v.b*v.s/100000,4),'Je gebruikte de schaal maar één keer. Het gebied wordt in de lengte én in de breedte groter.'],[rondaf(v.a*v.b*(v.s/100000)**2*100,4),'Let op: 1 km = 100.000 cm.'],[rondaf((v.a+v.b)*v.s/100000,4),'Dat lijkt op een omtrek. Voor oppervlakte vermenigvuldig je lengte en breedte.']],
   anders:v=>`1 cm op de kaart is ${nl(v.s/100000)} km echt. Een vierkantje van 1 cm bij 1 cm op de kaart is dus ${nl(v.s/100000)} × ${nl(v.s/100000)} = ${nl((v.s/100000)**2)} km². Het gebied is ${v.a*v.b} van die vierkantjes.`
 });
 // ---------- Verbanden ----------
@@ -161,7 +161,7 @@ L({id:'B6.snijpunt',niv:10,dom:'B',sub:'formules',naam:'Wanneer zijn twee abonne
   fouten:v=>[[v.a2-v.a1,'Dat is het verschil in vast bedrag. Deel nog door het verschil per keer.'],[rondaf((v.a2-v.a1)/(v.p1+v.p2),2),'Deel door het verschil per keer, niet door de som.'],[rondaf(v.a2/v.p1,2),'Je moet de verschillen gebruiken, niet één abonnement.']],
   anders:v=>({tekst:'Maak een tabel en kijk wanneer de bedragen gelijk zijn.',tabel:{kop:[v.c[1],'A (€)','B (€)'],rijen:[0,Math.round(v.x0/2),v.x0,v.x0+5].map(x=>[x,nl(v.a1+v.p1*x),nl(v.a2+v.p2*x)])}})
 });
-L({id:'B6.gemhalen',niv:10,dom:'B',sub:'statistiek',naam:'Welk cijfer moet je halen?',rm:true,dec:1,verwar:['B5.gewogen'],
+L({id:'B6.gemhalen',niv:10,dom:'B',sub:'statistiek',naam:'Welk cijfer moet je halen?',rm:true,dec:1,maxAntw:()=>10,verwar:['B5.gewogen'],
   uitleg:'Gemiddelde × aantal = totaal. Reken uit welk totaal je nodig hebt, trek af wat je al hebt: dat moet je nog halen.',
   gen(r){ let c,k,G,s,x; do{ k=r.int(2,4); c=Array.from({length:k},()=>r.int(40,85)/10); G=r.pick([5.5,6,6.5,7,7.5]); s=rondaf(c.reduce((a,b)=>a+b,0),1); x=rondaf(G*(k+1)-s,1) }while(x<5.5||x>9.5); return {c,k,G,s,x,vak:r.pick(CTX.vak)} }, // haalbaar cijfer, geen 1,7
   vraag:v=>`Voor ${v.vak} heb je ${v.k} cijfers: ${v.c.map(x=>nl(x)).slice(0,-1).join('; ')} en ${nl(v.c[v.k-1])}. Er komt nog één toets bij, die even zwaar telt. Welk cijfer moet je halen om precies een ${nl(v.G)} gemiddeld te staan?`,

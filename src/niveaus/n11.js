@@ -69,7 +69,7 @@ L({id:'G01.splitsen',niv:1,dom:'G',sub:'getalbegrip',naam:'Splitsen en aanvullen
   uitleg:'Splitsen betekent: een getal in twee stukken verdelen. 10 = 6 en 4. Ken je de "vriendjes van 10"? Dan reken je sneller.',
   gen(r){ const t=r.pick([10,10,10,8,9,12,15,20]); const a=r.int(1,t-1); const [e,m,i]=r.pick(SNOEP); return {t,a,m,i,k:kind(r)} },
   vraag:v=>`In de doos passen ${v.t} ${v.m}. Er zitten er al ${v.a} in. Hoeveel ${v.m} passen er nog bij?`,
-  fig:v=>v.t<=10?FIG.rekenrek(v.a,null):FIG.rekenrek(Math.min(10,v.a),Math.max(0,v.a-10)),
+  fig:v=>v.t===10?FIG.rekenrek(v.a,null):v.t===20?FIG.rekenrek(Math.min(10,v.a),Math.max(0,v.a-10)):'',   /* rek alleen als de doos 10 of 20 is: grijze kralen = wat er nog bij past (ronde 1-1) */
   antw:v=>v.t-v.a,
   stappen:v=>[st(`${v.a} en hoeveel is samen ${v.t}?`),st(`${v.a} + ${v.t-v.a} = ${v.t}`,v.t-v.a)],
   fouten:v=>[[v.t+v.a,'Je telde alles op. Je zoekt wat er nog bij past.'],[v.a,'Dat is wat er al in zit.'],[v.t-v.a+1,'Bijna. Tel vanaf '+v.a+' door tot '+v.t+'.']],
@@ -139,7 +139,7 @@ const turfSvg = n => { const g=Math.floor(n/5), r=n%5, w=g*30+r*7+4; let s='';
   return `<svg class="turf" width="${w}" height="26" viewBox="0 0 ${w} 26" aria-hidden="true" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${s}</svg>` };
 L({id:'B01.turven',niv:1,dom:'B',sub:'tabellen',naam:'Turven en een tabel lezen',
   uitleg:'Bij turven is elk ding één streepje. Vier streepjes en een streep erdoor is 5.',
-  gen(r){ const d=r.shuffle(DIEREN).slice(0,3).map(x=>[x[1],r.int(2,12)]); return {d,i:r.int(0,2),t:r.pick(['hoeveel','samen'])} },
+  gen(r){ const t=r.pick(['hoeveel','samen']); const d=r.shuffle(DIEREN).slice(0,3).map(x=>[x[1],t==='samen'?r.int(2,6):r.int(2,12)]); return {d,i:r.int(0,2),t} },   /* samen hoogstens 18: groep 3 rekent tot 20 (ronde 1-1) */
   vraag:v=>v.t==='hoeveel'?`In de kinderboerderij tellen de kinderen de dieren. Hoeveel ${v.d[v.i][0]} zijn er?`:`Hoeveel dieren zijn er samen?`,
   fig:v=>`<table class="vtab"><tbody>${v.d.map(x=>`<tr><th>${esc(x[0])}</th><td style="text-align:left;letter-spacing:2px;font-weight:700">${turfSvg(x[1])}</td></tr>`).join('')}</tbody></table>`,
   antw:v=>v.t==='hoeveel'?v.d[v.i][1]:v.d.reduce((a,x)=>a+x[1],0),

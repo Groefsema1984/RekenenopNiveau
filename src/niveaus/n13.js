@@ -6,7 +6,7 @@ L({id:'G06.midden',niv:6,dom:'G',sub:'getalbegrip',naam:'Welk getal ligt precies
   uitleg:'Het midden vind je zo: tel de twee getallen op en deel door 2. Of: neem de helft van het verschil en tel die bij het kleinste getal op.',
   gen(r){ const s=r.pick([[1,0.1],[1,0.5],[10,1],[100,10]]); let a,b; do{ a=r.int(2,40)*s[1]; b=a+r.int(1,12)*2*s[1] }while(b===a); return {a:rondaf(a,2),b:rondaf(b,2)} },
   vraag:v=>`Welk getal ligt op de getallenlijn precies in het midden tussen ${nl(v.a)} en ${nl(v.b)}?`,
-  fig:v=>FIG.lijn(v.a,v.b,rondaf((v.b-v.a)/2,4),[{x:v.a,label:nl(v.a)},{x:v.b,label:nl(v.b)},{x:(v.a+v.b)/2,label:'?',k:'b'}],100),
+  fig:v=>FIG.lijn(v.a,v.b,rondaf((v.b-v.a)/2,4),[{x:v.a},{x:v.b},{x:(v.a+v.b)/2,label:'?',k:'b'}],2),   /* elk getal één keer: onder de lijn (ronde 1-1) */
   antw:v=>rondaf((v.a+v.b)/2,4),
   stappen:v=>[st(`Verschil: ${nl(v.b)} − ${nl(v.a)} = ${nl(rondaf(v.b-v.a,4))}`,rondaf(v.b-v.a,4)),st(`Helft daarvan: ${nl(rondaf((v.b-v.a)/2,4))}`,rondaf((v.b-v.a)/2,4)),st(`${nl(v.a)} + ${nl(rondaf((v.b-v.a)/2,4))} = ${nl(rondaf((v.a+v.b)/2,4))}`,rondaf((v.a+v.b)/2,4))],
   fouten:v=>[[rondaf((v.b-v.a)/2,4),'Dat is de helft van het verschil. Tel die nog bij '+nl(v.a)+' op.'],[rondaf(v.a+v.b,4),'Je telde op, maar vergat te delen door 2.'],[rondaf(v.b-v.a,4),'Dat is de afstand tussen de getallen, niet het midden.']],
@@ -193,7 +193,7 @@ L({id:'B12.gemverandering',niv:12,dom:'B',sub:'grafieken',naam:'Gemiddelde veran
   anders:v=>`Zet twee stippen op de grafiek: bij ${v.i*v.k} en bij ${v.j*v.k}. Hoeveel ben je omhoog of omlaag gegaan, en over hoeveel ${v.c[1]}?`
 });
 L({id:'M12.mantel',niv:12,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een cilinder: hoeveel materiaal?',rm:true,
-  fig:v=>FIG.cilinder(v.d+' '+v.w[1],v.h+' '+v.w[1],{diameter:true}),   /* schets (ronde 28-12) */
+  fig:v=>FIG.cilinder(v.d+' '+v.w[1],v.h+' '+v.w[1],{diameter:true,verh:v.h/v.d}),   /* schets (ronde 28-12) */
   uitleg:'Rol de zijkant (mantel) van een cilinder uit: dat is een rechthoek. De breedte is de omtrek van de cirkel (π × diameter), de hoogte is de hoogte van de cilinder. Boven- en onderkant zijn cirkels: π × r².',
   gen(r){ return {d:r.pick([6,7,8,10,12]),h:r.pick([10,11,12,15,20]),t:r.pick(['mantel','totaal']),w:r.pick([['Een blik tomaten','cm'],['Een koker voor posters','cm'],['Een kaars','cm'],['Een regenton','dm']])} },
   vraag:v=>v.t==='mantel'?`${v.w[0]} is een cilinder met een diameter van ${v.d} ${v.w[1]} en een hoogte van ${v.h} ${v.w[1]}. Hoeveel ${v.w[1]}² materiaal is er nodig voor de zijkant (de mantel)? Rond af op 1 decimaal.`:`${v.w[0]} is een gesloten cilinder met een diameter van ${v.d} ${v.w[1]} en een hoogte van ${v.h} ${v.w[1]}. Wat is de totale oppervlakte, in ${v.w[1]}²? Rond af op 1 decimaal.`,

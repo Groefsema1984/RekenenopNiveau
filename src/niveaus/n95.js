@@ -103,7 +103,7 @@ L({id:'X6.stemmen',niv:6,dom:'V',sub:'procent',naam:'Contextopgave: de klas kies
   fouten:v=>[[v.p,'Dat is het percentage. De vraag is hoeveel kinderen.'],[v.n-v.n*v.p/100,'Dat zijn de kinderen die iets anders kiezen.'],[rondaf(v.n*v.p/10,1),'Kijk nog eens naar 10%. Dat is het aantal gedeeld door 10.']],
   anders:v=>`${v.n} kinderen is 100%. Maak een verhoudingstabel en ga via 10% naar ${v.p}%.`
 });
-L({id:'X6.cijfers',niv:6,dom:'B',sub:'statistiek',naam:'Contextopgave: welk cijfer heb je nodig?',ctx:true,
+L({id:'X6.cijfers',niv:6,dom:'B',sub:'statistiek',naam:'Contextopgave: welk cijfer heb je nodig?',ctx:true,maxAntw:()=>10,
   uitleg:'Gemiddelde keer het aantal cijfers is het totaal. Haal de cijfers die je al hebt van dat totaal af.',
   gen(r){ let c,g,x; do{ c=[r.int(5,9),r.int(5,9),r.int(5,9)]; g=r.pick([6,7,8]); x=4*g-c[0]-c[1]-c[2] }while(x<4||x>10||c.every(y=>y===g)); return {c,g,x} },
   vraag:v=>`${bron('📝 Cijfers rekenen',bronTabel(['Toets','Cijfer'],[['toets 1',v.c[0]],['toets 2',v.c[1]],['toets 3',v.c[2]],['toets 4','?']]))}Je wilt gemiddeld een ${v.g} voor de vier toetsen. Welk cijfer moet je dan voor toets 4 halen?`,

@@ -65,7 +65,7 @@ const AANPAK88 = [
   v=>({vraag:`Je wilt precies weten hoeveel ${v.k1} × ${v.k2} is. Een rekenmachine mag niet. Welke aanpak past het best?`,goed:1})];
 /* getallen die je echt op papier uitrekent: geen tiental, geen 25 of 50, niet net naast een honderdtal */
 function papier88(r){ let k1,k2; do{ k1=r.int(213,689); k2=r.int(23,67) }while(k2%5===0||k2%11===0||[0,1,9].includes(k1%10)||k1%100<12||k1%100>88); return {k1,k2} }
-const AANPAKNAAM88 = ['Uit je hoofd','Op papier','Rekenmachine','Schatten'];
+const AANPAKNAAM88 = ['Precies uit je hoofd','Op papier','Rekenmachine','Schatten'];   /* schatten doe je ook in je hoofd: 'precies' maakt het verschil (ronde 1-1) */
 L({id:'G04.aanpak',niv:4,dom:'G',sub:'bewerkingen',kd:['PO-15A'],naam:'Welke aanpak kies je: uit je hoofd, op papier, rekenmachine of schatten?',
   uitleg:'Makkelijke getallen reken je uit je hoofd. Moeilijke getallen op papier, of met de rekenmachine als dat mag. Wil je alleen weten of het ongeveer klopt? Dan schat je.',
   gen(r){ const [r1,op,r2]=r.pick([[25,'×',4],[300,'+',500],[1000,'−',1],[50,'×',6],[700,'−',200],[20,'×',30]]);
@@ -73,7 +73,7 @@ L({id:'G04.aanpak',niv:4,dom:'G',sub:'bewerkingen',kd:['PO-15A'],naam:'Welke aan
   vraag:v=>AANPAK88[v.t](v).vraag,
   opties:v=>{ const g=AANPAK88[v.t](v).goed;
     const reden={0:'Dit kun je makkelijk uit je hoofd. Dat gaat het snelst.',1:'De rekenmachine mag niet. Uit je hoofd is te moeilijk. Dus op papier.',2:'De getallen zijn groot en een rekenmachine mag. Dat is het snelst en het zekerst.',3:`Je hoeft het niet precies te weten. Rond af: € ${v.p.map(Math.round).join(' + € ')} = € ${v.p.map(Math.round).reduce((x,y)=>x+y,0)}. Dat is minder dan € 20.`}[g];
-    return AANPAKNAAM88.map((n,i)=>i===g?[n,true]:[n,false,g===2&&i===1?'Op papier kan ook. Met de rekenmachine gaat het sneller en zekerder.':reden]) },
+    return AANPAKNAAM88.map((n,i)=>i===g?[n,true]:[n,false,g===2&&i===1?'Op papier kan ook. Met de rekenmachine gaat het sneller en zekerder.':g===3&&i===0?'Precies uitrekenen hoeft hier niet. Schatten gaat sneller. '+reden:reden]) },
   anders:v=>'Stel twee vragen. Moet het precies? Zijn de getallen makkelijk? Mag de rekenmachine?'
 });
 L({id:'G05.kanhet',niv:5,dom:'G',sub:'bewerkingen',kd:['PO-15A'],naam:'Kan dat kloppen? Een uitkomst controleren met een schatting',verwar:['G05.klopthet'],

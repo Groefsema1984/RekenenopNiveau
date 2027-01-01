@@ -136,7 +136,7 @@ L({id:'B4.formuleterug',niv:8,dom:'B',sub:'formules',naam:'Terugrekenen met een 
 });
 L({id:'B4.afstandtijd',niv:8,dom:'B',sub:'grafieken',naam:'Afstand-tijdgrafiek lezen',
   uitleg:'In een afstand-tijdgrafiek betekent een horizontaal stuk: stilstaan. Een steil stuk: snel gaan. Lees begin en eind van een stuk af en reken het verschil uit.',
-  gen(r){ const s1=r.pick([10,12,15,20]),st1=r.pick([1,2]),p=r.int(1,2),s2=r.pick([10,15,20]); const pts=[[0,0]]; let t=0,d=0; for(let i=0;i<st1;i++){t++;d+=s1;pts.push([t,d])} for(let i=0;i<p;i++){t+=0.5;pts.push([t,d])} for(let i=0;i<2;i++){t++;d+=s2;pts.push([t,d])} return {pts,wat:r.pick(['pauze','afstand','laatste']),s2,st1,p} },
+  gen(r){ const s1=r.pick([10,15,20]),st1=r.pick([1,2]),p=r.int(1,2),s2=r.pick([10,15,20]); const pts=[[0,0]]; let t=0,d=0; for(let i=0;i<st1;i++){t++;d+=s1;pts.push([t,d])} for(let i=0;i<p;i++){t+=0.5;pts.push([t,d])} for(let i=0;i<2;i++){t++;d+=s2;pts.push([t,d])} return {pts,wat:r.pick(['pauze','afstand','laatste']),s2,st1,p} },
   vraag:v=>v.wat==='pauze'?`De grafiek laat een fietstocht zien. Hoeveel minuten pauze werd er gehouden?`:v.wat==='afstand'?`De grafiek laat een fietstocht zien. Hoeveel km werd er in totaal gefietst?`:`De grafiek laat een fietstocht zien. Hoeveel km werd er na de pauze gefietst?`,
   fig:v=>FIG.grafiek([{punten:v.pts}],{xmax:Math.ceil(v.pts[v.pts.length-1][0]),xs:0.5,ymax:Math.ceil((v.pts[v.pts.length-1][1]+5)/10)*10,ys:10,xl:'tijd (uur)',yl:'afstand (km)'}),
   antw:v=>v.wat==='pauze'?v.p*30:v.wat==='afstand'?v.pts[v.pts.length-1][1]:2*v.s2, eenheid:v=>v.wat==='pauze'?'min':'km',

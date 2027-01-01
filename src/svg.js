@@ -69,10 +69,11 @@ const FIG = {
   // ===== schetsen bij VO-meetkunde (ronde 28-12): alleen gegeven maten, het gevraagde is een '?' =====
   // cilinder: diameter- of straallabel boven, hoogte links
   cilinder(lr,lh,opt={}){
-    const x=110,w=200,y=54,h=150,ry=22; let o=`<path d="M${x} ${y} v${h} a${w/2} ${ry} 0 0 0 ${w} 0 v-${h}" class="vlak a"/><ellipse cx="${x+w/2}" cy="${y}" rx="${w/2}" ry="${ry}" class="vlak b"/>`;
+    const q=opt.verh||0.75, w=q>1?Math.max(70,Math.round(200/q)):200, h=q>1?200:Math.max(60,Math.round(200*q)), x=110+(200-w)/2, y=54, ry=Math.max(10,Math.round(w*0.11));   /* op verhouding: hoogte : diameter (ronde 1-1) */
+    let o=`<path d="M${x} ${y} v${h} a${w/2} ${ry} 0 0 0 ${w} 0 v-${h}" class="vlak a"/><ellipse cx="${x+w/2}" cy="${y}" rx="${w/2}" ry="${ry}" class="vlak b"/>`;
     o+=opt.diameter?`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" class="lijn"/>`+FIG.t(x+w/2,y-ry-8,lr):`<line x1="${x+w/2}" y1="${y}" x2="${x+w}" y2="${y}" class="lijn"/><circle cx="${x+w/2}" cy="${y}" r="3.5" class="pt"/>`+FIG.t(x+w*.75,y-ry-8,lr);
     o+=`<path d="M${x-14} ${y} v${h}" class="lijn"/><path d="M${x-19} ${y} h10 M${x-19} ${y+h} h10" class="lijn"/>`+FIG.t(x-24,y+h/2+6,lh,{a:'end'});
-    return FIG.wrap(o,x+w+40,y+h+ry+16);
+    return FIG.wrap(o,350,y+h+ry+16);
   },
   // cirkel of bol met de middellijn getekend (ronde 28-12 deel 2): label boven de middellijn
   middellijn(label,bol){
@@ -114,8 +115,8 @@ const FIG = {
   // twee gelijkvormige driehoeken (paal en schaduw), niet op schaal
   schaduw(lh1,ls1,lh2,ls2,naam2){
     const tri=(x,y,w,h,lh,ls,nm)=>`<path d="M${x} ${y} v-${h}" class="dik"/><path d="M${x} ${y-h} L${x+w} ${y}" class="lijn" stroke-dasharray="6 5"/><rect x="${x}" y="${y-3}" width="${w}" height="6" class="vlak zacht"/><path d="M${x} ${y-12} h12 v12" class="lijn"/>`+FIG.t(x-8,y-h/2+6,lh,{a:'end'})+FIG.t(x+w/2,y+26,ls)+FIG.t(x,y-h-10,nm);
-    const o=tri(70,150,70,55,lh1,ls1,'paal')+tri(290,150,180,130,lh2,ls2,naam2)+FIG.t(470,190,'(niet op schaal)',{c:'zacht',fs:13,a:'end'});
-    return FIG.wrap(o,490,200);
+    const o=tri(70,166,70,55,lh1,ls1,'paal')+tri(290,166,180,130,lh2,ls2,naam2)+FIG.t(470,206,'(niet op schaal)',{c:'zacht',fs:13,a:'end'});   /* 16 lager: naam boven de lichtmast valt niet meer af (ronde 1-1) */
+    return FIG.wrap(o,490,216);
   },
   // lijngrafiek: series [{punten:[[x,y]...],naam,k}], as {xmax,ymax,xs,ys,xl,yl}
   grafiek(series,as){
