@@ -29,7 +29,7 @@ L({id:'B4.cirkeldiagram',niv:8,dom:'B',sub:'grafieken',naam:'Cirkeldiagram: perc
 });
 L({id:'M4.prijsm2',niv:8,dom:'M',sub:'oppervlak',naam:'Prijs per m²: vloer en snijverlies',rm:true,ctx:true,verwar:['M3.oppeenheden'],
   uitleg:'Reken eerst de oppervlakte uit in m². Komt er snijverlies bij, tel dat percentage erbij. Je koopt hele pakken: rond naar boven af.',
-  gen(r){ return {l:r.pick([3,3.5,4,4.5,5]),b:r.pick([2.5,3,3.5,4]),pak:r.pick([2,2.2,2.5]),prijs:r.pick([19.95,24.95,29.95]),sv:10} },
+  gen(r){ let l,b,pak; do{ l=r.pick([3,3.5,4,4.5,5]); b=r.pick([2.5,3,3.5,4]); pak=r.pick([2,2.2,2.5]) }while(Math.ceil(l*b/pak-1e-9)===Math.ceil(l*b*1.1/pak-1e-9)); return {l,b,pak,prijs:r.pick([19.95,24.95,29.95]),sv:10} },   /* snijverlies vergeten geeft altijd een ander aantal (ronde 1-1) */
   vraag:v=>`${bron('🏠 Laminaat Eiken Natuur',`<p>Pak = ${nl(v.pak)} m² · ${eur(v.prijs,true)} per pak</p><p class="bronvoet">Reken op ${v.sv}% snijverlies · Dikte 8 mm · Geschikt voor vloerverwarming</p>`)}Je slaapkamer is ${nl(v.l)} m bij ${nl(v.b)} m. Hoeveel pakken laminaat moet je kopen?`,
   antw:v=>Math.ceil(rondaf(v.l*v.b*1.1/v.pak,6)),
   stappen:v=>[st(`Oppervlakte: ${nl(v.l)} × ${nl(v.b)} = ${nl(v.l*v.b)} m²`,rondaf(v.l*v.b,2)),st(`Plus 10%: ${nl(v.l*v.b)} × 1,1 = ${nl(rondaf(v.l*v.b*1.1,3))} m²`,rondaf(v.l*v.b*1.1,3)),st(`${nl(rondaf(v.l*v.b*1.1,3))} : ${nl(v.pak)} ≈ ${nl(rondaf(v.l*v.b*1.1/v.pak,2))}, dus ${Math.ceil(rondaf(v.l*v.b*1.1/v.pak,6))} pakken`,Math.ceil(rondaf(v.l*v.b*1.1/v.pak,6)))],

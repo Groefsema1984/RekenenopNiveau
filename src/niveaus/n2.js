@@ -12,7 +12,7 @@ L({id:'G2.wisselgeld',niv:6,dom:'G',sub:'komma',naam:'Rekenen met geld: optellen
   waarom:{vraag:'Waarom reken je eerst het totaal uit?',opties:['Het wisselgeld is het verschil tussen wat je betaalt en wat alles samen kost.','Omdat je anders te veel betaalt.','Omdat je altijd eerst optelt en dan pas aftrekt, dat is de regel.']}
 });
 L({id:'G2.kommakeer',niv:6,dom:'G',sub:'komma',naam:'Kommagetal keer een heel getal',verwar:['G2.wisselgeld'],
-  uitleg:'Reken eerst zonder komma, en zet de komma daarna terug. Schat ook: € 1,35 × 12 is ongeveer € 1 × 12 + nog wat, dus iets meer dan € 12.',
+  uitleg:'Reken eerst zonder komma, en zet de komma daarna terug. Schat ook: € 1,35 is bijna € 1,50. € 1,50 × 12 = € 18. Het antwoord is dus iets minder dan € 18.',
   gen(r){ const p=r.int(105,395), n=r.int(4,15); return {p,n,c:r.pick([['Een busrit kost','Je reist','keer. Hoeveel betaal je in totaal?'],['Een pak sap kost','Voor het klassenfeest koop je','pakken. Wat kost dat samen?'],['Een lot voor de loterij van het schoolfeest kost','Je verkoopt','loten. Hoeveel geld haal je op?']])} },
   vraag:v=>`${v.c[0]} ${eur(c2e(v.p))}. ${v.c[1]} ${v.n} ${v.c[2]}`,
   antw:v=>c2e(v.p*v.n), eenheid:'€',
@@ -63,29 +63,29 @@ L({id:'V2.procent',niv:6,dom:'V',sub:'procent',naam:'Procent van een aantal',ver
   anders:v=>({tekst:`Gebruik een strook van 100%. Verdeel hem in stukjes van 10%. Eén stukje is ${nl(v.y/10)}.`,svg:FIG.balk([{w:v.p,label:`${v.p}% = ${nl(v.y*v.p/100)}`,k:'b'},{w:100-v.p,label:'',k:'zacht'}],`100% = ${nl(v.y)}`)})
 });
 L({id:'V2.schaal',niv:6,dom:'V',sub:'schaal',naam:'Schaal op een kaart',
-  uitleg:'Schaal 1 : 50 000 betekent: 1 cm op de kaart is 50 000 cm in het echt. 100 000 cm is 1 km, dus 50 000 cm = 0,5 km.',
+  uitleg:'Schaal 1 : 50.000 betekent: 1 cm op de kaart is 50.000 cm in het echt. 100.000 cm is 1 km, dus 50.000 cm = 0,5 km.',
   gen(r){ const s=r.pick([10000,20000,25000,50000,100000,200000]); const cm=r.int(2,12); const [a,b]=r.pick(CTX.stad); return {s,cm,a,b,wat:r.pick(['fietsroute','wandeling','looproute naar school'])} },
   vraag:v=>`Op een kaart met schaal 1 : ${nl(v.s)} is een ${v.wat} ${v.cm} cm lang. Hoeveel kilometer is dat in het echt?`,
   fig:v=>FIG.meetlat(v.cm,`${v.cm} cm op de kaart`),
   antw:v=>rondaf(v.cm*v.s/100000,2), eenheid:'km',
   stappen:v=>[st(`1 cm op de kaart = ${nl(v.s)} cm in het echt`,v.s),st(`${nl(v.s)} cm = ${nl(v.s/100000)} km`,v.s/100000),st(`${v.cm} × ${nl(v.s/100000)} = ${nl(v.cm*v.s/100000)} km`,rondaf(v.cm*v.s/100000,2))],
-  fouten:v=>[[v.cm*v.s/1000,'Van cm naar km deel je door 100 000, niet door 1000.'],[v.cm*v.s/100,'Dat is het aantal meter. De vraag is in km.'],[v.cm*v.s/10000000,'Van cm naar km deel je door 100 000.']],
+  fouten:v=>[[v.cm*v.s/1000,'Van cm naar km deel je door 100.000, niet door 1000.'],[v.cm*v.s/100,'Dat is het aantal meter. De vraag is in km.'],[v.cm*v.s/10000000,'Van cm naar km deel je door 100.000.']],
   anders:v=>({tekst:'Maak een verhoudingstabel van kaart naar werkelijkheid.',tabel:{kop:['Kaart (cm)','Echt (cm)','Echt (km)'],rijen:[[1,v.s,v.s/100000],[v.cm,v.cm*v.s,v.cm*v.s/100000]]}}),
   sab:v=>({intro:`Op een kaart met schaal 1 : ${nl(v.s)} meet Daan ${v.cm} cm. Hij rekent uit hoeveel km dat is.`,
     stappen:[`1 cm op de kaart is ${nl(v.s)} cm in het echt.`,`${v.cm} cm is dus ${v.cm} × ${nl(v.s)} = ${nl(v.cm*v.s)} cm.`,`${nl(v.cm*v.s)} cm : 1000 = ${nl(v.cm*v.s/1000)} km.`,`Antwoord: ${nl(v.cm*v.s/1000)} km.`],
-    fout:2,juist:rondaf(v.cm*v.s/100000,2),eenheid:'km',vraag:'Hoeveel km is het echt?',uitleg:'Van cm naar km deel je door 100 000 (100 cm in een meter, 1000 m in een km). Daan deelde maar door 1000.',
+    fout:2,juist:rondaf(v.cm*v.s/100000,2),eenheid:'km',vraag:'Hoeveel km is het echt?',uitleg:'Van cm naar km deel je door 100.000 (100 cm in een meter, 1000 m in een km). Daan deelde maar door 1000.',
     goed:[`${v.cm} × ${nl(v.s)} = ${nl(v.cm*v.s)} cm`,`${nl(v.cm*v.s)} cm : 100 = ${nl(v.cm*v.s/100)} m`,`${nl(v.cm*v.s/100)} m : 1000 = ${nl(v.cm*v.s/100000)} km`]})
 });
 // ---------- Meten en meetkunde ----------
 const EENH2=[['l','ml',1000],['l','dl',10],['l','cl',100],['kg','g',1000],['m','cm',100],['km','m',1000],['cm','mm',10]];
 L({id:'M2.eenheden',niv:6,dom:'M',sub:'eenheden',naam:'Omrekenen met kommagetallen',dec:3,
-  uitleg:'Gebruik het "trappetje": l → dl → cl → ml, telkens keer 10. Naar beneden (kleiner) keer, naar boven (groter) delen.',
+  uitleg:'Zoek eerst hoeveel de kleine eenheid in de grote past. Bijvoorbeeld: 1 kg = 1000 g, 1 m = 100 cm en 1 l = 1000 ml. Naar een kleinere eenheid doe je keer. Naar een grotere eenheid deel je.',
   gen(r){ const e=r.pick(EENH2); const naarKlein=r.ja(); const groot=r.pick([0.25,0.5,0.75,1.2,1.5,2.5,0.4,3.6,0.08]); return {e,naarKlein,groot,klein:rondaf(groot*e[2],3)} },
   vraag:v=>v.naarKlein?`Hoeveel ${v.e[1]} is ${nl(v.groot)} ${v.e[0]}?`:`Hoeveel ${v.e[0]} is ${nl(v.klein)} ${v.e[1]}?`,
   antw:v=>v.naarKlein?v.klein:v.groot, eenheid:v=>v.naarKlein?v.e[1]:v.e[0],
   stappen:v=>[st(`1 ${v.e[0]} = ${nl(v.e[2])} ${v.e[1]}`,v.e[2]),st(v.naarKlein?`${nl(v.groot)} × ${nl(v.e[2])} = ${nl(v.klein)}`:`${nl(v.klein)} : ${nl(v.e[2])} = ${nl(v.groot)}`,v.naarKlein?v.klein:v.groot)],
   fouten:v=>v.naarKlein?[[rondaf(v.klein/10,3),'Kijk nog eens hoeveel '+v.e[1]+' in 1 '+v.e[0]+' gaat.'],[rondaf(v.klein*10,3),'Kijk nog eens hoeveel '+v.e[1]+' in 1 '+v.e[0]+' gaat.'],[rondaf(v.groot/v.e[2],5),'Naar een kleinere eenheid wordt het getal groter.']]:[[rondaf(v.klein*v.e[2],3),'Naar een grotere eenheid wordt het getal kleiner.'],[rondaf(v.groot*10,3),'Kijk nog eens hoeveel '+v.e[1]+' in 1 '+v.e[0]+' gaat.'],[rondaf(v.groot/10,4),'Kijk nog eens hoeveel '+v.e[1]+' in 1 '+v.e[0]+' gaat.']],
-  anders:v=>`Schrijf het getal in een tabelletje met de eenheden als kolommen en schuif de komma één plek per stap op het trappetje.`,
+  anders:v=>`1 ${v.e[0]} = ${nl(v.e[2])} ${v.e[1]}. ${v.naarKlein?`Naar ${v.e[1]} doe je dus keer ${nl(v.e[2])}.`:`Naar ${v.e[0]} deel je dus door ${nl(v.e[2])}.`}`,
   koppel:(v,r)=>({vraag:'Koppel de hoeveelheden die even groot zijn.',paren:r.shuffle([['0,5 l','500 ml'],['1,5 kg','1500 g'],['2,5 m','250 cm'],['3 dl','300 ml'],['0,25 km','250 m'],['75 cl','0,75 l'],['40 mm','4 cm']]).slice(0,4)})
 });
 L({id:'M2.lvorm',niv:6,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een samengestelde figuur',

@@ -134,7 +134,7 @@ L({id:'B1.staaf',niv:5,dom:'B',sub:'grafieken',naam:'Staafdiagram aflezen',
   fig:v=>FIG.staaf(v.s,v.w,{ymax:Math.max(...v.w)+v.stap*2-Math.max(...v.w)%v.stap,ys:v.stap,yl:'aantal leerlingen'}),
   antw:v=>v.wat==='meer'?Math.abs(v.w[v.i]-v.w[v.j]):v.w[v.i]+v.w[v.j],
   stappen:v=>[st(`${v.s[v.i]}: ${v.w[v.i]} leerlingen`,v.w[v.i]),st(`${v.s[v.j]}: ${v.w[v.j]} leerlingen`,v.w[v.j]),st(v.wat==='meer'?`Verschil: ${Math.abs(v.w[v.i]-v.w[v.j])}`:`Samen: ${v.w[v.i]+v.w[v.j]}`,v.wat==='meer'?Math.abs(v.w[v.i]-v.w[v.j]):v.w[v.i]+v.w[v.j])],
-  fouten:v=>[[v.wat==='meer'?v.w[v.i]+v.w[v.j]:Math.abs(v.w[v.i]-v.w[v.j]),v.wat==='meer'?'Je telde op, maar de vraag gaat over het verschil.':'Je trok af, maar de vraag is hoeveel samen.'],[v.w[v.i]/v.stap,'Je telde de hokjes. Eén hokje is '+v.stap+' leerlingen.'],[v.w[v.i],'Dat is alleen '+v.s[v.i]+'.']],
+  fouten:v=>[[v.wat==='meer'?v.w[v.i]+v.w[v.j]:Math.abs(v.w[v.i]-v.w[v.j]),v.wat==='meer'?'Je telde op, maar de vraag gaat over het verschil.':'Je trok af, maar de vraag is hoeveel samen.'],[(v.wat==='meer'?Math.abs(v.w[v.i]-v.w[v.j]):v.w[v.i]+v.w[v.j])/v.stap,'Je telde de hokjes. Eén hokje is '+v.stap+' leerlingen.'],[v.w[v.i],'Dat is alleen '+v.s[v.i]+'.']],
   anders:v=>`Leg een liniaal horizontaal tegen de bovenkant van de staaf en kijk welk getal je op de as raakt. Elk hokje is hier ${v.stap} leerlingen.`
 });
 L({id:'B1.patroon',niv:5,dom:'B',sub:'formules',naam:'Een regelmaat voortzetten',

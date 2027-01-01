@@ -55,11 +55,11 @@ L({id:'X7.terras',niv:7,dom:'M',sub:'oppervlak',naam:'Contextopgave: tegels voor
   anders:v=>`Teken 1 m² als vierkant. Hoeveel tegels van ${v.t[0]} cm passen erin? Doe dat keer ${v.l*v.b} m².`
 });
 L({id:'X7.wandelkaart',niv:7,dom:'V',sub:'schaal',naam:'Contextopgave: afstand op de wandelkaart',rm:true,ctx:true,kort:true,verwar:['V04.schaal'],
-  uitleg:'Bij schaal 1 : 25 000 is 1 cm op de kaart 25 000 cm echt. Dat is 250 meter.',
+  uitleg:'Bij schaal 1 : 25.000 is 1 cm op de kaart 25.000 cm echt. Dat is 250 meter.',
   gen(r){ return {c:r.pick([4,6,8,10,12,14,18])} },
-  vraag:v=>`${kaartje('🗺️ Wandelkaart',['Schaal <b>1 : 25 000</b>',`De route is op de kaart <b>${v.c} cm</b> lang.`])}Hoeveel kilometer is de route echt?`,
+  vraag:v=>`${kaartje('🗺️ Wandelkaart',['Schaal <b>1 : 25.000</b>',`De route is op de kaart <b>${v.c} cm</b> lang.`])}Hoeveel kilometer is de route echt?`,
   antw:v=>v.c*0.25, eenheid:'km',
-  stappen:v=>[st('1 cm op de kaart = 25 000 cm = 250 m',250,'m'),st(`${v.c} × 250 m = ${v.c*250} m`,v.c*250,'m'),st(`${v.c*250} m = ${nl(v.c*0.25)} km`,v.c*0.25)],
+  stappen:v=>[st('1 cm op de kaart = 25.000 cm = 250 m',250,'m'),st(`${v.c} × 250 m = ${v.c*250} m`,v.c*250,'m'),st(`${v.c*250} m = ${nl(v.c*0.25)} km`,v.c*0.25)],
   fouten:v=>[[v.c*25000,'Dat is in centimeter. Reken om naar kilometer.'],[v.c*250,'Dat is in meter. 1 km = 1000 m.'],[v.c*2.5,'Let op de nullen. 1 cm is 250 m. Dat is 0,25 km.']],
   anders:v=>`Maak een tabel. Kaart 1 cm → echt 250 m. Kaart ${v.c} cm → echt ? m. Reken daarna om naar km.`
 });
@@ -69,7 +69,7 @@ L({id:'X7.glazen',niv:7,dom:'M',sub:'inhoud',naam:'Contextopgave: glazen vullen'
   vraag:v=>`${kaartje('🥤 Verjaardag',[`Je hebt <b>${v.n} ${v.n===1?'fles':'flessen'}</b> limonade van <b>${nl(v.L)} liter</b>.`,`Een glas is <b>${v.g} ml</b>.`])}Hoeveel glazen kun je vullen?`,
   antw:v=>v.n*v.L*1000/v.g, eenheid:'glazen',
   stappen:v=>[st(`${v.n} × ${nl(v.L)} liter = ${nl(v.n*v.L)} liter = ${v.n*v.L*1000} ml`,v.n*v.L*1000,'ml'),st(`${v.n*v.L*1000} : ${v.g} = ${v.n*v.L*1000/v.g}`,v.n*v.L*1000/v.g)],
-  fouten:v=>[[v.L*1000/v.g,`Dat is voor één fles. Je hebt er ${v.n}.`],[rondaf(v.n*v.L*100/v.g,2),'1 liter is 1000 ml, niet 100 ml.'],[rondaf(v.n*v.L*10000/v.g,0),'1 liter is 1000 ml, niet 10 000 ml.']],
+  fouten:v=>[[v.L*1000/v.g,`Dat is voor één fles. Je hebt er ${v.n}.`],[rondaf(v.n*v.L*100/v.g,2),'1 liter is 1000 ml, niet 100 ml.'],[rondaf(v.n*v.L*10000/v.g,0),'1 liter is 1000 ml, niet 10.000 ml.']],
   anders:v=>`Hoeveel glazen van ${v.g} ml gaan er in 1 liter (1000 ml)? Doe dat keer ${nl(v.n*v.L)}.`
 });
 L({id:'X7.fietshuur',niv:7,dom:'B',sub:'formules',naam:'Contextopgave: fiets huren',ctx:true,kort:true,verwar:['B2.woordformule'],
@@ -228,7 +228,7 @@ const LANG = {
   'X7.btw':v=>`${bron('🧾 '+v.w,bronTabel(['Omschrijving','Bedrag'],[['Reparatie (arbeid en onderdelen), exclusief btw',eur(v.p)],['Btw 21%','…'],['Totaal te betalen','…']])+'<p class="bronvoet">Betalen kan met pinpas · Garantie 3 maanden</p>')}Op de bon staat de prijs nog zonder btw. Je moet ook 21% btw betalen. Welk bedrag moet je in totaal betalen?`,
   'X7.voordeel':v=>`${bron('🛒 Aanbiedingen deze week',bronTabel(['Verpakking','Prijs','Houdbaar tot'],v.n.map((n,i)=>[`${n} ${v.ding[0]}`,eur(n*v.per[i],true),['maart','juni','september'][i]])))}Voor het schoolkamp wil je zo goedkoop mogelijk inkopen. Het maakt niet uit hoeveel je er per pak krijgt. Bij welke verpakking betaal je het minst per ${v.ding[1]}?`,
   'X7.terras':v=>`${bron('🧱 Bouwmarkt · Tuin',`<p>Betontegel grijs, ${v.t[0]} × ${v.t[0]} cm, dikte 4,5 cm</p><p>Prijs per tegel: ${eur(v.t[0]===50?2.49:0.89,true)}</p>`)}Het terras achter het huis van Emma is ${v.l} meter lang en ${v.b} meter breed. Ze wil het hele terras betegelen met deze tegels. Hoeveel tegels heeft ze nodig?`,
-  'X7.wandelkaart':v=>`${bron('🗺️ Wandelkaart Schoorlse Duinen',`<p>Schaal 1 : 25 000</p><p>Groene route: ${v.c} cm op de kaart</p><p class="bronvoet">Hoogste punt: 54 meter · Parkeren bij het bezoekerscentrum</p>`)}Je loopt de groene route. Op de kaart meet je hoe lang de route is. Hoeveel kilometer loop je in het echt?`,
+  'X7.wandelkaart':v=>`${bron('🗺️ Wandelkaart Schoorlse Duinen',`<p>Schaal 1 : 25.000</p><p>Groene route: ${v.c} cm op de kaart</p><p class="bronvoet">Hoogste punt: 54 meter · Parkeren bij het bezoekerscentrum</p>`)}Je loopt de groene route. Op de kaart meet je hoe lang de route is. Hoeveel kilometer loop je in het echt?`,
   'X7.glazen':v=>`${bron('🥤 Verjaardagsfeest',`<p>In de koelkast: ${v.n} ${v.n===1?'fles':'flessen'} limonade van ${nl(v.L)} liter</p><p>Plastic bekers van ${v.g} ml</p><p class="bronvoet">Er komen 14 kinderen · Het feest duurt van 14:00 tot 17:00</p>`)}Je vult de bekers helemaal tot de rand. Hoeveel bekers kun je vullen met alle limonade?`,
   'X7.fietshuur':v=>`${bron('🚲 Fietsverhuur De Duinfiets',`<p>Huurprijs: ${eur(v.vast)} vast bedrag, plus ${eur(v.u,v.u%1!==0)} per begonnen uur</p><p class="bronvoet">Borg € 50 (krijg je terug) · Helm gratis</p>`)}Jamal huurt een fiets van 10:00 tot ${10+v.h}:00. Hij brengt de fiets op tijd terug. Hoeveel betaalt Jamal voor de huur?`,
   'X8.score':v=>`${bron('📝 Uitslag toets '+v.vak,bronTabel(['Aantal vragen','Goed','Tijd'],[[v.t,v.g,'50 minuten']])+'<p class="bronvoet">Voldoende vanaf 55% goed</p>')}Je wilt weten hoe goed je de toets hebt gemaakt. Hoeveel procent van alle vragen had je goed?`,

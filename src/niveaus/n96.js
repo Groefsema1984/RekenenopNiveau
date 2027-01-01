@@ -221,8 +221,8 @@ L({id:'X12.maquette',niv:12,dom:'M',sub:'oppervlak',naam:'Contextopgave: oppervl
   gen(r){ return {n:r.pick([50,100,200]),a:r.pick([12,18,24,30,45])} },
   vraag:v=>`${bron('📐 Bouwtekening woonkamer',`<p>Schaal 1 : ${v.n}</p><p>Oppervlakte van de kamer op de tekening: ${v.a} cm²</p><p class="bronvoet">Plafondhoogte 2,6 m · Vloerverwarming</p>`)}Hoeveel m² is de woonkamer in het echt?`,
   antw:v=>rondaf(v.a*v.n*v.n/10000,2), eenheid:'m²',
-  stappen:v=>[st(`Lengtes × ${v.n}, oppervlakte × ${v.n} × ${v.n} = ${nl(v.n*v.n)}`,v.n*v.n,''),st(`${v.a} × ${nl(v.n*v.n)} = ${nl(v.a*v.n*v.n)} cm²`,v.a*v.n*v.n,'cm²'),st(`${nl(v.a*v.n*v.n)} cm² = ${nl(rondaf(v.a*v.n*v.n/10000,2))} m² (1 m² = 10 000 cm²)`,rondaf(v.a*v.n*v.n/10000,2))],
-  fouten:v=>[[rondaf(v.a*v.n/10000,4),`Je deed alleen × ${v.n}. Voor oppervlakte is dat × ${v.n} × ${v.n}.`],[rondaf(v.a*v.n*v.n/100,2),'1 m² is 10 000 cm², niet 100 cm².'],[rondaf(v.a*v.n/100,2),`Oppervlakte wordt ${v.n} × ${v.n} keer zo groot, niet ${v.n} keer.`]],
+  stappen:v=>[st(`Lengtes × ${v.n}, oppervlakte × ${v.n} × ${v.n} = ${nl(v.n*v.n)}`,v.n*v.n,''),st(`${v.a} × ${nl(v.n*v.n)} = ${nl(v.a*v.n*v.n)} cm²`,v.a*v.n*v.n,'cm²'),st(`${nl(v.a*v.n*v.n)} cm² = ${nl(rondaf(v.a*v.n*v.n/10000,2))} m² (1 m² = 10.000 cm²)`,rondaf(v.a*v.n*v.n/10000,2))],
+  fouten:v=>[[rondaf(v.a*v.n/10000,4),`Je deed alleen × ${v.n}. Voor oppervlakte is dat × ${v.n} × ${v.n}.`],[rondaf(v.a*v.n*v.n/100,2),'1 m² is 10.000 cm², niet 100 cm².'],[rondaf(v.a*v.n/100,2),`Oppervlakte wordt ${v.n} × ${v.n} keer zo groot, niet ${v.n} keer.`]],
   anders:v=>`Stel de kamer is op de tekening een rechthoek van bijvoorbeeld 4 cm × ${nl(v.a/4)} cm. Hoe lang zijn die zijden echt in meters? Reken dan de oppervlakte uit.`
 });
 L({id:'X12.taxi',niv:12,dom:'B',sub:'formules',naam:'Contextopgave: taxitarief uit twee ritten',rm:true,ctx:true,dec:2,verwar:['B4.formuleterug'],

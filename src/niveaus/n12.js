@@ -8,7 +8,7 @@ const uniekOpties=(goed,f)=>{ const u=[]; f.forEach(x=>{ if(x[0]!==goed&&!u.some
 const zonderGelijk=(goed,f)=>f.filter(x=>Number.isFinite(x[0])&&Math.abs(x[0]-goed)>1e-9);
 
 // vlakke figuur met n hoeken (regelmatig), of een rechthoek
-FIG.vorm=(n,recht=false)=>{ let p; if(recht) p=[[40,40],[260,40],[260,150],[40,150]]; else { p=[]; for(let i=0;i<n;i++){ const a=(i/n)*2*Math.PI-Math.PI/2+(n===4?Math.PI/4:0); p.push([150+80*Math.cos(a),100+80*Math.sin(a)]) } }
+FIG.vorm=(n,recht=false)=>{ let p; if(recht) p=[[40,40],[260,40],[260,150],[40,150]]; else { p=[]; for(let i=0;i<n;i++){ const a=(i/n)*2*Math.PI-Math.PI/2+(n===4?Math.PI/4:n===8?Math.PI/8:0); p.push([150+80*Math.cos(a),100+80*Math.sin(a)]) } }
   return FIG.wrap(`<polygon points="${p.map(q=>q.map(z=>Math.round(z)).join(',')).join(' ')}" class="vlak a" stroke="var(--ink)" stroke-width="3"/>`,300,195,'style="max-width:260px"') };
 // hoek van g graden, met een boogje
 FIG.hoek=g=>{ const x0=70,y0=170,L=180,a=g*Math.PI/180, x1=x0+L*Math.cos(a), y1=y0-L*Math.sin(a), r=34, bx=x0+r*Math.cos(a), by=y0-r*Math.sin(a);
@@ -88,7 +88,7 @@ L({id:'M02.vormen3d',niv:2,dom:'M',sub:'meetkunde',naam:'Ruimtefiguren: kubus, b
   uitleg:'Een kubus heeft 6 vierkante vlakken. Een bol is overal rond (een bal). Een cilinder heeft twee ronde vlakken (een blik). Een balk heeft rechthoeken (een doos).',
   gen(r){ return {x:r.pick([['🎲','een dobbelsteen','kubus'],['⚽','een voetbal','bol'],['🥫','een blik soep','cilinder'],['📦','een schoenendoos','balk'],['🍦','een ijshoorntje','kegel']])} },
   vraag:v=>`Welke vorm heeft ${v.x[1]} ${v.x[0]}?`,
-  opties:v=>{ const fb={kubus:'Een kubus is zoals een dobbelsteen: zes vierkanten.',bol:'Een bol is overal rond. Hij heeft geen platte kant.',cilinder:'Een cilinder heeft boven en onder een rondje.',balk:'Een balk is een doos met rechthoeken. Niet alle kanten zijn even lang.',kegel:'Een kegel heeft een punt en een rondje.'};
+  opties:v=>{ const fb={kubus:'Een kubus is zoals een dobbelsteen: zes vierkanten.',bol:'Een bol is overal rond. Hij heeft geen platte kant.',cilinder:'Een cilinder heeft boven en onder een rondje.',balk:v.x[2]==='kubus'?'Bijna. Bij een dobbelsteen zijn alle kanten even lang. Die vorm heet een kubus.':'Een balk is een doos met rechthoeken. Niet alle kanten zijn even lang.',kegel:'Een kegel heeft een punt en een rondje.'};
     const verwar={kubus:['balk','cilinder','bol'],bol:['cilinder','kegel','kubus'],cilinder:['bol','balk','kegel'],balk:['kubus','cilinder','kegel'],kegel:['cilinder','bol','kubus']}[v.x[2]];
     return uniekOpties(v.x[2],verwar.map(w=>[w,fb[w]])) },
   anders:v=>`Pak in gedachten ${v.x[1]} vast. Is hij overal rond, heeft hij platte vierkanten of rechthoeken, of een rond vlak?`

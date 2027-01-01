@@ -10,15 +10,15 @@ L({id:'G7.wetnotrekenen',niv:11,dom:'G',sub:'bewerkingen',naam:'Rekenen met wete
   anders:v=>`Haal de vermenigvuldiging uit elkaar: ${nl(v.a)} × ${nl(v.b)} × 10${SUP(v.p)} × 10${SUP(v.q)}. Tien tot de macht ${v.p} keer tien tot de macht ${v.q} zijn samen ${v.p+v.q} keer een factor tien.`
 });
 L({id:'G7.voorvoegsels',niv:11,dom:'G',sub:'getalbegrip',naam:'Kilo, mega, giga: grote opslag en bestanden',rm:true,dec:4,
-  uitleg:'Kilo = 1000, mega = 1 000 000, giga = 1 000 000 000, tera = 10¹². Dus 1 GB = 1000 MB en 1 MB = 1000 kB. (Bij rekenen in de rekentoets gebruik je stappen van 1000.)',
+  uitleg:'Kilo = 1000, mega = 1.000.000, giga = 1.000.000.000, tera = 10¹². Dus 1 GB = 1000 MB en 1 MB = 1000 kB. (Bij rekenen in de rekentoets gebruik je stappen van 1000.)',
   gen(r){ const t=r.pick(['om','om','passen']); if(t==='passen'){ const G=r.pick([16,32,64,128,256]),s=r.pick([3,4,4.5,6,7,25,45]); return {t,G,s,wat:s>10?'video’s':'foto’s'} }
     const [u1,u2,f]=r.pick([['GB','MB',1000],['TB','GB',1000],['MB','kB',1000],['GB','kB',1000000]]); const y=r.pick([0.25,0.5,1.2,2.5,3.75,4.5,0.08,6]); const omlaag=r.ja(); return omlaag?{t,van:u1,naar:u2,x:y,y:rondaf(y*f,6),f,omlaag}:{t,van:u2,naar:u1,x:rondaf(y*f,6),y,f,omlaag} },
   vraag:v=>v.t==='passen'?`Een telefoon heeft ${v.G} GB vrije ruimte. Je ${v.wat} zijn gemiddeld ${nl(v.s)} MB. Hoeveel ${v.wat} passen er (hele aantallen)?`:`Reken om: ${nl(v.x)} ${v.van} = … ${v.naar}`,
   antw:v=>v.t==='passen'?Math.floor(v.G*1000/v.s):v.y, eenheid:v=>v.t==='passen'?'':v.naar,
   stappen:v=>v.t==='passen'?[st(`${v.G} GB = ${nl(v.G*1000)} MB`,v.G*1000),st(`${nl(v.G*1000)} : ${nl(v.s)} = ${nl(rondaf(v.G*1000/v.s,2))}`,rondaf(v.G*1000/v.s,2)),st(`Hele ${v.wat}: ${Math.floor(v.G*1000/v.s)}`,Math.floor(v.G*1000/v.s))]:v.omlaag?[st(`1 ${v.van} = ${nl(v.f)} ${v.naar}`,v.f),st(`${nl(v.x)} × ${nl(v.f)} = ${nl(v.y)}`,v.y)]:[st(`1 ${v.naar} = ${nl(v.f)} ${v.van}`,v.f),st(`${nl(v.x)} : ${nl(v.f)} = ${nl(v.y)}`,v.y)],
   fouten:v=>v.t==='passen'?[[rondaf(v.G/v.s,2),'Reken eerst om naar dezelfde eenheid: GB naar MB.'],[Math.ceil(v.G*1000/v.s)===Math.floor(v.G*1000/v.s)?Math.floor(v.G*1000/v.s)+1:Math.ceil(v.G*1000/v.s),'Een half bestand past niet. Rond naar beneden af.'],[Math.floor(v.G*100/v.s),'1 GB = 1000 MB, niet 100.']]:v.omlaag?[[rondaf(v.x/v.f,8),'Naar een kleinere eenheid krijg je een groter getal.'],[rondaf(v.x*v.f/1000,6)||rondaf(v.x*10,4),'1 '+v.van+' = '+nl(v.f)+' '+v.naar+'.'],[rondaf(v.x*v.f*1000,6),'De stap is te groot.']]:[[rondaf(v.x*v.f,6),'Naar een grotere eenheid krijg je een kleiner getal.'],[rondaf(v.x/v.f*1000,6),'1 '+v.naar+' = '+nl(v.f)+' '+v.van+'.'],[rondaf(v.x/v.f/1000,9),'De stap is te groot.']],
-  anders:v=>({tekst:'Het trapje: elke stap is × 1000.',tabel:{kop:['TB','GB','MB','kB'],rijen:[['1','1000','1 000 000','1 000 000 000']]}}),
-  koppel:(v,r)=>({vraag:'Koppel wat even groot is.',paren:r.shuffle([['2,5 GB','2500 MB'],['0,5 TB','500 GB'],['750 kB','0,75 MB'],['4 GB','4 000 000 kB'],['1,2 MB','1200 kB'],['3 TB','3 000 000 MB']]).slice(0,4)})
+  anders:v=>({tekst:'Het trapje: elke stap is × 1000.',tabel:{kop:['TB','GB','MB','kB'],rijen:[['1','1000','1.000.000','1.000.000.000']]}}),
+  koppel:(v,r)=>({vraag:'Koppel wat even groot is.',paren:r.shuffle([['2,5 GB','2500 MB'],['0,5 TB','500 GB'],['750 kB','0,75 MB'],['4 GB','4.000.000 kB'],['1,2 MB','1200 kB'],['3 TB','3.000.000 MB']]).slice(0,4)})
 });
 L({id:'G7.negmachten',niv:11,dom:'G',sub:'negatief',naam:'Kleine getallen: negatieve exponenten',negatief:true,verwar:['G6.wetnot'],
   toon:(x,v)=>v.type==='exp'?(x<0?'−'+Math.abs(x):String(x)):nl(x,10),
@@ -85,7 +85,7 @@ L({id:'V7.terugfactor',niv:11,dom:'V',sub:'groei',naam:'Terugrekenen bij groei o
 // ---------- Meten en meetkunde ----------
 L({id:'M7.gelijkvormig',niv:11,dom:'M',sub:'meetkunde',naam:'Gelijkvormigheid: schaduwen en foto’s',rm:true,verwar:['V3.schaal'],
   fig:v=>FIG.schaduw(nl(v.h1)+' m',nl(v.s1)+' m','?',nl(v.s2)+' m',v.c.replace(/^(een|de) /,'')),   /* schets (ronde 28-12) */
-  uitleg:'Bij gelijkvormige figuren worden alle lengtes met dezelfde factor vermenigvuldigd. Een paal van 2 m met een schaduw van 3 m: een boom met een schaduw van 18 m (6 keer zo lang) is ook 6 keer zo hoog.',
+  uitleg:'Bij gelijkvormige figuren worden alle lengtes met dezelfde factor vermenigvuldigd. Een paal van 2 m heeft een schaduw van 3 m. Een boom heeft een schaduw van 18 m. Dat is 6 keer zo lang. De boom is dus ook 6 keer zo hoog.',
   gen(r){ const h1=r.pick([1.5,1.8,2]),s1=r.pick([1,1.2,2,2.5,3]),k=r.pick([4,5,6,8,10,12]); return {h1,s1,k,s2:rondaf(s1*k,2),h2:rondaf(h1*k,2),c:r.pick(['een boom','een flatgebouw','een lichtmast','de klimtoren'])} },
   vraag:v=>`Op dezelfde zonnige middag heeft een paal van ${nl(v.h1)} m een schaduw van ${nl(v.s1)} m. De schaduw van ${v.c} is ${nl(v.s2)} m. Hoe hoog is ${v.c.replace(/^een /,'de ').replace('de flatgebouw','het flatgebouw')}?`,
   antw:v=>v.h2, eenheid:'m',
@@ -145,7 +145,7 @@ L({id:'B7.expformule',niv:11,dom:'B',sub:'formules',naam:'Exponentiële formules
 });
 L({id:'B7.kwartielen',niv:11,dom:'B',sub:'statistiek',naam:'Kwartielen en spreiding',verwar:['B3.mediaan'],
   uitleg:'Zet de getallen op volgorde. De mediaan ligt in het midden. Het eerste kwartiel (Q1) is de mediaan van de onderste helft. Het derde kwartiel (Q3) is de mediaan van de bovenste helft. Kwartielafstand = Q3 − Q1.',
-  gen(r){ const n=r.pick([7,11]); let x; do{ x=Array.from({length:n},()=>r.int(1,30)*5) }while(new Set(x).size<n-2); const s=[...x].sort((a,b)=>a-b); const h=(n-1)/2; const q1=s[(h-1)/2],q3=s[h+1+(h-1)/2]; return {n,x,s,med:s[h],q1,q3,type:r.pick(['iqr','q1','q3']),c:r.pick(['minuten dat leerlingen per dag gamen','minuten reistijd naar school','minuten dat leerlingen per dag sporten'])} },
+  gen(r){ const n=r.pick([7,11]); const h=(n-1)/2, i1=(h-1)/2, i3=h+1+(h-1)/2; let x,s; do{ x=Array.from({length:n},()=>r.int(1,30)*5); s=[...x].sort((a,b)=>a-b) }while(new Set(x).size<n-2||x[i1]===s[i1]||x[i3]===s[i3]||x[h]===s[h]);   /* niet sorteren geeft altijd een ander antwoord (ronde 1-1) */ const q1=s[(h-1)/2],q3=s[h+1+(h-1)/2]; return {n,x,s,med:s[h],q1,q3,type:r.pick(['iqr','q1','q3']),c:r.pick(['minuten dat leerlingen per dag gamen','minuten reistijd naar school','minuten dat leerlingen per dag sporten'])} },
   vraag:v=>`Bij ${v.n} leerlingen is het aantal ${v.c} gemeten: <b>${v.x.join(', ')}</b>. ${v.type==='iqr'?'Wat is de kwartielafstand?':v.type==='q1'?'Wat is het eerste kwartiel (Q1)?':'Wat is het derde kwartiel (Q3)?'}`,
   antw:v=>v.type==='iqr'?v.q3-v.q1:v.type==='q1'?v.q1:v.q3, eenheid:'minuten',
   stappen:v=>[st(`Op volgorde: ${v.s.join(', ')}`),st(`Mediaan (middelste): ${v.med}`,v.med),...(v.type==='q3'?[]:[st(`Q1 = middelste van de onderste helft: ${v.q1}`,v.q1)]),...(v.type==='q1'?[]:[st(`Q3 = middelste van de bovenste helft: ${v.q3}`,v.q3)]),...(v.type==='iqr'?[st(`Kwartielafstand: ${v.q3} − ${v.q1} = ${v.q3-v.q1}`,v.q3-v.q1)]:[])],

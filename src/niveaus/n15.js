@@ -162,7 +162,7 @@ L({id:'G02.onder10',niv:2,dom:'G',sub:'bewerkingen',naam:'Min onder de 10: eerst
   vraag:v=>`${v.a} − ${v.b} = ?`,
   antw:v=>v.a-v.b,
   stappen:v=>[st(`Splits ${v.b} in ${v.a-10} en ${v.b-(v.a-10)}`),st(`${v.a} − ${v.a-10} = 10`,10),st(`10 − ${v.b-(v.a-10)} = ${v.a-v.b}`,v.a-v.b)],
-  fouten:v=>zonderGelijk(v.a-v.b,[[10,'Je stopte bij 10. Daarna gaat er nog '+(v.b-(v.a-10))+' af.'],[10+v.b-v.a%10,'Je deed groot min klein. Ga eerst terug naar 10.'],[v.a-v.b+1,'Eén te veel. Tel nog eens terug.']]),
+  fouten:v=>zonderGelijk(v.a-v.b,[[10,'Je stopte bij 10. Daarna gaat er nog '+(v.b-(v.a-10))+' af.'],[10+v.b-v.a%10,'Je deed '+v.b+' − '+(v.a%10)+'. Maar je haalt '+v.b+' van de '+v.a+' af. Ga eerst terug naar 10.'],[v.a-v.b+1,'Eén te veel. Tel nog eens terug.']]),
   anders:v=>({tekst:`Spring eerst terug naar 10, dan verder.`,svg:FIG.lijn(0,20,1,[{x:v.a,label:String(v.a)},{x:10,label:'10',k:'b'}],5)})
 });
 L({id:'G02.blokjes',niv:2,dom:'G',sub:'bewerkingen',naam:'Plus tot 100 met tientallen en losse',verwar:['G02.tot100'],

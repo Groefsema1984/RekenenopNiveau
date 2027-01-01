@@ -141,11 +141,13 @@ T | t | Het aantal views van een filmpje is V = 500 × 1,5t, met t in dagen. Hoe
 T | t | Het aantal views van een filmpje is V = 800 × 1,5t, met t in dagen. Hoeveel views zijn het na 6 dagen? Rond af op een heel getal.
 T | t | Oefen "komma verschuiven" op een plaatswaardekaart (D H T E , t h d). Laat leerlingen eerst schatten hoe groot de uitkomst wordt.
 U | U | Meteen stoppen en geld terug (herroepen, kan tot en met 3) 3 U kunt binnen 14 dagen na aanmelden zonder opgave van reden herroepen. Het abonnement stopt dan dir
+VEEL_DAGEN | 1920 minuten | Stel: je komt bij deze opgave op 1920 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 2000 minuten | Stel: je komt bij deze opgave op 2000 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 3600 seconden | Er zitten 3600 seconden in een uur, en 1000 m in een km.
 VEEL_DAGEN | 435 minuten | Stel: je komt bij deze opgave op 435 minuten. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 511 seconden | Stel: je komt bij deze opgave op 511 seconden. Welke denkfout heb je dan gemaakt?
 VEEL_DAGEN | 605 seconden | Stel: je komt bij deze opgave op 605 seconden. Welke denkfout heb je dan gemaakt?
+VEEL_DAGEN | 640 minuten | Stel: je komt bij deze opgave op 640 minuten. Welke denkfout heb je dan gemaakt?
 XXX_DING | OUDE prijs | De nieuwe prijs is een percentage van de OUDE prijs. Bij 20% korting is de nieuwe prijs 80%. Reken via 1% terug naar 100%.
 XXX_DING | OUDE prijs | Je haalde 10% van de nieuwe prijs af. De 10% hoorde bij de OUDE prijs.
 XXX_DING | OUDE prijs | Je nam 15% van de nieuwe prijs. De korting hoorde bij de OUDE prijs.
@@ -175,6 +177,7 @@ X_KEER | 4x | Je haalde 4 eraf. 4x betekent 4 keer x: delen.
 X_KEER | 4x | Je telde 4x en 3x op. Haal 3x weg aan beide kanten: dat is aftrekken.
 X_KEER | 4x | Je telde 4x en x op. Haal x weg aan beide kanten: dat is aftrekken.
 X_KEER | 4x | Je telde 6x en 4x op. Haal 4x weg aan beide kanten: dat is aftrekken.
+X_KEER | 4x | Je vergat 4x weg te halen.
 X_KEER | 4x | Welk getal is de oplossing van 4x − 11 = 5? Controleer door in te vullen.
 X_KEER | 5x | Dat is 5x, niet x. Vul in: 5 × 10 is veel te groot.
 X_KEER | 5x | Dat is 5x, niet x. Vul in: 5 × 40 is veel te groot.
@@ -188,6 +191,7 @@ X_KEER | 6x | Je telde 6x en 4x op. Haal 4x weg aan beide kanten: dat is aftrekk
 X_KEER | 6x | Welk getal is de oplossing van 6x − 13 = 23? Controleer door in te vullen.
 X_KEER | 7x | Dat is 7x, niet x. Vul in: 7 × 14 is veel te groot.
 X_KEER | 7x | Dat is 7x. Deel nog door 7.
+X_KEER | 7x | Je haalde 7 eraf. 7x betekent 7 keer x: delen.
 X_KEER | 7x | Je telde 7x en 3x op. Haal 3x weg aan beide kanten: dat is aftrekken.
 X_KEER | 7x | Welk getal is de oplossing van 7x − 4 = 10? Controleer door in te vullen.
 X_KEER | 8x | Dat is 8x, niet x. Vul in: 8 × 40 is veel te groot.

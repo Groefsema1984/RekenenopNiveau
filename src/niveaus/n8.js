@@ -107,12 +107,12 @@ L({id:'M8.zwembad',niv:12,dom:'M',sub:'inhoud',naam:'Inhoud van samengestelde ru
   anders:v=>`Teken het bad van opzij: twee rechthoeken naast elkaar. Elk deel is een balk.`
 });
 L({id:'M8.maquette',niv:12,dom:'M',sub:'meetkunde',naam:'Schaalmodellen: inhoud omrekenen',rm:true,dec:3,verwar:['M7.inhoudk3'],
-  uitleg:'Bij schaal 1 : k is elke lengte in het echt k keer zo groot. De inhoud is dan k × k × k = k³ keer zo groot. Reken daarna om: 1 m³ = 1 000 000 cm³.',
+  uitleg:'Bij schaal 1 : k is elke lengte in het echt k keer zo groot. De inhoud is dan k × k × k = k³ keer zo groot. Reken daarna om: 1 m³ = 1.000.000 cm³.',
   gen(r){ return {k:r.pick([10,20,50,100]),V:r.pick([120,240,500,800,1600,2400]),c:r.pick(['een gebouw','een silo','een sporthal','een tribune'])} },
   vraag:v=>`Een maquette van ${v.c} heeft schaal 1 : ${v.k}. De maquette heeft een inhoud van ${nl(v.V)} cm³. Hoeveel m³ is de echte inhoud?`,
   antw:v=>rondaf(v.V*v.k**3/1e6,3), eenheid:m3,
-  stappen:v=>[st(`Inhoudsfactor: ${v.k}³ = ${nl(v.k**3)}`,v.k**3),st(`Echt: ${nl(v.V)} × ${nl(v.k**3)} = ${nl(v.V*v.k**3)} cm³`,v.V*v.k**3),st(`: 1 000 000 = ${nl(rondaf(v.V*v.k**3/1e6,3))} m³`,rondaf(v.V*v.k**3/1e6,3))],
-  fouten:v=>[[rondaf(v.V*v.k/1e6,6),'Je gebruikte de schaal één keer. Inhoud heeft drie richtingen: k³.'],[rondaf(v.V*v.k**2/1e6,5),'k² is voor oppervlakte. Inhoud gaat met k³.'],[rondaf(v.V*v.k**3/1000,3),'1 m³ = 1 000 000 cm³, niet 1000.']],
+  stappen:v=>[st(`Inhoudsfactor: ${v.k}³ = ${nl(v.k**3)}`,v.k**3),st(`Echt: ${nl(v.V)} × ${nl(v.k**3)} = ${nl(v.V*v.k**3)} cm³`,v.V*v.k**3),st(`: 1.000.000 = ${nl(rondaf(v.V*v.k**3/1e6,3))} m³`,rondaf(v.V*v.k**3/1e6,3))],
+  fouten:v=>[[rondaf(v.V*v.k/1e6,6),'Je gebruikte de schaal één keer. Inhoud heeft drie richtingen: k³.'],[rondaf(v.V*v.k**2/1e6,5),'k² is voor oppervlakte. Inhoud gaat met k³.'],[rondaf(v.V*v.k**3/1000,3),'1 m³ = 1.000.000 cm³, niet 1000.']],
   anders:v=>`Een blokje van 1 cm³ in de maquette is in het echt ${v.k} cm × ${v.k} cm × ${v.k} cm = ${nl(v.k**3)} cm³.`
 });
 // ---------- Verbanden ----------
@@ -122,7 +122,7 @@ L({id:'B8.breakeven',niv:12,dom:'B',sub:'formules',naam:'Break-even: vanaf wanne
   vraag:v=>`De leerlingenraad verkoopt ${v.c[0]}. De vaste kosten (ontwerp, kraam) zijn ${eur(v.F)}. ${v.c[1]==='shirt'?'Elk':'Elke'} ${v.c[1]} kost ${eur(v.k)} en wordt verkocht voor ${eur(v.p)}. ${v.t==='be'?'Hoeveel moeten er verkocht worden om quitte te spelen?':`Wat is de winst als er ${v.n} verkocht worden?`}`,
   antw:v=>v.t==='be'?v.q:(v.p-v.k)*v.n-v.F, eenheid:v=>v.t==='be'?'':'€',
   stappen:v=>v.t==='be'?[st(`Winst per ${v.c[1]}: ${v.p} − ${v.k} = ${v.p-v.k}`,v.p-v.k),st(`${v.F} : ${v.p-v.k} = ${v.q}`,v.q)]:[st(`Winst per ${v.c[1]}: ${v.p} − ${v.k} = ${v.p-v.k}`,v.p-v.k),st(`${v.n} × ${v.p-v.k} = ${(v.p-v.k)*v.n}`,(v.p-v.k)*v.n),st(`Min vaste kosten: ${(v.p-v.k)*v.n} − ${v.F} = ${eur((v.p-v.k)*v.n-v.F)}`,(v.p-v.k)*v.n-v.F)],
-  fouten:v=>v.t==='be'?[[rondaf(v.F/v.p,2),'Je deelde door de verkoopprijs. Elke '+v.c[1]+' kost ook geld: gebruik de winst per stuk.'],[rondaf(v.F/v.k,2),'Deel door de winst per stuk, niet door de inkoopprijs.']]:[[(v.p-v.k)*v.n,'Je vergat de vaste kosten.'],[v.p*v.n-v.F,'Je vergat de inkoopprijs per stuk.'],[v.p*v.n-v.k*v.n-v.F+v.F*2>0?v.p*v.n-v.k-v.F:0,'De inkoopprijs geldt voor elk stuk.']].filter(x=>x[0]>0),
+  fouten:v=>v.t==='be'?[[rondaf(v.F/v.p,2),'Je deelde door de verkoopprijs. '+(v.c[1]==='shirt'?'Elk':'Elke')+' '+v.c[1]+' kost ook geld: gebruik de winst per stuk.'],[rondaf(v.F/v.k,2),'Deel door de winst per stuk, niet door de inkoopprijs.']]:[[(v.p-v.k)*v.n,'Je vergat de vaste kosten.'],[v.p*v.n-v.F,'Je vergat de inkoopprijs per stuk.'],[v.p*v.n-v.k*v.n-v.F+v.F*2>0?v.p*v.n-v.k-v.F:0,'De inkoopprijs geldt voor elk stuk.']].filter(x=>x[0]>0),
   anders:v=>({tekst:'Maak een tabel met opbrengst en kosten.',tabel:{kop:['aantal','opbrengst','kosten','winst'],rijen:[0,Math.round(v.q/2),v.q,v.q+20].map(q=>[q,eur(v.p*q),eur(v.F+v.k*q),eur(v.p*q-v.F-v.k*q)])}})
 });
 L({id:'B8.linexp',niv:12,dom:'B',sub:'tabellen',naam:'Lineair tegen exponentieel',rm:true,verwar:['B6.exptabel'],
