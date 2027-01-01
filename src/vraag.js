@@ -52,13 +52,14 @@ function beeldStap(ld,bron){
 // zo dicht mogelijk bij het doel.
 /* Eigen uitleg bij een opvul-keuze (ronde 1-1, keuring 16): eerst 10 keer / dubbel / helft, dan "bijna" alleen als het
    getal echt dichtbij ligt (hoogstens 1 stap of 20% ernaast), anders een neutrale zin. "Tel" alleen bij een leerdoel over tellen. */
-function opvulUitleg(x,a,niv,stap,tellen){
-  const is=y=>Math.abs(x-y)<1e-9;
+function opvulUitleg(x,a,niv,stap,tellen,dec=2){
+  const is=y=>Math.abs(x-rondaf(y,dec))<1e-9;   /* vergelijk met het afgeronde getal: 0,025 wordt 0,03 (keuring 16) */
   if(a&&is(a*10)) return niv<=3?'Dit is 10 keer te veel.':'Dit is 10 keer te groot. Kijk goed naar de nullen of de komma.';
   if(a&&is(a/10)) return niv<=3?'Dit is 10 keer te weinig.':'Dit is 10 keer te klein. Kijk goed naar de nullen of de komma.';
   if(a&&is(a*2)) return niv<=3?'Dit is twee keer te veel.':'Dit is twee keer zo veel als het antwoord. Telde je iets dubbel?';
   if(a&&is(a/2)) return niv<=3?'Dit is maar de helft.':'Dit is de helft van het antwoord. Vergat je een deel?';
-  const dicht=Math.abs(x-a)<=Math.max(stap||0,0.2*Math.abs(a))+1e-9;
+  const r=a&&x?Math.max(Math.abs(x),Math.abs(a))/Math.min(Math.abs(x),Math.abs(a)):Infinity;
+  const dicht=x*a>0&&r<=1.5+1e-9&&Math.abs(x-a)<=Math.max(stap||0,0.2*Math.abs(a))+1e-9;   /* en binnen een factor 1,5 */
   if(niv<=3) return dicht?(tellen?'Bijna. Tel nog een keer goed.':'Bijna. Kijk nog een keer goed.'):'Dat klopt niet. Kijk nog een keer goed.';
   return dicht?'Dit ligt dicht bij het antwoord, maar het klopt net niet. Reken de laatste stap nog eens na.':'Dat klopt niet. Reken het nog een keer rustig na.';
 }
@@ -110,7 +111,7 @@ function maakItem(ldId,opt={}){
       const heel=Number.isInteger(a)&&(ld.niv<=6||f.every(x=>Number.isInteger(x[0])));   // ook later: hele denkfouten = hele opvulling (geen −0,2 bij een exponent)
       // groep 3-5 (niveau 1-3) met kleine getallen: geen factor 10 (160 hokjes, 90 knikkers valt meteen af), maar bijna-goed
       const jongKlein=ld.niv<=3&&Math.abs(a)<100;
-      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,...(a>=10?[a+10,a-10]:[]),a+3*stap,a-3*stap]:[...(ld.sub==='breuken'||ld.breukAntw?[]:[a*10,a/10]),a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; { const mx=ld.kansMax||ld.maxAntw; if(mx&&(xr<0||xr>mx(v))) continue; } /* kans of rooster: nooit onder 0 of boven het maximum, ook niet bij denkfouten (keuring 22-12) */ if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,opvulUitleg(xr,a,ld.niv,heel?Math.max(1,stap):stap,/\btel|turf/i.test((ld.naam||'')+' '+ld.id))]) }
+      const pool=[]; for(const x of (jongKlein?[a+stap,a-stap,a+2*stap,a-2*stap,...(a>=10?[a+10,a-10]:[]),a+3*stap,a-3*stap]:[...(ld.sub==='breuken'||ld.breukAntw?[]:[a*10,a/10]),a+stap,a-stap,a+2*stap,a*2,a-2*stap,a+3*stap,a/2,a-3*stap])){ const xr=rondaf(x,ld.dec??2); if(heel&&!Number.isInteger(xr)) continue; { const mx=ld.kansMax||ld.maxAntw; if(mx&&(xr<0||xr>mx(v))) continue; } /* kans of rooster: nooit onder 0 of boven het maximum, ook niet bij denkfouten (keuring 22-12) */ if((xr>0||a<=0)&&Math.abs(xr-a)>1e-9&&!uniek.concat(pool).some(u=>Math.abs(u[0]-xr)<1e-9||antwTekst(ld,v,u[0])===antwTekst(ld,v,xr))&&antwTekst(ld,v,xr)!==antwTekst(ld,v)) pool.push([xr,opvulUitleg(xr,a,ld.niv,heel?Math.max(1,stap):Math.pow(10,Math.floor(Math.log10(Math.abs(a)||1))-1),/\btel|turf/i.test((ld.naam||'')+' '+ld.id),ld.dec??2)]) }
       it.opties=it.r.shuffle([{n:0,t:antwTekst(ld,v),goed:true}].concat(afleidersInBalans(uniek,pool,a,it.r).map((x,j)=>({n:j+1,t:antwTekst(ld,v,x[0]),goed:false,fb:x[1]}))));
     }
   }
