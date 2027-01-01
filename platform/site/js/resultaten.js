@@ -104,6 +104,9 @@ function rsPlan(k, apps) {
   else if (hoger) plan.push(`<b>Een compliment voor ${rsNaam(hoger.app)}.</b> ${hoger.gehaald.length ? `${naam} haalde de niveautoets en gaat door naar niveau ${Math.max(...hoger.gehaald)}.` : `${naam} begon op niveau ${hoger.start} en zit nu op niveau ${hoger.niveau}.`}`);
   else if (alle >= 10 && zeker >= alle / 3) plan.push(`<b>Samen naar de uitleg kijken.</b> Bij ${zeker} van de ${alle} fouten was ${naam} zeker van het antwoord. Dat zijn misverstanden. Laat ${naam} na zo'n fout de uitleg hardop voorlezen.`);
   else if (min) plan.push(`<b>Vragen wat het leerde.</b> Laat ${naam} één opgave aan u uitleggen. Uitleggen is de beste manier om iets echt te snappen.`);
+  // eerst het compliment (kwaliteitscontrole 31, keuze Sander 1-1): wat goed gaat vooraan, dan wat u samen kunt doen
+  const lof = plan.findIndex(p => p.startsWith('<b>Een compliment'));
+  if (lof > 0) plan.unshift(plan.splice(lof, 1)[0]);
   return plan.slice(0, 3);
 }
 
@@ -148,7 +151,7 @@ const RS_TEGELS = [['rekenen', ['Getallen', 'Verhoudingen', 'Meten', 'Verbanden'
   ['verkeer', ['Lopen', 'Fietsen', 'Borden', 'Voorrang', 'Veilig', 'Brommer']], ['typen', ['Toetsen', 'Vlot typen', 'Voor school']]];
 const RS_KLEUR = { rekenen: '#C8651A', taal: '#127F76', lezen: '#2F6BC4', engels: '#6544B8', natuur: '#2F7D45', geschiedenis: '#8A4B2A', topo: '#9A6B00', burgerschap: '#B03A48', verkeer: '#B73A3A', typen: '#B23A6E', woordjes: '#5B6478' };
 const RS_RINGKLEUR = ['#F28C28', '#22B8A7', '#7B55D6', '#F7C948'];
-let RS_PER = 'week';
+let RS_PER = 'week', RS_OPEN = false;
 function rsRing(naam, i, pct) {
   const W = 52, c = W / 2, r = c - 6, k = RS_RINGKLEUR[i % 4], om = 2 * Math.PI * r, heeft = typeof pct === 'number' && pct > 0, p = heeft ? Math.max(0, Math.min(100, Math.round(pct))) : 0;
   const boog = heeft ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${k}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(om * p / 100).toFixed(1)} ${om.toFixed(1)}" transform="rotate(-90 ${c} ${c})"></circle>` : '';
@@ -235,19 +238,22 @@ function rsKind(el, k, knoppen) {
   const vooruit = RS_PER === 'week' ? `${grafiek(perDag, dagNaam)}<p class="klein zacht m0">Minuten per dag, de laatste 7 dagen.</p>` : rsLijnen(apps, RS_PER === 'maand' ? 5 : 52);
   const tegels = RS_TEGELS.filter(([id]) => APPNAAM[id]).map(([id, delen]) => rsTegel(id, delen, alle.find(a => a.app === id)));
   const w = alle.find(a => a.app === 'woordjes'); if (w && APPNAAM.woordjes && rsGeoefend(w)) tegels.push(rsTegel('woordjes', [], w));
-  el.innerHTML = `${knoppen}
-    <h3>Deze week</h3>
+  const cijfers = `<h3>Deze week</h3>
     <div class="rs-cijfers"><div><b>${min}</b><span>minuten, op ${rsMeer(dagen, 'dag', 'dagen')}</span></div>
       <div><b>${opg}</b><span>opgaven</span></div><div><b>${opg ? Math.round(100 * goed / opg) + '%' : '-'}</b><span>goed</span></div>
       <div><b>${k.slim.week}x</b><span>Slimme Start</span></div></div>
+    <h3>Vooruitgang</h3><div class="rs-per" role="group" aria-label="Kies een periode">${perKnop}</div>${vooruit}`;
+  // eerst het plan (met het compliment vooraan), dan de vakken; de cijfers openen met één tik (keuze Sander 1-1)
+  el.innerHTML = `${knoppen}
+    ${plan.length ? `<div class="rs-plan"><h3>Uw ouderplan voor deze week</h3><ol>${plan.map(p => `<li>${p}</li>`).join('')}</ol></div>`
+      : `<div class="rs-plan"><p class="m0">${esc(k.bijnaam)} heeft nog niet geoefend. Na de eerste oefenbeurt staat hier uw ouderplan.</p></div>`}
     <div class="rs-slim"><h3><span aria-hidden="true">⚡</span> Slimme Start</h3>
-      <p class="rs-tel"><span>${rsMeer(k.slim.totaal, 'keer', 'keer')} in totaal</span><span>${rsMeer(k.slim.week, 'keer', 'keer')} deze week</span><span>10 min herhalen + 10 min nieuw</span></p>
-      ${plan.length ? `<div class="rs-plan"><h3>Uw ouderplan voor deze week</h3><ol>${plan.map(p => `<li>${p}</li>`).join('')}</ol></div>`
-        : `<div class="rs-plan"><p class="m0">${esc(k.bijnaam)} heeft nog niet geoefend. Na de eerste oefenbeurt staat hier uw ouderplan.</p></div>`}</div>
-    <h3>Vooruitgang</h3><div class="rs-per" role="group" aria-label="Kies een periode">${perKnop}</div>${vooruit}
+      <p class="rs-tel"><span>${rsMeer(k.slim.totaal, 'keer', 'keer')} in totaal</span><span>${rsMeer(k.slim.week, 'keer', 'keer')} deze week</span><span>10 min herhalen + 10 min nieuw</span></p></div>
+    <details class="rs-alle" id="rsAlle"${RS_OPEN ? ' open' : ''}><summary>Bekijk de cijfers: minuten, opgaven en vooruitgang</summary>${cijfers}</details>
     <h3>Per vak</h3><div class="rs-tegels">${tegels.join('')}</div>
     <p class="klein zacht">In de meeste vakken telt een vraag waarbij uw kind een hint gebruikte als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. Vragen en antwoorden zelf bewaren we niet, alleen de soort fout. Gebruik dit overzicht om samen te oefenen, niet als rapport of straf.</p>`;
 }
+document.addEventListener('toggle', e => { if (e.target && e.target.id === 'rsAlle') RS_OPEN = e.target.open; }, true);
 document.addEventListener('click', e => {
   const p = e.target.closest && e.target.closest('[data-rsper]'); if (p && RS) { RS_PER = p.dataset.rsper; rsTeken(); }
 });

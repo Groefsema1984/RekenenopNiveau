@@ -217,7 +217,14 @@ try {
     ok(tegels.length === 10 && tegels[0][0].includes('rs-t-rekenen') && tegels[0][1] === 4 && tegels[0][2] === 3 && tegels.filter(x => x[0].includes('rust')).length === 8, 'resultaten: tien vaktegels met ringen zoals in de app, niet-geoefende vakken rustig');
     ok(!t.includes('Economie'), 'resultaten: een vak dat niet op het startscherm staat, krijgt geen tegel');
     ok((await page.$$('#resultaten .weekgrafiek rect')).length >= 3 && (await page.$$('#resultaten svg.rs-balk')).length >= 3, 'resultaten: staafjes per dag en balkjes in de analyse');
+    { const volg = await page.$eval('#resultaten', r => [...r.children].map(x => x.className || x.tagName).join(' '));
+      const lis = await page.$$eval('#resultaten .rs-plan li', l => l.map(x => x.textContent));
+      ok(volg.indexOf('rs-plan') < volg.indexOf('rs-alle') && volg.indexOf('rs-alle') < volg.indexOf('rs-tegels') && lis[0].startsWith('Een compliment'), 'resultaten: eerst het plan met het compliment vooraan, dan de cijfers om open te tikken, dan de vakken');
+      ok(!(await page.$eval('#rsAlle', d => d.open)), 'resultaten: de cijfers staan ingeklapt'); }
+    await foto('resultaten-ingeklapt', '#resultatenKaart');
+    await page.click('#rsAlle > summary');
     await page.click('#resultaten [data-rsper="jaar"]');
+    ok(await page.$eval('#rsAlle', d => d.open), 'resultaten: de cijfers blijven open na een andere periode');
     ok((await page.$$('#resultaten svg.rs-lijn rect.rs-staaf')).length >= 6 && (await page.$$('#resultaten svg.rs-lijn polyline')).length === 1 && await page.$eval('#resultaten [data-rsper="jaar"]', b => b.getAttribute('aria-pressed')) === 'true', 'resultaten: jaar toont opgaven per week en de niveaulijn');
     await page.click('#resultaten [data-rsper="maand"]');
     ok((await page.$$('#resultaten svg.rs-lijn rect.rs-staaf')).length === 5, 'resultaten: maand toont 5 weken');
