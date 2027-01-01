@@ -118,7 +118,7 @@ L({id:'M5.vergroten',niv:9,dom:'M',sub:'meetkunde',naam:'Vergroten: wat gebeurt 
 L({id:'B5.tabelformule',niv:9,dom:'B',sub:'formules',naam:'Van tabel naar formule',
   uitleg:'Bij een vaste toename per stap: het startgetal (bij 0) is het vaste deel en de toename per stap staat voor de letter. y = toename × x + startgetal.',
   gen(r){ const a=r.pick([2,3,4,5,6,1.5,2.5]),b=r.int(2,25),n=r.pick([12,15,20,25,30]); return {a,b,n,c:r.pick([['Aantal weken','Bedrag op rekening (€)'],['Aantal uur','Kosten (€)'],['Aantal dagen','Hoogte plant (cm)']])} },
-  vraag:v=>`In de tabel zie je een vaste toename.<div class="vtabel">${vtabelHtml([v.c[0],v.c[1]],[0,1,2,3,4].map(x=>[x,rondaf(v.a*x+v.b,2)]))}</div>Welke waarde hoort bij ${v.n}?`,
+  vraag:v=>`In de tabel zie je een vaste toename.<div class="vtabel">${vtabelHtml([v.c[0],v.c[1]],[0,1,2,3,4].map(x=>[x,rondaf(v.a*x+v.b,2)]))}</div>Welke waarde hoort bij ${v.n} ${v.c[0].replace('Aantal ','')}?`,
   antw:v=>rondaf(v.a*v.n+v.b,2),
   stappen:v=>[st(`Startgetal (bij 0): ${v.b}`,v.b),st(`Toename per stap: ${nl(v.a)}`,v.a),st(`Formule: y = ${nl(v.a)}x + ${v.b}`),st(`Bij ${v.n}: ${nl(v.a)} × ${v.n} + ${v.b} = ${nl(v.a*v.n+v.b)}`,rondaf(v.a*v.n+v.b,2))],
   fouten:v=>[[rondaf(v.a*v.n,2),'Je bent het startgetal vergeten.'],[rondaf((v.a+v.b)*v.n,2),'De waarde bij 1 is niet de toename per stap. Kijk naar het verschil tussen twee kolommen.'],[rondaf(v.a*(v.n-1)+v.b,2),'Tel de stappen vanaf 0.']],

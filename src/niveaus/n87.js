@@ -117,7 +117,7 @@ L({id:'M06.huisvorm',niv:6,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een sam
   fouten:v=>zonderGelijk(v.b*v.h+v.b*v.t/2,[[v.b*v.h+v.b*v.t,'De driehoek is de helft van een rechthoek. Deel die door 2.'],[v.b*v.h,'Je vergat de driehoek bovenop.'],[(v.b*v.h+v.b*v.t)/2,'Alleen de driehoek deel je door 2, niet de rechthoek.']]),
   anders:v=>`Teken een streep tussen de rechthoek en het dak. Reken de rechthoek uit (${v.b} × ${v.h}). Het dak is een halve rechthoek van ${v.b} bij ${v.t}.`
 });
-const GROOT87 = [['In een provincie wonen','inwoners'],['Een voetbalclub heeft','fans op social media'],['Een pretpark had dit jaar','bezoekers'],['Een krant wordt gelezen door','mensen']];
+const GROOT87 = [['Een land heeft','inwoners'],['Een voetbalclub heeft','fans op social media'],['Een pretpark had dit jaar','bezoekers'],['Een krant wordt gelezen door','mensen']];
 L({id:'G07.tienduizend',niv:7,dom:'G',sub:'getalbegrip',naam:'Afronden op tienduizendtallen en honderdduizendtallen',
   uitleg:'Zoek de plek waarop je afrondt. Kijk naar het cijfer rechts daarvan. Is dat 5 of meer, dan rond je naar boven af. Alle cijfers daarna worden nul.',
   gen(r){ const op=r.pick([10000,100000]); let x; do{ x=r.int(1020,9980)*1000+r.int(0,999) }while(Math.floor(x/(op/10))%10===0||x%op<op/100); return {x,op,i:r.int(0,GROOT87.length-1)} },

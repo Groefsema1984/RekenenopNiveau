@@ -593,6 +593,11 @@ r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p:
 ok(r.ok, 'sync2 met vak-samenvatting');
 { const vk = (await q("select vak from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].vak; gelijk(['n', 'p', 'd', 'h', 'od'].map(k => vk[k]).concat(Object.keys(vk).length), [5, 42, [50, 40, 30, 100], 3, 12, 6], 'vak-samenvatting: alleen getallen, naam en rest vallen weg');
   gelijk(vk.x, { gs: 4, lt: 999 }, 'vak-eigen kolommen x: alleen korte sleutels met gehele getallen 0-999'); }
+{ const kw = await q("select app, n, p, extract(isodow from week)::int dow from public.kind_week where kind_id = $1", [kA.id]);
+  gelijk(kw.map(r => [r.app, r.n, r.p, r.dow]), [['rekenen', 5, 42, 1]], 'kind_week: stand van deze week (maandag) uit de vak-samenvatting'); }
+await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 6, p: 3 } });
+gelijk((await q("select n, p from public.kind_week where kind_id = $1", [kA.id])).map(r => [r.n, r.p]), [[6, 3]], 'kind_week: een tweede sync in dezelfde week werkt de rij bij');
+await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p: 42, d: [50, 40, 30, 100], h: 3, od: 12 } });   // terug naar de stand van hierboven
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 15, p: 10 } });
 gelijk((await q("select vak->>'n' n from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].n, '5', 'onmogelijk niveau: oude samenvatting blijft');
 r = await app('rekenen', { actie: 'dossier', id: kA.id, code: tok });
@@ -620,6 +625,16 @@ gelijk((await app('taal', { actie: 'dossier', id: kA.id, code: 'gz_fout' })).htt
   gelijk(kr && [kr.slim.totaal, kr.slim.week, ra.slim.totaal, ra.slim.week, (kr.apps.find(a => a.app === 'taal') || {}).slim], [2, 1, 2, 1, undefined], 'resultaten: Slimme Start = dagen met een nieuw-blok; blokken per vak');
   gelijk((await ouder('tB', { actie: 'resultaten' })).kinderen.some(k => k.id === kA.id), false, 'resultaten: een andere ouder ziet dit kind niet');
   await q("delete from public.leer_events where eid like 'r-%' or eid in ('s1','s2','s3')"); }
+// Resultaten bij een gezin dat veel oefent (Sanders gezin, 1-1-2027: de kaart bleef leeg): 20.000 events in 30 dagen
+{ await q(`insert into public.leer_events(kind_id, app, eid, data, tijd) select $1, 'rekenen', 'bulk' || i,
+    jsonb_build_object('t', case when i % 7 = 0 then 'fout' else 'item' end, 'goed', i % 3 > 0, 'sec', 20, 'ld', 'G5.x', 'vt', repeat('x', 120), 'type', 'Zelf doen', 'domein', 'G', 'gegeven', 'Pinguin123'),
+    now() - (i % 30) * interval '1 day' - (i % 24) * interval '1 hour' from generate_series(1, 20000) i`, [kA.id]);
+  const t0 = performance.now(); r = await ouder('tA', { actie: 'resultaten' }); const ms = performance.now() - t0;
+  const ra = r.ok && r.kinderen.find(k => k.id === kA.id).apps.find(a => a.app === 'rekenen');
+  ok(ra && ra.fouten.n > 2000 && ra.opgaven30 > 15000 && !JSON.stringify(r).includes('Pinguin123'), 'resultaten met 20.000 events: klopt en zonder antwoorden');
+  console.log('  (resultaten met 20.000 events: ' + Math.round(ms) + ' ms)');
+  { const w = ra.weken.filter(x => x.opg); ok(w.length >= 4 && w.reduce((t, x) => t + x.opg, 0) > 15000 && w.every(x => /^\d{4}-\d{2}-\d{2}$/.test(x.w) && x.goed <= x.opg), 'resultaten: opgaven en goed per week uit leer_events'); }
+  await q("delete from public.leer_events where eid like 'bulk%'"); }
 gelijk((await app('rekenen', { actie: 'dossier', id: kB.id, code: tok })).http, 401, 'dossier van ander kind: 401');
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: 'gz_fout', staat: staat1 }); gelijk(r.http, 401, 'verkeerd token: 401');
 r = await app('rekenen', { actie: 'sync2', id: kB.id, code: tok, staat: staat1 }); gelijk(r.http, 401, 'token van ander kind: 401');
@@ -1145,6 +1160,13 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok(slimEvent({ eid: 's2', t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 16 }) === null && slimEvent({ eid: 's3', t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 2.5 }) === null, 'slim-event: min alleen heel getal 0-15');
   ok(slimEvent({ eid: 's4', t: 'slim', vak: 'Mila', deel: 'nieuw', min: 3 }) === null && slimEvent({ eid: 's5', t: 'slim', vak: 'taal', deel: 'les', min: 3 }) === null, 'slim-event: onbekend vak of deel wordt niet bewaard');
   ok(JSON.stringify(schoonEvent({ eid: 'e9', t: 'item', gegeven: 'Mila Jansen', extra: { bijnaam: 'Mila' } })) === '{"eid":"e9","t":"item","gegeven":"[eigen antwoord, 11 tekens]","extra":{}}', 'events krijgen dezelfde vangrail (en een getypte naam gaat niet mee)');
+  { // foutgegevens van BL, Typen, Topo en Verkeer (1-1-2027, privacy 19): alleen vaste labels, getypte tekst gaat er ook hier uit
+    const bl = { eid: 'f1', t: 'fout', domein: 'K', type: 'Feit of mening', niveau: 7, misc: 'Feit en mening verward', zeker: true };
+    const ty = { eid: 'f2', t: 'fout', domein: 'A', type: 'Bovenrij', misc: 'Naastliggende toets' };
+    gelijk(JSON.stringify(schoonEvent(JSON.parse(JSON.stringify(bl)))), JSON.stringify(bl), 'fout-event BL: vaste labels blijven staan');
+    gelijk(JSON.stringify(schoonEvent(JSON.parse(JSON.stringify(ty)))), JSON.stringify(ty), 'fout-event Typen: vaste labels blijven staan');
+    ok(!JSON.stringify(schoonEvent({ eid: 'f3', t: 'fout', domein: 'A', type: 'Hoofdsteden', gegeven: 'Mila Jansen' })).includes('Mila'), 'fout-event: een getypt antwoord gaat nooit mee');
+  }
   { // getypte tekst ('gegeven'): één strikte witte lijst, alleen op de waarde (keuring 16 GV2, 24-12)
     const fout = GEGEVEN_GEVALLEN.filter(x => { const r = schoonEvent({ t: 'fout', vorm: 'mc', gegeven: x[0], juist: (x[2] != null ? x[2] : '7') }).gegeven; return r !== x[1] });
     ok(!fout.length, 'gegeven: ' + GEGEVEN_GEVALLEN.length + ' invoeren geven precies de verwachte uitkomst, ook met vorm mc ' + JSON.stringify(fout));

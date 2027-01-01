@@ -183,13 +183,17 @@ const eenhNorm=u=>{ u=String(u||'').toLowerCase().replace(/2$/,'²').replace(/3$
 const STAART_OK=/^(stuks?|keer|x|procent|graden|punten?|personen|mensen|kinderen|leerlingen|euro's)$/i;
 function staartMelding(w,it){
   w=String(w||'').trim(); const m=w.match(/^[€\s-]*[\d.,\s\/½¼¾]*\d\s*([a-zA-Z²³µ][a-zA-Z²³\/'0-9]*(?:\s+[a-zA-Z][a-zA-Z']*)*)\s*$/); if(!m) return '';
-  const staart=m[1].trim(), woorden=staart.toLowerCase().split(/\s+/);
+  const eig=it?String((it.vorm==='sab'?((it.sab&&it.sab.eenheid)??it.eenheid):it.vorm==='open'?it.eenheid:'')||'').trim():'';   /* eigen eenheid van de vraag (ronde 1-1): die telt altijd */
+  const staart=m[1].trim().toLowerCase().replace(/^(km|kilometer)\s+per\s+uur$/,'km/u').replace(/^(m|meter)\s+per\s+seconde$/,'m/s').replace(/^vierkante\s+(milli|centi|deci|kilo)?meter$/,(x,p)=>({milli:'mm',centi:'cm',deci:'dm',kilo:'km'}[p]||'m')+'²').replace(/^kubieke\s+(milli|centi|deci)?meter$/,(x,p)=>({milli:'mm',centi:'cm',deci:'dm'}[p]||'m')+'³'), woorden=staart.split(/\s+/);
+  if(eig&&(staart===eig.toLowerCase()||eenhNorm(staart)===eenhNorm(eig))) return '';
   if(woorden.some(x=>/^(niet|geen|nee|ja|ok[eé]?|of|en|ongeveer|denk|weet)$/.test(x))) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
   const q=String((it&&it.vraag)||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');
   if(woorden.length>2) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
   const u=eenhNorm(woorden[0]);
   if(EENH_SOORT[u]){
     if(woorden.length>1&&!STAART_OK.test(woorden[1])&&!new RegExp('\\b'+woorden[1].slice(0,4),'i').test(q)) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
+    const e2=eenhNorm(eig.toLowerCase());
+    if(EENH_SOORT[e2]){ if(u===e2) return ''; return `Je typte <b>${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(e2==='euro'?'euro':e2==='sec'?'seconden':e2==='min'?'minuten':eig)}</b>. Reken om, of typ alleen het getal.` }
     const inVraag=[...q.matchAll(/(?:^|[\s(\d])(km\/u|m\/s|[a-zA-Z]+[²³]?)(?=[\s.,?:;)!]|$)/g)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
     const zin=(q.replace(/([.?!:])\s+/g,'$1\n').split('\n').filter(z=>/\?|…/.test(z)).pop()||'');
     const gevr=[...zin.matchAll(/(?:hoeveel|in|op|per|aantal|=\s*…?)\s+(km\/u|m\/s|[a-zA-Z]+[²³]?)/gi)].map(x=>eenhNorm(x[1])).filter(x=>EENH_SOORT[x]);
