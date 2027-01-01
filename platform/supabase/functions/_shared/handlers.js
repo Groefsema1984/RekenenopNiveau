@@ -1929,6 +1929,11 @@ export function schoneZin(t) { return String(t == null ? '' : t).replace(/\s+/g,
 export async function stemSleutel(taal, t) { return (await sha256(taal + '|' + STEMMEN[taal] + '|' + t)).slice(0, 32); }
 // testlinks van de apps (raw.githack.com) mogen de stem ook gebruiken: daar luistert Sander vóór iets live gaat
 export const STEM_TEST_ORIGINS = ['https://raw.githack.com'];
+// Voorleesopnames op GitHub Pages (Sander 31-12 en 1-1): een site mag hooguit 1 GB zijn, dus twee sites, verdeeld op het
+// eerste teken van de sleutel. Moet gelijk blijven aan SITES in tools/stem-github.mjs. prive.stem.gh = staat al op GitHub.
+export const STEM_SITES = [{ host: 'stem.op-niveau.nl', van: '0', tot: '7' }, { host: 'stem2.op-niveau.nl', van: '8', tot: 'f' }];
+export function stemGhUrl(pad) { const k = String(pad).split('/').pop()[0]; const s = STEM_SITES.find(x => k >= x.van && k <= x.tot); return s ? 'https://' + s.host + '/' + pad : null; }
+function naarBase64(b) { let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
 export function stemHandler(deps) {
   const d2 = Object.assign({}, deps, { cfg: Object.assign({}, deps.cfg, { origins: (deps.cfg.origins || []).concat(STEM_TEST_ORIGINS) }) });
   return req => veilig(req, d2, async () => {
@@ -1951,13 +1956,29 @@ export function stemHandler(deps) {
     const t = schoneZin(d.t);
     if (!taal || !t || t.length > STEM_MAX_TEKENS || !/[\p{L}\p{N}]/u.test(t)) throw new Fout('Deze tekst lees ik niet voor.');
     const q = deps.db.q;
-    const sleutel = await stemSleutel(taal, t), pad = taal + '/' + sleutel + '.mp3';
-    if ((await q('select 1 from prive.stem where sleutel = $1', [sleutel])).length) return { url: deps.stemUrl(pad) };
+    // vluchtig (thread 19, 1-1-2027): tekst die een school of gebruiker zelf invult (nu de Woordjes van school in Engels).
+    // Wel Aoede, maar niets bewaren: geen bestand, geen rij in prive.stem, geen tekst of sleutel in een log. Alleen het aantal
+    // tekens telt mee voor de dagrem (prive.stem_vluchtig: dag + tekens). De opname gaat als data-url terug naar het apparaat.
+    const vluchtig = d.vluchtig === true;
+    const sleutel = vluchtig ? '' : await stemSleutel(taal, t), pad = vluchtig ? '' : taal + '/' + sleutel + '.mp3';
+    if (!vluchtig) {
+      const al = await q('select gh from prive.stem where sleutel = $1', [sleutel]);
+      // op GitHub: de app krijgt ook de Supabase-url als reserve, voor als stem of stem2 niet laadt (keuring 16, 1-1-2027)
+      // alleen een client die zegt dat hij met reserve omgaat (gh: 1) krijgt de GitHub-url; andere houden Supabase (keuring 16)
+      if (al.length) return al[0].gh && d.gh === 1 && stemGhUrl(pad) ? { url: stemGhUrl(pad), reserve: deps.stemUrl(pad) } : { url: deps.stemUrl(pad) };
+    }
     await rem(q, 'stem:' + ip(req), stemPerUur(deps.cfg), 60);   // nieuwe zinnen per apparaat/netwerk per uur
-    const r = await q("select coalesce(sum(tekens), 0)::int as n from prive.stem where gemaakt > now() - interval '1 day'");
+    const r = await q(`select (select coalesce(sum(tekens), 0) from prive.stem where gemaakt > now() - interval '1 day')
+      + (select coalesce(sum(tekens), 0) from prive.stem_vluchtig where dag >= (now() - interval '1 day')::date) as n`);
+    r[0].n = +r[0].n;
     const grens = d.inlezen === true ? Math.floor(stemGrens(deps.cfg) * (1 - STEM_KIND_DEEL)) : stemGrens(deps.cfg);
     if (r[0].n + t.length > grens) throw new Fout('vol', 429);
     const mp3 = await deps.spreek({ t, taal, stem: STEMMEN[taal] });   // gewoon tempo; de app speelt rustiger af voor jonge kinderen
+    if (vluchtig) {
+      await q(`insert into prive.stem_vluchtig (dag, tekens) values (current_date, $1)
+        on conflict (dag) do update set tekens = prive.stem_vluchtig.tekens + excluded.tekens`, [t.length]);
+      return { audio: 'data:audio/mpeg;base64,' + naarBase64(mp3) };
+    }
     await deps.bewaarStem(pad, mp3);
     await q('insert into prive.stem (sleutel, taal, tekens) values ($1, $2, $3) on conflict (sleutel) do nothing', [sleutel, taal, t.length]);
     return { url: deps.stemUrl(pad) };
