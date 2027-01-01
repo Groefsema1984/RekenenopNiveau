@@ -119,7 +119,7 @@ L({id:'M1.rechthoek',niv:5,dom:'M',sub:'oppervlak',naam:'Omtrek en oppervlakte v
 const MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 L({id:'B1.tabel',niv:5,dom:'B',sub:'tabellen',naam:'Informatie uit een tabel halen',
   uitleg:'Lees eerst de kop van de tabel: wat staat er in de rijen en de kolommen? Zoek dan de getallen die je nodig hebt.',
-  gen(r){ const st0=r.int(0,6); const m=MAANDEN.slice(st0,st0+5); const w=m.map(()=>r.int(3,15)*5); const n=r.naam(); const wat=r.pick(['verschil','totaal']); let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[j]===w[i]); return {m,w,n,wat,i,j} },
+  gen(r){ const st0=r.int(0,6); const m=MAANDEN.slice(st0,st0+5); let w; do{ w=m.map(()=>r.int(3,15)*5) }while(new Set(w).size<2); const n=r.naam(); const wat=r.pick(['verschil','totaal']); let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[j]===w[i]); return {m,w,n,wat,i,j} },
   vraag:v=>`${v.n} houdt bij hoeveel euro er per maand op de spaarrekening komt.<div class="vtabel">${vtabelHtml(['Maand','Gespaard (€)'],v.m.map((x,k)=>[x,v.w[k]]))}</div>${v.wat==='verschil'?`Hoeveel euro is het verschil tussen ${v.m[v.i]} en ${v.m[v.j]}?`:`Hoeveel euro spaarde ${v.n} in deze vijf maanden samen?`}`,
   antw:v=>v.wat==='verschil'?Math.abs(v.w[v.i]-v.w[v.j]):v.w.reduce((a,b)=>a+b,0), eenheid:'€',
   stappen:v=>v.wat==='verschil'?[st(`${v.m[v.i]}: € ${v.w[v.i]}`,v.w[v.i]),st(`${v.m[v.j]}: € ${v.w[v.j]}`,v.w[v.j]),st(`Verschil: ${Math.max(v.w[v.i],v.w[v.j])} − ${Math.min(v.w[v.i],v.w[v.j])} = ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))]:[st(`${v.w.join(' + ')}`),st(`= ${v.w.reduce((a,b)=>a+b,0)}`,v.w.reduce((a,b)=>a+b,0))],
@@ -129,7 +129,7 @@ L({id:'B1.tabel',niv:5,dom:'B',sub:'tabellen',naam:'Informatie uit een tabel hal
 const SPORTEN=['voetbal','hockey','turnen','tennis','dansen','zwemmen','basketbal'];
 L({id:'B1.staaf',niv:5,dom:'B',sub:'grafieken',naam:'Staafdiagram aflezen',
   uitleg:'Bij een staafdiagram lees je de hoogte van de staaf af op de verticale as. Kijk goed hoeveel één hokje waard is.',
-  gen(r){ const s=r.shuffle(SPORTEN).slice(0,5); const stap=r.pick([2,5]); const w=s.map(()=>r.int(1,8)*stap); let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[i]===w[j]); return {s,w,stap,i,j,wat:r.pick(['meer','totaal'])} },
+  gen(r){ const s=r.shuffle(SPORTEN).slice(0,5); const stap=r.pick([2,5]); let w; do{ w=s.map(()=>r.int(1,8)*stap) }while(new Set(w).size<2); let i=r.int(0,4),j; do{j=r.int(0,4)}while(j===i||w[i]===w[j]); return {s,w,stap,i,j,wat:r.pick(['meer','totaal'])} },
   vraag:v=>v.wat==='meer'?`In het diagram zie je welke sport de leerlingen van een school het leukst vinden. Hoeveel leerlingen is het verschil tussen ${v.s[v.i]} en ${v.s[v.j]}?`:`In het diagram zie je welke sport leerlingen het leukst vinden. Hoeveel leerlingen kiezen ${v.s[v.i]} en ${v.s[v.j]} samen?`,
   fig:v=>FIG.staaf(v.s,v.w,{ymax:Math.max(...v.w)+v.stap*2-Math.max(...v.w)%v.stap,ys:v.stap,yl:'aantal leerlingen'}),
   antw:v=>v.wat==='meer'?Math.abs(v.w[v.i]-v.w[v.j]):v.w[v.i]+v.w[v.j],
