@@ -21,6 +21,18 @@ export const sleutelVan = (taal, t) => crypto.createHash('sha256').update(taal +
 export const SITES = [{ naam: 'stem', van: '0', tot: '7' }, { naam: 'stem2', van: '8', tot: 'f' }];
 export const siteVan = sleutel => SITES.find(s => sleutel[0] >= s.van && sleutel[0] <= s.tot)?.naam;
 
+// verdeel: welke opnames gaan naar welke site (alleen witte lijst), welke blijven voorlopig in Supabase (jong, niet in de
+// lijst: na 30 dagen weg, thread 19) en welke worden niet meer gebruikt. bestanden: [{taal, sleutel, grootte, gemaakt}].
+export function verdeel(bestanden, gebruikt, grens) {
+  const naar = {}; for (const s of SITES) naar[s.naam] = [];
+  const jong = [], weg = [];
+  for (const f of bestanden) {
+    if (gebruikt.has(f.taal + '/' + f.sleutel)) naar[siteVan(f.sleutel)].push(f);
+    else if (f.gemaakt > grens) jong.push(f);
+    else weg.push(f);
+  }
+  return { naar, jong, weg };
+}
 async function main() {
   if (!ZINNEN || !fs.existsSync(ZINNEN)) { console.log('Gebruik: node tools/stem-github.mjs --zinnen zinnen.json [--sparen 14]'); process.exit(2); }
   const REF = process.env.SUPABASE_PROJECT_REF, TOKEN = process.env.SUPABASE_ACCESS_TOKEN;
@@ -47,17 +59,9 @@ async function main() {
   const gebruikt = new Set(zinnen.filter(x => STEMMEN[x.taal]).map(x => x.taal + '/' + sleutelVan(x.taal, x.z)));
   const bestanden = [...await lijst('nl/'), ...await lijst('en/')];
   const grens = Date.now() - SPAREN * 864e5;
-  const tel = {}; for (const s of SITES) tel[s.naam] = { n: 0, b: 0 };
-  let weg = { n: 0, b: 0 }, jong = { n: 0, b: 0 }, inLijst = 0;
-  for (const f of bestanden) {
-    const inGebruik = gebruikt.has(f.taal + '/' + f.sleutel), isJong = f.gemaakt > grens;
-    if (inGebruik) inLijst++;
-    // witte lijst (thread 19, 1-1): alleen opnames van zinnen die letterlijk in de vaste teksten van de apps staan gaan
-    // naar GitHub. Een jonge opname die niet in de lijst staat blijft in Supabase (kan vrije tekst zijn, Digitaal, quiz).
-    if (inGebruik) { const t = tel[siteVan(f.sleutel)]; t.n++; t.b += f.grootte; }
-    else if (isJong) { jong.n++; jong.b += f.grootte; }
-    else { weg.n++; weg.b += f.grootte; }
-  }
+  const v = verdeel(bestanden, gebruikt, grens), som = l => ({ n: l.length, b: l.reduce((n, f) => n + f.grootte, 0) });
+  const tel = {}; for (const s of SITES) tel[s.naam] = som(v.naar[s.naam]);
+  const jong = som(v.jong), weg = som(v.weg), inLijst = SITES.reduce((n, s) => n + tel[s.naam].n, 0);
   const totaal = bestanden.reduce((n, f) => n + f.grootte, 0);
   samenvatting(`## Voorleesopnames tellen (er is niets veranderd)\n`);
   samenvatting(`- In de bucket: ${bestanden.length} opnames, ${mb(totaal)}`);
