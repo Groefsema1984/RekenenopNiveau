@@ -254,3 +254,30 @@ details.ov .ovlijst{list-style:none;margin:8px 0;padding:0}details.ov .ovlijst l
 .rs-rij{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:15px;margin:0 0 6px}
 .rs-balk{display:block;width:100%;height:10px;margin:2px 0 8px}.rs-balk .bg{fill:var(--lijn)}.rs-balk .vol{fill:var(--groen)}.rs-balk.fout .vol{fill:var(--oranje)}
 .rs-tip{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0 0}
+/* ouderdashboard per kind (1-1-2027): zoals het startscherm van de app */
+.rs-slim{background:linear-gradient(125deg,#0C1D48,#24407E 60%,#3A2A7A);color:#fff;border-radius:14px;padding:12px 14px 14px;margin:12px 0}
+.rs-slim>h3{color:#fff}.rs-slim .rs-plan{background:var(--kaart);color:var(--ink);border:0;margin:8px 0 0}
+.rs-tel{display:flex;flex-wrap:wrap;gap:6px;margin:0}.rs-tel span{background:rgba(255,255,255,.14);border-radius:999px;padding:2px 10px;font-size:14px}
+.rs-per{display:inline-flex;border:2px solid var(--lijn);border-radius:999px;overflow:hidden;margin:0 0 8px}
+.rs-per button{border:0;background:none;padding:6px 14px;font:700 14px var(--kop);color:var(--ink);cursor:pointer;min-height:40px}
+.rs-per button[aria-pressed=true]{background:var(--navy);color:#fff}
+.rs-lijn{width:100%;height:auto;display:block}.rs-lijn text{font-size:11px;fill:var(--zacht)}.rs-lijn .rs-as{stroke:var(--lijn)}
+.rs-staaf{fill:color-mix(in srgb,var(--navy2) 25%,var(--kaart))}
+.rs-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--zacht);margin:4px 0}.rs-leg svg{width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+.rs-tegels{display:grid;gap:12px}
+.rs-tegel{background:var(--kaart);border:1px solid var(--lijn);border-left:6px solid var(--zacht);border-radius:14px;padding:12px 14px}
+.rs-tegel.rust{opacity:.7}
+.rs-t-rekenen{border-left-color:#C8651A}.rs-t-taal{border-left-color:#127F76}.rs-t-lezen{border-left-color:#2F6BC4}.rs-t-engels{border-left-color:#6544B8}.rs-t-natuur{border-left-color:#2F7D45}
+.rs-t-geschiedenis{border-left-color:#8A4B2A}.rs-t-topo{border-left-color:#9A6B00}.rs-t-burgerschap{border-left-color:#B03A48}.rs-t-verkeer{border-left-color:#B73A3A}.rs-t-typen{border-left-color:#B23A6E}
+.rs-tkop{display:flex;align-items:center;gap:10px}.rs-tkop b{display:block;font:700 18px var(--kop)}.rs-tkop small{font-size:14px;color:var(--zacht)}.rs-tkop small b{display:inline;font:inherit;color:var(--ink)}
+.rs-ic{width:48px;height:48px;flex:none;border-radius:12px}
+.rs-groei{display:inline-block;background:color-mix(in srgb,var(--groen) 15%,var(--kaart));color:var(--groen);border-radius:999px;padding:0 8px;font-size:13px;font-weight:700;margin-left:6px}
+.rs-ringen{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:8px}
+.rs-ring{margin:0;display:flex;flex-direction:column;align-items:center;width:64px;color:var(--ink)}.rs-ring svg{width:46px;height:46px}
+.rs-ring text{font:700 12px var(--kop);fill:var(--ink)}.rs-ring figcaption{font-size:12px;color:var(--zacht);text-align:center;line-height:1.2}
+.rs-punten{margin-top:10px;border-top:1px dashed var(--lijn);padding-top:8px;font-size:15px}
+.rs-punt{display:flex;gap:8px;margin:6px 0;line-height:1.4}.rs-punt small{display:block;color:var(--zacht)}
+.rs-punt .m{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
+.rs-punt.op .m{background:color-mix(in srgb,var(--groen) 15%,var(--kaart));color:var(--groen)}.rs-punt.let .m{background:color-mix(in srgb,var(--oranje) 18%,var(--kaart));color:var(--knop)}
+.rs-ana{margin-top:8px;background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}.rs-ana summary{cursor:pointer;font:700 15px var(--kop);min-height:32px}
+.rs-ana h5{font:700 13px var(--kop);margin:10px 0 4px;color:var(--zacht);text-transform:uppercase;letter-spacing:.04em}
