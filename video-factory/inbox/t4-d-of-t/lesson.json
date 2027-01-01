@@ -72,8 +72,8 @@
   {
    "id": 7,
    "layout": "quiz",
-   "stem": "Nu jij! Hoe schrijf je hoed? Met een d of een t? Maak het woord langer. Denk even na.",
-   "vraag": "Het woord is hoe… Met d of t?",
+   "stem": "Nu jij! Je zet hem op je hoofd. Het is een hoed. Hoe schrijf je hoed? Met een d of een t? Maak het woord langer. Denk even na.",
+   "vraag": "Op je hoofd: de hoe… d of t?",
    "opties": [
     "d",
     "t"
@@ -82,7 +82,7 @@
    "antwoord_stem": "Met een d! Twee hoeden. Daar hoor je een d.",
    "sfeer": "licht",
    "verberg": [
-    "hoed"
+    "hoed>hoe…"
    ]
   },
   {

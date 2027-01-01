@@ -270,7 +270,10 @@ def bouw(slug: str, sfx: bool = True, concurrency: int | None = None) -> str:
             sp = 12
             # keuring 16 (28-12): bij een luisterquiz verklapte de ondertitel het woord; verberg het in de vraagregels
             for w in s.get('verberg') or []:
-                cues = [(c0, c1, re.sub(r'\.{4,}', '...', re.sub(r'\b' + re.escape(w) + r'\b', '...', z, flags=re.I))) for c0, c1, z in cues]
+                # 'hoed>hoe…' toont 'hoe…' in plaats van '...' (keuring 16, 1-1: het kind moet weten welk woord bedoeld is)
+                w, _, vervang = w.partition('>')
+                vervang = vervang or '...'
+                cues = [(c0, c1, re.sub(r'…\.', '…', re.sub(r'\.{4,}', '...', re.sub(r'\b' + re.escape(w) + r'\b', vervang, z, flags=re.I)))) for c0, c1, z in cues]
             ad, acues = scene_audio(s['antwoord_stem'], pub / f's{sid:02d}a.wav')
             sc['denkStart'] = sp + a + 8
             sc['denkFrames'] = denk
