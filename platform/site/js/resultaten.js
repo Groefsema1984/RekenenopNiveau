@@ -87,8 +87,8 @@ function rsPlan(k, apps) {
   const foutIn = (a, id) => ((a.fouten.domein.find(([x]) => x === id) || [])[1] || 0);
   const zwak = apps.flatMap(a => rsDomeinen(a).filter(d => d.b > 0 && d.b < 80).map(d => ({ a, d, f: foutIn(a, d.id) }))).sort((x, y) => y.f - x.f || x.d.b - y.d.b)[0];
   if (zwak) {
-    const denk = zwak.a.fouten.denk.find(([, n]) => n >= 2);
-    plan.push(`<b>${esc(zwak.d.naam)} bij ${rsNaam(zwak.a.app)} samen oefenen.</b> Dat onderdeel is nog ${rsStand(zwak.d.b)}. ${esc((RS_TIP[zwak.a.app] || {})[zwak.d.id] || '')}${denk ? ` Let ook op: bij ${rsNaam(zwak.a.app)} komt ${zwak.a.app === 'verkeer' ? 'deze regel' : 'een denkfout'} vaak terug: <i>${esc(denk[0])}</i> (${denk[1]} keer).` : ''}`);
+    const denk = zwak.a.fouten.denk.find(([m, n]) => n >= 2 && m !== 'Geen antwoord');
+    plan.push(`<b>${esc(zwak.d.naam)} bij ${rsNaam(zwak.a.app)} samen oefenen.</b> Dat onderdeel is nog ${rsStand(zwak.d.b)}. ${esc((RS_TIP[zwak.a.app] || {})[zwak.d.id] || '')}${denk ? ` Let ook op: bij ${rsNaam(zwak.a.app)} komt ${zwak.a.app === 'verkeer' ? 'deze regel' : zwak.a.app === 'topo' ? 'deze fout' : 'een denkfout'} vaak terug: <i>${esc(denk[0])}</i> (${denk[1]} keer).` : ''}`);
   } else {
     const a = apps.filter(x => x.fouten.n >= 5).sort((x, y) => y.fouten.n - x.fouten.n)[0];
     if (a && a.fouten.type.length) plan.push(`<b>Let op de ${esc(a.fouten.type[0][0].toLowerCase())}-vragen bij ${rsNaam(a.app)}.</b> Daar gingen de meeste fouten mis (${a.fouten.type[0][1]} van de ${a.fouten.n}). Vraag ${naam} om bij zo'n vraag hardop te vertellen hoe het de vraag aanpakt.`);
@@ -157,7 +157,7 @@ function rsRing(naam, i, pct) {
   const boog = heeft ? `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${k}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(om * p / 100).toFixed(1)} ${om.toFixed(1)}" transform="rotate(-90 ${c} ${c})"></circle>` : '';
   return `<figure class="rs-ring"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${esc(naam)}: ${heeft ? p + ' procent' : 'nog niet geoefend'}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${heeft ? k : 'currentColor'}" stroke-opacity="${heeft ? .3 : .15}" stroke-width="7"></circle>${boog}${heeft ? `<text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="central">${p}%</text>` : ''}</svg><figcaption>${esc(naam)}</figcaption></figure>`;
 }
-const rsDenkKop = app => app === 'verkeer' ? 'Regel om te oefenen' : 'Denkfouten die terugkomen';
+const rsDenkKop = app => app === 'verkeer' ? 'Regel om te oefenen' : app === 'topo' ? 'Soort fout die terugkomt' : 'Denkfouten die terugkomen';
 function rsCijferRijen(a) {
   const w = a.week, s = [], rij = (l, v) => `<span>${l}</span><b>${v}</b>`;
   if (a.start) s.push(rij('Begonnen op', `niveau ${a.start}, bij de instaptoets`));
