@@ -1160,6 +1160,13 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
   ok(slimEvent({ eid: 's2', t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 16 }) === null && slimEvent({ eid: 's3', t: 'slim', vak: 'rekenen', deel: 'nieuw', min: 2.5 }) === null, 'slim-event: min alleen heel getal 0-15');
   ok(slimEvent({ eid: 's4', t: 'slim', vak: 'Mila', deel: 'nieuw', min: 3 }) === null && slimEvent({ eid: 's5', t: 'slim', vak: 'taal', deel: 'les', min: 3 }) === null, 'slim-event: onbekend vak of deel wordt niet bewaard');
   ok(JSON.stringify(schoonEvent({ eid: 'e9', t: 'item', gegeven: 'Mila Jansen', extra: { bijnaam: 'Mila' } })) === '{"eid":"e9","t":"item","gegeven":"[eigen antwoord, 11 tekens]","extra":{}}', 'events krijgen dezelfde vangrail (en een getypte naam gaat niet mee)');
+  { // foutgegevens van BL, Typen, Topo en Verkeer (1-1-2027, privacy 19): alleen vaste labels, getypte tekst gaat er ook hier uit
+    const bl = { eid: 'f1', t: 'fout', domein: 'K', type: 'Feit of mening', niveau: 7, misc: 'Feit en mening verward', zeker: true };
+    const ty = { eid: 'f2', t: 'fout', domein: 'A', type: 'Bovenrij', misc: 'Naastliggende toets' };
+    gelijk(JSON.stringify(schoonEvent(JSON.parse(JSON.stringify(bl)))), JSON.stringify(bl), 'fout-event BL: vaste labels blijven staan');
+    gelijk(JSON.stringify(schoonEvent(JSON.parse(JSON.stringify(ty)))), JSON.stringify(ty), 'fout-event Typen: vaste labels blijven staan');
+    ok(!JSON.stringify(schoonEvent({ eid: 'f3', t: 'fout', domein: 'A', type: 'Hoofdsteden', gegeven: 'Mila Jansen' })).includes('Mila'), 'fout-event: een getypt antwoord gaat nooit mee');
+  }
   { // getypte tekst ('gegeven'): één strikte witte lijst, alleen op de waarde (keuring 16 GV2, 24-12)
     const fout = GEGEVEN_GEVALLEN.filter(x => { const r = schoonEvent({ t: 'fout', vorm: 'mc', gegeven: x[0], juist: (x[2] != null ? x[2] : '7') }).gegeven; return r !== x[1] });
     ok(!fout.length, 'gegeven: ' + GEGEVEN_GEVALLEN.length + ' invoeren geven precies de verwachte uitkomst, ook met vorm mc ' + JSON.stringify(fout));
