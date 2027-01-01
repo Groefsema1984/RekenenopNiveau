@@ -341,6 +341,13 @@ const naStatus = () => page.waitForResponse(r => r.url().includes('/functions/v1
   ok(st.acties.includes('nieuwe_codes') && await page.isHidden('#portaal'), 'oud account: eerst overstappen op een accountcode');
   await page.check('#cBewaard'); await page.click('#cVerder'); await page.waitForSelector('#portaal:not(.verborgen)');
   ok(/@ouder\.op-niveau\.nl$/.test(gebruiker.email), 'daarna ingelogd met de nieuwe accountcode');
+  // codes nog niet bewaard en de pagina ververst (keuring 31, 1-1-2027): de codes komen terug tot het vinkje, ook zonder ?betaling=terug
+  await page.evaluate(c => localStorage.setItem('opniveau-nieuw', JSON.stringify(c)), CODES);
+  await page.goto('http://127.0.0.1:8766/account.html'); await page.waitForSelector('#codesKaart:not(.verborgen)');
+  ok((await page.textContent('#cAccount')) === CODES.accountcode && await page.isHidden('#portaal'), 'na verversen: de codes staan weer in beeld');
+  await page.check('#cBewaard'); await page.click('#cVerder'); await page.waitForSelector('#portaal:not(.verborgen)');
+  ok(await page.evaluate(() => !localStorage.getItem('opniveau-nieuw')), 'na het vinkje: de codes zijn weg uit de browser');
+  ok((await page.textContent('#codesKaart')).includes('Hebt u nog niets betaald') && (await page.textContent('#fHerstel')).includes('Hebt u nog niets betaald'), 'codes kwijt: eerlijk over de gratis maand (geen betaling om op te zoeken)');
   // reviewkaartje: alleen een betalende ouder met een apparaat dat 14+ dagen gekoppeld is, alleen winkels met een adres, één keer
   await page.route('**/js/sociaal.js*', r => r.fulfill({ contentType: 'text/javascript', body: "var OP_NIVEAU_SOCIAAL = []; var OP_NIVEAU_WINKELS = { ios: '', android: 'https://play.google.com/store/apps/details?id=nl.opniveau.app' };" }));
   const oudAp = { id: 'oud', kind_id: 'k0', omschrijving: 'Rekenen op Niveau', aangemaakt: new Date(Date.now() - 20 * 864e5).toISOString(), laatst_gezien: null, ingetrokken: null };

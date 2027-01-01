@@ -986,6 +986,8 @@ async function overstappen() {
     toon('#portaal', false); melding(e.message, true, 15000);
   }
 }
+// codes nog niet bewaard: waarschuwen voordat de ouder de pagina verlaat of ververst
+addEventListener('beforeunload', e => { if (window.CODES_OPEN) { e.preventDefault(); e.returnValue = ''; } });
 async function nieuweCodes() {
   if (!confirm('Nieuwe codes maken? De oude accountcode en reservecode werken daarna niet meer.')) return;
   try {
@@ -1043,7 +1045,8 @@ async function verwijder() {
   let nieuw = null; try { nieuw = JSON.parse(localStorage.getItem('opniveau-nieuw') || 'null'); } catch (_) {}
   // al vóór iDEAL bewaard (aanmelden.js): niet nog eens tonen
   if (nieuw && nieuw.getoond && ST) { try { localStorage.removeItem('opniveau-nieuw'); } catch (_) {} nieuw = null; }
-  if (nieuw && ST && START.get('betaling') === 'terug') {
+  // ook na verversen: de codes blijven in beeld tot de ouder heeft aangevinkt dat ze bewaard zijn (keuring 31, 1-1-2027)
+  if (nieuw && ST) {
     window.CODES_OPEN = true; toon('#portaal', false);
     toonCodes(nieuw, async () => { window.CODES_OPEN = false; try { localStorage.removeItem('opniveau-nieuw'); } catch (_) {} toon('#portaal'); const k = $('#koppelNu'); if (k && !k.classList.contains('verborgen')) k.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }

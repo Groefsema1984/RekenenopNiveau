@@ -26,7 +26,7 @@
       <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af, bewaar hem als pdf of maak er een foto van.</p>
       <p class="label">Accountcode <span class="zacht klein">(om in te loggen)</span></p><div class="code" id="cAccount"></div>
       <p class="label">Reservecode <span class="zacht klein">(als u de accountcode kwijt bent)</span></p><div class="code" id="cReserve"></div>
-      <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt? Mail ons dan de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes.</p>
+      <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt en hebt u al eens betaald? Mail ons dan de datum en het bedrag van die betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. Hebt u nog niets betaald, bijvoorbeeld in de gratis maand? Dan kunnen wij uw account niet terugvinden, want wij bewaren geen naam of e-mailadres. Zolang u bent ingelogd, maakt u onder Account zelf nieuwe codes.</p>
       <p class="rij geenprint"><button class="knop zacht" type="button" id="cPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht" type="button" id="cBestand">Download codes</button></p>
       <label class="vink geenprint"><input type="checkbox" id="cBewaard"> <span>Ik heb beide codes bewaard.</span></label>
       <p class="geenprint"><button class="knop" type="button" id="cVerder" disabled>Verder</button></p>
@@ -168,7 +168,7 @@
       <form id="fHerstel"><p class="klein">Vul uw reservecode in. U krijgt dan een nieuwe accountcode en een nieuwe reservecode. De oude codes werken daarna niet meer.</p>
         <label class="label" for="rcode">Reservecode</label><input type="text" id="rcode" class="codeveld" data-code="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="80" required>
         <p class="rij mt"><button class="knop zacht" type="submit">Nieuwe accountcode maken</button></p>
-        <p class="klein zacht">Ook de reservecode kwijt? Mail naar info@op-niveau.nl met de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. De oude codes werken dan niet meer.</p></form></details>
+        <p class="klein zacht">Ook de reservecode kwijt? Hebt u al eens betaald, mail dan naar info@op-niveau.nl met de datum en het bedrag van die betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. De oude codes werken dan niet meer. Hebt u nog niets betaald? Dan kunnen wij uw account helaas niet terugvinden, want wij bewaren geen naam of e-mailadres.</p></form></details>
     <details id="oudInlog" class="verborgen"><summary>Ik heb nog een oud account met een e-mailadres</summary>
       <p class="klein">Log nog één keer in met uw e-mailadres. U krijgt dan een accountcode en we verwijderen uw e-mailadres.</p>
       <form id="fMail"><label class="label" for="email">E-mailadres</label>
@@ -262,7 +262,7 @@
 <script src="js/gedeeld.js?v=2"></script>
 <script src="js/tarieven.js?v=5"></script><script src="js/toon.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=49"></script>
+<script src="js/portaal.js?v=50"></script>
 <script src="js/resultaten.js?v=3"></script>
 <script src="js/aanmelden.js?v=5"></script>
 <script src="js/prijzen.js?v=10"></script>
