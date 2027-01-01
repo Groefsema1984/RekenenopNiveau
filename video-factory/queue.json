@@ -2,29 +2,29 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "bs3-luisteren": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs4-mijn-groepen": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs5-normen-waarden": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs5-wie-wil-wat": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs6-klopt-dit-bericht": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T17:04",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "t4-d-of-t": {
    "status": "approved",
@@ -47,29 +47,29 @@
    "bijgewerkt": "2027-01-01T15:55"
   },
   "e4-school": {
-   "status": "keuring",
-   "notitie": "groen door 16",
+   "status": "approved",
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)",
    "bijgewerkt": "2027-01-01T11:58"
   },
   "bs3-iedereen-anders": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T11:58",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs5-nieuws-maken": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T11:58",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs6-overtuigen": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T11:58",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs8-basiswaarden": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T11:58",
-   "notitie": "groen door 16"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "v5-waar-fiets-je": {
    "status": "approved",
@@ -82,9 +82,9 @@
    "bijgewerkt": "2027-01-01T05:55"
   },
   "bs4-geld-kiezen": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T17:07",
-   "notitie": "taalfix na keuring 16 (Je geld is een keer op)"
+   "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs6-online-prive": {
    "status": "approved",
