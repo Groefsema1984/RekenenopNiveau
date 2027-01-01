@@ -88,14 +88,14 @@ function rsPlan(k, apps) {
   const zwak = apps.flatMap(a => rsDomeinen(a).filter(d => d.b > 0 && d.b < 80).map(d => ({ a, d, f: foutIn(a, d.id) }))).sort((x, y) => y.f - x.f || x.d.b - y.d.b)[0];
   if (zwak) {
     const denk = zwak.a.fouten.denk.find(([, n]) => n >= 2);
-    plan.push(`<b>${esc(zwak.d.naam)} bij ${rsNaam(zwak.a.app)} samen oefenen.</b> Dat onderdeel is nog ${rsStand(zwak.d.b)}.${denk ? ` Bij ${rsNaam(zwak.a.app)} komt ook ${zwak.a.app === 'verkeer' ? 'deze regel' : 'een denkfout'} vaak terug: <i>${esc(denk[0])}</i> (${denk[1]} keer).` : ''} ${esc((RS_TIP[zwak.a.app] || {})[zwak.d.id] || '')}`);
+    plan.push(`<b>${esc(zwak.d.naam)} bij ${rsNaam(zwak.a.app)} samen oefenen.</b> Dat onderdeel is nog ${rsStand(zwak.d.b)}. ${esc((RS_TIP[zwak.a.app] || {})[zwak.d.id] || '')}${denk ? ` Let ook op: bij ${rsNaam(zwak.a.app)} komt ${zwak.a.app === 'verkeer' ? 'deze regel' : 'een denkfout'} vaak terug: <i>${esc(denk[0])}</i> (${denk[1]} keer).` : ''}`);
   } else {
     const a = apps.filter(x => x.fouten.n >= 5).sort((x, y) => y.fouten.n - x.fouten.n)[0];
     if (a && a.fouten.type.length) plan.push(`<b>Let op de ${esc(a.fouten.type[0][0].toLowerCase())}-vragen bij ${rsNaam(a.app)}.</b> Daar gingen de meeste fouten mis (${a.fouten.type[0][1]} van de ${a.fouten.n}). Vraag ${naam} om bij zo'n vraag hardop te vertellen hoe het de vraag aanpakt.`);
   }
   const dagen = Math.max(0, ...apps.map(a => a.week.dagen || 0)), min = apps.reduce((t, a) => t + (a.week.minuten || 0), 0);
   if (!min) plan.push(`<b>Een vast oefenmoment kiezen.</b> Nog geen oefenmoment deze week. Kies samen een vast moment: tien minuten, drie tot vijf dagen per week.`);
-  else if (dagen < 4) plan.push(`<b>Meer dagen, korter.</b> ${naam} oefende op ${rsMeer(dagen, 'dag', 'dagen')} deze week. Tien minuten op drie tot vijf dagen per week werkt beter dan één keer lang.`);
+  else if (dagen < 3) plan.push(`<b>Meer dagen, korter.</b> ${naam} oefende op ${rsMeer(dagen, 'dag', 'dagen')} deze week. Tien minuten op drie tot vijf dagen per week werkt beter dan één keer lang.`);
   else plan.push(`<b>Het ritme vasthouden.</b> ${naam} oefende op ${dagen} dagen deze week. Dat is precies goed: tien minuten op drie tot vijf dagen per week, zo onthoudt ${naam} wat het leert.`);
   const zeker = apps.reduce((t, a) => t + a.fouten.zeker, 0), alle = apps.reduce((t, a) => t + a.fouten.n, 0);
   const beter = apps.filter(a => a.groei && a.groei.naar - a.groei.van >= 5).sort((x, y) => (y.groei.naar - y.groei.van) - (x.groei.naar - x.groei.van))[0];

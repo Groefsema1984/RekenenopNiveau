@@ -207,7 +207,7 @@ try {
   await page.waitForSelector('#resultaten .rs-plan');
   { const t = await page.textContent('#resultaten');
     ok(t.includes('Deze week') && t.includes('Mila · groep 5Tim') && t.includes('30minuten, op 3 dagen') && t.includes('45opgaven78%goed') && t.includes('4xSlimme Start') && t.includes('12 keer in totaal'), 'resultaten: deze week met minuten, opgaven, % goed en Slimme Start');
-    ok(t.includes('Uw ouderplan voor deze week') && t.includes('Meten en meetkunde bij Rekenen samen oefenen') && t.includes('Tellers en noemers optellen') && t.includes('Meer dagen, korter') && t.includes('Een compliment voor Rekenen'), 'resultaten: ouderplan bij de Slimme Start');
+    ok(t.includes('Uw ouderplan voor deze week') && t.includes('Meten en meetkunde bij Rekenen samen oefenen') && t.includes('Tellers en noemers optellen') && t.includes('Het ritme vasthouden') && t.includes('Let ook op: bij Rekenen komt een denkfout') && t.includes('Een compliment voor Rekenen'), 'resultaten: ouderplan bij de Slimme Start');
     ok(t.includes('Niveautoets gehaald, door naar niveau 6') && t.includes('Van 60% naar 78% goed') && t.includes('Getallen zit stevig'), 'resultaten: wat goed gaat, per vak');
     ok(t.includes('Meten en meetkunde: nog in opbouw (41%)') && t.includes('Thuis: Meet samen in huis') && t.includes('Nog geen oefenmoment deze week') && t.includes('niet als rapport of straf'), 'resultaten: aandachtspunten met tip, per vak, en geen rapport of straf');
     ok(t.includes('Diepere analyse van de fouten') && t.includes('Zelf doen') && t.includes('12 (50%)') && t.includes('Fout, maar Mila was zeker') && t.includes('Bij 2 van de 24 fouten was de rekenmachine gebruikt'), 'resultaten: foutenanalyse per soort vraag, zeker en rekenmachine');
