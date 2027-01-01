@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '9d04a5cbb0';
+const BOUW = 'dc25b819ba';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1831,6 +1831,7 @@ function foutenbank(it,res){
   if(it.bron==='herhaal'&&f&&f.opgelost&&f.na){ if(res.goed){ S.fb[k]=Object.assign({},f,{na:0,naGoed:nu,u:nu}); return } }
   if(it.bron==='herhaal'&&f&&!f.opgelost){
     const g=Object.assign({},f,{u:nu});
+    if(res.goed&&(g.rij||0)>0&&g.dueT>nu){ S.fb[k]=g; return }   // nog niet aan de beurt (morgen): telt niet als extra keer goed (kwaliteitscontrole 1-1-2027)
     if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5 } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
     else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=gegevenVeilig(it,res); g.kz=gegevenKeuze(it,res); g.juist=res.juist; g.keer=(g.keer||1)+1 }
     g.geparkeerd=false; S.fb[k]=g; return;
@@ -1884,7 +1885,7 @@ function volgende(ctx){
   // herhaalvraag uit de foutenbank: geen tweeling van een vraag die net in de ronde was (keuring 16 R1, 24-12); anders het volgende leerdoel
   const fbItem=lijst=>{ for(const [k] of lijst.slice(0,4)) for(let p=0;p<3;p++){ const x=maakItem(k,{trede:3,vorm:LD[k].opties?'mc':(LD[k].antw?'open':null),bron:'herhaal'}); if(!rondeTweeling(x)) return x } return null };
   if(due.length&&Math.random()<kans){ const x=fbItem(due); if(x) return x }
-  if(ctx.modus==='fouten'){ const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return fbItem(open)||maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].opties?'mc':(LD[open[0][0]].antw?'open':null),bron:'herhaal'}); return null }
+  if(ctx.modus==='fouten'){ const open=fbOpen().filter(([k,f])=>!(f.rij>0&&f.dueT>Date.now()&&recent.includes(k))).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return fbItem(open)||maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].opties?'mc':(LD[open[0][0]].antw?'open':null),bron:'herhaal'}); return null }
   // 1b. herhaalmomenten (gespreide herhaling van beheerste leerdoelen)
   if(['slim','domein','herhaal'].includes(ctx.modus)){ const od=onderhoudDue().filter(([k])=>ctx.modus==='herhaal'||(LD[k].niv<=niv&&(!ctx.dom||LD[k].dom===ctx.dom)&&!recent.includes(k)));
     if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
@@ -8622,7 +8623,7 @@ const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
 function instapNiveau(log){
   // Leerroute 28-12 (keuring 16, Levitt 1971): het niveau waar de trap op uitkomt (gemiddelde van de laatste 6 vragen),
   // maar nooit boven een niveau waar de helft of meer fout was (minstens 2 vragen op dat niveau).
-  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=instapPunt(x) });
+  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=x.goed?(x.zeker===false&&(x.vorm||(x.it&&x.it.vorm))==='mc'?.5:1):0 });   // goed met Twijfel telt als goed, behalve bij meerkeuze (daar is Twijfel vaak een gok; keuring 16, kwaliteitscontrole 1-1-2027)
   const laatste=log.slice(-6); let niv=Math.round(laatste.reduce((a,x)=>a+x.niv,0)/Math.max(1,laatste.length));
   const slecht=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]<=.5);
   if(slecht.length) niv=Math.min(niv,Math.min(...slecht));
@@ -10718,7 +10719,7 @@ const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiÃ
 let toetsKlokTimer=null;
 function toetsKlokStart(){ clearInterval(toetsKlokTimer); toetsKlokTimer=setInterval(toetsKlokTik,1000) }
 function toetsKlokTik(){
-  if(!SES||!SES.eind){ clearInterval(toetsKlokTimer); return }
+  if(!SES||!SES.eind||scherm!=='quiz'){ clearInterval(toetsKlokTimer); return }   // gestopt of ander scherm: de klok stopt, er wordt niets bewaard (kwaliteitscontrole 1-1-2027)
   const rest=Math.max(0,SES.eind-Date.now()); const el=$('#toetsKlok');
   // De klok staat standaard verborgen (tijdsdruk kan rekenangst versterken); de leerling kan hem zelf tonen.
   // In de laatste 5 minuten is hij altijd zichtbaar.
