@@ -88,6 +88,7 @@ const DOMEINEN = [
   {id:'B',naam:'Verbanden',kort:'Verbanden',k:'#6544B8',ic:'📈'}
 ];
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
+const FOCUS_G8 = {sub:['procent','pverandering','breuken']};   // zwakke plekken groep 8: procenten en breuken (referentiesets CvTE, Slimme Start groep 7-8, 1-1-2027)
 const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de toets" is
 const MEDAILLES = [{n:'brons',e:'🥉',min:50},{n:'zilver',e:'🥈',min:80},{n:'goud',e:'🥇',min:95}];
 
