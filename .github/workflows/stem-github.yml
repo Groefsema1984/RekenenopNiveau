@@ -2,6 +2,10 @@
 # dat per stemsite wordt (grens 1 GB per site). Er verandert niets in Supabase of op GitHub.
 name: Stem naar GitHub (tellen)
 on:
+  pull_request:
+    paths:
+      - 'tools/stem-github.mjs'
+      - '.github/workflows/stem-github.yml'
   workflow_dispatch:
     inputs:
       sparen:
@@ -36,5 +40,5 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
-          S="${{ github.event.inputs.sparen }}"; if ! [[ "$S" =~ ^[0-9]+$ ]]; then echo "sparen moet een heel getal zijn"; exit 1; fi
+          S="${{ github.event.inputs.sparen || '14' }}"; if ! [[ "$S" =~ ^[0-9]+$ ]]; then echo "sparen moet een heel getal zijn"; exit 1; fi
           node tools/stem-github.mjs --zinnen zinnen.json --sparen "$S"
