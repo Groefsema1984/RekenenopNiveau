@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = 'bab5bb52cf';
+const BOUW = 'dea4301c3e';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7361,6 +7361,7 @@ const voetSociaal=()=>(SCHOOL||(S&&S.pilot)||(typeof schoolthema==='function'&&s
 
 let scherm='welkom', param={};
 function go(naam,p={}){
+  if(naam!=='quiz'){ if(!TOETS_HERVAT.gevraagd){ TOETS_HERVAT.gevraagd=true; if(typeof toetsHervat==='function'&&toetsHervat()) return } toetsWis() }   // toets hervatten na herladen (toets.js)
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
   if(typeof schilEerst==='function') naam=schilEerst(naam);   // schoolomgeving: eerst het startscherm met alle vakken (schil.js)
   if(typeof metingEerst==='function') naam=metingEerst(naam);   // schoolpilot: eerst de startmeting of de eindmeting (meting.js)
@@ -7637,6 +7638,7 @@ function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vor
 }
 function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
+  toetsBewaar();   // toets hervatten na herladen (toets.js)
   if(SES.soort==='oefen'&&typeof opnSlimVoorbij==='function'&&opnSlimVoorbij(SES)) return eindeSessie();   /* Slimme Start: tijd om, de ronde stopt na de vraag van nu */
   let it;
   if(SES.soort==='oefen'&&SES.wachtrij&&SES.wachtrij.length) it=SES.wachtrij.shift();
@@ -8831,6 +8833,21 @@ function instapNivKaart(){
   const d=new Date(p.tijd), dat=d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear();
   return `<div class="kaart instapniv" style="margin-bottom:18px"><span class="eyebrow" style="color:var(--knop)">Instaptoets ✓</span><h3 style="margin:6px 0">Je startte op ${esc(instapNivNaam(p.niv))}</h3><p class="zacht">Gemaakt op ${dat}. Je had ${p.goed} van de ${p.vragen} goed. Omhoog? Haal de toets van je niveau.</p></div>`;
 }
+// ---------- Toets hervatten na herladen (kwaliteitscontrole 1-1-2027, keuze Sander) ----------
+// Een niveautoets, oefentoets of instaptoets wordt na elke vraag op dit toestel bewaard (localStorage, sleutel opn-toets-<vak>),
+// hoogstens één dag, zonder naam of getypte tekst buiten de toets zelf. Na herladen vraagt de app één keer of het kind verder wil.
+// Weg bij de uitslag, bij Stoppen of bij elk ander scherm. De tijd van een oefentoets loopt niet door terwijl de app dicht is.
+const TOETS_HERVAT={gevraagd:false};
+const toetsSleutel=()=>'opn-toets-'+((typeof OPN_VAK!=='undefined'&&OPN_VAK.id)||'vak');
+function toetsWis(){ try{ localStorage.removeItem(toetsSleutel()) }catch(e){} }
+function toetsBewaar(){ if(!SES||!['toets','instap'].includes(SES.soort)||SES.meting||!S) return;
+  try{ localStorage.setItem(toetsSleutel(),JSON.stringify({v:1,t:Date.now(),id:S.id||'',niv:S.niv||0,nT:(S.toetsen||[]).length,rest:SES.eind?Math.max(0,SES.eind-Date.now()):0,ses:SES})) }catch(e){} }
+function toetsHervat(){ let x=null; try{ x=JSON.parse(localStorage.getItem(toetsSleutel())||'null') }catch(e){}
+  if(!x) return false;
+  const geldig=x.v===1&&x.ses&&S&&Date.now()-x.t<864e5&&(x.id||'')===(S.id||'')&&(x.niv||0)===(S.niv||0)&&x.nT===(S.toetsen||[]).length&&['toets','instap'].includes(x.ses.soort)&&x.ses.i<x.ses.n;
+  if(!geldig||!confirm('Je was bezig met de '+String(x.ses.titel||'toets').replace(/^./,c=>c.toLowerCase())+'. Wil je verder gaan waar je was?')){ toetsWis(); return false }
+  SES=x.ses; if(SES.eind) SES.eind=Date.now()+Math.max(60000,x.rest||0);
+  volgendeItem(); if(SES.eind&&typeof toetsKlokStart==='function') toetsKlokStart(); return true }
 
 // ===== Rekenfit: automatiseringsronde van 2 minuten (kale sommen, vlot en foutloos) =====
 // Vlot hoofdrekenen (tafels, ×10, breuk–komma–procent) maakt werkgeheugen vrij voor de denkstappen.
