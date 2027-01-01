@@ -2,52 +2,52 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "v5-waar-fiets-je": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2027-01-01T05:58"
   },
   "v8-wie-bepaalt": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2027-01-01T05:55"
   },
   "bs4-geld-kiezen": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T05:55",
    "notitie": "groen door 16"
   },
   "bs6-online-prive": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T05:55",
    "notitie": "groen door 16"
   },
   "gs3-canon": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2027-01-01T05:55"
   },
   "bs6-regels": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2026-12-31T17:01",
    "notitie": "groen door 16"
   },
   "v6-borden-moet-mag-niet": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2026-12-31T17:01",
    "notitie": "groen door 16"
   },
   "n3-lichaam": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T16:56"
   },
   "bs7-diversiteit": {
-   "status": "keuring",
+   "status": "approved",
    "notitie": "groen door 16",
    "bijgewerkt": "2026-12-31T16:56"
   },
   "bs5-mensenrechten": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2026-12-31T16:56",
    "notitie": "groen door 16"
   },
