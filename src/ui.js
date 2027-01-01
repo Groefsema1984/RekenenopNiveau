@@ -53,6 +53,8 @@ function menu(){
   if(DEMOKLAS_IN_BEELD()){ if(om) om.innerHTML=''; m.innerHTML=''; return }
   if(!S||!S.naam){ m.innerHTML=''; return }
   if(!S.niv){ m.innerHTML=''; return }
+  /* gratis instaptoets in de app zonder account: geen tabs (ook geen Ouders of Docent), het vak gaat daarna dicht (ronde 1-1) */
+  try{ if(typeof OPN_TEST!=='undefined'&&OPN_TEST&&typeof OPN_VAK!=='undefined'&&OPN_VAK.test&&!OPN_VAK.test.heeftAccount()){ m.innerHTML=''; return } }catch(e){}
   const items=(typeof schilActief==='function'&&schilActief()?[['schil','Alle vakken']]:[]).concat([['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']]);
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
   m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
