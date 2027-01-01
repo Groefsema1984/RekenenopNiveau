@@ -165,7 +165,7 @@ L({id:'G12.repeterend',niv:12,dom:'G',sub:'getalbegrip',naam:'Een repeterende br
 });
 L({id:'G12.haar',niv:12,dom:'G',sub:'getalbegrip',naam:'Contextopgave: heel kleine maten',ctx:true,rm:true,
   uitleg:'Zet alles in dezelfde eenheid. 1 meter is 1000 millimeter. Deel de lengte door de dikte van één.',
-  gen(r){ return {d:r.pick([0.05,0.06,0.08,0.1]),w:r.pick(['haar','vel papier']),m:r.pick([1,2,5])} },
+  gen(r){ return {d:r.pick([0.04,0.05,0.08,0.1]),w:r.pick(['haar','vel papier']),m:r.pick([1,2,5])} },
   vraag:v=>`${kaart93('🔬 Heel dun',[`Een ${v.w} is <b>${nl(v.d)} mm</b> dik.`])}Hoeveel ${v.w==='haar'?'haren':'vellen'} leg je ${v.w==='haar'?'naast':'op'} elkaar voor een dikte van ${v.m} meter?`,
   antw:v=>Math.round(v.m*1000/v.d), eenheid:v=>v.w==='haar'?'haren':'vellen',
   stappen:v=>[st(`${v.m} m = ${duiz(String(v.m*1000))} mm`,v.m*1000,'mm'),st(`${duiz(String(v.m*1000))} : ${nl(v.d)} = ${duiz(String(Math.round(v.m*1000/v.d)))}`,Math.round(v.m*1000/v.d))],
