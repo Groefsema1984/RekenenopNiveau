@@ -5,7 +5,7 @@ les('v5-waar-fiets-je','verkeer',5,'Waar fiets je?','Je leert waar je op de fiet
  U('Op de fiets rijd je niet zomaar overal. Er zijn regels voor.','Regels','Niet zomaar overal.'),
  U('Is er een fietspad? Dan fiets je daar. Dat is een apart pad, los van de auto\'s.','Het fietspad','Los van de auto\'s.'),
  U('Zie je een rond blauw bord met een fiets? Dan moet je op het fietspad.','Verplicht fietspad','Hier moet je fietsen.',B('fietspad')),
- U('Soms is er een fietsstrook. Dat is een rode strook naast de weg. Daar fiets je dan.','De fietsstrook','Een rode strook.'),
+ U('Soms is er een fietsstrook. Dat is een strook op de weg, met een streep ernaast. Vaak is hij rood. Daar fiets je dan.','De fietsstrook','Op de weg, vaak rood.'),
  U('Is er geen fietspad en geen strook? Dan fiets je op de weg, zo veel mogelijk rechts.','Op de weg','Zo veel mogelijk rechts.'),
  U('Op de stoep fiets je niet. De stoep is voor mensen die lopen.','De stoep','Voor mensen die lopen.'),
  U('Zie je een rond bord met een rode rand en een fiets? Dan mag je er niet fietsen.','Fietsen verboden','Hier mag het niet.',B('verbod-fiets')),
