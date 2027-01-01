@@ -1,0 +1,123 @@
+{
+ "slug": "bs5-wie-wil-wat",
+ "vak": "burgerschap",
+ "groep": 5,
+ "titel": "Wie wil dat jij iets doet?",
+ "leerdoel": "Je leert wie jou iets wil laten doen of kopen, en hoe je zelf kiest.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wie jou iets wil laten doen.",
+   "kop": "Wie wil wat?",
+   "tekst": "En hoe kies jij zelf?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Elke dag willen mensen dat jij iets doet of koopt. Vaak merk je dat niet eens.",
+   "kop": "Elke dag",
+   "tekst": "Iets doen of kopen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Dit zijn er drie. Reclame. Vrienden. En influencers.",
+   "kop": "Wie willen er iets?",
+   "punten": [
+    "Reclame",
+    "Vrienden",
+    "Influencers"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Reclame wil dat je iets koopt. Het laat het product mooier zien dan het is.",
+   "kop": "Reclame",
+   "tekst": "Je moet iets kopen.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vrienden willen soms dat je meedoet. Dat kan leuk zijn. Maar soms voelt het als druk.",
+   "kop": "Vrienden",
+   "tekst": "Meedoen, of druk.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een influencer is iemand met veel volgers online. Soms krijgt hij geld om iets aan te prijzen.",
+   "kop": "Influencers",
+   "tekst": "Soms betaald.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij betaalde berichten moet staan dat het reclame is. Let daarom op woorden als advertentie of gesponsord.",
+   "kop": "Let op",
+   "tekst": "Advertentie of gesponsord.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo kies je zelf. Vraag: wie wil dit? Waarom wil hij dat? En wil ik het zelf ook?",
+   "kop": "Zelf kiezen",
+   "punten": [
+    "Wie wil dit?",
+    "Waarom?",
+    "Wil ik het zelf?"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Wie zegt het?",
+   "links": {
+    "kop": "Eerlijk",
+    "tekst": "Een vriend zegt: dit spel vind ik leuk.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Let op",
+    "tekst": "Een influencer krijgt geld om dit spel te noemen.",
+    "soort": "fout"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een filmpje toont een mooie pet. Onderaan staat gesponsord. Wat betekent dat? Denk even na.",
+   "vraag": "Onder een filmpje staat gesponsord. Wat betekent dat?",
+   "opties": [
+    "De maker kreeg iets om het te tonen",
+    "De pet is gratis voor iedereen",
+    "Het filmpje is heel oud"
+   ],
+   "antwoord": "De maker kreeg iets om het te tonen",
+   "antwoord_stem": "De maker kreeg geld of iets anders. Het is dus reclame.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Reclame, vrienden en influencers willen iets van je. Let op woorden als advertentie of gesponsord. Vraag jezelf: wil ik het zelf ook?",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Reclame, vrienden en influencers willen iets van je",
+    "Let op woorden als advertentie of gesponsord",
+    "Vraag jezelf: wil ik het zelf ook?"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

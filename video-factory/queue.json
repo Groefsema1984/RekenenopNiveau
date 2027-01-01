@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "bs3-luisteren": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T17:04",
+   "notitie": ""
+  },
+  "bs4-mijn-groepen": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T17:04",
+   "notitie": ""
+  },
+  "bs5-normen-waarden": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T17:04",
+   "notitie": ""
+  },
+  "bs5-wie-wil-wat": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T17:04",
+   "notitie": ""
+  },
+  "bs6-klopt-dit-bericht": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T17:04",
+   "notitie": ""
+  },
   "t4-d-of-t": {
    "status": "approved",
    "notitie": "live 1-1 herstel 31 (groen 16, keuze Sander echte fouten)",

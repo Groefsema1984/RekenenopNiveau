@@ -1,0 +1,111 @@
+{
+ "slug": "bs4-mijn-groepen",
+ "vak": "burgerschap",
+ "groep": 4,
+ "titel": "Groepen waar je bij hoort",
+ "leerdoel": "Je leert dat je bij verschillende groepen hoort.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over groepen.",
+   "kop": "Jouw groepen",
+   "tekst": "Waar hoor jij bij?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een groep is mensen die bij elkaar horen.",
+   "kop": "Een groep",
+   "tekst": "Mensen die bij elkaar horen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Jij hoort bij veel groepen. Je gezin. Je klas. En misschien een club.",
+   "kop": "Jouw groepen",
+   "punten": [
+    "Je gezin",
+    "Je klas",
+    "Een club"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je gezin is de groep thuis. Daar woon je samen.",
+   "kop": "Je gezin",
+   "tekst": "De groep thuis.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je klas is de groep op school. Daar leer je samen.",
+   "kop": "Je klas",
+   "tekst": "De groep op school.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij een club doe je iets samen. Zoals voetbal of zwemmen.",
+   "kop": "Een club",
+   "tekst": "Samen sporten of spelen.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In elke groep zijn er afspraken. Zo gaat het goed samen.",
+   "kop": "Afspraken",
+   "tekst": "Zo gaat het goed.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Hoor je erbij?",
+   "links": {
+    "kop": "Groep",
+    "tekst": "Je klas op school.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Geen groep",
+    "tekst": "Mensen in de bus die je niet kent.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Bij welke groep doe je samen een sport? Denk even na.",
+   "vraag": "Bij welke groep doe je samen een sport?",
+   "opties": [
+    "Je gezin thuis",
+    "Je buren",
+    "Je voetbalteam"
+   ],
+   "antwoord": "Je voetbalteam",
+   "antwoord_stem": "Je voetbalteam. Dat is een club. Daar sport je samen.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een groep hoort bij elkaar. Gezin, klas en club zijn groepen. Elke groep heeft afspraken.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een groep hoort bij elkaar",
+    "Gezin, klas en club zijn groepen",
+    "Elke groep heeft afspraken"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "slug": "bs5-normen-waarden",
+ "vak": "burgerschap",
+ "groep": 5,
+ "titel": "Normen en waarden",
+ "leerdoel": "Je leert het verschil tussen een waarde en een norm.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat normen en waarden zijn.",
+   "kop": "Normen en waarden",
+   "tekst": "Wat is het verschil?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een waarde is iets wat je heel belangrijk vindt. Bijvoorbeeld eerlijkheid of vriendschap.",
+   "kop": "Een waarde",
+   "tekst": "Wat je belangrijk vindt.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een norm is een regel voor hoe je je gedraagt. Die regel past bij een waarde.",
+   "kop": "Een norm",
+   "tekst": "Hoe je je gedraagt.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Een voorbeeld. Je vindt eerlijkheid belangrijk. Daarom lieg je niet. Je zegt het als je iets kapot hebt gemaakt.",
+   "kop": "Van waarde naar norm",
+   "punten": [
+    "Waarde: eerlijkheid",
+    "Norm: je liegt niet",
+    "Je zegt wat je kapot maakte"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nog een voorbeeld. Je vindt respect belangrijk. Daarom laat je een ander uitpraten.",
+   "kop": "Respect",
+   "tekst": "Je laat een ander uitpraten.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Normen staan vaak niet op papier. Je leert ze thuis, op school en van elkaar.",
+   "kop": "Niet op papier",
+   "tekst": "Je leert ze van elkaar.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Normen kunnen verschillen. In het ene land eet je vaak met je handen. In het andere met mes en vork.",
+   "kop": "Verschillen",
+   "tekst": "Per gezin of land.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een wet is anders. Die staat wel op papier en geldt voor iedereen.",
+   "kop": "Een wet",
+   "tekst": "Op papier, voor iedereen.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Waarde of norm?",
+   "links": {
+    "kop": "Waarde",
+    "tekst": "Vriendschap vind je belangrijk.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Norm",
+    "tekst": "Je helpt een vriend die verdrietig is.",
+    "soort": "neutraal"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je vindt het belangrijk dat iedereen meedoet. Welk gedrag hoort daarbij? Denk even na.",
+   "vraag": "Je vindt meedoen belangrijk. Welk gedrag hoort daarbij?",
+   "opties": [
+    "Je speelt alleen met je vrienden",
+    "Je vraagt het nieuwe kind erbij",
+    "Je kiest altijd zelf het spel"
+   ],
+   "antwoord": "Je vraagt het nieuwe kind erbij",
+   "antwoord_stem": "Je vraagt het nieuwe kind erbij. Dat gedrag is de norm die past bij meedoen.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een waarde is wat je belangrijk vindt. Een norm is hoe je je dan gedraagt. Normen leer je thuis, op school en van elkaar.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een waarde is wat je belangrijk vindt",
+    "Een norm is hoe je je dan gedraagt",
+    "Normen leer je thuis, op school en van elkaar"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

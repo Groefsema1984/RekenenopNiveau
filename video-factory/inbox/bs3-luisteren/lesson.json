@@ -1,0 +1,103 @@
+{
+ "slug": "bs3-luisteren",
+ "vak": "burgerschap",
+ "groep": 3,
+ "titel": "Goed luisteren",
+ "leerdoel": "Je leert hoe je goed luistert naar een ander.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je goed luisteren.",
+   "kop": "Goed luisteren",
+   "tekst": "Zo doe je dat.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Iemand vertelt iets. Dan luister jij.",
+   "kop": "Luisteren",
+   "tekst": "Iemand vertelt iets.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo luister je goed. Je let op wie er praat. Je laat de ander uitpraten. Dan pas praat jij.",
+   "kop": "Zo doe je het",
+   "punten": [
+    "Let op wie er praat",
+    "Laat de ander uitpraten",
+    "Dan pas praat jij"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Let op wie er praat. Dan weet die dat je luistert.",
+   "kop": "Let op",
+   "tekst": "Let op wie er praat.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Praat er niet doorheen. Wacht tot de ander klaar is.",
+   "kop": "Wacht",
+   "tekst": "Praat er niet doorheen.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Snap je iets niet? Vraag het daarna.",
+   "kop": "Een vraag",
+   "tekst": "Vraag het daarna.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Wat is goed luisteren?",
+   "links": {
+    "kop": "Goed",
+    "tekst": "Je let op en je wacht.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Niet goed",
+    "tekst": "Je praat er meteen doorheen.",
+    "soort": "fout"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Sam vertelt over zijn hond. Wat doe jij? Denk even na.",
+   "vraag": "Sam vertelt over zijn hond. Wat doe jij?",
+   "opties": [
+    "Je let op Sam",
+    "Je roept door Sam heen",
+    "Je speelt met je gum"
+   ],
+   "antwoord": "Je let op Sam",
+   "antwoord_stem": "Je let op Sam. Zo weet hij dat je luistert.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Let op wie er praat. Laat de ander uitpraten. Dan pas praat jij.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Let op wie er praat",
+    "Laat de ander uitpraten",
+    "Dan pas praat jij"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}
