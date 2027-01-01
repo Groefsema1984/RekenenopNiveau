@@ -98,8 +98,8 @@ async function codesVoorOuder(e) {
 async function democodes() {
   try { const r = await functie('ouder', { actie: 'beheer_democodes' });
     const datum = t => new Date(t).toLocaleDateString('nl-NL');
-    $('#democodes').innerHTML = r.codes.length ? '<tr><th>Omschrijving</th><th>Geldig tot en met</th><th>Keer gekoppeld</th><th>Laatst geoefend</th><th>Vakken</th><th>Volgende stap</th></tr>' + r.codes.map(c =>
-      `<tr><td>${esc(c.omschrijving || '–')}</td><td>${datum(c.tot)}</td><td>${c.gebruikt}</td><td>${c.laatst ? datum(c.laatst) : 'nog niet'}</td><td>${esc((c.vakken || []).join(', ') || '–')}</td><td>${esc(c.stap ? c.stap.tekst : '')}</td></tr>`).join('') : ''; }
+    $('#democodes').innerHTML = r.codes.length ? '<tr><th>Omschrijving</th><th>Geldig tot en met</th><th>Keer gekoppeld</th><th>Laatst geoefend</th><th>Vakken</th><th>Volgende stap</th><th></th></tr>' + r.codes.map(c =>
+      `<tr><td>${esc(c.omschrijving || '–')}${c.keurder ? ' (keurder)' : ''}</td><td>${datum(c.tot)}</td><td>${c.gebruikt}</td><td>${c.laatst ? datum(c.laatst) : 'nog niet'}</td><td>${esc((c.vakken || []).join(', ') || '–')}</td><td>${esc(c.stap && !c.keurder ? c.stap.tekst : '')}</td><td><button type="button" class="knop klein zacht" data-demoweg="${esc(c.id)}">Intrekken</button></td></tr>`).join('') : ''; }
   catch (x) { /* nog niet ingelogd of geen beheer: tabel blijft leeg */ }
 }
 // maandcodes: een maand gratis voor veel gezinnen met één code (Sander 23-12)
@@ -203,9 +203,15 @@ async function paboGroepen() {
   });
   $('#fDemo').addEventListener('submit', async e => {
     e.preventDefault();
-    try { const r = await functie('ouder', { actie: 'beheer_democode', omschrijving: $('#dOmschrijving').value.trim() });
+    try { const r = await functie('ouder', { actie: 'beheer_democode', omschrijving: $('#dOmschrijving').value.trim(), soort: $('#dSoort').value });
       const uit = $('#dUit'); uit.textContent = 'Democode: ' + r.democode + '  ·  geldig tot en met ' + new Date(r.tot).toLocaleDateString('nl-NL'); uit.classList.remove('verborgen');
       e.target.reset(); democodes(); }
+    catch (x) { melding(x.message, true, 8000); }
+  });
+  $('#democodes').addEventListener('click', async e => {
+    const b = e.target.closest('[data-demoweg]'); if (!b) return;
+    if (!confirm('Deze democode intrekken? Hij werkt dan nergens meer en alles erachter wordt gewist.')) return;
+    try { await functie('ouder', { actie: 'beheer_democode_intrekken', id: b.dataset.demoweg }); democodes(); melding('De democode is ingetrokken.'); }
     catch (x) { melding(x.message, true, 8000); }
   });
   $('#fMaand').addEventListener('submit', async e => {

@@ -100,6 +100,7 @@ function voorleesTekst(){
   // Standaard voor alle vakken (onderwijskwaliteit/ronde/VOORLEZEN-STANDAARD.md): wat het kind ziet, één keer, in losse stukjes.
   const el=document.querySelector('#qbody'); if(!el) return '';
   const kloon=el.cloneNode(true);
+  kloon.querySelectorAll('.vrij').forEach(x=>x.remove());   // wat het kind zelf typte nooit naar de voorleesstem (openbare opname; thread 19, 1-1-2027)
   // geen plaatjes, invoer, verborgen tekst, eenheid naast het invulvak (staat al in de vraag) of tekst die het kind zelf moet lezen (.zelflezen)
   // lege invulstap: op de plek van het vakje "hoeveel" zeggen, anders hoort het kind "12 plus is 20" (blinde controle 16, 14-12)
   kloon.querySelectorAll('.leegstap').forEach(li=>{ const tn=[...li.childNodes].filter(n=>n.nodeType===3); const m=tn.find(n=>n.nodeValue.includes('…'));

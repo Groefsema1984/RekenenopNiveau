@@ -1,0 +1,63 @@
+# Voorleesopnames kopiëren uit de openbare Supabase-bucket "stem" naar deze site (Sander 31-12-2026, thread 19 1-1-2027).
+# Alleen opnames van zinnen uit de vaste teksten van de apps (witte lijst, tools/stem-kopie.mjs in RekenenopNiveau).
+# Geen geheimen nodig: de bucket is openbaar en deze workflow pusht met zijn eigen GITHUB_TOKEN. Mislukt een nacht, dan
+# mailt GitHub de eigenaar, en de workflow "Stem naar GitHub" in RekenenopNiveau wordt rood.
+name: Stem kopiëren
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Maximaal aantal nieuwe opnames'
+        default: '20000'
+      ref:
+        description: 'Tak van RekenenopNiveau met de tools'
+        default: 'main'
+permissions:
+  contents: write
+concurrency:
+  group: stem-kopie
+  cancel-in-progress: false
+jobs:
+  kopie:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: Groefsema1984/RekenenopNiveau
+          ref: ${{ github.event.inputs.ref || 'main' }}
+          path: rek
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright
+        working-directory: rek
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Witte lijst uit de apps
+        working-directory: rek
+        env:
+          STEM_ALLES: '1'
+          STEM_GROEN: alle
+        run: node tools/stem-inlezen.mjs --droog --dump "$RUNNER_TEMP/zinnen.json"
+      - name: Kopiëren
+        run: node rek/tools/stem-kopie.mjs --zinnen "$RUNNER_TEMP/zinnen.json" --site stem2 --doel site --max "${{ github.event.inputs.max || '20000' }}"
+      - name: Vastleggen (in delen)
+        working-directory: site
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for t in nl en; do [ -d "$t" ] || continue
+            git ls-files --others --exclude-standard "$t" | split -l 4000 - "$RUNNER_TEMP/deel-$t-"
+          done
+          for f in "$RUNNER_TEMP"/deel-*; do [ -e "$f" ] || continue; xargs -a "$f" git add; git commit -q -m "Opnames toegevoegd"; git push -q origin HEAD:main; done
+          # de index pas als laatste, zodat hij nooit een opname noemt die nog niet online staat
+          git add index.json; git diff --cached --quiet || git commit -q -m "index bijgewerkt"
+          git push -q origin HEAD:main
