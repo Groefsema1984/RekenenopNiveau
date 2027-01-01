@@ -81,6 +81,8 @@ jobs:
           sleep 1
           node tools/instapplektest.js
           POORT=8765 node tools/herstel11test.js
+          POORT=8765 node tools/vrijtekstest.js
+          POORT=8765 node tools/stemreservetest.js
           node tools/apptest.js
           node tools/voorleestest.js
           node tools/afwisseltest.js
@@ -136,6 +138,7 @@ jobs:
       - name: Ouderomgeving (database, beveiliging, betalingen)
         run: |
           node platform/tests/platformtest.mjs
+          node tools/stemgithubtest.mjs
           (cd platform/tests/pgjs && npm ci --no-audit --no-fund && node pgjstest.mjs)
           node platform/tests/schooltest.mjs
           node platform/tests/kerndoelkaarttest.mjs

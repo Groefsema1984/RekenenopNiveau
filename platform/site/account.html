@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Ouderportaal · Taal en Rekenen op Niveau</title>
-<link rel="stylesheet" href="stijl.css?v=18">
+<link rel="stylesheet" href="stijl.css?v=19">
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0C1D48">
 <script src="js/winkel.js"></script>
@@ -23,10 +23,11 @@
     <div id="codesKaart" class="kaart verborgen codeskaart" aria-live="polite">
       <h2 id="cKop">Gelukt! Bewaar nu uw codes</h2>
       <p id="cVoorBetalen" class="verborgen"><b>Daarna betaalt u €0,01 met iDEAL.</b> Komt u na het betalen in een andere browser of app terecht? Log daar dan in met de accountcode.</p>
+      <p id="cInApp" class="concept verborgen"><b>U zit in de browser van Facebook, Instagram of TikTok.</b> Daar kan downloaden en later weer inloggen misgaan. Schrijf de codes op of maak er een foto van, en open deze pagina daarna in Safari of Chrome.</p>
       <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af, bewaar hem als pdf of maak er een foto van.</p>
       <p class="label">Accountcode <span class="zacht klein">(om in te loggen)</span></p><div class="code" id="cAccount"></div>
       <p class="label">Reservecode <span class="zacht klein">(als u de accountcode kwijt bent)</span></p><div class="code" id="cReserve"></div>
-      <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt? Mail ons dan de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes.</p>
+      <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt en hebt u al eens betaald? Mail ons dan de datum en het bedrag van die betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. Hebt u nog niets betaald, bijvoorbeeld in de gratis maand? Dan kunnen wij uw account niet terugvinden, want wij bewaren geen naam of e-mailadres. Zolang u bent ingelogd, maakt u onder Account zelf nieuwe codes.</p>
       <p class="rij geenprint"><button class="knop zacht" type="button" id="cPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht" type="button" id="cBestand">Download codes</button></p>
       <label class="vink geenprint"><input type="checkbox" id="cBewaard"> <span>Ik heb beide codes bewaard.</span></label>
       <p class="geenprint"><button class="knop" type="button" id="cVerder" disabled>Verder</button></p>
@@ -168,7 +169,7 @@
       <form id="fHerstel"><p class="klein">Vul uw reservecode in. U krijgt dan een nieuwe accountcode en een nieuwe reservecode. De oude codes werken daarna niet meer.</p>
         <label class="label" for="rcode">Reservecode</label><input type="text" id="rcode" class="codeveld" data-code="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="80" required>
         <p class="rij mt"><button class="knop zacht" type="submit">Nieuwe accountcode maken</button></p>
-        <p class="klein zacht">Ook de reservecode kwijt? Mail naar info@op-niveau.nl met de datum en het bedrag van een betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. De oude codes werken dan niet meer.</p></form></details>
+        <p class="klein zacht">Ook de reservecode kwijt? Hebt u al eens betaald, mail dan naar info@op-niveau.nl met de datum en het bedrag van die betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. De oude codes werken dan niet meer. Hebt u nog niets betaald? Dan kunnen wij uw account helaas niet terugvinden, want wij bewaren geen naam of e-mailadres.</p></form></details>
     <details id="oudInlog" class="verborgen"><summary>Ik heb nog een oud account met een e-mailadres</summary>
       <p class="klein">Log nog één keer in met uw e-mailadres. U krijgt dan een accountcode en we verwijderen uw e-mailadres.</p>
       <form id="fMail"><label class="label" for="email">E-mailadres</label>
@@ -248,7 +249,7 @@
         <ul class="klein">
           <li><b>Er wordt daarna niets meer afgeschreven.</b> Was een afschrijving al onderweg, dan stoppen we die. Lukt dat niet meer, dan krijgt u het bedrag vanzelf terug.</li>
           <li><b>De apps stoppen</b> zodra het apparaat van uw kind weer verbinding met internet heeft.</li>
-          <li>Geld terug voor de periode die al betaald is, krijgt u alleen met "Meteen stoppen en geld terug" bij Abonnement (binnen 14 dagen na aanmelden). Doe dat dan eerst.</li>
+          <li>Geld terug voor de periode die al betaald is, krijgt u alleen met "Overeenkomst herroepen" bij Abonnement (binnen 14 dagen na aanmelden). Doe dat dan eerst.</li>
         </ul>
         <label class="label" for="bevestig">Typ VERWIJDER om te bevestigen</label><input type="text" id="bevestig" autocomplete="off">
         <p><button class="knop gevaar klein" id="verwijder">Account definitief verwijderen</button></p></details>
@@ -262,8 +263,8 @@
 <script src="js/gedeeld.js?v=2"></script>
 <script src="js/tarieven.js?v=5"></script><script src="js/toon.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=49"></script>
-<script src="js/resultaten.js?v=3"></script>
+<script src="js/portaal.js?v=51"></script>
+<script src="js/resultaten.js?v=6"></script>
 <script src="js/aanmelden.js?v=5"></script>
 <script src="js/prijzen.js?v=10"></script>
 </body>
