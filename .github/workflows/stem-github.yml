@@ -102,8 +102,9 @@ jobs:
         run: |
           set -euo pipefail
           (cd platform && supabase link --project-ref "$SUPABASE_PROJECT_REF" >/dev/null)
+          SINDS=$(date -u -d '-1 minute' +%Y-%m-%dT%H:%M:%SZ)   # vlak vóór stap 2: wat daarna opnieuw is opgenomen, blijft staan
           (cd platform && supabase db query --remote --yes -f "$RUNNER_TEMP/op/weg.sql" > /dev/null)
-          node tools/stem-github.mjs --weg-bestanden "$RUNNER_TEMP/op"
+          node tools/stem-github.mjs --weg-bestanden "$RUNNER_TEMP/op" --sinds "$SINDS"
   markeren:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.stap == 'markeren')
     runs-on: ubuntu-24.04

@@ -1101,10 +1101,24 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
     const g = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' });
     const host = k[0] <= '7' ? 'stem.op-niveau.nl' : 'stem2.op-niveau.nl';
     ok(g.ok && g.url === 'https://' + host + '/nl/' + k + '.mp3' && OPN.length === 2, 'stem: opname op GitHub krijgt de url van ' + host);
+    ok(g.reserve === 'https://x.supabase.co/storage/v1/object/public/stem/nl/' + k + '.mp3', 'stem: opname op GitHub krijgt ook de Supabase-url als reserve');
     const s2 = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'en' });
     ok(s2.ok && /supabase\.co\/storage/.test(s2.url), 'stem: opname die nog niet op GitHub staat, blijft uit Supabase komen');
     await q('update prive.stem set gh = false where sleutel = $1', [k]); }
-  await q("delete from prive.stem where sleutel = 'vol'"); }
+  await q("delete from prive.stem where sleutel = 'vol'");
+  { // vluchtig (thread 19, 1-1-2027): Woordjes van school. Wel Aoede, maar geen bestand, geen rij, alleen het aantal tekens
+    const voorRij = (await q('select count(*)::int as n from prive.stem'))[0].n, voorBestand = Object.keys(BEWAARD).length, voorOpn = OPN.length;
+    const w = 'Qzxwv mijn eigen woordje';
+    const vl = await stem({ t: w, taal: 'en', vluchtig: true }, '10.0.3.20');
+    ok(vl.ok && /^data:audio\/mpeg;base64,/.test(vl.audio) && !vl.url && OPN.length === voorOpn + 1 && OPN.at(-1).stem === 'en-GB-Chirp3-HD-Aoede', 'stem vluchtig: Aoede-opname direct terug als data-url');
+    ok((await q('select count(*)::int as n from prive.stem'))[0].n === voorRij && Object.keys(BEWAARD).length === voorBestand, 'stem vluchtig: niets in de bucket en geen rij in prive.stem');
+    const vr = await q('select * from prive.stem_vluchtig');
+    ok(vr.length === 1 && Object.keys(vr[0]).sort().join() === 'dag,tekens' && vr[0].tekens === w.length && !JSON.stringify(vr).includes('Qzxwv'), 'stem vluchtig: alleen dag en aantal tekens geteld, geen tekst');
+    const vl2 = await stem({ t: w, taal: 'en', vluchtig: true }, '10.0.3.20');
+    ok(vl2.ok && OPN.length === voorOpn + 2 && (await q('select tekens from prive.stem_vluchtig'))[0].tekens === 2 * w.length, 'stem vluchtig: nooit uit een bewaarde opname, telt elke keer mee');
+    await q("insert into prive.stem (sleutel, taal, tekens) values ('vol', 'nl', $1)", [STEM_TEKENS_PER_DAG]);
+    ok((await stem({ t: w, taal: 'en', vluchtig: true }, '10.0.3.21')).http === 429, 'stem vluchtig: valt onder dezelfde dagrem');
+    await q("delete from prive.stem where sleutel = 'vol'"); await q('delete from prive.stem_vluchtig'); } }
 
 // ---------- Topo: overhoring van school klaarzetten in het portaal ----------
 { const OV = await nieuweGebruiker('topo-ouder@voorbeeld.nl'), OV2 = await nieuweGebruiker('topo-ander@voorbeeld.nl');

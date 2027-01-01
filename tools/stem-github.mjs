@@ -30,6 +30,8 @@ export const siteVan = sleutel => SITES.find(s => sleutel[0] >= s.van && sleutel
 
 // verdeel: welke opnames gaan naar welke site (alleen witte lijst), welke blijven voorlopig in Supabase (jong, niet in de
 // lijst: na 30 dagen weg, thread 19) en welke worden niet meer gebruikt. bestanden: [{taal, sleutel, grootte, gemaakt}].
+// stap 3: alleen wat nog in de bucket staat en niet na stap 2 opnieuw is opgenomen (nu: pad -> tijd bijgewerkt)
+export function wegNaRace(weg, nu, sinds) { return weg.filter(p => nu.has(p) && nu.get(p) < sinds); }
 export function verdeel(bestanden, gebruikt, grens) {
   const naar = {}; for (const s of SITES) naar[s.naam] = [];
   const jong = [], weg = [];
@@ -64,13 +66,20 @@ async function main() {
   if (!SR) { console.log('Service-sleutel niet gevonden.'); process.exit(1); }
   const H = { Authorization: 'Bearer ' + SR, apikey: SR, 'Content-Type': 'application/json' };
   if (WEGB) {   // stap 3 van opruimen: de bestanden zelf (de rijen zijn dan al weg)
-    const weg = JSON.parse(fs.readFileSync(path.join(WEGB, 'weg.json'), 'utf8')); let n = 0;
+    // Race (keuring 16, 1-1-2027): vraagt een kind tussen stap 2 en 3 precies zo'n zin, dan maakt de server een nieuwe opname
+    // met een nieuwe rij. Die mag niet weg. Daarom de bucket opnieuw lezen en alles overslaan wat na --sinds (de tijd vlak
+    // vóór stap 2) is aangemaakt of bijgewerkt.
+    const SINDS = Date.parse(arg('--sinds', ''));
+    if (!(SINDS > 0)) { console.log('Gebruik: --weg-bestanden <map> --sinds <tijd vóór stap 2, ISO>'); process.exit(2); }
+    const nu = new Map([...await lijst('nl/'), ...await lijst('en/')].map(f => [f.taal + '/' + f.sleutel + '.mp3', f.bijgewerkt]));
+    const alles = JSON.parse(fs.readFileSync(path.join(WEGB, 'weg.json'), 'utf8')); let n = 0;
+    const weg = wegNaRace(alles, nu, SINDS), over = alles.length - weg.length;
     for (let i = 0; i < weg.length; i += 500) {
       const r = await fetch(`${URLB}/storage/v1/object/stem`, { method: 'DELETE', headers: H, body: JSON.stringify({ prefixes: weg.slice(i, i + 500) }) });
       if (!r.ok) { console.log('Verwijderen mislukt: http ' + r.status + ' ' + (await r.text()).slice(0, 200)); process.exit(1); }
       n += (await r.json()).length;
     }
-    samenvatting(`- Uit de bucket verwijderd: ${n} van ${weg.length} opnames`); return;
+    samenvatting(`- Uit de bucket verwijderd: ${n} van ${alles.length} opnames` + (over ? ` (${over} overgeslagen: na stap 2 opnieuw opgenomen)` : '')); return;
   }
   async function lijst(prefix) {
     const uit = [];
@@ -78,7 +87,7 @@ async function main() {
       const r = await fetch(`${URLB}/storage/v1/object/list/stem`, { method: 'POST', headers: H,
         body: JSON.stringify({ prefix, limit: 1000, offset, sortBy: { column: 'name', order: 'asc' } }) });
       const j = await r.json(); if (!Array.isArray(j) || !j.length) break;
-      for (const o of j) if (o.name && o.name.endsWith('.mp3')) uit.push({ taal: prefix.slice(0, 2), sleutel: o.name.slice(0, -4), grootte: +(o.metadata?.size || 0), gemaakt: Date.parse(o.created_at || '') || 0 });
+      for (const o of j) if (o.name && o.name.endsWith('.mp3')) uit.push({ taal: prefix.slice(0, 2), sleutel: o.name.slice(0, -4), grootte: +(o.metadata?.size || 0), gemaakt: Date.parse(o.created_at || '') || 0, bijgewerkt: Math.max(Date.parse(o.created_at || '') || 0, Date.parse(o.updated_at || '') || 0) });
       if (j.length < 1000) break;
     }
     return uit;
