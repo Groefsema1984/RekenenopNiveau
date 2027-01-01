@@ -1,25 +1,43 @@
-# Voorleesopnames naar GitHub (Sander 31-12-2026). Stap 1: alleen tellen welke opnames de apps nog gebruiken en hoe groot
-# dat per stemsite wordt (grens 1 GB per site). Er verandert niets in Supabase of op GitHub.
-name: Stem naar GitHub (tellen)
+# Voorleesopnames naar GitHub (Sander 31-12-2026, thread 19 1-1-2027). Alleen zinnen uit de vaste teksten van de apps (de
+# witte lijst) gaan naar stem.op-niveau.nl en stem2.op-niveau.nl; die sites kopiëren zelf (tools/stem-kopie.mjs in hun
+# eigen workflow). Deze workflow:
+#  - tellen (ook bij een PR): wat gaat waarheen, er verandert niets;
+#  - markeren: zet prive.stem.gh aan voor de opnames die op een stemsite staan (index.json), zodat de server daar naar
+#    verwijst. Elke nacht na het kopiëren;
+#  - opruimen (alleen met de hand, typ OPRUIMEN): opnames buiten de witte lijst die ouder zijn dan "sparen" dagen. Eerst een
+#    versleutelde reservekopie (inrichten-sleutel.pem, thread 19), dan de rij in prive.stem, dan het bestand.
+name: Stem naar GitHub
 on:
   pull_request:
     paths:
       - 'tools/stem-github.mjs'
       - '.github/workflows/stem-github.yml'
+  schedule:
+    - cron: '30 7 * * *'   # markeren, na het kopiëren van de stemsites (05:30 en 06:00 UTC)
   workflow_dispatch:
     inputs:
+      stap:
+        description: 'tellen, markeren of opruimen'
+        default: 'tellen'
       sparen:
-        description: 'Opnames jonger dan zoveel dagen tellen altijd als gebruikt'
-        default: '14'
+        description: 'Opnames buiten de witte lijst jonger dan zoveel dagen blijven staan (opruimen: 30 volgens thread 19, eerste keer 14)'
+        default: '30'
+      bevestig:
+        description: 'Voor opruimen: typ OPRUIMEN'
+        default: ''
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: stem-github
   cancel-in-progress: false
 jobs:
   tellen:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.event.inputs.stap == 'tellen')
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,15 +48,81 @@ jobs:
           npm init -y >/dev/null
           npm install --no-save playwright@1.49.1 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-      - name: Alle zinnen uit de apps
+      - name: Alle zinnen uit de apps (witte lijst)
         env:
           STEM_ALLES: '1'
           STEM_GROEN: alle
         run: node tools/stem-inlezen.mjs --droog --dump zinnen.json
       - name: Tellen
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           S="${{ github.event.inputs.sparen || '14' }}"; if ! [[ "$S" =~ ^[0-9]+$ ]]; then echo "sparen moet een heel getal zijn"; exit 1; fi
           node tools/stem-github.mjs --zinnen zinnen.json --sparen "$S"
+  opruimen:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stap == 'opruimen'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    environment: productie
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Alle zinnen uit de apps (witte lijst)
+        env:
+          STEM_ALLES: '1'
+          STEM_GROEN: alle
+        run: node tools/stem-inlezen.mjs --droog --dump zinnen.json
+      - name: Opruimen, stap 1 (klaarzetten en versleutelde reservekopie)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail; umask 077
+          [ "${{ github.event.inputs.bevestig }}" = "OPRUIMEN" ] || { echo "Typ OPRUIMEN bij bevestig om echt op te ruimen."; exit 1; }
+          S="${{ github.event.inputs.sparen }}"; if ! [[ "$S" =~ ^[0-9]+$ ]] || [ "$S" -lt 14 ]; then echo "sparen moet een heel getal van minstens 14 zijn"; exit 1; fi
+          O="$RUNNER_TEMP/op"; node tools/stem-github.mjs --zinnen zinnen.json --sparen "$S" --opruim "$O"
+          tar -czf "$RUNNER_TEMP/opnames.tgz" -C "$O" opnames weg.json
+          openssl rand -out "$RUNNER_TEMP/sleutel.bin" 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in "$RUNNER_TEMP/opnames.tgz" -out "$RUNNER_TEMP/stem-opgeruimd-${{ github.run_id }}.enc" -pass "file:$RUNNER_TEMP/sleutel.bin"
+          openssl pkeyutl -encrypt -pubin -inkey platform/tools/inrichten-sleutel.pem -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/sleutel.bin" -out "$RUNNER_TEMP/stem-opgeruimd-${{ github.run_id }}.sleutel"
+          rm -f "$RUNNER_TEMP/sleutel.bin" "$RUNNER_TEMP/opnames.tgz"; rm -rf "$O/opnames"
+          gh release view stem-opgeruimd >/dev/null 2>&1 || gh release create stem-opgeruimd --title "Opgeruimde voorleesopnames (versleuteld)" --notes "Versleutelde reservekopie van opgeruimde voorleesopnames (tools/stem-github.mjs --opruim). Alleen te openen met de geheime sleutel bij inrichten-sleutel.pem."
+          gh release upload stem-opgeruimd "$RUNNER_TEMP/stem-opgeruimd-${{ github.run_id }}.enc" "$RUNNER_TEMP/stem-opgeruimd-${{ github.run_id }}.sleutel"
+      - uses: supabase/setup-cli@v1
+        with: { version: 3.6.0 }   # vast, zie ouderomgeving-live.yml
+      - name: Opruimen, stap 2 en 3 (eerst de rijen, dan de bestanden)
+        run: |
+          set -euo pipefail
+          (cd platform && supabase link --project-ref "$SUPABASE_PROJECT_REF" >/dev/null)
+          (cd platform && supabase db query --remote --yes -f "$RUNNER_TEMP/op/weg.sql" > /dev/null)
+          node tools/stem-github.mjs --weg-bestanden "$RUNNER_TEMP/op"
+  markeren:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.stap == 'markeren')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: productie
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@v1
+        with: { version: 3.6.0 }
+      - name: Markeren wat op de stemsites staat
+        run: |
+          set -euo pipefail
+          node tools/stem-github.mjs --markeer "$RUNNER_TEMP/markeer.sql"
+          (cd platform && supabase link --project-ref "$SUPABASE_PROJECT_REF" >/dev/null)
+          (cd platform && supabase db query --remote --yes -f "$RUNNER_TEMP/markeer.sql" > /dev/null)

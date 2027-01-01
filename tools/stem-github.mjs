@@ -5,14 +5,21 @@
 // Er verandert niets: dit script leest alleen de lijst van de bucket en een lijst zinnen uit de apps.
 //   STEM_ALLES=1 node tools/stem-inlezen.mjs --droog --dump zinnen.json     alle zinnen uit de apps (ook niveau 5+)
 //   node tools/stem-github.mjs --zinnen zinnen.json [--sparen 14]           tellen
+//   ... --opruim <map>     de opnames buiten de witte lijst die ouder zijn dan --sparen dagen: eerst versleuteld (met de
+//                          publieke sleutel platform/tools/inrichten-sleutel.pem, thread 19) in <map> inpakken (de workflow zet
+//                          dat als bijlage bij een release), dan de rij in prive.stem weg (SQL in <map>/weg.sql, de workflow
+//                          voert die uit), pas daarna het bestand (zie --weg-bestanden)
+//   node tools/stem-github.mjs --markeer markeer.sql   SQL die prive.stem.gh aanzet voor wat op de stemsites staat (index.json)
+//   ... --weg-bestanden <map>   verwijdert de bestanden uit <map>/weg.json uit de bucket (na weg.sql)
 // --sparen: opnames die jonger zijn dan zoveel dagen tellen altijd als gebruikt. Digitaal, Economie en de quiz staan
 // (nog) niet in de zinnenlijst; die nemen hun zinnen op als een kind ze hoort, dus hun opnames zijn meestal jong.
 // Nodig: SUPABASE_ACCESS_TOKEN en SUPABASE_PROJECT_REF (de service-sleutel wordt opgehaald, niet bewaard).
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import path from 'node:path';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const ZINNEN = arg('--zinnen', ''), SPAREN = +arg('--sparen', 14);
+const ZINNEN = arg('--zinnen', ''), SPAREN = +arg('--sparen', 14), OPRUIM = arg('--opruim', ''), WEGB = arg('--weg-bestanden', ''), MARKEER = arg('--markeer', '');
 // moet gelijk blijven aan STEMMEN, schoneZin en stemSleutel in platform/supabase/functions/_shared/handlers.js
 export const STEMMEN = { nl: 'nl-NL-Chirp3-HD-Aoede', en: 'en-GB-Chirp3-HD-Aoede' };
 export const schoneZin = t => String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
@@ -34,7 +41,19 @@ export function verdeel(bestanden, gebruikt, grens) {
   return { naar, jong, weg };
 }
 async function main() {
-  if (!ZINNEN || !fs.existsSync(ZINNEN)) { console.log('Gebruik: node tools/stem-github.mjs --zinnen zinnen.json [--sparen 14]'); process.exit(2); }
+  if (MARKEER) {   // alleen openbare index.json van de stemsites lezen; de workflow voert de SQL uit
+    const alle = [];
+    for (const s of SITES) {
+      const r = await fetch(`https://${s.naam}.op-niveau.nl/index.json`, { cache: 'no-store' });
+      if (!r.ok) { console.log(`${s.naam}.op-niveau.nl/index.json: http ${r.status}`); process.exit(1); }
+      const l = (await r.json()).filter(p => /^(nl|en)\/[0-9a-f]{32}$/.test(p) && siteVan(p.slice(3)) === s.naam);
+      console.log(`${s.naam}.op-niveau.nl: ${l.length} opnames`); alle.push(...l);
+    }
+    const k = [...new Set(alle.map(p => p.slice(3)))]; let sql = '';
+    for (let i = 0; i < k.length; i += 2000) sql += `update prive.stem set gh = true where gh = false and sleutel in (${k.slice(i, i + 2000).map(x => "'" + x + "'").join(',')});\n`;
+    fs.writeFileSync(MARKEER, sql || 'select 1;\n'); console.log(`Markeren: ${k.length} opnames op GitHub`); return;
+  }
+  if (!WEGB && (!ZINNEN || !fs.existsSync(ZINNEN))) { console.log('Gebruik: node tools/stem-github.mjs --zinnen zinnen.json [--sparen 14]'); process.exit(2); }
   const REF = process.env.SUPABASE_PROJECT_REF, TOKEN = process.env.SUPABASE_ACCESS_TOKEN;
   if (!REF || !TOKEN) { console.log('SUPABASE_PROJECT_REF en SUPABASE_ACCESS_TOKEN nodig.'); process.exit(1); }
   const URLB = `https://${REF}.supabase.co`;
@@ -44,6 +63,15 @@ async function main() {
   const SR = (Array.isArray(sleutels) ? sleutels : []).find(k => k.name === 'service_role')?.api_key;
   if (!SR) { console.log('Service-sleutel niet gevonden.'); process.exit(1); }
   const H = { Authorization: 'Bearer ' + SR, apikey: SR, 'Content-Type': 'application/json' };
+  if (WEGB) {   // stap 3 van opruimen: de bestanden zelf (de rijen zijn dan al weg)
+    const weg = JSON.parse(fs.readFileSync(path.join(WEGB, 'weg.json'), 'utf8')); let n = 0;
+    for (let i = 0; i < weg.length; i += 500) {
+      const r = await fetch(`${URLB}/storage/v1/object/stem`, { method: 'DELETE', headers: H, body: JSON.stringify({ prefixes: weg.slice(i, i + 500) }) });
+      if (!r.ok) { console.log('Verwijderen mislukt: http ' + r.status + ' ' + (await r.text()).slice(0, 200)); process.exit(1); }
+      n += (await r.json()).length;
+    }
+    samenvatting(`- Uit de bucket verwijderd: ${n} van ${weg.length} opnames`); return;
+  }
   async function lijst(prefix) {
     const uit = [];
     for (let offset = 0; ; offset += 1000) {
@@ -62,6 +90,21 @@ async function main() {
   const v = verdeel(bestanden, gebruikt, grens), som = l => ({ n: l.length, b: l.reduce((n, f) => n + f.grootte, 0) });
   const tel = {}; for (const s of SITES) tel[s.naam] = som(v.naar[s.naam]);
   const jong = som(v.jong), weg = som(v.weg), inLijst = SITES.reduce((n, s) => n + tel[s.naam].n, 0);
+  if (OPRUIM) {
+    if (zinnen.length < 50000) { console.log(`Zinnenlijst te kort (${zinnen.length}): een vak is mislukt, dus ik ruim niets op.`); process.exit(1); }
+    fs.mkdirSync(path.join(OPRUIM, 'opnames'), { recursive: true });
+    let gehaald = 0;
+    for (const f of v.weg) {
+      const r = await fetch(`${URLB}/storage/v1/object/public/stem/${f.taal}/${f.sleutel}.mp3`);
+      if (!r.ok) continue;
+      fs.mkdirSync(path.join(OPRUIM, 'opnames', f.taal), { recursive: true });
+      fs.writeFileSync(path.join(OPRUIM, 'opnames', f.taal, f.sleutel + '.mp3'), Buffer.from(await r.arrayBuffer())); gehaald++;
+    }
+    const sleutelsWeg = v.weg.map(f => f.sleutel).filter(k => /^[0-9a-f]{32}$/.test(k));
+    fs.writeFileSync(path.join(OPRUIM, 'weg.json'), JSON.stringify(v.weg.map(f => f.taal + '/' + f.sleutel + '.mp3')));
+    fs.writeFileSync(path.join(OPRUIM, 'weg.sql'), sleutelsWeg.length ? `delete from prive.stem where gh = false and sleutel in (${sleutelsWeg.map(k => "'" + k + "'").join(',')});\n` : 'select 1;\n');
+    samenvatting(`- Klaar om op te ruimen: ${v.weg.length} opnames (${mb(weg.b)}), ${gehaald} opgehaald voor de versleutelde reservekopie`);
+  }
   const totaal = bestanden.reduce((n, f) => n + f.grootte, 0);
   samenvatting(`## Voorleesopnames tellen (er is niets veranderd)\n`);
   samenvatting(`- In de bucket: ${bestanden.length} opnames, ${mb(totaal)}`);
