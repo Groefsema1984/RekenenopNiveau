@@ -1,0 +1,120 @@
+{
+ "slug": "bs6-online-prive",
+ "vak": "burgerschap",
+ "groep": 6,
+ "titel": "Wat deel je online?",
+ "leerdoel": "Je leert wat je wel en niet online deelt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat je online deelt.",
+   "kop": "Wat deel je online?",
+   "tekst": "Sommige dingen blijven privé.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wat je online zet, kan iedereen zien. Het is moeilijk om het weer weg te halen.",
+   "kop": "Online is lang",
+   "tekst": "Moeilijk weg te halen.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Privé betekent: alleen voor jou en mensen die je kent en vertrouwt.",
+   "kop": "Privé",
+   "tekst": "Alleen voor jezelf.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Deze dingen houd je privé. Je adres. Je telefoonnummer. Je wachtwoord. En op welke school je zit.",
+   "kop": "Houd privé",
+   "punten": [
+    "Je adres",
+    "Je telefoonnummer",
+    "Je wachtwoord",
+    "Je school"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je wachtwoord geef je aan niemand. Ook niet aan je beste vriend.",
+   "kop": "Je wachtwoord",
+   "tekst": "Aan niemand.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wil je een foto van een ander online zetten? Vraag het dan eerst. Die ander moet het goedvinden.",
+   "kop": "Foto's van anderen",
+   "tekst": "Eerst vragen.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vraagt iemand die je niet kent naar je adres? Geef het niet. Vertel het aan je ouders.",
+   "kop": "Een onbekende vraagt",
+   "tekst": "Vertel het thuis.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Twijfel je of iets privé is? Vraag het eerst aan een volwassene.",
+   "kop": "Twijfel je?",
+   "tekst": "Vraag het eerst.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Niet alles hoeft geheim, maar let op wat je deelt.",
+   "links": {
+    "kop": "Mag wel",
+    "tekst": "Een tekening die je hebt gemaakt.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Niet doen",
+    "tekst": "Een foto van je huis met het huisnummer.",
+    "soort": "fout"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je maakt een grappige foto van je vriendin. Je wilt hem online zetten. Wat doe je eerst? Denk even na.",
+   "vraag": "Je wilt een foto van je vriendin online zetten. Wat doe je eerst?",
+   "opties": [
+    "Je zet hem er meteen op",
+    "Je vraagt of zij het goedvindt",
+    "Je zet haar naam erbij"
+   ],
+   "antwoord": "Je vraagt of zij het goedvindt",
+   "antwoord_stem": "Je vraagt of zij het goedvindt. Van een ander zet je pas iets online als die het goedvindt.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Wat online staat, is moeilijk weg te halen. Adres, telefoonnummer en wachtwoord houd je privé. Vraag het eerst voor je een foto van een ander deelt.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Wat online staat, is moeilijk weg te halen",
+    "Adres, telefoonnummer en wachtwoord houd je privé",
+    "Vraag het eerst voor je een foto van een ander deelt"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

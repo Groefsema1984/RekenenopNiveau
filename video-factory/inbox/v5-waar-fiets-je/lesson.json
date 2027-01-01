@@ -1,0 +1,129 @@
+{
+ "slug": "v5-waar-fiets-je",
+ "vak": "verkeer",
+ "groep": 5,
+ "titel": "Waar fiets je?",
+ "leerdoel": "Je leert waar je op de fiets moet rijden.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je waar je moet fietsen.",
+   "kop": "Waar fiets je?",
+   "tekst": "Fietspad, strook of weg.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op de fiets rijd je niet zomaar overal. Er zijn regels voor.",
+   "kop": "Regels",
+   "tekst": "Niet zomaar overal.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Is er een fietspad? Dan fiets je daar. Dat is een apart pad, los van de auto's.",
+   "kop": "Het fietspad",
+   "tekst": "Los van de auto's.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zie je een rond blauw bord met een fiets? Dan moet je op het fietspad.",
+   "kop": "Verplicht fietspad",
+   "tekst": "Hier moet je fietsen.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "fietspad"
+    ],
+    "labels": true
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms is er een fietsstrook. Dat is een rode strook naast de weg. Daar fiets je dan.",
+   "kop": "De fietsstrook",
+   "tekst": "Een rode strook.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Is er geen fietspad en geen strook? Dan fiets je op de weg, zo veel mogelijk rechts.",
+   "kop": "Op de weg",
+   "tekst": "Zo veel mogelijk rechts.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op de stoep fiets je niet. De stoep is voor mensen die lopen.",
+   "kop": "De stoep",
+   "tekst": "Voor mensen die lopen.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zie je een rond bord met een rode rand en een fiets? Dan mag je er niet fietsen.",
+   "kop": "Fietsen verboden",
+   "tekst": "Hier mag het niet.",
+   "component": {
+    "type": "bord",
+    "borden": [
+     "verbod-fiets"
+    ],
+    "labels": true
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Kijk goed waar je rijdt.",
+   "links": {
+    "kop": "Goed",
+    "tekst": "Op het fietspad, of rechts op de weg.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Fout",
+    "tekst": "Over de stoep tussen de mensen door.",
+    "soort": "fout"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je fietst in een straat zonder fietspad en zonder strook. Waar rijd je? Denk even na.",
+   "vraag": "Er is geen fietspad en geen strook. Waar rijd je?",
+   "opties": [
+    "Rechts op de weg",
+    "Midden op de weg",
+    "Op de stoep"
+   ],
+   "antwoord": "Rechts op de weg",
+   "antwoord_stem": "Rechts op de weg. Er is geen fietspad of strook. Dan fiets je zo veel mogelijk rechts.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Is er een fietspad, dan fiets je daar. Anders fiets je rechts op de weg. Op de stoep fiets je niet.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Is er een fietspad, dan fiets je daar",
+    "Anders fiets je rechts op de weg",
+    "Op de stoep fiets je niet"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

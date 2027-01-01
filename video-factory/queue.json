@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "v5-waar-fiets-je": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2027-01-01T05:55"
+  },
+  "v8-wie-bepaalt": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2027-01-01T05:55"
+  },
+  "bs4-geld-kiezen": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T05:55",
+   "notitie": ""
+  },
+  "bs6-online-prive": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T05:55",
+   "notitie": ""
+  },
+  "gs3-canon": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2027-01-01T05:55"
+  },
   "bs6-regels": {
    "status": "keuring",
    "bijgewerkt": "2026-12-31T17:01",
@@ -1097,24 +1122,12 @@
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   },
-  "v5-waar-fiets-je": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
   "v6-rechts-voor": {
    "status": "qa_ok",
    "notitie": "dubbel met live film v5-rechts-gaat-voor (2V1): niet plaatsen",
    "bijgewerkt": "2026-12-29T10:19"
   },
   "v6-fietsen-groep": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "v8-wie-bepaalt": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
-  },
-  "gs3-canon": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
   }

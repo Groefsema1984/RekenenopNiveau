@@ -1,0 +1,107 @@
+{
+ "slug": "bs4-geld-kiezen",
+ "vak": "burgerschap",
+ "groep": 4,
+ "titel": "Kiezen wat je koopt",
+ "leerdoel": "Je leert dat je moet kiezen wat je koopt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je kiezen wat je koopt.",
+   "kop": "Kiezen wat je koopt",
+   "tekst": "Je kunt niet alles kopen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Geld is op een keer op. Daarom kun je niet alles kopen.",
+   "kop": "Geld is op",
+   "tekst": "Niet alles kan.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Dus moet je kiezen. Wat wil je het liefst?",
+   "kop": "Kiezen",
+   "tekst": "Wat wil je het liefst?",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Sommige dingen heb je echt nodig. Zoals eten en een jas.",
+   "kop": "Nodig",
+   "tekst": "Eten en een jas.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Andere dingen wil je graag. Zoals een snoepje of een spel.",
+   "kop": "Graag willen",
+   "tekst": "Leuk, maar niet nodig.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Eerst koop je wat je nodig hebt. Daarna pas iets leuks.",
+   "kop": "Eerst wat nodig is",
+   "tekst": "Daarna iets leuks.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wil je iets duurs? Dan kun je sparen. Je legt elke week wat geld opzij.",
+   "kop": "Sparen",
+   "tekst": "Elke week een beetje.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Je hebt vijf euro.",
+   "links": {
+    "kop": "Alles nu uitgeven",
+    "tekst": "Dan is het meteen op.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Een deel sparen",
+    "tekst": "Later koop je iets groters.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je hebt geld voor één ding. Je hebt een nieuwe muts nodig. Je wilt ook een spel. Wat koop je eerst? Denk even na.",
+   "vraag": "Je hebt geld voor één ding. Wat koop je eerst?",
+   "opties": [
+    "Het spel",
+    "Een zak snoep",
+    "De muts"
+   ],
+   "antwoord": "De muts",
+   "antwoord_stem": "De muts. Die heb je nodig. Voor het spel kun je sparen.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Je kunt niet alles kopen, dus je kiest. Eerst wat je nodig hebt. Voor iets duurs kun je sparen.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Je kunt niet alles kopen, dus je kiest",
+    "Eerst wat je nodig hebt",
+    "Voor iets duurs kun je sparen"
+   ],
+   "id": 10,
+   "sfeer": "licht"
+  }
+ ]
+}
