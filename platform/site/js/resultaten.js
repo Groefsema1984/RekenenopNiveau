@@ -96,7 +96,7 @@ function rsPlan(k, apps) {
   const dagen = Math.max(0, ...apps.map(a => a.week.dagen || 0)), min = apps.reduce((t, a) => t + (a.week.minuten || 0), 0);
   if (!min) plan.push(`<b>Een vast oefenmoment kiezen.</b> Nog geen oefenmoment deze week. Kies samen een vast moment: tien minuten, drie tot vijf dagen per week.`);
   else if (dagen < 4) plan.push(`<b>Meer dagen, korter.</b> ${naam} oefende op ${rsMeer(dagen, 'dag', 'dagen')} deze week. Tien minuten op drie tot vijf dagen per week werkt beter dan één keer lang.`);
-  else plan.push(`<b>Het ritme vasthouden.</b> ${naam} oefende op ${dagen} dagen deze week. Dat is precies goed: tien minuten op drie tot vijf dagen per week, zo blijft wat het leert ook zitten.`);
+  else plan.push(`<b>Het ritme vasthouden.</b> ${naam} oefende op ${dagen} dagen deze week. Dat is precies goed: tien minuten op drie tot vijf dagen per week, zo onthoudt ${naam} wat het leert.`);
   const zeker = apps.reduce((t, a) => t + a.fouten.zeker, 0), alle = apps.reduce((t, a) => t + a.fouten.n, 0);
   const beter = apps.filter(a => a.groei && a.groei.naar - a.groei.van >= 5).sort((x, y) => (y.groei.naar - y.groei.van) - (x.groei.naar - x.groei.van))[0];
   const hoger = apps.find(a => a.gehaald.length) || apps.find(a => a.start && a.niveau > a.start);
@@ -246,7 +246,7 @@ function rsKind(el, k, knoppen) {
         : `<div class="rs-plan"><p class="m0">${esc(k.bijnaam)} heeft nog niet geoefend. Na de eerste oefenbeurt staat hier uw ouderplan.</p></div>`}</div>
     <h3>Vooruitgang</h3><div class="rs-per" role="group" aria-label="Kies een periode">${perKnop}</div>${vooruit}
     <h3>Per vak</h3><div class="rs-tegels">${tegels.join('')}</div>
-    <p class="klein zacht">Gebruikte uw kind bij een vraag een hint, dan telt die vraag als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. Vragen en antwoorden zelf bewaren we niet, alleen de soort fout. Gebruik dit overzicht om samen te oefenen, niet als rapport of straf.</p>`;
+    <p class="klein zacht">In de meeste vakken telt een vraag waarbij uw kind een hint gebruikte als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. Vragen en antwoorden zelf bewaren we niet, alleen de soort fout. Gebruik dit overzicht om samen te oefenen, niet als rapport of straf.</p>`;
 }
 document.addEventListener('click', e => {
   const p = e.target.closest && e.target.closest('[data-rsper]'); if (p && RS) { RS_PER = p.dataset.rsper; rsTeken(); }
