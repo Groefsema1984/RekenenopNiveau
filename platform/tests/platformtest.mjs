@@ -1098,11 +1098,13 @@ ok((await ouder(null, { actie: 'account_maken' }, SITE, '10.0.9.1')).http === 42
     const { stemSleutel } = await import('../supabase/functions/_shared/handlers.js');
     const k = await stemSleutel('nl', 'Hoeveel is 7 keer 8?');
     await q('update prive.stem set gh = true where sleutel = $1', [k]);
-    const g = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' });
+    const zonder = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl' });
+    ok(zonder.ok && /supabase\.co\/storage/.test(zonder.url) && !zonder.reserve, 'stem: client zonder gh:1 krijgt nooit stem.op-niveau.nl (kan niet terugvallen)');
+    const g = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'nl', gh: 1 });
     const host = k[0] <= '7' ? 'stem.op-niveau.nl' : 'stem2.op-niveau.nl';
     ok(g.ok && g.url === 'https://' + host + '/nl/' + k + '.mp3' && OPN.length === 2, 'stem: opname op GitHub krijgt de url van ' + host);
     ok(g.reserve === 'https://x.supabase.co/storage/v1/object/public/stem/nl/' + k + '.mp3', 'stem: opname op GitHub krijgt ook de Supabase-url als reserve');
-    const s2 = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'en' });
+    const s2 = await stem({ t: 'Hoeveel is 7 keer 8?', taal: 'en', gh: 1 });
     ok(s2.ok && /supabase\.co\/storage/.test(s2.url), 'stem: opname die nog niet op GitHub staat, blijft uit Supabase komen');
     await q('update prive.stem set gh = false where sleutel = $1', [k]); }
   await q("delete from prive.stem where sleutel = 'vol'");

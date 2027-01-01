@@ -1944,7 +1944,8 @@ export function stemHandler(deps) {
     if (!vluchtig) {
       const al = await q('select gh from prive.stem where sleutel = $1', [sleutel]);
       // op GitHub: de app krijgt ook de Supabase-url als reserve, voor als stem of stem2 niet laadt (keuring 16, 1-1-2027)
-      if (al.length) return al[0].gh && stemGhUrl(pad) ? { url: stemGhUrl(pad), reserve: deps.stemUrl(pad) } : { url: deps.stemUrl(pad) };
+      // alleen een client die zegt dat hij met reserve omgaat (gh: 1) krijgt de GitHub-url; andere houden Supabase (keuring 16)
+      if (al.length) return al[0].gh && d.gh === 1 && stemGhUrl(pad) ? { url: stemGhUrl(pad), reserve: deps.stemUrl(pad) } : { url: deps.stemUrl(pad) };
     }
     await rem(q, 'stem:' + ip(req), stemPerUur(deps.cfg), 60);   // nieuwe zinnen per apparaat/netwerk per uur
     const r = await q(`select (select coalesce(sum(tekens), 0) from prive.stem where gemaakt > now() - interval '1 day')
