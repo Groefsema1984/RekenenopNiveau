@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '9b1e604a39';
+const BOUW = 'd577e6102c';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -517,6 +517,7 @@ const DOMEINEN = [
   {id:'B',naam:'Verbanden',kort:'Verbanden',k:'#6544B8',ic:'📈'}
 ];
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
+const FOCUS_G8 = {sub:['procent','pverandering','breuken']};   // zwakke plekken groep 8: procenten en breuken (referentiesets CvTE, Slimme Start groep 7-8, 1-1-2027)
 const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de toets" is
 const MEDAILLES = [{n:'brons',e:'🥉',min:50},{n:'zilver',e:'🥈',min:80},{n:'goud',e:'🥇',min:95}];
 
@@ -1858,6 +1859,14 @@ const fbDue = () => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT
 
 // ---------- welke vraag komt nu? ----------
 // ctx: {modus:'slim'|'domein'|'sub'|'ld'|'fouten', niv, dom, sub, ld, recent:[ldIds]}
+// Zwakke plekken groep 8 (referentiesets CvTE, advies Onderwijskwaliteit, Sander 1-1-2027): in groep 7-8 komen in de Slimme Start
+// de onderdelen uit FOCUS_G8 (per vak in core.js, bijv. {sub:['procent']}) iets vaker terug, zolang het kind ze nog niet beheerst
+// (onder DREMPEL). Kleine weging bovenop het bijsturen per kind: het domein +10 bij de domeinkeuze, het leerdoel +15 in de score.
+// Vakken zonder FOCUS_G8, andere groepen, gewoon oefenen buiten de Slimme Start en een beheerst onderdeel merken niets.
+const FOCUS_DOM = 10, FOCUS_LD = 15;
+function focusG8Aan(ctx){ try{ return ctx.modus==='slim'&&typeof FOCUS_G8!=='undefined'&&!!FOCUS_G8&&/^groep [78]$/.test(String(S.klas||''))&&+sessionStorage.getItem('opn-slim-tot')>Date.now() }catch(e){ return false } }
+const focusLd = l => !!l&&typeof FOCUS_G8!=='undefined'&&!!FOCUS_G8&&(FOCUS_G8.sub||[]).includes(l.sub);
+const focusOpen = (niv,d) => LDS.some(l=>l.niv===niv&&l.dom===d&&focusLd(l)&&ldS(l.id).b<DREMPEL);
 function volgende(ctx){
   const niv=ctx.niv||S.niv; const recent=ctx.recent||[];
   const inScope = id => { const l=LD[id]; if(!l) return false;
@@ -1895,8 +1904,9 @@ function volgende(ctx){
   const pl=plaatjesVraag(ctx,niv,recent,inScope); if(pl) return pl;
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
+  const fg=focusG8Aan(ctx);
   if(doms.length>1){
-    const g=doms.map(d=>Math.max(5,105-domB(niv,d))+(recent.length&&LD[recent[recent.length-1]]?.dom===d?-20:0));
+    const g=doms.map(d=>Math.max(5,105-domB(niv,d))+(fg&&focusOpen(niv,d)?FOCUS_DOM:0)+(recent.length&&LD[recent[recent.length-1]]?.dom===d?-20:0));
     let t=Math.random()*g.reduce((a,b)=>a+Math.max(1,b),0); let i=0; for(;i<g.length;i++){ t-=Math.max(1,g[i]); if(t<=0) break } doms=[doms[Math.min(i,doms.length-1)]];
   }
   let kand=LDS.filter(l=>l.niv===niv&&l.dom===doms[0]&&(!ctx.sub||l.sub===ctx.sub));
@@ -1911,7 +1921,7 @@ function volgende(ctx){
   // sterk kind (85% of meer goed): eerst de leerdoelen afmaken die al begonnen zijn, pas daarna nieuwe (het kind ziet iets af)
   const bezig=sterkNu()?kand.filter(l=>{ const x=ldS(l.id); return x.n>0&&x.b<DREMPEL }).length:0;
   // beginstof groep 3 eerst: zolang die nog niet goed gaat, krijgt hij voorrang
-  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (l.begin&&x.b<80?35:0) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) + (bezig>=3?(x.n>0&&x.b<DREMPEL?40:x.n===0?-40:0):0) };
+  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (fg&&focusLd(l)&&x.b<DREMPEL?FOCUS_LD:0) + (l.begin&&x.b<80?35:0) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) + (bezig>=3?(x.n>0&&x.b<DREMPEL?40:x.n===0?-40:0):0) };
   kand.sort((a,b)=>score(b)-score(a));
   const it=itemVoor(kand[0].id); if(vooruit&&it) it.vooruit=true;
   return it;
