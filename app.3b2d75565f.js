@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '5134a5ee37';
+const BOUW = '3b2d75565f';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -7369,14 +7369,7 @@ function opdrachtBijwerken(){
 }
 
 // ===== Schermen voor de leerling =====
-// Foto's: Unsplash (gratis te gebruiken onder de Unsplash-licentie)
-const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:'1554224155-6726b3ff858f',M:'1503387762-592deb58ef4e',B:'1551288049-bebda4e38f71',
-  toets:'1606326608606-aa0b62935f2b',instap:'1522202176988-66273c2fd55f',fouten:'1456513080510-7bf3a84b82f8',niveaus:'1519389950473-47ba0277781c'};
-// Paginakoppen zijn laag (210–260 px): dan vragen we ook een lage foto op, dat scheelt ongeveer de helft aan downloaden.
-// in een schoolpilot geen foto's van buiten (Unsplash): dan gaat er niets naar andere partijen
-// foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
-const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
-const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
+const foto=()=>'';   /* geen foto's van een derde partij meer (Unsplash): geen IP-adres van het kind naar buiten (ronde 1-1, thread 19) */
 // Demoklas voor scholen (?demoklas=CODE): geen prijzen, aanmelden of leerlingmenu in beeld.
 const DEMOKLAS_IN_BEELD=()=>typeof DOC!=='undefined'&&!!(DOC.data&&DOC.data.demoklas)&&/^docent/.test(typeof scherm==='string'?scherm:'');
 /* bij een ingelogd kind geen prijslink en geen socialmediaknoppen (ronde 1-1) */

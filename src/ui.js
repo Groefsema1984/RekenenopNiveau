@@ -1,12 +1,5 @@
 // ===== Schermen voor de leerling =====
-// Foto's: Unsplash (gratis te gebruiken onder de Unsplash-licentie)
-const FOTO={start:'1509062522246-3755977927d7',G:'1635070041078-e363dbe005cb',V:'1554224155-6726b3ff858f',M:'1503387762-592deb58ef4e',B:'1551288049-bebda4e38f71',
-  toets:'1606326608606-aa0b62935f2b',instap:'1522202176988-66273c2fd55f',fouten:'1456513080510-7bf3a84b82f8',niveaus:'1519389950473-47ba0277781c'};
-// Paginakoppen zijn laag (210–260 px): dan vragen we ook een lage foto op, dat scheelt ongeveer de helft aan downloaden.
-// in een schoolpilot geen foto's van buiten (Unsplash): dan gaat er niets naar andere partijen
-// foto niet breder laden dan het scherm (een Chromebook van 1366 px hoeft geen foto van 1800 px)
-const fotoMaat=w=>{ try{ return Math.max(600,Math.min(w,Math.ceil((innerWidth||w)*(devicePixelRatio||1)/200)*200)) }catch(e){ return w } };
-const foto=(k,w=1400,h=w===1400?560:0)=>FOTO[k]&&!SCHOOL&&!(S&&S.pilot)?`background-image:url('https://images.unsplash.com/photo-${FOTO[k]}?w=${fotoMaat(w)}${h?'&h='+Math.round(h*fotoMaat(w)/w):''}&q=60&auto=format&fit=crop')`:'';
+const foto=()=>'';   /* geen foto's van een derde partij meer (Unsplash): geen IP-adres van het kind naar buiten (ronde 1-1, thread 19) */
 // Demoklas voor scholen (?demoklas=CODE): geen prijzen, aanmelden of leerlingmenu in beeld.
 const DEMOKLAS_IN_BEELD=()=>typeof DOC!=='undefined'&&!!(DOC.data&&DOC.data.demoklas)&&/^docent/.test(typeof scherm==='string'?scherm:'');
 /* bij een ingelogd kind geen prijslink en geen socialmediaknoppen (ronde 1-1) */
