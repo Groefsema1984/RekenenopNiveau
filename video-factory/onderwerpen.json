@@ -1076,6 +1076,126 @@
     "basiswaarden.6"
    ],
    "kern": "vrijheid, gelijkwaardigheid en solidariteit"
+  },
+  {
+   "slug": "bs3-luisteren",
+   "vak": "burgerschap",
+   "groep": 3,
+   "titel": "Goed luisteren",
+   "leerdoelen": [
+    "dialoog.1"
+   ],
+   "kern": "kijken naar wie praat, laten uitpraten, dan pas zelf praten"
+  },
+  {
+   "slug": "bs4-samen-beslissen",
+   "vak": "burgerschap",
+   "groep": 4,
+   "titel": "Samen beslissen in de klas",
+   "leerdoelen": [
+    "inspraak.2"
+   ],
+   "kern": "iedereen mag iets zeggen, dan kiest de klas samen"
+  },
+  {
+   "slug": "bs5-normen-waarden",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Normen en waarden",
+   "leerdoelen": [
+    "normen.3"
+   ],
+   "kern": "een waarde is wat je belangrijk vindt, een norm is hoe je je dan gedraagt"
+  },
+  {
+   "slug": "bs5-wie-wil-wat",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Wie wil dat jij iets doet?",
+   "leerdoelen": [
+    "beinvloeding.3"
+   ],
+   "kern": "reclame, vrienden en influencers willen je iets laten doen of kopen"
+  },
+  {
+   "slug": "bs6-klopt-dit-bericht",
+   "vak": "burgerschap",
+   "groep": 6,
+   "titel": "Klopt dit bericht?",
+   "leerdoelen": [
+    "desinfo.4"
+   ],
+   "kern": "wie heeft het gemaakt, wanneer, en staat het ook op een andere betrouwbare plek"
+  },
+  {
+   "slug": "bs5-grondrechten",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Grondrechten",
+   "leerdoelen": [
+    "grondrechten.3"
+   ],
+   "kern": "rechten uit de Grondwet, zoals vrijheid van meningsuiting en gelijke behandeling"
+  },
+  {
+   "slug": "bs5-stemmen-in-de-klas",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Stemmen in de klas",
+   "leerdoelen": [
+    "verkiezingen.3"
+   ],
+   "kern": "kandidaten, stemmen, de meeste stemmen wint, geheim stemmen"
+  },
+  {
+   "slug": "bs7-vraagstuk",
+   "vak": "burgerschap",
+   "groep": 7,
+   "titel": "Een maatschappelijk vraagstuk",
+   "leerdoelen": [
+    "vraagstuk.5"
+   ],
+   "kern": "een probleem waar mensen verschillend over denken, zoals windmolens in de buurt"
+  },
+  {
+   "slug": "bs3-zuinig-op-de-natuur",
+   "vak": "burgerschap",
+   "groep": 3,
+   "titel": "Zuinig op de natuur",
+   "leerdoelen": [
+    "duurzaam.1"
+   ],
+   "kern": "geen afval op straat, planten en dieren met rust laten"
+  },
+  {
+   "slug": "bs5-gelijk-behandelen",
+   "vak": "burgerschap",
+   "groep": 5,
+   "titel": "Iedereen gelijk behandelen",
+   "leerdoelen": [
+    "discriminatie.3"
+   ],
+   "kern": "niemand buitensluiten om hoe hij eruitziet of waar hij vandaan komt"
+  },
+  {
+   "slug": "bs7-provincie",
+   "vak": "burgerschap",
+   "groep": 7,
+   "titel": "De provincie",
+   "leerdoelen": [
+    "bestuur.5"
+   ],
+   "kern": "twaalf provincies, Provinciale Staten en de commissaris van de Koning"
+  },
+  {
+   "slug": "bs4-wie-zorgt-voor-de-buurt",
+   "vak": "burgerschap",
+   "groep": 4,
+   "titel": "Wie zorgt voor de buurt?",
+   "leerdoelen": [
+    "bestuur.2"
+   ],
+   "kern": "de gemeente zorgt voor speeltuinen, straten en het ophalen van afval"
   }
  ]
 }
