@@ -95,6 +95,7 @@ jobs:
           node tools/lengtetest.js
           node tools/verbodencheck.js
           node tools/leesnormtest.js
+          node tools/opvultest.js
           node tools/invulsomtest.js
           node tools/itemtest.js
           node tools/rapporttest.js
