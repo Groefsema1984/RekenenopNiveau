@@ -3,28 +3,28 @@
  "films": {
   "e4-school": {
    "status": "keuring",
-   "notitie": "",
+   "notitie": "groen door 16",
    "bijgewerkt": "2027-01-01T11:58"
   },
   "bs3-iedereen-anders": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T11:58",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "bs5-nieuws-maken": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T11:58",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "bs6-overtuigen": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T11:58",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "bs8-basiswaarden": {
    "status": "keuring",
    "bijgewerkt": "2027-01-01T11:58",
-   "notitie": ""
+   "notitie": "groen door 16"
   },
   "v5-waar-fiets-je": {
    "status": "approved",
