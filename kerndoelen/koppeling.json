@@ -2615,6 +2615,61 @@
     "PO-10B"
    ],
    "ref": "1F"
+  },
+  "G05.restkomma": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G06.restbreuk": {
+   "kd": [
+    "PO-10B"
+   ],
+   "ref": "1S"
+  },
+  "B06.procgrafiek": {
+   "kd": [
+    "PO-12A",
+    "PO-16A"
+   ],
+   "ref": "1S"
+  },
+  "G05.centen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1F"
+  },
+  "G06.miljoen": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "G06.ongeveer": {
+   "kd": [
+    "PO-10A"
+   ],
+   "ref": "1S"
+  },
+  "M05.realistisch": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1F"
+  },
+  "M06.huisvorm": {
+   "kd": [
+    "PO-11A"
+   ],
+   "ref": "1S"
+  },
+  "G07.tienduizend": {
+   "kd": [
+    "VO-10A"
+   ],
+   "ref": "2F"
   }
  },
  "kerndoelen": {
