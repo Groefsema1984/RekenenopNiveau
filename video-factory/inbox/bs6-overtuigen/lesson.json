@@ -1,0 +1,127 @@
+{
+ "slug": "bs6-overtuigen",
+ "vak": "burgerschap",
+ "groep": 6,
+ "titel": "Overtuigen",
+ "leerdoel": "Je leert iemand overtuigen met argumenten, en merken wanneer jij overgehaald wordt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe je iemand overtuigt.",
+   "kop": "Overtuigen",
+   "tekst": "Met goede argumenten.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Overtuigen is iemand laten vinden wat jij vindt. Dat doe je met argumenten.",
+   "kop": "Overtuigen",
+   "tekst": "Iemand laten vinden wat jij vindt.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een argument is een reden. Het zegt waarom jij iets vindt.",
+   "kop": "Een argument",
+   "tekst": "Een reden: waarom.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bijvoorbeeld: de klas moet een moestuin krijgen. Want dan leer je hoe groente groeit.",
+   "kop": "Een voorbeeld",
+   "tekst": "Want dan leer je ...",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo overtuig je goed. Zeg eerst wat je vindt. Geef dan je argumenten. Luister ook naar de ander.",
+   "kop": "Zo doe je het",
+   "punten": [
+    "Zeg wat je vindt",
+    "Geef je argumenten",
+    "Luister naar de ander"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een sterk argument kun je uitleggen of laten zien. Een zwak argument is alleen: ik wil het gewoon.",
+   "kop": "Sterk of zwak",
+   "tekst": "Uitleggen of laten zien.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Soms probeert iemand jou over te halen. Zonder goede reden, maar met druk.",
+   "kop": "Overgehaald worden",
+   "tekst": "Met druk, zonder reden.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bijvoorbeeld: iedereen doet het, dus jij ook. Of: doe het nu, anders ben je een watje.",
+   "kop": "Let op",
+   "tekst": "Iedereen doet het ...",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Merk je druk? Vraag dan: wat is de reden? Je mag altijd nee zeggen.",
+   "kop": "Wat doe je?",
+   "tekst": "Vraag naar de reden.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Wat is een goed argument?",
+   "links": {
+    "kop": "Sterk",
+    "tekst": "Buiten spelen geeft ons meer beweging.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Zwak",
+    "tekst": "Omdat ik het zeg.",
+    "soort": "fout"
+   },
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je wilt dat de klas een uitje naar de dierentuin maakt. Wat overtuigt het best? Denk even na.",
+   "vraag": "Welk argument overtuigt het best voor een uitje naar de dierentuin?",
+   "opties": [
+    "Ik wil het gewoon heel graag",
+    "Iedereen wil het toch ook",
+    "Daar leer je veel over dieren"
+   ],
+   "antwoord": "Daar leer je veel over dieren",
+   "antwoord_stem": "Daar leer je veel over dieren. Dat is een reden. De andere twee zeggen alleen wat iemand wil.",
+   "id": 11,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een argument is een reden. Zeg wat je vindt en geef je argumenten. Bij druk vraag je naar de reden.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een argument is een reden",
+    "Zeg wat je vindt en geef je argumenten",
+    "Bij druk vraag je naar de reden"
+   ],
+   "id": 12,
+   "sfeer": "licht"
+  }
+ ]
+}

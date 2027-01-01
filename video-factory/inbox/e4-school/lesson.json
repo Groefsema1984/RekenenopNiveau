@@ -1,0 +1,117 @@
+{
+ "slug": "e4-school",
+ "vak": "engels",
+ "groep": 4,
+ "titel": "School in het Engels",
+ "leerdoel": "Je leert schoolwoorden in het Engels.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je schoolwoorden in het Engels.",
+   "kop": "School",
+   "tekst": "School",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Op school heb je veel spullen. Die leer je nu in het Engels.",
+   "kop": "Spullen",
+   "tekst": "Nu in het Engels.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Dit heb je in je tas. Pen is pen. Pencil is potlood. Book is boek.",
+   "kop": "In je tas",
+   "punten": [
+    "pen: pen",
+    "pencil: potlood",
+    "book: boek"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "En in de klas? Teacher is juf of meester. Table is tafel. Chair is stoel.",
+   "kop": "In de klas",
+   "punten": [
+    "teacher: juf of meester",
+    "table: tafel",
+    "chair: stoel"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Rubber is een gum. Bag is je tas.",
+   "kop": "Nog twee",
+   "tekst": "rubber: gum, bag: tas",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Je zegt wat je hebt met I have. I have a book. Dat is: ik heb een boek.",
+   "kop": "I have ...",
+   "tekst": "I have a book.",
+   "component": {
+    "type": "woorden",
+    "zin": "I have a book.",
+    "markeer": [
+     {
+      "woord": "book",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Teacher en table beginnen allebei met een t. Teacher is een mens. Table is een ding.",
+   "links": {
+    "kop": "teacher",
+    "tekst": "juf of meester",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "table",
+    "tekst": "tafel",
+    "soort": "neutraal"
+   },
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Je wilt tekenen. Je wilt het ook weg kunnen gummen. Wat pak je? Denk even na.",
+   "vraag": "Je wilt tekenen en gummen. Wat pak je?",
+   "opties": [
+    "A book",
+    "A chair",
+    "A pencil"
+   ],
+   "antwoord": "A pencil",
+   "antwoord_stem": "A pencil. Pencil is potlood. Dat kun je uitgummen.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "pen, pencil en book: pen, potlood en boek. teacher: juf of meester. I have a book: ik heb een boek.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "pen, pencil en book: pen, potlood en boek",
+    "teacher: juf of meester",
+    "I have a book: ik heb een boek"
+   ],
+   "id": 9,
+   "sfeer": "licht"
+  }
+ ]
+}

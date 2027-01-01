@@ -1,6 +1,31 @@
 {
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
+  "e4-school": {
+   "status": "keuring",
+   "notitie": "",
+   "bijgewerkt": "2027-01-01T11:58"
+  },
+  "bs3-iedereen-anders": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T11:58",
+   "notitie": ""
+  },
+  "bs5-nieuws-maken": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T11:58",
+   "notitie": ""
+  },
+  "bs6-overtuigen": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T11:58",
+   "notitie": ""
+  },
+  "bs8-basiswaarden": {
+   "status": "keuring",
+   "bijgewerkt": "2027-01-01T11:58",
+   "notitie": ""
+  },
   "v5-waar-fiets-je": {
    "status": "approved",
    "notitie": "groen door 16",
@@ -1093,10 +1118,6 @@
    "status": "approved",
    "notitie": "live 29-12 (PR 307, tik Sander)",
    "bijgewerkt": "2026-12-29T10:14"
-  },
-  "e4-school": {
-   "status": "todo",
-   "notitie": "nieuw onderwerp 29-12"
   },
   "e5-weer-maanden": {
    "status": "approved",

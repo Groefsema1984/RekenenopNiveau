@@ -1,0 +1,119 @@
+{
+ "slug": "bs5-nieuws-maken",
+ "vak": "burgerschap",
+ "groep": 5,
+ "titel": "Hoe wordt nieuws gemaakt?",
+ "leerdoel": "Je leert hoe een journalist nieuws maakt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe nieuws gemaakt wordt.",
+   "kop": "Hoe maak je nieuws?",
+   "tekst": "Het werk van een journalist.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nieuws maken is het werk van een journalist. Die werkt bijvoorbeeld voor de krant. Of voor de radio, de tv of een website.",
+   "kop": "De journalist",
+   "tekst": "Krant, radio, tv of website.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Een journalist werkt in stappen. Eerst informatie zoeken. Dan controleren of het klopt. Daarna het verhaal vertellen.",
+   "kop": "Drie stappen",
+   "punten": [
+    "Informatie zoeken",
+    "Controleren",
+    "Vertellen"
+   ],
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zoeken doet een journalist op veel manieren. Hij praat met mensen die erbij waren. Hij leest stukken en gaat zelf kijken.",
+   "kop": "Zoeken",
+   "tekst": "Praten, lezen, kijken.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een bron is waar informatie vandaan komt. Dat kan een persoon zijn of een stuk tekst.",
+   "kop": "Een bron",
+   "tekst": "Waar informatie vandaan komt.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Dan controleert de journalist. Klopt wat de bron zegt? Hij zoekt het na bij een tweede bron.",
+   "kop": "Controleren",
+   "tekst": "Een tweede bron.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vertellen doet de journalist zo duidelijk mogelijk. Wat gebeurde er, waar, wanneer en bij wie?",
+   "kop": "Vertellen",
+   "tekst": "Wat, waar, wanneer, wie?",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een journalist vertelt eerlijk. Hij laat ook mensen aan het woord die er anders over denken.",
+   "kop": "Eerlijk",
+   "tekst": "Ook de andere kant.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Is het nieuws of niet?",
+   "links": {
+    "kop": "Nieuws",
+    "tekst": "Gecontroleerd bij meer bronnen.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Gerucht",
+    "tekst": "Iemand zegt het, niemand controleert het.",
+    "soort": "fout"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een journalist hoort van één persoon dat de school dichtgaat. Wat doet hij eerst? Denk even na.",
+   "vraag": "Eén persoon zegt dat de school dichtgaat. Wat doet de journalist eerst?",
+   "opties": [
+    "Meteen het bericht plaatsen",
+    "Het navragen bij de school",
+    "Het aan zijn vrienden vertellen"
+   ],
+   "antwoord": "Het navragen bij de school",
+   "antwoord_stem": "Het navragen bij de school. Eerst controleren, dan pas vertellen.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een journalist zoekt informatie. Hij controleert het bij een tweede bron. Dan vertelt hij het eerlijk en duidelijk.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een journalist zoekt informatie",
+    "Hij controleert het bij een tweede bron",
+    "Dan vertelt hij het eerlijk en duidelijk"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}
