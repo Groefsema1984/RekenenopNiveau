@@ -395,7 +395,7 @@ function indienen(zeker){
   if(it.vorm==='v3') return v3Stap();
   if(!heeftAntwoord()){ melding('Vul eerst je antwoord in.'); return }
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // 2.125: duizendtal of komma bedoeld?
-    if(!Q.puntGevraagd&&/^-?\d{1,3}\.\d{3}$/.test(w)&&typeof it.antw==='number'&&!Number.isInteger(it.antw)){ Q.puntGevraagd=true; melding(`Bedoel je <b>${esc(w.replace('.',''))}</b> of <b>${esc(w.replace('.',','))}</b>? Een kommagetal schrijf je met een komma. Pas je antwoord aan of druk nog een keer.`,6000); a.focus(); return } }
+    if(!Q.puntGevraagd&&/^-?\d{1,3}\.\d{3}$/.test(w)&&typeof it.antw==='number'&&!Number.isInteger(it.antw)){ Q.puntGevraagd=true; melding(`Bedoel je <b class="vrij">${esc(w.replace('.',''))}</b> of <b class="vrij">${esc(w.replace('.',','))}</b>? Een kommagetal schrijf je met een komma. Pas je antwoord aan of druk nog een keer.`,6000); a.focus(); return } }
   { const a=$('#antw'), w=a&&!a.disabled?a.value.trim():''; // geen getal (bv. "1/1/2"): niet fout rekenen, eerst laten verbeteren (melding 25-12)
     if(a&&!a.disabled&&w!==''&&isNaN(invoerWaarde(w,it))&&!(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null)&&['open','faded2','sab'].includes(it.vorm)){ melding(onleesbaarTekst(w,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.',6000); a.focus(); return } }
   { const a=$('#antw'), vm=a&&!a.disabled?vormMelding(a.value,it):''; if(vm){ melding(vm,6000); a.focus(); return } }   // vraag om één vorm: eerst de goede vorm laten typen

@@ -3,7 +3,7 @@
 // Draaien: npm install --no-save @electric-sql/pglite@0.2.17 && node platform/tests/democodetest.mjs
 import { maakDb } from './testdb.mjs';
 import { ouderHandler, appHandler } from '../supabase/functions/_shared/handlers.js';
-import { normaliseerKoppelcode, sha256, DEMO_DAGEN, plusDagen } from '../supabase/functions/_shared/regels.js';
+import { normaliseerKoppelcode, sha256, DEMO_DAGEN, KEURDER_DAGEN, plusDagen } from '../supabase/functions/_shared/regels.js';
 
 let fouten = 0, goed = 0;
 const ok = (v, t) => { if (v) { goed++; console.log('✓ ' + t); } else { fouten++; console.log('✗ ' + t); } };
@@ -125,6 +125,27 @@ ok((await app('rekenen', { actie: 'democheck', code: r.democode }, '10.6.6.7')).
 const l2 = await ouder('b2', { actie: 'beheer_democodes' });
 ok(l2.ok && l2.gewist === 2 && l2.codes.length === 0, 'verlopen democodes zijn gewist');
 ok((await q('select count(*)::int n from public.kinderen'))[0].n === 0 && (await q('select count(*)::int n from public.voortgang'))[0].n === 0 && (await q('select count(*)::int n from auth.users where id not in ($1,$2)', [S, gewoon]))[0].n === 0, 'proefleerlingen, voortgang en demo-account zijn weg');
+
+// keurder van de app-winkels (thread 12, 1-1-2027): dezelfde democode, een jaar geldig, en in te trekken
+{ NU = new Date();
+  const kc = await ouder('b2', { actie: 'beheer_democode', soort: 'keurder' });
+  ok(kc.ok && kc.keurder && kc.omschrijving === 'Keurder app-winkel' && Math.abs(kc.tot - +plusDagen(NU, KEURDER_DAGEN)) < 1000, 'keurderscode: een jaar geldig, omschrijving vanzelf');
+  const sch = await ouder('b2', { actie: 'beheer_democode', omschrijving: 'school C' });
+  NU = plusDagen(new Date(), 300);
+  const kt = await app('typen', { actie: 'koppel', code: kc.democode }, '10.9.9.1');
+  ok(kt.ok && kt.toegang && kt.toegang.ok, 'keurderscode werkt na 300 dagen nog, ook in Typen');
+  const lk = await ouder('b2', { actie: 'beheer_democodes' });
+  const rk = lk.codes.find(c => c.keurder);
+  ok(lk.codes.length === 1 && rk && rk.id && !JSON.stringify(lk).includes(kc.democode), 'na 300 dagen: de schoolcode is gewist, de keurderscode staat er nog (zonder de code)');
+  ok(!sch.keurder && !(await ouder('o', { actie: 'beheer_democode_intrekken', id: rk.id })).ok, 'een gewone ouder trekt geen democode in');
+  ok(!(await ouder('b2', { actie: 'beheer_democode_intrekken', id: 'x' })).ok, 'intrekken met een onbekende id geeft een fout');
+  const weg = await ouder('b2', { actie: 'beheer_democode_intrekken', id: rk.id });
+  ok(weg.ok && weg.codes.length === 0, 'intrekken: de code staat niet meer in de lijst');
+  ok(!(await app('rekenen', { actie: 'koppel', code: kc.democode }, '10.9.9.2')).ok, 'ingetrokken keurderscode koppelt niet meer');
+  const sk = await app('typen', { actie: 'sync2', id: kt.id, code: kt.code, staat: { upd: Date.now() } });
+  ok(!sk.ok || (sk.toegang && sk.toegang.ok === false), 'ingetrokken: een gekoppeld apparaat heeft geen toegang meer');
+  ok((await q('select count(*)::int n from auth.users where id not in ($1,$2)', [S, gewoon]))[0].n === 0, 'ingetrokken: het demo-account is gewist');
+  NU = new Date(); }
 
 console.log(`\ndemocodetest: ${goed} goed, ${fouten} fout`);
 process.exit(fouten ? 1 : 0);
