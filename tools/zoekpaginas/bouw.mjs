@@ -29,7 +29,9 @@ const BODY = stukUit(/<body[^>]*>/, 'body');
 const KOP = stukUit(/<header[\s\S]*?<\/header>/, 'header');
 const VOET = stukUit(/<footer[\s\S]*?<\/footer>/, 'footer');
 const STIJL = (UITLEG.match(/<link rel="stylesheet"[^>]*>/g) || []).map(l => l.replace(/href="(?!\.\.\/|https?:)([^"]+)"/, 'href="../uitleg/$1"')).join('\n');
-const SCRIPTS = (UITLEG.slice(UITLEG.indexOf('</footer>')).match(/<script src="[^"]+"[^>]*><\/script>/g) || []).join('\n');
+const SCRIPTS = (UITLEG.slice(UITLEG.indexOf('</footer>')).match(/<script src="[^"]+"[^>]*><\/script>/g) || [])
+  // nieuwjaarsactie (1-1): actie.js staat in de kop van de uitlegpagina; ook op de zoekpagina's laden, anders blijft "7 dagen gratis" staan
+  .concat(UITLEG.match(/<script src="[^"]*actie\.js[^"]*"[^>]*><\/script>/g) || []).filter((x, i, l) => l.indexOf(x) === i).join('\n');
 // knoppen: wit "Probeer een paar vragen" + oranje "Probeer 7 dagen gratis" (Sander 15-12-2026); Typen houdt de eigen knoppen
 const KNOPPEN = (p, onder) => p.knoppen
   ? p.knoppen(p, onder).replace(/class="knop oranje"/g, 'class="on-knop on-knop-actie vp-groot"').replace(/class="knop (?:rand|demo)"/g, 'class="on-knop on-knop-rand vp-groot"')
