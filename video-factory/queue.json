@@ -2,23 +2,23 @@
  "uitleg": "Status per film: todo -> rendered -> qa_ok -> keuring (16) -> approved (Sander). Alleen approved gaat live.",
  "films": {
   "t4-d-of-t": {
-   "status": "keuring",
-   "notitie": "",
+   "status": "approved",
+   "notitie": "live 1-1 herstel 31 (groen 16, keuze Sander echte fouten)",
    "bijgewerkt": "2027-01-01T16:02"
   },
   "gs6-gouden-eeuw": {
-   "status": "keuring",
+   "status": "approved",
    "bijgewerkt": "2027-01-01T15:55",
-   "notitie": ""
+   "notitie": "live 1-1 herstel 31 (groen 16, keuze Sander echte fouten)"
   },
   "bs7-grondwet": {
-   "status": "keuring",
-   "notitie": "",
+   "status": "approved",
+   "notitie": "live 1-1 herstel 31 (groen 16, keuze Sander echte fouten)",
    "bijgewerkt": "2027-01-01T15:55"
   },
   "bs8-machten": {
-   "status": "keuring",
-   "notitie": "",
+   "status": "approved",
+   "notitie": "live 1-1 herstel 31 (groen 16, keuze Sander echte fouten)",
    "bijgewerkt": "2027-01-01T15:55"
   },
   "e4-school": {
