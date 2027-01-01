@@ -593,6 +593,11 @@ r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p:
 ok(r.ok, 'sync2 met vak-samenvatting');
 { const vk = (await q("select vak from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].vak; gelijk(['n', 'p', 'd', 'h', 'od'].map(k => vk[k]).concat(Object.keys(vk).length), [5, 42, [50, 40, 30, 100], 3, 12, 6], 'vak-samenvatting: alleen getallen, naam en rest vallen weg');
   gelijk(vk.x, { gs: 4, lt: 999 }, 'vak-eigen kolommen x: alleen korte sleutels met gehele getallen 0-999'); }
+{ const kw = await q("select app, n, p, extract(isodow from week)::int dow from public.kind_week where kind_id = $1", [kA.id]);
+  gelijk(kw.map(r => [r.app, r.n, r.p, r.dow]), [['rekenen', 5, 42, 1]], 'kind_week: stand van deze week (maandag) uit de vak-samenvatting'); }
+await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 6, p: 3 } });
+gelijk((await q("select n, p from public.kind_week where kind_id = $1", [kA.id])).map(r => [r.n, r.p]), [[6, 3]], 'kind_week: een tweede sync in dezelfde week werkt de rij bij');
+await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 5, p: 42, d: [50, 40, 30, 100], h: 3, od: 12 } });   // terug naar de stand van hierboven
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: tok, vak: { n: 15, p: 10 } });
 gelijk((await q("select vak->>'n' n from public.voortgang where kind_id = $1 and app = 'rekenen'", [kA.id]))[0].n, '5', 'onmogelijk niveau: oude samenvatting blijft');
 r = await app('rekenen', { actie: 'dossier', id: kA.id, code: tok });
@@ -628,6 +633,7 @@ gelijk((await app('taal', { actie: 'dossier', id: kA.id, code: 'gz_fout' })).htt
   const ra = r.ok && r.kinderen.find(k => k.id === kA.id).apps.find(a => a.app === 'rekenen');
   ok(ra && ra.fouten.n > 2000 && ra.opgaven30 > 15000 && !JSON.stringify(r).includes('Pinguin123'), 'resultaten met 20.000 events: klopt en zonder antwoorden');
   console.log('  (resultaten met 20.000 events: ' + Math.round(ms) + ' ms)');
+  { const w = ra.weken.filter(x => x.opg); ok(w.length >= 4 && w.reduce((t, x) => t + x.opg, 0) > 15000 && w.every(x => /^\d{4}-\d{2}-\d{2}$/.test(x.w) && x.goed <= x.opg), 'resultaten: opgaven en goed per week uit leer_events'); }
   await q("delete from public.leer_events where eid like 'bulk%'"); }
 gelijk((await app('rekenen', { actie: 'dossier', id: kB.id, code: tok })).http, 401, 'dossier van ander kind: 401');
 r = await app('rekenen', { actie: 'sync2', id: kA.id, code: 'gz_fout', staat: staat1 }); gelijk(r.http, 401, 'verkeerd token: 401');
