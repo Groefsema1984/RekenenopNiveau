@@ -104,6 +104,36 @@ export function periodeCijfers(events, staat, nu, app, dagen) {
   return { opgaven: items.length, pGoed: items.length >= 20 ? Math.round(100 * goed / items.length) : null, minuten: Math.round(sec / 60), dagen: oefendagen.length, oefendagen, secPerDag, gehaald, niveau: staat && staat.niv || null };
 }
 
+// Resultaten voor het ouderplatform (Sander 1-1-2027): per vak wat er in de laatste 30 dagen misging en of het beter gaat.
+// Alleen wat de apps al sturen (t:'fout' en t:'item'/'oefen'); niets nieuws bewaard. Teksten kort en zonder opmaak.
+const kortTekst = (x, n) => String(x == null ? '' : x).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+function telTop(lijst, n) {
+  const m = new Map(); for (const x of lijst) if (x) m.set(x, (m.get(x) || 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n);
+}
+export function resultaatCijfers(events, nu, app) {
+  const k30 = new Set(dagenTerug(nu, 30)), k15 = new Set(dagenTerug(nu, 15));
+  events = events.filter(e => k30.has(sleutelVan(e.tijd || e._tijd)));
+  const fout = events.filter(e => e.t === 'fout');
+  const fouten = {
+    n: fout.length,
+    type: telTop(fout.map(e => kortTekst(e.type, 50)), 6),
+    domein: telTop(fout.map(e => /^[A-Z]$/.test(e.domein || '') ? e.domein : ''), 8),
+    // denkfouten met een naam; 'Overige denkfout' zegt een ouder niets
+    denk: telTop(fout.map(e => { const m = kortTekst(e.misc || String(e.fouttype || '').replace(/^Misconceptie:\s*/, ''), 60); return m && m !== 'Overige denkfout' ? m : ''; }), 4),
+    zeker: fout.filter(e => e.zeker === true).length,
+    twijfel: fout.filter(e => e.zeker === false).length,
+    rm: app === 'rekenen' ? fout.filter(e => e.rekenmachine === true).length : null,
+  };
+  // beter of slechter: % goed in de eerste 15 dagen tegenover de laatste 15, pas met genoeg vragen in beide helften
+  const items = events.filter(e => (e.t === 'item' || e.t === 'oefen' || (app === 'topo' && e.t === 'antw')) && !e.skip && e.goed !== null && e.goed !== undefined);
+  const recent = items.filter(e => k15.has(sleutelVan(e.tijd || e._tijd))), eerder = items.filter(e => !k15.has(sleutelVan(e.tijd || e._tijd)));
+  const pct = l => Math.round(100 * l.filter(e => e.goed === true).length / l.length);
+  const groei = recent.length >= 20 && eerder.length >= 20 ? { van: pct(eerder), naar: pct(recent) } : null;
+  const gehaald = events.filter(e => e.t === 'toets' && e.geslaagd && e.soort !== 'Instaptoets').map(e => Number(e.naar || e.niveau)).filter(x => x >= 1 && x <= 12);
+  return { fouten, groei, gehaald, opgaven30: items.length, pGoed30: items.length >= 20 ? pct(items) : null };
+}
+
 function tipVoor(totaalMin, pGoed) {
   if (!totaalMin) return 'Kies samen een vast moment om te oefenen, bijvoorbeeld een kwartier na het eten. Een vaste gewoonte werkt het best.';
   if (totaalMin < 45) return 'Drie keer per week een kwartier werkt beter dan één keer lang. Een korte, vaste oefenbeurt houdt het onthouden op gang.';

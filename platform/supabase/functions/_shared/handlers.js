@@ -16,7 +16,7 @@ import {
   CADEAU, cadeaucodeUit, normaliseerCadeaucode, isCadeaucode,
   PABO, pabocodeUit, normaliseerPabocode, isPabocode,
 } from './regels.js';
-import { weekCijfers, periodeCijfers } from './weekmail.js';
+import { weekCijfers, periodeCijfers, resultaatCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
 import { statsSql, meldSql, vraagSql, sjabloonLijst } from './kwaliteit.js';
 import { instapWacht, instapToegestaan, laatsteInstap } from './regels.js';
@@ -175,6 +175,7 @@ export function ouderHandler(deps) {
       case 'kind_verwijderen': return kindVerwijderen(deps, wie, d);
       case 'export':     return exporteer(deps, wie);
       case 'weekoverzicht': return weekoverzicht(deps, wie);
+      case 'resultaten': return resultaten(deps, wie);
       case 'maand_terugblik': return maandTerugblik(deps, wie);
       case 'nieuwe_codes':  return nieuweCodes(deps, wie);
       case 'beheer_codes':  return beheerCodes(deps, wie, d);
@@ -445,6 +446,40 @@ async function weekoverzicht(deps, wie) {
       cijfers: weekCijfers(ev.filter(e => e.app === app).map(e => Object.assign({ _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data)), staten[app], deps.nu(), app) })) });
   }
   return { kinderen, van: +sinds, tot: +deps.nu() };
+}
+
+// Resultaten en ouderplan in het portaal (Sander 1-1-2027): per kind en vak het niveau (nu en bij de instaptoets), de stand per
+// domein uit het dossier van de app, Slimme Start, en een foutenanalyse over 30 dagen. Alleen gegevens die er al zijn.
+async function resultaten(deps, wie) {
+  const q = deps.db.q, nu = deps.nu(), sinds = new Date(+nu - 31 * 864e5), week = new Date(+nu - 7 * 864e5);
+  const kinderen = [];
+  for (const k of await q('select id, bijnaam, groep from public.kinderen where ouder_id = $1 order by aangemaakt', [wie.id])) {
+    const rijen = await q('select app, staat, vak from public.voortgang where kind_id = $1', [k.id]);
+    const ev = (await q("select app, data, tijd from public.leer_events where kind_id = $1 and tijd > $2 and data->>'t' <> 'slim' order by tijd", [k.id, sinds]))
+      .map(e => Object.assign({ app: e.app, _tijd: e.tijd }, typeof e.data === 'string' ? JSON.parse(e.data) : e.data));
+    // eerste instaptoets per vak (ook ouder dan 30 dagen): daar begon het kind
+    const instap = Object.fromEntries((await q("select distinct on (app) app, data->>'niveau' as niveau from public.leer_events where kind_id = $1 and data->>'t' = 'toets' and data->>'soort' = 'Instaptoets' order by app, tijd", [k.id]))
+      .map(r => [r.app, Number(r.niveau) >= 1 && Number(r.niveau) <= 12 ? Number(r.niveau) : null]));
+    // Slimme Start: elk slim-event is één blok (herhalen of nieuw) in één vak, op de dag afgerond; een dag met een nieuw-blok telt als één Slimme Start
+    const slim = await q("select data->>'vak' as vak, data->>'deel' as deel, tijd from public.leer_events where kind_id = $1 and data->>'t' = 'slim'", [k.id]);
+    const slimVak = {}, startDagen = new Set(), startWeek = new Set();
+    for (const s of slim) {
+      const v = slimVak[s.vak] = slimVak[s.vak] || { totaal: 0, week: 0 }; v.totaal++; if (new Date(s.tijd) > week) v.week++;
+      if (s.deel === 'nieuw') { const d = new Date(s.tijd).toISOString().slice(0, 10); startDagen.add(d); if (new Date(s.tijd) > week) startWeek.add(d); }
+    }
+    const staten = Object.fromEntries(rijen.map(r => [r.app, r.staat])), vakken = Object.fromEntries(rijen.map(r => [r.app, r.vak]));
+    const apps = [...new Set(Object.keys(staten).concat(ev.map(e => e.app)))].sort();
+    kinderen.push({ id: k.id, bijnaam: k.bijnaam, groep: k.groep, slim: { totaal: startDagen.size, week: startWeek.size },
+      apps: apps.map(app => {
+        const eigen = ev.filter(e => e.app === app), st = staten[app];
+        const v = vakken[app] && typeof vakken[app] === 'object' ? vakken[app] : null;
+        return { app, week: weekCijfers(eigen, st, nu, app), ...resultaatCijfers(eigen, nu, app), instapWacht: instapWacht(st, +nu), instapVrij: instapToegestaan(st),
+          niveau: st && Number(st.niv) >= 1 && Number(st.niv) <= 12 ? Number(st.niv) : null, start: instap[app] ?? null,
+          dossier: v ? { p: v.p ?? null, d: Array.isArray(v.d) ? v.d : null, h: v.h ?? null } : null,
+          slim: slimVak[app] || { totaal: 0, week: 0 } };
+      }) });
+  }
+  return { kinderen, tot: +nu };
 }
 
 // Gratis maand met een maandcode (wens 27, 29-12): in de laatste MAAND_VERDER_DAGEN dagen mag de ouder al een abonnement kiezen.

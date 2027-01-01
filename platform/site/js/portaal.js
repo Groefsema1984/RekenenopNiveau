@@ -946,6 +946,9 @@ document.addEventListener('click', async e => {
   catch (er) { b.disabled = false; melding(er.message, true); }
 });
 async function laadWeek() {
+  // sinds 1-1-2027 staan de cijfers in Resultaten en ouderplan (js/resultaten.js)
+  if (typeof laadResultaten === 'function' && $('#resultaten')) return laadResultaten();
+  if (!$('#weekoverzicht')) return;
   try {
     const j = await functie('ouder', { actie: 'weekoverzicht' });
     const tot = j.tot ? new Date(j.tot) : new Date();

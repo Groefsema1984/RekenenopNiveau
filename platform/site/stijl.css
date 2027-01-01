@@ -237,3 +237,20 @@ details.ov .ovlijst{list-style:none;margin:8px 0;padding:0}details.ov .ovlijst l
 @media print{body.bewijsprint *{visibility:hidden}body.bewijsprint #herroepBewijs,body.bewijsprint #herroepBewijs *{visibility:visible}body.bewijsprint #herroepBewijs{position:absolute;left:0;top:0;width:100%;box-shadow:none}}
 @media print{body.cadeaubewijs *{visibility:hidden}body.cadeaubewijs #ckBewijs,body.cadeaubewijs #ckBewijs *{visibility:visible}body.cadeaubewijs #ckBewijs{position:absolute;left:0;top:0;width:100%}}
 .herroepbewijs summary{cursor:pointer;font-weight:700}
+/* Resultaten en ouderplan (account.html, js/resultaten.js) */
+.rs-kinderen{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.rs-kinderen button{border:2px solid var(--lijn);background:var(--kaart);border-radius:999px;padding:8px 16px;font:600 16px var(--kop);color:var(--ink);cursor:pointer}
+.rs-kinderen button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+#resultaten h3{margin:16px 0 6px;font-size:18px}#resultaten h4{margin:14px 0 6px;font-size:16px}#resultaten h5{margin:10px 0 4px;font-size:15px}
+.rs-cijfers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.rs-cijfers div{background:var(--bg);border-radius:10px;padding:10px 12px}.rs-cijfers b{display:block;font:700 22px var(--kop);color:var(--navy)}.rs-cijfers span{font-size:14px;color:var(--zacht)}
+.rs-plan{background:color-mix(in srgb,var(--taal) 9%,var(--kaart));border:1px solid color-mix(in srgb,var(--taal) 40%,var(--kaart));border-radius:12px;padding:4px 14px 8px;margin:12px 0}
+.rs-plan ol{margin:6px 0 0;padding-left:22px}.rs-plan li{margin:0 0 10px}
+.rs-op li,.rs-winst li{margin:0 0 6px}.rs-op li::marker{content:"▲  ";color:var(--groen)}.rs-winst li::marker{content:"●  ";color:var(--oranje)}
+.rs-vak{border:1px solid var(--lijn);border-radius:12px;margin:0 0 10px;background:var(--kaart)}
+.rs-vak summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+.rs-vak summary::-webkit-details-marker{display:none}.rs-vak summary b{font:700 17px var(--kop)}.rs-vak summary span{font-size:14px;color:var(--zacht);text-align:right}
+.rs-vak .in{padding:0 14px 14px}
+.rs-rij{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:15px;margin:0 0 6px}
+.rs-balk{display:block;width:100%;height:10px;margin:2px 0 8px}.rs-balk .bg{fill:var(--lijn)}.rs-balk .vol{fill:var(--groen)}.rs-balk.fout .vol{fill:var(--oranje)}
+.rs-tip{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0 0}
