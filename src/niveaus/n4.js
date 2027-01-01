@@ -98,7 +98,7 @@ L({id:'M4.cirkel',niv:8,dom:'M',sub:'oppervlak',naam:'Omtrek en oppervlakte van 
   uitleg:'Omtrek = π × diameter (= 2 × π × straal). Oppervlakte = π × straal × straal. Gebruik π ≈ 3,14 of de π-toets.',
   gen(r){ const [c,rs,eh]=r.pick([['Een trampoline',[15,18,20,25],'dm'],['Een ronde tafel',[5,6,7,8],'dm'],['Een pizza',[12,14,15,16],'cm'],['Een rond zwembadje',[10,12,15,20],'dm'],['Een cirkelvormig grasveld',[5,6,8,10,12],'m'],['Een bierviltje',[4,5,6],'cm']]); return {r:r.pick(rs),wat:r.pick(['omtrek','opp']),c,eh,geefD:r.ja()} }, // realistische maat per voorwerp
   vraag:v=>`${v.c} heeft een ${v.geefD?'diameter van '+(2*v.r):'straal van '+v.r} ${v.eh}. Bereken de ${v.wat==='omtrek'?'omtrek':'oppervlakte'}. Rond af op 1 decimaal.`,
-  fig:v=>FIG.cirkel(v.r,v.geefD?'d = '+(2*v.r):'r = '+v.r),
+  fig:v=>v.geefD?FIG.middellijn('d = '+(2*v.r)):FIG.cirkel(v.r,'r = '+v.r),
   antw:v=>rondaf(v.wat==='omtrek'?2*Math.PI*v.r:Math.PI*v.r*v.r,1), eenheid:v=>v.wat==='omtrek'?v.eh:v.eh+'²',
   stappen:v=>v.wat==='omtrek'?[st(`Diameter = ${2*v.r}`,2*v.r),st(`Omtrek = π × ${2*v.r} ≈ ${nl(rondaf(2*Math.PI*v.r,1))}`,rondaf(2*Math.PI*v.r,1))]:[st(`Straal = ${v.r}`,v.r),st(`Oppervlakte = π × ${v.r} × ${v.r} = π × ${v.r*v.r} ≈ ${nl(rondaf(Math.PI*v.r*v.r,1))}`,rondaf(Math.PI*v.r*v.r,1))],
   fouten:v=>v.wat==='omtrek'?[[rondaf(Math.PI*v.r,1),'Je gebruikte de straal. Omtrek = π × diameter.'],[rondaf(Math.PI*v.r*v.r,1),'Dat is de oppervlakte.'],[rondaf(4*Math.PI*v.r,1),'Je verdubbelde de diameter nog een keer.']]:[[rondaf(Math.PI*4*v.r*v.r,1),'Je gebruikte de diameter in plaats van de straal.'],[rondaf(2*Math.PI*v.r,1),'Dat is de omtrek.'],[rondaf(Math.PI*2*v.r,1),'Oppervlakte = π × straal × straal.']],

@@ -197,7 +197,7 @@ L({id:'X8.stroom',niv:8,dom:'M',sub:'eenheden',naam:'Contextopgave: stroom van e
 });
 L({id:'X8.grafiek',niv:8,dom:'B',sub:'grafieken',naam:'Contextopgave: staafgrafiek lezen',ctx:true,kort:true,
   uitleg:'Lees bij elke staaf af hoe hoog hij komt. Gebruik de lijnen van de grafiek.',
-  gen(r){ const m=['jan','feb','mrt','apr','mei','jun']; const w=m.map(()=>r.int(2,14)*10); let i,j; do{ i=r.int(0,5); j=r.int(0,5) }while(i===j||w[i]===w[j]); return {m,w,i,j} },
+  gen(r){ const m=['jan','feb','mrt','apr','mei','jun']; let w; do{ w=m.map(()=>r.int(2,14)*10) }while(new Set(w).size<2); let i,j; do{ i=r.int(0,5); j=r.int(0,5) }while(i===j||w[i]===w[j]); return {m,w,i,j} },
   vraag:v=>`${bron('📊 Bezoekers van de skatebaan per maand',FIG.staaf(v.m,v.w,{ymax:150,ys:10,yl:'bezoekers'}))}Hoeveel bezoekers is het verschil tussen ${MAAND_LANG[v.i]} en ${MAAND_LANG[v.j]}?`,
   antw:v=>Math.abs(v.w[v.i]-v.w[v.j]), eenheid:'bezoekers',
   stappen:v=>[st(`${MAAND_LANG[v.i]}: ${v.w[v.i]}`,v.w[v.i],'bezoekers'),st(`${MAAND_LANG[v.j]}: ${v.w[v.j]}`,v.w[v.j],'bezoekers'),st(`Verschil: ${Math.max(v.w[v.i],v.w[v.j])} − ${Math.min(v.w[v.i],v.w[v.j])} = ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))],
