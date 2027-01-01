@@ -40,6 +40,14 @@ const FIG = {
     o+=FIG.t((X(0)+X(B))/2,Y(H)+26,lab.B)+FIG.t(X(0)-10,(Y(0)+Y(H))/2+6,lab.H,{a:'end'})+FIG.t((X(0)+X(B-bw))/2,Y(0)-6,lab.top||'')+FIG.t(X(B)+10,(Y(bh)+Y(H))/2+6,lab.r||'',{a:'start'});
     return FIG.wrap(o,480,H*sc+60);
   },
+  // samengestelde vorm: rechthoek b×h met een driehoek (dak) van hoogte t erop (referentiesets 1-1)
+  huis(b,h,t,lb,lh,lt){
+    const sc=Math.min(300/b,200/(h+t)), w=b*sc, hh=h*sc, tt=t*sc, x=90, y=20+tt;
+    let o=`<path d="M${x} ${y} h${w} v${hh} h-${w} Z" class="vlak a"/><path d="M${x} ${y} L${x+w/2} ${y-tt} L${x+w} ${y} Z" class="vlak b"/>`;
+    o+=`<line x1="${x+w/2}" y1="${y-tt}" x2="${x+w/2}" y2="${y}" class="lijn" stroke-dasharray="6 5"/>`;
+    o+=FIG.t(x+w/2,y+hh+26,lb)+FIG.t(x-10,y+hh/2+6,lh,{a:'end'})+FIG.t(x+w/2+8,y-tt/2+6,lt,{a:'start'});
+    return FIG.wrap(o,x+w+60,y+hh+40);
+  },
   // rechthoekige driehoek met rechthoekszijden a (horizontaal) en b (verticaal)
   driehoek(a,b,la,lb,lc){
     const sc=Math.min(320/a,180/b), w=a*sc, h=b*sc, x=70, y=20;
