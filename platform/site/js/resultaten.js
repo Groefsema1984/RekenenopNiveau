@@ -236,7 +236,10 @@ function rsKind(el, k, knoppen) {
   const plan = apps.length ? rsPlan(k, apps) : [];
   const perKnop = ['week', 'maand', 'jaar'].map(p => `<button type="button" data-rsper="${p}" aria-pressed="${p === RS_PER}">${p[0].toUpperCase() + p.slice(1)}</button>`).join('');
   const vooruit = RS_PER === 'week' ? `${grafiek(perDag, dagNaam)}<p class="klein zacht m0">Minuten per dag, de laatste 7 dagen.</p>` : rsLijnen(apps, RS_PER === 'maand' ? 5 : 52);
-  const tegels = RS_TEGELS.filter(([id]) => APPNAAM[id]).map(([id, delen]) => rsTegel(id, delen, alle.find(a => a.app === id)));
+  // alleen vakken waarin het kind oefent krijgen een tegel; de rest op één regel (kwaliteitscontrole 31b, keuze Sander 2-1)
+  const vakken = RS_TEGELS.filter(([id]) => APPNAAM[id]), geoefend = id => { const a = alle.find(x => x.app === id); return a && rsGeoefend(a); };
+  const tegels = vakken.filter(([id]) => geoefend(id)).map(([id, delen]) => rsTegel(id, delen, alle.find(a => a.app === id)));
+  const nogNiet = vakken.filter(([id]) => !geoefend(id)).map(([id]) => rsNaam(id));
   const w = alle.find(a => a.app === 'woordjes'); if (w && APPNAAM.woordjes && rsGeoefend(w)) tegels.push(rsTegel('woordjes', [], w));
   const cijfers = `<h3>Deze week</h3>
     <div class="rs-cijfers"><div><b>${min}</b><span>minuten, op ${rsMeer(dagen, 'dag', 'dagen')}</span></div>
@@ -250,7 +253,7 @@ function rsKind(el, k, knoppen) {
     <div class="rs-slim"><h3><span aria-hidden="true">⚡</span> Slimme Start</h3>
       <p class="rs-tel"><span>${rsMeer(k.slim.totaal, 'keer', 'keer')} in totaal</span><span>${rsMeer(k.slim.week, 'keer', 'keer')} deze week</span><span>10 min herhalen + 10 min nieuw</span></p></div>
     <details class="rs-alle" id="rsAlle"${RS_OPEN ? ' open' : ''}><summary>Bekijk de cijfers: minuten, opgaven en vooruitgang</summary>${cijfers}</details>
-    <h3>Per vak</h3><div class="rs-tegels">${tegels.join('')}</div>
+    <h3>Per vak</h3>${tegels.length ? `<div class="rs-tegels">${tegels.join('')}</div>` : ''}${nogNiet.length ? `<p class="rs-nogniet klein zacht"><b>Nog niet geoefend:</b> ${esc(nogNiet.join(', '))}</p>` : ''}
     <p class="klein zacht">In de meeste vakken telt een vraag waarbij uw kind een hint gebruikte als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. We bewaren welke vraag uw kind maakte en of die goed was. Bij een fout bewaren we soms ook het korte antwoord, zoals een getal of één woord. Dat wissen we na 2 jaar. Gebruik dit overzicht om samen te oefenen, niet als rapport of straf.</p>`;
 }
 document.addEventListener('toggle', e => { if (e.target && e.target.id === 'rsAlle') RS_OPEN = e.target.open; }, true);
