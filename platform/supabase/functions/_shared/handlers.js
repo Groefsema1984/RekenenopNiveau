@@ -2151,7 +2151,7 @@ export function tellerHandler(deps) {
 // Meldknop zonder koppeling (Sander 14-12-2026): "Klopt deze vraag niet?" werkt voor elk kind en elke ouder, ook in de
 // demo en zonder account. Anoniem: geen account, geen IP-adres (alleen tijdelijk in de rem), geen tekstveld. De app stuurt
 // alleen de vraag zoals hij die toonde en een vaste reden. Deze meldingen zetten nooit vanzelf een vraag uit; ze komen in
-// het maandrapport (meldSql). Gekoppelde apps sturen hun melding zoals altijd mee met de gewone opslag.
+// het maandrapport (meldSql). Sinds 2-1-2027 melden ook gekoppelde apps alleen nog hier (expert-ict:4).
 export const MELDING = { REDENEN: ['antwoord', 'meer', 'taal', 'onduidelijk', 'werkt', 'teken', 'uitleg', 'anders'], PER_ADRES: 30, ALLE: 1000, DAGEN_BEWAREN: 400 };
 const kortTekst = (t, n) => { const s = String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); return s || null; };
 async function meldingAnoniem(deps, req, d) {
@@ -2167,9 +2167,16 @@ async function meldingAnoniem(deps, req, d) {
   // gekoppeld kind": daarmee waren losse woorden uit meerdere meldingen aan elkaar te koppelen (keuring R5-01).
   const vraag = kortTekst(d.vraag, 400), opties = kortTekst(d.opties, 400);
   const gegeven = reden === 'meer' && app !== 'rekenen' && typeof d.gegeven === 'string' ? meldGegeven(d.gegeven, vraag, opties, await meldLijst(app), app === 'engels') : null;
-  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven)
-    values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven]);
+  // Melding altijd anoniem (2-1-2027, expert-ict:4, privacy 19): ook gekoppelde apps melden hier. Om een vraag vanzelf uit
+  // te zetten zonder kindnummer: net = onleesbare netwerkcode van vandaag (dagsleutel, na hooguit 2 dagen gewist),
+  // eerste = dit netwerk meldt deze vraag vandaag voor het eerst. Zie ITEM.MELD_NETTEN en ITEM.MELD_UNIEK in kwaliteit.js.
+  const { dag, sleutel } = await dagSleutel(deps);
+  const net = (await hmac(sleutel, 'meldnet:' + dag + ':' + ip(req))).slice(0, 16);
+  await q(`update prive.meldingen set net = null where net is not null and tijd < current_date - 1`);
+  const eerste = !(await q(`select 1 from prive.meldingen where app = $1 and vc = $2 and net = $3 and tijd = current_date limit 1`, [app, vc, net])).length;
+  await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, net, eerste, juist)
+    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+    [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven, net, eerste, kortTekst(d.juist, 120)]);
   if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) {
     await q(`delete from prive.meldingen where tijd < current_date - $1::int`, [MELDING.DAGEN_BEWAREN]);
     await q(`update prive.meldingen set gegeven = null where gegeven is not null and tijd < current_date - 90`);
