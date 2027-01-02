@@ -3,7 +3,7 @@ sys.path.insert(0,'/tmp/vq'); exec(open('/tmp/vq/dump.py').read().split("if __na
 VFI='/tmp/vf/video-factory/inbox/'
 F5=[
 ('kf-bs7-vooroordeel','bs7-diversiteit','burgerschap',7,'Kijk: verschillen en vooroordelen',5,7,[
- 'Wat kun je volgens het filmpje leren van verschillen?|Nieuw eten proeven en nieuwe verhalen horen|Dat iedereen hetzelfde moet zijn|Dat je beter alleen kunt spelen|S5|Verschillen kunnen fijn zijn. Je proeft nieuw eten of hoort nieuwe verhalen.',
+ 'Wat kun je volgens het filmpje leren van verschillen?|Nieuw eten en nieuwe verhalen|Dat iedereen hetzelfde moet zijn|Dat je beter alleen kunt spelen|S5|Verschillen kunnen fijn zijn. Je proeft nieuw eten of hoort nieuwe verhalen.',
  'Wat is een vooroordeel?|Een mening over een groep die je niet kent|Een mening die je eerst goed hebt uitgezocht|Een regel uit de Grondwet|S7|Een vooroordeel is een mening over een groep, terwijl je de mensen niet kent. Vaak klopt die niet.']),
 ('kf-bs6-wet-en-straf','bs6-regels','burgerschap',6,'Kijk: wetten en straffen',5,7,[
  'Wie maakt de wetten samen met de regering?|De Tweede en de Eerste Kamer|De burgemeester en de politie|De koning helemaal alleen|S5|De regering maakt de wetten samen met de Tweede en de Eerste Kamer.',
@@ -15,7 +15,7 @@ F5=[
  'Wat doen sommige kinderen thuis?|Een andere taal spreken|Nooit slapen|Alleen soep eten|S5|Sommige kinderen spreken thuis een andere taal.',
  'Wat maakt de klas juist leuk?|Dat iedereen anders is|Dat iedereen hetzelfde is|Dat niemand praat|S6|Anders zijn is niet raar. Het maakt de klas juist leuk.']),
 ('kf-bs4-zo-help-je-mee','bs4-meedoen','burgerschap',4,'Kijk: zo help je mee',2,5,[
- 'Wat doe je als iemand iets niet snapt?|Je helpt hem|Je lacht om hem|Je loopt weg|S3|Zo help je mee: je helpt als iemand iets niet snapt.',
+ 'Wat doe je als iemand iets niet snapt?|Je helpt|Je lacht erom|Je loopt weg|S3|Zo help je mee: je helpt als iemand iets niet snapt.',
  'Wie staat er alleen op het plein?|Noor|Bram|Sam|S4|Staat Noor alleen op het plein? Vraag of ze meedoet.']),
 ]
 F=[]

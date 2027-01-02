@@ -91,8 +91,8 @@
   },
   {
    "layout": "quiz",
-   "stem": "Er moet een nieuwe weg komen tussen twee dorpen. Wie beslist dat vaak? Denk even na.",
-   "vraag": "Een nieuwe weg tussen twee dorpen. Wie beslist dat vaak?",
+   "stem": "Er moet een nieuwe weg komen door drie gemeenten. Wie beslist dat vaak? Denk even na.",
+   "vraag": "Een nieuwe weg door drie gemeenten. Wie beslist dat vaak?",
    "opties": [
     "De provincie",
     "De school in het dorp",

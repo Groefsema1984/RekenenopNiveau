@@ -63,7 +63,7 @@ les('bs7-provincie','burgerschap',7,'De provincie','Je leert wat een provincie d
  U('De voorzitter is de commissaris van de Koning. Die wordt benoemd door de regering.','De commissaris','Benoemd, niet gekozen.'),
  U('De Provinciale Staten kiezen ook de Eerste Kamer. Zo tellen ze mee voor het hele land.','Eerste Kamer','Gekozen door de Staten.'),
  V('Gemeente of provincie?',K('Gemeente','Een speeltuin in je wijk.','neutraal'),K('Provincie','Een natuurgebied in de regio.','neutraal')),
- Q('Er moet een nieuwe weg komen tussen twee dorpen. Wie beslist dat vaak? Denk even na.','Een nieuwe weg tussen twee dorpen. Wie beslist dat vaak?',['De provincie','De school in het dorp','De Europese Unie'],'De provincie','De provincie. Die zorgt vaak voor wegen tussen plaatsen.'),
+ Q('Er moet een nieuwe weg komen door drie gemeenten. Wie beslist dat vaak? Denk even na.','Een nieuwe weg door drie gemeenten. Wie beslist dat vaak?',['De provincie','De school in het dorp','De Europese Unie'],'De provincie','De provincie. Die zorgt vaak voor wegen tussen plaatsen.'),
  Z('',['Nederland heeft twaalf provincies','De inwoners kiezen de Provinciale Staten','De commissaris van de Koning is de voorzitter']),
 ])
 import sys; sys.path.insert(0,'/tmp/vf/video-factory')
