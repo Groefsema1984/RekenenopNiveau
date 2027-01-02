@@ -171,6 +171,11 @@ try {
   st.apparaten = ['k0', 'k1'].flatMap(k => [ap(k, 'Rekenen op Niveau'), ap(k, 'Taal op Niveau')]);
   await page.reload(); await page.waitForSelector('#kinderen .kaart');
   ok(await page.isHidden('#koppelNu'), 'alles gekoppeld: geen koppelkaart');
+  // één kind gekoppeld, het andere nog niet: de koppelkaart blijft en noemt het kind (kwaliteitscontrole 31b)
+  { const alle = st.apparaten; st.apparaten = alle.filter(a => a.kind_id === 'k0');
+    await page.reload(); await page.waitForSelector('#koppelNu:not(.verborgen) .koppelook');
+    ok((await page.textContent('#koppelNu .koppelook')).includes('Koppel ook het apparaat van Tim') && !(await page.textContent('#stapLijst')).includes('✓Apparaat'), 'tweede kind zonder apparaat: "Koppel ook het apparaat van Tim" en de stap is nog niet klaar');
+    st.apparaten = alle; }
   const voor = st.links; st.abonnement.extra = ['topo'];
   await page.reload(); await page.waitForSelector('#koppelNu:not(.verborgen) .koppelblok');
   ok(st.links > voor, 'Topo erbij: koppelkaart terug met nieuwe links');

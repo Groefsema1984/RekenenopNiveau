@@ -24,9 +24,11 @@ const sb = LIVE ? window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey,
 }) : null;
 
 function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+// zonder internet geeft de browser een Engelse melding ("Failed to fetch", "Load failed"): zeg het in het Nederlands
+const GEEN_NET = 'Geen verbinding met internet. Controleer de verbinding en probeer het opnieuw.';
 function melding(t, fout = false, ms = 5000) {
   const d = document.createElement('div'); d.className = 'melding' + (fout ? ' fout' : ''); d.setAttribute('role', fout ? 'alert' : 'status');
-  d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), ms);
+  d.textContent = /failed to fetch|load failed|networkerror/i.test(String(t)) ? GEEN_NET : t; document.body.appendChild(d); setTimeout(() => d.remove(), ms);
 }
 function toon(el, aan = true) { (typeof el === 'string' ? $(el) : el).classList.toggle('verborgen', !aan); }
 const datum = d => d ? new Date(d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : '–';
@@ -40,11 +42,12 @@ async function lokaalUitloggen(overal = false) {
 }
 async function uitloggen() { await lokaalUitloggen(true); location.reload(); }
 
+async function haal(url, opties) { try { return await fetch(url, opties); } catch (e) { throw new Error(GEEN_NET); } }
 // serverfunctie aanroepen met het inlogtoken van de ouder
 async function functie(naam, body) {
   const { data } = await sb.auth.getSession();
   if (!data.session) throw new Error('Log opnieuw in.');
-  const r = await fetch(C.supabaseUrl + '/functions/v1/' + naam, {
+  const r = await haal(C.supabaseUrl + '/functions/v1/' + naam, {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + data.session.access_token, apikey: C.supabaseAnonKey, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -58,7 +61,7 @@ async function functie(naam, body) {
 
 // serverfunctie zonder inloggen (account maken, herstel met de reservecode)
 async function functieOpen(naam, body) {
-  const r = await fetch(C.supabaseUrl + '/functions/v1/' + naam, {
+  const r = await haal(C.supabaseUrl + '/functions/v1/' + naam, {
     method: 'POST', headers: { apikey: C.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   });
   const j = await r.json().catch(() => ({ ok: false, fout: 'Geen geldig antwoord van de server (' + r.status + ')' }));
