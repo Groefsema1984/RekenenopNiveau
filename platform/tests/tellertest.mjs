@@ -41,7 +41,9 @@ const ouder = async (token, body) => {
     let u = await uitVoor('vq:net1');
     ok(u.r.n === 3 && u.r.netten === 1 && u.r.uniek === 1 && !u.uit, 'melding: drie keer van één netwerk op één dag telt één keer en zet de vraag niet uit');
     await telVan(m1, '10.2.2.2'); u = await uitVoor('vq:net1');
-    ok(u.r.netten === 2 && u.uit, 'melding: twee netwerken op één dag zetten de vraag vanzelf uit');
+    ok(u.r.netten === 2 && u.uit && u.r.uit_reden === 'netten' && /^\d{4}-\d\d-\d\d$/.test(u.r.uit_sinds), 'melding: twee netwerken op één dag zetten de vraag vanzelf uit, met datum (' + u.r.uit_sinds + ')');
+    await q("update prive.meldingen set tijd = current_date - 2, net = null where vc = 'vq:net1'"); u = await uitVoor('vq:net1');
+    ok(u.uit && u.r.netten === 0, 'melding: een vanzelf uitgezette vraag blijft uit, ook als de netwerkcodes weg zijn');
     ok(sjabloonLijst([], await q(meldSql("'taal'")), []).blok.includes('vq:net1'), 'melding: de uitgezette vraag staat in de lijst voor de apps');
     const m2 = Object.assign({}, m1, { vc: 'vq:net2' });
     await telVan(m2, '10.3.3.3');
@@ -49,12 +51,16 @@ const ouder = async (token, body) => {
     await telVan(m2, '10.3.3.3'); await q("update prive.meldingen set tijd = current_date - 1 where vc = 'vq:net2' and tijd = current_date");
     u = await uitVoor('vq:net2'); ok(u.r.uniek === 2 && !u.uit, 'melding: twee dagen van één netwerk zet de vraag nog niet uit');
     await telVan(m2, '10.3.3.3'); u = await uitVoor('vq:net2');
-    ok(u.r.uniek === 3 && u.r.netten === 1 && u.uit, `melding: ${ITEM.MELD_UNIEK} meldingen in 7 dagen (één per netwerk per dag) zetten de vraag uit`);
+    ok(u.r.uniek === 3 && u.r.netten === 1 && u.uit && u.r.uit_reden === 'uniek', `melding: ${ITEM.MELD_UNIEK} meldingen in 7 dagen (één per netwerk per dag) zetten de vraag uit`);
     const oud = (await q("select count(*)::int n from prive.meldingen where net is not null and tijd < current_date - 1"))[0].n;
     ok(oud === 0, 'melding: netwerkcodes ouder dan 2 dagen zijn weg');
     ok((await q("select juist from prive.meldingen where vc = 'vq:net1' limit 1"))[0].juist === 'de hond', 'melding: het goede antwoord uit de app gaat mee voor de maandcontrole');
     ok((await q("select count(*)::int n from public.leer_events where data->>'t' = 'melding'"))[0].n === 0, 'melding: niets in leer_events');
-    await q("delete from prive.meldingen where app = 'taal'"); }
+    const { maakRapport } = await import('../kwaliteit/maandrapport.mjs');
+    const rap = maakRapport({ taal: { stats: [], meldingen: await q(meldSql("'taal'")), vragen: [], keuzes: [] } }, '2027-01').tekst;
+    ok(/vanzelf uit sinds \d{4}-\d\d-\d\d\*\* \(2 netwerken op één dag\)/.test(rap) && /3 dagen gemeld/.test(rap), 'maandrapport: per vraag "vanzelf uit sinds <datum>" met de reden');
+    ok((await q("select count(*)::int n from prive.meld_uit where app = 'taal'"))[0].n === 2, 'melding: uitzetten vastgelegd in meld_uit (alleen vraagcode, datum, reden)');
+    await q("delete from prive.meldingen where app = 'taal'"); await q("delete from prive.meld_uit where app = 'taal'"); }
   ok((await tel({ actie: 'melding', app: 'verkeer', vc: 'vk:2V1-b-A1(30)', reden: 'werkt' })).ok && (await q("select vc from prive.meldingen where app = 'verkeer'"))[0].vc === 'vk:2v1-b-a1_30_', 'melding: vraagcode van Verkeer (hoofdletters, haakjes) netjes opgeslagen');
   // getypt antwoord bij "meer goede antwoorden" (Sander 25-12-2026; keuring 16 + privacy 19, ronde 3): witte lijst per vak,
   // nooit een naam of contactgegeven. De invoerset (tools/meldwoorden/invoer-r5.tsv; de lijst komt alleen uit de antwoorden van het vak): elk "weg" blijft in elk vak weg.

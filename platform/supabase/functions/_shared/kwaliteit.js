@@ -41,11 +41,13 @@ export const statsSql = p => `
 // Meldingen komen uit twee bronnen: van gekoppelde apps (leer_events, per kind) en anoniem via de meldknop zonder
 // koppeling (prive.meldingen, sinds 14-12-2026, zonder kind). Sinds 2-1-2027 melden alle apps anoniem (expert-ict:4).
 // Een vraag gaat vanzelf uit bij 2 gekoppelde kinderen (oude meldingen), bij 2 netwerken op één dag (netten) of bij
-// 3 meldingen in 7 dagen waarbij elk netwerk één keer per dag telt (uniek). Netwerkcodes zijn na 2 dagen weg.
+// 3 meldingen in 7 dagen waarbij elk netwerk één keer per dag telt (uniek). Netwerkcodes zijn na 2 dagen weg; de server
+// legt het uitzetten vast in prive.meld_uit (uit_sinds), zodat de vraag uit blijft tot de dagcheck of maandcontrole.
 // Een losse melding met een getypt antwoord telt als anoniem, ook van een gekoppeld kind: er gaat geen vlag mee die
 // meldingen aan elkaar koppelt (keuring R5-01).
-export const meldUit = m => +m.kinderen >= ITEM.MELD_KINDEREN || +m.netten >= ITEM.MELD_NETTEN || +m.uniek >= ITEM.MELD_UNIEK;
+export const meldUit = m => +m.kinderen >= ITEM.MELD_KINDEREN || !!m.uit_sinds;
 export const meldSql = p => `
+  select mm.*, u.sinds::text as uit_sinds, u.reden as uit_reden from (
   select vc, max(sj) as sj, max(ld) as ld, max(niv) as niv, max(vraag) as vraag, max(opties) as opties, max(juist) as juist,
     count(distinct kind_id)::int as kinderen, count(*)::int as n,
     count(*) filter (where kind_id is null)::int as anoniem,
@@ -68,7 +70,8 @@ export const meldSql = p => `
     from prive.meldingen
     where app = ${p} and tijd > now() - interval '${ITEM.DAGEN} days'
   ) m
-  group by 1`;
+  group by 1
+  ) mm left join prive.meld_uit u on u.app = ${p} and u.vc = mm.vc`;
 
 // Per losse vraag (vc = vraagcode 'vq:…', sinds 11-12-2026): zelfde cijfers als per sjabloon, plus de vraagtekst (vt).
 // Zo valt één verwarrende vraag niet meer weg in het gemiddelde van zijn leerdoel.

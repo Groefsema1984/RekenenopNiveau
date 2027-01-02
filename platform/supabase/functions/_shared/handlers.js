@@ -18,7 +18,7 @@ import {
 } from './regels.js';
 import { weekCijfers, periodeCijfers, resultaatCijfers } from './weekmail.js';
 import { controleerFoto, schoonAntwoord } from './lezen.js';
-import { statsSql, meldSql, vraagSql, sjabloonLijst } from './kwaliteit.js';
+import { statsSql, meldSql, vraagSql, sjabloonLijst, ITEM } from './kwaliteit.js';
 import { instapWacht, instapToegestaan, laatsteInstap } from './regels.js';
 import { meldLijst } from './meldlijst.js';
 
@@ -2177,6 +2177,12 @@ async function meldingAnoniem(deps, req, d) {
   await q(`insert into prive.meldingen (app, vc, sj, ld, niv, reden, vraag, opties, gegeven, net, eerste, juist)
     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
     [app, vc, kortTekst(d.sj, 120), kortTekst(d.ld, 60), kortTekst(d.niv, 10), reden, vraag, opties, gegeven, net, eerste, kortTekst(d.juist, 120)]);
+  // drempel gehaald? Dan vastleggen (prive.meld_uit): uit tot de dagcheck of de maandcontrole hem vrijgeeft (keuring 16).
+  const t = (await q(`select count(distinct net) filter (where tijd = current_date)::int as netten,
+      count(*) filter (where eerste and tijd >= current_date - 6)::int as uniek
+    from prive.meldingen where app = $1 and vc = $2`, [app, vc]))[0];
+  const uitReden = t.netten >= ITEM.MELD_NETTEN ? 'netten' : t.uniek >= ITEM.MELD_UNIEK ? 'uniek' : null;
+  if (uitReden) await q(`insert into prive.meld_uit (app, vc, reden) values ($1, $2, $3) on conflict (app, vc) do nothing`, [app, vc, uitReden]);
   if (deps.rnd ? deps.rnd() < 0.01 : Math.random() < 0.01) {
     await q(`delete from prive.meldingen where tijd < current_date - $1::int`, [MELDING.DAGEN_BEWAREN]);
     await q(`update prive.meldingen set gegeven = null where gegeven is not null and tijd < current_date - 90`);

@@ -10,6 +10,18 @@ alter table prive.meldingen add column if not exists net text check (net ~ '^[0-
 alter table prive.meldingen add column if not exists eerste boolean not null default true;
 alter table prive.meldingen add column if not exists juist text check (length(juist) <= 120);
 
+-- Vanzelf uitgezet door meldingen (keuring 16, 2-1-2027): de server legt vast wanneer een vraag de drempel haalt, zodat hij
+-- uit blijft tot iemand kijkt (ook als de netwerkcodes al weg zijn) en de dagcheck ziet sinds wanneer. Alleen vraagcodes.
+create table if not exists prive.meld_uit (
+  app    text not null check (app ~ '^[a-z-]{3,20}$'),
+  vc     text not null check (vc ~ '^[a-z]{2}:[0-9a-z._:-]{1,40}$'),
+  sinds  date not null default current_date,
+  reden  text not null check (reden in ('netten', 'uniek')),
+  primary key (app, vc)
+);
+alter table prive.meld_uit enable row level security;
+revoke all on prive.meld_uit from anon, authenticated;
+
 create or replace function prive.opruimen() returns void
 language sql security definer set search_path = '' as $$
   delete from prive.koppelcodes where verloopt < now() - interval '1 day';
