@@ -34,8 +34,12 @@ gelijk([c.opgaven, c.goed, c.pGoed, c.dagen, c.fouten, c.niveau, c.gehaald, c.om
 { const { naarNiveaus } = await import('../supabase/functions/_shared/weekmail.js');
   gelijk(naarNiveaus([{ t: 'toets', soort: 'Taaltoets', niveau: 1, geslaagd: true }, { t: 'toets', soort: 'Oefentoets', examen: 'x', niveau: 3, geslaagd: true },
     { t: 'toets', soort: 'Voormeting', niveau: 2, geslaagd: true }, { t: 'toets', soort: 'Instaptoets', niveau: 4, geslaagd: true },
-    { t: 'toets', soort: 'Niveautoets', naar: 5, geslaagd: true }, { t: 'toets', soort: 'Rekentoets', niveau: 12, geslaagd: true }, { t: 'toets', soort: 'Taaltoets', niveau: 2, geslaagd: false }]),
-  [2, 5], 'naarNiveaus: gehaalde niveautoets 1 = door naar 2; oefentoets, meting, instaptoets, niveau 12 en gezakt tellen niet'); }
+    { t: 'toets', soort: 'Niveautoets', naar: 5, geslaagd: true }, { t: 'toets', soort: 'Rekentoets', niveau: 12, geslaagd: true }, { t: 'toets', soort: 'Taaltoets', niveau: 2, geslaagd: false },
+    { t: 'toets', soort: 'Luistertoets', niveau: 6, geslaagd: true }, { t: 'toets', soort: 'Niveautoets', niveau: 3, geslaagd: true }]),
+  [2, 5], 'naarNiveaus: gehaalde niveautoets 1 = door naar 2; oefen-, luister-, instaptoets, meting, niveau 12, gezakt en een herhaalde lagere toets tellen niet');
+  gelijk(naarNiveaus([{ t: 'toets', soort: 'Instaptoets', niveau: 6, geslaagd: true, tijd: 1 }, { t: 'toets', soort: 'Rekentoets', niveau: 3, geslaagd: true, tijd: 2 }, { t: 'toets', soort: 'Rekentoets', niveau: 6, geslaagd: true, tijd: 3 }]),
+    [7], 'naarNiveaus: een toets onder het instapniveau is herhaling');
+  gelijk(naarNiveaus([{ t: 'toets', soort: 'Niveautoets', niveau: 9, geslaagd: true }], 'digitaal'), [], 'naarNiveaus: Digitaal heeft 9 niveaus, na toets 9 geen niveau 10'); }
 gelijk(c.minuten, Math.round((30 + 60 + 1800) / 60), 'lange pauze telt hooguit 30 minuten');
 // 23-12-2026: t:'oefen' (herhaling, vraag na een hint, Topo, Begrijpend Lezen) telt mee, precies één keer per vraag
 { const mix = weekCijfers([
