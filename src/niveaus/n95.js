@@ -78,7 +78,7 @@ L({id:'X6.kaartschaal',niv:6,dom:'V',sub:'schaal',naam:'Contextopgave: afstand o
   gen(r){ const s=r.pick([250,500]),c=r.pick([3,4,5,6,7,8,9])+r.pick([0,0.2,0.4,0.6,0.8]); return {s,c} },
   vraag:v=>`${kaart95('🗺️ Fietskaart',[`Op de kaart is <b>1 cm</b> in het echt <b>${v.s} meter</b>.`,`De route is op de kaart <b>${nl(v.c)} cm</b> lang.`])}Hoeveel kilometer is de route in het echt?`,
   antw:v=>rondaf(v.c*v.s/1000,3), eenheid:'km', dec:3,
-  tabel:v=>({kop:['cm op de kaart','meter in het echt'],rijen:[[1,v.s],[nl(v.c),rondaf(v.c*v.s,1)]],leeg:[[1,1]]}),
+  tabel:v=>({kop:['cm op de kaart','meter in het echt','kilometer in het echt'],rijen:[[1,v.s,nl(rondaf(v.s/1000,3))],[nl(v.c),nl(rondaf(v.c*v.s,1)),rondaf(v.c*v.s/1000,3)]],leeg:[[1,2]]}),   /* de vraag is in km: het lege vakje ook (ronde 2-1) */
   stappen:v=>[st(`${nl(v.c)} × ${v.s} = ${nl(rondaf(v.c*v.s,1))} meter`,rondaf(v.c*v.s,1),'meter'),st(`${nl(rondaf(v.c*v.s,1))} meter = ${nl(rondaf(v.c*v.s/1000,3))} km`,rondaf(v.c*v.s/1000,3))],
   fouten:v=>[[rondaf(v.c*v.s,1),'Dat is in meters. De vraag is in kilometers.'],[rondaf(v.c*v.s/100,2),'1 km is 1000 meter, niet 100.'],[rondaf(v.c+v.s/1000,3),'Je telde op. Doe keer.']],
   anders:v=>`Bij 4 cm is het ${nl(4*v.s/1000)} km. Hoe ver is het bij ${nl(v.c)} cm?`

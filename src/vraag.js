@@ -61,7 +61,7 @@ function opvulUitleg(x,a,niv,stap,tellen,dec=2){
   const r=a&&x?Math.max(Math.abs(x),Math.abs(a))/Math.min(Math.abs(x),Math.abs(a)):Infinity;
   const dicht=x*a>0&&r<=1.5+1e-9&&Math.abs(x-a)<=Math.max(stap||0,0.2*Math.abs(a))+1e-9;   /* en binnen een factor 1,5 */
   if(niv<=3) return dicht?(tellen?'Bijna. Tel nog een keer goed.':'Bijna. Kijk nog een keer goed.'):'Dat klopt niet. Kijk nog een keer goed.';
-  return dicht?'Dit ligt dicht bij het antwoord, maar het klopt net niet. Reken de laatste stap nog eens na.':'Dat klopt niet. Reken het nog een keer rustig na.';
+  return dicht?'Dit ligt dicht bij het antwoord. Reken rustig na.':'Dat klopt niet. Reken het nog een keer rustig na.';
 }
 function afleidersInBalans(misc,pool,a,r){
   const doel=r.int(0,3), uit=[]; let onder=0, boven=0;
@@ -88,6 +88,7 @@ function maakItem(ldId,opt={}){
   it.vraag = ld.vraag?ld.vraag(v):'';
   if(['mc','nietbij','vergelijk','kies2'].includes(vorm)) it.vraag=keuzeOpdracht(it.vraag);   // bij keuzes niet "Schrijf" of "Vul in" (opdrachtscan 25-12)
   it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
+  if(!it.fig&&ld.fig&&vorm==='volgorde'&&/hieronder/.test(it.vraag)) it.fig=ld.fig(v);   /* vraagt de zin om het plaatje, dan blijft het staan (ronde 2-1) */   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
   // Groep 3 en 4: van concreet naar abstract. Trede 1: alleen het plaatje (zonder som), trede 2: plaatje en som, trede 3: alleen de som.
   if(ld.beeld){ it.beeldStap=opt.beeldStap||beeldStap(ld,it.bron); const b=it.beeldStap<3?ld.beeld(v):'';
     if(b){ it.fig=b+it.fig; if(it.beeldStap===1&&ld.beeldVraag) it.vraag=ld.beeldVraag(v) } else it.beeldStap=3 }
@@ -137,7 +138,7 @@ function maakItem(ldId,opt={}){
     const eindLekt=it.leeg<it.stappen.length-1&&typeof eind==='number'&&eind!==it.stappen[it.leeg][1]&&it.stappen.slice(it.leeg+1).some(t=>waardeIn(eind,t[0])||cijfersIn(eind,t[0]));
     it.verbergNa = lekt(it.leeg)||eindLekt; // stappen na de lege stap pas na het nakijken tonen
   }
-  if(vorm==='volgorde'){ it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
+  if(vorm==='volgorde'){ it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); const klaar=o=>it.volg.every((x,i)=>x===o[i]); if(klaar(it.stappen.map((s,i)=>i))||(ld.ookVolg||[]).some(klaar)) it.volg.reverse() }
   if(vorm==='sab'){ it.sab=ld.sab(v); if(typeof it.sab.juist==='number') it.antw=it.sab.juist } // sab kan eigen getallen hebben (enkelLenen): foutenlijst en toets tonen dan het goede antwoord
   if(vorm==='tabel'){ it.tab=ld.tabel(v); it.tab.leeg=it.tab.leeg.slice().sort((a,b)=>a[1]-b[1]||a[0]-b[0]) }
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
@@ -204,6 +205,7 @@ function staartMelding(w,it){
   if(woorden.length>2) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
   const u=eenhNorm(woorden[0]);
   if(EENH_SOORT[u]){
+    if(eig==='%') return 'De vraag vraagt om procenten. Typ alleen het getal.';   /* "100 euro" bij procenten (ronde 2-1) */
     if(woorden.length>1&&!STAART_OK.test(woorden[1])&&!new RegExp('\\b'+woorden[1].slice(0,4),'i').test(q)) return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
     const e2=eenhNorm(eig.toLowerCase());
     if(EENH_SOORT[e2]){ if(u===e2) return ''; return `Je typte <b>${esc(woorden[0])}</b>, maar de vraag vraagt om <b>${esc(e2==='euro'?'euro':e2==='sec'?'seconden':e2==='min'?'minuten':eig)}</b>. Reken om, of typ alleen het getal.` }
@@ -222,6 +224,8 @@ function staartMelding(w,it){
   if(typeof getalUitWoord==='function'&&getalUitWoord(w)!=null) return '';
   return 'Typ alleen het getal, met de eenheid als die erbij hoort.';
 }
+function vakWaarde(w){   /* een vakje in tabel of cijferen: "acht" telt als 8, "16 niet" telt niet als 16 (ronde 2-1) */
+  const n=typeof getalUitWoord==='function'?getalUitWoord(w):null; return n!=null?n:/\b(niet|geen|of)\b/i.test(String(w||''))?NaN:parseGetal(w) }
 function vormMelding(w,it){
   if(!it) return ''; if(['open','faded2','sab'].includes(it.vorm)){ const sm=staartMelding(w,it); if(sm) return sm }
   if(it.vorm!=='open') return ''; const q=String(it.vraag||'').replace(/<[^>]+>/g,' '); w=String(w||'').trim();
@@ -279,7 +283,7 @@ function itemHtml0(it){
       h=vraag+`<div class="tabelwrap">${vtabelHtml(it.tab.kop,it.tab.rijen.map((c,ci)=>c.map((x,ri)=>it.tab.leeg.some(l=>l[0]===ci&&l[1]===ri)?null:x)),true)}</div><p class="zacht klein">Vul de lege vakjes in.</p>`;
       break;
     case 'volgorde':
-      h=vraag+`<p class="zacht">Tik de stappen aan in de goede volgorde.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
+      h=vraag+`<p class="zacht">Tik de stappen aan in de goede volgorde.${LD[it.ld].volgTip?' '+LD[it.ld].volgTip:''}</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
       break;
     case 'koppel':
       h=`<div class="vraag">${it.kvraag}</div><p class="zacht">${koppelUitleg(koppelKoppen(it))}</p><div class="koppelgrid"><div><div class="kopkop">${koppelKoppen(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${koppelKoppen(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
@@ -384,7 +388,7 @@ function nakijk(){
   switch(it.vorm){
     case 'open': {
       const x=(v=>isNaN(v)&&getalUitWoord($('#antw').value)!=null&&!GETAL_IN_LETTERS.test(String(it.vraag||''))?getalUitWoord($('#antw').value):v)(invoerWaarde($('#antw').value,it)) /* vijf = 5 */; gegeven=$('#antw').value+(it.eenheden?' '+$('#eenh').value:'');
-      goed=zelfde(x,it.antw,tol);
+      goed=zelfde(x,it.antw,tol)||(typeof ld.ookGoed==='function'&&ld.ookGoed(it.v).some(y=>zelfde(x,y,1e-6)));   /* ook goed: met π = 3,14 of met de afgeronde tussenstap (ronde 2-1) */
       if(goed&&it.eenheden&&$('#eenh').value!==it.eenheid){ goed=false; fb=`Het getal klopt, maar de eenheid niet. Het moet <b>${esc(it.eenheid)}</b> zijn.`; mis='eenheid' }
       if(!goed&&!fb&&isNaN(x)) fb=onleesbaarTekst($('#antw').value,it)||'Vul een getal in. Je mag een komma of een punt gebruiken.';
       if(!goed&&!fb&&ld.fouten){ const m=ld.fouten(it.v).find(f=>zelfde(x,f[0],tol)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
@@ -409,12 +413,13 @@ function nakijk(){
       break; }
     case 'tabel': {
       const vakken=$$('.tvak'); let alle=true; const lijst=it.tab.leeg.map(([c,r])=>it.tab.rijen[c][r]);
-      vakken.forEach((x,i)=>{ const ok=zelfde(parseGetal(x.value),lijst[i],tol); x.classList.add(ok?'goed':'fout'); if(!ok) alle=false });
+      vakken.forEach((x,i)=>{ const ok=zelfde(vakWaarde(x.value),lijst[i],tol); x.classList.add(ok?'goed':'fout'); if(!ok) alle=false });
       goed=alle; gegeven=vakken.map(x=>x.value).join(' | ');
       if(!goed) fb='Niet alle vakjes kloppen. De goede waarden: '+lijst.map(x=>nl(x)).join(', ')+'.';
       break; }
     case 'volgorde': {
-      goed=Q.volg.every((x,i)=>x===i); gegeven=Q.volg.map(x=>x+1).join('-');
+      goed=Q.volg.every((x,i)=>x===i)||(ld.ookVolg||[]).some(o=>Q.volg.every((x,i)=>x===o[i]));   /* ook een andere goede volgorde (ronde 2-1) */
+      gegeven=Q.volg.map(x=>x+1).join('-');
       if(!goed) fb='De goede volgorde staat hieronder in de uitwerking.';
       break; }
     case 'koppel': {
@@ -440,7 +445,7 @@ function nakijk(){
       $$('.tegel').forEach(b=>{ const i=+b.dataset.i; if(i===k.juist) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') }); fb=k.reden;
       break; }
     case 'cijfer': { const k=it.cijfer, vak=$$('.cvak'); let eerste=-1;
-      vak.forEach(x=>{ const i=+x.dataset.i, ok=zelfde(parseGetal(x.value),k.velden[i].juist,1e-9); x.classList.add(ok?'goed':'fout'); if(!ok&&(eerste<0||i<eerste)) eerste=i });
+      vak.forEach(x=>{ const i=+x.dataset.i, ok=zelfde(vakWaarde(x.value),k.velden[i].juist,1e-9); x.classList.add(ok?'goed':'fout'); if(!ok&&(eerste<0||i<eerste)) eerste=i });
       goed=eerste<0; gegeven=vak.sort((a,b)=>a.dataset.i-b.dataset.i).map(x=>x.value).join(' '); juistX=k.juist;
       if(!goed){ fb=`<b>Hier ging het mis:</b> ${k.velden[eerste].uitleg}`; mis=k.velden[eerste].mis||'' }
       break; }

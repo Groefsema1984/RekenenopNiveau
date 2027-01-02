@@ -19,7 +19,9 @@ function rapportWeken(){ const nu=rMaandag(new Date()); return Array.from({lengt
 function rWaarde(l,wk,id){ const h=l.hist&&l.hist[wk]; if(!h) return null;
   if(id==='alg'){ const w=RAP_VAKKEN.map(([v])=>h[v]?grWaarde({n:h[v][0],p:h[v][1]}):null).filter(x=>x!=null); return w.length?w.reduce((a,b)=>a+b,0)/w.length:null }
   return h[id]?grWaarde({n:h[id][0],p:h[id][1]}):null }
-function rOefendagen(l,wk){ const h=l.hist&&l.hist[wk]; return h?Math.max(0,...Object.values(h).map(x=>x[2]||0)):0 }
+function rNieuweDagen(l,van,tot){   /* per vak nieuw min oud, daarvan het hoogste: dan telt Rekenen ook als Topo meer oude dagen heeft (ronde 2-1) */
+  const a=(l.hist&&l.hist[van])||{}, b=(l.hist&&l.hist[tot])||{};
+  return Math.max(0,...Object.keys(b).map(v=>((b[v]&&b[v][2])||0)-((a[v]&&a[v][2])||0))) }
 function rVakkenVan(ll){ return GR_VAKKEN.filter(([id])=>ll.some(l=>l.hist&&Object.keys(l.hist).some(w=>rWaarde(l,w,id)!=null))) }
 const rGemOp=(ll,wk,id)=>grGem(ll.map(l=>rWaarde(l,wk,id)).filter(x=>x!=null));
 const rOpNiv=(ll,wk,id)=>{ const m=ll.filter(l=>grVerwacht(l.klas)!=null&&rWaarde(l,wk,id)!=null); return m.length?Math.round(100*m.filter(l=>rWaarde(l,wk,id)>=grVerwacht(l.klas)).length/m.length):null };
@@ -96,7 +98,7 @@ function rWerkteHet(k,ll,wk){
   const w=DOC.data&&DOC.data.topmiscWeken; if(!w||w.week!==wk) return null;
   const gr=rGroepje(k,w.vorige); if(!gr||!gr.ids.length) return null;
   const nu=(w.deze||[]).find(t=>t.naam===gr.naam), nog=new Set(nu?(nu.wie||[]).map(x=>x.id):[]);
-  const vorig=rPlus(wk,-1), oefende=id=>{ const nr=rNummerVan(id), l=ll.find(x=>x.nummer===nr&&x.klas===k); return l?rOefendagen(l,wk)-rOefendagen(l,vorig)>0:null };
+  const vorig=rPlus(wk,-1), oefende=id=>{ const nr=rNummerVan(id), l=ll.find(x=>x.nummer===nr&&x.klas===k); return l?rNieuweDagen(l,vorig,wk)>0:null };
   const r=gr.ids.map(id=>({nr:rNummerVan(id),nog:nog.has(id),oef:oefende(id)})).filter(x=>x.nr!=null).sort((a,b)=>a.nr-b.nr);
   return {naam:gr.naam,alle:r,nog:r.filter(x=>x.nog),stil:r.filter(x=>!x.nog&&x.oef===false)} }
 function rWerkteHetHtml(k,ll,wk){
@@ -163,7 +165,7 @@ function weekrapportHtml(school){
   const d=DOC.dossier, wk=RAP.week, vorig=rPlus(wk,-1), weken=Array.from({length:8},(_,i)=>rPlus(wk,i-7));
   const klassen=(DOC.klas?[DOC.klas]:d.klassen).filter(k=>d.leerlingen.some(l=>l.klas===k));
   return klassen.map(k=>{ const ll=d.leerlingen.filter(l=>l.klas===k).sort((a,b)=>a.nummer-b.nummer), vk=rVakkenVan(ll), alleVk=DOSSIER_VAKKEN.filter(([id])=>ll.some(l=>l.hist&&l.hist[wk]&&l.hist[wk][id]));
-    const sterk=rSterk(ll,vorig,wk), verw=grVerwacht(k), niet=ll.filter(l=>rOefendagen(l,wk)-rOefendagen(l,vorig)<=0), onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,wk,id); return w!=null&&w<verw }).length>=2);
+    const sterk=rSterk(ll,vorig,wk), verw=grVerwacht(k), niet=ll.filter(l=>rNieuweDagen(l,vorig,wk)<=0), onder=ll.filter(l=>verw!=null&&RAP_VAKKEN.filter(([id])=>{ const w=rWaarde(l,wk,id); return w!=null&&w<verw }).length>=2);
     const cel=(l,id)=>{ const b=l.hist&&l.hist[wk]&&l.hist[wk][id]; if(!b) return '<td class="zacht">–</td>'; const a=rWaarde(l,vorig,id), w=rWaarde(l,wk,id), g=rGroeiPct(a,w);
       return `<td><b>${b[0]}</b> <span class="zacht">${b[0]<12?b[1]+'%':''}</span>${g&&g!=='±0'?` <span class="rgroei ${g[0]==='+'?'plus':'min'}">${g}</span>`:''}</td>` };
     return `<section class="rapportblad">${rKop('Weekrapport '+k,'Week '+rWeekNr(wk)+' · '+rPeriode(wk,wk),school)}
@@ -174,7 +176,7 @@ function weekrapportHtml(school){
       <div class="rtwee"><div class="kaart"><h3>Niet geoefend deze week</h3><p>${niet.length?'Leerlingnummers '+niet.map(l=>l.nummer).join(', '):'Iedereen heeft geoefend.'}</p></div>
       <div class="kaart"><h3>Onder groepsniveau in twee of meer vakken</h3><p>${onder.length?'Leerlingnummers '+onder.map(l=>l.nummer).join(', '):'Geen leerlingen.'}</p></div></div>
       <div class="kaart tabelwrap"><table class="rtabel"><thead><tr><th>Nr</th>${alleVk.map(([,n])=>`<th>${esc(n)}</th>`).join('')}<th>Oefendagen deze week</th></tr></thead><tbody>
-      ${ll.map(l=>`<tr><td><b>${l.nummer}</b>${sterk.includes(l)?' <span class="rplus" title="Sterke groei deze week">+</span>':''}</td>${alleVk.map(([id])=>cel(l,id)).join('')}<td>${Math.max(0,rOefendagen(l,wk)-rOefendagen(l,vorig))}</td></tr>`).join('')}</tbody></table>
+      ${ll.map(l=>`<tr><td><b>${l.nummer}</b>${sterk.includes(l)?' <span class="rplus" title="Sterke groei deze week">+</span>':''}</td>${alleVk.map(([id])=>cel(l,id)).join('')}<td>${rNieuweDagen(l,vorig,wk)}</td></tr>`).join('')}</tbody></table>
       <p class="klein zacht">Per vak: niveau, procent op weg naar het volgende niveau en (in kleur) hoeveel procent de leerling deze week is opgeschoten. Een + bij het nummer: sterke groei deze week.</p></div>
       ${rVoet()}</section>` }).join('') }
 
@@ -182,7 +184,7 @@ function vierwekenHtml(school){
   const d=DOC.dossier, eind=RAP.week, begin=rPlus(eind,-4), weken=Array.from({length:12},(_,i)=>rPlus(eind,i-11)), ll=d.leerlingen, vk=rVakkenVan(ll);
   const klassen=d.klassen.filter(k=>ll.some(l=>l.klas===k)).sort((a,b)=>grGroep(a)-grGroep(b)||a.localeCompare(b)), max=Math.max(6,...klassen.map(k=>(grVerwacht(k)||0)+2));
   const panelen=vk.map(([id,naam])=>`<div class="kaart grpaneel"><h3>${esc(naam)}</h3>${grPerGroepSvg(klassen.map(k=>{ const m=ll.filter(l=>l.klas===k); return {naam:k,gem:rGemOp(m,eind,id),n:m.filter(l=>rWaarde(l,eind,id)!=null).length,verw:grVerwacht(k),op:rOpNiv(m,eind,id)} }),max)}</div>`).join('');
-  const rij=k=>{ const m=ll.filter(l=>l.klas===k), od=grGem(m.map(l=>rOefendagen(l,eind)-rOefendagen(l,begin)));
+  const rij=k=>{ const m=ll.filter(l=>l.klas===k), od=grGem(m.map(l=>rNieuweDagen(l,begin,eind)));
     return `<tr><td><b>${esc(k)}</b></td><td>${m.length}</td>${vk.map(([id])=>{ const a=rGemOp(m,begin,id), b=rGemOp(m,eind,id); return `<td>${b!=null?'<b>'+rNl(b)+'</b>':'–'} ${a!=null&&b!=null?`<span class="rgroei ${b-a>0?'plus':'min'}">${rGroei(a,b)}</span>`:''}</td>` }).join('')}<td>${rOpNiv(m,eind,'alg')!=null?rOpNiv(m,eind,'alg')+'%':'–'}</td><td>${od!=null?nl(od,1):'–'}</td></tr>` };
   return `<section class="rapportblad">${rKop('Rapport per vier weken voor de schoolleiding','Week '+rWeekNr(rPlus(begin,1))+' t/m '+rWeekNr(eind)+' · '+rPeriode(rPlus(begin,1),eind),school)}
     ${rTegels(ll,begin,eind,vk,'in vier weken')}

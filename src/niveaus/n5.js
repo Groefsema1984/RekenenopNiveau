@@ -111,7 +111,7 @@ L({id:'M5.vergroten',niv:9,dom:'M',sub:'meetkunde',naam:'Vergroten: wat gebeurt 
   vraag:v=>`${v.c} van ${v.l} cm bij ${v.b} cm wordt ${v.k<1?'verkleind':'vergroot'} tot ${nl(v.l*v.k)} cm bij ${nl(v.b*v.k)} cm. Hoeveel keer zo groot wordt de oppervlakte?`,
   antw:v=>rondaf(v.k*v.k,4),
   stappen:v=>[st(`Lengtes: ${nl(v.k)} keer zo groot`,v.k),st(`Oppervlakte: ${nl(v.k)} × ${nl(v.k)} = ${nl(v.k*v.k)} keer zo groot`,rondaf(v.k*v.k,4)),st(`Controle: ${v.l*v.b} cm² → ${nl(v.l*v.k*v.b*v.k)} cm²`)],
-  fouten:v=>[[v.k,'De lengte en de breedte worden allebei '+nl(v.k)+' keer zo groot. De oppervlakte dus '+nl(v.k)+' × '+nl(v.k)+'.'],[2*v.k,'Je moet de factoren vermenigvuldigen, niet optellen.'],[rondaf(v.k**3,4),'Keer 3 is voor inhoud. Oppervlakte heeft twee richtingen.']],
+  fouten:v=>[[v.k,'De lengte en de breedte worden allebei '+nl(v.k)+' keer zo groot. De oppervlakte dus '+nl(v.k)+' × '+nl(v.k)+'.'],[2*v.k,'Je moet de factoren vermenigvuldigen, niet optellen.'],[rondaf(v.k**3,4),nl(v.k)+' × '+nl(v.k)+' × '+nl(v.k)+' hoort bij inhoud. Oppervlakte heeft twee richtingen: '+nl(v.k)+' × '+nl(v.k)+'.']],
   anders:v=>({tekst:`Teken het: bij een vergroting met factor ${nl(v.k)} passen er ${nl(v.k)} × ${nl(v.k)} kopieën van de oude figuur in de nieuwe.`,svg:v.k===2?FIG.strook(4,4,'2 × 2 = 4 kopieën'):''})
 });
 // ---------- Verbanden ----------

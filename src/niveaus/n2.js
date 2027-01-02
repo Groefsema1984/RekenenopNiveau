@@ -97,7 +97,7 @@ L({id:'M2.lvorm',niv:6,dom:'M',sub:'oppervlak',naam:'Oppervlakte van een samenge
   stappen:v=>[st(`Grote rechthoek: ${v.B} × ${v.H} = ${v.B*v.H} m²`,v.B*v.H),st(`Stuk dat ontbreekt: ${v.bw} × ${v.bh} = ${v.bw*v.bh} m²`,v.bw*v.bh),st(`Oppervlakte: ${v.B*v.H} − ${v.bw*v.bh} = ${v.B*v.H-v.bw*v.bh} m²`,v.B*v.H-v.bw*v.bh)],
   fouten:v=>[[v.B*v.H,'Je vergat het stuk dat ontbreekt eraf te halen.'],[v.B*v.H+v.bw*v.bh,'Het ontbrekende stuk moet eraf, niet erbij.'],[2*(v.B+v.H),'Dat is de omtrek van de grote rechthoek.']],
   anders:v=>`Je kunt hem ook splitsen: een strook van ${v.B} × ${v.H-v.bh} = ${v.B*(v.H-v.bh)} m² en een stuk van ${v.B-v.bw} × ${v.bh} = ${(v.B-v.bw)*v.bh} m². Samen ${v.B*v.H-v.bw*v.bh} m².`,
-  volgorde:true
+  volgorde:true, ookVolg:[[1,0,2]]   /* stap 1 en 2 mogen om (ronde 2-1) */
 });
 L({id:'M2.inhoud',niv:6,dom:'M',sub:'inhoud',naam:'Inhoud van een balk in liters',
   uitleg:'Inhoud van een balk = lengte × breedte × hoogte. In cm krijg je cm³. 1 liter = 1 dm³ = 1000 cm³.',
