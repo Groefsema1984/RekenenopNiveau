@@ -219,7 +219,9 @@ try {
     ok(t.includes('3 fouten in de laatste 30 dagen: te weinig voor een analyse'), 'resultaten: geen analyse bij te weinig fouten');
     ok(t.includes('Begonnen op') && t.includes('niveau 5, bij de instaptoets') && t.includes('3 deze week, 8 in totaal'), 'resultaten: per vak startniveau en Slimme Start');
     const tegels = await page.$$eval('#resultaten .rs-tegel', l => l.map(x => [x.className, x.querySelectorAll('.rs-ring').length, x.querySelectorAll('.rs-ring text').length]));
-    ok(tegels.length === 10 && tegels[0][0].includes('rs-t-rekenen') && tegels[0][1] === 4 && tegels[0][2] === 3 && tegels.filter(x => x[0].includes('rust')).length === 8, 'resultaten: tien vaktegels met ringen zoals in de app, niet-geoefende vakken rustig');
+    ok(tegels.length === 2 && tegels[0][0].includes('rs-t-rekenen') && tegels[0][1] === 4 && tegels[0][2] === 3 && !tegels.some(x => x[0].includes('rust')), 'resultaten: alleen geoefende vakken krijgen een tegel met ringen zoals in de app');
+    const nogNiet = await page.$eval('#resultaten .rs-nogniet', e => e.textContent).catch(() => '');
+    ok(nogNiet.startsWith('Nog niet geoefend:') && nogNiet.includes('Engels') && nogNiet.includes('Typen') && !nogNiet.includes('Rekenen'), 'resultaten: niet-geoefende vakken staan op één regel');
     ok(!t.includes('Economie'), 'resultaten: een vak dat niet op het startscherm staat, krijgt geen tegel');
     ok((await page.$$('#resultaten .weekgrafiek rect')).length >= 3 && (await page.$$('#resultaten svg.rs-balk')).length >= 3, 'resultaten: staafjes per dag en balkjes in de analyse');
     { const volg = await page.$eval('#resultaten', r => [...r.children].map(x => x.className || x.tagName).join(' '));
