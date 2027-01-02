@@ -28,10 +28,10 @@ L({id:'G05.klopthet',niv:5,dom:'G',sub:'bewerkingen',naam:'Klopt deze aanpak? Re
 
 // ---------- vergelijkingen niveau 7-8 ----------
 /* balans in evenwicht: links a zakjes met ? en b blokjes, rechts u blokjes (rijen van 6) */
-function balans89(a,b,u){ const blok=(x0,yb,n)=>{ let o=''; for(let i=0;i<n;i++){ const c=i%6,rij=Math.floor(i/6); o+=`<rect x="${x0+c*15}" y="${yb-13-rij*15}" width="13" height="13" rx="2" fill="var(--accent,#2b7)" stroke="var(--ink)" stroke-width="1"/>` } return o };
+function balans89(a,b,u){ const blok=(x0,yb,n,k=6)=>{ let o=''; for(let i=0;i<n;i++){ const c=i%k,rij=Math.floor(i/k); o+=`<rect x="${x0+c*15}" y="${yb-13-rij*15}" width="13" height="13" rx="2" fill="var(--accent,#2b7)" stroke="var(--ink)" stroke-width="1"/>` } return o };
   let o=`<polygon points="170,92 155,190 185,190" fill="var(--ink)"/><line x1="20" y1="92" x2="320" y2="92" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>`;
   for(let i=0;i<a;i++) o+=`<rect x="${22+i*36}" y="52" width="32" height="38" rx="8" fill="#f3e3c3" stroke="var(--ink)" stroke-width="2"/><text x="${38+i*36}" y="78" text-anchor="middle" font-size="20" font-weight="700">?</text>`;
-  o+=blok(26+a*36,90,b)+blok(220,90,u);
+  o+=blok(26+a*36,90,b,2)+blok(220,90,u);   /* links rijen van 2: de blokjes blijven links van het steunpunt (ronde 2-1) */
   return FIG.wrap(o,340,200,'style="max-width:320px"') }
 L({id:'B07.terugrekenen',niv:7,dom:'B',sub:'formules',naam:'Terugrekenen: ik denk aan een getal',verwar:['B4.formuleterug'],
   uitleg:'Reken achteruit en doe steeds het omgekeerde: plus wordt min, keer wordt gedeeld door. Begin bij de laatste stap.',

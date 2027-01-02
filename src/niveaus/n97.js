@@ -201,7 +201,7 @@ L({id:'X8.grafiek',niv:8,dom:'B',sub:'grafieken',naam:'Contextopgave: staafgrafi
   vraag:v=>`${bron('📊 Bezoekers van de skatebaan per maand',FIG.staaf(v.m,v.w,{ymax:150,ys:10,yl:'bezoekers'}))}Hoeveel bezoekers is het verschil tussen ${MAAND_LANG[v.i]} en ${MAAND_LANG[v.j]}?`,
   antw:v=>Math.abs(v.w[v.i]-v.w[v.j]), eenheid:'bezoekers',
   stappen:v=>[st(`${MAAND_LANG[v.i]}: ${v.w[v.i]}`,v.w[v.i],'bezoekers'),st(`${MAAND_LANG[v.j]}: ${v.w[v.j]}`,v.w[v.j],'bezoekers'),st(`Verschil: ${Math.max(v.w[v.i],v.w[v.j])} − ${Math.min(v.w[v.i],v.w[v.j])} = ${Math.abs(v.w[v.i]-v.w[v.j])}`,Math.abs(v.w[v.i]-v.w[v.j]))],
-  fouten:v=>[[v.w[v.i]+v.w[v.j],'Je telde op. Het verschil vind je met min.'],[Math.abs(v.w[v.i]-v.w[v.j])/10,'Elke lijn is 10 bezoekers, niet 1.'],[v.w[v.i],'Dat is alleen de eerste maand.']],
+  fouten:v=>[[v.w[v.i]+v.w[v.j],'Je telde op. Het verschil vind je met min.'],[Math.abs(v.w[v.i]-v.w[v.j])/10,'Elke lijn is 10 bezoekers, niet 1.'],[v.w[v.i],'Dat is één maand. Trek de maanden van elkaar af.']],
   anders:v=>`Leg een liniaal bij de bovenkant van elke staaf. Welk getal staat ernaast?`
 });
 const MAAND_LANG=['januari','februari','maart','april','mei','juni'];

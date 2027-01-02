@@ -97,7 +97,7 @@ L({id:'X5.hardlopen',niv:9,dom:'M',sub:'tijd',naam:'Toetsopgave: snelheid uit ee
 });
 L({id:'X6.record',niv:10,dom:'V',sub:'pverandering',naam:'Toetsopgave: hoeveel procent sneller?',rm:true,ctx:true,dec:1,verwar:['V4.procentverandering','G8.afwijking'],
   uitleg:'Procentuele verandering = (nieuw − oud) : oud × 100%. Bij tijden: een kortere tijd is een verbetering. Werk in één eenheid (bijvoorbeeld seconden).',
-  gen(r){ const ou=r.int(150,330),dv=r.int(5,25); const sp=r.pick(['800 m hardlopen','200 m vrije slag zwemmen','1000 m schaatsen','3 km fietsen (tijdrit)']); return {ou,nu:ou-dv,dv,sp} },
+  gen(r){ const sp=r.pick(['800 m hardlopen','200 m vrije slag zwemmen','1000 m schaatsen','3 km fietsen (tijdrit)']); const fiets=/fietsen/.test(sp); const ou=fiets?r.int(290,360):r.int(150,330),dv=r.int(5,fiets?20:25); return {ou,nu:ou-dv,dv,sp} },   /* 3 km fietsen: 4:30 tot 6:00, niet sneller dan 40 km per uur (ronde 2-1) */
   vraag:v=>`${bron('⏱️ Persoonlijke records · '+v.sp,bronTabel(['Seizoen','Tijd','Wedstrijd','Plaats in uitslag'],[['vorig seizoen',`${Math.floor(v.ou/60)}:${String(v.ou%60).padStart(2,'0')}`,'Clubkampioenschap','4e'],['dit seizoen',`${Math.floor(v.nu/60)}:${String(v.nu%60).padStart(2,'0')}`,'Regiofinale','2e']])+'<p class="bronvoet">Tijden in minuten:seconden</p>')}Met hoeveel procent is de tijd verbeterd? Rond af op 1 decimaal.`,
   antw:v=>rondaf(v.dv/v.ou*100,1), eenheid:'%',
   stappen:v=>[st(`Oud: ${v.ou} s, nieuw: ${v.nu} s`,v.ou),st(`Verschil: ${v.dv} s`,v.dv),st(`${v.dv} : ${v.ou} × 100 ≈ ${nl(rondaf(v.dv/v.ou*100,1))}%`,rondaf(v.dv/v.ou*100,1))],

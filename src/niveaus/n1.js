@@ -19,7 +19,7 @@ L({id:'G1.nullen',niv:5,dom:'G',sub:'bewerkingen',naam:'Vermenigvuldigen met nul
   fouten:v=>[[v.a*v.b*10**(v.i+v.j-1),'Je bent een nul vergeten. Tel de nullen van beide getallen.'],[v.a*v.b*10**(v.i+v.j+1),'Je hebt een nul te veel. Tel nog eens hoeveel nullen er in beide getallen staan.'],[v.A+v.B,'Je hebt opgeteld in plaats van vermenigvuldigd.']],
   anders:v=>`Splits de getallen: ${nl(v.A)} = ${v.a} × ${nl(10**v.i)} en ${nl(v.B)} = ${v.b} × ${nl(10**v.j)}. Dan is het ${v.a} × ${v.b} × ${nl(10**v.i)} × ${nl(10**v.j)} = ${v.a*v.b} × ${nl(10**(v.i+v.j))}.`,
   waarom:{vraag:'Waarom mag je de nullen eerst weglaten?',opties:['Omdat elke nul "keer 10" betekent; die zet je er aan het eind weer bij.','Omdat nullen niets waard zijn.','Omdat je met nullen altijd 0 krijgt.']},
-  volgorde:true
+  volgorde:true, ookVolg:[[1,0,2]]   /* nullen tellen mag ook eerst (ronde 2-1) */
 });
 function kolomfout(a,b){ const s=String(a),t=String(b).padStart(s.length,'0'); let o=''; for(let i=0;i<s.length;i++) o+=Math.abs(+s[i]-+t[i]); return +o }
 // Saboteur: alleen de eenheden lenen, zodat er precies één denkfout in de uitwerking zit
@@ -103,7 +103,7 @@ L({id:'M1.tijd',niv:5,dom:'M',sub:'tijd',naam:'Tijdsduur berekenen',
     return [...delen.map(([x,y,m])=>st(`Van ${tijdStr(x)} naar ${tijdStr(y)}: ${m} minuten`,m)),st(`Samen: ${delen.map(x=>x[2]).join(' + ')} = ${v.d} minuten`,v.d)] },
   fouten:v=>{ const dec=(Math.floor(v.e/60)*100+v.e%60)-(Math.floor(v.s/60)*100+v.s%60); return [[dec,'Je rekende alsof een uur 100 minuten heeft. Een uur heeft 60 minuten.'],[v.d-60,'Tel de hele uren goed: elk heel uur is 60 minuten.'],[v.d+60,'Tel de hele uren goed: elk heel uur is 60 minuten.']] },
   anders:v=>({tekst:'Spring op de tijdlijn naar het volgende hele uur, dan per uur, dan het laatste stukje.',svg:FIG.lijn(Math.floor(v.s/60)*60,Math.ceil(v.e/60)*60,15,[{x:v.s,label:tijdStr(v.s)},{x:v.e,label:tijdStr(v.e)}],100)}),
-  volgorde:true
+  volgorde:true, volgTip:'Begin bij de begintijd.'
 });
 L({id:'M1.rechthoek',niv:5,dom:'M',sub:'oppervlak',naam:'Omtrek en oppervlakte van een rechthoek',
   uitleg:'Omtrek: de lengte van de rand, dus alle zijden bij elkaar (in m). Oppervlakte: hoeveel vierkantjes erin passen, lengte × breedte (in m²).',
