@@ -88,6 +88,7 @@ jobs:
           POORT=8765 node tools/tegentest.js
           POORT=8765 node tools/koppeltest.js
           POORT=8765 node tools/vrijtekstest.js
+          node tools/puntvraagtest.js
           POORT=8765 node tools/stemreservetest.js
           node tools/apptest.js
           node tools/voorleestest.js
