@@ -69,7 +69,7 @@ async function laad() {
     ]);
     for (const r of [kin, vg, ap]) if (r.error) throw r.error;
     ST = { st, kinderen: kin.data, voortgang: vg.data, apparaten: ap.data };
-    tekenStappen(); tekenAbonnement(); tekenTypcursus(); tekenKinderen(); tekenKoppelNu(); tekenReview(); laadWeek();
+    tekenStappen(); tekenEinde(); tekenAbonnement(); tekenTypcursus(); tekenKinderen(); tekenKoppelNu(); tekenReview(); laadWeek();
   } catch (e) { melding(e.message, true); }
 }
 
@@ -81,12 +81,30 @@ function tekenStappen() {
     ['Account gemaakt', true, 'U bent ingelogd.'],
     ['Kind toevoegen', kinderen.length > 0, 'Klik bij "Kinderen" op "Kind toevoegen". Alleen een bijnaam en de groep of klas.'],
     st.maandcode ? ['Gratis maand gestart', true, ''] : ['Gratis proefweek starten', !!loopt || !!(st.aankopen || []).length, 'Kies bij "Abonnement" een pakket en start de proefweek. U betaalt eenmalig €0,01 met iDEAL.'],
-    ['Apparaat van uw kind koppelen', apparaten.length > 0, 'Kies bij "Koppel het apparaat van uw kind" welk apparaat uw kind gebruikt en volg de stappen.'],
+    ['Apparaat van uw kind koppelen', kinderen.length > 0 && kinderen.every(k => apparaten.some(a => a.kind_id === k.id)), 'Kies bij "Koppel het apparaat van uw kind" welk apparaat uw kind gebruikt en volg de stappen.'],
   ];
+  // gratis maand: de herinnering in de agenda is het enige seintje over het einde (wij sturen niets), dus als laatste stap
+  if (st.maandcode && ab && ab.betaald_tot && agendaKnop('maand', ab.betaald_tot, '')) stappen.push(['Zet de einddatum in uw agenda', agendaGezet(), `Tik bij "Abonnement" op "Zet een herinnering in mijn agenda". De gratis maand stopt op ${datum(ab.betaald_tot)}.`]);
   const nu = stappen.findIndex(s => !s[1]);
   toon('#stappen', nu >= 0);
   $('#stapLijst').innerHTML = stappen.map(([t, klaar, uitleg], i) =>
     `<li class="${klaar ? 'klaar' : i === nu ? 'nu' : ''}"><b class="nr">${klaar ? '✓' : i + 1}</b><span><b>${t}</b>${i === nu ? `<br><span class="klein zacht">${uitleg}</span>` : ''}</span></li>`).join('');
+}
+
+// ---------- einde van de gratis maand: een rustige kaart bovenaan (kwaliteitscontrole 31b) ----------
+// Alleen in de laatste 7 dagen en daarna. Geen aftelklok en geen prijs; de knop springt naar het blok Abonnement.
+function tekenEinde() {
+  const { st } = ST, ab = st.abonnement, el = $('#eindeKaart');
+  let t = '';
+  if (ab && st.gratis && ab.betaald_tot) {
+    const eind = +new Date(ab.betaald_tot), nu = Date.now();
+    if (!st.toegang.ok) t = `<b>De gratis ${st.maandcode ? 'maand' : 'periode'} is voorbij.</b> Oefenen staat nu uit. De voortgang van uw ${ST.kinderen.length === 1 ? 'kind' : 'kinderen'} is bewaard en er is niets afgeschreven.`;
+    else if (st.maandcode && nu >= eind) t = `<b>Uw gratis maand is voorbij.</b> De vakken blijven nog open tot en met ${datum(eind + COULANCE * 864e5)}. Er wordt niets afgeschreven.`;
+    else if (st.maandcode && eind - nu <= 7 * 864e5) t = `<b>Uw gratis maand loopt tot en met ${datum(eind)}.</b> Er wordt niets afgeschreven. Daarna kiest u zelf of u verder wilt.`;
+  }
+  toon(el, !!t); if (!t) return;
+  el.innerHTML = `<p class="m0">${t}</p><p class="m0 mt"><button type="button" class="knop zacht klein" id="eindeNaar">Bekijk wat u kunt kiezen</button></p>`;
+  $('#eindeNaar').onclick = () => $('#abonnement').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ---------- abonnement ----------
@@ -113,7 +131,7 @@ function tekenAbonnement() {
     h += `<p class="rij"><span class="status uit">Voorbij</span><span><b>Uw gratis periode is voorbij.</b></span></p><p>Er is niets afgeschreven. De voortgang van uw kinderen is bewaard. Wilt u verder? Kies hieronder een abonnement.</p>`;
   } else if (ab && st.gratis && st.maandcode) {
     h += `<p class="rij"><span class="status ok">Gratis</span><span><b>Gratis maand</b>: Compleet op Niveau voor ${kinderTekst(ST.kinderen.length || 1)}</span></p>
-      <p>${+new Date(ab.betaald_tot) < Date.now() ? `Uw gratis maand is voorbij. De vakken blijven nog open tot en met <b>${datum(+new Date(ab.betaald_tot) + 7 * 864e5)}</b>.` : `Alle vakken staan open tot en met <b>${datum(ab.betaald_tot)}</b>.`} Tijdens de gratis maand betaalt u niets en wordt er niets afgeschreven. Daarna stopt het vanzelf. Verder oefenen na de gratis maand is betaald: dat kiest u alleen als u dat zelf wilt, hier in het portaal. Een kind erbij kost niets.</p>`
+      <p>${+new Date(ab.betaald_tot) < Date.now() ? `Uw gratis maand is voorbij. De vakken blijven nog open tot en met <b>${datum(+new Date(ab.betaald_tot) + COULANCE * 864e5)}</b>.` : `Alle vakken staan open tot en met <b>${datum(ab.betaald_tot)}</b>.`} Tijdens de gratis maand betaalt u niets en wordt er niets afgeschreven. Daarna stopt het vanzelf. Verder oefenen na de gratis maand is betaald: dat kiest u alleen als u dat zelf wilt, hier in het portaal. Een kind erbij kost niets.</p>`
       + (st.maandVerder ? '<div id="maandTerugblik" class="maandterugblik" aria-live="polite"><p class="zacht klein">Uw maand wordt opgehaald…</p></div>' : agendaKnop('maand', ab.betaald_tot, ''));
   } else if (ab && st.gratis) {
     const eind = ab.betaald_tot && new Date(ab.betaald_tot).getFullYear() < 2100 ? `Het account is geldig tot en met <b>${datum(ab.betaald_tot)}</b>.` : 'Er is geen einddatum.';
@@ -192,7 +210,7 @@ function tekenAbonnement() {
   // na de gratis maand: het totaalbedrag van nu (met gezinskorting) en de dag waarop de betaalde periode begint, vóór het betalen
   const vb = $('#verderBedrag');
   if (vb) { const toonVerder = () => { const pk = el.querySelector('input[name=pakket]:checked'), pl = el.querySelector('input[name=plan]:checked'); if (!pk) return;
-      const n = Math.max(1, ST.kinderen.length), begin = new Date(+new Date(st.maandVerder) + 864e5);
+      const n = Math.max(1, ST.kinderen.length), begin = +new Date(st.maandVerder) > Date.now() ? new Date(+new Date(st.maandVerder) + 864e5) : new Date();
       if (!pl) { vb.innerHTML = `Kies per maand of per jaar. Daarna ziet u hier het bedrag. De betaalde periode begint op <b>${datum(begin)}</b>.`; return; }
       vb.innerHTML = `U betaalt nu <b>${euroC(gezinsprijs(pk.value, pl.value, n, p).totaal)}</b> ${PER[pl.value]} voor ${kinderTekst(n)}${n > 1 ? ' (met gezinskorting)' : ''}. De betaalde periode begint op <b>${datum(begin)}</b>${pl.value === 'jaar' ? '; na dat jaar wordt het automatisch met een jaar verlengd, tot u opzegt. Opzeggen kan altijd, hier in uw account' : '; daarna wordt elke maand automatisch afgeschreven tot u opzegt'}.`; };
     for (const r of [...el.querySelectorAll('input[name=pakket]'), ...el.querySelectorAll('input[name=plan]')]) r.addEventListener('change', toonVerder);
@@ -206,6 +224,7 @@ function tekenAbonnement() {
 // het .ics-bestand wordt hier in de browser gemaakt en gaat nergens heen.
 const AGENDA_DAGEN = 2;
 // gratis maand: 5 dagen vooraf, zodat de ouder rustig kan kijken hoe het ging (wens 27, 29-12)
+const COULANCE = 7;   // dagen dat de vakken na de gratis maand nog open blijven (COULANCE_DAGEN op de server)
 const agendaDagen = soort => soort === 'maand' ? 5 : AGENDA_DAGEN;
 function agendaKnop(soort, moment, bedragTekst) {
   if ((!CADEAU_AAN && soort !== 'maand') || !moment || +new Date(moment) - agendaDagen(soort) * 864e5 < Date.now()) return '';
@@ -233,7 +252,9 @@ function agendaBestand({ soort, moment, bedrag }, nu = new Date()) {
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT9H', `DESCRIPTION:${icsTekst(titel)}`, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].map(icsVouw).join('\r\n') + '\r\n';
 }
+const agendaGezet = () => { try { return localStorage.getItem('opn-agenda-maand') === '1'; } catch (e) { return false; } };
 function agendaBewaar(g) {
+  if (g.soort === 'maand') { try { localStorage.setItem('opn-agenda-maand', '1'); } catch (e) {} if (ST) tekenStappen(); }
   const url = URL.createObjectURL(new Blob([agendaBestand(g)], { type: 'text/calendar;charset=utf-8' }));
   const a = document.createElement('a'); a.href = url; a.download = 'op-niveau-herinnering.ics';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
@@ -843,7 +864,8 @@ async function tekenKoppelNu() {
   // apps die nu open zijn: abonnement en gekochte cursussen
   const apps = [...new Set((st.toegang.ok ? appsVan(st.abonnement) : []).concat((st.aankopen || []).map(x => x.app)))].filter(a => APPNAAM[a] && !(a === 'typen' && st.typenVanaf && !(st.aankopen || []).some(x => x.app === 'typen'))).sort();
   // nog niets gekoppeld, of een app (bijvoorbeeld net erbij genomen) zonder gekoppeld apparaat
-  const nodig = kinderen.length && apps.length && (!apparaten.length || apps.some(a => !apparaten.some(x => x.omschrijving === APPNAAM[a])));
+  const zonder = kinderen.filter(k => !apparaten.some(a => a.kind_id === k.id));
+  const nodig = kinderen.length && apps.length && (!apparaten.length || zonder.length || apps.some(a => !apparaten.some(x => x.omschrijving === APPNAAM[a])));
   toon('#koppelNu', !!nodig); if (!nodig) return;
   toon('#koppelAl', apparaten.length > 0);   // al een apparaat gekoppeld: de nieuwe vakken komen er vanzelf bij (vakkenbij)
   const sleutel = apps.join() + '|' + kinderen.map(k => k.id).join();
@@ -852,7 +874,9 @@ async function tekenKoppelNu() {
     try { l = { kinderen: await maakKoppellinks(), tot: Date.now() + 6 * 864e5, sleutel }; sessionStorage.setItem(KOPPEL_KEY, JSON.stringify(l)); }
     catch (e) { $('#koppelLijst').innerHTML = `<p class="klein">${esc(e.message)}</p>`; return; }
   }
-  $('#koppelLijst').innerHTML = apparaatKeuze() + l.kinderen.map(koppelBlok).join('');
+  // een kind gekoppeld en een ander nog niet: zeg dat bovenaan (kwaliteitscontrole 31b)
+  const ook = apparaten.length && zonder.length ? `<p class="koppelook"><b>Koppel ook het apparaat van ${esc(zonder.map(k => k.bijnaam).join(' en '))}.</b></p>` : '';
+  $('#koppelLijst').innerHTML = ook + apparaatKeuze() + l.kinderen.map(koppelBlok).join('');
 }
 async function koppelKind(kind, knop) {
   knop.disabled = true;
@@ -920,7 +944,7 @@ async function laadMaandTerugblik() {
       const perVak = apps.slice().sort((a, b) => b.cijfers.minuten - a.cijfers.minuten).map(a => `${vak(a.app)} ${a.cijfers.minuten} min`).join(', ');
       return `<div class="weekkind"><p><b>${esc(k.bijnaam)}</b> oefende ${dagen ? `op ${dagen} ${dagen === 1 ? 'dag' : 'dagen'}, ` : ''}samen <b>${min} minuten</b> en ${opg} opgaven.</p>
         <ul><li><b>Oefentijd per vak:</b> ${perVak}</li>${omhoog.length ? `<li><b>Een niveau omhoog:</b> ${omhoog.map(a => `${vak(a.app)}${a.cijfers.gehaald.length > 1 ? ` (${a.cijfers.gehaald.length} keer)` : ''}`).join(', ')}</li>` : ''}${oefen.length ? `<li><b>Vraagt nog oefening:</b> ${oefen.map(a => vak(a.app)).join(', ')}</li>` : ''}</ul></div>`;
-    }).join('') : '<p class="zacht klein">Voeg eerst een kind toe.</p>') + '<p class="klein zacht">Over de dagen van uw gratis maand. Meer details ziet u in de app zelf, bij het ouderdeel.</p>';
+    }).join('') : '<p class="zacht klein">Voeg eerst een kind toe.</p>') + '<p class="klein zacht">Over de dagen van uw gratis maand. Meer ziet u hierboven bij Resultaten en ouderplan.</p>';
   } catch (e) { el.innerHTML = ''; }
 }
 // ---------- weekoverzicht (vervangt de wekelijkse e-mail) ----------
@@ -961,7 +985,7 @@ async function laadWeek() {
       const perDag = Array.from({ length: 7 }, (_, i) => apps.reduce((t, a) => t + ((a.cijfers.perDag || [])[i] || 0), 0));
       const regels = apps.map(({ app, cijfers: c }) => `<li><b>${APPNAAM[app].replace(' op Niveau', '')}:</b> ${c.minuten || c.opgaven ? `${c.minuten} min, ${c.opgaven} ${c.woordjes ? 'woordjes' : 'opgaven'}${c.pGoed !== null && !c.woordjes ? `, ${c.pGoed}% goed` : ''}` : 'de afgelopen 7 dagen niet geoefend'}${c.niveau ? ` · nu niveau ${c.niveau}` : ''}${(c.gehaald || []).length ? ' · <b>een niveau omhoog!</b>' : ''}${instapRegel(k.id, app, a0(apps, app))}</li>`).join('');
       return `<div class="weekkind"><h3>Zo oefende ${esc(k.bijnaam)} de afgelopen 7 dagen</h3>${apps.length ? `<p class="weektotaal"><b>${totaal} minuten</b> in de laatste 7 dagen · ${maand === null ? '<b>–</b>' : `<b>${Math.max(maand, totaal)} minuten</b>`} in de laatste 30 dagen</p>${grafiek(perDag, dagNaam)}<ul class="klein">${regels}</ul>` : '<p class="klein zacht">Nog niet geoefend.</p>'}</div>`;
-    }).join('') + '<p class="klein zacht">De afgelopen 7 dagen. Meer details ziet u in de app zelf, bij het ouderdeel. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
+    }).join('') + '<p class="klein zacht">De afgelopen 7 dagen. Meer ziet u bij Resultaten en ouderplan. We sturen dit overzicht niet per e-mail: zo hoeven we uw e-mailadres niet te bewaren.</p>'
       : '<p class="zacht klein">Voeg eerst een kind toe.</p>';
   } catch (e) { $('#weekoverzicht').innerHTML = '<p class="zacht klein">Het overzicht laden lukte nu niet.</p>'; }
 }

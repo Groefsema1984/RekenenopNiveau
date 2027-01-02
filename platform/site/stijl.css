@@ -283,3 +283,4 @@ details.ov .ovlijst{list-style:none;margin:8px 0;padding:0}details.ov .ovlijst l
 .rs-ana h5{font:700 13px var(--kop);margin:10px 0 4px;color:var(--zacht);text-transform:uppercase;letter-spacing:.04em}
 .rs-alle{margin:16px 0 8px;border:1px solid var(--lijn,#ddd);border-radius:12px;padding:10px 14px}.rs-alle>summary{cursor:pointer;font:700 16px var(--kop);min-height:40px;display:flex;align-items:center}.rs-alle[open]>summary{margin-bottom:4px}
 .rs-alle{margin:16px 0 8px;border:1px solid var(--lijn,#ddd);border-radius:12px;padding:10px 14px}.rs-alle>summary{cursor:pointer;font:700 16px var(--kop);min-height:40px;display:flex;align-items:center}.rs-alle[open]>summary{margin-bottom:4px}.rs-alle>summary::before{content:'▸';margin-right:8px;color:var(--zacht)}.rs-alle[open]>summary::before{content:'▾'}
+.eindekaart{border-left:5px solid var(--oranje);background:color-mix(in srgb,var(--oranje) 7%,var(--kaart))}.koppelook{margin:0 0 10px}
