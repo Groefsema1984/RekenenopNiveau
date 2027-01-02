@@ -35,6 +35,8 @@ const VAKKEN = (process.env.STEM_VAKKEN ? JSON.parse(process.env.STEM_VAKKEN) : 
   { naam: 'Geschiedenis', url: 'https://geschiedenisopniveau.nl/' },
   { naam: 'Burgerschap', url: 'https://op-niveau.nl/burgerschap/' },   // verhuisd 30-12 (thread 14)
   { naam: 'Engels', url: 'https://engelsopniveau.nl/' },
+  { naam: 'Economie', url: 'https://op-niveau.nl/economie/' },   // verborgen vak (gezin Sander), zelfde motor; anders ruimt het opruimen zijn opnames op (tegencontrole 31)
+  { naam: 'Digitaal', url: 'https://op-niveau.nl/digitaal/' },   // idem
   // eigen motor: lijst uit de app zelf (tools/stem-zinnen.js in die repo)
   { naam: 'Verkeer', lijst: 'https://op-niveau.nl/verkeer/stem-zinnen.json', groepen: [0, 3, 5, 7, 8, 9, 11] },   // niveau 1 = groep 3 en 4
   { naam: 'Topo', lijst: 'https://topoopniveau.nl/stem-zinnen.json' },
