@@ -19,8 +19,8 @@ const TEKSTEN_LES = [
   "Wat doe je als een vrachtwagen stopt bij het verkeerslicht? Wacht nooit rechts naast de cabine. Blijf minstens drie meter achter de vrachtwagen.",
   "Wachten voor het stoplicht",
   "De chauffeur ziet je niet en kan je raken bij het afslaan.",
-  "Blijf 3 meter achter of naast hem. Zie je hem in zijn spiegel? Dan ziet hij jou ook.",
-  "Een handige regel: kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet. Blijf daarom minstens drie meter achter of naast hem.",
+  "Blijf 3 meter achter hem. Zie je hem in zijn spiegel? Dan ziet hij jou ook.",
+  "Een handige regel: kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet. Blijf daarom minstens drie meter achter hem.",
   "Handige spiegelregel",
   "Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.",
   "Let op: een bus heeft ook een dode hoek. Houd dus ook afstand van grote bussen.",
@@ -32,9 +32,9 @@ const TEKSTEN_LES = [
   "Nee, hij ziet jou dan ook niet! Want als jij de chauffeur niet ziet in de spiegel, ziet hij jou ook niet.",
   "Nee, hij ziet jou dan ook niet",
   "Ja, vanuit zijn hoge zitplek wel",
-  "Onthoud deze drie regels goed. De dode hoek is waar de chauffeur jou niet ziet. Zie je hem niet in de spiegel? Dan ziet hij jou ook niet. Blijf minstens drie meter achter of naast hem.",
+  "Onthoud deze drie regels goed. De dode hoek is waar de chauffeur jou niet ziet. Zie je hem niet in de spiegel? Dan ziet hij jou ook niet. Blijf minstens drie meter achter hem.",
   "Dit heb je geleerd",
   "De dode hoek is waar de chauffeur jou niet ziet",
   "Zie je hem niet in de spiegel, dan ziet hij jou ook niet",
-  "Blijf minstens 3 meter achter of naast hem"
+  "Blijf minstens 3 meter achter hem"
 ];

@@ -17,7 +17,7 @@ const TEKSTEN_LES = [
   "De rechterlijke macht spreekt recht. Een rechter beslist of iemand een wet heeft overtreden.",
   "Rechtspreken",
   "De rechters beslissen.",
-  "Zo komt een nieuwe wet er. De regering schrijft een plan. Dan stemmen de Kamers erover.",
+  "Zo komt er een nieuwe wet. De regering schrijft een plan. Dan stemmen de Kamers erover.",
   "Een nieuwe wet",
   "De regering schrijft het plan",
   "De Tweede Kamer stemt",

@@ -70,7 +70,7 @@
       },
       "rechts": {
         "kop": "Minstens 3 meter afstand",
-        "tekst": "Blijf 3 meter achter of naast hem. Zie je hem in zijn spiegel? Dan ziet hij jou ook.",
+        "tekst": "Blijf 3 meter achter hem. Zie je hem in zijn spiegel? Dan ziet hij jou ook.",
         "soort": "goed"
       },
       "sfeer": "licht"
@@ -78,7 +78,7 @@
     {
       "id": 6,
       "layout": "uitleg",
-      "stem": "Een handige regel: kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet. Blijf daarom minstens drie meter achter of naast hem.",
+      "stem": "Een handige regel: kun jij de chauffeur niet zien in zijn spiegel? Dan ziet hij jou ook niet. Blijf daarom minstens drie meter achter hem.",
       "kop": "Handige spiegelregel",
       "tekst": "Zie je de chauffeur niet in zijn spiegel? Dan ziet hij jou ook niet.",
       "component": {
@@ -128,12 +128,12 @@
     {
       "id": 9,
       "layout": "samenvatting",
-      "stem": "Onthoud deze drie regels goed. De dode hoek is waar de chauffeur jou niet ziet. Zie je hem niet in de spiegel? Dan ziet hij jou ook niet. Blijf minstens drie meter achter of naast hem.",
+      "stem": "Onthoud deze drie regels goed. De dode hoek is waar de chauffeur jou niet ziet. Zie je hem niet in de spiegel? Dan ziet hij jou ook niet. Blijf minstens drie meter achter hem.",
       "kop": "Dit heb je geleerd",
       "punten": [
         "De dode hoek is waar de chauffeur jou niet ziet",
         "Zie je hem niet in de spiegel, dan ziet hij jou ook niet",
-        "Blijf minstens 3 meter achter of naast hem"
+        "Blijf minstens 3 meter achter hem"
       ],
       "sfeer": "licht"
     }

@@ -17,7 +17,7 @@ const TEKSTEN_LES = [
   "Je kijkt goed wat er gebeurt. De appel blijft drijven. Dat schrijf je op.",
   "Kijken en opschrijven",
   "Wat zie je? Schrijf het op.",
-  "Klopte je voorspelling? Dat is niet erg als het anders is. Je hebt toch iets geleerd.",
+  "Klopte je voorspelling niet? Dat is niet erg. Je hebt toch iets geleerd.",
   "Klopte het?",
   "Klopte het niet? Ook dan leer je iets.",
   "Zo doe je een onderzoek. Een vraag en een voorspelling. Testen. Kijken en opschrijven. Wat leer je ervan?",

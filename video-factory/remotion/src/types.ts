@@ -14,6 +14,7 @@ export type Component =
   | { type: 'boekkaft'; titel?: string; beeld: 'kat-boom' | 'zee' | 'bos' | 'stad'; toon?: 'titel' | 'plaatje' | 'beide' }
   | { type: 'hoek'; soort: 'lijn' | 'recht'; bekend: number; toon?: boolean }
   | { type: 'munten'; munten: number[]; totaal?: boolean }
+  | { type: 'kleuren'; kleuren: { woord: string; kleur: string }[] }
   | { type: 'stroomkring'; schakelaar: 'open' | 'dicht'; los?: boolean; labels?: boolean }
   | { type: 'bord'; borden: ('verbod' | 'verbod-fiets' | 'max30' | 'max50' | 'inrijverbod' | 'gebod-rechtdoor' | 'fietspad')[]; labels?: boolean }
   | { type: 'dodehoek'; voertuig?: 'vrachtwagen' | 'bus'; zones?: ('rechts' | 'rechtsvoor' | 'voor' | 'achter' | 'links')[]; fiets?: 'rechts' | 'achter-dicht' | 'veilig'; afstand?: boolean }

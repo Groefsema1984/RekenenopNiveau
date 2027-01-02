@@ -20,20 +20,19 @@
       "kop": "Rood, blauw en geel",
       "tekst": "Rood = red\nBlauw = blue\nGeel = yellow",
       "component": {
-        "type": "woorden",
-        "zin": "Red, blue and yellow.",
-        "markeer": [
+        "type": "kleuren",
+        "kleuren": [
           {
-            "woord": "Red",
-            "soort": "accent"
+            "woord": "red",
+            "kleur": "rood"
           },
           {
             "woord": "blue",
-            "soort": "accent"
+            "kleur": "blauw"
           },
           {
             "woord": "yellow",
-            "soort": "accent"
+            "kleur": "geel"
           }
         ]
       },
@@ -46,12 +45,11 @@
       "kop": "Een banaan",
       "tekst": "Een banaan is geel: yellow.",
       "component": {
-        "type": "woorden",
-        "zin": "A banana is yellow.",
-        "markeer": [
+        "type": "kleuren",
+        "kleuren": [
           {
             "woord": "yellow",
-            "soort": "accent"
+            "kleur": "geel"
           }
         ]
       },
@@ -64,20 +62,19 @@
       "kop": "Groen, zwart en wit",
       "tekst": "Groen = green\nZwart = black\nWit = white",
       "component": {
-        "type": "woorden",
-        "zin": "Green, black and white.",
-        "markeer": [
+        "type": "kleuren",
+        "kleuren": [
           {
-            "woord": "Green",
-            "soort": "accent"
+            "woord": "green",
+            "kleur": "groen"
           },
           {
             "woord": "black",
-            "soort": "accent"
+            "kleur": "zwart"
           },
           {
             "woord": "white",
-            "soort": "accent"
+            "kleur": "wit"
           }
         ]
       },
@@ -90,16 +87,15 @@
       "kop": "Black en white",
       "tekst": "A zebra is black and white.",
       "component": {
-        "type": "woorden",
-        "zin": "Black and white.",
-        "markeer": [
+        "type": "kleuren",
+        "kleuren": [
           {
-            "woord": "Black",
-            "soort": "accent"
+            "woord": "black",
+            "kleur": "zwart"
           },
           {
             "woord": "white",
-            "soort": "accent"
+            "kleur": "wit"
           }
         ]
       },

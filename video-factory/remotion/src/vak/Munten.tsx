@@ -11,8 +11,8 @@ type C = { type: 'munten'; munten: number[]; totaal?: boolean };
 const ZILVER = '#C7CCD4', GOUD = '#D8B04A', KOPER = '#C0703A';
 const Munt: React.FC<{ w: number; r: number }> = ({ w, r }) => {
   const euro = w >= 1;
-  const rand = w === 2 ? GOUD : w === 1 ? ZILVER : w >= 0.1 ? GOUD : KOPER;
-  const kern = w === 2 ? ZILVER : w === 1 ? GOUD : rand;
+  const rand = w === 2 ? ZILVER : w === 1 ? GOUD : w >= 0.1 ? GOUD : KOPER;
+  const kern = w === 2 ? GOUD : w === 1 ? ZILVER : rand;
   const getal = euro ? String(w) : String(Math.round(w * 100));
   return (
     <g>

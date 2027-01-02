@@ -14,7 +14,7 @@ const TEKSTEN_LES = [
   "Gelijke behandeling",
   "Allen die zich in Nederland bevinden, worden in gelijke gevallen gelijk behandeld.",
   "Iedereen wordt in gelijke gevallen gelijk behandeld.",
-  "Het maakt niet uit wat je gelooft. Het maakt ook niet uit waar je vandaan komt. Of je een jongen of een meisje bent.",
+  "Het maakt niet uit wat je gelooft. Het maakt ook niet uit waar je vandaan komt. En het maakt niet uit of je een jongen of een meisje bent.",
   "Geen onderscheid",
   "Geloof of levensovertuiging",
   "Herkomst of huidskleur",

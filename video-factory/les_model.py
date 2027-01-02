@@ -300,6 +300,16 @@ class Munten(Streng):
         return v
 
 
+class Kleur(Streng):
+    woord: str = Field(max_length=16)
+    kleur: Literal['rood', 'blauw', 'geel', 'groen', 'zwart', 'wit', 'oranje', 'paars', 'roze', 'bruin', 'grijs']
+
+
+class Kleuren(Streng):
+    type: Literal['kleuren']
+    kleuren: list[Kleur] = Field(..., min_length=1, max_length=4, description='kleurvlak met het woord eronder')
+
+
 class Stroomkring(Streng):
     type: Literal['stroomkring']
     schakelaar: Literal['open', 'dicht']
@@ -321,7 +331,7 @@ class Bord(Streng):
     labels: Optional[bool] = None
 
 
-Component = Annotated[Union[Bord, Provincies, Staafgrafiek, Boekkaft, Toetsenbord, Hoek, Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
+Component = Annotated[Union[Kleuren, Bord, Provincies, Staafgrafiek, Boekkaft, Toetsenbord, Hoek, Munten, Stroomkring, DodeHoek, Tijdbalk, Tijdlijn, Aarde, Kruispunt, Straat, Kringloop, Getallenlijn, Breuk, Woorden, Kaart, Getal, Keten, Groepjes, Splitshuis, Kolom, Klanken, Staven, Tabel, Klok], Field(discriminator='type')]
 
 
 class Kant(Streng):
