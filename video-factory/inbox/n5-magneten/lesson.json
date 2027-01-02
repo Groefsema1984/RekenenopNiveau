@@ -83,9 +83,9 @@
   },
   {
    "layout": "uitleg",
-   "stem": "De naald van een kompas is ook een magneet. Die wijst altijd naar het noorden.",
+   "stem": "De naald van een kompas is ook een magneet. De ene punt wijst altijd naar het noorden.",
    "kop": "Kompas",
-   "tekst": "De naald wijst naar het noorden.",
+   "tekst": "Eén punt wijst naar het noorden.",
    "id": 9,
    "sfeer": "licht"
   },

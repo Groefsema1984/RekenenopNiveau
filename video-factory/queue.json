@@ -1181,29 +1181,29 @@
    "notitie": "nieuw onderwerp 29-12"
   },
   "t6-g-of-ch": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-02T05:49",
-   "notitie": ""
+   "status": "keuring",
+   "bijgewerkt": "2027-01-02T07:15",
+   "notitie": "groen door 16 (laag hersteld 2-1)"
   },
   "t7-meervoud-s-en": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-02T05:52",
-   "notitie": ""
+   "status": "keuring",
+   "bijgewerkt": "2027-01-02T07:05",
+   "notitie": "groen door 16"
   },
   "e6-can": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-02T05:54",
-   "notitie": ""
+   "status": "keuring",
+   "bijgewerkt": "2027-01-02T07:05",
+   "notitie": "groen door 16"
   },
   "n5-magneten": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-02T05:57",
-   "notitie": ""
+   "status": "keuring",
+   "bijgewerkt": "2027-01-02T07:15",
+   "notitie": "groen door 16 (laag hersteld 2-1)"
   },
   "bs5-grondrechten": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-02T05:59",
-   "notitie": ""
+   "status": "keuring",
+   "bijgewerkt": "2027-01-02T07:05",
+   "notitie": "groen door 16"
   }
  }
 }

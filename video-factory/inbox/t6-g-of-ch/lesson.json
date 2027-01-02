@@ -9,7 +9,7 @@
    "layout": "titel",
    "stem": "Hoi! Vandaag leer je wanneer je g schrijft en wanneer ch.",
    "kop": "G of ch?",
-   "tekst": "Ze klinken hetzelfde.",
+   "tekst": "Ze klinken bijna hetzelfde.",
    "id": 1,
    "sfeer": "licht"
   },
@@ -89,11 +89,11 @@
   },
   {
    "layout": "stappen",
-   "stem": "Zo kies je. Hoor je de klank voor een t? Schrijf dan ch. Anders schrijf je meestal g.",
+   "stem": "Zo kies je. Hoor je de klank voor een t? Schrijf dan meestal ch. Anders schrijf je meestal g.",
    "kop": "Stap voor stap",
    "punten": [
     "Hoor je de klank voor een t?",
-    "Ja: schrijf ch",
+    "Ja: meestal ch",
     "Nee: meestal een g"
    ],
    "id": 5,

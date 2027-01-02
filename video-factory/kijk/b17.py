@@ -1,11 +1,11 @@
 exec(open('/tmp/ow/helpers.py').read())
 A=lambda w:{'woord':w,'soort':'accent'}
 les('t6-g-of-ch','taal',6,'G of ch?','Je leert wanneer je g schrijft en wanneer ch.',[
- T('Hoi! Vandaag leer je wanneer je g schrijft en wanneer ch.','G of ch?','Ze klinken hetzelfde.'),
+ T('Hoi! Vandaag leer je wanneer je g schrijft en wanneer ch.','G of ch?','Ze klinken bijna hetzelfde.'),
  U('Zeg goed en lachen. De g en de ch klinken bijna hetzelfde. Daarom twijfel je soms.','Zelfde klank','goed en lachen',{'type':'woorden','zin':'Het is goed om te lachen.','markeer':[A('goed'),A('lachen')]}),
  U('De meeste woorden schrijf je met een g. Denk aan groot, regen en vogel.','Meestal een g','groot, regen, vogel',{'type':'woorden','zin':'Een grote vogel zit in de regen.','markeer':[A('grote'),A('vogel'),A('regen')]}),
  U('Hoor je de klank vlak voor een t? Dan schrijf je meestal ch. Zoals in lucht, nacht en licht.','Voor een t: ch','lucht, nacht, licht',{'type':'woorden','zin':'In de nacht zie je geen licht in de lucht.','markeer':[A('nacht'),A('licht'),A('lucht')]}),
- S('Zo kies je. Hoor je de klank voor een t? Schrijf dan ch. Anders schrijf je meestal g.','Stap voor stap',['Hoor je de klank voor een t?','Ja: schrijf ch','Nee: meestal een g']),
+ S('Zo kies je. Hoor je de klank voor een t? Schrijf dan meestal ch. Anders schrijf je meestal g.','Stap voor stap',['Hoor je de klank voor een t?','Ja: meestal ch','Nee: meestal een g']),
  U('Let op. Komt het woord van een woord met een g? Dan houd je de g. Hij zegt komt van zeggen. Hoogte komt van hoog.','Let op','zegt van zeggen, hoogte van hoog',{'type':'woorden','zin':'Hij zegt dat de hoogte goed is.','markeer':[A('zegt'),A('hoogte')]}),
  U('Een paar woorden zonder t schrijf je toch met ch. Zoals lachen, kachel en juichen. Die moet je onthouden.','Onthouden','lachen, kachel, juichen'),
  V('Voor een t of niet?',K('Ch','zacht, echt, tocht','goed'),K('G','zagen, logo, gras','goed')),
@@ -48,7 +48,7 @@ les('n5-magneten','natuur',5,'Magneten','Je leert wat een magneet aantrekt en ho
  U('Elke magneet heeft twee kanten. Die heten polen: de noordpool en de zuidpool.','Twee polen','Noordpool en zuidpool.'),
  S('Breng je twee magneten bij elkaar? Een noordpool en een zuidpool trekken elkaar aan. Twee noordpolen duwen elkaar weg. Dat heet afstoten.','Polen',['Noord en zuid: aantrekken','Noord en noord: afstoten','Zuid en zuid: afstoten']),
  U('Een magneet werkt ook door papier heen. Zo zet je met een magneet een tekening op de koelkast.','Door papier','Een tekening op de koelkast.'),
- U('De naald van een kompas is ook een magneet. Die wijst altijd naar het noorden.','Kompas','De naald wijst naar het noorden.'),
+ U('De naald van een kompas is ook een magneet. De ene punt wijst altijd naar het noorden.','Kompas','Eén punt wijst naar het noorden.'),
  Q('Welk voorwerp trekt een magneet aan? Denk even na.','Welk voorwerp trekt een magneet aan?',['Een ijzeren spijker','Een plastic lepel','Een glazen knikker'],'Een ijzeren spijker','Een ijzeren spijker. Een magneet trekt ijzer aan. Plastic en glas niet.'),
  Z('',['Een magneet trekt ijzer aan','Een noordpool en een zuidpool trekken elkaar aan','Twee dezelfde polen stoten elkaar af']),
 ])
