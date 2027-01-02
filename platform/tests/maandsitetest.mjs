@@ -9,7 +9,7 @@ const gebruiker = { id: '11111111-1111-1111-1111-111111111111', email: '', aud: 
 const CODES = { accountcode: 'ABCD-EFGH-JKMN-PQRS', reservecode: 'TUVW-XYZ2-3456-789A' };
 const st = { acties: [], kinderen: [], cadeau: null, betaald: false, maand: null };
 const prijzen = { proef: { bedrag: '0.01', dagen: 7 }, pakketten: { compleet: { maand: '7.95', jaar: '49.00' }, rekenen: { maand: '3.95', jaar: '29.00' } }, extra: {}, korting: [0, 0.2, 0.3, 0.4], aankopen: {} };
-const status = () => ({ ok: true, abonnement: st.maand ? { pakket: 'compleet', extra: [], plan: 'maand', status: 'actief', betaald_tot: st.maand.tot, bedrag: null } : null, toegang: { ok: !!st.maand, tot: st.maand && +new Date(st.maand.tot) },
+const status = () => ({ ok: true, abonnement: st.maand ? { pakket: 'compleet', extra: [], plan: 'maand', status: 'actief', betaald_tot: st.maand.tot, bedrag: null } : null, toegang: { ok: !!st.maand && !st.dicht, tot: st.maand && +new Date(st.maand.tot) },
   proefMogelijk: !st.maand, gratis: !!st.maand, maandcode: !!st.maand, maandVerder: st.maandVerder || null, cadeau: null, cadeauGeweest: false, kinderen: st.kinderen.length, prijzen, aankopen: [], voorwaarden: '2026-12-31-nieuwjaar' });
 
 const browser = await chromium.launch();
@@ -71,11 +71,19 @@ try {
   // einde van de gratis maand (wens 27, 29-12): agendaknop bij de start, in de laatste 7 dagen terugblik en zelf kiezen
   ok(await page.isVisible('#agendaKnop') && ab.includes('5 dagen vóór het einde van de gratis maand') && ab.includes('Verder oefenen na de gratis maand is betaald'), 'gratis maand: herinnering 5 dagen vooraf en vanaf het begin duidelijk dat verder betaald is');
   ok(await page.isHidden('#startKnop'), 'gratis maand: eerder dan de laatste week geen koopknop');
+  ok(await page.isHidden('#eindeKaart') && (await page.textContent('#stapLijst')).includes('Zet de einddatum in uw agenda'), 'gratis maand: nog geen eindkaart, wel de stap "Zet de einddatum in uw agenda"');
+  ok((await page.textContent('#codesKaart')).includes('onder Uw gegevens, bij Nieuwe accountcode maken'), 'codescherm: de namen kloppen met het portaal');
   const eind = new Date(Date.now() + 3 * 864e5).toISOString();
   st.maand.tot = eind; st.maandVerder = eind;
   await page.reload(); await page.waitForSelector('#maandTerugblik .weekkind', { timeout: 10000 });
   const tb = (await page.textContent('#maandTerugblik')).replace(/\s+/g, ' ');
   ok(tb.includes('Zo ging uw gratis maand') && tb.includes('Vos oefende op 16 dagen, samen 276 minuten en 317 opgaven') && tb.includes('Oefentijd per vak: Rekenen 190 min, Taal 80 min, Topo 6 min') && tb.includes('Een niveau omhoog: Rekenen (2 keer)') && tb.includes('Vraagt nog oefening: Taal'), 'laatste week: terugblik per kind (dagen over alle vakken, oefentijd, niveaus omhoog, oefening pas onder 50%)');
+  { const ek = (await page.textContent('#eindeKaart')).replace(/\s+/g, ' ');
+    ok(await page.isVisible('#eindeKaart') && ek.includes('Uw gratis maand loopt tot en met') && ek.includes('niets afgeschreven') && !/€/.test(ek), 'laatste week: rustige kaart bovenaan met de datum, zonder prijs');
+    const y = await page.$eval('#eindeKaart', e => e.getBoundingClientRect().top), yr = await page.$eval('#resultatenKaart', e => e.getBoundingClientRect().top);
+    ok(y < yr, 'laatste week: de kaart staat boven Resultaten');
+    await page.click('#eindeNaar'); await page.waitForTimeout(700);
+    ok(Math.abs(await page.$eval('#abonnement', e => e.getBoundingClientRect().top)) < 80, 'laatste week: de knop springt naar Abonnement'); }
   const ab2 = (await page.textContent('#abonnement')).replace(/\s+/g, ' ');
   ok(ab2.includes('Verder na uw gratis maand?') && ab2.includes('geen extra gratis week') && ab2.includes('stopt het vanzelf') && await page.isChecked('input[name=pakket][value=compleet]') && !(await page.isChecked('input[name=plan][value=jaar]')) && !(await page.isChecked('input[name=plan][value=maand]')), 'laatste week: kiezen, geen termijn vooraf aangevinkt, geen extra gratis week');
   ok((await page.textContent('#startKnop')).includes('Verder na mijn gratis maand') && await page.isHidden('#agendaKnop'), 'laatste week: knop "Verder na mijn gratis maand"');
@@ -87,6 +95,18 @@ try {
   ok((await page.textContent('#verderBedrag')).includes('€7,95 per maand'), 'laatste week: bedrag past zich aan bij per maand');
   await page.click('label:has(input[name=plan][value=jaar])');
   await foto('maand-3-laatste-week', '#abonnement');
+  // na afloop (de 7 extra dagen): de kaart zegt tot wanneer het nog open is, en de betaalde periode begint vandaag
+  { const voorbij = new Date(Date.now() - 864e5).toISOString(); st.maand.tot = voorbij; st.maandVerder = voorbij;
+    await page.reload(); await page.waitForSelector('#eindeKaart:not(.verborgen)');
+    ok((await page.textContent('#eindeKaart')).includes('Uw gratis maand is voorbij') && (await page.textContent('#eindeKaart')).includes('nog open tot en met'), 'na afloop: de kaart zegt tot wanneer de vakken nog open zijn');
+    await page.click('label:has(input[name=plan][value=jaar])');
+    const vandaag = await page.evaluate(() => datum(new Date()));
+    ok((await page.textContent('#verderBedrag')).includes('De betaalde periode begint op ' + vandaag), 'na afloop: de betaalde periode begint vandaag (' + vandaag + ')');
+    st.dicht = true; await page.reload(); await page.waitForSelector('#eindeKaart:not(.verborgen)');
+    ok((await page.textContent('#eindeKaart')).includes('Oefenen staat nu uit') && (await page.textContent('#eindeKaart')).includes('bewaard'), 'toegang dicht: de kaart zegt dat oefenen uit staat en de voortgang bewaard is');
+    ok(await page.evaluate(() => { melding('Failed to fetch', true); return [...document.querySelectorAll('.melding')].pop().textContent; }) === 'Geen verbinding met internet. Controleer de verbinding en probeer het opnieuw.', 'geen verbinding: een Nederlandse melding in plaats van "Failed to fetch"');
+    st.dicht = false; const eind2 = new Date(Date.now() + 3 * 864e5).toISOString(); st.maand.tot = eind2; st.maandVerder = eind2;
+    await page.reload(); await page.waitForSelector('#startKnop'); await page.click('label:has(input[name=plan][value=jaar])'); }
   await page.check('#vAkkoord'); await page.check('#vDirect'); await page.click('#startKnop');
   await page.waitForURL('https://www.mollie.com/**', { timeout: 10000 });
   ok(st.start && st.start.pakket === 'compleet' && st.start.plan === 'jaar', 'laatste week: naar iDEAL met Compleet per jaar');
@@ -99,9 +119,13 @@ try {
   ACTIE = ",actie:{code:'NIEUWJAAR',tot:'2099-01-31',kop:'Nieuwjaarsactie: de eerste maand gratis',tekst:'Meld u aan en oefen een maand gratis.'}";
   await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1');
   ok(await p2.isVisible('#stapMaand') && await p2.isHidden('#kiesStap') && await p2.isHidden('#mdCode') && (await p2.inputValue('#mdCode')) === 'NIEUWJAAR', 'actie: gewone aanmelding toont de gratis maand, zonder codeveld');
+  ok(await p2.isHidden('#mdLosVak'), 'actie zonder los vak: geen extra zin');
+  await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1&pakket=rekenen&plan=jaar');
+  ok(await p2.isVisible('#stapMaand') && (await p2.textContent('#mdLosVak')).includes('Daarna kiest u zelf: één vak, Compleet of niets'), 'actie via "Eén vak": de zin dat u eerst alle vakken probeert');
+  await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1');
   ok((await p2.textContent('#stapMaand h2')) === 'Nieuwjaarsactie: de eerste maand gratis' && (await p2.textContent('#stapMaand h2 + p')).startsWith('Meld u aan'), 'actie: eigen kop en tekst');
   await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1&maand=vrienden');
-  ok((await p2.inputValue('#mdCode')) === 'VRIENDEN' && await p2.isVisible('#mdCode'), 'actie: een eigen maandcode (VRIENDEN) blijft gewoon werken');
+  ok((await p2.inputValue('#mdCode')) === 'VRIENDEN' && await p2.isHidden('#mdCode'), 'actie: een eigen maandcode (VRIENDEN) blijft gewoon werken, zonder codeveld (code staat al in de link)');
   await p2.goto('http://127.0.0.1:8766/account.html?aanmelden=1&kopen=typen');
   ok(await p2.isHidden('#stapMaand'), 'actie: de typcursus kopen gaat gewoon door');
   ACTIE = ",actie:{code:'NIEUWJAAR',tot:'2020-01-31'}";

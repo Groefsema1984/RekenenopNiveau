@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Ouderportaal · Taal en Rekenen op Niveau</title>
-<link rel="stylesheet" href="stijl.css?v=19">
+<link rel="stylesheet" href="stijl.css?v=20">
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0C1D48">
 <script src="js/winkel.js"></script>
@@ -27,7 +27,7 @@
       <p>We weten niet wie u bent. Daarom kunnen we deze codes niet per mail sturen. Druk deze pagina af, bewaar hem als pdf of maak er een foto van.</p>
       <p class="label">Accountcode <span class="zacht klein">(om in te loggen)</span></p><div class="code" id="cAccount"></div>
       <p class="label">Reservecode <span class="zacht klein">(als u de accountcode kwijt bent)</span></p><div class="code" id="cReserve"></div>
-      <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt en hebt u al eens betaald? Mail ons dan de datum en het bedrag van die betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. Hebt u nog niets betaald, bijvoorbeeld in de gratis maand? Dan kunnen wij uw account niet terugvinden, want wij bewaren geen naam of e-mailadres. Zolang u bent ingelogd, maakt u onder Account zelf nieuwe codes.</p>
+      <p class="klein zacht">Bewaar de codes op een veilige plek, bijvoorbeeld in uw wachtwoordmanager. Iedereen met de accountcode kan in uw account. Met de reservecode maakt u zelf een nieuwe accountcode. Bent u beide kwijt en hebt u al eens betaald? Mail ons dan de datum en het bedrag van die betaling. Wij zoeken die op bij Mollie en sturen u nieuwe codes. Hebt u nog niets betaald, bijvoorbeeld in de gratis maand? Dan kunnen wij uw account niet terugvinden, want wij bewaren geen naam of e-mailadres. Zolang u bent ingelogd, maakt u zelf nieuwe codes: onder Uw gegevens, bij Nieuwe accountcode maken.</p>
       <p class="rij geenprint"><button class="knop zacht" type="button" id="cPrint">Afdrukken of opslaan als pdf</button><button class="knop zacht" type="button" id="cBestand">Download codes</button></p>
       <label class="vink geenprint"><input type="checkbox" id="cBewaard"> <span>Ik heb beide codes bewaard.</span></label>
       <p class="geenprint"><button class="knop" type="button" id="cVerder" disabled>Verder</button></p>
@@ -204,6 +204,7 @@
       <div id="koppelLijst"></div>
       <p class="klein zacht">Eenmaal gekoppeld blijft het apparaat gekoppeld. Later een nieuw apparaat? Klik bij uw kind op "Koppel een apparaat".</p></div>
 
+    <div class="kaart verborgen eindekaart" id="eindeKaart" aria-live="polite"></div>
     <div class="kaart" id="resultatenKaart"><h2>Resultaten en ouderplan</h2><div id="resultaten"><p class="zacht klein">Even laden…</p></div></div>
 
     <div class="kaart verborgen" id="reviewKaart"></div>
@@ -260,12 +261,12 @@
 <script src="js/sociaal.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase-2.49.4.js"></script>
-<script src="js/gedeeld.js?v=2"></script>
+<script src="js/gedeeld.js?v=10"></script>
 <script src="js/tarieven.js?v=5"></script><script src="js/toon.js"></script>
 <script src="vendor/qrcode-generator-1.4.4.js"></script>
-<script src="js/portaal.js?v=51"></script>
-<script src="js/resultaten.js?v=6"></script>
-<script src="js/aanmelden.js?v=5"></script>
+<script src="js/portaal.js?v=52"></script>
+<script src="js/resultaten.js?v=7"></script>
+<script src="js/aanmelden.js?v=11"></script>
 <script src="js/prijzen.js?v=10"></script>
 </body>
 </html>

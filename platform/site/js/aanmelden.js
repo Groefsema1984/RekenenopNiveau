@@ -5,7 +5,7 @@
 (function () {
   const f = document.getElementById('kiezer'); if (!f || !new URLSearchParams(location.search).has('aanmelden')) return;
   // ingebouwde browser van Facebook, Instagram of TikTok (via een advertentie): daar gaat terugkomen na iDEAL vaak mis
-  if (/FBAN|FBAV|Instagram|musical_ly|BytedanceWebview/i.test(navigator.userAgent || '')) toon('#inAppBrowser');
+  if (/FBAN|FBAV|Instagram|musical_ly|BytedanceWebview/i.test(navigator.userAgent || '')) { toon('#inAppBrowser'); toon('#cInApp'); }   // ook op het codescherm, ook bij de gratis maand (keuring 31)
   const rijen = $('#kindRijen'), opties = '<option value="">Groep of klas…</option>' + GROEPEN.map(g => `<option>${g}</option>`).join('');
   const kies = naam => (f.querySelector(`input[name=${naam}]:checked`) || {}).value;
   // de bijnamen blijven staan als de ouder het aantal kinderen verandert
@@ -129,17 +129,27 @@
   const metActie = !ZOEK.has('maand') && !ZOEK.has('cadeau') && !ZOEK.has('kopen') && !!ACTIE;
   if (ZOEK.has('maand') || metActie) {
     toon('#kiesStap', false); toon('#aanmeldVervolg', false); toon('#stapMaand');
+    // gratis maand: geen iDEAL, dus de tip over betalen in de ingebouwde browser is niet nodig
+    toon('#inAppBrowser', false);
     $('#mdGroep').innerHTML = opties;
     $('#mdCode').value = (metActie ? ACTIE.code : ZOEK.get('maand') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
-    if (metActie) {
-      // de ouder hoeft geen code te zien of te typen
-      toon('#mdCode', false); toon('label[for="mdCode"]', false);
+    // staat de code al in de link (actie of bijvoorbeeld ?maand=JANUARI2027), dan hoeft de ouder hem niet te zien
+    const codeVeld = aan => { toon('#mdCode', aan); toon('label[for="mdCode"]', aan); };
+    if ($('#mdCode').value.length >= 4) codeVeld(false);
+    // tijdens de actie dezelfde kop en uitleg, ook via een link met eigen code (advertentie, vrienden)
+    if (ACTIE) {
       if (ACTIE.kop) $('#stapMaand h2').textContent = ACTIE.kop;
       if (ACTIE.tekst) $('#stapMaand h2 + p').textContent = ACTIE.tekst;
     }
+    // via "Eén vak" op de prijzenpagina: zeg dat de gratis maand alle vakken geeft en de keuze daarna komt (kwaliteitscontrole 31b)
+    if (/^[a-z]+$/.test(ZOEK.get('pakket') || '') && ZOEK.get('pakket') !== 'compleet' && !$('#mdLosVak')) {
+      const p = document.createElement('p'); p.id = 'mdLosVak'; p.className = 'klein';
+      p.textContent = 'U probeert nu alle vakken. Daarna kiest u zelf: één vak, Compleet of niets.';
+      $('#stapMaand h2 + p').after(p);
+    }
     $('#mdKnop').onclick = async e => {
       const code = $('#mdCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (code.length < 4 || code.length > 16) return toonFout(veldFout($('#mdCode'), 'Vul de code in die u heeft gekregen.'));
+      if (code.length < 4 || code.length > 16) { codeVeld(true); return toonFout(veldFout($('#mdCode'), 'Vul de code in die u heeft gekregen.')); }
       const k = { bijnaam: $('#mdBijnaam').value.trim(), groep: $('#mdGroep').value };
       if (!k.bijnaam || k.bijnaam.length > 20 || /[<>"&]/.test(k.bijnaam)) return toonFout(veldFout($('#mdBijnaam'), k.bijnaam ? 'Een bijnaam is hooguit 20 tekens, zonder tekens als < en >.' : 'Vul een bijnaam in, bijvoorbeeld Vos.'));
       if (!GROEPEN.includes(k.groep)) return toonFout(veldFout($('#mdGroep'), 'Kies de groep of klas.'));
@@ -150,7 +160,7 @@
         await functie('ouder', { actie: 'maandcode_inwisselen', code, akkoord: st.voorwaarden });
         // net als na iDEAL: eerst de accountcode laten bewaren, dan koppelen
         location.href = 'account.html?betaling=terug';
-      } catch (err) { knop.disabled = false; knop.textContent = 'Start de gratis maand'; melding(err.message, true, 9000); }
+      } catch (err) { knop.disabled = false; knop.textContent = 'Start de gratis maand'; codeVeld(true); melding(err.message, true, 9000); }
     };
   }
   // stap 1 → 2
