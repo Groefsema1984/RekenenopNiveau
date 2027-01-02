@@ -251,7 +251,7 @@ function rsKind(el, k, knoppen) {
       <p class="rs-tel"><span>${rsMeer(k.slim.totaal, 'keer', 'keer')} in totaal</span><span>${rsMeer(k.slim.week, 'keer', 'keer')} deze week</span><span>10 min herhalen + 10 min nieuw</span></p></div>
     <details class="rs-alle" id="rsAlle"${RS_OPEN ? ' open' : ''}><summary>Bekijk de cijfers: minuten, opgaven en vooruitgang</summary>${cijfers}</details>
     <h3>Per vak</h3><div class="rs-tegels">${tegels.join('')}</div>
-    <p class="klein zacht">In de meeste vakken telt een vraag waarbij uw kind een hint gebruikte als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. Vragen en antwoorden zelf bewaren we niet, alleen de soort fout. Gebruik dit overzicht om samen te oefenen, niet als rapport of straf.</p>`;
+    <p class="klein zacht">In de meeste vakken telt een vraag waarbij uw kind een hint gebruikte als fout. De analyse gaat over de laatste 30 dagen. Alles hier komt uit wat ${esc(k.bijnaam)} in de apps oefende. We bewaren welke vraag uw kind maakte en of die goed was. Bij een fout bewaren we soms ook het korte antwoord, zoals een getal of één woord. Dat wissen we na 2 jaar. Gebruik dit overzicht om samen te oefenen, niet als rapport of straf.</p>`;
 }
 document.addEventListener('toggle', e => { if (e.target && e.target.id === 'rsAlle') RS_OPEN = e.target.open; }, true);
 document.addEventListener('click', e => {
