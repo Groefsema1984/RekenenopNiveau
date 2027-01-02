@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&typeof window.RON_GS_TEST==="string")?window.RON_GS_TEST:"";   // alleen tests (gs-mock) zetten RON_GS_TEST
 // Online = de echte app met servers (scholenplatform, ouderomgeving). Tests zetten window.TON_ENDPOINT='' voor testmodus.
 const OPN_ONLINE = !(typeof window!=="undefined"&&window.TON_ENDPOINT==="");
-const BOUW = '82ea98b03b';
+const BOUW = '516d4d8c92';
 // Schoolpilots. De code op het kaartje begint met de twee letters van de school (KU-ABCDE-FGHJK). De app praat dan met het
 // scholenplatform van Op Niveau (Supabase in de EU, functie `school`): alleen codes en nummers, geen namen, geen e-mailadressen.
 // url leeg = pilot nog niet gestart.
@@ -1882,8 +1882,8 @@ function succesItem(ctx,nietLd){
 }
 const fbOpen = () => Object.entries(S.fb).filter(([k,f])=>!f.opgelost&&LD[k]);
 const ZF_NA_DAGEN = 7;
-const fbNa = () => Object.entries(S.fb).filter(([k,f])=>f.opgelost&&f.na&&f.na<=Date.now()&&LD[k]);   // opgeloste Zeker-fouten waarvan de week om is
-const fbDue = () => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=Date.now())).concat(fbNa());
+const fbNa = (grens=Date.now()) => Object.entries(S.fb).filter(([k,f])=>f.opgelost&&f.na&&f.na<=grens&&LD[k]);   // opgeloste Zeker-fouten waarvan de week om is
+const fbDue = (grens=Date.now()) => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=grens)||(grens>Date.now()&&!f.dueT)).concat(fbNa(grens));   // met een grens later vandaag (Herhaal nu) telt een verse fout ook mee, net als in herhaalPlanning
 
 // ---------- welke vraag komt nu? ----------
 // ctx: {modus:'slim'|'domein'|'sub'|'ld'|'fouten', niv, dom, sub, ld, recent:[ldIds]}
@@ -1903,14 +1903,15 @@ function volgende(ctx){
     if(l.niv!==niv && !(ctx.modus==='slim'&&l.niv<niv)) return false;
     if(ctx.dom&&l.dom!==ctx.dom) return false; if(ctx.sub&&l.sub!==ctx.sub) return false; return true };
   // 1. foutenbank (Zeker én fout eerst)
-  const due=fbDue().filter(([k])=>inScope(k)).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t));
+  const grens=ctx.modus==='herhaal'&&typeof dagEinde==='function'?dagEinde():Date.now();   // Herhaal nu: alles van vandaag, net als de knop
+  const due=fbDue(grens).filter(([k])=>inScope(k)).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t));
   const kans = ctx.modus==='fouten'||ctx.modus==='herhaal'?1 : due.length&&due[0][1].zf?.6:.35;
   // herhaalvraag uit de foutenbank: geen tweeling van een vraag die net in de ronde was (keuring 16 R1, 24-12); anders het volgende leerdoel
   const fbItem=lijst=>{ for(const [k] of lijst.slice(0,4)) for(let p=0;p<3;p++){ const x=maakItem(k,{trede:3,vorm:LD[k].opties?'mc':(LD[k].antw?'open':null),bron:'herhaal'}); if(!rondeTweeling(x)) return x } return null };
   if(due.length&&Math.random()<kans){ const x=fbItem(due); if(x) return x }
   if(ctx.modus==='fouten'){ const open=fbOpen().filter(([k,f])=>!(f.rij>0&&f.dueT>Date.now()&&recent.includes(k))).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return fbItem(open)||maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].opties?'mc':(LD[open[0][0]].antw?'open':null),bron:'herhaal'}); return null }
   // 1b. herhaalmomenten (gespreide herhaling van beheerste leerdoelen)
-  if(['slim','domein','herhaal'].includes(ctx.modus)){ const od=onderhoudDue().filter(([k])=>ctx.modus==='herhaal'||(LD[k].niv<=niv&&(!ctx.dom||LD[k].dom===ctx.dom)&&!recent.includes(k)));
+  if(['slim','domein','herhaal'].includes(ctx.modus)){ const od=onderhoudDue(grens).filter(([k])=>ctx.modus==='herhaal'||(LD[k].niv<=niv&&(!ctx.dom||LD[k].dom===ctx.dom)&&!recent.includes(k)));
     if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
   if(ctx.modus==='herhaal') return null;
   if(ctx.modus==='ld') return itemVoor(ctx.ld);
@@ -7691,7 +7692,7 @@ function quizHtml(){
   const dicht = SES.soort!=='oefen';   // toets, instaptoets, meting: pas bij de uitslag goed of fout (Sander 28-12: blauwe streepjes)
   const dots = `<div class="voortgang${dicht?' dicht':''}">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(dicht?'b':SES.res[i]?'g':herst(i)?'h':'f'):i===SES.i?'nu':''}"${i<SES.res.length?` title="${dicht?'gemaakt':SES.res[i]?'goed':herst(i)?'hersteld':'nog fout'}"`:''}></i>`).join('')}</div>`
     + (SES.soort==='oefen'&&SES.res.some(x=>!x)?`<div class="voortgang-uitleg" aria-hidden="true"><span><i class="g"></i>goed</span><span><i class="h"></i>hersteld</span><span><i class="f"></i>nog fout</span></div>`:'');
-  const label = it.vooruit&&it.bron!=='spiegel'?'Vooruit · alvast een stapje verder':it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde denkstap, andere getallen':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='film'?'Na het filmpje · probeer het zelf':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
+  const label = it.vooruit&&it.bron!=='spiegel'?'Vooruit · alvast een stapje verder':it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde denkstap, andere getallen':it.bron==='succes'?(ldS(it.ld).b>=DREMPEL?'Even iets wat je al goed kunt':'Even iets makkelijkers'):it.bron==='film'?'Na het filmpje · probeer het zelf':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const rm = it.rm?`<button class="rmknop" onclick="toonRekenmachine()" title="Rekenmachine">🧮 Rekenmachine</button>`:`<span class="rmknop dicht" title="Rekenmachine niet toegestaan">🧮 Uit het hoofd of op kladpapier</span>`;
   const tk = tafelkaartKnop(it);
@@ -7836,15 +7837,16 @@ function toonFeedback(it,res){
     if(!spiegel&&sp&&SES&&SES.soort==='oefen') SES.spiegelLater=it;   // zou het de derde meerkeuzevraag op rij worden: na de volgende vraag met een andere vorm alsnog aanbieden
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel'&&!it.vooruit){   // Vooruit is stof van het volgende niveau: geen noodrem (keuring 16). frustratie-noodrem: niet nog een keer dezelfde denkstap, eerst weer succes
-      const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld;
-      fb.insertAdjacentHTML('beforeend',(kortZin()?`<p class="noodrem">Deze is nog lastig. Dat is normaal. ${f&&f.geparkeerd?'Over 2 dagen komt hij terug.':'Je oefent hem later nog eens.'} Nu eerst iets makkelijkers.</p>`:`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat makkelijker is.</p>`)) }
+      const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld; const mk=SES.soort!=='oefen'||!!succesItem(SES.ctx,it.ld);   // alleen "iets makkelijkers" beloven als het er is (2e controle 1-1-2027)
+      fb.insertAdjacentHTML('beforeend',(kortZin()?`<p class="noodrem">Deze is nog lastig. Dat is normaal. ${f&&f.geparkeerd?'Over 2 dagen komt hij terug.':'Je oefent hem later nog eens.'} ${mk?'Nu eerst iets makkelijkers.':''}</p>`:`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} ${mk?'Nu eerst iets wat makkelijker is.':''}</p>`)) }
     else if(SES.soort==='oefen'&&!it.vooruit&&!it.tussen&&SES.res.length>=3&&SES.res.slice(-3).every(x=>!x)&&SES.nood3!==SES.res.length){   // noodrem ook na drie fouten op rij (kwaliteitscontrole 31, expert-gedrag)
-      SES.nood3=SES.res.length; SES.noodrem=it.ld;
-      fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Drie keer fout op rij. Dat is niet erg. Nu eerst iets makkelijkers.</p>`);
-      kn.insertAdjacentHTML('beforeend',` <button class="knop zacht" onclick="eindeSessie()">Klaar voor nu</button>`) }
+      SES.nood3=SES.res.length; SES.noodrem=it.ld; const mk=!!succesItem(SES.ctx,it.ld);
+      if(Q.spiegel&&!SES.spiegelLater) SES.spiegelLater=it; Q.spiegel=null; SES.spiegelNa=SES.res.length+3;   // na drie fouten geen spiegelvraag (even moeilijk), die komt later; eerst echt iets makkelijkers (2e controle 1-1-2027)
+      fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Drie keer fout op rij. Dat is niet erg.${mk?' Nu eerst iets makkelijkers.':' Lees de uitleg nog eens rustig.'}</p>`);
+      kn.innerHTML=`<button class="knop" onclick="naVraag()">${mk?'Verder met iets makkelijkers →':'Volgende →'}</button> <button class="knop zacht" onclick="eindeSessie()">Klaar voor nu</button>` }
   }
   // uitgestelde spiegelvraag: na een vraag met een andere vorm alsnog aanbieden (keuring 16)
-  if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
+  if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&!(SES.spiegelNa&&SES.res.length<SES.spiegelNa)&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
     let sp2=null; for(let p=0;p<5&&!sp2;p++){ let x=null; try{ x=spiegelVan(oud) }catch(e){} if(x&&!rondeTweeling(x)) sp2=x }
     if(sp2){ Q.spiegel=sp2; Q.spiegelVan=oud; kn.insertAdjacentHTML('afterbegin',`<button class="knop zacht spiegelknop" onclick="naarSpiegel()">Spiegelvraag van daarnet →</button> `) } }
   try{ meldKnop(it,res) }catch(e){}
@@ -7859,6 +7861,7 @@ function naVraag(){
   volgendeItem();
 }
 function eindeSessie(){
+  if(SES&&SES.soort==='oefen'&&!SES.res.length&&!SES.slimTot&&SES.ctx&&['herhaal','fouten'].includes(SES.ctx.modus)){ oefenActief=false; melding('Er is nu niets om te herhalen. Goed bezig!',4000); return go('home') }   // Herhaal nu met niets te herhalen: nooit "0 van de 0 goed" (2e controle 1-1-2027)
   oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
   const nu=DOMEINEN.map(d=>domB(niv,d.id));
   const rijen=DOMEINEN.map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
@@ -8427,8 +8430,9 @@ function onderhoudBij(it,res,x){
   if(!x.hd&&(x.b>=DREMPEL||(x.b>=.4&&res.goed&&!res.metHint))){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }   // ook half geleerde stof krijgt een herhaalmoment (kwaliteitscontrole 31)
 }
 const zfWeekKlaar = k => { const f=S.fb[k]; return !!(f&&f.opgelost&&((f.na&&f.na<=Date.now())||(f.naGoed&&Date.now()-f.naGoed<DAG))) };   // Zeker-fout komt vandaag al terug (of kwam net terug): geen tweede keer als onderhoud
-const onderhoudDue = () => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=Date.now()&&!(S.fb[k]&&!S.fb[k].opgelost)&&!zfWeekKlaar(k)).sort((a,b)=>a[1].hd-b[1].hd);
-const herhaalNu = () => fbDue().length+onderhoudDue().length;
+const dagEinde = () => { const d=new Date(); d.setHours(0,0,0,0); return d.getTime()+DAG };   // alles wat vandaag aan de beurt is (2e controle 1-1-2027: de knop telde per dag, de ronde per uur)
+const onderhoudDue = (grens=Date.now()) => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=grens&&!(S.fb[k]&&!S.fb[k].opgelost)&&!zfWeekKlaar(k)).sort((a,b)=>a[1].hd-b[1].hd);
+const herhaalNu = () => { const g=dagEinde(); return fbDue(g).length+onderhoudDue(g).length };   // zelfde grens als de knop en de ronde
 // alle geplande herhalingen: foutenbank + onderhoud
 function herhaalPlanning(){
   const nu=Date.now(), p=[];
@@ -8867,11 +8871,19 @@ const toetsSleutel=()=>'opn-toets-'+((typeof OPN_VAK!=='undefined'&&OPN_VAK.id)|
 function toetsWis(){ try{ localStorage.removeItem(toetsSleutel()) }catch(e){} }
 function toetsBewaar(){ if(!SES||!['toets','instap'].includes(SES.soort)||SES.meting||!S) return;
   try{ localStorage.setItem(toetsSleutel(),JSON.stringify({v:1,t:Date.now(),id:S.id||'',niv:S.niv||0,nT:(S.toetsen||[]).length,rest:SES.eind?Math.max(0,SES.eind-Date.now()):0,ses:SES})) }catch(e){} }
+// Na herladen de vragen opnieuw opbouwen uit leerdoel, seed en vorm: JSON bewaart geen functies (zoals v.toon bij "samen 100") en
+// geen RNG, dan liep de toets vast bij een fout antwoord (2e controle 1-1-2027). Velden die de toets later toevoegde blijven staan.
+function toetsHerbouw(ses){ if(typeof maakItem!=='function') return;
+  const bouw=o=>{ if(!o||typeof o!=='object') return o; if(Array.isArray(o)) return o.map(bouw);
+    if(o.ld&&o.seed!=null&&o.vorm&&typeof LD!=='undefined'&&LD[o.ld]){ try{ const n=maakItem(o.ld,{seed:o.seed,vorm:o.vorm,trede:o.trede,bron:o.bron,beeldStap:o.beeldStap});
+        if(n&&n.ld===o.ld&&n.vorm===o.vorm){ Object.keys(o).forEach(k=>{ if(!(k in n)) n[k]=o[k] }); return n } }catch(e){} return o }
+    Object.keys(o).forEach(k=>{ const w=o[k]; if(w&&typeof w==='object') o[k]=bouw(w) }); return o };
+  Object.keys(ses).forEach(k=>{ if(k!=='gezien'&&ses[k]&&typeof ses[k]==='object') ses[k]=bouw(ses[k]) }) }
 function toetsHervat(){ let x=null; try{ x=JSON.parse(localStorage.getItem(toetsSleutel())||'null') }catch(e){}
   if(!x) return false;
   const geldig=x.v===1&&x.ses&&S&&Date.now()-x.t<864e5&&(x.id||'')===(S.id||'')&&(x.niv||0)===(S.niv||0)&&x.nT===(S.toetsen||[]).length&&['toets','instap'].includes(x.ses.soort)&&x.ses.i<x.ses.n;
   if(!geldig||!confirm('Je was bezig met de '+String(x.ses.titel||'toets').replace(/^./,c=>c.toLowerCase())+'. Wil je verder gaan waar je was?')){ toetsWis(); return false }
-  SES=x.ses;
+  SES=x.ses; toetsHerbouw(SES);
   // JSON maakt van een Set een leeg object: zet SES.gezien terug uit de vragen die al geweest zijn (2e controle 1-1-2027: anders liep de toets vast)
   if(SES.gezien&&!(SES.gezien instanceof Set)) SES.gezien=new Set((SES.items||(SES.log||[]).map(a=>a&&a.it)).concat(SES.blok||[]).filter(Boolean).flatMap(it=>typeof sleutelsVan==='function'?sleutelsVan(it):[]));
   if(SES.eind) SES.eind=Date.now()+Math.max(60000,x.rest||0);
@@ -11602,10 +11614,10 @@ const OPN_VAK = {
     return { n: S.niv, p: d.reduce((a, b) => a + b, 0) / d.length, d, h: this.teHerhalen() };
   },
   // h = hoeveel er klaarstaat om te herhalen: herhalingen die op tijd terug moeten komen + fouten uit de foutenbank
-  teHerhalen() { return onderhoudDue().length + fbDue().length; },
+  teHerhalen() { return onderhoudDue(dagEinde()).length + fbDue(dagEinde()).length; },
   slim() { if (S && S.niv) startOefen({ modus: 'slim' }); },
   // Slimme Start deel 1 (herhalen): eerst wat op tijd terug moet komen, dan de foutenbank; is er niets, dan gewoon slim oefenen
-  herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue().length ? 'herhaal' : fbDue().length ? 'fouten' : 'slim' }); },
+  herhaal() { if (!S || !S.niv) return; startOefen({ modus: onderhoudDue(dagEinde()).length ? 'herhaal' : fbDue(dagEinde()).length ? 'fouten' : 'slim' }); },
   // Slimme Start: de ronde is klaar, maar het blok van 10 minuten loopt nog (opnapp.js opnSlimNaRonde). Na het herhalen
   // nieuwe stof in het onderdeel dat het meest terugkwam (de motor kiest net boven wat je al kunt); daarna gewoon slim oefenen.
   verder(vorig) {
