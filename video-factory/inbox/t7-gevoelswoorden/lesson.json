@@ -1,0 +1,115 @@
+{
+ "slug": "t7-gevoelswoorden",
+ "vak": "taal",
+ "groep": 7,
+ "titel": "Woorden voor gevoel",
+ "leerdoel": "Je leert precieze woorden voor gevoel en karakter.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je precieze woorden voor gevoel.",
+   "kop": "Woorden voor gevoel",
+   "tekst": "Meer dan blij of boos.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Blij en boos zijn goede woorden. Maar vaak kun je preciezer zeggen wat iemand voelt.",
+   "kop": "Preciezer",
+   "tekst": "Meer dan blij of boos.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zenuwachtig ben je als er iets spannends komt. Bijvoorbeeld vlak voor een spreekbeurt.",
+   "kop": "Zenuwachtig",
+   "tekst": "Voor iets spannends.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Opgelucht ben je als iets spannends goed is afgelopen. Je zucht en ontspant.",
+   "kop": "Opgelucht",
+   "tekst": "Het is goed afgelopen.",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Teleurgesteld ben je als iets tegenvalt. Je had op meer gehoopt.",
+   "kop": "Teleurgesteld",
+   "tekst": "Het valt tegen.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Jaloers ben je als je iets wilt wat een ander heeft. Trots ben je op iets wat goed ging.",
+   "kop": "Jaloers en trots",
+   "tekst": "Willen wat een ander heeft.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Er zijn ook woorden voor karakter. Die zeggen hoe iemand meestal is. Zoals behulpzaam, eerlijk of verlegen.",
+   "kop": "Karakter",
+   "tekst": "Hoe iemand meestal is.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Gevoel of karakter?",
+   "links": {
+    "kop": "Gevoel",
+    "tekst": "Vandaag is Aya zenuwachtig.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Karakter",
+    "tekst": "Aya is altijd behulpzaam.",
+    "soort": "neutraal"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Precieze woorden maken een verhaal sterker. De lezer snapt dan beter wat iemand voelt.",
+   "kop": "In een verhaal",
+   "tekst": "De lezer snapt het beter.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welke zin zegt het het preciest? Denk even na.",
+   "vraag": "Welke zin zegt het het preciest?",
+   "opties": [
+    "Lina voelt zich raar.",
+    "Lina is zenuwachtig voor de toets.",
+    "Lina heeft een gevoel."
+   ],
+   "antwoord": "Lina is zenuwachtig voor de toets.",
+   "antwoord_stem": "Lina is zenuwachtig voor de toets. Nu weet je precies wat ze voelt.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Zeg zo precies mogelijk wat iemand voelt. Zenuwachtig, opgelucht en teleurgesteld zijn gevoelens. Behulpzaam en eerlijk zeggen iets over karakter.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Zeg zo precies mogelijk wat iemand voelt",
+    "Zenuwachtig, opgelucht en teleurgesteld zijn gevoelens",
+    "Behulpzaam en eerlijk zeggen iets over karakter"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

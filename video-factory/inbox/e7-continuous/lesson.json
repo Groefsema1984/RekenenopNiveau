@@ -1,0 +1,161 @@
+{
+ "slug": "e7-continuous",
+ "vak": "engels",
+ "groep": 7,
+ "titel": "Wat gebeurt er nu?",
+ "leerdoel": "Je leert zeggen wat er nu gebeurt met am, is of are en -ing.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je zeggen wat er nu gebeurt.",
+   "kop": "Wat gebeurt er nu?",
+   "tekst": "am, is, are + -ing",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Wil je zeggen wat iemand nu aan het doen is? Dan gebruik je am, is of are, en een werkwoord met ing.",
+   "kop": "Nu bezig",
+   "tekst": "am, is, are + -ing",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "I am reading betekent: ik ben aan het lezen. Na I komt am.",
+   "kop": "I am",
+   "tekst": "I am reading.",
+   "component": {
+    "type": "woorden",
+    "zin": "I am reading a book.",
+    "markeer": [
+     {
+      "woord": "am",
+      "soort": "accent"
+     },
+     {
+      "woord": "reading",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij he, she en it gebruik je is. She is playing betekent: zij is aan het spelen.",
+   "kop": "He, she, it: is",
+   "tekst": "She is playing.",
+   "component": {
+    "type": "woorden",
+    "zin": "She is playing outside.",
+    "markeer": [
+     {
+      "woord": "is",
+      "soort": "accent"
+     },
+     {
+      "woord": "playing",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Bij you, we en they gebruik je are. They are eating betekent: zij zijn aan het eten.",
+   "kop": "You, we, they: are",
+   "tekst": "They are eating.",
+   "component": {
+    "type": "woorden",
+    "zin": "They are eating pizza.",
+    "markeer": [
+     {
+      "woord": "are",
+      "soort": "accent"
+     },
+     {
+      "woord": "eating",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo maak je de zin. Eerst wie. Dan am, is of are. Dan het werkwoord met ing.",
+   "kop": "Stap voor stap",
+   "punten": [
+    "Wie? I, she, they ...",
+    "am, is of are",
+    "werkwoord + -ing"
+   ],
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Let op de spelling. Bij run komt er een extra n bij: running. Bij write valt de e weg: writing.",
+   "kop": "Spelling",
+   "tekst": "running, writing",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een vraag maak je door am, is of are vooraan te zetten. Are you sleeping? Is he cooking?",
+   "kop": "Een vraag",
+   "tekst": "Are you sleeping?",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Nu of altijd?",
+   "links": {
+    "kop": "Nu bezig",
+    "tekst": "I am walking to school.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Altijd zo",
+    "tekst": "I walk to school every day.",
+    "soort": "neutraal"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welke zin is goed? Denk even na.",
+   "vraag": "Welke zin is goed?",
+   "opties": [
+    "He is swim.",
+    "He is swimming.",
+    "He swimming."
+   ],
+   "antwoord": "He is swimming.",
+   "antwoord_stem": "He is swimming. Bij he hoort is, en het werkwoord krijgt ing.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Nu bezig? Gebruik am, is of are. Het werkwoord krijgt -ing. Een vraag begint met am, is of are.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Nu bezig? Gebruik am, is of are",
+    "Het werkwoord krijgt -ing",
+    "Een vraag begint met am, is of are"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "slug": "bs7-provincie",
+ "vak": "burgerschap",
+ "groep": 7,
+ "titel": "De provincie",
+ "leerdoel": "Je leert wat een provincie doet en wie er de baas is.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat de provincie doet.",
+   "kop": "De provincie",
+   "tekst": "Tussen gemeente en land.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nederland heeft twaalf provincies. Elke provincie bestaat uit een aantal gemeenten.",
+   "kop": "Twaalf provincies",
+   "tekst": "Met veel gemeenten.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De provincie zit tussen de gemeente en het land in. Ze regelt dingen voor een groter gebied.",
+   "kop": "Tussenin",
+   "tekst": "Groter dan een gemeente.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "De provincie zorgt bijvoorbeeld voor de natuur. En voor wegen en bussen in de regio.",
+   "kop": "Taken",
+   "punten": [
+    "Natuur",
+    "Wegen tussen plaatsen",
+    "Bussen in de regio"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De inwoners kiezen elke vier jaar de Provinciale Staten. Dat zijn de volksvertegenwoordigers van de provincie.",
+   "kop": "Provinciale Staten",
+   "tekst": "Gekozen door de inwoners.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het dagelijks bestuur heet Gedeputeerde Staten. Zij voeren de plannen uit.",
+   "kop": "Gedeputeerde Staten",
+   "tekst": "Het dagelijks bestuur.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De voorzitter is de commissaris van de Koning. Die wordt benoemd door de regering.",
+   "kop": "De commissaris",
+   "tekst": "Benoemd, niet gekozen.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De Provinciale Staten kiezen ook de Eerste Kamer. Zo tellen ze mee voor het hele land.",
+   "kop": "Eerste Kamer",
+   "tekst": "Gekozen door de Staten.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Gemeente of provincie?",
+   "links": {
+    "kop": "Gemeente",
+    "tekst": "Een speeltuin in je wijk.",
+    "soort": "neutraal"
+   },
+   "rechts": {
+    "kop": "Provincie",
+    "tekst": "Een natuurgebied in de regio.",
+    "soort": "neutraal"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Er moet een nieuwe weg komen tussen twee dorpen. Wie beslist dat vaak? Denk even na.",
+   "vraag": "Een nieuwe weg tussen twee dorpen. Wie beslist dat vaak?",
+   "opties": [
+    "De provincie",
+    "De school in het dorp",
+    "De Europese Unie"
+   ],
+   "antwoord": "De provincie",
+   "antwoord_stem": "De provincie. Die zorgt vaak voor wegen tussen plaatsen.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Nederland heeft twaalf provincies. De inwoners kiezen de Provinciale Staten. De commissaris van de Koning is de voorzitter.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Nederland heeft twaalf provincies",
+    "De inwoners kiezen de Provinciale Staten",
+    "De commissaris van de Koning is de voorzitter"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

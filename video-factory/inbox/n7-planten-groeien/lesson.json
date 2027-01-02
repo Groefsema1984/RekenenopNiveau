@@ -1,0 +1,119 @@
+{
+ "slug": "n7-planten-groeien",
+ "vak": "natuur",
+ "groep": 7,
+ "titel": "Hoe groeit een plant?",
+ "leerdoel": "Je leert hoe een plant uit een zaadje groeit en wat hij nodig heeft.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je hoe een plant groeit.",
+   "kop": "Hoe groeit een plant?",
+   "tekst": "Van zaadje tot bloem.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een plant begint als een zaadje. In het zaadje zit een heel klein plantje met wat voedsel.",
+   "kop": "Het zaadje",
+   "tekst": "Een klein plantje en voedsel.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Krijgt het zaadje water en warmte? Dan gaat het kiemen. Het zaadje barst open.",
+   "kop": "Kiemen",
+   "tekst": "Water en warmte.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Eerst groeit er een worteltje naar beneden. Dan groeit er een stengel naar boven. Daarna komen de eerste blaadjes.",
+   "kop": "Zo groeit het",
+   "punten": [
+    "Een wortel naar beneden",
+    "Een stengel naar boven",
+    "De eerste blaadjes"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De wortels houden de plant vast in de grond. Ze nemen ook water op.",
+   "kop": "De wortels",
+   "tekst": "Vasthouden en water opnemen.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In de bladeren maakt de plant zijn eigen voedsel. Daarvoor heeft hij licht, water en lucht nodig.",
+   "kop": "De bladeren",
+   "tekst": "Licht, water en lucht.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zonder licht kan een plant geen voedsel maken. Dan wordt hij zwak.",
+   "kop": "Licht",
+   "tekst": "Nodig voor voedsel.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Later krijgt de plant bloemen. Uit een bloem komen weer nieuwe zaadjes.",
+   "kop": "Bloemen",
+   "tekst": "Nieuwe zaadjes.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Wat heeft hij nodig?",
+   "links": {
+    "kop": "Kiemen",
+    "tekst": "Water en warmte.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Groeien",
+    "tekst": "Licht, water en lucht.",
+    "soort": "goed"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een plant staat een paar weken in een donkere kast. Wat gebeurt er? Denk even na.",
+   "vraag": "Een plant staat weken in een donkere kast. Wat gebeurt er?",
+   "opties": [
+    "Hij groeit sneller",
+    "Er verandert niets",
+    "Hij wordt zwak en bleek"
+   ],
+   "antwoord": "Hij wordt zwak en bleek",
+   "antwoord_stem": "Hij wordt zwak en bleek. Zonder licht kan hij geen voedsel maken.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een zaadje kiemt met water en warmte. Eerst komt de wortel, dan de stengel en de blaadjes. Een plant heeft licht, water en lucht nodig.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een zaadje kiemt met water en warmte",
+    "Eerst komt de wortel, dan de stengel en de blaadjes",
+    "Een plant heeft licht, water en lucht nodig"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

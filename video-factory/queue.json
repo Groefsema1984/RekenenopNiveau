@@ -1204,6 +1204,31 @@
    "status": "keuring",
    "bijgewerkt": "2027-01-02T07:05",
    "notitie": "groen door 16"
+  },
+  "t6-vergelijken": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T11:46",
+   "notitie": ""
+  },
+  "t7-gevoelswoorden": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T11:49",
+   "notitie": ""
+  },
+  "e7-continuous": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T11:52",
+   "notitie": ""
+  },
+  "n7-planten-groeien": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T11:54",
+   "notitie": ""
+  },
+  "bs7-provincie": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T11:57",
+   "notitie": ""
   }
  }
 }
