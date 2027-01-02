@@ -1,0 +1,161 @@
+{
+ "slug": "t7-meervoud-s-en",
+ "vak": "taal",
+ "groep": 7,
+ "titel": "Meervoud: -s, -'s of -en",
+ "leerdoel": "Je leert wanneer het meervoud -en, -s of -'s krijgt.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je het meervoud met en, met s of met apostrof s.",
+   "kop": "Meervoud",
+   "tekst": "-en, -s of -'s?",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Meervoud betekent meer dan één. Eén boek, twee boeken.",
+   "kop": "Meer dan één",
+   "tekst": "één boek, twee boeken",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De meeste woorden krijgen en. Zoals boeken, bomen en huizen.",
+   "kop": "Meestal -en",
+   "tekst": "boeken, bomen, huizen",
+   "component": {
+    "type": "woorden",
+    "zin": "Bij de huizen staan hoge bomen.",
+    "markeer": [
+     {
+      "woord": "huizen",
+      "soort": "accent"
+     },
+     {
+      "woord": "bomen",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Eindigt een woord op el, er, em of en? Dan krijgt het meestal een s. Zoals tafels en bakkers.",
+   "kop": "Vaak -s",
+   "tekst": "tafels, bakkers",
+   "component": {
+    "type": "woorden",
+    "zin": "De bakkers zetten brood op de tafels.",
+    "markeer": [
+     {
+      "woord": "bakkers",
+      "soort": "accent"
+     },
+     {
+      "woord": "tafels",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ook woorden op je krijgen een s. Eén meisje, twee meisjes.",
+   "kop": "Op -je: -s",
+   "tekst": "meisjes, huisjes",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Eindigt een woord op a, i, o, u of y? Dan zet je een apostrof voor de s. Zoals auto's en opa's.",
+   "kop": "Apostrof s",
+   "tekst": "auto's, opa's",
+   "component": {
+    "type": "woorden",
+    "zin": "De opa's stappen in de auto's.",
+    "markeer": [
+     {
+      "woord": "opa's",
+      "soort": "accent"
+     },
+     {
+      "woord": "auto's",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De apostrof helpt bij het lezen. Zonder apostrof zou je autos lezen, met een korte o.",
+   "kop": "Waarom?",
+   "tekst": "Zo lees je het goed.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo kies je. Eindigt het woord op een a, i, o, u of y? Dan apostrof s. Op el, er, em, en of je? Dan s. Anders meestal en.",
+   "kop": "Stap voor stap",
+   "punten": [
+    "Op a, i, o, u, y: -'s",
+    "Op -el, -er, -em, -en, -je: -s",
+    "Anders meestal -en"
+   ],
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Welk meervoud?",
+   "links": {
+    "kop": "-s",
+    "tekst": "lepels, emmers",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "-'s",
+    "tekst": "pizza's, kano's",
+    "soort": "goed"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Eén baby, twee ...? Hoe schrijf je het? Denk even na.",
+   "vraag": "Eén baby, twee ...?",
+   "opties": [
+    "baby's",
+    "babyen",
+    "babys"
+   ],
+   "antwoord": "baby's",
+   "antwoord_stem": "Baby's. Het woord eindigt op een y. Dus zet je een apostrof voor de s.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "De meeste woorden krijgen -en. Op -el, -er, -em, -en of -je krijg je -s. Op a, i, o, u of y schrijf je -'s.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "De meeste woorden krijgen -en",
+    "Op -el, -er, -em, -en of -je krijg je -s",
+    "Op a, i, o, u of y schrijf je -'s"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "slug": "t6-g-of-ch",
+ "vak": "taal",
+ "groep": 6,
+ "titel": "G of ch?",
+ "leerdoel": "Je leert wanneer je g schrijft en wanneer ch.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wanneer je g schrijft en wanneer ch.",
+   "kop": "G of ch?",
+   "tekst": "Ze klinken hetzelfde.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Zeg goed en lachen. De g en de ch klinken bijna hetzelfde. Daarom twijfel je soms.",
+   "kop": "Zelfde klank",
+   "tekst": "goed en lachen",
+   "component": {
+    "type": "woorden",
+    "zin": "Het is goed om te lachen.",
+    "markeer": [
+     {
+      "woord": "goed",
+      "soort": "accent"
+     },
+     {
+      "woord": "lachen",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De meeste woorden schrijf je met een g. Denk aan groot, regen en vogel.",
+   "kop": "Meestal een g",
+   "tekst": "groot, regen, vogel",
+   "component": {
+    "type": "woorden",
+    "zin": "Een grote vogel zit in de regen.",
+    "markeer": [
+     {
+      "woord": "grote",
+      "soort": "accent"
+     },
+     {
+      "woord": "vogel",
+      "soort": "accent"
+     },
+     {
+      "woord": "regen",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Hoor je de klank vlak voor een t? Dan schrijf je meestal ch. Zoals in lucht, nacht en licht.",
+   "kop": "Voor een t: ch",
+   "tekst": "lucht, nacht, licht",
+   "component": {
+    "type": "woorden",
+    "zin": "In de nacht zie je geen licht in de lucht.",
+    "markeer": [
+     {
+      "woord": "nacht",
+      "soort": "accent"
+     },
+     {
+      "woord": "licht",
+      "soort": "accent"
+     },
+     {
+      "woord": "lucht",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Zo kies je. Hoor je de klank voor een t? Schrijf dan ch. Anders schrijf je meestal g.",
+   "kop": "Stap voor stap",
+   "punten": [
+    "Hoor je de klank voor een t?",
+    "Ja: schrijf ch",
+    "Nee: meestal een g"
+   ],
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Let op. Komt het woord van een woord met een g? Dan houd je de g. Hij zegt komt van zeggen. Hoogte komt van hoog.",
+   "kop": "Let op",
+   "tekst": "zegt van zeggen, hoogte van hoog",
+   "component": {
+    "type": "woorden",
+    "zin": "Hij zegt dat de hoogte goed is.",
+    "markeer": [
+     {
+      "woord": "zegt",
+      "soort": "accent"
+     },
+     {
+      "woord": "hoogte",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een paar woorden zonder t schrijf je toch met ch. Zoals lachen, kachel en juichen. Die moet je onthouden.",
+   "kop": "Onthouden",
+   "tekst": "lachen, kachel, juichen",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Voor een t of niet?",
+   "links": {
+    "kop": "Ch",
+    "tekst": "zacht, echt, tocht",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "G",
+    "tekst": "zagen, logo, gras",
+    "soort": "goed"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Twijfel je nog? Zoek het woord dan op in het woordenboek.",
+   "kop": "Twijfel je?",
+   "tekst": "Zoek het op.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welk woord is goed geschreven? Denk even na.",
+   "vraag": "Welk woord is goed geschreven?",
+   "opties": [
+    "de gragt",
+    "de grachd",
+    "de gracht"
+   ],
+   "antwoord": "de gracht",
+   "antwoord_stem": "De gracht. De klank staat voor een t. Dus schrijf je ch.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "De meeste woorden schrijf je met een g. Voor een t schrijf je meestal ch. Komt het van een woord met g? Houd de g.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "De meeste woorden schrijf je met een g",
+    "Voor een t schrijf je meestal ch",
+    "Komt het van een woord met g? Houd de g"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

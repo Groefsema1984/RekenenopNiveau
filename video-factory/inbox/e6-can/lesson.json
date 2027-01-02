@@ -1,0 +1,153 @@
+{
+ "slug": "e6-can",
+ "vak": "engels",
+ "groep": 6,
+ "titel": "Can en can't",
+ "leerdoel": "Je leert zeggen wat je wel en niet kunt in het Engels.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je can en can't.",
+   "kop": "Can en can't",
+   "tekst": "Kunnen en niet kunnen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Can betekent kunnen. I can swim betekent: ik kan zwemmen.",
+   "kop": "Can",
+   "tekst": "I can swim.",
+   "component": {
+    "type": "woorden",
+    "zin": "I can swim.",
+    "markeer": [
+     {
+      "woord": "can",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Can't betekent niet kunnen. I can't fly betekent: ik kan niet vliegen.",
+   "kop": "Can't",
+   "tekst": "I can't fly.",
+   "component": {
+    "type": "woorden",
+    "zin": "I can't fly.",
+    "markeer": [
+     {
+      "woord": "can't",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Can't is kort voor cannot. Je zegt het als één woord.",
+   "kop": "Kort",
+   "tekst": "can't = cannot",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Na can komt het werkwoord zonder s. Je zegt she can swim. Dus niet she can swims.",
+   "kop": "Geen s",
+   "tekst": "She can swim.",
+   "component": {
+    "type": "woorden",
+    "zin": "She can swim.",
+    "markeer": [
+     {
+      "woord": "can",
+      "soort": "accent"
+     },
+     {
+      "woord": "swim",
+      "soort": "accent"
+     }
+    ]
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Ook can zelf krijgt nooit een s. Het is he can, en niet he cans.",
+   "kop": "Altijd can",
+   "tekst": "He can, niet he cans",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Een vraag maak je zo. Zet can vooraan. Can you swim? Je antwoordt: Yes, I can. Of: No, I can't.",
+   "kop": "Een vraag",
+   "punten": [
+    "Can you swim?",
+    "Yes, I can.",
+    "No, I can't."
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Wat kan een vis?",
+   "links": {
+    "kop": "Can",
+    "tekst": "A fish can swim.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Can't",
+    "tekst": "A fish can't walk.",
+    "soort": "fout"
+   },
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vertel het eens zelf. Wat kun jij? Zeg: I can ... En wat kun je niet? Zeg: I can't ...",
+   "kop": "Nu jij",
+   "tekst": "I can ... I can't ...",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welke zin is goed? Denk even na.",
+   "vraag": "Welke zin is goed?",
+   "opties": [
+    "She cans dance.",
+    "She can dance.",
+    "She can dances."
+   ],
+   "antwoord": "She can dance.",
+   "antwoord_stem": "She can dance. Na can komt het werkwoord zonder s. Ook can krijgt geen s.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Can betekent kunnen. Can't betekent niet kunnen. Na can komt het werkwoord zonder s.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Can betekent kunnen",
+    "Can't betekent niet kunnen",
+    "Na can komt het werkwoord zonder s"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

@@ -17,9 +17,9 @@
    "notitie": "live 1-1 (doorsturen PR 375, media PR 8)"
   },
   "bs5-wie-wil-wat": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-02T01:02",
-   "notitie": ""
+   "status": "approved",
+   "bijgewerkt": "2027-01-02T06:45",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)"
   },
   "bs6-klopt-dit-bericht": {
    "status": "approved",
@@ -37,14 +37,14 @@
    "notitie": "live 1-1 herstel 31 (groen 16, keuze Sander echte fouten)"
   },
   "bs7-grondwet": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2027-01-02T00:58"
+   "status": "approved",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)",
+   "bijgewerkt": "2027-01-02T06:45"
   },
   "bs8-machten": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2027-01-02T01:00"
+   "status": "approved",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)",
+   "bijgewerkt": "2027-01-02T06:45"
   },
   "e4-school": {
    "status": "approved",
@@ -227,9 +227,9 @@
    "bijgewerkt": "2026-12-30T14:51"
   },
   "n4-onderzoeken": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2027-01-02T01:04"
+   "status": "approved",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)",
+   "bijgewerkt": "2027-01-02T06:45"
   },
   "n7-krachten": {
    "status": "approved",
@@ -502,9 +502,9 @@
    "bijgewerkt": "2026-12-22T15:22"
   },
   "t5-katten": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2027-01-02T00:53"
+   "status": "approved",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)",
+   "bijgewerkt": "2027-01-02T06:45"
   },
   "t6-persoonsvorm": {
    "status": "approved",
@@ -532,14 +532,14 @@
    "bijgewerkt": "2026-12-22T13:43"
   },
   "t8-aanhalingstekens": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2027-01-02T00:47"
+   "status": "approved",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)",
+   "bijgewerkt": "2027-01-02T06:45"
   },
   "g3-geld": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2027-01-02T00:42"
+   "status": "approved",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)",
+   "bijgewerkt": "2027-01-02T06:45"
   },
   "g4-tafel-van-5": {
    "status": "approved",
@@ -748,9 +748,9 @@
    "notitie": "automatische keuring 20-12 niet goed: opnieuw schrijven"
   },
   "e5-kleuren": {
-   "status": "qa_ok",
-   "notitie": "",
-   "bijgewerkt": "2027-01-02T00:51"
+   "status": "approved",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)",
+   "bijgewerkt": "2027-01-02T06:45"
   },
   "e6-a-an": {
    "status": "approved",
@@ -828,9 +828,9 @@
    "notitie": ""
   },
   "v7-dode-hoek": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-02T00:40",
-   "notitie": ""
+   "status": "approved",
+   "bijgewerkt": "2027-01-02T06:45",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)"
   },
   "ty5-thuisrij": {
    "status": "approved"
@@ -841,9 +841,9 @@
    "notitie": "1 taalmeldingen: NL_SIMPLE_REPLACE_EN_T \"en t\""
   },
   "to5-provincies": {
-   "status": "qa_ok",
-   "bijgewerkt": "2027-01-02T00:56",
-   "notitie": ""
+   "status": "approved",
+   "bijgewerkt": "2027-01-02T06:45",
+   "notitie": "herstel 31 ronde 2 live 2-1 (media PR 9, doorsturen PR 397)"
   },
   "g7-komma-vergelijken": {
    "status": "approved",
@@ -1179,6 +1179,31 @@
   "v6-fietsen-groep": {
    "status": "todo",
    "notitie": "nieuw onderwerp 29-12"
+  },
+  "t6-g-of-ch": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T05:49",
+   "notitie": ""
+  },
+  "t7-meervoud-s-en": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T05:52",
+   "notitie": ""
+  },
+  "e6-can": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T05:54",
+   "notitie": ""
+  },
+  "n5-magneten": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T05:57",
+   "notitie": ""
+  },
+  "bs5-grondrechten": {
+   "status": "qa_ok",
+   "bijgewerkt": "2027-01-02T05:59",
+   "notitie": ""
   }
  }
 }

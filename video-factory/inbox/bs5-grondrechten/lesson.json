@@ -1,0 +1,119 @@
+{
+ "slug": "bs5-grondrechten",
+ "vak": "burgerschap",
+ "groep": 5,
+ "titel": "Grondrechten",
+ "leerdoel": "Je leert wat grondrechten zijn en welke in de Grondwet staan.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je wat grondrechten zijn.",
+   "kop": "Grondrechten",
+   "tekst": "Rechten voor iedereen.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Nederland heeft een Grondwet. Dat is de belangrijkste wet van het land.",
+   "kop": "De Grondwet",
+   "tekst": "De belangrijkste wet.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "In de Grondwet staan grondrechten. Dat zijn rechten die iedereen in Nederland heeft.",
+   "kop": "Grondrechten",
+   "tekst": "Voor iedereen.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Drie grondrechten zijn: gelijke behandeling, vrijheid van meningsuiting en vrijheid van godsdienst.",
+   "kop": "Drie voorbeelden",
+   "punten": [
+    "Gelijke behandeling",
+    "Vrijheid van meningsuiting",
+    "Vrijheid van godsdienst"
+   ],
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Het eerste artikel zegt: iedereen wordt gelijk behandeld. Dus ook als je er anders uitziet of een ander geloof hebt.",
+   "kop": "Artikel 1",
+   "tekst": "Iedereen gelijk.",
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vrijheid van meningsuiting betekent: je mag zeggen wat je denkt. Ook als de regering het er niet mee eens is.",
+   "kop": "Je mening",
+   "tekst": "Zeggen wat je denkt.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Maar er zijn grenzen. Je mag niet oproepen tot geweld. En je mag een ander niet discrimineren.",
+   "kop": "Grenzen",
+   "tekst": "Geen geweld, geen discriminatie.",
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Vrijheid van godsdienst betekent: je mag zelf kiezen wat je gelooft. Of dat je niet gelooft.",
+   "kop": "Geloof",
+   "tekst": "Zelf kiezen.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Grondrecht of niet?",
+   "links": {
+    "kop": "Grondrecht",
+    "tekst": "Je mag zeggen wat je van een plan vindt.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Geen grondrecht",
+    "tekst": "Je mag elke dag een ijsje.",
+    "soort": "fout"
+   },
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Een krant schrijft dat een plan van de regering slecht is. Mag dat? Denk even na.",
+   "vraag": "Een krant noemt een plan van de regering slecht. Mag dat?",
+   "opties": [
+    "Nee, dat is verboden",
+    "Ja, dat mag volgens de Grondwet",
+    "Alleen als de koning het goed vindt"
+   ],
+   "antwoord": "Ja, dat mag volgens de Grondwet",
+   "antwoord_stem": "Ja, dat mag. Iedereen mag zeggen wat hij denkt, ook een krant.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Grondrechten staan in de Grondwet. Iedereen wordt gelijk behandeld. Je mag zeggen wat je denkt en zelf kiezen wat je gelooft.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Grondrechten staan in de Grondwet",
+    "Iedereen wordt gelijk behandeld",
+    "Je mag zeggen wat je denkt en zelf kiezen wat je gelooft"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}

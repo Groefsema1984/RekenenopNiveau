@@ -1,0 +1,119 @@
+{
+ "slug": "n5-magneten",
+ "vak": "natuur",
+ "groep": 5,
+ "titel": "Magneten",
+ "leerdoel": "Je leert wat een magneet aantrekt en hoe de polen werken.",
+ "scenes": [
+  {
+   "layout": "titel",
+   "stem": "Hoi! Vandaag leer je over magneten.",
+   "kop": "Magneten",
+   "tekst": "Aantrekken en afstoten.",
+   "id": 1,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een magneet trekt sommige dingen naar zich toe. Dat heet aantrekken.",
+   "kop": "Aantrekken",
+   "tekst": "Een magneet trekt.",
+   "id": 2,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een magneet trekt ijzer aan. Een paperclip van ijzer springt naar de magneet.",
+   "kop": "IJzer",
+   "tekst": "Een paperclip springt erheen.",
+   "id": 3,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Hout, plastic, papier en glas trekt een magneet niet aan. Ook aluminium niet.",
+   "kop": "Niet aantrekken",
+   "tekst": "Hout, plastic, papier, glas",
+   "id": 4,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "vergelijk",
+   "stem": "Trekt de magneet het aan?",
+   "links": {
+    "kop": "Ja",
+    "tekst": "Een paperclip van ijzer.",
+    "soort": "goed"
+   },
+   "rechts": {
+    "kop": "Nee",
+    "tekst": "Een houten potlood.",
+    "soort": "fout"
+   },
+   "id": 5,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Elke magneet heeft twee kanten. Die heten polen: de noordpool en de zuidpool.",
+   "kop": "Twee polen",
+   "tekst": "Noordpool en zuidpool.",
+   "id": 6,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "stappen",
+   "stem": "Breng je twee magneten bij elkaar? Een noordpool en een zuidpool trekken elkaar aan. Twee noordpolen duwen elkaar weg. Dat heet afstoten.",
+   "kop": "Polen",
+   "punten": [
+    "Noord en zuid: aantrekken",
+    "Noord en noord: afstoten",
+    "Zuid en zuid: afstoten"
+   ],
+   "id": 7,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "Een magneet werkt ook door papier heen. Zo zet je met een magneet een tekening op de koelkast.",
+   "kop": "Door papier",
+   "tekst": "Een tekening op de koelkast.",
+   "id": 8,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "uitleg",
+   "stem": "De naald van een kompas is ook een magneet. Die wijst altijd naar het noorden.",
+   "kop": "Kompas",
+   "tekst": "De naald wijst naar het noorden.",
+   "id": 9,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "quiz",
+   "stem": "Welk voorwerp trekt een magneet aan? Denk even na.",
+   "vraag": "Welk voorwerp trekt een magneet aan?",
+   "opties": [
+    "Een ijzeren spijker",
+    "Een plastic lepel",
+    "Een glazen knikker"
+   ],
+   "antwoord": "Een ijzeren spijker",
+   "antwoord_stem": "Een ijzeren spijker. Een magneet trekt ijzer aan. Plastic en glas niet.",
+   "id": 10,
+   "sfeer": "licht"
+  },
+  {
+   "layout": "samenvatting",
+   "stem": "Een magneet trekt ijzer aan. Een noordpool en een zuidpool trekken elkaar aan. Twee dezelfde polen stoten elkaar af.",
+   "kop": "Dit weet je nu",
+   "punten": [
+    "Een magneet trekt ijzer aan",
+    "Een noordpool en een zuidpool trekken elkaar aan",
+    "Twee dezelfde polen stoten elkaar af"
+   ],
+   "id": 11,
+   "sfeer": "licht"
+  }
+ ]
+}
