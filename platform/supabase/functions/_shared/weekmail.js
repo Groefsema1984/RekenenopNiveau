@@ -8,6 +8,15 @@
 
 import { PAKKETTEN, EXTRA, schoonExtra, toegang, hmac, gelijk } from './regels.js';
 
+// Het niveau waar een kind na een gehaalde niveautoets naartoe gaat. De apps sturen bij de toets
+// het niveau dat getoetst werd (niveau), dus het nieuwe niveau is één hoger; naar gaat voor als een app
+// dat zelf meestuurt. Oefentoetsen, de instaptoets en de voor- en nameting zetten geen niveau hoger.
+const GEEN_NIVEAUTOETS = new Set(['Instaptoets', 'Oefentoets', 'Voormeting', 'Nameting']);
+export function naarNiveaus(events) {
+  return events.filter(e => e.t === 'toets' && e.geslaagd && !GEEN_NIVEAUTOETS.has(e.soort) && !e.examen)
+    .map(e => Number(e.naar) || Number(e.niveau) + 1).filter(x => x >= 1 && x <= 12);
+}
+
 export const APPNAAM = { rekenen: 'Rekenen op Niveau', taal: 'Taal op Niveau', engels: 'Engels op Niveau', geschiedenis: 'Geschiedenis op Niveau', woordjes: 'Woordjes op Niveau', topo: 'Topo op Niveau', verkeer: 'Verkeer op Niveau', typen: 'Typen op Niveau', natuur: 'Natuur & Techniek op Niveau', burgerschap: 'Burgerschap op Niveau', lezen: 'Begrijpend Lezen op Niveau', digitaal: 'Digitaal op Niveau' };
 const DAG_MS = 864e5;
 export const VOORBEELD_ADRES = 'info@op-niveau.nl';
@@ -64,7 +73,7 @@ export function weekCijfers(events, staat, nu, app) {
   const goed = items.filter(e => e.goed === true).length;
   const sec = items.reduce((t, e) => t + Math.max(0, Math.min(Number(e.sec) || 0, 1800)), 0);
   const dagen = new Set(items.map(e => dagVan(e.tijd || e._tijd))).size;
-  const gehaald = events.filter(e => e.t === 'toets' && e.geslaagd && e.soort !== 'Instaptoets').map(e => e.naar || e.niveau).filter(Boolean);
+  const gehaald = naarNiveaus(events);
   const instap = events.some(e => e.t === 'toets' && e.soort === 'Instaptoets');
   const omlaag = events.some(e => e.t === 'niveau' && Number(e.naar) < Number(e.van));
   const fouten = events.filter(e => e.t === 'fout').length;
@@ -106,7 +115,7 @@ export function periodeCijfers(events, staat, nu, app, dagen) {
   const kaart = tijdKaart(staat, app);
   let sec = 0; const oefendagen = [], secPerDag = {};
   for (const k of kd) { const x = Math.min(Math.max(s[k], kaart ? kaart[k] || 0 : 0), DAG_MAX); sec += x; if (x > 0) secPerDag[k] = x; if (x >= 60) oefendagen.push(k); }
-  const gehaald = events.filter(e => e.t === 'toets' && e.geslaagd && e.soort !== 'Instaptoets').map(e => e.naar || e.niveau).filter(Boolean);
+  const gehaald = naarNiveaus(events);
   return { opgaven: items.length, pGoed: items.length >= 20 ? Math.round(100 * goed / items.length) : null, minuten: Math.round(sec / 60), dagen: oefendagen.length, oefendagen, secPerDag, gehaald, niveau: staat && staat.niv || null };
 }
 
@@ -136,7 +145,7 @@ export function resultaatCijfers(events, nu, app) {
   const recent = items.filter(e => k15.has(sleutelVan(e.tijd || e._tijd))), eerder = items.filter(e => !k15.has(sleutelVan(e.tijd || e._tijd)));
   const pct = l => Math.round(100 * l.filter(e => e.goed === true).length / l.length);
   const groei = recent.length >= 20 && eerder.length >= 20 ? { van: pct(eerder), naar: pct(recent) } : null;
-  const gehaald = events.filter(e => e.t === 'toets' && e.geslaagd && e.soort !== 'Instaptoets').map(e => Number(e.naar || e.niveau)).filter(x => x >= 1 && x <= 12);
+  const gehaald = naarNiveaus(events);
   return { fouten, groei, gehaald, opgaven30: items.length, pGoed30: items.length >= 20 ? pct(items) : null };
 }
 

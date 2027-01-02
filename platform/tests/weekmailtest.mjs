@@ -30,7 +30,12 @@ const c = weekCijfers([
   { t: 'item', skip: true, goed: false, sec: 5, tijd: dag(3) }, { t: 'fout', tijd: dag(1) },
   { t: 'toets', soort: 'Niveautoets', geslaagd: true, niveau: 5, tijd: dag(3) }, { t: 'niveau', van: 5, naar: 4, tijd: dag(4) },
 ], { niv: 5 });
-gelijk([c.opgaven, c.goed, c.pGoed, c.dagen, c.fouten, c.niveau, c.gehaald, c.omlaag, c.instap], [3, 2, 67, 2, 1, 5, [5], true, false], 'weekcijfers');
+gelijk([c.opgaven, c.goed, c.pGoed, c.dagen, c.fouten, c.niveau, c.gehaald, c.omlaag, c.instap], [3, 2, 67, 2, 1, 5, [6], true, false], 'weekcijfers (niveautoets 5 gehaald = door naar niveau 6)');
+{ const { naarNiveaus } = await import('../supabase/functions/_shared/weekmail.js');
+  gelijk(naarNiveaus([{ t: 'toets', soort: 'Taaltoets', niveau: 1, geslaagd: true }, { t: 'toets', soort: 'Oefentoets', examen: 'x', niveau: 3, geslaagd: true },
+    { t: 'toets', soort: 'Voormeting', niveau: 2, geslaagd: true }, { t: 'toets', soort: 'Instaptoets', niveau: 4, geslaagd: true },
+    { t: 'toets', soort: 'Niveautoets', naar: 5, geslaagd: true }, { t: 'toets', soort: 'Rekentoets', niveau: 12, geslaagd: true }, { t: 'toets', soort: 'Taaltoets', niveau: 2, geslaagd: false }]),
+  [2, 5], 'naarNiveaus: gehaalde niveautoets 1 = door naar 2; oefentoets, meting, instaptoets, niveau 12 en gezakt tellen niet'); }
 gelijk(c.minuten, Math.round((30 + 60 + 1800) / 60), 'lange pauze telt hooguit 30 minuten');
 // 23-12-2026: t:'oefen' (herhaling, vraag na een hint, Topo, Begrijpend Lezen) telt mee, precies één keer per vraag
 { const mix = weekCijfers([
