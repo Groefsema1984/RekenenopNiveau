@@ -4,7 +4,7 @@
 #   SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SUPABASE_DB_PASSWORD,
 #   MOLLIE_API_KEY (eerst test_…, bij lancering live_…), EMAIL_HASH_SLEUTEL (lange willekeurige tekst)
 #   GOOGLE_TTS_KEY (optioneel; voorleesstem Aoede via Google Cloud Text-to-Speech)
-#   ANTHROPIC_API_KEY (optioneel; nodig om in Woordjes op Niveau een foto van een woordenlijst te laten lezen)
+#   ANTHROPIC_API_KEY (optioneel; nodig om in Woordjes op Niveau een foto van een woordenlijst te laten lezen, en voor het oefengesprek Engels)
 # Variabelen (tab Variables) zijn optioneel: SITE_URL, APP_REKENEN_URL, APP_TAAL_URL, APP_WOORDJES_URL, APP_ENGELS_URL, APP_GESCHIEDENIS_URL, APP_TOPO_URL, APP_VERKEER_URL, APP_TYPEN_URL, APP_NATUUR_URL, APP_BURGERSCHAP_URL, APP_DIGITAAL_URL, APP_LEZEN_URL, WOORDJES_MODEL, TOEGESTANE_ORIGINS
 # hebben hieronder de eigen domeinen als standaard.
 name: Ouderomgeving live zetten
@@ -112,7 +112,7 @@ jobs:
           REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           if supabase functions deploy --help | grep -q -- '--remote'; then doel=(--remote="$REF" --yes); else doel=(--project-ref "$REF"); fi
-          supabase functions deploy ouder app mollie-webhook woordjes weekmail school stem klaslijst teller "${doel[@]}"
+          supabase functions deploy ouder app mollie-webhook woordjes weekmail school stem klaslijst teller gesprek "${doel[@]}"
       - name: Oude apparaatnummers per account omzetten (privacy, eenmalig en daarna zonder effect)
         env:
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}

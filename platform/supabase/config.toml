@@ -39,3 +39,5 @@ verify_jwt = false
 verify_jwt = false
 [functions.teller]
 verify_jwt = false
+[functions.gesprek]
+verify_jwt = false

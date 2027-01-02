@@ -2194,7 +2194,7 @@ async function dagSleutel(deps) {
     on conflict (dag) do update set dag = excluded.dag returning sleutel`, [dag, nieuw]);
   return { dag, sleutel: r[0].sleutel };
 }
-async function dagRem(deps, req, soort) {
+export async function dagRem(deps, req, soort) {
   const { dag, sleutel } = await dagSleutel(deps);
   return soort + ':' + (await hmac(sleutel, 'rem:' + soort + ':' + dag + ':' + ip(req))).slice(0, 24);   // soort binnen de HMAC (keuring R4-07)
 }

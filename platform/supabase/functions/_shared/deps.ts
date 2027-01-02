@@ -5,6 +5,7 @@ import { mollieClient } from './mollie.js';
 import { PG_OPTIES } from './pgopties.js';
 import Anthropic from 'npm:@anthropic-ai/sdk@1.16.0';
 import { SCHEMA, vraag } from './lezen.js';
+import { GESPREK, GESPREK_SCHEMA } from './gesprek.js';
 
 function env(naam: string): string {
   const v = Deno.env.get(naam);
@@ -81,6 +82,22 @@ export function maakDeps() {
       const tekst = (r.content || []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');
       return JSON.parse(tekst || '{}');
     },
+    // oefengesprek (proef Engels, 2-1-2027): Claude speelt de ander in een kort rollenspel. Model aan te passen met
+    // GESPREK_MODEL. Niets bewaren: de tekst gaat alleen naar Anthropic voor dit ene antwoord.
+    async praat({ system, messages }: { system: string; messages: { role: string; content: string }[] }) {
+      const client = new Anthropic({ apiKey: env('ANTHROPIC_API_KEY'), timeout: 25_000, maxRetries: 1 });
+      const r = await client.messages.create({
+        model: Deno.env.get('GESPREK_MODEL') || 'claude-haiku-5-5',
+        max_tokens: GESPREK.MAX_TOKENS,
+        thinking: { type: 'disabled' },   // kort antwoord; Haiku 5.5 staat dit toe bij effort low
+        output_config: { effort: 'low', format: { type: 'json_schema', schema: GESPREK_SCHEMA } },
+        system,
+        messages,
+      } as never) as any;
+      if (r.stop_reason === 'refusal' || r.stop_reason === 'schema_enforcement_failed') return { antwoord: "Let's practise our conversation again.", klaar: true, hulp: [], tips: [] };
+      const tekst = (r.content || []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');
+      return JSON.parse(tekst || '{}');
+    },
     // voorleesstem Aoede (Google Cloud Text-to-Speech, Chirp 3 HD). Alleen de tekst gaat naar Google.
     async spreek({ t, taal, stem }: { t: string; taal: string; stem: string }) {
       const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', { method: 'POST',
@@ -143,6 +160,8 @@ export function maakDeps() {
       appDigitaal: Deno.env.get('APP_DIGITAAL_URL') || '',
       origins: env('TOEGESTANE_ORIGINS').split(',').map(s => s.trim()).filter(Boolean),
       emailSleutel: env('EMAIL_HASH_SLEUTEL'),
+      // oefengesprek (proef Engels): zonder sleutel geeft de functie {ok:false, fout:'geen sleutel'}
+      anthropicSleutel: !!Deno.env.get('ANTHROPIC_API_KEY'),
     },
   };
 }
