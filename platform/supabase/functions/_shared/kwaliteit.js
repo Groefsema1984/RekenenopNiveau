@@ -12,7 +12,9 @@ export const ITEM = {
   SKIP_MAX: 0.25,     // meer dan 25% overgeslagen of vastgelopen
   TIJD_MAX: 300,      // gemiddeld langer dan 5 minuten
   STERK_MIN: 0.30,    // sterke leerlingen minder dan 30% goed
-  MELD_KINDEREN: 2,   // zoveel verschillende kinderen melden dezelfde vraag: uitzetten tot de maandcontrole
+  MELD_KINDEREN: 2,   // zoveel verschillende kinderen melden dezelfde vraag: uitzetten tot de maandcontrole (oude gekoppelde meldingen)
+  MELD_NETTEN: 2,     // zoveel verschillende netwerken melden dezelfde vraag op één dag: uitzetten (anoniem, sinds 2-1-2027)
+  MELD_UNIEK: 3,      // zoveel meldingen in 7 dagen, elk netwerk één keer per dag: uitzetten (anoniem, sinds 2-1-2027)
   DAGEN: 365,         // alleen events van het laatste jaar tellen mee
   P_GROEP: 20,        // p-waarde per sjabloon voor de vraagkeuze: pas vanaf zoveel verschillende kinderen per groep (sterk/zwak)
 };
@@ -37,14 +39,20 @@ export const statsSql = p => `
   group by 1`;
 
 // Meldingen komen uit twee bronnen: van gekoppelde apps (leer_events, per kind) en anoniem via de meldknop zonder
-// koppeling (prive.meldingen, sinds 14-12-2026, zonder kind). Alleen meldingen van verschillende gekoppelde kinderen
-// zetten een vraag automatisch uit (kinderen); anonieme meldingen tellen mee in n en anoniem, voor de maandcontrole.
+// koppeling (prive.meldingen, sinds 14-12-2026, zonder kind). Sinds 2-1-2027 melden alle apps anoniem (expert-ict:4).
+// Een vraag gaat vanzelf uit bij 2 gekoppelde kinderen (oude meldingen), bij 2 netwerken op één dag (netten) of bij
+// 3 meldingen in 7 dagen waarbij elk netwerk één keer per dag telt (uniek). Netwerkcodes zijn na 2 dagen weg; de server
+// legt het uitzetten vast in prive.meld_uit (uit_sinds), zodat de vraag uit blijft tot de dagcheck of maandcontrole.
 // Een losse melding met een getypt antwoord telt als anoniem, ook van een gekoppeld kind: er gaat geen vlag mee die
 // meldingen aan elkaar koppelt (keuring R5-01).
+export const meldUit = m => +m.kinderen >= ITEM.MELD_KINDEREN || !!m.uit_sinds;
 export const meldSql = p => `
+  select mm.*, u.sinds::text as uit_sinds, u.reden as uit_reden from (
   select vc, max(sj) as sj, max(ld) as ld, max(niv) as niv, max(vraag) as vraag, max(opties) as opties, max(juist) as juist,
     count(distinct kind_id)::int as kinderen, count(*)::int as n,
     count(*) filter (where kind_id is null)::int as anoniem,
+    count(distinct net) filter (where tijd >= current_date)::int as netten,
+    count(*) filter (where eerste and tijd >= current_date - 6)::int as uniek,
     count(*) filter (where reden = 'antwoord')::int as r_antwoord,
     count(*) filter (where reden = 'meer')::int as r_meer,
     count(*) filter (where reden = 'onduidelijk')::int as r_onduidelijk,
@@ -54,15 +62,16 @@ export const meldSql = p => `
     min(tijd) as eerste, max(tijd) as laatste
   from (
     select data->>'vc' as vc, data->>'sj' as sj, data->>'ld' as ld, data->>'niv' as niv, data->>'vraag' as vraag,
-      data->>'opties' as opties, data->>'juist' as juist, data->>'reden' as reden, kind_id, tijd
+      data->>'opties' as opties, data->>'juist' as juist, data->>'reden' as reden, kind_id, tijd, null::text as net, false as eerste
     from public.leer_events
     where app = ${p} and data->>'t' = 'melding' and data->>'vc' ~ '^[a-z]{2}:[0-9a-z._:-]{1,40}$' and tijd > now() - interval '${ITEM.DAGEN} days'
     union all
-    select vc, sj, ld, niv, vraag, opties, null, reden, null::uuid, tijd::timestamptz
+    select vc, sj, ld, niv, vraag, opties, juist, reden, null::uuid, tijd::timestamptz, net, eerste
     from prive.meldingen
     where app = ${p} and tijd > now() - interval '${ITEM.DAGEN} days'
   ) m
-  group by 1`;
+  group by 1
+  ) mm left join prive.meld_uit u on u.app = ${p} and u.vc = mm.vc`;
 
 // Per losse vraag (vc = vraagcode 'vq:…', sinds 11-12-2026): zelfde cijfers als per sjabloon, plus de vraagtekst (vt).
 // Zo valt één verwarrende vraag niet meer weg in het gemiddelde van zijn leerdoel.
@@ -134,7 +143,7 @@ export function sjabloonLijst(stats, meldingen, vragen = []) {
   const blok = [], sterk = [];
   for (const r of stats) { const o = beoordeelSjabloon(r); if (o.status === 'blok') blok.push(r.sj); else if (o.status === 'sterk') sterk.push(r.sj); }
   for (const r of vragen) if (beoordeelSjabloon(r).status === 'blok') blok.push(r.vc);   // losse vraag met slechte cijfers: de app slaat hem over (vraagUit)
-  for (const m of meldingen) if (m.kinderen >= ITEM.MELD_KINDEREN) blok.push(m.vc);
+  for (const m of meldingen) if (meldUit(m)) blok.push(m.vc);
   return { blok, sterk, kans: kansLijst(stats) };
 }
 

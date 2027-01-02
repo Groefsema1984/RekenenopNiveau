@@ -9,7 +9,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { APPS } from '../supabase/functions/_shared/regels.js';
-import { ITEM, statsSql, meldSql, vraagSql, keuzeSql, beoordeelSjabloon, verwarrendeAfleiders } from '../supabase/functions/_shared/kwaliteit.js';
+import { ITEM, statsSql, meldSql, meldUit, vraagSql, keuzeSql, beoordeelSjabloon, verwarrendeAfleiders } from '../supabase/functions/_shared/kwaliteit.js';
 
 const NAAM = { rekenen: 'Rekenen', taal: 'Taal', engels: 'Engels', geschiedenis: 'Geschiedenis', burgerschap: 'Burgerschap', natuur: 'Natuur & Techniek', topo: 'Topo', verkeer: 'Verkeer', typen: 'Typen', woordjes: 'Woordjes', digitaal: 'Digitaal', economie: 'Economie' };
 const REPO = { rekenen: 'rekentrainer', taal: 'taalopniveua', engels: 'engelsopniveau', geschiedenis: 'geschiedenisopniveau', burgerschap: 'burgerschapopniveau', natuur: 'natuurentechniekopniveau', topo: 'topoopniveau', verkeer: 'verkeeropniveau', typen: 'typenopniveau', woordjes: 'woordjesopniveau', digitaal: 'digitaalopniveau', economie: 'economieopniveau' };
@@ -19,7 +19,7 @@ const cel = s => String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\s+/g
 // data: { app: { stats: [...], meldingen: [...] } } → Markdown
 export function maakRapport(data, maand) {
   const uit = [`# Maandrapport vraagkwaliteit ${maand}`, '',
-    `Gemelde vragen staan automatisch uit zodra ${ITEM.MELD_KINDEREN} of meer kinderen dezelfde vraag melden. Opgavesjablonen staan uit als de cijfers slecht zijn (minstens ${ITEM.MIN} pogingen). Werkwijze: KWALITEIT.md, punt 5. Bij elke vraag: nakijken met de nakijklijst, dan vervangen door een betere, of als hij klopt vrijgeven (VRIJGEGEVEN in src/kwaliteit.js).`, ''];
+    `Gemelde vragen staan automatisch uit zodra ${ITEM.MELD_NETTEN} netwerken dezelfde vraag op één dag melden, of bij ${ITEM.MELD_UNIEK} meldingen in 7 dagen (elk netwerk één keer per dag). Meldingen zijn anoniem; oude gekoppelde meldingen zetten een vraag uit bij ${ITEM.MELD_KINDEREN} kinderen. Opgavesjablonen staan uit als de cijfers slecht zijn (minstens ${ITEM.MIN} pogingen). Werkwijze: KWALITEIT.md, punt 5. Bij elke vraag: nakijken met de nakijklijst, dan vervangen door een betere, of als hij klopt vrijgeven (VRIJGEGEVEN in src/kwaliteit.js).`, ''];
   let totaal = 0;
   for (const app of Object.keys(data)) {
     const { stats = [], meldingen = [], vragen = [], keuzes = [] } = data[app];
@@ -39,7 +39,7 @@ export function maakRapport(data, maand) {
       uit.push(`### Gemelde vragen (${meld.length})`, '', '| Status | Kinderen | Meldingen | Redenen | Opgave | Vraag | Goed antwoord in de app | Opties | Code |', '|---|---|---|---|---|---|---|---|---|');
       for (const m of meld) {
         const r = Object.keys(REDEN).filter(k => +m[k] > 0).map(k => `${REDEN[k]} ${m[k]}×`).join(', ');
-        uit.push(`| ${m.kinderen >= ITEM.MELD_KINDEREN ? '**uit**' : 'aan'} | ${m.kinderen} | ${m.n}${+m.anoniem ? ` (${m.anoniem} zonder koppeling)` : ''} | ${cel(r)} | ${cel(m.sj)} (niveau ${cel(m.niv)}) | ${cel(m.vraag)} | ${cel(m.juist)} | ${cel(m.opties)} | ${cel(m.vc)} |`);
+        uit.push(`| ${m.uit_sinds ? `**vanzelf uit sinds ${m.uit_sinds}** (${m.uit_reden === 'netten' ? '2 netwerken op één dag' : '3 dagen gemeld'})` : meldUit(m) ? '**uit**' : 'aan'} | ${m.kinderen} | ${m.n}${+m.anoniem ? ` (${m.anoniem} zonder koppeling)` : ''} | ${cel(r)} | ${cel(m.sj)} (niveau ${cel(m.niv)}) | ${cel(m.vraag)} | ${cel(m.juist)} | ${cel(m.opties)} | ${cel(m.vc)} |`);
       }
       uit.push('');
     }
